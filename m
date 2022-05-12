@@ -1,85 +1,67 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] dump_syms: init at unstable-2022-05-05
-Date: Thu, 12 May 2022 15:03:02 +0000
-Message-ID: <172710.patch.354b731b63ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] buildMozillaMach: create symbols output
+Date: Thu, 12 May 2022 15:03:03 +0000
+Message-ID: <172710.patch.a373324120a2@nixpkgs.nixlore.dev>
 In-Reply-To: <172710@nixpkgs.nixlore.dev>
 References: <172710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172710/commits/354b731b63ba1ca5fbd5faf1291c314d3d31d9cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172710/commits/a373324120a271fdbff202b61895e06aecf98923
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Thie zip bundle in this output is used in the dumps sent by the
+crashreporter. For this to happen we need to upload this zip file to
+https://symbols.mozilla.org, which is a separate effort.
 ---
- pkgs/development/tools/dump_syms/default.nix | 46 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/tools/dump_syms/default.nix
+ .../networking/browsers/firefox/common.nix          | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/development/tools/dump_syms/default.nix b/pkgs/development/tools/dump_syms/default.nix
-new file mode 100644
-index 000000000000..a8c6821f27f4
---- /dev/null
-+++ b/pkgs/development/tools/dump_syms/default.nix
-@@ -0,0 +1,46 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+, pkg-config
-+, openssl
-+}:
-+
-+let
-+  pname = "dump_syms";
-+  version = "unstable-2022-05-05";
-+in
-+rustPlatform.buildRustPackage {
-+  inherit pname version;
-+
-+  src = fetchFromGitHub {
-+    owner = "mozilla";
-+    repo = pname;
-+    rev = "c2743d59b5aa321ade698f84b90f86b3d35a1b06";
-+    hash = "sha256-hWK9KrYqbfrF8b7i33InlTa/XkoZs+h49kUsKeSaAok=";
-+  };
-+
-+  cargoSha256 = "sha256:0vsr867nl156wpxpw01bv9fxsp6rhj9vvpz2i2yhx4kjgr1qk1kw";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+  ];
-+
-+  checkFlags = [
-+    # Disable tests that require network access
-+    # ConnectError("dns error", Custom { kind: Uncategorized, error: "failed to lookup address information: Temporary failure in name resolution" })) }', src/windows/pdb.rs:725:56
-+    "--skip windows::pdb::tests::test_ntdll"
-+    "--skip windows::pdb::tests::test_oleaut32"
-+  ];
-+
-+  meta = with lib; {
-+    changelog = "https://github.com/mozilla/dump_syms/releases/tag/v${version}";
-+    description = "Command-line utility for parsing the debugging information the compiler provides in ELF or stand-alone PDB files";
-+    license = licenses.asl20;
-+    homepage = "https://github.com/mozilla/dump_syms/";
-+    maintainers = with maintainers; [ hexa ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8fe1c79cf7eb..98d943b716a9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5306,6 +5306,8 @@ with pkgs;
-     autoreconfHook = buildPackages.autoreconfHook269;
-   };
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 9321e4910997..5fda096ee1d3 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -23,6 +23,7 @@
+ # build time
+ , autoconf
+ , cargo
++, dump_syms
+ , makeWrapper
+ , nodejs
+ , perl
+@@ -168,6 +169,11 @@ buildStdenv.mkDerivation ({
  
-+  dump_syms = callPackage ../development/tools/dump_syms { };
-+
-   dumptorrent = callPackage ../tools/misc/dumptorrent { };
+   inherit src unpackPhase meta;
  
-   duo-unix = callPackage ../tools/security/duo-unix { };
++  outputs = [
++    "out"
++    "symbols"
++  ];
++
+   # Add another configure-build-profiling run before the final configure phase if we build with pgo
+   preConfigurePhases = lib.optionals pgoSupport [
+     "configurePhase"
+@@ -196,6 +202,7 @@ buildStdenv.mkDerivation ({
+   nativeBuildInputs = [
+     autoconf
+     cargo
++    dump_syms
+     llvmPackages.llvm # llvm-objdump
+     makeWrapper
+     nodejs
+@@ -408,7 +415,13 @@ buildStdenv.mkDerivation ({
+   # tests were disabled in configureFlags
+   doCheck = false;
+ 
++  # Generate build symbols once after the final build
++  # https://firefox-source-docs.mozilla.org/crash-reporting/uploading_symbol.html
+   preInstall = ''
++    ./mach buildsymbols
++    mkdir -p $symbols/
++    cp mozobj/dist/*.crashreporter-symbols.zip $symbols/
++
+     cd mozobj
+   '';
+ 
