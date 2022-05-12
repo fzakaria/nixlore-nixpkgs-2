@@ -1,23 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtree: 2.0.0 -> 3.1.0
-Date: Thu, 12 May 2022 15:27:06 +0000
-Message-ID: <172446.r971059410@nixpkgs.nixlore.dev>
-In-Reply-To: <172446@nixpkgs.nixlore.dev>
-References: <172446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aravis: 0.6.4 -> 0.8.21, add myself as maintainer
+Date: Thu, 12 May 2022 15:29:32 +0000
+Message-ID: <172408.rc871528835@nixpkgs.nixlore.dev>
+In-Reply-To: <172408.rc869880002@nixpkgs.nixlore.dev>
+References: <172408@nixpkgs.nixlore.dev> <172408.rc869880002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172446#pullrequestreview-971059410
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172408#discussion_r871528835
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/aravis/default.nix b/pkgs/development/libraries/aravis/default.nix
+> @@ -1,85 +1,77 @@
+> [...]
+> -    };
+> -  }
+> +  meta = {
+> +    description = "Library for video acquisition using GenICam cameras";
+> +    longDescription = ''
+> +      Implements the gigabit ethernet and USB3 protocols used by industrial cameras.
+> +    '';
+> +    homepage = "https://aravisproject.github.io/docs/aravis-0.8";
 
-LGTM
-
-Result of nixpkgs-review pr 172446 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- libtree
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Turns out the root URL refers to a mostly blank page with no useful links or information. This is the best link that's not the Github repository page.
