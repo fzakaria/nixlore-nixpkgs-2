@@ -1,17 +1,23 @@
-From: "theklaaa" <theklaaa@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk: fix missing immodules.cache
-Date: Thu, 12 May 2022 12:44:15 +0000
-Message-ID: <172616.c1124948007@nixpkgs.nixlore.dev>
-In-Reply-To: <172616@nixpkgs.nixlore.dev>
-References: <172616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: Package only built component units
+Date: Thu, 12 May 2022 12:44:44 +0000
+Message-ID: <172652.rc871334015@nixpkgs.nixlore.dev>
+In-Reply-To: <172652.rc871173140@nixpkgs.nixlore.dev>
+References: <172652@nixpkgs.nixlore.dev> <172652.rc871173140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172616#issuecomment-1124948007
-X-GitHub-Login: theklaaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172652#discussion_r871334015
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should be gated to not break cross-compilation (or even better, use the application from the native platform). Ok with the first option though, I can look into fixing it properly later.
+> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+> @@ -35,7 +35,7 @@ let
+>        "nss-lookup.target"
+>        "nss-user-lookup.target"
+>        "time-sync.target"
+> -    ] ++ (optionals cfg.package.withCryptsetup [
+> +    ] ++ (optionals systemd.withCryptsetup [
 
-How do you mean exactly? Something with the stdenv.isDarwin clause?
+Huh, that's right. Maybe we can just use `cfg.package` consistently. There's just too many places in nixpkgs with a big fat `with pkgs;` - by using `cfg.package` it'd be more explicit.
