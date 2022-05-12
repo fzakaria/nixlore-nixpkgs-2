@@ -1,40 +1,27 @@
-From: =?utf-8?q?Anselm_Sch=C3=BCler?= <mail@anselmschueler.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flutter.dart: 2.16.1 -> 2.16.2
-Date: Thu, 12 May 2022 21:56:39 +0000
-Message-ID: <172770.patch.3a9287b4481b@nixpkgs.nixlore.dev>
-In-Reply-To: <172770@nixpkgs.nixlore.dev>
-References: <172770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scribus: Rename scribus{,Unstable} -> scribus{_1_4,}
+Date: Thu, 12 May 2022 21:57:42 +0000
+Message-ID: <172700.rc871840500@nixpkgs.nixlore.dev>
+In-Reply-To: <172700.patch.28c820195511@nixpkgs.nixlore.dev>
+References: <172700@nixpkgs.nixlore.dev> <172700.patch.28c820195511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172770/commits/3a9287b4481ba826aeb0a79b84468921693b6618
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172700#discussion_r871840500
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/dart/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -29420,11 +29420,11 @@ with pkgs;
+> [...]
+>  
+> -  scribus = callPackage ../applications/office/scribus {
+> +  scribus_1_4 = callPackage ../applications/office/scribus/1_4.nix {
+>      inherit (gnome2) libart_lgpl;
+>    };
+>  
+> -  scribusUnstable = libsForQt5.callPackage ../applications/office/scribus/unstable.nix { };
+> +  scribus = libsForQt5.callPackage ../applications/office/scribus/default.nix { };
 
-diff --git a/pkgs/development/interpreters/dart/default.nix b/pkgs/development/interpreters/dart/default.nix
-index 0891bfd2d8ff..9d07e498451a 100644
---- a/pkgs/development/interpreters/dart/default.nix
-+++ b/pkgs/development/interpreters/dart/default.nix
-@@ -2,7 +2,7 @@
- , lib
- , fetchurl
- , unzip
--, version ? "2.15.1"
-+, version ? "2.15.2"
- , sources ? let
-     base = "https://storage.googleapis.com/dart-archive/channels";
-     x86_64 = "x64";
-@@ -10,7 +10,7 @@
-     aarch64 = "arm64";
-     # Make sure that if the user overrides version parameter they're
-     # also need to override sources, to avoid mistakes
--    version = "2.15.1";
-+    version = "2.15.2";
-   in
-   {
-     "${version}-aarch64-darwin" = fetchurl {
+Couldn't we then name this `scribus_1_5` directly and make `scribus` an alias to that? This way we won't need to shuffle everything around when 1.6 gets released.
