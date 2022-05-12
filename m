@@ -1,15 +1,35 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.platformdirs: 2.5.1 -> 2.5.2
-Date: Thu, 12 May 2022 12:41:07 +0000
-Message-ID: <169926.c1124944856@nixpkgs.nixlore.dev>
-In-Reply-To: <169926@nixpkgs.nixlore.dev>
-References: <169926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yubihsm-connector: init at 3.0.2
+Date: Thu, 12 May 2022 13:55:50 +0000
+Message-ID: <169682.rc871413637@nixpkgs.nixlore.dev>
+In-Reply-To: <169682.patch.23e2ce2dadde@nixpkgs.nixlore.dev>
+References: <169682@nixpkgs.nixlore.dev> <169682.patch.23e2ce2dadde@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169926#issuecomment-1124944856
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169682#discussion_r871413637
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/pkgs/tools/security/yubihsm-connector/default.nix b/pkgs/tools/security/yubihsm-connector/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    libusb1
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +  ];
+
+```suggestion
+  nativeBuildInputs = [
+    pkg-config
+  ];
+
+  buildInputs = [
+    libusb1
+  ];
+```
