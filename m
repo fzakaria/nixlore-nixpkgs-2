@@ -1,21 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: fix reproducibility of dbus interface xml
-Date: Thu, 12 May 2022 12:15:14 +0000
-Message-ID: <172675.c1124917630@nixpkgs.nixlore.dev>
-In-Reply-To: <172675@nixpkgs.nixlore.dev>
-References: <172675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk: fix missing immodules.cache
+Date: Thu, 12 May 2022 12:15:42 +0000
+Message-ID: <172616.rc871305604@nixpkgs.nixlore.dev>
+In-Reply-To: <172616.patch.8e8577806de0@nixpkgs.nixlore.dev>
+References: <172616@nixpkgs.nixlore.dev> <172616.patch.8e8577806de0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172675#issuecomment-1124917630
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172616#discussion_r871305604
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Btw Dbus repro was fixed in #172367
-> 
-> Does it make this patch redundant?
+> diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
+> @@ -189,7 +189,10 @@ stdenv.mkDerivation rec {
+>      patchShebangs ''${files[@]}
+>    '';
+>  
+> -  postInstall = lib.optionalString (!stdenv.isDarwin) ''
+> +  postInstall = ''
+> +    GTK_PATH="''${out:?}/lib/gtk-3.0/3.0.0/immodules/" ''${dev:?}/bin/gtk-query-immodules-3.0 > "''${out:?}/lib/gtk-3.0/3.0.0/immodules.cache"
+> +  '' + lib.optionalString (!stdenv.isDarwin) ''
+> +
 
-No, the xml generation is done by the systemd c code
-
-https://github.com/systemd/systemd/blob/main/src/libsystemd/sd-bus/bus-introspect.c#L113-L132
+```suggestion
+```
