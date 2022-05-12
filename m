@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] make{,Binary}Wrapper: some cleanups
-Date: Thu, 12 May 2022 18:01:57 +0000
-Message-ID: <172366.rc871669265@nixpkgs.nixlore.dev>
+Date: Thu, 12 May 2022 18:02:12 +0000
+Message-ID: <172366.rc871669457@nixpkgs.nixlore.dev>
 In-Reply-To: <172366.rc871354066@nixpkgs.nixlore.dev>
 References: <172366@nixpkgs.nixlore.dev> <172366.rc871354066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172366#discussion_r871669265
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172366#discussion_r871669457
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +  };
 
-You already added a comment. Great.
+I added a comment
