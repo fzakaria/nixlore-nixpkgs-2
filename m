@@ -1,31 +1,31 @@
 From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/64] treewide: fix misspellings of "expression"
-Date: Thu, 12 May 2022 06:17:50 +0000
-Message-ID: <172663.patch.e65bca741466@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/64] treewide: fix misspellings of "previous"
+Date: Thu, 12 May 2022 06:17:51 +0000
+Message-ID: <172663.patch.ba7073b3e89b@nixpkgs.nixlore.dev>
 In-Reply-To: <172663@nixpkgs.nixlore.dev>
 References: <172663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172663/commits/e65bca7414666c88d991874726ac5d1c6216a35e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172663/commits/ba7073b3e89b08a22ddf52b395137d77ed1352c4
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/appimagekit/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/package-management/appimagekit/default.nix b/pkgs/tools/package-management/appimagekit/default.nix
-index 620a0b05a95c..c3628a2e9aad 100644
---- a/pkgs/tools/package-management/appimagekit/default.nix
-+++ b/pkgs/tools/package-management/appimagekit/default.nix
-@@ -16,7 +16,7 @@ let
-     fetchSubmodules = true;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6f86e44dfd01..62894a95c740 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29048,7 +29048,7 @@ with pkgs;
+     jdk = oraclejdk8;
    };
  
--  # squashfuse adapted to nix from cmake experession in "${appimagekit_src}/lib/libappimage/cmake/dependencies.cmake"
-+  # squashfuse adapted to nix from cmake expression in "${appimagekit_src}/lib/libappimage/cmake/dependencies.cmake"
-   appimagekit_squashfuse = squashfuse.overrideAttrs (attrs: rec {
-     pname = "squashfuse";
-     version = "unstable-2016-10-09";
+-  # perhaps there are better apps for this task? It's how I had configured my preivous system.
++  # perhaps there are better apps for this task? It's how I had configured my previous system.
+   # And I don't want to rewrite all rules
+   procmail = callPackage ../applications/misc/procmail { };
+ 
