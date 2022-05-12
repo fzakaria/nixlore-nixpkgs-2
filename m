@@ -1,41 +1,15 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "zaphar" <zaphar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rtl_433: patch for CVE-2022-27419
-Date: Thu, 12 May 2022 21:37:58 +0000
-Message-ID: <172767.patch.d949097fcd7c@nixpkgs.nixlore.dev>
-In-Reply-To: <172767@nixpkgs.nixlore.dev>
-References: <172767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua: fix on darwin by using makeBinaryWrapper
+Date: Thu, 12 May 2022 21:37:59 +0000
+Message-ID: <172749.c1125444319@nixpkgs.nixlore.dev>
+In-Reply-To: <172749@nixpkgs.nixlore.dev>
+References: <172749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172767/commits/d949097fcd7c4a2f33523244d6af9ed38be90daa
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172749#issuecomment-1125444319
+X-GitHub-Login: zaphar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/rtl_433/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/radio/rtl_433/default.nix b/pkgs/applications/radio/rtl_433/default.nix
-index 54dfe21ce04e..e4e04728bcd9 100644
---- a/pkgs/applications/radio/rtl_433/default.nix
-+++ b/pkgs/applications/radio/rtl_433/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, pkg-config
-+{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, fetchpatch
- , libusb1, rtl-sdr, soapysdr-with-plugins
- }:
- 
-@@ -13,6 +13,12 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-KoDKyI7KDdGSe79ZTuL9ObKnOJsqTN4wrMq+/cvQ/Xk=";
-   };
- 
-+  patches = [( fetchpatch {
-+    name = "CVE-2022-27419";
-+    url = "https://github.com/merbanan/rtl_433/commit/37455483889bd1c641bdaafc493d1cc236b74904.patch";
-+    sha256 = "172jndh8x5nlcbx2jp5y8fgfxsawwfz95037pcjp170gf93ijy88";
-+  })];
-+
-   nativeBuildInputs = [ pkg-config cmake ];
- 
-   buildInputs = [ libusb1 rtl-sdr soapysdr-with-plugins ];
+The only remaining issue I have to work through is the libtexpdf problem when the `checkPhase` runs from above. But that's about all the time I have for today. I'll get back to it tomorrow if I can. @alerque , if you know what that is happening let me know.
