@@ -1,15 +1,17 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "znewman01" <znewman01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] osticket: add module
-Date: Fri, 06 May 2022 12:38:52 +0000
-Message-ID: <148959.c1119573082@nixpkgs.nixlore.dev>
-In-Reply-To: <148959@nixpkgs.nixlore.dev>
-References: <148959@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild should treat any build/target host as an SSH target
+Date: Thu, 12 May 2022 01:01:41 +0000
+Message-ID: <148918.c1124422265@nixpkgs.nixlore.dev>
+In-Reply-To: <148918@nixpkgs.nixlore.dev>
+References: <148918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148959#issuecomment-1119573082
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148918#issuecomment-1124422265
+X-GitHub-Login: znewman01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse thank you for your thorough review and hints, I distilled them into todos and will address them... this year? :sweat_smile:
+> On the flip side, it is at least conceivable that someone has mapped "localhost" to some other IP.
+
+I ran into this where I had port-forwarding from a VM configured, so `localhost:2221` forwarded to port 22 on the VM. Using `user@localhost` seems to work around for now.
