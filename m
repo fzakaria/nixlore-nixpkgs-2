@@ -1,17 +1,32 @@
-From: "anpandey" <anpandey@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wireguard: Peer name resolution fails with dnscrypt-proxy2 enabled
-Date: Thu, 12 May 2022 12:12:32 +0000
-Message-ID: <171079.c1124915055@nixpkgs.nixlore.dev>
-In-Reply-To: <171079@nixpkgs.nixlore.dev>
-References: <171079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix `nixosTests.nixops`
+Date: Thu, 12 May 2022 13:02:02 +0000
+Message-ID: <171528.c1124965647@nixpkgs.nixlore.dev>
+In-Reply-To: <171528@nixpkgs.nixlore.dev>
+References: <171528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171079#issuecomment-1124915055
-X-GitHub-Login: anpandey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171528#issuecomment-1124965647
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After a bit of investigation, `wg` isn't actually doing anything different from programs like `curl` for DNS resolution.
+This does not seem to be the correct solution.
+On master, the error has changed to
 
-This is happening because dnscrypt starts listening for requests only after it detects the network is up. If `wireguard-wg1-peer-xxxx.service` starts before that, my guess is wg quits entirely (probably because it's getting a connection refused) instead of retrying in cases like when the network is down.
+```
+deployer # error: the string '22.05' is not allowed to refer to a store path (such as '/nix/store/1i5y55x4b4m9qkx5dqbmr1r6bvrqbanw-multiple-outputs.sh')
+deployer # 
+deployer #        at /nix/store/wi424c8mjk3qd95gyrx0sflpmvvyifq3-nixos-22.05pre-git/nixos/lib/strings.nix:562:26:
+deployer # 
+deployer #           561|   */
+deployer #           562|   versionOlder = v1: v2: compareVersions v2 v1 == 1;
+deployer #              |                          ^
+deployer #           563|
+deployer # 
+deployer #        … while evaluating 'versionOlder'
+deployer #
+```
+
+It seems to be a wider problem.
