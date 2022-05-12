@@ -1,65 +1,91 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python3Packages.pretend: enable tests
-Date: Thu, 12 May 2022 18:00:59 +0000
-Message-ID: <172729.patch.de6f14d3d855@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python3Packages.pip-api: init at 0.0.28
+Date: Thu, 12 May 2022 18:01:00 +0000
+Message-ID: <172729.patch.b897629a2c60@nixpkgs.nixlore.dev>
 In-Reply-To: <172729@nixpkgs.nixlore.dev>
 References: <172729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172729/commits/de6f14d3d855d331c8516d12b7288aa0ddcb27f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172729/commits/b897629a2c60dd602eaff6b02640d6aeec52e8e4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pretend/default.nix        | 29 +++++++++++++++----
- 1 file changed, 23 insertions(+), 6 deletions(-)
+ .../python-modules/pip-api/default.nix        | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pip-api/default.nix
 
-diff --git a/pkgs/development/python-modules/pretend/default.nix b/pkgs/development/python-modules/pretend/default.nix
-index 87e0e6613b1d..0134b0dc36a4 100644
---- a/pkgs/development/python-modules/pretend/default.nix
-+++ b/pkgs/development/python-modules/pretend/default.nix
-@@ -1,19 +1,36 @@
--{ lib, buildPythonPackage, fetchPypi }:
+diff --git a/pkgs/development/python-modules/pip-api/default.nix b/pkgs/development/python-modules/pip-api/default.nix
+new file mode 100644
+index 000000000000..daf808e44988
+--- /dev/null
++++ b/pkgs/development/python-modules/pip-api/default.nix
+@@ -0,0 +1,52 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
++, fetchPypi
++, pip
++, pretend
 +, pytestCheckHook
 +, pythonOlder
++, virtualenv
 +}:
- 
- buildPythonPackage rec {
-   pname = "pretend";
-   version = "1.0.9";
++
++buildPythonPackage rec {
++  pname = "pip-api";
++  version = "0.0.28";
 +  format = "setuptools";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "c90eb810cde8ebb06dafcb8796f9a95228ce796531bc806e794c2f4649aa1b10";
++
 +  disabled = pythonOlder "3.7";
 +
-+  src = fetchFromGitHub {
-+    owner = "alex";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-OqMfeIMFNBBLq6ejR3uOCIHZ9aA4zew7iefVlAsy1JQ=";
-   };
- 
--  # No tests in archive
--  doCheck = false;
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-yqu2l/QKLPpnJkBae5DI/ReU7DnqOD+lMTs/8O6I8AE=";
++  };
++
++  propagatedBuildInputs = [
++    pip
++  ];
++
 +  checkInputs = [
++    pretend
 +    pytestCheckHook
++    virtualenv
 +  ];
 +
 +  pythonImportsCheck = [
-+    "pretend"
++    "pip_api"
 +  ];
++
++  disabledTests = [
++    "test_hash"
++    "test_hash_default_algorithm_is_256"
++    "test_installed_distributions"
++    "test_invoke_install"
++    "test_invoke_uninstall"
++    "test_isolation"
++  ];
++
++  meta = with lib; {
++    description = "Importable pip API";
++    homepage = "https://github.com/di/pip-api";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3a9f5f4faa14..ab79d7f4b713 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6313,6 +6313,8 @@ in {
  
-   meta = with lib; {
-+    description = "Module for stubbing";
-     homepage = "https://github.com/alex/pretend";
-     license = licenses.bsd3;
-+    maintainers = with maintainers; [ ];
-   };
- }
+   pipenv-poetry-migrate = callPackage ../development/python-modules/pipenv-poetry-migrate { };
+ 
++  pip-api = callPackage ../development/python-modules/pip-api { };
++
+   pip-tools = callPackage ../development/python-modules/pip-tools { };
+ 
+   pipx = callPackage ../development/python-modules/pipx { };
