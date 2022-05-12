@@ -1,27 +1,24 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] llvmPackages_14: 14.0.1 -> 14.0.3
-Date: Thu, 12 May 2022 16:33:12 +0000
-Message-ID: <171942.r971154987@nixpkgs.nixlore.dev>
-In-Reply-To: <171942@nixpkgs.nixlore.dev>
-References: <171942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] Fix wrapper arguments escaping
+Date: Thu, 12 May 2022 18:15:30 +0000
+Message-ID: <171836.rc871679804@nixpkgs.nixlore.dev>
+In-Reply-To: <171836.patch.78f3ef31e7f2@nixpkgs.nixlore.dev>
+References: <171836@nixpkgs.nixlore.dev> <171836.patch.78f3ef31e7f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171942#pullrequestreview-971154987
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171836#discussion_r871679804
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/window-managers/i3/blocks-gaps.nix b/pkgs/applications/window-managers/i3/blocks-gaps.nix
+> @@ -29,16 +29,26 @@ stdenv.mkDerivation rec {
+>    nativeBuildInputs = [ makeWrapper ];
+>  
+>    postFixup = ''
+> +    ${optionalString (elem "bandwidth" scripts) ''
 
-Did this actually upgrade LLVM?
-
+```suggestion
+  postFixup = optionalString (elem "bandwidth" scripts) ''
 ```
-# clang --version
-clang version 14.0.1
-Target: x86_64-unknown-linux-gnu
-Thread model: posix
-InstalledDir: /nix/store/ai7dvk7wwar3bk81x6j17wyihydv211p-clang-14.0.3/bin
-```
-
-https://github.com/ggreif/nixpkgs/blob/8cd20ba948b165f2da5001d69482d4a0c016725b/pkgs/development/compilers/llvm/14/default.nix#L33 is unchanged
