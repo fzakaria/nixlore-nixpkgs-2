@@ -1,64 +1,41 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdash: fix Darwin build
-Date: Thu, 12 May 2022 05:02:56 +0000
-Message-ID: <172656.patch.407b7c551c4e@nixpkgs.nixlore.dev>
-In-Reply-To: <172656@nixpkgs.nixlore.dev>
-References: <172656@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.lwt:_5.4.1_=E2=86=92_5.5.0?=
+Date: Thu, 12 May 2022 05:03:05 +0000
+Message-ID: <172657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172656/commits/407b7c551c4e9014bd8d4303a97a544672440b2a
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172657
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The AppKit dependency needs to be added as a buildInput.
----
- pkgs/development/tools/kdash/default.nix | 7 +++++--
- pkgs/top-level/all-packages.nix          | 4 +++-
- 2 files changed, 8 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/kdash/default.nix b/pkgs/development/tools/kdash/default.nix
-index 90bd304c87c3..daa07f1ceed6 100644
---- a/pkgs/development/tools/kdash/default.nix
-+++ b/pkgs/development/tools/kdash/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , fetchFromGitHub
- , rustPlatform
- , pkg-config
-@@ -6,6 +7,7 @@
- , python3
- , openssl
- , xorg
-+, AppKit
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -21,7 +23,8 @@ rustPlatform.buildRustPackage rec {
- 
-   nativeBuildInputs = [ perl python3 pkg-config ];
- 
--  buildInputs = [ openssl xorg.xcbutil ];
-+  buildInputs = [ openssl xorg.xcbutil ]
-+    ++ lib.optional stdenv.isDarwin AppKit;
- 
-   cargoSha256 = "0nb554y8r7gvw7ls6gnrg98xxbws0mc6zdsc6ss3p2x9z8xwx204";
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e89aa5c04a81..1651b8ce85a2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7397,7 +7397,9 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) AppKit;
-   };
- 
--  kdash = callPackage ../development/tools/kdash { };
-+  kdash = callPackage ../development/tools/kdash {
-+    inherit (darwin.apple_sdk.frameworks) AppKit;
-+  };
- 
-   kdbplus = pkgsi686Linux.callPackage ../applications/misc/kdbplus { };
- 
+Fixes & improvements: https://github.com/ocsigen/lwt/blob/5.5.0/CHANGES
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172657
+base-commit: 82440c9374f4de934e287476e2b3a4bbf837d98a
