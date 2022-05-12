@@ -1,15 +1,27 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fltk: support cross-compilation
-Date: Thu, 12 May 2022 16:56:33 +0000
-Message-ID: <172280.c1125220894@nixpkgs.nixlore.dev>
-In-Reply-To: <172280@nixpkgs.nixlore.dev>
-References: <172280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aravis: 0.6.4 -> 0.8.21, add myself as maintainer
+Date: Thu, 12 May 2022 16:57:34 +0000
+Message-ID: <172408.rc871613908@nixpkgs.nixlore.dev>
+In-Reply-To: <172408.rc869880002@nixpkgs.nixlore.dev>
+References: <172408@nixpkgs.nixlore.dev> <172408.rc869880002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172280#issuecomment-1125220894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172408#discussion_r871613908
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mainly because line 140 said 'examples & tests', but maybe I should extract it to a separate option indeed
+> diff --git a/pkgs/development/libraries/aravis/default.nix b/pkgs/development/libraries/aravis/default.nix
+> @@ -1,85 +1,77 @@
+> [...]
+> -    };
+> -  }
+> +  meta = {
+> +    description = "Library for video acquisition using GenICam cameras";
+> +    longDescription = ''
+> +      Implements the gigabit ethernet and USB3 protocols used by industrial cameras.
+> +    '';
+> +    homepage = "https://aravisproject.github.io/docs/aravis-0.8";
+
+Ah ok, all good then :). Consider explaining that in a comment maybe, to prevent others from 'fixing' it
