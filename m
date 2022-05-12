@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nixUnstable: pre20220505 -> pre20220511
-Date: Thu, 12 May 2022 17:50:36 +0000
-Message-ID: <172602.r971247965@nixpkgs.nixlore.dev>
-In-Reply-To: <172602@nixpkgs.nixlore.dev>
-References: <172602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: 7.83.0 -> 7.83.1
+Date: Thu, 12 May 2022 17:50:58 +0000
+Message-ID: <172576.merged.1652377858@nixpkgs.nixlore.dev>
+In-Reply-To: <172576@nixpkgs.nixlore.dev>
+References: <172576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172602#pullrequestreview-971247965
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172576
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into staging as d4a324dd5e0166006f076dc1bf4c2b6f9f57a31e.
