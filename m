@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] Merge staging-next into staging
-Date: Thu, 12 May 2022 18:01:10 +0000
-Message-ID: <172729.patch.52a30d32afa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] Merge pull request #162603 from jljusten/libclc-spirv
+Date: Thu, 12 May 2022 18:01:11 +0000
+Message-ID: <172729.patch.a6902b39739e@nixpkgs.nixlore.dev>
 In-Reply-To: <172729@nixpkgs.nixlore.dev>
 References: <172729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172729/commits/52a30d32afa6cbb57922b7eff93b2c600560ce9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172729/commits/a6902b39739e68ef243306222c5eb652b04ef159
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 52a30d32afa6cbb57922b7eff93b2c600560ce9b is a merge and has no patch of its own.]
+[nixlore: commit a6902b39739e68ef243306222c5eb652b04ef159 is a merge and has no patch of its own.]
