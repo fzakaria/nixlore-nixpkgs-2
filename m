@@ -1,41 +1,265 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.shapely: 1.8.1.post1 -> 1.8.2
-Date: Thu, 12 May 2022 09:51:28 +0000
-Message-ID: <172680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.shapely: 1.8.1.post1 -> 1.8.2
+Date: Thu, 12 May 2022 09:51:29 +0000
+Message-ID: <172680.patch.795b29319cc8@nixpkgs.nixlore.dev>
+In-Reply-To: <172680@nixpkgs.nixlore.dev>
+References: <172680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172680/commits/795b29319cc8e8f1e0dc5ab98f514e7dca14f205
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bump shapely from `1.8.1.post1` to `1.8.2`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172680
-base-commit: 12697a1621da942e4b12f864b3bdd57d9ddcbea0
+ .../python-modules/shapely/default.nix        |   4 +-
+ .../shapely/library-paths.patch               | 212 ++----------------
+ 2 files changed, 23 insertions(+), 193 deletions(-)
+
+diff --git a/pkgs/development/python-modules/shapely/default.nix b/pkgs/development/python-modules/shapely/default.nix
+index 8d5d0d2aa4f5..49f5dcc822b6 100644
+--- a/pkgs/development/python-modules/shapely/default.nix
++++ b/pkgs/development/python-modules/shapely/default.nix
+@@ -12,12 +12,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "Shapely";
+-  version = "1.8.1.post1";
++  version = "1.8.2";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-k/8G/wX74r6EO5PHsa2CkuVuZlugG0cI91rop1eXLp8=";
++    sha256 = "sha256-Vyr51QBv1eMhPjfuVIkSsDQfsmck1tyKTjlQwQGX67Y=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/development/python-modules/shapely/library-paths.patch b/pkgs/development/python-modules/shapely/library-paths.patch
+index 484af67ef68c..d095eada9d6e 100644
+--- a/pkgs/development/python-modules/shapely/library-paths.patch
++++ b/pkgs/development/python-modules/shapely/library-paths.patch
+@@ -1,201 +1,31 @@
+ diff --git a/shapely/geos.py b/shapely/geos.py
+-index 13ab835..1abdb5e 100644
++index 88c5f53..1ccd6e4 100644
+ --- a/shapely/geos.py
+ +++ b/shapely/geos.py
+-@@ -55,174 +55,21 @@ def load_dll(libname, fallbacks=None, mode=DEFAULT_MODE):
+-             "Could not find lib {} or load any of its variants {}.".format(
+-                 libname, fallbacks or []))
++@@ -96,6 +96,7 @@ if sys.platform.startswith('linux'):
++         alt_paths = [
++             'libgeos_c.so.1',
++             'libgeos_c.so',
+++            '@libgeos_c@',
++         ]
++         _lgeos = load_dll('geos_c', fallbacks=alt_paths)
+  
+--_lgeos = None
+- def exists_conda_env():
+-     """Does this module exist in a conda environment?"""
+-     return os.path.exists(os.path.join(sys.prefix, 'conda-meta'))
++@@ -160,6 +161,7 @@ elif sys.platform == 'darwin':
++             "/usr/local/lib/libgeos_c.dylib",
++             # homebrew Apple Silicon
++             "/opt/homebrew/lib/libgeos_c.dylib",
+++            "@libgeos_c@",
++         ]
++         _lgeos = load_dll('geos_c', fallbacks=alt_paths)
+  
+--
+--if sys.platform.startswith('linux'):
+--    # Test to see if we have a wheel repaired by auditwheel which contains its
+--    # own libgeos_c. Note: auditwheel 3.1 changed the location of libs.
+--    geos_whl_so = glob.glob(
+--        os.path.abspath(os.path.join(os.path.dirname(__file__), ".libs/libgeos*.so*"))
+--    ) or glob.glob(
+--        os.path.abspath(
+--            os.path.join(
+--                os.path.dirname(__file__), "..", "Shapely.libs", "libgeos*.so*"
+--            )
+--        )
+--    )
+--
+--    if len(geos_whl_so) > 0:
+--        # We have observed problems with CDLL of libgeos_c not automatically
+--        # loading the sibling c++ library since the change made by auditwheel
+--        # 3.1, so we explicitly load them both.
+--        geos_whl_so = sorted(geos_whl_so)
+--        CDLL(geos_whl_so[0])
+--        _lgeos = CDLL(geos_whl_so[-1])
+--        LOG.debug("Found GEOS DLL: %r, using it.", _lgeos)
+--
+--    elif hasattr(sys, 'frozen'):
+--        geos_pyinstaller_so = glob.glob(os.path.join(sys.prefix, 'libgeos_c-*.so.*'))
+--        if len(geos_pyinstaller_so) >= 1:
+--            _lgeos = CDLL(geos_pyinstaller_so[0])
+--            LOG.debug("Found GEOS DLL: %r, using it.", _lgeos)
+--    elif exists_conda_env():
+--        # conda package.
+--        _lgeos = CDLL(os.path.join(sys.prefix, 'lib', 'libgeos_c.so'))
+--    else:
+--        alt_paths = [
+--            'libgeos_c.so.1',
+--            'libgeos_c.so',
+--        ]
+--        _lgeos = load_dll('geos_c', fallbacks=alt_paths)
+--
+-+_lgeos = CDLL('@libgeos_c@')
+-+if sys.platform == 'darwin':
+-     # ctypes.CDLL(None) internally calls dlopen(NULL), and as the dlopen
+-     # manpage says, "If filename is NULL, then the returned handle is for the
+-     # main program". This way we can let the linker do the work to figure out
+-     # which libc Python is actually using.
+-     free = CDLL(None).free
+--    free.argtypes = [c_void_p]
+--    free.restype = None
+--
+--elif sys.platform == 'darwin':
+--    # Test to see if we have a delocated wheel with a GEOS dylib.
+--    dylib_path = os.path.abspath(
+--        os.path.join(os.path.dirname(__file__), ".dylibs/*.dylib")
+--    )
+--    LOG.debug("Formed path for globbing: dylib_path=%r", dylib_path)
+--
+--    geos_whl_dylib = glob.glob(dylib_path)
+--    LOG.debug("Globbed: geos_whl_dylib=%r", geos_whl_dylib)
+--
+--    if len(geos_whl_dylib) > 0:
+--        handle = CDLL(None)
+--        if hasattr(handle, "initGEOS_r"):
+--            LOG.debug("GEOS already loaded")
+--            _lgeos = handle
+--        else:
+--            geos_whl_dylib = sorted(geos_whl_dylib)
+--            CDLL(geos_whl_dylib[0])
+--            _lgeos = CDLL(geos_whl_dylib[-1])
+--            LOG.debug("Found GEOS DLL: %r, using it.", _lgeos)
+--
+--    elif exists_conda_env():
+--        # conda package.
+--        _lgeos = CDLL(os.path.join(sys.prefix, 'lib', 'libgeos_c.dylib'))
+--    else:
+--        if hasattr(sys, 'frozen'):
+--            try:
+--                # .app file from py2app
+--                alt_paths = [os.path.join(
+--                    os.environ['RESOURCEPATH'], '..', 'Frameworks',
+--                    'libgeos_c.dylib')]
+--            except KeyError:
+--                alt_paths = [
+--                    # binary from pyinstaller
+--                    os.path.join(sys.executable, 'libgeos_c.dylib'),
+--                    # .app from cx_Freeze
+--                    os.path.join(os.path.dirname(sys.executable), 'libgeos_c.1.dylib')]
+--                if hasattr(sys, '_MEIPASS'):
+--                    alt_paths.append(
+--                        os.path.join(sys._MEIPASS, 'libgeos_c.1.dylib'))
+--        else:
+--            alt_paths = [
+--                # The Framework build from Kyng Chaos
+--                "/Library/Frameworks/GEOS.framework/Versions/Current/GEOS",
+--                # macports
+--                '/opt/local/lib/libgeos_c.dylib',
+--                # homebrew Intel
+--                '/usr/local/lib/libgeos_c.dylib',
+--                # homebrew Apple Silicon
+--                '/opt/homebrew/lib/libgeos_c.dylib',
+--            ]
+--        _lgeos = load_dll('geos_c', fallbacks=alt_paths)
+--
+--    free = CDLL(None).free
+--    free.argtypes = [c_void_p]
+--    free.restype = None
+--
+--elif sys.platform == 'win32':
+--    _conda_dll_path = os.path.join(sys.prefix, 'Library', 'bin', 'geos_c.dll')
+--    if exists_conda_env() and os.path.exists(_conda_dll_path):
+--        _lgeos = CDLL(_conda_dll_path)
+--    else:
+--        geos_whl_dll = glob.glob(
+--            os.path.abspath(
+--                os.path.join(
+--                    os.path.dirname(__file__), "..", "Shapely.libs", "geos*.dll"
+--                )
+--            )
+--        )
+--
+--        if len(geos_whl_dll) > 0:
+--            geos_whl_dll = sorted(geos_whl_dll)
+--            # CDLL(geos_whl_so[0])
+--            _lgeos = CDLL(geos_whl_dll[-1])
+--            LOG.debug("Found GEOS DLL: %r, using it.", _lgeos)
+--        else:
+--            try:
+--                egg_dlls = os.path.abspath(
+--                    os.path.join(os.path.dirname(__file__), "DLLs")
+--                )
+--                if hasattr(sys, "_MEIPASS"):
+--                    wininst_dlls = sys._MEIPASS
+--                elif hasattr(sys, "frozen"):
+--                    wininst_dlls = os.path.normpath(
+--                        os.path.abspath(sys.executable + "../../DLLS")
+--                    )
+--                else:
+--                    wininst_dlls = os.path.abspath(os.__file__ + "../../../DLLs")
+--                original_path = os.environ["PATH"]
+--                os.environ["PATH"] = "%s;%s;%s" % (
+--                    egg_dlls,
+--                    wininst_dlls,
+--                    original_path,
+--                )
+--                _lgeos = load_dll("geos_c.dll")
+--
+--            except (ImportError, WindowsError, OSError):
+--                raise
+--
+--        def free(m):
+--            try:
+--                cdll.msvcrt.free(m)
+--            except WindowsError:
+--                # XXX: See http://trac.gispython.org/projects/PCL/ticket/149
+--                pass
+--
+--elif sys.platform == 'sunos5':
+--    _lgeos = load_dll('geos_c', fallbacks=['libgeos_c.so.1', 'libgeos_c.so'])
+--    free.restype = None
+--    free.argtypes = [c_void_p]
+--    free.restype = None
+--
+--else:  # other *nix systems
+--    _lgeos = load_dll('geos_c', fallbacks=['libgeos_c.so.1', 'libgeos_c.so'])
+--    free = CDLL(None).free
+--    free.argtypes = [c_void_p]
+--    free.restype = None
+-+else:
+-+    free = CDLL('@libc@').free
+-+free.argtypes = [c_void_p]
+-+free.restype = None
+- 
+- 
+- def _geos_version():
+ diff --git a/tests/test_dlls.py b/tests/test_dlls.py
+-index c71da8e..fae9da6 100644
++index c71da8e..c36262c 100644
+ --- a/tests/test_dlls.py
+ +++ b/tests/test_dlls.py
+-@@ -12,10 +12,4 @@ class LoadingTestCase(unittest.TestCase):
+-     @unittest.skipIf(sys.platform == "win32", "FIXME: adapt test for win32")
+-     def test_fallbacks(self):
+-         load_dll('geos_c', fallbacks=[
+--            os.path.join(sys.prefix, "lib", "libgeos_c.dylib"), # anaconda (Mac OS X)
+--            '/opt/local/lib/libgeos_c.dylib',     # MacPorts
+--            '/usr/local/lib/libgeos_c.dylib',     # homebrew (Mac OS X)
+--            '/opt/homebrew/lib/libgeos_c.dylib',  # homebrew (macOS)
+--            os.path.join(sys.prefix, "lib", "libgeos_c.so"), # anaconda (Linux)
+--            'libgeos_c.so.1',
++@@ -18,4 +18,5 @@ class LoadingTestCase(unittest.TestCase):
++             '/opt/homebrew/lib/libgeos_c.dylib',  # homebrew (macOS)
++             os.path.join(sys.prefix, "lib", "libgeos_c.so"), # anaconda (Linux)
++             'libgeos_c.so.1',
+ -            'libgeos_c.so'])
+++            'libgeos_c.so',
+ +            '@libgeos_c@'])
