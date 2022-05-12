@@ -1,213 +1,126 @@
 From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/64] treewide: fix additional misspellings
-Date: Thu, 12 May 2022 06:18:16 +0000
-Message-ID: <172663.patch.8cdb6af6b494@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/64] treewide: fix additional misspellings
+Date: Thu, 12 May 2022 06:18:17 +0000
+Message-ID: <172663.patch.808527cce24d@nixpkgs.nixlore.dev>
 In-Reply-To: <172663@nixpkgs.nixlore.dev>
 References: <172663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172663/commits/8cdb6af6b49493e798ca7b158c8fc833abfbac87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172663/commits/808527cce24da6f5d4f60dc43d4cf2b5e16fc1d8
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/index.xml                         | 2 +-
- doc/stdenv/multiple-output.chapter.md                      | 2 +-
- lib/systems/architectures.nix                              | 2 +-
- lib/tests/modules.sh                                       | 2 +-
- nixos/doc/manual/from_md/release-notes/rl-1709.section.xml | 2 +-
- nixos/doc/manual/from_md/release-notes/rl-2105.section.xml | 2 +-
- nixos/doc/manual/release-notes/rl-1709.section.md          | 2 +-
- nixos/doc/manual/release-notes/rl-2105.section.md          | 2 +-
- nixos/modules/services/backup/znapzend.nix                 | 2 +-
- nixos/tests/cockroachdb.nix                                | 2 +-
- pkgs/development/libraries/avahi/default.nix               | 2 +-
- pkgs/development/lisp-modules-new/ql.nix                   | 2 +-
- pkgs/development/python-modules/kconfiglib/default.nix     | 2 +-
- pkgs/development/python-modules/msrestazure/default.nix    | 2 +-
- 14 files changed, 14 insertions(+), 14 deletions(-)
+ doc/stdenv/stdenv.chapter.md                        | 6 +++---
+ nixos/modules/services/monitoring/grafana.nix       | 4 ++--
+ nixos/modules/services/network-filesystems/ipfs.nix | 2 +-
+ nixos/modules/services/networking/hans.nix          | 4 ++--
+ nixos/modules/services/networking/iperf3.nix        | 2 +-
+ pkgs/build-support/cc-wrapper/add-flags.sh          | 2 +-
+ 6 files changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/doc/languages-frameworks/index.xml b/doc/languages-frameworks/index.xml
-index 3d5b2f738976..d1f16552a739 100644
---- a/doc/languages-frameworks/index.xml
-+++ b/doc/languages-frameworks/index.xml
-@@ -3,7 +3,7 @@
-          xml:id="chap-language-support">
-  <title>Languages and frameworks</title>
-  <para>
--  The <link linkend="chap-stdenv">standard build environment</link> makes it easy to build typical Autotools-based packages with very little code. Any other kind of package can be accomodated by overriding the appropriate phases of <literal>stdenv</literal>. However, there are specialised functions in Nixpkgs to easily build packages for other programming languages, such as Perl or Haskell. These are described in this chapter.
-+  The <link linkend="chap-stdenv">standard build environment</link> makes it easy to build typical Autotools-based packages with very little code. Any other kind of package can be accommodated by overriding the appropriate phases of <literal>stdenv</literal>. However, there are specialised functions in Nixpkgs to easily build packages for other programming languages, such as Perl or Haskell. These are described in this chapter.
-  </para>
-  <xi:include href="agda.section.xml" />
-  <xi:include href="android.section.xml" />
-diff --git a/doc/stdenv/multiple-output.chapter.md b/doc/stdenv/multiple-output.chapter.md
-index 62bf543e51e5..aa8c70b02550 100644
---- a/doc/stdenv/multiple-output.chapter.md
-+++ b/doc/stdenv/multiple-output.chapter.md
-@@ -29,7 +29,7 @@ NixOS provides two ways to select the outputs to install for packages listed in
- `nix-env` lacks an easy way to select the outputs to install. When installing a package, `nix-env` always installs the outputs listed in `meta.outputsToInstall`, even when the user explicitly selects an output.
+diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+index d5d27cbf0863..e3439e3afab6 100644
+--- a/doc/stdenv/stdenv.chapter.md
++++ b/doc/stdenv/stdenv.chapter.md
+@@ -717,11 +717,11 @@ If set, libraries and executables are not stripped. By default, they are.
  
- ::: {.warning}
--`nix-env` silenty disregards the outputs selected by the user, and instead installs the outputs from `meta.outputsToInstall`. For example,
-+`nix-env` silently disregards the outputs selected by the user, and instead installs the outputs from `meta.outputsToInstall`. For example,
+ ##### `dontStripHost` {#var-stdenv-dontStripHost}
  
- ```ShellSession
- $ nix-env -iA nixpkgs.coreutils.info
-diff --git a/lib/systems/architectures.nix b/lib/systems/architectures.nix
-index ddc320d24e0a..94127fa90b35 100644
---- a/lib/systems/architectures.nix
-+++ b/lib/systems/architectures.nix
-@@ -67,7 +67,7 @@ rec {
-     #
-     # Note:
-     #
--    # - The succesors of `skylake` (`cannonlake`, `icelake`, etc) use `avx512`
-+    # - The successors of `skylake` (`cannonlake`, `icelake`, etc) use `avx512`
-     #   which no current AMD Zen michroarch support.
-     # - `znver1` uses `ABM`, `CLZERO`, `CX16`, `MWAITX`, and `SSE4A` which no
-     #   current Intel microarch support.
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index cc13a8d38e37..12898cf169b7 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -228,7 +228,7 @@ checkConfigError 'A definition for option .* is not of type .*' \
- ## Freeform modules
- # Assigning without a declared option should work
- checkConfigOutput '^"24"$' config.value ./freeform-attrsOf.nix ./define-value-string.nix
--# No freeform assigments shouldn't make it error
-+# No freeform assignments shouldn't make it error
- checkConfigOutput '^{ }$' config ./freeform-attrsOf.nix
- # but only if the type matches
- checkConfigError 'A definition for option .* is not of type .*' config.value ./freeform-attrsOf.nix ./define-value-list.nix
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-1709.section.xml b/nixos/doc/manual/from_md/release-notes/rl-1709.section.xml
-index 8f0efe816e51..fc5d11f07c8d 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-1709.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-1709.section.xml
-@@ -666,7 +666,7 @@ rmdir /var/lib/ipfs/.ipfs
-       <listitem>
-         <para>
-           <literal>services.firefox.syncserver</literal> now runs by
--          default as a non-root user. To accomodate this change, the
-+          default as a non-root user. To accommodate this change, the
-           default sqlite database location has also been changed.
-           Migration should work automatically. Refer to the description
-           of the options for more details.
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2105.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2105.section.xml
-index f9a04527321f..46f3a379112c 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2105.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2105.section.xml
-@@ -1304,7 +1304,7 @@ self: super:
-       <listitem>
-         <para>
-           In the ACME module, the data used to build the hash for the
--          account directory has changed to accomodate new features to
-+          account directory has changed to accommodate new features to
-           reduce account rate limit issues. This will trigger new
-           account creation on the first rebuild following this update.
-           No issues are expected to arise from this, thanks to the new
-diff --git a/nixos/doc/manual/release-notes/rl-1709.section.md b/nixos/doc/manual/release-notes/rl-1709.section.md
-index e5af22721b0c..970a0c2b7dd1 100644
---- a/nixos/doc/manual/release-notes/rl-1709.section.md
-+++ b/nixos/doc/manual/release-notes/rl-1709.section.md
-@@ -238,7 +238,7 @@ When upgrading from a previous release, please be aware of the following incompa
+-Like `dontStrip`, but only affects the `strip` command targetting the package’s host platform. Useful when supporting cross compilation, but otherwise feel free to ignore.
++Like `dontStrip`, but only affects the `strip` command targeting the package’s host platform. Useful when supporting cross compilation, but otherwise feel free to ignore.
  
- - `cc-wrapper`\'s setup-hook now exports a number of environment variables corresponding to binutils binaries, (e.g. `LD`, `STRIP`, `RANLIB`, etc). This is done to prevent packages\' build systems guessing, which is harder to predict, especially when cross-compiling. However, some packages have broken due to this---their build systems either not supporting, or claiming to support without adequate testing, taking such environment variables as parameters.
+ ##### `dontStripTarget` {#var-stdenv-dontStripTarget}
  
--- `services.firefox.syncserver` now runs by default as a non-root user. To accomodate this change, the default sqlite database location has also been changed. Migration should work automatically. Refer to the description of the options for more details.
-+- `services.firefox.syncserver` now runs by default as a non-root user. To accommodate this change, the default sqlite database location has also been changed. Migration should work automatically. Refer to the description of the options for more details.
+-Like `dontStrip`, but only affects the `strip` command targetting the packages’ target platform. Useful when supporting cross compilation, but otherwise feel free to ignore.
++Like `dontStrip`, but only affects the `strip` command targeting the packages’ target platform. Useful when supporting cross compilation, but otherwise feel free to ignore.
  
- - The `compiz` window manager and package was removed. The system support had been broken for several years.
+ ##### `dontMoveSbin` {#var-stdenv-dontMoveSbin}
  
-diff --git a/nixos/doc/manual/release-notes/rl-2105.section.md b/nixos/doc/manual/release-notes/rl-2105.section.md
-index d64add4c7eb5..d6ecc3a64cc4 100644
---- a/nixos/doc/manual/release-notes/rl-2105.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2105.section.md
-@@ -369,7 +369,7 @@ When upgrading from a previous release, please be aware of the following incompa
+@@ -1027,7 +1027,7 @@ This sets `SOURCE_DATE_EPOCH` to the modification time of the most recent file.
  
- - The zookeeper package does not provide `zooInspector.sh` anymore, as that \"contrib\" has been dropped from upstream releases.
+ ### Bintools Wrapper {#bintools-wrapper}
  
--- In the ACME module, the data used to build the hash for the account directory has changed to accomodate new features to reduce account rate limit issues. This will trigger new account creation on the first rebuild following this update. No issues are expected to arise from this, thanks to the new account creation handling.
-+- In the ACME module, the data used to build the hash for the account directory has changed to accommodate new features to reduce account rate limit issues. This will trigger new account creation on the first rebuild following this update. No issues are expected to arise from this, thanks to the new account creation handling.
+-The Bintools Wrapper wraps the binary utilities for a bunch of miscellaneous purposes. These are GNU Binutils when targetting Linux, and a mix of cctools and GNU binutils for Darwin. \[The “Bintools” name is supposed to be a compromise between “Binutils” and “cctools” not denoting any specific implementation.\] Specifically, the underlying bintools package, and a C standard library (glibc or Darwin’s libSystem, just for the dynamic loader) are all fed in, and dependency finding, hardening (see below), and purity checks for each are handled by the Bintools Wrapper. Packages typically depend on CC Wrapper, which in turn (at run time) depends on the Bintools Wrapper.
++The Bintools Wrapper wraps the binary utilities for a bunch of miscellaneous purposes. These are GNU Binutils when targeting Linux, and a mix of cctools and GNU binutils for Darwin. \[The “Bintools” name is supposed to be a compromise between “Binutils” and “cctools” not denoting any specific implementation.\] Specifically, the underlying bintools package, and a C standard library (glibc or Darwin’s libSystem, just for the dynamic loader) are all fed in, and dependency finding, hardening (see below), and purity checks for each are handled by the Bintools Wrapper. Packages typically depend on CC Wrapper, which in turn (at run time) depends on the Bintools Wrapper.
  
- - [users.users._name_.createHome](options.html#opt-users.users._name_.createHome) now always ensures home directory permissions to be `0700`. Permissions had previously been ignored for already existing home directories, possibly leaving them readable by others. The option\'s description was incorrect regarding ownership management and has been simplified greatly.
+ The Bintools Wrapper was only just recently split off from CC Wrapper, so the division of labor is still being worked out. For example, it shouldn’t care about the C standard library, but just take a derivation with the dynamic loader (which happens to be the glibc on linux). Dependency finding however is a task both wrappers will continue to need to share, and probably the most important to understand. It is currently accomplished by collecting directories of host-platform dependencies (i.e. `buildInputs` and `nativeBuildInputs`) in environment variables. The Bintools Wrapper’s setup hook causes any `lib` and `lib64` subdirectories to be added to `NIX_LDFLAGS`. Since the CC Wrapper and the Bintools Wrapper use the same strategy, most of the Bintools Wrapper code is sparsely commented and refers to the CC Wrapper. But the CC Wrapper’s code, by contrast, has quite lengthy comments. The Bintools Wrapper merely cites those, rather than repeating them, to avoid falling out of sync.
  
-diff --git a/nixos/modules/services/backup/znapzend.nix b/nixos/modules/services/backup/znapzend.nix
-index 6d2b549f4f99..306d2255e2d7 100644
---- a/nixos/modules/services/backup/znapzend.nix
-+++ b/nixos/modules/services/backup/znapzend.nix
-@@ -268,7 +268,7 @@ let
+diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
+index b959379d331a..b8453c659e11 100644
+--- a/nixos/modules/services/monitoring/grafana.nix
++++ b/nixos/modules/services/monitoring/grafana.nix
+@@ -399,8 +399,8 @@ in {
  
-   mkSrcAttrs = srcCfg: with srcCfg; {
-     enabled = onOff enable;
--    # mbuffer is not referenced by its full path to accomodate non-NixOS systems or differing mbuffer versions between source and target
-+    # mbuffer is not referenced by its full path to accommodate non-NixOS systems or differing mbuffer versions between source and target
-     mbuffer = with mbuffer; if enable then "mbuffer"
-         + optionalString (port != null) ":${toString port}" else "off";
-     mbuffer_size = mbuffer.size;
-diff --git a/nixos/tests/cockroachdb.nix b/nixos/tests/cockroachdb.nix
-index d793842f0ab2..5b1e1a7dee1f 100644
---- a/nixos/tests/cockroachdb.nix
-+++ b/nixos/tests/cockroachdb.nix
-@@ -8,7 +8,7 @@
- # Cluster joins that are outside this window will fail, and nodes that skew
- # outside the window after joining will promptly get kicked out.
- #
--# To accomodate this, we use QEMU/virtio infrastructure and load the 'ptp_kvm'
-+# To accommodate this, we use QEMU/virtio infrastructure and load the 'ptp_kvm'
- # driver inside a guest. This driver allows the host machine to pass its clock
- # through to the guest as a hardware clock that appears as a Precision Time
- # Protocol (PTP) Clock device, generally /dev/ptp0. PTP devices can be measured
-diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
-index 1732b5df04e2..a1b0c34ffb11 100644
---- a/pkgs/development/libraries/avahi/default.nix
-+++ b/pkgs/development/libraries/avahi/default.nix
-@@ -13,7 +13,7 @@
- assert qt4Support -> qt4 != null;
+       passwordFile = mkOption {
+         description = ''
+-          File that containts the database password.
+-          This option is mutual exclusive with the password option.
++          File that contains the database password.
++          This option is mutually exclusive with the password option.
+         '';
+         default = null;
+         type = types.nullOr types.path;
+diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
+index 395b9788855f..53551f311aec 100644
+--- a/nixos/modules/services/network-filesystems/ipfs.nix
++++ b/nixos/modules/services/network-filesystems/ipfs.nix
+@@ -52,7 +52,7 @@ in
  
- let
--  # despite the configure script claiming it supports $PKG_CONFIG, it doesnt respect it
-+  # despite the configure script claiming it supports $PKG_CONFIG, it doesn't respect it
-   pkg-config-helper = writeShellScriptBin "pkg-config" ''exec $PKG_CONFIG "$@"'';
- in
+     services.ipfs = {
  
-diff --git a/pkgs/development/lisp-modules-new/ql.nix b/pkgs/development/lisp-modules-new/ql.nix
-index 447338412d92..3ed2895fbe53 100644
---- a/pkgs/development/lisp-modules-new/ql.nix
-+++ b/pkgs/development/lisp-modules-new/ql.nix
-@@ -68,7 +68,7 @@ let
-       nativeLibs = [ libuv ];
+-      enable = mkEnableOption "Interplanetary File System (WARNING: may cause severe network degredation)";
++      enable = mkEnableOption "Interplanetary File System (WARNING: may cause severe network degradation)";
+ 
+       package = mkOption {
+         type = types.package;
+diff --git a/nixos/modules/services/networking/hans.nix b/nixos/modules/services/networking/hans.nix
+index 2639b4b68001..067016b93055 100644
+--- a/nixos/modules/services/networking/hans.nix
++++ b/nixos/modules/services/networking/hans.nix
+@@ -55,7 +55,7 @@ in
+             passwordFile = mkOption {
+               type = types.str;
+               default = "";
+-              description = "File that containts password";
++              description = "File that contains password";
+             };
+ 
+           };
+@@ -92,7 +92,7 @@ in
+         passwordFile = mkOption {
+           type = types.str;
+           default = "";
+-          description = "File that containts password";
++          description = "File that contains password";
+         };
+       };
+ 
+diff --git a/nixos/modules/services/networking/iperf3.nix b/nixos/modules/services/networking/iperf3.nix
+index 0fe378b225d7..55a8fe4db595 100644
+--- a/nixos/modules/services/networking/iperf3.nix
++++ b/nixos/modules/services/networking/iperf3.nix
+@@ -7,7 +7,7 @@ let
+     port = mkOption {
+       type        = types.ints.u16;
+       default     = 5201;
+-      description = "Server port to listen on for iperf3 client requsts.";
++      description = "Server port to listen on for iperf3 client requests.";
      };
-     cl-liballegro = pkg: {
--      # build doesnt fail without this, but fails on runtime
-+      # build doesn't fail without this, but fails on runtime
-       # weird...
-       nativeLibs = [ allegro5 ];
-     };
-diff --git a/pkgs/development/python-modules/kconfiglib/default.nix b/pkgs/development/python-modules/kconfiglib/default.nix
-index ba8fecc470b7..92110d75b7da 100644
---- a/pkgs/development/python-modules/kconfiglib/default.nix
-+++ b/pkgs/development/python-modules/kconfiglib/default.nix
-@@ -9,7 +9,7 @@ buildPythonPackage rec {
-     sha256 = "0g690bk789hsry34y4ahvly5c8w8imca90ss4njfqf7m2qicrlmy";
-   };
+     affinity = mkOption {
+       type        = types.nullOr types.ints.unsigned;
+diff --git a/pkgs/build-support/cc-wrapper/add-flags.sh b/pkgs/build-support/cc-wrapper/add-flags.sh
+index c59118d6c09e..1dac2bc3a850 100644
+--- a/pkgs/build-support/cc-wrapper/add-flags.sh
++++ b/pkgs/build-support/cc-wrapper/add-flags.sh
+@@ -76,7 +76,7 @@ if [ -e @out@/nix-support/cc-cflags-before ]; then
+ fi
  
--  # doesnt work out of the box but might be possible
-+  # doesn't work out of the box but might be possible
-   doCheck = false;
+ # Only add darwin min version flag if a default darwin min version is set,
+-# which is a signal that we're targetting darwin.
++# which is a signal that we're targeting darwin.
+ if [ "@darwinMinVersion@" ]; then
+     mangleVarSingle @darwinMinVersionVariable@ ${role_suffixes[@]+"${role_suffixes[@]}"}
  
-   meta = with lib; {
-diff --git a/pkgs/development/python-modules/msrestazure/default.nix b/pkgs/development/python-modules/msrestazure/default.nix
-index 96c546e5d355..210b9a2edcd5 100644
---- a/pkgs/development/python-modules/msrestazure/default.nix
-+++ b/pkgs/development/python-modules/msrestazure/default.nix
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   version = "0.6.4";
-   pname = "msrestazure";
- 
--  # Pypi tarball doesnt include tests
-+  # Pypi tarball doesn't include tests
-   # see https://github.com/Azure/msrestazure-for-python/pull/133
-   src = fetchFromGitHub {
-     owner = "Azure";
