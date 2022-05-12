@@ -1,42 +1,66 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3.pkgs.sphinxcontrib-log-cabinet: init at 1.0.1
-Date: Thu, 12 May 2022 18:28:37 +0000
-Message-ID: <172735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3.pkgs.sphinxcontrib-log-cabinent: init at 1.0.1
+Date: Thu, 12 May 2022 18:28:38 +0000
+Message-ID: <172735.patch.d2823527adaf@nixpkgs.nixlore.dev>
+In-Reply-To: <172735@nixpkgs.nixlore.dev>
+References: <172735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172735/commits/d2823527adaf2c51e4765aa5ce884cbaf61f5f9a
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- python3.pkgs.sphinx-pallets-theme: init at 2.0.2
-- python3.pkgs.sphinxcontrib-log-cabinent: init at 1.0.1
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172735
-base-commit: fa30d58de6b9ba149303c41a96bc5577b6dee37b
+ .../sphinxcontrib-log-cabinet/default.nix     | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinxcontrib-log-cabinet/default.nix
+
+diff --git a/pkgs/development/python-modules/sphinxcontrib-log-cabinet/default.nix b/pkgs/development/python-modules/sphinxcontrib-log-cabinet/default.nix
+new file mode 100644
+index 000000000000..b77522a06bd5
+--- /dev/null
++++ b/pkgs/development/python-modules/sphinxcontrib-log-cabinet/default.nix
+@@ -0,0 +1,27 @@
++{ lib, buildPythonPackage, fetchFromGitHub, sphinx }:
++
++buildPythonPackage rec {
++  pname = "sphinxcontrib-log-cabinet";
++  version = "1.0.1";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "davidism";
++    repo = "sphinxcontrib-log-cabinet";
++    rev = "refs/tags/${version}";
++    sha256 = "03cxspgqsap9q74sqkdx6r6b4gs4hq6dpvx4j58hm50yfhs06wn1";
++  };
++
++  propagatedBuildInputs = [ sphinx ];
++
++  pythonImportsCheck = [ "sphinxcontrib.log_cabinet" ];
++  
++  doCheck = false; # no tests
++
++  meta = with lib; {
++    homepage = "https://github.com/davidism/sphinxcontrib-log-cabinet";
++    description = "Sphinx extension to organize changelogs";
++    license = licenses.mit;
++    maintainers = with maintainers; [ kaction ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 48c5af94e954..89015224124d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10354,6 +10354,8 @@ in {
+ 
+   sphinxcontrib-katex = callPackage ../development/python-modules/sphinxcontrib-katex { };
+ 
++  sphinxcontrib-log-cabinet = callPackage ../development/python-modules/sphinxcontrib-log-cabinet { };
++
+   sphinxcontrib-nwdiag = callPackage ../development/python-modules/sphinxcontrib-nwdiag { };
+ 
+   sphinxcontrib_newsfeed = callPackage ../development/python-modules/sphinxcontrib_newsfeed { };
