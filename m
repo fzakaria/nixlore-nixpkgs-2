@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runc: fix CVE-2022-29162
-Date: Thu, 12 May 2022 14:14:05 +0000
-Message-ID: <172697.merged.1652364845@nixpkgs.nixlore.dev>
-In-Reply-To: <172697@nixpkgs.nixlore.dev>
-References: <172697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clementine: add gst-plugins-bad to buildInputs
+Date: Thu, 12 May 2022 14:17:06 +0000
+Message-ID: <172689.c1125052320@nixpkgs.nixlore.dev>
+In-Reply-To: <172689@nixpkgs.nixlore.dev>
+References: <172689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172697
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172689#issuecomment-1125052320
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as ee80943d4d1160f460e3d719222212dbfbc6a193.
+Please squash your commits. This PR have 3 commits with almost the same message.
