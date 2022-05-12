@@ -1,171 +1,199 @@
 From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/64] treewide: fix misspellings of "unnecessary"
-Date: Thu, 12 May 2022 06:17:59 +0000
-Message-ID: <172663.patch.fa3a7e54d909@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/64] treewide: fix misspellings of "explicitly"
+Date: Thu, 12 May 2022 06:18:00 +0000
+Message-ID: <172663.patch.acac1290de51@nixpkgs.nixlore.dev>
 In-Reply-To: <172663@nixpkgs.nixlore.dev>
 References: <172663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172663/commits/fa3a7e54d909dc43e006d0e1d08e3a75152c152f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172663/commits/acac1290de51a38f2ef887458f43ebd6ca3fced8
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/backup/znapzend.nix                      | 2 +-
- nixos/modules/services/networking/searx.nix                     | 2 +-
- .../networking/instant-messengers/teamspeak/client.nix          | 2 +-
- pkgs/build-support/flutter/default.nix                          | 2 +-
- pkgs/development/libraries/stargate-libcds/default.nix          | 2 +-
- pkgs/development/python-modules/buildbot/plugins.nix            | 2 +-
- pkgs/development/python-modules/devito/default.nix              | 2 +-
- pkgs/development/python-modules/mezzanine/default.nix           | 2 +-
- pkgs/development/python-modules/segyio/default.nix              | 2 +-
- pkgs/development/tools/build-managers/cmake/setup-hook.sh       | 2 +-
- pkgs/development/tools/tapview/default.nix                      | 2 +-
- 11 files changed, 11 insertions(+), 11 deletions(-)
+ nixos/modules/services/networking/hylafax/systemd.nix          | 2 +-
+ nixos/modules/services/networking/prosody.nix                  | 2 +-
+ nixos/modules/services/networking/vsftpd.nix                   | 2 +-
+ nixos/modules/services/torrent/transmission.nix                | 2 +-
+ pkgs/build-support/libredirect/default.nix                     | 2 +-
+ pkgs/development/compilers/gcc/builder.sh                      | 2 +-
+ pkgs/development/haskell-modules/make-package-set.nix          | 2 +-
+ pkgs/development/libraries/gstreamer/good/default.nix          | 2 +-
+ pkgs/development/libraries/libcommuni/default.nix              | 2 +-
+ pkgs/development/python-modules/beancount_docverif/default.nix | 2 +-
+ pkgs/development/python-modules/xmlschema/default.nix          | 2 +-
+ pkgs/servers/sql/postgresql/default.nix                        | 2 +-
+ pkgs/stdenv/generic/check-meta.nix                             | 2 +-
+ 13 files changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/nixos/modules/services/backup/znapzend.nix b/nixos/modules/services/backup/znapzend.nix
-index 09e60177c390..6d2b549f4f99 100644
---- a/nixos/modules/services/backup/znapzend.nix
-+++ b/nixos/modules/services/backup/znapzend.nix
-@@ -372,7 +372,7 @@ in
-         compressed feature which adds the options <literal>-Lce</literal> to
-         the <command>zfs send</command> command. When this is enabled, make
-         sure that both the sending and receiving pool have the same relevant
--        features enabled. Using <literal>-c</literal> will skip unneccessary
-+        features enabled. Using <literal>-c</literal> will skip unnecessary
-         decompress-compress stages, <literal>-L</literal> is for large block
-         support and -e is for embedded data support. see
-         <citerefentry><refentrytitle>znapzend</refentrytitle><manvolnum>1</manvolnum></citerefentry>
-diff --git a/nixos/modules/services/networking/searx.nix b/nixos/modules/services/networking/searx.nix
-index b73f255eb9dd..0ee20f344f59 100644
---- a/nixos/modules/services/networking/searx.nix
-+++ b/nixos/modules/services/networking/searx.nix
-@@ -126,7 +126,7 @@ in
-         description = ''
-           Whether to run searx in uWSGI as a "vassal", instead of using its
-           built-in HTTP server. This is the recommended mode for public or
--          large instances, but is unecessary for LAN or local-only use.
-+          large instances, but is unnecessary for LAN or local-only use.
-           <warning>
-             <para>
-               The built-in HTTP server logs all queries by default.
-diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-index 80d04eabc824..e7c7a25572cf 100644
---- a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-+++ b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-@@ -70,7 +70,7 @@ stdenv.mkDerivation rec {
+diff --git a/nixos/modules/services/networking/hylafax/systemd.nix b/nixos/modules/services/networking/hylafax/systemd.nix
+index 4506bbbc5eb7..df6d0f49eec4 100644
+--- a/nixos/modules/services/networking/hylafax/systemd.nix
++++ b/nixos/modules/services/networking/hylafax/systemd.nix
+@@ -96,7 +96,7 @@ let
+   hardenService =
+     # Add some common systemd service hardening settings,
+     # but allow each service (here) to override
+-    # settings by explicitely setting those to `null`.
++    # settings by explicitly setting those to `null`.
+     # More hardening would be nice but makes
+     # customizing hylafax setups very difficult.
+     # If at all, it should only be added along
+diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+index 7920e4b26345..81a51c464fa2 100644
+--- a/nixos/modules/services/networking/prosody.nix
++++ b/nixos/modules/services/networking/prosody.nix
+@@ -489,7 +489,7 @@ in
  
-   installPhase =
-     ''
--      # Delete unecessary libraries - these are provided by nixos.
-+      # Delete unnecessary libraries - these are provided by nixos.
-       rm *.so.* *.so
-       rm QtWebEngineProcess
-       rm qt.conf
-diff --git a/pkgs/build-support/flutter/default.nix b/pkgs/build-support/flutter/default.nix
-index 691b2c5c6e60..e717dc5bb983 100644
---- a/pkgs/build-support/flutter/default.nix
-+++ b/pkgs/build-support/flutter/default.nix
-@@ -137,7 +137,7 @@ let
-       "GIT_PROXY_COMMAND" "NIX_GIT_SSL_CAINFO" "SOCKS_SERVER"
-     ];
+           Setting this option to true will prevent you from building a
+           NixOS configuration which won't comply with this standard.
+-          You can explicitely decide to ignore this standard if you
++          You can explicitly decide to ignore this standard if you
+           know what you are doing by setting this option to false.
  
--    # unnecesarry
-+    # unnecessary
-     dontFixup = true;
+           [1] https://xmpp.org/extensions/xep-0423.html
+diff --git a/nixos/modules/services/networking/vsftpd.nix b/nixos/modules/services/networking/vsftpd.nix
+index d205302051e1..2c74751e4853 100644
+--- a/nixos/modules/services/networking/vsftpd.nix
++++ b/nixos/modules/services/networking/vsftpd.nix
+@@ -167,7 +167,7 @@ in
  
-     outputHashAlgo = if self ? vendorHash then null else "sha256";
-diff --git a/pkgs/development/libraries/stargate-libcds/default.nix b/pkgs/development/libraries/stargate-libcds/default.nix
-index 409d9e820fce..b74f19e1959a 100644
---- a/pkgs/development/libraries/stargate-libcds/default.nix
-+++ b/pkgs/development/libraries/stargate-libcds/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-   PLAT_FLAGS = lib.optionalString stdenv.isx86_64 "-mfpmath=sse -mssse3";
+           The default is a file containing the users from <option>userlist</option>.
  
-   patches = [
--    # Remove unecessary tests (valgrind, coverage)
-+    # Remove unnecessary tests (valgrind, coverage)
-     ./Makefile.patch
+-          If explicitely set to null userlist_file will not be set in vsftpd's config file.
++          If explicitly set to null userlist_file will not be set in vsftpd's config file.
+         '';
+       };
  
-     # Fix for building on darwin
-diff --git a/pkgs/development/python-modules/buildbot/plugins.nix b/pkgs/development/python-modules/buildbot/plugins.nix
-index 62aa51e053dc..a3cbe0fe05d9 100644
---- a/pkgs/development/python-modules/buildbot/plugins.nix
-+++ b/pkgs/development/python-modules/buildbot/plugins.nix
-@@ -10,7 +10,7 @@
-       sha256 = "sha256-boa/MWi/HAhNU3/n96i0fuoQ+jT5I+dWoe1Zd7f/Yvs=";
-     };
+diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
+index d12d8aa23980..ccb8f135e91f 100644
+--- a/nixos/modules/services/torrent/transmission.nix
++++ b/nixos/modules/services/torrent/transmission.nix
+@@ -40,7 +40,7 @@ in
+           (each time the service starts).
  
--    # Remove unneccessary circular dependency on buildbot
-+    # Remove unnecessary circular dependency on buildbot
-     postPatch = ''
-       sed -i "s/'buildbot'//" setup.py
-     '';
-diff --git a/pkgs/development/python-modules/devito/default.nix b/pkgs/development/python-modules/devito/default.nix
-index be3358cf887b..76dbdc322b96 100644
---- a/pkgs/development/python-modules/devito/default.nix
-+++ b/pkgs/development/python-modules/devito/default.nix
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-   };
+           See <link xlink:href="https://github.com/transmission/transmission/wiki/Editing-Configuration-Files">Transmission's Wiki</link>
+-          for documentation of settings not explicitely covered by this module.
++          for documentation of settings not explicitly covered by this module.
+         '';
+         default = {};
+         type = types.submodule {
+diff --git a/pkgs/build-support/libredirect/default.nix b/pkgs/build-support/libredirect/default.nix
+index 8f7df3386d14..333b180f319e 100644
+--- a/pkgs/build-support/libredirect/default.nix
++++ b/pkgs/build-support/libredirect/default.nix
+@@ -76,7 +76,7 @@ else stdenv.mkDerivation rec {
+     install -vD "$libName" "$out/lib/$libName"
  
-   postPatch = ''
--    # Removing unecessary dependencies
-+    # Removing unnecessary dependencies
-     sed -e "s/flake8.*//g" \
-         -e "s/codecov.*//g" \
-         -e "s/pytest.*//g" \
-diff --git a/pkgs/development/python-modules/mezzanine/default.nix b/pkgs/development/python-modules/mezzanine/default.nix
-index 6607dc0739de..3d1a92250f0b 100644
---- a/pkgs/development/python-modules/mezzanine/default.nix
-+++ b/pkgs/development/python-modules/mezzanine/default.nix
-@@ -54,7 +54,7 @@ buildPythonPackage rec {
+   '' + lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) ''
+-    # dylib will be rejected unless dylib rpath gets explictly set
++    # dylib will be rejected unless dylib rpath gets explicitly set
+     install_name_tool \
+       -change $libName $out/lib/$libName \
+       $out/lib/$libName
+diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
+index 9d0514f17590..3b96b85a86c7 100644
+--- a/pkgs/development/compilers/gcc/builder.sh
++++ b/pkgs/development/compilers/gcc/builder.sh
+@@ -82,7 +82,7 @@ if test "$noSysDirs" = "1"; then
+         extraFlags=("-I${!curFIXINC}" "${extraFlags[@]}")
  
-   # Tests Fail Due to Syntax Warning, Fixed for v3.1.11+
+         # BOOT_CFLAGS defaults to `-g -O2'; since we override it below, make
+-        # sure to explictly add them so that files compiled with the bootstrap
++        # sure to explicitly add them so that files compiled with the bootstrap
+         # compiler are optimized and (optionally) contain debugging information
+         # (info "(gccinstall) Building").
+         if test -n "${dontStrip-}"; then
+diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+index 80dc94af4df6..84b8912f2418 100644
+--- a/pkgs/development/haskell-modules/make-package-set.nix
++++ b/pkgs/development/haskell-modules/make-package-set.nix
+@@ -70,7 +70,7 @@ let
+ 
+   mkDerivation = makeOverridable mkDerivationImpl;
+ 
+-  # manualArgs are the arguments that were explictly passed to `callPackage`, like:
++  # manualArgs are the arguments that were explicitly passed to `callPackage`, like:
+   #
+   # callPackage foo { bar = null; };
+   #
+diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
+index a51936591a5c..15ecccfba457 100644
+--- a/pkgs/development/libraries/gstreamer/good/default.nix
++++ b/pkgs/development/libraries/gstreamer/good/default.nix
+@@ -153,7 +153,7 @@ stdenv.mkDerivation rec {
+   # fails 1 tests with "Unexpected critical/warning: g_object_set_is_valid_property: object class 'GstRtpStorage' has no property named ''"
    doCheck = false;
--  # sed calls will be unecessary in v3.1.11+
-+  # sed calls will be unnecessary in v3.1.11+
-   preConfigure = ''
-     sed -i 's/==/>=/' setup.py
-   '';
-diff --git a/pkgs/development/python-modules/segyio/default.nix b/pkgs/development/python-modules/segyio/default.nix
-index 546f1117e80d..c18ff5f33b9c 100644
---- a/pkgs/development/python-modules/segyio/default.nix
-+++ b/pkgs/development/python-modules/segyio/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+ 
+-  # must be explicitely set since 5590e365
++  # must be explicitly set since 5590e365
+   dontWrapQtApps = true;
+ 
+   meta = with lib; {
+diff --git a/pkgs/development/libraries/libcommuni/default.nix b/pkgs/development/libraries/libcommuni/default.nix
+index dd5472849fd9..f7d064e0de38 100644
+--- a/pkgs/development/libraries/libcommuni/default.nix
++++ b/pkgs/development/libraries/libcommuni/default.nix
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+ 
+   dontUseQmakeConfigure = true;
+   configureFlags = [ "-config" "release" ]
+-    # Build mixes up dylibs/frameworks if one is not explicitely specified.
++    # Build mixes up dylibs/frameworks if one is not explicitly specified.
+     ++ lib.optionals stdenv.isDarwin [ "-config" "qt_framework" ];
+ 
+   dontWrapQtApps = true;
+diff --git a/pkgs/development/python-modules/beancount_docverif/default.nix b/pkgs/development/python-modules/beancount_docverif/default.nix
+index b39b52970f01..761da80b3ba5 100644
+--- a/pkgs/development/python-modules/beancount_docverif/default.nix
++++ b/pkgs/development/python-modules/beancount_docverif/default.nix
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
+         Docverif is the "Document Verification" plugin for beancount, fulfilling the following functions:
+ 
+         - Require that every transaction touching an account have an accompanying document on disk.
+-        - Explictly declare the name of a document accompanying a transaction.
++        - Explicitly declare the name of a document accompanying a transaction.
+         - Explicitly declare that a transaction is expected not to have an accompanying document.
+         - Look for an "implicit" PDF document matching transaction data.
+         - Associate (and require) a document with any type of entry, including open entries themselves.
+diff --git a/pkgs/development/python-modules/xmlschema/default.nix b/pkgs/development/python-modules/xmlschema/default.nix
+index 8616463915e6..6a1c790bd3a2 100644
+--- a/pkgs/development/python-modules/xmlschema/default.nix
++++ b/pkgs/development/python-modules/xmlschema/default.nix
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
    ];
  
-   postPatch = ''
--    # Removing unecessary build dependency
-+    # Removing unnecessary build dependency
-     substituteInPlace python/setup.py --replace "'pytest-runner'," ""
+   # Ignore broken fixtures, and tests for files which don't exist.
+-  # For darwin, we need to explicity say we can't reach network
++  # For darwin, we need to explicitly say we can't reach network
+   disabledTests = [
+     "export_remote"
+     "element_tree_import_script"
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index 0998ddb573da..ba26ba35483a 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -187,7 +187,7 @@ let
  
-     # Fixing bug making one test fail in the python 3.10 build
-diff --git a/pkgs/development/tools/build-managers/cmake/setup-hook.sh b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-index 89e8e0e197a0..0d7abfb5f760 100755
---- a/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-+++ b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-@@ -107,7 +107,7 @@ cmakeConfigurePhase() {
-     cmakeFlags="-DCMAKE_BUILD_TYPE=${cmakeBuildType:-Release} -DCMAKE_SKIP_BUILD_RPATH=ON $cmakeFlags"
+     # Note: the duplication of executables is about 4MB size.
+     # So a nicer solution was patching postgresql to allow setting the
+-    # libdir explicitely.
++    # libdir explicitly.
+     postBuild = ''
+       mkdir -p $out/bin
+       rm $out/bin/{pg_config,postgres,pg_ctl}
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index 1da098dabbee..c0add73ba7df 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -71,7 +71,7 @@ let
+   allowUnfreePredicate = config.allowUnfreePredicate or (x: false);
  
-     # Disable user package registry to avoid potential side effects
--    # and unecessary attempts to access non-existent home folder
-+    # and unnecessary attempts to access non-existent home folder
-     # https://cmake.org/cmake/help/latest/manual/cmake-packages.7.html#disabling-the-package-registry
-     cmakeFlags="-DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON $cmakeFlags"
-     cmakeFlags="-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF $cmakeFlags"
-diff --git a/pkgs/development/tools/tapview/default.nix b/pkgs/development/tools/tapview/default.nix
-index 966df4bed65e..19c1113c5cd4 100644
---- a/pkgs/development/tools/tapview/default.nix
-+++ b/pkgs/development/tools/tapview/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-inrxICNglZU/tup+YnHaDiVss32K2OXht/7f8lOZI4g=";
-   };
- 
--  # Remove unecessary `echo` checks: `/bin/echo` fails, and `echo -n` works as expected.
-+  # Remove unnecessary `echo` checks: `/bin/echo` fails, and `echo -n` works as expected.
-   patches = [ ./dont_check_echo.patch ];
- 
-   makeFlags = [ "prefix=$(out)" ];
+   # Check whether unfree packages are allowed and if not, whether the
+-  # package has an unfree license and is not explicitely allowed by the
++  # package has an unfree license and is not explicitly allowed by the
+   # `allowUnfreePredicate` function.
+   hasDeniedUnfreeLicense = attrs:
+     hasUnfreeLicense attrs &&
