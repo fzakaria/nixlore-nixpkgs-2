@@ -1,23 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2022-05-12
-Date: Thu, 12 May 2022 18:00:45 +0000
-Message-ID: <172729@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] libbsd: 0.11.5 -> 0.11.6
+Date: Thu, 12 May 2022 18:00:46 +0000
+Message-ID: <172729.patch.ff6eb9293739@nixpkgs.nixlore.dev>
+In-Reply-To: <172729@nixpkgs.nixlore.dev>
+References: <172729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172729/commits/ff6eb9293739279c81f1e8e73c058ff6bcd4ed0e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- workflow docs: [nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy](https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy)
-- constitutents: [hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents](https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents)
-- jobset: [hydra.nixos.org/jobset/nixpkgs/staging-next](https://hydra.nixos.org/jobset/nixpkgs/staging-next)
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/171497
-
-The 22.05 release schedule plans merge (of this PR) on May 15th; that's perhaps even realistic.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172729
-base-commit: 365be2abe0dcecf064a40745c688a11939118b5d
+ pkgs/development/libraries/libbsd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libbsd/default.nix b/pkgs/development/libraries/libbsd/default.nix
+index 8c8e47b98a4d..b8f6aac0b388 100644
+--- a/pkgs/development/libraries/libbsd/default.nix
++++ b/pkgs/development/libraries/libbsd/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libbsd";
+-  version = "0.11.5";
++  version = "0.11.6";
+ 
+   src = fetchurl {
+     url = "https://libbsd.freedesktop.org/releases/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-GpyVJSVjXBu2dwyyLpabk42Oap15EjYrmO6DcFmbDv0=";
++    sha256 = "sha256-GbOPMXLq9pPm4caHFGNhkMfkiFHkUiTXILO1vASZtd8=";
+   };
+ 
+   outputs = [ "out" "dev" "man" ];
