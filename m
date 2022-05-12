@@ -1,17 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "babbaj" <babbaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu-{ea,mainline}: {2690,992} -> {2725,1014}
-Date: Thu, 12 May 2022 19:37:43 +0000
-Message-ID: <172743.r971363319@nixpkgs.nixlore.dev>
-In-Reply-To: <172743@nixpkgs.nixlore.dev>
-References: <172743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockutil: use python2 from nix
+Date: Thu, 12 May 2022 19:38:30 +0000
+Message-ID: <172723.c1125355658@nixpkgs.nixlore.dev>
+In-Reply-To: <172723@nixpkgs.nixlore.dev>
+References: <172723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172743#pullrequestreview-971363319
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172723#issuecomment-1125355658
+X-GitHub-Login: babbaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the work! Just a few small nits :)
-
-@Artturin pinging you as well since you requested the compatibility list to be removed from nixpkgs which this PR does. Apologies for adding it, I didnt consider how it polluted nixpkgs.
+Didn't think to check but in that case it might be a good idea for this to be a backport or merge it into whatever branch will get into 22.05 assuming it's too late for the new version.
