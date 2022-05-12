@@ -1,23 +1,29 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnet: fixed runtime error for dotnet 3.1 after icu update
-Date: Thu, 12 May 2022 13:35:31 +0000
-Message-ID: <172335.rc871389978@nixpkgs.nixlore.dev>
-In-Reply-To: <172335.patch.e40670371ee1@nixpkgs.nixlore.dev>
-References: <172335@nixpkgs.nixlore.dev> <172335.patch.e40670371ee1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ducc0: init at 0.23.0
+Date: Thu, 12 May 2022 13:36:00 +0000
+Message-ID: <172545.rc871390484@nixpkgs.nixlore.dev>
+In-Reply-To: <172545.rc871109678@nixpkgs.nixlore.dev>
+References: <172545@nixpkgs.nixlore.dev> <172545.rc871109678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172335#discussion_r871389978
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172545#discussion_r871390484
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
-> @@ -22,6 +22,7 @@ rec {
->  
->    # v3.1 (lts)
->    aspnetcore_3_1 = buildAspNetCore {
+> diff --git a/pkgs/development/python-modules/ducc0/default.nix b/pkgs/development/python-modules/ducc0/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +  disabled = pythonOlder "3.7";
+> +
+> +  src = fetchFromGitLab {
+> +    domain = "gitlab.mpcdf.mpg.de";
+> +    owner = "mtr";
+> +    repo = "ducc";
+> +    rev = "ducc0_" + builtins.replaceStrings ["."] ["_"] version;
 
-I believe these entries get automatically generated with the `print-hashes.sh` script so that you can just copy paste them, we might want to add the icu line there as well. 
-
-Thanks for the fix btw!
+```suggestion
+    rev = "ducc0_${lib.replaceStrings ["."] ["_"] version}";
+```
