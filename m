@@ -1,24 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioimaplib: disable python 3.10
-Date: Thu, 12 May 2022 01:49:53 +0000
-Message-ID: <172632.rc870881805@nixpkgs.nixlore.dev>
-In-Reply-To: <172632.rc870870711@nixpkgs.nixlore.dev>
-References: <172632@nixpkgs.nixlore.dev> <172632.rc870870711@nixpkgs.nixlore.dev>
+Subject: Packaging Request: Prezel Desktop
+Date: Thu, 12 May 2022 02:13:50 +0000
+Message-ID: <172647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172632#discussion_r870881805
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172647
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aioimaplib/default.nix b/pkgs/development/python-modules/aioimaplib/default.nix
-> @@ -15,6 +17,9 @@
->  buildPythonPackage rec {
->    pname = "aioimaplib";
->    version = "0.9.0";
-> +  format = "setuptools";
-> +
-> +  disabled = pythonOlder "3.5" || pythonAtLeast "3.10";
+**Project description**
+A Linux compatible Desktop client for Pretzel.rocksm because the official one is Windows only.
 
-I find it useful because it's a straightforward reference for checking whether Python 3.10 support was added.
+**Metadata**
+
+* homepage URL: https://github.com/JayJay1989/Pretzel-Desktop/
+* source URL: https://github.com/JayJay1989/Pretzel-Desktop/
+* license: mit
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/172647
