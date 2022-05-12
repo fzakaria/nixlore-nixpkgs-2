@@ -1,13 +1,13 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] env-lscolors: init at unstable-2021-07-27
-Date: Thu, 12 May 2022 01:22:27 +0000
-Message-ID: <148145.rc870872018@nixpkgs.nixlore.dev>
+Date: Thu, 12 May 2022 18:07:23 +0000
+Message-ID: <148145.rc871673479@nixpkgs.nixlore.dev>
 In-Reply-To: <148145.rc870741233@nixpkgs.nixlore.dev>
 References: <148145@nixpkgs.nixlore.dev> <148145.rc870741233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148145#discussion_r870872018
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148145#discussion_r871673479
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +  # Here is compromise: value of the variable is put into file, and user is
 > +  # expected to do something like LS_COLORS=$(cat ...). This is also
 
-No. 256 colors theme looks horrible on linux (real Ctrl-Alt-F1 terminal). Plus, it is just wrong. If you  `nix-env -iA ssh-agent` it does not mean you want ssh-agent now start automatically on every graphical and console login.
-
-What I can do is define following function:
+Can't we source the script? Thats less horrible that catting and then evaling it.
 ```
-lscolors_init() {
-    export LS_COLORS=`cat @out@/share/lscolors/LS_COLORS`
-}
+source @out@/share/lscolors/LS_COLORS
 ```
-and have user to call it when and if he deems it necessary.
