@@ -1,20 +1,23 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xpra: 4.3.2 -> 4.3.3
-Date: Thu, 12 May 2022 10:37:14 +0000
-Message-ID: <172682.c1124833694@nixpkgs.nixlore.dev>
-In-Reply-To: <172682@nixpkgs.nixlore.dev>
-References: <172682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/64] treewide: fix misspellings, capitalization, and improve some wording
+Date: Thu, 12 May 2022 10:40:34 +0000
+Message-ID: <172663.r970634957@nixpkgs.nixlore.dev>
+In-Reply-To: <172663@nixpkgs.nixlore.dev>
+References: <172663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172682#issuecomment-1124833694
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172663#pullrequestreview-970634957
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to run `xpra start` and `xpra attach` and run an xterm.
+Changes requested.
 
-Other non-fatal issues I noticed:
-- utility scripts get put into bin instead of libexec
-- Tries to search python prefix for apps. Some parts of the code search this path, others appear to properly check XDG_DATA_DIRS.
-`FileNotFoundError: [Errno 2] No such file or directory: '/nix/store/01kia41csjia67pry1rv828i9pvnnqfq-python3-3.9.12/share/applications'`
+This change is basically not reviewable. Since every commit only targets a different kind of mistake, every single commit requires to review the entire tree again.
+
+What's more, this change is so big that it freezes the GitHub UI which is not great.
+
+After having my browser freeze up like 5 times, I have at least been able to determine that you have changed some generated files, like `hackage-packages.nix` which would be rolled back anyways since the data is populated from upstream.
+
+Please structure your changes so that they touch reasonable subtrees of nixpkgs, can be reviewed and merged *individually* and don't touch generated files.
