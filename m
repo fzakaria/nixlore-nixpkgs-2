@@ -1,15 +1,17 @@
-From: "lorenz" <lorenz@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME 42: On-screen keyboard broken
-Date: Thu, 12 May 2022 10:09:16 +0000
-Message-ID: <172629.c1124808945@nixpkgs.nixlore.dev>
-In-Reply-To: <172629@nixpkgs.nixlore.dev>
-References: <172629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python39Packages.sphinx: fix reproducibility
+Date: Thu, 12 May 2022 10:10:17 +0000
+Message-ID: <172642.r970599058@nixpkgs.nixlore.dev>
+In-Reply-To: <172642@nixpkgs.nixlore.dev>
+References: <172642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172629#issuecomment-1124808945
-X-GitHub-Login: lorenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172642#pullrequestreview-970599058
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still doesn't explain why it doesn't even come up by manually enabling it from the accessibility settings.
+Approved.
+
+Reviewed-by: FRidh <FRidh@users.noreply.github.com>
