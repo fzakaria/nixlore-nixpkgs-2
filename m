@@ -1,17 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildRustPackage: make cargoDeps logic easier to follow
-Date: Thu, 12 May 2022 19:51:07 +0000
-Message-ID: <172746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildRustPackage: make cargoDeps logic easier to follow
+Date: Thu, 12 May 2022 19:51:08 +0000
+Message-ID: <172746.patch.8f8f0ceb9773@nixpkgs.nixlore.dev>
+In-Reply-To: <172746@nixpkgs.nixlore.dev>
+References: <172746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172746/commits/8f8f0ceb97739fbb6867fc4fa0d2c5b94e16a4e4
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The old logic flow had the structure
-```
+
   if ( … ) {
     if ( … ) {
       …
@@ -21,36 +23,37 @@ The old logic flow had the structure
   } else {
     …
   }
-```
+
 which is quite hard to follow in Nix. Instead we ensure that no if
 expression is inside a then branch.
 
 This change is zero rebuild, as no logic was changed.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172746
-base-commit: 55c9cdeef56a0ae6d5d4e45be9c81e2e9eb2fc2d
+ pkgs/build-support/rust/build-rust-package/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+index 2cfd8d172869..e4772592e46c 100644
+--- a/pkgs/build-support/rust/build-rust-package/default.nix
++++ b/pkgs/build-support/rust/build-rust-package/default.nix
+@@ -59,8 +59,8 @@ assert buildType == "release" || buildType == "debug";
+ let
+ 
+   cargoDeps =
+-    if cargoVendorDir == null
+-    then if cargoLock != null then importCargoLock cargoLock
++    if cargoVendorDir != null then null
++    else if cargoLock != null then importCargoLock cargoLock
+     else fetchCargoTarball ({
+       inherit src srcs sourceRoot unpackPhase cargoUpdateHook;
+       name = cargoDepsName;
+@@ -69,8 +69,7 @@ let
+       hash = args.cargoHash;
+     } // lib.optionalAttrs (args ? cargoSha256) {
+       sha256 = args.cargoSha256;
+-    } // depsExtraArgs)
+-    else null;
++    } // depsExtraArgs);
+ 
+   # If we have a cargoSha256 fixed-output derivation, validate it at build time
+   # against the src fixed-output derivation to check consistency.
