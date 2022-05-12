@@ -1,66 +1,103 @@
-From: "Dmitry Bogatov" <git#v1@kaction.cc>
+From: "Dmitry Bogatov" <serenity@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3.pkgs.sphinxcontrib-log-cabinent: init at 1.0.1
-Date: Thu, 12 May 2022 18:28:38 +0000
-Message-ID: <172735.patch.d2823527adaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] deheader: init at 1.8
+Date: Thu, 12 May 2022 18:28:39 +0000
+Message-ID: <172735.patch.9cf8c0d81891@nixpkgs.nixlore.dev>
 In-Reply-To: <172735@nixpkgs.nixlore.dev>
 References: <172735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172735/commits/d2823527adaf2c51e4765aa5ce884cbaf61f5f9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172735/commits/9cf8c0d8189179302320f615fddcefa8a65320fa
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sphinxcontrib-log-cabinet/default.nix     | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/sphinxcontrib-log-cabinet/default.nix
+ .../tools/misc/deheader/default.nix           | 64 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/deheader/default.nix
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-log-cabinet/default.nix b/pkgs/development/python-modules/sphinxcontrib-log-cabinet/default.nix
+diff --git a/pkgs/development/tools/misc/deheader/default.nix b/pkgs/development/tools/misc/deheader/default.nix
 new file mode 100644
-index 000000000000..b77522a06bd5
+index 000000000000..d6c67f696e03
 --- /dev/null
-+++ b/pkgs/development/python-modules/sphinxcontrib-log-cabinet/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, sphinx }:
++++ b/pkgs/development/tools/misc/deheader/default.nix
+@@ -0,0 +1,64 @@
++{ lib, stdenv, python3, xmlto, docbook-xsl-nons, fetchFromGitLab }:
 +
-+buildPythonPackage rec {
-+  pname = "sphinxcontrib-log-cabinet";
-+  version = "1.0.1";
-+  format = "setuptools";
++stdenv.mkDerivation rec {
++  pname = "deheader";
++  version = "1.8";
++  outputs = [ "out" "man" ];
 +
-+  src = fetchFromGitHub {
-+    owner = "davidism";
-+    repo = "sphinxcontrib-log-cabinet";
-+    rev = "refs/tags/${version}";
-+    sha256 = "03cxspgqsap9q74sqkdx6r6b4gs4hq6dpvx4j58hm50yfhs06wn1";
++  src = fetchFromGitLab {
++    owner = "esr";
++    repo = "deheader";
++    rev = "${version}";
++    sha256 = "sha256-sjxgUtdsi/sfxOViDj7l8591TSYwtCzDQcHsk9ClXuM=";
 +  };
 +
-+  propagatedBuildInputs = [ sphinx ];
++  buildInputs = [ python3 ];
 +
-+  pythonImportsCheck = [ "sphinxcontrib.log_cabinet" ];
-+  
-+  doCheck = false; # no tests
++  nativeBuildInputs = [ xmlto docbook-xsl-nons ];
++
++  # With upstream Makefile, xmlto is called without "--skip-validation". It
++  # makes it require a lot of dependencies, yet ultimately it fails
++  # nevertheless in attempt to fetch something from SourceForge.
++  buildPhase = ''
++    runHook preBuild
++
++    xmlto man --skip-validation deheader.xml
++    patchShebangs ./deheader
++
++    runHook postBuild
++  '';
++
++  # Normally "foundMakefile" variable is set by default buildPhase.
++  foundMakefile = 1;
++  doCheck = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{bin,share/man/man1}
++    install -m 755 ./deheader $out/bin
++    install -m 644 ./deheader.1 $out/share/man/man1
++
++    runHook postInstall
++  '';
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/davidism/sphinxcontrib-log-cabinet";
-+    description = "Sphinx extension to organize changelogs";
-+    license = licenses.mit;
++    description = "Tool to find and optionally remove unneeded includes in C or C++ source files";
++    longDescription = ''
++      This tool takes a list of C or C++ sourcefiles and generates a report
++      on which #includes can be omitted from them -- the test, for each foo.c
++      or foo.cc or foo.cpp, is simply whether 'rm foo.o; make foo.o' returns a
++      zero status. Optionally, with the -r option, the unneeded headers are removed.
++      The tool also reports on headers required for strict portability.
++    '';
++    homepage = "http://catb.org/~esr/deheader";
++    changelog = "https://gitlab.com/esr/deheader/-/blob/master/NEWS.adoc";
++    license = licenses.bsd2;
 +    maintainers = with maintainers; [ kaction ];
++
++    # Single-file python3 script is probably unix-portable, but I am not
++    # interested in dealing with anything but linux; feel free to add yourself
++    # as another maintainer if you are. ~kaction, 2022-08-25
++    platforms = platforms.linux;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 48c5af94e954..89015224124d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10354,6 +10354,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9a2eb9d9e0fa..e79b06bd8997 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3580,6 +3580,8 @@ with pkgs;
  
-   sphinxcontrib-katex = callPackage ../development/python-modules/sphinxcontrib-katex { };
+   dedup = callPackage ../tools/backup/dedup { };
  
-+  sphinxcontrib-log-cabinet = callPackage ../development/python-modules/sphinxcontrib-log-cabinet { };
++  deheader = callPackage ../development/tools/misc/deheader { };
 +
-   sphinxcontrib-nwdiag = callPackage ../development/python-modules/sphinxcontrib-nwdiag { };
+   dehydrated = callPackage ../tools/admin/dehydrated { };
  
-   sphinxcontrib_newsfeed = callPackage ../development/python-modules/sphinxcontrib_newsfeed { };
+   deja-dup = callPackage ../applications/backup/deja-dup { };
