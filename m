@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk: fix missing immodules.cache
-Date: Thu, 12 May 2022 11:48:31 +0000
-Message-ID: <172616.c1124894190@nixpkgs.nixlore.dev>
-In-Reply-To: <172616@nixpkgs.nixlore.dev>
-References: <172616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: fix reproducibility of dbus interface xml
+Date: Thu, 12 May 2022 11:52:40 +0000
+Message-ID: <172675.c1124897585@nixpkgs.nixlore.dev>
+In-Reply-To: <172675@nixpkgs.nixlore.dev>
+References: <172675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172616#issuecomment-1124894190
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172675#issuecomment-1124897585
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be gated to not break cross-compilation (or even better, use the application from the native platform). Ok with the first option though, I can look into fixing it properly later.
+Btw Dbus repro was fixed in https://github.com/NixOS/nixpkgs/pull/172367
