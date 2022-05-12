@@ -1,31 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "zaphar" <zaphar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasma5Packages.elisa: reduce runtime closure size
-Date: Thu, 12 May 2022 20:52:41 +0000
-Message-ID: <172757.patch.e7f347cf21c3@nixpkgs.nixlore.dev>
-In-Reply-To: <172757@nixpkgs.nixlore.dev>
-References: <172757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua: fix on darwin by using makeBinaryWrapper
+Date: Thu, 12 May 2022 20:55:51 +0000
+Message-ID: <172749.c1125413721@nixpkgs.nixlore.dev>
+In-Reply-To: <172749@nixpkgs.nixlore.dev>
+References: <172749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172757/commits/e7f347cf21c392fd394ce0dcccde3f2f575d4758
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172749#issuecomment-1125413721
+X-GitHub-Login: zaphar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/elisa.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/kde/elisa.nix b/pkgs/applications/kde/elisa.nix
-index cdcca2cc9bb2..63639800d5f6 100644
---- a/pkgs/applications/kde/elisa.nix
-+++ b/pkgs/applications/kde/elisa.nix
-@@ -21,6 +21,8 @@
- mkDerivation rec {
-   pname = "elisa";
- 
-+  outputs = [ "out" "dev" ];
-+
-   buildInputs = [ libvlc ];
- 
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+Running `luacheck` succeeds with this change.
+```
+$> nix run --impure .#lua53Packages.luacheck -- --help                                                                                                                                              ~/projects/nixpkgs
+Usage: luacheck ([--config <config>] | [--no-config])
+       ([--default-config <default_config>] | [--no-default-config])
+       [-h] [-g] [-u] [-r] [-a] [-s] [--no-self] [--std <std>] [-c]
+       [-d] [-t] [-m] [--max-line-length <length>]
+       [--no-max-line-length] [--max-code-line-length <length>]
+       [--no-max-code-line-length] [--max-string-line-length <length>]
+       [--no-max-string-line-length]
+       [--max-comment-line-length <length>]
+      ....
+```
