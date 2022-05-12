@@ -1,55 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.pyvisa: disable on older Python releases
-Date: Thu, 12 May 2022 17:02:00 +0000
-Message-ID: <172721.patch.6d3531202973@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.pyvisa: add missing input
+Date: Thu, 12 May 2022 17:02:01 +0000
+Message-ID: <172721.patch.3b665429ae39@nixpkgs.nixlore.dev>
 In-Reply-To: <172721@nixpkgs.nixlore.dev>
 References: <172721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172721/commits/6d3531202973a107bc87fb02043b01e441b5256e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172721/commits/3b665429ae39b928d079dc6480ff50d839416611
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add pythonImportsCheck
 ---
- pkgs/development/python-modules/pyvisa/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyvisa/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/pyvisa/default.nix b/pkgs/development/python-modules/pyvisa/default.nix
-index 3fb0bbd51cec..ed2306c5ee89 100644
+index ed2306c5ee89..27ffc1a30c29 100644
 --- a/pkgs/development/python-modules/pyvisa/default.nix
 +++ b/pkgs/development/python-modules/pyvisa/default.nix
-@@ -10,6 +10,9 @@
+@@ -5,6 +5,7 @@
+ , setuptools
+ , typing-extensions
+ , pytestCheckHook
++, pythonOlder
+ }:
+ 
  buildPythonPackage rec {
-   pname = "pyvisa";
-   version = "1.12.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "pyvisa";
-@@ -18,6 +21,8 @@ buildPythonPackage rec {
-     hash = "sha256-2khTfj0RRna9YDPOs5kQHHhkeMwv3kTtGyDBYnu+Yhw=";
-   };
- 
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-   nativeBuildInputs = [
-     setuptools-scm
-   ];
-@@ -36,9 +41,9 @@ buildPythonPackage rec {
-     "test_visa_info"
-   ];
- 
--  postConfigure = ''
--    export SETUPTOOLS_SCM_PRETEND_VERSION="v${version}"
--  '';
-+  pythonImportsCheck = [
-+    "pyvisa"
-+  ];
- 
-   meta = with lib; {
-     description = "Python package for support of the Virtual Instrument Software Architecture (VISA)";
