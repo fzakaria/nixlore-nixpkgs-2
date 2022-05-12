@@ -1,38 +1,62 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libmt32emu: 2.5.3 -> 2.6.3
-Date: Thu, 12 May 2022 15:12:03 +0000
-Message-ID: <172711.patch.bff64d8e02fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mt32emu-qt: 1.9.0 -> 1.10.2
+Date: Thu, 12 May 2022 15:12:04 +0000
+Message-ID: <172711.patch.883cb64ae9d9@nixpkgs.nixlore.dev>
 In-Reply-To: <172711@nixpkgs.nixlore.dev>
 References: <172711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172711/commits/bff64d8e02fa1685b6cfbbd9e2b980f36ffd60f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172711/commits/883cb64ae9d9c266bae6e19d740428505a997a66
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/munt/libmt32emu.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/munt/mt32emu-qt.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/audio/munt/libmt32emu.nix b/pkgs/applications/audio/munt/libmt32emu.nix
-index f79a2667542f..58fb9cddc902 100644
---- a/pkgs/applications/audio/munt/libmt32emu.nix
-+++ b/pkgs/applications/audio/munt/libmt32emu.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/applications/audio/munt/mt32emu-qt.nix b/pkgs/applications/audio/munt/mt32emu-qt.nix
+index 0c541885689e..c2b84fd6ed78 100644
+--- a/pkgs/applications/audio/munt/mt32emu-qt.nix
++++ b/pkgs/applications/audio/munt/mt32emu-qt.nix
+@@ -13,15 +13,18 @@
+ , withJack ? stdenv.hostPlatform.isUnix, libjack2
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "libmt32emu";
--  version = "2.5.3";
-+  version = "2.6.3";
++let
++  char2underscore = char: str: lib.replaceChars [ char ] [ "_" ] str;
++in
+ mkDerivation rec {
+   pname = "mt32emu-qt";
+-  version = "1.9.0";
++  version = "1.10.2";
  
    src = fetchFromGitHub {
      owner = "munt";
      repo = "munt";
-     rev = "${pname}_${lib.replaceChars [ "." ] [ "_" ] version}";
--    hash = "sha256-n5VV5Swh1tOVQGT3urEKl64A/w7cY95/0y5wC5ZuLm4=";
-+    sha256 = "0ncy55fj9l2s750clxjpv102hrgcndz4qba9w2sf8lwzgy6d1xmp";
+-    rev = "mt32emu_qt_${lib.replaceChars [ "." ] [ "_" ] version}";
+-    hash = "sha256-9vapBKpl1NC3mIDetuCb452IHV6c7c7NCzSyiBry5oo=";
++    rev = "${char2underscore "-" pname}_${char2underscore "." version}";
++    sha256 = "1dh5xpnsgx367ch45mm5c2p26vnxf3shax2afg2cd2lrbrlii7l9";
    };
  
-   outputs = [ "out" "dev" ];
+   postPatch = ''
+@@ -55,8 +58,8 @@ mkDerivation rec {
+ 
+   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     mkdir $out/Applications
+-    mv $out/bin/${meta.mainProgram}.app $out/Applications/
+-    ln -s $out/{Applications/${meta.mainProgram}.app/Contents/MacOS,bin}/${meta.mainProgram}
++    mv $out/bin/${pname}.app $out/Applications/
++    ln -s $out/{Applications/${pname}.app/Contents/MacOS,bin}/${pname}
+   '';
+ 
+   meta = with lib; {
+@@ -70,6 +73,5 @@ mkDerivation rec {
+     license = with licenses; [ gpl3Plus ];
+     maintainers = with maintainers; [ OPNA2608 ];
+     platforms = platforms.all;
+-    mainProgram = "mt32emu-qt";
+   };
+ }
