@@ -1,42 +1,31 @@
-From: "wkral" <wkral@users.noreply.github.com>
+From: "William Kral" <william.kral@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ogmtools: fix build
-Date: Thu, 12 May 2022 21:59:44 +0000
-Message-ID: <172771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ogmtools: fix build
+Date: Thu, 12 May 2022 21:59:45 +0000
+Message-ID: <172771.patch.f7958990af24@nixpkgs.nixlore.dev>
+In-Reply-To: <172771@nixpkgs.nixlore.dev>
+References: <172771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172771/commits/f7958990af2413d5478d44ea75b7b875190764e4
 X-GitHub-Login: wkral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix build by setting C++ std to 14
-
-ZHF: #172160
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172771
-base-commit: 39936c75c581828a7cebad2e274cc8db08007f58
+ pkgs/applications/video/ogmtools/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/video/ogmtools/default.nix b/pkgs/applications/video/ogmtools/default.nix
+index 9f7e08a9ddf4..48f1b98f6e53 100644
+--- a/pkgs/applications/video/ogmtools/default.nix
++++ b/pkgs/applications/video/ogmtools/default.nix
+@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ libogg libvorbis libdvdread ];
+ 
++  NIX_CFLAGS_COMPILE = [ "-std=c++14" ];
++
+   meta = {
+     description = "Tools for modifying and inspecting OGG media streams";
+     longDescription = ''
