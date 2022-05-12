@@ -1,40 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python310Packages.rich: 12.4.0 -> 12.4.1
-Date: Thu, 12 May 2022 18:02:05 +0000
-Message-ID: <172729.patch.cb8f9183299e@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] Merge pull request #171861 from trofi/fix-strict-deps-for-autoconf-213
+Date: Thu, 12 May 2022 18:02:06 +0000
+Message-ID: <172729.patch.50486b600b27@nixpkgs.nixlore.dev>
 In-Reply-To: <172729@nixpkgs.nixlore.dev>
 References: <172729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172729/commits/cb8f9183299e3c0a2aad2fa4260707dadb61a631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172729/commits/50486b600b2785dede43d9385732bff31500b3b1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rich/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/rich/default.nix b/pkgs/development/python-modules/rich/default.nix
-index 55818e1773d3..765ef5ba7d5a 100644
---- a/pkgs/development/python-modules/rich/default.nix
-+++ b/pkgs/development/python-modules/rich/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "rich";
--  version = "12.4.0";
-+  version = "12.4.1";
-   format = "pyproject";
-   disabled = pythonOlder "3.6";
- 
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "Textualize";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ryJTusUNpvNF2031ICJWK8ScxHIh+LrXYg7nd0ph4aQ=";
-+    sha256 = "sha256-6fr5mtZwXdZihoHEjF1jJxOLH3ajPX1tF2N/ZCV9g50=";
-   };
- 
-   nativeBuildInputs = [ poetry-core ];
+[nixlore: commit 50486b600b2785dede43d9385732bff31500b3b1 is a merge and has no patch of its own.]
