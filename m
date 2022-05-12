@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kops: 1.22.4 -> 1.23.0
-Date: Wed, 11 May 2022 16:28:09 +0000
-Message-ID: <165343.c1123992644@nixpkgs.nixlore.dev>
-In-Reply-To: <165343@nixpkgs.nixlore.dev>
-References: <165343@nixpkgs.nixlore.dev>
+Subject: Re: `libreoffice-qt` Fails to Build
+Date: Thu, 12 May 2022 14:56:10 +0000
+Message-ID: <165174.closed.1652367370@nixpkgs.nixlore.dev>
+In-Reply-To: <165174@nixpkgs.nixlore.dev>
+References: <165174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165343#issuecomment-1123992644
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165174
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we need to update the release notes. I notice they still say the default is 1.22.4
+Closed.
