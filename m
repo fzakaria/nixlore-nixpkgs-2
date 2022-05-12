@@ -1,27 +1,23 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtree: 2.0.0 -> 3.1.0
-Date: Thu, 12 May 2022 06:57:54 +0000
-Message-ID: <172446.rc871013328@nixpkgs.nixlore.dev>
-In-Reply-To: <172446.rc870831808@nixpkgs.nixlore.dev>
-References: <172446@nixpkgs.nixlore.dev> <172446.rc870831808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vhd2vl: fix the tests
+Date: Thu, 12 May 2022 07:00:03 +0000
+Message-ID: <172443.rc871014915@nixpkgs.nixlore.dev>
+In-Reply-To: <172443.rc870582749@nixpkgs.nixlore.dev>
+References: <172443@nixpkgs.nixlore.dev> <172443.rc870582749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172446#discussion_r871013328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172443#discussion_r871014915
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/libtree/default.nix b/pkgs/development/tools/misc/libtree/default.nix
-> @@ -13,39 +13,25 @@
-> [...]
-> -    sha256 = "sha256-j54fUwMkX4x4MwL8gMraguK9GqQRBjCC+W6ojFnQdHQ=";
-> +    sha256 = "sha256-C5QlQsBL9Als80Tv13ex2XS5Yj50Ht8eDfGYAtnh/HI=";
+> diff --git a/pkgs/applications/science/electronics/vhd2vl/default.nix b/pkgs/applications/science/electronics/vhd2vl/default.nix
+> @@ -19,12 +19,8 @@ stdenv.mkDerivation rec {
 >    };
 >  
-> -  patches = [
-> -    # add missing include
-> -    # https://github.com/haampie/libtree/pull/42
-> -    (fetchpatch {
+>    patches = lib.optionals (!stdenv.isAarch64) [
 
-Thanks, sorry about that.
+> Did you check aarch64?
+
+Checking now...
