@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netcoredbg: 1.2.0-825 -> 2.0.0-895
-Date: Thu, 12 May 2022 18:04:20 +0000
-Message-ID: <172551.merged.1652378660@nixpkgs.nixlore.dev>
-In-Reply-To: <172551@nixpkgs.nixlore.dev>
-References: <172551@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 114: ncurses-6.3: 1 advisory [7.1]
+Date: Thu, 12 May 2022 18:25:16 +0000
+Message-ID: <172513.c1125296990@nixpkgs.nixlore.dev>
+In-Reply-To: <172513@nixpkgs.nixlore.dev>
+References: <172513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172551
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172513#issuecomment-1125296990
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd3f6a6aae942cdba76694fa49895c6fd5e15c74.
+Fix announce: https://lists.gnu.org/archive/html/bug-ncurses/2022-04/msg00016.html . ncurses snapshot from 20220416 should contain the fix: https://github.com/mirror/ncurses/blob/master/NEWS
+
+```
+20220416
+	+ add a limit-check to guard against corrupt terminfo data
+	  (report/testcase by NCNIPC of China).
+...
+```
+
+Created an update to latest snapshot as https://github.com/NixOS/nixpkgs/pull/172734 against `staging` (still draft to test against reverse dependencies locally).
