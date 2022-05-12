@@ -1,67 +1,80 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] libical: enable strictDeps and fix cross
-Date: Thu, 12 May 2022 18:00:54 +0000
-Message-ID: <172729.patch.faef08342601@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] gst_all_1.base: fix strictDeps
+Date: Thu, 12 May 2022 18:00:55 +0000
+Message-ID: <172729.patch.8473cb3a2a10@nixpkgs.nixlore.dev>
 In-Reply-To: <172729@nixpkgs.nixlore.dev>
 References: <172729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172729/commits/faef08342601b39b87fc2aa6d90557fba6249a25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172729/commits/8473cb3a2a108c3c089845e8164266943363fc51
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-checked with diffoscope
 ---
- pkgs/development/libraries/libical/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ .../libraries/gstreamer/base/default.nix            | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libical/default.nix b/pkgs/development/libraries/libical/default.nix
-index 77c595c9184a..02c02b607e5c 100644
---- a/pkgs/development/libraries/libical/default.nix
-+++ b/pkgs/development/libraries/libical/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
+index a6942445fc5f..599e6586ea03 100644
+--- a/pkgs/development/libraries/gstreamer/base/default.nix
++++ b/pkgs/development/libraries/gstreamer/base/default.nix
+@@ -5,7 +5,6 @@
+ , meson
+ , ninja
+ , gettext
+-, gobject-introspection
  , python3
- , tzdata
- , fixDarwinDylibNames
--, introspectionSupport ? stdenv.buildPlatform == stdenv.hostPlatform
+ , gstreamer
+ , orc
+@@ -37,6 +36,8 @@
+ , enableCdparanoia ? (!stdenv.isDarwin)
+ , cdparanoia
+ , glib
 +, withIntrospection ? stdenv.buildPlatform == stdenv.hostPlatform
- , gobject-introspection
- , vala
++, gobject-introspection
  }:
-@@ -31,6 +31,7 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-gZ6IBjG5pNKJ+hWcTzXMP7yxL4he4LTklZGoC9vXra8=";
+ 
+ stdenv.mkDerivation rec {
+@@ -50,6 +51,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0162ly7pscymq6bsf1d5fva2k9s16zvfwyi1q6z4yfd97d0sdn4n";
    };
  
 +  strictDeps = true;
    nativeBuildInputs = [
-     cmake
+     meson
      ninja
-@@ -43,7 +44,7 @@ stdenv.mkDerivation rec {
-   ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-     # provides ical-glib-src-generator that runs during build
-     libical
--  ] ++ lib.optionals introspectionSupport [
-+  ] ++ lib.optionals withIntrospection [
-     gobject-introspection
-     vala
-   ] ++ lib.optionals stdenv.isDarwin [
-@@ -60,13 +61,14 @@ stdenv.mkDerivation rec {
+@@ -58,10 +60,11 @@ stdenv.mkDerivation rec {
+     gettext
+     orc
      glib
-     libxml2
-     icu
+-    gobject-introspection
+-
++    gstreamer
+     # docs
+     # TODO add hotdoc here
 +  ] ++ lib.optionals withIntrospection [
 +    gobject-introspection
-   ];
+   ] ++ lib.optional enableWayland wayland;
  
-   cmakeFlags = [
-     "-DENABLE_GTK_DOC=False"
--  ] ++ lib.optionals introspectionSupport [
--    "-DGOBJECT_INTROSPECTION=True"
--    "-DICAL_GLIB_VAPI=True"
-+    "-DGOBJECT_INTROSPECTION=${if withIntrospection then "True" else "False"}"
-+    "-DICAL_GLIB_VAPI=${if withIntrospection then "True" else "False"}"
-   ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-     "-DIMPORT_ICAL_GLIB_SRC_GENERATOR=${lib.getDev buildPackages.libical}/lib/cmake/LibIcal/IcalGlibSrcGenerator.cmake"
-   ];
+   buildInputs = [
+@@ -88,6 +91,8 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optionals enableWayland [
+     wayland
+     wayland-protocols
++  ] ++ lib.optionals withIntrospection [
++    gobject-introspection
+   ] ++ lib.optional enableCocoa Cocoa
+     ++ lib.optional enableCdparanoia cdparanoia;
+ 
+@@ -101,8 +106,8 @@ stdenv.mkDerivation rec {
+     "-Dgl-graphene=disabled" # not packaged in nixpkgs as of writing
+     # See https://github.com/GStreamer/gst-plugins-base/blob/d64a4b7a69c3462851ff4dcfa97cc6f94cd64aef/meson_options.txt#L15 for a list of choices
+     "-Dgl_winsys=${lib.concatStringsSep "," (lib.optional enableX11 "x11" ++ lib.optional enableWayland "wayland" ++ lib.optional enableCocoa "cocoa")}"
++    "-Dintrospection=${if withIntrospection then "enabled" else "disabled"}"
+   ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+-    "-Dintrospection=disabled"
+     "-Dtests=disabled"
+   ]
+   ++ lib.optional (!enableX11) "-Dx11=disabled"
