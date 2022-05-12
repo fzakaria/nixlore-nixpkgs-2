@@ -1,25 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vhd2vl: fix the tests
-Date: Thu, 12 May 2022 07:39:08 +0000
-Message-ID: <172443.rc871047896@nixpkgs.nixlore.dev>
-In-Reply-To: <172443.rc870582749@nixpkgs.nixlore.dev>
-References: <172443@nixpkgs.nixlore.dev> <172443.rc870582749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: fix -qt build
+Date: Thu, 12 May 2022 07:48:08 +0000
+Message-ID: <172451.c1124646621@nixpkgs.nixlore.dev>
+In-Reply-To: <172451@nixpkgs.nixlore.dev>
+References: <172451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172443#discussion_r871047896
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172451#issuecomment-1124646621
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/vhd2vl/default.nix b/pkgs/applications/science/electronics/vhd2vl/default.nix
-> @@ -19,12 +19,8 @@ stdenv.mkDerivation rec {
->    };
->  
->    patches = lib.optionals (!stdenv.isAarch64) [
+> Built locally including libreoffice-still and libreoffice-fresh?
 
-Yeah, the weird behavior (which predates this PR) is confirmed: the patch to the tests **must** be applied on x86_64 and **must not** be applied on aarch64.
+-qt builds (and runs) locally. -fresh and -still are currently building (which takes *forever* on my hardware).
 
-Apparently the parenthesization algorithm of iverilog's pretty-printer depends on the architecture.  Wut.
+> I agree that this reduces the amount of Qt hacks (manually editing includes is not clean either), so if it doesn’t break what works, I am fine with it. (Feel free to
+> self-merge)
 
-However figuring out why this hack (which predates this PR) is necessary is probably not something to be done during ZHF.
+OK.
+
+> I am not exactly happy with the fact that nixpkgs-fmt makes the argument list a few screens long, but apparently someone tries to run nixpkgs-fmt from time
+> to time anyway, so eventually this ladder will sneak in, and it can as well be now.
+
+I don’t particularly like the “one argument per line” aspect of nixpkgs-fmt, but I definitely dislike it less than having style discussions based on preference. IMHO, an ugly standard formatter is still better than not having one.
+
+Will wait for the builds to finish here and then merge if otherwise OK. Thank you for reviewing!
