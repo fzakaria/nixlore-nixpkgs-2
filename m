@@ -1,15 +1,17 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "takeda" <takeda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aravis: 0.6.4 -> 0.8.21, add myself as maintainer
-Date: Thu, 12 May 2022 15:30:39 +0000
-Message-ID: <172408.c1125137217@nixpkgs.nixlore.dev>
-In-Reply-To: <172408@nixpkgs.nixlore.dev>
-References: <172408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] salt: 3004.1 - bugfixes
+Date: Thu, 12 May 2022 15:55:46 +0000
+Message-ID: <172129.c1125164214@nixpkgs.nixlore.dev>
+In-Reply-To: <172129@nixpkgs.nixlore.dev>
+References: <172129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172408#issuecomment-1125137217
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172129#issuecomment-1125164214
+X-GitHub-Login: takeda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the reviews. I also added the proper `gst-plugins-good` input to fix the viewer not being rendered properly, and removed the icon input as it didn't do anything.
+@mweinelt all the patches (except TCP transport bug one as they still talk about it) are upstream, but in a version that's not released.
+
+Salt has a really bad release process and every version fixes bugs and introduced bunch of new ones. The TCP transport bug for example was introduced in CVE fix version. It's ridiculous.
