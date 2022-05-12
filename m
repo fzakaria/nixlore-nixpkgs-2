@@ -1,66 +1,43 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman: Pin 4.0.3 for Darwin
-Date: Thu, 12 May 2022 09:23:35 +0000
-Message-ID: <172676.patch.9922b757db89@nixpkgs.nixlore.dev>
-In-Reply-To: <172676@nixpkgs.nixlore.dev>
-References: <172676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zbackup: Fix build error
+Date: Thu, 12 May 2022 09:23:44 +0000
+Message-ID: <172677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172676/commits/9922b757db898d696bd2ea6e7ba688830c8b3657
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172677
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's better to have a slightly older version than a completely broken build on Darwin.
+###### Description of changes
 
-Build requires >= 10.13 SDK https://github.com/NixOS/nixpkgs/issues/101229
-> Undefined symbols for architecture x86_64: "_utimensat"
+ZHF: #172160
+
+Upstream bug report: https://github.com/zbackup/zbackup/issues/160
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../virtualization/podman/default.nix         | 22 +++++++++++++------
- 1 file changed, 15 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index 0c9ecf7e4d8f..c973c82767b3 100644
---- a/pkgs/applications/virtualization/podman/default.nix
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -15,15 +15,26 @@
- , nixosTests
- }:
- 
--buildGoModule rec {
-+let
-+  # requires >= 10.13 SDK https://github.com/NixOS/nixpkgs/issues/101229
-+  # Undefined symbols for architecture x86_64: "_utimensat"
-+  attrs = if stdenv.isDarwin then {
-+    version = "4.0.3";
-+    sha256 = "sha256-o/CIs+3LnbaUUpOQI1hijrxH7f1qBnrQw56TJ18jKQw=";
-+  } else {
-+    version = "4.1.0";
-+    sha256 = "sha256-3MR4ZhkhMLAK3KHu7JEV9z1/wlyCkxfx1i267TGxwt8=";
-+  };
-+
-+in buildGoModule {
-   pname = "podman";
--  version = "4.1.0";
-+  inherit (attrs) version;
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "podman";
--    rev = "v${version}";
--    sha256 = "sha256-3MR4ZhkhMLAK3KHu7JEV9z1/wlyCkxfx1i267TGxwt8=";
-+    rev = "v${attrs.version}";
-+    inherit (attrs) sha256;
-   };
- 
-   vendorSha256 = null;
-@@ -97,8 +108,5 @@ buildGoModule rec {
-     changelog = "https://github.com/containers/podman/blob/v${version}/RELEASE_NOTES.md";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ marsam ] ++ teams.podman.members;
--    # requires >= 10.13 SDK https://github.com/NixOS/nixpkgs/issues/101229
--    # Undefined symbols for architecture x86_64: "_utimensat"
--    broken = stdenv.isDarwin && stdenv.isx86_64;
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/172677
+base-commit: 12697a1621da942e4b12f864b3bdd57d9ddcbea0
