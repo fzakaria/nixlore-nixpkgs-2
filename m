@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 101.0.4951.54 -> 101.0.4951.64
-Date: Thu, 12 May 2022 13:21:09 +0000
-Message-ID: <172599.merged.1652361669@nixpkgs.nixlore.dev>
-In-Reply-To: <172599@nixpkgs.nixlore.dev>
-References: <172599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bat: 0.20.0 -> 0.21.0
+Date: Thu, 12 May 2022 13:22:04 +0000
+Message-ID: <172693.c1124988539@nixpkgs.nixlore.dev>
+In-Reply-To: <172693@nixpkgs.nixlore.dev>
+References: <172693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172599
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172693#issuecomment-1124988539
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a64805e6297a9db956db10662ec32a7d27197ddd.
+I'm a bit confused why `haskellPackages.neuron` depends on `bat` but :shrug: that's for another pr
