@@ -1,47 +1,45 @@
-From: "IllustratedMan-code" <IllustratedMan-code@users.noreply.github.com>
+From: "zaphar" <zaphar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xorg.libXi pkg-config does not include xorg.libXfixes cflags
-Date: Thu, 12 May 2022 20:02:20 +0000
-Message-ID: <172748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lua: fix on darwin by using makeBinaryWrapper
+Date: Thu, 12 May 2022 20:03:12 +0000
+Message-ID: <172749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172748
-X-GitHub-Login: IllustratedMan-code
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172749
+X-GitHub-Login: zaphar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Darwin execve has issues with shebang lines that point to other scripts
+with shebang lines. A new makeBinaryWrapper hook was added to workaround
+the issue on darwin. See #171473 and #23018 for more information. This
+uses that binary wrapper to fix packages like sile.
 
-I have been trying to build the godot game engine using a flake. I was able to get a successful build working, but I had fork the project and add a `env.ParseConfig("pkg-config xfixes --cflags")` to their detect.py script (using the scons build system). This is strange, because there is already a pkg-config line for xi in their script `env.ParseConfig("pkg-config xi --cflags --libs")`. xi should also include the flags for xfixes.
+I'm not sure this can be considered complete but it appears to work for
+sile at least.
 
-More information can be found in this issue on the godot repository: https://github.com/godotengine/godot/issues/59913
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. clone my flake repository from here: https://github.com/IllustratedMan-code/Godot-Flake
-2. make sure flakes are enabled
-3. run `nix build`
-
-### Expected behavior
-I expected the `pkg-config xi` line to function normally by also including the flags for xfixes.
-
-### Notify maintainers
-@TredwellGit
-@vcunat
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-his path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/qypk3gzaf4p5bhzmyzjmlycs8v2sdw2h-nix-info
-copying path '/nix/store/qypk3gzaf4p5bhzmyzjmlycs8v2sdw2h-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.32, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.9.0pre20220505_f4102de`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+cc: @alerque
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/172748
+GitHub: https://github.com/NixOS/nixpkgs/pull/172749
+base-commit: e87bfef2737ab711c2575e062b629650bd6c6b6c
