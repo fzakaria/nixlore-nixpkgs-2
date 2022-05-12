@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ssocr: unstable-2018-08-11 -> 2.22.1
-Date: Thu, 12 May 2022 20:51:17 +0000
-Message-ID: <172444.r971442930@nixpkgs.nixlore.dev>
-In-Reply-To: <172444@nixpkgs.nixlore.dev>
-References: <172444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fltk: support cross-compilation
+Date: Thu, 12 May 2022 20:53:19 +0000
+Message-ID: <172280.c1125411857@nixpkgs.nixlore.dev>
+In-Reply-To: <172280@nixpkgs.nixlore.dev>
+References: <172280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172444#pullrequestreview-971442930
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172280#issuecomment-1125411857
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Yeah, I think this derivation could indeed use some love. Thanks for the comments!
