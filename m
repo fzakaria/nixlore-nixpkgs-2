@@ -1,41 +1,53 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dotter: fix for darwin
-Date: Thu, 12 May 2022 07:30:15 +0000
-Message-ID: <172667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dotter: fix for darwin
+Date: Thu, 12 May 2022 07:30:16 +0000
+Message-ID: <172667.patch.10c13ff5d15d@nixpkgs.nixlore.dev>
+In-Reply-To: <172667@nixpkgs.nixlore.dev>
+References: <172667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172667/commits/10c13ff5d15d0e7b49471166466adfacfc06549a
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-ZHF: #172160
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172667
-base-commit: 375ebb0ccf48cd71fc25664090e3748fdd4e1bc9
+ pkgs/tools/misc/dotter/default.nix | 4 +++-
+ pkgs/top-level/all-packages.nix    | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/dotter/default.nix b/pkgs/tools/misc/dotter/default.nix
+index 5ca26be420ea..67401b4d85b8 100644
+--- a/pkgs/tools/misc/dotter/default.nix
++++ b/pkgs/tools/misc/dotter/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchFromGitHub, rustPlatform, which }:
++{ lib, stdenv, fetchFromGitHub, rustPlatform, CoreServices, which }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "dotter";
+@@ -13,6 +13,8 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-JpMEC2HjAQLQiXHSE6L0HBDc0vLhd465wDK2+35aBXA=";
+ 
++  buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
++
+   checkInputs = [ which ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e89aa5c04a81..bfc3dc0a2206 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2143,7 +2143,9 @@ with pkgs;
+ 
+   doona = callPackage ../tools/security/doona { };
+ 
+-  dotter = callPackage ../tools/misc/dotter { };
++  dotter = callPackage ../tools/misc/dotter {
++    inherit (darwin.apple_sdk.frameworks) CoreServices;
++  };
+ 
+   droidcam = callPackage ../applications/video/droidcam { };
+ 
