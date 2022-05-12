@@ -1,10 +1,12 @@
-From: "boogewooge" <boogewooge@users.noreply.github.com>
+From: "boogewooge" <56923667+boogewooge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] clementine: add gst-plugins-bad to buildInputs
-Date: Thu, 12 May 2022 11:19:41 +0000
-Message-ID: <172689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] add gst-plugins-bad to buildInputs
+Date: Thu, 12 May 2022 11:19:42 +0000
+Message-ID: <172689.patch.4924858c649a@nixpkgs.nixlore.dev>
+In-Reply-To: <172689@nixpkgs.nixlore.dev>
+References: <172689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172689/commits/4924858c649af3c03222589657c11fbac35d6aee
 X-GitHub-Login: boogewooge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,28 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 `gst-plugins-bad` is required to play internet radio streams in clementine.
 
-Specifically, this fixes the `No URI handler implemented for "http"/"https"` error that pops up otherwise.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Specifically, this fixes the `No URI handler implemented for "http"` error when trying to play internet radio streams in clementine.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172689
-base-commit: b610a3cf3f9b1f3f23cab413b25f86d3c85422fb
+ pkgs/applications/audio/clementine/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/audio/clementine/default.nix b/pkgs/applications/audio/clementine/default.nix
+index 3c9e35c8726b..a7f58e0d68bb 100644
+--- a/pkgs/applications/audio/clementine/default.nix
++++ b/pkgs/applications/audio/clementine/default.nix
+@@ -84,6 +84,7 @@ let
+     gettext
+     glew
+     gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-bad
+     gst_all_1.gstreamer
+     gvfs
+     libechonest
