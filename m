@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] split2flac: removed
-Date: Wed, 11 May 2022 14:12:49 +0000
-Message-ID: <154917.merged.1652278369@nixpkgs.nixlore.dev>
-In-Reply-To: <154917@nixpkgs.nixlore.dev>
-References: <154917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [DRAFT] pix: init at 2.1.1
+Date: Thu, 12 May 2022 10:38:37 +0000
+Message-ID: <154750.c1124834806@nixpkgs.nixlore.dev>
+In-Reply-To: <154750@nixpkgs.nixlore.dev>
+References: <154750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154917
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154750#issuecomment-1124834806
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8665df6c4f7260ef01b547799d2b575eb2e38a60.
+Currently `pix` crashes when trying to launch, created [an upstream issue](https://invent.kde.org/maui/pix/-/issues/22).
