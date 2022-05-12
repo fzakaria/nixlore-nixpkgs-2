@@ -1,34 +1,15 @@
-From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dart 2.15.1->2.17.0
-Date: Thu, 12 May 2022 09:07:42 +0000
-Message-ID: <172674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-rabbitair: init at 0.0.8
+Date: Thu, 12 May 2022 09:14:47 +0000
+Message-ID: <172609.merged.1652346887@nixpkgs.nixlore.dev>
+In-Reply-To: <172609@nixpkgs.nixlore.dev>
+References: <172609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172674
-X-GitHub-Login: NANASHI0X74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172609
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
-
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name:
-
-current version: 2.15.1
-desired version: 2.17.0
-
-###### Notify maintainers
-
-maintainers: @GRBurst @flexagoon
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/172674
+Merged into master as 22fe3881e064a0b4983a767e332db2140243f005.
