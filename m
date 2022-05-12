@@ -1,27 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pytorch-lightning: add missing torchmetrics dependency
-Date: Thu, 12 May 2022 10:44:50 +0000
-Message-ID: <172300.rc871231360@nixpkgs.nixlore.dev>
-In-Reply-To: <172300.rc869030768@nixpkgs.nixlore.dev>
-References: <172300@nixpkgs.nixlore.dev> <172300.rc869030768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtree: 2.0.0 -> 3.1.0
+Date: Thu, 12 May 2022 11:06:43 +0000
+Message-ID: <172446.rc871249683@nixpkgs.nixlore.dev>
+In-Reply-To: <172446.rc870831808@nixpkgs.nixlore.dev>
+References: <172446@nixpkgs.nixlore.dev> <172446.rc870831808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172300#discussion_r871231360
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172446#discussion_r871249683
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/py-deprecate/default.nix b/pkgs/development/python-modules/py-deprecate/default.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/development/tools/misc/libtree/default.nix b/pkgs/development/tools/misc/libtree/default.nix
+> @@ -13,39 +13,25 @@
 > [...]
-> +    scikit-learn
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "A python module for marking deprecated functions or classes and re-routing to the new successors' instance. Used by torchmetrics";
-> +    homepage = "https://borda.github.io/pyDeprecate/";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [
+> -    sha256 = "sha256-j54fUwMkX4x4MwL8gMraguK9GqQRBjCC+W6ojFnQdHQ=";
+> +    sha256 = "sha256-C5QlQsBL9Als80Tv13ex2XS5Yj50Ht8eDfGYAtnh/HI=";
+>    };
+>  
+> -  patches = [
+> -    # add missing include
+> -    # https://github.com/haampie/libtree/pull/42
+> -    (fetchpatch {
 
-I guess I'd rather keep it as it is 🤔
+you didn't push it.
