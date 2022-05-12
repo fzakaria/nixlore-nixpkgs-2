@@ -1,27 +1,30 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pytorch-lightning: add missing torchmetrics dependency
-Date: Thu, 12 May 2022 17:45:42 +0000
-Message-ID: <172300.rc871656213@nixpkgs.nixlore.dev>
-In-Reply-To: <172300.rc871651072@nixpkgs.nixlore.dev>
-References: <172300@nixpkgs.nixlore.dev> <172300.rc871651072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: fix -qt build
+Date: Thu, 12 May 2022 17:48:28 +0000
+Message-ID: <172451.rc871658414@nixpkgs.nixlore.dev>
+In-Reply-To: <172451.patch.451135d15e7e@nixpkgs.nixlore.dev>
+References: <172451@nixpkgs.nixlore.dev> <172451.patch.451135d15e7e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172300#discussion_r871656213
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172451#discussion_r871658414
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchmetrics/default.nix b/pkgs/development/python-modules/torchmetrics/default.nix
-> @@ -0,0 +1,81 @@
+> diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+> @@ -278,19 +383,18 @@ in (mkDrv rec {
 > [...]
-> +  ];
-> +
-> +  # A cyclic dependency in: integrations/test_lightning.py
-> +  doCheck = false;
-> +  dontUsePytestCheck = true;
-> +  passthru.tests.check = torchmetrics.overridePythonAttrs (a: {
-> +    doCheck = true;
-> +    dontUsePytestCheck = false;
+> +      wrapQtApp $prog
+> +    done
+>    '';
+>  
+>    dontWrapQtApps = true;
+>  
+>    configureFlags = [
+>      (if withHelp then "" else "--without-help")
 
-Now that I've moved the hook from native to check inputs - yes, it's enough
+```suggestion
+  configureFlags = lib.optional (!withHelp) "--without-help";
+    ++ [
+```
