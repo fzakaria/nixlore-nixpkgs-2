@@ -1,71 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python310Packages.zipp: adopt, execute tests
-Date: Thu, 12 May 2022 18:01:47 +0000
-Message-ID: <172729.patch.34a388a7ddf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] Merge pull request #171270 from SuperSandro2000/pkgconfig
+Date: Thu, 12 May 2022 18:01:48 +0000
+Message-ID: <172729.patch.d24f2502339e@nixpkgs.nixlore.dev>
 In-Reply-To: <172729@nixpkgs.nixlore.dev>
 References: <172729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172729/commits/34a388a7ddf77579a6030c679a8b6cff8549e48c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172729/commits/d24f2502339e826b5f6dca9527746c6a968dd4a9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/zipp/default.nix           | 22 ++++++++++++-------
- 1 file changed, 14 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/python-modules/zipp/default.nix b/pkgs/development/python-modules/zipp/default.nix
-index 0f64df2a56ac..253962910acb 100644
---- a/pkgs/development/python-modules/zipp/default.nix
-+++ b/pkgs/development/python-modules/zipp/default.nix
-@@ -1,12 +1,13 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, more-itertools
-+, func-timeout
-+, jaraco_itertools
- , pythonOlder
- , setuptools-scm
- }:
- 
--buildPythonPackage rec {
-+let zipp = buildPythonPackage rec {
-   pname = "zipp";
-   version = "3.7.0";
-   format = "setuptools";
-@@ -22,21 +23,26 @@ buildPythonPackage rec {
-     setuptools-scm
-   ];
- 
--  propagatedBuildInputs = [
--    more-itertools
--  ];
--
-   # Prevent infinite recursion with pytest
-   doCheck = false;
- 
-+  checkInputs = [
-+    func-timeout
-+    jaraco_itertools
-+  ];
-+
-   pythonImportsCheck = [
-     "zipp"
-   ];
- 
-+  passthru.tests = {
-+    check = zipp.overridePythonAttrs (_: { doCheck = true; });
-+  };
-+
-   meta = with lib; {
-     description = "Pathlib-compatible object wrapper for zip files";
-     homepage = "https://github.com/jaraco/zipp";
-     license = licenses.mit;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ SuperSandro2000 ];
-   };
--}
-+}; in zipp
+[nixlore: commit d24f2502339e826b5f6dca9527746c6a968dd4a9 is a merge and has no patch of its own.]
