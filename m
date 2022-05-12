@@ -1,43 +1,45 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] dockerTools.buildNixShellImage: Chown nix directories
-Date: Thu, 12 May 2022 18:34:33 +0000
-Message-ID: <172736.patch.a1cf24939404@nixpkgs.nixlore.dev>
-In-Reply-To: <172736@nixpkgs.nixlore.dev>
-References: <172736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adlplug,opnplug: patch JUCE to fix build on Darwin
+Date: Thu, 12 May 2022 18:36:53 +0000
+Message-ID: <172737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736/commits/a1cf24939404560acaac6555ae55942ae4163b9f
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172737
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To the user running the docker image. If a Nix binary is available in
-the resulting derivation, this then behaves like a single-user Nix
-installation, except that already-written /nix/store paths can't be
-changed. Most notably it makes Nix work not have to rely on a chroot
-store in the image
----
- pkgs/build-support/docker/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index 9e35ffc1bced..1a28cf8970c3 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -1178,9 +1178,12 @@ rec {
-         ];
- 
-         fakeRootCommands = ''
--          # Allows any user to create new directories in the Nix store (for the build result)
--          mkdir -p .${storeDir}
--          chmod a+w+t .${storeDir}
-+          # Effectively a single-user installation of Nix, giving the user full
-+          # control over the Nix store. Needed for building the derivation this
-+          # shell is for, but also in case one wants to use Nix inside the
-+          # image
-+          mkdir -p ./nix/{store,var/nix} ./etc/nix
-+          chown -R ${toString uid}:${toString gid} ./nix ./etc/nix
- 
-           # Gives the user control over the build directory
-           mkdir -p .${sandboxBuildDir}
+I had to cherry-pick several patches from JUCE upstream, since ADLplug depends on an older version. This will no longer be necessary after updating ADLplug to the latest commit on its master branch.
+
+When I tried to do the update, I ran into linking issues related to undefined symbols, and I realized I don't know enough to resolve those yet. So that is future work.
+
+ZHF: #172160
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172737
+base-commit: d89d7af1ba23bd8a5341d00bdd862e8e9a808f56
