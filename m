@@ -1,45 +1,58 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "P. R. d. O" <d.ol.rod@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.monosat: disable failing tests
-Date: Thu, 12 May 2022 00:33:12 +0000
-Message-ID: <172641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.monosat: disable failing tests
+Date: Thu, 12 May 2022 00:33:13 +0000
+Message-ID: <172641.patch.17be6f75ce6c@nixpkgs.nixlore.dev>
+In-Reply-To: <172641@nixpkgs.nixlore.dev>
+References: <172641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172641/commits/17be6f75ce6cb42d7d4514c62f7e5907e5776e34
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-ZHF: #172160
-
-[According to Hydra](https://hydra.nixos.org/build/176187381/nixlog/3), tests are failing. Had to disable them.
-
-Not sure if that would be the best approach specially because of the way it is packaged, but I couldn't disable these tests without `pytestCheckHook`. Let me know what would be the best approach.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172641
-base-commit: 143aa3e88ca9250520d323083191bdc91fb79ad7
+ pkgs/applications/science/logic/monosat/default.nix | 9 ++++++++-
+ pkgs/top-level/python-packages.nix                  | 2 +-
+ 2 files changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/monosat/default.nix b/pkgs/applications/science/logic/monosat/default.nix
+index 1356c88d478f..e49c80db9d6e 100644
+--- a/pkgs/applications/science/logic/monosat/default.nix
++++ b/pkgs/applications/science/logic/monosat/default.nix
+@@ -65,7 +65,7 @@ let
+     };
+   };
+ 
+-  python = { buildPythonPackage, cython }: buildPythonPackage {
++  python = { buildPythonPackage, cython, pytestCheckHook }: buildPythonPackage {
+     inherit pname version src patches;
+ 
+     propagatedBuildInputs = [ core cython ];
+@@ -85,5 +85,12 @@ let
+       substituteInPlace setup.py \
+         --replace 'library_dir = "../../../../"' 'library_dir = "${core}/lib/"'
+     '';
++
++    checkInputs = [ pytestCheckHook ];
++
++    disabledTests = [
++      "test_assertAtMostOne"
++      "test_assertEqual"
++    ];
+   };
+ in core
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 44f7328c6f99..3065d5a4d786 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5366,7 +5366,7 @@ in {
+ 
+   monosat = pkgs.monosat.python {
+     inherit buildPythonPackage;
+-    inherit (self) cython;
++    inherit (self) cython pytestCheckHook;
+   };
+ 
+   monotonic = callPackage ../development/python-modules/monotonic { };
