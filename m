@@ -1,40 +1,81 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] esptool: 3.3 -> 3.3.1
-Date: Thu, 12 May 2022 09:30:25 +0000
-Message-ID: <172678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] esptool: 3.3 -> 3.3.1
+Date: Thu, 12 May 2022 09:30:26 +0000
+Message-ID: <172678.patch.70030a7ff3d5@nixpkgs.nixlore.dev>
+In-Reply-To: <172678@nixpkgs.nixlore.dev>
+References: <172678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172678/commits/70030a7ff3d5f46a57b52ac223f0aea23543072f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 https://github.com/espressif/esptool/releases/tag/v3.3.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172678
-base-commit: 12697a1621da942e4b12f864b3bdd57d9ddcbea0
+ pkgs/tools/misc/esptool/default.nix | 37 ++++++++++++++++++++++++-----
+ 1 file changed, 31 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/misc/esptool/default.nix b/pkgs/tools/misc/esptool/default.nix
+index e1ec37063dea..b4439363d4ad 100644
+--- a/pkgs/tools/misc/esptool/default.nix
++++ b/pkgs/tools/misc/esptool/default.nix
+@@ -2,19 +2,27 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "esptool";
+-  version = "3.3";
++  version = "3.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "espressif";
+     repo = "esptool";
+     rev = "v${version}";
+-    sha256 = "sha256-CmGie+M3AboOk8X+LkRhIxTRQZgDlklouzmz8kiIZuI=";
++    hash = "sha256-9WmiLji7Zoad5WIzgkpvkI9t96sfdkCtFh6zqVxF7qo=";
+   };
+ 
+-  checkInputs = with python3.pkgs;
+-    [ flake8 flake8-future-import flake8-import-order openssl ];
+-  propagatedBuildInputs = with python3.pkgs;
+-    [ pyserial pyaes ecdsa reedsolo bitstring cryptography ];
++  postPatch = ''
++    substituteInPlace test/test_imagegen.py \
++      --replace "sys.executable, ESPTOOL_PY" "ESPTOOL_PY"
++  '';
++
++  propagatedBuildInputs = with python3.pkgs; [
++    bitstring
++    cryptography
++    ecdsa
++    pyserial
++    reedsolo
++  ];
+ 
+   # wrapPythonPrograms will overwrite esptool.py with a bash script,
+   # but espefuse.py tries to import it. Since we don't add any binary paths,
+@@ -28,6 +36,23 @@ python3.pkgs.buildPythonApplication rec {
+     done
+   '';
+ 
++  checkInputs = with python3.pkgs; [
++    pyelftools
++  ];
++
++  # tests mentioned in `.github/workflows/test_esptool.yml`
++  checkPhase = ''
++    runHook preCheck
++
++    export ESPTOOL_PY=$out/bin/esptool.py
++    ${python3.interpreter} test/test_imagegen.py
++    ${python3.interpreter} test/test_espsecure.py
++    ${python3.interpreter} test/test_merge_bin.py
++    ${python3.interpreter} test/test_modules.py
++
++    runHook postCheck
++  '';
++
+   meta = with lib; {
+     description = "ESP8266 and ESP32 serial bootloader utility";
+     homepage = "https://github.com/espressif/esptool";
