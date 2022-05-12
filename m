@@ -1,17 +1,28 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: migrate to -fno-common
-Date: Sun, 08 May 2022 12:26:18 +0000
-Message-ID: <110571.c1120409768@nixpkgs.nixlore.dev>
-In-Reply-To: <110571@nixpkgs.nixlore.dev>
-References: <110571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nb: init at 5.7.8
+Date: Thu, 12 May 2022 17:45:57 +0000
+Message-ID: <110962.rc871656437@nixpkgs.nixlore.dev>
+In-Reply-To: <110962.patch.a53cddfeee18@nixpkgs.nixlore.dev>
+References: <110962@nixpkgs.nixlore.dev> <110962.patch.a53cddfeee18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110571#issuecomment-1120409768
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110962#discussion_r871656437
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Bah, there's a merge conflict, but if I try to merge in [aa8868c](https://github.com/NixOS/nixpkgs/commit/aa8868c7cca8d30706a68a876d048968c83e1cf1) (the output of `git merge-base origin/master origin/staging`), the PR pulls in a bunch of unrelated commits for some reason.
+> diff --git a/pkgs/tools/misc/nb/default.nix b/pkgs/tools/misc/nb/default.nix
+> @@ -0,0 +1,67 @@
+> +{ stdenv, lib, fetchFromGitHub, installShellFiles }:
+> +stdenv.mkDerivation rec {
+> +  version = "6.10.1";
+> +  pname = "nb";
 
-Rebasing should be used
+```suggestion
+{ stdenv, lib, fetchFromGitHub, installShellFiles }:
+
+stdenv.mkDerivation rec {
+  pname = "nb";
+  version = "6.10.1";
+```
