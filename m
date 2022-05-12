@@ -1,44 +1,39 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chatty: use makeShellWrapper
-Date: Thu, 12 May 2022 01:47:46 +0000
-Message-ID: <172646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chatty: use makeShellWrapper
+Date: Thu, 12 May 2022 01:47:47 +0000
+Message-ID: <172646.patch.dd493e970b1e@nixpkgs.nixlore.dev>
+In-Reply-To: <172646@nixpkgs.nixlore.dev>
+References: <172646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172646/commits/dd493e970b1e3b50239d498cecfec73f335cb1c6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-fallout of https://github.com/NixOS/nixpkgs/pull/172320
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-ZHF: #172160
-
-:warning: This conflicts with https://github.com/NixOS/nixpkgs/pull/172366.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172646
-base-commit: 143aa3e88ca9250520d323083191bdc91fb79ad7
+ .../networking/instant-messengers/chatty/default.nix           | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/chatty/default.nix b/pkgs/applications/networking/instant-messengers/chatty/default.nix
+index 2b8edf319cf3..95b6752e55b0 100644
+--- a/pkgs/applications/networking/instant-messengers/chatty/default.nix
++++ b/pkgs/applications/networking/instant-messengers/chatty/default.nix
+@@ -19,6 +19,7 @@
+ , libgcrypt
+ , libhandy
+ , libphonenumber
++, makeWrapper
+ , modemmanager
+ , olm
+ , pidgin
+@@ -52,7 +53,7 @@ stdenv.mkDerivation rec {
+     ninja
+     pkg-config
+     python3
+-    wrapGAppsHook
++    (wrapGAppsHook.override { makeBinaryWrapper = makeWrapper; })
+   ];
+ 
+   buildInputs = [
