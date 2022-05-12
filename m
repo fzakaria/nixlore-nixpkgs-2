@@ -1,42 +1,43 @@
-From: "wkral" <wkral@users.noreply.github.com>
+From: "William Kral" <william.kral@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pappl: fix build
-Date: Thu, 12 May 2022 23:33:26 +0000
-Message-ID: <172779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pappl: fix build
+Date: Thu, 12 May 2022 23:33:27 +0000
+Message-ID: <172779.patch.a99bf0ec5121@nixpkgs.nixlore.dev>
+In-Reply-To: <172779@nixpkgs.nixlore.dev>
+References: <172779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172779/commits/a99bf0ec51213ddaf931272bc4b89e7e39f9b9aa
 X-GitHub-Login: wkral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix build with patch from upcoming release.
-
-ZHF: #172160
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172779
-base-commit: f7a22851667ac89ac1863ede0d8c386fc6eb12a0
+ pkgs/applications/printing/pappl/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/applications/printing/pappl/default.nix b/pkgs/applications/printing/pappl/default.nix
+index 5df1d93f9c82..4c0bcfb4ed38 100644
+--- a/pkgs/applications/printing/pappl/default.nix
++++ b/pkgs/applications/printing/pappl/default.nix
+@@ -1,4 +1,5 @@
+ { lib, stdenv, fetchFromGitHub
++, fetchpatch
+ , avahi
+ , cups
+ , gnutls
+@@ -21,6 +22,14 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-FsmR0fFb9bU9G3oUyJU1eDLcoZ6OQ2//TINlPrW6lU0=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "file-offset-bits-64-linux.patch";
++      url = "https://github.com/michaelrsweet/pappl/commit/7ec4ce4331b6637c54a37943269e05d15ff6dd47.patch";
++      sha256 = "sha256-x5lriopWw6Mn2qjv19flsleEzPMHU4jYWRy0y6hTL5k=";
++    })
++  ];
++
+   outputs = [ "out" "dev" ];
+ 
+   nativeBuildInputs = [
