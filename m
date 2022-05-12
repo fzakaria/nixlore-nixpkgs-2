@@ -1,23 +1,15 @@
-From: "klemensn" <klemensn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: Package only built component units
-Date: Thu, 12 May 2022 12:46:19 +0000
-Message-ID: <172652.rc871335537@nixpkgs.nixlore.dev>
-In-Reply-To: <172652.rc871173140@nixpkgs.nixlore.dev>
-References: <172652@nixpkgs.nixlore.dev> <172652.rc871173140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esptool: 3.3 -> 3.3.1
+Date: Thu, 12 May 2022 12:47:24 +0000
+Message-ID: <172678.merged.1652359644@nixpkgs.nixlore.dev>
+In-Reply-To: <172678@nixpkgs.nixlore.dev>
+References: <172678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172652#discussion_r871335537
-X-GitHub-Login: klemensn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172678
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -35,7 +35,7 @@ let
->        "nss-lookup.target"
->        "nss-user-lookup.target"
->        "time-sync.target"
-> -    ] ++ (optionals cfg.package.withCryptsetup [
-> +    ] ++ (optionals systemd.withCryptsetup [
-
-This sounds reasonable, I'll update the commits.
+Merged into master as 1b6c072c803cd5f4b087dcbd5accadf88f8fc868.
