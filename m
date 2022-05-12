@@ -1,15 +1,16 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "Cogitri" <Cogitri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garage: fix build on Darwin
-Date: Thu, 12 May 2022 06:31:10 +0000
-Message-ID: <172610.c1124581334@nixpkgs.nixlore.dev>
-In-Reply-To: <172610@nixpkgs.nixlore.dev>
-References: <172610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commit: init at 3.2.0
+Date: Thu, 12 May 2022 06:34:58 +0000
+Message-ID: <172568.c1124583696@nixpkgs.nixlore.dev>
+In-Reply-To: <172568@nixpkgs.nixlore.dev>
+References: <172568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172610#issuecomment-1124581334
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172568#issuecomment-1124583696
+X-GitHub-Login: Cogitri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for fixing and merging.
+Thanks for the review, `wrapGAppsHook4` gets me every time :D 
+I don't mind renaming this, do you have suggestions? I don't really want to move this to `gnome.` since it's not a core application
