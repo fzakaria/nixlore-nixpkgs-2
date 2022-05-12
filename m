@@ -1,12 +1,12 @@
 From: "zaphar" <zaphar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lua: fix on darwin by using makeBinaryWrapper
-Date: Thu, 12 May 2022 21:17:53 +0000
-Message-ID: <172749.rc871817479@nixpkgs.nixlore.dev>
+Date: Thu, 12 May 2022 21:22:07 +0000
+Message-ID: <172749.rc871820014@nixpkgs.nixlore.dev>
 In-Reply-To: <172749.rc871798118@nixpkgs.nixlore.dev>
 References: <172749@nixpkgs.nixlore.dev> <172749.rc871798118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172749#discussion_r871817479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172749#discussion_r871820014
 X-GitHub-Login: zaphar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -    lua = lua5_4;
 > +    lua = lua5_3;
 
-Never mind, I was wrong about my test. I still had 5.3 there. When I went back to 5.4 a missing compat53 breaks it.
+Hrmmm... Looks like this is the problematic line perhaps? https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/lua-modules/generated-packages.nix#L263
+
+cc: @vcunat, I don't want to go messing with that line without understanding it's impact.
