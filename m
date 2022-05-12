@@ -1,23 +1,16 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "unfokus" <unfokus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nvidia-open: init at 515.43.04
-Date: Thu, 12 May 2022 18:47:28 +0000
-Message-ID: <172660.rc871704925@nixpkgs.nixlore.dev>
-In-Reply-To: <172660.patch.94f5bd2051f5@nixpkgs.nixlore.dev>
-References: <172660@nixpkgs.nixlore.dev> <172660.patch.94f5bd2051f5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk: fix missing immodules.cache
+Date: Thu, 12 May 2022 18:48:00 +0000
+Message-ID: <172616.c1125315662@nixpkgs.nixlore.dev>
+In-Reply-To: <172616@nixpkgs.nixlore.dev>
+References: <172616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172660#discussion_r871704925
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172616#issuecomment-1125315662
+X-GitHub-Login: unfokus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-> @@ -3,9 +3,7 @@
->  let
->    generic = args: let
->      imported = import ./generic.nix args;
-> -  in if lib.versionAtLeast args.version "391"
-> -    && stdenv.hostPlatform.system != "x86_64-linux" then null
-
-Well, or just delete it 😆 Doesn't seem to have broken anything, but would be nice to receive some comments from people who have touched nvidia_x11 before
+I tested the patch on my amd64 nixos-unstable desktop computer. Rebuilt every GTK application (because why not).
+Nothing broke and input methods work again. 👍
