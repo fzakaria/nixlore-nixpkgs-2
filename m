@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php81Packages.php-parallel-lint: fix the build
-Date: Thu, 12 May 2022 11:43:01 +0000
-Message-ID: <172681.r970705364@nixpkgs.nixlore.dev>
-In-Reply-To: <172681@nixpkgs.nixlore.dev>
-References: <172681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk: fix missing immodules.cache
+Date: Thu, 12 May 2022 11:48:31 +0000
+Message-ID: <172616.c1124894190@nixpkgs.nixlore.dev>
+In-Reply-To: <172616@nixpkgs.nixlore.dev>
+References: <172616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172681#pullrequestreview-970705364
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172616#issuecomment-1124894190
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This is something I partially did in https://github.com/NixOS/nixpkgs/pull/158098.
-
-I would give my :+1: if you add the missing hooks in the `installPhase`: `runHook preInstall` and `runHook postInstall`, for both packages.
+Should be gated to not break cross-compilation (or even better, use the application from the native platform). Ok with the first option though, I can look into fixing it properly later.
