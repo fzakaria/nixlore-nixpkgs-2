@@ -1,19 +1,17 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python310Packages.autobahn: adopt, populate passthru.extras-require
-Date: Thu, 12 May 2022 16:34:33 +0000
-Message-ID: <172113.r971133424@nixpkgs.nixlore.dev>
-In-Reply-To: <172113@nixpkgs.nixlore.dev>
-References: <172113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/_1password{,-gui}: use a static gid
+Date: Thu, 12 May 2022 17:17:51 +0000
+Message-ID: <172058.c1125239867@nixpkgs.nixlore.dev>
+In-Reply-To: <172058@nixpkgs.nixlore.dev>
+References: <172058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172113#pullrequestreview-971133424
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172058#issuecomment-1125239867
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Tested `magic-wormhole` and it works - thanks!
-
-Reviewed-by: asymmetric <asymmetric@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/862
