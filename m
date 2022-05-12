@@ -1,43 +1,36 @@
-From: "kira64xyz" <kira64xyz@users.noreply.github.com>
+From: "Ashley Chiara" <ashley@kira64.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yuzu-{ea,mainline}: {2690,992} -> {2725,1014}
-Date: Thu, 12 May 2022 19:30:06 +0000
-Message-ID: <172743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yuzu-{ea,mainline}: {2690,992} -> {2725,1014}
+Date: Thu, 12 May 2022 19:30:07 +0000
+Message-ID: <172743.patch.59a91ce15378@nixpkgs.nixlore.dev>
+In-Reply-To: <172743@nixpkgs.nixlore.dev>
+References: <172743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172743/commits/59a91ce153787a8bcff06fb877b93a7779257309
 X-GitHub-Login: kira64xyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-replace non-free CC BY-ND 3.0 icons with free ones, so we can host pre-built binaries
+replace non-free CC BY-ND 3.0 icons with free ones
 
 remove compat-list.json and pull from internet archive instead
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172743
-base-commit: 88be12e5ddb27415e4c6c5f632695a1c46680bdf
+ .../emulators/yuzu/compatibility-list.json    |    1 -
+ pkgs/applications/emulators/yuzu/default.nix  |   17 +-
+ pkgs/applications/emulators/yuzu/generic.nix  |   11 +-
+ pkgs/applications/emulators/yuzu/update.sh    |   18 -
+ .../emulators/yuzu/yuzu-free-icons.patch      | 1183 +++++++++++++++++
+ 5 files changed, 1203 insertions(+), 27 deletions(-)
+ delete mode 100644 pkgs/applications/emulators/yuzu/compatibility-list.json
+ create mode 100644 pkgs/applications/emulators/yuzu/yuzu-free-icons.patch
+
+[nixlore: this patch is 1380490 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/emulators/yuzu/compatibility-list.json b/pkgs/applications/emulators/yuzu/compatibility-list.json
+diff --git a/pkgs/applications/emulators/yuzu/default.nix b/pkgs/applications/emulators/yuzu/default.nix
+diff --git a/pkgs/applications/emulators/yuzu/generic.nix b/pkgs/applications/emulators/yuzu/generic.nix
+diff --git a/pkgs/applications/emulators/yuzu/update.sh b/pkgs/applications/emulators/yuzu/update.sh
+diff --git a/pkgs/applications/emulators/yuzu/yuzu-free-icons.patch b/pkgs/applications/emulators/yuzu/yuzu-free-icons.patch
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/59a91ce153787a8bcff06fb877b93a7779257309.patch
