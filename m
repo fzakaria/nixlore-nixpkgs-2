@@ -1,15 +1,34 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.monosat: disable failing tests
-Date: Thu, 12 May 2022 09:01:16 +0000
-Message-ID: <172641.merged.1652346076@nixpkgs.nixlore.dev>
-In-Reply-To: <172641@nixpkgs.nixlore.dev>
-References: <172641@nixpkgs.nixlore.dev>
+Subject: flutter:2.10.1->3.0.0
+Date: Thu, 12 May 2022 09:04:35 +0000
+Message-ID: <172673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172641
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172673
+X-GitHub-Login: NANASHI0X74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1919e181fb00d7620b586206efe938bd3fd1e67c.
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: flutter, dart
+
+current version: 2.10.1
+desired version: 3.0.0
+
+###### Notify maintainers
+
+maintainers: @ericdallo @babariviere @thiagokokada
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/172673
