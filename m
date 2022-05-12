@@ -1,36 +1,29 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] [21.11] curl: add patches for CVE-2022-27781 & CVE-2022-27782
-Date: Thu, 12 May 2022 00:31:43 +0000
-Message-ID: <172640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.monosat: disable failing tests
+Date: Thu, 12 May 2022 00:33:12 +0000
+Message-ID: <172641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172640
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172641
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ###### Description of changes
 
-https://curl.se/docs/CVE-2022-27781.html
-https://curl.se/docs/CVE-2022-27782.html
+ZHF: #172160
 
-Other issues listed in https://daniel.haxx.se/blog/2022/05/11/curl-7-83-1-it-burns/ don't affect 7.79.1. See #172576 for master.
+[According to Hydra](https://hydra.nixos.org/build/176187381/nixlog/3), tests are failing. Had to disable them.
 
-Do inspect these patches as the CVE-2022-27782 TLS one in particular needed some mangling.
-
-To aid testing, I've **temporarily** pushed two commits on here which:
- - enable the tests, cherry-picked from #170828
- - create a `curl-gnutls` top-level package, so that's easier to test.
-
-I'll discard those before I un-draft this PR.
+Not sure if that would be the best approach specially because of the way it is packaged, but I couldn't disable these tests without `pytestCheckHook`. Let me know what would be the best approach.
 
 ###### Things done
 
 - Built on platform(s)
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] x86_64-darwin
+  - [ ] x86_64-darwin
   - [ ] aarch64-darwin
 - [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
 - [ ] Tested, as applicable:
@@ -45,8 +38,8 @@ I'll discard those before I un-draft this PR.
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
   - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172640
-base-commit: 67e5b8dc8132b0bdc54a1c00ed5d14e781849ba8
+GitHub: https://github.com/NixOS/nixpkgs/pull/172641
+base-commit: 143aa3e88ca9250520d323083191bdc91fb79ad7
