@@ -1,34 +1,68 @@
-From: "zaphar" <zaphar@users.noreply.github.com>
+From: "traxys" <traxys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua: fix on darwin by using makeBinaryWrapper
+Subject: FFXIVLauncher
 Date: Thu, 12 May 2022 20:06:29 +0000
-Message-ID: <172749.c1125377589@nixpkgs.nixlore.dev>
-In-Reply-To: <172749@nixpkgs.nixlore.dev>
-References: <172749@nixpkgs.nixlore.dev>
+Message-ID: <172750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172749#issuecomment-1125377589
-X-GitHub-Login: zaphar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172750
+X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This cannot be considered complete yet but it appears to work for
-sile at least. There is an issue in the checkPhase that has something to do with libtexpdf that seems unrelated but I'm still digging into it.
+**Project description**
+Launcher for Final Fantasy XIV
+
+There is a Arch Linux PKGBUILD for example [here](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=xivlauncher)
+
+**First steps**
+
+```nix
+pkgs.buildDotnetModule rec {
+    pname = "FFXIVQuickLauncher";
+    version = "6.2.31";
+
+    src = pkgs.fetchgit {
+        url = "https://github.com/goatcorp/FFXIVQuickLauncher";
+        rev = version;
+        sha256 = "sha256-TZAn0AC6ovGylHLGE7EO9BCjbyDEBk7n/8+XaZzr27A=";
+        leaveDotGit = true;
+     };
+
+    projectFile = "src/XIVLauncher.Core/XIVLauncher.Core.csproj";
+
+    dotnetFlags = [ "--runtime linux-x64" ];
+    #dotnetBuildFlags = [ "--sc" ];
+
+    nativeBuildInputs = [ pkgs.git ];
+    runtimeDeps = [ pkgs.SDL2 ];
+
+    dotnet-sdk = pkgs.dotnetCorePackages.sdk_6_0;
+    dotnet-runtime = pkgs.dotnetCorePackages.runtime_6_0;
+
+    nugetDeps = ./xivdeps.nix;
+ }
+```
+
+This fails at runtime with 
 
 ```
-/nix/store/kmhw99yxbwgqai9v8b3rwb4nf31z1cml-lua-5.2.4/bin/lua: error loading module 'justenoughlibtexpdf' from file './core/justenoughlibtexpdf.so':
-	dlopen(./core/justenoughlibtexpdf.so, 0x0006): Library not loaded: /nix/store/q97r3hiic0jg6ks95xylazf9m21hd1wh-sile-0.12.5/lib/libtexpdf.0.dylib
-  Referenced from: /Users/zaphar/projects/nixpkgs/sile-0.12.5/core/justenoughlibtexpdf.so
-  Reason: tried: '/nix/store/q97r3hiic0jg6ks95xylazf9m21hd1wh-sile-0.12.5/lib/libtexpdf.0.dylib' (no such file), '/usr/local/lib/libtexpdf.0.dylib' (no such file), '/usr/lib/libtexpdf.0.dylib' (no such file)
-stack traceback:
-	[C]: in ?
-	[C]: in function 'require'
-	./core/libtexpdf-output.lua:1: in main chunk
-	[C]: in function 'require'
-	./core/sile.lua:78: in function 'init'
-	./sile:44: in main chunk
-	[C]: in ?
-Syntax Error: Document stream is empty
-make: *** [Makefile:1381: selfcheck] Error 1
-```
-cc: @alerque in case he knows the cause of the above.
+A fatal error was encountered. The library 'libhostpolicy.so' required to execute the application was not found in '/nix/store/yp2hd12wap9pz99yyhy3fybwm745ahhw-dotnet-runtime-6.0.4'.
+Failed to run as a self-contained app.
+  - The application was run as a self-contained app because '/nix/store/bdv1832m7wyd0af1169pxxnfw3pwn6nf-FFXIVQuickLauncher-6.2.31/lib/FFXIVQuickLauncher/XIVLauncher.Core.runtimeconfig.json' did not specify a framework.
+  - If this should be a framework-dependent app, specify the appropriate framework in '/nix/store/bdv1832m7wyd0af1169pxxnfw3pwn6nf-FFXIVQuickLauncher-6.2.31/lib/FFXIVQuickLauncher/XIVLauncher.Core.runtimeconfig.json'.
+  ```
+
+And I don't have enough CSharp experience to understand this.
+
+To generate `xivdeps.nix` you can download the source code of XIVLauncher, go into `src/XIVLauncher.Core/` and run `dotnet restore -r linux-x64 XIVLauncher.Core.csproj --packages ./nuget_tmp.packages`, followed by `nuget-to-nix ./nuget_tmp.packages > xivdeps.nix`. You can get both dependencies with `nix shell nixpkgs#dotnet-sdk nixpkgs#nuget-to-nix`.
+
+**Metadata**
+
+* homepage URL: https://goatcorp.github.io/
+* source URL: https://github.com/goatcorp/FFXIVQuickLauncher
+* license: GPLv3
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/172750
