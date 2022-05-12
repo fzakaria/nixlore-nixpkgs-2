@@ -1,48 +1,39 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] installation-cd: add more guest tools to NixOS graphical installation base
-Date: Thu, 12 May 2022 09:45:58 +0000
-Message-ID: <172668.c1124777213@nixpkgs.nixlore.dev>
-In-Reply-To: <172668@nixpkgs.nixlore.dev>
-References: <172668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pip-tools: fix aarch64-darwin build
+Date: Thu, 12 May 2022 09:47:41 +0000
+Message-ID: <172679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172668#issuecomment-1124777213
-X-GitHub-Login: ners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172679
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I built the [installation-cd-graphical-calamares-gnome](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-gnome.nix) image with the following contents:
-```nix
-{ config, pkgs, ... }:
-{
-  imports = [
-    <nixpkgs/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-gnome.nix>
-    <nixpkgs/nixos/modules/installer/cd-dvd/channel.nix>
-  ];
-}
-```
-I measured the closure and dependencies size with: `nix path-info -sS ./result`
-I measured the ISO output size with: `du --bytes ./result/iso/nixos-22.05pre-git-x86_64-linux.iso`
+###### Description of changes
 
-<table>
-<tr>
-	<th>
-	<th> Closure size
-	<th> Dependencies
-	<th> ISO output size
-<tr>
-	<th> Before change
-	<td> 2325202088 (2.3 GB)
-	<td> 9315972760 (9.3 GB)
-	<td> 2325200896 (2.3 GB)
-<tr>
-	<th> After change
-	<td> 2332755112 (2.3 GB)
-	<td> 9338300728 (9.3 GB)
-	<td> 2332753920 (2.3 GB)
-</table>
+###### Things done
 
-With this change, the size of the closure and the ISO increases by 7.553 MB.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I've introduced the change only in the graphical installer, where I expect the added convenience and beginner friendliness outweighs the size cost.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172679
+base-commit: 12697a1621da942e4b12f864b3bdd57d9ddcbea0
