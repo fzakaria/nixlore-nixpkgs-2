@@ -1,47 +1,52 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh-fzf-tab: fix Darwin build
-Date: Thu, 12 May 2022 05:20:02 +0000
-Message-ID: <172658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh-fzf-tab: fix Darwin build
+Date: Thu, 12 May 2022 05:20:03 +0000
+Message-ID: <172658.patch.d9163e4a030c@nixpkgs.nixlore.dev>
+In-Reply-To: <172658@nixpkgs.nixlore.dev>
+References: <172658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172658/commits/d9163e4a030cb0f637a2b6b2b879d6f4a72b68e7
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Old patch for Darwin is no longer needed, since the current version pulled in already includes it.
-
-The commit that includes this upstream is https://github.com/Aloxaf/fzf-tab/commit/a5b6c0f2a0ab619a4dd280811382c44524d416eb.
-
-ZHF: #172160
-
-Failing Hydra build: https://hydra.nixos.org/build/176050425
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Old patch for Darwin is no longer needed, since the current version
+pulled in already includes it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172658
-base-commit: 82440c9374f4de934e287476e2b3a4bbf837d98a
+ pkgs/shells/zsh/zsh-fzf-tab/darwin.patch | 11 -----------
+ pkgs/shells/zsh/zsh-fzf-tab/default.nix  |  2 --
+ 2 files changed, 13 deletions(-)
+ delete mode 100644 pkgs/shells/zsh/zsh-fzf-tab/darwin.patch
+
+diff --git a/pkgs/shells/zsh/zsh-fzf-tab/darwin.patch b/pkgs/shells/zsh/zsh-fzf-tab/darwin.patch
+deleted file mode 100644
+index 54b6ce26138a..000000000000
+--- a/pkgs/shells/zsh/zsh-fzf-tab/darwin.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+-diff --git a/modules/Src/aloxaf/fzftab.c b/modules/Src/aloxaf/fzftab.c
+-index 60b6330..91975d8 100644
+---- a/modules/Src/aloxaf/fzftab.c
+-+++ b/modules/Src/aloxaf/fzftab.c
+-@@ -1,6 +1,5 @@
+- #include "fzftab.mdh"
+- #include "fzftab.pro"
+--#include <malloc.h>
+- #include <stdarg.h>
+- #include <stdlib.h>
+- #include <sys/stat.h>
+diff --git a/pkgs/shells/zsh/zsh-fzf-tab/default.nix b/pkgs/shells/zsh/zsh-fzf-tab/default.nix
+index 029950b9bee6..be12ec147d5d 100644
+--- a/pkgs/shells/zsh/zsh-fzf-tab/default.nix
++++ b/pkgs/shells/zsh/zsh-fzf-tab/default.nix
+@@ -15,8 +15,6 @@ in stdenv.mkDerivation rec {
+ 
+   buildInputs = [ ncurses ];
+ 
+-  patches = lib.optionals stdenv.isDarwin [ ./darwin.patch ];
+-
+   postConfigure = ''
+     pushd modules
+     ./configure --disable-gdbm --without-tcsetpgrp
