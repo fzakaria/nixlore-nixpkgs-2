@@ -1,15 +1,15 @@
-From: "jyooru" <jyooru@users.noreply.github.com>
+From: "elizagamedev" <elizagamedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xorg server out of date.
-Date: Sat, 30 Apr 2022 05:09:22 +0000
-Message-ID: <150133.closed.1651295362@nixpkgs.nixlore.dev>
-In-Reply-To: <150133@nixpkgs.nixlore.dev>
-References: <150133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages."@prettier/plugin-xml": init at version 1.1.0
+Date: Thu, 12 May 2022 02:37:47 +0000
+Message-ID: <150346.closed.1652323067@nixpkgs.nixlore.dev>
+In-Reply-To: <150346@nixpkgs.nixlore.dev>
+References: <150346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150133
-X-GitHub-Login: jyooru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150346
+X-GitHub-Login: elizagamedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
