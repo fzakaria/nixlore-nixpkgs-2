@@ -1,39 +1,25 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "Gaelan" <Gaelan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mojave-gtk-theme: add update script
-Date: Thu, 12 May 2022 20:57:31 +0000
-Message-ID: <172758.patch.19d2c6f64d3a@nixpkgs.nixlore.dev>
-In-Reply-To: <172758@nixpkgs.nixlore.dev>
-References: <172758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fpc: fix build on aarch64
+Date: Thu, 12 May 2022 20:58:27 +0000
+Message-ID: <172747.rc871804648@nixpkgs.nixlore.dev>
+In-Reply-To: <172747.rc871803549@nixpkgs.nixlore.dev>
+References: <172747@nixpkgs.nixlore.dev> <172747.rc871803549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172758/commits/19d2c6f64d3a8e569d39f7faf44c6102c0974cd5
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172747#discussion_r871804648
+X-GitHub-Login: Gaelan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/mojave/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/development/compilers/fpc/default.nix b/pkgs/development/compilers/fpc/default.nix
+> @@ -17,7 +17,14 @@ stdenv.mkDerivation rec {
+>    # Patch paths for linux systems. Other platforms will need their own patches.
+>    patches = [
+>      ./mark-paths.patch # mark paths for later substitution in postPatch
+> -  ];
+> +  ] ++ lib.optional stdenv.isAarch64 (fetchpatch {
+> +    # backport upstream patch for aarch64 glibc 2.34
+> +    url = "https://gitlab.com/freepascal.org/fpc/source/-/commit/a20a7e3497bccf3415bf47ccc55f133eb9d6d6a0.patch";
 
-diff --git a/pkgs/data/themes/mojave/default.nix b/pkgs/data/themes/mojave/default.nix
-index d92a9f892211..e8e98ab0ebfe 100644
---- a/pkgs/data/themes/mojave/default.nix
-+++ b/pkgs/data/themes/mojave/default.nix
-@@ -16,6 +16,7 @@
- , opacityVariants ? [] # default to all
- , themeVariants ? [] # default to MacOS blue
- , wallpapers ? false
-+, gitUpdater
- }:
- 
- let
-@@ -114,6 +115,8 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
-+  passthru.updateScript = gitUpdater {inherit pname version; };
-+
-   meta = with lib; {
-     description = "Mac OSX Mojave like theme for GTK based desktop environments";
-     homepage = "https://github.com/vinceliuice/Mojave-gtk-theme";
+??
