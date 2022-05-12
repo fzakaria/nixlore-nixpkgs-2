@@ -1,67 +1,27 @@
-From: "bergkvist" <bergkvist@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: makeBinaryWrapper: Variable expansion at runtime
-Date: Thu, 12 May 2022 01:13:03 +0000
-Message-ID: <172583.c1124427700@nixpkgs.nixlore.dev>
-In-Reply-To: <172583@nixpkgs.nixlore.dev>
-References: <172583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioimaplib: disable python 3.10
+Date: Thu, 12 May 2022 01:18:34 +0000
+Message-ID: <172632.rc870870711@nixpkgs.nixlore.dev>
+In-Reply-To: <172632.patch.06b1d5f96c3b@nixpkgs.nixlore.dev>
+References: <172632@nixpkgs.nixlore.dev> <172632.patch.06b1d5f96c3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172583#issuecomment-1124427700
-X-GitHub-Login: bergkvist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172632#discussion_r870870711
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Starting point for wordexp input parser/validator written in bash:
-```bash
-validate_wordexp_input() {
-  local input
-  input=$1
+> diff --git a/pkgs/development/python-modules/aioimaplib/default.nix b/pkgs/development/python-modules/aioimaplib/default.nix
+> @@ -15,6 +17,9 @@
+>  buildPythonPackage rec {
+>    pname = "aioimaplib";
+>    version = "0.9.0";
+> +  format = "setuptools";
+> +
+> +  disabled = pythonOlder "3.5" || pythonAtLeast "3.10";
 
-  while [ "${#input}" -gt 0 ]; do
-    case "$input" in
-      # Unspecified behaviour
-      $'$@'*)  return 1;; # Unspecified behaviour
-      $'$*'*)  return 1;; # Unspecified behaviour
-      $'$#'*)  return 1;; # Unspecified behaviour
-      $'$?'*)  return 1;; # Unspecified behaviour
-      $'$-'*)  return 1;; # Unspecified behaviour
-      $'$$'*)  return 1;; # Unspecified behaviour
-      $'$!'*)  return 1;; # Unspecified behaviour
-      $'$0'*)  return 1;; # Unspecified behaviour
-      
-      # Bad characters
-      $'\n'*)  return 2;; # WRDE_BADCHAR
-      $'|'*)   return 2;; # WRDE_BADCHAR
-      $'&'*)   return 2;; # WRDE_BADCHAR
-      $';'*)   return 2;; # WRDE_BADCHAR
-      $'<'*)   return 2;; # WRDE_BADCHAR
-      $'>'*)   return 2;; # WRDE_BADCHAR
-      $'('*)   return 2;; # WRDE_BADCHAR
-      $')'*)   return 2;; # WRDE_BADCHAR
-      $'{'*)   return 2;; # WRDE_BADCHAR
-      $'}'*)   return 2;; # WRDE_BADCHAR
-
-      # More complex parsing
-      $'\\'*)  input=$(parse_backslash "$input") || return $? ;;
-      $'$'*)   input=$(parse_dollars "$input")   || return $? ;;
-      $'`'*)   input=$(parse_backtick "$input")  || return $? ;;
-      $'"'*)   input=$(parse_dquote "$input")    || return $? ;;
-      $'\''*)  input=$(parse_squote "$input")    || return $? ;;
-      $'~'*)   input=$(parse_tilde "$input")     || return $? ;;
-      $'*'*)   input=$(parse_glob "$input")      || return $? ;;
-      $'['*)   input=$(parse_glob "$input")      || return $? ;;
-      $'?'*)   input=$(parse_glob "$input")      || return $? ;;
-      *)       input="${input:1}";;
-    esac
-  done
-}
+```suggestion
+  # https://github.com/bamthomas/aioimaplib/issues/75
+  disabled = pythonOlder "3.5" || pythonAtLeast "3.10";
 ```
-Possible errors from wordexp:
-- `WRDE_BADCHAR` (build time)
-- `WRDE_BADVAL` (runtime only, if `WRDE_UNDEF` flag is set)
-- `WRDE_CMDSUB` (build time, if `WRDE_NOCMD` flag is set)
-- `WRDE_NOSPACE` (runtime only)
-- `WRDE_SYNTAX` (build time)
-
-Note that `WRDE_NOSPACE` is an out of memory error, so this can't be detected at build-time. `WRDE_BADVAL` also can't be detected at build time since it happens when you disallow missing variables and a variable is missing. All the other errors should be possible to detect at build time.
