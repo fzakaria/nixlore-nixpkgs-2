@@ -1,47 +1,101 @@
 From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/64] nixos/nginx: fix spelling and improve some wording
-Date: Thu, 12 May 2022 06:18:23 +0000
-Message-ID: <172663.patch.ff826593c48c@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/64] treewide: fix additional misspellings
+Date: Thu, 12 May 2022 06:18:24 +0000
+Message-ID: <172663.patch.3dbfd7346cae@nixpkgs.nixlore.dev>
 In-Reply-To: <172663@nixpkgs.nixlore.dev>
 References: <172663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172663/commits/ff826593c48c6cb336ba2ec6bac8f8356bd7a3e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172663/commits/3dbfd7346caefadafefd951db437a4dd00dfab8b
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/web-servers/nginx/vhost-options.nix       | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ nixos/modules/services/web-apps/mediawiki.nix                   | 2 +-
+ nixos/modules/services/web-servers/agate.nix                    | 2 +-
+ nixos/modules/services/web-servers/ttyd.nix                     | 2 +-
+ .../python/update-python-libraries/update-python-libraries.py   | 2 +-
+ pkgs/development/tools/analysis/eresi/default.nix               | 2 +-
+ pkgs/development/tools/build-managers/cmake/setup-hook.sh       | 2 +-
+ 6 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-index 2c77d6ee8162..0e1a7bfce46f 100644
---- a/nixos/modules/services/web-servers/nginx/vhost-options.nix
-+++ b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-@@ -44,8 +44,8 @@ with lib;
-         Note: this option overrides <literal>addSSL</literal>
-         and <literal>onlySSL</literal>.
+diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
+index 977b6f60b230..c18ea709db56 100644
+--- a/nixos/modules/services/web-apps/mediawiki.nix
++++ b/nixos/modules/services/web-apps/mediawiki.nix
+@@ -129,7 +129,7 @@ let
  
--        If you only want to set the addresses manually and not
--        the ports, take a look at <literal>listenAddresses</literal>
-+        If you want to set the addresses manually but not
-+        the ports, use <literal>listenAddresses</literal> instead.
-       '';
-     };
+       ## Set $wgCacheDirectory to a writable directory on the web server
+       ## to make your wiki go slightly faster. The directory should not
+-      ## be publically accessible from the web.
++      ## be publicly accessible from the web.
+       $wgCacheDirectory = "${cacheDir}";
  
-@@ -54,10 +54,10 @@ with lib;
+       # Site language code, should be one of the list in ./languages/data/Names.php
+diff --git a/nixos/modules/services/web-servers/agate.nix b/nixos/modules/services/web-servers/agate.nix
+index 3afdb561c0b0..913bf1bfc96c 100644
+--- a/nixos/modules/services/web-servers/agate.nix
++++ b/nixos/modules/services/web-servers/agate.nix
+@@ -43,7 +43,7 @@ in
+         type = types.listOf types.str;
+         description = ''
+           Domain name of this Gemini server, enables checking hostname and port
+-          in requests. (multiple occurences means basic vhosts)
++          in requests. (multiple occurrences means basic vhosts)
+         '';
+       };
  
-       description = ''
-         Listen addresses for this virtual host.
--        Compared to <literal>listen</literal> this only sets the addreses
--        and the ports are choosen automatically.
-+        Unlike <literal>listen</literal>, this sets the addresses
-+        but not the ports, which are chosen automatically.
+diff --git a/nixos/modules/services/web-servers/ttyd.nix b/nixos/modules/services/web-servers/ttyd.nix
+index 431509f7fd56..a4b908d454a8 100644
+--- a/nixos/modules/services/web-servers/ttyd.nix
++++ b/nixos/modules/services/web-servers/ttyd.nix
+@@ -163,7 +163,7 @@ in
+     assertions =
+       [ { assertion = cfg.enableSSL
+             -> cfg.certFile != null && cfg.keyFile != null && cfg.caFile != null;
+-          message = "SSL is enabled for ttyd, but no certFile, keyFile or caFile has been specefied."; }
++          message = "SSL is enabled for ttyd, but no certFile, keyFile or caFile has been specified."; }
+         { assertion = ! (cfg.interface != null && cfg.socket != null);
+           message = "Cannot set both interface and socket for ttyd."; }
+         { assertion = (cfg.username != null) == (cfg.passwordFile != null);
+diff --git a/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py b/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
+index 3843497d94e5..9df3c56bb057 100755
+--- a/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
++++ b/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
+@@ -248,7 +248,7 @@ FORMATS = {
+ }
  
--        Note: This option overrides <literal>enableIPv6</literal>
-+        Note: This option overrides <literal>enableIPv6</literal>.
-       '';
-       default = [];
-       example = [ "127.0.0.1" "::1" ];
+ def _determine_fetcher(text):
+-    # Count occurences of fetchers.
++    # Count occurrences of fetchers.
+     nfetchers = sum(text.count('src = {}'.format(fetcher)) for fetcher in FETCHERS.keys())
+     if nfetchers == 0:
+         raise ValueError("no fetcher.")
+diff --git a/pkgs/development/tools/analysis/eresi/default.nix b/pkgs/development/tools/analysis/eresi/default.nix
+index 158f6545b714..c55cc8d31959 100644
+--- a/pkgs/development/tools/analysis/eresi/default.nix
++++ b/pkgs/development/tools/analysis/eresi/default.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postPatch = ''
+-    # Two occurences of fprintf() with only two arguments, which should really
++    # Two occurrences of fprintf() with only two arguments, which should really
+     # be fputs().
+     #
+     # Upstream pull request: https://github.com/thorkill/eresi/pull/162
+diff --git a/pkgs/development/tools/build-managers/cmake/setup-hook.sh b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
+index 0d7abfb5f760..fe4b3ea4fcd6 100755
+--- a/pkgs/development/tools/build-managers/cmake/setup-hook.sh
++++ b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
+@@ -3,7 +3,7 @@ addCMakeParams() {
+ }
+ 
+ fixCmakeFiles() {
+-    # Replace occurences of /usr and /opt by /var/empty.
++    # Replace occurrences of /usr and /opt by /var/empty.
+     echo "fixing cmake files..."
+     find "$1" \( -type f -name "*.cmake" -o -name "*.cmake.in" -o -name CMakeLists.txt \) -print |
+         while read fn; do
