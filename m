@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mksquashfs uses $HOME
-Date: Fri, 29 Apr 2022 05:24:22 +0000
-Message-ID: <134327.c1112887674@nixpkgs.nixlore.dev>
-In-Reply-To: <134327@nixpkgs.nixlore.dev>
-References: <134327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildEnv: better warning and error messages
+Date: Thu, 12 May 2022 11:10:22 +0000
+Message-ID: <134215.c1124861485@nixpkgs.nixlore.dev>
+In-Reply-To: <134215@nixpkgs.nixlore.dev>
+References: <134215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134327#issuecomment-1112887674
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134215#issuecomment-1124861485
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/trouble-sleeping-problem-with-sleep-command/19101/7
