@@ -1,31 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] python310Packages.pip-requirements-parser: pretend version
-Date: Thu, 12 May 2022 14:56:11 +0000
-Message-ID: <172709.patch.24df3cd4b61e@nixpkgs.nixlore.dev>
-In-Reply-To: <172709@nixpkgs.nixlore.dev>
-References: <172709@nixpkgs.nixlore.dev>
+Subject: Re: makeBinaryWrapper: Variable expansion at runtime
+Date: Thu, 12 May 2022 15:01:45 +0000
+Message-ID: <172583.c1125104691@nixpkgs.nixlore.dev>
+In-Reply-To: <172583@nixpkgs.nixlore.dev>
+References: <172583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172709/commits/24df3cd4b61e492ac96f8456902616770764eced
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172583#issuecomment-1125104691
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pip-requirements-parser/default.nix          | 2 ++
- 1 file changed, 2 insertions(+)
+BTW, I think we don't have to worry about command substitution:
 
-diff --git a/pkgs/development/python-modules/pip-requirements-parser/default.nix b/pkgs/development/python-modules/pip-requirements-parser/default.nix
-index d4246d302a27..0693fbf4fde8 100644
---- a/pkgs/development/python-modules/pip-requirements-parser/default.nix
-+++ b/pkgs/development/python-modules/pip-requirements-parser/default.nix
-@@ -21,6 +21,8 @@ buildPythonPackage rec {
-     hash = "sha256-i4hw3tS4i2ek2JzcDiGo5aFFJ9J2JJ9MB5vxDhOilb0=";
-   };
- 
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-   dontConfigure = true;
- 
-   nativeBuildInputs = [
+```
+$ rg -- '--add-flags .*\$\(.*\)'
+pkgs/servers/zoneminder/default.nix
+192:        --add-flags "$perlFlags $out/libexec/$(basename $f)"
+
+pkgs/applications/virtualization/docker-slim/default.nix
+35:    wrapProgram "$out/bin/docker-slim" --add-flags '--state-path "$(pwd)"'
+
+pkgs/development/interpreters/cling/default.nix
+102:    --add-flags "$(cat "$compilerIncludeFlags")" \
+```
+
+So looking at it, there are no cases where command substitution this would be useful. What all those cases are doing is calculating something at **build** time (look at the examples above and it will be clear).
+
+Of course, maybe there is some cases using other `wrapProgram` flags. But I don't think we should care too much. This really seems that it would only complicate things, and also it seems to be a bad idea from performance perspective.
+
+So my conclusion: let's  use `WRDE_NOCMD` flag for now, and if we eventually see a case where command substitution will be useful we can revisit this later (but for me, maybe we should just leave those small cases to `wrapShellProgram` instead).
