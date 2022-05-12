@@ -1,25 +1,35 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Christian Albrecht" <christian.albrecht@mayflower.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] glibc: 2.34-115 -> 2.34-210
-Date: Thu, 12 May 2022 18:01:33 +0000
-Message-ID: <172729.patch.5a3e803bf3de@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] spirv-llvm-translator: fix duplicate makeFlags merge
+Date: Thu, 12 May 2022 18:01:34 +0000
+Message-ID: <172729.patch.9d8bbb544b43@nixpkgs.nixlore.dev>
 In-Reply-To: <172729@nixpkgs.nixlore.dev>
 References: <172729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172729/commits/5a3e803bf3de0e2132e450db86c3197ccc0f02ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172729/commits/9d8bbb544b43a1ba9eac7deab92195a297a17d4d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See
+https://github.com/NixOS/nixpkgs/pull/171656#issuecomment-1119263828
+
+there was a conflict with #162603 and a GitHub Action did a bad merge in 4cab9ae#diff-1aeab0da45b3afb6688d321042021a2ebad96758fc495d92aaadb50cc9aa22c7R28, adding a second makeFlags and breaking the build.
 ---
- .../libraries/glibc/2.34-master.patch.gz      | Bin 122816 -> 331458 bytes
- pkgs/development/libraries/glibc/common.nix   |   4 ++--
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/spirv-llvm-translator/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-[nixlore: this patch is 286458 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/libraries/glibc/2.34-master.patch.gz b/pkgs/development/libraries/glibc/2.34-master.patch.gz
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/5a3e803bf3de0e2132e450db86c3197ccc0f02ad.patch
+diff --git a/pkgs/development/compilers/spirv-llvm-translator/default.nix b/pkgs/development/compilers/spirv-llvm-translator/default.nix
+index 03a14ad9180d..b0ba8508fc35 100644
+--- a/pkgs/development/compilers/spirv-llvm-translator/default.nix
++++ b/pkgs/development/compilers/spirv-llvm-translator/default.nix
+@@ -25,8 +25,6 @@ stdenv.mkDerivation rec {
+ 
+   checkInputs = [ lit ];
+ 
+-  makeFlags = [ "llvm-spirv" ];
+-
+   cmakeFlags = [
+     "-DLLVM_INCLUDE_TESTS=ON"
+     "-DLLVM_DIR=${llvm_11.dev}"
