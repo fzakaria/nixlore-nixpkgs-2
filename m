@@ -1,37 +1,43 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "kira64xyz" <kira64xyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_6/6]_mobile-broadband-provider-info:_20220511_=E2=86=92_?= =?utf-8?q?20220725?=
-Date: Thu, 12 May 2022 19:25:42 +0000
-Message-ID: <172742.patch.41f40771488e@nixpkgs.nixlore.dev>
-In-Reply-To: <172742@nixpkgs.nixlore.dev>
-References: <172742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yuzu-{ea,mainline}: {2690,992} -> {2725,1014}
+Date: Thu, 12 May 2022 19:30:06 +0000
+Message-ID: <172743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172742/commits/41f40771488e99c914a3da5de086cf794242c6d7
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172743
+X-GitHub-Login: kira64xyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/mobile-broadband-provider-info/-/compare/20220511...20220725
----
- pkgs/data/misc/mobile-broadband-provider-info/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+replace non-free CC BY-ND 3.0 icons with free ones, so we can host pre-built binaries
 
-diff --git a/pkgs/data/misc/mobile-broadband-provider-info/default.nix b/pkgs/data/misc/mobile-broadband-provider-info/default.nix
-index 8f5ce0d02025..85f45ec516df 100644
---- a/pkgs/data/misc/mobile-broadband-provider-info/default.nix
-+++ b/pkgs/data/misc/mobile-broadband-provider-info/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mobile-broadband-provider-info";
--  version = "20220511";
-+  version = "20220725";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-dfk+iGZh8DWYMsPigjyvqG505AgEJbjOCpw7DQqyp3Q=";
-+    sha256 = "sha256-SEWuAcKH8t+wIrxi1ZoUiHP/xKZz9RAgViZXQm1jKs0=";
-   };
- 
-   nativeBuildInputs = [
+remove compat-list.json and pull from internet archive instead
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172743
+base-commit: 88be12e5ddb27415e4c6c5f632695a1c46680bdf
