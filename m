@@ -1,68 +1,41 @@
-From: "traxys" <traxys@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: FFXIVLauncher
-Date: Thu, 12 May 2022 20:06:29 +0000
-Message-ID: <172750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3.pkgs.phik: fix build
+Date: Thu, 12 May 2022 20:08:54 +0000
+Message-ID: <172751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172750
-X-GitHub-Login: traxys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172751
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Launcher for Final Fantasy XIV
+Closes: #172420
 
-There is a Arch Linux PKGBUILD for example [here](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=xivlauncher)
+###### Description of changes
 
-**First steps**
+###### Things done
 
-```nix
-pkgs.buildDotnetModule rec {
-    pname = "FFXIVQuickLauncher";
-    version = "6.2.31";
-
-    src = pkgs.fetchgit {
-        url = "https://github.com/goatcorp/FFXIVQuickLauncher";
-        rev = version;
-        sha256 = "sha256-TZAn0AC6ovGylHLGE7EO9BCjbyDEBk7n/8+XaZzr27A=";
-        leaveDotGit = true;
-     };
-
-    projectFile = "src/XIVLauncher.Core/XIVLauncher.Core.csproj";
-
-    dotnetFlags = [ "--runtime linux-x64" ];
-    #dotnetBuildFlags = [ "--sc" ];
-
-    nativeBuildInputs = [ pkgs.git ];
-    runtimeDeps = [ pkgs.SDL2 ];
-
-    dotnet-sdk = pkgs.dotnetCorePackages.sdk_6_0;
-    dotnet-runtime = pkgs.dotnetCorePackages.runtime_6_0;
-
-    nugetDeps = ./xivdeps.nix;
- }
-```
-
-This fails at runtime with 
-
-```
-A fatal error was encountered. The library 'libhostpolicy.so' required to execute the application was not found in '/nix/store/yp2hd12wap9pz99yyhy3fybwm745ahhw-dotnet-runtime-6.0.4'.
-Failed to run as a self-contained app.
-  - The application was run as a self-contained app because '/nix/store/bdv1832m7wyd0af1169pxxnfw3pwn6nf-FFXIVQuickLauncher-6.2.31/lib/FFXIVQuickLauncher/XIVLauncher.Core.runtimeconfig.json' did not specify a framework.
-  - If this should be a framework-dependent app, specify the appropriate framework in '/nix/store/bdv1832m7wyd0af1169pxxnfw3pwn6nf-FFXIVQuickLauncher-6.2.31/lib/FFXIVQuickLauncher/XIVLauncher.Core.runtimeconfig.json'.
-  ```
-
-And I don't have enough CSharp experience to understand this.
-
-To generate `xivdeps.nix` you can download the source code of XIVLauncher, go into `src/XIVLauncher.Core/` and run `dotnet restore -r linux-x64 XIVLauncher.Core.csproj --packages ./nuget_tmp.packages`, followed by `nuget-to-nix ./nuget_tmp.packages > xivdeps.nix`. You can get both dependencies with `nix shell nixpkgs#dotnet-sdk nixpkgs#nuget-to-nix`.
-
-**Metadata**
-
-* homepage URL: https://goatcorp.github.io/
-* source URL: https://github.com/goatcorp/FFXIVQuickLauncher
-* license: GPLv3
-* platforms: linux
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/172750
+GitHub: https://github.com/NixOS/nixpkgs/pull/172751
+base-commit: 66e01d3478b3fafdbb627485fa9cd60d5e0e0bf4
