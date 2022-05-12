@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: enable tests
-Date: Thu, 12 May 2022 21:09:19 +0000
-Message-ID: <170828.c1125425491@nixpkgs.nixlore.dev>
-In-Reply-To: <170828@nixpkgs.nixlore.dev>
-References: <170828@nixpkgs.nixlore.dev>
+Subject: Re: NixOS: Bluetooth not working (seems to be a bluez issue)
+Date: Thu, 12 May 2022 22:24:21 +0000
+Message-ID: <170573.c1125473579@nixpkgs.nixlore.dev>
+In-Reply-To: <170573@nixpkgs.nixlore.dev>
+References: <170573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170828#issuecomment-1125425491
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170573#issuecomment-1125473579
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-re: the speed, the most fruitful thing could be finding the tests which take some time to do precisely nothing because they fail to find a tool they need and figuring out why.
+Sadly `systemd.targets."bluetooth".after` does not solve the problem if you [erase the whole root at boot time](https://grahamc.com/blog/erase-your-darlings) and have `/var/lib/bluetooth` be a symlink to a persisted location instead. Apparently there should be an environment variable for specifying the state directory but I haven't found a good way to set that on NixOS yet.
