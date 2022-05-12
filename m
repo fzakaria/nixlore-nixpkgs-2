@@ -1,15 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python39Packages.clickgen: 1.1.9 -> 1.2.0, mark as broken on darwin
-Date: Thu, 12 May 2022 13:09:06 +0000
-Message-ID: <172436.merged.1652360946@nixpkgs.nixlore.dev>
-In-Reply-To: <172436@nixpkgs.nixlore.dev>
-References: <172436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_17: 1.17.9 -> 1.17.10
+Date: Thu, 12 May 2022 13:13:26 +0000
+Message-ID: <172553.r970826758@nixpkgs.nixlore.dev>
+In-Reply-To: <172553@nixpkgs.nixlore.dev>
+References: <172553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172553#pullrequestreview-970826758
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6195a9ff0cb085c193f3b19f825955cd23a6f6e5.
+Approved.
+
+@zowoq
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
