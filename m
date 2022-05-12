@@ -1,38 +1,21 @@
-From: =?utf-8?q?Llu=C3=ADs_Batlle_i_Rossell?= <viric@viric.name>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] srb2: 2.2.8 -> 2.2.10
-Date: Thu, 12 May 2022 21:04:48 +0000
-Message-ID: <172761.patch.8085bbe67be3@nixpkgs.nixlore.dev>
-In-Reply-To: <172761@nixpkgs.nixlore.dev>
-References: <172761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] modemmanager: 1.18.6 -> 1.18.10
+Date: Thu, 12 May 2022 21:05:52 +0000
+Message-ID: <172742.c1125422972@nixpkgs.nixlore.dev>
+In-Reply-To: <172742@nixpkgs.nixlore.dev>
+References: <172742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172761/commits/8085bbe67be3c031716f263045242921101ebaed
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172742#issuecomment-1125422972
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/srb2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hmm, what does this mean for us:
 
-diff --git a/pkgs/games/srb2/default.nix b/pkgs/games/srb2/default.nix
-index 76800ba2ece8..ff5e0f430362 100644
---- a/pkgs/games/srb2/default.nix
-+++ b/pkgs/games/srb2/default.nix
-@@ -31,13 +31,13 @@ assets_optional = fetchurl {
- 
- in stdenv.mkDerivation rec {
-   pname = "srb2";
--  version = "2.2.8";
-+  version = "2.2.10";
- 
-   src = fetchFromGitHub {
-     owner = "STJr";
-     repo = "SRB2";
-     rev = "SRB2_release_${version}";
--    sha256 = "10prk617pbxkpiyybwwjzv425pkjczfqdb8pxwfyq91aa2rg0kl8";
-+    sha256 = "03388n094d2yr5si6ngnggbqhm8b2l0s0qvfnkz49li9bd6a81gg";
-   };
- 
-   nativeBuildInputs = [
+>   * A new connection status dispatcher setup is provided, where users can provide custom scripts that will be called on bearer connect/disconnect events. This dispatcher will make the netifd integration in openwrt work much better, as we'll be able to report network-initiated disconnections cleanly to netifd.
+> 
+>     There are no default connection status dispatcher scripts installed, but it's suggested distributions make sure the following directories exist:
+>       - ${sysconfdir}/ModemManager/connection.d/
+>       - ${libdir}/ModemManager/connection.d/
