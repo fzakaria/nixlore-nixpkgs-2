@@ -1,27 +1,25 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapidsvn: fix the build
-Date: Thu, 12 May 2022 10:15:59 +0000
-Message-ID: <172540.rc871207568@nixpkgs.nixlore.dev>
-In-Reply-To: <172540.rc871196651@nixpkgs.nixlore.dev>
-References: <172540@nixpkgs.nixlore.dev> <172540.rc871196651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dovecot: 2.3.18 -> 2.3.19
+Date: Thu, 12 May 2022 10:17:28 +0000
+Message-ID: <172306.c1124816198@nixpkgs.nixlore.dev>
+In-Reply-To: <172306@nixpkgs.nixlore.dev>
+References: <172306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172540#discussion_r871207568
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172306#issuecomment-1124816198
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/rapidsvn/default.nix b/pkgs/applications/version-management/rapidsvn/default.nix
-> @@ -9,19 +9,36 @@ stdenv.mkDerivation rec {
-> [...]
-> +    (fetchpatch {
-> +      url = "https://github.com/RapidSVN/RapidSVN/pull/44/commits/92927af764f92b3731333ed3dba637f98611167a.patch";
-> +      hash = "sha256-4PdShGcfFwxjdI3ygbnKFAa8l9dGERq/xSl54WisgKM=";
-> +    })
-> +    (fetchpatch {
-> +      url = "https://github.com/RapidSVN/RapidSVN/pull/44/commits/3e375f11d94cb8faddb8b7417354a9fb51f304ec.patch";
-> +      hash = "sha256-BUpCMEH7jctOLtJktDUE52bxexfLemLItZ0IgdAnq9g=";
-> +    })
+Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
 
-I have no preference either way (I do not use the package myself, I just saw it was broken). I took a quick look at what other distributions do and it looks like Fedora is using `master`. I will try to do the update to see what happen.
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.11
+git worktree add -d .worktree/backport-172306-to-release-21.11 origin/release-21.11
+cd .worktree/backport-172306-to-release-21.11
+git checkout -b backport-172306-to-release-21.11
+ancref=$(git merge-base f419dc5763c2b3c5580e396dea065b6d8b58ee27 20020f7c111c168f7a160e1454fc5ea3bf35486b)
+git cherry-pick -x $ancref..20020f7c111c168f7a160e1454fc5ea3bf35486b
+```
