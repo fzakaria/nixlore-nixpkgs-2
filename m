@@ -1,8 +1,8 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dashpay: remove
-Date: Thu, 12 May 2022 15:46:15 +0000
-Message-ID: <172699.closed.1652370375@nixpkgs.nixlore.dev>
+Date: Thu, 12 May 2022 15:46:21 +0000
+Message-ID: <172699.reopened.1652370381@nixpkgs.nixlore.dev>
 In-Reply-To: <172699@nixpkgs.nixlore.dev>
 References: <172699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
