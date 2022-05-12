@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_17: 1.17.9 -> 1.17.10
-Date: Thu, 12 May 2022 13:15:12 +0000
-Message-ID: <172553.merged.1652361312@nixpkgs.nixlore.dev>
-In-Reply-To: <172553@nixpkgs.nixlore.dev>
-References: <172553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] make{,Binary}Wrapper: some cleanups
+Date: Thu, 12 May 2022 13:16:22 +0000
+Message-ID: <172366.rc871368034@nixpkgs.nixlore.dev>
+In-Reply-To: <172366.rc871354066@nixpkgs.nixlore.dev>
+References: <172366@nixpkgs.nixlore.dev> <172366.rc871354066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172553
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172366#discussion_r871368034
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as bee3e742effa0932bda95f2134c8846687318a3b.
+> diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+> @@ -71,7 +71,13 @@ with pkgs;
+> [...]
+> -  makeWrapper = callPackage ./make-wrapper {};
+> +  makeWrapper = callPackage ./make-wrapper { };
+> +  makeBinaryWrapper = callPackage ./make-binary-wrapper {
+> +    makeBinaryWrapper = pkgs.makeBinaryWrapper.override {
+> +      sanitizers = pkgs.lib.optionals (! (pkgs.stdenv.isDarwin && pkgs.stdenv.isAarch64))
+> +        [ "undefined" "address" ];
+> +    };
+> +  };
+
+Do you mean why we want sanitizers, or why we want them for tests only?
