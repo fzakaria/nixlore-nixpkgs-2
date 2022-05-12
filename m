@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] make{,Binary}Wrapper: some cleanups
-Date: Thu, 12 May 2022 18:01:19 +0000
-Message-ID: <172366.rc871668739@nixpkgs.nixlore.dev>
+Date: Thu, 12 May 2022 18:01:57 +0000
+Message-ID: <172366.rc871669265@nixpkgs.nixlore.dev>
 In-Reply-To: <172366.rc871354066@nixpkgs.nixlore.dev>
 References: <172366@nixpkgs.nixlore.dev> <172366.rc871354066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172366#discussion_r871668739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172366#discussion_r871669265
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +  };
 
-Why they are tests only and why they are needed to be ovewritten here. That would make the code a lot more understandable.
+You already added a comment. Great.
