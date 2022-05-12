@@ -1,27 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk: fix missing immodules.cache
-Date: Thu, 12 May 2022 12:15:42 +0000
-Message-ID: <172616.rc871305604@nixpkgs.nixlore.dev>
-In-Reply-To: <172616.patch.8e8577806de0@nixpkgs.nixlore.dev>
-References: <172616@nixpkgs.nixlore.dev> <172616.patch.8e8577806de0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nvidia-open: init at 515.43.04
+Date: Thu, 12 May 2022 12:16:03 +0000
+Message-ID: <172660.c1124918455@nixpkgs.nixlore.dev>
+In-Reply-To: <172660@nixpkgs.nixlore.dev>
+References: <172660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172616#discussion_r871305604
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172660#issuecomment-1124918455
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-> @@ -189,7 +189,10 @@ stdenv.mkDerivation rec {
->      patchShebangs ''${files[@]}
->    '';
->  
-> -  postInstall = lib.optionalString (!stdenv.isDarwin) ''
-> +  postInstall = ''
-> +    GTK_PATH="''${out:?}/lib/gtk-3.0/3.0.0/immodules/" ''${dev:?}/bin/gtk-query-immodules-3.0 > "''${out:?}/lib/gtk-3.0/3.0.0/immodules.cache"
-> +  '' + lib.optionalString (!stdenv.isDarwin) ''
-> +
+> But mostly useless as users have to extract the userland drivers locally anyway
 
-```suggestion
-```
+Agreed. I pray that userland be released some time too
+
+
+EDIT: We don't want to run runfiles on hydra anyway
