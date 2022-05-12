@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] salt: 3004.1 - bugfixes
-Date: Thu, 12 May 2022 16:01:45 +0000
-Message-ID: <172129.c1125170252@nixpkgs.nixlore.dev>
-In-Reply-To: <172129@nixpkgs.nixlore.dev>
-References: <172129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.mkDerivation: show test outputs as they happen
+Date: Thu, 12 May 2022 16:06:40 +0000
+Message-ID: <172365.c1125175295@nixpkgs.nixlore.dev>
+In-Reply-To: <172365@nixpkgs.nixlore.dev>
+References: <172365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172129#issuecomment-1125170252
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172365#issuecomment-1125175295
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If that is possible it would be preferred.
+Sure, depending on the test suite. Spammy is, however, a trend with the decisions taken in `generic-builder.nix` (e.g. high Cabal configure verbosity).
