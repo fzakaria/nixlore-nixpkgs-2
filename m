@@ -1,53 +1,45 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "cideM" <cideM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] phpPackages.php-parallel-lint: 1.0.0 -> 1.3.2
-Date: Thu, 12 May 2022 10:06:15 +0000
-Message-ID: <172681.patch.74240cf17626@nixpkgs.nixlore.dev>
-In-Reply-To: <172681@nixpkgs.nixlore.dev>
-References: <172681@nixpkgs.nixlore.dev>
+Subject: Re: dotnet-sdk_3 broken build
+Date: Thu, 12 May 2022 10:08:32 +0000
+Message-ID: <172558.c1124808221@nixpkgs.nixlore.dev>
+In-Reply-To: <172558@nixpkgs.nixlore.dev>
+References: <172558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172681/commits/74240cf1762616aa7090840fc7df8e0bfcabade8
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172558#issuecomment-1124808221
+X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has been modified to the advised fork which seems to be manaed
-by known members of the PHP community.
----
- .../php-packages/php-parallel-lint/default.nix            | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+I think this issue should be renamed to indicate that it's DotNet SDK that's broken. I think that gets more attention than some Azure thing.
 
-diff --git a/pkgs/development/php-packages/php-parallel-lint/default.nix b/pkgs/development/php-packages/php-parallel-lint/default.nix
-index d0335142490e..be1736b53910 100644
---- a/pkgs/development/php-packages/php-parallel-lint/default.nix
-+++ b/pkgs/development/php-packages/php-parallel-lint/default.nix
-@@ -1,16 +1,16 @@
- { mkDerivation, fetchFromGitHub, makeWrapper, lib, php }:
- let
-   pname = "php-parallel-lint";
--  version = "1.0.0";
-+  version = "1.3.2";
- in
- mkDerivation {
-   inherit pname version;
+I ran a `git bisect` and the offending commit appears to be 4f55f016f5fe90aedeaa627f629bc095f4ea2ee0 which switched the top level `icu` from `icu70 -> icu71`. Indeed, if I change the derivation for DotNet SDK it works if I then run `nix-build -A dotnet-sdk_3 .
+`
+
+```
+diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
+index 4a30107bbec..e44dd129977 100644
+--- a/pkgs/development/compilers/dotnet/build-dotnet.nix
++++ b/pkgs/development/compilers/dotnet/build-dotnet.nix
+@@ -11,7 +11,7 @@ assert builtins.elem type [ "aspnetcore" "runtime" "sdk"];
+ , writeText
+ , libunwind
+ , openssl
+-, icu
++, icu70
+ , libuuid
+ , zlib
+ , curl
+@@ -40,7 +40,7 @@ in stdenv.mkDerivation rec {
+     zlib
  
-   src = fetchFromGitHub {
--    owner = "JakubOnderka";
-+    owner = "php-parallel-lint";
-     repo = "PHP-Parallel-Lint";
-     rev = "v${version}";
--    sha256 = "16nv8yyk2z3l213dg067l6di4pigg5rd8yswr5xgd18jwbys2vnw";
-+    sha256 = "sha256-pTHH19HwqyOj5pSmH7l0JlntNVtMdu4K9Cl+qyrrg9U=";
-   };
- 
-   nativeBuildInputs = [
-@@ -38,7 +38,7 @@ mkDerivation {
-   meta = with lib; {
-     description = "Tool to check syntax of PHP files faster than serial check with fancier output";
-     license = licenses.bsd2;
--    homepage = "https://github.com/JakubOnderka/PHP-Parallel-Lint";
-+    homepage = "https://github.com/php-parallel-lint/PHP-Parallel-Lint";
-     maintainers = with maintainers; [ jtojnar ] ++ teams.php.members;
-   };
- }
+     curl
+-    icu
++    icu70
+     libunwind
+     libuuid
+     openssl
+```
+
+I'm not sure if this is something that should be committed or if there are issues with using a different `icu` lib.
