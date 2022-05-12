@@ -1,41 +1,23 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "zaphar" <zaphar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cuneiform: add -fcommon workaround
-Date: Thu, 12 May 2022 21:34:24 +0000
-Message-ID: <172766.patch.38d8148d11da@nixpkgs.nixlore.dev>
-In-Reply-To: <172766@nixpkgs.nixlore.dev>
-References: <172766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua: fix on darwin by using makeBinaryWrapper
+Date: Thu, 12 May 2022 21:35:10 +0000
+Message-ID: <172749.rc871828314@nixpkgs.nixlore.dev>
+In-Reply-To: <172749.rc871798118@nixpkgs.nixlore.dev>
+References: <172749@nixpkgs.nixlore.dev> <172749.rc871798118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172766/commits/38d8148d11dab44040e4f42c09de008bf89fa278
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172749#discussion_r871828314
+X-GitHub-Login: zaphar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Workaround build failure on -fno-common toolchains like upstream
-gcc-10. Otherwise build fails as:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10251,7 +10251,7 @@ with pkgs;
+>    silc_server = callPackage ../servers/silc-server { };
+>  
+>    sile = callPackage ../tools/typesetting/sile {
+> -    lua = lua5_4;
+> +    lua = lua5_3;
 
-    ld: cgminer-driver-modminer.o:/build/source/miner.h:285:
-      multiple definition of `bitforce_drv'; cgminer-cgminer.o:/build/source/miner.h:285:
-      first defined here
----
- pkgs/tools/graphics/cuneiform/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/tools/graphics/cuneiform/default.nix b/pkgs/tools/graphics/cuneiform/default.nix
-index beaf2c1f213d..ac777051d10a 100644
---- a/pkgs/tools/graphics/cuneiform/default.nix
-+++ b/pkgs/tools/graphics/cuneiform/default.nix
-@@ -20,6 +20,12 @@ stdenv.mkDerivation {
-   })
-   ];
- 
-+  # Workaround build failure on -fno-common toolchains like upstream
-+  # gcc-10. Otherwise build fails as:
-+  #   ld: CMakeFiles/rbal.dir/src/statsearchbl.cpp.o:(.bss+0x0):
-+  #     multiple definition of `minrow'; CMakeFiles/rbal.dir/src/linban.c.o:(.bss+0xa3a): first defined here
-+  NIX_CFLAGS_COMPILE = "-fcommon";
-+
-   postPatch = ''
-     rm cuneiform_src/Kern/hhh/tigerh/h/strings.h
-   '';
+I've reverted this change and now it seems to be working. Not sure why exactly but I think we can close this unless it crops up again for some reason.
