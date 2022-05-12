@@ -1,28 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nvidia-open: init at 515.43.04
-Date: Thu, 12 May 2022 06:47:53 +0000
-Message-ID: <172660.rc871006102@nixpkgs.nixlore.dev>
-In-Reply-To: <172660.patch.e84828b97336@nixpkgs.nixlore.dev>
-References: <172660@nixpkgs.nixlore.dev> <172660.patch.e84828b97336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_18: 1.18.1 -> 1.18.2
+Date: Thu, 12 May 2022 06:48:00 +0000
+Message-ID: <172559.r970334070@nixpkgs.nixlore.dev>
+In-Reply-To: <172559@nixpkgs.nixlore.dev>
+References: <172559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172660#discussion_r871006102
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172559#pullrequestreview-970334070
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -348,15 +356,17 @@ in
->        ++ optional (nvidia_x11.persistenced != null && config.virtualisation.docker.enableNvidia)
->          "L+ /run/nvidia-docker/extras/bin/nvidia-persistenced - - - - ${nvidia_x11.persistenced}/origBin/nvidia-persistenced";
->  
-> -    boot.extraModulePackages = [ nvidia_x11.bin ];
-> +    boot.extraModulePackages = if cfg.open then [ nvidia_x11.open ] else [ nvidia_x11.bin ];
+Approved.
 
-So, just to make sure if I understand:
--  `.out` comes from the runfiel and contains userspace drivers and the `.bin` firmware?
-- `.bin` output contains the `.ko` modules?
-- `.open` passthru contains the same `.ko` modules but built from source?
+I tested this PR on an x86_64 NixOS master and did not encounter issues using go_1_18 to build grafana, victoriametrics, prometheus-node-exporter, prometheus-statsd-exporter, lego.
 
-Is it explained somewhere in the expression?
+Reviewed-by: ivan <ivan@users.noreply.github.com>
