@@ -1,39 +1,65 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.pallets-sphinx-theme: init at 2.0.2
-Date: Thu, 12 May 2022 18:07:16 +0000
-Message-ID: <172731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.pallets-sphinx-themes: init at 2.0.2
+Date: Thu, 12 May 2022 18:07:17 +0000
+Message-ID: <172731.patch.a698615e1d02@nixpkgs.nixlore.dev>
+In-Reply-To: <172731@nixpkgs.nixlore.dev>
+References: <172731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172731/commits/a698615e1d023dc57417d2ce5317d8c8c2f7d97c
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172731
-base-commit: ac5307d85ad525cb964335a4c884fe7786ac836a
+ .../pallets-sphinx-themes/default.nix         | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pallets-sphinx-themes/default.nix
+
+diff --git a/pkgs/development/python-modules/pallets-sphinx-themes/default.nix b/pkgs/development/python-modules/pallets-sphinx-themes/default.nix
+new file mode 100644
+index 000000000000..463ba1c0667e
+--- /dev/null
++++ b/pkgs/development/python-modules/pallets-sphinx-themes/default.nix
+@@ -0,0 +1,26 @@
++{ lib, buildPythonPackage, fetchFromGitHub, sphinx, packaging }:
++
++buildPythonPackage rec {
++  pname = "pallets-sphinx-themes";
++  version = "2.0.2";
++
++  src = fetchFromGitHub {
++    owner = "pallets";
++    repo = "pallets-sphinx-themes";
++    rev = version;
++    sha256 = "0nvznv6abmkkda2fahydd4rykd94rmz74hx5aypv6j22zvf5pj8b";
++  };
++
++  propagatedBuildInputs = [ packaging sphinx ];
++
++  pythonImportsCheck = [ "pallets_sphinx_themes" ];
++
++  doCheck = false;
++
++  meta = with lib; {
++    homepage = "https://github.com/pallets/pallets-sphinx-themes";
++    description = "Sphinx theme for Pallets projects";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ kaction ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 50f6b135663e..a139c03c8b48 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6470,6 +6470,8 @@ in {
+ 
+   palettable = callPackage ../development/python-modules/palettable { };
+ 
++  pallets-sphinx-themes = callPackage ../development/python-modules/pallets-sphinx-themes { };
++
+   pamela = callPackage ../development/python-modules/pamela { };
+ 
+   pamqp = callPackage ../development/python-modules/pamqp { };
