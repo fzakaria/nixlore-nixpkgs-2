@@ -1,44 +1,40 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Reorg Nixpkgs --- rip off bandaid approach
-Date: Thu, 12 May 2022 03:40:54 +0000
-Message-ID: <172008.c1124498539@nixpkgs.nixlore.dev>
+Date: Thu, 12 May 2022 07:28:58 +0000
+Message-ID: <172008.c1124629719@nixpkgs.nixlore.dev>
 In-Reply-To: <172008@nixpkgs.nixlore.dev>
 References: <172008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172008#issuecomment-1124498539
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172008#issuecomment-1124629719
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-  > I think we need to expose all the functions we callPackage on their own.
+@tomberek Looks nice. Some questions.
 
-I completely agree. More and more power has been added to make manipulation of the post-callPackage'd derivation and package sets convenient, but it has drawbacks that make large-scale composition difficult.
+ - What do you mean with "scopes"?
+ - What will `using` be responsible for?
+ - How are the per package default arguments declared?
 
-I've been calling the function that can be callPackage'd a "proto-derivation" - the thing that can produce a derivation. I've been using this as the base unit of composition, as opposed to override/overlay approaches. This tends to produce easier to understand behavior and easier composition. The outcome can still use overrides, but that becomes far less common. Re-use is as easy as `thing = callPackage "${some-other-src}/some-dir" {a-override = 42;};`
 
-Using scopes allows nice unification of various package sets enabling this to work:
-```
-using pkgs {
-          hello-go = ./pkgs/hello-go;
-          hello-perl = ./pkgs/hello-perl;
+-----
 
-          haskellPackages = using pkgs.haskellPackages {
-            hello-haskell-library = ./pkgs/haskellPackages/hello-haskell-library;
-          };
-          hello-haskell = ./pkgs/hello-haskell; # has access to above library and rest of pkgs.haskellPackages
+Doesn't seem like a bad idea to start listing requirements. I'll make a start.
 
-          python3Packages = using pkgs.python3Packages {
-            hello-python-library = ./pkgs/python3Packages/hello-python-library;
-          };
-          hello-python = ./pkgs/hello-python;
+Must have:
 
-          # Escape-hatch into full nixpkgs overrides
-          hello-python-override = callPackage: (callPackage ./pkgs/hello-python {})
-                 .overrideAttrs (_: {name="hello-python-override";});
+ - Packages can declare which (variants of) dependencies that want to inject into their generic parameters
+ - Cross compilation keeps working
+ - Dependencies are memoized (multiple uses of the same derivation cause only one evaluation of the package function)
+ - Package sets can be customized without forking Nixpkgs
+ - A transition path: sufficient compatibility with existing Nixpkgs patterns, back and forth
+ - ...
 
-          # Example: Use the nix expresssions in an external project
-          project-hello-rust = "${project}/some-dir";
-        }
-```
+Nice to have (maybe):
+
+ - Other packages / package sets can be introspected while constructing the overrides
+    - borrowing other packages' choices of dependencies: `nix.inputs.boehmgc` (not entirely unlike input propagation, but at the eval level, and precise)
+    - omitting packages from a package set based on a condition, previously: `self: super: optionalAttrs super.stdenv.isLinux { ..... }`)
+ - ...
