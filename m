@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php81Packages.php-parallel-lint: fix the build
-Date: Thu, 12 May 2022 12:13:51 +0000
-Message-ID: <172681.r970741987@nixpkgs.nixlore.dev>
-In-Reply-To: <172681@nixpkgs.nixlore.dev>
-References: <172681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] automysqlbackp: fix missing permissions for mysqldump
+Date: Thu, 12 May 2022 12:14:41 +0000
+Message-ID: <172688.merged.1652357681@nixpkgs.nixlore.dev>
+In-Reply-To: <172688@nixpkgs.nixlore.dev>
+References: <172688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172681#pullrequestreview-970741987
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172688
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as 77aff919e15c8e2e9a335bf7028720750d0381fd.
