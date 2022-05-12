@@ -1,15 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: fix -qt build
-Date: Thu, 12 May 2022 14:56:10 +0000
-Message-ID: <172451.merged.1652367370@nixpkgs.nixlore.dev>
-In-Reply-To: <172451@nixpkgs.nixlore.dev>
-References: <172451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pytorch-lightning: add missing torchmetrics dependency
+Date: Thu, 12 May 2022 14:57:03 +0000
+Message-ID: <172300.rc871486799@nixpkgs.nixlore.dev>
+In-Reply-To: <172300.rc871337467@nixpkgs.nixlore.dev>
+References: <172300@nixpkgs.nixlore.dev> <172300.rc871337467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172451
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172300#discussion_r871486799
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d75e54f70ce2e040c2cd855c0d27af1338c31279.
+> diff --git a/pkgs/development/python-modules/torchmetrics/default.nix b/pkgs/development/python-modules/torchmetrics/default.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    pytestCheckHook
+> +  ];
+> +
+> +  disabledTestPaths = [
+> +    # Cyclic dependency: can remove when checkPhase gets a separate derivation
+> +    "integrations/test_lightning.py"
+
+🤔 checks out
