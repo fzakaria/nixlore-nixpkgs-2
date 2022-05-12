@@ -1,13 +1,13 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rapidsvn: fix the build
-Date: Thu, 12 May 2022 09:25:34 +0000
-Message-ID: <172540.rc871158863@nixpkgs.nixlore.dev>
-In-Reply-To: <172540.patch.05f976210a24@nixpkgs.nixlore.dev>
-References: <172540@nixpkgs.nixlore.dev> <172540.patch.05f976210a24@nixpkgs.nixlore.dev>
+Date: Thu, 12 May 2022 09:28:17 +0000
+Message-ID: <172540.rc871162725@nixpkgs.nixlore.dev>
+In-Reply-To: <172540.rc871158863@nixpkgs.nixlore.dev>
+References: <172540@nixpkgs.nixlore.dev> <172540.rc871158863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172540#discussion_r871158863
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172540#discussion_r871162725
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 >      maintainers = [ lib.maintainers.viric ];
 > +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
 
-```suggestion
-    platforms = lib.platforms.unix;
-```
+I can switch to that but I used this `meta.platforms` to be coherent with Subversion
+
+https://github.com/NixOS/nixpkgs/blob/12697a1621da942e4b12f864b3bdd57d9ddcbea0/pkgs/applications/version-management/subversion/default.nix#L111
+
+What's best?
