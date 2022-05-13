@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmolcas: 21.10 -> 22.02
-Date: Fri, 13 May 2022 16:07:40 +0000
-Message-ID: <172868.merged.1652458060@nixpkgs.nixlore.dev>
-In-Reply-To: <172868@nixpkgs.nixlore.dev>
-References: <172868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Introduce `dockerTools.buildNixShellImage`
+Date: Fri, 13 May 2022 16:09:23 +0000
+Message-ID: <172736.c1126221352@nixpkgs.nixlore.dev>
+In-Reply-To: <172736@nixpkgs.nixlore.dev>
+References: <172736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172868
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#issuecomment-1126221352
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78075c4443d912f3cd600a2cfb18fc0771fe5330.
+> It would be sad for this to be incompatible with module system based images. What's the highest priority here, ease of use or an accurate reflection of the build sandbox?
+
+Not sure what you're asking. I haven't taken a close look at the module based images, but what of this PR would make it incompatible?
