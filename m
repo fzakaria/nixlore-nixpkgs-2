@@ -1,40 +1,55 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arc_unpacker: unstable-2021-05-17 -> unstable-2021-08-06
-Date: Fri, 13 May 2022 23:36:58 +0000
-Message-ID: <172940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arc_unpacker: unstable-2021-05-17 -> unstable-2021-08-06
+Date: Fri, 13 May 2022 23:36:59 +0000
+Message-ID: <172940.patch.5421bf0ed95e@nixpkgs.nixlore.dev>
+In-Reply-To: <172940@nixpkgs.nixlore.dev>
+References: <172940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172940/commits/5421bf0ed95e5d0a521db177b9ff1dd29aef0bf9
 X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-ZHF: #172160
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172940
-base-commit: ed014c27f4d0ca772fb57d3b8985b772b0503bbd
+ pkgs/tools/archivers/arc_unpacker/default.nix | 9 +++------
+ pkgs/top-level/all-packages.nix               | 1 +
+ 2 files changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/archivers/arc_unpacker/default.nix b/pkgs/tools/archivers/arc_unpacker/default.nix
+index 7fbd93023970..561567f8b154 100644
+--- a/pkgs/tools/archivers/arc_unpacker/default.nix
++++ b/pkgs/tools/archivers/arc_unpacker/default.nix
+@@ -3,16 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "arc_unpacker";
+-  version = "unstable-2021-05-17";
++  version = "unstable-2021-08-06";
+ 
+   src = fetchFromGitHub {
+     owner = "vn-tools";
+     repo = "arc_unpacker";
+-    # Since the latest release (0.11) doesn't build, we've opened an upstream
+-    # issue in https://github.com/vn-tools/arc_unpacker/issues/187 to ask if a
+-    # a new release is upcoming
+-    rev = "9c2781fcf3ead7641e873b65899f6abeeabb2fc8";
+-    sha256 = "1xxrc9nww0rla3yh10z6glv05ax4rynwwbd0cdvkp7gyqzrv97xp";
++    rev = "456834ecf2e5686813802c37efd829310485c57d";
++    hash = "sha256-STbdWH7Mr3gpOrZvujblYrIIKEWBHzy1/BaNuh4teI8=";
+   };
+ 
+   nativeBuildInputs = [ cmake makeWrapper catch2 ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c3226537e8ba..bd591a922661 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -997,6 +997,7 @@ with pkgs;
+ 
+   arc_unpacker = callPackage ../tools/archivers/arc_unpacker {
+     boost = boost16x; # checkPhase fails with Boost 1.77
++    stdenv = if stdenv.cc.isGNU then gcc10Stdenv else stdenv;
+   };
+ 
+   adminer = callPackage ../servers/adminer { };
