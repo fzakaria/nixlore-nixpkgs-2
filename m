@@ -1,26 +1,19 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] header-file-mode: unstable-2022-04-19 -> unstable-2022-05-13
-Date: Fri, 13 May 2022 08:38:46 +0000
-Message-ID: <172763.rc872140949@nixpkgs.nixlore.dev>
-In-Reply-To: <172763.rc872133716@nixpkgs.nixlore.dev>
-References: <172763@nixpkgs.nixlore.dev> <172763.rc872133716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Compressed firmware
+Date: Fri, 13 May 2022 08:40:08 +0000
+Message-ID: <172820.c1125800406@nixpkgs.nixlore.dev>
+In-Reply-To: <172820@nixpkgs.nixlore.dev>
+References: <172820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172763#discussion_r872140949
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172820#issuecomment-1125800406
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/header-file-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/header-file-mode/default.nix
-> @@ -5,13 +5,13 @@
->  
->  trivialBuild {
->    pname = "header-file-mode";
-> -  version = "unstable-2022-04-19";
-> +  version = "unstable-2022-05-13";
->  
->    src = fetchFromGitHub {
+That's not what I mean by reproducibility here.
 
-Ok, if you intend to keep maintaining it in your fork I think this is fine.
-We can always revisit this decision if upstream is revived.
+In the case of man pages, we are not usually compressing them in FODs.  So it only matters that the compression output is the same given the exact versions of all the given inputs (gzip, etc).  This is reasonable to rely on.
+
+But for compressing in an FOD, we are assuming not just that the current version of xz will always produce the exact same output, but that **all future versions will do the same**. This is not something we can rely on.
