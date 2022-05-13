@@ -1,15 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netperf: 20180613 -> 20210121
-Date: Fri, 13 May 2022 19:28:04 +0000
-Message-ID: <172775.merged.1652470084@nixpkgs.nixlore.dev>
-In-Reply-To: <172775@nixpkgs.nixlore.dev>
-References: <172775@nixpkgs.nixlore.dev>
+Subject: cve-bin-tool 3.0 -> 3.1
+Date: Fri, 13 May 2022 19:29:16 +0000
+Message-ID: <172914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172775
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172914
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3595d11fda42e911e0346cd50bbc0d87ccd6f2df.
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name:
+
+current version: 3.0
+desired version: 3.1
+
+###### Notify maintainers
+
+maintainers:
+
+@grahamc
+@cole-h
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+Currently 3.0 is broken because of a missing dependency. This bug was introduced in https://github.com/NixOS/nixpkgs/pull/150798
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/172914
