@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dump_syms: init at unstable-2022-05-05; buildMozillaMach: create buildsymbols
-Date: Fri, 13 May 2022 19:29:41 +0000
-Message-ID: <172710.rc872717821@nixpkgs.nixlore.dev>
-In-Reply-To: <172710.patch.a179998a0609@nixpkgs.nixlore.dev>
-References: <172710@nixpkgs.nixlore.dev> <172710.patch.a179998a0609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio: 2022-03-22T02-05-10Z -> 2022-05-08T23-50-31Z
+Date: Fri, 13 May 2022 19:30:43 +0000
+Message-ID: <172605.merged.1652470243@nixpkgs.nixlore.dev>
+In-Reply-To: <172605@nixpkgs.nixlore.dev>
+References: <172605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172710#discussion_r872717821
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172605
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -408,7 +419,13 @@ buildStdenv.mkDerivation ({
-> [...]
->    doCheck = false;
->  
-> +  # Generate build symbols once after the final build
-> +  # https://firefox-source-docs.mozilla.org/crash-reporting/uploading_symbol.html
->    preInstall = ''
-> +    ./mach buildsymbols
-> +    mkdir -p $symbols/
-> +    cp mozobj/dist/*.crashreporter-symbols.zip $symbols/
-
-I don't particularly like putting it into `preInstall` but I want the build to create the symbols only after the second build phase in PGO builds where `postBuild` would be executed twice.
+Merged into master as 15cfd75fcff96949be3d40aec95c348db3d63f79.
