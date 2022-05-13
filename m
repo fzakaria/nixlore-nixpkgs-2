@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdogs-sdl: fix
-Date: Fri, 13 May 2022 22:24:00 +0000
-Message-ID: <172916.merged.1652480640@nixpkgs.nixlore.dev>
-In-Reply-To: <172916@nixpkgs.nixlore.dev>
-References: <172916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dump_syms: init at unstable-2022-05-05; buildMozillaMach: create buildsymbols
+Date: Fri, 13 May 2022 22:24:13 +0000
+Message-ID: <172710.c1126551253@nixpkgs.nixlore.dev>
+In-Reply-To: <172710@nixpkgs.nixlore.dev>
+References: <172710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172916
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172710#issuecomment-1126551253
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3a48bf07c49bd2b49a4a9dfce90bc278d93e636.
+> thunderbird-91.8.1.en-US.linux-x86_64.crashreporter-symbols.zip
+
+Also works for thunderbird.
