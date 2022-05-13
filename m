@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "benwbooth" <benwbooth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibm-plex: 6.0.0 -> 6.0.1
+Subject: jxplorer: A free java ldap client
 Date: Fri, 13 May 2022 15:30:29 +0000
-Message-ID: <172792.merged.1652455829@nixpkgs.nixlore.dev>
-In-Reply-To: <172792@nixpkgs.nixlore.dev>
-References: <172792@nixpkgs.nixlore.dev>
+Message-ID: <172879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172792
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172879
+X-GitHub-Login: benwbooth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e757fa91ebff47dd48c751f65cf5c3690739c568.
+**Project description**
+A free java ldap client with LDIF support, security (inc SSL, SASL & GSSAPI), translated into many languages (inc. Chinese), online help, user forms and many other features.
+
+**Metadata**
+
+* homepage URL: http://jxplorer.org/
+* source URL: https://github.com/pegacat/jxplorer
+* license: CA open source license
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/172879
