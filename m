@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: wezterm: libEGL.so: libEGL.so: cannot open shared object file: No such file or directory
-Date: Fri, 13 May 2022 19:06:56 +0000
-Message-ID: <172878.c1126362148@nixpkgs.nixlore.dev>
+Date: Fri, 13 May 2022 19:06:57 +0000
+Message-ID: <172878.closed.1652468817@nixpkgs.nixlore.dev>
 In-Reply-To: <172878@nixpkgs.nixlore.dev>
 References: <172878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172878#issuecomment-1126362148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172878
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's normal. If you are not on NixOS you need to use https://github.com/guibou/nixGL here.
+Closed.
