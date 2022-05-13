@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Introduce `dockerTools.buildNixShellImage`
-Date: Fri, 13 May 2022 14:10:19 +0000
-Message-ID: <172736.rc872443930@nixpkgs.nixlore.dev>
-In-Reply-To: <172736.rc871762428@nixpkgs.nixlore.dev>
-References: <172736@nixpkgs.nixlore.dev> <172736.rc871762428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.invoke: 1.7.0 -> 1.7.1
+Date: Fri, 13 May 2022 14:18:27 +0000
+Message-ID: <172670.merged.1652451507@nixpkgs.nixlore.dev>
+In-Reply-To: <172670@nixpkgs.nixlore.dev>
+References: <172670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#discussion_r872443930
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172670
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/images/dockertools.section.md b/doc/builders/images/dockertools.section.md
-> @@ -312,3 +312,108 @@ buildImage {
-> [...]
-> +The behavior doesn't match nix-shell exactly and this function may not work correctly for e.g. fixed-output derivations, CA derivations, impure derivations and other special types of derivations.
-> +:::
-> +
-> +`drv`
-> +
-> +: The derivation whose environment this docker image should be based on.
-> +
-> +    Adding additional packages to the docker image is possible by e.g. extending the list of `buildInputs` of this derivation like
-
-Sounds good, using `nativeBuildInputs` instead
+Merged into master as 441fb0a1a35426dae5064f58ddff49fed4beb5c0.
