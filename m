@@ -1,17 +1,15 @@
-From: "PanAeon" <PanAeon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noisetorch: 0.11.4 -> 0.11.5
-Date: Fri, 13 May 2022 10:37:05 +0000
-Message-ID: <172438.r972065277@nixpkgs.nixlore.dev>
-In-Reply-To: <172438@nixpkgs.nixlore.dev>
-References: <172438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliam: init at 1.0.0
+Date: Fri, 13 May 2022 10:44:43 +0000
+Message-ID: <172361.c1125908634@nixpkgs.nixlore.dev>
+In-Reply-To: <172361@nixpkgs.nixlore.dev>
+References: <172361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172438#pullrequestreview-972065277
-X-GitHub-Login: PanAeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172361#issuecomment-1125908634
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: PanAeon <PanAeon@users.noreply.github.com>
+@06kellyjac, thanks for your feedback.
