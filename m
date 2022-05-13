@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.tubeup: 0.0.28 -> 0.0.30
-Date: Fri, 13 May 2022 04:54:04 +0000
-Message-ID: <172807.patch.4b005b493a59@nixpkgs.nixlore.dev>
-In-Reply-To: <172807@nixpkgs.nixlore.dev>
-References: <172807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] semgrep: init at 0.92.0
+Date: Fri, 13 May 2022 04:56:54 +0000
+Message-ID: <172808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172807/commits/4b005b493a5913a4152a6451ef6157970e57f883
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172808
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tubeup/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-diff --git a/pkgs/development/python-modules/tubeup/default.nix b/pkgs/development/python-modules/tubeup/default.nix
-index e11aaa7d5559..46a8df82dff8 100644
---- a/pkgs/development/python-modules/tubeup/default.nix
-+++ b/pkgs/development/python-modules/tubeup/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage rec {
-   pname = "tubeup";
--  version = "0.0.28";
-+  version = "0.0.30";
- 
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-+RvDwOHL+zwpM/nOWWS7pZIFEOx+jMrgt3FLYSshANo=";
-+    sha256 = "sha256-xN3H3l4ANT7/tXg+oGScvE0Atf6h9CVbODaWybe8a9o=";
-   };
- 
-   postPatch = ''
+RFC. This is nice tool (although not supporting Nix language), and I would like to have it in Nixpkgs.
+
+Packaging quality is, hm, not Debian level, but the only two distributions that package it at all -- Arch (AUR) and Gentoo, also use upstream binaries.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172808
+base-commit: 6925d06dd1e2039835ffe749cda11660431ffefa
