@@ -1,41 +1,30 @@
 From: "Anatolii Prylutskyi" <anpryl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xmldiff: add setuptools dep and propagatedBuildInputs
-Date: Fri, 13 May 2022 09:53:08 +0000
-Message-ID: <172839.patch.408d34dfc030@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Add anpryl as xmldiff maintainer
+Date: Fri, 13 May 2022 09:53:09 +0000
+Message-ID: <172839.patch.15eb3688290c@nixpkgs.nixlore.dev>
 In-Reply-To: <172839@nixpkgs.nixlore.dev>
 References: <172839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172839/commits/408d34dfc0308cbf3e5e7a857533fd08a488dd27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172839/commits/15eb3688290cfe818fc8e626ad208f66e9f0b014
 X-GitHub-Login: anpryl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/xml/xmldiff/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/tools/text/xml/xmldiff/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/text/xml/xmldiff/default.nix b/pkgs/tools/text/xml/xmldiff/default.nix
-index 5814435e111b..56a4cd386cc9 100644
+index 56a4cd386cc9..d9dbd70b6483 100644
 --- a/pkgs/tools/text/xml/xmldiff/default.nix
 +++ b/pkgs/tools/text/xml/xmldiff/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonApplication
- , fetchFromGitHub
- , lxml
-+, setuptools
- , six
- }:
- 
-@@ -16,8 +17,9 @@ buildPythonApplication rec {
-     hash = "sha256-xqudHYfwOce2C0pcFzId0JDIIC6R5bllmVKsH+CvTdE=";
+@@ -38,6 +38,6 @@ buildPythonApplication rec {
+       readable diffs in those situations.
+     '';
+     license = licenses.mit;
+-    maintainers = with maintainers; [ AndersonTorres ];
++    maintainers = with maintainers; [ AndersonTorres anpryl ];
    };
- 
--  buildInputs = [
-+  propagatedBuildInputs = [
-     lxml
-+    setuptools
-     six
-   ];
- 
+ }
