@@ -1,85 +1,39 @@
-From: =?utf-8?q?Mustafa_=C3=87al=C4=B1=C5=9Fkan?= <muscaln@protonmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] headset: init at 4.0.0
-Date: Fri, 13 May 2022 18:33:20 +0000
-Message-ID: <172904.patch.9cae808f189a@nixpkgs.nixlore.dev>
-In-Reply-To: <172904@nixpkgs.nixlore.dev>
-References: <172904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromiumBeta: 102.0.5005.40 -> 102.0.5005.49
+Date: Fri, 13 May 2022 18:34:25 +0000
+Message-ID: <172905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172904/commits/9cae808f189abf0067ac74be29a73083e166ed11
-X-GitHub-Login: muscaln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172905
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #172880
----
- pkgs/applications/audio/headset/default.nix | 45 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/applications/audio/headset/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/audio/headset/default.nix b/pkgs/applications/audio/headset/default.nix
-new file mode 100644
-index 000000000000..9fbf3c08c2b7
---- /dev/null
-+++ b/pkgs/applications/audio/headset/default.nix
-@@ -0,0 +1,45 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, dpkg
-+, makeWrapper
-+, electron
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "headset";
-+  version = "4.0.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/headsetapp/headset-electron/releases/download/v${version}/headset_${version}_amd64.deb";
-+    hash = "sha256-M1HMZgYczZWFq0EGlCMEGOGUNoUcmq37J8Ycen72PhM=";
-+  };
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  nativeBuildInputs = [ makeWrapper dpkg ];
-+
-+  unpackPhase = "dpkg-deb --fsys-tarfile $src | tar -x --no-same-permissions --no-same-owner";
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/share/headset
-+    cp -R usr/share/{applications,icons} $out/share
-+    cp -R usr/lib/headset/resources/app.asar $out/share/headset/
-+
-+    makeWrapper ${electron}/bin/electron $out/bin/headset \
-+      --add-flags $out/share/headset/app.asar
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "A simple music player for YouTube and Reddit";
-+    homepage = "https://headsetapp.co/";
-+    license = licenses.mit;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with maintainers; [ muscaln ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 764f61623bfb..c17ebb8c598e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2311,6 +2311,8 @@ with pkgs;
- 
-   harvid = callPackage ../tools/video/harvid { };
- 
-+  headset = callPackage ../applications/audio/headset { };
-+
-   hilbish = callPackage ../shells/hilbish { };
- 
-   hime = callPackage ../tools/inputmethods/hime {};
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172905
+base-commit: 75101b2d5b27add98ebb35185fa1133ba24f3088
