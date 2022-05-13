@@ -1,25 +1,30 @@
-From: "Jonathan del Strother" <jdelStrother@gmail.com>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodePackages: add aws-cdk
-Date: Fri, 13 May 2022 15:40:31 +0000
-Message-ID: <172883.patch.9b015b6c16ae@nixpkgs.nixlore.dev>
-In-Reply-To: <172883@nixpkgs.nixlore.dev>
-References: <172883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic-rest-server: Fix tests on Darwin
+Date: Fri, 13 May 2022 15:41:44 +0000
+Message-ID: <172817.rc872536353@nixpkgs.nixlore.dev>
+In-Reply-To: <172817.rc872523069@nixpkgs.nixlore.dev>
+References: <172817@nixpkgs.nixlore.dev> <172817.rc872523069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172883/commits/9b015b6c16ae725e1b092fc2dfb61db4962a1aad
-X-GitHub-Login: jdelStrother
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172817#discussion_r872536353
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../node-packages/node-packages.json          |    1 +
- .../node-packages/node-packages.nix           | 2900 ++++++++---------
- 2 files changed, 1382 insertions(+), 1519 deletions(-)
+> diff --git a/pkgs/tools/backup/restic/rest-server.nix b/pkgs/tools/backup/restic/rest-server.nix
+> @@ -13,10 +13,7 @@ buildGoModule rec {
+>  
+>    vendorSha256 = "sha256-8x5qYvIX/C5BaewrTNVbIIadL+7XegbRUZiEDWmJM+c=";
+>  
+> -  preCheck = ''
+> -    substituteInPlace cmd/rest-server/main_test.go \
+> -      --replace "/tmp/restic" "/build/restic"
+> -  '';
+> +  patches = [ ./0002-Backport-rest-server-tests-os-TempDir.patch ];
 
-[nixlore: this patch is 297463 bytes, so its hunks are left out. The file headers below are complete.]
+ooh. now i get what you're asking.
+yeah, we can just fetch this:
+https://github.com/restic/rest-server/commit/a87a50ad114bdaddc895413396438df6ea0affbb.patch
 
-diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/9b015b6c16ae725e1b092fc2dfb61db4962a1aad.patch
+let me update.
