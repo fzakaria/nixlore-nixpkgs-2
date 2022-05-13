@@ -1,46 +1,53 @@
 From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gtk4: patch fixing g-c-c crashes
-Date: Fri, 13 May 2022 20:59:03 +0000
-Message-ID: <172925.patch.5d15a099b94b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gtk3: 3.24.33 -> 3.24.33-2022-03-11
+Date: Fri, 13 May 2022 20:59:04 +0000
+Message-ID: <172925.patch.20c371f91e48@nixpkgs.nixlore.dev>
 In-Reply-To: <172925@nixpkgs.nixlore.dev>
 References: <172925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172925/commits/5d15a099b94be16ee619053ed6bcbddefd561a19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172925/commits/20c371f91e48412ca219c1c7b5249da4ead329bc
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gtk/4.x.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/libraries/gtk/3.x.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
-index e59e471a51eb..a93459c1f874 100644
---- a/pkgs/development/libraries/gtk/4.x.nix
-+++ b/pkgs/development/libraries/gtk/4.x.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
+index 5e0dcf6ce03c..82332840e482 100644
+--- a/pkgs/development/libraries/gtk/3.x.nix
++++ b/pkgs/development/libraries/gtk/3.x.nix
+@@ -1,7 +1,7 @@
+ { lib
  , stdenv
  , substituteAll
- , fetchurl
-+, fetchpatch
+-, fetchurl
++, fetchzip
  , pkg-config
  , gettext
- , graphene
-@@ -77,6 +78,15 @@ stdenv.mkDerivation rec {
-     sha256 = "pXrNDkSCmBcA/fhllsdBPLYe9H915HR/2oCegjG42Ww=";
+ , docbook-xsl-nons
+@@ -60,7 +60,7 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "gtk+3";
+-  version = "3.24.33";
++  version = "3.24.33-2022-03-11";
+ 
+   outputs = [ "out" "dev" ] ++ lib.optional withGtkDoc "devdoc";
+   outputBin = "dev";
+@@ -70,9 +70,9 @@ stdenv.mkDerivation rec {
+     gtkCleanImmodulesCache
+   ];
+ 
+-  src = fetchurl {
+-    url = "mirror://gnome/sources/gtk+/${lib.versions.majorMinor version}/gtk+-${version}.tar.xz";
+-    sha256 = "sha256-WIsGUi4l0VeemJtvnYob2/L+E83gGgTpBP80aiJeeAE=";
++  src = fetchzip {
++    url = "https://gitlab.gnome.org/GNOME/gtk/-/archive/9d1d2f0a6643570274121fc1473e46a6edc2e32d/gtk-9d1d2f0a6643570274121fc1473e46a6edc2e32d.tar.gz";
++    sha256 = "sha256-+K1Kp3Sklrj/Ly0pSktfQwfcrIKpbf05NQbMDhWJZNI=";
    };
  
-+  patches = [
-+    # Fix GNOME Control Center crash.
-+    # https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/4670
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/gtk/-/commit/ae0166973795e750f08b89f9f0ef974d7ac48bc7.patch";
-+      sha256 = "qPOplocE+RcTFIEveJe8YLKiUpe7o6CiA834rZpS0Fs=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     gettext
-     gobject-introspection
+   patches = [
