@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dump_syms: init at unstable-2022-05-05; buildMozillaMach: create buildsymbols
-Date: Fri, 13 May 2022 22:24:49 +0000
-Message-ID: <172710.merged.1652480689@nixpkgs.nixlore.dev>
-In-Reply-To: <172710@nixpkgs.nixlore.dev>
-References: <172710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blightmud-tts: mark as broken
+Date: Fri, 13 May 2022 22:26:28 +0000
+Message-ID: <172899.rc872873955@nixpkgs.nixlore.dev>
+In-Reply-To: <172899.patch.2b36595596e3@nixpkgs.nixlore.dev>
+References: <172899@nixpkgs.nixlore.dev> <172899.patch.2b36595596e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172710
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172899#discussion_r872873955
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b7c14d908c7fb6f019255f4448347ebce51011a.
+> diff --git a/pkgs/games/blightmud/default.nix b/pkgs/games/blightmud/default.nix
+> @@ -75,5 +75,6 @@ rustPlatform.buildRustPackage rec {
+>      license = licenses.gpl3Plus;
+>      maintainers = with maintainers; [ cpu ];
+>      platforms = platforms.linux;
+> +    broken = withTTS;
+
+The error should be commented above
