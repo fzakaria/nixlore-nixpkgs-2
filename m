@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dump_syms: init at unstable-2022-05-05; buildMozillaMach: create buildsymbols
-Date: Fri, 13 May 2022 13:42:56 +0000
-Message-ID: <172710.c1126071639@nixpkgs.nixlore.dev>
-In-Reply-To: <172710@nixpkgs.nixlore.dev>
-References: <172710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint: 0.27.0 -> 0.28.0
+Date: Fri, 13 May 2022 13:44:53 +0000
+Message-ID: <172636.c1126073462@nixpkgs.nixlore.dev>
+In-Reply-To: <172636@nixpkgs.nixlore.dev>
+References: <172636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172710#issuecomment-1126071639
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172636#issuecomment-1126073462
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bingo, that made it work.
-
-> firefox-91.9.0.en-US.linux-x86_64.crashreporter-symbols.zip
+Thanks!
