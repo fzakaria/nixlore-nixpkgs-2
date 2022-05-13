@@ -1,41 +1,74 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] disk_indicator: unstable-2014-05-19 -> unstable-2018-12-18
-Date: Fri, 13 May 2022 20:04:43 +0000
-Message-ID: <172918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] disk_indicator: unstable-2014-05-19 -> unstable-2018-12-18
+Date: Fri, 13 May 2022 20:04:44 +0000
+Message-ID: <172918.patch.dac345515807@nixpkgs.nixlore.dev>
+In-Reply-To: <172918@nixpkgs.nixlore.dev>
+References: <172918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172918/commits/dac345515807018ee89d46b510073788b4ba7cf4
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Among other things pull in fix fo r-fno-common toolchains.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172918
-base-commit: c0b9099f1356c8b741109ce58a0cba629458d88d
+ .../linux/disk-indicator/default.nix          | 29 ++++++++++++-------
+ 1 file changed, 19 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/disk-indicator/default.nix b/pkgs/os-specific/linux/disk-indicator/default.nix
+index 44dd19b27dfb..f5c7f3bc774e 100644
+--- a/pkgs/os-specific/linux/disk-indicator/default.nix
++++ b/pkgs/os-specific/linux/disk-indicator/default.nix
+@@ -2,31 +2,40 @@
+ 
+ stdenv.mkDerivation {
+   pname = "disk-indicator";
+-  version = "unstable-2014-05-19";
++  version = "unstable-2018-12-18";
+ 
+   src = fetchFromGitHub {
+     owner = "MeanEYE";
+     repo = "Disk-Indicator";
+-    rev = "51ef4afd8141b8d0659cbc7dc62189c56ae9c2da";
+-    sha256 = "sha256-bRaVEe18VUmyftXzMNmGuL5gZ/dKCipuEDYrnHo1XYI=";
++    rev = "ec2d2f6833f038f07a72d15e2d52625c23e10b12";
++    sha256 = "sha256-cRqgIxF6H1WyJs5hhaAXVdWAlv6t22BZLp3p/qRlCSM=";
+   };
+ 
+   buildInputs = [ libX11 ];
+ 
+-  patchPhase = ''
+-    substituteInPlace ./makefile --replace "COMPILER=c99" "COMPILER=gcc -std=c99"
+-    substituteInPlace ./makefile --replace "COMPILE_FLAGS=" "COMPILE_FLAGS=-O2 "
++  postPatch = ''
++    # avoid -Werror
++    substituteInPlace Makefile --replace "-Werror" ""
++    # avoid host-specific options
++    substituteInPlace Makefile --replace "-march=native" ""
+   '';
+ 
+-  buildPhase = "make -f makefile";
+-
+-  NIX_CFLAGS_COMPILE = "-Wno-error=cpp";
++  postConfigure = ''
++    patchShebangs ./configure.sh
++    ./configure.sh --all
++  '';
+ 
+-  hardeningDisable = [ "fortify" ];
++  makeFlags = [
++    "COMPILER=${stdenv.cc.targetPrefix}cc"
++  ];
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p "$out/bin"
+     cp ./disk_indicator "$out/bin/"
++
++    runHook postInstall
+   '';
+ 
+   meta = {
