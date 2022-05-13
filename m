@@ -1,41 +1,97 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant: 2022.5.3 -> 2022.5.4
-Date: Fri, 13 May 2022 11:33:29 +0000
-Message-ID: <172857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.uasiren: init at 0.0.1
+Date: Fri, 13 May 2022 11:33:30 +0000
+Message-ID: <172857.patch.3408530e0efe@nixpkgs.nixlore.dev>
+In-Reply-To: <172857@nixpkgs.nixlore.dev>
+References: <172857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172857/commits/3408530e0efea6d70172d725d0dd18477aa00142
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2022.5.4
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172857
-base-commit: a0ed85ef2955e01856d3c62a17591c0e3e633fd0
+ .../python-modules/uasiren/default.nix        | 58 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/uasiren/default.nix
+
+diff --git a/pkgs/development/python-modules/uasiren/default.nix b/pkgs/development/python-modules/uasiren/default.nix
+new file mode 100644
+index 000000000000..49ab9906c51b
+--- /dev/null
++++ b/pkgs/development/python-modules/uasiren/default.nix
+@@ -0,0 +1,58 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++
++# build time
++, setuptools-scm
++
++# propagates
++, aiohttp
++
++# tests
++, pytestCheckHook
++}:
++
++let
++  pname = "uasiren";
++  version = "0.0.1";
++in
++
++buildPythonPackage {
++  inherit pname version;
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "PaulAnnekov";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-NHrnG5Vhz+JZgcTJyfIgGz0Ye+3dFVv2zLCCqw2++oM=";
++  };
++
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
++
++  propagatedBuildInputs = [
++    aiohttp
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "uasiren"
++    "uasiren.client"
++  ];
++
++  meta = with lib; {
++    changelog = "https://github.com/PaulAnnekov/uasiren/releases/tag/v${version}";
++    description = "Implements siren.pp.ua API - public wrapper for api.ukrainealarm.com API that returns info about Ukraine air-raid alarms";
++    homepage = "https://github.com/PaulAnnekov/uasiren";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e25479f91e89..98b3d9f2235a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10592,6 +10592,8 @@ in {
+ 
+   uarray = callPackage ../development/python-modules/uarray { };
+ 
++  uasiren = callPackage ../development/python-modules/uasiren { };
++
+   uc-micro-py = callPackage ../development/python-modules/uc-micro-py { };
+ 
+   udatetime = callPackage ../development/python-modules/udatetime { };
