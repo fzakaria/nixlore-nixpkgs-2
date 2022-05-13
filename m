@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nvidia-open: init at 515.43.04
-Date: Fri, 13 May 2022 08:09:51 +0000
-Message-ID: <172660.rc872115962@nixpkgs.nixlore.dev>
+Date: Fri, 13 May 2022 08:12:30 +0000
+Message-ID: <172660.rc872118008@nixpkgs.nixlore.dev>
 In-Reply-To: <172660.rc871006102@nixpkgs.nixlore.dev>
 References: <172660@nixpkgs.nixlore.dev> <172660.rc871006102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172660#discussion_r872115962
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172660#discussion_r872118008
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    boot.extraModulePackages = [ nvidia_x11.bin ];
 > +    boot.extraModulePackages = if cfg.open then [ nvidia_x11.open ] else [ nvidia_x11.bin ];
 
-I suppose that means we're missing `nvidia-smi` even with nixos module, and we need to fix that
+`.bin` is always in systemPackages. providing the tools.
