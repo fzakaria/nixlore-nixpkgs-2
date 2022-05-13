@@ -1,15 +1,15 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: librewolf-wayland is not building after most recent unstable package refresh
-Date: Thu, 12 May 2022 23:58:57 +0000
-Message-ID: <172415.closed.1652399937@nixpkgs.nixlore.dev>
-In-Reply-To: <172415@nixpkgs.nixlore.dev>
-References: <172415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] konstraint: 0.19.0 -> 0.19.1
+Date: Fri, 13 May 2022 00:02:34 +0000
+Message-ID: <172191.merged.1652400154@nixpkgs.nixlore.dev>
+In-Reply-To: <172191@nixpkgs.nixlore.dev>
+References: <172191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172415
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172191
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 356cd03d457b98730862ac3248a15369bd5fa2af.
