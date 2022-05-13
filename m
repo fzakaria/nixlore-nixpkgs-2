@@ -1,35 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] postgresql_14: 14.2 -> 14.3
-Date: Fri, 13 May 2022 00:00:00 +0000
-Message-ID: <172781.patch.242c4aaf3909@nixpkgs.nixlore.dev>
-In-Reply-To: <172781@nixpkgs.nixlore.dev>
-References: <172781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.21.2 -> 1.21.3
+Date: Fri, 13 May 2022 00:02:09 +0000
+Message-ID: <172717.merged.1652400129@nixpkgs.nixlore.dev>
+In-Reply-To: <172717@nixpkgs.nixlore.dev>
+References: <172717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172781/commits/242c4aaf39096a2ed9e7022adbf51ccee102fd80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172717
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.postgresql.org/docs/release/14.3/
----
- pkgs/servers/sql/postgresql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 9e4472f0fb56..bfbac087bc30 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -239,9 +239,9 @@ in self: {
-   };
- 
-   postgresql_14 = self.callPackage generic {
--    version = "14.2";
-+    version = "14.3";
-     psqlSchema = "14";
--    sha256 = "sha256-LPeLLkaJEvgQHWldtTQM8xPC6faKYS+3FCdSToyal3o=";
-+    sha256 = "sha256-J5BXNov1mpGcBa2o+VxeBKu0PnS5oqacPUaiDgeprzg=";
-     this = self.postgresql_14;
-     thisAttr = "postgresql_14";
-     inherit self;
+Merged into master as 557f768806011c2d4b89c51353c7c33d77ebb88c.
