@@ -1,66 +1,17 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autospotting: unstable-2018-11-17 -> unstable-2022-02-17
-Date: Fri, 13 May 2022 14:37:10 +0000
-Message-ID: <172867.patch.e77fead6c7b7@nixpkgs.nixlore.dev>
-In-Reply-To: <172867@nixpkgs.nixlore.dev>
-References: <172867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] http-parser: fix i686 build
+Date: Fri, 13 May 2022 14:37:33 +0000
+Message-ID: <172866.c1126130009@nixpkgs.nixlore.dev>
+In-Reply-To: <172866@nixpkgs.nixlore.dev>
+References: <172866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172867/commits/e77fead6c7b7a98ea8c474baec81b1e5d5765578
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172866#issuecomment-1126130009
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/autospotting/default.nix             | 29 +++++++++----------
- 1 file changed, 14 insertions(+), 15 deletions(-)
+I'm not sure what the right solution is here. It seems like that patch is already rotting a little over time: https://github.com/nodejs/http-parser/issues/526.
 
-diff --git a/pkgs/applications/misc/autospotting/default.nix b/pkgs/applications/misc/autospotting/default.nix
-index 47cf2e6b07ef..a0bc7ba01a90 100644
---- a/pkgs/applications/misc/autospotting/default.nix
-+++ b/pkgs/applications/misc/autospotting/default.nix
-@@ -1,29 +1,28 @@
--{ lib, buildGoPackage, fetchFromGitHub }:
-+{ lib, buildGoModule, fetchFromGitHub }:
- 
--buildGoPackage {
-+buildGoModule rec {
-   pname = "autospotting";
--  version = "unstable-2018-11-17";
--  goPackagePath = "github.com/AutoSpotting/AutoSpotting";
-+  version = "unstable-2022-02-17";
- 
-   src = fetchFromGitHub {
--    owner = "AutoSpotting";
-+    owner = "cloudutil";
-     repo = "AutoSpotting";
--    rev = "122ab8f292a2f718dd85e79ec22acd455122907e";
--    sha256 = "0p48lgig9kblxvgq1kggczkn4qdbx6ciq9c8x0179i80vl4jf7v6";
-+    rev = "f295a1f86c4a21144fc7fe28a69da5668fb7ad0c";
-+    sha256 = "sha256-n5R5RM2fv3JWqtbSsyb7GWS4032dkgcihAKbpjB/5PM=";
-   };
- 
--  # patching path where repository used to exist
--  postPatch = ''
--    sed -i "s+github.com/cristim/autospotting/core+github.com/AutoSpotting/AutoSpotting/core+" autospotting.go
--  '';
-+  vendorSha256 = "sha256-w7OHGZ7zntu8ZlI5gA19Iq7TKR23BQk9KpkUO+njL9Q=";
-+
-+  excludedPackages = [ "scripts" ];
-+
-+  ldflags = [ "-s" "-w" ];
- 
-   meta = with lib; {
--    homepage = "https://github.com/AutoSpotting/AutoSpotting";
-     description = "Automatically convert your existing AutoScaling groups to up to 90% cheaper spot instances with minimal configuration changes";
--    license = licenses.free;
--    maintainers = [ maintainers.costrouc ];
-+    homepage = "https://github.com/cloudutil/AutoSpotting";
-+    license = licenses.osl3;
-+    maintainers = with maintainers; [ costrouc ];
-     mainProgram = "AutoSpotting";
-     platforms = platforms.unix;
-   };
--
- }
+There is a case to be made that, given the general lack of upstream development, the "cleanest" path is to just only enable it when it's needed, since there's no clear upstream resolution for how to address the patch's own edge cases and failures on other architectures.
