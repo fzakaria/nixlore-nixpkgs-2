@@ -1,61 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Protonvpn 3.11.1 couldn't find acceptable executables for nmcli
-Date: Fri, 13 May 2022 17:23:22 +0000
-Message-ID: <172831.c1126278332@nixpkgs.nixlore.dev>
-In-Reply-To: <172831@nixpkgs.nixlore.dev>
-References: <172831@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_jasmin-compiler:_21.0_=E2=86=92_2022.04.0?=
+Date: Fri, 13 May 2022 17:30:21 +0000
+Message-ID: <172861.c1126283161@nixpkgs.nixlore.dev>
+In-Reply-To: <172861@nixpkgs.nixlore.dev>
+References: <172861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172831#issuecomment-1126278332
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172861#issuecomment-1126283161
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am not able to reproduce this:
->
-> ```
-> > ./result/bin/protonvpn-cli
-> 
-> ProtonVPN CLI v3.11.1
-> 
-> For bugs and errors, please use the form https://protonvpn.com/support-form
-> or send a report to support@protonvpn.com.
-> 
-> usage:  protonvpn-cli [--version | --help] <command>
-> 
-> commands:
->     login               Login with ProtonVPN credentials.
->     logout              Disconnect, remove ProtonVPN connection and logout.
->     c, connect          Connect to ProtonVPN.
->     d, disconnect       Disconnect from ProtonVPN.
->     s, status           Show connection status.
->     r, reconnect        Reconnect to previously connected server.
->     config              Configure user settings.
->     ks, killswitch      Configure Kill Switch settings.
->     ns, netshield       Configure NetShield settings.
-> 
-> optional arguments:
->     -h, --help          Display help message.
->     -v, --version       Display versions.
->     --get-logs          Get ProtonVPN logs.
-> 
-> examples:
->     protonvpn-cli login
->     protonvpn-cli login --help
->     protonvpn-cli logout
->     protonvpn-cli (c | connect)
->     protonvpn-cli (c | connect) --help
->     protonvpn-cli (d | disconnect)
->     protonvpn-cli (s | status)
->     protonvpn-cli (r | reconnect)
->     protonvpn-cli config
->     protonvpn-cli config --help
->     protonvpn-cli (-h | --help)
->     protonvpn-cli (-v | --version)
->     protonvpn-cli --get-logs
-> ```
->
-> I would believe it is because I have `nmcli` available on my system. I believe NetworkManager probably needs to be added to the buildInputs list. Are you able to try this @daanrs?
-
-do `PATH= ./result/bin/protonvpn-cli`
+Backporting is trivial, causes no harm, and might be useful.
