@@ -1,12 +1,12 @@
 From: "Mr Hedgehog" <hedgehog@mrhedgehog.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/26] vimPlugins.cmp-vimwiki-tags: init at 2022-04-25
-Date: Fri, 13 May 2022 12:45:45 +0000
-Message-ID: <172862.patch.843fd83017b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/26] vimPlugins.cmp-dap: init at 2022-04-27
+Date: Fri, 13 May 2022 12:45:46 +0000
+Message-ID: <172862.patch.dafc5addaad2@nixpkgs.nixlore.dev>
 In-Reply-To: <172862@nixpkgs.nixlore.dev>
 References: <172862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172862/commits/843fd83017b4ba38a4ec511916688aba2dd12323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172862/commits/dafc5addaad24eb734cb6fbc47af63cf0c0286a2
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 7d5ca7473a23..e9e38b289162 100644
+index e9e38b289162..007aeb8f6e76 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -1552,6 +1552,18 @@ final: prev:
-     meta.homepage = "https://github.com/dmitmel/cmp-vim-lsp/";
+@@ -1192,6 +1192,18 @@ final: prev:
+     meta.homepage = "https://github.com/hrsh7th/cmp-copilot/";
    };
  
-+  cmp-vimwiki-tags = buildVimPluginFrom2Nix {
-+    pname = "cmp-vimwiki-tags";
-+    version = "2022-04-25";
++  cmp-dap = buildVimPluginFrom2Nix {
++    pname = "cmp-dap";
++    version = "2022-04-27";
 +    src = fetchFromGitHub {
-+      owner = "pontusk";
-+      repo = "cmp-vimwiki-tags";
-+      rev = "a9e631c8f4d64e009d253f741b035eb5d1bd404f";
-+      sha256 = "0j75bdcxbzm24mkq3lynm1crv5rqhw966aa7l27y12dlp6rbfvn0";
++      owner = "rcarriga";
++      repo = "cmp-dap";
++      rev = "69f22863739482120f9240919db1ac7d4dea3278";
++      sha256 = "03cxmnbr4sn69dzg1fg4r7rgja4invzfgpid123mhahq6sn7jir9";
 +    };
-+    meta.homepage = "https://github.com/pontusk/cmp-vimwiki-tags/";
++    meta.homepage = "https://github.com/rcarriga/cmp-dap/";
 +  };
 +
-   cmp-vsnip = buildVimPluginFrom2Nix {
-     pname = "cmp-vsnip";
-     version = "2021-11-10";
+   cmp-dictionary = buildVimPluginFrom2Nix {
+     pname = "cmp-dictionary";
+     version = "2022-05-04";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 1b1136b2a174..b39281990625 100644
+index b39281990625..9a8b2d3953ce 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -130,6 +130,7 @@ https://github.com/andersevenrud/cmp-tmux/,,
- https://github.com/ray-x/cmp-treesitter/,,
- https://github.com/lukas-reineke/cmp-under-comparator/,,
- https://github.com/dmitmel/cmp-vim-lsp/,HEAD,
-+https://github.com/pontusk/cmp-vimwiki-tags/,HEAD,
- https://github.com/hrsh7th/cmp-vsnip/,,
- https://github.com/tamago324/cmp-zsh/,HEAD,
- https://github.com/saadparwaiz1/cmp_luasnip/,,
+@@ -100,6 +100,7 @@ https://github.com/dmitmel/cmp-cmdline-history/,HEAD,
+ https://github.com/PaterJason/cmp-conjure/,,
+ https://github.com/davidsierradz/cmp-conventionalcommits/,HEAD,
+ https://github.com/hrsh7th/cmp-copilot/,HEAD,
++https://github.com/rcarriga/cmp-dap/,HEAD,
+ https://github.com/uga-rosa/cmp-dictionary/,HEAD,
+ https://github.com/dmitmel/cmp-digraphs/,HEAD,
+ https://github.com/hrsh7th/cmp-emoji/,,
