@@ -1,15 +1,29 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nodePackages: cleanup overrides and add meta.mainProgram to many packages
-Date: Fri, 13 May 2022 17:57:06 +0000
-Message-ID: <171863.c1126302026@nixpkgs.nixlore.dev>
-In-Reply-To: <171863@nixpkgs.nixlore.dev>
-References: <171863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mongodb: fixes build and sanitize package
+Date: Fri, 13 May 2022 18:09:52 +0000
+Message-ID: <172009.rc872653919@nixpkgs.nixlore.dev>
+In-Reply-To: <172009@nixpkgs.nixlore.dev>
+References: <172009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171863#issuecomment-1126302026
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172009#discussion_r872653919
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, I'm currently building all packages in `nodePackages` to double check that this PR doesn't introduce any issues, and also to catch any other fixes to overrides that I can add to this PR to improve the state of `nodePackges`.
+> diff --git a/pkgs/servers/nosql/mongodb/v4_0.nix b/pkgs/servers/nosql/mongodb/v4_0.nix
+> @@ -11,7 +11,15 @@ let
+> [...]
+> -  patches =
+> -    [ ./forget-build-dependencies.patch ./mozjs-45_fix-3-byte-opcode.patch ]
+> +  patches = [
+> +    ./forget-build-dependencies.patch
+> +    ./mozjs-45_fix-3-byte-opcode.patch
+> +    ./mongodb-4.0-glibc-2.34.patch # https://github.com/NixOS/nixpkgs/issues/171928
+> +   (fetchpatch {
+> +      name = "mongodb-4.4.1-gcc11.patch";
+
+Patch doesn't apply on 4.0, is there a reason we want to keep it around? My proposal is to just get rid of version 4.0.
+
+According to https://endoflife.date/mongodb it's EOL anyway.
