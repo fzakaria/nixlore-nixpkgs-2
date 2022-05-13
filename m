@@ -1,51 +1,44 @@
-From: "midchildan" <git@midchildan.org>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ncurses: make static binaries not depend on Nix store paths
-Date: Fri, 13 May 2022 17:10:55 +0000
-Message-ID: <172892.patch.8fa427ef9f4f@nixpkgs.nixlore.dev>
-In-Reply-To: <172892@nixpkgs.nixlore.dev>
-References: <172892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xorg: Mark several drivers as broken on Darwin
+Date: Fri, 13 May 2022 17:14:26 +0000
+Message-ID: <172893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172892/commits/8fa427ef9f4f7caa3b7c9ac218e83cd0ba2cae6d
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172893
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of the most popular features of static binaries is portability
-across distros. However, static binaries built against the ncurses
-package are currently not portable. This is because the current ncurses
-package configures dependant packages to use the ncurses store path as
-their terminfo search path. This unfortunately makes static binaries
-built against ncurses not portable across NixOS systems too, as it
-introduces a dependency on a specific build of ncurses.
+###### Description of changes
 
-To fix this problem, this change adds common paths from FHS systems and
-the NixOS system profile path to the default terminfo search path.
+Several drivers are built for Darwin on Hydra even though they never worked and probably never will work there. Mark them as broken to avoid wasted cycles.
+
+Stumbled upon this as part of
+ZHF: #172160
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/ncurses/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-index 2740b95986c9..ec170664fb01 100644
---- a/pkgs/development/libraries/ncurses/default.nix
-+++ b/pkgs/development/libraries/ncurses/default.nix
-@@ -43,7 +43,17 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals stdenv.hostPlatform.isWindows [
-       "--enable-sp-funcs"
-       "--enable-term-driver"
--    ];
-+  ] ++ lib.optionals (stdenv.hostPlatform.isUnix && stdenv.hostPlatform.isStatic) [
-+      # For static binaries, the point is to have a standalone binary with
-+      # minimum dependencies. So here we make sure that binaries using this
-+      # package won't depend on a terminfo database located in the Nix store.
-+      "--with-terminfo-dirs=${lib.concatStringsSep ":" [
-+        "/etc/terminfo" # Debian, Fedora, Gentoo
-+        "/lib/terminfo" # Debian
-+        "/usr/share/terminfo" # upstream default, probably all FHS-based distros
-+        "/run/current-system/sw/share/terminfo" # NixOS
-+      ]}"
-+  ];
- 
-   # Only the C compiler, and explicitly not C++ compiler needs this flag on solaris:
-   CFLAGS = lib.optionalString stdenv.isSunOS "-D_XOPEN_SOURCE_EXTENDED";
+GitHub: https://github.com/NixOS/nixpkgs/pull/172893
+base-commit: d4cc1632dd1193e136764208982544764820de35
