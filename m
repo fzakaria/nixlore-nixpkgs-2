@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restic: don't interpolate FOD url
-Date: Fri, 13 May 2022 21:59:08 +0000
-Message-ID: <172907.closed.1652479148@nixpkgs.nixlore.dev>
-In-Reply-To: <172907@nixpkgs.nixlore.dev>
-References: <172907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chemtool: add -fcommon workaround
+Date: Fri, 13 May 2022 21:59:34 +0000
+Message-ID: <172924.merged.1652479174@nixpkgs.nixlore.dev>
+In-Reply-To: <172924@nixpkgs.nixlore.dev>
+References: <172924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172924
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as a377a691d502c34842ab9af9de9a4f89cafd1fc8.
