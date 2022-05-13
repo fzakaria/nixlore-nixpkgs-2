@@ -1,15 +1,15 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semgrep: init at 0.92.0
-Date: Fri, 13 May 2022 11:18:36 +0000
-Message-ID: <172808.c1125947296@nixpkgs.nixlore.dev>
-In-Reply-To: <172808@nixpkgs.nixlore.dev>
-References: <172808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tubeup: 0.0.28 -> 0.0.30
+Date: Fri, 13 May 2022 11:21:04 +0000
+Message-ID: <172800.closed.1652440864@nixpkgs.nixlore.dev>
+In-Reply-To: <172800@nixpkgs.nixlore.dev>
+References: <172800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172808#issuecomment-1125947296
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172800
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Can you review this, please?
+Closed without merging.
