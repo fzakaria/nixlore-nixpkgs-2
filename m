@@ -1,17 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_jasmin-compiler:_21.0_=E2=86=92_2022.04.0?=
-Date: Fri, 13 May 2022 14:23:45 +0000
-Message-ID: <172861.c1126117015@nixpkgs.nixlore.dev>
-In-Reply-To: <172861@nixpkgs.nixlore.dev>
-References: <172861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chocolateDoom: pull upstream fix for -fno-common toolchains
+Date: Fri, 13 May 2022 14:23:51 +0000
+Message-ID: <172764.r972343812@nixpkgs.nixlore.dev>
+In-Reply-To: <172764@nixpkgs.nixlore.dev>
+References: <172764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172861#issuecomment-1126117015
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172764#pullrequestreview-972343812
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see why this should be backported straight before the next release.
+Approved.
 
-@ofborg eval
+changes looks fine to me,
+
+tried with Doom 2 files without issues
+
+Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
