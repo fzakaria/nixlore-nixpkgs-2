@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.django-jinja: 2.10.0 -> 2.10.2
-Date: Fri, 13 May 2022 13:01:27 +0000
-Message-ID: <172863.patch.bce3f0cba98f@nixpkgs.nixlore.dev>
-In-Reply-To: <172863@nixpkgs.nixlore.dev>
-References: <172863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semgrep: init at 0.92.0
+Date: Fri, 13 May 2022 13:05:21 +0000
+Message-ID: <172808.rc872380281@nixpkgs.nixlore.dev>
+In-Reply-To: <172808.patch.1b7b0c44bf67@nixpkgs.nixlore.dev>
+References: <172808@nixpkgs.nixlore.dev> <172808.patch.1b7b0c44bf67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172863/commits/bce3f0cba98fb70f328f8eb20971f33fd702856d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172808#discussion_r872380281
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-jinja2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -9368,6 +9368,8 @@ in {
+>  
+>    semantic-version = callPackage ../development/python-modules/semantic-version { };
+>  
+> +  semgrep = callPackage ../development/python-modules/semgrep { };
 
-diff --git a/pkgs/development/python-modules/django-jinja2/default.nix b/pkgs/development/python-modules/django-jinja2/default.nix
-index 039a75aacee2..305e153ce602 100644
---- a/pkgs/development/python-modules/django-jinja2/default.nix
-+++ b/pkgs/development/python-modules/django-jinja2/default.nix
-@@ -4,7 +4,7 @@
- 
- buildPythonPackage rec {
-   pname = "django-jinja";
--  version = "2.10.0";
-+  version = "2.10.2";
- 
-   meta = {
-     description = "Simple and nonobstructive jinja2 integration with Django";
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ae6a3fdf1ffa7a9ef6fd2f0a59c1a68c96b29f7f00f5166375658ef392f1ed32";
-+    sha256 = "sha256-v9+7VcH1pnnWmtV11VDEcH04ZjQAkVLv4BQInzxNFBI=";
-   };
- 
-   buildInputs = [ django pytz tox ];
+If it is just a cli tool we do not want an entry in pythonPackages to be free to overwrite dependency packages.
