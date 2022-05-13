@@ -1,25 +1,22 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] header-file-mode: unstable-2022-04-19 -> unstable-2022-05-13
-Date: Fri, 13 May 2022 08:30:37 +0000
-Message-ID: <172763.rc872133716@nixpkgs.nixlore.dev>
-In-Reply-To: <172763.patch.cfd4a8fe0922@nixpkgs.nixlore.dev>
-References: <172763@nixpkgs.nixlore.dev> <172763.patch.cfd4a8fe0922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.ssh-mitm: init at 2.0.0
+Date: Fri, 13 May 2022 08:30:54 +0000
+Message-ID: <172822.c1125792387@nixpkgs.nixlore.dev>
+In-Reply-To: <172822@nixpkgs.nixlore.dev>
+References: <172822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172763#discussion_r872133716
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172822#issuecomment-1125792387
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/header-file-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/header-file-mode/default.nix
-> @@ -5,13 +5,13 @@
->  
->  trivialBuild {
->    pname = "header-file-mode";
-> -  version = "unstable-2022-04-19";
-> +  version = "unstable-2022-05-13";
->  
->    src = fetchFromGitHub {
+Result of `nixpkgs-review pr 172822` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Could you apply your changes as a patch without changing the upstream?
+  4 packages built:
+
+- python310Packages.enhancements
+- python310Packages.ssh-mitm
+- python39Packages.enhancements
+- ssh-mitm (python39Packages.ssh-mitm)
