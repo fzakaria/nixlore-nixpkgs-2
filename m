@@ -1,12 +1,12 @@
 From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] epgstation: move node-pre-gyp and node-gyp-build to buildInputs
-Date: Fri, 13 May 2022 04:12:36 +0000
-Message-ID: <172801.patch.834477e4d43f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] epgstation: keep old buildInputs in overrideAttrs
+Date: Fri, 13 May 2022 04:12:37 +0000
+Message-ID: <172801.patch.6a0c84d59493@nixpkgs.nixlore.dev>
 In-Reply-To: <172801@nixpkgs.nixlore.dev>
 References: <172801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172801/commits/834477e4d43f45bf34f52804015783298e4e2ff1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172801/commits/6a0c84d59493aa2cecdb2d422431f8223d06edd4
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,32 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/applications/video/epgstation/default.nix | 2 +-
- pkgs/development/node-packages/default.nix     | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/video/epgstation/default.nix b/pkgs/applications/video/epgstation/default.nix
-index c93c0f94fa9b..323b22c7883d 100644
+index 323b22c7883d..1f5d23a684a8 100644
 --- a/pkgs/applications/video/epgstation/default.nix
 +++ b/pkgs/applications/video/epgstation/default.nix
-@@ -42,7 +42,7 @@ let
+@@ -41,7 +41,7 @@ let
+     # dependencies are pruned afterwards.
      production = false;
  
-     buildInputs = [ bash ];
--    nativeBuildInputs = drv.nativeBuildInputs ++ [
-+    nativeBuildInputs = (drv.nativeBuildInputs or [ ]) ++ [
+-    buildInputs = [ bash ];
++    buildInputs = (drv.buildInputs or [ ]) ++ [ bash ];
+     nativeBuildInputs = (drv.nativeBuildInputs or [ ]) ++ [
        makeWrapper
      ];
- 
-diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
-index e65802f68339..afeb5e35f2c8 100644
---- a/pkgs/development/node-packages/default.nix
-+++ b/pkgs/development/node-packages/default.nix
-@@ -119,7 +119,7 @@ let
-     # NOTE: this is a stub package to fetch npm dependencies for
-     # ../../applications/video/epgstation
-     epgstation = super."epgstation-../../applications/video/epgstation".override (drv: {
--      nativeBuildInputs = [ self.node-pre-gyp self.node-gyp-build ];
-+      buildInputs = [ self.node-pre-gyp self.node-gyp-build ];
-       meta = drv.meta // {
-         platforms = pkgs.lib.platforms.none;
-       };
