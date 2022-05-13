@@ -1,42 +1,55 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] work-sans: 1.6 -> 2.010
-Date: Fri, 13 May 2022 03:57:20 +0000
-Message-ID: <172798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] work-sans: 1.6 -> 2.010
+Date: Fri, 13 May 2022 03:57:21 +0000
+Message-ID: <172798.patch.d3c2a1b01bd1@nixpkgs.nixlore.dev>
+In-Reply-To: <172798@nixpkgs.nixlore.dev>
+References: <172798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172798/commits/d3c2a1b01bd1a72aa1cb08766f302a1c07d82f75
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
 https://github.com/weiweihuanghuang/Work-Sans/releases/tag/v2.010
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172798
-base-commit: 62595afea705348c4fe25bb8bf8996bc03a75ed0
+ pkgs/data/fonts/work-sans/default.nix | 20 ++++++++------------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/data/fonts/work-sans/default.nix b/pkgs/data/fonts/work-sans/default.nix
+index 16a0e9ac021a..49722fc3e01a 100644
+--- a/pkgs/data/fonts/work-sans/default.nix
++++ b/pkgs/data/fonts/work-sans/default.nix
+@@ -1,23 +1,19 @@
+-{ lib, fetchFromGitHub }:
++{ lib, fetchzip }:
+ 
+ let
+-  version = "1.6";
+-in fetchFromGitHub {
++  version = "2.010";
++in
++fetchzip {
+   name = "work-sans-${version}";
+ 
+-  owner = "weiweihuanghuang";
+-  repo = "Work-Sans";
+-  rev = "v${version}";
++  url = "https://github.com/weiweihuanghuang/Work-Sans/archive/refs/tags/v${version}.zip";
+ 
+   postFetch = ''
+-    tar xf $downloadedFile --strip=1
+-    install -m444 -Dt $out/share/fonts/opentype/ fonts/desktop/*.otf
+-    install -m444 -Dt $out/share/fonts/truetype/ fonts/webfonts/ttf/*.ttf
+-    install -m444 -Dt $out/share/fonts/woff/     fonts/webfonts/woff/*.woff
+-    install -m444 -Dt $out/share/fonts/woff2/    fonts/webfonts/woff2/*.woff2
++    mkdir -p $out/share/fonts
++    unzip -j $downloadedFile "*/fonts/*.ttf" -d $out/share/fonts/opentype
+   '';
+ 
+-  sha256 = "01kjidk6zv80rqxapcdwhd9wxzrjfc6lj4gkf6dwa4sskw5x3b8a";
++  sha256 = "sha256-S4O5EoKY4w/p+MHeHRCmPyQRAOUfEwNiETxMgNcsrws=";
+ 
+   meta = with lib; {
+     description = "A grotesque sans";
