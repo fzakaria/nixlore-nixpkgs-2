@@ -1,27 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "benwbooth" <benwbooth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cudnn: fix source fetching
-Date: Fri, 13 May 2022 15:32:06 +0000
-Message-ID: <172786.rc872523926@nixpkgs.nixlore.dev>
-In-Reply-To: <172786.patch.75efb8267438@nixpkgs.nixlore.dev>
-References: <172786@nixpkgs.nixlore.dev> <172786.patch.75efb8267438@nixpkgs.nixlore.dev>
+Subject: Headset: a desktop music player powered by YouTube and Reddit
+Date: Fri, 13 May 2022 15:32:47 +0000
+Message-ID: <172880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172786#discussion_r872523926
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172880
+X-GitHub-Login: benwbooth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
-> @@ -21,8 +21,8 @@
-> [...]
->  { fullVersion
->  , url
-> -, hash ? null
-> -, sha256 ? null
-> +, hash ? ""
-> +, sha256 ? ""
->  , supportedCudaVersions ? [ ]
->  }:
+**Project description**
 
-Is the assert one line below now useless?
+[Headset](http://headsetapp.co/) is a simple music player for Mac, Windows and Linux with integrated YouTube search, a home screen with popularity list by genres and eras, and best of all, a radio powered by Reddit. Headset takes the songs that are shared in over 80 music subreddits, categorizes them and plays them automatically. It's a great and pretty unique way to find new music as it is chosen by other humans like you and not by algorithms.
+
+**Metadata**
+
+* homepage URL: https://headsetapp.co/
+* source URL: https://github.com/headsetapp/headset-electron
+* license: mit
+* platforms: unix, linux, darwin, windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/172880
