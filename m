@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofimoji: 5.1.0 -> 5.4.0
-Date: Fri, 13 May 2022 15:23:27 +0000
-Message-ID: <172799.merged.1652455407@nixpkgs.nixlore.dev>
-In-Reply-To: <172799@nixpkgs.nixlore.dev>
-References: <172799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clementine: add gst-plugins-bad to buildInputs
+Date: Fri, 13 May 2022 15:24:35 +0000
+Message-ID: <172689.r972429790@nixpkgs.nixlore.dev>
+In-Reply-To: <172689@nixpkgs.nixlore.dev>
+References: <172689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172799
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172689#pullrequestreview-972429790
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24ad6b306dda52b32460f2edf68baf11f2357ff9.
+Approved.
+
+Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
