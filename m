@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.nose-randomly: fix tests on Darwin
-Date: Thu, 12 May 2022 22:29:40 +0000
-Message-ID: <149128.rc871856776@nixpkgs.nixlore.dev>
-In-Reply-To: <149128.patch.3815f91f8d6b@nixpkgs.nixlore.dev>
-References: <149128@nixpkgs.nixlore.dev> <149128.patch.3815f91f8d6b@nixpkgs.nixlore.dev>
+Date: Fri, 13 May 2022 00:19:04 +0000
+Message-ID: <149128.rc871907283@nixpkgs.nixlore.dev>
+In-Reply-To: <149128.rc871856776@nixpkgs.nixlore.dev>
+References: <149128@nixpkgs.nixlore.dev> <149128.rc871856776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149128#discussion_r871856776
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149128#discussion_r871907283
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    TMPDIR="/tmp" nosetests
 > +  '' else "nosetests";
 
-```suggestion
-  '' else ''
-    nosetests
-  '';
-```
-That should avoid the rebuilds on linux
+TIL! Do you want me to squash back to one commit?
