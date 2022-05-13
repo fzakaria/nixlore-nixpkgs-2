@@ -1,42 +1,46 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] public-sans: 2.000 -> 2.001
-Date: Fri, 13 May 2022 03:08:18 +0000
-Message-ID: <172795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] public-sans: 2.000 -> 2.001
+Date: Fri, 13 May 2022 03:08:19 +0000
+Message-ID: <172795.patch.06f9c15ebbd3@nixpkgs.nixlore.dev>
+In-Reply-To: <172795@nixpkgs.nixlore.dev>
+References: <172795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172795/commits/06f9c15ebbd33c55f059019f346080013920808f
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
 https://github.com/uswds/public-sans/releases/tag/v2.001
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172795
-base-commit: ff6e5ed3f3bbe89645e785ef2cf4badf404fd3f3
+ pkgs/data/fonts/public-sans/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/fonts/public-sans/default.nix b/pkgs/data/fonts/public-sans/default.nix
+index 88da0cb5d558..be75da9e6654 100644
+--- a/pkgs/data/fonts/public-sans/default.nix
++++ b/pkgs/data/fonts/public-sans/default.nix
+@@ -1,7 +1,7 @@
+ { lib, fetchzip }:
+ 
+ let
+-  version = "2.000";
++  version = "2.001";
+ in fetchzip {
+   name = "public-sans-${version}";
+ 
+@@ -13,11 +13,12 @@ in fetchzip {
+     unzip -j $downloadedFile \*.ttf -d $out/share/fonts/truetype
+   '';
+ 
+-  sha256 = "0r34h9mim5c3h48cpq2m2ixkdqhv3i594pip10pavkmskldpbha5";
++  sha256 = "sha256-Ba7D4J72GZQsGn0KINRib9BmHsAnoEsAwAOC+M3CkMU=";
+ 
+   meta = with lib; {
+     description = "A strong, neutral, principles-driven, open source typeface for text or display";
+     homepage = "https://public-sans.digital.gov/";
++    changelog = "https://github.com/uswds/public-sans/raw/v${version}/FONTLOG.txt";
+     license = licenses.ofl;
+     maintainers = with maintainers; [ dtzWill ];
+     platforms = platforms.all;
