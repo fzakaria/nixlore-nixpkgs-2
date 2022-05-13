@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noisetorch: 0.11.4 -> 0.11.5
-Date: Fri, 13 May 2022 14:33:49 +0000
-Message-ID: <172438.merged.1652452429@nixpkgs.nixlore.dev>
-In-Reply-To: <172438@nixpkgs.nixlore.dev>
-References: <172438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq 0.6.6 -> 0.6.8
+Date: Fri, 13 May 2022 14:37:38 +0000
+Message-ID: <172270.r972362782@nixpkgs.nixlore.dev>
+In-Reply-To: <172270@nixpkgs.nixlore.dev>
+References: <172270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172438
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172270#pullrequestreview-972362782
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9a664abbaa9730245f8b1d269ab519ba1947297.
+Approved.
+
+changes looks legit to me
+
+runs fine on linux amd64
+
+Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
