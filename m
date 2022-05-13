@@ -1,19 +1,26 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus: enable checking syntax only
-Date: Fri, 13 May 2022 13:12:38 +0000
-Message-ID: <172730.rc872386644@nixpkgs.nixlore.dev>
-In-Reply-To: <172730.patch.e175879cb025@nixpkgs.nixlore.dev>
-References: <172730@nixpkgs.nixlore.dev> <172730.patch.e175879cb025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] epgstation: fix build
+Date: Fri, 13 May 2022 13:16:44 +0000
+Message-ID: <172801.rc872390259@nixpkgs.nixlore.dev>
+In-Reply-To: <172801.rc872149741@nixpkgs.nixlore.dev>
+References: <172801@nixpkgs.nixlore.dev> <172801.rc872149741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172730#discussion_r872386644
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172801#discussion_r872390259
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
-> @@ -1739,6 +1739,17 @@ in
->        '';
+> diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+> @@ -119,6 +119,7 @@ let
+>      # NOTE: this is a stub package to fetch npm dependencies for
+>      # ../../applications/video/epgstation
+>      epgstation = super."epgstation-../../applications/video/epgstation".override (drv: {
+> +      nativeBuildInputs = [ self.node-pre-gyp self.node-gyp-build ];
 
-I think people should be told about the option to only check syntax before they turn off checkConfig altogether. The section above this should probably mention chehckConfigSyntaxOnly, or perhaps checkConfig should become either a bool or "syntax-only".
+Yeah, this is exactly why I think they're `buildInputs`. The `native` from `nativeBuildInputs` is not related to "native" compilation, but the fact that it will run with the same architecture as the build platform (e.g.: the platform building the code), that may be different from the host platform (e.g.: the platform that will actually run the code).
+
+Now this difference only matters for cross-compilation AFAIK, but when cross compiling you can build in, say, `aarch64-linux` code from a `x86_64-linux` machine. The way it currently is, it would use `node-pre-gyp` and `node-gyp-build` from `x86_64-linux` to build `aarch64-linux` code and it seems wrong to me.
+
+`nativeBuildInputs` are generally for things that are related to code generation (where the architecture will not matter because the result should be the same), for example `make`.
