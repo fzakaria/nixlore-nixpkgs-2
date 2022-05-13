@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chemtool: add -fcommon workaround
-Date: Fri, 13 May 2022 21:59:34 +0000
-Message-ID: <172924.merged.1652479174@nixpkgs.nixlore.dev>
-In-Reply-To: <172924@nixpkgs.nixlore.dev>
-References: <172924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clfft: fix
+Date: Fri, 13 May 2022 22:00:15 +0000
+Message-ID: <172917.c1126539636@nixpkgs.nixlore.dev>
+In-Reply-To: <172917@nixpkgs.nixlore.dev>
+References: <172917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172917#issuecomment-1126539636
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a377a691d502c34842ab9af9de9a4f89cafd1fc8.
+Why do we need this? Is this related to aarch64 being on a different compiler version?
