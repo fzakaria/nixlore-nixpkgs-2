@@ -1,12 +1,12 @@
 From: "Mr Hedgehog" <hedgehog@mrhedgehog.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/26] vimPlugins.cmp-rg: init at 2022-01-13
-Date: Fri, 13 May 2022 12:45:35 +0000
-Message-ID: <172862.patch.586ed4541b6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/26] vimPlugins.cmp-fish: init at 2022-02-17
+Date: Fri, 13 May 2022 12:45:36 +0000
+Message-ID: <172862.patch.b6e370d29140@nixpkgs.nixlore.dev>
 In-Reply-To: <172862@nixpkgs.nixlore.dev>
 References: <172862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172862/commits/586ed4541b6ffdb38d5e7ab53efa074acb66235a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172862/commits/b6e370d29140b55fd11ec4b08074d4d0b940b21a
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 02f1b7c29d0d..64b464a26cbc 100644
+index 64b464a26cbc..42d0911a4e38 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -1360,6 +1360,18 @@ final: prev:
-     meta.homepage = "https://github.com/hrsh7th/cmp-path/";
+@@ -1204,6 +1204,18 @@ final: prev:
+     meta.homepage = "https://github.com/hrsh7th/cmp-emoji/";
    };
  
-+  cmp-rg = buildVimPluginFrom2Nix {
-+    pname = "cmp-rg";
-+    version = "2022-01-13";
++  cmp-fish = buildVimPluginFrom2Nix {
++    pname = "cmp-fish";
++    version = "2022-02-17";
 +    src = fetchFromGitHub {
-+      owner = "lukas-reineke";
-+      repo = "cmp-rg";
-+      rev = "fd92d70ff36b30924401b0cf7d4ce7344c8235f7";
-+      sha256 = "0z8knl4l5a7miw081h290s0g4icqqvn6qibr6jx4x71qwqb21w2y";
++      owner = "mtoohey31";
++      repo = "cmp-fish";
++      rev = "2ce8febeff3e4600acac498b7cde72cc9d2dd7b1";
++      sha256 = "1clarmx43ygwsaxy73cgy86i33vjrfzr53z7ym29ynndb7zlzg6v";
 +    };
-+    meta.homepage = "https://github.com/lukas-reineke/cmp-rg/";
++    meta.homepage = "https://github.com/mtoohey31/cmp-fish/";
 +  };
 +
-   cmp-snippy = buildVimPluginFrom2Nix {
-     pname = "cmp-snippy";
-     version = "2021-09-20";
+   cmp-fuzzy-buffer = buildVimPluginFrom2Nix {
+     pname = "cmp-fuzzy-buffer";
+     version = "2022-01-13";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index c26185e82239..38c8f313dcad 100644
+index 38c8f313dcad..e0d33131992a 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -114,6 +114,7 @@ https://github.com/quangnguyen30192/cmp-nvim-ultisnips/,,
- https://github.com/hrsh7th/cmp-omni/,,
- https://github.com/jc-doyle/cmp-pandoc-references/,,
- https://github.com/hrsh7th/cmp-path/,,
-+https://github.com/lukas-reineke/cmp-rg/,HEAD,
- https://github.com/dcampos/cmp-snippy/,HEAD,
- https://github.com/f3fora/cmp-spell/,,
- https://github.com/tzachar/cmp-tabnine/,,
+@@ -101,6 +101,7 @@ https://github.com/davidsierradz/cmp-conventionalcommits/,HEAD,
+ https://github.com/uga-rosa/cmp-dictionary/,HEAD,
+ https://github.com/dmitmel/cmp-digraphs/,HEAD,
+ https://github.com/hrsh7th/cmp-emoji/,,
++https://github.com/mtoohey31/cmp-fish/,HEAD,
+ https://github.com/tzachar/cmp-fuzzy-buffer/,HEAD,
+ https://github.com/tzachar/cmp-fuzzy-path/,HEAD,
+ https://github.com/petertriho/cmp-git/,HEAD,
