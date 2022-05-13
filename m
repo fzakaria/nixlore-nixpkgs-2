@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Compressed firmware
-Date: Fri, 13 May 2022 14:43:12 +0000
-Message-ID: <172820.c1126135478@nixpkgs.nixlore.dev>
-In-Reply-To: <172820@nixpkgs.nixlore.dev>
-References: <172820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tpmmanager: fix build, switch to Qt5
+Date: Fri, 13 May 2022 14:44:21 +0000
+Message-ID: <172833.rc872479419@nixpkgs.nixlore.dev>
+In-Reply-To: <172833.patch.4a18eff46c59@nixpkgs.nixlore.dev>
+References: <172833@nixpkgs.nixlore.dev> <172833.patch.4a18eff46c59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172820#issuecomment-1126135478
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172833#discussion_r872479419
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(My guess at the decompression speed is that 64M is stressing the cache hierarchy too much.)
+> diff --git a/pkgs/applications/misc/tpmmanager/default.nix b/pkgs/applications/misc/tpmmanager/default.nix
+> @@ -1,4 +1,4 @@
+> -{ lib, stdenv, fetchFromGitHub, qt4, qmake4Hook, trousers }:
+> +{ lib, stdenv, fetchFromGitHub, fetchpatch, qt5, wrapQtAppsHook, trousers }:
+
+```suggestion
+{ lib, stdenv, fetchFromGitHub, fetchpatch, qtbase, qmake, wrapQtAppsHook, trousers }:
+```
