@@ -1,45 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {teamviewer, pygtk}: set outputs to reduce runtime closure
-Date: Fri, 13 May 2022 22:25:14 +0000
-Message-ID: <171640.c1126551691@nixpkgs.nixlore.dev>
-In-Reply-To: <171640@nixpkgs.nixlore.dev>
-References: <171640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.vim-jsonpath: init at 2020-06-16
+Date: Fri, 13 May 2022 23:20:21 +0000
+Message-ID: <171582.c1126572144@nixpkgs.nixlore.dev>
+In-Reply-To: <171582@nixpkgs.nixlore.dev>
+References: <171582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171640#issuecomment-1126551691
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171582#issuecomment-1126572144
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 171640` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Well most vim plugins don't seem to bother to create/tag releases, but this one does and the update script has the option for a version so that seemed... possibly correct/more in line with how most packaging is done in nixpkgs? Sounds like that's not the case though so I've reverted that.
 
-  4 packages marked as broken and skipped:
-
-- gimpPlugins.exposureBlend
-- gimpPlugins.gmic
-- glimpsePlugins.exposureBlend
-- glimpsePlugins.gmic
-
-  20 packages failed to build:
-
-- gimp
-- gimpPlugins.bimp
-- gimpPlugins.farbfeld
-- gimpPlugins.fourier
-- gimpPlugins.gap
-- gimpPlugins.lightning
-- gimpPlugins.lqrPlugin
-- gimpPlugins.resynthesizer
-- gimpPlugins.texturize
-- gimpPlugins.waveletSharpen
-- glimpse
-- glimpsePlugins.bimp
-- glimpsePlugins.farbfeld
-- glimpsePlugins.fourier
-- glimpsePlugins.gap
-- glimpsePlugins.lightning
-- glimpsePlugins.lqrPlugin
-- glimpsePlugins.resynthesizer
-- glimpsePlugins.texturize
-- glimpsePlugins.waveletSharpen
+Also @teto I got some errors relating to `stylish-nvim`, found that `vim-plugin-names` was not updated in https://github.com/NixOS/nixpkgs/pull/172532. Was that intentional?
