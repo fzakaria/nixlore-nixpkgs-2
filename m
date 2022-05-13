@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Introduce `dockerTools.buildNixShellImage`
-Date: Fri, 13 May 2022 07:32:15 +0000
-Message-ID: <172736.rc872084429@nixpkgs.nixlore.dev>
-In-Reply-To: <172736.patch.a1cf24939404@nixpkgs.nixlore.dev>
-References: <172736@nixpkgs.nixlore.dev> <172736.patch.a1cf24939404@nixpkgs.nixlore.dev>
+Date: Fri, 13 May 2022 07:32:58 +0000
+Message-ID: <172736.rc872085501@nixpkgs.nixlore.dev>
+In-Reply-To: <172736.rc872084429@nixpkgs.nixlore.dev>
+References: <172736@nixpkgs.nixlore.dev> <172736.rc872084429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#discussion_r872084429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#discussion_r872085501
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          # and the Nix store (for the build result)
 > +          chmod a+w+t .${storeDir} ./tmp
 
-Could you make only the outputs writable?
+This probably creates a huge layer because you're touching all those paths.
