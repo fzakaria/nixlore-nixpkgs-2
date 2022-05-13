@@ -1,22 +1,15 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clementine: add gst-plugins-bad to buildInputs
-Date: Fri, 13 May 2022 15:24:47 +0000
-Message-ID: <172689.c1126175164@nixpkgs.nixlore.dev>
-In-Reply-To: <172689@nixpkgs.nixlore.dev>
-References: <172689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boringssl: support cross compile
+Date: Fri, 13 May 2022 15:25:18 +0000
+Message-ID: <172803.merged.1652455518@nixpkgs.nixlore.dev>
+In-Reply-To: <172803@nixpkgs.nixlore.dev>
+References: <172803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172689#issuecomment-1126175164
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172803
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 172689` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- clementine
-- clementineUnfree
-
-tested on linux amd64, works fine to me
+Merged into master as 57b441acfb3fa3a38d61747e20da4ba970ed24d5.
