@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] SDL_compat: init at 1.2.52
-Date: Fri, 13 May 2022 15:12:51 +0000
-Message-ID: <172299.rc872506122@nixpkgs.nixlore.dev>
+Date: Fri, 13 May 2022 15:13:23 +0000
+Message-ID: <172299.rc872506657@nixpkgs.nixlore.dev>
 In-Reply-To: <172299.patch.2d2c3dfcac69@nixpkgs.nixlore.dev>
 References: <172299@nixpkgs.nixlore.dev> <172299.patch.2d2c3dfcac69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172299#discussion_r872506122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172299#discussion_r872506657
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/libraries/SDL_compat/default.nix b/pkgs/development/libraries/SDL_compat/default.nix
 > @@ -0,0 +1,59 @@
 > [...]
-> +    owner = "libsdl-org";
-> +    repo = "sdl12-compat";
-> +    rev = "release-" + version;
-> +    hash = "sha256-PDGlMI8q74JaqMQ5oX9Zt5CEr7frFQWECbuwq5g25eg=";
-> +  };
+> +, libGLSupported ? lib.elem stdenv.hostPlatform.system lib.platforms.mesaPlatforms
+> +, openglSupport ? libGLSupported
+> +, libGL
+> +, libGLU
+> +}:
 > +
-> +  patches = [
-> +    ./find-headers.patch
+> +let
+> +  inherit (lib) optionals;
 
-File is empty.
+It is less maintenance to just write out ``lib.`` instead of maintaining this list.
