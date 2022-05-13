@@ -1,19 +1,17 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq 0.6.6 -> 0.6.8
-Date: Fri, 13 May 2022 14:38:00 +0000
-Message-ID: <172270.c1126130396@nixpkgs.nixlore.dev>
-In-Reply-To: <172270@nixpkgs.nixlore.dev>
-References: <172270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nearcore: 1.25.0 -> 1.26.0
+Date: Fri, 13 May 2022 15:04:21 +0000
+Message-ID: <172550.r972400825@nixpkgs.nixlore.dev>
+In-Reply-To: <172550@nixpkgs.nixlore.dev>
+References: <172550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172270#issuecomment-1126130396
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172550#pullrequestreview-972400825
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 172270` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- logseq
+Reviewed-by: mikroskeem <mikroskeem@users.noreply.github.com>
