@@ -1,42 +1,27 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcutl: fix the build
-Date: Fri, 13 May 2022 08:44:47 +0000
-Message-ID: <172828.patch.46a196d39ae0@nixpkgs.nixlore.dev>
-In-Reply-To: <172828@nixpkgs.nixlore.dev>
-References: <172828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scribus: Rename scribus{,Unstable} -> scribus{_1_4,}
+Date: Fri, 13 May 2022 08:46:28 +0000
+Message-ID: <172700.rc872147894@nixpkgs.nixlore.dev>
+In-Reply-To: <172700.rc871841297@nixpkgs.nixlore.dev>
+References: <172700@nixpkgs.nixlore.dev> <172700.rc871841297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172828/commits/46a196d39ae0e2ef7844c209fcb7bdd2c3fa4e9c
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172700#discussion_r872147894
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moved back to C++14 where dynamic exception specifications are deprecated but still present.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -29420,11 +29420,11 @@ with pkgs;
+> [...]
+>    scli = callPackage ../applications/misc/scli { };
+>  
+> -  scribus = callPackage ../applications/office/scribus {
+> +  scribus_1_4 = callPackage ../applications/office/scribus/1_4.nix {
+>      inherit (gnome2) libart_lgpl;
+>    };
+>  
+> -  scribusUnstable = libsForQt5.callPackage ../applications/office/scribus/unstable.nix { };
 
-Darwin is marked as broken since another issue seems to be present.
-
-ZHF: #172160
----
- pkgs/development/libraries/libcutl/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/libraries/libcutl/default.nix b/pkgs/development/libraries/libcutl/default.nix
-index ed6aae0f3083..dca7a6148f22 100644
---- a/pkgs/development/libraries/libcutl/default.nix
-+++ b/pkgs/development/libraries/libcutl/default.nix
-@@ -14,6 +14,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://codesynthesis.com/projects/libcutl/";
-     changelog = "https://git.codesynthesis.com/cgit/libcutl/libcutl/plain/NEWS?h=${version}";
-     platforms = platforms.all;
-+    broken = stdenv.isDarwin;
-     maintainers = with maintainers; [ ];
-     license = licenses.mit;
-   };
-@@ -26,4 +27,6 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ xercesc ];
-   enableParallelBuilding = true;
-+
-+  NIX_CFLAGS_COMPILE = [ "-std=c++14" ];
- }
+Can I make the alias warn somehow? (This usually leads to eval errors, but maybe there is a cleverer way.)
