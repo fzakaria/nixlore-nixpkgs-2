@@ -1,41 +1,42 @@
-From: "stehessel" <stehessel@users.noreply.github.com>
+From: =?utf-8?q?Stephan_He=C3=9Felmann?= <shesselm@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] kube-linter: 0.2.6 -> 0.3.0
-Date: Fri, 13 May 2022 10:48:20 +0000
-Message-ID: <172853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] kube-linter: 0.2.6 -> 0.3.0
+Date: Fri, 13 May 2022 10:48:21 +0000
+Message-ID: <172853.patch.571fb78d428d@nixpkgs.nixlore.dev>
+In-Reply-To: <172853@nixpkgs.nixlore.dev>
+References: <172853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172853/commits/571fb78d428d2818e30e8e2b9af89b2d7fdafdc1
 X-GitHub-Login: stehessel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update to latest version and add myself as maintainer.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172853
-base-commit: 67725757774d91095afa6a25a628b64d6e17e2b7
+ pkgs/development/tools/kube-linter/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/kube-linter/default.nix b/pkgs/development/tools/kube-linter/default.nix
+index e982cbfed173..3d70c0ee328c 100644
+--- a/pkgs/development/tools/kube-linter/default.nix
++++ b/pkgs/development/tools/kube-linter/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "kube-linter";
+-  version = "0.2.6";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "stackrox";
+     repo = pname;
+     rev = "${version}";
+-    sha256 = "nBF/AX4hgZxIj9/RYowpHX1eAJMMhvU7wunvEXWnO80=";
++    sha256 = "ZqnD9zsh+r1RL34o1nAkvO1saKe721ZJ2+DgBjmsH58=";
+   };
+ 
+-  vendorSha256 = "HJW28BZ9qFLtdH1qdW8/K4TzHA2ptekXaMF0XnMKbOY=";
++  vendorSha256 = "sha256-tm1+2jsktNrw8S7peJz7w8k3+JwAYUgKfKWuQ8zIfvk=";
+ 
+   ldflags = [
+     "-s" "-w" "-X golang.stackrox.io/kube-linter/internal/version.version=${version}"
