@@ -1,21 +1,27 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chocolateDoom: pull upstream fix for -fno-common toolchains
-Date: Fri, 13 May 2022 14:23:51 +0000
-Message-ID: <172764.r972343812@nixpkgs.nixlore.dev>
-In-Reply-To: <172764@nixpkgs.nixlore.dev>
-References: <172764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clamav: 0.103.5 -> 0.105.0
+Date: Fri, 13 May 2022 14:24:41 +0000
+Message-ID: <172851.rc872459779@nixpkgs.nixlore.dev>
+In-Reply-To: <172851.patch.16fc84cd4be5@nixpkgs.nixlore.dev>
+References: <172851@nixpkgs.nixlore.dev> <172851.patch.16fc84cd4be5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172764#pullrequestreview-972343812
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172851#discussion_r872459779
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/security/clamav/default.nix b/pkgs/tools/security/clamav/default.nix
+> @@ -1,52 +1,34 @@
+> [...]
+> -  '';
+> +  cmakeFlags = [
+> +    "-DSYSTEMD_UNIT_DIR=${placeholder "out"}/lib/systemd"
+> +  ];
+>  
+>    # Only required for the unit tests
+> -  hardeningDisable = [ "format" ];
+> +  #hardeningDisable = [ "format" ];
 
-changes looks fine to me,
-
-tried with Doom 2 files without issues
-
-Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
+The one that is disabled or all and is this still up to date?
