@@ -1,23 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netperf: 20180613 -> 20210121
-Date: Fri, 13 May 2022 16:54:35 +0000
-Message-ID: <172775.rc872600592@nixpkgs.nixlore.dev>
-In-Reply-To: <172775.rc872520652@nixpkgs.nixlore.dev>
-References: <172775@nixpkgs.nixlore.dev> <172775.rc872520652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic-rest-server: Fix tests on Darwin
+Date: Fri, 13 May 2022 16:57:55 +0000
+Message-ID: <172817.merged.1652461075@nixpkgs.nixlore.dev>
+In-Reply-To: <172817@nixpkgs.nixlore.dev>
+References: <172817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172775#discussion_r872600592
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172817
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/netperf/default.nix b/pkgs/applications/networking/netperf/default.nix
-> @@ -22,7 +22,7 @@ stdenv.mkDerivation {
->    meta = {
->      description = "Benchmark to measure the performance of many different types of networking";
->      homepage = "http://www.netperf.org/netperf/";
-> -    license = "Hewlett-Packard BSD-like license";
-> +    license = "MIT";
-
-Thanks! Amended.
+Merged into master as 64870a95c143e4dcbc34b00bde3ae113ef8dbf27.
