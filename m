@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.apispec: 5.2.1 -> 5.2.2
-Date: Fri, 13 May 2022 11:47:03 +0000
-Message-ID: <172859.patch.044d65e6e962@nixpkgs.nixlore.dev>
-In-Reply-To: <172859@nixpkgs.nixlore.dev>
-References: <172859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scribus: Rename scribus{,Unstable} -> scribus{_1_4,}
+Date: Fri, 13 May 2022 11:52:50 +0000
+Message-ID: <172700.rc872317617@nixpkgs.nixlore.dev>
+In-Reply-To: <172700.rc871840500@nixpkgs.nixlore.dev>
+References: <172700@nixpkgs.nixlore.dev> <172700.rc871840500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172859/commits/044d65e6e9622e5a75a9de2cb5cf7ea04c702a61
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172700#discussion_r872317617
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/apispec/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -29420,11 +29420,11 @@ with pkgs;
+> [...]
+>  
+> -  scribus = callPackage ../applications/office/scribus {
+> +  scribus_1_4 = callPackage ../applications/office/scribus/1_4.nix {
+>      inherit (gnome2) libart_lgpl;
+>    };
+>  
+> -  scribusUnstable = libsForQt5.callPackage ../applications/office/scribus/unstable.nix { };
+> +  scribus = libsForQt5.callPackage ../applications/office/scribus/default.nix { };
 
-diff --git a/pkgs/development/python-modules/apispec/default.nix b/pkgs/development/python-modules/apispec/default.nix
-index 0c1458488109..9ad41715a231 100644
---- a/pkgs/development/python-modules/apispec/default.nix
-+++ b/pkgs/development/python-modules/apispec/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "apispec";
--  version = "5.2.1";
-+  version = "5.2.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-z3VMQ5pW3xLwFJ/FaQpCJ3TprDOV+2eYiCwX+8OinS0=";
-+    hash = "sha256-bqZULh6//p/ZW6Ae8/UTUerGwgCpdFYsdHMFm5zSCqc=";
-   };
- 
-   propagatedBuildInputs = [
+Considering that https://www.scribus.net/downloads/ still advertises 1.4 as the stable version I'd rather keep it as long as that doesn't change. I think we just can add `scribus = scribus_1_5;` here in that file.
+Also it might make sense to mention the change in the release notes, so users that are depending on 1.4 get warned that they need to reference it explicitly. 1.4 and 1.5 have quite different user interfaces as far as I remember.
