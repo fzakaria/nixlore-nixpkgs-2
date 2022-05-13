@@ -1,17 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Introduce `dockerTools.buildNixShellImage`
-Date: Fri, 13 May 2022 16:09:23 +0000
-Message-ID: <172736.c1126221352@nixpkgs.nixlore.dev>
-In-Reply-To: <172736@nixpkgs.nixlore.dev>
-References: <172736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sptlrx: add updateScript
+Date: Fri, 13 May 2022 16:09:24 +0000
+Message-ID: <172881.rc872566209@nixpkgs.nixlore.dev>
+In-Reply-To: <172881.rc872550606@nixpkgs.nixlore.dev>
+References: <172881@nixpkgs.nixlore.dev> <172881.rc872550606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#issuecomment-1126221352
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172881#discussion_r872566209
+X-GitHub-Login: MoritzBoehme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It would be sad for this to be incompatible with module system based images. What's the highest priority here, ease of use or an accurate reflection of the build sandbox?
+> diff --git a/pkgs/applications/audio/sptlrx/default.nix b/pkgs/applications/audio/sptlrx/default.nix
+> @@ -15,10 +15,13 @@ buildGoModule rec {
+> [...]
+>    ldflags = [ "-s" "-w" ];
+>  
+> -  passthru.tests.version = testers.testVersion {
+> -    package = sptlrx;
+> -    # TODO Wrong version in `0.2.0`. Has been fixed upstream.
+> -    version = "v0.1.0";
+> +  passthru = {
+> +    updateScript = gitUpdater { inherit pname version; };
 
-Not sure what you're asking. I haven't taken a close look at the module based images, but what of this PR would make it incompatible?
+Just tested it by plugging in the old `version`, `sha256` and `vendorSha256`. Worked just fine. Thx :)
