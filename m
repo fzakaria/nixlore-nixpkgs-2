@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.pyvisa: 1.11.3 -> 1.12.0
-Date: Fri, 13 May 2022 08:16:35 +0000
-Message-ID: <172721.c1125779771@nixpkgs.nixlore.dev>
-In-Reply-To: <172721@nixpkgs.nixlore.dev>
-References: <172721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: move matrix services into their category
+Date: Fri, 13 May 2022 08:17:41 +0000
+Message-ID: <172819.c1125780799@nixpkgs.nixlore.dev>
+In-Reply-To: <172819@nixpkgs.nixlore.dev>
+References: <172819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172721#issuecomment-1125779771
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172819#issuecomment-1125780799
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 172721` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.pyvisa
-- python310Packages.pyvisa-py
-- python39Packages.pyvisa
-- python39Packages.pyvisa-py
+How would removing the matrix- prefix additionally break things? If somebody relies on the module path, this is already a breaking change.
