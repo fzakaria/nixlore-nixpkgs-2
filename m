@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdb: 11.2 -> 12.1
-Date: Fri, 13 May 2022 00:48:35 +0000
-Message-ID: <171216.merged.1652402915@nixpkgs.nixlore.dev>
-In-Reply-To: <171216@nixpkgs.nixlore.dev>
-References: <171216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildVimPlugin: check that neovim can require the module.
+Date: Fri, 13 May 2022 09:11:35 +0000
+Message-ID: <171064.c1125828598@nixpkgs.nixlore.dev>
+In-Reply-To: <171064@nixpkgs.nixlore.dev>
+References: <171064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171216
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171064#issuecomment-1125828598
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as aeeb487f7fc0b20abcdd4abb912e99ee407ac440.
+I'm sorry but I can't review this, as I don't use any lua nvim plugins, and the ones I do use, I install imperatively..
