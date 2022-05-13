@@ -1,23 +1,15 @@
-From: "zaphar" <zaphar@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua: fix on darwin by using makeBinaryWrapper
-Date: Fri, 13 May 2022 14:50:01 +0000
-Message-ID: <172749.rc872484817@nixpkgs.nixlore.dev>
-In-Reply-To: <172749.rc872475019@nixpkgs.nixlore.dev>
-References: <172749@nixpkgs.nixlore.dev> <172749.rc872475019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmolcas: 21.10 -> 22.02
+Date: Fri, 13 May 2022 14:50:32 +0000
+Message-ID: <172868.r972376197@nixpkgs.nixlore.dev>
+In-Reply-To: <172868@nixpkgs.nixlore.dev>
+References: <172868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172749#discussion_r872484817
-X-GitHub-Login: zaphar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172868#pullrequestreview-972376197
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/lua-5/interpreter.nix b/pkgs/development/interpreters/lua-5/interpreter.nix
-> @@ -1,7 +1,7 @@
->  { lib, stdenv, fetchurl, readline
->  , compat ? false
->  , callPackage
-> -, makeWrapper
-> +, makeBinaryWrapper
-
-I tried using an override before and it didn't work. If you have a good way to do that then I'm interested in how.
+Changes requested.
