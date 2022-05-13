@@ -1,42 +1,30 @@
 From: =?utf-8?q?Stephan_He=C3=9Felmann?= <shesselm@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] kube-linter: 0.2.6 -> 0.3.0
-Date: Fri, 13 May 2022 10:48:21 +0000
-Message-ID: <172853.patch.571fb78d428d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] add as maintainer
+Date: Fri, 13 May 2022 10:48:22 +0000
+Message-ID: <172853.patch.926b979b22d7@nixpkgs.nixlore.dev>
 In-Reply-To: <172853@nixpkgs.nixlore.dev>
 References: <172853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172853/commits/571fb78d428d2818e30e8e2b9af89b2d7fdafdc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172853/commits/926b979b22d757244089ae34bd6fe66a89ce094d
 X-GitHub-Login: stehessel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/kube-linter/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/kube-linter/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/kube-linter/default.nix b/pkgs/development/tools/kube-linter/default.nix
-index e982cbfed173..3d70c0ee328c 100644
+index 3d70c0ee328c..6a900c0a1c7d 100644
 --- a/pkgs/development/tools/kube-linter/default.nix
 +++ b/pkgs/development/tools/kube-linter/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kube-linter";
--  version = "0.2.6";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "stackrox";
-     repo = pname;
-     rev = "${version}";
--    sha256 = "nBF/AX4hgZxIj9/RYowpHX1eAJMMhvU7wunvEXWnO80=";
-+    sha256 = "ZqnD9zsh+r1RL34o1nAkvO1saKe721ZJ2+DgBjmsH58=";
+@@ -26,6 +26,6 @@ buildGoModule rec {
+     description = "A static analysis tool that checks Kubernetes YAML files and Helm charts";
+     homepage = "https://kubelinter.io";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ mtesseract ];
++    maintainers = with maintainers; [ mtesseract stehessel ];
    };
- 
--  vendorSha256 = "HJW28BZ9qFLtdH1qdW8/K4TzHA2ptekXaMF0XnMKbOY=";
-+  vendorSha256 = "sha256-tm1+2jsktNrw8S7peJz7w8k3+JwAYUgKfKWuQ8zIfvk=";
- 
-   ldflags = [
-     "-s" "-w" "-X golang.stackrox.io/kube-linter/internal/version.version=${version}"
+ }
