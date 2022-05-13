@@ -1,15 +1,19 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zcash: 4.7.0 -> 5.0.0
-Date: Fri, 13 May 2022 12:54:25 +0000
-Message-ID: <172778.c1126025913@nixpkgs.nixlore.dev>
-In-Reply-To: <172778@nixpkgs.nixlore.dev>
-References: <172778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Compressed firmware
+Date: Fri, 13 May 2022 12:54:55 +0000
+Message-ID: <172820.c1126026308@nixpkgs.nixlore.dev>
+In-Reply-To: <172820@nixpkgs.nixlore.dev>
+References: <172820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172778#issuecomment-1126025913
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172820#issuecomment-1126026308
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 172778` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> > I guess, but they're actually patching the upstream script to compress during installation, which we might also be able to do? Though it doesn't seem like it's less work...
+> 
+> It should be the same amount of work, but it would avoid an intermediate uncompressed output.
+
+The thing is, we'd still need to have an uncompressed output for older kernels, so that's not really helpful. Arch just doesn't ship kernels that old.
