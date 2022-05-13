@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pytorch-lightning: add missing torchmetrics dependency
-Date: Fri, 13 May 2022 15:11:04 +0000
-Message-ID: <172300.c1126162123@nixpkgs.nixlore.dev>
-In-Reply-To: <172300@nixpkgs.nixlore.dev>
-References: <172300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] SDL_compat: init at 1.2.52
+Date: Fri, 13 May 2022 15:12:51 +0000
+Message-ID: <172299.rc872506122@nixpkgs.nixlore.dev>
+In-Reply-To: <172299.patch.2d2c3dfcac69@nixpkgs.nixlore.dev>
+References: <172299@nixpkgs.nixlore.dev> <172299.patch.2d2c3dfcac69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172300#issuecomment-1126162123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172299#discussion_r872506122
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.py-deprecate python310Packages.pytorch-lightning python310Packages.torchmetrics
+> diff --git a/pkgs/development/libraries/SDL_compat/default.nix b/pkgs/development/libraries/SDL_compat/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    owner = "libsdl-org";
+> +    repo = "sdl12-compat";
+> +    rev = "release-" + version;
+> +    hash = "sha256-PDGlMI8q74JaqMQ5oX9Zt5CEr7frFQWECbuwq5g25eg=";
+> +  };
+> +
+> +  patches = [
+> +    ./find-headers.patch
+
+File is empty.
