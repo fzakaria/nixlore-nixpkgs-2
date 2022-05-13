@@ -1,24 +1,17 @@
-From: "Philipp-M" <Philipp-M@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] wine{Unstable,Staging}: 7.4 -> 7.8; winetricks: 20210825 -> 20220411
-Date: Fri, 13 May 2022 10:36:25 +0000
-Message-ID: <170943.c1125901702@nixpkgs.nixlore.dev>
+Date: Fri, 13 May 2022 10:55:54 +0000
+Message-ID: <170943.c1125927146@nixpkgs.nixlore.dev>
 In-Reply-To: <170943@nixpkgs.nixlore.dev>
 References: <170943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170943#issuecomment-1125901702
-X-GitHub-Login: Philipp-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170943#issuecomment-1125927146
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to test/review it as is, but honestly I don't know how to reduce the count of build-cores.
+I took out the big hammer and set my `nix.settings.cores` to 2 on my NixOS system for the occasion.
 
-I tried something like:
-```
-NIX_BUILD_CORES=1 nix build -j 1 .#wineWowPackages.staging
-```
-
-But that's not working...
-
-Regardless of that, I would suggest setting `enableParallelBuilding = false` so that no-one else runs into this issue, and set it back to true in this PR: #172617
+Since hydra was still happy building wine until now I figured I'd leave the `enableParallelBuilding` alone because the build should end up in the binary cache soon, but I can go either way.
