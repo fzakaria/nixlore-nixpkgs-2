@@ -1,47 +1,27 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mongodb: fixes build and sanitize package
-Date: Fri, 13 May 2022 20:08:36 +0000
-Message-ID: <172009.c1126418173@nixpkgs.nixlore.dev>
-In-Reply-To: <172009@nixpkgs.nixlore.dev>
-References: <172009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nodePackages: cleanup overrides and add meta.mainProgram to many packages
+Date: Fri, 13 May 2022 20:41:52 +0000
+Message-ID: <171863.c1126478267@nixpkgs.nixlore.dev>
+In-Reply-To: <171863@nixpkgs.nixlore.dev>
+References: <171863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172009#issuecomment-1126418173
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171863#issuecomment-1126478267
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 172009` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@SuperSandro2000, @Mindavi.
 
-  2 packages blacklisted:
+Alrighty, I build packages on `{aarch64,x86_64}-darwin` and it doesn't appear that any of the changes to overrides in this PR broke any packages that were previously building. I did identify a bunch of packages that weren't building, and added a commit with fixes (see the comment on the commit for a list).
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+I wasn't able to quickly fix the following packages:
+* `btw-rpc-explorer`: tries to do pull a Git repo that it doesn't have permission to access.
+* `gatsby-cli`: missing dependency `node-gyp-build-optional-packages` which need's to be added to `node-packages.json`.
+* `parcel`: same as above.
+* `readability-cli`: can't patch a shebang that uses `env -S`, and due to how `installPhase` works for Node packages, it's not an easy fix since it's hard to patch the offending file manually.
 
-  1 package failed to build:
+I'll fix `gatsby-cli` and `parcel` in a separate PR.
 
-- mongodb (mongodb-5_0)
-
-  3 packages built:
-
-- mongodb-4_0
-- mongodb-4_2
-- mongodb-4_4
-
-Details of the mongodb 5.0 error:
-```
-error: builder for '/nix/store/5iwjkqk6mm67g3z2vfv4d516gzwhvjq0-mongodb-5.0.8.drv' failed with exit code 2;
-       last 10 log lines:
-       > /nix/store/xbn6671zadppwl968j7x13bprvwiyssb-boost-1.77.0/lib/libboost_log.a(syslog_backend.o):function boost::asio::detail::scheduler::capture_current_exception(): error: undefined reference to 'std::__exception_ptr::exception_ptr::_M_release()'
-       > /nix/store/xbn6671zadppwl968j7x13bprvwiyssb-boost-1.77.0/lib/libboost_log.a(syslog_backend.o):function boost::asio::detail::scheduler::capture_current_exception(): error: undefined reference to 'std::__exception_ptr::exception_ptr::_M_release()'
-       > /nix/store/xbn6671zadppwl968j7x13bprvwiyssb-boost-1.77.0/lib/libboost_log.a(syslog_backend.o):function boost::asio::detail::scheduler::run(boost::system::error_code&): error: undefined reference to 'std::__exception_ptr::exception_ptr::_M_addref()'
-       > Compiling build/nixos/mongo/s/commands/cluster_move_chunk_cmd.o
-       > Compiling build/nixos/mongo/s/commands/cluster_cleanup_reshard_collection_cmd.o
-       > Compiling build/nixos/mongo/s/commands/cluster_drop_indexes_cmd.o
-       > collect2: error: ld returned 1 exit status
-       > scons: *** [build/nixos/mongo/db/mongod] Error 1
-       > scons: building terminated because of errors.
-       > build/nixos/mongo/db/mongod failed: Error 1
-       For full logs, run 'nix log /nix/store/5iwjkqk6mm67g3z2vfv4d516gzwhvjq0-mongodb-5.0.8.drv'.
-```
+Looks like there's another merge conflict now. I'll rebase on `master` again. Then again, I think this is good to merge.
