@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clamav: 0.103.5 -> 0.105.0
-Date: Fri, 13 May 2022 14:24:41 +0000
-Message-ID: <172851.rc872459779@nixpkgs.nixlore.dev>
-In-Reply-To: <172851.patch.16fc84cd4be5@nixpkgs.nixlore.dev>
-References: <172851@nixpkgs.nixlore.dev> <172851.patch.16fc84cd4be5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nixUnstable: pre20220505 -> pre20220511
+Date: Fri, 13 May 2022 14:25:08 +0000
+Message-ID: <172602.merged.1652451908@nixpkgs.nixlore.dev>
+In-Reply-To: <172602@nixpkgs.nixlore.dev>
+References: <172602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172851#discussion_r872459779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172602
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/clamav/default.nix b/pkgs/tools/security/clamav/default.nix
-> @@ -1,52 +1,34 @@
-> [...]
-> -  '';
-> +  cmakeFlags = [
-> +    "-DSYSTEMD_UNIT_DIR=${placeholder "out"}/lib/systemd"
-> +  ];
->  
->    # Only required for the unit tests
-> -  hardeningDisable = [ "format" ];
-> +  #hardeningDisable = [ "format" ];
-
-The one that is disabled or all and is this still up to date?
+Merged into master as 41989e91de60635b97f056cf84afb9819a895e71.
