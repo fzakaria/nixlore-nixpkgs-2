@@ -1,15 +1,15 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] libsForQt5.plasmaMobileGear: 21.08 -> 22.04
-Date: Fri, 13 May 2022 18:15:40 +0000
-Message-ID: <153329.c1126315032@nixpkgs.nixlore.dev>
+Date: Fri, 13 May 2022 18:18:50 +0000
+Message-ID: <153329.c1126317304@nixpkgs.nixlore.dev>
 In-Reply-To: <153329@nixpkgs.nixlore.dev>
 References: <153329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153329#issuecomment-1126315032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153329#issuecomment-1126317304
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heh, does just adding gcc11 work? I wouldn't expect so...
+@ofborg build libsForQt515.audiotube
