@@ -1,12 +1,12 @@
 From: "Mr Hedgehog" <hedgehog@mrhedgehog.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/26] vimPlugins.cmp-neosnippet: init at 2022-01-06
-Date: Fri, 13 May 2022 12:45:24 +0000
-Message-ID: <172862.patch.865a32dd51fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/26] vimPlugins.cmp-snippy: init at 2021-09-20
+Date: Fri, 13 May 2022 12:45:25 +0000
+Message-ID: <172862.patch.43c23c919e59@nixpkgs.nixlore.dev>
 In-Reply-To: <172862@nixpkgs.nixlore.dev>
 References: <172862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172862/commits/865a32dd51fa796ec105ff7fa72735b3a5529e5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172862/commits/43c23c919e592d79943011b9a8a992b9edd58076
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,57 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- pkgs/applications/editors/vim/plugins/overrides.nix  |  4 ++++
  .../editors/vim/plugins/vim-plugin-names             |  1 +
- 3 files changed, 17 insertions(+)
+ 2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index f2699445dbb1..b8af571928b0 100644
+index b8af571928b0..53e040f6f532 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -1168,6 +1168,18 @@ final: prev:
-     meta.homepage = "https://github.com/kdheepak/cmp-latex-symbols/";
+@@ -1264,6 +1264,18 @@ final: prev:
+     meta.homepage = "https://github.com/hrsh7th/cmp-path/";
    };
  
-+  cmp-neosnippet = buildVimPluginFrom2Nix {
-+    pname = "cmp-neosnippet";
-+    version = "2022-01-06";
++  cmp-snippy = buildVimPluginFrom2Nix {
++    pname = "cmp-snippy";
++    version = "2021-09-20";
 +    src = fetchFromGitHub {
-+      owner = "notomo";
-+      repo = "cmp-neosnippet";
-+      rev = "2d14526af3f02dcea738b4cea520e6ce55c09979";
-+      sha256 = "0xf3nfkgbrfhac8nadkzq22pzi9gsidax4ddavqkqqivlcgllrgf";
++      owner = "dcampos";
++      repo = "cmp-snippy";
++      rev = "9af1635fe40385ffa3dabf322039cb5ae1fd7d35";
++      sha256 = "1ag31kvd2q1awasdrc6pbbbsf0l3c99crz4h03337wj1kcssiixy";
 +    };
-+    meta.homepage = "https://github.com/notomo/cmp-neosnippet/";
++    meta.homepage = "https://github.com/dcampos/cmp-snippy/";
 +  };
 +
-   cmp-nvim-lsp = buildVimPluginFrom2Nix {
-     pname = "cmp-nvim-lsp";
-     version = "2022-05-16";
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index fa175badfd7b..08f90347a798 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -133,6 +133,10 @@ self: super: {
-     '';
-   });
- 
-+  cmp-neosnippet = super.cmp-neosnippet.overrideAttrs (old: {
-+    dependencies = with self; [ nvim-cmp neosnippet ];
-+  });
-+
-   cmp-tabnine = super.cmp-tabnine.overrideAttrs (old: {
-     buildInputs = [ tabnine ];
- 
+   cmp-spell = buildVimPluginFrom2Nix {
+     pname = "cmp-spell";
+     version = "2021-10-19";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index f79b420714e7..5172fb203d14 100644
+index 5172fb203d14..5d184acde4f7 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -98,6 +98,7 @@ https://github.com/hrsh7th/cmp-cmdline/,,
- https://github.com/PaterJason/cmp-conjure/,,
- https://github.com/hrsh7th/cmp-emoji/,,
- https://github.com/kdheepak/cmp-latex-symbols/,,
-+https://github.com/notomo/cmp-neosnippet/,HEAD,
- https://github.com/hrsh7th/cmp-nvim-lsp/,,
- https://github.com/hrsh7th/cmp-nvim-lsp-document-symbol/,,
- https://github.com/hrsh7th/cmp-nvim-lua/,,
+@@ -106,6 +106,7 @@ https://github.com/quangnguyen30192/cmp-nvim-ultisnips/,,
+ https://github.com/hrsh7th/cmp-omni/,,
+ https://github.com/jc-doyle/cmp-pandoc-references/,,
+ https://github.com/hrsh7th/cmp-path/,,
++https://github.com/dcampos/cmp-snippy/,HEAD,
+ https://github.com/f3fora/cmp-spell/,,
+ https://github.com/tzachar/cmp-tabnine/,,
+ https://github.com/andersevenrud/cmp-tmux/,,
