@@ -1,21 +1,19 @@
-From: "wheelsandmetal" <wheelsandmetal@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost179: init at 1.79.0
+Subject: Re: [PATCH 0/1] explotidb: 2022-04-27 -> 2022-05-13
 Date: Fri, 13 May 2022 10:53:20 +0000
-Message-ID: <172708.c1125925323@nixpkgs.nixlore.dev>
-In-Reply-To: <172708@nixpkgs.nixlore.dev>
-References: <172708@nixpkgs.nixlore.dev>
+Message-ID: <172840.r972081755@nixpkgs.nixlore.dev>
+In-Reply-To: <172840@nixpkgs.nixlore.dev>
+References: <172840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172708#issuecomment-1125925323
-X-GitHub-Login: wheelsandmetal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172840#pullrequestreview-972081755
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lgtm!
+Approved.
 
-I'm guessing as this is a new package it won't need to go into staging?
+Change looks good to me.
 
-This will mean that `boost17x` and `boost` will be even more out of date (both are on 1.77 atm), I'm not sure what should be done about it though
-
-tagging @vcunat as I'm out of my depth
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
