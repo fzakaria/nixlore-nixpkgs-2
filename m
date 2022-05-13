@@ -1,50 +1,26 @@
-From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btcdeb: 200806 -> unstable-2022-04-03
-Date: Fri, 13 May 2022 19:05:04 +0000
-Message-ID: <172910.patch.d304bc8612a7@nixpkgs.nixlore.dev>
-In-Reply-To: <172910@nixpkgs.nixlore.dev>
-References: <172910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xmldiff: add dependency and change buildInputs to propagatedBuildInputs
+Date: Fri, 13 May 2022 19:05:43 +0000
+Message-ID: <172839.rc872703170@nixpkgs.nixlore.dev>
+In-Reply-To: <172839.patch.15eb3688290c@nixpkgs.nixlore.dev>
+References: <172839@nixpkgs.nixlore.dev> <172839.patch.15eb3688290c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172910/commits/d304bc8612a76b2a2e58ee8a5c31c8ae3bf30767
-X-GitHub-Login: armeenm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172839#discussion_r872703170
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/btcdeb/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/tools/text/xml/xmldiff/default.nix b/pkgs/tools/text/xml/xmldiff/default.nix
+> @@ -16,9 +17,13 @@ buildPythonApplication rec {
+>      hash = "sha256-xqudHYfwOce2C0pcFzId0JDIIC6R5bllmVKsH+CvTdE=";
+>    };
+>  
+> -  buildInputs = [
+> +  # ModuleNotFoundError: No module named 'lxml'
+> +  # ModuleNotFoundError: No module named 'six'
+> +  # ModuleNotFoundError: No module named 'pkg_resources'
 
-diff --git a/pkgs/applications/blockchains/btcdeb/default.nix b/pkgs/applications/blockchains/btcdeb/default.nix
-index 7f4e438173b0..4f8a08333a86 100644
---- a/pkgs/applications/blockchains/btcdeb/default.nix
-+++ b/pkgs/applications/blockchains/btcdeb/default.nix
-@@ -7,14 +7,14 @@
- 
- with lib;
- stdenv.mkDerivation rec {
--  pname = "btcdeb-unstable";
--  version = "200806";
-+  pname = "btcdeb";
-+  version = "unstable-2022-04-03";
- 
-   src = fetchFromGitHub {
-     owner = "bitcoin-core";
-     repo = "btcdeb";
--    rev = "f6708c397c64894c9f9e31bea2d22285d9462de7";
--    sha256 = "0qkmf89z2n7s95vhw3n9vh9dbi14zy4vqw3ffdh1w911jwm5ry3z";
-+    rev = "3ba1ec7f4d37f7d2ff0544403465004c6e12036e";
-+    hash = "sha256-l/PGXXX288mnoSFZ32t2Xd13dC6JCU5wDHoDxb+fcp0=";
-   };
- 
-   nativeBuildInputs = [ pkg-config autoreconfHook ];
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "Bitcoin Script Debugger";
--    homepage = "https://github.com/kallewoof/btcdeb";
-+    homepage = "https://github.com/bitcoin-core/btcdeb";
-     license = licenses.mit;
-     maintainers = with maintainers; [ akru ];
-     platforms = platforms.unix;
+```suggestion
+```
