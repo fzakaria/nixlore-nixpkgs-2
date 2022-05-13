@@ -1,42 +1,106 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] primesieve, primecount: updates
-Date: Fri, 13 May 2022 03:22:09 +0000
-Message-ID: <172796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] primesieve: 7.8 -> 7.9
+Date: Fri, 13 May 2022 03:22:10 +0000
+Message-ID: <172796.patch.d488388cfcd6@nixpkgs.nixlore.dev>
+In-Reply-To: <172796@nixpkgs.nixlore.dev>
+References: <172796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172796/commits/d488388cfcd660c3439aaaf5c31008b6bcdf3d1d
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- primesieve: 7.8 -> 7.9
-- primecount: 7.2 -> 7.3
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172796
-base-commit: ddfb78791c95019d3d102d9dcb2631112ca7661f
+ .../science/math/primesieve/default.nix       | 36 +++++++++++++++++++
+ .../science/math/primesieve/default.nix       | 23 ------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 37 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/applications/science/math/primesieve/default.nix
+ delete mode 100644 pkgs/development/libraries/science/math/primesieve/default.nix
+
+diff --git a/pkgs/applications/science/math/primesieve/default.nix b/pkgs/applications/science/math/primesieve/default.nix
+new file mode 100644
+index 000000000000..c57e2d71f1ee
+--- /dev/null
++++ b/pkgs/applications/science/math/primesieve/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++}:
++
++stdenv.mkDerivation rec {
++  pname = "primesieve";
++  version = "7.9";
++
++  src = fetchFromGitHub {
++    owner = "kimwalisch";
++    repo = "primesieve";
++    rev = "v${version}";
++    hash = "sha256-lwT+adKFoNI125y5FuJMovtMh8sFi9oqMLYGLabzrCI=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  meta = with lib; {
++    homepage = "https://primesieve.org/";
++    description = "Fast C/C++ prime number generator";
++    longDescription = ''
++      primesieve is a command-line program and C/C++ library for quickly
++      generating prime numbers. It is very cache efficient, it detects your
++      CPU's L1 & L2 cache sizes and allocates its main data structures
++      accordingly. It is also multi-threaded by default, it uses all available
++      CPU cores whenever possible i.e. if sequential ordering is not
++      required. primesieve can generate primes and prime k-tuplets up to 264.
++    '';
++    license = licenses.bsd2;
++    maintainers = teams.sage.members ++
++      (with maintainers; [ abbradar AndersonTorres ]);
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/development/libraries/science/math/primesieve/default.nix b/pkgs/development/libraries/science/math/primesieve/default.nix
+deleted file mode 100644
+index 0cf263218a3b..000000000000
+--- a/pkgs/development/libraries/science/math/primesieve/default.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, cmake }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "primesieve";
+-  version = "7.8";
+-
+-  nativeBuildInputs = [ cmake ];
+-
+-  src = fetchFromGitHub {
+-    owner = "kimwalisch";
+-    repo = "primesieve";
+-    rev = "v${version}";
+-    sha256 = "sha256-M35CP/xEyC7mEh84kaGsgfsDI9fnanHraNPgTvpqimI=";
+-  };
+-
+-  meta = with lib; {
+-    description = "Fast C/C++ prime number generator";
+-    homepage = "https://primesieve.org/";
+-    license = licenses.bsd2;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ abbradar ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a86ab8e64ed7..1351c11fdfc1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20115,7 +20115,7 @@ with pkgs;
+ 
+   primecount = callPackage ../development/libraries/science/math/primecount { };
+ 
+-  primesieve = callPackage ../development/libraries/science/math/primesieve { };
++  primesieve = callPackage ../applications/science/math/primesieve { };
+ 
+   prison = callPackage ../development/libraries/prison { };
+ 
