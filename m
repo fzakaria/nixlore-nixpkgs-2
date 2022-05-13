@@ -1,15 +1,19 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hedgedoc: Set StateDirectory to workDir and uploadsPath
-Date: Fri, 13 May 2022 09:49:03 +0000
-Message-ID: <172824.merged.1652435343@nixpkgs.nixlore.dev>
-In-Reply-To: <172824@nixpkgs.nixlore.dev>
-References: <172824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcutl: fix the build
+Date: Fri, 13 May 2022 09:49:46 +0000
+Message-ID: <172828.c1125862740@nixpkgs.nixlore.dev>
+In-Reply-To: <172828@nixpkgs.nixlore.dev>
+References: <172828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172824
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172828#issuecomment-1125862740
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8109d8ac35d0661426886bee616096d29e721c45.
+Result of `nixpkgs-review pr 172828` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- libcutl
