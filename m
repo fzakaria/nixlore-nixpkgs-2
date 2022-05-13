@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Introduce `dockerTools.buildNixShellImage`
-Date: Fri, 13 May 2022 07:29:32 +0000
-Message-ID: <172736.rc872081915@nixpkgs.nixlore.dev>
+Date: Fri, 13 May 2022 07:30:25 +0000
+Message-ID: <172736.rc872082561@nixpkgs.nixlore.dev>
 In-Reply-To: <172736.rc872059199@nixpkgs.nixlore.dev>
 References: <172736@nixpkgs.nixlore.dev> <172736.rc872059199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#discussion_r872081915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#discussion_r872082561
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          NIX_BUILD_CORES = "1";
 > +
 
-Isn't `auto` a valid value?
+Oh I guess that's only on the config side. This is supposed to be the script-friendly side of it.
