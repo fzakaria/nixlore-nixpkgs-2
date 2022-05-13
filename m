@@ -1,42 +1,55 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aspino: 2017-03-09 -> 2018-03-24
-Date: Fri, 13 May 2022 15:58:35 +0000
-Message-ID: <172885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aspino: 2017-03-09 -> 2018-03-24
+Date: Fri, 13 May 2022 15:58:36 +0000
+Message-ID: <172885.patch.f779b60d20f4@nixpkgs.nixlore.dev>
+In-Reply-To: <172885@nixpkgs.nixlore.dev>
+References: <172885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172885/commits/f779b60d20f43dc23a4577e1f91adfd61fb4c5ad
 X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-ZHF: #172160
-
-cc @NixOS/nixos-release-managers
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172885
-base-commit: 518cffd23db9d5e46ec0f4932e75a8b621bf248b
+ pkgs/applications/science/logic/aspino/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix                    | 4 +++-
+ 2 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/aspino/default.nix b/pkgs/applications/science/logic/aspino/default.nix
+index fc16423b671e..02f6dba4dedb 100644
+--- a/pkgs/applications/science/logic/aspino/default.nix
++++ b/pkgs/applications/science/logic/aspino/default.nix
+@@ -9,13 +9,13 @@ in
+ 
+ stdenv.mkDerivation {
+   pname = "aspino";
+-  version = "unstable-2017-03-09";
++  version = "unstable-2018-03-24";
+ 
+   src = fetchFromGitHub {
+     owner = "alviano";
+     repo = "aspino";
+-    rev = "e31c3b4e5791a454e6602439cb26bd98d23c4e78";
+-    sha256 = "0annsjs2prqmv1lbs0lxr7yclfzh47xg9zyiq6mdxcc02rxsi14f";
++    rev = "4d7483e328bdf9a00ef1eb7f2868e7b0f2a82d56";
++    hash = "sha256-R1TpBDGdq+NQQzmzqk0wYaz2Hns3qru0AkAyFPQasPA=";
+   };
+ 
+   buildInputs = [ zlib boost ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ad3b1001f180..754a90909f8e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33190,7 +33190,9 @@ with pkgs;
+ 
+   alt-ergo = callPackage ../applications/science/logic/alt-ergo {};
+ 
+-  aspino = callPackage ../applications/science/logic/aspino {};
++  aspino = callPackage ../applications/science/logic/aspino {
++    stdenv = if stdenv.cc.isGNU then gcc10Stdenv else stdenv;
++  };
+ 
+   beluga = callPackage ../applications/science/logic/beluga {};
+ 
