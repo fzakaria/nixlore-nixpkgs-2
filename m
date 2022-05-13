@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.jwcrypto: 1.2 -> 1.3
-Date: Fri, 13 May 2022 08:01:42 +0000
-Message-ID: <172805.c1125767326@nixpkgs.nixlore.dev>
-In-Reply-To: <172805@nixpkgs.nixlore.dev>
-References: <172805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlc: init at 1.13.0
+Date: Fri, 13 May 2022 08:02:23 +0000
+Message-ID: <172816.c1125767843@nixpkgs.nixlore.dev>
+In-Reply-To: <172816@nixpkgs.nixlore.dev>
+References: <172816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172805#issuecomment-1125767326
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172816#issuecomment-1125767843
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 172805` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  4 packages built:
-
-- python310Packages.django-oauth-toolkit
-- python310Packages.jwcrypto
-- python39Packages.django-oauth-toolkit
-- python39Packages.jwcrypto
+https://discourse.nixos.org/t/trouble-packaging-sqlc/18261/15
