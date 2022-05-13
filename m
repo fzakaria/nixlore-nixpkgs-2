@@ -1,24 +1,46 @@
-From: "robgssp" <robgssp@users.noreply.github.com>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11: Package nvidia-bug-report.sh
-Date: Fri, 13 May 2022 02:01:51 +0000
-Message-ID: <172739.rc871940797@nixpkgs.nixlore.dev>
-In-Reply-To: <172739.patch.1f2535dcd872@nixpkgs.nixlore.dev>
-References: <172739@nixpkgs.nixlore.dev> <172739.patch.1f2535dcd872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Disable certigo test on Darwin-x86_64
+Date: Fri, 13 May 2022 02:11:31 +0000
+Message-ID: <172790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172739#discussion_r871940797
-X-GitHub-Login: robgssp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172790
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
-> @@ -191,8 +191,8 @@ installPhase() {
->                      --set-rpath $out/lib:$libPath $bin/bin/$i
->              fi
->          done
-> -        # FIXME: needs PATH and other fixes
-> -        # install -Dm755 nvidia-bug-report.sh $bin/bin/nvidia-bug-report.sh
-> +        substituteInPlace nvidia-bug-report.sh --replace /bin/grep grep --replace /bin/ls ls
+Partially reverts #167546.
 
-There was a similar problem with one of the ls invocations, masked by the script's error handling. Fixed.
+Hydra Darwin x86_64 tests have been failing since merge
+https://hydra.nixos.org/job/nixpkgs/trunk/certigo.x86_64-darwin
+
+ZHF: #172160
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172790
+base-commit: ff6e5ed3f3bbe89645e785ef2cf4badf404fd3f3
