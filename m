@@ -1,20 +1,25 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] burpsuite-pro: init at 2022.3.4
-Date: Thu, 12 May 2022 14:21:54 +0000
-Message-ID: <168414.c1125057981@nixpkgs.nixlore.dev>
-In-Reply-To: <168414@nixpkgs.nixlore.dev>
-References: <168414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musikcube: fix Darwin build
+Date: Fri, 13 May 2022 22:34:33 +0000
+Message-ID: <168173.rc872876358@nixpkgs.nixlore.dev>
+In-Reply-To: <168173.patch.037ec9ab0d7f@nixpkgs.nixlore.dev>
+References: <168173@nixpkgs.nixlore.dev> <168173.patch.037ec9ab0d7f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168414#issuecomment-1125057981
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168173#discussion_r872876358
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Wouldn't that also entail the renaming/restructuring of burpsuite-community?
+> diff --git a/pkgs/applications/audio/musikcube/default.nix b/pkgs/applications/audio/musikcube/default.nix
+> @@ -54,9 +59,14 @@ stdenv.mkDerivation rec {
+>      libev
+>      libmicrohttpd
+>      ncurses
+> -    pulseaudio
+>      taglib
+> -  ] ++ lib.optional systemdSupport systemd;
+> +  ] ++ lib.optional systemdSupport [
 
-Yup. Didn't think about that. New theoretical) commits:
-- `maintainers: add madonius`
-- `burpsuite: 2021.12.1 -> 2022.03.04` as is, except also merge the first line from https://github.com/NixOS/nixpkgs/pull/168414/commits/367f34e2182391da9f7508c86977141afceff340 into it
--  `burpsuite-pro: init at 2022.3.4` merge the remaining line from https://github.com/NixOS/nixpkgs/pull/168414/commits/367f34e2182391da9f7508c86977141afceff340
+These should be `lib.optionals`
