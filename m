@@ -1,12 +1,12 @@
 From: "Mr Hedgehog" <hedgehog@mrhedgehog.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/26] vimPlugins.cmp-greek: init at 2022-01-10
-Date: Fri, 13 May 2022 12:45:42 +0000
-Message-ID: <172862.patch.cbaec802b4c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/26] vimPlugins.cmp-look: init at 2022-03-21
+Date: Fri, 13 May 2022 12:45:43 +0000
+Message-ID: <172862.patch.dd3788435ae4@nixpkgs.nixlore.dev>
 In-Reply-To: <172862@nixpkgs.nixlore.dev>
 References: <172862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172862/commits/cbaec802b4c39b8388136a6bc1de7c2b945e4ab3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172862/commits/dd3788435ae42fb6fe20c649345fdde72766de04
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 4e8395a537bf..4eac151b8875 100644
+index 4eac151b8875..46ed58fb04fb 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -1276,6 +1276,18 @@ final: prev:
-     meta.homepage = "https://github.com/petertriho/cmp-git/";
+@@ -1300,6 +1300,18 @@ final: prev:
+     meta.homepage = "https://github.com/kdheepak/cmp-latex-symbols/";
    };
  
-+  cmp-greek = buildVimPluginFrom2Nix {
-+    pname = "cmp-greek";
-+    version = "2022-01-10";
++  cmp-look = buildVimPluginFrom2Nix {
++    pname = "cmp-look";
++    version = "2022-03-21";
 +    src = fetchFromGitHub {
-+      owner = "max397574";
-+      repo = "cmp-greek";
-+      rev = "799110b976f9194055e9d506931ac38171bc6bcd";
-+      sha256 = "049xi4ifla86fd5k68vqxwxxq5hg05y24z7yqg671hbw3lzpi0h9";
++      owner = "octaltree";
++      repo = "cmp-look";
++      rev = "58dd22adc34d21f95b93407719aa8a894c52c235";
++      sha256 = "107nvm4xgd3bhz0sqxx4bj19xjli4c52r6jyajw50bv0my2afihq";
 +    };
-+    meta.homepage = "https://github.com/max397574/cmp-greek/";
++    meta.homepage = "https://github.com/octaltree/cmp-look/";
 +  };
 +
-   cmp-latex-symbols = buildVimPluginFrom2Nix {
-     pname = "cmp-latex-symbols";
-     version = "2021-09-10";
+   cmp-neosnippet = buildVimPluginFrom2Nix {
+     pname = "cmp-neosnippet";
+     version = "2022-01-06";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 7d9e32f6d888..901f177fa0a1 100644
+index 901f177fa0a1..dc2f4e25b1b1 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -107,6 +107,7 @@ https://github.com/mtoohey31/cmp-fish/,HEAD,
- https://github.com/tzachar/cmp-fuzzy-buffer/,HEAD,
- https://github.com/tzachar/cmp-fuzzy-path/,HEAD,
+@@ -109,6 +109,7 @@ https://github.com/tzachar/cmp-fuzzy-path/,HEAD,
  https://github.com/petertriho/cmp-git/,HEAD,
-+https://github.com/max397574/cmp-greek/,HEAD,
+ https://github.com/max397574/cmp-greek/,HEAD,
  https://github.com/kdheepak/cmp-latex-symbols/,,
++https://github.com/octaltree/cmp-look/,HEAD,
  https://github.com/notomo/cmp-neosnippet/,HEAD,
  https://github.com/David-Kunz/cmp-npm/,HEAD,
+ https://github.com/hrsh7th/cmp-nvim-lsp/,,
