@@ -1,26 +1,26 @@
-From: "Julow" <Julow@users.noreply.github.com>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Don't allow user paths in `linkFarm`
-Date: Fri, 13 May 2022 15:35:43 +0000
-Message-ID: <172569.c1126186115@nixpkgs.nixlore.dev>
-In-Reply-To: <172569@nixpkgs.nixlore.dev>
-References: <172569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic-rest-server: Fix tests on Darwin
+Date: Fri, 13 May 2022 15:36:20 +0000
+Message-ID: <172817.rc872529238@nixpkgs.nixlore.dev>
+In-Reply-To: <172817.rc872523069@nixpkgs.nixlore.dev>
+References: <172817@nixpkgs.nixlore.dev> <172817.rc872523069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172569#issuecomment-1126186115
-X-GitHub-Login: Julow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172817#discussion_r872529238
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works, if that's your question:
-```nix
-let pkgs = import ./. {}; in
-pkgs.linkFarm "test" [
-  { name = "foo"; path = builtins.path { path = ./README.md; }; }
-]
-```
+> diff --git a/pkgs/tools/backup/restic/rest-server.nix b/pkgs/tools/backup/restic/rest-server.nix
+> @@ -13,10 +13,7 @@ buildGoModule rec {
+>  
+>    vendorSha256 = "sha256-8x5qYvIX/C5BaewrTNVbIIadL+7XegbRUZiEDWmJM+c=";
+>  
+> -  preCheck = ''
+> -    substituteInPlace cmd/rest-server/main_test.go \
+> -      --replace "/tmp/restic" "/build/restic"
+> -  '';
+> +  patches = [ ./0002-Backport-rest-server-tests-os-TempDir.patch ];
 
-The result looks like this:
-```
-lrwxrwxrwx 1 root root 53 Jan  1  1970 /nix/store/wpdgjvcm1rljm1c2jh2cyi6knpcgpwpd-test/foo -> /nix/store/9rqwjskbbgbflrpyhzi6rak2j7jspr5f-README.md
-```
+from master branch of project's repo. they didn't cut a release newer than what we work with here, 0.11.0.
