@@ -1,41 +1,61 @@
-From: "bolt12" <bolt12@users.noreply.github.com>
+From: "Armando Santos" <armandoifsantos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Added all current available AWS regions
-Date: Fri, 13 May 2022 10:58:49 +0000
-Message-ID: <172855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/create-amis.sh: Add more AWS regions
+Date: Fri, 13 May 2022 10:58:50 +0000
+Message-ID: <172855.patch.fdf74c774146@nixpkgs.nixlore.dev>
+In-Reply-To: <172855@nixpkgs.nixlore.dev>
+References: <172855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172855/commits/fdf74c7741465d8d1da7a910cd17d38068c74ff1
 X-GitHub-Login: bolt12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added all currently available AWS regions to create-amis.sh file.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add all currently available AWS regions
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172855
-base-commit: 2e3b5ae74ef009f81f78b2271208d6a5e479961b
+ nixos/maintainers/scripts/ec2/create-amis.sh | 30 ++++++++++++++++----
+ 1 file changed, 25 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/maintainers/scripts/ec2/create-amis.sh b/nixos/maintainers/scripts/ec2/create-amis.sh
+index 797fe03e2095..0c1656efaf1c 100755
+--- a/nixos/maintainers/scripts/ec2/create-amis.sh
++++ b/nixos/maintainers/scripts/ec2/create-amis.sh
+@@ -26,12 +26,32 @@ var ${home_region:=eu-west-1}
+ var ${bucket:=nixos-amis}
+ var ${service_role_name:=vmimport}
+ 
+-var ${regions:=eu-west-1 eu-west-2 eu-west-3 eu-central-1 eu-north-1
+-         us-east-1 us-east-2 us-west-1 us-west-2
++# Output of the command:
++# > aws ec2 describe-regions --all-regions --query "Regions[].{Name:RegionName}" --output text | sort
++var ${regions:=
++         af-south-1
++         ap-east-1
++         ap-northeast-1
++         ap-northeast-2
++         ap-northeast-3
++         ap-south-1
++         ap-southeast-1
++         ap-southeast-2
++         ap-southeast-3
+          ca-central-1
+-         ap-southeast-1 ap-southeast-2 ap-northeast-1 ap-northeast-2
+-         ap-south-1 ap-east-1
+-         sa-east-1}
++         eu-central-1
++         eu-north-1
++         eu-south-1
++         eu-west-1
++         eu-west-2
++         eu-west-3
++         me-south-1
++         sa-east-1
++         us-east-1
++         us-east-2
++         us-west-1
++         us-west-2
++     }
+ 
+ regions=($regions)
+ 
