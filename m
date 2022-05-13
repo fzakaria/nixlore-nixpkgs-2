@@ -1,129 +1,39 @@
-From: "Dmitry Bogatov" <git#v1@kaction.cc>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] semgrep: init at 0.92.0
-Date: Fri, 13 May 2022 04:56:55 +0000
-Message-ID: <172808.patch.1b7b0c44bf67@nixpkgs.nixlore.dev>
-In-Reply-To: <172808@nixpkgs.nixlore.dev>
-References: <172808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bao: init at 0.12.0
+Date: Fri, 13 May 2022 05:24:48 +0000
+Message-ID: <172809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172808/commits/1b7b0c44bf670a0625efa885f8c9f34d9b8151f4
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172809
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/semgrep/default.nix        | 76 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 80 insertions(+)
- create mode 100644 pkgs/development/python-modules/semgrep/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/semgrep/default.nix b/pkgs/development/python-modules/semgrep/default.nix
-new file mode 100644
-index 000000000000..9c0c2e005080
---- /dev/null
-+++ b/pkgs/development/python-modules/semgrep/default.nix
-@@ -0,0 +1,76 @@
-+{ lib, buildPythonPackage, fetchPypi, fetchurl, fetchzip, jsonschema
-+, wcmatch, click, ruamel-yaml, click-option-group, boltons, tqdm, glom, requests
-+, colorama, defusedxml, packaging, peewee, setuptools }:
-+
-+let
-+  version = "0.92.0";
-+
-+  # semgrep engine is written in OCaml and sources are present in
-+  # https://github.com/returntocorp/semgrep, but I failed to build it.
-+  #
-+  # It looks like dypgen required ocaml <= 4.06 and atdgen ocaml >= 4.08.
-+  #
-+  # Clearly, I don't understand something, and this can and should be done
-+  # properly. In mean time, I cheat and download upstream-provided static
-+  # binary. That constraints derivation to x86_64 architecture.
-+  #
-+  # 2022-05-12 ~kaction
-+  semgrep-core = fetchzip {
-+    url = "https://github.com/returntocorp/semgrep/releases/download/v${version}/semgrep-v${version}-ubuntu-16.04.tgz";
-+    sha256 = "01zn4xihzgwvyadfqzk8r1ngihsx6m4m1wrfyzady8h1x11v877a";
-+    stripRoot = false;
-+    extraPostFetch = ''
-+      mv $out/semgrep-files $out/bin
-+    '';
-+  };
-+
-+in buildPythonPackage rec {
-+  pname = "semgrep";
-+  inherit version;
-+
-+  # FIXME: This is also cheating, should fetch from github.
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1nsfk7dkfl6ddqvrsrc1afhjlpj7mfcii5svljh286v6i0nf25sx";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace setup.py                \
-+      --replace 'jsonschema~=' 'jsonschema>=' \
-+      --replace 'boltons~=' 'boltons<='
-+  '';
-+
-+  # Upstream insists that `semgrep-core` is present in build environment, hence
-+  # it must be in nativeBuildInputs. But really it is propagated runtime
-+  # dependency.
-+  nativeBuildInputs = [ semgrep-core ];
-+
-+  propagatedBuildInputs = [
-+    semgrep-core
-+
-+    boltons
-+    click
-+    click-option-group
-+    colorama
-+    defusedxml
-+    glom
-+    jsonschema
-+    packaging
-+    peewee
-+    requests
-+    ruamel-yaml
-+    setuptools
-+    tqdm
-+    wcmatch
-+  ];
-+
-+  pythonImportsCheck = [ "semgrep" ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/returntocorp/semgrep";
-+    description = "Lightweight static analysis for many languages.";
-+    license = licenses.lgpl2;
-+    maintainers = with maintainers; [ kaction ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f4d3a4be3f68..4c3ffcd81781 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16106,6 +16106,8 @@ with pkgs;
- 
-   selendroid = callPackage ../development/tools/selenium/selendroid { };
- 
-+  semgrep = with python3Packages; toPythonApplication semgrep;
-+
-   semver-tool = callPackage ../development/tools/misc/semver-tool { };
- 
-   semantik = libsForQt5.callPackage ../applications/office/semantik { };
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 211038703954..41253df524dd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9368,6 +9368,8 @@ in {
- 
-   semantic-version = callPackage ../development/python-modules/semantic-version { };
- 
-+  semgrep = callPackage ../development/python-modules/semgrep { };
-+
-   semver = callPackage ../development/python-modules/semver { };
- 
-   send2trash = callPackage ../development/python-modules/send2trash { };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172809
+base-commit: 0ba57d89cab02990480576a0696b668136ace660
