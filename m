@@ -1,41 +1,93 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bibletime: fix
-Date: Fri, 13 May 2022 17:19:41 +0000
-Message-ID: <172894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bibletime: fix
+Date: Fri, 13 May 2022 17:19:42 +0000
+Message-ID: <172894.patch.c83cee0d4d5f@nixpkgs.nixlore.dev>
+In-Reply-To: <172894@nixpkgs.nixlore.dev>
+References: <172894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172894/commits/c83cee0d4d5f4c5fdc279040ab0ce3a73bbc7715
 X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-ZHF: #172160
-cc @NixOS/nixos-release-managers
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172894
-base-commit: d4cc1632dd1193e136764208982544764820de35
+ pkgs/applications/misc/bibletime/default.nix | 46 ++++++++++++++------
+ 1 file changed, 33 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/misc/bibletime/default.nix b/pkgs/applications/misc/bibletime/default.nix
+index 176172236201..f55b6ef79143 100644
+--- a/pkgs/applications/misc/bibletime/default.nix
++++ b/pkgs/applications/misc/bibletime/default.nix
+@@ -1,29 +1,49 @@
+-{ lib, mkDerivation, fetchurl, cmake, pkg-config, sword, boost, clucene_core
+-, qtbase, qttools, qtsvg, perlPackages, docbook_xml_dtd_45
+-, docbook_xsl_ns }:
++{ lib, mkDerivation
++, fetchFromGitHub
++, cmake
++, docbook_xml_dtd_45
++, pkg-config
++, wrapQtAppsHook
++, boost
++, clucene_core_2
++, docbook_xsl_ns
++, perlPackages
++, qtbase
++, qtsvg
++, qttools
++, sword
++}:
+ 
+ mkDerivation rec {
+   pname = "bibletime";
+   version = "3.0.2";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/bibletime/bibletime/releases/download/v${version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-/JNjnU/DGD4YRtrKzX7t6MgNCZYihdgTJc+Jbr9IYJ4=";
++  src = fetchFromGitHub {
++    owner = "bibletime";
++    repo = "bibletime";
++    rev = "v${version}";
++    hash = "sha256-8X5LkquALFnG0yRayZYjeymHDcOzINBv0MXeVBsOnfI=";
+   };
+ 
+-  nativeBuildInputs = [ cmake pkg-config docbook_xml_dtd_45 ];
++  nativeBuildInputs = [
++    cmake
++    docbook_xml_dtd_45
++    pkg-config
++    wrapQtAppsHook
++  ];
++
+   buildInputs = [
+-    sword
+     boost
+-    clucene_core
++    clucene_core_2
++    perlPackages.Po4a
+     qtbase
+-    qttools
+     qtsvg
+-    perlPackages.Po4a
++    qttools
++    sword
+   ];
+ 
+   preConfigure = ''
+-    export CLUCENE_HOME=${clucene_core};
++    export CLUCENE_HOME=${clucene_core_2};
+     export SWORD_HOME=${sword};
+   '';
+ 
+@@ -35,7 +55,7 @@ mkDerivation rec {
+   ];
+ 
+   meta = with lib; {
+-    description = "A Qt4 Bible study tool";
++    description = "A powerful cross platform Bible study tool";
+     homepage = "http://www.bibletime.info/";
+     platforms = platforms.linux;
+     license = licenses.gpl2Plus;
