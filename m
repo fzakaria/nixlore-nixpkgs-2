@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ombi: 4.10.2 -> 4.16.11
-Date: Thu, 12 May 2022 13:36:41 +0000
-Message-ID: <168758.closed.1652362601@nixpkgs.nixlore.dev>
-In-Reply-To: <168758@nixpkgs.nixlore.dev>
-References: <168758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] *: riscv fixes/changes
+Date: Fri, 13 May 2022 01:21:40 +0000
+Message-ID: <168826.c1125566374@nixpkgs.nixlore.dev>
+In-Reply-To: <168826@nixpkgs.nixlore.dev>
+References: <168826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168758
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168826#issuecomment-1125566374
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hm, there are issues compiling (linking?) zstd, I'll have to investigate.
