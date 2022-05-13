@@ -1,12 +1,12 @@
 From: "Mr Hedgehog" <hedgehog@mrhedgehog.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/26] vimPlugins.cmp-conventionalcommits: init at 2021-10-28
-Date: Fri, 13 May 2022 12:45:31 +0000
-Message-ID: <172862.patch.96fcb504d1f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/26] vimPlugins.cmp-cmdline-history: init at 2022-05-04
+Date: Fri, 13 May 2022 12:45:32 +0000
+Message-ID: <172862.patch.aa87d4786964@nixpkgs.nixlore.dev>
 In-Reply-To: <172862@nixpkgs.nixlore.dev>
 References: <172862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172862/commits/96fcb504d1f586908d20b95e49ca6781a5c9205c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172862/commits/aa87d4786964b66b51c11b749c6685f374a43431
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index f23c0952bdde..3d3352df0892 100644
+index 3d3352df0892..ac3deffd09be 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -1144,6 +1144,18 @@ final: prev:
-     meta.homepage = "https://github.com/PaterJason/cmp-conjure/";
+@@ -1132,6 +1132,18 @@ final: prev:
+     meta.homepage = "https://github.com/hrsh7th/cmp-cmdline/";
    };
  
-+  cmp-conventionalcommits = buildVimPluginFrom2Nix {
-+    pname = "cmp-conventionalcommits";
-+    version = "2021-10-28";
++  cmp-cmdline-history = buildVimPluginFrom2Nix {
++    pname = "cmp-cmdline-history";
++    version = "2022-05-04";
 +    src = fetchFromGitHub {
-+      owner = "davidsierradz";
-+      repo = "cmp-conventionalcommits";
-+      rev = "5518362bc4f5dfbc9d242d9379fdec48b6278c5e";
-+      sha256 = "02jvz8sjrr4xw0wg5y03gnv5sc78gqvmblmqi02y748qgsd5grb6";
++      owner = "dmitmel";
++      repo = "cmp-cmdline-history";
++      rev = "003573b72d4635ce636234a826fa8c4ba2895ffe";
++      sha256 = "1v2xyspm7k9jmnzbfg0js15c6sha7ravf4lddsk85icdw16fxji1";
 +    };
-+    meta.homepage = "https://github.com/davidsierradz/cmp-conventionalcommits/";
++    meta.homepage = "https://github.com/dmitmel/cmp-cmdline-history/";
 +  };
 +
-   cmp-dictionary = buildVimPluginFrom2Nix {
-     pname = "cmp-dictionary";
-     version = "2022-05-04";
+   cmp-conjure = buildVimPluginFrom2Nix {
+     pname = "cmp-conjure";
+     version = "2021-10-09";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index ac3412559817..3a1676381c51 100644
+index 3a1676381c51..206dbfeac1df 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -96,6 +96,7 @@ https://github.com/hrsh7th/cmp-buffer/,,
+@@ -95,6 +95,7 @@ https://github.com/winston0410/cmd-parser.nvim/,,
+ https://github.com/hrsh7th/cmp-buffer/,,
  https://github.com/hrsh7th/cmp-calc/,,
  https://github.com/hrsh7th/cmp-cmdline/,,
++https://github.com/dmitmel/cmp-cmdline-history/,HEAD,
  https://github.com/PaterJason/cmp-conjure/,,
-+https://github.com/davidsierradz/cmp-conventionalcommits/,HEAD,
+ https://github.com/davidsierradz/cmp-conventionalcommits/,HEAD,
  https://github.com/uga-rosa/cmp-dictionary/,HEAD,
- https://github.com/dmitmel/cmp-digraphs/,HEAD,
- https://github.com/hrsh7th/cmp-emoji/,,
