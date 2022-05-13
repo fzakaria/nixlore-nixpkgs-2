@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtk patch backports
-Date: Fri, 13 May 2022 21:46:00 +0000
-Message-ID: <172925.c1126531741@nixpkgs.nixlore.dev>
-In-Reply-To: <172925@nixpkgs.nixlore.dev>
-References: <172925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: 1.0.4 -> 1.0.5
+Date: Fri, 13 May 2022 21:58:09 +0000
+Message-ID: <172927.merged.1652479089@nixpkgs.nixlore.dev>
+In-Reply-To: <172927@nixpkgs.nixlore.dev>
+References: <172927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172925#issuecomment-1126531741
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172927
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GTK changes https://gitlab.gnome.org/GNOME/gtk/-/compare/3.24.33...9d1d2f0a6643570274121fc1473e46a6edc2e32d
+Merged into master as 2d1293f6f316e7acbbf7db49aee75bcec02f5fab.
