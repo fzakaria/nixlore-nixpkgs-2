@@ -1,15 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] SDL_compat: init at 1.2.52
-Date: Fri, 13 May 2022 08:56:05 +0000
-Message-ID: <172299.c1125814909@nixpkgs.nixlore.dev>
-In-Reply-To: <172299@nixpkgs.nixlore.dev>
-References: <172299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliam: init at 1.0.0
+Date: Fri, 13 May 2022 09:02:39 +0000
+Message-ID: <172361.rc872162332@nixpkgs.nixlore.dev>
+In-Reply-To: <172361.rc869496149@nixpkgs.nixlore.dev>
+References: <172361@nixpkgs.nixlore.dev> <172361.rc869496149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172299#issuecomment-1125814909
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172361#discussion_r872162332
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What do you say @dtzWill to getting it in as-is *except* the `SDL = SDL_compat;` part?
+> diff --git a/pkgs/tools/security/cliam/default.nix b/pkgs/tools/security/cliam/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    rev = version;
+> +    hash = "sha256-bq7u6pknokyY4WwO1qMYPuY86UZlDgeYEa1AJpk8d+4=";
+> +  };
+> +
+> +  vendorSha256 = "sha256-aGBA97EvIUv9myqcrtltiVxh1/0VtrQy2j9GU6r197g=";
+> +
+> +  ldflags = [
+> +    "-s -w"
+
+Updated.
