@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libkqueue: 2.6.0 -> 2.6.1
-Date: Fri, 13 May 2022 01:06:23 +0000
-Message-ID: <172785.merged.1652403983@nixpkgs.nixlore.dev>
-In-Reply-To: <172785@nixpkgs.nixlore.dev>
-References: <172785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft_gsl: use fetchpatch instead of fetchurl
+Date: Fri, 13 May 2022 01:13:26 +0000
+Message-ID: <172772.merged.1652404406@nixpkgs.nixlore.dev>
+In-Reply-To: <172772@nixpkgs.nixlore.dev>
+References: <172772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172785
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172772
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 882eea10aa8f66f7268cee4b1b39bfb8f6be53cf.
+Merged into master as ff6e5ed3f3bbe89645e785ef2cf4badf404fd3f3.
