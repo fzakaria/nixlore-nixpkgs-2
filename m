@@ -1,35 +1,35 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] postgresql_13: 13.6 -> 13.7
-Date: Thu, 12 May 2022 23:59:59 +0000
-Message-ID: <172781.patch.84e86fc9ee92@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] postgresql_14: 14.2 -> 14.3
+Date: Fri, 13 May 2022 00:00:00 +0000
+Message-ID: <172781.patch.242c4aaf3909@nixpkgs.nixlore.dev>
 In-Reply-To: <172781@nixpkgs.nixlore.dev>
 References: <172781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172781/commits/84e86fc9ee92e7214e07e685ff87312b5a66da15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172781/commits/242c4aaf39096a2ed9e7022adbf51ccee102fd80
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.postgresql.org/docs/release/13.7/
+https://www.postgresql.org/docs/release/14.3/
 ---
  pkgs/servers/sql/postgresql/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 50a4617f4084..9e4472f0fb56 100644
+index 9e4472f0fb56..bfbac087bc30 100644
 --- a/pkgs/servers/sql/postgresql/default.nix
 +++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -230,9 +230,9 @@ in self: {
+@@ -239,9 +239,9 @@ in self: {
    };
  
-   postgresql_13 = self.callPackage generic {
--    version = "13.6";
-+    version = "13.7";
-     psqlSchema = "13";
--    sha256 = "sha256-uvx/o9nU2o/nG4TGO6i9/oCSk1wwwKqFwkssCFCPZ/w=";
-+    sha256 = "sha256-G5Bb9PPYNhSjk7PFH9NFkQ/SYeT1Ekpo2aH906KkY5k=";
-     this = self.postgresql_13;
-     thisAttr = "postgresql_13";
+   postgresql_14 = self.callPackage generic {
+-    version = "14.2";
++    version = "14.3";
+     psqlSchema = "14";
+-    sha256 = "sha256-LPeLLkaJEvgQHWldtTQM8xPC6faKYS+3FCdSToyal3o=";
++    sha256 = "sha256-J5BXNov1mpGcBa2o+VxeBKu0PnS5oqacPUaiDgeprzg=";
+     this = self.postgresql_14;
+     thisAttr = "postgresql_14";
      inherit self;
