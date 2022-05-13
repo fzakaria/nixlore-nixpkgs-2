@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus-broker: 29 -> 30
-Date: Fri, 13 May 2022 19:08:57 +0000
-Message-ID: <172845.c1126363346@nixpkgs.nixlore.dev>
-In-Reply-To: <172845@nixpkgs.nixlore.dev>
-References: <172845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virtiofsd: 1.1.0 -> 1.2.0
+Date: Fri, 13 May 2022 19:10:25 +0000
+Message-ID: <172705.merged.1652469025@nixpkgs.nixlore.dev>
+In-Reply-To: <172705@nixpkgs.nixlore.dev>
+References: <172705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172845#issuecomment-1126363346
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172705
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are right actually  [Networkmanager](https://github.com/NetworkManager/NetworkManager/tree/main/src) appears to use some of them.
+Merged into master as 3ab458c39af4f52ec08e7b64183ac41691983301.
