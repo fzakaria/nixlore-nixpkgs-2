@@ -1,13 +1,13 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] mongodb: fixes build and sanitize package
-Date: Fri, 13 May 2022 18:14:26 +0000
-Message-ID: <172009.rc872656978@nixpkgs.nixlore.dev>
+Date: Fri, 13 May 2022 18:22:07 +0000
+Message-ID: <172009.rc872662812@nixpkgs.nixlore.dev>
 In-Reply-To: <172009.rc872653919@nixpkgs.nixlore.dev>
 References: <172009@nixpkgs.nixlore.dev> <172009.rc872653919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172009#discussion_r872656978
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172009#discussion_r872662812
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +   (fetchpatch {
 > +      name = "mongodb-4.4.1-gcc11.patch";
 
-Without the patch, it does not build, also I think the patch is more related to GCC11 than MongoDB version itself.
-
-And yes, MongoDB 4.0 is already EOLed, but I think deprecating it now on Nixpkgs is not a good idea (it deprecated only last month).
+A reason to keep it around (and get it to build) for the next NixOS release was discussed here: https://github.com/NixOS/nixpkgs/issues/155121#issuecomment-1120304376
