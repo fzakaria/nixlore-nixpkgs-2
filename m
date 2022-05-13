@@ -1,45 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffoscopeMinimal: move libcaca to bloat to remove graphics libraries from runtime
-Date: Fri, 13 May 2022 15:06:37 +0000
-Message-ID: <172875.patch.413677164db9@nixpkgs.nixlore.dev>
-In-Reply-To: <172875@nixpkgs.nixlore.dev>
-References: <172875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmolcas: 21.10 -> 22.02
+Date: Fri, 13 May 2022 15:06:58 +0000
+Message-ID: <172868.rc872500663@nixpkgs.nixlore.dev>
+In-Reply-To: <172868.rc872481686@nixpkgs.nixlore.dev>
+References: <172868@nixpkgs.nixlore.dev> <172868.rc872481686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172875/commits/413677164db94baa1d395b3eef7efae793ea1378
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172868#discussion_r872500663
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following dependency chain was created in the last staging-next run
-which made diffoscopeMinimal require some graphics libraries which are normally
-only required on graphical linux systems and do not fit the minimal suffix.
+> diff --git a/pkgs/applications/science/chemistry/openmolcas/default.nix b/pkgs/applications/science/chemistry/openmolcas/default.nix
+> @@ -36,27 +41,35 @@ in stdenv.mkDerivation {
+> [...]
+>      "-DTOOLS=ON"
+>      "-DHDF5=ON"
+>      "-DFDE=ON"
+> -    "-DOPENBLASROOT=${openblas.dev}"
+> +    "-DEXTERNAL_LIBXC=${libxc}"
+> +  ] ++ lib.lists.optionals (blas-ilp64.passthru.implementation == "openblas") [
+> +    "-DOPENBLASROOT=${blas-ilp64.passthru.provider.dev}" "-DLINALG=OpenBLAS"
+> +  ] ++ lib.lists.optionals (blas-ilp64.passthru.implementation == "mkl") [
 
-diffoscopeMinima -> libcaca -> imlib2 -> librsvg -> cairo,pango,etc.
----
- pkgs/tools/misc/diffoscope/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-index a3f5c44781a8..a95ea630358f 100644
---- a/pkgs/tools/misc/diffoscope/default.nix
-+++ b/pkgs/tools/misc/diffoscope/default.nix
-@@ -46,7 +46,7 @@ python3Packages.buildPythonApplication rec {
-   pythonPath = [
-       binutils-unwrapped bzip2 colordiff coreutils cpio db diffutils
-       e2fsprogs file findutils fontforge-fonttools gettext gnutar gzip
--      libarchive libcaca lz4 openssl pgpdump sng sqlite squashfsTools unzip xxd
-+      libarchive lz4 openssl pgpdump sng sqlite squashfsTools unzip xxd
-       xz zip zstd
-     ]
-     ++ (with python3Packages; [
-@@ -56,7 +56,7 @@ python3Packages.buildPythonApplication rec {
-     ++ lib.optionals stdenv.isLinux [ python3Packages.pyxattr acl cdrkit dtc ]
-     ++ lib.optionals enableBloat ([
-       abootimg apksigner apktool cbfstool colord enjarify ffmpeg fpc ghc ghostscriptX giflib gnupg gnumeric
--      hdf5 imagemagick llvm jdk mono ocaml odt2txt oggvideotools openssh pdftk poppler_utils procyon qemu R tcpdump ubootTools wabt radare2 xmlbeans
-+      hdf5 imagemagick libcaca llvm jdk mono ocaml odt2txt oggvideotools openssh pdftk poppler_utils procyon qemu R tcpdump ubootTools wabt radare2 xmlbeans
-     ] ++ (with python3Packages; [ androguard binwalk guestfs h5py pdfminer ]));
- 
-   checkInputs = with python3Packages; [ pytestCheckHook ] ++ pythonPath;
+Relic of the downstream version ;)
