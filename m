@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vorta: 0.8.3 -> 0.8.4
-Date: Fri, 13 May 2022 14:52:40 +0000
-Message-ID: <171967.merged.1652453560@nixpkgs.nixlore.dev>
-In-Reply-To: <171967@nixpkgs.nixlore.dev>
-References: <171967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nodePackages: cleanup overrides and add meta.mainProgram to many packages
+Date: Fri, 13 May 2022 17:57:06 +0000
+Message-ID: <171863.c1126302026@nixpkgs.nixlore.dev>
+In-Reply-To: <171863@nixpkgs.nixlore.dev>
+References: <171863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171967
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171863#issuecomment-1126302026
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba34f8c09f10624b009b2999c4390ac2e88dafb9.
+FYI, I'm currently building all packages in `nodePackages` to double check that this PR doesn't introduce any issues, and also to catch any other fixes to overrides that I can add to this PR to improve the state of `nodePackges`.
