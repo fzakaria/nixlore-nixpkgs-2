@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xorgserver: apply patch fixing crashes
-Date: Fri, 13 May 2022 18:27:39 +0000
-Message-ID: <171113.c1126324396@nixpkgs.nixlore.dev>
-In-Reply-To: <171113@nixpkgs.nixlore.dev>
-References: <171113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildVimPlugin: check that neovim can require the module.
+Date: Fri, 13 May 2022 21:24:51 +0000
+Message-ID: <171064.c1126520842@nixpkgs.nixlore.dev>
+In-Reply-To: <171064@nixpkgs.nixlore.dev>
+References: <171064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171113#issuecomment-1126324396
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171064#issuecomment-1126520842
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm, from https://gitlab.freedesktop.org/xorg/xserver/-/merge_requests/869#note_1283960 I get the impression that while this might fix some scenario's, it might also break others... not sure if that is wise
+I am a bit concerned by my change of the addRtp but it seems to produce the same result as the current implementation. Merging.
