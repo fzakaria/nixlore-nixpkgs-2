@@ -1,46 +1,54 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "Sirio Balmelli" <sirio@b-ad.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libbtbb: fix Darwin build
-Date: Fri, 13 May 2022 05:49:42 +0000
-Message-ID: <172810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libbtbb: fix Darwin build
+Date: Fri, 13 May 2022 05:49:43 +0000
+Message-ID: <172810.patch.aad3e911caca@nixpkgs.nixlore.dev>
+In-Reply-To: <172810@nixpkgs.nixlore.dev>
+References: <172810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172810/commits/aad3e911caca386d3d0aa1f093c236cc0826a6f0
 X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
-
-###### Description of changes
-
-Add CoreServices on Darwin
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-- https://github.com/NixOS/nixpkgs/pull/172803#issuecomment-1125678246
-- https://github.com/NixOS/nixpkgs/pull/172787#issuecomment-1125679242
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172810
-base-commit: 9b1a8d08526bd6684a5ce1a4dc688edf4d6d10ff
+ pkgs/development/libraries/libbtbb/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                | 4 +++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libbtbb/default.nix b/pkgs/development/libraries/libbtbb/default.nix
+index 15047f6e8f2f..2e2b95c2d8c7 100644
+--- a/pkgs/development/libraries/libbtbb/default.nix
++++ b/pkgs/development/libraries/libbtbb/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, cmake }:
++{ stdenv, lib, fetchFromGitHub, cmake, CoreServices }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libbtbb";
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1byv8174xam7siakr1p0523x97wkh0fmwmq341sd3g70qr2g767d";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [ cmake ] ++ lib.optionals stdenv.isDarwin [ CoreServices ];
+ 
+   meta = with lib; {
+     description = "Bluetooth baseband decoding library";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8fe1c79cf7eb..a4c5960797b8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5875,7 +5875,9 @@ with pkgs;
+ 
+   libbladeRF = callPackage ../development/libraries/libbladeRF { };
+ 
+-  libbtbb = callPackage ../development/libraries/libbtbb { };
++  libbtbb = callPackage ../development/libraries/libbtbb {
++    inherit (darwin.apple_sdk.frameworks) CoreServices;
++  };
+ 
+   lp_solve = callPackage ../applications/science/math/lp_solve {
+     inherit (darwin) cctools;
