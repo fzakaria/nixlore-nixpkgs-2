@@ -1,27 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "S-NA" <S-NA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nvidia-open: init at 515.43.04
-Date: Fri, 13 May 2022 04:10:10 +0000
-Message-ID: <172660.rc871984245@nixpkgs.nixlore.dev>
-In-Reply-To: <172660.rc871932622@nixpkgs.nixlore.dev>
-References: <172660@nixpkgs.nixlore.dev> <172660.rc871932622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dump_syms: init at unstable-2022-05-05; buildMozillaMach: create buildsymbols
+Date: Fri, 13 May 2022 04:11:54 +0000
+Message-ID: <172710.c1125638355@nixpkgs.nixlore.dev>
+In-Reply-To: <172710@nixpkgs.nixlore.dev>
+References: <172710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172660#discussion_r871984245
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172710#issuecomment-1125638355
+X-GitHub-Login: S-NA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/open.nix b/pkgs/os-specific/linux/nvidia-x11/open.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  pname = "nvidia-open";
-> +  version = "${kernel.version}-${nvidia_x11.version}";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "NVIDIA";
-> +    repo = "open-gpu-kernel-modules";
-> +    rev = nvidia_x11.version;
-> +    inherit sha256;
-
-Sadly, the userland tools remain proprietary as userland drivers.
+Is using the most recent commit of dump_syms instead of the v0.0.7 tag reasonable? v0.0.7 uses symbolic 8.0, but it seems the issue that ESR is stuck on has already been fixed in newer versions of symbolic. Ref: https://github.com/getsentry/symbolic/pull/326
