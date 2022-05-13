@@ -1,52 +1,19 @@
-From: "P. R. d. O" <d.ol.rod@tutanota.com>
+From: "groodt" <groodt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] protonvpn-gui: remove networkmanager, add gdk-pixbuf and librsvg
-Date: Fri, 13 May 2022 23:33:51 +0000
-Message-ID: <172939.patch.991dbd65f11a@nixpkgs.nixlore.dev>
-In-Reply-To: <172939@nixpkgs.nixlore.dev>
-References: <172939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubeseal: 0.17.0 -> 0.17.5
+Date: Fri, 13 May 2022 23:35:30 +0000
+Message-ID: <172725.r972935700@nixpkgs.nixlore.dev>
+In-Reply-To: <172725@nixpkgs.nixlore.dev>
+References: <172725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172939/commits/991dbd65f11ac0eaa2b12423fd4c51368261a53c
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172725#pullrequestreview-972935700
+X-GitHub-Login: groodt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As protonvpn-nm-lib needs networkmanager to work properly, it is not needed on protonvpn-gui. Also adding gdk-pixbuf and librsvg to handle svg images (#174171)
----
- pkgs/applications/networking/protonvpn-gui/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/protonvpn-gui/default.nix b/pkgs/applications/networking/protonvpn-gui/default.nix
-index 032d9e3d5b83..0a9dac31268b 100644
---- a/pkgs/applications/networking/protonvpn-gui/default.nix
-+++ b/pkgs/applications/networking/protonvpn-gui/default.nix
-@@ -2,9 +2,10 @@
- , buildPythonApplication
- , fetchFromGitHub
- , wrapGAppsHook
-+, gdk-pixbuf
- , gobject-introspection
- , imagemagick
--, networkmanager
-+, librsvg
- , pango
- , webkitgtk
- # Python libs
-@@ -26,6 +27,7 @@ buildPythonApplication rec {
-   };
- 
-   nativeBuildInputs = [
-+    gdk-pixbuf
-     gobject-introspection
-     imagemagick
-     wrapGAppsHook
-@@ -39,7 +41,7 @@ buildPythonApplication rec {
-   buildInputs = [
-     # To avoid enabling strictDeps = false (#56943)
-     gobject-introspection
--    networkmanager
-+    librsvg
-     pango
-     webkitgtk
-   ] ++ lib.optionals withIndicator [ libappindicator-gtk3 ];
+LGTM
+
+Reviewed-by: groodt <groodt@users.noreply.github.com>
