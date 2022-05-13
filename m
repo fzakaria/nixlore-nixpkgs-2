@@ -1,12 +1,12 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vyper: update to 0.3.3
+Subject: Re: Vulnerability roundup 114: vyper-0.3.0: 2 advisories [9.8]
 Date: Fri, 13 May 2022 20:46:41 +0000
-Message-ID: <172349.closed.1652474801@nixpkgs.nixlore.dev>
-In-Reply-To: <172349@nixpkgs.nixlore.dev>
-References: <172349@nixpkgs.nixlore.dev>
+Message-ID: <172524.closed.1652474801@nixpkgs.nixlore.dev>
+In-Reply-To: <172524@nixpkgs.nixlore.dev>
+References: <172524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172524
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
