@@ -1,41 +1,50 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] btcdeb: 200806 -> unstable-2022-04-03
-Date: Fri, 13 May 2022 19:05:03 +0000
-Message-ID: <172910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] btcdeb: 200806 -> unstable-2022-04-03
+Date: Fri, 13 May 2022 19:05:04 +0000
+Message-ID: <172910.patch.d304bc8612a7@nixpkgs.nixlore.dev>
+In-Reply-To: <172910@nixpkgs.nixlore.dev>
+References: <172910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172910/commits/d304bc8612a76b2a2e58ee8a5c31c8ae3bf30767
 X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-ZHF: #172160
-@NixOS/nixos-release-managers
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172910
-base-commit: fb222e008681fce4608e94f2d1dfdf3d03a364c4
+ pkgs/applications/blockchains/btcdeb/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/btcdeb/default.nix b/pkgs/applications/blockchains/btcdeb/default.nix
+index 7f4e438173b0..4f8a08333a86 100644
+--- a/pkgs/applications/blockchains/btcdeb/default.nix
++++ b/pkgs/applications/blockchains/btcdeb/default.nix
+@@ -7,14 +7,14 @@
+ 
+ with lib;
+ stdenv.mkDerivation rec {
+-  pname = "btcdeb-unstable";
+-  version = "200806";
++  pname = "btcdeb";
++  version = "unstable-2022-04-03";
+ 
+   src = fetchFromGitHub {
+     owner = "bitcoin-core";
+     repo = "btcdeb";
+-    rev = "f6708c397c64894c9f9e31bea2d22285d9462de7";
+-    sha256 = "0qkmf89z2n7s95vhw3n9vh9dbi14zy4vqw3ffdh1w911jwm5ry3z";
++    rev = "3ba1ec7f4d37f7d2ff0544403465004c6e12036e";
++    hash = "sha256-l/PGXXX288mnoSFZ32t2Xd13dC6JCU5wDHoDxb+fcp0=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config autoreconfHook ];
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "Bitcoin Script Debugger";
+-    homepage = "https://github.com/kallewoof/btcdeb";
++    homepage = "https://github.com/bitcoin-core/btcdeb";
+     license = licenses.mit;
+     maintainers = with maintainers; [ akru ];
+     platforms = platforms.unix;
