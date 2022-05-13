@@ -1,51 +1,38 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rr-unstable: unstable-2021-07-06 -> unstable-2022-05-12
-Date: Fri, 13 May 2022 11:39:43 +0000
-Message-ID: <172858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rr-unstable: unstable-2021-07-06 -> unstable-2022-05-12
+Date: Fri, 13 May 2022 11:39:44 +0000
+Message-ID: <172858.patch.363c5dc7f287@nixpkgs.nixlore.dev>
+In-Reply-To: <172858@nixpkgs.nixlore.dev>
+References: <172858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172858/commits/363c5dc7f2879ddcf895cbfdc5d2d3ca4d07a1fc
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bumped `rr-unstable` to the latest commit in order to fix the build.
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/172160
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- rr-unstable
-
-@NixOS/nixos-release-managers
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172858
-base-commit: a0ed85ef2955e01856d3c62a17591c0e3e633fd0
+ pkgs/development/tools/analysis/rr/unstable.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/rr/unstable.nix b/pkgs/development/tools/analysis/rr/unstable.nix
+index 35098c1bcfc8..8ffdbc88e4dd 100644
+--- a/pkgs/development/tools/analysis/rr/unstable.nix
++++ b/pkgs/development/tools/analysis/rr/unstable.nix
+@@ -11,12 +11,12 @@ let
+ in
+ 
+   rr.overrideAttrs (old: {
+-    version = "unstable-2021-07-06";
++    version = "unstable-2022-05-12";
+ 
+     src = fetchFromGitHub {
+       owner = "mozilla";
+       repo = "rr";
+-      rev = "0fc21a8d654dabc7fb1991d76343824cb7951ea0";
+-      sha256 = "0s851rflxmvxcfw97zmplcwzhv86xmd3my78pi4c7gkj18d621i5";
++      rev = "c96cb688106634ad09af6214aa91252c3a4f74b1";
++      sha256 = "sha256-K4cEQnvBXr/j9qXCgIHLqMrRzm96ushTO5STivRj+Mk=";
+     };
+   })
