@@ -1,30 +1,19 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semgrep: init at 0.92.0
-Date: Fri, 13 May 2022 20:17:10 +0000
-Message-ID: <172808.rc872761008@nixpkgs.nixlore.dev>
-In-Reply-To: <172808.rc872380933@nixpkgs.nixlore.dev>
-References: <172808@nixpkgs.nixlore.dev> <172808.rc872380933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: make static binaries not depend on Nix store paths
+Date: Fri, 13 May 2022 20:19:44 +0000
+Message-ID: <172892.r972770409@nixpkgs.nixlore.dev>
+In-Reply-To: <172892@nixpkgs.nixlore.dev>
+References: <172892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172808#discussion_r872761008
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172892#pullrequestreview-972770409
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/semgrep/default.nix b/pkgs/development/python-modules/semgrep/default.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +    cp ./semgrep-files/semgrep-core $out/bin
-> +  '';
-> +
-> +in buildPythonPackage rec {
-> +  pname = "semgrep";
-> +  inherit version;
-> +
-> +  # FIXME: This is also cheating, should fetch from github.
+Approved.
 
-Well, I have very vague idea about what constitutes standard build package, but so far:
-```
-  # It looks like dypgen required ocaml <= 4.06 and atdgen ocaml >= 4.08.
-```
+I ran into this literally yesterday. Thanks for fixing it. Works fine on CentOS 7.4, which has an empty `/etc/terminfo` and a real database in `/usr/share/terminfo`.
+
+Reviewed-by: tpwrules <tpwrules@users.noreply.github.com>
