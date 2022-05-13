@@ -1,26 +1,27 @@
-From: "tysonzero" <tysonzero@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ghc/ghcjs 8.6
-Date: Fri, 13 May 2022 04:17:46 +0000
-Message-ID: <172802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] epgstation: fix build
+Date: Fri, 13 May 2022 04:20:27 +0000
+Message-ID: <172801.rc871987850@nixpkgs.nixlore.dev>
+In-Reply-To: <172801.patch.6a0c84d59493@nixpkgs.nixlore.dev>
+References: <172801@nixpkgs.nixlore.dev> <172801.patch.6a0c84d59493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172802
-X-GitHub-Login: tysonzero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172801#discussion_r871987850
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-ghcjs-8.10 seems more or less broken for large projects due to massive memory usage and performance regression, as well as a regular bug: https://github.com/ghcjs/ghcjs/issues/821
+> diff --git a/pkgs/applications/video/epgstation/default.nix b/pkgs/applications/video/epgstation/default.nix
+> @@ -49,21 +37,14 @@ let
+> [...]
+>      # This is set to false to keep devDependencies at build time. Build time
+>      # dependencies are pruned afterwards.
+>      production = false;
+>  
+>      buildInputs = [ bash ];
+> -    nativeBuildInputs = [
+> -      nodejs
+> -      workaround-opencollective-buildfailures
 
-Adding support for ghcjs-8.6 along with re-adding ghc-8.6 to go with it would allow us to move to a new nixpkgs which would be fantastic.
-
-**Metadata**
-
-* homepage URL: https://github.com/ghcjs/ghcjs/tree/ghc-8.6
-* source URL:https://github.com/ghcjs/ghcjs/tree/ghc-8.6
-* license: mit
-* platforms: unix, linux, darwin, windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/172802
+The deleted lines IIRC was added to work around build failures. They no longer appear to be necessary.
