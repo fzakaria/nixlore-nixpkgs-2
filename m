@@ -1,15 +1,15 @@
-From: "ashkitten" <ashkitten@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dbus: support dbus-broker
-Date: Fri, 13 May 2022 21:04:39 +0000
-Message-ID: <122547.c1126509080@nixpkgs.nixlore.dev>
-In-Reply-To: <122547@nixpkgs.nixlore.dev>
-References: <122547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hg-commitsigs: init at unstable-2021-01-08
+Date: Sat, 14 May 2022 04:25:55 +0000
+Message-ID: <122318.c1126636128@nixpkgs.nixlore.dev>
+In-Reply-To: <122318@nixpkgs.nixlore.dev>
+References: <122318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122547#issuecomment-1126509080
-X-GitHub-Login: ashkitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122318#issuecomment-1126636128
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you're right, it should be added to dunst's dependencies. my intention was to bring awareness to the fact that this is a breaking change in behavior between `services.dbus` and `services.dbus-broker`.
+This has to be moved out of `python-packages.nix`.
