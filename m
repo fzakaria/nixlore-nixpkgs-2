@@ -1,83 +1,48 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] {xfce4-{windowck-plugin,i3-workspaces-plugin},pragha}: fix build
-Date: Sat, 14 May 2022 21:46:07 +0000
-Message-ID: <173065.patch.b4fb61ff2c26@nixpkgs.nixlore.dev>
-In-Reply-To: <173065@nixpkgs.nixlore.dev>
-References: <173065@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_nixos/tests/chromium:_Switch_to_nodes.machine_(vs._?= =?utf-8?q?deprecated_machine=E2=80=A6?=
+Date: Sat, 14 May 2022 21:56:10 +0000
+Message-ID: <173066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173065/commits/b4fb61ff2c263a52fa00669708403a4d8f006a25
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173066
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-by adding libtool to nativeBuildInputs because its not propagated by
-xfce4-dev-tools anymore
----
- pkgs/applications/audio/pragha/default.nix                   | 2 ++
- .../panel-plugins/xfce4-i3-workspaces-plugin/default.nix     | 5 ++++-
- .../xfce/panel-plugins/xfce4-windowck-plugin/default.nix     | 4 +++-
- 3 files changed, 9 insertions(+), 2 deletions(-)
+… attribute)
 
-diff --git a/pkgs/applications/audio/pragha/default.nix b/pkgs/applications/audio/pragha/default.nix
-index da5a64f708eb..f6dc17c48762 100644
---- a/pkgs/applications/audio/pragha/default.nix
-+++ b/pkgs/applications/audio/pragha/default.nix
-@@ -16,6 +16,7 @@
- , libpeas
- , libcddb
- , libcdio
-+, libtool
- , gst_all_1, withGstPlugins ? true
- , glyr, withGlyr ? true
- , liblastfmSF, withLastfm ? true
-@@ -49,6 +50,7 @@ mkDerivation rec {
-     intltool
-     pkg-config
-     xfce.xfce4-dev-tools
-+    libtool
-     desktop-file-utils
-     installShellFiles
-   ];
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin/default.nix
-index a65444f22786..9a8c7e037528 100644
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin/default.nix
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchFromGitHub, pkg-config, intltool, gtk3
- , libxfce4ui, libxfce4util, xfconf, xfce4-dev-tools, xfce4-panel
--, i3ipc-glib
-+, i3ipc-glib, libtool, glib
- }:
- 
- stdenv.mkDerivation rec {
-@@ -17,6 +17,9 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     pkg-config
-     intltool
-+    libtool
-+    xfce4-dev-tools
-+    glib
-   ];
- 
-   buildInputs = [
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-windowck-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-windowck-plugin/default.nix
-index 5e5e6c8aa694..8a99b1d85ba2 100644
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-windowck-plugin/default.nix
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-windowck-plugin/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, pkg-config, intltool, python3, imagemagick, libwnck, libxfce4ui, xfce4-panel, xfconf, xfce4-dev-tools, xfce, gitUpdater }:
-+{ lib, stdenv, fetchFromGitHub, pkg-config, intltool, python3, imagemagick, libwnck, libxfce4ui, xfce4-panel, xfconf, xfce4-dev-tools, xfce, gitUpdater, libtool }:
- 
- stdenv.mkDerivation rec {
-   pname  = "xfce4-windowck-plugin";
-@@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     pkg-config
-     intltool
-+    libtool
-+    xfce4-dev-tools
-   ];
- 
-   buildInputs = [
+The old attribute is deprecated:
+trace: warning: In test `chromium-stable': The `machine' attribute in NixOS
+tests (pkgs.nixosTest / make-test-pyton.nix / testing-python.nix / makeTest) is
+deprecated. Please use the equivalent `nodes.machine'.
+
+Note: This is only a refactoring.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173066
+base-commit: 1bae25ac65a43c6c28961136bfe2c1a384fd9d09
