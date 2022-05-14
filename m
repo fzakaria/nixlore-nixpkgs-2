@@ -1,47 +1,52 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.x509:_0.15.2_=E2=86=92_0.16.0?=
-Date: Sat, 14 May 2022 09:16:14 +0000
-Message-ID: <172997.patch.848b2c59e122@nixpkgs.nixlore.dev>
-In-Reply-To: <172997@nixpkgs.nixlore.dev>
-References: <172997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] installation-cd: add more guest tools to NixOS graphical installation base
+Date: Sat, 14 May 2022 09:17:24 +0000
+Message-ID: <172668.c1126677698@nixpkgs.nixlore.dev>
+In-Reply-To: <172668@nixpkgs.nixlore.dev>
+References: <172668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172997/commits/848b2c59e1223935ac36b278da74c4a08ee010bb
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172668#issuecomment-1126677698
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/x509/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+> > I noticed that there are 2 ffmpeg packages in graphical iso image. Can this be fixed somehow?
+> 
+> thats because of
+> 
+> ```
+>   pipewire = callPackage ../development/libraries/pipewire {
+>     # ffmpeg depends on SDL2 which depends on pipewire by default.
+>     # Break the cycle by disabling pipewire support in our ffmpeg.
+>     ffmpeg = ffmpeg.override {
+>       SDL2 = SDL2.override {
+>         pipewireSupport = false;
+>       };
+>     };
+>   };
+> ```
 
-diff --git a/pkgs/development/ocaml-modules/x509/default.nix b/pkgs/development/ocaml-modules/x509/default.nix
-index 116772e78193..845581aa7cc5 100644
---- a/pkgs/development/ocaml-modules/x509/default.nix
-+++ b/pkgs/development/ocaml-modules/x509/default.nix
-@@ -5,19 +5,17 @@
- }:
- 
- buildDunePackage rec {
--  minimumOCamlVersion = "4.07";
-+  minimalOCamlVersion = "4.08";
- 
-   pname = "x509";
--  version = "0.15.2";
-+  version = "0.16.0";
- 
-   src = fetchurl {
--    url = "https://github.com/mirleft/ocaml-x509/releases/download/v${version}/x509-v${version}.tbz";
--    sha256 = "4034afdd83a0cb8291b1f809403015da9139bd772813d59d6093e42ec31ba643";
-+    url = "https://github.com/mirleft/ocaml-x509/releases/download/v${version}/x509-${version}.tbz";
-+    sha256 = "sha256:159mhfwsiv08sj0zk7s3k813f0mc9vpziwpf6j9r32y3nizp59k7";
-   };
- 
--  useDune2 = true;
--
--  buildInputs = [ alcotest cstruct-unix ];
-+  checkInputs = [ alcotest cstruct-unix ];
-   propagatedBuildInputs = [ asn1-combinators domain-name fmt gmap mirage-crypto mirage-crypto-pk mirage-crypto-ec pbkdf logs base64 ipaddr ];
- 
-   doCheck = true;
+```diff
+diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
+index 0e4feba2282..2730e4dbf0b 100644
+--- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
++++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
+@@ -59,4 +59,14 @@ with lib;
+     glxinfo
+   ];
+
++  nixpkgs.overlays = [
++    (self: super: {
++      ffmpeg_4 = super.ffmpeg_4.override {
++        SDL2 = super.SDL2.override {
++          pipewireSupport = false;
++        };
++      };
++    })
++  ];
++
+ }
+```
+ISO image is reduced on 9 Mb.
