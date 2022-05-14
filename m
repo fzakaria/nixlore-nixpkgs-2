@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 114: minio-2022-01-08T03-11-54Z: 1 advisory [8.8]
-Date: Sat, 14 May 2022 21:44:03 +0000
-Message-ID: <172504.closed.1652564643@nixpkgs.nixlore.dev>
-In-Reply-To: <172504@nixpkgs.nixlore.dev>
-References: <172504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/99] Fix broken CMake-generated pkg-config files
+Date: Sat, 14 May 2022 22:09:34 +0000
+Message-ID: <172150.c1126819013@nixpkgs.nixlore.dev>
+In-Reply-To: <172150@nixpkgs.nixlore.dev>
+References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172504
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150#issuecomment-1126819013
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@alexshpilkin you could pull in https://github.com/NixOS/nixpkgs/pull/172347 to this pr so that the failures will be fixed at the same thing as the check is added
