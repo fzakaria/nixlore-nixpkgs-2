@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uni: init at 2.5.1
-Date: Sat, 14 May 2022 18:28:14 +0000
-Message-ID: <172302.rc873060792@nixpkgs.nixlore.dev>
-In-Reply-To: <172302.patch.fd8983a40e68@nixpkgs.nixlore.dev>
-References: <172302@nixpkgs.nixlore.dev> <172302.patch.fd8983a40e68@nixpkgs.nixlore.dev>
+Date: Sat, 14 May 2022 20:50:21 +0000
+Message-ID: <172302.rc873073497@nixpkgs.nixlore.dev>
+In-Reply-To: <172302.rc873060792@nixpkgs.nixlore.dev>
+References: <172302@nixpkgs.nixlore.dev> <172302.rc873060792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172302#discussion_r873060792
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172302#discussion_r873073497
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  ldflags = [ "-X main.version=${version}" ];
 
-Missing -s -w
+Is this documented somewhere that this should be added? It's in the [ldflags example](https://nixos.org/manual/nixpkgs/stable/#sec-language-go) in the nixpkgs manual, but it doesn't mention any requirement of these flags. I would also expect this to be stripped anyway in the `fixupPhase`?
