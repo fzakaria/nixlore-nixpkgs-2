@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gerbv: pull fix pending upstream inclusion for -fno-common toolchains
-Date: Sat, 14 May 2022 12:42:17 +0000
-Message-ID: <173021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gerbv: pull fix pending upstream inclusion for -fno-common toolchains
+Date: Sat, 14 May 2022 12:42:18 +0000
+Message-ID: <173021.patch.0b3eecc56f11@nixpkgs.nixlore.dev>
+In-Reply-To: <173021@nixpkgs.nixlore.dev>
+References: <173021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173021/commits/0b3eecc56f119d2307da27ffc081af4a714b8c0a
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,31 +20,34 @@ Without the change build fails on upstream gcc-10 as:
       `CALLBACKS_SAVE_FILE_TYPE'; callbacks.o:/build/gerbv/src/callbacks.h:44: first defined here
     ld: render.o:/build/gerbv/src/callbacks.h:44: multiple definition of
       `CALLBACKS_SAVE_FILE_TYPE'; callbacks.o:/build/gerbv/src/callbacks.h:44: first defined here
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173021
-base-commit: cca7c716c29a15e6653cb3fc4d7e08eacb726993
+ .../science/electronics/gerbv/default.nix            | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/electronics/gerbv/default.nix b/pkgs/applications/science/electronics/gerbv/default.nix
+index a16d5f32e27a..f83cfa1bf04e 100644
+--- a/pkgs/applications/science/electronics/gerbv/default.nix
++++ b/pkgs/applications/science/electronics/gerbv/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchgit, pkg-config, gettext, libtool, automake, autoconf, cairo, gtk2, autoreconfHook }:
++{ lib, stdenv, fetchgit, fetchpatch, pkg-config, gettext, libtool, automake, autoconf, cairo, gtk2, autoreconfHook }:
+ 
+ stdenv.mkDerivation {
+   pname = "gerbv";
+@@ -10,6 +10,16 @@ stdenv.mkDerivation {
+     sha256 = "00jn1xhf6kblxc5gac1wvk8zm12fy6sk81nj3jwdag0z6wk3z446";
+   };
+ 
++  patches = [
++    # Pull patch pending upstream inclusion for -fno-common toolchains:
++    #  https://sourceforge.net/p/gerbv/patches/84/
++    (fetchpatch {
++      name = "fnoc-mmon.patch";
++      url = "https://sourceforge.net/p/gerbv/patches/84/attachment/0001-gerbv-fix-build-on-gcc-10-fno-common.patch";
++      sha256 = "1avfbkqhxl7wxn1z19y30ilkwvdgpdkzhzawrs5y3damxmqq8ggk";
++    })
++  ];
++
+   nativeBuildInputs = [ autoreconfHook pkg-config automake autoconf ];
+   buildInputs = [ gettext libtool cairo gtk2 ];
+ 
