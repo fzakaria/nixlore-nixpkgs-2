@@ -1,19 +1,29 @@
-From: "MalteT" <MalteT@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wapiti: 3.1.1 -> 3.1.2
-Date: Sat, 14 May 2022 12:33:18 +0000
-Message-ID: <173002.r973012063@nixpkgs.nixlore.dev>
-In-Reply-To: <173002@nixpkgs.nixlore.dev>
-References: <173002@nixpkgs.nixlore.dev>
+Subject: upgrade to contour 0.3
+Date: Sat, 14 May 2022 12:40:11 +0000
+Message-ID: <173020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173002#pullrequestreview-973012063
-X-GitHub-Login: MalteT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173020
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+Currently, `contour` in nixpkgs is at 0.1.1 while upstream is currently at [0.3.1.200](https://github.com/contour-terminal/contour/releases/tag/v0.3.1.200).
 
-Looks good, CLI seems to work
+I've attempted updating it myself, but I'm having issues with the new `libunicode` dependency. I'm not very familiar with cmake, ninja and C++ packaging in general. Perhaps someone else can help.
+Here's my attempt: https://github.com/felschr/nixpkgs/commits/contour
 
-Reviewed-by: MalteT <MalteT@users.noreply.github.com>
+**Metadata**
+* homepage URL: https://github.com/contour-terminal/contour
+* source URL: https://github.com/contour-terminal/contour
+* license: asl20
+* platforms: unix
+
+**Maintainers**
+@fortuneteller2k
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/173020
