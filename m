@@ -1,115 +1,40 @@
 From: "Gytis Ivaskevicius" <me@gytis.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Add 'eachSystem' and 'mkApp' funcitons
-Date: Sat, 14 May 2022 11:40:43 +0000
-Message-ID: <173006.patch.549198aba426@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Fix define eachSystem, mkApp, mkApp' and exec functions in /lib/default.nix
+Date: Sat, 14 May 2022 11:40:44 +0000
+Message-ID: <173006.patch.3adfb70b1a9d@nixpkgs.nixlore.dev>
 In-Reply-To: <173006@nixpkgs.nixlore.dev>
 References: <173006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173006/commits/549198aba4264f838db9a4bd4d40ef48c91844c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173006/commits/3adfb70b1a9d32bc82178fe01f0f23a675b3a044
 X-GitHub-Login: gytis-ivaskevicius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/flakes.nix | 82 +++++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 81 insertions(+), 1 deletion(-)
+ lib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/lib/flakes.nix b/lib/flakes.nix
-index 4dc027b6c9b3..7b1a060474e9 100644
---- a/lib/flakes.nix
-+++ b/lib/flakes.nix
-@@ -1,6 +1,9 @@
- { lib }:
+diff --git a/lib/default.nix b/lib/default.nix
+index 22eb5440c282..6bd24b43c57c 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -62,7 +62,7 @@ let
+     # linux kernel configuration
+     kernel = callLibs ./kernel.nix;
  
--rec {
-+let
-+  inherit (lib) isDerivation exec;
-+  inherit (builtins) isAttrs mapAttrs attrNames foldl';
-+in rec {
- 
-   /* imports a flake.nix without acknowledging its lock file, useful for
-     referencing subflakes from a parent flake. The second argument allows
-@@ -19,4 +22,81 @@ rec {
-     in
-     self;
- 
-+  /*
-+    Builds a map from <attr>=value to <attr>.<system>=value for each system,
-+    except for the `hydraJobs` attribute, where it maps the inner attributes,
-+    from hydraJobs.<attr>=value to hydraJobs.<attr>.<system>=value.
-+  */
-+  eachSystem = systems: f:
-+    let
-+
-+      /*
-+        Used to match Hydra's convention of how to define jobs. Basically transforms
-+
-+            hydraJobs = {
-+              hello = <derivation>;
-+              haskellPackages.aeson = <derivation>;
-+            }
-+
-+        to
-+
-+            hydraJobs = {
-+              hello.x86_64-linux = <derivation>;
-+              haskellPackages.aeson.x86_64-linux = <derivation>;
-+            }
-+
-+        if the given flake does `eachSystem [ "x86_64-linux" ] { ... }`.
-+      */
-+      pushDownSystem = system: merged:
-+        mapAttrs
-+          (name: value:
-+            if ! (isAttrs value) then value
-+            else if isDerivation value then (merged.${name} or {}) // { ${system} = value; }
-+            else pushDownSystem system (merged.${name} or {}) value);
-+
-+      # Merge together the outputs for all systems.
-+      op = attrs: system:
-+        let
-+          ret = f system;
-+          op = attrs: key:
-+            let
-+              appendSystem = key: system: ret:
-+                if key == "hydraJobs"
-+                  then (pushDownSystem system (attrs.hydraJobs or {}) ret.hydraJobs)
-+                  else { ${system} = ret.${key}; };
-+            in attrs //
-+              {
-+                ${key} = (attrs.${key} or { }) // (appendSystem key system ret);
-+              }
-+          ;
-+        in
-+        foldl' op attrs (attrNames ret);
-+    in
-+    foldl' op { } systems
-+  ;
-+
-+  /*
-+    Returns the structure used by `nix app`
-+
-+    Example:
-+      mkApp neovim
-+      => { type = "app"; program = "/nix/store/.../bin/nvim"; }
-+  */
-+  mkApp = drv: {
-+    type = "app";
-+    program = exec drv;
-+  };
-+
-+  /*
-+    Returns the structure used by `nix app`
-+
-+    Example:
-+      mkApp libnotify "notify-send"
-+      => { type = "app"; program = "/nix/store/.../bin/notify-send"; }
-+  */
-+  mkApp' = drv: binName: {
-+    type = "app";
-+    program = "${drv}/bin/${binName}";
-+  };
-+
- }
+-    inherit (self.flakes) callLocklessFlake;
++    inherit (self.flakes) callLocklessFlake eachSystem mkApp mkApp';
+     inherit (builtins) add addErrorContext attrNames concatLists
+       deepSeq elem elemAt filter genericClosure genList getAttr
+       hasAttr head isAttrs isBool isInt isList isString length
+@@ -74,7 +74,7 @@ let
+       info showWarnings nixpkgsVersion version isInOldestRelease
+       mod compare splitByAndCompare
+       functionArgs setFunctionArgs isFunction toFunction
+-      toHexString toBaseDigits;
++      toHexString toBaseDigits exec;
+     inherit (self.fixedPoints) fix fix' converge extends composeExtensions
+       composeManyExtensions makeExtensible makeExtensibleWithCustomName;
+     inherit (self.attrsets) attrByPath hasAttrByPath setAttrByPath
