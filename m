@@ -1,49 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libvirt: 8.1.0 -> 8.4.0
-Date: Sat, 14 May 2022 12:49:03 +0000
-Message-ID: <170615.c1126710688@nixpkgs.nixlore.dev>
-In-Reply-To: <170615@nixpkgs.nixlore.dev>
-References: <170615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] wine{Unstable,Staging}: 7.4 -> 7.8; winetricks: 20210825 -> 20220411
+Date: Sat, 14 May 2022 14:54:22 +0000
+Message-ID: <170943.merged.1652540062@nixpkgs.nixlore.dev>
+In-Reply-To: <170943@nixpkgs.nixlore.dev>
+References: <170943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170615#issuecomment-1126710688
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170943
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 170615` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- libvmi
-
-  27 packages built:
-
-- collectd
-- diffoscope
-- docker-machine-kvm
-- docker-machine-kvm2
-- gnome.gnome-boxes
-- haskellPackages.libvirt-hs
-- libguestfs
-- libvirt
-- libvirt-glib
-- minikube
-- minishift
-- nixops_unstable
-- perl532Packages.SysVirt
-- perl534Packages.SysVirt
-- python310Packages.guestfs
-- python310Packages.libvirt
-- python39Packages.guestfs
-- python39Packages.libvirt
-- rubyPackages.ruby-libvirt (rubyPackages_2_7.ruby-libvirt)
-- rubyPackages_3_0.ruby-libvirt
-- rubyPackages_3_1.ruby-libvirt
-- vagrant
-- virt-manager
-- virt-manager-qt
-- virt-top
-- virt-viewer
-- virtlyst
+Merged into master as 561813c4da733d932627ae052e06e8d42a879cf0.
