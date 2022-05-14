@@ -1,16 +1,16 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_nixos/tests/chromium:_Switch_to_nodes.machine_(vs._?= =?utf-8?q?deprecated_machine=E2=80=A6?=
-Date: Sat, 14 May 2022 21:56:10 +0000
-Message-ID: <173066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/chromium: Switch to nodes.machine (vs. deprecated machine attribute)
+Date: Sat, 14 May 2022 21:56:11 +0000
+Message-ID: <173066.patch.084f2307d408@nixpkgs.nixlore.dev>
+In-Reply-To: <173066@nixpkgs.nixlore.dev>
+References: <173066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173066/commits/084f2307d4081b07ed81f9d581af5065e8adf043
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-… attribute)
 
 The old attribute is deprecated:
 trace: warning: In test `chromium-stable': The `machine' attribute in NixOS
@@ -18,31 +18,32 @@ tests (pkgs.nixosTest / make-test-pyton.nix / testing-python.nix / makeTest) is
 deprecated. Please use the equivalent `nodes.machine'.
 
 Note: This is only a refactoring.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173066
-base-commit: 1bae25ac65a43c6c28961136bfe2c1a384fd9d09
+ nixos/tests/chromium.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/tests/chromium.nix b/nixos/tests/chromium.nix
+index 3815dca76220..6b296fe8a61a 100644
+--- a/nixos/tests/chromium.nix
++++ b/nixos/tests/chromium.nix
+@@ -45,12 +45,14 @@ mapAttrs (channel: chromiumPkg: makeTest {
+ 
+   enableOCR = true;
+ 
+-  machine.imports = [ ./common/user-account.nix ./common/x11.nix ];
+-  machine.virtualisation.memorySize = 2047;
+-  machine.test-support.displayManager.auto.user = user;
+-  machine.environment = {
+-    systemPackages = [ chromiumPkg ];
+-    variables."XAUTHORITY" = "/home/alice/.Xauthority";
++  nodes.machine = { ... }: {
++    imports = [ ./common/user-account.nix ./common/x11.nix ];
++    virtualisation.memorySize = 2047;
++    test-support.displayManager.auto.user = user;
++    environment = {
++      systemPackages = [ chromiumPkg ];
++      variables."XAUTHORITY" = "/home/alice/.Xauthority";
++    };
+   };
+ 
+   testScript = let
