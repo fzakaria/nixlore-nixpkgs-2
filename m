@@ -1,22 +1,18 @@
 From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vimPlugins.vim-jsonpath: init at 2020-06-16
-Date: Fri, 13 May 2022 23:22:31 +0000
-Message-ID: <171582.c1126574963@nixpkgs.nixlore.dev>
+Date: Sat, 14 May 2022 01:33:57 +0000
+Message-ID: <171582.c1126605830@nixpkgs.nixlore.dev>
 In-Reply-To: <171582@nixpkgs.nixlore.dev>
 References: <171582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171582#issuecomment-1126574963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171582#issuecomment-1126605830
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Result of `nixpkgs-review pr 171582` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- vimPlugins.markdown-preview-nvim
 
   155 packages built:
 
