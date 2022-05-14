@@ -1,41 +1,56 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] grpc: 1.45.2 -> 1.46.1
-Date: Sat, 14 May 2022 15:19:34 +0000
-Message-ID: <173036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] grpc: 1.45.2 -> 1.46.1
+Date: Sat, 14 May 2022 15:19:35 +0000
+Message-ID: <173036.patch.194e05f8afdb@nixpkgs.nixlore.dev>
+In-Reply-To: <173036@nixpkgs.nixlore.dev>
+References: <173036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173036/commits/194e05f8afdb268fb3d3618be7865d48b447fdd0
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 https://github.com/grpc/grpc/releases/tag/v1.46.0
 https://github.com/grpc/grpc/releases/tag/v1.46.1
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173036
-base-commit: 47552f9e9bbcaca41c7859d53299d47b44502d6a
+ pkgs/development/libraries/grpc/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix             | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
+index f55e2c2f6e45..d7576594adcf 100644
+--- a/pkgs/development/libraries/grpc/default.nix
++++ b/pkgs/development/libraries/grpc/default.nix
+@@ -20,7 +20,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "grpc";
+-  version = "1.45.2"; # N.B: if you change this, please update:
++  version = "1.46.1"; # N.B: if you change this, please update:
+     # pythonPackages.grpcio-tools
+     # pythonPackages.grpcio-status
+ 
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+     owner = "grpc";
+     repo = "grpc";
+     rev = "v${version}";
+-    sha256 = "sha256-l2r1NdbfwViXfLcwbfUgLueqfAVnLzI+gdEarlkIqkI=";
++    sha256 = "sha256-jci45jCcm2EN+tw7KCU9tOVB0jIADitQWoUlvyutRqw=";
+     fetchSubmodules = true;
+   };
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3509d1cffc17..b50021c4ac47 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17565,7 +17565,7 @@ with pkgs;
+ 
+   grpc = callPackage ../development/libraries/grpc {
+     # grpc builds with c++14 so abseil must also be built that way
+-    abseil-cpp = abseil-cpp.override {
++    abseil-cpp = abseil-cpp_202111.override {
+       cxxStandard = "14";
+     };
+   };
