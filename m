@@ -1,24 +1,17 @@
-From: "anpandey" <anpandey@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wireguard: Peer name resolution fails with dnscrypt-proxy2 enabled
-Date: Sat, 14 May 2022 21:48:04 +0000
-Message-ID: <171079.c1126816176@nixpkgs.nixlore.dev>
-In-Reply-To: <171079@nixpkgs.nixlore.dev>
-References: <171079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] raspberry pi packages: pass through version info for auto-updates, first batch of auto-updates
+Date: Sat, 14 May 2022 22:35:35 +0000
+Message-ID: <171308.r973104698@nixpkgs.nixlore.dev>
+In-Reply-To: <171308@nixpkgs.nixlore.dev>
+References: <171308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171079#issuecomment-1126816176
-X-GitHub-Login: anpandey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171308#pullrequestreview-973104698
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found a workaround to have systemd do the retries since `wg` thinks it's an unrecoverable error:
+Approved.
 
-```nix
-systemd.services."wireguard-wg1-peer-xxxxx-refresh" = {
-  serviceConfig = {
-    Restart = "on-failure";
-    RestartSec = 60;
-  };
-};
-```
+Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
