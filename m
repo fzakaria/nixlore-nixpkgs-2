@@ -1,15 +1,16 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arcan.arcan: 0.6.1 -> 0.6.1.1
-Date: Sat, 14 May 2022 20:40:27 +0000
-Message-ID: <173056.r973098762@nixpkgs.nixlore.dev>
-In-Reply-To: <173056@nixpkgs.nixlore.dev>
-References: <173056@nixpkgs.nixlore.dev>
+Subject: Re: Update vlang
+Date: Sat, 14 May 2022 20:43:43 +0000
+Message-ID: <173062.c1126808345@nixpkgs.nixlore.dev>
+In-Reply-To: <173062@nixpkgs.nixlore.dev>
+References: <173062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173056#pullrequestreview-973098762
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173062#issuecomment-1126808345
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I'm not sure, superficially I think it would be okay though.
+vlang is rather fast-moving, and that's both a good reason to auto-update, and a bad reason as there may be breaking changes regarding packaging it.
