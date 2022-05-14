@@ -1,87 +1,44 @@
-From: "Christoph Hrdinka" <c.git@hrdinka.at>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] retrofe: 0.6.169 -> 0.10.31
-Date: Sat, 14 May 2022 11:58:47 +0000
-Message-ID: <173011.patch.34692651017d@nixpkgs.nixlore.dev>
-In-Reply-To: <173011@nixpkgs.nixlore.dev>
-References: <173011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apacheHttpdPackages.mod_tile: pull upstream fix for -fno-common
+Date: Sat, 14 May 2022 12:00:07 +0000
+Message-ID: <173012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173011/commits/34692651017d4033d19026f2e2b5178635878d40
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173012
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to newest version and new repo/website location.
----
- .../applications/emulators/retrofe/default.nix | 18 ++++++++----------
- .../emulators/retrofe/include-paths.patch      | 11 -----------
- 2 files changed, 8 insertions(+), 21 deletions(-)
- delete mode 100644 pkgs/applications/emulators/retrofe/include-paths.patch
+Without che change build on upstream gcc-10 fails as:
 
-diff --git a/pkgs/applications/emulators/retrofe/default.nix b/pkgs/applications/emulators/retrofe/default.nix
-index dc1a23f33b39..2a0b41ba2b6c 100644
---- a/pkgs/applications/emulators/retrofe/default.nix
-+++ b/pkgs/applications/emulators/retrofe/default.nix
-@@ -1,15 +1,16 @@
--{ lib, stdenv, fetchhg, cmake, glib, gst_all_1, makeWrapper, pkg-config
-+{ lib, stdenv, fetchFromGitHub, cmake, glib, gst_all_1, makeWrapper, pkg-config
- , python2, SDL2, SDL2_image, SDL2_mixer, SDL2_ttf, sqlite, zlib, runtimeShell
- }:
- 
- stdenv.mkDerivation {
-   pname = "retrofe";
--  version = "0.6.169";
-+  version = "0.10.31";
- 
--  src = fetchhg {
--    url = "https://bitbucket.org/teamretro/retrofe";
--    rev = "8793e03";
--    sha256 = "0cvsg07ff0fdqh5zgiv2fs7s6c98hn150kpxmpw5fn6jilaszwkm";
-+  src = fetchFromGitHub {
-+    owner = "phulshof";
-+    repo = "RetroFE";
-+    rev = "2ddd65a76210d241031c4ac9268255f311df25d1";
-+    sha256 = "sha256-uBfECbU2Df/pPpEXXq62S7Ec0YU4lPIsZ8k5UmKD7xQ=";
-   };
- 
-   nativeBuildInputs = [ cmake makeWrapper pkg-config python2 ];
-@@ -18,12 +19,9 @@ stdenv.mkDerivation {
-     glib gst_all_1.gstreamer SDL2 SDL2_image SDL2_mixer SDL2_ttf sqlite zlib
-   ] ++ (with gst_all_1; [ gst-libav gst-plugins-base gst-plugins-good ]);
- 
--  patches = [ ./include-paths.patch ];
--
-   configurePhase = ''
-     cmake RetroFE/Source -BRetroFE/Build -DCMAKE_BUILD_TYPE=Release \
-       -DVERSION_MAJOR=0 -DVERSION_MINOR=0 -DVERSION_BUILD=0 \
--      -DGSTREAMER_BASE_INCLUDE_DIRS='${gst_all_1.gst-plugins-base.dev}/include/gstreamer-1.0'
-   '';
- 
-   buildPhase = ''
-@@ -70,7 +68,7 @@ stdenv.mkDerivation {
- 
-   meta = with lib; {
-     description = "A frontend for arcade cabinets and media PCs";
--    homepage = "http://retrofe.com";
-+    homepage = "http://retrofe.nl/";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ hrdinka ];
-     platforms = with platforms; linux;
-diff --git a/pkgs/applications/emulators/retrofe/include-paths.patch b/pkgs/applications/emulators/retrofe/include-paths.patch
-deleted file mode 100644
-index 02eef2594ea6..000000000000
---- a/pkgs/applications/emulators/retrofe/include-paths.patch
-+++ /dev/null
-@@ -1,11 +0,0 @@
--diff -ur RetroFE.1/RetroFE/Source/CMakeLists.txt RetroFE.2/RetroFE/Source/CMakeLists.txt
----- RetroFE.1/RetroFE/Source/CMakeLists.txt	2016-02-21 14:52:36.726070602 +0100
--+++ RetroFE.2/RetroFE/Source/CMakeLists.txt	2016-02-21 14:38:43.036249029 +0100
--@@ -59,6 +59,7 @@
-- set(RETROFE_INCLUDE_DIRS
-- 	"${GLIB2_INCLUDE_DIRS}"
-- 	"${GSTREAMER_INCLUDE_DIRS}"
--+	"${GSTREAMER_BASE_INCLUDE_DIRS}"
-- 	"${SDL2_INCLUDE_DIRS}"
-- 	"${SDL2_IMAGE_INCLUDE_DIRS}"
-- 	"${SDL2_MIXER_INCLUDE_DIRS}"
+    ld: src/renderd-gen_tile.o:/build/source/includes/daemon.h:48:
+      multiple definition of `render_request_queue'; src/daemon.o:/build/source/includes/daemon.h:48: first defined here
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173012
+base-commit: cca7c716c29a15e6653cb3fc4d7e08eacb726993
