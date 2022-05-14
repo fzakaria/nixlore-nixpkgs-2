@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.casbin: 1.16.3 -> 1.16.4
-Date: Sat, 14 May 2022 13:49:14 +0000
-Message-ID: <173023.merged.1652536154@nixpkgs.nixlore.dev>
-In-Reply-To: <173023@nixpkgs.nixlore.dev>
-References: <173023@nixpkgs.nixlore.dev>
+Subject: Re: dart 2.15.1->2.17.0
+Date: Sat, 14 May 2022 13:50:52 +0000
+Message-ID: <172674.c1126719805@nixpkgs.nixlore.dev>
+In-Reply-To: <172674@nixpkgs.nixlore.dev>
+References: <172674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173023
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172674#issuecomment-1126719805
+X-GitHub-Login: NANASHI0X74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ddfb78791c95019d3d102d9dcb2631112ca7661f.
+nice 👍
