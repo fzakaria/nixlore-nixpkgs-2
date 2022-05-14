@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.otoml:_0.9.0_=E2=86=92_1.0.1;_sou?= =?utf-8?q?pault:_3.2.0_=E2=86=92_4.0.0?=
-Date: Sat, 14 May 2022 19:14:53 +0000
-Message-ID: <173032.merged.1652555693@nixpkgs.nixlore.dev>
-In-Reply-To: <173032@nixpkgs.nixlore.dev>
-References: <173032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semgrep: init at 0.92.0
+Date: Sat, 14 May 2022 19:15:51 +0000
+Message-ID: <172808.c1126797370@nixpkgs.nixlore.dev>
+In-Reply-To: <172808@nixpkgs.nixlore.dev>
+References: <172808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173032
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172808#issuecomment-1126797370
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fc228efaf48520896eed71a8109aa6492c72939.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/assistance-packaging-semgrep-ocaml-dune/19133/3
