@@ -1,15 +1,15 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some Octave packages fail to build ever since 7.1.0
-Date: Fri, 13 May 2022 16:01:31 +0000
-Message-ID: <168943.c1126211200@nixpkgs.nixlore.dev>
-In-Reply-To: <168943@nixpkgs.nixlore.dev>
-References: <168943@nixpkgs.nixlore.dev>
+Subject: Re: A bug in mutter is causing issues with window previews in some extensions
+Date: Sat, 14 May 2022 05:14:28 +0000
+Message-ID: <169002.c1126643473@nixpkgs.nixlore.dev>
+In-Reply-To: <169002@nixpkgs.nixlore.dev>
+References: <169002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168943#issuecomment-1126211200
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169002#issuecomment-1126643473
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are still 5 packages failing to build, but that is a lot fewer than before.
+This seems to be fixed! Thanks :)
