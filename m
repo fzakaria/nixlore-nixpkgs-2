@@ -1,38 +1,79 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lxqt.libqtxdg: 3.9.0 -> 3.9.1
-Date: Sat, 14 May 2022 14:32:45 +0000
-Message-ID: <173031.patch.3ab2cf227936@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lxqt.qtxdg-tools: init at 3.9.1
+Date: Sat, 14 May 2022 14:32:46 +0000
+Message-ID: <173031.patch.6a693179007f@nixpkgs.nixlore.dev>
 In-Reply-To: <173031@nixpkgs.nixlore.dev>
 References: <173031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173031/commits/3ab2cf227936d71d8f22eedd4242610515b31c36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173031/commits/6a693179007f5b432559cd06859d7e1fd3488b55
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/libqtxdg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/lxqt/default.nix             |  1 +
+ pkgs/desktops/lxqt/qtxdg-tools/default.nix | 41 ++++++++++++++++++++++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/desktops/lxqt/qtxdg-tools/default.nix
 
-diff --git a/pkgs/desktops/lxqt/libqtxdg/default.nix b/pkgs/desktops/lxqt/libqtxdg/default.nix
-index 521fdacf583d..ea2f28c09df6 100644
---- a/pkgs/desktops/lxqt/libqtxdg/default.nix
-+++ b/pkgs/desktops/lxqt/libqtxdg/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/desktops/lxqt/default.nix b/pkgs/desktops/lxqt/default.nix
+index 193db77c3662..28ea04116034 100644
+--- a/pkgs/desktops/lxqt/default.nix
++++ b/pkgs/desktops/lxqt/default.nix
+@@ -17,6 +17,7 @@ let
+     lxqt-build-tools = callPackage ./lxqt-build-tools {};
+     libsysstat = callPackage ./libsysstat {};
+     liblxqt = callPackage ./liblxqt {};
++    qtxdg-tools = callPackage ./qtxdg-tools {};
  
- mkDerivation rec {
-   pname = "libqtxdg";
--  version = "3.9.0";
+     ### CORE 1
+     libfm-qt = callPackage ./libfm-qt {};
+diff --git a/pkgs/desktops/lxqt/qtxdg-tools/default.nix b/pkgs/desktops/lxqt/qtxdg-tools/default.nix
+new file mode 100644
+index 000000000000..def7935a1c91
+--- /dev/null
++++ b/pkgs/desktops/lxqt/qtxdg-tools/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, mkDerivation
++, fetchFromGitHub
++, cmake
++, qtbase
++, libqtxdg
++, lxqt-build-tools
++, lxqtUpdateScript
++}:
++
++mkDerivation rec {
++  pname = "qtxdg-tools";
 +  version = "3.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "lxqt";
-     repo = pname;
-     rev = version;
--    sha256 = "llE4OxI4I/n0P8Pv5tKT3tXM7IfD3VMQSxdaLkBJ4Gk=";
-+    sha256 = "zrlaOiIsfbwjHFjqhYZ9lCo+oTsddICxl2UAum9Xoi4=";
-   };
- 
-   nativeBuildInputs = [
++
++  src = fetchFromGitHub {
++    owner = "lxqt";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-NUSeXEJ6zjTz6p/8R6YTVfPQEnk1ukZ2ikdDdkaPeSw=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    lxqt-build-tools
++  ];
++
++  buildInputs = [
++    qtbase
++    libqtxdg
++  ];
++
++  passthru.updateScript = lxqtUpdateScript { inherit pname version src; };
++
++  meta = with lib; {
++    homepage = "https://github.com/lxqt/qtxdg-tools";
++    description = "libqtxdg user tools";
++    license = licenses.lgpl21Plus;
++    platforms = platforms.linux;
++    maintainers = teams.lxqt.members;
++  };
++}
