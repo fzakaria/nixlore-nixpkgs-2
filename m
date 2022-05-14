@@ -1,17 +1,15 @@
-From: "Milo123459" <Milo123459@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update vlang
-Date: Sat, 14 May 2022 20:40:03 +0000
-Message-ID: <173062.c1126807891@nixpkgs.nixlore.dev>
-In-Reply-To: <173062@nixpkgs.nixlore.dev>
-References: <173062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arcan.arcan: 0.6.1 -> 0.6.1.1
+Date: Sat, 14 May 2022 20:40:27 +0000
+Message-ID: <173056.r973098762@nixpkgs.nixlore.dev>
+In-Reply-To: <173056@nixpkgs.nixlore.dev>
+References: <173056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173062#issuecomment-1126807891
-X-GitHub-Login: Milo123459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173056#pullrequestreview-973098762
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I saw that PR, but for some of my projects I need the latest version as it has some features I need. Thought I'd make an issue.
-
-What about auto-updating, btw?
+Changes requested.
