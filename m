@@ -1,40 +1,62 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/35] release-haskell.nix: include nixos tests for xmonad
-Date: Sat, 14 May 2022 05:58:43 +0000
-Message-ID: <172982.patch.1e1823416675@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/35] nixos/tests/xmonad: adjust to XMonad 0.17
+Date: Sat, 14 May 2022 05:58:44 +0000
+Message-ID: <172982.patch.0520dda5ece0@nixpkgs.nixlore.dev>
 In-Reply-To: <172982@nixpkgs.nixlore.dev>
 References: <172982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172982/commits/1e1823416675b5f3c3a8fe3daaa985ed0e476f1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172982/commits/0520dda5ece08406e9e1c468ca292950b7177e3e
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've recently discovered they were broken by a recent XMonad upgrade,
-something we should keep tabs on in the future.
 ---
- pkgs/top-level/release-haskell.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ nixos/tests/xmonad.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index ade95838efc4..789d83c4be07 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -144,7 +144,14 @@ let
+diff --git a/nixos/tests/xmonad.nix b/nixos/tests/xmonad.nix
+index aa55f0e3ca6f..ec48c3e11275 100644
+--- a/nixos/tests/xmonad.nix
++++ b/nixos/tests/xmonad.nix
+@@ -13,7 +13,9 @@ let
+     import System.Environment (getArgs)
+     import System.FilePath ((</>))
  
-       tests.haskell = packagePlatforms pkgs.tests.haskell;
+-    main = launch $ def { startupHook = startup } `additionalKeysP` myKeys
++    main = do
++      dirs <- getDirectories
++      launch (def { startupHook = startup } `additionalKeysP` myKeys) dirs
  
--      nixosTests.agda = (packagePlatforms pkgs.nixosTests).agda;
-+      nixosTests = {
-+        inherit (packagePlatforms pkgs.nixosTests)
-+          agda
-+          xmonad
-+          xmonad-xdg-autostart
-+        ;
-+      };
+     startup = isSessionStart >>= \sessInit ->
+       spawn "touch /tmp/${name}"
+@@ -23,14 +25,15 @@ let
+ 
+     compiledConfig = printf "xmonad-%s-%s" arch os
+ 
+-    compileRestart resume =
+-      whenX (recompile True) $
++    compileRestart resume = do
++      dirs <- asks directories
 +
-       agdaPackages = packagePlatforms pkgs.agdaPackages;
++      whenX (recompile dirs True) $
+         when resume writeStateToFile
+           *> catchIO
+             ( do
+-                dir <- getXMonadDataDir
+                 args <- getArgs
+-                executeFile (dir </> compiledConfig) False args Nothing
++                executeFile (cacheDir dirs </> compiledConfig) False args Nothing
+             )
+   '';
  
-       # top-level packages that depend on haskellPackages
+@@ -94,7 +97,7 @@ in {
+ 
+     # set up the new config
+     machine.succeed("mkdir -p ${user.home}/.xmonad")
+-    machine.copy_from_host("${newConfig}", "${user.home}/.xmonad/xmonad.hs")
++    machine.copy_from_host("${newConfig}", "${user.home}/.config/xmonad/xmonad.hs")
+ 
+     # recompile xmonad using the new config
+     machine.send_key("alt-ctrl-q")
