@@ -1,15 +1,27 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild test leaves around result link with a flake configuration
-Date: Fri, 13 May 2022 11:06:21 +0000
-Message-ID: <170000.c1125936789@nixpkgs.nixlore.dev>
-In-Reply-To: <170000@nixpkgs.nixlore.dev>
-References: <170000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bats: improve package; move installCheck to passthru
+Date: Sat, 14 May 2022 00:09:04 +0000
+Message-ID: <170019.rc872898701@nixpkgs.nixlore.dev>
+In-Reply-To: <170019.rc865619093@nixpkgs.nixlore.dev>
+References: <170019@nixpkgs.nixlore.dev> <170019.rc865619093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170000#issuecomment-1125936789
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170019#discussion_r872898701
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been using these patches since then and haven't encountered any issues, fwiw: https://git.dblsaiko.net/systems/tree/modules/overlays/nixos-rebuild?id=b2f8a770ef16f3b457ef680dacfe429575de1fc8
+> diff --git a/pkgs/development/interpreters/bats/default.nix b/pkgs/development/interpreters/bats/default.nix
+> @@ -31,32 +37,99 @@ resholve.mkDerivation rec {
+> [...]
+> +    name = "${bats.name}-tests";
+> +    installCheckInputs = [
+> +      ncurses
+> +      parallel # skips some tests if it can't detect
+> +      flock # skips some tests if it can't detect
+> +      ps
+> +    ] ++ lib.optionals stdenv.isDarwin [ lsof ];
+> +    inherit doInstallCheck;
+
+@SuperSandro2000 ping? thoughts? I can also bug someone else if you're short on time :)
