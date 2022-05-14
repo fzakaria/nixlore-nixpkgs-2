@@ -1,42 +1,45 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] redpanda: fix linux build
-Date: Sat, 14 May 2022 02:26:10 +0000
-Message-ID: <172964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] redpanda: fix linux build
+Date: Sat, 14 May 2022 02:26:11 +0000
+Message-ID: <172964.patch.07044b0b7237@nixpkgs.nixlore.dev>
+In-Reply-To: <172964@nixpkgs.nixlore.dev>
+References: <172964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172964/commits/07044b0b72378cb4e8ed3b88771aca412fd4b437
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-closes https://github.com/NixOS/nixpkgs/issues/172784
-verifying the ci passes before merging.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172964
-base-commit: b76ad2c88075cddd690d7e58d489867fedcbf8db
+ pkgs/servers/redpanda/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/redpanda/default.nix b/pkgs/servers/redpanda/default.nix
+index 6b0704b04a59..68225926207d 100644
+--- a/pkgs/servers/redpanda/default.nix
++++ b/pkgs/servers/redpanda/default.nix
+@@ -4,13 +4,21 @@ let
+   version = "21.11.15";
+   platform = if stdenv.isLinux then "linux" else "darwin";
+   arch = if stdenv.isAarch64 then "arm" else "amd";
++  sha256s = {
++    darwin.amd = "sha256-Yf4O7lVcf+nmb0wFTx7jLjUSmdAItoUfPlkhHveI9UY=";
++    # TODO if you have this aarch, feel free to submit a PR for the sha256
++    darwin.arm = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
++    linux.amd = "sha256:0vpxn7kcpqylk0nc74m6yxgwwf8ns8pyb6kxnmnmv2x58f8x4c8n";
++    # TODO if you have this aarch, feel free to submit a PR for the sha256
++    linux.arm = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
++  };
+ in stdenv.mkDerivation rec {
+   pname = "redpanda";
+   inherit version;
+ 
+   src = fetchzip {
+     url = "https://github.com/redpanda-data/redpanda/releases/download/v${version}/rpk-${platform}-${arch}64.zip";
+-    sha256 = "sha256-Yf4O7lVcf+nmb0wFTx7jLjUSmdAItoUfPlkhHveI9UY=";
++    sha256 = sha256s.${platform}.${arch};
+   };
+ 
+   installPhase = ''
