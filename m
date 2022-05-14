@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sops: 3.7.2 -> 3.7.3
-Date: Sat, 14 May 2022 04:37:27 +0000
-Message-ID: <172691.c1126638053@nixpkgs.nixlore.dev>
-In-Reply-To: <172691@nixpkgs.nixlore.dev>
-References: <172691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zcash: 4.7.0 -> 5.0.0
+Date: Sat, 14 May 2022 04:37:59 +0000
+Message-ID: <172778.merged.1652503079@nixpkgs.nixlore.dev>
+In-Reply-To: <172778@nixpkgs.nixlore.dev>
+References: <172778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172691#issuecomment-1126638053
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172778
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also bumped in sops-nix now: https://github.com/Mic92/sops-nix/blob/0c20c6257ba770b1566a16b6aa93d19d15a2ac30/go.mod#L21
+Merged into master as 2f5d6f31f4426382503b7426a8236090a908f09a.
