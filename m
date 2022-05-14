@@ -1,39 +1,72 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] schildichat-{web,desktop}: 1.10.4-sc.1 -> 1.10.12-sc.1
-Date: Sat, 14 May 2022 15:58:06 +0000
-Message-ID: <173045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] schildichat-{web,desktop}: 1.10.4-sc.1 -> 1.10.12-sc.1
+Date: Sat, 14 May 2022 15:58:07 +0000
+Message-ID: <173045.patch.9ec57dc25cd2@nixpkgs.nixlore.dev>
+In-Reply-To: <173045@nixpkgs.nixlore.dev>
+References: <173045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173045/commits/9ec57dc25cd25e2e03bef3074f7b9907954eed1c
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173045
-base-commit: f7a22851667ac89ac1863ede0d8c386fc6eb12a0
+ .../instant-messengers/schildichat/pin.json        | 14 +++++++-------
+ .../schildichat/schildichat-web.nix                |  5 -----
+ pkgs/top-level/all-packages.nix                    |  2 +-
+ 3 files changed, 8 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/schildichat/pin.json b/pkgs/applications/networking/instant-messengers/schildichat/pin.json
+index d227dc4b0fbe..ef981716ef1d 100644
+--- a/pkgs/applications/networking/instant-messengers/schildichat/pin.json
++++ b/pkgs/applications/networking/instant-messengers/schildichat/pin.json
+@@ -1,9 +1,9 @@
+ {
+-  "version": "1.10.4-sc.1",
+-  "rev": "v1.10.4-sc.1",
+-  "srcHash": "0sxibzskbw9pa6wmbk1y3n7p74cfj9zvm2hsw76sp6wfac1wnbwl",
+-  "webYarnHash": "1z8xr35gh74y2iv9kfk6d6b6f3iclcrpkdds5q7rh2irpf14fwpw",
+-  "jsSdkYarnHash": "1cwvb0hwq19dh2937fmcbfvnkkfmalk9wrxf1yv81nsbyjnx86di",
+-  "reactSdkYarnHash": "0j4rxg11q35idfzvjrpmyrwkz9yqgzpwps3xqx1k4qcs844jjs9f",
+-  "desktopYarnHash": "0akmgib212gkygvs2snn9c43k3ika3ipg85d480j3hqyb6yxwqmn"
++  "version": "1.10.12-sc.1",
++  "rev": "v1.10.12-sc.1",
++  "srcHash": "1rpfax6xx731w59a2i7v6jr17l3rnrn79d666f0cjchg36nkqqg9",
++  "webYarnHash": "0m5dnz3m68iz94siwmavzj50wxd6w6wanjsm1zhq76lgymgcbqc2",
++  "jsSdkYarnHash": "1k1jvavbqr7vcbdaxc6yqiq5254kxhywn1s2zndrfny7ap8z5c1c",
++  "reactSdkYarnHash": "0cz7pgrbysljmhpf4m0wqwqjqijxahl3wz5qhczlkj46dvq6qyxb",
++  "desktopYarnHash": "09ri87ynfgxrv22sykggiy6nlcf20qwj7zj9qq0rz3c2acr6g9mn"
+ }
+diff --git a/pkgs/applications/networking/instant-messengers/schildichat/schildichat-web.nix b/pkgs/applications/networking/instant-messengers/schildichat/schildichat-web.nix
+index a7ad6fb4d9b1..7041a19684c3 100644
+--- a/pkgs/applications/networking/instant-messengers/schildichat/schildichat-web.nix
++++ b/pkgs/applications/networking/instant-messengers/schildichat/schildichat-web.nix
+@@ -78,13 +78,8 @@ in stdenv.mkDerivation rec {
+   buildPhase = ''
+     runHook preBuild
+ 
+-    pushd matrix-react-sdk
+-    ../element-web/node_modules/.bin/reskindex -h ../element-web/src/header
+-    popd
+-
+     pushd element-web
+     node scripts/copy-res.js
+-    node_modules/.bin/reskindex -h ../element-web/src/header
+     node_modules/.bin/webpack --progress --mode production
+     popd
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 95e5bec551a2..25735d8e3bd7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5431,7 +5431,7 @@ with pkgs;
+ 
+   schildichat-desktop = callPackage ../applications/networking/instant-messengers/schildichat/schildichat-desktop.nix {
+     inherit (darwin.apple_sdk.frameworks) Security AppKit CoreServices;
+-    electron = electron_15;
++    electron = electron_17;
+   };
+   schildichat-desktop-wayland = writeScriptBin "schildichat-desktop" ''
+     #!/bin/sh
