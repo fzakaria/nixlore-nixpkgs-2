@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amaranth: patch out use of deprecated jinja2 function
-Date: Sat, 14 May 2022 21:33:44 +0000
-Message-ID: <173053.c1126814486@nixpkgs.nixlore.dev>
-In-Reply-To: <173053@nixpkgs.nixlore.dev>
-References: <173053@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Bug_compiling_using_Agda_when_Unicode_=E2=9F=A8=E2=9F=A9_is?= =?utf-8?q?_in_file_system?=
+Date: Sat, 14 May 2022 21:52:54 +0000
+Message-ID: <172752.c1126816723@nixpkgs.nixlore.dev>
+In-Reply-To: <172752@nixpkgs.nixlore.dev>
+References: <172752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173053#issuecomment-1126814486
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172752#issuecomment-1126816723
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` happy, nixos x86_64 & macos 10.15 though
+Related: https://github.com/agda/agda/issues/4678
