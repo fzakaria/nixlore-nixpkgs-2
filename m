@@ -1,15 +1,15 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.fast-tags is marked broken but builds successfully
-Date: Sat, 14 May 2022 13:59:16 +0000
-Message-ID: <172843.c1126721218@nixpkgs.nixlore.dev>
-In-Reply-To: <172843@nixpkgs.nixlore.dev>
-References: <172843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.pydy: fix build
+Date: Sat, 14 May 2022 14:01:42 +0000
+Message-ID: <172948.c1126721851@nixpkgs.nixlore.dev>
+In-Reply-To: <172948@nixpkgs.nixlore.dev>
+References: <172948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172843#issuecomment-1126721218
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172948#issuecomment-1126721851
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/f9f5c9c8d49d879590aeddcdcb3089c932fc3020/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml#L1407
+This is something that needs to be clarified then, specially because that has been my approach to fix some of the builds. I would personally disagree with the provided thoughts (in the sense of personally preferring to reflect what PyPI indicates no matter if the maintainer forgot to change it, because it is part of its responsibility), but I see no problem in performing the changes on what you indicate.
