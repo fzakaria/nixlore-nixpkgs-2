@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromiumBeta: Fix the build
-Date: Sat, 14 May 2022 21:40:37 +0000
-Message-ID: <173064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromiumBeta: Fix the build
+Date: Sat, 14 May 2022 21:40:38 +0000
+Message-ID: <173064.patch.37a13a3d4d83@nixpkgs.nixlore.dev>
+In-Reply-To: <173064@nixpkgs.nixlore.dev>
+References: <173064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173064/commits/37a13a3d4d838de3faa2431aab52bf19b5ca4930
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,31 +25,73 @@ ninja: build stopped: subcommand failed.
 More details here: https://bugs.chromium.org/p/chromium/issues/detail?id=1321370
 
 The patch doesn't apply to M102 so I had to cherry-pick it manually.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173064
-base-commit: 1bae25ac65a43c6c28961136bfe2c1a384fd9d09
+ .../networking/browsers/chromium/common.nix   |  4 ++
+ ...2-fix-dawn_version_generator-failure.patch | 43 +++++++++++++++++++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/applications/networking/browsers/chromium/patches/m102-fix-dawn_version_generator-failure.patch
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 3b22761cbc01..993f95a6bfff 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -160,6 +160,10 @@ let
+       ./patches/no-build-timestamps.patch
+       # For bundling Widevine (DRM), might be replaceable via bundle_widevine_cdm=true in gnFlags:
+       ./patches/widevine-79.patch
++    ] ++ optionals (versionRange "102" "103") [
++      # https://dawn-review.googlesource.com/c/dawn/+/88582
++      # Wrap get_gitHash in try-catch to prevent failures in tarball builds.
++      ./patches/m102-fix-dawn_version_generator-failure.patch
+     ];
+ 
+     postPatch = optionalString (chromiumVersionAtLeast "102") ''
+diff --git a/pkgs/applications/networking/browsers/chromium/patches/m102-fix-dawn_version_generator-failure.patch b/pkgs/applications/networking/browsers/chromium/patches/m102-fix-dawn_version_generator-failure.patch
+new file mode 100644
+index 000000000000..e9391541e435
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/chromium/patches/m102-fix-dawn_version_generator-failure.patch
+@@ -0,0 +1,43 @@
++From e9ffd084ec1ff9f7bfc86879732953dc58256958 Mon Sep 17 00:00:00 2001
++From: Loko Kung <lokokung@google.com>
++Date: Tue, 3 May 2022 00:28:53 +0000
++Subject: [PATCH] Wrap get_gitHash in try-catch to prevent failures in tarball
++ builds.
++
++Bug: chromium:1321370
++Change-Id: If39d2236d1b4d965f7bd189f6bd1cdc70436c41d
++Reviewed-on: https://dawn-review.googlesource.com/c/dawn/+/88582
++Commit-Queue: Loko Kung <lokokung@google.com>
++Reviewed-by: Austin Eng <enga@chromium.org>
++Kokoro: Kokoro <noreply+kokoro@google.com>
++(cherry picked from commit 03ddfbb81fb4127ca37ea53e70fcb34fe851e24e)
++---
++ third_party/dawn/generator/dawn_version_generator.py | 13 ++++++++-----
++ 1 file changed, 8 insertions(+), 5 deletions(-)
++
++diff --git a/third_party/dawn/generator/dawn_version_generator.py b/third_party/dawn/generator/dawn_version_generator.py
++index 1907e88da..3c1927bee 100644
++--- a/third_party/dawn/generator/dawn_version_generator.py
+++++ b/third_party/dawn/generator/dawn_version_generator.py
++@@ -23,11 +23,14 @@ def get_git():
++
++
++ def get_gitHash(dawnDir):
++-    result = subprocess.run([get_git(), 'rev-parse', 'HEAD'],
++-                            stdout=subprocess.PIPE,
++-                            cwd=dawnDir)
++-    if result.returncode == 0:
++-        return result.stdout.decode('utf-8').strip()
+++    try:
+++        result = subprocess.run([get_git(), "rev-parse", "HEAD"],
+++                                stdout=subprocess.PIPE,
+++                                cwd=dawnDir)
+++        if result.returncode == 0:
+++            return result.stdout.decode("utf-8").strip()
+++    except Exception:
+++        return ""
++     # No hash was available (possibly) because the directory was not a git checkout. Dawn should
++     # explicitly handle its absenece and disable features relying on the hash, i.e. caching.
++     return ''
++--
++2.36.0
