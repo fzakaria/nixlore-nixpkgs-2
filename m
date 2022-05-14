@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus-broker: 29 -> 30
-Date: Sat, 14 May 2022 11:44:33 +0000
-Message-ID: <172845.c1126698411@nixpkgs.nixlore.dev>
-In-Reply-To: <172845@nixpkgs.nixlore.dev>
-References: <172845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mujmap: init at 0.1.1
+Date: Sat, 14 May 2022 11:46:10 +0000
+Message-ID: <172648.c1126698733@nixpkgs.nixlore.dev>
+In-Reply-To: <172648@nixpkgs.nixlore.dev>
+References: <172648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172845#issuecomment-1126698411
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172648#issuecomment-1126698733
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg, since you maintain this package, whats your opinion on that?
+rebase to trigger ofborg again. The ability to synchronize my notmuch tags outside of gmail (fastmail with jmap) is the thing I miss the most on my various devices. I will try to set mujmap up and if I can make it work merge. I can deal with the home-manager module as well.
