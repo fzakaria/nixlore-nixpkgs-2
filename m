@@ -1,15 +1,25 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "danth" <danth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gohai: 2018-05-23 -> unstable-2022-04-12
-Date: Sat, 14 May 2022 07:28:37 +0000
-Message-ID: <172957.merged.1652513317@nixpkgs.nixlore.dev>
-In-Reply-To: <172957@nixpkgs.nixlore.dev>
-References: <172957@nixpkgs.nixlore.dev>
+Subject: Cinny desktop
+Date: Sat, 14 May 2022 07:36:03 +0000
+Message-ID: <172989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172957
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172989
+X-GitHub-Login: danth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f1c9b02c48f888b09317e32c29bffeb9ad2c925.
+**Project description**
+
+> Dekstop app of Cinny made with Tauri. Cinny is a matrix client focusing primarily on simple, elegant and secure interface.
+
+**Metadata**
+
+* homepage URL: https://cinny.in/
+* source URL: https://github.com/cinnyapp/cinny-desktop
+* license: MIT
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/172989
