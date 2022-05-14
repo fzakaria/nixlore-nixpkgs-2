@@ -1,15 +1,24 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny: 2.0.0 -> 2.0.2
-Date: Sat, 14 May 2022 13:26:50 +0000
-Message-ID: <172999.merged.1652534810@nixpkgs.nixlore.dev>
-In-Reply-To: <172999@nixpkgs.nixlore.dev>
-References: <172999@nixpkgs.nixlore.dev>
+Subject: The `mkShell` should set `NIX_NO_SELF_RPATH = true;` by default
+Date: Sat, 14 May 2022 13:28:16 +0000
+Message-ID: <173025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172999
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173025
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eeab74c7613e01e3db3e5682f3a664cb4eb44eac.
+The `mkShell` is intended to create a shell to be used by `nix-shell`. Therefore it's `$out` doesn't even exist.
+
+Recently there was a PR https://github.com/NixOS/nixpkgs/pull/153194 that made the shell buildable, but I still think this should be the default.
+
+The `NIX_NO_SELF_RPATH = true;` would ensure that `$out/lib64` and `$out/lib` does not appear in the `$NIX_LDFLAGS`, and this would ensure that any compiled objects in that shell do not get these non-existent paths in their rpath.
+
+### Notify maintainers
+
+@zimbatm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/173025
