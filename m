@@ -1,24 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyberchef: init at 9.37.3
-Date: Sat, 14 May 2022 08:37:15 +0000
-Message-ID: <168222.rc872952385@nixpkgs.nixlore.dev>
-In-Reply-To: <168222@nixpkgs.nixlore.dev>
-References: <168222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/users-group: Add 'homeMode' option.
+Date: Sat, 14 May 2022 09:37:47 +0000
+Message-ID: <168168.rc872958239@nixpkgs.nixlore.dev>
+In-Reply-To: <168168.rc871040556@nixpkgs.nixlore.dev>
+References: <168168@nixpkgs.nixlore.dev> <168168.rc871040556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168222#discussion_r872952385
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168168#discussion_r872958239
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/cyberchef/generate.sh b/pkgs/tools/misc/cyberchef/generate.sh
-> @@ -0,0 +1,21 @@
-> +#!/usr/bin/env nix-shell
-> +#! nix-shell -i bash -p nodePackages.node2nix jq gnutar gzip curl moreutils
-> +set -euo pipefail
-> +
-> +VERSION=9.37.3
-> +
+> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+> @@ -139,6 +139,12 @@ let
+>          description = "The user's home directory.";
+>        };
+>  
+> +      homeMode = mkOption {
+> +        type = types.strMatching "[0-7]{1,5}";
 
-That will not work with the auto update bot.
+According to the `chmod` man page there is a case where a fifth digit is required:
+```
+For directories chmod preserves set-user-ID and set-group-ID  bits  un‐
+less  you  explicitly specify otherwise.  You can set or clear the bits
+with symbolic modes like u+s and g-s.  To clear these bits for directo‐
+ries  with  a  numeric  mode  requires  an additional leading zero like
+ 00755, leading minus like -6000, or leading equals like =755.
+```
