@@ -1,16 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] *: riscv fixes/changes
-Date: Sat, 14 May 2022 08:50:48 +0000
-Message-ID: <168826.c1126673608@nixpkgs.nixlore.dev>
-In-Reply-To: <168826@nixpkgs.nixlore.dev>
-References: <168826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squeekboard: 1.16.0 -> 1.17.0
+Date: Sat, 14 May 2022 21:59:35 +0000
+Message-ID: <169007.merged.1652565575@nixpkgs.nixlore.dev>
+In-Reply-To: <169007@nixpkgs.nixlore.dev>
+References: <169007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168826#issuecomment-1126673608
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169007
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao Is there any reason to not include https://github.com/NickCao/nixpkgs/commit/871bd07e4276342155a5050cce83edb4ecd16b77 in this PR?
-The goal is a native ``nixos-rebuild`` and being able to generate it's own image, so I _think_ it makes sense.
+Merged into master as d25007d49e2f4237dc9b9b933b94e4b02e150355.
