@@ -1,61 +1,27 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `services.mosquitto`: missing support for `bind_interface` option
-Date: Fri, 13 May 2022 23:55:55 +0000
-Message-ID: <172944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.cudnn: fix source fetching
+Date: Sat, 14 May 2022 00:00:20 +0000
+Message-ID: <172786.rc872896982@nixpkgs.nixlore.dev>
+In-Reply-To: <172786.rc872523926@nixpkgs.nixlore.dev>
+References: <172786@nixpkgs.nixlore.dev> <172786.rc872523926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172944
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172786#discussion_r872896982
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-[`mosquitto.conf`'s documentation](https://mosquitto.org/man/mosquitto-conf-5.html) lists a listener option called `bind_interface` that can be used to listen for incoming network connections only on the specified interface. Unfortunately `services.mosquitto.listener.*.settings` does not accept this option.
+> diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
+> @@ -21,8 +21,8 @@
+> [...]
+>  { fullVersion
+>  , url
+> -, hash ? null
+> -, sha256 ? null
+> +, hash ? ""
+> +, sha256 ? ""
+>  , supportedCudaVersions ? [ ]
+>  }:
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-```nix
-{
-  services.mosquitto = {
-    enable = true;
-    listeners = [{
-      settings.bind_interface = "tailscale0";
-    }];
-  };
-}
-```
-
-### Expected behavior
-This should evaluate cleanly.
-
-### Output
-```console
-> nix flake check
-error:
-       Failed assertions:
-       - Invalid config key services.mosquitto.listener.0.bind_interface.
-(use '--show-trace' to show detailed location information)
-```
-
-Incidentally, that assertion message drops the `settings` component in the attribute path, it might be nice to fix that.
-
-### Notify maintainers
-@pennae
-
-### Metadata
-
-```console
-[user@system:~]$ nix run nixpkgs#nix-info -- -m
- - system: `"aarch64-darwin"`
- - host os: `Darwin 21.4.0, macOS 12.3.1`
- - multi-user?: `yes`
- - sandbox: `relaxed`
- - version: `nix-env (Nix) 2.8.0`
- - channels(lily): `"darwin, home-manager"`
- - channels(root): `"nixpkgs-21.11pre330171.92204897f3d"`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/172944
+If you have a better solution I'm open to it, but the package is currently broken as-is.
