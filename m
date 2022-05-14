@@ -1,30 +1,43 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "vlinkz" <vlinkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sptlrx: add changelog meta attribute
-Date: Sat, 14 May 2022 02:52:09 +0000
-Message-ID: <172884.rc872917980@nixpkgs.nixlore.dev>
-In-Reply-To: <172884.patch.def7eb2e59a5@nixpkgs.nixlore.dev>
-References: <172884@nixpkgs.nixlore.dev> <172884.patch.def7eb2e59a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calamares: fix keyboard switching on GNOME wayland
+Date: Sat, 14 May 2022 03:25:59 +0000
+Message-ID: <172967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172884#discussion_r872917980
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172967
+X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/sptlrx/default.nix b/pkgs/applications/audio/sptlrx/default.nix
-> @@ -24,7 +24,9 @@ buildGoModule rec {
->    meta = with lib; {
->      description = "Spotify lyrics in your terminal";
->      homepage = "https://github.com/raitonoberu/sptlrx";
-> +    changelog = "https://github.com/raitonoberu/sptlrx/releases/tag/v${version}";
->      license = licenses.mit;
->      maintainers = with maintainers; [ MoritzBoehme ];
-> +    platforms = platforms.linux ++ platforms.darwin;
+###### Description of changes
 
-This is the default for buildGoModule, we no longer recommend setting this if the default platform works (#153464).
+Currently, when using the GNOME graphical ISO with the default wayland session, when a keyboard is selected the system keyboard does not change to fit the newly selected layout (See https://github.com/NixOS/nixpkgs/issues/172134). The added patch checks whether `gsettings` is available and if so, changes the GNOME keyboard layout directly.
 
-https://github.com/NixOS/nixpkgs/blob/b76ad2c88075cddd690d7e58d489867fedcbf8db/pkgs/development/go-modules/generic/default.nix#L273
+###### Things done
 
-```suggestion
-```
+Added a patch that modifies the calamares keyboard module to check if a gnome session is running, and if so, change the system keyboard layout with `gsettings` in addition to the default `setxkbmap`.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172967
+base-commit: 541b25a4b6810c3165a319e24e950a4260d56208
