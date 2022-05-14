@@ -1,39 +1,54 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-nginx-exporter: 0.9.0 -> 0.10.0
-Date: Sat, 14 May 2022 08:18:55 +0000
-Message-ID: <172993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-nginx-exporter: 0.9.0 -> 0.10.0
+Date: Sat, 14 May 2022 08:18:56 +0000
+Message-ID: <172993.patch.61e21feee081@nixpkgs.nixlore.dev>
+In-Reply-To: <172993@nixpkgs.nixlore.dev>
+References: <172993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172993/commits/61e21feee0816ae838361cd4611fde5f95de4625
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172993
-base-commit: e0e22616acc56939dbefeaa30f7038c697e895f8
+ .../monitoring/prometheus/nginx-exporter.nix  | 20 ++++++++-----------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/prometheus/nginx-exporter.nix b/pkgs/servers/monitoring/prometheus/nginx-exporter.nix
+index 8b39915193ef..ac8ebb8d29b6 100644
+--- a/pkgs/servers/monitoring/prometheus/nginx-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/nginx-exporter.nix
+@@ -1,23 +1,19 @@
+-{ lib, buildGoPackage, fetchFromGitHub, nixosTests }:
++{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "nginx_exporter";
+-  version = "0.9.0";
+-
+-  goPackagePath = "github.com/nginxinc/nginx-prometheus-exporter";
+-
+-  ldflags = [
+-    "-X main.version=${version}"
+-  ];
++  version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+-    rev = "v${version}";
+     owner = "nginxinc";
+     repo = "nginx-prometheus-exporter";
+-    sha256 = "04y5vpj2kv2ygdzxy3crpnx4mhpkm1ns2995kxgvjlhnyck7a5rf";
++    rev = "v${version}";
++    sha256 = "sha256-k9sbMIn5N3EJ7ZlfmD9pRV6lfywnKyFvpxC/pGGgNTA=";
+   };
+ 
+-  doCheck = true;
++  vendorSha256 = "sha256-SaaHbn97cb/d8symyrBYLzK+5ukVLfGrFiRIz+tKPhw=";
++
++  ldflags = [ "-s" "-w" "-X main.version=${version}" ];
+ 
+   passthru.tests = { inherit (nixosTests.prometheus-exporters) nginx; };
+ 
