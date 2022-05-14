@@ -1,110 +1,39 @@
-From: "midchildan" <git@midchildan.org>
+From: "berryp" <berryp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trafficserver: 9.1.1 -> 9.1.2
-Date: Sat, 14 May 2022 05:11:25 +0000
-Message-ID: <172978.patch.ea9188a98957@nixpkgs.nixlore.dev>
-In-Reply-To: <172978@nixpkgs.nixlore.dev>
-References: <172978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add berryp
+Date: Sat, 14 May 2022 05:11:27 +0000
+Message-ID: <172979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172978/commits/ea9188a98957259a4c9252e17c31b58d0e44686f
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172979
+X-GitHub-Login: berryp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/trafficserver/default.nix   | 13 +++---
- .../fix-catch2-version-incompatibility.patch  | 43 +++++++++++++++++++
- 2 files changed, 48 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/servers/http/trafficserver/fix-catch2-version-incompatibility.patch
+###### Description of changes
 
-diff --git a/pkgs/servers/http/trafficserver/default.nix b/pkgs/servers/http/trafficserver/default.nix
-index 06d640a5bc00..083d165d5ba0 100644
---- a/pkgs/servers/http/trafficserver/default.nix
-+++ b/pkgs/servers/http/trafficserver/default.nix
-@@ -50,11 +50,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "trafficserver";
--  version = "9.1.1";
-+  version = "9.1.2";
- 
-   src = fetchzip {
-     url = "mirror://apache/trafficserver/trafficserver-${version}.tar.bz2";
--    sha256 = "sha256-oicRqKFE6hOpcNG9o3BmrMujtEzi4hrPhBWaljOW+VI=";
-+    sha256 = "sha256-eRpyTdwwO5EzrVpt9fF6VEYGZjHb905nQJd065wY5RU=";
-   };
- 
-   patches = [
-@@ -65,12 +65,7 @@ stdenv.mkDerivation rec {
-       sha256 = "0z1ikgpp00rzrrcqh97931586yn9wbksgai9xlkcjd5cg8gq0150";
-     })
- 
--    # Fix build against ncurses-6.3:
--    #  https://github.com/apache/trafficserver/pull/8437
--    (fetchpatch {
--      url = "https://github.com/apache/trafficserver/commit/66c86c6b082903a92b9db33c60e3ed947e77d540.patch";
--      sha256 = "1hgpp80xnnjr4k5i6gcllrb7dw4q4xcdrkwxpc1xk2np5cbyxd16";
--    })
-+    ./fix-catch2-version-incompatibility.patch
-   ];
- 
-   # NOTE: The upstream README indicates that flex is needed for some features,
-@@ -115,6 +110,8 @@ stdenv.mkDerivation rec {
- 
-     substituteInPlace configure --replace '/usr/bin/file' '${file}/bin/file'
- 
-+    # TODO: remove after the following change has been released
-+    # https://github.com/apache/trafficserver/pull/8683
-     cp ${catch2}/include/catch2/catch.hpp tests/include/catch.hpp
-   '' + lib.optionalString stdenv.isLinux ''
-     substituteInPlace configure \
-diff --git a/pkgs/servers/http/trafficserver/fix-catch2-version-incompatibility.patch b/pkgs/servers/http/trafficserver/fix-catch2-version-incompatibility.patch
-new file mode 100644
-index 000000000000..248f9d4ef31a
---- /dev/null
-+++ b/pkgs/servers/http/trafficserver/fix-catch2-version-incompatibility.patch
-@@ -0,0 +1,43 @@
-+diff --git a/src/tscore/unit_tests/test_History.cc b/src/tscore/unit_tests/test_History.cc
-+index 3e699139da0..7505f10aa4c 100644
-+--- a/src/tscore/unit_tests/test_History.cc
-++++ b/src/tscore/unit_tests/test_History.cc
-+@@ -59,10 +59,10 @@ TEST_CASE("History", "[libts][History]")
-+   REQUIRE(history[2].reentrancy == static_cast<short>(NO_REENTRANT));
-+ 
-+   history[0].location.str(buf, sizeof(buf));
-+-  REQUIRE(string_view{buf} == "test_History.cc:48 (____C_A_T_C_H____T_E_S_T____0)");
-++  REQUIRE(string_view{buf} == "test_History.cc:48 (C_A_T_C_H_T_E_S_T_0)");
-+ 
-+   history[1].location.str(buf, sizeof(buf));
-+-  REQUIRE(string_view{buf} == "test_History.cc:49 (____C_A_T_C_H____T_E_S_T____0)");
-++  REQUIRE(string_view{buf} == "test_History.cc:49 (C_A_T_C_H_T_E_S_T_0)");
-+ 
-+   ts::LocalBufferWriter<128> w;
-+   SM<HISTORY_DEFAULT_SIZE> *sm = new SM<HISTORY_DEFAULT_SIZE>;
-+@@ -71,10 +71,10 @@ TEST_CASE("History", "[libts][History]")
-+   SM_REMEMBER(sm, 3, NO_REENTRANT);
-+ 
-+   w.print("{}", sm->history[0].location);
-+-  REQUIRE(w.view() == "test_History.cc:69 (____C_A_T_C_H____T_E_S_T____0)");
-++  REQUIRE(w.view() == "test_History.cc:69 (C_A_T_C_H_T_E_S_T_0)");
-+ 
-+   w.reset().print("{}", sm->history[1].location);
-+-  REQUIRE(w.view() == "test_History.cc:70 (____C_A_T_C_H____T_E_S_T____0)");
-++  REQUIRE(w.view() == "test_History.cc:70 (C_A_T_C_H_T_E_S_T_0)");
-+ 
-+   REQUIRE(sm->history[0].event == 1);
-+   REQUIRE(sm->history[0].reentrancy == 1);
-+@@ -106,10 +106,10 @@ TEST_CASE("History", "[libts][History]")
-+   REQUIRE(sm2->history.overflowed() == true);
-+ 
-+   w.reset().print("{}", sm2->history[0].location);
-+-  REQUIRE(w.view() == "test_History.cc:103 (____C_A_T_C_H____T_E_S_T____0)");
-++  REQUIRE(w.view() == "test_History.cc:103 (C_A_T_C_H_T_E_S_T_0)");
-+ 
-+   w.reset().print("{}", sm2->history[1].location);
-+-  REQUIRE(w.view() == "test_History.cc:98 (____C_A_T_C_H____T_E_S_T____0)");
-++  REQUIRE(w.view() == "test_History.cc:98 (C_A_T_C_H_T_E_S_T_0)");
-+ 
-+   sm2->history.clear();
-+   REQUIRE(sm2->history.size() == 0);
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172979
+base-commit: ce461143900585bf7af71c02a73364ef6e1f801a
