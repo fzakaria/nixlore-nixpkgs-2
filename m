@@ -1,15 +1,40 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/35] Merge remote-tracking branch 'origin/master' into haskell-updates
-Date: Sat, 14 May 2022 05:58:42 +0000
-Message-ID: <172982.patch.5d9172136627@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/35] release-haskell.nix: include nixos tests for xmonad
+Date: Sat, 14 May 2022 05:58:43 +0000
+Message-ID: <172982.patch.1e1823416675@nixpkgs.nixlore.dev>
 In-Reply-To: <172982@nixpkgs.nixlore.dev>
 References: <172982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172982/commits/5d917213662791f0ffb5dfd82be957fd6a88d170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172982/commits/1e1823416675b5f3c3a8fe3daaa985ed0e476f1d
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5d917213662791f0ffb5dfd82be957fd6a88d170 is a merge and has no patch of its own.]
+I've recently discovered they were broken by a recent XMonad upgrade,
+something we should keep tabs on in the future.
+---
+ pkgs/top-level/release-haskell.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index ade95838efc4..789d83c4be07 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -144,7 +144,14 @@ let
+ 
+       tests.haskell = packagePlatforms pkgs.tests.haskell;
+ 
+-      nixosTests.agda = (packagePlatforms pkgs.nixosTests).agda;
++      nixosTests = {
++        inherit (packagePlatforms pkgs.nixosTests)
++          agda
++          xmonad
++          xmonad-xdg-autostart
++        ;
++      };
++
+       agdaPackages = packagePlatforms pkgs.agdaPackages;
+ 
+       # top-level packages that depend on haskellPackages
