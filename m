@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wapiti: 3.1.1 -> 3.1.2
-Date: Sat, 14 May 2022 10:55:28 +0000
-Message-ID: <173002.c1126690831@nixpkgs.nixlore.dev>
-In-Reply-To: <173002@nixpkgs.nixlore.dev>
-References: <173002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.plugwise: 0.18.2 -> 0.18.3
+Date: Sat, 14 May 2022 10:56:04 +0000
+Message-ID: <173000.merged.1652525764@nixpkgs.nixlore.dev>
+In-Reply-To: <173000@nixpkgs.nixlore.dev>
+References: <173000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173002#issuecomment-1126690831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173000
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 173002` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- wapiti
+Merged into master as 413378694f3b9f8c8b15244a6523e81632ea8a00.
