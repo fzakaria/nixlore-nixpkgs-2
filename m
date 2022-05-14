@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 114: radare2-5.6.8: 4 advisories [7.1]
-Date: Sat, 14 May 2022 06:23:11 +0000
-Message-ID: <172520.c1126653167@nixpkgs.nixlore.dev>
-In-Reply-To: <172520@nixpkgs.nixlore.dev>
-References: <172520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnet: fixed runtime error for dotnet 3.1 after icu update
+Date: Sat, 14 May 2022 06:27:14 +0000
+Message-ID: <172335.merged.1652509634@nixpkgs.nixlore.dev>
+In-Reply-To: <172335@nixpkgs.nixlore.dev>
+References: <172335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172520#issuecomment-1126653167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172335
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still waiting for a release https://github.com/radareorg/radare2/releases
+Merged into master as 820177eded91f3908cfc72dfee00e831ea3d0060.
