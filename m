@@ -1,30 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nvidia-open: init at 515.43.04
-Date: Sat, 14 May 2022 11:31:16 +0000
-Message-ID: <172660.c1126695784@nixpkgs.nixlore.dev>
-In-Reply-To: <172660@nixpkgs.nixlore.dev>
-References: <172660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pappl: fix build
+Date: Sat, 14 May 2022 11:31:39 +0000
+Message-ID: <172779.rc872969359@nixpkgs.nixlore.dev>
+In-Reply-To: <172779.patch.a99bf0ec5121@nixpkgs.nixlore.dev>
+References: <172779@nixpkgs.nixlore.dev> <172779.patch.a99bf0ec5121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172660#issuecomment-1126695784
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172779#discussion_r872969359
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 6 packages failed to build:
+> diff --git a/pkgs/applications/printing/pappl/default.nix b/pkgs/applications/printing/pappl/default.nix
+> @@ -21,6 +22,13 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-FsmR0fFb9bU9G3oUyJU1eDLcoZ6OQ2//TINlPrW6lU0=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/michaelrsweet/pappl/commit/7ec4ce4331b6637c54a37943269e05d15ff6dd47.patch";
 
-Confirmed, they have been broken before:
-```bash
-$ NIXPKGS_ALLOW_UNFREE=1 nix build --impure github:NixOS/nixpkgs/master#linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta
-error: builder for '/nix/store/lxkcdmrpxl2hi2isj7d44wd4nzgyqbcp-nvidia-x11-470.62.13-5.17.7.drv' failed with exit code 2;
-       last 10 log lines:
-       > /build/NVIDIA-Linux-x86_64-470.62.13/kernel/common/inc/os-interface.h:27:10: fatal error: stdarg.h: No such file or directory
-       >    27 | #include <stdarg.h>
-
-$ NIXPKGS_ALLOW_UNFREE=1 nix build --impure github:NixOS/nixpkgs/master#linuxPackages.nvidiaPackages.vulkan_beta
-(success)
-$ NIXPKGS_ALLOW_UNFREE=1 nix build --impure .#linuxPackages.nvidiaPackages.vulkan_beta
-(success)
+```suggestion
+      name = "file-offset-bits-64-linux.patch";
+      url = "https://github.com/michaelrsweet/pappl/commit/7ec4ce4331b6637c54a37943269e05d15ff6dd47.patch";
 ```
-@NickCao do you think we could mark these exact 6 variants as `broken = true`?
