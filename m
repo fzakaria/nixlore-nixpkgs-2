@@ -1,81 +1,45 @@
-From: "Malte Voos" <malte@malvo.org>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uacme: init at 1.7.1
-Date: Sat, 14 May 2022 11:50:51 +0000
-Message-ID: <173008.patch.e83b0e96496a@nixpkgs.nixlore.dev>
-In-Reply-To: <173008@nixpkgs.nixlore.dev>
-References: <173008@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _9pfs: add -fcommon workaround
+Date: Sat, 14 May 2022 11:51:56 +0000
+Message-ID: <173009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173008/commits/e83b0e96496afb70375c1f4b4435c5482655d862
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173009
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/uacme/default.nix | 42 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/tools/admin/uacme/default.nix
+Workaround build failure on -fno-common toolchains like upstream
+gcc-10. Otherwise build fails as:
 
-diff --git a/pkgs/tools/admin/uacme/default.nix b/pkgs/tools/admin/uacme/default.nix
-new file mode 100644
-index 000000000000..b47560c44be3
---- /dev/null
-+++ b/pkgs/tools/admin/uacme/default.nix
-@@ -0,0 +1,42 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, asciidoc
-+, autoconf-archive
-+, autoreconfHook
-+, pkg-config
-+, curl
-+, openssl
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "uacme";
-+  version = "1.7.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "ndilieto";
-+    repo = "uacme";
-+    rev = "v${version}";
-+    hash = "sha256-QCI34B/C4vZ3hNnp06NIScY03RTZ0EZBl2HPnQjjtnc=";
-+  };
-+
-+  configureFlags = [ "--with-openssl" ];
-+
-+  nativeBuildInputs = [
-+    asciidoc
-+    autoconf-archive
-+    autoreconfHook
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    curl
-+    openssl
-+  ];
-+
-+  meta = with lib; {
-+    description = "ACMEv2 client written in plain C with minimal dependencies";
-+    homepage = "https://github.com/ndilieto/uacme";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ malvo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cbc8943a6fb2..cc001b5a49c5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34730,6 +34730,8 @@ with pkgs;
- 
-   tvheadend = callPackage ../servers/tvheadend { };
- 
-+  uacme = callPackage ../tools/admin/uacme { };
-+
-   ums = callPackage ../servers/ums { };
- 
-   unity3d = callPackage ../development/tools/unity3d {
+    ld: lib/auth_rpc.o:/build/source/lib/../9pfs.h:35: multiple definition of
+        `logfile'; 9pfs.o:/build/source/9pfs.h:35: first defined here
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173009
+base-commit: cca7c716c29a15e6653cb3fc4d7e08eacb726993
