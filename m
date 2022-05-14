@@ -1,48 +1,81 @@
 From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_ocamlPackages.otoml:_0.9.0_=E2=86=92_1.0.1?=
-Date: Sat, 14 May 2022 15:00:22 +0000
-Message-ID: <173032.patch.f25cce702c98@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_soupault:_3.2.0_=E2=86=92_4.0.0?=
+Date: Sat, 14 May 2022 15:00:23 +0000
+Message-ID: <173032.patch.21efbe8bddce@nixpkgs.nixlore.dev>
 In-Reply-To: <173032@nixpkgs.nixlore.dev>
 References: <173032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173032/commits/f25cce702c98553ecca627b36d0a422427bd937e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173032/commits/21efbe8bddce7abdeba897827d4176bd81a55fac
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/otoml/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+> toastal: I'm switching the OPAM tarball link to codeberg for 4.0.0
 
-diff --git a/pkgs/development/ocaml-modules/otoml/default.nix b/pkgs/development/ocaml-modules/otoml/default.nix
-index c3f53fc611e5..d69df70f772f 100644
---- a/pkgs/development/ocaml-modules/otoml/default.nix
-+++ b/pkgs/development/ocaml-modules/otoml/default.nix
-@@ -1,4 +1,6 @@
--{ lib, fetchFromGitHub, buildDunePackage
+— dmbaturin, #soupault Libera.Chat
+
+As directed by the maintainer, the releases will now point to the
+Codeberg Gitea Git forge instance. This is a win for open source code
+platforms and users as they will not need to interact with a
+proprietary code forge!
+
+This is however blocked by the `otoml` upgrade @
+https://github.com/NixOS/nixpkgs/pull/173032
+---
+ pkgs/tools/typesetting/soupault/default.nix | 24 +++++++++++++--------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/soupault/default.nix b/pkgs/tools/typesetting/soupault/default.nix
+index a511456e02eb..d40eb4aac800 100644
+--- a/pkgs/tools/typesetting/soupault/default.nix
++++ b/pkgs/tools/typesetting/soupault/default.nix
+@@ -1,20 +1,27 @@
+-{ fetchFromGitHub, ocamlPackages, lib }:
 +{ lib
-+, fetchFromGitHub
-+, buildDunePackage
- , menhir
- , menhirLib
- , uutf
-@@ -6,7 +8,7 @@
++, fetchFromGitea
++, ocamlPackages
++}:
  
- buildDunePackage rec {
-   pname = "otoml";
--  version = "0.9.0";
-+  version = "1.0.1";
+ ocamlPackages.buildDunePackage rec {
+   pname = "soupault";
+-  version = "3.2.0";
++  version = "4.0.0";
  
    useDune2 = true;
  
-@@ -16,7 +18,7 @@ buildDunePackage rec {
-     owner = "dmbaturin";
+-  src = fetchFromGitHub {
+-    owner = "dmbaturin";
++  minimalOCamlVersion = "4.08";
++
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "PataphysicalSociety";
      repo = pname;
      rev = version;
--    sha256 = "0l0c60rzgk11y8xq05kr8q9hkzb3c8vi995mq84x98ys73wb42j3";
-+    sha256 = "sha256-2WGuq4ZLbLvfG6WZ3iimiSMqMYHCuruZc1EttZ/5rBE=";
+-    sha256 = "sha256-T1K/ntCK19LfPmMtaAa9c1JjSL+5dax2SNhM4yUFln4=";
++    sha256 = "sha256-txNKAZMd3LReFoAtf6iaoDF+Ku3IUNDzBWUqGC2ePKw=";
    };
  
-   strictDeps = true;
+   buildInputs = with ocamlPackages; [
+     base64
++    camomile
+     containers
+     ezjsonm
+     fileutils
+@@ -32,11 +39,10 @@ ocamlPackages.buildDunePackage rec {
+     yaml
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "A tool that helps you create and manage static websites";
+     homepage = "https://soupault.app/";
+-    license = licenses.mit;
+-    maintainers = [ maintainers.toastal ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ toastal ];
+   };
+ }
+-
