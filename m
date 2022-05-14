@@ -1,19 +1,23 @@
-From: "shanesveller" <shanesveller@users.noreply.github.com>
+From: "alerque" <alerque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] consul: 1.10.3 -> 1.10.10
-Date: Sat, 14 May 2022 14:21:21 +0000
-Message-ID: <172618.c1126725194@nixpkgs.nixlore.dev>
-In-Reply-To: <172618@nixpkgs.nixlore.dev>
-References: <172618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua: fix on darwin by using makeBinaryWrapper
+Date: Sat, 14 May 2022 14:31:04 +0000
+Message-ID: <172749.rc872986404@nixpkgs.nixlore.dev>
+In-Reply-To: <172749.rc872475019@nixpkgs.nixlore.dev>
+References: <172749@nixpkgs.nixlore.dev> <172749.rc872475019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172618#issuecomment-1126725194
-X-GitHub-Login: shanesveller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172749#discussion_r872986404
+X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 172618` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/interpreters/lua-5/interpreter.nix b/pkgs/development/interpreters/lua-5/interpreter.nix
+> @@ -1,7 +1,7 @@
+>  { lib, stdenv, fetchurl, readline
+>  , compat ? false
+>  , callPackage
+> -, makeWrapper
+> +, makeBinaryWrapper
 
-  1 package built:
-
-- consul
+Just for reference: On regular Linux systems it is installed to `/usr/lib/libtexpdf.so` when following the usual autotools `./configure --prefix=/usr && make install`.
