@@ -1,45 +1,40 @@
-From: "rewine" <lhongxu@outlook.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lucenepp: fix libdir for pkgconfig
-Date: Sat, 14 May 2022 12:12:05 +0000
-Message-ID: <173015.patch.acf97a1d046d@nixpkgs.nixlore.dev>
-In-Reply-To: <173015@nixpkgs.nixlore.dev>
-References: <173015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.aiomysql: 0.1.0 -> 0.1.1
+Date: Sat, 14 May 2022 12:13:13 +0000
+Message-ID: <173016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173015/commits/acf97a1d046dad827ec2dace9c6cc4c050779a27
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173016
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/lucene++/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+###### Description of changes
+https://github.com/aio-libs/aiomysql/releases/tag/v0.1.1
 
-diff --git a/pkgs/development/libraries/lucene++/default.nix b/pkgs/development/libraries/lucene++/default.nix
-index 96be84ee2a7e..08a348505006 100644
---- a/pkgs/development/libraries/lucene++/default.nix
-+++ b/pkgs/development/libraries/lucene++/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, boost, gtest, zlib }:
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, boost, gtest, zlib }:
- 
- stdenv.mkDerivation rec {
-   pname = "lucene++";
-@@ -14,6 +14,16 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ boost gtest zlib ];
- 
-+  cmakeFlags = [ "-DCMAKE_INSTALL_LIBDIR=lib" ];
-+
-+  patches = [
-+    (fetchpatch {
-+      name = "pkgconfig_use_correct_LIBDIR_for_destination_library";
-+      url = "https://github.com/luceneplusplus/LucenePlusPlus/commit/39cd44bd54e918d25ee464477992ad0dc234dcba.patch";
-+      sha256 = "sha256-PP6ENNhPJMWrYDlTnr156XV8d5aX/VNX8v4vvi9ZiWo";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace src/test/CMakeLists.txt \
-       --replace "add_subdirectory(gtest)" ""
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173016
+base-commit: cca7c716c29a15e6653cb3fc4d7e08eacb726993
