@@ -1,15 +1,36 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Milo123459" <Milo123459@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sile: fix build
-Date: Sat, 14 May 2022 20:21:28 +0000
-Message-ID: <173061.merged.1652559688@nixpkgs.nixlore.dev>
-In-Reply-To: <173061@nixpkgs.nixlore.dev>
-References: <173061@nixpkgs.nixlore.dev>
+Subject: Update vlang
+Date: Sat, 14 May 2022 20:34:15 +0000
+Message-ID: <173062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173061
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173062
+X-GitHub-Login: Milo123459
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8dadf69c777ab5e9261ee5ee65c7f3c1b6cc1100.
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name:
+
+current version: weekly.2021.51
+desired version: weekly.2022.19
+
+###### Notify maintainers
+
+@Madouura
+
+maintainers:
+
+###### Note for maintainers
+
+Could some sort of auto-updater be added in for this?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/173062
