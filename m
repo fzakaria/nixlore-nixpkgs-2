@@ -1,39 +1,125 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] notary: 0.6.1 -> 0.7.0
-Date: Sat, 14 May 2022 13:35:14 +0000
-Message-ID: <173027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] notary: 0.6.1 -> 0.7.0
+Date: Sat, 14 May 2022 13:35:15 +0000
+Message-ID: <173027.patch.87369473fa4d@nixpkgs.nixlore.dev>
+In-Reply-To: <173027@nixpkgs.nixlore.dev>
+References: <173027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173027/commits/87369473fa4d6470de660c16625313dee1c38d5b
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173027
-base-commit: 4b0da1885ff972d4680ae192fcaec333fdfb862f
+ pkgs/tools/security/notary/default.nix        | 41 +++++++------------
+ pkgs/tools/security/notary/no-git-usage.patch | 15 -------
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 3 files changed, 18 insertions(+), 42 deletions(-)
+ delete mode 100644 pkgs/tools/security/notary/no-git-usage.patch
+
+diff --git a/pkgs/tools/security/notary/default.nix b/pkgs/tools/security/notary/default.nix
+index ab6ec0b16818..6752d7a13020 100644
+--- a/pkgs/tools/security/notary/default.nix
++++ b/pkgs/tools/security/notary/default.nix
+@@ -1,39 +1,29 @@
+-{ lib, fetchFromGitHub, buildGoPackage, libtool }:
++{ lib, fetchFromGitHub, buildGoModule, pkcs11Support ? true }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "notary";
+-  version = "0.6.1";
+-  gitcommit = "d6e1431f";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "theupdateframework";
++    owner = "notaryproject";
+     repo = "notary";
+     rev = "v${version}";
+-    sha256 = "1ak9dk6vjny5069hp3w36dbjawcnaq82l3i2qvf7mn7zfglbsnf9";
++    sha256 = "sha256-jTf9CwyUgDWY2lmi+6HWOOc4rNWfNke0CfL3VEbHRVY=";
+   };
+ 
+-  patches = [ ./no-git-usage.patch ];
++  vendorSha256 = null;
+ 
+-  buildInputs = [ libtool ];
+-  buildPhase = ''
+-    runHook preBuild
+-    cd go/src/github.com/theupdateframework/notary
+-    SKIPENVCHECK=1 make client GITCOMMIT=${gitcommit}
+-    runHook postBuild
+-  '';
++  excludedPackages = [ "cmd/escrow" ];
+ 
+-  goPackagePath = "github.com/theupdateframework/notary";
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/theupdateframework/notary/version.NotaryVersion=${version}"
++  ];
+ 
+-  installPhase = ''
+-    runHook preInstall
+-    install -D bin/notary $out/bin/notary
+-    runHook postInstall
+-  '';
++  tags = [ ] ++ lib.optionals pkcs11Support [ "pkcs11key" ];
+ 
+-  #doCheck = true; # broken by tzdata: 2018g -> 2019a
+-  checkPhase = ''
+-    make test PKGS=github.com/theupdateframework/notary/cmd/notary
+-  '';
++  checkFlags = [ "-short" ];
+ 
+   meta = with lib; {
+     description = "A project that allows anyone to have trust over arbitrary collections of data";
+@@ -58,8 +48,7 @@ buildGoPackage rec {
+       integrity of the received content.
+     '';
+     license = licenses.asl20;
+-    homepage = "https://github.com/theupdateframework/notary";
++    homepage = "https://github.com/notaryproject/notary";
+     maintainers = with maintainers; [ vdemeester ];
+-    platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/tools/security/notary/no-git-usage.patch b/pkgs/tools/security/notary/no-git-usage.patch
+deleted file mode 100644
+index 363eefe36921..000000000000
+--- a/pkgs/tools/security/notary/no-git-usage.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-diff --git a/Makefile b/Makefile
+-index ab794165..0cbd047f 100644
+---- a/Makefile
+-+++ b/Makefile
+-@@ -5,8 +5,8 @@ PREFIX?=$(shell pwd)
+- # Add to compile time flags
+- NOTARY_PKG := github.com/theupdateframework/notary
+- NOTARY_VERSION := $(shell cat NOTARY_VERSION)
+--GITCOMMIT := $(shell git rev-parse --short HEAD)
+--GITUNTRACKEDCHANGES := $(shell git status --porcelain --untracked-files=no)
+-+GITCOMMIT ?= $(shell git rev-parse --short HEAD)
+-+GITUNTRACKEDCHANGES :=
+- ifneq ($(GITUNTRACKEDCHANGES),)
+- GITCOMMIT := $(GITCOMMIT)-dirty
+- endif
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a86ab8e64ed7..7bc14283e6e8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8781,7 +8781,9 @@ with pkgs;
+ 
+   noisetorch = callPackage ../applications/audio/noisetorch { };
+ 
+-  notary = callPackage ../tools/security/notary { };
++  notary = callPackage ../tools/security/notary {
++    buildGoModule = buildGo116Module;
++  };
+ 
+   notify-osd = callPackage ../applications/misc/notify-osd { };
+ 
