@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] testers.testVersion: if grep failed then print the output of the command
-Date: Sat, 14 May 2022 18:50:53 +0000
-Message-ID: <172946.rc873062901@nixpkgs.nixlore.dev>
-In-Reply-To: <172946.rc872903265@nixpkgs.nixlore.dev>
-References: <172946@nixpkgs.nixlore.dev> <172946.rc872903265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.pydy: fix build
+Date: Sat, 14 May 2022 19:05:33 +0000
+Message-ID: <172948.c1126795966@nixpkgs.nixlore.dev>
+In-Reply-To: <172948@nixpkgs.nixlore.dev>
+References: <172948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172946#discussion_r873062901
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172948#issuecomment-1126795966
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/testers/default.nix b/pkgs/build-support/testers/default.nix
-> @@ -9,10 +9,18 @@
-> [...]
-> +          echo "Version string '${version}' not found!" >&2
-> +          echo "The output was:" >&2
-> +          echo "$output" >&2
-> +          exit 1
-> +        fi
->        else
-> -        echo "$output" >&2 && exit 1
-> +        echo "'${command}' returned a non-zero exit code." >&2
-
-I think you really need to move it out of the bash string demonstrated in the suggested change – the function only escapes single quotes – and even if it escaped double quotes, you still would be relying on implementation details, which is no good.
+To me, it looks like these are failures due to the tests being overly reliant on the specific output of a specific sympy version. I confirmed this by temporarily reverting d6efbcc8694e964f64616b34b0651c9819169fdc and sure enough the tests pass. I think the best course of action is if I raise an issue upstream alerting them that their tests appear to fail against sympy 1.10. depending on their answer, we should probably just note this as the comment, possibly linking to the upstream issue.
