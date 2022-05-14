@@ -1,61 +1,39 @@
-From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tntnet: 2.2.1 -> unstable-2021-03-29
-Date: Sat, 14 May 2022 04:32:52 +0000
-Message-ID: <172976.patch.67b50087b023@nixpkgs.nixlore.dev>
-In-Reply-To: <172976@nixpkgs.nixlore.dev>
-References: <172976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.piousdeer.adwaita-theme: init at 1.0.5.
+Date: Sat, 14 May 2022 04:33:51 +0000
+Message-ID: <172977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172976/commits/67b50087b023789221d91282ab9c8a09fc5a6bc4
-X-GitHub-Login: armeenm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172977
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tntnet/default.nix | 26 +++++++++++++------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/tntnet/default.nix b/pkgs/development/libraries/tntnet/default.nix
-index a80b923e2358..4497d85a1aac 100644
---- a/pkgs/development/libraries/tntnet/default.nix
-+++ b/pkgs/development/libraries/tntnet/default.nix
-@@ -1,20 +1,30 @@
--{ lib, stdenv, fetchurl, cxxtools, zlib, openssl, zip }:
-+{ lib, stdenv
-+, fetchFromGitHub
-+, autoreconfHook
-+, cxxtools
-+, openssl
-+, zip
-+, zlib
-+}:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "tntnet";
--  version = "2.2.1";
-+  version = "unstable-2021-03-29";
- 
--  src = fetchurl {
--    url = "http://www.tntnet.org/download/${pname}-${version}.tar.gz";
--    sha256 = "08bmak9mpbamwwl3h9p8x5qzwqlm9g3jh70y0ml5hk7hiv870cf8";
-+  src = fetchFromGitHub {
-+    owner = "maekitalo";
-+    repo = "tntnet";
-+    rev = "725bc4dffea94525e6722c625bb6720e4bb470a0";
-+    hash = "sha256-GaCodhg7GKK2qKolQJ+RxlhUuAKOYcrtrNjvFx9k+KA=";
-   };
- 
--  buildInputs = [ cxxtools zlib openssl zip ];
-+  nativeBuildInputs = [ autoreconfHook ];
-+  buildInputs = [ cxxtools openssl zip zlib ];
- 
-   enableParallelBuilding = true;
- 
-   meta = with lib; {
--    homepage = "http://www.tntnet.org/tntnet.html";
-+    homepage = "https://github.com/maekitalo/tntnet";
-     description = "Web server which allows users to develop web applications using C++";
-     platforms = platforms.linux ;
-     license = licenses.lgpl21;
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172977
+base-commit: ca885c3ac138bee4286f95401778625ab9123cea
