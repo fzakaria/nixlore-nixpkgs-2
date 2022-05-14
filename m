@@ -1,29 +1,15 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-tarpaulin: disable aarch64 build
-Date: Sat, 14 May 2022 16:22:13 +0000
-Message-ID: <173049.patch.ac1fea4ca0c8@nixpkgs.nixlore.dev>
-In-Reply-To: <173049@nixpkgs.nixlore.dev>
-References: <173049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyvips: 2.1.16 -> 2.2.0
+Date: Sat, 14 May 2022 16:22:45 +0000
+Message-ID: <172951.merged.1652545365@nixpkgs.nixlore.dev>
+In-Reply-To: <172951@nixpkgs.nixlore.dev>
+References: <172951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173049/commits/ac1fea4ca0c856b78cf06061bdced90198ea82f6
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172951
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/cargo-tarpaulin/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix b/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-index c0609118fc85..615b2677103a 100644
---- a/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-+++ b/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-@@ -26,5 +26,6 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/xd009642/tarpaulin";
-     license = with licenses; [ mit /* or */ asl20 ];
-     maintainers = with maintainers; [ hugoreeves ];
-+    platforms = lib.platforms.x86_64;
-   };
- }
+Merged into master as ed3f3fb843c44cb370922ae3f181c6d86e7647cb.
