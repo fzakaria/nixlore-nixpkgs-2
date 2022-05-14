@@ -1,49 +1,40 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apacheHttpdPackages.mod_tile: pull upstream fix for -fno-common
-Date: Sat, 14 May 2022 12:00:08 +0000
-Message-ID: <173012.patch.5f137cf5b70c@nixpkgs.nixlore.dev>
-In-Reply-To: <173012@nixpkgs.nixlore.dev>
-References: <173012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nats-top: 0.5.0 -> 0.5.2
+Date: Sat, 14 May 2022 12:01:05 +0000
+Message-ID: <173013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173012/commits/5f137cf5b70cae5b4bb2185b6439a020b1d47e63
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173013
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without che change build on upstream gcc-10 fails as:
+###### Description of changes
+https://github.com/nats-io/nats-top/releases/tag/v0.5.2
 
-    ld: src/renderd-gen_tile.o:/build/source/includes/daemon.h:48:
-      multiple definition of `render_request_queue'; src/daemon.o:/build/source/includes/daemon.h:48: first defined here
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../servers/http/apache-modules/mod_tile/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/http/apache-modules/mod_tile/default.nix b/pkgs/servers/http/apache-modules/mod_tile/default.nix
-index 31ddd1863838..78c5749a616e 100644
---- a/pkgs/servers/http/apache-modules/mod_tile/default.nix
-+++ b/pkgs/servers/http/apache-modules/mod_tile/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, autoreconfHook, apacheHttpd, apr, cairo, iniparser, mapnik }:
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, apacheHttpd, apr, cairo, iniparser, mapnik }:
- 
- stdenv.mkDerivation rec {
-   pname = "mod_tile";
-@@ -11,6 +11,16 @@ stdenv.mkDerivation rec {
-     sha256 = "12c96avka1dfb9wxqmjd57j30w9h8yx4y4w34kyq6xnf6lwnkcxp";
-   };
- 
-+  patches = [
-+    # Pull upstream fix for -fno-common toolchains:
-+    #  https://github.com/openstreetmap/mod_tile/pull/202
-+    (fetchpatch {
-+      name = "fno-common";
-+      url = "https://github.com/openstreetmap/mod_tile/commit/a22065b8ae3c018820a5ca9bf8e2b2bb0a0bfeb4.patch";
-+      sha256 = "1ywfa14xn9aa96vx1adn1ndi29qpflca06x986bx9c5pqk761yz3";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ autoreconfHook ];
-   buildInputs = [ apacheHttpd apr cairo iniparser mapnik ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/173013
+base-commit: cca7c716c29a15e6653cb3fc4d7e08eacb726993
