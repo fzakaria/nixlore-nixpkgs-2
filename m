@@ -1,48 +1,43 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hping: pull patch pending upstream inclusion for -fno-common toolchain support
-Date: Sat, 14 May 2022 17:28:08 +0000
-Message-ID: <173060.patch.128d1385b0b7@nixpkgs.nixlore.dev>
-In-Reply-To: <173060@nixpkgs.nixlore.dev>
-References: <173060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sile: fix build
+Date: Sat, 14 May 2022 19:53:28 +0000
+Message-ID: <173061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173060/commits/128d1385b0b77c8dad4dcb93af6b6cddda9a8ccd
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173061
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change build fails against upstream gcc-10 as:
 
-    ld: scan.o:/build/source/hping2.h:360: multiple definition of
-        `delaytable'; main.o:/build/source/hping2.h:360: first defined here
+###### Description of changes
+
+f3100dd4e0072cf641d52ae3dc9da959e5335bf9 changed the default interpreter of Sile to Lua 5.4. Unfortunately, multiple Lua dependencies fail when building with lua5_4, making Sile to fail to build.
+
+cc: @alerque
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/networking/hping/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/networking/hping/default.nix b/pkgs/tools/networking/hping/default.nix
-index 97b45c64ee24..33663a44d2a9 100644
---- a/pkgs/tools/networking/hping/default.nix
-+++ b/pkgs/tools/networking/hping/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, libpcap, withTcl ? true, tcl }:
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, libpcap, withTcl ? true, tcl }:
- 
- stdenv.mkDerivation rec {
-   pname = "hping";
-@@ -10,6 +10,15 @@ stdenv.mkDerivation rec {
-     rev = "3547c7691742c6eaa31f8402e0ccbb81387c1b99"; # there are no tags/releases
-     sha256 = "0y0n1ybij3yg9lfgzcwfmjz1sjg913zcqrv391xx83dm0j80sdpb";
-   };
-+  patches = [
-+    # Pull patch pending upstream inclusion for -fno-common toolchain
-+    # support: https://github.com/antirez/hping/pull/64
-+    (fetchpatch {
-+      name = "fno-common.patch";
-+      url = "https://github.com/antirez/hping/pull/64/commits/d057b9309aec3a5a53aaee1ac3451a8a5b71b4e8.patch";
-+      sha256 = "0bqr7kdlziijja588ipj8g5hv2109wq01c6x2qadbhjfnsps1b6l";
-+    })
-+  ];
- 
-   buildInputs = [ libpcap ] ++ lib.optional withTcl tcl;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/173061
+base-commit: 2fc228efaf48520896eed71a8109aa6492c72939
