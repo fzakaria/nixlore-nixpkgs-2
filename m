@@ -1,15 +1,18 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mujmap: init at 0.1.1
+Subject: Re: [PATCH 0/1] dbus-broker: 29 -> 30
 Date: Sat, 14 May 2022 11:46:10 +0000
-Message-ID: <172648.c1126698733@nixpkgs.nixlore.dev>
-In-Reply-To: <172648@nixpkgs.nixlore.dev>
-References: <172648@nixpkgs.nixlore.dev>
+Message-ID: <172845.c1126698736@nixpkgs.nixlore.dev>
+In-Reply-To: <172845@nixpkgs.nixlore.dev>
+References: <172845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172648#issuecomment-1126698733
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172845#issuecomment-1126698736
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebase to trigger ofborg again. The ability to synchronize my notmuch tags outside of gmail (fastmail with jmap) is the thing I miss the most on my various devices. I will try to set mujmap up and if I can make it work merge. I can deal with the home-manager module as well.
+I started work to package the dependencies here: https://github.com/NixOS/nixpkgs/pull/173007
+I am not an expert on C unfortunately and the `c-rbtree` and `c-utf8` packages do not work currently.. help is appreciated
+
+**edit:** I think I found the culprit..
