@@ -1,27 +1,15 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uni: init at 2.5.1
-Date: Sat, 14 May 2022 20:50:21 +0000
-Message-ID: <172302.rc873073497@nixpkgs.nixlore.dev>
-In-Reply-To: <172302.rc873060792@nixpkgs.nixlore.dev>
-References: <172302@nixpkgs.nixlore.dev> <172302.rc873060792@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 114: minio-2022-01-08T03-11-54Z: 1 advisory [8.8]
+Date: Sat, 14 May 2022 21:44:03 +0000
+Message-ID: <172504.closed.1652564643@nixpkgs.nixlore.dev>
+In-Reply-To: <172504@nixpkgs.nixlore.dev>
+References: <172504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172302#discussion_r873073497
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172504
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/uni/default.nix b/pkgs/applications/misc/uni/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    repo = "uni";
-> +    rev = "v${version}";
-> +    sha256 = "kWiglMuJdcD7z2MDfz1MbItB8r9BJ7LUqfPfJa8QkLA=";
-> +  };
-> +
-> +  vendorSha256 = "6HNFCUSJA6oduCx/SCUQQeCHGS7ohaWRunixdwMurBw=";
-> +
-> +  ldflags = [ "-X main.version=${version}" ];
-
-Is this documented somewhere that this should be added? It's in the [ldflags example](https://nixos.org/manual/nixpkgs/stable/#sec-language-go) in the nixpkgs manual, but it doesn't mention any requirement of these flags. I would also expect this to be stripped anyway in the `fixupPhase`?
+Closed.
