@@ -1,38 +1,27 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: apkid: 2.1.1 -> 2.1.3
-Date: Sat, 14 May 2022 10:21:07 +0000
-Message-ID: <173001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anki-bin: 2.1.51 -> 2.1.52
+Date: Sat, 14 May 2022 10:24:48 +0000
+Message-ID: <172938.r973002859@nixpkgs.nixlore.dev>
+In-Reply-To: <172938@nixpkgs.nixlore.dev>
+References: <172938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173001
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172938#pullrequestreview-973002859
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Approved.
 
-- [X] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+Tested on x86 and aarch64 darwin.
 
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Could you add this?
 
-###### Project name
-`nix search` name:
+```
+    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
+```
 
-current version: 2.1.1
-desired version: 2.1.3
+The last PR missed this.
 
-###### Notify maintainers
-
-maintainers:
-
-@fabaff
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
-It seems that this version has a few changed dependencies (`yara-python-dex` instead of `yara-python`)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/173001
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
