@@ -1,15 +1,15 @@
-From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dart 2.15.1->2.17.0
-Date: Sat, 14 May 2022 13:50:52 +0000
-Message-ID: <172674.c1126719805@nixpkgs.nixlore.dev>
-In-Reply-To: <172674@nixpkgs.nixlore.dev>
-References: <172674@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.fast-tags is marked broken but builds successfully
+Date: Sat, 14 May 2022 13:59:16 +0000
+Message-ID: <172843.c1126721218@nixpkgs.nixlore.dev>
+In-Reply-To: <172843@nixpkgs.nixlore.dev>
+References: <172843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172674#issuecomment-1126719805
-X-GitHub-Login: NANASHI0X74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172843#issuecomment-1126721218
+X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nice 👍
+https://github.com/NixOS/nixpkgs/blob/f9f5c9c8d49d879590aeddcdcb3089c932fc3020/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml#L1407
