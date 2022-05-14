@@ -1,39 +1,105 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gohai: 2018-05-23 -> unstable-2022-04-12
-Date: Sat, 14 May 2022 01:20:39 +0000
-Message-ID: <172957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gohai: 2018-05-23 -> unstable-2022-04-12
+Date: Sat, 14 May 2022 01:20:40 +0000
+Message-ID: <172957.patch.dbc631bb9caf@nixpkgs.nixlore.dev>
+In-Reply-To: <172957@nixpkgs.nixlore.dev>
+References: <172957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172957/commits/dbc631bb9caffb3650a27f868af5c11fc8f198f9
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172957
-base-commit: be2ceab96f3aee5e586a427a2d28331ccbd4c7da
+ pkgs/tools/system/gohai/default.nix | 34 +++++++++++++++--------------
+ pkgs/tools/system/gohai/deps.nix    | 30 -------------------------
+ 2 files changed, 18 insertions(+), 46 deletions(-)
+ delete mode 100644 pkgs/tools/system/gohai/deps.nix
+
+diff --git a/pkgs/tools/system/gohai/default.nix b/pkgs/tools/system/gohai/default.nix
+index a4b07f112ae3..40fc48b8ffa6 100644
+--- a/pkgs/tools/system/gohai/default.nix
++++ b/pkgs/tools/system/gohai/default.nix
+@@ -1,26 +1,28 @@
+-{ lib, buildGoPackage, fetchgit }:
++{ lib, buildGoModule, fetchFromGitHub }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "gohai";
+-  version = "2018-05-23";
+-  rev = "60e13eaed98afa238ad6dfc98224c04fbb7b19b1";
++  version = "unstable-2022-04-12";
+ 
+-  goPackagePath = "github.com/DataDog/gohai";
+-
+-  src = fetchgit {
+-    inherit rev;
+-    url    = "https://github.com/DataDog/gohai";
+-    sha256 = "15hdw195f6ayrmj1nbyfpfswdai1r1z3qjw927mbma7rwql24dkr";
++  src = fetchFromGitHub {
++    owner = "DataDog";
++    repo = "gohai";
++    rev = "c614f513e87f04d3d19b2d4ae853cc5703f3a9bc";
++    sha256 = "sha256-vdzGGTg9SHYS0OQUn3VvrQGpKxzqxBRXDKOm0c7FvYY=";
+   };
+ 
+-  goDeps = ./deps.nix;
++  vendorSha256 = "sha256-aN1fwGbBm45e6qdRu+4wnv2ZI7SOsIPONB4vF9o2vlI=";
++
++  ldflags = [ "-s" "-w" ];
++
++  doCheck = false;
+ 
+   meta = with lib; {
+-    description      = "System information collector";
+-    homepage         = "https://github.com/DataDog/gohai";
+-    license          = licenses.mit;
+-    maintainers      = [ maintainers.tazjin ];
+-    platforms        = platforms.unix;
++    description = "System information collector";
++    homepage = "https://github.com/DataDog/gohai";
++    license = licenses.mit;
++    maintainers = with maintainers; [ tazjin ];
++    platforms = platforms.unix;
+ 
+     longDescription = ''
+       Gohai is a tool which collects an inventory of system
+diff --git a/pkgs/tools/system/gohai/deps.nix b/pkgs/tools/system/gohai/deps.nix
+deleted file mode 100644
+index f6d63e460246..000000000000
+--- a/pkgs/tools/system/gohai/deps.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-# This file was generated by https://github.com/kamilchm/go2nix v1.2.1
+-[
+-  {
+-    goPackagePath = "github.com/cihub/seelog";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/cihub/seelog";
+-      rev = "f561c5e57575bb1e0a2167028b7339b3a8d16fb4";
+-      sha256 = "0r3228hvgljgpaggj6b9mvxfsizfw25q2c1761wsvcif8gz49cvl";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/shirou/gopsutil";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/shirou/gopsutil";
+-      rev = "eeb1d38d69593f121e060d24d17f7b1f0936b203";
+-      sha256 = "01qsznk599225gf4pld7p2m30p61y77mvzhrs6raxpk6wf7icp4w";
+-    };
+-  }
+-  {
+-    goPackagePath = "golang.org/x/sys";
+-    fetch = {
+-      type = "git";
+-      url = "https://go.googlesource.com/sys";
+-      rev = "77b0e4315053a57ed2962443614bdb28db152054";
+-      sha256 = "1024gcv1b40i2rgvpgyw2hgy1k5g7473pn29yavwysj37m1rrplp";
+-    };
+-  }
+-]
