@@ -1,19 +1,19 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add exec, eachSystem, mkApp functions
-Date: Sat, 14 May 2022 19:47:09 +0000
-Message-ID: <173006.c1126801550@nixpkgs.nixlore.dev>
-In-Reply-To: <173006@nixpkgs.nixlore.dev>
-References: <173006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-gtk: init at unstable-2022-02-24
+Date: Sat, 14 May 2022 19:50:00 +0000
+Message-ID: <173050.c1126801851@nixpkgs.nixlore.dev>
+In-Reply-To: <173050@nixpkgs.nixlore.dev>
+References: <173050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173006#issuecomment-1126801550
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173050#issuecomment-1126801851
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fortunately, this is not about the merits of flake.
+Result of `nixpkgs-review pr 173050` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-But about dropping one needless dependency for a lot of users that pollutes the dependency tree in the lockfile (roughly doubling its size). 
+  1 package built:
 
-So :+1:
+- catppuccin-gtk
