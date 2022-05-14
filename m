@@ -1,23 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "Julow" <Julow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Fix string context lost in `linkFarm`
-Date: Sat, 14 May 2022 23:06:12 +0000
-Message-ID: <173059.rc873083701@nixpkgs.nixlore.dev>
-In-Reply-To: <173059.rc873076995@nixpkgs.nixlore.dev>
-References: <173059@nixpkgs.nixlore.dev> <173059.rc873076995@nixpkgs.nixlore.dev>
+Date: Sat, 14 May 2022 23:09:09 +0000
+Message-ID: <173059.c1126824822@nixpkgs.nixlore.dev>
+In-Reply-To: <173059@nixpkgs.nixlore.dev>
+References: <173059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173059#discussion_r873083701
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173059#issuecomment-1126824822
+X-GitHub-Login: Julow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -477,7 +477,7 @@ rec {
->        cd $out
->        ${lib.concatMapStrings (x: ''
->            mkdir -p "$(dirname ${lib.escapeShellArg x.name})"
-> -          ln -s ${lib.escapeShellArg x.path} ${lib.escapeShellArg x.name}
-> +          ln -s ${x.path} ${lib.escapeShellArg x.name}
+> But now giving an absolute out of store path with a space (which worked before) would break in weird ways
 
-maybe we misunderstood, but isn't it legal to set eg `path = "${somePkg}/lib/path with spaces"`? if that's not allowed (and all other metacharacters are likewise illegal) then plain interpolation would work fine, but the extra safety escaping provides for future changes would still be a good thing
+This is the point of the patch and I'm not too fan of adding a special case for absolute path. What if the absolute path is `/etc/nixos/something` or is derived from an environment variable ?
