@@ -1,47 +1,42 @@
-From: "Victor" <victor@xirion.net>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/hedgedoc: fix and add config options
-Date: Sat, 14 May 2022 23:28:16 +0000
-Message-ID: <173070.patch.916fa2c46bae@nixpkgs.nixlore.dev>
-In-Reply-To: <173070@nixpkgs.nixlore.dev>
-References: <173070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] firefox{,-bin}: 100.0 -> 100.0.1; firefox-devedition: 101.0b2 -> 101.0b6; thunderbird{,bin}: 91.8.1 -> 91.9.0
+Date: Sat, 14 May 2022 23:43:30 +0000
+Message-ID: <173071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173070/commits/916fa2c46bae262f7258ad4a9c0f1c1eb6e5fe4b
-X-GitHub-Login: NULLx76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173071
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* fixed minio endpoint config option name
-* add requireFreeURLAuthentication config option
----
- nixos/modules/services/web-apps/hedgedoc.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+https://www.mozilla.org/en-US/firefox/100.0.1/releasenotes/
+https://www.thunderbird.net/en-US/thunderbird/91.9.0/releasenotes/
 
-diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
-index 6a46ffbd17d4..13893cbf005a 100644
---- a/nixos/modules/services/web-apps/hedgedoc.nix
-+++ b/nixos/modules/services/web-apps/hedgedoc.nix
-@@ -197,6 +197,13 @@ in
-           Whether to allow note creation by accessing a nonexistent note URL.
-         '';
-       };
-+      requireFreeURLAuthentication = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Whether to require authentication for FreeURL mode style note creation.
-+        '';
-+      };
-       defaultPermission = mkOption {
-         type = types.enum [ "freely" "editable" "limited" "locked" "private" ];
-         default = "editable";
-@@ -431,7 +438,7 @@ in
-                 Minio secret key.
-               '';
-             };
--            endpoint = mkOption {
-+            endPoint = mkOption {
-               type = types.str;
-               description = ''
-                 Minio endpoint.
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173071
+base-commit: 82c1de01159a68b5d0655097bd62a98b9375edf2
