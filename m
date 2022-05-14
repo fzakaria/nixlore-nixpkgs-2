@@ -1,15 +1,15 @@
-From: "elizagamedev" <elizagamedev@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages."@prettier/plugin-xml": init at version 1.1.0
-Date: Thu, 12 May 2022 02:37:47 +0000
-Message-ID: <150346.closed.1652323067@nixpkgs.nixlore.dev>
-In-Reply-To: <150346@nixpkgs.nixlore.dev>
-References: <150346@nixpkgs.nixlore.dev>
+Subject: Re: electron: version `GLIBC_X.XX' not found
+Date: Sat, 14 May 2022 09:39:07 +0000
+Message-ID: <150541.c1126680703@nixpkgs.nixlore.dev>
+In-Reply-To: <150541@nixpkgs.nixlore.dev>
+References: <150541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150346
-X-GitHub-Login: elizagamedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150541#issuecomment-1126680703
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@DavHau can you please check whether the fix in https://github.com/NixOS/nixpkgs/pull/172961 fixes this issue for you?
