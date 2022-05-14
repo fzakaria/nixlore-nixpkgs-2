@@ -1,39 +1,60 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] poetry2nix: 1.29.0 -> 1.29.1
-Date: Sat, 14 May 2022 05:49:44 +0000
-Message-ID: <172981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] poetry2nix: 1.29.0 -> 1.29.1
+Date: Sat, 14 May 2022 05:49:45 +0000
+Message-ID: <172981.patch.cf218b9fa63d@nixpkgs.nixlore.dev>
+In-Reply-To: <172981@nixpkgs.nixlore.dev>
+References: <172981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172981/commits/cf218b9fa63d7b2f9534cd418a5cfdc10b51b42f
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172981
-base-commit: 75a5da90454e7e46a73b0753a8bffcb2399db3f9
+ pkgs/development/tools/poetry2nix/poetry2nix/default.nix       | 2 +-
+ .../tools/poetry2nix/poetry2nix/overrides/build-systems.json   | 3 +++
+ .../tools/poetry2nix/poetry2nix/overrides/default.nix          | 2 +-
+ 3 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/default.nix
+index 45a7e6619d1b..c99e0047f0d1 100644
+--- a/pkgs/development/tools/poetry2nix/poetry2nix/default.nix
++++ b/pkgs/development/tools/poetry2nix/poetry2nix/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ let
+   # Poetry2nix version
+-  version = "1.29.0";
++  version = "1.29.1";
+ 
+   inherit (poetryLib) isCompatible readTOML moduleName;
+ 
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json
+index 78e1e87f6bf7..dca0936ca73f 100644
+--- a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json
++++ b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json
+@@ -801,6 +801,9 @@
+   "notebook-shim": [
+     "jupyter-packaging"
+   ],
++  "notify-py": [
++    "poetry-core"
++  ],
+   "notus-scanner": [
+     "poetry-core"
+   ],
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
+index 83e5bb339dd5..57250f0d1011 100644
+--- a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
++++ b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
+@@ -1891,7 +1891,7 @@ lib.composeManyExtensions [
+ 
+           # Fix library paths
+           postPatch = old.postPatch or "" + ''
+-            ${self.python.pythonForBuild.interpreter} ${./shapely-rewrite.py} shapely/geos.py
++            ${pkgs.python3.interpreter} ${./shapely-rewrite.py} shapely/geos.py
+           '';
+         }
+       );
