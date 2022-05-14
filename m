@@ -1,16 +1,17 @@
-From: "juliendehos" <juliendehos@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cxxtools: 2.2.1 -> unstable-2021-12-23; tntnet: 2.2.1 -> unstable-2021-03-29
-Date: Sat, 14 May 2022 15:44:34 +0000
-Message-ID: <172976.c1126740001@nixpkgs.nixlore.dev>
-In-Reply-To: <172976@nixpkgs.nixlore.dev>
-References: <172976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] byzanz: 0.2.3.alpha -> unstable-2016-03-12
+Date: Sat, 14 May 2022 15:47:06 +0000
+Message-ID: <172912.r973029226@nixpkgs.nixlore.dev>
+In-Reply-To: <172912@nixpkgs.nixlore.dev>
+References: <172912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172976#issuecomment-1126740001
-X-GitHub-Login: juliendehos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172912#pullrequestreview-973029226
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for updating these packages (I don't use them anymore and I forgot to update them :sweat:).
-Maybe it would be better to use V3.0 instead of unstable ?
+Approved.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
