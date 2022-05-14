@@ -1,17 +1,19 @@
-From: "jmgilman" <jmgilman@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semgrep: init at 0.92.0
-Date: Sat, 14 May 2022 19:40:15 +0000
-Message-ID: <172808.c1126800719@nixpkgs.nixlore.dev>
-In-Reply-To: <172808@nixpkgs.nixlore.dev>
-References: <172808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add exec, eachSystem, mkApp functions
+Date: Sat, 14 May 2022 19:47:09 +0000
+Message-ID: <173006.c1126801550@nixpkgs.nixlore.dev>
+In-Reply-To: <173006@nixpkgs.nixlore.dev>
+References: <173006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172808#issuecomment-1126800719
-X-GitHub-Login: jmgilman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173006#issuecomment-1126801550
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The reliance on static binaries for a specific architecture for a specific operating system is not ideal, but we can rewrite the derivation to package the OCaml bits later.
+Fortunately, this is not about the merits of flake.
 
-It would at least be nice to support Linux ARM. This is what I am actively seeking at the moment. It seems like we're in need of someone familiar with OCaml/Dune, I've never used either and it's appearing to be not be something that can be picked up easily.
+But about dropping one needless dependency for a lot of users that pollutes the dependency tree in the lockfile (roughly doubling its size). 
+
+So :+1:
