@@ -1,45 +1,17 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis, qgis-ltr: fix dependencies on darwin
-Date: Wed, 11 May 2022 19:00:41 +0000
-Message-ID: <157862.c1124183131@nixpkgs.nixlore.dev>
-In-Reply-To: <157862@nixpkgs.nixlore.dev>
-References: <157862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gamehub: init at 0.16.3-2
+Date: Sat, 14 May 2022 21:31:55 +0000
+Message-ID: <158044.c1126814247@nixpkgs.nixlore.dev>
+In-Reply-To: <158044@nixpkgs.nixlore.dev>
+References: <158044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157862#issuecomment-1124183131
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158044#issuecomment-1126814247
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel as I continue working on this, it appears that the qt wrapper is what's being overly zealous, and it's going ahead and trying to wrap not just the executable but the various .dylibs and everything else inside `$out/QGIS.app/` on darwin:
+@rapenne-s Weird, It did kept the credentials for GOG.
 
-```
-...
-installPhase completed in 1 minutes 1 seconds
-qtOwnPathsHook
-post-installation fixup
-wrapping Qt applications in /nix/store/cfcbgz2gmnzq5q6rjc8k9pbkj27lyqyd-qgis-unwrapped-3.24.2/bin /nix/store/cfcbgz2gmnzq5q6rjc8k9pbkj27lyqyd-qgis-unwrapped-3.24.2/sbin /nix/store/cfcbgz2gmnzq5q6rjc8k9pbkj27lyqyd-qgis-unwrapped-3.24.2/libexec /nix/store/cfcbgz2gmnzq5q6rjc8k9pbkj27lyqyd-qgis-unwrapped-3.24.2/Applications /nix/store/cfcbgz2gmnzq5q6rjc8k9pbkj27lyqyd-qgis-unwrapped-3.24.2/QGIS.app
-/nix/store/5fx589p0pvmdqlrnrxzkis1j8zmzibd9-stdenv-darwin/setup: line 215: read: read error: 10: Is a directory
-/nix/store/5fx589p0pvmdqlrnrxzkis1j8zmzibd9-stdenv-darwin/setup: line 226: read: read error: 10: Is a directory
-wrapping /nix/store/cfcbgz2gmnzq5q6rjc8k9pbkj27lyqyd-qgis-unwrapped-3.24.2/QGIS.app/Contents/MacOS/bin/qgis_bench.app/Contents/MacOS/qgis_bench
-/nix/store/5fx589p0pvmdqlrnrxzkis1j8zmzibd9-stdenv-darwin/setup: line 215: read: read error: 10: Is a directory
-/nix/store/5fx589p0pvmdqlrnrxzkis1j8zmzibd9-stdenv-darwin/setup: line 226: read: read error: 10: Is a directory
-/nix/store/5fx589p0pvmdqlrnrxzkis1j8zmzibd9-stdenv-darwin/setup: line 215: read: read error: 10: Is a directory
-/nix/store/5fx589p0pvmdqlrnrxzkis1j8zmzibd9-stdenv-darwin/setup: line 226: read: read error: 10: Is a directory
-/nix/store/5fx589p0pvmdqlrnrxzkis1j8zmzibd9-stdenv-darwin/setup: line 215: read: read error: 10: Is a directory
-/nix/store/5fx589p0pvmdqlrnrxzkis1j8zmzibd9-stdenv-darwin/setup: line 226: read: read error: 10: Is a directory
-wrapping /nix/store/cfcbgz2gmnzq5q6rjc8k9pbkj27lyqyd-qgis-unwrapped-3.24.2/QGIS.app/Contents/MacOS/bin/qgis_process.app/Contents/MacOS/qgis_process
-wrapping /nix/store/cfcbgz2gmnzq5q6rjc8k9pbkj27lyqyd-qgis-unwrapped-3.24.2/QGIS.app/Contents/MacOS/QGIS
-wrapping /nix/store/cfcbgz2gmnzq5q6rjc8k9pbkj27lyqyd-qgis-unwrapped-3.24.2/QGIS.app/Contents/MacOS/lib/libqgis_app.3.24.2.dylib
-wrapping /nix/store/cfcbgz2gmnzq5q6rjc8k9pbkj27lyqyd-qgis-unwrapped-3.24.2/QGIS.app/Contents/MacOS/lib/qgis/grass/bin/qgis.g.browser8
-wrapping /nix/store/cfcbgz2gmnzq5q6rjc8k9pbkj27lyqyd-qgis-unwrapped-3.24.2/QGIS.app/Contents/MacOS/lib/qgis/grass/modules/qgis.d.rast8
-wrapping /nix/store/cfcbgz2gmnzq5q6rjc8k9pbkj27lyqyd-qgis-unwrapped-3.24.2/QGIS.app/Contents/MacOS/lib/qgis/grass/modules/qgis.v.in8
-wrapping /nix/store/cfcbgz2gmnzq5q6rjc8k9pbkj27lyqyd-qgis-unwrapped-3.24.2/QGIS.app/Contents/MacOS/lib/qgis/grass/modules/qgis.r.in8
-wrapping /nix/store/cfcbgz2gmnzq5q6rjc8k9pbkj27lyqyd-qgis-unwrapped-3.24.2/QGIS.app/Contents/MacOS/lib/qgis/grass/modules/qgis.g.info8
-wrapping /nix/store/cfcbgz2gmnzq5q6rjc8k9pbkj27lyqyd-qgis-unwrapped-3.24.2/QGIS.app/Contents/MacOS/lib/qgis/crssync
-wrapping /nix/store/cfcbgz2gmnzq5q6rjc8k9pbkj27lyqyd-qgis-unwrapped-3.24.2/QGIS.app/Contents/MacOS/lib/libqgispython.3.24.2.dylib
-...
-```
-
-Would you suggest that the best course of action here is to just set `dontWrapQtApps` on darwin and manually run `wrapQtApp` as needed?
+In fact I would consider it ready, the problems with steam were a mistake in my `configuration.nix`
