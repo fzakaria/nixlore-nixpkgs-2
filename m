@@ -1,40 +1,31 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] xfce4-dev-tools: add hook properly
-Date: Sat, 14 May 2022 21:46:04 +0000
-Message-ID: <173065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xfce4-dev-tools: add hook properly
+Date: Sat, 14 May 2022 21:46:05 +0000
+Message-ID: <173065.patch.b1fcd4880e60@nixpkgs.nixlore.dev>
+In-Reply-To: <173065@nixpkgs.nixlore.dev>
+References: <173065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173065/commits/b1fcd4880e60c870ac4feb999c8345d5b4bbd44e
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-envHooks+= shouldn't be used
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173065
-base-commit: 0a8e9a15921d9d478f9313cd655d3e6ea9407235
+ pkgs/desktops/xfce/core/xfce4-dev-tools/setup-hook.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/xfce/core/xfce4-dev-tools/setup-hook.sh b/pkgs/desktops/xfce/core/xfce4-dev-tools/setup-hook.sh
+index 3abf3172ea66..8ae83f1feef1 100644
+--- a/pkgs/desktops/xfce/core/xfce4-dev-tools/setup-hook.sh
++++ b/pkgs/desktops/xfce/core/xfce4-dev-tools/setup-hook.sh
+@@ -2,7 +2,7 @@ xdtEnvHook() {
+     addToSearchPath ACLOCAL_PATH $1/share/aclocal
+ }
+ 
+-envHooks+=(xdtEnvHook)
++addEnvHooks "$hostOffset" xdtEnvHook
+ 
+ xdtAutogenPhase() {
+     mkdir -p m4
