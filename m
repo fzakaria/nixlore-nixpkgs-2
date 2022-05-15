@@ -1,77 +1,43 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] treewide: convert string configureFlags to list of strings
-Date: Sun, 15 May 2022 17:30:40 +0000
-Message-ID: <173172.patch.cf7476804a3f@nixpkgs.nixlore.dev>
-In-Reply-To: <173172@nixpkgs.nixlore.dev>
-References: <173172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] drawio: 18.0.1 -> 18.0.4
+Date: Sun, 15 May 2022 17:34:42 +0000
+Message-ID: <173173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173172/commits/cf7476804a3f29e446a5aece77e60b64d15182c5
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173173
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/ecasound/default.nix         | 2 +-
- pkgs/applications/science/logic/alt-ergo/default.nix | 6 +++---
- pkgs/development/ocaml-modules/stdcompat/default.nix | 2 +-
- 3 files changed, 5 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/audio/ecasound/default.nix b/pkgs/applications/audio/ecasound/default.nix
-index 108be8726c50..f23b11d1a67e 100644
---- a/pkgs/applications/audio/ecasound/default.nix
-+++ b/pkgs/applications/audio/ecasound/default.nix
-@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
-   strictDeps = true;
- 
-   CXXFLAGS = "-std=c++11";
--  configureFlags = "--enable-liblilv --with-extra-cppflags=-Dnullptr=0";
-+  configureFlags = [ "--enable-liblilv" "--with-extra-cppflags=-Dnullptr=0" ];
- 
-   postPatch = ''
-     sed -i -e '
-diff --git a/pkgs/applications/science/logic/alt-ergo/default.nix b/pkgs/applications/science/logic/alt-ergo/default.nix
-index 096a648b4ddf..0767c58bdea1 100644
---- a/pkgs/applications/science/logic/alt-ergo/default.nix
-+++ b/pkgs/applications/science/logic/alt-ergo/default.nix
-@@ -17,7 +17,7 @@ in
- let alt-ergo-lib = ocamlPackages.buildDunePackage rec {
-   pname = "alt-ergo-lib";
-   inherit version src useDune2;
--  configureFlags = pname;
-+  configureFlags = [ pname ];
-   nativeBuildInputs = [ which ];
-   buildInputs = with ocamlPackages; [ dune-configurator ];
-   propagatedBuildInputs = with ocamlPackages; [ num ocplib-simplex stdlib-shims zarith ];
-@@ -26,7 +26,7 @@ let alt-ergo-lib = ocamlPackages.buildDunePackage rec {
- let alt-ergo-parsers = ocamlPackages.buildDunePackage rec {
-   pname = "alt-ergo-parsers";
-   inherit version src useDune2;
--  configureFlags = pname;
-+  configureFlags = [ pname ];
-   nativeBuildInputs = [ which ocamlPackages.menhir ];
-   propagatedBuildInputs = [ alt-ergo-lib ] ++ (with ocamlPackages; [ camlzip psmt2-frontend ]);
- }; in
-@@ -35,7 +35,7 @@ ocamlPackages.buildDunePackage {
- 
-   inherit pname version src useDune2;
- 
--  configureFlags = pname;
-+  configureFlags = [ pname ];
- 
-   nativeBuildInputs = [ which ocamlPackages.menhir ];
-   buildInputs = [ alt-ergo-parsers ocamlPackages.cmdliner ];
-diff --git a/pkgs/development/ocaml-modules/stdcompat/default.nix b/pkgs/development/ocaml-modules/stdcompat/default.nix
-index eae9b264ba1f..3630be368e55 100644
---- a/pkgs/development/ocaml-modules/stdcompat/default.nix
-+++ b/pkgs/development/ocaml-modules/stdcompat/default.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-   # build fails otherwise
-   enableParallelBuilding = false;
- 
--  configureFlags = "--libdir=$(OCAMLFIND_DESTDIR)";
-+  configureFlags = [ "--libdir=$(OCAMLFIND_DESTDIR)" ];
- 
-   meta = {
-     homepage = "https://github.com/thierry-martinez/stdcompat";
+Update package to the latest version (fixing 2 important security issues)
+
+Backport change in #173178
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173173
+base-commit: e87d7fdd6d91614ad63890dbdeb7141423fb9769
