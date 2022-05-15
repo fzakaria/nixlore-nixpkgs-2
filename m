@@ -1,43 +1,112 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/libvirtd: make it possible to boot a UEFI aarch64 vm on x86_64
-Date: Sun, 15 May 2022 07:54:30 +0000
-Message-ID: <173110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] edk2: fix cross compilation
+Date: Sun, 15 May 2022 07:54:31 +0000
+Message-ID: <173110.patch.9ccccc3e2559@nixpkgs.nixlore.dev>
+In-Reply-To: <173110@nixpkgs.nixlore.dev>
+References: <173110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173110/commits/9ccccc3e255948be13079138d09b3b21da1a5e23
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-to boot UEFI vms of several architectures you need both a aarch64 efi and x86 uefi implem. Only the native one is currently available.vThis change makes it possible to have several of them. Should I also make it the default?
-
-tested by booting the aarch64 iso of nixos
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173110
-base-commit: 08945ffff2800267d7f85d8758d94f2651820a8a
+ .../virtualization/OVMF/default.nix           |  3 +-
+ pkgs/development/compilers/edk2/default.nix   | 30 ++++++++++++++++---
+ 2 files changed, 28 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
+index 843cebe7d6ba..82d98274f8ae 100644
+--- a/pkgs/applications/virtualization/OVMF/default.nix
++++ b/pkgs/applications/virtualization/OVMF/default.nix
+@@ -27,7 +27,8 @@ edk2.mkDerivation projectDscPath {
+ 
+   outputs = [ "out" "fd" ];
+ 
+-  buildInputs = [ util-linux nasm acpica-tools ];
++  nativeBuildInputs = [ util-linux nasm acpica-tools ];
++  strictDeps = true;
+ 
+   hardeningDisable = [ "format" "stackprotector" "pic" "fortify" ];
+ 
+diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
+index 47ea90482b6d..e0bcc4476849 100644
+--- a/pkgs/development/compilers/edk2/default.nix
++++ b/pkgs/development/compilers/edk2/default.nix
+@@ -7,10 +7,11 @@
+ , bc
+ , llvmPackages_9
+ , lib
++, buildPackages
+ }:
+ 
+ let
+-  pythonEnv = python3.withPackages (ps: [ps.tkinter]);
++  pythonEnv = buildPackages.python3.withPackages (ps: [ps.tkinter]);
+ 
+ targetArch = if stdenv.isi686 then
+   "IA32"
+@@ -35,6 +36,14 @@ edk2 = buildStdenv.mkDerivation {
+   pname = "edk2";
+   version = "202202";
+ 
++  patches = [
++    # pass targetPrefix as an env var
++    (fetchpatch {
++      url = "https://src.fedoraproject.org/rpms/edk2/raw/08f2354cd280b4ce5a7888aa85cf520e042955c3/f/0021-Tweak-the-tools_def-to-support-cross-compiling.patch";
++      sha256 = "sha256-E1/fiFNVx0aB1kOej2DJ2DlBIs9tAAcxoedym2Zhjxw=";
++    })
++  ];
++
+   # submodules
+   src = fetchFromGitHub {
+     owner = "tianocore";
+@@ -44,7 +53,12 @@ edk2 = buildStdenv.mkDerivation {
+     sha256 = "0srmhi6c27n5vyl01nhh0fq8k4vngbwn79siyjvcacjbj2ivhh8d";
+   };
+ 
+-  buildInputs = [ libuuid pythonEnv ];
++  nativeBuildInputs = [ pythonEnv ];
++  depsBuildBuild = [ buildPackages.stdenv.cc buildPackages.util-linux buildPackages.bash ];
++  strictDeps = true;
++
++  # trick taken from https://src.fedoraproject.org/rpms/edk2/blob/08f2354cd280b4ce5a7888aa85cf520e042955c3/f/edk2.spec#_319
++  ${"GCC5_${targetArch}_PREFIX"}=stdenv.cc.targetPrefix;
+ 
+   makeFlags = [ "-C BaseTools" ]
+     ++ lib.optional (stdenv.cc.isClang) [ "BUILD_CC=clang BUILD_CXX=clang++ BUILD_AS=clang" ];
+@@ -57,6 +71,10 @@ edk2 = buildStdenv.mkDerivation {
+     mkdir -vp $out
+     mv -v BaseTools $out
+     mv -v edksetup.sh $out
++    # patchShebangs fails to see these when cross compiling
++    for i in $out/BaseTools/BinWrappers/PosixLike/*; do
++      substituteInPlace $i --replace '/usr/bin/env bash' ${buildPackages.bash}/bin/bash
++    done
+   '';
+ 
+   enableParallelBuilding = true;
+@@ -72,7 +90,11 @@ edk2 = buildStdenv.mkDerivation {
+     mkDerivation = projectDscPath: attrs: buildStdenv.mkDerivation ({
+       inherit (edk2) src;
+ 
+-      buildInputs = [ bc pythonEnv ] ++ attrs.buildInputs or [];
++      depsBuildBuild = [ buildPackages.stdenv.cc ] ++ attrs.depsBuildBuild or [];
++      nativeBuildInputs = [ bc pythonEnv ] ++ attrs.nativeBuildInputs or [];
++      strictDeps = true;
++
++      ${"GCC5_${targetArch}_PREFIX"}=stdenv.cc.targetPrefix;
+ 
+       prePatch = ''
+         rm -rf BaseTools
+@@ -97,7 +119,7 @@ edk2 = buildStdenv.mkDerivation {
+         mv -v Build/*/* $out
+         runHook postInstall
+       '';
+-    } // removeAttrs attrs [ "buildInputs" ]);
++    } // removeAttrs attrs [ "nativeBuildInputs" "depsBuildBuild" ]);
+   };
+ };
+ 
