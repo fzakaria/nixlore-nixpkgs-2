@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hg-commitsigs: init at unstable-2021-01-08
-Date: Sat, 14 May 2022 04:31:11 +0000
-Message-ID: <122318.c1126637247@nixpkgs.nixlore.dev>
-In-Reply-To: <122318@nixpkgs.nixlore.dev>
-References: <122318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dbus: support dbus-broker
+Date: Sun, 15 May 2022 01:51:27 +0000
+Message-ID: <122547.c1126840801@nixpkgs.nixlore.dev>
+In-Reply-To: <122547@nixpkgs.nixlore.dev>
+References: <122547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122318#issuecomment-1126637247
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122547#issuecomment-1126840801
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Never mind, it just has to use the correct interpreter: https://github.com/NixOS/nixpkgs/pull/172975
+while updating my system with this, it stopped `dbus-broker.service` which broke a whole bunch of things. i think even though `dbus.service` is set to be reloaded instead of restarted, `dbus-broker.service` is not (even though it's aliased to `dbus.service`)
