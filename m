@@ -1,54 +1,39 @@
-From: "Austin Butler" <austinabutler@gmail.com>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] vimPlugins.vim-jsonpath: init at 2020-06-16
-Date: Sun, 15 May 2022 01:33:05 +0000
-Message-ID: <173079.patch.fd927b68f124@nixpkgs.nixlore.dev>
-In-Reply-To: <173079@nixpkgs.nixlore.dev>
-References: <173079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Zettlr: 2.2.5 -> 2.2.6
+Date: Sun, 15 May 2022 01:44:02 +0000
+Message-ID: <173080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173079/commits/fd927b68f124a1e3ef377157071ddf978b1139f6
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173080
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 2 files changed, 13 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 51d065e89a82..4e35fd632b1f 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -9380,6 +9380,18 @@ final: prev:
-     meta.homepage = "https://github.com/google/vim-jsonnet/";
-   };
- 
-+  vim-jsonpath = buildVimPluginFrom2Nix {
-+    pname = "vim-jsonpath";
-+    version = "2020-06-16";
-+    src = fetchFromGitHub {
-+      owner = "mogelbrod";
-+      repo = "vim-jsonpath";
-+      rev = "af9c07b87765fc5aee176a894bc91fb04a5e3c47";
-+      sha256 = "0l59c6xl4rly7xbfgsqam1rwcyvqhr7lzi3g2jpwirarm823rla9";
-+    };
-+    meta.homepage = "https://github.com/mogelbrod/vim-jsonpath/";
-+  };
-+
-   vim-jsx-pretty = buildVimPluginFrom2Nix {
-     pname = "vim-jsx-pretty";
-     version = "2021-01-12";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 73f645e917dc..e3806c71a2f6 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -787,6 +787,7 @@ https://github.com/maksimr/vim-jsbeautify/,,
- https://github.com/heavenshell/vim-jsdoc/,,
- https://github.com/elzr/vim-json/,,
- https://github.com/google/vim-jsonnet/,,
-+https://github.com/mogelbrod/vim-jsonpath/,HEAD,
- https://github.com/MaxMEllon/vim-jsx-pretty/,,
- https://github.com/peitalin/vim-jsx-typescript/,,
- https://github.com/knubie/vim-kitty-navigator/,,
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173080
+base-commit: 1d370bd07399fb52cea6badfbffbc90ac9b0f8f0
