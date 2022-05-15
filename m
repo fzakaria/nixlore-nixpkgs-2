@@ -1,40 +1,44 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_5_17: add hardened kernel
-Date: Sun, 15 May 2022 18:28:39 +0000
-Message-ID: <173185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_5_17: add hardened kernel
+Date: Sun, 15 May 2022 18:28:40 +0000
+Message-ID: <173185.patch.983d2a78ac91@nixpkgs.nixlore.dev>
+In-Reply-To: <173185@nixpkgs.nixlore.dev>
+References: <173185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173185/commits/983d2a78ac916625d6e776ad1a18531c5e0fb334
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add linux 5.17 hardened kernel.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173185
-base-commit: ea69f79829972187ecf6c1eaede4ce7a15d81736
+ pkgs/top-level/all-packages.nix  | 2 ++
+ pkgs/top-level/linux-kernels.nix | 1 +
+ 2 files changed, 3 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9d0f42e685fa..e00067f1dc41 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23265,6 +23265,8 @@ with pkgs;
+   linux_5_10_hardened = linuxKernel.kernels.linux_5_10_hardened;
+   linuxPackages_5_15_hardened = linuxKernel.packages.linux_5_15_hardened;
+   linux_5_15_hardened = linuxKernel.kernels.linux_5_15_hardened;
++  linuxPackages_5_17_hardened = linuxKernel.packages.linux_5_17_hardened;
++  linux_5_17_hardened = linuxKernel.kernels.linux_5_17_hardened;
+ 
+   # Hardkernel (Odroid) kernels.
+   linuxPackages_hardkernel_latest = linuxKernel.packageAliases.linux_hardkernel_latest;
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 7c892035e7fd..8196811a7b2b 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -236,6 +236,7 @@ in {
+     linux_5_4_hardened = hardenedKernelFor kernels.linux_5_4 { };
+     linux_5_10_hardened = hardenedKernelFor kernels.linux_5_10 { };
+     linux_5_15_hardened = hardenedKernelFor kernels.linux_5_15 { };
++    linux_5_17_hardened = hardenedKernelFor kernels.linux_5_17 { };
+ 
+   }));
+   /*  Linux kernel modules are inherently tied to a specific kernel.  So
