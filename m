@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix string context lost in `linkFarm`
-Date: Sun, 15 May 2022 19:51:34 +0000
-Message-ID: <173059.c1127011550@nixpkgs.nixlore.dev>
-In-Reply-To: <173059@nixpkgs.nixlore.dev>
-References: <173059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_8: 2.8.0 -> 2.8.1
+Date: Sun, 15 May 2022 19:51:44 +0000
+Message-ID: <173170.merged.1652644304@nixpkgs.nixlore.dev>
+In-Reply-To: <173170@nixpkgs.nixlore.dev>
+References: <173170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173059#issuecomment-1127011550
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173170
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(conveniently, absolute paths passed as strings should just work in this case…)
+Merged into master as eb78d30bf48c1064299d96082054bae587582f2e.
