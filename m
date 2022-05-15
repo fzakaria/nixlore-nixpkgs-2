@@ -1,21 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.xfce4-terminal: 1.0.2 -> 1.0.3
-Date: Sun, 15 May 2022 12:41:32 +0000
-Message-ID: <173030.c1126931141@nixpkgs.nixlore.dev>
-In-Reply-To: <173030@nixpkgs.nixlore.dev>
-References: <173030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyvips: fix on darwin-aarch64 by providing pkg-config
+Date: Sun, 15 May 2022 12:46:47 +0000
+Message-ID: <173054.c1126932366@nixpkgs.nixlore.dev>
+In-Reply-To: <173054@nixpkgs.nixlore.dev>
+References: <173054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173030#issuecomment-1126931141
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173054#issuecomment-1126932366
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > build and tested. looks good to me.
+> > Doesn't pkgconfig propagate pkg-config?
 > 
-> 
-> 
-> Remember to approve, that way my bot will add the approved label
+> You'd think, wouldn't you?
 
-Sorry 😃
+https://github.com/NixOS/nixpkgs/blob/acdec6d29872fafa56629f6316ebf873657b65bc/pkgs/development/python-modules/pkgconfig/default.nix#L43
