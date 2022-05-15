@@ -1,24 +1,17 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-ld: 1.0.0 -> 1.0.2
-Date: Sun, 15 May 2022 20:11:28 +0000
-Message-ID: <173034.c1127017092@nixpkgs.nixlore.dev>
-In-Reply-To: <173034@nixpkgs.nixlore.dev>
-References: <173034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: Bump grammars
+Date: Sun, 15 May 2022 20:16:19 +0000
+Message-ID: <172850.c1127018439@nixpkgs.nixlore.dev>
+In-Reply-To: <172850@nixpkgs.nixlore.dev>
+References: <172850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173034#issuecomment-1127017092
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172850#issuecomment-1127018439
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 173034` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> The nix grammars are causing problems* here. Anyone else?
 
-  2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  1 package built:
-
-- nix-ld
+No problems using it with Emacs for me.
