@@ -1,17 +1,23 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "lib: init flakes.nix"
-Date: Sun, 15 May 2022 09:20:52 +0000
-Message-ID: <173093.c1126893234@nixpkgs.nixlore.dev>
-In-Reply-To: <173093@nixpkgs.nixlore.dev>
-References: <173093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] dotnet-sdk: 6.0.202 -> 6.0.300
+Date: Sun, 15 May 2022 09:26:39 +0000
+Message-ID: <173116.c1126894083@nixpkgs.nixlore.dev>
+In-Reply-To: <173116@nixpkgs.nixlore.dev>
+References: <173116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173093#issuecomment-1126893234
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173116#issuecomment-1126894083
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see why this has to be in nixpkgs . In the light of recent larger changes to `lib` being rejected until either an RFC about them specifically was accepted, I don't see why adding this has justification.
+Packages to fix:
 
-Since we don't have https://github.com/NixOS/rfcs/pull/82, keeping the flakes lib in a stable release would essentially declare something as stable that is not sure to be (or to stay around even).
+- [x] `omnisharp-roslyn`
+- [x] `github-runner`
+- [x] `archisteamfarm`
+- [x] `inklecate`
+- [x] `ryujinx`
+- [x] `osu-lazer`
+- [x] `XIVLauncher`
