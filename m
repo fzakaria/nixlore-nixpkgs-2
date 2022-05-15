@@ -1,23 +1,15 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq 0.6.6 -> 0.6.8
-Date: Sun, 15 May 2022 02:05:21 +0000
-Message-ID: <172270.rc873097739@nixpkgs.nixlore.dev>
-In-Reply-To: <172270.rc873087802@nixpkgs.nixlore.dev>
-References: <172270@nixpkgs.nixlore.dev> <172270.rc873087802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.66.2 -> 1.67.1
+Date: Sun, 15 May 2022 02:31:51 +0000
+Message-ID: <172549.c1126846533@nixpkgs.nixlore.dev>
+In-Reply-To: <172549@nixpkgs.nixlore.dev>
+References: <172549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172270#discussion_r873097739
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172549#issuecomment-1126846533
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
-> @@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
->    dontBuild = true;
->  
->    nativeBuildInputs = [ makeWrapper autoPatchelfHook ];
-> -  buildInputs = [ stdenv.cc.cc curl expat openssl zlib ];
-> +  buildInputs = [ stdenv.cc.cc curl expat git openssl zlib ];
-
-ah, updated!
+Updated in #173074
