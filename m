@@ -1,38 +1,39 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] rr-unstable: unstable-2021-07-06 -> unstable-2022-05-12
-Date: Sun, 15 May 2022 01:31:39 +0000
-Message-ID: <173079.patch.363c5dc7f287@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python310Packages.apispec: 5.2.1 -> 5.2.2
+Date: Sun, 15 May 2022 01:31:40 +0000
+Message-ID: <173079.patch.044d65e6e962@nixpkgs.nixlore.dev>
 In-Reply-To: <173079@nixpkgs.nixlore.dev>
 References: <173079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173079/commits/363c5dc7f2879ddcf895cbfdc5d2d3ca4d07a1fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173079/commits/044d65e6e9622e5a75a9de2cb5cf7ea04c702a61
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/analysis/rr/unstable.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/apispec/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/rr/unstable.nix b/pkgs/development/tools/analysis/rr/unstable.nix
-index 35098c1bcfc8..8ffdbc88e4dd 100644
---- a/pkgs/development/tools/analysis/rr/unstable.nix
-+++ b/pkgs/development/tools/analysis/rr/unstable.nix
-@@ -11,12 +11,12 @@ let
- in
+diff --git a/pkgs/development/python-modules/apispec/default.nix b/pkgs/development/python-modules/apispec/default.nix
+index 0c1458488109..9ad41715a231 100644
+--- a/pkgs/development/python-modules/apispec/default.nix
++++ b/pkgs/development/python-modules/apispec/default.nix
+@@ -12,14 +12,14 @@
  
-   rr.overrideAttrs (old: {
--    version = "unstable-2021-07-06";
-+    version = "unstable-2022-05-12";
+ buildPythonPackage rec {
+   pname = "apispec";
+-  version = "5.2.1";
++  version = "5.2.2";
+   format = "setuptools";
  
-     src = fetchFromGitHub {
-       owner = "mozilla";
-       repo = "rr";
--      rev = "0fc21a8d654dabc7fb1991d76343824cb7951ea0";
--      sha256 = "0s851rflxmvxcfw97zmplcwzhv86xmd3my78pi4c7gkj18d621i5";
-+      rev = "c96cb688106634ad09af6214aa91252c3a4f74b1";
-+      sha256 = "sha256-K4cEQnvBXr/j9qXCgIHLqMrRzm96ushTO5STivRj+Mk=";
-     };
-   })
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-z3VMQ5pW3xLwFJ/FaQpCJ3TprDOV+2eYiCwX+8OinS0=";
++    hash = "sha256-bqZULh6//p/ZW6Ae8/UTUerGwgCpdFYsdHMFm5zSCqc=";
+   };
+ 
+   propagatedBuildInputs = [
