@@ -1,83 +1,34 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] iptables: 1.8.7 -> 1.8.8
-Date: Sun, 15 May 2022 08:57:51 +0000
-Message-ID: <173114.patch.131fce41a3b2@nixpkgs.nixlore.dev>
-In-Reply-To: <173114@nixpkgs.nixlore.dev>
-References: <173114@nixpkgs.nixlore.dev>
+Subject: dotnet 5 is EOL
+Date: Sun, 15 May 2022 08:58:07 +0000
+Message-ID: <173115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173114/commits/131fce41a3b25eed5f0d7b16819f8811f5e26af9
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173115
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/iptables/default.nix | 30 ++++++++++++++-------
- 1 file changed, 21 insertions(+), 9 deletions(-)
+## Issue description
 
-diff --git a/pkgs/os-specific/linux/iptables/default.nix b/pkgs/os-specific/linux/iptables/default.nix
-index c6dc10f32bac..d76bba1c37de 100644
---- a/pkgs/os-specific/linux/iptables/default.nix
-+++ b/pkgs/os-specific/linux/iptables/default.nix
-@@ -1,19 +1,33 @@
- { lib, stdenv, fetchurl, pkg-config, pruneLibtoolFiles, flex, bison
- , libmnl, libnetfilter_conntrack, libnfnetlink, libnftnl, libpcap
- , nftablesCompat ? true
-+, fetchpatch
- }:
- 
--with lib;
--
- stdenv.mkDerivation rec {
--  version = "1.8.7";
-+  version = "1.8.8";
-   pname = "iptables";
- 
-   src = fetchurl {
-     url = "https://www.netfilter.org/projects/${pname}/files/${pname}-${version}.tar.bz2";
--    sha256 = "1w6qx3sxzkv80shk21f63rq41c84irpx68k62m2cv629n1mwj2f1";
-+    sha256 = "sha256-ccdYidxxBnZjFVPrFRHaAXe7qvG1USZbkS0jbD9RhZ8=";
-   };
- 
-+  patches = [
-+    # xshared: Fix build for -Werror=format-security
-+    (fetchpatch {
-+      url = "https://git.netfilter.org/iptables/patch/?id=b72eb12ea5a61df0655ad99d5048994e916be83a";
-+      sha256 = "sha256-pnamqOagwNWoiwlxPnKCqSc2N7MP/eZlT7JiE09c8OE=";
-+    })
-+    # treewide: use uint* instead of u_int*
-+    (fetchpatch {
-+      url = "https://git.netfilter.org/iptables/patch/?id=f319389525b066b7dc6d389c88f16a0df3b8f189";
-+      sha256 = "sha256-rOxCEWZoI8Ac5fQDp286YHAwvreUAoDVAbomboKrGyM=";
-+    })
-+  ];
-+
-+  outputs = [ "out" "dev" "man" ];
-+
-   nativeBuildInputs = [ pkg-config pruneLibtoolFiles flex bison ];
- 
-   buildInputs = [ libmnl libnetfilter_conntrack libnfnetlink libnftnl libpcap ];
-@@ -28,11 +42,9 @@ stdenv.mkDerivation rec {
-     "--enable-libipq"
-     "--enable-nfsynproxy"
-     "--enable-shared"
--  ] ++ optional (!nftablesCompat) "--disable-nftables";
--
--  outputs = [ "out" "dev" ];
-+  ] ++ lib.optional (!nftablesCompat) "--disable-nftables";
- 
--  postInstall = optionalString nftablesCompat ''
-+  postInstall = lib.optionalString nftablesCompat ''
-     rm $out/sbin/{iptables,iptables-restore,iptables-save,ip6tables,ip6tables-restore,ip6tables-save}
-     ln -sv xtables-nft-multi $out/bin/iptables
-     ln -sv xtables-nft-multi $out/bin/iptables-restore
-@@ -42,7 +54,7 @@ stdenv.mkDerivation rec {
-     ln -sv xtables-nft-multi $out/bin/ip6tables-save
-   '';
- 
--  meta = {
-+  meta = with lib; {
-     description = "A program to configure the Linux IP packet filtering ruleset";
-     homepage = "https://www.netfilter.org/projects/iptables/index.html";
-     platforms = platforms.linux;
+Since May 10, .NET 5.0 is EOL (End Of Life), and should not be used.
+Should it be marked as EOF similar to dotnet 2.2 and 3.0?
+
+### Steps to reproduce
+
+See https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core
+
+## Replacing packages using `dotnet-sdk_5`
+
+All packages using dotnet 5.0 should be updated to use a newer, supported version.
+These packages still need updating:
+
+- [x] pkgs/servers/nosql/eventstore/default.nix - https://github.com/NixOS/nixpkgs/pull/202571
+- [x] pkgs/applications/science/logic/formula/default.nix - https://github.com/NixOS/nixpkgs/pull/178481#pullrequestreview-1019321122
+- [x] pkgs/applications/blockchains/wasabiwallet/default.nix - https://github.com/NixOS/nixpkgs/pull/202582
+- [x] pkgs/development/tools/build-managers/msbuild/default.nix - https://github.com/NixOS/nixpkgs/pull/202751
+- [x] pkgs/development/compilers/roslyn/default.nix - https://github.com/NixOS/nixpkgs/pull/202765
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/173115
