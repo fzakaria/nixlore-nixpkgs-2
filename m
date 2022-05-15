@@ -1,106 +1,42 @@
-From: "Malte Voos" <malte@malvo.org>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] opensmtpd-filter-dkimsign: init at 0.6
-Date: Sun, 15 May 2022 18:09:14 +0000
-Message-ID: <173181.patch.f58f0e6b9f98@nixpkgs.nixlore.dev>
-In-Reply-To: <173181@nixpkgs.nixlore.dev>
-References: <173181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] makemkv: install mmccextr
+Date: Sun, 15 May 2022 18:12:51 +0000
+Message-ID: <173182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173181/commits/f58f0e6b9f98dcae8747c336bcc68c31401eedda
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173182
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../opensmtpd/filter-dkimsign/default.nix     | 36 +++++++++++++++++++
- .../no-chown-while-installing.patch           | 24 +++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 3 files changed, 61 insertions(+)
- create mode 100644 pkgs/servers/mail/opensmtpd/filter-dkimsign/default.nix
- create mode 100644 pkgs/servers/mail/opensmtpd/filter-dkimsign/no-chown-while-installing.patch
+###### Description of changes
 
-diff --git a/pkgs/servers/mail/opensmtpd/filter-dkimsign/default.nix b/pkgs/servers/mail/opensmtpd/filter-dkimsign/default.nix
-new file mode 100644
-index 000000000000..a5b6cf9228d5
---- /dev/null
-+++ b/pkgs/servers/mail/opensmtpd/filter-dkimsign/default.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, libopensmtpd
-+, openssl
-+, mandoc
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "opensmtpd-filter-dkimsign";
-+  version = "0.6";
-+
-+  src = fetchurl {
-+    url = "https://imperialat.at/releases/filter-dkimsign-${version}.tar.gz";
-+    hash = "sha256-O18NtAuSNg82uKnUx+R4h3e1IBSElTrFWBBkr2AYNsM=";
-+  };
-+
-+  patches = [ ./no-chown-while-installing.patch ];
-+
-+  buildInputs = [ libopensmtpd openssl ];
-+
-+  nativeBuildInputs = [ mandoc ];
-+
-+  makeFlags = [
-+    "-f Makefile.gnu"
-+    "HAVE_ED25519=1"
-+    "DESTDIR=$(out)"
-+    "LOCALBASE="
-+  ];
-+
-+  meta = with lib; {
-+    description = "OpenSMTPD filter for DKIM signing";
-+    homepage = "http://imperialat.at/dev/filter-dkimsign/";
-+    license = licenses.isc;
-+    maintainers = with maintainers; [ malvo ];
-+  };
-+}
-diff --git a/pkgs/servers/mail/opensmtpd/filter-dkimsign/no-chown-while-installing.patch b/pkgs/servers/mail/opensmtpd/filter-dkimsign/no-chown-while-installing.patch
-new file mode 100644
-index 000000000000..8ed5fc153a36
---- /dev/null
-+++ b/pkgs/servers/mail/opensmtpd/filter-dkimsign/no-chown-while-installing.patch
-@@ -0,0 +1,24 @@
-+diff --git a/Makefile.gnu b/Makefile.gnu
-+index 1f97bd2..807b692 100644
-+--- a/Makefile.gnu
-++++ b/Makefile.gnu
-+@@ -46,11 +46,7 @@ NEED_PLEDGE?=		1
-+ 
-+ MANFORMAT?=		mangz
-+ 
-+-BINOWN?=	root
-+-BINGRP?=	root
-+ BINPERM?=	755
-+-MANOWN?=	root
-+-MANGRP?=	root
-+ MANPERM?=	644
-+ 
-+ ifeq (${MANFORMAT}, mangz)
-+@@ -115,5 +111,5 @@ clean:
-+ 
-+ .PHONY: install
-+ install: ${PROG}
-+-	${INSTALL} -D -o ${BINOWN} -g ${BINGRP} -m ${BINPERM} ${PROG} ${DESTDIR}${BINDIR}/${PROG}
-+-	${INSTALL} -D -o ${MANOWN} -g ${MANGRP} -m ${MANPERM} ${TARGET_MAN} ${DESTDIR}${MANDIR}/${TARGET_MAN}
-++	${INSTALL} -D -m ${BINPERM} ${PROG} ${DESTDIR}${BINDIR}/${PROG}
-++	${INSTALL} -D -m ${MANPERM} ${TARGET_MAN} ${DESTDIR}${MANDIR}/${TARGET_MAN}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 55817e7aaed1..0b7e375e64e3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22085,6 +22085,7 @@ with pkgs;
-   opensmtpd = callPackage ../servers/mail/opensmtpd { };
-   opensmtpd-extras = callPackage ../servers/mail/opensmtpd/extras.nix { };
-   opensmtpd-filter-rspamd = callPackage ../servers/mail/opensmtpd/filter-rspamd.nix { };
-+  opensmtpd-filter-dkimsign = callPackage ../servers/mail/opensmtpd/filter-dkimsign { };
-   libopensmtpd = callPackage ../servers/mail/opensmtpd/libopensmtpd { };
- 
-   openxr-loader = callPackage ../development/libraries/openxr-loader { };
+Some discs cause makemkv to attempt to execute `bin/mmccextr`.  Ensure
+the file is installed so no run time errors occur.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173182
+base-commit: ea69f79829972187ecf6c1eaede4ce7a15d81736
