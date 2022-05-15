@@ -1,24 +1,25 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/_1password{,-gui}: use a static gid
-Date: Sun, 15 May 2022 13:17:36 +0000
-Message-ID: <172058.rc873168530@nixpkgs.nixlore.dev>
-In-Reply-To: <172058.rc873133100@nixpkgs.nixlore.dev>
-References: <172058@nixpkgs.nixlore.dev> <172058.rc873133100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: add git-jump to PATH
+Date: Sun, 15 May 2022 21:24:45 +0000
+Message-ID: <172091.c1127039556@nixpkgs.nixlore.dev>
+In-Reply-To: <172091@nixpkgs.nixlore.dev>
+References: <172091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172058#discussion_r873168530
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172091#issuecomment-1127039556
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/_1password.nix b/nixos/modules/programs/_1password.nix
-> @@ -8,19 +8,16 @@ let
->  
->  in
->  {
-> +  imports = [
-> +    (mkRemovedOptionModule [ "programs" "_1password" "gid" ] ''
-> +      A preallocated GID would be used instead.
+> IMO it's wrong. I'd prefer if we'd stop doing that.
 
-See https://github.com/NixOS/nixpkgs/pull/172058#discussion_r873168425
+Whats wrong about this? If we have the files hidden deeply in ``share`` we can also add a symlink to bin. Not like its going to break something.
+
+> Those tools aren't part of a normal installation and it isn't that inconvenient to add them to `$PATH`, if necessary.
+
+The completion script is also not part of the standard installation and installed by many distributions from contrib.
+
+---
+
+Can we please move this discussion to another place? It is unlikely that we are going to remove everything from contrib in this PR.
