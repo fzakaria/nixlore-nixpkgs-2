@@ -1,19 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xfce4-dev-tools: add hook properly
-Date: Sun, 15 May 2022 21:30:13 +0000
-Message-ID: <173065.c1127042501@nixpkgs.nixlore.dev>
-In-Reply-To: <173065@nixpkgs.nixlore.dev>
-References: <173065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folly: fix build
+Date: Sun, 15 May 2022 21:33:44 +0000
+Message-ID: <173111.r973252778@nixpkgs.nixlore.dev>
+In-Reply-To: <173111@nixpkgs.nixlore.dev>
+References: <173111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173065#issuecomment-1127042501
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173111#pullrequestreview-973252778
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying to understand the need for this PR:
+Approved.
 
-[`xfce4-dev-tools`](https://gitlab.xfce.org/xfce/xfce4-dev-tools) is a set of autoconf macros and scripts to augment app build systems. Generally it is used as a build time dependence. Therefore the `xdtEnvHook` setup hook, which  just sets the environment variable `ACLOCAL_PATH` (to take into account the macros provided by the package), is needed only at build time and should be set with `addEnvHooks "$hostOffset"`.
-
-Is that right?
+Reviewed-by: wamserma <wamserma@users.noreply.github.com>
