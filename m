@@ -1,20 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.geocachingapi: 0.2.1 -> 0.2.2
-Date: Sun, 15 May 2022 22:07:52 +0000
-Message-ID: <173203.c1127059136@nixpkgs.nixlore.dev>
-In-Reply-To: <173203@nixpkgs.nixlore.dev>
-References: <173203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] j: 902-release-b -> 904-beta-c
+Date: Sun, 15 May 2022 22:17:51 +0000
+Message-ID: <173164.rc873235412@nixpkgs.nixlore.dev>
+In-Reply-To: <173164.rc873200819@nixpkgs.nixlore.dev>
+References: <173164@nixpkgs.nixlore.dev> <173164.rc873200819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173203#issuecomment-1127059136
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173164#discussion_r873235412
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 173203` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/interpreters/j/default.nix b/pkgs/development/interpreters/j/default.nix
+> @@ -1,40 +1,42 @@
+> [...]
+> -  doCheck = true;
+> -
+> -  # Causes build failure due to warning
+> -  hardeningDisable = lib.optional stdenv.cc.isClang "strictoverflow";
+> +  platform =
+> +    if (stdenv.isAarch32 || stdenv.isAarch64) then "raspberry"
+> +    else if stdenv.isLinux then "linux"
+> +    else if stdenv.isDarwin then "darwin"
 
-  2 packages built:
-
-- python310Packages.geocachingapi
-- python39Packages.geocachingapi
+If this is the case, then what? raspberry is irrelevant?
+In any case Borg built both linux intel and arm 64 bits.
