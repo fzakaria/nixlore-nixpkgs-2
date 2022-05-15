@@ -1,48 +1,15 @@
-From: "nixpkgs-upkeep-bot" <skainsworth@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscodium: 1.66.2 -> 1.67.1
-Date: Sun, 15 May 2022 00:24:05 +0000
-Message-ID: <173074.patch.21f9e5c728fb@nixpkgs.nixlore.dev>
-In-Reply-To: <173074@nixpkgs.nixlore.dev>
-References: <173074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.seaborn: skip overly-strict-precision tests on non-x86
+Date: Sun, 15 May 2022 00:45:11 +0000
+Message-ID: <173073.c1126834078@nixpkgs.nixlore.dev>
+In-Reply-To: <173073@nixpkgs.nixlore.dev>
+References: <173073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173074/commits/21f9e5c728fb9342724804fbdd66b3e6bd938413
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173073#issuecomment-1126834078
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscodium.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index 633688567aea..9fde99f3f58a 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -14,11 +14,11 @@ let
-   archive_fmt = if stdenv.isDarwin then "zip" else "tar.gz";
- 
-   sha256 = {
--    x86_64-linux = "1i76ix318y6b2dcfnisg13bp5d7nzvcx7zcpl94mkrn974db30pn";
--    x86_64-darwin = "1qk1vykl838vwsffyjpazx7x9ajwxczpgz5vhch16iikfz2vh1vk";
--    aarch64-linux = "13jifiqn2v17d6vwacq6aib1lzyp2021kjdswkp7wpx6ck5lkm21";
--    aarch64-darwin = "1jgmvw52hp2zfvk6z51yni4vn7wfq63gsih42mzadg5a1b2fr9rx";
--    armv7l-linux = "1zhriscsmfcsagsp2ds0fn316fybs5f2f2r3w5q29jwczgcnlam4";
-+    x86_64-linux = "0hsq3b8j58xjl8pkrd5x3qh0lsl9gwbd9wgvhzlnx2h94iasr1v5";
-+    x86_64-darwin = "04fbl8kp3af7xcicx17ay2piwy4y3yiyn9723hlmmf7s359rr1wn";
-+    aarch64-linux = "0jljsa61zr3symfdsjx9jj4s3y1kqslxh8gc1gqx45zlm5rzr7k8";
-+    aarch64-darwin = "1swkc0qb1xif8hj6cjp3jq1iqdfqsa681hhp7mxvrpqg0i2zppk3";
-+    armv7l-linux = "1ssbdc4b11xmd45m7bzhdh6szx331pzah2mjpqjg7cz3ray3xvwy";
-   }.${system};
- 
-   sourceRoot = if stdenv.isDarwin then "" else ".";
-@@ -28,7 +28,7 @@ in
- 
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.66.2";
-+    version = "1.67.1";
-     pname = "vscodium";
- 
-     executableName = "codium";
+@ofborg build python39Packages.seaborn
