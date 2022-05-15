@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpPPPoE: support cross compile
-Date: Sun, 15 May 2022 20:16:41 +0000
-Message-ID: <172773.merged.1652645801@nixpkgs.nixlore.dev>
-In-Reply-To: <172773@nixpkgs.nixlore.dev>
-References: <172773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-ld: 1.0.0 -> 1.0.2
+Date: Sun, 15 May 2022 20:18:50 +0000
+Message-ID: <173034.r973226699@nixpkgs.nixlore.dev>
+In-Reply-To: <173034@nixpkgs.nixlore.dev>
+References: <173034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172773
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173034#pullrequestreview-973226699
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c5c1c620799e2583aa9b10a0f5c299ec5abac90.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
