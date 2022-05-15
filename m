@@ -1,15 +1,21 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.browser-cookie3: 0.14.0 -> 0.14.1
-Date: Sun, 15 May 2022 08:26:47 +0000
-Message-ID: <173107.merged.1652603207@nixpkgs.nixlore.dev>
-In-Reply-To: <173107@nixpkgs.nixlore.dev>
-References: <173107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.timetagger: use correct interpreter
+Date: Sun, 15 May 2022 08:29:13 +0000
+Message-ID: <173101.c1126886056@nixpkgs.nixlore.dev>
+In-Reply-To: <173101@nixpkgs.nixlore.dev>
+References: <173101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173101#issuecomment-1126886056
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a002013af23fdeee4351e459f7ab4f6b666c54c.
+Result of `nixpkgs-review pr 173101` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- python310Packages.timetagger
+- python39Packages.timetagger
+- timetagger
