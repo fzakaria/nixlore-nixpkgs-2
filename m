@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "neilmayhew" <neilmayhew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib: add callLocklessFlake
-Date: Sun, 15 May 2022 19:50:24 +0000
-Message-ID: <167947.c1127011095@nixpkgs.nixlore.dev>
-In-Reply-To: <167947@nixpkgs.nixlore.dev>
-References: <167947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] haskellPackages: update stackage and hackage
+Date: Sun, 15 May 2022 19:55:34 +0000
+Message-ID: <168049.c1127012803@nixpkgs.nixlore.dev>
+In-Reply-To: <168049@nixpkgs.nixlore.dev>
+References: <168049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167947#issuecomment-1127011095
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168049#issuecomment-1127012803
+X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Usually, Nixpkgs cares about a strict subset of stable features of (non-latest, because all the interwoven release cycles) stable Nix. There are useful things easily doable in Nix but not expected to be done in Nixpkgs.
+I've created an upstream [PR](https://github.com/chrisdone/jl/pull/23) for `jl`.
