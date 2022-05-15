@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.huggingface-hub: 0.4.0 -> 0.5.1
-Date: Sat, 14 May 2022 11:08:18 +0000
-Message-ID: <167944.closed.1652526498@nixpkgs.nixlore.dev>
-In-Reply-To: <167944@nixpkgs.nixlore.dev>
-References: <167944@nixpkgs.nixlore.dev>
+Subject: Re: logseq 0.6.5 error with auto git commit
+Date: Sun, 15 May 2022 03:22:34 +0000
+Message-ID: <167967.c1126851221@nixpkgs.nixlore.dev>
+In-Reply-To: <167967@nixpkgs.nixlore.dev>
+References: <167967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167944
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167967#issuecomment-1126851221
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This should be fixed now that #172270 has landed!
