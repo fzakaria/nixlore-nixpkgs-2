@@ -1,52 +1,45 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] buildMozillaMach: Update native python env var
-Date: Sun, 15 May 2022 01:31:49 +0000
-Message-ID: <173079.patch.a179998a0609@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] epgstation: move node-pre-gyp and node-gyp-build to buildInputs
+Date: Sun, 15 May 2022 01:31:50 +0000
+Message-ID: <173079.patch.834477e4d43f@nixpkgs.nixlore.dev>
 In-Reply-To: <173079@nixpkgs.nixlore.dev>
 References: <173079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173079/commits/a179998a0609adb6bd92cfc5d5f4324b99ce2871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173079/commits/834477e4d43f45bf34f52804015783298e4e2ff1
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With Firefox 100.0 the following deprecation warning comes up:
-
-> The "MACH_USE_SYSTEM_PYTHON" environment variable is deprecated,
-> please unset it or replace it with either
-> "MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE=system" or
-> "MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE=none"
-
-And since we want to continue using our own python we're going for the
-system value when the version is at least 100.0.
 ---
- .../networking/browsers/firefox/common.nix             | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/applications/video/epgstation/default.nix | 2 +-
+ pkgs/development/node-packages/default.nix     | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 5fda096ee1d3..25eb34c95e82 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -238,13 +238,17 @@ buildStdenv.mkDerivation ({
-     # Set consistent remoting name to ensure wmclass matches with desktop file
-     export MOZ_APP_REMOTINGNAME="${binaryName}"
+diff --git a/pkgs/applications/video/epgstation/default.nix b/pkgs/applications/video/epgstation/default.nix
+index c93c0f94fa9b..323b22c7883d 100644
+--- a/pkgs/applications/video/epgstation/default.nix
++++ b/pkgs/applications/video/epgstation/default.nix
+@@ -42,7 +42,7 @@ let
+     production = false;
  
--    # Use our own python
--    export MACH_USE_SYSTEM_PYTHON=1
--
-     # AS=as in the environment causes build failure
-     # https://bugzilla.mozilla.org/show_bug.cgi?id=1497286
-     unset AS
+     buildInputs = [ bash ];
+-    nativeBuildInputs = drv.nativeBuildInputs ++ [
++    nativeBuildInputs = (drv.nativeBuildInputs or [ ]) ++ [
+       makeWrapper
+     ];
  
-+  '' + lib.optionalString (lib.versionAtLeast version "100.0") ''
-+    # Use our own python
-+    export MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE=system
-+  '' + lib.optionalString (lib.versionOlder version "100.0") ''
-+    # Use our own python
-+    export MACH_USE_SYSTEM_PYTHON=1
-+
-   '' + lib.optionalString (lib.versionAtLeast version "95.0") ''
-     # RBox WASM Sandboxing
-     export WASM_CC=${pkgsCross.wasi32.stdenv.cc}/bin/${pkgsCross.wasi32.stdenv.cc.targetPrefix}cc
+diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+index e65802f68339..afeb5e35f2c8 100644
+--- a/pkgs/development/node-packages/default.nix
++++ b/pkgs/development/node-packages/default.nix
+@@ -119,7 +119,7 @@ let
+     # NOTE: this is a stub package to fetch npm dependencies for
+     # ../../applications/video/epgstation
+     epgstation = super."epgstation-../../applications/video/epgstation".override (drv: {
+-      nativeBuildInputs = [ self.node-pre-gyp self.node-gyp-build ];
++      buildInputs = [ self.node-pre-gyp self.node-gyp-build ];
+       meta = drv.meta // {
+         platforms = pkgs.lib.platforms.none;
+       };
