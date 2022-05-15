@@ -1,15 +1,15 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal: 1.15.0 -> 1.16.2
-Date: Sun, 15 May 2022 06:36:58 +0000
-Message-ID: <173091.c1126871258@nixpkgs.nixlore.dev>
-In-Reply-To: <173091@nixpkgs.nixlore.dev>
-References: <173091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gst-python: use correct interpreter
+Date: Sun, 15 May 2022 06:40:58 +0000
+Message-ID: <173103.merged.1652596858@nixpkgs.nixlore.dev>
+In-Reply-To: <173103@nixpkgs.nixlore.dev>
+References: <173103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173091#issuecomment-1126871258
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173103
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test
+Merged into master as 85164f1bee3b6850fa9dc3206f8192880172001b.
