@@ -1,17 +1,19 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folly: fix build
-Date: Sun, 15 May 2022 21:13:29 +0000
-Message-ID: <173111.c1127035416@nixpkgs.nixlore.dev>
-In-Reply-To: <173111@nixpkgs.nixlore.dev>
-References: <173111@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_networkmanager:_1.36.4_=E2=86=92_1.38.0?=
+Date: Sun, 15 May 2022 21:17:02 +0000
+Message-ID: <173195.r973242979@nixpkgs.nixlore.dev>
+In-Reply-To: <173195@nixpkgs.nixlore.dev>
+References: <173195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173111#issuecomment-1127035416
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173195#pullrequestreview-973242979
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can also add "aarch64-linux" to the list of supported platforms.
+Approved.
 
-Rebased and added aarch64-linux to the list of supported platforms.
+News look reasonable, did not test.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
