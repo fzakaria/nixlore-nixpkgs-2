@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kmscube: pull upstream fix for -fno-common toolchains
-Date: Sun, 15 May 2022 16:03:00 +0000
-Message-ID: <173158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kmscube: pull upstream fix for -fno-common toolchains
+Date: Sun, 15 May 2022 16:03:01 +0000
+Message-ID: <173158.patch.e58ce95275ec@nixpkgs.nixlore.dev>
+In-Reply-To: <173158@nixpkgs.nixlore.dev>
+References: <173158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173158/commits/e58ce95275ecb4db0b544892f0983309ccc13b3d
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +16,33 @@ Without the change build against upstream gcc-10 fails as:
 
     ld: kmscube-cube-tex.o:/build/kmscube-9dcce71/cube-tex.c:48: multiple definition of `gl';
       kmscube-cube-smooth.o:/build/kmscube-9dcce71/cube-smooth.c:40: first defined here
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173158
-base-commit: f3194760f1e6f5e5e92d8a4302bc58b80e399ba7
+ pkgs/os-specific/linux/kmscube/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kmscube/default.nix b/pkgs/os-specific/linux/kmscube/default.nix
+index 53b4cd60fb1c..b9da37901700 100644
+--- a/pkgs/os-specific/linux/kmscube/default.nix
++++ b/pkgs/os-specific/linux/kmscube/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchgit, autoreconfHook, libdrm, libX11, libGL, mesa, pkg-config }:
++{ lib, stdenv, fetchgit, fetchpatch, autoreconfHook, libdrm, libX11, libGL, mesa, pkg-config }:
+ 
+ stdenv.mkDerivation {
+   pname = "kmscube";
+@@ -10,6 +10,15 @@ stdenv.mkDerivation {
+     sha256 = "1q5b5yvyfj3127385mp1bfmcbnpnbdswdk8gspp7g4541xk4k933";
+   };
+ 
++  patches = [
++    # Pull upstream patch for -fno-common toolchains.
++    (fetchpatch {
++      name = "fno-common.patch";
++      url = "https://gitlab.freedesktop.org/mesa/kmscube/-/commit/908ef39864442c0807954af5d3f88a3da1a6f8a5.patch";
++      sha256 = "1gxn3b50mvjlc25234839v5z29r8fd9di4176a3yx4gbsz8cc5vi";
++    })
++  ];
++
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+   buildInputs = [ libdrm libX11 libGL mesa ];
+ 
