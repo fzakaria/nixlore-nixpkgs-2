@@ -1,23 +1,15 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerotierone: 1.8.4 -> 1.8.9
-Date: Sun, 15 May 2022 12:47:25 +0000
-Message-ID: <171698.rc873164508@nixpkgs.nixlore.dev>
-In-Reply-To: <171698.rc873119245@nixpkgs.nixlore.dev>
-References: <171698@nixpkgs.nixlore.dev> <171698.rc873119245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nextcloud24: init at 24.0.0
+Date: Sun, 15 May 2022 18:09:45 +0000
+Message-ID: <171736.c1126989156@nixpkgs.nixlore.dev>
+In-Reply-To: <171736@nixpkgs.nixlore.dev>
+References: <171736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171698#discussion_r873164508
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171736#issuecomment-1126989156
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/zerotierone/default.nix b/pkgs/tools/networking/zerotierone/default.nix
-> @@ -20,9 +42,22 @@ stdenv.mkDerivation rec {
->        --replace 'armv5' 'armv6'
->    '';
->  
-> +  cargoDeps = rustPlatform.importCargoLock { inherit lockFile; };
-
-it does! :+1:
-(and I'd like to understand why, academically)
+Is it safe to upgrade from 23 to 24 ? Like won't the database schema for Nextcloud be changed and rolling back using generation on NixOS would still fail, should backups be made before ?
