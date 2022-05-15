@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.tensorflow-metadata: 1.7.0 -> 1.8.0
-Date: Sat, 14 May 2022 23:56:50 +0000
-Message-ID: <172333.merged.1652572610@nixpkgs.nixlore.dev>
-In-Reply-To: <172333@nixpkgs.nixlore.dev>
-References: <172333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.stripe: 2.76.0 -> 3.0.0
+Date: Sun, 15 May 2022 00:01:46 +0000
+Message-ID: <172292.merged.1652572906@nixpkgs.nixlore.dev>
+In-Reply-To: <172292@nixpkgs.nixlore.dev>
+References: <172292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172292
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2475c14f8696e6df73c4149bafb9e7c8ac28aab0.
+Merged into master as 8510afec94e91129293a98b49e3b0165b8f56d9d.
