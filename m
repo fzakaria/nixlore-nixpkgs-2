@@ -1,17 +1,25 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folly: fix build
-Date: Sun, 15 May 2022 09:31:19 +0000
-Message-ID: <173111.r973148899@nixpkgs.nixlore.dev>
-In-Reply-To: <173111@nixpkgs.nixlore.dev>
-References: <173111@nixpkgs.nixlore.dev>
+Subject: [Packaging Request] Shipwrite / Ocarina of Time
+Date: Sun, 15 May 2022 09:37:47 +0000
+Message-ID: <173119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173111#pullrequestreview-973148899
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173119
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+This is a PC Port of The Legend of Zelda: Ocarina of Time from the Nintendo 64.
 
-Reviewed-by: wamserma <wamserma@users.noreply.github.com>
+**Metadata**
+
+* homepage URL: https://github.com/HarbourMasters/Shipwright
+* source URL: https://github.com/HarbourMasters/Shipwright
+* license: (so far as I can tell) MIT except for Fast3D which seems to require not sharing compiled binaries.
+More info: https://github.com/HarbourMasters/Shipwright/issues/31
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/173119
