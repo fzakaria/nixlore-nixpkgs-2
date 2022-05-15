@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyberchef: init at 9.37.3
-Date: Sun, 15 May 2022 11:13:20 +0000
-Message-ID: <168222.rc873152107@nixpkgs.nixlore.dev>
-In-Reply-To: <168222.rc872952385@nixpkgs.nixlore.dev>
-References: <168222@nixpkgs.nixlore.dev> <168222.rc872952385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-consul-exporter: 0.7.1 -> 0.8.0
+Date: Sun, 15 May 2022 15:49:18 +0000
+Message-ID: <168078.merged.1652629758@nixpkgs.nixlore.dev>
+In-Reply-To: <168078@nixpkgs.nixlore.dev>
+References: <168078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168222#discussion_r873152107
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168078
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/cyberchef/generate.sh b/pkgs/tools/misc/cyberchef/generate.sh
-> @@ -0,0 +1,21 @@
-> +#!/usr/bin/env nix-shell
-> +#! nix-shell -i bash -p nodePackages.node2nix jq gnutar gzip curl moreutils
-> +set -euo pipefail
-> +
-> +VERSION=9.37.3
-> +
-
-Can we make it work though?
+Merged into master as 782b483c9679d45f1941706947fc0cf88f382ef3.
