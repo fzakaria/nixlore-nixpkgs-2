@@ -1,43 +1,116 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "Michael Livshin" <repo@cmm.kakpryg.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zerotierone: 1.8.4 -> 1.8.9
-Date: Sun, 15 May 2022 12:19:22 +0000
-Message-ID: <173142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zerotierone: 1.8.4 -> 1.8.9
+Date: Sun, 15 May 2022 12:19:23 +0000
+Message-ID: <173142.patch.d42fd31f1837@nixpkgs.nixlore.dev>
+In-Reply-To: <173142@nixpkgs.nixlore.dev>
+References: <173142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173142/commits/d42fd31f18375219239e2ca64ed789e05e9cb161
 X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-ZerotierOne hasn't been refreshed in Nixpkgs for quite a while, and the updates since then promise some serious connection stability improvements.
-
-Note that meanwhile ZerotierOne also grew SSO support written in Rust, so the change has to reflect that. I also took this opportunity to get rid of rec in the derivation.
-
-###### Things done
-
-- Built on platform(s)
-  - [v ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ v] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173142
-base-commit: d595d207baa598ca62a2da003a96510529fec9e4
+ pkgs/tools/networking/zerotierone/default.nix | 64 ++++++++++++++-----
+ 1 file changed, 49 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/tools/networking/zerotierone/default.nix b/pkgs/tools/networking/zerotierone/default.nix
+index 3062befe2d3b..5a9239e2737c 100644
+--- a/pkgs/tools/networking/zerotierone/default.nix
++++ b/pkgs/tools/networking/zerotierone/default.nix
+@@ -1,15 +1,37 @@
+-{ lib, stdenv, buildPackages, fetchFromGitHub, openssl, lzo, zlib, iproute2, ronn }:
++{ lib
++, stdenv
++, rustPlatform
++, fetchFromGitHub
++, fetchurl
+ 
+-stdenv.mkDerivation rec {
++, buildPackages
++, iproute2
++, lzo
++, openssl
++, pkg-config
++, ronn
++, zlib
++}:
++
++let
+   pname = "zerotierone";
+-  version = "1.8.4";
++  version = "1.8.9";
+ 
+   src = fetchFromGitHub {
+     owner = "zerotier";
+     repo = "ZeroTierOne";
+     rev = version;
+-    sha256 = "sha256-aM0FkcrSd5dEJVdJryIGuyWNFwvKH0SBfOuy4dIMK4A=";
++    sha256 = "sha256-N1VqzjaFJRJiSG4qHqRy4Fs8TlkUqyDoq0/3JQdGwfA=";
++  };
++in stdenv.mkDerivation {
++  inherit pname version src;
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    src = "${src}/zeroidc";
++    name = "${pname}-${version}";
++    sha256 = "sha256-PDsJtz279P2IpgiL0T92IbcANeGSUnGKhEH1dj9VtbM=";
+   };
++  postPatch = "cp ${src}/zeroidc/Cargo.lock Cargo.lock";
+ 
+   preConfigure = ''
+     patchShebangs ./doc/build.sh
+@@ -20,9 +42,19 @@ stdenv.mkDerivation rec {
+       --replace 'armv5' 'armv6'
+   '';
+ 
+-
+-  nativeBuildInputs = [ ronn ];
+-  buildInputs = [ openssl lzo zlib iproute2 ];
++  nativeBuildInputs = [
++    pkg-config
++    ronn
++    rustPlatform.cargoSetupHook
++    rustPlatform.rust.cargo
++    rustPlatform.rust.rustc
++  ];
++  buildInputs = [
++    iproute2
++    lzo
++    openssl
++    zlib
++  ];
+ 
+   enableParallelBuilding = true;
+ 
+@@ -30,18 +62,20 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
+   checkPhase = ''
++    runHook preCheck
+     ./zerotier-selftest
++    runHook postCheck
+   '';
+ 
+-  installPhase = ''
+-    install -Dt "$out/bin/" zerotier-one
+-    ln -s $out/bin/zerotier-one $out/bin/zerotier-idtool
+-    ln -s $out/bin/zerotier-one $out/bin/zerotier-cli
++  installFlags = [ "DESTDIR=$$out/upstream" ];
++
++  postInstall = ''
++    mv $out/upstream/usr/sbin $out/bin
++
++    mkdir -p $man/share
++    mv $out/upstream/usr/share/man $man/share/man
+ 
+-    mkdir -p $man/share/man/man8
+-    for cmd in zerotier-one.8 zerotier-cli.1 zerotier-idtool.1; do
+-      cat doc/$cmd | gzip -9n > $man/share/man/man8/$cmd.gz
+-    done
++    rm -rf $out/upstream
+   '';
+ 
+   outputs = [ "out" "man" ];
