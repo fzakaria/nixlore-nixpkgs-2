@@ -1,27 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nnpdf: init at 4.0.4
-Date: Sun, 15 May 2022 17:46:02 +0000
-Message-ID: <173156.rc873202003@nixpkgs.nixlore.dev>
-In-Reply-To: <173156.patch.ba683b36bae5@nixpkgs.nixlore.dev>
-References: <173156@nixpkgs.nixlore.dev> <173156.patch.ba683b36bae5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: start deprecating non-list configureFlags
+Date: Sun, 15 May 2022 17:46:50 +0000
+Message-ID: <173172.r973200139@nixpkgs.nixlore.dev>
+In-Reply-To: <173172@nixpkgs.nixlore.dev>
+References: <173172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173156#discussion_r873202003
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173172#pullrequestreview-973200139
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -5719,6 +5719,10 @@ in {
->  
->    nltk = callPackage ../development/python-modules/nltk { };
->  
-> +  nnpdf = toPythonModule (pkgs.nnpdf.override {
-> +    python3 = python;
+Approved.
 
-If I remember correctly only
-```suggestion
-    python3 = self.python;
-```
-works.
+Woo!!
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
