@@ -1,39 +1,57 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goreplay: 1.1.0 -> 1.3.3
-Date: Sun, 15 May 2022 09:53:44 +0000
-Message-ID: <173125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goreplay: 1.1.0 -> 1.3.3
+Date: Sun, 15 May 2022 09:53:45 +0000
+Message-ID: <173125.patch.6a836ddfa1e3@nixpkgs.nixlore.dev>
+In-Reply-To: <173125@nixpkgs.nixlore.dev>
+References: <173125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173125/commits/6a836ddfa1e388a5724f76e6320c2dbaa2277322
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173125
-base-commit: 81626bf4a8b0acf829a267406b7958c2cce0407e
+ pkgs/tools/networking/goreplay/default.nix | 23 ++++++++++++----------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/tools/networking/goreplay/default.nix b/pkgs/tools/networking/goreplay/default.nix
+index 14d0a16366ba..dab5bee882c1 100644
+--- a/pkgs/tools/networking/goreplay/default.nix
++++ b/pkgs/tools/networking/goreplay/default.nix
+@@ -1,21 +1,24 @@
+-{ lib, buildGoPackage, fetchFromGitHub, libpcap }:
++{ lib, buildGoModule, fetchFromGitHub, libpcap }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "goreplay";
+-  version = "1.1.0";
+-  rev = "v${version}";
+-
+-  goPackagePath = "github.com/buger/goreplay";
++  version = "1.3.3";
+ 
+   src = fetchFromGitHub {
+-    inherit rev;
+-    owner  = "buger";
+-    repo   = "goreplay";
+-    sha256 = "07nsrx5hwmk6l8bqp48gqk40i9bxf0g4fbmpqbngx6j5f7lpbk2n";
++    owner = "buger";
++    repo = "goreplay";
++    rev = version;
++    sha256 = "sha256-FiY9e5FgpPu+K8eoO8TsU3xSaSoPPDxYEu0oi/S8Q1w=";
+   };
+ 
++  vendorSha256 = "sha256-jDMAtcq3ZowFdky5BdTkVNxq4ltkhklr76nXYJgGALg=";
++
++  ldflags = [ "-s" "-w" ];
++
+   buildInputs = [ libpcap ];
+ 
++  doCheck = false;
++
+   meta = {
+     homepage = "https://github.com/buger/goreplay";
+     license = lib.licenses.lgpl3Only;
