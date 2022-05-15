@@ -1,17 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add exec, eachSystem, mkApp functions
-Date: Sun, 15 May 2022 08:59:13 +0000
-Message-ID: <173006.c1126890152@nixpkgs.nixlore.dev>
-In-Reply-To: <173006@nixpkgs.nixlore.dev>
-References: <173006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitsign: init at 0.1.0
+Date: Sun, 15 May 2022 09:06:19 +0000
+Message-ID: <173047.c1126891270@nixpkgs.nixlore.dev>
+In-Reply-To: <173047@nixpkgs.nixlore.dev>
+References: <173047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173006#issuecomment-1126890152
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173047#issuecomment-1126891270
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `eachSystem` function is copied from flake-utils, this allows hundreds if not thousands of flakes to remove `flake-utils` as a dependency
+Result of `nixpkgs-review pr 173047` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-And here's me thinking flakes was about allowing to depend on Nix expressions outside of nixpkgs…
+  1 package built:
+
+- gitsign
