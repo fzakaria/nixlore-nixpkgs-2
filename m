@@ -1,17 +1,21 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "lib: init flakes.nix"
-Date: Sun, 15 May 2022 09:28:53 +0000
-Message-ID: <173093.r973148600@nixpkgs.nixlore.dev>
-In-Reply-To: <173093@nixpkgs.nixlore.dev>
-References: <173093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant: support powerwall component
+Date: Sun, 15 May 2022 09:29:57 +0000
+Message-ID: <173083.c1126894535@nixpkgs.nixlore.dev>
+In-Reply-To: <173083@nixpkgs.nixlore.dev>
+References: <173083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173093#pullrequestreview-973148600
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173083#issuecomment-1126894535
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 173083` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+  3 packages built:
+
+- home-assistant-component-tests.powerwall
+- python310Packages.tesla-powerwall
+- python39Packages.tesla-powerwall
