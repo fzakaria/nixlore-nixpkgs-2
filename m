@@ -1,12 +1,12 @@
 From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.vaa: init at 0.2.1
-Date: Sun, 15 May 2022 12:05:52 +0000
-Message-ID: <173141.patch.55c1e633aa3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.deal-sover: init at 0.1.0
+Date: Sun, 15 May 2022 12:05:53 +0000
+Message-ID: <173141.patch.e763e37b49ab@nixpkgs.nixlore.dev>
 In-Reply-To: <173141@nixpkgs.nixlore.dev>
 References: <173141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173141/commits/55c1e633aa3e73a010fdf9ff5132ba1c6f61544c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173141/commits/e763e37b49ab6c8481335e42d4f9957ef0842637
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,83 +14,95 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
- .../python-modules/vaa/default.nix            | 56 +++++++++++++++++++
+ .../python-modules/deal-solver/default.nix    | 68 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/vaa/default.nix
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/development/python-modules/deal-solver/default.nix
 
-diff --git a/pkgs/development/python-modules/vaa/default.nix b/pkgs/development/python-modules/vaa/default.nix
+diff --git a/pkgs/development/python-modules/deal-solver/default.nix b/pkgs/development/python-modules/deal-solver/default.nix
 new file mode 100644
-index 000000000000..783cc7bd6811
+index 000000000000..d3101f73e540
 --- /dev/null
-+++ b/pkgs/development/python-modules/vaa/default.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/development/python-modules/deal-solver/default.nix
+@@ -0,0 +1,68 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
++, pythonOlder
 +, flit-core
++, z3
++, astroid
 +, pytestCheckHook
-+, cerberus
-+, django
-+, djangorestframework
-+, marshmallow
-+, pyschemes
-+, wtforms
-+, email_validator
++, hypothesis
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "vaa";
-+  version = "0.2.1";
++  pname = "deal-solver";
++  version = "0.1.0";
 +  format = "pyproject";
++  disabled = pythonOlder "3.6";
 +
 +  src = fetchFromGitHub {
 +    owner = "life4";
 +    repo = pname;
-+    rev = "refs/tags/v.${version}";
-+    hash = "sha256-24GTTJSZ55ejyHoWP1/S3DLTKvOolAJr9UhWoOm84CU=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-eSSyLBwPc0rrfew91nLBagYDD6aJRyx0cE9YTTSODI8=";
 +  };
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "requires = [\"flit\"]" "requires = [\"flit_core\"]" \
-+      --replace "build-backend = \"flit.buildapi\"" "build-backend = \"flit_core.buildapi\""
-+  '';
 +
 +  nativeBuildInputs = [
 +    flit-core
 +  ];
 +
-+  checkInputs = [
-+    pytestCheckHook
-+    cerberus
-+    django
-+    djangorestframework
-+    marshmallow
-+    pyschemes
-+    wtforms
-+    email_validator
++  postPatch = ''
++    # Use upstream z3 implementation
++    substituteInPlace pyproject.toml \
++      --replace "\"z3-solver\"," "" \
++      --replace "\"--cov=deal_solver\"," "" \
++      --replace "\"--cov-report=html\"," "" \
++      --replace "\"--cov-report=xml\"," "" \
++      --replace "\"--cov-report=term-missing:skip-covered\"," "" \
++      --replace "\"--cov-fail-under=100\"," ""
++  '';
++
++  propagatedBuildInputs = [
++    z3
++    astroid
 +  ];
 +
-+  pythonImportsCheck = [ "vaa" ];
++  checkInputs = [
++    pytestCheckHook
++    hypothesis
++  ];
++
++  disabledTests = [
++    # z3 assertion error
++    "test_expr_asserts_ok"
++  ];
++
++  disabledTestPaths = [
++    # regex matching seems flaky on tests
++    "tests/test_stdlib/test_re.py"
++  ];
++
++  pythonImportsCheck = [ "deal_solver" ];
 +
 +  meta = with lib; {
-+    description = "VAlidators Adapter makes validation by any existing validator with the same interface";
-+    homepage = "https://github.com/life4/vaa";
++    description = "Z3-powered solver (theorem prover) for deal";
++    homepage = "https://github.com/life4/deal-solver";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ gador ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c4bb6e3b7b12..9636b074eecd 100644
+index 9636b074eecd..c9df58326c92 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10762,6 +10762,8 @@ in {
-     inherit (pkgs.darwin.apple_sdk.frameworks) ApplicationServices CoreServices;
-   };
+@@ -2129,6 +2129,8 @@ in {
  
-+  vaa = callPackage ../development/python-modules/vaa { };
+   ddt = callPackage ../development/python-modules/ddt { };
+ 
++  deal-solver = callPackage ../development/python-modules/deal-solver { };
 +
-   validate-email = callPackage ../development/python-modules/validate-email { };
+   deap = callPackage ../development/python-modules/deap { };
  
-   validators = callPackage ../development/python-modules/validators { };
+   debian = callPackage ../development/python-modules/debian { };
