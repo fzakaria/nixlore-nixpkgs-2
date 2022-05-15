@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] noto-fonts: 2020-01-23 -> unstable-2022-04-25 and other changes
-Date: Sun, 15 May 2022 12:56:31 +0000
-Message-ID: <170355.rc873165626@nixpkgs.nixlore.dev>
-In-Reply-To: <170355.patch.2e65d949908f@nixpkgs.nixlore.dev>
-References: <170355@nixpkgs.nixlore.dev> <170355.patch.2e65d949908f@nixpkgs.nixlore.dev>
+Date: Sun, 15 May 2022 19:36:35 +0000
+Message-ID: <170355.rc873214706@nixpkgs.nixlore.dev>
+In-Reply-To: <170355.rc873165626@nixpkgs.nixlore.dev>
+References: <170355@nixpkgs.nixlore.dev> <170355.rc873165626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170355#discussion_r873165626
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170355#discussion_r873214706
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        python $analyzeScan
 > +        local out_ttf=$out/share/fonts/google-noto
 
-Fonts are no longer installed to the `truetype` subdirectory. This seems like it would break at least `koreader`.
+Freetype scans all subdirectories regardless of name so the directory names are arbitrary. koreader [uses Freetype](https://github.com/koreader/crengine/blob/master/crengine/src/lvfntman.cpp#L5011) so should work fine. Certainly Fedora doesn't bother with the truetype directory anymore, see e.g. [Droid sans](https://koji.fedoraproject.org/koji/rpminfo?rpmID=30381402). Also it would be misleading in this case to call them "truetype" since they are a mixture of opentype (otf) and variable TTFs.
+
+The more questionable aspect is whether koreader supports variable fonts. It seems to have the individual TTF file names names [hard-coded](https://github.com/koreader/koreader/blob/master/frontend/ui/font.lua#L39).  When I run koreader it crashes with the message ` frontend/ui/font.lua:353: attempt to index local 'face' (a nil value)`. This could be because it doesn't like the variable fonts I have installed.
