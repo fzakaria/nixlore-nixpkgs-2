@@ -1,19 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_networkmanager:_1.36.4_=E2=86=92_1.38.0?=
-Date: Sun, 15 May 2022 21:17:02 +0000
-Message-ID: <173195.r973242979@nixpkgs.nixlore.dev>
-In-Reply-To: <173195@nixpkgs.nixlore.dev>
-References: <173195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] j: 902-release-b -> 904-beta-c
+Date: Sun, 15 May 2022 21:26:36 +0000
+Message-ID: <173164.rc873229106@nixpkgs.nixlore.dev>
+In-Reply-To: <173164.rc873200819@nixpkgs.nixlore.dev>
+References: <173164@nixpkgs.nixlore.dev> <173164.rc873200819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173195#pullrequestreview-973242979
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173164#discussion_r873229106
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/interpreters/j/default.nix b/pkgs/development/interpreters/j/default.nix
+> @@ -1,40 +1,42 @@
+> [...]
+> -  doCheck = true;
+> -
+> -  # Causes build failure due to warning
+> -  hardeningDisable = lib.optional stdenv.cc.isClang "strictoverflow";
+> +  platform =
+> +    if (stdenv.isAarch32 || stdenv.isAarch64) then "raspberry"
+> +    else if stdenv.isLinux then "linux"
+> +    else if stdenv.isDarwin then "darwin"
 
-News look reasonable, did not test.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Okay!
