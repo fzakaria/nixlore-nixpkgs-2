@@ -1,17 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sony-headphones-client: patch gcc-20 support
-Date: Sun, 15 May 2022 18:43:18 +0000
-Message-ID: <173133.r973205067@nixpkgs.nixlore.dev>
-In-Reply-To: <173133@nixpkgs.nixlore.dev>
-References: <173133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpie: disable flaky tests
+Date: Sun, 15 May 2022 18:44:40 +0000
+Message-ID: <173171.r973205150@nixpkgs.nixlore.dev>
+In-Reply-To: <173171@nixpkgs.nixlore.dev>
+References: <173171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173133#pullrequestreview-973205067
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173171#pullrequestreview-973205150
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
