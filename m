@@ -1,79 +1,131 @@
-From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python3Packages.cirq-core: 0.13.1 -> 0.14.1
-Date: Sun, 15 May 2022 01:31:43 +0000
-Message-ID: <173079.patch.69626979493c@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] nixos/udev: compress all firmware if supported
+Date: Sun, 15 May 2022 01:31:44 +0000
+Message-ID: <173079.patch.8aa8e0ce7f13@nixpkgs.nixlore.dev>
 In-Reply-To: <173079@nixpkgs.nixlore.dev>
 References: <173079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173079/commits/69626979493cf104ef3f33f48c60d644915b54aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173079/commits/8aa8e0ce7f137fe329608efcbb3494a5e6a63f42
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cirq-core/default.nix      | 27 +++++--------------
- 1 file changed, 6 insertions(+), 21 deletions(-)
+This should be a significant disk space saving for most NixOS
+installations.  This method is a bit more complicated than doing it in
+the postInstall for the firmware derivations, but this way it's
+automatic, so each firmware package doesn't have to separately
+implement its compression.
 
-diff --git a/pkgs/development/python-modules/cirq-core/default.nix b/pkgs/development/python-modules/cirq-core/default.nix
-index 92045eb3e3ef..74f8e488fd92 100644
---- a/pkgs/development/python-modules/cirq-core/default.nix
-+++ b/pkgs/development/python-modules/cirq-core/default.nix
-@@ -30,7 +30,7 @@
+Currently, only xz compression is supported, but it's likely that
+future versions of Linux will additionally support zstd, so I've
+written the code in such a way that it would be very easy to implement
+zstd compression for those kernels when they arrive, falling back to
+xz for older (current) kernels.
+
+I chose the highest possible level of compression (xz -9) because even
+at this level, decompression time is negligible.  Here's how long it took
+to decompress every firmware file my laptop uses:
+
+	i915/kbl_dmc_ver1_04.bin                  	2ms
+	regulatory.db                             	4ms
+	regulatory.db.p7s                         	3ms
+	iwlwifi-7265D-29.ucode                    	62ms
+	9d71-GOOGLE-EVEMAX-0-tplg.bin             	22ms
+	intel/dsp_fw_kbl.bin                      	65ms
+	dsp_lib_dsm_core_spt_release.bin          	6ms
+	intel/ibt-hw-37.8.10-fw-22.50.19.14.f.bseq	7ms
+
+And since booting NixOS is a parallel process, it's unlikely (but
+difficult to measure) that the time to user interaction was held up at
+all by most of these.
+
+Fixes (partially?) #148197
+---
+ nixos/modules/services/hardware/udev.nix         |  7 ++++++-
+ .../kernel/compress-firmware-xz.nix              | 16 ++++++++++++++++
+ pkgs/build-support/kernel/modules-closure.sh     |  8 ++++++--
+ pkgs/top-level/all-packages.nix                  |  2 ++
+ 4 files changed, 30 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/build-support/kernel/compress-firmware-xz.nix
+
+diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
+index 2f3866171873..2e9deebbb74a 100644
+--- a/nixos/modules/services/hardware/udev.nix
++++ b/nixos/modules/services/hardware/udev.nix
+@@ -171,6 +171,11 @@ let
+       mv etc/udev/hwdb.bin $out
+     '';
  
- buildPythonPackage rec {
-   pname = "cirq-core";
--  version = "0.13.1";
-+  version = "0.14.1";
++  compressFirmware = if config.boot.kernelPackages.kernelAtLeast "5.3" then
++    pkgs.compressFirmwareXz
++  else
++    id;
++
+   # Udev has a 512-character limit for ENV{PATH}, so create a symlink
+   # tree to work around this.
+   udevPath = pkgs.buildEnv {
+@@ -267,7 +272,7 @@ in
+       '';
+       apply = list: pkgs.buildEnv {
+         name = "firmware";
+-        paths = list;
++        paths = map compressFirmware list;
+         pathsToLink = [ "/lib/firmware" ];
+         ignoreCollisions = true;
+       };
+diff --git a/pkgs/build-support/kernel/compress-firmware-xz.nix b/pkgs/build-support/kernel/compress-firmware-xz.nix
+new file mode 100644
+index 000000000000..56595131c891
+--- /dev/null
++++ b/pkgs/build-support/kernel/compress-firmware-xz.nix
+@@ -0,0 +1,16 @@
++{ runCommand }:
++
++firmware:
++
++runCommand "${firmware.name}-xz" {} ''
++  mkdir -p $out/lib
++  (cd ${firmware} && find lib/firmware -type d -print0) |
++      (cd $out && xargs -0 mkdir -v --)
++  (cd ${firmware} && find lib/firmware -type f -print0) |
++      (cd $out && xargs -0tP "$NIX_BUILD_CORES" -n1 \
++          sh -c 'xz -9c -T1 -C crc32 --lzma2=dict=2MiB "${firmware}/$1" > "$1.xz"' --)
++  (cd ${firmware} && find lib/firmware -type l) | while read link; do
++      target="$(readlink "${firmware}/$link")"
++      ln -vs -- "''${target/^${firmware}/$out}.xz" "$out/$link.xz"
++  done
++''
+diff --git a/pkgs/build-support/kernel/modules-closure.sh b/pkgs/build-support/kernel/modules-closure.sh
+index 3b3a38ea1d33..74bc490eb15c 100644
+--- a/pkgs/build-support/kernel/modules-closure.sh
++++ b/pkgs/build-support/kernel/modules-closure.sh
+@@ -81,8 +81,12 @@ for module in $(cat closure); do
+     for i in $(modinfo -b $kernel --set-version "$version" -F firmware $module | grep -v '^name:'); do
+         mkdir -p "$out/lib/firmware/$(dirname "$i")"
+         echo "firmware for $module: $i"
+-        cp "$firmware/lib/firmware/$i" "$out/lib/firmware/$i" 2>/dev/null \
+-            || echo "WARNING: missing firmware $i for module $module"
++        for name in "$i" "$i.xz" ""; do
++            [ -z "$name" ] && echo "WARNING: missing firmware $i for module $module"
++            if cp "$firmware/lib/firmware/$name" "$out/lib/firmware/$name" 2>/dev/null; then
++                break
++            fi
++        done
+     done
+ done
  
-   disabled = pythonOlder "3.6";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e89aa5c04a81..f1170aae20dc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -808,6 +808,8 @@ with pkgs;
+       sanitizers = [ ];
+     };
  
-@@ -38,32 +38,17 @@ buildPythonPackage rec {
-     owner = "quantumlib";
-     repo = "cirq";
-     rev = "v${version}";
--    sha256 = "sha256-MVfJ8iEeW8gFvCNTqrWfYpNNYuDAufHgcjd7Nh3qp8U=";
-+    sha256 = "sha256-cIDwV3IBXrTJ4jC1/HYmduY3tLe/f6wj8CWZ4cnThG8=";
-   };
- 
-   sourceRoot = "source/${pname}";
- 
--  patches = [
--    # present in upstream master - remove after 0.13.1
--    (fetchpatch {
--      name = "fix-test-tolerances.part-1.patch";
--      url = "https://github.com/quantumlib/Cirq/commit/eb1d9031e55d3c8801ea44abbb6a4132b2fc5126.patch";
--      sha256 = "0ka24v6dfxnap9p07ni32z9zccbmw0lbrp5mcknmpsl12hza98xm";
--      stripLen = 1;
--    })
--    (fetchpatch {
--      name = "fix-test-tolerances.part-2.patch";
--      url = "https://github.com/quantumlib/Cirq/commit/a28d601b2bcfc393336375c53e5915fd16455395.patch";
--      sha256 = "0k2dqsm4ydn6556d40kc8j04jgjn59z4wqqg1jn1r916a7yxw493";
--      stripLen = 1;
--    })
--  ];
--
-   postPatch = ''
-     substituteInPlace requirements.txt \
-       --replace "matplotlib~=3.0" "matplotlib" \
-       --replace "networkx~=2.4" "networkx" \
--      --replace "numpy~=1.16" "numpy"
-+      --replace "numpy~=1.16" "numpy" \
-+      --replace "sympy<1.10" "sympy"
-   '';
- 
-   propagatedBuildInputs = [
-@@ -93,9 +78,9 @@ buildPythonPackage rec {
-     freezegun
-   ];
- 
--  pytestFlagsArray = lib.optionals (!withContribRequires) [
-+  disabledTestPaths = lib.optionals (!withContribRequires) [
-     # requires external (unpackaged) libraries, so untested.
--    "--ignore=cirq/contrib/"
-+    "cirq/contrib/"
-   ];
-   disabledTests = [
-     "test_metadata_search_path" # tries to import flynt, which isn't in Nixpkgs
++  compressFirmwareXz = callPackage ../build-support/kernel/compress-firmware-xz.nix { };
++
+   makeModulesClosure = { kernel, firmware, rootModules, allowMissing ? false }:
+     callPackage ../build-support/kernel/modules-closure.nix {
+       inherit kernel firmware rootModules allowMissing;
