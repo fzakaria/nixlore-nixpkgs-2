@@ -1,15 +1,23 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acpica-tools: 20211217 -> 20220331
-Date: Sun, 15 May 2022 13:40:01 +0000
-Message-ID: <173076.merged.1652622001@nixpkgs.nixlore.dev>
-In-Reply-To: <173076@nixpkgs.nixlore.dev>
-References: <173076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inkcut: avoid dirty PYTHONPATH
+Date: Sun, 15 May 2022 13:43:44 +0000
+Message-ID: <173143.rc873171934@nixpkgs.nixlore.dev>
+In-Reply-To: <173143@nixpkgs.nixlore.dev>
+References: <173143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173076
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173143#discussion_r873171934
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05a1c9bc866071b4552bdbdf979dd2891d7a0f12.
+> diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
+> @@ -236,7 +236,7 @@ The `master` branch is the main development branch. It should only see non-break
+>  
+>  ### Staging branch {#submitting-changes-staging-branch}
+>  
+> -The `staging` branch is a development branch where mass-rebuilds go. It should only see non-breaking mass-rebuild commits. That means it is not to be used for testing, and changes must have been well tested already. If the branch is already in a broken state, please refrain from adding extra new breakages.
+> +The `staging` branch is a development branch where mass-rebuilds go. Mass rebuilds are commits that cause rebuilds for many packages, like more than 500 (or perhaps, if it's 'light' packages, 1000). It should only see non-breaking mass-rebuild commits. That means it is not to be used for testing, and changes must have been well tested already. If the branch is already in a broken state, please refrain from adding extra new breakages.
+
+Doesn't belong in this pr, please make a new pr so we can discuss it without blocking this one
