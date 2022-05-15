@@ -1,89 +1,50 @@
-From: "Alex Wied" <centromere@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] zcash: 4.7.0 -> 5.0.0
-Date: Sun, 15 May 2022 01:32:53 +0000
-Message-ID: <173079.patch.be92c8ae8a0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] mruby: 3.0.0 -> 3.1.0
+Date: Sun, 15 May 2022 01:32:54 +0000
+Message-ID: <173079.patch.55f51ff7c11e@nixpkgs.nixlore.dev>
 In-Reply-To: <173079@nixpkgs.nixlore.dev>
 References: <173079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173079/commits/be92c8ae8a0e0322a3cd70daf008b287fabd65a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173079/commits/55f51ff7c11ee02f625fb140617ff6e7cf72fbf7
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../blockchains/zcash/default.nix             | 30 +++++++++----------
- 1 file changed, 15 insertions(+), 15 deletions(-)
+ pkgs/development/compilers/mruby/default.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/zcash/default.nix b/pkgs/applications/blockchains/zcash/default.nix
-index a69393c2d2b1..5a72462b1425 100644
---- a/pkgs/applications/blockchains/zcash/default.nix
-+++ b/pkgs/applications/blockchains/zcash/default.nix
-@@ -1,18 +1,19 @@
- { rust, rustPlatform, stdenv, lib, fetchFromGitHub, fetchpatch, autoreconfHook
--, makeWrapper, cargo, pkg-config, curl, coreutils, boost178, db62, hexdump
--, libsodium, libevent, utf8cpp, util-linux, withDaemon ? true, withMining ? true
--, withUtils ? true, withWallet ? true, withZmq ? true, zeromq
-+, makeWrapper, cargo, pkg-config, curl, coreutils, boost179, db62, hexdump
-+, libsodium, libevent, testers, utf8cpp, util-linux, withDaemon ? true
-+, withMining ? true, withUtils ? true, withWallet ? true, withZmq ? true, zcash
-+, zeromq
- }:
+diff --git a/pkgs/development/compilers/mruby/default.nix b/pkgs/development/compilers/mruby/default.nix
+index 6651df5a2f06..f4b1c48d229d 100644
+--- a/pkgs/development/compilers/mruby/default.nix
++++ b/pkgs/development/compilers/mruby/default.nix
+@@ -1,24 +1,16 @@
+-{ lib, stdenv, ruby, bison, rake, fetchFromGitHub, fetchpatch }:
++{ lib, stdenv, ruby, bison, rake, fetchFromGitHub }:
  
- rustPlatform.buildRustPackage.override { stdenv = stdenv; } rec {
-   pname = "zcash";
--  version = "4.7.0";
-+  version = "5.0.0";
+ stdenv.mkDerivation rec {
+   pname = "mruby";
+-  version = "3.0.0";
++  version = "3.1.0";
  
    src = fetchFromGitHub {
-     owner = "zcash";
-     repo  = "zcash";
-     rev = "v${version}";
--    sha256 = "sha256-yF+/QepSiZwsdZydWjvxDIFeFyJbJyqZmCdMyQHmrzI=";
-+    sha256 = "sha256-5PlqFs2njqNeZgmNz0VKMWcRY5lPaF9oTsoh/uLEWi8=";
+     owner   = "mruby";
+     repo    = "mruby";
+     rev     = version;
+-    sha256  = "sha256-C3K7ZooaOMa+V2HjxwiKxrrMb7ffl4QAgPsftRtb60c=";
++    sha256  = "0gnzip7qfadnl0r1k8bpc9a6796sy503h77ggds02wrz7mpq32nf";
    };
  
-   prePatch = lib.optionalString stdenv.isAarch64 ''
-@@ -21,17 +22,10 @@ rustPlatform.buildRustPackage.override { stdenv = stdenv; } rec {
-       --replace "linker = \"aarch64-linux-gnu-gcc\"" ""
-   '';
- 
--  cargoPatches = [
+-  patches = [
 -    (fetchpatch {
--      url = "https://github.com/zcash/zcash/commit/61cd19a52d41d60c1987ecf269f7aa8e4d527310.diff";
--      sha256 = "sha256-/7T2yCSVlRN7qfFjrZlfBNMlbVHb/KRjtUBY2xFr0mo=";
+-      name = "CVE-2022-1212.patch";
+-      url = "https://github.com/mruby/mruby/commit/3cf291f72224715942beaf8553e42ba8891ab3c6.patch";
+-      sha256  = "1bl8wm6v7v18zgxqvm4kbn8g97a75phzrdah279xqw1qvplbd2w7";
 -    })
 -  ];
 -
--  cargoSha256 = "sha256-+BLfO5OnCBqQTIqMXKJdoPCRgtENa+m0WOHKG9gkdMk=";
-+  cargoSha256 = "sha256-eRRRjUbOieRC88wf+f1jAYvqGFmogBEla67NnImicEc=";
+   nativeBuildInputs = [ ruby bison rake ];
  
-   nativeBuildInputs = [ autoreconfHook cargo hexdump makeWrapper pkg-config ];
--  buildInputs = [ boost178 libevent libsodium utf8cpp ]
-+  buildInputs = [ boost179 libevent libsodium utf8cpp ]
-     ++ lib.optional withWallet db62
-     ++ lib.optional withZmq zeromq;
- 
-@@ -50,7 +44,7 @@ rustPlatform.buildRustPackage.override { stdenv = stdenv; } rec {
- 
-   configureFlags = [
-     "--disable-tests"
--    "--with-boost-libdir=${lib.getLib boost178}/lib"
-+    "--with-boost-libdir=${lib.getLib boost179}/lib"
-     "CXXFLAGS=-I${lib.getDev utf8cpp}/include/utf8cpp"
-     "RUST_TARGET=${rust.toRustTargetSpec stdenv.hostPlatform}"
-   ] ++ lib.optional (!withWallet) "--disable-wallet"
-@@ -63,6 +57,12 @@ rustPlatform.buildRustPackage.override { stdenv = stdenv; } rec {
-   # Requires hundreds of megabytes of zkSNARK parameters.
-   doCheck = false;
- 
-+  passthru.tests.version = testers.testVersion {
-+    package = zcash;
-+    command = "zcashd --version";
-+    version = "v${zcash.version}";
-+  };
-+
-   postInstall = ''
-     wrapProgram $out/bin/zcash-fetch-params \
-         --set PATH ${lib.makeBinPath [ coreutils curl util-linux ]}
+   # Necessary so it uses `gcc` instead of `ld` for linking.
