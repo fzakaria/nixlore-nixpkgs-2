@@ -1,70 +1,59 @@
-From: "Karl Hallsby" <karl@hallsby.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] octave: add patch for octave incorrectly failing on package builds
-Date: Sun, 15 May 2022 01:32:02 +0000
-Message-ID: <173079.patch.8399907be3c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] grafana: 8.5.1 -> 8.5.2
+Date: Sun, 15 May 2022 01:32:03 +0000
+Message-ID: <173079.patch.128644de072f@nixpkgs.nixlore.dev>
 In-Reply-To: <173079@nixpkgs.nixlore.dev>
 References: <173079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173079/commits/8399907be3c008b6e12863364d6f7848f52034b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173079/commits/128644de072fd63470da19d417e759819bcf59c5
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch comes from https://savannah.gnu.org/bugs/?func=detailitem&item_id=62436
+ChangeLog: https://github.com/grafana/grafana/releases/tag/v8.5.2
 ---
- .../interpreters/octave/default.nix           |  5 ++++
- .../octave/patches/bug62436.patch             | 27 +++++++++++++++++++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/interpreters/octave/patches/bug62436.patch
+ pkgs/servers/monitoring/grafana/default.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/interpreters/octave/default.nix b/pkgs/development/interpreters/octave/default.nix
-index 2fcdab95509e..ab2b6af9d5f9 100644
---- a/pkgs/development/interpreters/octave/default.nix
-+++ b/pkgs/development/interpreters/octave/default.nix
-@@ -119,6 +119,11 @@ let
-       sha256 = "sha256-1KnYHz9ntKbgfLeoDcsQrV6RdvzDB2LHCoFYCmS4sLY=";
-     };
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index 652f203460bc..c8cde641723f 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -1,8 +1,8 @@
+-{ lib, buildGoModule, fetchurl, fetchFromGitHub, nixosTests, tzdata, wire }:
++{ lib, buildGoModule, fetchurl, fetchFromGitHub, nixosTests, tzdata, wire, fetchpatch }:
  
-+    patches = [
-+      # https://savannah.gnu.org/bugs/?func=detailitem&item_id=62436
-+      ./patches/bug62436.patch
-+    ];
+ buildGoModule rec {
+   pname = "grafana";
+-  version = "8.5.1";
++  version = "8.5.2";
+ 
+   excludedPackages = [ "alert_webhook_listener" "clean-swagger" "release_publisher" "slow_proxy" "slow_proxy_mac" "macaron" ];
+ 
+@@ -10,14 +10,22 @@ buildGoModule rec {
+     rev = "v${version}";
+     owner = "grafana";
+     repo = "grafana";
+-    sha256 = "sha256-GwvJA+lcbUuVbzniDW6gYbxQO5uXSP6rjzgmcJ5YYxk=";
++    sha256 = "sha256-9m6fu+wwmKpw/ehAIfgLe5YzOqTP3BC6/9mUgLL9XS0=";
+   };
+ 
+   srcStatic = fetchurl {
+     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
+-    sha256 = "030zl5k8b4hcay06a2lvlmq8swbix88ii4gz9yd4kywcjy5vhnyf";
++    sha256 = "1gq0wyqpgc7crbz8cd4dnwixhx7chnmbl2di4zcqs26g8y30q7rj";
+   };
+ 
++  patches = [
++    # skip a flaky test, remove on the next update
++    (fetchpatch {
++      url = "https://github.com/grafana/grafana/commit/9e3a01a1bea3f4d5d99e53d55128d79160610349.patch";
++      sha256 = "sha256-rzZxNLn074JBb4DW3QC1zWNGe1uLGIlXvnjh60e8B3Q=";
++    })
++  ];
 +
-     buildInputs = [
-       readline
-       ncurses
-diff --git a/pkgs/development/interpreters/octave/patches/bug62436.patch b/pkgs/development/interpreters/octave/patches/bug62436.patch
-new file mode 100644
-index 000000000000..d9d7cfc30408
---- /dev/null
-+++ b/pkgs/development/interpreters/octave/patches/bug62436.patch
-@@ -0,0 +1,27 @@
-+# HG changeset patch
-+# User John Donoghue <john.donoghue@ieee.org>
-+# Date 1652358904 14400
-+#      Thu May 12 08:35:04 2022 -0400
-+# Branch stable
-+# Node ID 8c940cfcce257369677c09154da2aab2c56eaa79
-+# Parent  63710f3bd9811c2d206ac9e7b4f47cf06c47e153
-+* scripts/pkg/private/build.m: check configure and Makefile exist before trying to unlink them (Bug #62436)
-+
-+diff -r 63710f3bd981 -r 8c940cfcce25 scripts/pkg/private/build.m
-+--- a/scripts/pkg/private/build.m	Wed May 11 09:44:55 2022 -0700
-++++ b/scripts/pkg/private/build.m	Thu May 12 08:35:04 2022 -0400
-+@@ -77,8 +77,12 @@
-+     else
-+       arch_abi = getarch ();
-+       configure_make (desc, build_root, verbose);
-+-      unlink (fullfile (build_root, "src", "configure"));
-+-      unlink (fullfile (build_root, "src", "Makefile"));
-++      if exist (fullfile (build_root, "src", "configure"), "file")
-++        unlink (fullfile (build_root, "src", "configure"));
-++      endif
-++      if exist (fullfile (build_root, "src", "Makefile"), "file")
-++        unlink (fullfile (build_root, "src", "Makefile"));
-++      endif
-+     endif
-+     tar_name = [desc.name "-" desc.version "-" arch_abi ".tar"];
-+     tar_path = fullfile (builddir, tar_name);
+   vendorSha256 = "sha256-ZL+A6Sz0uHg7ZzYHmA4EU5ZxfRXBLyKglk135iQT600=";
+ 
+   nativeBuildInputs = [ wire ];
