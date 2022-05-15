@@ -1,15 +1,16 @@
-From: "elatov" <elatov@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fwbuilder fails to start on sway/wayland
-Date: Sun, 15 May 2022 03:33:36 +0000
-Message-ID: <171845.c1126852226@nixpkgs.nixlore.dev>
-In-Reply-To: <171845@nixpkgs.nixlore.dev>
-References: <171845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: add forSystems
+Date: Sun, 15 May 2022 13:56:25 +0000
+Message-ID: <171864.c1126947335@nixpkgs.nixlore.dev>
+In-Reply-To: <171864@nixpkgs.nixlore.dev>
+References: <171864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171845#issuecomment-1126852226
-X-GitHub-Login: elatov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171864#issuecomment-1126947335
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@anthr76 there was a change pushed last week, can you check if you no longer have to pass the `-p qt5.qtwayland` flag?
+With the same motivation as https://github.com/NixOS/nixpkgs/pull/173093#issue-1236188725 I'm closing this.
+The `lib` namespace is not a place for experimental features.
