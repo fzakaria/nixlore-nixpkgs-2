@@ -1,31 +1,43 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python39Packages.huggingface-hub: fix changelog url
-Date: Sun, 15 May 2022 01:31:35 +0000
-Message-ID: <173079.patch.557019af9103@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] lapce: 0.0.12 -> 0.1.0
+Date: Sun, 15 May 2022 01:31:36 +0000
+Message-ID: <173079.patch.ebd2f4dea30d@nixpkgs.nixlore.dev>
 In-Reply-To: <173079@nixpkgs.nixlore.dev>
 References: <173079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173079/commits/557019af9103345347d7e7797bbd7df3a7f9bf1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173079/commits/ebd2f4dea30d09fbeb7bf37d6c37cf1242c01527
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/lapce/lapce/releases/tag/v0.1.0
 ---
- pkgs/development/python-modules/huggingface-hub/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/editors/lapce/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/huggingface-hub/default.nix b/pkgs/development/python-modules/huggingface-hub/default.nix
-index eaffd69ca0c2..d0eba93fb85d 100644
---- a/pkgs/development/python-modules/huggingface-hub/default.nix
-+++ b/pkgs/development/python-modules/huggingface-hub/default.nix
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
-    meta = with lib; {
-     homepage = "https://github.com/huggingface/huggingface_hub";
-     description = "Download and publish models and other files on the huggingface.co hub";
--    changelog = "https://github.com/huggingface/huggingface_hub/releases/tag/${version}";
-+    changelog = "https://github.com/huggingface/huggingface_hub/releases/tag/v${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ ];
+diff --git a/pkgs/applications/editors/lapce/default.nix b/pkgs/applications/editors/lapce/default.nix
+index d13b4c05302d..49c3d5559aa4 100644
+--- a/pkgs/applications/editors/lapce/default.nix
++++ b/pkgs/applications/editors/lapce/default.nix
+@@ -28,16 +28,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "lapce";
+-  version = "0.0.12";
++  version = "0.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lapce";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-ZFQjQ5+G0b0Fgg3+du/drt+62rC/TCNR5MIdJXAkTrE=";
++    sha256 = "sha256-KSumy7M7VNUib4CZ0ikBboEFMzDQt4xW+aUFHOi+0pA=";
    };
+ 
+-  cargoSha256 = "sha256-sMTootPsenaWzLLFImo6HWC1pcm2uFupPhVWsUJp1Ak=";
++  cargoSha256 = "sha256-7SVTcH9/Ilq8HcpJJI0KFiQA076lR2CAIBwmTVgmnjE=";
+ 
+   nativeBuildInputs = [
+     cmake
