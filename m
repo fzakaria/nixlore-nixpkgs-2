@@ -1,64 +1,39 @@
-From: "greydot" <greydot@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Librewolf build is broken
-Date: Sun, 15 May 2022 10:07:08 +0000
-Message-ID: <173129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phraseapp-client: remove
+Date: Sun, 15 May 2022 10:07:48 +0000
+Message-ID: <173130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173129
-X-GitHub-Login: greydot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173130
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. build librewolf from nixpkgs master
+###### Description of changes
 
-### Build log
-```
-make[2]: Entering directory '/build/firefox-100.0/mozobj'
-make[3]: Entering directory '/build/firefox-100.0/mozobj/tools/quitter'
-Packaging quitter@mozilla.org.xpi...
-/build/firefox-100.0/mozobj/_virtualenvs/build/bin/python -m mozbuild.action.zip -C ../../dist/xpi-stage/quitter ../quitter@mozilla.org.xpi '*'
-BUILDTASK {"argv": ["/build/firefox-100.0/python/mozbuild/mozbuild/action/zip.py", "-C", "../../dist/xpi-stage/quitter", "../quitter@mozilla.org.xpi", "*"], "start": 1652608922.7600312, "end": 1652608922.7619143, "context": null}
-make[3]: Leaving directory '/build/firefox-100.0/mozobj/tools/quitter'
-make[3]: Entering directory '/build/firefox-100.0/mozobj/browser/app'
-make[3]: Nothing to be done for 'tools'.
-make[3]: Leaving directory '/build/firefox-100.0/mozobj/browser/app'
-make[2]: Leaving directory '/build/firefox-100.0/mozobj'
-make[1]: Leaving directory '/build/firefox-100.0/mozobj'
-buildPhase completed in 7 minutes 56 seconds
-glibPreInstallPhase
-installing
-Running "pip check" to verify compatibility between the system Python and the "mach" site.
-WARNING: The directory '/homeless-shelter/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
- 0:00.38(B /nix/store/x7sxk4xww4xczsjrmz0xwnimsp9ifdvg-gnumake-4.3/bin/make -C . -j64 -s -w buildsymbols(B(B
-cp: missing destination file operand after '/nix/store/8x6m9ychrwwgdaj5rs5ynjppd179dl5y-librewolf-unwrapped-100.0-3-symbols/'
-Try 'cp --help' for more information.
-error: builder for '/nix/store/wq77wmqfkvhxq9md1494mzb2c0ifxm4f-librewolf-unwrapped-100.0-3.drv' failed with exit code 1
+###### Things done
 
-```
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-@squalus 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.17.7, NixOS, 22.05 (Quokka), 22.05pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.0`
- - channels(void): `""`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/173129
+GitHub: https://github.com/NixOS/nixpkgs/pull/173130
+base-commit: ff8bc2a514b237852e67784d5e2b646a9d8576f8
