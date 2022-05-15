@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: scipy doesn't build on Darwin
-Date: Sat, 14 May 2022 11:34:48 +0000
-Message-ID: <170143.c1126696477@nixpkgs.nixlore.dev>
-In-Reply-To: <170143@nixpkgs.nixlore.dev>
-References: <170143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mbpfan: refactor
+Date: Sun, 15 May 2022 02:12:37 +0000
+Message-ID: <170079.r973118210@nixpkgs.nixlore.dev>
+In-Reply-To: <170079@nixpkgs.nixlore.dev>
+References: <170079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170143#issuecomment-1126696477
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170079#pullrequestreview-973118210
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wonder if reducing parallelism would help.
+Approved.
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
