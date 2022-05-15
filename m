@@ -1,10 +1,12 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Noah Fontes" <noah@noahfontes.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.11] electron: (mostly) remove dependency on libXss.so
-Date: Sun, 15 May 2022 17:58:45 +0000
-Message-ID: <173176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electron: (mostly) remove dependency on libXss.so
+Date: Sun, 15 May 2022 17:58:46 +0000
+Message-ID: <173176.patch.96323809b205@nixpkgs.nixlore.dev>
+In-Reply-To: <173176@nixpkgs.nixlore.dev>
+References: <173176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173176/commits/96323809b2057a732630a9433b5ff80ab9ace692
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,31 +23,30 @@ This change removes the LD_PRELOAD of libXss.so.1 and simply includes
 libXScrnSaver in the rpath for Electron versions prior to 10.0.0.
 
 (cherry picked from commit f26abaa2ef8d4f17d79ef60a4f4a1389d840b7f8)
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173176
-base-commit: 8b3398bc7587ebb79f93dfeea1b8c574d3c6dba1
+ pkgs/development/tools/electron/generic.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/electron/generic.nix b/pkgs/development/tools/electron/generic.nix
+index eb9752e8d348..c6c9820e9b46 100644
+--- a/pkgs/development/tools/electron/generic.nix
++++ b/pkgs/development/tools/electron/generic.nix
+@@ -62,6 +62,7 @@ let
+   electronLibPath = with lib; makeLibraryPath (
+     [ libuuid at-spi2-atk at-spi2-core libappindicator-gtk3 ]
+     ++ optionals (! versionOlder version "9.0.0") [ libdrm mesa ]
++    ++ optionals (versionOlder version "10.0.0") [ libXScrnSaver ]
+     ++ optionals (! versionOlder version "11.0.0") [ libxkbcommon ]
+     ++ optionals (! versionOlder version "12.0.0") [ libxshmfence ]
+   );
+@@ -93,9 +94,7 @@ let
+         $out/lib/electron/electron \
+         ${lib.optionalString (! lib.versionOlder version "15.0.0") "$out/lib/electron/chrome_crashpad_handler" }
+ 
+-      wrapProgram $out/lib/electron/electron \
+-        --prefix LD_PRELOAD : ${lib.makeLibraryPath [ libXScrnSaver ]}/libXss.so.1 \
+-        "''${gappsWrapperArgs[@]}"
++      wrapProgram $out/lib/electron/electron "''${gappsWrapperArgs[@]}"
+     '';
+   };
+ 
