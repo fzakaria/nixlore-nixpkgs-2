@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.qcs-api-client: 0.20.10 -> 0.20.12
-Date: Sat, 14 May 2022 10:36:53 +0000
-Message-ID: <170457.merged.1652524613@nixpkgs.nixlore.dev>
-In-Reply-To: <170457@nixpkgs.nixlore.dev>
-References: <170457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] noto-fonts: 2020-01-23 -> unstable-2022-04-25 and other changes
+Date: Sun, 15 May 2022 04:42:15 +0000
+Message-ID: <170355.c1126858401@nixpkgs.nixlore.dev>
+In-Reply-To: <170355@nixpkgs.nixlore.dev>
+References: <170355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170457
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170355#issuecomment-1126858401
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3034eed8f6a09ed3b0ff43b438152b9f05c806eb.
+I was wondering if these fonts would have an issue similar to #171976, but I tested it and it seems these variable fonts work fine in Discord.
