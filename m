@@ -1,12 +1,12 @@
 From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.dpcontracts: init at master
-Date: Sun, 15 May 2022 11:44:42 +0000
-Message-ID: <173140.patch.4ec57fea9c4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.icontract: init at 2.6.1
+Date: Sun, 15 May 2022 11:44:43 +0000
+Message-ID: <173140.patch.17ce82cf813a@nixpkgs.nixlore.dev>
 In-Reply-To: <173140@nixpkgs.nixlore.dev>
 References: <173140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173140/commits/4ec57fea9c4f9b951293ff3ee28200e143d0e71c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173140/commits/17ce82cf813ac83c0a3f7f45f6687b03a243186d
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,58 +14,105 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
- .../python-modules/dpcontracts/default.nix    | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/dpcontracts/default.nix
+ .../python-modules/icontract/default.nix      | 78 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 80 insertions(+)
+ create mode 100644 pkgs/development/python-modules/icontract/default.nix
 
-diff --git a/pkgs/development/python-modules/dpcontracts/default.nix b/pkgs/development/python-modules/dpcontracts/default.nix
+diff --git a/pkgs/development/python-modules/icontract/default.nix b/pkgs/development/python-modules/icontract/default.nix
 new file mode 100644
-index 000000000000..5a6491b7ee09
+index 000000000000..7b7d20ce17f0
 --- /dev/null
-+++ b/pkgs/development/python-modules/dpcontracts/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/icontract/default.nix
+@@ -0,0 +1,78 @@
 +{ lib
 +, buildPythonPackage
 +, pythonOlder
 +, fetchFromGitHub
++, asttokens
++, typing-extensions
++, pytestCheckHook
++, yapf
++, docutils
++, pygments
++, dpcontracts
++, tabulate
++, py-cpuinfo
++, typeguard
++, astor
++, numpy
++, asyncstdlib
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dpcontracts";
-+  version = "unstable-2018-11-20";
++  pname = "icontract";
++  version = "2.6.1";
 +  format = "setuptools";
-+  disabled = pythonOlder "3.5";
++  disabled = pythonOlder "3.6";
 +
 +  src = fetchFromGitHub {
-+    owner = "deadpixi";
-+    repo = "contracts";
-+    rev = "45cb8542272c2ebe095c6efb97aa9407ddc8bf3c";
-+    hash = "sha256-FygJPXo7lZ9tlfqY6KmPJ3PLIilMGLBr3013uj9hCEs=";
++    owner = "Parquery";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-QyuegyjVyRLQS0DjBJXpTDNeBM7LigGJ5cztVOO7e3Y=";
 +  };
 +
-+  # package does not have any tests
-+  doCheck = false;
++  preCheck = ''
++    # we don't want to use the precommit.py script to build the package.
++    # For the tests to succeed, "ICONTRACT_SLOW" needs to be set.
++    # see https://github.com/Parquery/icontract/blob/aaeb1b06780a34b05743377e4cb2458780e808d3/precommit.py#L57
++    export ICONTRACT_SLOW=1
++  '';
 +
-+  pythonImportsCheck = [ "dpcontracts" ];
++
++  propagatedBuildInputs = [
++    asttokens
++    typing-extensions
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    yapf
++    docutils
++    pygments
++    dpcontracts
++    tabulate
++    py-cpuinfo
++    typeguard
++    astor
++    numpy
++    asyncstdlib
++  ];
++
++  disabledTestPaths = [
++    # needs an old version of deal to comply with the tests
++    # see https://github.com/Parquery/icontract/issues/244
++    "tests_with_others/test_deal.py"
++    # mypy decorator checks don't pass. For some reaseon mypy
++    # doesn't check the python file provided in the test.
++    "tests/test_mypy_decorators.py"
++  ];
++
++  pythonImportsCheck = [ "icontract" ];
 +
 +  meta = with lib; {
-+    description = "Provides a collection of decorators that makes it easy to write software using contracts";
-+    homepage = "https://github.com/deadpixi/contracts";
-+    license = licenses.lgpl3Only;
++    description = "Provide design-by-contract with informative violation messages";
++    homepage = "https://github.com/Parquery/icontract";
++    changelog = "https://github.com/Parquery/icontract/blob/master/CHANGELOG.rst";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ gador ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 13d0c0beaca3..66a7941d7294 100644
+index 66a7941d7294..5981fbc96f14 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2520,6 +2520,8 @@ in {
+@@ -4067,6 +4067,8 @@ in {
  
-   dpath = callPackage ../development/python-modules/dpath { };
+   idasen = callPackage ../development/python-modules/idasen { };
  
-+  dpcontracts = callPackage ../development/python-modules/dpcontracts { };
++  icontract = callPackage ../development/python-modules/icontract { };
 +
-   dpkt = callPackage ../development/python-modules/dpkt { };
+   identify = callPackage ../development/python-modules/identify { };
  
-   dragonfly = callPackage ../development/python-modules/dragonfly { };
+   idna = callPackage ../development/python-modules/idna { };
