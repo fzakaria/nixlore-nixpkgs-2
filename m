@@ -1,13 +1,13 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] (k)vdo: init
-Date: Sun, 15 May 2022 00:15:47 +0000
-Message-ID: <154981.rc873088341@nixpkgs.nixlore.dev>
-In-Reply-To: <154981.patch.6a8face381e3@nixpkgs.nixlore.dev>
-References: <154981@nixpkgs.nixlore.dev> <154981.patch.6a8face381e3@nixpkgs.nixlore.dev>
+Date: Sun, 15 May 2022 16:41:44 +0000
+Message-ID: <154981.rc873194788@nixpkgs.nixlore.dev>
+In-Reply-To: <154981.rc873088341@nixpkgs.nixlore.dev>
+References: <154981@nixpkgs.nixlore.dev> <154981.rc873088341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154981#discussion_r873088341
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154981#discussion_r873194788
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      boot = {
 > +        initrd = {
 
-Can you add a test in the `installer.nix` tests to make sure this initrd stuff actually works?
+I think that's basically covered in https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/lvm2/systemd-stage-1.nix
