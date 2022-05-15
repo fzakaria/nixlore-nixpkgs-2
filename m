@@ -1,15 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] civo: init at 1.0.28
-Date: Sun, 15 May 2022 21:07:05 +0000
-Message-ID: <172908.merged.1652648825@nixpkgs.nixlore.dev>
-In-Reply-To: <172908@nixpkgs.nixlore.dev>
-References: <172908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tarpaulin: disable aarch64 build
+Date: Sun, 15 May 2022 21:11:23 +0000
+Message-ID: <173049.merged.1652649083@nixpkgs.nixlore.dev>
+In-Reply-To: <173049@nixpkgs.nixlore.dev>
+References: <173049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172908
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173049
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 837a1b60c3caab664ed3a42827139cd78d608633.
+Merged into master as 187f19680cb2ced8291045dc9e38cb2922c5a979.
