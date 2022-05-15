@@ -1,58 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.proxmoxer: add format
-Date: Sun, 15 May 2022 10:39:06 +0000
-Message-ID: <173135.patch.44eb0b4dbe1f@nixpkgs.nixlore.dev>
-In-Reply-To: <173135@nixpkgs.nixlore.dev>
-References: <173135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ispc: unstable-2021-04-02 -> 1.18.0, (co-)maintain
+Date: Sun, 15 May 2022 10:49:36 +0000
+Message-ID: <173136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173135/commits/44eb0b4dbe1f0356fd2dfcdef77521c56973f6d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173136
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/proxmoxer/default.nix        | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/proxmoxer/default.nix b/pkgs/development/python-modules/proxmoxer/default.nix
-index bba80bfc2d32..9684fe84ba0f 100644
---- a/pkgs/development/python-modules/proxmoxer/default.nix
-+++ b/pkgs/development/python-modules/proxmoxer/default.nix
-@@ -12,13 +12,15 @@
- buildPythonPackage rec {
-   pname = "proxmoxer";
-   version = "1.3.1";
--  disabled = pythonOlder "3.6";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-FY0JLDBoKmh85VoKh3UuPPRbMAIjs3l/fZM4owniH1c=";
-+    hash = "sha256-FY0JLDBoKmh85VoKh3UuPPRbMAIjs3l/fZM4owniH1c=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -32,9 +34,14 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  # Tests require openssh_wrapper which is outdated and not available
--  pytestFlagsArray = [ "tests/paramiko_tests.py" ];
--  pythonImportsCheck = [ "proxmoxer" ];
-+  pytestFlagsArray = [
-+    # Tests require openssh_wrapper which is outdated and not available
-+    "tests/paramiko_tests.py"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "proxmoxer"
-+  ];
- 
-   meta = with lib; {
-     description = "Python wrapper for Proxmox API v2";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173136
+base-commit: 8a782b05cb764db86f2826995adb9128e26dffe2
