@@ -1,39 +1,126 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nnpdf: init at 4.0.4
-Date: Sun, 15 May 2022 15:26:23 +0000
-Message-ID: <173156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nnpdf: init at 4.0.4
+Date: Sun, 15 May 2022 15:26:24 +0000
+Message-ID: <173156.patch.b35d3ac8fb62@nixpkgs.nixlore.dev>
+In-Reply-To: <173156@nixpkgs.nixlore.dev>
+References: <173156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173156/commits/b35d3ac8fb62e21f41027d7d3c9546ce91cf2316
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173156
-base-commit: d48fc739dcaa96bcc3e33155e839304898a31a17
+ .../science/physics/nnpdf/default.nix         | 71 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 3 files changed, 77 insertions(+)
+ create mode 100644 pkgs/applications/science/physics/nnpdf/default.nix
+
+diff --git a/pkgs/applications/science/physics/nnpdf/default.nix b/pkgs/applications/science/physics/nnpdf/default.nix
+new file mode 100644
+index 000000000000..8674132d8402
+--- /dev/null
++++ b/pkgs/applications/science/physics/nnpdf/default.nix
+@@ -0,0 +1,71 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, cmake
++, pkg-config
++, apfel
++, gsl
++, lhapdf
++, libarchive
++, libyamlcpp
++, python3
++, sqlite
++, swig
++}:
++
++stdenv.mkDerivation rec {
++  pname = "nnpdf";
++  version = "4.0.4";
++
++  src = fetchFromGitHub {
++    owner = "NNPDF";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-Alx4W0TkPzJBsnRXcKBrlEU6jWTnOjrji/IPk+dNCw0=";
++  };
++
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/NNPDF/nnpdf/commit/7943b62a91d3a41fd4f6366b18881d50695f4b45.diff";
++      hash = "sha256-UXhTO7vZgJiY8h3bgjg7SQC0gMUQsYQ/V/PgtCEQ7VU=";
++    })
++  ];
++
++  postPatch = ''
++    for file in CMakeLists.txt buildmaster/CMakeLists.txt; do
++      substituteInPlace $file \
++        --replace "-march=nocona -mtune=haswell" ""
++    done
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    apfel
++    gsl
++    lhapdf
++    libarchive
++    libyamlcpp
++    python3
++    python3.pkgs.numpy
++    sqlite
++    swig
++  ];
++
++  cmakeFlags = [
++    "-DCOMPILE_filter=ON"
++    "-DCOMPILE_evolvefit=ON"
++  ];
++
++  meta = with lib; {
++    description = "An open-source machine learning framework for global analyses of parton distributions";
++    homepage = "https://docs.nnpdf.science/";
++    license = licenses.gpl3Only;
++    maintainers = [ maintainers.veprbl ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9d0f42e685fa..99537adeec1f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33157,6 +33157,8 @@ with pkgs;
+     lhapdf = lhapdf.override { stdenv = gccStdenv; };
+   };
+ 
++  nnpdf = callPackage ../applications/science/physics/nnpdf { };
++
+   professor = callPackage ../applications/science/physics/professor { };
+ 
+   sacrifice = callPackage ../applications/science/physics/sacrifice {};
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 02b38b79c0ce..94fed32d9423 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5719,6 +5719,10 @@ in {
+ 
+   nltk = callPackage ../development/python-modules/nltk { };
+ 
++  nnpdf = toPythonModule (pkgs.nnpdf.override {
++    python3 = python;
++  });
++
+   nmapthon2 = callPackage ../development/python-modules/nmapthon2 { };
+ 
+   amaranth-boards = callPackage ../development/python-modules/amaranth-boards { };
