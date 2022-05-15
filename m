@@ -1,126 +1,90 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nnpdf: init at 4.0.4
-Date: Sun, 15 May 2022 15:26:24 +0000
-Message-ID: <173156.patch.b35d3ac8fb62@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.validphys2: init at 4.0
+Date: Sun, 15 May 2022 15:26:25 +0000
+Message-ID: <173156.patch.ba683b36bae5@nixpkgs.nixlore.dev>
 In-Reply-To: <173156@nixpkgs.nixlore.dev>
 References: <173156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173156/commits/b35d3ac8fb62e21f41027d7d3c9546ce91cf2316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173156/commits/ba683b36bae5a680e54fc15385480f72d9d5be82
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/physics/nnpdf/default.nix         | 71 +++++++++++++++++++
+ .../python-modules/validphys2/default.nix     | 37 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/python-packages.nix            |  4 ++
- 3 files changed, 77 insertions(+)
- create mode 100644 pkgs/applications/science/physics/nnpdf/default.nix
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/validphys2/default.nix
 
-diff --git a/pkgs/applications/science/physics/nnpdf/default.nix b/pkgs/applications/science/physics/nnpdf/default.nix
+diff --git a/pkgs/development/python-modules/validphys2/default.nix b/pkgs/development/python-modules/validphys2/default.nix
 new file mode 100644
-index 000000000000..8674132d8402
+index 000000000000..d434cbcc621c
 --- /dev/null
-+++ b/pkgs/applications/science/physics/nnpdf/default.nix
-@@ -0,0 +1,71 @@
++++ b/pkgs/development/python-modules/validphys2/default.nix
+@@ -0,0 +1,37 @@
 +{ lib
-+, stdenv
-+, fetchFromGitHub
-+, fetchpatch
-+, cmake
-+, pkg-config
-+, apfel
-+, gsl
-+, lhapdf
-+, libarchive
-+, libyamlcpp
-+, python3
-+, sqlite
-+, swig
++, buildPythonPackage
++, nnpdf
++, reportengine
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "nnpdf";
-+  version = "4.0.4";
++buildPythonPackage rec {
++  pname = "validphys2";
++  version = "4.0";
++  format = "setuptools";
 +
-+  src = fetchFromGitHub {
-+    owner = "NNPDF";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-Alx4W0TkPzJBsnRXcKBrlEU6jWTnOjrji/IPk+dNCw0=";
-+  };
++  inherit (nnpdf) src;
 +
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/NNPDF/nnpdf/commit/7943b62a91d3a41fd4f6366b18881d50695f4b45.diff";
-+      hash = "sha256-UXhTO7vZgJiY8h3bgjg7SQC0gMUQsYQ/V/PgtCEQ7VU=";
-+    })
-+  ];
-+
-+  postPatch = ''
-+    for file in CMakeLists.txt buildmaster/CMakeLists.txt; do
-+      substituteInPlace $file \
-+        --replace "-march=nocona -mtune=haswell" ""
-+    done
++  prePatch = ''
++    cd validphys2
 +  '';
 +
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
++  postPatch = ''
++    substituteInPlace src/validphys/version.py \
++      --replace '= __give_git()' '= "${version}"'
++  '';
++
++  propagatedBuildInputs = [
++    nnpdf
++    reportengine
 +  ];
 +
-+  buildInputs = [
-+    apfel
-+    gsl
-+    lhapdf
-+    libarchive
-+    libyamlcpp
-+    python3
-+    python3.pkgs.numpy
-+    sqlite
-+    swig
-+  ];
-+
-+  cmakeFlags = [
-+    "-DCOMPILE_filter=ON"
-+    "-DCOMPILE_evolvefit=ON"
-+  ];
++  doCheck = false; # no tests
++  pythonImportsCheck = [ "validphys" ];
 +
 +  meta = with lib; {
-+    description = "An open-source machine learning framework for global analyses of parton distributions";
-+    homepage = "https://docs.nnpdf.science/";
-+    license = licenses.gpl3Only;
-+    maintainers = [ maintainers.veprbl ];
-+    platforms = platforms.unix;
++    description = "NNPDF analysis framework";
++    homepage = "https://data.nnpdf.science/validphys-docs/guide.html";
++    inherit (nnpdf.meta) license;
++    maintainers = with maintainers; [ veprbl ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9d0f42e685fa..99537adeec1f 100644
+index 99537adeec1f..0fb6feb5ed93 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -33157,6 +33157,8 @@ with pkgs;
-     lhapdf = lhapdf.override { stdenv = gccStdenv; };
-   };
+@@ -33167,6 +33167,8 @@ with pkgs;
  
-+  nnpdf = callPackage ../applications/science/physics/nnpdf { };
+   shtns = callPackage ../applications/science/physics/shtns { };
+ 
++  validphys2 = with python3Packages; toPythonApplication validphys2;
 +
-   professor = callPackage ../applications/science/physics/professor { };
+   xfitter = callPackage ../applications/science/physics/xfitter {};
  
-   sacrifice = callPackage ../applications/science/physics/sacrifice {};
+   xflr5 = libsForQt5.callPackage ../applications/science/physics/xflr5 { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 02b38b79c0ce..94fed32d9423 100644
+index 94fed32d9423..f4111cd175f3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5719,6 +5719,10 @@ in {
+@@ -10776,6 +10776,8 @@ in {
  
-   nltk = callPackage ../development/python-modules/nltk { };
+   validobj = callPackage ../development/python-modules/validobj { };
  
-+  nnpdf = toPythonModule (pkgs.nnpdf.override {
-+    python3 = python;
-+  });
++  validphys2 = callPackage ../development/python-modules/validphys2 { };
 +
-   nmapthon2 = callPackage ../development/python-modules/nmapthon2 { };
+   vallox-websocket-api = callPackage ../development/python-modules/vallox-websocket-api { };
  
-   amaranth-boards = callPackage ../development/python-modules/amaranth-boards { };
+   variants = callPackage ../development/python-modules/variants { };
