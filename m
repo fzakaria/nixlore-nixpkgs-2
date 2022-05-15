@@ -1,31 +1,43 @@
-From: "boogewooge" <56923667+boogewooge@users.noreply.github.com>
+From: "booniepepper" <booniepepper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/dendrite: maybe correct editorconfig issue
-Date: Sun, 15 May 2022 10:15:07 +0000
-Message-ID: <173131.patch.0999f730f73c@nixpkgs.nixlore.dev>
-In-Reply-To: <173131@nixpkgs.nixlore.dev>
-References: <173131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sigi: 3.3.0 -> 3.4.0
+Date: Sun, 15 May 2022 10:16:56 +0000
+Message-ID: <173132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173131/commits/0999f730f73c67f33ac24c23288f2817f5d39788
-X-GitHub-Login: boogewooge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173132
+X-GitHub-Login: booniepepper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/dendrite.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/misc/dendrite.nix b/nixos/modules/services/misc/dendrite.nix
-index 3ddfeac658f1..0043fcc64d0f 100644
---- a/nixos/modules/services/misc/dendrite.nix
-+++ b/nixos/modules/services/misc/dendrite.nix
-@@ -115,7 +115,7 @@ in
-             description = ''
-               Global database connection pool, for postgresql monolith deployments only.
-               If this is set, you can omit all the other database connection strings.
--              For postgresql polylith or SQLite deployments, you must configure those instead of this one. 
-+              For postgresql polylith or SQLite deployments, you must configure those instead of this one.
-             '';
-           };
-         };
+Minor update that adds a "clear" (terminal clearscreen) command in interactive mode.
+
+https://github.com/hiljusti/sigi/compare/v3.3.0...v3.4.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173132
+base-commit: 81626bf4a8b0acf829a267406b7958c2cce0407e
