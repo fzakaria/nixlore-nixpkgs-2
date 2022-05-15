@@ -1,27 +1,43 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "cmm" <cmm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/phosh: init
-Date: Sun, 15 May 2022 12:17:48 +0000
-Message-ID: <173108.rc873160667@nixpkgs.nixlore.dev>
-In-Reply-To: <173108.patch.25cb2fd76058@nixpkgs.nixlore.dev>
-References: <173108@nixpkgs.nixlore.dev> <173108.patch.25cb2fd76058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zerotierone: 1.8.4 -> 1.8.9
+Date: Sun, 15 May 2022 12:19:22 +0000
+Message-ID: <173142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173108#discussion_r873160667
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173142
+X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/phosh.nix b/nixos/tests/phosh.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +        # Saturday, January 1
-> +        phone.succeed("timedatectl set-time '2022-01-01 07:00'")
-> +
-> +        phone.wait_for_text("Saturday")
-> +        phone.screenshot("01lockinfo")
-> +
-> +    with subtest("Check that we can unlock the screen"):
-> +        phone.send_chars("${pin}", delay=0.2)
+###### Description of changes
 
-Consider leaving a comment to explain why a longer delay is needed.
+ZerotierOne hasn't been refreshed in Nixpkgs for quite a while, and the updates since then promise some serious connection stability improvements.
+
+Note that meanwhile ZerotierOne also grew SSO support written in Rust, so the change has to reflect that. I also took this opportunity to get rid of rec in the derivation.
+
+###### Things done
+
+- Built on platform(s)
+  - [v ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ v] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173142
+base-commit: d595d207baa598ca62a2da003a96510529fec9e4
