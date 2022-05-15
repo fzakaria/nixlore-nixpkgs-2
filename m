@@ -1,41 +1,125 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buildMozillaMach: Add distribution identifier and distribution.ini
-Date: Sun, 15 May 2022 22:27:47 +0000
-Message-ID: <173205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildMozillaMach: Add distribution identifier and distribution.ini
+Date: Sun, 15 May 2022 22:27:48 +0000
+Message-ID: <173205.patch.318fae87c0b6@nixpkgs.nixlore.dev>
+In-Reply-To: <173205@nixpkgs.nixlore.dev>
+References: <173205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173205/commits/318fae87c0b61eb2eabe6d96b5824cc6e282c513
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Adds a distribution id useful for aggregation of crash statistics.
 
-From what I understand this should allow crash-stats.mozilla.org to group by our distribution id. And it might also expose other nixos/nixpkgs fields from distribution.ini via telemetry.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also creates a NixOS flavor, visible through the About window, that is
+also exposed through telemetry data, if enabled.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173205
-base-commit: aec48af439d69dbde35e3141d5980bc8804d518d
+ .../networking/browsers/firefox/common.nix    | 25 ++++++++++++++++++-
+ .../networking/browsers/firefox/packages.nix  |  1 +
+ .../networking/browsers/librewolf/default.nix |  1 +
+ .../mailreaders/thunderbird/packages.nix      |  1 +
+ 4 files changed, 27 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 004a69cf09e2..b2008a201d3d 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -4,6 +4,7 @@
+ , updateScript ? null
+ , binaryName ? "firefox"
+ , application ? "browser"
++, applicationName ? "Mozilla Firefox"
+ , src
+ , unpackPhase ? null
+ , extraPatches ? []
+@@ -18,6 +19,7 @@
+ 
+ 
+ { lib
++, pkgs
+ , stdenv
+ 
+ # build time
+@@ -161,6 +163,22 @@ let
+       ln -s $lib $out/lib/wasm32-wasi
+     done
+   '';
++
++  distributionIni = pkgs.writeText "distribution.ini" (lib.generators.toINI {} {
++    # Some light branding indicating this build uses our distro preferences
++    Global = {
++      id = "nixos";
++      version = "1.0";
++      about = "${applicationName} for NixOS";
++    };
++    Preferences = {
++      # These values are exposed through telemetry
++      "app.distributor" = "nixos";
++      "app.distributor.channel" = "nixpkgs";
++      "app.partner.nixos" = "nixos";
++    };
++  });
++
+ in
+ 
+ buildStdenv.mkDerivation ({
+@@ -290,6 +308,7 @@ buildStdenv.mkDerivation ({
+     "--enable-application=${application}"
+     "--enable-default-toolkit=cairo-gtk3${lib.optionalString waylandSupport "-wayland"}"
+     "--enable-system-pixman"
++    "--with-distribution-id=org.nixos"
+     "--with-libclang-path=${llvmPackages.libclang.lib}/lib"
+     "--with-system-ffi"
+     "--with-system-icu"
+@@ -429,7 +448,11 @@ buildStdenv.mkDerivation ({
+     cd mozobj
+   '';
+ 
+-  postInstall = lib.optionalString buildStdenv.isLinux ''
++  postInstall = ''
++    # Install distribution customizations
++    install -Dvm644 ${distributionIni} $out/lib/${binaryName}/distribution/distribution.ini
++
++  '' + lib.optionalString buildStdenv.isLinux ''
+     # Remove SDK cruft. FIXME: move to a separate output?
+     rm -rf $out/share/idl $out/include $out/lib/${binaryName}-devel-*
+ 
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 257c65edecef..d533593c7e64 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -29,6 +29,7 @@ rec {
+   firefox-esr-91 = buildMozillaMach rec {
+     pname = "firefox-esr";
+     version = "91.9.0esr";
++    applicationName = "Mozilla Firefox ESR";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+       sha512 = "fd69d489429052013d2c1b8b766a47920ecee62f0688505758f593b27ae66d6343b9107163749406251aedebdf836147e4d562415a811b04d7ab2ae31e32f133";
+diff --git a/pkgs/applications/networking/browsers/librewolf/default.nix b/pkgs/applications/networking/browsers/librewolf/default.nix
+index 8f3100de970d..bec0c3a9eda9 100644
+--- a/pkgs/applications/networking/browsers/librewolf/default.nix
++++ b/pkgs/applications/networking/browsers/librewolf/default.nix
+@@ -5,6 +5,7 @@ let
+ in
+ (buildMozillaMach rec {
+   pname = "librewolf";
++  applicationName = "LibreWolf";
+   binaryName = "librewolf";
+   version = librewolf-src.packageVersion;
+   src = librewolf-src.firefox;
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+index 46191b2b3185..4534985b284d 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+@@ -12,6 +12,7 @@ rec {
+     pname = "thunderbird";
+     version = "91.9.0";
+     application = "comm/mail";
++    applicationName = "Mozilla Thunderbird";
+     binaryName = pname;
+     src = fetchurl {
+       url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
