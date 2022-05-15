@@ -1,15 +1,25 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Short-timed periodic freezes in Firefox
-Date: Fri, 29 Apr 2022 04:24:24 +0000
-Message-ID: <106018.c1112863829@nixpkgs.nixlore.dev>
-In-Reply-To: <106018@nixpkgs.nixlore.dev>
-References: <106018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos:nixos-rebuild: allow switching to a specific generation number
+Date: Sun, 15 May 2022 16:24:39 +0000
+Message-ID: <105910.rc873192628@nixpkgs.nixlore.dev>
+In-Reply-To: <105910.r973193522@nixpkgs.nixlore.dev>
+References: <105910@nixpkgs.nixlore.dev> <105910.r973193522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106018#issuecomment-1112863829
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#discussion_r873192628
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+> diff --git a/nixos/modules/installer/tools/nixos-version.sh b/nixos/modules/installer/tools/nixos-version.sh
+> @@ -13,6 +13,13 @@ case "$1" in
+>      fi
+>      echo "@revision@"
+>      ;;
+> +  --configurationRevision)
+
+```suggestion
+  --configuration-revision)
+```
+flags are usually this style IIRC.
