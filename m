@@ -1,43 +1,34 @@
-From: "neilmayhew" <neilmayhew@users.noreply.github.com>
+From: "Neil Mayhew" <nix@neil.mayhew.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.debian: Fix test failures for ghc 9
-Date: Sun, 15 May 2022 21:12:42 +0000
-Message-ID: <173196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.debian: Fix test failures for ghc 9
+Date: Sun, 15 May 2022 21:12:43 +0000
+Message-ID: <173196.patch.58bb9995a8a9@nixpkgs.nixlore.dev>
+In-Reply-To: <173196@nixpkgs.nixlore.dev>
+References: <173196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173196/commits/58bb9995a8a9f192d9e94ce842d728e8ab1d8332
 X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-`haskellPackages.debian`: Fix test failures for ghc 9
-
-See https://github.com/clinty/debian-haskell/pull/3
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173196
-base-commit: 6bb10cfe5d763da4d9040c94c6a4ba0728ef2edf
+ pkgs/development/haskell-modules/configuration-common.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 109ab8b9fe8f..9a4d5ac6322a 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2645,4 +2645,11 @@ self: super: {
+   servant-cassava = assert super.servant-cassava.version == "0.10.1";
+     doJailbreak super.servant-cassava;
+ 
++  # Fix tests failure for ghc 9 (https://github.com/clinty/debian-haskell/pull/3)
++  debian = appendPatch (fetchpatch {
++    name = "debian-haskell.3.patch";
++    url = "https://github.com/clinty/debian-haskell/pull/3/commits/47441c8e4a7a00a3c8825eec98bf7a823594f9be.patch";
++    sha256 = "0wxpqazjnal9naibapg63nm7x6qz0lklcfw2m5mzjrh2q9x2cvnd";
++  }) super.debian;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
