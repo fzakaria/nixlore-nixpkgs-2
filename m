@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add exec, eachSystem, mkApp functions
-Date: Sun, 15 May 2022 13:55:51 +0000
-Message-ID: <173006.closed.1652622951@nixpkgs.nixlore.dev>
-In-Reply-To: <173006@nixpkgs.nixlore.dev>
-References: <173006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blightmud-tts: mark as broken
+Date: Sun, 15 May 2022 14:05:36 +0000
+Message-ID: <172899.c1126949054@nixpkgs.nixlore.dev>
+In-Reply-To: <172899@nixpkgs.nixlore.dev>
+References: <172899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173006
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172899#issuecomment-1126949054
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+:wave: @armeenm Thanks for marking this package broken. Updating the package to Blightmud 3.6.1 will let us remove that broken status. I have a PR open to do that and would appreciate your :mag:: https://github.com/NixOS/nixpkgs/pull/173148
