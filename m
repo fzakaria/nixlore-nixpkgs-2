@@ -1,25 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python*Packages.azure-core: 1.23.1 -> 1.24.0, fix tests
-Date: Sun, 15 May 2022 18:07:11 +0000
-Message-ID: <173179.rc873204393@nixpkgs.nixlore.dev>
-In-Reply-To: <173179.rc873204322@nixpkgs.nixlore.dev>
-References: <173179@nixpkgs.nixlore.dev> <173179.rc873204322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grype: 0.36.1 -> 0.37.0
+Date: Sun, 15 May 2022 18:08:56 +0000
+Message-ID: <173180.c1126989050@nixpkgs.nixlore.dev>
+In-Reply-To: <173180@nixpkgs.nixlore.dev>
+References: <173180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173179#discussion_r873204393
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173180#issuecomment-1126989050
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/azure-core/default.nix b/pkgs/development/python-modules/azure-core/default.nix
-> @@ -15,16 +15,26 @@
->  }:
->  
->  buildPythonPackage rec {
-> -  version = "1.23.1";
-> +  version = "1.24.0";
->    pname = "azure-core";
->    disabled = isPy27;
+Result of `nixpkgs-review pr 173180` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Maybe in a separate PR?
+  1 package built:
+
+- grype
