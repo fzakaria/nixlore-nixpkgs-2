@@ -1,43 +1,39 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v8: Add libv8_monolith.a symbolic link
-Date: Sun, 15 May 2022 02:00:35 +0000
-Message-ID: <173082.patch.89a903ae8bb1@nixpkgs.nixlore.dev>
-In-Reply-To: <173082@nixpkgs.nixlore.dev>
-References: <173082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] home-assistant: support powerwall component
+Date: Sun, 15 May 2022 02:08:25 +0000
+Message-ID: <173083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173082/commits/89a903ae8bb1427169a42f2b5b7dfe740697b1de
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173083
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/v8/8_x.nix     | 1 +
- pkgs/development/libraries/v8/default.nix | 1 +
- 2 files changed, 2 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/v8/8_x.nix b/pkgs/development/libraries/v8/8_x.nix
-index 5d95a0716eff..323c2459a420 100644
---- a/pkgs/development/libraries/v8/8_x.nix
-+++ b/pkgs/development/libraries/v8/8_x.nix
-@@ -148,6 +148,7 @@ stdenv.mkDerivation rec {
-     install -D d8 $out/bin/d8
-     install -D -m644 obj/libv8_monolith.a $out/lib/libv8.a
-     install -D -m644 icudtl.dat $out/share/v8/icudtl.dat
-+    ln -s libv8.a $out/lib/libv8_monolith.a
-     cp -r ../../include $out
- 
-     mkdir -p $out/lib/pkgconfig
-diff --git a/pkgs/development/libraries/v8/default.nix b/pkgs/development/libraries/v8/default.nix
-index 2b56d2e5dcf8..cf9d597edc21 100644
---- a/pkgs/development/libraries/v8/default.nix
-+++ b/pkgs/development/libraries/v8/default.nix
-@@ -148,6 +148,7 @@ stdenv.mkDerivation rec {
-     install -D d8 $out/bin/d8
-     install -D -m644 obj/libv8_monolith.a $out/lib/libv8.a
-     install -D -m644 icudtl.dat $out/share/v8/icudtl.dat
-+    ln -s libv8.a $out/lib/libv8_monolith.a
-     cp -r ../../include $out
- 
-     mkdir -p $out/lib/pkgconfig
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173083
+base-commit: e96d684b8f97176207ef8a327f5f62a0ff8e303e
