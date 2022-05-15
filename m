@@ -1,17 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.seaborn: skip overly-strict-precision tests on non-x86
-Date: Sun, 15 May 2022 20:13:17 +0000
-Message-ID: <173073.r973225699@nixpkgs.nixlore.dev>
-In-Reply-To: <173073@nixpkgs.nixlore.dev>
-References: <173073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix string context lost in `linkFarm`
+Date: Sun, 15 May 2022 20:16:50 +0000
+Message-ID: <173059.c1127018545@nixpkgs.nixlore.dev>
+In-Reply-To: <173059@nixpkgs.nixlore.dev>
+References: <173059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173073#pullrequestreview-973225699
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173059#issuecomment-1127018545
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tomberek <tomberek@users.noreply.github.com>
+Well, that's like difference between integer and floating-point literal constants…
