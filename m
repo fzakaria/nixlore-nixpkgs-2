@@ -1,67 +1,63 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.timetagger: use correct interpreter
-Date: Sun, 15 May 2022 06:04:07 +0000
-Message-ID: <173101.patch.925c1ad3b85a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] timetagger: improve expession
+Date: Sun, 15 May 2022 06:04:08 +0000
+Message-ID: <173101.patch.28e13a80c6fe@nixpkgs.nixlore.dev>
 In-Reply-To: <173101@nixpkgs.nixlore.dev>
 References: <173101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173101/commits/925c1ad3b85a7b90d6511a525a734e8bfc59d1d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173101/commits/28e13a80c6fe805271d24a6e9eae782856e2f9d6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+`pname` is now `timetagger` instead of `python3.9-timetagger-22.4.2`.
 ---
- .../python-modules/timetagger/default.nix     | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ pkgs/servers/timetagger/default.nix | 23 ++++++++---------------
+ 1 file changed, 8 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/timetagger/default.nix b/pkgs/development/python-modules/timetagger/default.nix
-index 806687361585..2158cac9fa3b 100644
---- a/pkgs/development/python-modules/timetagger/default.nix
-+++ b/pkgs/development/python-modules/timetagger/default.nix
-@@ -1,13 +1,18 @@
+diff --git a/pkgs/servers/timetagger/default.nix b/pkgs/servers/timetagger/default.nix
+index 5e4629f455b2..2b060ed51740 100644
+--- a/pkgs/servers/timetagger/default.nix
++++ b/pkgs/servers/timetagger/default.nix
+@@ -1,6 +1,5 @@
  { lib
+-, pkgs
 -, python3Packages
-+, buildPythonPackage
++, python3
  , fetchFromGitHub
-+, asgineer
-+, itemdb
-+, jinja2
-+, markdown
-+, pscript
-+, pyjwt
-+, uvicorn
- , pytestCheckHook
- , requests
--, pytest
--, pythonOlder
- }:
  
+ , addr ? "127.0.0.1"
+@@ -13,24 +12,18 @@
+ # timetagger.
+ #
+ 
+-let
+-  tt = python3Packages.timetagger;
+-in
 -python3Packages.buildPythonPackage rec {
-+buildPythonPackage rec {
-   pname = "timetagger";
-   version = "22.4.2";
+-  pname = tt.name;
+-  version = tt.version;
+-  src = tt.src;
+-  meta = tt.meta;
++python3.pkgs.buildPythonApplication {
++  inherit (python3.pkgs.timetagger) pname version src meta;
  
-@@ -18,7 +23,7 @@ python3Packages.buildPythonPackage rec {
-     sha256 = "sha256-CWY+5O4Y1dvKQNy1Cclqj4+U6q5vVVj9hZq41MYqXKs=";
-   };
+-  propagatedBuildInputs = [ tt ]
+-    ++ (with python3Packages; [
+-      setuptools
+-    ]);
++  propagatedBuildInputs = with python3.pkgs; [
++    setuptools
++    timetagger
++  ];
  
--  propagatedBuildInputs = with python3Packages; [
-+  propagatedBuildInputs = [
-     asgineer
-     itemdb
-     jinja2
-@@ -35,12 +40,8 @@ python3Packages.buildPythonPackage rec {
-   checkInputs = [
-     pytestCheckHook
-     requests
--    pytest
-   ];
- 
--  # fails with `No module named pytest` on python version 3.10
--  doCheck = pythonOlder "3.10";
--
-   meta = with lib; {
-     homepage = "https://timetagger.app";
-     license = licenses.gpl3Only;
+   format = "custom";
+   installPhase = ''
+     mkdir -p $out/bin
+-    echo "#!${pkgs.python3}/bin/python3" >> $out/bin/timetagger
++    echo "#!${python3.interpreter}" >> $out/bin/timetagger
+     cat run.py >> $out/bin/timetagger
+     sed -Ei 's,0\.0\.0\.0:80,${addr}:${toString port},' $out/bin/timetagger
+     chmod +x $out/bin/timetagger
