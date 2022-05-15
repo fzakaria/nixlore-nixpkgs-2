@@ -1,63 +1,34 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dotnetPackages.SharpZipLib: 0.86.0 -> 1.3.3
-Date: Sun, 15 May 2022 13:35:20 +0000
-Message-ID: <173147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dotnetPackages.SharpZipLib: 0.86.0 -> 1.3.3
+Date: Sun, 15 May 2022 13:35:21 +0000
+Message-ID: <173147.patch.bac0d3b001a6@nixpkgs.nixlore.dev>
+In-Reply-To: <173147@nixpkgs.nixlore.dev>
+References: <173147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173147/commits/bac0d3b001a693fabaf89e24761ae47ada371c52
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes CVE-2021-32840 see #160635
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  17 packages built:
-
-- dotnetPackages.SharpZipLib
-- openra
-- openraPackages.engines.bleed
-- openraPackages.engines.playtest
-- openraPackages.mods.ca
-- openraPackages.mods.d2
-- openraPackages.mods.dr
-- openraPackages.mods.gen
-- openraPackages.mods.kknd
-- openraPackages.mods.mw
-- openraPackages.mods.ra2
-- openraPackages.mods.raclassic
-- openraPackages.mods.rv
-- openraPackages.mods.sp
-- openraPackages.mods.ss
-- openraPackages.mods.ura
-- openraPackages.mods.yr
-
+Fixes CVE-2021-32840
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173147
-base-commit: 080832a6e34640700085d242c498158d2b810687
+ pkgs/top-level/dotnet-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
+index 10188cee9148..732fb66731ef 100644
+--- a/pkgs/top-level/dotnet-packages.nix
++++ b/pkgs/top-level/dotnet-packages.nix
+@@ -53,8 +53,8 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
+ 
+   SharpZipLib = fetchNuGet {
+     pname = "SharpZipLib";
+-    version = "0.86.0";
+-    sha256 = "01w2038gckfnq31pncrlgm7d0c939pwr1x4jj5450vcqpd4c41jr";
++    version = "1.3.3";
++    sha256 = "sha256-HWEQTKh9Ktwg/zIl079dAiH+ob2ShWFAqLgG6XgIMr4=";
+     outputFiles = [ "lib/*" ];
+   };
+ 
