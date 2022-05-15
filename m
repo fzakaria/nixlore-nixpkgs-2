@@ -1,43 +1,71 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.icontract: init at 2.6.1
-Date: Sun, 15 May 2022 11:44:41 +0000
-Message-ID: <173140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.dpcontracts: init at master
+Date: Sun, 15 May 2022 11:44:42 +0000
+Message-ID: <173140.patch.4ec57fea9c4f@nixpkgs.nixlore.dev>
+In-Reply-To: <173140@nixpkgs.nixlore.dev>
+References: <173140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173140/commits/4ec57fea9c4f9b951293ff3ee28200e143d0e71c
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add [icontract](https://github.com/Parquery/icontract) a design-by-contract library to python.
-
-Also includes dpcontracts, which is needed for icontract.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173140
-base-commit: a9cb0e518ac3280fa034f3d438754a5f872b0ce2
+ .../python-modules/dpcontracts/default.nix    | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dpcontracts/default.nix
+
+diff --git a/pkgs/development/python-modules/dpcontracts/default.nix b/pkgs/development/python-modules/dpcontracts/default.nix
+new file mode 100644
+index 000000000000..5a6491b7ee09
+--- /dev/null
++++ b/pkgs/development/python-modules/dpcontracts/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++}:
++
++buildPythonPackage rec {
++  pname = "dpcontracts";
++  version = "unstable-2018-11-20";
++  format = "setuptools";
++  disabled = pythonOlder "3.5";
++
++  src = fetchFromGitHub {
++    owner = "deadpixi";
++    repo = "contracts";
++    rev = "45cb8542272c2ebe095c6efb97aa9407ddc8bf3c";
++    hash = "sha256-FygJPXo7lZ9tlfqY6KmPJ3PLIilMGLBr3013uj9hCEs=";
++  };
++
++  # package does not have any tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "dpcontracts" ];
++
++  meta = with lib; {
++    description = "Provides a collection of decorators that makes it easy to write software using contracts";
++    homepage = "https://github.com/deadpixi/contracts";
++    license = licenses.lgpl3Only;
++    maintainers = with maintainers; [ gador ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 13d0c0beaca3..66a7941d7294 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2520,6 +2520,8 @@ in {
+ 
+   dpath = callPackage ../development/python-modules/dpath { };
+ 
++  dpcontracts = callPackage ../development/python-modules/dpcontracts { };
++
+   dpkt = callPackage ../development/python-modules/dpkt { };
+ 
+   dragonfly = callPackage ../development/python-modules/dragonfly { };
