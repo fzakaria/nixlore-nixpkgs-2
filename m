@@ -1,42 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tempest: use correct interpreter
-Date: Sun, 15 May 2022 05:43:24 +0000
-Message-ID: <173096.patch.30078d8e89a6@nixpkgs.nixlore.dev>
-In-Reply-To: <173096@nixpkgs.nixlore.dev>
-References: <173096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] odoo: use packageOverrides
+Date: Sun, 15 May 2022 05:43:25 +0000
+Message-ID: <173090.rc873112772@nixpkgs.nixlore.dev>
+In-Reply-To: <173090.patch.d2c0c7eb4cc9@nixpkgs.nixlore.dev>
+References: <173090@nixpkgs.nixlore.dev> <173090.patch.d2c0c7eb4cc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173096/commits/30078d8e89a6ac0dc6f39168b994294601d19840
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173090#discussion_r873112772
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tempest/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/finance/odoo/default.nix b/pkgs/applications/finance/odoo/default.nix
+> @@ -2,19 +2,74 @@
+> [...]
+> -
+>  let
+> -  werkzeug = python3Packages.callPackage ../../../development/python-modules/werkzeug/1.nix {};
+> -in
+> -
+> -buildPythonApplication rec {
+> +  python = python3.override {
+> +    packageOverrides = self: super: {
 
-diff --git a/pkgs/development/python-modules/tempest/default.nix b/pkgs/development/python-modules/tempest/default.nix
-index 39f7a82cd9ec..5a88c7e1222b 100644
---- a/pkgs/development/python-modules/tempest/default.nix
-+++ b/pkgs/development/python-modules/tempest/default.nix
-@@ -24,7 +24,7 @@
- , hacking
- , oslotest
- , bash
--, python3
-+, python
- }:
- 
- buildPythonApplication rec {
-@@ -76,8 +76,8 @@ buildPythonApplication rec {
-     # Tests expect these applications available as such.
-     mkdir -p bin
-     export PATH="$PWD/bin:$PATH"
--    printf '#!${bash}/bin/bash\nexec ${python3.interpreter} -m tempest.cmd.main "$@"\n' > bin/tempest
--    printf '#!${bash}/bin/bash\nexec ${python3.interpreter} -m tempest.cmd.subunit_describe_calls "$@"\n' > bin/subunit-describe-calls
-+    printf '#!${bash}/bin/bash\nexec ${python.interpreter} -m tempest.cmd.main "$@"\n' > bin/tempest
-+    printf '#!${bash}/bin/bash\nexec ${python.interpreter} -m tempest.cmd.subunit_describe_calls "$@"\n' > bin/subunit-describe-calls
-     chmod +x bin/*
- 
-     stestr --test-path tempest/tests run -e <(echo "
+how is this kept up to date? looks like a heavy extra maintaince burden
