@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python310Packages.pyglet: 1.5.23 -> 1.5.24
-Date: Sun, 15 May 2022 01:31:37 +0000
-Message-ID: <173079.patch.f7a21b7d2c62@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] wine: Disable parallel building until dlltool is fixed
+Date: Sun, 15 May 2022 01:31:38 +0000
+Message-ID: <173079.patch.74e705c3df97@nixpkgs.nixlore.dev>
 In-Reply-To: <173079@nixpkgs.nixlore.dev>
 References: <173079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173079/commits/f7a21b7d2c62e2c38590e2413b7991ba839c4ebd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173079/commits/74e705c3df979bd405af767607a4d716188c9627
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyglet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/emulators/wine/base.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyglet/default.nix b/pkgs/development/python-modules/pyglet/default.nix
-index db436983f3af..029061b80108 100644
---- a/pkgs/development/python-modules/pyglet/default.nix
-+++ b/pkgs/development/python-modules/pyglet/default.nix
-@@ -18,13 +18,13 @@
- }:
+diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
+index 7788b13b4ecb..47852d69e3ba 100644
+--- a/pkgs/applications/emulators/wine/base.nix
++++ b/pkgs/applications/emulators/wine/base.nix
+@@ -175,7 +175,9 @@ stdenv.mkDerivation ((lib.optionalAttrs (buildScript != null) {
+     done
+   '';
  
- buildPythonPackage rec {
--  version = "1.5.23";
-+  version = "1.5.24";
-   pname = "pyglet";
-   disabled = pythonOlder "3.6";
+-  enableParallelBuilding = true;
++  # Until https://github.com/NixOS/nixpkgs/pull/172617 is applied,
++  # parallel builds do not always work because of a bug in dlltool.
++  enableParallelBuilding = false;
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-3ukgIDzzBhWcUDurti84eHJocIl39clF0oM3WUt5fEY=";
-+    sha256 = "sha256-W0pNXlrVSUbjFJLqxn9ykuUaZXckRkGidxgPkKAZKo4=";
-     extension = "zip";
-   };
- 
+   # https://bugs.winehq.org/show_bug.cgi?id=43530
+   # https://github.com/NixOS/nixpkgs/issues/31989
