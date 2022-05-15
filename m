@@ -1,50 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] thunderbird: use buildMozillaMach top-level builder
-Date: Sun, 15 May 2022 22:27:49 +0000
-Message-ID: <173205.patch.6cdf90a219db@nixpkgs.nixlore.dev>
-In-Reply-To: <173205@nixpkgs.nixlore.dev>
-References: <173205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Flutter: 2.10.1->3.0.4
+Date: Sun, 15 May 2022 22:33:17 +0000
+Message-ID: <173200.c1127067820@nixpkgs.nixlore.dev>
+In-Reply-To: <173200@nixpkgs.nixlore.dev>
+References: <173200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173205/commits/6cdf90a219dbca46f75bf74bfdfc01bf998acbd5
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173200#issuecomment-1127067820
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A cleaner way to use the common mach builder expression from Firefox.
----
- .../mailreaders/thunderbird/packages.nix           | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+Maybe these git commands need to be patched [with the same workaround we used in Nix](https://github.com/NixOS/nix/pull/6440) to support the latest git version in conjunction with repos owned by other users (e.g. Nix store):
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 4534985b284d..faabc3058c7f 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -1,14 +1,7 @@
--{ stdenv, lib, callPackage, fetchurl, fetchpatch, nixosTests }:
--
--let
--  common = opts: callPackage (import ../../browsers/firefox/common.nix opts) {
--    webrtcSupport = false;
--    geolocationSupport = false;
--  };
--in
-+{ stdenv, lib, buildMozillaMach, callPackage, fetchurl, fetchpatch, nixosTests }:
- 
- rec {
--  thunderbird = (common rec {
-+  thunderbird = (buildMozillaMach rec {
-     pname = "thunderbird";
-     version = "91.9.0";
-     application = "comm/mail";
-@@ -37,6 +30,9 @@ rec {
-       attrPath = "thunderbird-unwrapped";
-     };
-   }).override {
-+    geolocationSupport = false;
-+    webrtcSupport = false;
-+
-     pgoSupport = false; # console.warn: feeds: "downloadFeed: network connection unavailable"
-   };
- }
+https://github.com/flutter/flutter/blob/36f9a186bfb162ff7689e73866b3de6a8a6fbcb9/packages/flutter_tools/lib/src/version.dart#L79
