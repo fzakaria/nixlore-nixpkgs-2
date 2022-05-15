@@ -1,42 +1,68 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pymbolic: remove pytest
-Date: Sun, 15 May 2022 14:11:17 +0000
-Message-ID: <173150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pymbolic: remove pytest
+Date: Sun, 15 May 2022 14:11:18 +0000
+Message-ID: <173150.patch.7e65f4e8651c@nixpkgs.nixlore.dev>
+In-Reply-To: <173150@nixpkgs.nixlore.dev>
+References: <173150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173150/commits/7e65f4e8651c74659844b07f22e2d3ddd9c2eb02
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix build (https://hydra.nixos.org/build/176212143)
-
-ZHF: #172160
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173150
-base-commit: d595d207baa598ca62a2da003a96510529fec9e4
+ .../python-modules/pymbolic/default.nix       | 20 ++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymbolic/default.nix b/pkgs/development/python-modules/pymbolic/default.nix
+index 9d6d799fc32e..44aa012d57d0 100644
+--- a/pkgs/development/python-modules/pymbolic/default.nix
++++ b/pkgs/development/python-modules/pymbolic/default.nix
+@@ -2,17 +2,21 @@
+ , buildPythonPackage
+ , fetchPypi
+ , matchpy
+-, pytools
+ , pytestCheckHook
++, pythonOlder
++, pytools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pymbolic";
+   version = "2022.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-tS9FHdC5gD4D3jMgrzt85XIwcAYcbSMcACFvbaQlkBI=";
++    hash = "sha256-tS9FHdC5gD4D3jMgrzt85XIwcAYcbSMcACFvbaQlkBI=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -24,10 +28,20 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  postPatch = ''
++    # pytest is a test requirement not a run-time one
++      substituteInPlace setup.py \
++        --replace '"pytest>=2.3",' ""
++  '';
++
++  pythonImportsCheck = [
++    "pymbolic"
++  ];
++
+   meta = with lib; {
+     description = "A package for symbolic computation";
+     homepage = "https://documen.tician.de/pymbolic/";
+     license = licenses.mit;
+-    maintainers = [ maintainers.costrouc ];
++    maintainers = with maintainers; [ costrouc ];
+   };
+ }
