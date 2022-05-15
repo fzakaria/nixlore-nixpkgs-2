@@ -1,99 +1,85 @@
-From: "Julius de Bruijn" <julius+github@nauk.io>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] nodePackages.prisma: package tests to validate binary interop
-Date: Sun, 15 May 2022 01:31:46 +0000
-Message-ID: <173079.patch.03651228c4bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] dump_syms: init at unstable-2022-05-05
+Date: Sun, 15 May 2022 01:31:47 +0000
+Message-ID: <173079.patch.354b731b63ba@nixpkgs.nixlore.dev>
 In-Reply-To: <173079@nixpkgs.nixlore.dev>
 References: <173079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173079/commits/03651228c4bc8aa860f64cda233fab722a06d9ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173079/commits/354b731b63ba1ca5fbd5faf1291c314d3d31d9cd
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/node-packages/default.nix    |  6 ++
- .../node-packages/package-tests/prisma.nix    | 56 +++++++++++++++++++
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/node-packages/package-tests/prisma.nix
+ pkgs/development/tools/dump_syms/default.nix | 46 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/tools/dump_syms/default.nix
 
-diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
-index b2da0f16eb53..d9b6626e72b4 100644
---- a/pkgs/development/node-packages/default.nix
-+++ b/pkgs/development/node-packages/default.nix
-@@ -339,6 +339,12 @@ let
-           --set PRISMA_INTROSPECTION_ENGINE_BINARY ${prisma-engines}/bin/introspection-engine \
-           --set PRISMA_FMT_BINARY ${prisma-engines}/bin/prisma-fmt
-       '';
-+
-+      passthru.tests = {
-+        simple-execution = pkgs.callPackage ./package-tests/prisma.nix {
-+          inherit (self) prisma;
-+        };
-+      };
-     };
- 
-     pulp = super.pulp.override {
-diff --git a/pkgs/development/node-packages/package-tests/prisma.nix b/pkgs/development/node-packages/package-tests/prisma.nix
+diff --git a/pkgs/development/tools/dump_syms/default.nix b/pkgs/development/tools/dump_syms/default.nix
 new file mode 100644
-index 000000000000..35a5516a3b5b
+index 000000000000..a8c6821f27f4
 --- /dev/null
-+++ b/pkgs/development/node-packages/package-tests/prisma.nix
-@@ -0,0 +1,56 @@
-+{ lib, pkgs, runCommand, prisma }:
++++ b/pkgs/development/tools/dump_syms/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, pkg-config
++, openssl
++}:
 +
 +let
-+  inherit (prisma) packageName;
-+  prismaMajorVersion = lib.versions.majorMinor prisma.version;
-+  enginesMajorVersion = lib.versions.majorMinor pkgs.prisma-engines.version;
++  pname = "dump_syms";
++  version = "unstable-2022-05-05";
 +in
++rustPlatform.buildRustPackage {
++  inherit pname version;
 +
-+runCommand "${packageName}-tests" {
-+  nativeBuildInputs = with pkgs; [ prisma sqlite-interactive ];
-+  meta.timeout = 60;
++  src = fetchFromGitHub {
++    owner = "mozilla";
++    repo = pname;
++    rev = "c2743d59b5aa321ade698f84b90f86b3d35a1b06";
++    hash = "sha256-hWK9KrYqbfrF8b7i33InlTa/XkoZs+h49kUsKeSaAok=";
++  };
++
++  cargoSha256 = "sha256:0vsr867nl156wpxpw01bv9fxsp6rhj9vvpz2i2yhx4kjgr1qk1kw";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    openssl
++  ];
++
++  checkFlags = [
++    # Disable tests that require network access
++    # ConnectError("dns error", Custom { kind: Uncategorized, error: "failed to lookup address information: Temporary failure in name resolution" })) }', src/windows/pdb.rs:725:56
++    "--skip windows::pdb::tests::test_ntdll"
++    "--skip windows::pdb::tests::test_oleaut32"
++  ];
++
++  meta = with lib; {
++    changelog = "https://github.com/mozilla/dump_syms/releases/tag/v${version}";
++    description = "Command-line utility for parsing the debugging information the compiler provides in ELF or stand-alone PDB files";
++    license = licenses.asl20;
++    homepage = "https://github.com/mozilla/dump_syms/";
++    maintainers = with maintainers; [ hexa ];
++  };
 +}
-+  ''
-+    mkdir $out
-+    cd $out
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8fe1c79cf7eb..98d943b716a9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5306,6 +5306,8 @@ with pkgs;
+     autoreconfHook = buildPackages.autoreconfHook269;
+   };
+ 
++  dump_syms = callPackage ../development/tools/dump_syms { };
 +
-+    if [ "${prismaMajorVersion}" != "${enginesMajorVersion}" ]; then
-+      echo "nodePackages.prisma in version ${prismaMajorVersion} and prisma-engines in ${enginesMajorVersion}. Major versions must match."
-+      exit 1
-+    fi
-+
-+    # Ensure CLI runs
-+    prisma --help > /dev/null
-+
-+    # Init a new project
-+    prisma init > /dev/null
-+
-+    # Create a simple data model
-+    cat << EOF > prisma/schema.prisma
-+    datasource db {
-+      provider = "sqlite"
-+      url      = "file:test.db"
-+    }
-+
-+    generator js {
-+      provider = "prisma-client-js"
-+    }
-+
-+    model A {
-+      id Int    @id @default(autoincrement())
-+      b  String @default("foo")
-+    }
-+    EOF
-+
-+    # Format
-+    prisma format > /dev/null
-+
-+    # Create the database
-+    prisma db push --skip-generate > /dev/null
-+
-+    # The database file should exist and be a SQLite database
-+    sqlite3 prisma/test.db "SELECT id, b FROM A" > /dev/null
-+
-+    # Introspect the database
-+    prisma db pull > /dev/null
-+  ''
+   dumptorrent = callPackage ../tools/misc/dumptorrent { };
+ 
+   duo-unix = callPackage ../tools/security/duo-unix { };
