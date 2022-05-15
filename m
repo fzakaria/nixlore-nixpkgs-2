@@ -1,27 +1,17 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bats: improve package; move installCheck to passthru
-Date: Sat, 14 May 2022 00:09:04 +0000
-Message-ID: <170019.rc872898701@nixpkgs.nixlore.dev>
-In-Reply-To: <170019.rc865619093@nixpkgs.nixlore.dev>
-References: <170019@nixpkgs.nixlore.dev> <170019.rc865619093@nixpkgs.nixlore.dev>
+Date: Sun, 15 May 2022 14:29:05 +0000
+Message-ID: <170019.c1126953147@nixpkgs.nixlore.dev>
+In-Reply-To: <170019@nixpkgs.nixlore.dev>
+References: <170019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170019#discussion_r872898701
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170019#issuecomment-1126953147
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/bats/default.nix b/pkgs/development/interpreters/bats/default.nix
-> @@ -31,32 +37,99 @@ resholve.mkDerivation rec {
-> [...]
-> +    name = "${bats.name}-tests";
-> +    installCheckInputs = [
-> +      ncurses
-> +      parallel # skips some tests if it can't detect
-> +      flock # skips some tests if it can't detect
-> +      ps
-> +    ] ++ lib.optionals stdenv.isDarwin [ lsof ];
-> +    inherit doInstallCheck;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-@SuperSandro2000 ping? thoughts? I can also bug someone else if you're short on time :)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/868
