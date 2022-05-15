@@ -1,15 +1,17 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "PAI5REECHO" <PAI5REECHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xivlauncher: init at 1.0.0.4
-Date: Sat, 14 May 2022 20:53:35 +0000
-Message-ID: <169121.merged.1652561615@nixpkgs.nixlore.dev>
-In-Reply-To: <169121@nixpkgs.nixlore.dev>
-References: <169121@nixpkgs.nixlore.dev>
+Subject: Re: GNOME 42: gnome-online-accounts fails to load any webkit view after upgrade
+Date: Sun, 15 May 2022 12:34:17 +0000
+Message-ID: <169201.c1126929609@nixpkgs.nixlore.dev>
+In-Reply-To: <169201@nixpkgs.nixlore.dev>
+References: <169201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169121
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169201#issuecomment-1126929609
+X-GitHub-Login: PAI5REECHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f721cfb1cf5cc4fa696dff74b402171faf50363.
+I've been having non-stop issues with EGL applications not working on Wayland + Intel HD graphics
+
+See: https://github.com/NixOS/nixpkgs/issues/169792
