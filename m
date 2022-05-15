@@ -1,15 +1,21 @@
-From: "delan" <delan@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OsAbort in Xorg with nvidia driver and hybrid graphics (21.11)
-Date: Sun, 15 May 2022 12:39:49 +0000
-Message-ID: <172791.closed.1652618389@nixpkgs.nixlore.dev>
-In-Reply-To: <172791@nixpkgs.nixlore.dev>
-References: <172791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.xfce4-terminal: 1.0.2 -> 1.0.3
+Date: Sun, 15 May 2022 12:41:32 +0000
+Message-ID: <173030.c1126931141@nixpkgs.nixlore.dev>
+In-Reply-To: <173030@nixpkgs.nixlore.dev>
+References: <173030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172791
-X-GitHub-Login: delan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173030#issuecomment-1126931141
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> > build and tested. looks good to me.
+> 
+> 
+> 
+> Remember to approve, that way my bot will add the approved label
+
+Sorry 😃
