@@ -1,15 +1,17 @@
-From: "khrj" <khrj@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bootstrap-studio: init at 6.0.1
-Date: Sun, 15 May 2022 18:39:00 +0000
-Message-ID: <171290.c1126993753@nixpkgs.nixlore.dev>
-In-Reply-To: <171290@nixpkgs.nixlore.dev>
-References: <171290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.watchdog: fix darwin-x86_64 build
+Date: Sun, 15 May 2022 21:37:32 +0000
+Message-ID: <171388.c1127044244@nixpkgs.nixlore.dev>
+In-Reply-To: <171388@nixpkgs.nixlore.dev>
+References: <171388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171290#issuecomment-1126993753
-X-GitHub-Login: khrj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171388#issuecomment-1127044244
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, it's been a couple of weeks - it'd be great if someone could take a look at this :) - @SuperSandro2000 could you please take a look (I'm not really sure whom to ping here -- I'm asking you since you've reviewed a PR from me in the past)? Thanks!
+ZHF: https://github.com/NixOS/nixpkgs/issues/172160.
+
+Also, as Jon said, please do consider making this an upstream PR and just fetchpatch'ing it. Then hopefully there's no need to update this patch every time the package is updated. Upstream looks quite active so I bet they're willing to take a patch and maybe test it on a Darwin machine.
