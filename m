@@ -1,45 +1,46 @@
-From: "midchildan" <git@midchildan.org>
+From: =?utf-8?q?Moritz_B=C3=B6hme?= <mail@moritzboeh.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] epgstation: move node-pre-gyp and node-gyp-build to buildInputs
-Date: Sun, 15 May 2022 01:31:50 +0000
-Message-ID: <173079.patch.834477e4d43f@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] sptlrx: add updateScript
+Date: Sun, 15 May 2022 01:31:51 +0000
+Message-ID: <173079.patch.cb1ae7f1c43e@nixpkgs.nixlore.dev>
 In-Reply-To: <173079@nixpkgs.nixlore.dev>
 References: <173079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173079/commits/834477e4d43f45bf34f52804015783298e4e2ff1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173079/commits/cb1ae7f1c43ebb7eb23383d9208a56780ac75b6c
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/epgstation/default.nix | 2 +-
- pkgs/development/node-packages/default.nix     | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/sptlrx/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/video/epgstation/default.nix b/pkgs/applications/video/epgstation/default.nix
-index c93c0f94fa9b..323b22c7883d 100644
---- a/pkgs/applications/video/epgstation/default.nix
-+++ b/pkgs/applications/video/epgstation/default.nix
-@@ -42,7 +42,7 @@ let
-     production = false;
+diff --git a/pkgs/applications/audio/sptlrx/default.nix b/pkgs/applications/audio/sptlrx/default.nix
+index ffe4741d179b..40d43d207fb3 100644
+--- a/pkgs/applications/audio/sptlrx/default.nix
++++ b/pkgs/applications/audio/sptlrx/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub, testers, sptlrx }:
++{ lib, buildGoModule, fetchFromGitHub, nix-update-script, testers, sptlrx }:
  
-     buildInputs = [ bash ];
--    nativeBuildInputs = drv.nativeBuildInputs ++ [
-+    nativeBuildInputs = (drv.nativeBuildInputs or [ ]) ++ [
-       makeWrapper
-     ];
+ buildGoModule rec {
+   pname = "sptlrx";
+@@ -15,10 +15,13 @@ buildGoModule rec {
  
-diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
-index e65802f68339..afeb5e35f2c8 100644
---- a/pkgs/development/node-packages/default.nix
-+++ b/pkgs/development/node-packages/default.nix
-@@ -119,7 +119,7 @@ let
-     # NOTE: this is a stub package to fetch npm dependencies for
-     # ../../applications/video/epgstation
-     epgstation = super."epgstation-../../applications/video/epgstation".override (drv: {
--      nativeBuildInputs = [ self.node-pre-gyp self.node-gyp-build ];
-+      buildInputs = [ self.node-pre-gyp self.node-gyp-build ];
-       meta = drv.meta // {
-         platforms = pkgs.lib.platforms.none;
-       };
+   ldflags = [ "-s" "-w" ];
+ 
+-  passthru.tests.version = testers.testVersion {
+-    package = sptlrx;
+-    # TODO Wrong version in `0.2.0`. Has been fixed upstream.
+-    version = "v0.1.0";
++  passthru = {
++    updateScript = nix-update-script { attrPath = pname; };
++    tests.version = testers.testVersion {
++      package = sptlrx;
++      # TODO Wrong version in `0.2.0`. Has been fixed upstream.
++      version = "v0.1.0";
++    };
+   };
+ 
+   meta = with lib; {
