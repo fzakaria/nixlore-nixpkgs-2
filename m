@@ -1,36 +1,36 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libnetfilter_cthelper: 1.0.0 -> 1.0.1
-Date: Sun, 15 May 2022 08:57:49 +0000
-Message-ID: <173114.patch.05373e130b16@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libnetfilter_cttimeout: 1.0.0 -> 1.0.1
+Date: Sun, 15 May 2022 08:57:50 +0000
+Message-ID: <173114.patch.d5d49c402d45@nixpkgs.nixlore.dev>
 In-Reply-To: <173114@nixpkgs.nixlore.dev>
 References: <173114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173114/commits/05373e130b16bc9080c7fc1908b8c9702e8bbc22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173114/commits/d5d49c402d45c95f9467ae5c255e6d4e4d3e3fe4
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/libnetfilter_cthelper/default.nix | 6 ++++--
+ .../libraries/libnetfilter_cttimeout/default.nix            | 6 ++++--
  1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libnetfilter_cthelper/default.nix b/pkgs/development/libraries/libnetfilter_cthelper/default.nix
-index 294f776192d7..5d221bed34a0 100644
---- a/pkgs/development/libraries/libnetfilter_cthelper/default.nix
-+++ b/pkgs/development/libraries/libnetfilter_cthelper/default.nix
+diff --git a/pkgs/development/libraries/libnetfilter_cttimeout/default.nix b/pkgs/development/libraries/libnetfilter_cttimeout/default.nix
+index a8d0c2680dfe..d4b53a181871 100644
+--- a/pkgs/development/libraries/libnetfilter_cttimeout/default.nix
++++ b/pkgs/development/libraries/libnetfilter_cttimeout/default.nix
 @@ -2,13 +2,15 @@
  
  stdenv.mkDerivation rec {
-   pname = "libnetfilter_cthelper";
+   pname = "libnetfilter_cttimeout";
 -  version = "1.0.0";
 +  version = "1.0.1";
  
    src = fetchurl {
-     url = "https://netfilter.org/projects/libnetfilter_cthelper/files/${pname}-${version}.tar.bz2";
--    sha256 = "07618e71c4d9a6b6b3dc1986540486ee310a9838ba754926c7d14a17d8fccf3d";
-+    sha256 = "sha256-FAc9VIcjOJc1XT/wTdwcjQPMW6jSNWI2qogWGp8tyRI=";
+     url = "https://netfilter.org/projects/libnetfilter_cttimeout/files/${pname}-${version}.tar.bz2";
+-    sha256 = "aeab12754f557cba3ce2950a2029963d817490df7edb49880008b34d7ff8feba";
++    sha256 = "sha256-C1naLzIE4cgMuF0fbXIoX8B7AaL1Z4q/Xcz7vv1lAyU=";
    };
  
 +  outputs = [ "out" "dev" ];
