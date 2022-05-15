@@ -1,48 +1,57 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "yuuyins" <yuuyins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lcdproc: pull upstream fix for fno-common toolchains
-Date: Sun, 15 May 2022 16:12:58 +0000
-Message-ID: <173161.patch.578e075e1a4e@nixpkgs.nixlore.dev>
-In-Reply-To: <173161@nixpkgs.nixlore.dev>
-References: <173161@nixpkgs.nixlore.dev>
+Subject: Installing multiple Eclipse packages leads to collisions and only one XDG desktop item available for app launchers that support XDG desktop items
+Date: Sun, 15 May 2022 16:16:19 +0000
+Message-ID: <173162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173161/commits/578e075e1a4e7c457c0032efff958622d18d341c
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173162
+X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change build fails on upstream gcc-10 as:
+### Describe the bug
+Installing multiple Eclipse packages leads to collisions and only one XDG desktop item available for app launchers that support XDG desktop items.
 
-    ld: iface.o:(.bss+0x0): multiple definition of `iface'; main.o:(.bss+0x60): first defined here
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install `eclipses.eclipse-java`, `eclipses.eclipse-modeling`, `eclipses.eclipse-platform`.
+2. See collisions, and that only one `eclipse` binary is available to $PATH, and only one XDG desktop item will be shown by an app launcher like rofi
+
+### Expected behavior
+No collisions. Have different binaries available in $PATH for running for each package, e.g. eclipse-java, eclipse-modeling, eclipse-platform. Each with its desktop item having different values for the parameters.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/editors/eclipse
+https://github.com/NixOS/nixpkgs/blob/fe8d073af7723da7b981c593e6b4399757aa1b0c/pkgs/applications/editors/eclipse/build-eclipse.nix#L41-L46
+https://github.com/NixOS/nixpkgs/blob/fe8d073af7723da7b981c593e6b4399757aa1b0c/pkgs/applications/editors/eclipse/build-eclipse.nix#L10-L18
+https://github.com/NixOS/nixpkgs/blob/fe8d073af7723da7b981c593e6b4399757aa1b0c/pkgs/applications/editors/eclipse/build-eclipse.nix#L48-L52
+
+### Notify maintainers
+
+There's no meta.maitainers... So I'm @ according to git blame on the makewrapper and/or desktop item bits
+
+@muradu
+@jerith666
+@Nervengift
+@c0bw3b
+@rycee
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.34, NixOS, 22.05 (Quokka), 22.05.20220415.5181d59`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0`
+ - channels(root): `"nixos-22.05pre343944.ff377a78794"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/servers/monitoring/lcdproc/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/servers/monitoring/lcdproc/default.nix b/pkgs/servers/monitoring/lcdproc/default.nix
-index bd0a7dc0dfbe..949be34b80b5 100644
---- a/pkgs/servers/monitoring/lcdproc/default.nix
-+++ b/pkgs/servers/monitoring/lcdproc/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , autoreconfHook
- , makeWrapper
- , pkg-config
-@@ -27,6 +28,14 @@ stdenv.mkDerivation rec {
- 
-   patches = [
-     ./hardcode_mtab.patch
-+
-+    # Pull upstream fix for -fno-common toolchains:
-+    #   https://github.com/lcdproc/lcdproc/pull/148
-+    (fetchpatch {
-+      name = "fno-common.patch";
-+      url = "https://github.com/lcdproc/lcdproc/commit/fda5302878692da933dc03cd011f8ddffefa07a4.patch";
-+      sha256 = "0ld6p1r4rjsnjr63afw3lp5lx25jxjs07lsp9yc3q96r91r835cy";
-+    })
-   ];
- 
-   # we don't need to see the GPL every time we launch lcdd in the foreground
+GitHub: https://github.com/NixOS/nixpkgs/issues/173162
