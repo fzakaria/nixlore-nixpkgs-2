@@ -1,17 +1,17 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gamehub: init at 0.16.3-2
-Date: Sat, 14 May 2022 21:31:55 +0000
-Message-ID: <158044.c1126814247@nixpkgs.nixlore.dev>
-In-Reply-To: <158044@nixpkgs.nixlore.dev>
-References: <158044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] odoo: 15.0.20211029 -> 15.0.20220126
+Date: Sun, 15 May 2022 04:00:29 +0000
+Message-ID: <157689.c1126854202@nixpkgs.nixlore.dev>
+In-Reply-To: <157689@nixpkgs.nixlore.dev>
+References: <157689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158044#issuecomment-1126814247
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157689#issuecomment-1126854202
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rapenne-s Weird, It did kept the credentials for GOG.
-
-In fact I would consider it ready, the problems with steam were a mistake in my `configuration.nix`
+The only proper way to do is is `packageOverrides`: https://nixos.org/manual/nixpkgs/unstable/#faq
+Otherwise you'll end up with multiple versions of Werkzeug in one environment.
+Fixed in https://github.com/NixOS/nixpkgs/pull/173090
