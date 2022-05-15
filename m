@@ -1,39 +1,43 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "queezle42" <queezle42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomacs: mark broken on darwin
-Date: Sun, 15 May 2022 21:05:39 +0000
-Message-ID: <173194.patch.05dee02f92e5@nixpkgs.nixlore.dev>
-In-Reply-To: <173194@nixpkgs.nixlore.dev>
-References: <173194@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_networkmanager:_1.36.4_=E2=86=92_1.38.0?=
+Date: Sun, 15 May 2022 21:09:29 +0000
+Message-ID: <173195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173194/commits/05dee02f92e50112ed1b59e0ad88c158d9cdcf52
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173195
+X-GitHub-Login: queezle42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already broken for a few years and nobody complained yet,
-so just gonna make it clear that it's broken.
----
- pkgs/applications/graphics/nomacs/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/graphics/nomacs/default.nix b/pkgs/applications/graphics/nomacs/default.nix
-index 29b049ac55be..7c909de9f84c 100644
---- a/pkgs/applications/graphics/nomacs/default.nix
-+++ b/pkgs/applications/graphics/nomacs/default.nix
-@@ -1,4 +1,5 @@
--{ lib
-+{ stdenv
-+, lib
- , mkDerivation
- , fetchFromGitHub
- , fetchpatch
-@@ -67,5 +68,7 @@ mkDerivation rec {
-     maintainers = with lib.maintainers; [ mindavi ];
-     license = licenses.gpl3Plus;
-     inherit (qtbase.meta) platforms;
-+    # Broken on hydra since 2020-08-15: https://hydra.nixos.org/build/125495291 (bump from 3.16 to 3.17 prerelease)
-+    broken = stdenv.isDarwin;
-   };
- }
+https://github.com/NetworkManager/NetworkManager/blob/1.38.0/NEWS
+
+Tested on x86_64 (Wifi+Modem)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173195
+base-commit: 837a1b60c3caab664ed3a42827139cd78d608633
