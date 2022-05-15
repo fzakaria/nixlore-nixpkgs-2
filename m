@@ -1,57 +1,40 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nnpdf: init at 4.0.4
-Date: Sun, 15 May 2022 18:16:41 +0000
-Message-ID: <173156.rc873205443@nixpkgs.nixlore.dev>
-In-Reply-To: <173156.rc873202003@nixpkgs.nixlore.dev>
-References: <173156@nixpkgs.nixlore.dev> <173156.rc873202003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.bitarray: disable on older Python releases
+Date: Sun, 15 May 2022 18:18:25 +0000
+Message-ID: <173183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173156#discussion_r873205443
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173183
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -5719,6 +5719,10 @@ in {
->  
->    nltk = callPackage ../development/python-modules/nltk { };
->  
-> +  nnpdf = toPythonModule (pkgs.nnpdf.override {
-> +    python3 = python;
+###### Description of changes
+Disable on older Python releases
 
-I doubt it makes any difference
-```
-# ag python3 pkgs/top-level/python-packages.nix 
-42:    inherit namePrefix;     # We want Python libraries to be named like e.g. "python3.6-${name}"
-552:  antlr4-python3-runtime = callPackage ../development/python-modules/antlr4-python3-runtime {
-584:  appleseed = toPythonModule (pkgs.appleseed.override { python3 = self.python; });
-833:  avro-python3 = callPackage ../development/python-modules/avro-python3 { };
-3317:    python3 = python;
-4626:    python3 = python;
-4767:    python3 = python;
-4790:          outputsToInstall = [ "py" ]; # The package always builds python3 bindings
-4794:    (p: p.override { python3 = python; })
-4851:        python3 = python;
-4929:    python3 = python;
-5205:  mecab-python3 = callPackage ../development/python-modules/mecab-python3 { };
-5226:    python3Packages = self;
-5245:  meson = toPythonModule ((pkgs.meson.override { python3 = python; }).overrideAttrs
-5293:    python3 = python;
-5335:    python3 = python;
-5669:    python3 = python;
-5674:    python3Packages = self;
-5723:    python3 = python;
-7884:    python3 = self.python;
-8277:  python3-application = callPackage ../development/python-modules/python3-application { };
-8279:  python3-eventlib = callPackage ../development/python-modules/python3-eventlib { };
-8281:  python3-gnutls = callPackage ../development/python-modules/python3-gnutls { };
-8283:  python3-openid = callPackage ../development/python-modules/python3-openid { };
-8287:  python3-saml = callPackage ../development/python-modules/python3-saml { };
-8375:    meson = pkgs.meson.override { python3 = self.python; };
-8944:    python3Packages = self;
-9096:    python3 = python;
-9356:    python3 = self.python;
-11312:    python3 = python;
-11318:    python3 = python;
-```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173183
+base-commit: ea69f79829972187ecf6c1eaede4ce7a15d81736
