@@ -1,85 +1,41 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "isker" <isker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php: Remove fixes for abandoned PHP versions
-Date: Sun, 15 May 2022 17:09:32 +0000
-Message-ID: <173167.patch.47c4c68fdf2d@nixpkgs.nixlore.dev>
-In-Reply-To: <173167@nixpkgs.nixlore.dev>
-References: <173167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nitter: update example configuration file URL
+Date: Sun, 15 May 2022 17:12:50 +0000
+Message-ID: <173168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173167/commits/47c4c68fdf2dc0711e2d5cb17405a931d4bbb141
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173168
+X-GitHub-Login: isker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/memcached/default.nix     | 2 --
- pkgs/development/php-packages/openswoole/default.nix    | 1 -
- pkgs/development/php-packages/redis/default.nix         | 2 --
- pkgs/development/php-packages/snuffleupagus/default.nix | 2 --
- pkgs/development/php-packages/swoole/default.nix        | 1 -
- 5 files changed, 8 deletions(-)
+It was moved.
 
-diff --git a/pkgs/development/php-packages/memcached/default.nix b/pkgs/development/php-packages/memcached/default.nix
-index 5e56882c9d24..9724904d52b3 100644
---- a/pkgs/development/php-packages/memcached/default.nix
-+++ b/pkgs/development/php-packages/memcached/default.nix
-@@ -13,8 +13,6 @@ buildPecl rec {
- 
-   internalDeps = [
-     php.extensions.session
--  ] ++ lib.optionals (lib.versionOlder php.version "7.4") [
--    php.extensions.hash
-   ];
- 
-   configureFlags = [
-diff --git a/pkgs/development/php-packages/openswoole/default.nix b/pkgs/development/php-packages/openswoole/default.nix
-index 49379dfd5413..d43ed40f8cee 100644
---- a/pkgs/development/php-packages/openswoole/default.nix
-+++ b/pkgs/development/php-packages/openswoole/default.nix
-@@ -9,7 +9,6 @@ buildPecl {
-   sha256 = "sha256-Rhoa4ny86dwB3e86/1W30AlDGRUDYjK8RusquKF5Izg=";
- 
-   buildInputs = [ pcre2 ] ++ lib.optionals (!stdenv.isDarwin) [ valgrind ];
--  internalDeps = lib.optionals (lib.versionOlder php.version "7.4") [ php.extensions.hash ];
- 
-   meta = with lib; {
-     changelog = "https://pecl.php.net/package/openswoole/${version}";
-diff --git a/pkgs/development/php-packages/redis/default.nix b/pkgs/development/php-packages/redis/default.nix
-index 070112ba6552..e4b16dd991a7 100644
---- a/pkgs/development/php-packages/redis/default.nix
-+++ b/pkgs/development/php-packages/redis/default.nix
-@@ -10,8 +10,6 @@ buildPecl {
-     session
-   ] ++ lib.optionals (lib.versionOlder php.version "8.0") [
-     json
--  ] ++ lib.optionals (lib.versionOlder php.version "7.4") [
--    hash
-   ];
- 
-   meta = with lib; {
-diff --git a/pkgs/development/php-packages/snuffleupagus/default.nix b/pkgs/development/php-packages/snuffleupagus/default.nix
-index 4318a49a8aa5..7a1c401b93aa 100644
---- a/pkgs/development/php-packages/snuffleupagus/default.nix
-+++ b/pkgs/development/php-packages/snuffleupagus/default.nix
-@@ -22,8 +22,6 @@ buildPecl rec {
- 
-   internalDeps = with php.extensions; [
-     session
--  ] ++ lib.optionals (lib.versionOlder php.version "7.4") [
--    hash
-   ];
- 
-   patches = [
-diff --git a/pkgs/development/php-packages/swoole/default.nix b/pkgs/development/php-packages/swoole/default.nix
-index 201b78e49663..fb69c18710a7 100644
---- a/pkgs/development/php-packages/swoole/default.nix
-+++ b/pkgs/development/php-packages/swoole/default.nix
-@@ -7,7 +7,6 @@ buildPecl {
-   sha256 = "sha256-SnhDRC7/a7BTHn87c6YCz/R8jI6aES1ibSD6YAl6R+I=";
- 
-   buildInputs = [ pcre2 ] ++ lib.optionals (!stdenv.isDarwin) [ valgrind ];
--  internalDeps = lib.optionals (lib.versionOlder php.version "7.4") [ php.extensions.hash ];
- 
-   doCheck = true;
-   checkTarget = "tests";
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173168
+base-commit: cd273cd6ba234f368ee1ec8f9aa133dc2607a35c
