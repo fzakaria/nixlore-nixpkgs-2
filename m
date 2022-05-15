@@ -1,17 +1,27 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add exec, eachSystem, mkApp functions
-Date: Sun, 15 May 2022 04:57:35 +0000
-Message-ID: <173006.c1126860505@nixpkgs.nixlore.dev>
-In-Reply-To: <173006@nixpkgs.nixlore.dev>
-References: <173006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dendrite: 0.8.4 -> 0.8.5
+Date: Sun, 15 May 2022 05:55:13 +0000
+Message-ID: <172988.rc873113727@nixpkgs.nixlore.dev>
+In-Reply-To: <172988.patch.f4ab23a73b71@nixpkgs.nixlore.dev>
+References: <172988@nixpkgs.nixlore.dev> <172988.patch.f4ab23a73b71@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173006#issuecomment-1126860505
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172988#discussion_r873113727
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm very :-1:  on merging _anything_ related to Flakes in the `lib` namespace.
+> diff --git a/pkgs/servers/dendrite/default.nix b/pkgs/servers/dendrite/default.nix
+> @@ -31,8 +32,8 @@ buildGoModule rec {
+>    };
+>  
+>    meta = with lib; {
+> -    homepage = "https://matrix.org";
+> -    description = "Dendrite is a second-generation Matrix homeserver written in Go!";
+> +    homepage = "https://matrix-org.github.io/dendrite";
+> +    description = "Second-generation Matrix homeserver written in Go";
 
-Flakes are still an _experimental_ feature. Merging anything related to them in `lib` only serves to ossify the current interface which still isn't standardised.
+```suggestion
+    description = "A second-generation Matrix homeserver written in Go";
+```
