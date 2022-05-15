@@ -1,17 +1,20 @@
-From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proxychains{,-ng}: install default config
-Date: Sun, 15 May 2022 11:48:31 +0000
-Message-ID: <172896.c1126920176@nixpkgs.nixlore.dev>
-In-Reply-To: <172896@nixpkgs.nixlore.dev>
-References: <172896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] byzanz: 0.2.3.alpha -> unstable-2016-03-12
+Date: Sun, 15 May 2022 11:53:40 +0000
+Message-ID: <172912.c1126921387@nixpkgs.nixlore.dev>
+In-Reply-To: <172912@nixpkgs.nixlore.dev>
+References: <172912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172896#issuecomment-1126920176
-X-GitHub-Login: ZenithalHourlyRate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172912#issuecomment-1126921387
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> See [rofl0r/proxychains-ng#442 (comment)](https://github.com/rofl0r/proxychains-ng/pull/442#issuecomment-1126666327) and [rofl0r/proxychains-ng#449](https://github.com/rofl0r/proxychains-ng/pull/449), waiting for this to be resolved.
+Result of `nixpkgs-review pr 172912` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Resolved. Please add a new patch https://github.com/rofl0r/proxychains-ng/commit/9b42da71f4df7b783cf07a58ffa095e293c43380
+  2 packages built:
+
+- byzanz
+- yaxg
