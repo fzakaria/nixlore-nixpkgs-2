@@ -1,42 +1,121 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] addic7ed-cli: move to top-level
-Date: Sun, 15 May 2022 05:54:30 +0000
-Message-ID: <173100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] addic7ed-cli: move to top-level
+Date: Sun, 15 May 2022 05:54:31 +0000
+Message-ID: <173100.patch.e8c3f54a1c7f@nixpkgs.nixlore.dev>
+In-Reply-To: <173100@nixpkgs.nixlore.dev>
+References: <173100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173100/commits/e8c3f54a1c7fd04240b12a29ae1c19fdca979c86
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-This is not supposed to be used as `import addic7ed_cli`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@eugenezastrogin Your info in `maintainers/maintainer-list.nix` is not up to date.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173100
-base-commit: 09692a459cfef32f0f6e2967a5f39c3234a673fe
+ .../python-modules/addic7ed-cli/default.nix   | 30 -------------------
+ pkgs/tools/misc/addic7ed-cli/default.nix      | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ pkgs/top-level/python-packages.nix            |  2 --
+ 4 files changed, 32 insertions(+), 32 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/addic7ed-cli/default.nix
+ create mode 100644 pkgs/tools/misc/addic7ed-cli/default.nix
+
+diff --git a/pkgs/development/python-modules/addic7ed-cli/default.nix b/pkgs/development/python-modules/addic7ed-cli/default.nix
+deleted file mode 100644
+index 3ee3a897a906..000000000000
+--- a/pkgs/development/python-modules/addic7ed-cli/default.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{ lib
+-, python3Packages
+-}:
+-
+-python3Packages.buildPythonApplication rec {
+-  pname = "addic7ed-cli";
+-  version = "1.4.6";
+-
+-  src = python3Packages.fetchPypi {
+-    inherit pname version;
+-    sha256 = "182cpwxpdybsgl1nps850ysvvjbqlnx149kri4hxhgm58nqq0qf5";
+-  };
+-
+-  propagatedBuildInputs = with python3Packages; [
+-    requests
+-    pyquery
+-  ];
+-
+-  # Tests require network access
+-  doCheck = false;
+-  pythonImportsCheck = [ "addic7ed_cli" ];
+-
+-  meta = with lib; {
+-    description = "A commandline access to addic7ed subtitles";
+-    homepage = "https://github.com/BenoitZugmeyer/addic7ed-cli";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ aethelz ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/tools/misc/addic7ed-cli/default.nix b/pkgs/tools/misc/addic7ed-cli/default.nix
+new file mode 100644
+index 000000000000..3ee3a897a906
+--- /dev/null
++++ b/pkgs/tools/misc/addic7ed-cli/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, python3Packages
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "addic7ed-cli";
++  version = "1.4.6";
++
++  src = python3Packages.fetchPypi {
++    inherit pname version;
++    sha256 = "182cpwxpdybsgl1nps850ysvvjbqlnx149kri4hxhgm58nqq0qf5";
++  };
++
++  propagatedBuildInputs = with python3Packages; [
++    requests
++    pyquery
++  ];
++
++  # Tests require network access
++  doCheck = false;
++  pythonImportsCheck = [ "addic7ed_cli" ];
++
++  meta = with lib; {
++    description = "A commandline access to addic7ed subtitles";
++    homepage = "https://github.com/BenoitZugmeyer/addic7ed-cli";
++    license = licenses.mit;
++    maintainers = with maintainers; [ aethelz ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9d0f42e685fa..51a595652669 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -987,6 +987,8 @@ with pkgs;
+ 
+   adafruit-ampy = callPackage ../tools/misc/adafruit-ampy { };
+ 
++  addic7ed-cli = callPackage ../tools/misc/addic7ed-cli { };
++
+   addlicense = callPackage ../tools/misc/addlicense { };
+ 
+   adlplug = callPackage ../applications/audio/adlplug {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 13d0c0beaca3..53cbf7401106 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -195,8 +195,6 @@ in {
+ 
+   addict = callPackage ../development/python-modules/addict { };
+ 
+-  addic7ed-cli = callPackage ../development/python-modules/addic7ed-cli { };
+-
+   adext = callPackage ../development/python-modules/adext { };
+ 
+   adguardhome = callPackage ../development/python-modules/adguardhome { };
