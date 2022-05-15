@@ -1,89 +1,41 @@
-From: "Austin Butler" <austinabutler@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gyb: init at 1.62
-Date: Sun, 15 May 2022 01:15:23 +0000
-Message-ID: <173077.patch.c9cb8e3b0c01@nixpkgs.nixlore.dev>
-In-Reply-To: <173077@nixpkgs.nixlore.dev>
-References: <173077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ocrmypdf: 13.4.3 -> 13.4.4
+Date: Sun, 15 May 2022 01:16:55 +0000
+Message-ID: <173078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173077/commits/c9cb8e3b0c018ff3482652e72af4e5c9fdc26a8c
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173078
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/gyb/default.nix | 50 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/tools/backup/gyb/default.nix
 
-diff --git a/pkgs/tools/backup/gyb/default.nix b/pkgs/tools/backup/gyb/default.nix
-new file mode 100644
-index 000000000000..2c82f40f583e
---- /dev/null
-+++ b/pkgs/tools/backup/gyb/default.nix
-@@ -0,0 +1,50 @@
-+{ lib
-+, fetchFromGitHub
-+, python3
-+, python3Packages
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "gyb";
-+  version = "1.62";
-+  format = "other";
-+
-+  src = fetchFromGitHub {
-+    owner = "GAM-team";
-+    repo = "got-your-back";
-+    rev = "v${version}";
-+    sha256 = "sha256-HaexQ0y5i9Q0xgjzAX6E2xeyeDvARo7/Gx3ytohRT7U=";
-+  };
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    google-api-python-client
-+    google-auth
-+    google-auth-oauthlib
-+    google-auth-httplib2
-+    httplib2
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/{bin,${python3.sitePackages}}
-+    mv gyb.py "$out/bin/gyb"
-+    mv *.py "$out/${python3.sitePackages}/"
-+
-+    runHook postInstall
-+  '';
-+
-+  checkPhase = ''
-+    $out/bin/gyb --help > /dev/null
-+  '';
-+
-+  meta = with lib; {
-+    description = ''
-+      Got Your Back (GYB) is a command line tool for backing up your Gmail
-+      messages to your computer using Gmail's API over HTTPS.
-+    '';
-+    homepage = "https://github.com/GAM-team/got-your-back";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ austinbutler ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0bd1d924d514..8718238b810c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6628,6 +6628,8 @@ with pkgs;
- 
-   grin = callPackage ../tools/text/grin { };
- 
-+  gyb = callPackage ../tools/backup/gyb { };
-+
-   igrep = callPackage ../tools/text/igrep {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+###### Description of changes
+https://github.com/ocrmypdf/OCRmyPDF/blob/v13.4.4/docs/release_notes.rst
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173078
+base-commit: e9132b233ec7176c121b4ecb991ce397d92275ee
