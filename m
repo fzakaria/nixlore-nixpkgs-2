@@ -1,69 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] (k)vdo: init
-Date: Sat, 14 May 2022 19:17:30 +0000
-Message-ID: <154981.c1126797621@nixpkgs.nixlore.dev>
-In-Reply-To: <154981@nixpkgs.nixlore.dev>
-References: <154981@nixpkgs.nixlore.dev>
+Date: Sun, 15 May 2022 00:15:47 +0000
+Message-ID: <154981.rc873088341@nixpkgs.nixlore.dev>
+In-Reply-To: <154981.patch.6a8face381e3@nixpkgs.nixlore.dev>
+References: <154981@nixpkgs.nixlore.dev> <154981.patch.6a8face381e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154981#issuecomment-1126797621
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154981#discussion_r873088341
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ouch, sorry about that. We should probably do that, yes. Not sure why I didn't do it like that in the first place.
+> diff --git a/nixos/modules/tasks/lvm.nix b/nixos/modules/tasks/lvm.nix
+> @@ -61,6 +63,32 @@ in {
+> [...]
+>          (bin: "global/${bin}_executable = ${pkgs.thin-provisioning-tools}/bin/${bin}")
+>          [ "thin_check" "thin_dump" "thin_repair" "cache_check" "cache_dump" "cache_repair" ];
+> +
+> +      environment.systemPackages = [ pkgs.thin-provisioning-tools ];
+> +    })
+> +    (mkIf cfg.boot.vdo.enable {
+> +      boot = {
+> +        initrd = {
 
-Can you maybe open a PR for that? If not, I'll see if I can get around to it in the next few days.
-
-Am 14. Mai 2022 16:14:33 MESZ schrieb Norbert Melzer ***@***.***>:
-***@***.*** commented on this pull request.
->
->
->
->
->
->
->
->> @@ -0,0 +1,27 @@
->
->+{ system ? builtins.currentSystem
->
->+, config ? { }
->
->+, pkgs ? import ../../.. { inherit system config; }
->
->+, lib ? pkgs.lib
->
->+, kernelVersionsToTest ? [ "4.19" "5.4" "5.10" "5.15" "latest" ]
->
->+}:
->
->+
->
->+# For quickly running a test, the nixosTests.lvm2.lvm-thinpool-linux-latest attribute is recommended
->
->+let
->
->+  tests = let callTest = p: lib.flip (import p) { inherit system pkgs; }; in {
->
->+    thinpool = { test = callTest ./thinpool.nix; kernelFilter = lib.id; };
->
->+    # we would like to test all versions, but the kernel module currently does not compile against the other versions
->
->
->
->Can't we mark the kernel module as broken then for other kernel versions? Took me an hour to see my error…
->
->
->
->-- >
->Reply to this email directly or view it on GitHub:
->
->https://github.com/NixOS/nixpkgs/pull/154981#pullrequestreview-973020033
->
->You are receiving this because you authored the thread.
->
->
->
->Message ID: ***@***.***>
+Can you add a test in the `installer.nix` tests to make sure this initrd stuff actually works?
