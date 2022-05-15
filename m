@@ -1,37 +1,35 @@
-From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] boolstuff: 0.1.16 -> 0.1.17
-Date: Sun, 15 May 2022 01:32:08 +0000
-Message-ID: <173079.patch.ed0c3a749712@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] chromiumBeta: 102.0.5005.40 -> 102.0.5005.49
+Date: Sun, 15 May 2022 01:32:09 +0000
+Message-ID: <173079.patch.46a14c6a370f@nixpkgs.nixlore.dev>
 In-Reply-To: <173079@nixpkgs.nixlore.dev>
 References: <173079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173079/commits/ed0c3a7497126b47395869429fdb2eaae6c49dd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173079/commits/46a14c6a370f36c395261c59af356976145482b3
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/boolstuff/default.nix | 6 +++---
+ .../networking/browsers/chromium/upstream-info.json         | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/boolstuff/default.nix b/pkgs/development/libraries/boolstuff/default.nix
-index b49355f60e93..c54cffb52851 100644
---- a/pkgs/development/libraries/boolstuff/default.nix
-+++ b/pkgs/development/libraries/boolstuff/default.nix
-@@ -1,11 +1,11 @@
- { lib, stdenv, fetchurl, pkg-config }:
- stdenv.mkDerivation rec {
-   pname = "boolstuff";
--  version = "0.1.16";
-+  version = "0.1.17";
- 
-   src = fetchurl {
--    url = "https://perso.b2b2c.ca/~sarrazip/dev/${pname}-${version}.tar.gz";
--    sha256 = "10qynbyw723gz2vrvn4xk2var172kvhlz3l3l80qbdsfb3d12wn0";
-+    url = "http://perso.b2b2c.ca/~sarrazip/dev/${pname}-${version}.tar.gz";
-+    hash = "sha256-WPFUoTUofigPxTRo6vUbVTEVWMeEPDWszCA05toOX0I=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index f73f171b750c..888f45abb0ca 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -19,9 +19,9 @@
+     }
+   },
+   "beta": {
+-    "version": "102.0.5005.40",
+-    "sha256": "1max5ndvl59j2hlv9k88dmadr4q05q1clzlc6zba0gcbvqx5q9jb",
+-    "sha256bin64": "1byqx9w0hqwk3vizdas3dylbm69108bnq4xlm0mp1p1gh37h1642",
++    "version": "102.0.5005.49",
++    "sha256": "16r9mrsagy8lspr4pcrzfpw0vw0ym9m7n41a9yipjhm2arlhw5b2",
++    "sha256bin64": "0lyk6rd9c1gyvxsmq1bl7asr7carzyaan306ddvwxsy5rfh53jxa",
+     "deps": {
+       "gn": {
+         "version": "2022-04-14",
