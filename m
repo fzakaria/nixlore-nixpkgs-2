@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.fakeredis: 1.7.4 -> 1.7.5
-Date: Sun, 15 May 2022 12:50:10 +0000
-Message-ID: <173117.merged.1652619010@nixpkgs.nixlore.dev>
-In-Reply-To: <173117@nixpkgs.nixlore.dev>
-References: <173117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerotierone: 1.8.4 -> 1.8.9
+Date: Sun, 15 May 2022 13:09:38 +0000
+Message-ID: <173142.rc873167451@nixpkgs.nixlore.dev>
+In-Reply-To: <173142.patch.d42fd31f1837@nixpkgs.nixlore.dev>
+References: <173142@nixpkgs.nixlore.dev> <173142.patch.d42fd31f1837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173117
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173142#discussion_r873167451
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33fadf3131f4e9bb2f58349e699e93aba17244ba.
+> diff --git a/pkgs/tools/networking/zerotierone/default.nix b/pkgs/tools/networking/zerotierone/default.nix
+> @@ -1,15 +1,39 @@
+> [...]
+> +
+> +  owner = "zerotier";
+> +  repo = "ZeroTierOne";
+>  
+>    src = fetchFromGitHub {
+> -    owner = "zerotier";
+> -    repo = "ZeroTierOne";
+> +    inherit owner repo;
+
+Any reason to move them out? I'd just leave them in here.
