@@ -1,29 +1,22 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerotierone: 1.8.4 -> 1.8.9
-Date: Sun, 15 May 2022 14:13:26 +0000
-Message-ID: <173142.rc873175931@nixpkgs.nixlore.dev>
-In-Reply-To: <173142.rc873168354@nixpkgs.nixlore.dev>
-References: <173142@nixpkgs.nixlore.dev> <173142.rc873168354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pymbolic: remove pytest
+Date: Sun, 15 May 2022 14:15:49 +0000
+Message-ID: <173150.c1126950851@nixpkgs.nixlore.dev>
+In-Reply-To: <173150@nixpkgs.nixlore.dev>
+References: <173150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173142#discussion_r873175931
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173150#issuecomment-1126950851
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/zerotierone/default.nix b/pkgs/tools/networking/zerotierone/default.nix
-> @@ -20,9 +44,19 @@ stdenv.mkDerivation rec {
-> [...]
-> +  buildInputs = [
-> +    iproute2
-> +    lzo
-> +    openssl
-> +    zlib
-> +  ];
->  
->    enableParallelBuilding = true;
+Result of `nixpkgs-review pr 173150` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> Also unsure if the installPhase shouldn't just be postInstall.
+  4 packages built:
 
-I'm also unsure -- cleaning up after stock "make install" looks like more work than just doing our own
+- python310Packages.loopy
+- python310Packages.pymbolic
+- python39Packages.loopy
+- python39Packages.pymbolic
