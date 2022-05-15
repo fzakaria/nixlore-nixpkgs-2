@@ -1,66 +1,34 @@
-From: =?utf-8?q?Anselm_Sch=C3=BCler?= <mail@anselmschueler.com>
+From: "squalus" <squalus@squalus.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] dart: 2.15.1 -> 2.17.0
-Date: Sun, 15 May 2022 01:31:31 +0000
-Message-ID: <173079.patch.cff57430daf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] librewolf: 100.0-2 -> 100.0-3
+Date: Sun, 15 May 2022 01:31:32 +0000
+Message-ID: <173079.patch.697f9a7453f2@nixpkgs.nixlore.dev>
 In-Reply-To: <173079@nixpkgs.nixlore.dev>
 References: <173079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173079/commits/cff57430daf7a859fd98f75ebcb2760d633ac04e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173079/commits/697f9a7453f22d49bf0fbe4876eeb103e5f60f6c
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/dart/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/applications/networking/browsers/librewolf/src.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/dart/default.nix b/pkgs/development/interpreters/dart/default.nix
-index 0891bfd2d8ff..bf5ab2dc98fc 100644
---- a/pkgs/development/interpreters/dart/default.nix
-+++ b/pkgs/development/interpreters/dart/default.nix
-@@ -2,7 +2,7 @@
- , lib
- , fetchurl
- , unzip
--, version ? "2.15.1"
-+, version ? "2.17.0"
- , sources ? let
-     base = "https://storage.googleapis.com/dart-archive/channels";
-     x86_64 = "x64";
-@@ -10,28 +10,28 @@
-     aarch64 = "arm64";
-     # Make sure that if the user overrides version parameter they're
-     # also need to override sources, to avoid mistakes
--    version = "2.15.1";
-+    version = "2.17.0";
-   in
-   {
-     "${version}-aarch64-darwin" = fetchurl {
-       url = "${base}/stable/release/${version}/sdk/dartsdk-macos-${aarch64}-release.zip";
--      sha256 = "sha256-DDE4DpA2m8wKkUZuQDn4NpXVvtaJ6sIHeKNjk3RbpYE=";
-+      sha256 = "sha256-WXf0SdSEHMaJRfVFgKzb9SY4LBjf1xO5Oki/dzKMEMY=";
-     };
-     "${version}-x86_64-darwin" = fetchurl {
-       url = "${base}/stable/release/${version}/sdk/dartsdk-macos-${x86_64}-release.zip";
--      sha256 = "sha256-s6bkwh2m5KdRr/WxWXwItO9YaDpp/HI3xjnS2UHmN+I=";
-+      sha256 = "sha256-PwaxUQHIUhRWCOy3IVdGtRyP9LtscqoUJPOZfevN7xs=";
-     };
-     "${version}-x86_64-linux" = fetchurl {
-       url = "${base}/stable/release/${version}/sdk/dartsdk-linux-${x86_64}-release.zip";
--      sha256 = "sha256-D0XcqlO0CQtpsne4heqaTLOkFYnJEZET4bl4rVXOM18=";
-+      sha256 = "sha256-V7j9lk5HyB1GeuuVsJmmcKt+j1ShzXTUW80f3HeRPYY=";
-     };
-     "${version}-i686-linux" = fetchurl {
-       url = "${base}/stable/release/${version}/sdk/dartsdk-linux-${i686}-release.zip";
--      sha256 = "sha256-SRq5TtxS+bwCqVxa0U2Zhn8J1Wtm4Onq+3uQS+951sw=";
-+      sha256 = "sha256-YWxFwbcGvssOSL4S5O4jqLzxdUHvbVd9i4cLNyFn/cs=";
-     };
-     "${version}-aarch64-linux" = fetchurl {
-       url = "${base}/stable/release/${version}/sdk/dartsdk-linux-${aarch64}-release.zip";
--      sha256 = "sha256-iDbClCNDUsxT6K6koc4EQuu7dppTbOfzCVedpQIKI5U=";
-+      sha256 = "sha256-BaHbD9hFhYd9YYCFg0bXxTx++JQzZn2zuF8/Ll+nA2s=";
-     };
-   }
- }:
+diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
+index 8f36d68e7f2f..5bad3f1ed7fb 100644
+--- a/pkgs/applications/networking/browsers/librewolf/src.json
++++ b/pkgs/applications/networking/browsers/librewolf/src.json
+@@ -1,8 +1,8 @@
+ {
+-  "packageVersion": "100.0-2",
++  "packageVersion": "100.0-3",
+   "source": {
+-    "rev": "100.0-2",
+-    "sha256": "0pr7fb91zw5qlnfvaavzksd3c2xzgn1344mmfnz9yx2g42vcyi7d"
++    "rev": "100.0-3",
++    "sha256": "1n99amk6ngxa7wipc402gffqjv4qmgbaahpz3xydfarxw8gk37pl"
+   },
+   "firefox": {
+     "version": "100.0",
