@@ -1,36 +1,31 @@
-From: "William Carroll" <wpcarro@gmail.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] buildkite-cli: use patchShebangs
-Date: Mon, 16 May 2022 21:38:42 +0000
-Message-ID: <173311.patch.e2731683996b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update pkgs/development/tools/continuous-integration/buildkite-cli/default.nix
+Date: Mon, 16 May 2022 21:38:43 +0000
+Message-ID: <173311.patch.27a581c8f67e@nixpkgs.nixlore.dev>
 In-Reply-To: <173311@nixpkgs.nixlore.dev>
 References: <173311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173311/commits/e2731683996bc8bada202b36787ffce64d2d553e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173311/commits/27a581c8f67e8d4add71643ed076be5e865d8520
 X-GitHub-Login: wpcarro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While awaiting this PR: https://github.com/buildkite/cli/pull/124
-
-TIL `patchShebangs` exists (ty @steri)
 ---
- .../tools/continuous-integration/buildkite-cli/default.nix    | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../tools/continuous-integration/buildkite-cli/default.nix      | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/continuous-integration/buildkite-cli/default.nix b/pkgs/development/tools/continuous-integration/buildkite-cli/default.nix
-index 0b51be5d6728..5b5978a8695c 100644
+index 5b5978a8695c..116cb78d78b0 100644
 --- a/pkgs/development/tools/continuous-integration/buildkite-cli/default.nix
 +++ b/pkgs/development/tools/continuous-integration/buildkite-cli/default.nix
-@@ -15,6 +15,10 @@ buildGoModule rec {
- 
+@@ -16,7 +16,7 @@ buildGoModule rec {
    doCheck = false;
  
-+  postPatch = ''
-+    patchShebangs ".buildkite/steps/{lint,run-local}.sh"
-+  '';
-+
-   subPackages = [ "cmd/bk" ];
+   postPatch = ''
+-    patchShebangs ".buildkite/steps/{lint,run-local}.sh"
++    patchShebangs .buildkite/steps/{lint,run-local}.sh
+   '';
  
-   ldflags = [ "-s" "-w" "-X main.VERSION=${version}" ];
+   subPackages = [ "cmd/bk" ];
