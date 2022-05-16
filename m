@@ -1,19 +1,15 @@
-From: "cheriimoya" <cheriimoya@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hedgedoc: fix and add config options
-Date: Mon, 16 May 2022 08:51:41 +0000
-Message-ID: <173126.r973612349@nixpkgs.nixlore.dev>
-In-Reply-To: <173126@nixpkgs.nixlore.dev>
-References: <173126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clightning: 0.11.0.1 -> 0.11.1
+Date: Mon, 16 May 2022 08:57:08 +0000
+Message-ID: <173241.merged.1652691428@nixpkgs.nixlore.dev>
+In-Reply-To: <173241@nixpkgs.nixlore.dev>
+References: <173241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173126#pullrequestreview-973612349
-X-GitHub-Login: cheriimoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173241
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-After having a look at [the default.js](https://github.com/hedgedoc/hedgedoc/blob/master/lib/config/default.js) and [environment.js](https://github.com/hedgedoc/hedgedoc/blob/master/lib/config/environment.js) this change looks reasonable cc @Lassulus
-
-Reviewed-by: cheriimoya <cheriimoya@users.noreply.github.com>
+Merged into master as 5f4e48d623a02321cb95df7c20d2769829852de5.
