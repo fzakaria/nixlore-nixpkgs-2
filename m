@@ -1,39 +1,40 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?tartan:_does_not_build_with_llvmPackages_=E2=89=A5_10?=
-Date: Mon, 16 May 2022 19:12:23 +0000
-Message-ID: <173302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages.interval: 4.4.0 -> 4.5.1
+Date: Mon, 16 May 2022 19:28:12 +0000
+Message-ID: <173303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173302
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173303
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-build -A tartan` on Linux
+###### Description of changes
+Tested the new `root` tactic.
 
-### Build log
-```
-llvm-config found: YES (/nix/store/nx5azfkswyqg5j5ynciwkcld9nm5b8g2-llvm-11.1.0-dev/bin/llvm-config) 11.1.0
-Run-time dependency LLVM found: YES 11.1.0
+###### Things done
 
-meson.build:28:4: ERROR: C++ header 'clang/AST/Expr.h' not usable
-```
-
-### Additional context
-- I can build it if I replace `llvmPackages` with an older branch (e.g. 9): `nix-build -E 'let pkgs = import ./. {}; in pkgs.tartan.override { llvmPackages = pkgs.llvmPackages_9; }'`
-
-- The build system [tries to find the header in `libllvm`](https://gitlab.freedesktop.org/tartan/tartan/-/blob/master/meson.build#L28), which is weird, when the header is from libclang. But again, it works with older `llvmPackages`.
-
-- Meson uses `llvm-config` program to find the dependency: https://github.com/mesonbuild/meson/blob/459970b55ffe28c0fc8ef03b41c0c8fbb6ae0139/mesonbuild/dependencies/dev.py#L202
-
-- Looking at changes between `llvmPackages.libllvm_{9,10}.dev`, I do not see anything suspicious. Nor is there any meaningful difference between the output of `llvm-config --cflags`.
-
-### Metadata
-
-At ea69f79829972187ecf6c1eaede4ce7a15d81736
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/173302
+GitHub: https://github.com/NixOS/nixpkgs/pull/173303
+base-commit: 72cb3780a57881aa2fc5e2268380d85de7ea2b4c
