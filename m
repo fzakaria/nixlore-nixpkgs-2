@@ -1,15 +1,20 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "poita66" <poita66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sage: 9.5 -> 9.6
-Date: Mon, 16 May 2022 01:54:59 +0000
-Message-ID: <171511.c1127134594@nixpkgs.nixlore.dev>
-In-Reply-To: <171511@nixpkgs.nixlore.dev>
-References: <171511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warpd: init at 1.2.2
+Date: Mon, 16 May 2022 04:24:34 +0000
+Message-ID: <171304.c1127205102@nixpkgs.nixlore.dev>
+In-Reply-To: <171304@nixpkgs.nixlore.dev>
+References: <171304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171511#issuecomment-1127134594
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171304#issuecomment-1127205102
+X-GitHub-Login: poita66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm very interested in the modularization effort and IMHO we should migrate to the new model. I just didn't have the time to start working on it yet, but I plan on doing so in the near future. Let me know if you have plans too!
+@renesat Thanks for packaging warpd.
+
+FYI I noticed that there's also [pull/166584](https://github.com/NixOS/nixpkgs/pull/166584) for the same repo.
+How would we go about consolidating these PRs?
+
+Also, see [my comment](https://github.com/NixOS/nixpkgs/pull/166584#issuecomment-1127203023) about X11/Wayland versions as I'd love your input
