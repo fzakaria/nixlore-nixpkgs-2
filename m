@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pycep-parser: 0.3.4 -> 0.3.5
-Date: Mon, 16 May 2022 11:29:42 +0000
-Message-ID: <173254.patch.f6cede3f9321@nixpkgs.nixlore.dev>
-In-Reply-To: <173254@nixpkgs.nixlore.dev>
-References: <173254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mjolnir: 1.4.1 -> 1.4.2
+Date: Mon, 16 May 2022 11:34:50 +0000
+Message-ID: <173239.c1127559739@nixpkgs.nixlore.dev>
+In-Reply-To: <173239@nixpkgs.nixlore.dev>
+References: <173239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173254/commits/f6cede3f93211d64e63848ca06d805006d86da6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173239#issuecomment-1127559739
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pycep-parser/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pycep-parser/default.nix b/pkgs/development/python-modules/pycep-parser/default.nix
-index 3e8104ea33b8..7a5178cb2282 100644
---- a/pkgs/development/python-modules/pycep-parser/default.nix
-+++ b/pkgs/development/python-modules/pycep-parser/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "pycep-parser";
--  version = "0.3.4";
-+  version = "0.3.5";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,8 +20,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "gruebel";
-     repo = "pycep";
--    rev = version;
--    hash = "sha256-o2sYPvZVevDqZV8EtKWTL2zHHzX2kmTZ4iVHsUhFv7M=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-Nj/drNRSIBh8DaE+vzQRijQg8NVUK5qBClwU3aWiA48=";
-   };
- 
-   nativeBuildInputs = [
+cc @grahamc since the nixos.org matrix uses this
