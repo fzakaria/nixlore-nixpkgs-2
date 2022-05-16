@@ -1,15 +1,15 @@
-From: "isker" <isker@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nitter: many profiles fail to load with "Invalid unicode byte sequence"
-Date: Mon, 16 May 2022 01:08:38 +0000
-Message-ID: <169525.c1127113254@nixpkgs.nixlore.dev>
-In-Reply-To: <169525@nixpkgs.nixlore.dev>
-References: <169525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] hydrus: 480 -> 481
+Date: Mon, 16 May 2022 02:28:26 +0000
+Message-ID: <169198.merged.1652668106@nixpkgs.nixlore.dev>
+In-Reply-To: <169198@nixpkgs.nixlore.dev>
+References: <169198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169525#issuecomment-1127113254
-X-GitHub-Login: isker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169198
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is actually still a problem (my previous confusion about it being fixed being due to redis caching profiles from a good version of nitter when I ran a bad version), and I narrowed it down to the `jsony` version in nixpkgs being out of date.  We are missing https://github.com/treeform/jsony/commit/d0e69bddf83874e15b5c2f52f8b1386ac080b443, which is used upstream in nitter.  I will fix this.
+Merged into release-21.11 as c7188074993f347e15f361dde801cab5e02b4a10.
