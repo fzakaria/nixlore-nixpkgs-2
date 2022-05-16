@@ -1,30 +1,20 @@
-From: "eikek" <eike.kettner@posteo.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] guile-json: allow on all platforms
-Date: Mon, 16 May 2022 08:49:50 +0000
-Message-ID: <173243.patch.1d36aafa55be@nixpkgs.nixlore.dev>
-In-Reply-To: <173243@nixpkgs.nixlore.dev>
-References: <173243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] clamav: 0.103.5 -> 0.103.6
+Date: Mon, 16 May 2022 08:50:28 +0000
+Message-ID: <173244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173243/commits/1d36aafa55bec318896fe9661943e1b081f06217
-X-GitHub-Login: eikek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173244
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/guile-modules/guile-json/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-21.11`, triggered by a label in #172835.
 
-diff --git a/pkgs/development/guile-modules/guile-json/default.nix b/pkgs/development/guile-modules/guile-json/default.nix
-index 3407ebf12ae9..da15ca2d6ac4 100644
---- a/pkgs/development/guile-modules/guile-json/default.nix
-+++ b/pkgs/development/guile-modules/guile-json/default.nix
-@@ -34,6 +34,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://savannah.nongnu.org/projects/guile-json";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ ethancedwards8 ];
--    platforms = platforms.linux;
-+    platforms = platforms.all;
-   };
- }
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173244
+base-commit: c7188074993f347e15f361dde801cab5e02b4a10
