@@ -1,17 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notary: 0.6.1 -> 0.7.0
-Date: Mon, 16 May 2022 15:01:41 +0000
-Message-ID: <173027.r973915434@nixpkgs.nixlore.dev>
-In-Reply-To: <173027@nixpkgs.nixlore.dev>
-References: <173027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Introduce `dockerTools.buildNixShellImage`
+Date: Mon, 16 May 2022 15:02:11 +0000
+Message-ID: <172736.c1127786483@nixpkgs.nixlore.dev>
+In-Reply-To: <172736@nixpkgs.nixlore.dev>
+References: <172736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173027#pullrequestreview-973915434
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#issuecomment-1127786483
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-In the progress of reviewing the tests
+I now added a couple test cases for this function, does this look good @roberth and @flokli?
