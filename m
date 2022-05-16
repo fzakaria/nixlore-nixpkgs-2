@@ -1,38 +1,27 @@
-From: "omg" <omgbebebe@gmail.com>
+From: "mirrexagon" <mirrexagon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] photoflare: 1.6.7.1 -> 1.6.10
-Date: Mon, 16 May 2022 06:59:59 +0000
-Message-ID: <173232.patch.d62f3acd4dfb@nixpkgs.nixlore.dev>
-In-Reply-To: <173232@nixpkgs.nixlore.dev>
-References: <173232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system76-keyboard-configurator: init at 1.0.0
+Date: Mon, 16 May 2022 07:00:37 +0000
+Message-ID: <173102.rc873384314@nixpkgs.nixlore.dev>
+In-Reply-To: <173102.rc873379311@nixpkgs.nixlore.dev>
+References: <173102@nixpkgs.nixlore.dev> <173102.rc873379311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173232/commits/d62f3acd4dfbe051a81281d1b1b86f99992ae578
-X-GitHub-Login: omgbebebe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173102#discussion_r873384314
+X-GitHub-Login: mirrexagon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/photoflare/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/system76-keyboard-configurator/default.nix b/pkgs/applications/misc/system76-keyboard-configurator/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  ];
+> +
+> +  cargoSha256 = "sha256-/p2cVxOvWKkcVOYIR0N8tQSCniw+QhXhC+pus4NsQ8k=";
+> +
+> +  meta = with lib; {
+> +    description = "Keyboard configuration application for System76 keyboards and laptops";
+> +    homepage = "https://github.com/pop-os/keyboard-configurator";
+> +    license = with licenses; [ gpl3Only ];
 
-diff --git a/pkgs/applications/graphics/photoflare/default.nix b/pkgs/applications/graphics/photoflare/default.nix
-index cc4f4342c618..1806d0d7b3ba 100644
---- a/pkgs/applications/graphics/photoflare/default.nix
-+++ b/pkgs/applications/graphics/photoflare/default.nix
-@@ -3,13 +3,13 @@
- 
- mkDerivation rec {
-   pname = "photoflare";
--  version = "1.6.7.1";
-+  version = "1.6.10";
- 
-   src = fetchFromGitHub {
-     owner = "PhotoFlare";
-     repo = "photoflare";
-     rev = "v${version}";
--    sha256 = "sha256-7b7ICcHuMjOMtyQDkokoHeZrF4G+bOzgRJP4mkns+Zc=";
-+    sha256 = "sha256-lQIzvI6rjcx8pHni9LN15LWyIkMALvyYx54G9WyqpOo=";
-   };
- 
-   nativeBuildInputs = [ qmake qttools ];
+I couldn't find an "or any later version" clause other than the one in the license text that explains the clause, and it looks like `licenses.gpl3` is deprecated, presumably in favor of either `licenses.gpl3Only` or `licenses.gpl3Plus`.
