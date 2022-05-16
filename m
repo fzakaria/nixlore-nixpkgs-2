@@ -1,29 +1,66 @@
-From: "lockejan" <lockejan@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OpenSSH: reenable kerberos under darwin by default?
-Date: Mon, 16 May 2022 15:54:44 +0000
-Message-ID: <173280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] staging-next: assorted Python fixes and updates
+Date: Mon, 16 May 2022 15:55:03 +0000
+Message-ID: <173251.c1127846850@nixpkgs.nixlore.dev>
+In-Reply-To: <173251@nixpkgs.nixlore.dev>
+References: <173251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173280
-X-GitHub-Login: lockejan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173251#issuecomment-1127846850
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is more of a feature request.
+Result of `nixpkgs-review pr 173251` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Skimming through git history I see that kerberos has been disabled for darwin: https://github.com/NixOS/nixpkgs/commit/4e09c26ea1e6c69f528efafee59bd11ab02153b1
+  48 packages built:
 
-Additionally Homebrew ships the same OpenSSH version, including some apple patches that I don't see in the current nix expression for openssh, plus it includes kerberos support.
-https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/openssh.rb
-
-I wonder why kerberos has has been disabled by default for darwin.
-
-I currently use overrides for openSSH, but I'd rather want to know if the initial reasons for disabling it are still valid.
-I guess not, but please clarify if otherwise.
-
-### Notify maintainers
- @dasJ @thefloweringash
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/173280
+- hydrus
+- mailman-web (python39Packages.mailman-web)
+- netbox
+- paperless-ngx
+- python310Packages.django-graphiql-debug-toolbar
+- python310Packages.django-modelcluster
+- python310Packages.django-oauth-toolkit
+- python310Packages.django-rest-auth
+- python310Packages.django-taggit
+- python310Packages.django-timezone-field
+- python310Packages.djangorestframework
+- python310Packages.djangorestframework-simplejwt
+- python310Packages.drf-jwt
+- python310Packages.drf-nested-routers
+- python310Packages.drf-yasg
+- python310Packages.graphene-django
+- python310Packages.hyperkitty
+- python310Packages.jupyterlab
+- python310Packages.jupyterlab-git
+- python310Packages.jupyterlab-lsp
+- python310Packages.jupyterlab_server
+- python310Packages.jupytext
+- python310Packages.mailman-web
+- python310Packages.mkdocs-material
+- python310Packages.openapi-core
+- python310Packages.pymdown-extensions
+- python39Packages.django-graphiql-debug-toolbar
+- python39Packages.django-modelcluster
+- python39Packages.django-oauth-toolkit
+- python39Packages.django-rest-auth
+- python39Packages.django-taggit
+- python39Packages.django-timezone-field
+- python39Packages.djangorestframework
+- python39Packages.djangorestframework-simplejwt
+- python39Packages.drf-jwt
+- python39Packages.drf-nested-routers
+- python39Packages.drf-yasg
+- python39Packages.graphene-django
+- python39Packages.hyperkitty
+- python39Packages.jupyterlab
+- python39Packages.jupyterlab-git
+- python39Packages.jupyterlab-lsp
+- python39Packages.jupyterlab_server
+- python39Packages.jupytext
+- python39Packages.mkdocs-material
+- python39Packages.openapi-core
+- python39Packages.pymdown-extensions
+- seahub
