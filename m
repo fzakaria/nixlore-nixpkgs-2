@@ -1,41 +1,60 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpc-qt: 2019-06-09 -> 22.02
-Date: Mon, 16 May 2022 15:22:40 +0000
-Message-ID: <173275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpc-qt: 2019-06-09 -> 22.02
+Date: Mon, 16 May 2022 15:22:41 +0000
+Message-ID: <173275.patch.d1e5ca201408@nixpkgs.nixlore.dev>
+In-Reply-To: <173275@nixpkgs.nixlore.dev>
+References: <173275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173275/commits/d1e5ca2014084a50807ccc1003711b6be0fb5928
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/mpc-qt/mpc-qt
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173275
-base-commit: 560ca02280cea47c8ad70dd0aeadd667bc55a5c2
+ pkgs/applications/video/mpc-qt/default.nix | 19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/video/mpc-qt/default.nix b/pkgs/applications/video/mpc-qt/default.nix
+index 7c4126bb37c6..9f91cc0c3c08 100644
+--- a/pkgs/applications/video/mpc-qt/default.nix
++++ b/pkgs/applications/video/mpc-qt/default.nix
+@@ -1,23 +1,16 @@
+-{ lib, stdenv, mkDerivation, fetchFromGitLab, fetchpatch, pkg-config, qmake, qtx11extras, qttools, mpv }:
++{ lib, stdenv, mkDerivation, fetchFromGitHub, pkg-config, qmake, qtx11extras, qttools, mpv }:
+ 
+ mkDerivation rec {
+   pname = "mpc-qt";
+-  version = "2019-06-09";
++  version = "22.02";
+ 
+-  src = fetchFromGitLab {
++  src = fetchFromGitHub {
+     owner = "mpc-qt";
+     repo = "mpc-qt";
+-    rev = "2abe6e7fc643068d50522468fe75d614861555ad";
+-    sha256 = "1cis8dl9pm91mpnp696zvwsfp96gkwr8jgs45anbwd7ldw78w4x5";
++    rev = "v${version}";
++    sha256 = "sha256-DRbNDrWnaTT4A0dRFAv9MX/MDwV/rXIw+R8fQJmVN+g=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://gitlab.com/mpc-qt/mpc-qt/-/commit/02f2bc7a22e863a89ba322b9acb61cf1aef23ba0.diff";
+-      sha256 = "0khld55i194zgi18d0wch5459lfzzkbfdbl1im8akvq8ks5xijis";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ pkg-config qmake qttools ];
+ 
+   buildInputs = [ mpv qtx11extras ];
+@@ -26,7 +19,7 @@ mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Media Player Classic Qute Theater";
+-    homepage = "https://gitlab.com/mpc-qt/mpc-qt";
++    homepage = "https://mpc-qt.github.io";
+     license = licenses.gpl2;
+     platforms = platforms.unix;
+     broken = stdenv.isDarwin;
