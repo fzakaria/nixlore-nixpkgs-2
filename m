@@ -1,27 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Introduce `dockerTools.buildNixShellImage`
-Date: Mon, 16 May 2022 16:30:21 +0000
-Message-ID: <172736.rc873934150@nixpkgs.nixlore.dev>
-In-Reply-To: <172736.rc873874868@nixpkgs.nixlore.dev>
-References: <172736@nixpkgs.nixlore.dev> <172736.rc873874868@nixpkgs.nixlore.dev>
+Date: Mon, 16 May 2022 16:31:34 +0000
+Message-ID: <172736.rc873935348@nixpkgs.nixlore.dev>
+In-Reply-To: <172736.rc873863466@nixpkgs.nixlore.dev>
+References: <172736@nixpkgs.nixlore.dev> <172736.rc873863466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#discussion_r873934150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#discussion_r873935348
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/images/dockertools.section.md b/doc/builders/images/dockertools.section.md
-> @@ -312,3 +312,108 @@ buildImage {
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -994,4 +996,173 @@ rec {
 > [...]
 > +
-> +    *Default:* the `drv`'s name + `"-env"`
+> +          # https://github.com/NixOS/nix/blob/2.8.0/src/libstore/build/local-derivation-goal.cc#L1027-L1030
+> +          # PATH = "/path-not-set";
+> +          # Allows calling bash and `buildDerivation` as the Cmd
+> +          PATH = staticPath;
 > +
-> +`tag` _optional_
-> +
-> +: Tag of the generated image.
-> +
-> +    *Default:* the output path's hash
+> +          # https://github.com/NixOS/nix/blob/2.8.0/src/libstore/build/local-derivation-goal.cc#L1032-L1038
+> +          HOME = "/homeless-shelter";
 
-I just copied the description from the other functions in this file. But indeed, it's completely undocumented what output path is used. For `buildImage` it appears to be the actual output path of `buildImage` itself. But for `streamLayeredImage`/`buildLayeredImage` (which this new function is using), the hash comes from a somewhat internal `-conf.json` derivation's output path. I feel like this should be fixed in a separate PR though.
+Regarding the home directory in a sandbox specifically, this might be a problem coming into play: https://github.com/NixOS/nix/issues/6379
