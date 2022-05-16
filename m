@@ -1,41 +1,58 @@
-From: "TeofilC" <TeofilC@users.noreply.github.com>
+From: "Teo Camarasu" <teo.camarasu@tracsis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.threadscope: Unmark threadscope as broken
-Date: Mon, 16 May 2022 10:02:36 +0000
-Message-ID: <173250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.threadscope: unmark as broken, remove jailbreak
+Date: Mon, 16 May 2022 10:02:37 +0000
+Message-ID: <173250.patch.a4a51d9e454f@nixpkgs.nixlore.dev>
+In-Reply-To: <173250@nixpkgs.nixlore.dev>
+References: <173250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173250/commits/a4a51d9e454fae30f28b01e7d3913791b73bb157
 X-GitHub-Login: TeofilC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This unmarks threadscope as broken and removes the now unnecessary jailbreak.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173250
-base-commit: f8e82bab5be86899d4d4b00abaf29ee2cd21fad9
+ pkgs/development/haskell-modules/configuration-common.nix       | 2 --
+ .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
+ 3 files changed, 5 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 9a4d5ac6322a..a8ae26ecfb71 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2003,8 +2003,6 @@ self: super: {
+   haveibeenpwned = doJailbreak super.haveibeenpwned;
+ 
+   # Too strict version bounds on ghc-events
+-  # https://github.com/haskell/ThreadScope/issues/118
+-  threadscope = doJailbreak super.threadscope;
+   # https://github.com/mpickering/hs-speedscope/issues/16
+   hs-speedscope = doJailbreak super.hs-speedscope;
+ 
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 3c5ff07cb854..920a7ce30767 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -5121,7 +5121,6 @@ broken-packages:
+   - thorn
+   - th-pprint
+   - threadmanager
+-  - threadscope
+   - thread-supervisor
+   - threepenny-editors
+   - threepenny-gui-contextmenu
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 241d866743d0..e40ff318ad37 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -275064,8 +275064,6 @@ self: {
+        ];
+        description = "A graphical tool for profiling parallel Haskell programs";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "threefish" = callPackage
