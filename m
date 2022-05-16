@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottles: 2022.5.2-trento -> 2022.5.2-trento-2
-Date: Sun, 15 May 2022 21:29:44 +0000
-Message-ID: <172089.merged.1652650184@nixpkgs.nixlore.dev>
-In-Reply-To: <172089@nixpkgs.nixlore.dev>
-References: <172089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/release: add proxmox LXC and VMA
+Date: Mon, 16 May 2022 14:52:49 +0000
+Message-ID: <172076.c1127776030@nixpkgs.nixlore.dev>
+In-Reply-To: <172076@nixpkgs.nixlore.dev>
+References: <172076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172089
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172076#issuecomment-1127776030
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da3be46cfd1c57f2a8b8f08b2b12214f3924f4f9.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/871
