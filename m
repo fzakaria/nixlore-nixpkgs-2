@@ -1,60 +1,36 @@
-From: "zendo" <linzway@qq.com>
+From: "caryoscelus" <caryoscelus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpc-qt: 2019-06-09 -> 22.02
-Date: Mon, 16 May 2022 15:22:41 +0000
-Message-ID: <173275.patch.d1e5ca201408@nixpkgs.nixlore.dev>
-In-Reply-To: <173275@nixpkgs.nixlore.dev>
-References: <173275@nixpkgs.nixlore.dev>
+Subject: official zeronet is abandoned, please patch or replace with active forks
+Date: Mon, 16 May 2022 15:38:46 +0000
+Message-ID: <173276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173275/commits/d1e5ca2014084a50807ccc1003711b6be0fb5928
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173276
+X-GitHub-Login: caryoscelus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpc-qt/default.nix | 19 ++++++-------------
- 1 file changed, 6 insertions(+), 13 deletions(-)
+even though Nix contains the latest official release of ZeroNet , official version is no longer updated and is becoming harder and harder to use (the most important thing – tor onion-v3 compatibility – can be solved with a patch) . however , we have a couple of more or less active forks (i'm the lead developer/maintainer of https://github.com/zeronet-conservancy/zeronet-conservancy) . i'm not sure what is the process of deprecating and replacing packages with forks , but since none of the forks can be considered official i feel like the best option is to make a package under new name and mark zeronet package as deprecated (suggesting updating to alternative)
 
-diff --git a/pkgs/applications/video/mpc-qt/default.nix b/pkgs/applications/video/mpc-qt/default.nix
-index 7c4126bb37c6..9f91cc0c3c08 100644
---- a/pkgs/applications/video/mpc-qt/default.nix
-+++ b/pkgs/applications/video/mpc-qt/default.nix
-@@ -1,23 +1,16 @@
--{ lib, stdenv, mkDerivation, fetchFromGitLab, fetchpatch, pkg-config, qmake, qtx11extras, qttools, mpv }:
-+{ lib, stdenv, mkDerivation, fetchFromGitHub, pkg-config, qmake, qtx11extras, qttools, mpv }:
- 
- mkDerivation rec {
-   pname = "mpc-qt";
--  version = "2019-06-09";
-+  version = "22.02";
- 
--  src = fetchFromGitLab {
-+  src = fetchFromGitHub {
-     owner = "mpc-qt";
-     repo = "mpc-qt";
--    rev = "2abe6e7fc643068d50522468fe75d614861555ad";
--    sha256 = "1cis8dl9pm91mpnp696zvwsfp96gkwr8jgs45anbwd7ldw78w4x5";
-+    rev = "v${version}";
-+    sha256 = "sha256-DRbNDrWnaTT4A0dRFAv9MX/MDwV/rXIw+R8fQJmVN+g=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      url = "https://gitlab.com/mpc-qt/mpc-qt/-/commit/02f2bc7a22e863a89ba322b9acb61cf1aef23ba0.diff";
--      sha256 = "0khld55i194zgi18d0wch5459lfzzkbfdbl1im8akvq8ks5xijis";
--    })
--  ];
--
-   nativeBuildInputs = [ pkg-config qmake qttools ];
- 
-   buildInputs = [ mpv qtx11extras ];
-@@ -26,7 +19,7 @@ mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Media Player Classic Qute Theater";
--    homepage = "https://gitlab.com/mpc-qt/mpc-qt";
-+    homepage = "https://mpc-qt.github.io";
-     license = licenses.gpl2;
-     platforms = platforms.unix;
-     broken = stdenv.isDarwin;
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: zeronet
+current version: 0.7.1
+desired version: zeronet-conservancy and/or zeronetx
+
+###### Notify maintainers
+
+maintainers: @fgaz 
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+PS: i'm not yet Nix user (even though very excited by the distro and planning to switch on my next machine ^_^) , which is why i'm only submitting an issue rather than a PR myself
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/173276
