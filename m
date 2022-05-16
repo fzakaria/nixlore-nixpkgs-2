@@ -1,37 +1,53 @@
 From: "aforemny" <aforemny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] add mechanism for handling `meta.sourceProvenance` attributes
-Date: Mon, 16 May 2022 11:27:42 +0000
-Message-ID: <161098.rc873613951@nixpkgs.nixlore.dev>
-In-Reply-To: <161098.patch.d4c902319f23@nixpkgs.nixlore.dev>
-References: <161098@nixpkgs.nixlore.dev> <161098.patch.d4c902319f23@nixpkgs.nixlore.dev>
+Date: Mon, 16 May 2022 11:35:39 +0000
+Message-ID: <161098.rc873620145@nixpkgs.nixlore.dev>
+In-Reply-To: <161098.patch.97bb4aaaa5f9@nixpkgs.nixlore.dev>
+References: <161098@nixpkgs.nixlore.dev> <161098.patch.97bb4aaaa5f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161098#discussion_r873613951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161098#discussion_r873620145
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/source-types.nix b/lib/source-types.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  };
-> +
-> +  mkSourceType = sourceTypeDeclaration: let
-> +    applyDefaults = sourceType: defaultSourceType // sourceType;
-> +  in lib.pipe sourceTypeDeclaration [
-> +    applyDefaults
-> +  ];
-> +in mkSourceType tset) {
-
-I find that that is a convoluted way to say:
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -217,6 +251,7 @@ let
+>      downloadPage = str;
+>      changelog = either (listOf str) str;
+>      license = either (listOf lib.types.attrs) (either lib.types.attrs str);
+> +    sourceProvenance = either (listOf lib.types.attrs) (either lib.types.attrs str);
 
 ```suggestion
-let
-  defaultSourceType = tname: {
-    shortName = tname;
-    isSource = false;
-  };
-in lib.mapAttrs (tname: tset: defaultSourceType tname // tset) {
+    sourceProvenance = either (listOf lib.types.attrs) lib.types.attrs;
 ```
- Let's add additional complexity when we need it!
+
+Do we necessarily want to include the `str` option?
+
+I am assuming this is only here for analogy with the `license` option, as the documentation already states that it should be an attribute set.
+
+I am conjecturing that allowing `str` in licenses is only for a historical reason (although I do not know and have not checked!).
+
+When allowing `str` outside of lists, why not allow it inside of lists as well?
+
+If we opt to allow `str` outside of lists, we have to update the implementation, because building this configuration currently succeeds, incorrectly:
+
+```nix
+# google-chome/default.nix
+{
+  # ...
+  sourceProvenance = "binaryNativeCode";
+}
+```
+
+```nix
+# configuration.nix
+{
+  environment.systemPackages = [ pkgs.google-chrome ];
+  nixpkgs.config.allowUnfree = true;
+  nixpkgs.config.allowNonSource = false;
+}
+```
+
+I have reviewed the remainder of the code assuming that we forbid `str` `sourceTypes`.
