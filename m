@@ -1,42 +1,34 @@
-From: "isker" <isker@users.noreply.github.com>
+From: "Ian Kerins" <ianskerins@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nitter: unstable-2022-03-21 -> unstable-2022-05-13
-Date: Mon, 16 May 2022 01:16:17 +0000
-Message-ID: <173214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nitter: compile markdown
+Date: Mon, 16 May 2022 01:16:18 +0000
+Message-ID: <173214.patch.3ee582efd76e@nixpkgs.nixlore.dev>
+In-Reply-To: <173214@nixpkgs.nixlore.dev>
+References: <173214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173214/commits/3ee582efd76e9404cc7e7da7e19a3cea1cc6f1f1
 X-GitHub-Login: isker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This currently compiles about.html, served at /about.
 
-1. Render /about from markdown; this is a new-ish build step upstream.
-2. Bump nitter and its dependencies (to match upstream's versions).  Bumping jsony in particular fixes #169525.  We failed to bump these dependencies in previous nitter updates.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This step was added upstream in
+8c2e0c66e271673a9dfe0bad22b523e4d2799049.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173214
-base-commit: 1d7db1b9e4cf1ee075a9f52e5c36f7b9f4207502
+ pkgs/servers/nitter/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/servers/nitter/default.nix b/pkgs/servers/nitter/default.nix
+index a0115440b6ec..96547b87b362 100644
+--- a/pkgs/servers/nitter/default.nix
++++ b/pkgs/servers/nitter/default.nix
+@@ -29,6 +29,7 @@ nimPackages.buildNimPackage rec {
+ 
+   postBuild = ''
+     nim c --hint[Processing]:off -r tools/gencss
++    nim c --hint[Processing]:off -r tools/rendermd
+   '';
+ 
+   postInstall = ''
