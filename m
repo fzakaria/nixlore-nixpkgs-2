@@ -1,39 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtiff: add patches for CVE-2022-1354 & CVE-2022-1355
-Date: Mon, 16 May 2022 23:23:24 +0000
-Message-ID: <173327.patch.8d8b43cb3c50@nixpkgs.nixlore.dev>
-In-Reply-To: <173327@nixpkgs.nixlore.dev>
-References: <173327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ants: unbreak build with gcc stdenv
+Date: Mon, 16 May 2022 23:44:55 +0000
+Message-ID: <173305.c1128245036@nixpkgs.nixlore.dev>
+In-Reply-To: <173305@nixpkgs.nixlore.dev>
+References: <173305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173327/commits/8d8b43cb3c5069e6a90b011e3882dd27a91e63bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173305#issuecomment-1128245036
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libtiff/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
-index 6b455d992b8c..410447a78321 100644
---- a/pkgs/development/libraries/libtiff/default.nix
-+++ b/pkgs/development/libraries/libtiff/default.nix
-@@ -83,6 +83,16 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.com/libtiff/libtiff/-/commit/a95b799f65064e4ba2e2dfc206808f86faf93e85.patch";
-       sha256 = "0i61kkjaixdn2p933lpma9s6i0772vhxjxxcwyqagw96lmszrcm7";
-     })
-+    (fetchpatch {
-+      name = "CVE-2022-1354.patch";
-+      url = "https://gitlab.com/libtiff/libtiff/-/commit/87f580f39011109b3bb5f6eca13fac543a542798.patch";
-+      sha256 = "0171c662xiv3295x4wsq6qq0v90js51j54vsl7wm043kjkrp1fsb";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-1355.patch";
-+      url = "https://gitlab.com/libtiff/libtiff/-/commit/c1ae29f9ebacd29b7c3e0c7db671af7db3584bc2.patch";
-+      sha256 = "1y75c72s41pl39d5zr5pmkiyfrancllv8fbl10zvc67pg3qjq4v8";
-+    })
-   ];
- 
-   postPatch = ''
+Think this was previously building on aarch64-linux, and now it appears not to be.
