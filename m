@@ -1,29 +1,27 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hydra-unstable: 2022-02-07 -> 2022-05-03
-Date: Mon, 16 May 2022 08:10:56 +0000
-Message-ID: <173218.rc873442029@nixpkgs.nixlore.dev>
-In-Reply-To: <173218.patch.e9e0ab3a03e7@nixpkgs.nixlore.dev>
-References: <173218@nixpkgs.nixlore.dev> <173218.patch.e9e0ab3a03e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system76-keyboard-configurator: init at 1.0.0
+Date: Mon, 16 May 2022 08:14:31 +0000
+Message-ID: <173102.rc873445060@nixpkgs.nixlore.dev>
+In-Reply-To: <173102.rc873379311@nixpkgs.nixlore.dev>
+References: <173102@nixpkgs.nixlore.dev> <173102.rc873379311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173218#discussion_r873442029
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173102#discussion_r873445060
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/hydra/unstable.nix b/pkgs/development/tools/misc/hydra/unstable.nix
-> @@ -10,23 +10,26 @@
->  , unzip
->  , pkg-config
->  , sqlite
-> -, libpqxx_6
-> -, top-git
-> +, libpqxx
-> +, gitAndTools
+> diff --git a/pkgs/applications/misc/system76-keyboard-configurator/default.nix b/pkgs/applications/misc/system76-keyboard-configurator/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  ];
+> +
+> +  cargoSha256 = "sha256-/p2cVxOvWKkcVOYIR0N8tQSCniw+QhXhC+pus4NsQ8k=";
+> +
+> +  meta = with lib; {
+> +    description = "Keyboard configuration application for System76 keyboards and laptops";
+> +    homepage = "https://github.com/pop-os/keyboard-configurator";
+> +    license = with licenses; [ gpl3Only ];
 
-gitAndTools is a deprecated collection of aliases, we should be using `top-git` from the top level:
-```
-$ nix-instantiate --arg config '{allowAliases=false;}' -A hydra_unstable
-error: Function called without required argument "gitAndTools" at /home/linus/nixpkgs/master/pkgs/development/tools/misc/hydra/unstable.nix:14
-```
+Makes sense, thanks for the clarification.
