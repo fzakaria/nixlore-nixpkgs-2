@@ -1,61 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.ansible-core: 2.12.5 -> 2.13.0
-Date: Mon, 16 May 2022 22:57:39 +0000
-Message-ID: <173324.patch.669283f06a78@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.ansible: 5.7.1 -> 5.8.0
+Date: Mon, 16 May 2022 22:57:40 +0000
+Message-ID: <173324.patch.23796e7ee678@nixpkgs.nixlore.dev>
 In-Reply-To: <173324@nixpkgs.nixlore.dev>
 References: <173324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173324/commits/669283f06a78741ac640f0700e06794ef7db4cc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173324/commits/23796e7ee67827fed6a5c1425d2e2ffec70b42d1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Creates the ansible_2_13 attribute and keeps ansible_2_12 using an override.
-
-https://groups.google.com/g/ansible-announce/c/AEjCH6lMkZ0
-https://github.com/ansible/ansible/blob/v2.13.0/changelogs/CHANGELOG-v2.13.rst
+https://github.com/ansible-community/ansible-build-data/blob/5.8.0/5/CHANGELOG-v5.rst
 ---
- pkgs/development/python-modules/ansible/core.nix | 4 ++--
- pkgs/top-level/all-packages.nix                  | 9 ++++++++-
- 2 files changed, 10 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/ansible/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
-index 49ae39feba7b..e1e198ce1791 100644
---- a/pkgs/development/python-modules/ansible/core.nix
-+++ b/pkgs/development/python-modules/ansible/core.nix
-@@ -24,11 +24,11 @@
+diff --git a/pkgs/development/python-modules/ansible/default.nix b/pkgs/development/python-modules/ansible/default.nix
+index 2e44fa4e243c..6ca283a6e40e 100644
+--- a/pkgs/development/python-modules/ansible/default.nix
++++ b/pkgs/development/python-modules/ansible/default.nix
+@@ -20,7 +20,7 @@
  
- buildPythonPackage rec {
-   pname = "ansible-core";
--  version = "2.12.5";
-+  version = "2.13.0";
+ let
+   pname = "ansible";
+-  version = "5.7.1";
++  version = "5.8.0";
+ in
+ buildPythonPackage {
+   inherit pname version;
+@@ -30,7 +30,7 @@ buildPythonPackage {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-HMyZRPEBMxra0e1A1axmqBSRMwUq402wJnp0qnO+67M=";
-+    sha256 = "sha256-COD7SnGNlnplTnDNpXz5MgGGkyndHPW4pCZ8V8XEyNM=";
+-    sha256 = "sha256-kKCaNFENGU1jVWiVoiWonkqLdIua4hW1XlF6N94GOmE=";
++    sha256 = "sha256-+gVkdiAfQGJfs22VxQQe9GOIC+GL5cc7mYtXtAGWeGM=";
    };
  
-   # ansible_connection is already wrapped, so don't pass it through
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 03b807a06863..e870ff76ea72 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14805,7 +14805,14 @@ with pkgs;
-   autoadb = callPackage ../misc/autoadb { };
- 
-   ansible = ansible_2_12;
--  ansible_2_12 = python3Packages.toPythonApplication python3Packages.ansible-core;
-+  ansible_2_13 = python3Packages.toPythonApplication python3Packages.ansible-core;
-+  ansible_2_12 = python3Packages.toPythonApplication (python3Packages.ansible-core.overridePythonAttrs (oldAttrs: rec {
-+    version = "2.12.5";
-+    src = oldAttrs.src.override {
-+      inherit version;
-+      hash = "sha256-HMyZRPEBMxra0e1A1axmqBSRMwUq402wJnp0qnO+67M=";
-+    };
-+  }));
- 
-   ansible-doctor = with python3.pkgs; toPythonApplication ansible-doctor;
- 
+   postPatch = ''
