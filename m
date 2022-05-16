@@ -1,15 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hydra-unstable: 2022-02-07 -> 2022-05-03
-Date: Mon, 16 May 2022 06:40:29 +0000
-Message-ID: <173218.c1127281302@nixpkgs.nixlore.dev>
-In-Reply-To: <173218@nixpkgs.nixlore.dev>
-References: <173218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Zettlr: 2.2.5 -> 2.2.6
+Date: Mon, 16 May 2022 06:45:07 +0000
+Message-ID: <173080.r973465124@nixpkgs.nixlore.dev>
+In-Reply-To: <173080@nixpkgs.nixlore.dev>
+References: <173080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173218#issuecomment-1127281302
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173080#pullrequestreview-973465124
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff LGTM now, I'll maybe install this later today and test it out further. Thanks for picking this up!
+Approved.
+
+LGTM
+
+Reviewed-by: devhell <devhell@users.noreply.github.com>
