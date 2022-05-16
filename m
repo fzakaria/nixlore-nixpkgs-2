@@ -1,43 +1,21 @@
-From: "zeri42" <zeri42@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openssh: Add sntrup761x25519-sha512 kexAlgo
-Date: Mon, 16 May 2022 18:40:25 +0000
-Message-ID: <172393.rc874047103@nixpkgs.nixlore.dev>
-In-Reply-To: <172393.rc871710537@nixpkgs.nixlore.dev>
-References: <172393@nixpkgs.nixlore.dev> <172393.rc871710537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] perlPackages: add meta.mainProgram to many packages
+Date: Mon, 16 May 2022 21:15:45 +0000
+Message-ID: <172413.c1128144800@nixpkgs.nixlore.dev>
+In-Reply-To: <172413@nixpkgs.nixlore.dev>
+References: <172413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172393#discussion_r874047103
-X-GitHub-Login: zeri42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172413#issuecomment-1128144800
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-> @@ -301,7 +302,7 @@ in
->            Allowed key exchange algorithms
->            </para>
->            <para>
-> -          Defaults to recommended settings from both
-> +          Uses the lower bound recommended in both
->            <link xlink:href="https://stribika.github.io/2015/01/04/secure-secure-shell.html" />
->            and
->            <link xlink:href="https://infosec.mozilla.org/guidelines/openssh#modern-openssh-67" />
+@zakame, the additions of `meta.mainProgram` definitions were done using a [script](https://github.com/malob/nixpkgs-mainProgram-maintenance) I created to identify packages in `nixpkgs` that provide a single executable in `bin/` where the name of that executable differs from the package's `name` or `pname`, and then automatically insert the `meta.mainProgram` definition for those packages. 
 
-The [OpenSSH Release Notes](https://www.openssh.com/releasenotes.html) seem clear to me.
- 
-```
-* [ssh(1)](https://man.openbsd.org/ssh.1), [sshd(8)](https://man.openbsd.org/sshd.8): use the hybrid Streamlined NTRU Prime + x25519 key
-   exchange method by default ("sntrup761x25519-sha512@openssh.com").
-   The NTRU algorithm is believed to resist attacks enabled by future
-   quantum computers and is paired with the X25519 ECDH key exchange
-   (the previous default) as a backstop against any weaknesses in
-   NTRU Prime that may be discovered in the future. The combination
-   ensures that the hybrid exchange offers at least as good security
-   as the status quo.
-```
+I used the script to generate the changes in this PR, then I manually reviewed the changes focusing on cases where the executable's name in the added `meta.mainProgram` was surprising to me given the package's name or description. For those cases I researched the executables more, and removed the `meta.mainProgram` definitions if it really didn't make any sense to me for them to be blessed as the `mainProgram` (as well as added them to a [list](https://github.com/malob/nixpkgs-mainProgram-maintenance/blob/2de9014d590133c3793431a77c0760f9599494c0/lib/package-names.nix#L14-L20) of packages to exclude in the future). While reviewing the changes I also did a little cleanup as mentioned in the PR's description, and I did spot check a few of the new `meta.mainProgram` definitions by running `nix run`.
 
-The idea here is to do a key exchange using both algorithms (ntruprime and x25519) in a way that the key exchange remains secure unless both schemes are compromised. The exact method seems to be to do a [sntru761  key exchange and an elliptic curve key exchange using x25519 and concatenate the results before feeding them to a hash function:
-](https://github.com/Sineware/openssh/blob/279261e1ea8150c7c64ab5fe7cb4a4ea17acbb29/kexsntrup4591761x25519.c#L119-L141) (I didn't want to install CVS for the original source feel free to flame me if the original has a different sha256)
+Just mentioning all that in case you were concerned that I performed all these edits manually, which would be a lot more error prone. 
 
-
- NTRU Prime (not to be confused with NTRU) is one of nine candidates (counting only key encapsulation mechanisms and ignoring signature schemes) for [NISTs current effort to create the next standard](https://csrc.nist.gov/Projects/post-quantum-cryptography/round-3-submissions). This should be fine performance wise too, as structured lattice schemes (Kyber + NTRU + NTRU Prime ... bet I forgot some half of them are lattice) have really good performance.  [Ths benchmark for all nist-pqc candidates on a Cortex M4](https://github.com/mupq/pqm4/blob/master/benchmarks.md ) is the only source I could think of the top of my head. Note: NISTs wanted KEMs (key encapsulation mechanisms) submitted that's why they are called that, but they behave like a key exchange that you can also use for public key encryption. Long story: short the algorithm is used in a way that can only improve security and it is very fast compared to other pqc schemes. This is why it doesn't hurt too much to add an additional key exchange. The picture would be different if the scheme was very slow (SIKE) or the public key would be like a million+ bytes (classic McElice).
+My goal, in creating this script, and using it to generate this PR (and past PRs, e.g., #172949, which collectively have added `meta.mainProgram` definitions to a few hundred packages now), is to get `nix run` working with as many packages as possible in `nixpkgs`. It's definitely possible that this process could result in a few erroneous additions of `meta.mainProgram` definitions. However, given that the cost of such errors is very minor (e.g., `nix run` failing to find an executable that matches what was defined for the packages `mainProgram`), and that manually running `nix run` for each package (168 packages for this PR) is very time consuming, I don't think the tradeoff is worth it.
