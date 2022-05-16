@@ -1,239 +1,29 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg/generate-expr-from-tarballs.pl: enable strictDeps
-Date: Mon, 16 May 2022 17:19:54 +0000
-Message-ID: <172064.c1127933364@nixpkgs.nixlore.dev>
-In-Reply-To: <172064@nixpkgs.nixlore.dev>
-References: <172064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: add git-jump to PATH
+Date: Mon, 16 May 2022 21:26:57 +0000
+Message-ID: <172091.c1128154522@nixpkgs.nixlore.dev>
+In-Reply-To: <172091@nixpkgs.nixlore.dev>
+References: <172091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172064#issuecomment-1127933364
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172091#issuecomment-1128154522
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Whats wrong about this?
 
-  12 packages marked as broken and skipped:
+Unfortunately I didn't find good sources regarding the `contrib/` directory conventions / best practices but AFAIK it just doesn't belong into the same package as the content is contributed by the community and not an "official" part of the software (and it's usually also not maintained by upstream). IMO https://drewdevault.com/2020/06/06/Add-a-contrib-directory.html explains it nicely though (but one may or may not like it). https://9p.io/wiki/plan9/Contrib/index.html is also interesting.
 
-- xorg.xf86videoark
-- xorg.xf86videogeode
-- xorg.xf86videoglide
-- xorg.xf86videoglint
-- xorg.xf86videoi128
-- xorg.xf86videonewport
-- xorg.xf86videos3virge
-- xorg.xf86videosavage
-- xorg.xf86videotga
-- xorg.xf86videov4l
-- xorg.xf86videovoodoo
-- xorg.xf86videowsfb
+> The completion script is also not part of the standard installation and installed by many distributions from contrib.
 
-  206 packages built:
+Yes, that does indeed seem to be an exception. Ideally, it wouldn't be in the `contrib/` directory anymore.
 
-- xorg-rgb
-- xorg.appres
-- xorg.bdftopcf
-- xorg.bitmap
-- xorg.editres
-- xorg.encodings
-- xorg.fontadobe100dpi
-- xorg.fontadobe75dpi
-- xorg.fontadobeutopia100dpi
-- xorg.fontadobeutopia75dpi
-- xorg.fontadobeutopiatype1
-- xorg.fontalias
-- xorg.fontarabicmisc
-- xorg.fontbh100dpi
-- xorg.fontbh75dpi
-- xorg.fontbhlucidatypewriter100dpi
-- xorg.fontbhlucidatypewriter75dpi
-- xorg.fontbhttf
-- xorg.fontbhtype1
-- xorg.fontbitstream100dpi
-- xorg.fontbitstream75dpi
-- xorg.fontbitstreamtype1
-- xorg.fontcronyxcyrillic
-- xorg.fontcursormisc
-- xorg.fontdaewoomisc
-- xorg.fontdecmisc
-- xorg.fontibmtype1
-- xorg.fontisasmisc
-- xorg.fontjismisc
-- xorg.fontmicromisc
-- xorg.fontmisccyrillic
-- xorg.fontmiscethiopic
-- xorg.fontmiscmeltho
-- xorg.fontmiscmisc
-- xorg.fontmuttmisc
-- xorg.fontschumachermisc
-- xorg.fontscreencyrillic
-- xorg.fontsonymisc
-- xorg.fontsunmisc
-- xorg.fonttosfnt
-- xorg.fontutil
-- xorg.fontwinitzkicyrillic
-- xorg.fontxfree86type1
-- xorg.gccmakedep
-- xorg.iceauth
-- xorg.ico
-- xorg.imake
-- xorg.libFS
-- xorg.libICE
-- xorg.libSM
-- xorg.libWindowsWM
-- xorg.libX11
-- xorg.libXScrnSaver
-- xorg.libXTrap
-- xorg.libXau
-- xorg.libXaw
-- xorg.libXaw3d
-- xorg.libXcomposite
-- xorg.libXcursor
-- xorg.libXdamage
-- xorg.libXdmcp
-- xorg.libXext
-- xorg.libXfixes
-- xorg.libXfont
-- xorg.libXfont2
-- xorg.libXft
-- xorg.libXi
-- xorg.libXinerama
-- xorg.libXmu
-- xorg.libXp
-- xorg.libXpm
-- xorg.libXpresent
-- xorg.libXrandr
-- xorg.libXrender
-- xorg.libXres
-- xorg.libXt
-- xorg.libXtst
-- xorg.libXv
-- xorg.libXvMC
-- xorg.libXxf86dga
-- xorg.libXxf86misc
-- xorg.libXxf86vm
-- xorg.libdmx
-- xorg.libfontenc
-- xorg.libpciaccess
-- xorg.libpthreadstubs
-- xorg.libxcb
-- xorg.libxcvt
-- xorg.libxkbfile
-- xorg.libxshmfence
-- xorg.listres
-- xorg.lndir
-- xorg.luit
-- xorg.makedepend
-- xorg.mkfontdir
-- xorg.oclock
-- xorg.sessreg
-- xorg.setxkbmap
-- xorg.smproxy
-- xorg.transset
-- xorg.twm
-- xorg.utilmacros
-- xorg.viewres
-- xorg.x11perf
-- xorg.xauth
-- xorg.xbacklight
-- xorg.xbitmaps
-- xorg.xcalc
-- xorg.xcbproto
-- xorg.xcbutil
-- xorg.xcbutilerrors
-- xorg.xcbutilimage
-- xorg.xcbutilkeysyms
-- xorg.xcbutilrenderutil
-- xorg.xcbutilwm
-- xorg.xclock
-- xorg.xcmsdb
-- xorg.xconsole
-- xorg.xcursorgen
-- xorg.xcursorthemes
-- xorg.xdm
-- xorg.xdpyinfo
-- xorg.xdriinfo
-- xorg.xev
-- xorg.xeyes
-- xorg.xf86inputevdev
-- xorg.xf86inputjoystick
-- xorg.xf86inputkeyboard
-- xorg.xf86inputlibinput
-- xorg.xf86inputmouse
-- xorg.xf86inputsynaptics
-- xorg.xf86inputvmmouse
-- xorg.xf86inputvoid
-- xorg.xf86videoamdgpu
-- xorg.xf86videoapm
-- xorg.xf86videoast
-- xorg.xf86videoati
-- xorg.xf86videochips
-- xorg.xf86videocirrus
-- xorg.xf86videodummy
-- xorg.xf86videofbdev
-- xorg.xf86videoi740
-- xorg.xf86videointel
-- xorg.xf86videomga
-- xorg.xf86videoneomagic
-- xorg.xf86videonouveau
-- xorg.xf86videonv
-- xorg.xf86videoomap
-- xorg.xf86videoopenchrome
-- xorg.xf86videoqxl
-- xorg.xf86videor128
-- xorg.xf86videorendition
-- xorg.xf86videosiliconmotion
-- xorg.xf86videosis
-- xorg.xf86videosisusb
-- xorg.xf86videosuncg6
-- xorg.xf86videosunffb
-- xorg.xf86videosunleo
-- xorg.xf86videotdfx
-- xorg.xf86videotrident
-- xorg.xf86videovboxvideo
-- xorg.xf86videovesa
-- xorg.xf86videovmware
-- xorg.xf86videoxgi
-- xorg.xfd
-- xorg.xfontsel
-- xorg.xfs
-- xorg.xfsinfo
-- xorg.xgamma
-- xorg.xgc
-- xorg.xhost
-- xorg.xinit
-- xorg.xinput
-- xorg.xkbcomp
-- xorg.xkbevd
-- xorg.xkbprint
-- xorg.xkbutils
-- xorg.xkill
-- xorg.xload
-- xorg.xlsatoms
-- xorg.xlsclients
-- xorg.xmag
-- xorg.xmessage
-- xorg.xmodmap
-- xorg.xmore
-- xorg.xorgcffiles
-- xorg.xorgdocs
-- xorg.xorgproto
-- xorg.xorgserver
-- xorg.xorgsgmldoctools
-- xorg.xpr
-- xorg.xprop
-- xorg.xrandr
-- xorg.xrdb
-- xorg.xrefresh
-- xorg.xset
-- xorg.xsetroot
-- xorg.xsm
-- xorg.xstdcmap
-- xorg.xtrans
-- xorg.xtrap
-- xorg.xvinfo
-- xorg.xwd
-- xorg.xwininfo
-- xorg.xwud
-- xorg_sys_opengl
+> Can we please move this discussion to another place?
+
+Sure, feel free to open a dedicated issue to discuss this matter (and please reference it here) ;) That'd be great :)
+
+> It is unlikely that we are going to remove everything from contrib in this PR.
+
+That's fine - I'd just like to avoid making the situation worse than it already is (IMO - that's why a dedicated issue to discuss it in our community would be good).
