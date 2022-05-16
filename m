@@ -1,15 +1,20 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] microcodeIntel: 20220419 -> 20220510
-Date: Mon, 16 May 2022 12:20:33 +0000
-Message-ID: <173257.merged.1652703633@nixpkgs.nixlore.dev>
-In-Reply-To: <173257@nixpkgs.nixlore.dev>
-References: <173257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages: etc
+Date: Mon, 16 May 2022 12:26:04 +0000
+Message-ID: <173112.c1127608828@nixpkgs.nixlore.dev>
+In-Reply-To: <173112@nixpkgs.nixlore.dev>
+References: <173112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173257
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173112#issuecomment-1127608828
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as d3fd775b8388ec2c4b99cc237ec6f93d7b04dc2e.
+> > @vbgl `why3` works if I force `ocamlPackages` to be `coq.ocamlPackages`... So I believe the problem comes from incompatible versions of `findlib` and/or `num` at use between `coq` and `why3`. I have no clue what is the best way to solve this problem in a clean way.
+> 
+> I'm a bit surprised, because the hook in `findlib` derivation places and expects plugins and libs to be in a directory determined by `ocaml` version :-/ so I wonder how this could happen.
+
+I think I understood the problem: two concurrent versions of `findlib` are in the environment.
+I will try the fix I suggested [here](https://github.com/NixOS/nixpkgs/pull/173112#issuecomment-1127587105) but just for `findlib`
