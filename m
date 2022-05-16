@@ -1,40 +1,31 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python*Packages.mkdocs-material: 8.2.11 -> 8.2.15
-Date: Mon, 16 May 2022 10:21:44 +0000
-Message-ID: <173251.patch.36c7b97ebf49@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] apache-airflow: mark broken
+Date: Mon, 16 May 2022 10:21:45 +0000
+Message-ID: <173251.patch.681f4c49e9ca@nixpkgs.nixlore.dev>
 In-Reply-To: <173251@nixpkgs.nixlore.dev>
 References: <173251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173251/commits/36c7b97ebf49d371f87851cff81a960e40df3373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173251/commits/681f4c49e9ca1b71e3580db619c891c07973fcaa
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It doesn't build and probably won't any time soon, as it still depends on pre-2.0 Flask.
 ---
- pkgs/development/python-modules/mkdocs-material/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/apache-airflow/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/mkdocs-material/default.nix b/pkgs/development/python-modules/mkdocs-material/default.nix
-index a0df10008926..feed177a9af2 100644
---- a/pkgs/development/python-modules/mkdocs-material/default.nix
-+++ b/pkgs/development/python-modules/mkdocs-material/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonApplication rec {
-   pname = "mkdocs-material";
--  version = "8.2.11";
-+  version = "8.2.15";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -22,7 +22,7 @@ buildPythonApplication rec {
-     owner = "squidfunk";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-YAXdIA36QWwdQxTux6Sy/F0j8lprSO+5/VezFcsGQYg=";
-+    hash = "sha256-6x3ENFPGmtRDMV6YRGlTLCYusmX49LrGBDwicg8sDB0=";
+diff --git a/pkgs/development/python-modules/apache-airflow/default.nix b/pkgs/development/python-modules/apache-airflow/default.nix
+index 948fae7893b8..c753458fb7e7 100644
+--- a/pkgs/development/python-modules/apache-airflow/default.nix
++++ b/pkgs/development/python-modules/apache-airflow/default.nix
+@@ -243,5 +243,7 @@ buildPythonPackage rec {
+     homepage = "https://airflow.apache.org/";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ bhipple costrouc ingenieroariel ];
++    # requires extremely outdated versions of multiple dependencies
++    broken = true;
    };
- 
-   propagatedBuildInputs = [
+ }
