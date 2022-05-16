@@ -1,17 +1,17 @@
-From: "ParetoOptimalDev" <ParetoOptimalDev@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsWrapper: preload autoloads
-Date: Mon, 16 May 2022 15:44:01 +0000
-Message-ID: <168954.c1127835165@nixpkgs.nixlore.dev>
-In-Reply-To: <168954@nixpkgs.nixlore.dev>
-References: <168954@nixpkgs.nixlore.dev>
+Subject: Re: Giara fails to start: RuntimeError: could not create new GType: giara+giara_clamp+GiaraClamp (subclass of AdwClamp)
+Date: Mon, 16 May 2022 19:04:38 +0000
+Message-ID: <168842.c1128031152@nixpkgs.nixlore.dev>
+In-Reply-To: <168842@nixpkgs.nixlore.dev>
+References: <168842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168954#issuecomment-1127835165
-X-GitHub-Login: ParetoOptimalDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168842#issuecomment-1128031152
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you very much. Too bad my nixfu is too terrible to automate this, while my list of elisp pkgs is rather long to even bisect this, so I don't think I can provide the info any time soon :(
+Thanks for reporting and sorry for the answering delay.
 
-@myguidingstar Can you list your elisp packages in case someone is interested in bisecting or debugging?
+I have looked into it and there is no easy fix for version 1.0 and version 1.0.1 requires a new dependency which is not yet in nixpkgs. I'll take a second look at it when time allows.
