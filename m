@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Introduce `dockerTools.buildNixShellImage`
-Date: Mon, 16 May 2022 15:25:49 +0000
-Message-ID: <172736.rc873863466@nixpkgs.nixlore.dev>
-In-Reply-To: <172736.patch.a1cf24939404@nixpkgs.nixlore.dev>
-References: <172736@nixpkgs.nixlore.dev> <172736.patch.a1cf24939404@nixpkgs.nixlore.dev>
+Date: Mon, 16 May 2022 15:28:16 +0000
+Message-ID: <172736.rc873866059@nixpkgs.nixlore.dev>
+In-Reply-To: <172736.rc873863466@nixpkgs.nixlore.dev>
+References: <172736@nixpkgs.nixlore.dev> <172736.rc873863466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#discussion_r873863466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#discussion_r873866059
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +          # https://github.com/NixOS/nix/blob/2.8.0/src/libstore/build/local-derivation-goal.cc#L1032-L1038
 > +          HOME = "/homeless-shelter";
 
-We're also running `shellHook`, so I'd expect this to be set to a valid home.
+Perhaps the user should make a choice: do they want a shell-like or sandbox-like container.
+Leaving this mixed and/or implicit is a recipe for maintenance disaster.
