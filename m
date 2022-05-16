@@ -1,41 +1,61 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] staging-next: assorted Python fixes and updates
-Date: Mon, 16 May 2022 10:21:42 +0000
-Message-ID: <173251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python*Packages.pymdown-extensions: 9.1 -> 9.4
+Date: Mon, 16 May 2022 10:21:43 +0000
+Message-ID: <173251.patch.20581e0cc935@nixpkgs.nixlore.dev>
+In-Reply-To: <173251@nixpkgs.nixlore.dev>
+References: <173251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173251/commits/20581e0cc9350b2bddb2b99543094372f9079ddf
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes things that were still broken after the azure-core update (for mostly unrelated reasons).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173251
-base-commit: fc13119566e7cd28627190d777ce6600e1993402
+ .../pymdown-extensions/default.nix              | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymdown-extensions/default.nix b/pkgs/development/python-modules/pymdown-extensions/default.nix
+index 94a73fd82112..068c3196952d 100644
+--- a/pkgs/development/python-modules/pymdown-extensions/default.nix
++++ b/pkgs/development/python-modules/pymdown-extensions/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, fetchpatch
++, hatchling
+ , pytestCheckHook
+ , markdown
+ , pyyaml
+@@ -38,26 +38,17 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "pymdown-extensions";
+-  version = "9.1";
++  version = "9.4";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "facelessuser";
+     repo = "pymdown-extensions";
+     rev = version;
+-    sha256 = "sha256-II8Po8144h3wPFrzMbOB/qiCm2HseYrcZkyIZFGT+ek=";
++    sha256 = "sha256-9oYLDerz6ZcE4QyLO4mFPuHws8oZoXX8LcSV209MFec=";
+   };
+ 
+-  patches = [
+-    # this patch is needed to allow tests to pass for later versions of the
+-    # markdown dependency
+-    #
+-    # it can be removed after the next pymdown-extensions release
+-    (fetchpatch {
+-      url = "https://github.com/facelessuser/pymdown-extensions/commit/8ee5b5caec8f9373e025f50064585fb9d9b71f86.patch";
+-      sha256 = "sha256-jTHNcsV0zL0EkSTSj8zCGXXtpUaLnNPldmL+krZj3Gk=";
+-    })
+-  ];
++  nativeBuildInputs = [ hatchling ];
+ 
+   propagatedBuildInputs = [ markdown pygments ];
+ 
