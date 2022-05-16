@@ -1,20 +1,15 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] installation-cd: add more guest tools to NixOS graphical installation base
-Date: Mon, 16 May 2022 09:41:04 +0000
-Message-ID: <172668.c1127452998@nixpkgs.nixlore.dev>
-In-Reply-To: <172668@nixpkgs.nixlore.dev>
-References: <172668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devspace: 5.18.4 -> 5.18.5
+Date: Mon, 16 May 2022 09:52:57 +0000
+Message-ID: <172891.merged.1652694777@nixpkgs.nixlore.dev>
+In-Reply-To: <172891@nixpkgs.nixlore.dev>
+References: <172891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172668#issuecomment-1127452998
-X-GitHub-Login: ners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172891
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix#L161
-
-The package is indeed broken on the latest kernel.
-I see two options:
-1. Simply remove the VBox guest addition from the ISO and tell people to use VMware Player / Qemu.
-2. Optionally include it if it is not marked broken in the current build. This makes it hard to guarantee it will work in VBox however.
+Merged into master as 1a2e58f19ded8cfb353d96be31a01450445c7d55.
