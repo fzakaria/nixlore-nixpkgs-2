@@ -1,61 +1,40 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python*Packages.pymdown-extensions: 9.1 -> 9.4
-Date: Mon, 16 May 2022 10:21:43 +0000
-Message-ID: <173251.patch.20581e0cc935@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python*Packages.mkdocs-material: 8.2.11 -> 8.2.15
+Date: Mon, 16 May 2022 10:21:44 +0000
+Message-ID: <173251.patch.36c7b97ebf49@nixpkgs.nixlore.dev>
 In-Reply-To: <173251@nixpkgs.nixlore.dev>
 References: <173251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173251/commits/20581e0cc9350b2bddb2b99543094372f9079ddf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173251/commits/36c7b97ebf49d371f87851cff81a960e40df3373
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pymdown-extensions/default.nix              | 17 ++++-------------
- 1 file changed, 4 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/mkdocs-material/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymdown-extensions/default.nix b/pkgs/development/python-modules/pymdown-extensions/default.nix
-index 94a73fd82112..068c3196952d 100644
---- a/pkgs/development/python-modules/pymdown-extensions/default.nix
-+++ b/pkgs/development/python-modules/pymdown-extensions/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, fetchpatch
-+, hatchling
- , pytestCheckHook
- , markdown
- , pyyaml
-@@ -38,26 +38,17 @@ let
- in
- buildPythonPackage rec {
-   pname = "pymdown-extensions";
--  version = "9.1";
-+  version = "9.4";
-   format = "pyproject";
+diff --git a/pkgs/development/python-modules/mkdocs-material/default.nix b/pkgs/development/python-modules/mkdocs-material/default.nix
+index a0df10008926..feed177a9af2 100644
+--- a/pkgs/development/python-modules/mkdocs-material/default.nix
++++ b/pkgs/development/python-modules/mkdocs-material/default.nix
+@@ -13,7 +13,7 @@
  
-   src = fetchFromGitHub {
-     owner = "facelessuser";
-     repo = "pymdown-extensions";
-     rev = version;
--    sha256 = "sha256-II8Po8144h3wPFrzMbOB/qiCm2HseYrcZkyIZFGT+ek=";
-+    sha256 = "sha256-9oYLDerz6ZcE4QyLO4mFPuHws8oZoXX8LcSV209MFec=";
+ buildPythonApplication rec {
+   pname = "mkdocs-material";
+-  version = "8.2.11";
++  version = "8.2.15";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+@@ -22,7 +22,7 @@ buildPythonApplication rec {
+     owner = "squidfunk";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-YAXdIA36QWwdQxTux6Sy/F0j8lprSO+5/VezFcsGQYg=";
++    hash = "sha256-6x3ENFPGmtRDMV6YRGlTLCYusmX49LrGBDwicg8sDB0=";
    };
  
--  patches = [
--    # this patch is needed to allow tests to pass for later versions of the
--    # markdown dependency
--    #
--    # it can be removed after the next pymdown-extensions release
--    (fetchpatch {
--      url = "https://github.com/facelessuser/pymdown-extensions/commit/8ee5b5caec8f9373e025f50064585fb9d9b71f86.patch";
--      sha256 = "sha256-jTHNcsV0zL0EkSTSj8zCGXXtpUaLnNPldmL+krZj3Gk=";
--    })
--  ];
-+  nativeBuildInputs = [ hatchling ];
- 
-   propagatedBuildInputs = [ markdown pygments ];
- 
+   propagatedBuildInputs = [
