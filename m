@@ -1,45 +1,87 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_networkmanager=5Fstrongswan:_1.5.2_=E2=86=92_1.6.0?=
-Date: Mon, 16 May 2022 17:47:45 +0000
-Message-ID: <173291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] networkmanager_strongswan: Format the expression
+Date: Mon, 16 May 2022 17:47:46 +0000
+Message-ID: <173291.patch.4228b98f9446@nixpkgs.nixlore.dev>
+In-Reply-To: <173291@nixpkgs.nixlore.dev>
+References: <173291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173291/commits/4228b98f9446f6a76ade85a32ccf24dc94fbc042
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update to support GNOME 42.
-
-- [x] Verified that it is visible in Control Center, did not test since I do not have compatible VPN server.
-
-![Strongswan connection in Control Center](https://user-images.githubusercontent.com/705123/168654737-1f3d92d3-7cea-4705-8755-1bad0063ccef.png)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+And use placeholders instead of Makefile variable interpolation.
+Also move environment variable near each other.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173291
-base-commit: 7c035dbb7544ae2a9adc2320e7d84c7b7d9477ed
+ .../networkmanager/strongswan/default.nix     | 41 ++++++++++++++-----
+ 1 file changed, 30 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/tools/networking/networkmanager/strongswan/default.nix b/pkgs/tools/networking/networkmanager/strongswan/default.nix
+index be0dcf234ffb..cdeae80bb688 100644
+--- a/pkgs/tools/networking/networkmanager/strongswan/default.nix
++++ b/pkgs/tools/networking/networkmanager/strongswan/default.nix
+@@ -1,5 +1,15 @@
+-{ lib, stdenv, fetchurl, intltool, pkg-config, networkmanager, strongswanNM
+-, gtk3, gnome, libsecret, libnma }:
++{ stdenv
++, lib
++, fetchurl
++, intltool
++, pkg-config
++, networkmanager
++, strongswanNM
++, gtk3
++, gnome
++, libsecret
++, libnma
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "NetworkManager-strongswan";
+@@ -10,26 +20,35 @@ stdenv.mkDerivation rec {
+     sha256 = "0sc1yzlxjfvl58hjjw99bchqc4061i3apw254z61v22k4sajnif8";
+   };
+ 
+-  buildInputs = [ networkmanager strongswanNM libsecret gtk3 libnma ];
+-
+-  nativeBuildInputs = [ intltool pkg-config ];
++  nativeBuildInputs = [
++    intltool
++    pkg-config
++  ];
+ 
+-  # glib-2.62 deprecations
+-  NIX_CFLAGS_COMPILE = "-DGLIB_DISABLE_DEPRECATION_WARNINGS";
++  buildInputs = [
++    networkmanager
++    strongswanNM
++    libsecret
++    gtk3
++    libnma
++  ];
+ 
+   configureFlags = [
+     "--without-libnm-glib"
+     "--with-charon=${strongswanNM}/libexec/ipsec/charon-nm"
+-    "--with-nm-libexecdir=$(out)/libexec"
+-    "--with-nm-plugindir=$(out)/lib/NetworkManager"
++    "--with-nm-libexecdir=${placeholder "out"}/libexec"
++    "--with-nm-plugindir=${placeholder "out"}/lib/NetworkManager"
+   ];
+ 
++  PKG_CONFIG_LIBNM_VPNSERVICEDIR = "${placeholder "out"}/lib/NetworkManager/VPN";
++
++  # glib-2.62 deprecations
++  NIX_CFLAGS_COMPILE = "-DGLIB_DISABLE_DEPRECATION_WARNINGS";
++
+   passthru = {
+     networkManagerPlugin = "VPN/nm-strongswan-service.name";
+   };
+ 
+-  PKG_CONFIG_LIBNM_VPNSERVICEDIR = "$(out)/lib/NetworkManager/VPN";
+-
+   meta = with lib; {
+     description = "NetworkManager's strongswan plugin";
+     inherit (networkmanager.meta) platforms;
