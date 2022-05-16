@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: OpenCilk
-Date: Mon, 02 May 2022 17:24:16 +0000
-Message-ID: <144256.c1115147565@nixpkgs.nixlore.dev>
-In-Reply-To: <144256@nixpkgs.nixlore.dev>
-References: <144256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jellyfin{,-web}: 10.7.7 -> 10.8.0
+Date: Mon, 16 May 2022 08:16:52 +0000
+Message-ID: <144082.c1127369599@nixpkgs.nixlore.dev>
+In-Reply-To: <144082@nixpkgs.nixlore.dev>
+References: <144082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144256#issuecomment-1115147565
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144082#issuecomment-1127369599
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Rebased and updated to https://github.com/jellyfin/jellyfin/releases/tag/v10.8.0-beta3
