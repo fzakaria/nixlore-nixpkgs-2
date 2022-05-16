@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Introduce `dockerTools.buildNixShellImage`
-Date: Mon, 16 May 2022 16:31:34 +0000
-Message-ID: <172736.rc873935348@nixpkgs.nixlore.dev>
-In-Reply-To: <172736.rc873863466@nixpkgs.nixlore.dev>
-References: <172736@nixpkgs.nixlore.dev> <172736.rc873863466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua: fix on darwin by using makeBinaryWrapper
+Date: Mon, 16 May 2022 16:41:56 +0000
+Message-ID: <172749.c1127896588@nixpkgs.nixlore.dev>
+In-Reply-To: <172749@nixpkgs.nixlore.dev>
+References: <172749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#discussion_r873935348
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172749#issuecomment-1127896588
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-> @@ -994,4 +996,173 @@ rec {
-> [...]
-> +
-> +          # https://github.com/NixOS/nix/blob/2.8.0/src/libstore/build/local-derivation-goal.cc#L1027-L1030
-> +          # PATH = "/path-not-set";
-> +          # Allows calling bash and `buildDerivation` as the Cmd
-> +          PATH = staticPath;
-> +
-> +          # https://github.com/NixOS/nix/blob/2.8.0/src/libstore/build/local-derivation-goal.cc#L1032-L1038
-> +          HOME = "/homeless-shelter";
-
-Regarding the home directory in a sandbox specifically, this might be a problem coming into play: https://github.com/NixOS/nix/issues/6379
+I would prefer if we kept referencing `makeWrapper` even if we override it with `makeBinaryWrapper` in the callPackage calls.  makeWrapper is more open-ended in case we decide to revert the binary wrapper thing.
