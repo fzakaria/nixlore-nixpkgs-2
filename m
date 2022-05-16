@@ -1,45 +1,39 @@
-From: "sofia-m-a" <sofia-m-a@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure for textadept
-Date: Mon, 16 May 2022 01:48:08 +0000
-Message-ID: <173217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hydra-unstable: 2022-02-07 -> 2022-05-03
+Date: Mon, 16 May 2022 01:53:30 +0000
+Message-ID: <173218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173217
-X-GitHub-Login: sofia-m-a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173218
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. build *textadept* (10.8)
+###### Description of changes
 
-### Build log
-https://gist.github.com/sofia-m-a/a6ad55304b6a0af183ff0507e4efccc0
+###### Things done
 
-### Additional context
-The error is in building Scintilla
-
-### Notify maintainers
-
-@raskin @mirrexagon
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/j2r2nlxhwhaiv1ncxz5ip9jhyhmcxc5c-nix-info
-copying path '/nix/store/j2r2nlxhwhaiv1ncxz5ip9jhyhmcxc5c-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.16.14, NixOS, 22.05 (Quokka), 22.05pre360796.73ad5f9e147`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.7.0`
- - channels(root): `"nixos"`
- - channels(pree): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/173217
+GitHub: https://github.com/NixOS/nixpkgs/pull/173218
+base-commit: 652e0963a45bdbe6ffaddfedfd5181a8a832bdd0
