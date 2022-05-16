@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pnmadelaine" <pnmadelaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard: non-invasive fix for permanent disconnects on unstable network (e.g. laptops) from dyndns endpoints
-Date: Thu, 12 May 2022 08:44:58 +0000
-Message-ID: <140890.c1124701317@nixpkgs.nixlore.dev>
-In-Reply-To: <140890@nixpkgs.nixlore.dev>
-References: <140890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nextcloud: add overwriteWebroot option
+Date: Mon, 16 May 2022 16:01:20 +0000
+Message-ID: <140898.c1127852785@nixpkgs.nixlore.dev>
+In-Reply-To: <140898@nixpkgs.nixlore.dev>
+References: <140898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140890#issuecomment-1124701317
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140898#issuecomment-1127852785
+X-GitHub-Login: pnmadelaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Finally, when setting `overwriteWebroot` to a value without an initial slash (e.g., `nextcloud`), I get a weird error `mkdir: missing operand`. Should we perform some sanity checks on this configuration option such as checking for an initial slash? (Or at least point at the slash in the documentation?)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/507
+I just added the sanity check for the `overwriteWebroot` option
