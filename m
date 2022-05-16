@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jugendhacker" <jugendhacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xmppc: init at 0.1.2
-Date: Mon, 16 May 2022 15:55:14 +0000
-Message-ID: <171587.rc873895290@nixpkgs.nixlore.dev>
-In-Reply-To: <171587.patch.9e22fffe94ec@nixpkgs.nixlore.dev>
-References: <171587@nixpkgs.nixlore.dev> <171587.patch.9e22fffe94ec@nixpkgs.nixlore.dev>
+Date: Mon, 16 May 2022 17:10:51 +0000
+Message-ID: <171587.rc873969776@nixpkgs.nixlore.dev>
+In-Reply-To: <171587.rc873895290@nixpkgs.nixlore.dev>
+References: <171587@nixpkgs.nixlore.dev> <171587.rc873895290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171587#discussion_r873895290
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171587#discussion_r873969776
+X-GitHub-Login: jugendhacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  version = "0.1.2";
 > +
 
-Normally we would put src here instead.
+Okay thanks for the hint, I think I got it right, now
