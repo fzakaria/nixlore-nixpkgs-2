@@ -1,69 +1,39 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] plasma/mobile-gear: 21.08 -> 22.02
-Date: Mon, 16 May 2022 13:00:12 +0000
-Message-ID: <173264.c1127642241@nixpkgs.nixlore.dev>
-In-Reply-To: <173264@nixpkgs.nixlore.dev>
-References: <173264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemfd: 0.3.0 -> 0.4.0
+Date: Mon, 16 May 2022 13:01:18 +0000
+Message-ID: <173265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173264#issuecomment-1127642241
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173265
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 173264` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  30 packages marked as broken and skipped:
+###### Things done
 
-- libsForQt512.alligator
-- libsForQt512.audiotube
-- libsForQt512.calindori
-- libsForQt512.kalk
-- libsForQt512.kasts
-- libsForQt512.kclock
-- libsForQt512.keysmith
-- libsForQt512.koko
-- libsForQt512.krecorder
-- libsForQt512.ktrip
-- libsForQt512.kweather
-- libsForQt512.plasma-dialer
-- libsForQt512.plasma-phonebook
-- libsForQt512.plasma-settings
-- libsForQt512.spacebar
-- libsForQt514.alligator
-- libsForQt514.audiotube
-- libsForQt514.calindori
-- libsForQt514.kalk
-- libsForQt514.kasts
-- libsForQt514.kclock
-- libsForQt514.keysmith
-- libsForQt514.koko
-- libsForQt514.krecorder
-- libsForQt514.ktrip
-- libsForQt514.kweather
-- libsForQt514.plasma-dialer
-- libsForQt514.plasma-phonebook
-- libsForQt514.plasma-settings
-- libsForQt514.spacebar
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  18 packages built:
-
-- libsForQt5.alligator
-- libsForQt5.audiotube
-- libsForQt5.calindori
-- libsForQt5.kalk
-- libsForQt5.kasts
-- libsForQt5.kclock
-- libsForQt5.keysmith
-- libsForQt5.koko
-- libsForQt5.krecorder
-- libsForQt5.ktrip
-- libsForQt5.kweather
-- libsForQt5.plasma-dialer
-- libsForQt5.plasma-phonebook
-- libsForQt5.plasma-settings
-- libsForQt5.qtmpris
-- libsForQt5.spacebar
-- libsForQt512.qtmpris
-- libsForQt514.qtmpris
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173265
+base-commit: 29bccd95f778fae365a6af72c326187f0a79e6f8
