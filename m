@@ -1,43 +1,72 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vim add checks
-Date: Mon, 16 May 2022 21:45:14 +0000
-Message-ID: <173312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vimPlugins.diffview-nvim: add plenary as dependency
+Date: Mon, 16 May 2022 21:45:15 +0000
+Message-ID: <173312.patch.e373b1a74631@nixpkgs.nixlore.dev>
+In-Reply-To: <173312@nixpkgs.nixlore.dev>
+References: <173312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173312/commits/e373b1a746317dc089e3dc16e06d5994746cfa78
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- vimPlugins.diffview-nvim: add plenary as dependency
-- vimPlugins.nvim-biscuits: init at 2021-11-12
-- vim/update.py: mark some plugins as neovim ones
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173312
-base-commit: cd33581e0a8a5c57cd54f5960f0762aa5fd9e6f8
+ .../editors/vim/plugins/generated.nix             |  2 +-
+ .../editors/vim/plugins/overrides.nix             | 15 +++++++++++++++
+ 2 files changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 4e35fd632b1f..3f04e59e81da 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -2143,7 +2143,7 @@ final: prev:
+     meta.homepage = "https://github.com/nvim-lua/diagnostic-nvim/";
+   };
+ 
+-  diffview-nvim = buildVimPluginFrom2Nix {
++  diffview-nvim = buildNeovimPluginFrom2Nix {
+     pname = "diffview.nvim";
+     version = "2022-05-09";
+     src = fetchFromGitHub {
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 494d42a4c46f..df5d30d18db5 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -230,6 +230,13 @@ self: super: {
+     };
+   });
+ 
++  diffview-nvim = super.diffview-nvim.overrideAttrs (oa: {
++    dependencies = with self; [ plenary-nvim ];
++
++    doInstallCheck = true;
++    nvimRequireCheck = "diffview";
++  });
++
+   direnv-vim = super.direnv-vim.overrideAttrs (oa: {
+     preFixup = oa.preFixup or "" + ''
+       substituteInPlace $out/autoload/direnv.vim \
+@@ -316,6 +323,10 @@ self: super: {
+     configurePhase = "cd plugins/nvim";
+   });
+ 
++  gitlinker-nvim = super.gitlinker-nvim.overrideAttrs (old: {
++    dependencies = with self; [ plenary-nvim ];
++  });
++
+   gitsigns-nvim = super.gitsigns-nvim.overrideAttrs (old: {
+     dependencies = with self; [ plenary-nvim ];
+   });
+@@ -526,6 +537,10 @@ self: super: {
+       });
+   });
+ 
++  octo-nvim = super.octo-nvim.overrideAttrs (old: {
++    dependencies = with self; [ telescope-nvim plenary-nvim ];
++  });
++
+   onehalf = super.onehalf.overrideAttrs (old: {
+     configurePhase = "cd vim";
+   });
