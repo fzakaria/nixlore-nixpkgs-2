@@ -1,12 +1,12 @@
-From: "fortuneteller2k" <lythe1107@gmail.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] linux_xanmod_latest: 5.17.2 -> 5.17.4
-Date: Mon, 16 May 2022 21:48:24 +0000
-Message-ID: <173313.patch.573127a0f20e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] linux_xanmod: 5.15.35 -> 5.15.40
+Date: Mon, 16 May 2022 21:48:25 +0000
+Message-ID: <173313.patch.3133e29fcefe@nixpkgs.nixlore.dev>
 In-Reply-To: <173313@nixpkgs.nixlore.dev>
 References: <173313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173313/commits/573127a0f20e5046f8b4d8dd5d90b1696219e01e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173313/commits/3133e29fcefe0b619eaa8d951ad21294b3358a03
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,18 +17,18 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index ca61e4493c49..49958d37fc33 100644
+index 49958d37fc33..28c4a6a07152 100644
 --- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -8,9 +8,9 @@ let
+@@ -2,9 +2,9 @@
+ 
+ let
+   stableVariant = {
+-    version = "5.15.35";
++    version = "5.15.40";
+     suffix = "xanmod1";
+-    hash = "sha256-Y2nkH1A+7ViSpDftk4NomtSuvQo0kadg3kAic9JNVDs=";
++    hash = "sha256-P9pRPfzBVQNhWp6ulDiBgV/ki2C0CTbIRV6KRhUD+vQ=";
    };
  
    edgeVariant = {
--    version = "5.17.2";
-+    version = "5.17.4";
-     suffix = "xanmod1";
--    hash = "sha256-DK6yFZewqmr/BXFW5tqKXtWb1OLfqokZRQLOQxvBg6Q=";
-+    hash = "sha256-Z1iwtryRVse8xAGeQbkQWp41PesjfbJ82h/wB/XSA9k=";
-   };
- 
-   xanmodKernelFor = { version, suffix, hash }: buildLinux (args // rec {
