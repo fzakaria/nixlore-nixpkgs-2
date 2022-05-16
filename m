@@ -1,20 +1,15 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "callahad" <callahad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emscriptenStdenv: create writable cache directory
-Date: Mon, 16 May 2022 14:44:56 +0000
-Message-ID: <172207.rc873816995@nixpkgs.nixlore.dev>
-In-Reply-To: <172207.rc873266911@nixpkgs.nixlore.dev>
-References: <172207@nixpkgs.nixlore.dev> <172207.rc873266911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka-bin: 15.3.0 -> 15.2.0
+Date: Mon, 16 May 2022 15:53:52 +0000
+Message-ID: <172283.c1127845702@nixpkgs.nixlore.dev>
+In-Reply-To: <172283@nixpkgs.nixlore.dev>
+References: <172283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172207#discussion_r873816995
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172283#issuecomment-1127845702
+X-GitHub-Login: callahad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/em-modules/generic/default.nix b/pkgs/development/em-modules/generic/default.nix
-> @@ -1,4 +1,4 @@
-> -{ pkgs, lib, emscripten, python2 }:
-> +{ pkgs, lib, emscripten, python }:
-
-Many apologies, I did not know that! Force-pushed to replace with python3. Build still works for me for the three non-broken packages.
+15.3.0 is present on the release page, and 15.3.1 was released two days ago... so whatever issue caused this to regress to 15.2.0 is presumably resolved and we should go to 15.3.1 instead...
