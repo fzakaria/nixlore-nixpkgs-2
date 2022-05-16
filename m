@@ -1,34 +1,15 @@
-From: "wanderer" <wanderer@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Geth service: extraArgs is broken
-Date: Mon, 16 May 2022 07:44:33 +0000
-Message-ID: <173236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [21.11] php81: init at 8.1.6
+Date: Mon, 16 May 2022 07:48:48 +0000
+Message-ID: <173220.c1127340930@nixpkgs.nixlore.dev>
+In-Reply-To: <173220@nixpkgs.nixlore.dev>
+References: <173220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173236
-X-GitHub-Login: wanderer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173220#issuecomment-1127340930
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Specifying extraArgs for the geth service does not work since 
-[escapeShellArgs](https://github.com/NixOS/nixpkgs/blob/634141959076a8ab69ca2cca0f266852256d79ee/nixos/modules/services/blockchain/ethereum/geth.nix#L172) adds single quotes to arguments which for some reason geth cannot handle.
-### Steps To Reproduce
-This service definition will not work
-```
-  services.geth.eth = {
-    enable = true;
-    extraArgs = [
-        "--v5disc"
-         "--light.serve 50"
-      ];
-  };
-```
-### Expected behavior
-The above definition should work
-
-### Notify maintainers
-@ncfavier @bachp
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/173236
+Please see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging for changing base branches without mass-notifying everyone
