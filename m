@@ -1,15 +1,18 @@
-From: "jthulhu" <jthulhu@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package `J` add-ons
-Date: Sun, 15 May 2022 16:57:41 +0000
-Message-ID: <148465.c1126978456@nixpkgs.nixlore.dev>
+Date: Mon, 16 May 2022 00:06:57 +0000
+Message-ID: <148465.c1127092985@nixpkgs.nixlore.dev>
 In-Reply-To: <148465@nixpkgs.nixlore.dev>
 References: <148465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148465#issuecomment-1126978456
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148465#issuecomment-1127092985
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any particular reason for closing this issue? For instance, have some advancement been made since it was opened, or it was just merged with #97940 ?
+Well, the particular reason is redundancy. I am closing this in favor of the other issue, because
+
+- there is no substantial difference between this and the other request
+- the comments on the other request has many useful suggestions
