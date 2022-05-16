@@ -1,15 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZERO Hydra Failures 22.05
-Date: Sun, 15 May 2022 20:22:45 +0000
-Message-ID: <172160.c1127020252@nixpkgs.nixlore.dev>
-In-Reply-To: <172160@nixpkgs.nixlore.dev>
-References: <172160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emscriptenStdenv: create writable cache directory
+Date: Mon, 16 May 2022 01:32:52 +0000
+Message-ID: <172207.rc873266911@nixpkgs.nixlore.dev>
+In-Reply-To: <172207.patch.b5f228c836aa@nixpkgs.nixlore.dev>
+References: <172207@nixpkgs.nixlore.dev> <172207.patch.b5f228c836aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172160#issuecomment-1127020252
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172207#discussion_r873266911
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If/when we get to 0 I'm perfectly happy for the graph to explode, in fact it would be a fitting celebration.
+> diff --git a/pkgs/development/em-modules/generic/default.nix b/pkgs/development/em-modules/generic/default.nix
+> @@ -1,4 +1,4 @@
+> -{ pkgs, lib, emscripten, python2 }:
+> +{ pkgs, lib, emscripten, python }:
+
+why was this changed?
