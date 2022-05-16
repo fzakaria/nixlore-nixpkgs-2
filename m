@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] Support external bootloader backends (RFC-0125)
-Date: Mon, 16 May 2022 14:12:05 +0000
-Message-ID: <172237.rc873777758@nixpkgs.nixlore.dev>
+Date: Mon, 16 May 2022 14:16:31 +0000
+Message-ID: <172237.rc873782993@nixpkgs.nixlore.dev>
 In-Reply-To: <172237.rc873200974@nixpkgs.nixlore.dev>
 References: <172237@nixpkgs.nixlore.dev> <172237.rc873200974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237#discussion_r873777758
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237#discussion_r873782993
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  options.boot.loader.external = {
 
-Just for uniformity? Like, the way I see it, the final goal would be to just have all bootloader backends set this one option.
+Do you mean they may want to use bootspec, or the `.external` namespace?
