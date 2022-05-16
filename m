@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixopsUnstable broke after upgrade recently
-Date: Mon, 25 Apr 2022 06:59:41 +0000
-Message-ID: <139532.c1108147929@nixpkgs.nixlore.dev>
-In-Reply-To: <139532@nixpkgs.nixlore.dev>
-References: <139532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/mandoc: init; nixos/documentation: refactor
+Date: Mon, 16 May 2022 08:16:26 +0000
+Message-ID: <139333.c1127369195@nixpkgs.nixlore.dev>
+In-Reply-To: <139333@nixpkgs.nixlore.dev>
+References: <139333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139532#issuecomment-1108147929
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139333#issuecomment-1127369195
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Problem not resolved.
+A quick note in case you're interested: for me, switching configuration.nix to mandoc broke access to `$HOME/.nix-profile/**` pages.
