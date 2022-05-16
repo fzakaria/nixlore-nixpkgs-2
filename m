@@ -1,15 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] hydrus: 480 -> 481
-Date: Mon, 16 May 2022 02:28:26 +0000
-Message-ID: <169198.merged.1652668106@nixpkgs.nixlore.dev>
-In-Reply-To: <169198@nixpkgs.nixlore.dev>
-References: <169198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests: nginx-http3 test
+Date: Mon, 16 May 2022 11:18:14 +0000
+Message-ID: <169105.rc873606715@nixpkgs.nixlore.dev>
+In-Reply-To: <169105.patch.6e8e1faabeb4@nixpkgs.nixlore.dev>
+References: <169105@nixpkgs.nixlore.dev> <169105.patch.6e8e1faabeb4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169198
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169105#discussion_r873606715
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as c7188074993f347e15f361dde801cab5e02b4a10.
+> diff --git a/nixos/tests/nginx-http3.nix b/nixos/tests/nginx-http3.nix
+> @@ -0,0 +1,145 @@
+> +import ./make-test-python.nix ({lib, pkgs, ...}:
+> +let
+> +  test-certificates = pkgs.runCommandLocal "test-certificates" { } ''
+
+We should hardcode certificates here, for the reasons explained in https://github.com/NixOS/nixpkgs/pull/91121#discussion_r505410235
