@@ -1,13 +1,13 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] Support external bootloader backends (RFC-0125)
-Date: Mon, 16 May 2022 15:58:14 +0000
-Message-ID: <172237.rc873898193@nixpkgs.nixlore.dev>
+Date: Mon, 16 May 2022 15:59:41 +0000
+Message-ID: <172237.rc873899680@nixpkgs.nixlore.dev>
 In-Reply-To: <172237.rc873200974@nixpkgs.nixlore.dev>
 References: <172237@nixpkgs.nixlore.dev> <172237.rc873200974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237#discussion_r873898193
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237#discussion_r873899680
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  options.boot.loader.external = {
 
-They'd be able to use bootspec and wouldn't need to use the "external" option. Every generation gets the bootspec file. This is defining the interface to how to specify an external bootloader. I think they can cohabitate via this option?
+I get that, I mostly just want to have a single place where we define the bootloader install script, and have everything plug into it, instead of each bootloader having its own activation scripts.
