@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: Fix missing icons
-Date: Mon, 16 May 2022 22:19:40 +0000
-Message-ID: <171730.c1128193139@nixpkgs.nixlore.dev>
-In-Reply-To: <171730@nixpkgs.nixlore.dev>
-References: <171730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.nbclient: fix tests
+Date: Mon, 16 May 2022 23:21:26 +0000
+Message-ID: <171712.c1128232054@nixpkgs.nixlore.dev>
+In-Reply-To: <171712@nixpkgs.nixlore.dev>
+References: <171712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171730#issuecomment-1128193139
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171712#issuecomment-1128232054
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merging to have this fixed for now. We can improve it when we have more time.
+@erictapen Any luck testing on your Ubuntu machine?
