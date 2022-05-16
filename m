@@ -1,63 +1,42 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_gnomeExtensions.dash-to-dock:_71+date=3D2022-02-23_?= =?utf-8?q?=E2=86=92_72?=
-Date: Mon, 16 May 2022 22:06:33 +0000
-Message-ID: <173315.patch.70d6b109b47b@nixpkgs.nixlore.dev>
-In-Reply-To: <173315@nixpkgs.nixlore.dev>
-References: <173315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] podofo: 0.9.7 -> 0.9.8
+Date: Mon, 16 May 2022 22:06:57 +0000
+Message-ID: <173316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173315/commits/70d6b109b47b540f042f8f024fa136ac91a61879
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173316
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supports GNOME 42.
+###### Description of changes
+https://sourceforge.net/p/podofo/tickets/75/
 
-https://github.com/micheleg/dash-to-dock/compare/extensions.gnome.org-v71...extensions.gnome.org-v72
+Fixes: CVE-2019-20093
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../gnome/extensions/dash-to-dock/default.nix     | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/extensions/dash-to-dock/default.nix b/pkgs/desktops/gnome/extensions/dash-to-dock/default.nix
-index 9447de1fd4e7..e7afab4c9ac9 100644
---- a/pkgs/desktops/gnome/extensions/dash-to-dock/default.nix
-+++ b/pkgs/desktops/gnome/extensions/dash-to-dock/default.nix
-@@ -4,19 +4,19 @@
- , glib
- , gettext
- , sassc
--, unstableGitUpdater
-+, gitUpdater
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-shell-extension-dash-to-dock";
--  version = "71+date=2022-02-23";
-+  version = "72";
- 
-   # Temporarily switched to commit hash because stable version is buggy.
-   src = fetchFromGitHub {
-     owner = "micheleg";
-     repo = "dash-to-dock";
--    rev = "6f717302747931de6bf35bc9839fb3bd946e2c2f";
--    sha256 = "1J8t0R43jBbqpXyH2uVyEK+OvhrCw18WWheflqwe100=";
-+    rev = "extensions.gnome.org-v${version}";
-+    sha256 = "Cds5Fc+rnvoy01GTZBS7qPh8UC9ekrNBOs+IEkDNkJw=";
-   };
- 
-   nativeBuildInputs = [
-@@ -33,9 +33,10 @@ stdenv.mkDerivation rec {
-     extensionUuid = "dash-to-dock@micxgx.gmail.com";
-     extensionPortalSlug = "dash-to-dock";
- 
--    updateScript = unstableGitUpdater {
--      stableVersion = true;
--      tagPrefix = "extensions.gnome.org-v";
-+    updateScript = gitUpdater {
-+      pname = "gnomeExtensions.dash-to-dock";
-+      inherit version;
-+      rev-prefix = "extensions.gnome.org-v";
-     };
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/173316
+base-commit: 4f7d4241c2beb76820e4b4eae8a51d3a157d1df9
