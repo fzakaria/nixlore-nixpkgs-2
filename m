@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluez-tools: unstable-2016-12-12 -> unstable-2020-10-24
-Date: Mon, 16 May 2022 16:49:23 +0000
-Message-ID: <173285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluez-tools: unstable-2016-12-12 -> unstable-2020-10-24
+Date: Mon, 16 May 2022 16:49:24 +0000
+Message-ID: <173285.patch.b8135edb7c65@nixpkgs.nixlore.dev>
+In-Reply-To: <173285@nixpkgs.nixlore.dev>
+References: <173285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173285/commits/b8135edb7c65729a21adc70c5dd63c3d20140bcb
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +16,29 @@ Has a few fixes. Among other things fixes upstream gcc-10 build failure:
 
     ld: bt-agent.o:(.bss+0x0): multiple definition of `agent_need_unregister';
       lib/agent-helper.o:(.bss+0x0): first defined here
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173285
-base-commit: 0659e76d17ec294b07bd78e6f071ef360b89b73d
+ pkgs/tools/bluetooth/bluez-tools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/bluetooth/bluez-tools/default.nix b/pkgs/tools/bluetooth/bluez-tools/default.nix
+index dfb7147d08eb..af76991436fd 100644
+--- a/pkgs/tools/bluetooth/bluez-tools/default.nix
++++ b/pkgs/tools/bluetooth/bluez-tools/default.nix
+@@ -2,14 +2,14 @@
+ , fetchFromGitHub, glib, pkg-config }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "unstable-2016-12-12";
++  version = "unstable-2020-10-24";
+   pname = "bluez-tools";
+ 
+   src = fetchFromGitHub {
+     owner = "khvzak";
+     repo = "bluez-tools";
+-    rev = "97efd293491ad7ec96a655665339908f2478b3d1";
+-    sha256 = "08xp77sf5wnq5086halmyk3vla4bfls06q1zrqdcq36hw6d409i6";
++    rev = "f65321736475429316f07ee94ec0deac8e46ec4a";
++    sha256 = "0xk39lz3hm8lcnb5fdbfz4ldbbq8gswg95vilzdwxzrglcr6xnqq";
+   };
+ 
+   nativeBuildInputs = [ pkg-config autoreconfHook ];
