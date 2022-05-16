@@ -1,19 +1,15 @@
-From: "jyooru" <jyooru@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alfis: 0.7.0 -> 0.7.3
-Date: Mon, 16 May 2022 08:20:50 +0000
-Message-ID: <173237.r973572353@nixpkgs.nixlore.dev>
-In-Reply-To: <173237@nixpkgs.nixlore.dev>
-References: <173237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.vitals: remove workaround
+Date: Mon, 16 May 2022 08:22:11 +0000
+Message-ID: <173204.merged.1652689331@nixpkgs.nixlore.dev>
+In-Reply-To: <173204@nixpkgs.nixlore.dev>
+References: <173204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173237#pullrequestreview-973572353
-X-GitHub-Login: jyooru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173204
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Compiles on x86_64-linux, was able to launch the GUI and sync the latest blocks.
-
-Reviewed-by: jyooru <jyooru@users.noreply.github.com>
+Merged into master as 36937e84a8737031c1c8d5ca3bde5818632fcb8e.
