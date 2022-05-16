@@ -1,43 +1,35 @@
-From: "sudosubin" <sudosubin@users.noreply.github.com>
+From: "sudosubin" <sudosubin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pretendard: init at 1.3.0
-Date: Mon, 16 May 2022 16:13:17 +0000
-Message-ID: <173281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add sudosubin
+Date: Mon, 16 May 2022 16:13:18 +0000
+Message-ID: <173281.patch.56999e590071@nixpkgs.nixlore.dev>
+In-Reply-To: <173281@nixpkgs.nixlore.dev>
+References: <173281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173281/commits/56999e5900712d6601a843972c8d58f94c5195b6
 X-GitHub-Login: sudosubin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-`pretendard` is a system-ui alternative font for all cross-platform. It supports English, Korean, and Japanese. In `1.3.0`, it was differentiated into three typefaces (`Pretendard`, `PretendardJP`, `PretendardStd`).
-
-https://github.com/orioncactus/pretendard
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173281
-base-commit: 4f390b19e90fde4f729d52f887ab4410a104d6c3
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 574ce1a9897b..4551a93175fb 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12156,6 +12156,12 @@
+     githubId = 12984845;
+     name = "Subhrajyoti Sen";
+   };
++  sudosubin = {
++    email = "sudosubin@gmail.com";
++    github = "sudosubin";
++    githubId = 32478597;
++    name = "Subin Kim";
++  };
+   suhr = {
+     email = "suhr@i2pmail.org";
+     github = "suhr";
