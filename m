@@ -1,25 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.deal: init at 4.23.3
-Date: Mon, 16 May 2022 17:58:56 +0000
-Message-ID: <173141.rc874010054@nixpkgs.nixlore.dev>
-In-Reply-To: <173141.patch.55c1e633aa3e@nixpkgs.nixlore.dev>
-References: <173141@nixpkgs.nixlore.dev> <173141.patch.55c1e633aa3e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpc-qt: 2019-06-09 -> 22.02
+Date: Mon, 16 May 2022 17:59:53 +0000
+Message-ID: <173275.merged.1652723993@nixpkgs.nixlore.dev>
+In-Reply-To: <173275@nixpkgs.nixlore.dev>
+References: <173275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173141#discussion_r874010054
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173275
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vaa/default.nix b/pkgs/development/python-modules/vaa/default.nix
-> @@ -0,0 +1,55 @@
-> +{ lib
-> +, buildPythonPackage
-> +, fetchFromGitHub
-> +
-> +  #build
-
-```suggestion
-  # build
-```
+Merged into master as 6323f3ccbaa5bacf5a62244c3ad6fca065f319d4.
