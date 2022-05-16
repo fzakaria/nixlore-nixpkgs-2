@@ -1,15 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oci-image-tool: remove
-Date: Mon, 16 May 2022 10:39:04 +0000
-Message-ID: <172995.merged.1652697544@nixpkgs.nixlore.dev>
-In-Reply-To: <172995@nixpkgs.nixlore.dev>
-References: <172995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] installation-cd: add more guest tools to NixOS graphical installation base
+Date: Mon, 16 May 2022 10:40:05 +0000
+Message-ID: <172668.c1127508742@nixpkgs.nixlore.dev>
+In-Reply-To: <172668@nixpkgs.nixlore.dev>
+References: <172668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172995
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172668#issuecomment-1127508742
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2289ae535c72bfab5359ea7fee24f37ce6c437f.
+Thank you for your input, @adisbladis!
+
+A nice alternative could be to offer carefully prepared VBox images in addition to the ISOs on the website.
