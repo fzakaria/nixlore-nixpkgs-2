@@ -1,64 +1,23 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "caryoscelus" <caryoscelus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_networkmanager=5Fstrongswan:_1.5.2_=E2=86=92_1.6.0?=
-Date: Mon, 16 May 2022 17:47:48 +0000
-Message-ID: <173291.patch.681d6869d1cf@nixpkgs.nixlore.dev>
-In-Reply-To: <173291@nixpkgs.nixlore.dev>
-References: <173291@nixpkgs.nixlore.dev>
+Subject: Re: official zeronet is abandoned, please patch or replace with active forks
+Date: Mon, 16 May 2022 17:52:25 +0000
+Message-ID: <173276.c1127964910@nixpkgs.nixlore.dev>
+In-Reply-To: <173276@nixpkgs.nixlore.dev>
+References: <173276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173291/commits/681d6869d1cf4a0ec9ca37643d35ce8ae92dee1c
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173276#issuecomment-1127964910
+X-GitHub-Login: caryoscelus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/strongswan/strongswan/blob/846201a686cc1bab1405b0ea23d360279f49c2c4/src/frontends/gnome/NEWS#L1-L5
----
- .../networking/networkmanager/strongswan/default.nix   | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+> Maybe you could collaborate with @canewsin and/or @geekless so that there's more consensus on a successor?
 
-diff --git a/pkgs/tools/networking/networkmanager/strongswan/default.nix b/pkgs/tools/networking/networkmanager/strongswan/default.nix
-index 3201169e87e1..e080ca17db13 100644
---- a/pkgs/tools/networking/networkmanager/strongswan/default.nix
-+++ b/pkgs/tools/networking/networkmanager/strongswan/default.nix
-@@ -6,18 +6,20 @@
- , networkmanager
- , strongswanNM
- , gtk3
-+, gtk4
- , gnome
- , libsecret
- , libnma
-+, libnma-gtk4
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "NetworkManager-strongswan";
--  version = "1.5.2";
-+  version = "1.6.0";
- 
-   src = fetchurl {
-     url = "https://download.strongswan.org/NetworkManager/${pname}-${version}.tar.bz2";
--    sha256 = "0sc1yzlxjfvl58hjjw99bchqc4061i3apw254z61v22k4sajnif8";
-+    sha256 = "bbyA9qCboM9hBKMXhJWXgEFN13Fl4pY6zWZXwowlRMI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -30,14 +32,16 @@ stdenv.mkDerivation rec {
-     strongswanNM
-     libsecret
-     gtk3
-+    gtk4
-     libnma
-+    libnma-gtk4
-   ];
- 
-   configureFlags = [
--    "--without-libnm-glib"
-     "--with-charon=${strongswanNM}/libexec/ipsec/charon-nm"
-     "--with-nm-libexecdir=${placeholder "out"}/libexec"
-     "--with-nm-plugindir=${placeholder "out"}/lib/NetworkManager"
-+    "--with-gtk4"
-   ];
- 
-   PKG_CONFIG_LIBNM_VPNSERVICEDIR = "${placeholder "out"}/lib/NetworkManager/VPN";
+i've been trying to contact @geekless since i've learned about the two forks situation , but to no avail . while they haven't disappeared off the online as completely as @shortcutme , they don't answer any inquirers in regards to zeronet or anything else . if i manage to contact them i'd be glad to discuss the future of 0net and/or consolidate efforts . the idea of integrating changes @geekless made is on the table though , but it'll require quite a lot of auditing (the branch is called `massive-rework` ^_^)
+
+as for @canewsin , i consider their approach to fork harmful to community (i don't want to sound like i'm keen for drama , but the reason i've made my fork in the first place is that i think impersonating official zeronet (that was made on the network , wikipedia and zeronetx project page which copied original official site without changing the name or mentioning that it's a fork – it took like a month to convince to add distinguishing branding) is very bad , regardless of whether intentions or the code itself is malicious or not) , and our conversations didn't bring much fruitfulness so unless there's someone to mediate i don't think there's much hope for consensus
+
+> One of the forks is even named like one of your suggestions, zeronetx
+
+yeah , i was referring specifically to that fork ;)
