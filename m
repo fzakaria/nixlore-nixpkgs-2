@@ -1,29 +1,34 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "wanderer" <wanderer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] zerotierone: 1.8.4 -> 1.8.9
-Date: Mon, 16 May 2022 07:37:27 +0000
-Message-ID: <173233.r973519798@nixpkgs.nixlore.dev>
-In-Reply-To: <173233@nixpkgs.nixlore.dev>
-References: <173233@nixpkgs.nixlore.dev>
+Subject: Geth service: extraArgs is broken
+Date: Mon, 16 May 2022 07:44:33 +0000
+Message-ID: <173236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173233#pullrequestreview-973519798
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173236
+X-GitHub-Login: wanderer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
+Specifying extraArgs for the geth service does not work since 
+[escapeShellArgs](https://github.com/NixOS/nixpkgs/blob/634141959076a8ab69ca2cca0f266852256d79ee/nixos/modules/services/blockchain/ethereum/geth.nix#L172) adds single quotes to arguments which for some reason geth cannot handle.
+### Steps To Reproduce
+This service definition will not work
+```
+  services.geth.eth = {
+    enable = true;
+    extraArgs = [
+        "--v5disc"
+         "--light.serve 50"
+      ];
+  };
+```
+### Expected behavior
+The above definition should work
 
-Result of `nixpkgs-review pr 173233` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Notify maintainers
+@ncfavier @bachp
 
-  1 package built:
-
-- zerotierone
-
-Result of `nixpkgs-review pr 173233` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- zerotierone
-
-Reviewed-by: misuzu <misuzu@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/173236
