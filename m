@@ -1,41 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pikepdf: 5.1.2 -> 5.1.3
-Date: Mon, 16 May 2022 00:06:05 +0000
-Message-ID: <173209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pikepdf: 5.1.2 -> 5.1.3
+Date: Mon, 16 May 2022 00:06:06 +0000
+Message-ID: <173209.patch.e2150d50c126@nixpkgs.nixlore.dev>
+In-Reply-To: <173209@nixpkgs.nixlore.dev>
+References: <173209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173209/commits/e2150d50c126a58cc654f45fb56cbf02fad004a6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
 https://github.com/pikepdf/pikepdf/blob/v5.1.3/docs/release_notes.rst
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173209
-base-commit: fef077c32866909faeecfd1b1360ad108bb46c3d
+ pkgs/development/python-modules/pikepdf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
+index 0b72031a4bc7..b86dabee9f2a 100644
+--- a/pkgs/development/python-modules/pikepdf/default.nix
++++ b/pkgs/development/python-modules/pikepdf/default.nix
+@@ -25,7 +25,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pikepdf";
+-  version = "5.1.2";
++  version = "5.1.3";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -40,7 +40,7 @@ buildPythonPackage rec {
+     extraPostFetch = ''
+       rm "$out/.git_archival.txt"
+     '';
+-    hash = "sha256-VR2/+XCQb62FdkGZBxP2XTqatdFYZO1ngb8gvoJEvzs=";
++    hash = "sha256-jkAwc1bQ1jRDf/qY+xAjiLXXO98qKjyX+J7Lu4tYWoI=";
+   };
+ 
+   patches = [
