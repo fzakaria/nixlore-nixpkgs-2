@@ -1,23 +1,27 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tpmmanager: fix build, switch to Qt5
-Date: Mon, 16 May 2022 20:21:47 +0000
-Message-ID: <172833.rc874123470@nixpkgs.nixlore.dev>
-In-Reply-To: <172833.rc873588104@nixpkgs.nixlore.dev>
-References: <172833@nixpkgs.nixlore.dev> <172833.rc873588104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Introduce `dockerTools.buildNixShellImage`
+Date: Mon, 16 May 2022 20:47:43 +0000
+Message-ID: <172736.rc874143759@nixpkgs.nixlore.dev>
+In-Reply-To: <172736.rc873874868@nixpkgs.nixlore.dev>
+References: <172736@nixpkgs.nixlore.dev> <172736.rc873874868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172833#discussion_r874123470
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#discussion_r874143759
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/tpmmanager/default.nix b/pkgs/applications/misc/tpmmanager/default.nix
-> @@ -8,12 +8,24 @@ stdenv.mkDerivation rec {
->      owner = "Rohde-Schwarz";
->      repo = "TPMManager";
->      rev = "v${version}";
-> -    sha256 = "sha256-JKYG+I/tZ+0NDmHcIgKV6eGrjbPvPQKPo0sE/zBlLY4=";
-> +    sha256 = "sha256-UZYn4ssbvLpdB0DssT7MXqQZCu1KkLf/Bsb45Rvgm+E=";
+> diff --git a/doc/builders/images/dockertools.section.md b/doc/builders/images/dockertools.section.md
+> @@ -312,3 +312,108 @@ buildImage {
+> [...]
+> +
+> +    *Default:* the `drv`'s name + `"-env"`
+> +
+> +`tag` _optional_
+> +
+> +: Tag of the generated image.
+> +
+> +    *Default:* the output path's hash
 
-I can confirm, that the new hash is correct. No idea where I got mine from.
+You can still clarify that it's an image derivation hash, not the hash of the derivation argument.
