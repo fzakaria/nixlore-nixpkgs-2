@@ -1,15 +1,25 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-workspace: 0.9.0 -> 1.0.3
-Date: Mon, 16 May 2022 08:40:56 +0000
-Message-ID: <173240.c1127393959@nixpkgs.nixlore.dev>
-In-Reply-To: <173240@nixpkgs.nixlore.dev>
-References: <173240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clightning: 0.11.0.1 -> 0.11.1
+Date: Mon, 16 May 2022 08:46:45 +0000
+Message-ID: <173241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173240#issuecomment-1127393959
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173241
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build git-workspace
+That fixes a critical bug where channels can be spontaneously closed.
+
+https://github.com/ElementsProject/lightning/releases/tag/v0.11.1
+
+cc @prusnak
+
+###### Things done
+
+- [x] Built and run on `x86_64-linux`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173241
+base-commit: f0b672ab1060e40611f58badb00c81d47b92199f
