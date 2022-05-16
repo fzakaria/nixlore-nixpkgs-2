@@ -1,41 +1,63 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openssl: disable ct feature in static mode
-Date: Mon, 16 May 2022 17:13:05 +0000
-Message-ID: <173288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openssl: disable ct feature in static mode
+Date: Mon, 16 May 2022 17:13:06 +0000
+Message-ID: <173288.patch.d4167c087b6c@nixpkgs.nixlore.dev>
+In-Reply-To: <173288@nixpkgs.nixlore.dev>
+References: <173288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173288/commits/d4167c087b6c43141cf37a136bb23caae6b85a6d
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 For static binaries to be relocatable, they can't depend on data files.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173288
-base-commit: 7c035dbb7544ae2a9adc2320e7d84c7b7d9477ed
+ pkgs/development/libraries/openssl/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 26a89fe47a41..a0506dda1f69 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -7,6 +7,7 @@
+ # This will cause c_rehash to refer to perl via the environment, but otherwise
+ # will produce a perfectly functional openssl binary and library.
+ , withPerl ? stdenv.hostPlatform == stdenv.buildPlatform
++, removeReferencesTo
+ }:
+ 
+ # Note: this package is used for bootstrapping fetchurl, and thus
+@@ -112,7 +113,11 @@ let
+       # OpenSSL needs a specific `no-shared` configure flag.
+       # See https://wiki.openssl.org/index.php/Compilation_and_Installation#Configure_Options
+       # for a comprehensive list of configuration options.
+-      ++ lib.optional (lib.versionAtLeast version "1.1.0" && static) "no-shared";
++      ++ lib.optional (lib.versionAtLeast version "1.1.0" && static) "no-shared"
++      # This introduces a reference to the CTLOG_FILE which is undesired when
++      # trying to build binaries statically.
++      ++ lib.optional static "no-ct"
++      ;
+ 
+     makeFlags = [
+       "MANDIR=$(man)/share/man"
+@@ -126,13 +131,16 @@ let
+     enableParallelBuilding = true;
+ 
+     postInstall =
+-    lib.optionalString (!static) ''
++    (if static then ''
++      # OPENSSLDIR has a reference to self
++      ${removeReferencesTo}/bin/remove-references-to -t $out $out/lib/*.a
++    '' else ''
+       # If we're building dynamic libraries, then don't install static
+       # libraries.
+       if [ -n "$(echo $out/lib/*.so $out/lib/*.dylib $out/lib/*.dll)" ]; then
+           rm "$out/lib/"*.a
+       fi
+-    '' + lib.optionalString (!stdenv.hostPlatform.isWindows)
++    '') + lib.optionalString (!stdenv.hostPlatform.isWindows)
+       # Fix bin/c_rehash's perl interpreter line
+       #
+       # - openssl 1_0_2: embeds a reference to buildPackages.perl
