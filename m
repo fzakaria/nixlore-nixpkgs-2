@@ -1,15 +1,15 @@
-From: "boogewooge" <boogewooge@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/dendrite: change database defaults
-Date: Mon, 16 May 2022 14:16:34 +0000
-Message-ID: <173131.c1127733259@nixpkgs.nixlore.dev>
-In-Reply-To: <173131@nixpkgs.nixlore.dev>
-References: <173131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] podman: add patch for CVE-2022-27649
+Date: Mon, 16 May 2022 14:21:35 +0000
+Message-ID: <173268.merged.1652710895@nixpkgs.nixlore.dev>
+In-Reply-To: <173268@nixpkgs.nixlore.dev>
+References: <173268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173131#issuecomment-1127733259
-X-GitHub-Login: boogewooge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173268
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That makes sense. So, should I add the defaults back in conditioned on `versionOlder config.system.stateVersion "22.05"` at each of the options individually? Or is there a cleaner way to this?
+Merged into release-21.11 as fbbe8ed7e093b13ca02bad5cfae0bb7252ef94cc.
