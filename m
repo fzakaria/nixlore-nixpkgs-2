@@ -1,13 +1,13 @@
-From: "cheriimoya" <cheriimoya@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/users-group: Add 'homeMode' option.
-Date: Mon, 16 May 2022 09:00:03 +0000
-Message-ID: <168168.rc873487836@nixpkgs.nixlore.dev>
+Date: Mon, 16 May 2022 09:03:10 +0000
+Message-ID: <168168.rc873490756@nixpkgs.nixlore.dev>
 In-Reply-To: <168168.rc871040556@nixpkgs.nixlore.dev>
 References: <168168@nixpkgs.nixlore.dev> <168168.rc871040556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168168#discussion_r873487836
-X-GitHub-Login: cheriimoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168168#discussion_r873490756
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +      homeMode = mkOption {
 > +        type = types.strMatching "[0-7]{1,5}";
 
-then you should also adjust the matching regex, because atm it only takes [0-7]
+That accepts the example in the man "00755". Are you suggesting to make the leading character `0?` ?
