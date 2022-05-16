@@ -1,81 +1,87 @@
 From: "Matt Huszagh" <huszaghmatt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/16] UHDM: init at 2022.05.15
-Date: Mon, 16 May 2022 04:46:16 +0000
-Message-ID: <173225.patch.2f9cebbb4113@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/16] Surelog: init at 2022.05.15
+Date: Mon, 16 May 2022 04:46:17 +0000
+Message-ID: <173225.patch.2dcb43e59a08@nixpkgs.nixlore.dev>
 In-Reply-To: <173225@nixpkgs.nixlore.dev>
 References: <173225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173225/commits/2f9cebbb41131cc03a43c703a98a65b0736d01d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173225/commits/2dcb43e59a0829fdb8996acb44fabce77edacb59
 X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/logic/uhdm/default.nix            | 43 +++++++++++++++++++
+ .../science/logic/surelog/default.nix         | 49 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/applications/science/logic/uhdm/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/applications/science/logic/surelog/default.nix
 
-diff --git a/pkgs/applications/science/logic/uhdm/default.nix b/pkgs/applications/science/logic/uhdm/default.nix
+diff --git a/pkgs/applications/science/logic/surelog/default.nix b/pkgs/applications/science/logic/surelog/default.nix
 new file mode 100644
-index 000000000000..6e5ad9c6bfeb
+index 000000000000..f6eeee62aabf
 --- /dev/null
-+++ b/pkgs/applications/science/logic/uhdm/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/applications/science/logic/surelog/default.nix
+@@ -0,0 +1,49 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
 +, cmake
 +, python3
++, pkg-config
++, libuuid
++, openjdk11
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "UHDM";
++  pname = "Surelog";
 +  version = "2022.05.15";
 +
 +  src = fetchFromGitHub {
 +    owner = "chipsalliance";
 +    repo = pname;
-+    rev = "18ec4cce8c9414c135dc0e69155f777195dfe328";
-+    hash = "sha256-ZWeMHHqgpdYlYzhRdTLXCe07dh0Pe8/ylU5TO3cAOmA=";
++    rev = "15d3698ca5c7d45dd95b58c15e76131420cb001c";
++    hash = "sha256-dfje9yZ8ZR7x1EUxDUpKNcOWKYTPwPG6T4HzudV59R4=";
 +    fetchSubmodules = true;
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
++    pkg-config
 +  ];
 +
 +  buildInputs = [
-+    (python3.withPackages (p: with p; [ orderedmultidict ]))
++    libuuid
++    openjdk11
++    (python3.withPackages (p: with p; [
++      psutil
++      orderedmultidict
++    ]))
 +  ];
 +
-+  doCheck = true;
-+  checkPhase = "make test";
-+
 +  postInstall = ''
-+    mv $out/lib/uhdm/* $out/lib/
-+    rm -rf $out/lib/uhdm
++    mv $out/lib/surelog/* $out/lib/
++    rm -rf $out/lib/surelog
 +  '';
 +
 +  meta = {
-+    description = "Universal Hardware Data Model";
-+    homepage = "https://github.com/chipsalliance/UHDM";
++    description = "SystemVerilog 2017 Pre-processor, Parser, Elaborator, UHDM Compiler";
++    homepage = "https://github.com/chipsalliance/Surelog";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ matthuszagh ];
 +    platforms = lib.platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 54d17be1214d..51926ea5b2b7 100644
+index 51926ea5b2b7..33c8a6a2755d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -33417,6 +33417,8 @@ with pkgs;
+@@ -33419,6 +33419,8 @@ with pkgs;
  
-   symfpu = callPackage ../applications/science/logic/symfpu {};
+   uhdm = callPackage ../applications/science/logic/uhdm {};
  
-+  uhdm = callPackage ../applications/science/logic/uhdm {};
++  surelog = callPackage ../applications/science/logic/surelog {};
 +
    mcy = callPackage ../applications/science/logic/mcy {};
  
