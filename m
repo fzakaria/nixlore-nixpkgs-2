@@ -1,27 +1,29 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Introduce `dockerTools.buildNixShellImage`
-Date: Mon, 16 May 2022 15:36:43 +0000
-Message-ID: <172736.rc873874868@nixpkgs.nixlore.dev>
-In-Reply-To: <172736.patch.8ec0837a72b5@nixpkgs.nixlore.dev>
-References: <172736@nixpkgs.nixlore.dev> <172736.patch.8ec0837a72b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] `lib.types.functionTo` type merging and docs
+Date: Mon, 16 May 2022 15:51:10 +0000
+Message-ID: <172813.rc873891140@nixpkgs.nixlore.dev>
+In-Reply-To: <172813.patch.0b02135d3bdf@nixpkgs.nixlore.dev>
+References: <172813@nixpkgs.nixlore.dev> <172813.patch.0b02135d3bdf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#discussion_r873874868
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172813#discussion_r873891140
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/images/dockertools.section.md b/doc/builders/images/dockertools.section.md
-> @@ -312,3 +312,108 @@ buildImage {
+> diff --git a/nixos/lib/make-options-doc/options-to-docbook.xsl b/nixos/lib/make-options-doc/options-to-docbook.xsl
+> @@ -20,7 +20,19 @@
 > [...]
-> +
-> +    *Default:* the `drv`'s name + `"-env"`
-> +
-> +`tag` _optional_
-> +
-> +: Tag of the generated image.
-> +
-> +    *Default:* the output path's hash
+> +                '&lt;', '_'),
+> +                ' ', '_'),
+> +                '>', '_'),
+> +                '[', '_'),
+> +                ']', '_'),
+> +                ':', '_')
+> +              )
+> +          " />
 
-Which output? The image, right? And it's input addressed?
+```suggestion
+          <xsl:variable name="id" select="concat('opt-', translate(attr[@name = 'name']/string/@value, '*&lt; >[]:', '_______'))" />
+```
