@@ -1,15 +1,29 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lapce: 0.0.12 -> 0.1.0
-Date: Mon, 16 May 2022 21:53:18 +0000
-Message-ID: <173029.c1128174306@nixpkgs.nixlore.dev>
-In-Reply-To: <173029@nixpkgs.nixlore.dev>
-References: <173029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added all current available AWS regions
+Date: Mon, 16 May 2022 22:43:06 +0000
+Message-ID: <172855.rc874215523@nixpkgs.nixlore.dev>
+In-Reply-To: <172855.patch.fdf74c774146@nixpkgs.nixlore.dev>
+References: <172855@nixpkgs.nixlore.dev> <172855.patch.fdf74c774146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173029#issuecomment-1128174306
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172855#discussion_r874215523
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem seems to be that they changed from automatically chosen wgpu backends to OpenGL and the derivation does not add any GL libs anywhere. Adding libglvnd to LD_LIBRARY_PATH should work around this.
+> diff --git a/nixos/maintainers/scripts/ec2/create-amis.sh b/nixos/maintainers/scripts/ec2/create-amis.sh
+> @@ -26,12 +26,32 @@ var ${home_region:=eu-west-1}
+>  var ${bucket:=nixos-amis}
+>  var ${service_role_name:=vmimport}
+>  
+> -var ${regions:=eu-west-1 eu-west-2 eu-west-3 eu-central-1 eu-north-1
+> -         us-east-1 us-east-2 us-west-1 us-west-2
+> +# Output of the command:
+> +# > aws ec2 describe-regions --all-regions --query "Regions[].{Name:RegionName}" --output text
+
+```suggestion
+# > aws ec2 describe-regions --all-regions --query "Regions[].{Name:RegionName}" --output text | sort
+```
+
+I don't know what determines the current order, but we'll regret (slightly) not sorting if it changes.
