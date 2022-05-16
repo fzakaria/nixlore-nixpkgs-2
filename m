@@ -1,15 +1,15 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nextcloud24: init at 24.0.0
-Date: Sun, 15 May 2022 23:02:06 +0000
-Message-ID: <171736.c1127077830@nixpkgs.nixlore.dev>
-In-Reply-To: <171736@nixpkgs.nixlore.dev>
-References: <171736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-devedition-bin-unwrapped: 101.0b2 -> 101.0b3
+Date: Mon, 16 May 2022 00:24:02 +0000
+Message-ID: <171756.c1127098077@nixpkgs.nixlore.dev>
+In-Reply-To: <171756@nixpkgs.nixlore.dev>
+References: <171756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171736#issuecomment-1127077830
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171756#issuecomment-1127098077
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have never had luck downgrading nextcloud, even for minor versions; their docs recommend backup as the only rollback strategy.
+This can be closed; it was superseded by #173071.
