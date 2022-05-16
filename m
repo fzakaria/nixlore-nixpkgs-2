@@ -1,22 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emscriptenStdenv: create writable cache directory
-Date: Mon, 16 May 2022 13:48:26 +0000
-Message-ID: <172207.rc873750506@nixpkgs.nixlore.dev>
-In-Reply-To: <172207.rc873266911@nixpkgs.nixlore.dev>
-References: <172207@nixpkgs.nixlore.dev> <172207.rc873266911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Support external bootloader backends (RFC-0125)
+Date: Mon, 16 May 2022 14:10:39 +0000
+Message-ID: <172237.rc873776097@nixpkgs.nixlore.dev>
+In-Reply-To: <172237.rc873200974@nixpkgs.nixlore.dev>
+References: <172237@nixpkgs.nixlore.dev> <172237.rc873200974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172207#discussion_r873750506
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237#discussion_r873776097
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/em-modules/generic/default.nix b/pkgs/development/em-modules/generic/default.nix
-> @@ -1,4 +1,4 @@
-> -{ pkgs, lib, emscripten, python2 }:
-> +{ pkgs, lib, emscripten, python }:
+> diff --git a/nixos/modules/system/boot/loader/external/external.nix b/nixos/modules/system/boot/loader/external/external.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  meta = {
+> +    maintainers = with maintainers; [ cole-h grahamc ];
+> +    # Don't edit the docbook xml directly, edit the md and generate it:
+> +    # `pandoc external.md -t docbook --top-level-division=chapter --extract-media=media -f markdown+smart > external.xml`
+> +    doc = ./external.xml;
+> +  };
+> +
+> +  options.boot.loader.external = {
 
-`python` is an alias to `python2` so thats why im asking
-
-if it should be python3 then it should be `python3`
+Why would they want to use it?
