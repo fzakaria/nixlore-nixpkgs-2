@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.ijson: enable yail backend
-Date: Mon, 16 May 2022 18:37:52 +0000
-Message-ID: <173199.r974412726@nixpkgs.nixlore.dev>
-In-Reply-To: <173199@nixpkgs.nixlore.dev>
-References: <173199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pikepdf: 5.1.2 -> 5.1.3
+Date: Mon, 16 May 2022 18:41:08 +0000
+Message-ID: <173209.r974416123@nixpkgs.nixlore.dev>
+In-Reply-To: <173209@nixpkgs.nixlore.dev>
+References: <173209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173199#pullrequestreview-974412726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173209#pullrequestreview-974416123
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,18 +16,15 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 173199 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  11 packages built:
+Result of nixpkgs-review pr 173209 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  8 packages built:
 
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- python310Packages.ijson
-- python310Packages.pysnow
-- python310Packages.snowflake-connector-python
-- python310Packages.snowflake-sqlalchemy
-- python39Packages.ijson
-- python39Packages.pysnow
-- python39Packages.snowflake-connector-python
-- python39Packages.snowflake-sqlalchemy
+- img2pdf (python39Packages.img2pdf)
+- ocrmypdf (python39Packages.ocrmypdf)
+- paperless-ngx
+- pdfarranger
+- python310Packages.img2pdf
+- python310Packages.ocrmypdf
+- python310Packages.pikepdf
+- python39Packages.pikepdf
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
