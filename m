@@ -1,59 +1,41 @@
-From: "srb623" <srb623@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Please add the following troubleshooting information re HOME directory to your documentation or wiki entry
-Date: Mon, 16 May 2022 06:05:02 +0000
-Message-ID: <173229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] restool: fix x86_64-linux build
+Date: Mon, 16 May 2022 06:13:07 +0000
+Message-ID: <173230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173229
-X-GitHub-Login: srb623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173230
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Wish to add some documentation to the README file to provide troubleshooting information on HOME issues in ccache
+###### Description of changes
 
+A compiler update broke the `x86_64-linux` build for this derivation. I was pondering just restricting it to `aarch64-linux` since this binary has likely no use outside of systems using NXP's Layerscape SoCs, but removing `-Werror` should make this derivation less fragile in general anyway.
 
-### Steps to reproduce
-Run ccache in a derivation with the HOME variable NOT set appropriately and it will terminate with an error regarding '/homeless-shelter' not found.
+###### Things done
 
-
-## Technical details
-Was advised to fork the repository and submit a pull request but did not know how to do this - sorry - so wish to contribute my experience troubleshooting a ccache issue - then others will be able to resolve it a lot quicker.  So can the following (or similar) be added as a troubleshooting home issues section ?
-
-   #
-   #Now we must set attributes to apply to the compiler caching software.  We
-   #ensure that the cache is compressed, that it is using the cache directory
-   #from the settings and that the mask is is set appropriately.
-   #
-   export CCACHE_COMPRESS=1
-
-   export CCACHE_DIR=(toString config.programs.ccache.cacheDir)
-
-   export CCACHE_UMASK=007
-
-   #
-   #Now we need to set HOME to something, as by default, in a sandbox, it will
-   #be set to /homeless-shelter.  So we set it equal to the Nix cache directory.
-   #
-   export HOME="$CCACHE_DIR"     #"(toString config.programs.ccache.cacheDir)"
-
-These are the settings to be applied in the 'preConfigure' phase and then ccache will build the software and the cache directory and files will also be created/used.
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-these paths will be fetched (0.06 MiB download, 0.30 MiB unpacked):
-  /nix/store/pbh7amf03i8fj84x5gh5dw2ir6g20w04-bash-interactive-5.1-p8-dev
-copying path '/nix/store/pbh7amf03i8fj84x5gh5dw2ir6g20w04-bash-interactive-5.1-p8-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.115, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11.337526.8b3398bc758"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Hopefully I have provided enough information and you find it useful.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/173229
+GitHub: https://github.com/NixOS/nixpkgs/pull/173230
+base-commit: abacc8de827be2e6fb68300cb95afe35b51b4cf5
