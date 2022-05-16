@@ -1,29 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scribus: Rename scribus{,Unstable} -> scribus{_1_4,}
-Date: Mon, 16 May 2022 09:02:20 +0000
-Message-ID: <172700.rc873490027@nixpkgs.nixlore.dev>
-In-Reply-To: <172700.rc871840500@nixpkgs.nixlore.dev>
-References: <172700@nixpkgs.nixlore.dev> <172700.rc871840500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] installation-cd: add more guest tools to NixOS graphical installation base
+Date: Mon, 16 May 2022 09:09:12 +0000
+Message-ID: <172668.c1127420591@nixpkgs.nixlore.dev>
+In-Reply-To: <172668@nixpkgs.nixlore.dev>
+References: <172668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172700#discussion_r873490027
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172668#issuecomment-1127420591
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -29420,11 +29420,11 @@ with pkgs;
-> [...]
->  
-> -  scribus = callPackage ../applications/office/scribus {
-> +  scribus_1_4 = callPackage ../applications/office/scribus/1_4.nix {
->      inherit (gnome2) libart_lgpl;
->    };
->  
-> -  scribusUnstable = libsForQt5.callPackage ../applications/office/scribus/unstable.nix { };
-> +  scribus = libsForQt5.callPackage ../applications/office/scribus/default.nix { };
-
-> https://www.scribus.net/downloads/ still advertises 1.4 as the stable version
-
-Thanks, I didn't notice! Will do.
+I'm a bit worried about the implications of adding so many out of tree modules. These usually lag behind in terms of kernel compatibility.
