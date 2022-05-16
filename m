@@ -1,47 +1,39 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libtiff: add patches for CVE-2022-1354 & CVE-2022-1355
-Date: Mon, 16 May 2022 23:23:23 +0000
-Message-ID: <173327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libtiff: add patches for CVE-2022-1354 & CVE-2022-1355
+Date: Mon, 16 May 2022 23:23:24 +0000
+Message-ID: <173327.patch.8d8b43cb3c50@nixpkgs.nixlore.dev>
+In-Reply-To: <173327@nixpkgs.nixlore.dev>
+References: <173327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173327/commits/8d8b43cb3c5069e6a90b011e3882dd27a91e63bb
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://security-tracker.debian.org/tracker/CVE-2022-1354
-
-Tested on x86_64 linux that it solves the poc.
-
-~Still having some issues with the CVE-2022-1355 fix because it looks like the listed fix does *not* fix the poc, but also seems like a much harder issue to exploit.~ Including fix now. https://security-tracker.debian.org/tracker/CVE-2022-1354, have also tested the poc is fixed.
-
-Have successfully built all passthru tests on indicated platforms.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173327
-base-commit: 92f4c6ed823ce10c484daa6582a908c5ae9ad61b
+ pkgs/development/libraries/libtiff/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
+index 6b455d992b8c..410447a78321 100644
+--- a/pkgs/development/libraries/libtiff/default.nix
++++ b/pkgs/development/libraries/libtiff/default.nix
+@@ -83,6 +83,16 @@ stdenv.mkDerivation rec {
+       url = "https://gitlab.com/libtiff/libtiff/-/commit/a95b799f65064e4ba2e2dfc206808f86faf93e85.patch";
+       sha256 = "0i61kkjaixdn2p933lpma9s6i0772vhxjxxcwyqagw96lmszrcm7";
+     })
++    (fetchpatch {
++      name = "CVE-2022-1354.patch";
++      url = "https://gitlab.com/libtiff/libtiff/-/commit/87f580f39011109b3bb5f6eca13fac543a542798.patch";
++      sha256 = "0171c662xiv3295x4wsq6qq0v90js51j54vsl7wm043kjkrp1fsb";
++    })
++    (fetchpatch {
++      name = "CVE-2022-1355.patch";
++      url = "https://gitlab.com/libtiff/libtiff/-/commit/c1ae29f9ebacd29b7c3e0c7db671af7db3584bc2.patch";
++      sha256 = "1y75c72s41pl39d5zr5pmkiyfrancllv8fbl10zvc67pg3qjq4v8";
++    })
+   ];
+ 
+   postPatch = ''
