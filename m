@@ -1,54 +1,41 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vimPlugins.nvim-biscuits: init at 2021-11-12
-Date: Mon, 16 May 2022 21:45:16 +0000
-Message-ID: <173312.patch.a2d4d474c21a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vim/update.py: mark some plugins as neovim ones
+Date: Mon, 16 May 2022 21:45:17 +0000
+Message-ID: <173312.patch.d7bfa0dcc494@nixpkgs.nixlore.dev>
 In-Reply-To: <173312@nixpkgs.nixlore.dev>
 References: <173312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173312/commits/a2d4d474c21a9543192e9c9eb56e67885e73a137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173312/commits/d7bfa0dcc49491c7683a84e7edbf24b1c3bddcc6
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 2 files changed, 13 insertions(+)
+so that they use buildNeovimFrom2Nix
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 3f04e59e81da..4fec127eda6f 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -4666,6 +4666,18 @@ final: prev:
-     meta.homepage = "https://github.com/RRethy/nvim-base16/";
-   };
+I want to avoid adding a more complex heuristic for now or adding a
+column to vim-plugin-names.
+---
+ pkgs/applications/editors/vim/plugins/update.py | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/update.py b/pkgs/applications/editors/vim/plugins/update.py
+index 1214e36372a6..f63bd867f368 100755
+--- a/pkgs/applications/editors/vim/plugins/update.py
++++ b/pkgs/applications/editors/vim/plugins/update.py
+@@ -116,7 +116,13 @@ class VimEditor(pluginupdate.Editor):
+ def main():
  
-+  nvim-biscuits = buildVimPluginFrom2Nix {
-+    pname = "nvim-biscuits";
-+    version = "2021-11-12";
-+    src = fetchFromGitHub {
-+      owner = "code-biscuits";
-+      repo = "nvim-biscuits";
-+      rev = "15a0cb1273bd36d5a734210cdc3406fb4bcfb733";
-+      sha256 = "15incx76ps8k4bra3s6ml66ckjhzjgbc7q2njs61yzfg46vdbhsd";
-+    };
-+    meta.homepage = "https://github.com/code-biscuits/nvim-biscuits/";
-+  };
+     global luaPlugins
+-    luaPlugins = run_nix_expr(GET_PLUGINS_LUA)
 +
-   nvim-bqf = buildVimPluginFrom2Nix {
-     pname = "nvim-bqf";
-     version = "2022-04-30";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index e3806c71a2f6..1e2b24db37f5 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -393,6 +393,7 @@ https://github.com/catppuccin/nvim/,,catppuccin-nvim
- https://github.com/nathanmsmith/nvim-ale-diagnostic/,,
- https://github.com/windwp/nvim-autopairs/,,
- https://github.com/RRethy/nvim-base16/,,
-+https://github.com/code-biscuits/nvim-biscuits/,HEAD,
- https://github.com/kevinhwang91/nvim-bqf/,,
- https://github.com/ojroques/nvim-bufdel/,,
- https://github.com/roxma/nvim-cm-racer/,,
++    # whitelist
++    luaPlugins = run_nix_expr(GET_PLUGINS_LUA) + [
++        "diffview-nvim",
++        "marks-nvim",
++        "nvim-biscuits"
++    ]
+ 
+     editor = VimEditor("vim", ROOT, GET_PLUGINS)
+     parser = editor.create_parser()
