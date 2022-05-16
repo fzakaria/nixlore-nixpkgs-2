@@ -1,15 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pe-parse: drop `no-sign-conversion` compile flag
-Date: Mon, 16 May 2022 07:04:52 +0000
-Message-ID: <173037.c1127301522@nixpkgs.nixlore.dev>
-In-Reply-To: <173037@nixpkgs.nixlore.dev>
-References: <173037@nixpkgs.nixlore.dev>
+Subject: Re: Cannot Install redpanda
+Date: Mon, 16 May 2022 07:13:24 +0000
+Message-ID: <172784.c1127309953@nixpkgs.nixlore.dev>
+In-Reply-To: <172784@nixpkgs.nixlore.dev>
+References: <172784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173037#issuecomment-1127301522
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172784#issuecomment-1127309953
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd prefer if we disable Werror for all packages to prevent (needless!) breakages on compiler upgrades.
+regarding the first failure, I don't think you can use it like that.
+you have to check that your channel is up to date (`nix-channel --update`) and just try
+`nix-shell -pA redpanda`
+
+the second error you are getting is really odd. I should have time to test on a linux machine soon. Let me try and update you on that.
