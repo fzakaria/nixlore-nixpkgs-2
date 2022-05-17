@@ -1,15 +1,15 @@
-From: "iNecas" <iNecas@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slack crashes at start or intermittently - Wayland/XWayland
-Date: Tue, 17 May 2022 14:38:45 +0000
-Message-ID: <173385.c1128955157@nixpkgs.nixlore.dev>
-In-Reply-To: <173385@nixpkgs.nixlore.dev>
-References: <173385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] checkov: 2.0.1140 -> 2.0.1143
+Date: Tue, 17 May 2022 14:43:26 +0000
+Message-ID: <173394.merged.1652798606@nixpkgs.nixlore.dev>
+In-Reply-To: <173394@nixpkgs.nixlore.dev>
+References: <173394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173385#issuecomment-1128955157
-X-GitHub-Login: iNecas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173394
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-btw. tried updating slack to `4.26.1`, but that didn't do the trick, still seeing the issue
+Merged into master as b02d0a98649b9fec8cb3c611d0314c0de553fbcb.
