@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.azure-multiapi-storage: 0.8.0 -> 0.9.0
-Date: Tue, 17 May 2022 10:36:47 +0000
-Message-ID: <173360.r975240913@nixpkgs.nixlore.dev>
-In-Reply-To: <173360@nixpkgs.nixlore.dev>
-References: <173360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_5_17: add hardened kernel
+Date: Tue, 17 May 2022 10:38:40 +0000
+Message-ID: <173185.c1128708155@nixpkgs.nixlore.dev>
+In-Reply-To: <173185@nixpkgs.nixlore.dev>
+References: <173185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173360#pullrequestreview-975240913
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173185#issuecomment-1128708155
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+cc @Ma27 @SuperSandro2000
