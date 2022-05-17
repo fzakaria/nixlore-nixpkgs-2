@@ -1,17 +1,19 @@
-From: "schnusch" <schnusch@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] invidious: unstable-2022-03-16 -> unstable-2022-05-04
-Date: Mon, 16 May 2022 21:57:39 +0000
-Message-ID: <167195.c1128177364@nixpkgs.nixlore.dev>
+Date: Tue, 17 May 2022 15:58:45 +0000
+Message-ID: <167195.r975737649@nixpkgs.nixlore.dev>
 In-Reply-To: <167195@nixpkgs.nixlore.dev>
 References: <167195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167195#issuecomment-1128177364
-X-GitHub-Login: schnusch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167195#pullrequestreview-975737649
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will rebase it onto #172782's HEAD.
+Approved.
 
-Using GCC10 seems easier, but 3/4 of errors are fixed quite easily and perhaps will not be necessary when lsquic/boringssl will be updated. I think it's nicer to avoid multiple GCC versions.
+Built and tested, thanks!
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
