@@ -1,99 +1,39 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "wyndon" <wyndon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rust-analyzer: add tests with neovim
-Date: Tue, 17 May 2022 17:34:53 +0000
-Message-ID: <173422.patch.178aaa60f1d1@nixpkgs.nixlore.dev>
-In-Reply-To: <173422@nixpkgs.nixlore.dev>
-References: <173422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] httm: 0.9.0 -> 0.10.9
+Date: Tue, 17 May 2022 17:36:21 +0000
+Message-ID: <173423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173422/commits/178aaa60f1d179a4351f7d8f5b5403bc1d756992
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173423
+X-GitHub-Login: wyndon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/rust/rust-analyzer/default.nix      |  7 ++-
- .../rust/rust-analyzer/test-neovim-lsp.nix    | 49 +++++++++++++++++++
- 2 files changed, 55 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/tools/rust/rust-analyzer/test-neovim-lsp.nix
+###### Description of changes
 
-diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
-index ce07a3973f9c..861a4075990c 100644
---- a/pkgs/development/tools/rust/rust-analyzer/default.nix
-+++ b/pkgs/development/tools/rust/rust-analyzer/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , stdenv
-+, callPackage
- , fetchFromGitHub
- , rustPlatform
- , CoreServices
-@@ -54,7 +55,11 @@ rustPlatform.buildRustPackage rec {
-     runHook postInstallCheck
-   '';
- 
--  passthru.updateScript = ./update.sh;
-+  passthru = {
-+    updateScript = ./update.sh;
-+    # FIXME: Pass overrided `rust-analyzer` once `buildRustPackage` also implements #119942
-+    tests.neovim-lsp = callPackage ./test-neovim-lsp.nix { };
-+  };
- 
-   meta = with lib; {
-     description = "A modular compiler frontend for the Rust language";
-diff --git a/pkgs/development/tools/rust/rust-analyzer/test-neovim-lsp.nix b/pkgs/development/tools/rust/rust-analyzer/test-neovim-lsp.nix
-new file mode 100644
-index 000000000000..6782a7418a68
---- /dev/null
-+++ b/pkgs/development/tools/rust/rust-analyzer/test-neovim-lsp.nix
-@@ -0,0 +1,49 @@
-+{ runCommandNoCC, cargo, neovim, rust-analyzer, rustc }:
-+runCommandNoCC "test-neovim-rust-analyzer" {
-+  nativeBuildInputs = [ cargo neovim rust-analyzer rustc ];
-+
-+  testRustSrc = /* rust */ ''
-+    fn main() {
-+      let mut var = vec![None];
-+      var.push(Some("hello".to_owned()));
-+    }
-+  '';
-+
-+  nvimConfig = /* lua */ ''
-+    vim.lsp.buf_attach_client(vim.api.nvim_get_current_buf(), vim.lsp.start_client({
-+      cmd = { "rust-analyzer" },
-+      handlers = {
-+        ["$/progress"] = function(_, msg, ctx)
-+          if msg.token == "rustAnalyzer/Indexing" and msg.value.kind == "end" then
-+            vim.cmd("goto 23") -- let mut |var =...
-+            vim.lsp.buf.hover()
-+          end
-+        end,
-+        ["textDocument/hover"] = function(_, msg, ctx)
-+          -- Keep newlines.
-+          io.write(msg.contents.value)
-+          vim.cmd("q")
-+        end,
-+      },
-+      on_error = function(code)
-+        print("error: " .. code)
-+        vim.cmd("q")
-+      end
-+    }))
-+  '';
-+
-+} ''
-+  # neovim requires a writable HOME.
-+  export HOME="$(pwd)"
-+
-+  cargo new --bin test-rust-analyzer
-+  cd test-rust-analyzer
-+  cat <<<"$testRustSrc" >src/main.rs
-+  cat <<<"$nvimConfig" >script.lua
-+
-+  # `-u` doesn't work
-+  result="$(nvim --headless +'lua dofile("script.lua")' src/main.rs)"
-+  echo "$result"
-+  [[ "$result" == *"var: Vec<Option<String>>"* ]]
-+  touch $out
-+''
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173423
+base-commit: a03776647dfa81323984b8afc486a40dedd3ac11
