@@ -1,42 +1,24 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nerdctl: 0.19.0 -> 0.20.0
-Date: Tue, 17 May 2022 10:45:10 +0000
-Message-ID: <173380.patch.429ab766c3c8@nixpkgs.nixlore.dev>
-In-Reply-To: <173380@nixpkgs.nixlore.dev>
-References: <173380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pg8000: 1.27.1 -> 1.28.0
+Date: Tue, 17 May 2022 10:52:39 +0000
+Message-ID: <173378.c1128720974@nixpkgs.nixlore.dev>
+In-Reply-To: <173378@nixpkgs.nixlore.dev>
+References: <173378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173380/commits/429ab766c3c8576c81212d6208821dfd2e18617c
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173378#issuecomment-1128720974
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/nerdctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 173378` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/nerdctl/default.nix b/pkgs/applications/networking/cluster/nerdctl/default.nix
-index acc3370ce83b..5de2f03be7d3 100644
---- a/pkgs/applications/networking/cluster/nerdctl/default.nix
-+++ b/pkgs/applications/networking/cluster/nerdctl/default.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "nerdctl";
--  version = "0.19.0";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "containerd";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-FuWfHd4LfFHX5oRopDIDTi90cARi8cYjJBK0BgeCD/U=";
-+    sha256 = "sha256-5bigfsig2LkZoLUlA6764ttG85CNi6rmOgQck+/zc5c=";
-   };
- 
--  vendorSha256 = "sha256-mHitGjOfSRlqORWFtB16buSSJrCf7Li9+oHX4rcO4ek=";
-+  vendorSha256 = "sha256-Ei4L35/RN2en7gOUzvGflBivTlBy2YnUvTHqcCe5HN4=";
- 
-   nativeBuildInputs = [ makeWrapper installShellFiles ];
- 
+  6 packages built:
+
+- datadog-agent
+- datadog-process-agent
+- python310Packages.pg8000
+- python310Packages.testing-postgresql
+- python39Packages.pg8000
+- python39Packages.testing-postgresql
