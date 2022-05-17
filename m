@@ -1,24 +1,24 @@
-From: "PlumpMath" <PlumpMath@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rhino3dm
-Date: Tue, 17 May 2022 06:32:19 +0000
-Message-ID: <173358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pg8000: 1.26.1 -> 1.27.1
+Date: Tue, 17 May 2022 06:43:31 +0000
+Message-ID: <173354.c1128475996@nixpkgs.nixlore.dev>
+In-Reply-To: <173354@nixpkgs.nixlore.dev>
+References: <173354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173358
-X-GitHub-Login: PlumpMath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173354#issuecomment-1128475996
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-rhino3dm is a set of libraries based on the [OpenNURBS](https://developer.rhino3d.com/guides/opennurbs/what-is-opennurbs/) geometry library with a ["RhinoCommon"](https://developer.rhino3d.com/guides/rhinocommon/what-is-rhinocommon/) style. This provides the ability to access and manipulate geometry through .NET, Python or JavaScript applications independent of Rhino.
+Result of `nixpkgs-review pr 173354` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  6 packages built:
 
-* homepage URL: https://github.com/mcneel/rhino3dm
-* source URL: https://github.com/mcneel/rhino3dm
-* license: mit 
-* platforms: unix, linux, darwin, windows, ...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/173358
+- datadog-agent
+- datadog-process-agent
+- python310Packages.pg8000
+- python310Packages.testing-postgresql
+- python39Packages.pg8000
+- python39Packages.testing-postgresql
