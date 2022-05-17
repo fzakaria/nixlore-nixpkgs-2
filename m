@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyrfxtrx: 0.28.0 -> 0.29.0
-Date: Tue, 17 May 2022 02:50:13 +0000
-Message-ID: <173039.r974766853@nixpkgs.nixlore.dev>
-In-Reply-To: <173039@nixpkgs.nixlore.dev>
-References: <173039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.poetry-dynamic-versioning: 0.16.0 -> 0.17.0
+Date: Tue, 17 May 2022 03:05:02 +0000
+Message-ID: <173018.r974773998@nixpkgs.nixlore.dev>
+In-Reply-To: <173018@nixpkgs.nixlore.dev>
+References: <173018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173039#pullrequestreview-974766853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173018#pullrequestreview-974773998
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,11 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 173039 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+Result of nixpkgs-review pr 173018 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
 
-- home-assistant-component-tests.rfxtrx
-- python310Packages.pyrfxtrx
-- python39Packages.pyrfxtrx
+- python310Packages.ibis-framework
+- python310Packages.poetry-dynamic-versioning
+- python39Packages.ibis-framework
+- python39Packages.poetry-dynamic-versioning
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
