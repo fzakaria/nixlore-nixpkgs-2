@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka-bin: 15.3.0 -> 15.2.0
-Date: Tue, 17 May 2022 14:42:16 +0000
-Message-ID: <172283.closed.1652798536@nixpkgs.nixlore.dev>
-In-Reply-To: <172283@nixpkgs.nixlore.dev>
-References: <172283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.mkDerivation: show test outputs as they happen
+Date: Tue, 17 May 2022 21:09:47 +0000
+Message-ID: <172365.c1129320234@nixpkgs.nixlore.dev>
+In-Reply-To: <172365@nixpkgs.nixlore.dev>
+References: <172365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172283
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172365#issuecomment-1129320234
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Okay! I suggest merging this in after next haskell-updates merge.
