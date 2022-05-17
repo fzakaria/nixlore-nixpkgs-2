@@ -1,53 +1,32 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Shibboleth Service Provider packages: fix builds
-Date: Tue, 17 May 2022 17:50:15 +0000
-Message-ID: <173424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xml-tooling-c: fix build
+Date: Tue, 17 May 2022 17:50:16 +0000
+Message-ID: <173424.patch.cc975df49c31@nixpkgs.nixlore.dev>
+In-Reply-To: <173424@nixpkgs.nixlore.dev>
+References: <173424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173424/commits/cc975df49c31c220e0c012250cb5dc91e6e19eb6
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Moved back to C++14 where dynamic exception specifications are deprecated but still present.
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/172160
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- opensaml-cpp
-- shibboleth-sp
-- xml-tooling-c
-
-@NixOS/nixos-release-managers
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173424
-base-commit: c0723eef37468a1783d3e2fde84e25b3e502f45c
+ pkgs/development/libraries/xml-tooling-c/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/xml-tooling-c/default.nix b/pkgs/development/libraries/xml-tooling-c/default.nix
+index 9cf3ddb92190..39e25241c943 100644
+--- a/pkgs/development/libraries/xml-tooling-c/default.nix
++++ b/pkgs/development/libraries/xml-tooling-c/default.nix
+@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
+   buildInputs = [ boost curl openssl log4shib xercesc xml-security-c ];
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+ 
++  NIX_CFLAGS_COMPILE = [ "-std=c++14" ];
++
+   enableParallelBuilding = true;
+ 
+   meta = with lib; {
