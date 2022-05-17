@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: 1.26.0.5715-8cf78dab3 -> 1.26.1.5798-99a4a6ac9
-Date: Tue, 17 May 2022 20:04:10 +0000
-Message-ID: <173293.merged.1652817850@nixpkgs.nixlore.dev>
-In-Reply-To: <173293@nixpkgs.nixlore.dev>
-References: <173293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radicale: add optional dependency pytz
+Date: Tue, 17 May 2022 20:23:52 +0000
+Message-ID: <173425.c1129284129@nixpkgs.nixlore.dev>
+In-Reply-To: <173425@nixpkgs.nixlore.dev>
+References: <173425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173293
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173425#issuecomment-1129284129
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a093dadc1dae7f188b2db7a758fc03690dc0800.
+Nice.
