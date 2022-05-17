@@ -1,15 +1,15 @@
-From: "f0x52" <f0x52@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] woodpecker: init at 0.15.1
-Date: Mon, 16 May 2022 20:24:15 +0000
-Message-ID: <169470.c1128100800@nixpkgs.nixlore.dev>
-In-Reply-To: <169470@nixpkgs.nixlore.dev>
-References: <169470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpris-scrobbler: 0.4.90 -> 0.4.95
+Date: Tue, 17 May 2022 08:04:50 +0000
+Message-ID: <169165.c1128549010@nixpkgs.nixlore.dev>
+In-Reply-To: <169165@nixpkgs.nixlore.dev>
+References: <169165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169470#issuecomment-1128100800
-X-GitHub-Login: f0x52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169165#issuecomment-1128549010
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I packaged woodpecker-server successfully here (with frontend): https://git.pixie.town/f0x/nixos/src/branch/main/common/packages/woodpecker/server.nix I'd be happy to get this included
+Change looks okay. Both 0.4.90 and 0.4.95 are pre-releases, so :woman_shrugging:
