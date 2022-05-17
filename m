@@ -1,42 +1,15 @@
-From: "wyndon" <git_pzpbjt5v@riseup.net>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] httm: 0.9.0 -> 0.10.9
-Date: Tue, 17 May 2022 17:36:22 +0000
-Message-ID: <173423.patch.1c8b4ea2326d@nixpkgs.nixlore.dev>
-In-Reply-To: <173423@nixpkgs.nixlore.dev>
-References: <173423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lrs: 7.0 -> 7.2
+Date: Tue, 17 May 2022 17:37:21 +0000
+Message-ID: <173379.merged.1652809041@nixpkgs.nixlore.dev>
+In-Reply-To: <173379@nixpkgs.nixlore.dev>
+References: <173379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173423/commits/1c8b4ea2326dea8b203a58952ff26e02068fef91
-X-GitHub-Login: wyndon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173379
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/httm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/filesystems/httm/default.nix b/pkgs/tools/filesystems/httm/default.nix
-index 5c0bc74245f6..776312c89027 100644
---- a/pkgs/tools/filesystems/httm/default.nix
-+++ b/pkgs/tools/filesystems/httm/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "httm";
--  version = "0.9.0";
-+  version = "0.10.9";
- 
-   src = fetchFromGitHub {
-     owner = "kimono-koans";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-uqzwS7+OQsPdMv3+fWdn3yVFJwtFZNd8kVWw//mQZj8=";
-+    sha256 = "L8yqf+QadN+uZxBjT3RWG7L3QqIerNrNc1u9PP1pt1I=";
-   };
- 
--  cargoSha256 = "sha256-EC3E5NawsDe+CU5WEu0G3FWVLuqW5nXOoUURN0iDPK0=";
-+  cargoSha256 = "UxqgJBgKD7hGT0UjAVYqb+sjbZ1sYVVOQSDvRQROOso=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Merged into master as 394bbe2357e9edebae72d58a241fb03ed90b0464.
