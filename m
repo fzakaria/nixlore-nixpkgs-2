@@ -1,15 +1,27 @@
-From: "kira64xyz" <kira64xyz@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gittyup: init at 1.1.0
-Date: Tue, 17 May 2022 19:37:10 +0000
-Message-ID: <171694.r973102155@nixpkgs.nixlore.dev>
-In-Reply-To: <171694@nixpkgs.nixlore.dev>
-References: <171694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playwright: init at 1.22.0
+Date: Tue, 17 May 2022 21:10:06 +0000
+Message-ID: <171577.rc875264332@nixpkgs.nixlore.dev>
+In-Reply-To: <171577.rc874181582@nixpkgs.nixlore.dev>
+References: <171577@nixpkgs.nixlore.dev> <171577.rc874181582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171694#pullrequestreview-973102155
-X-GitHub-Login: kira64xyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171577#discussion_r875264332
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
+> @@ -0,0 +1,112 @@
+> [...]
+> +    repo = "playwright-python";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-+q95w1UMCEZeYeXvlLagixUAROakdJFrIBy1rPMyYZc=";
+> +  };
+> +
+> +  format = "pyproject";
+> +
+> +  playwright-driver = stdenv.mkDerivation {
+
+ah, that's what I was missing. Thanks so much <3
