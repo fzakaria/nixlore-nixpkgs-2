@@ -1,29 +1,18 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bootstrap-studio: init at 6.0.1
-Date: Tue, 17 May 2022 14:47:22 +0000
-Message-ID: <171290.rc874915617@nixpkgs.nixlore.dev>
-In-Reply-To: <171290.rc865573651@nixpkgs.nixlore.dev>
-References: <171290@nixpkgs.nixlore.dev> <171290.rc865573651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: Fix broken error suppression in setup script
+Date: Tue, 17 May 2022 16:08:20 +0000
+Message-ID: <171227.r975751119@nixpkgs.nixlore.dev>
+In-Reply-To: <171227@nixpkgs.nixlore.dev>
+References: <171227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171290#discussion_r874915617
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171227#pullrequestreview-975751119
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/bootstrap-studio/default.nix b/pkgs/development/web/bootstrap-studio/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  src = fetchurl {
-> +    url = "https://bootstrapstudio.io/releases/desktop/${version}/Bootstrap%20Studio.AppImage";
-> +    sha256 = "sha256-piRqIB/bCF0IBZfXdlXrc7gmPTIUDbk8xhP7X5ozyWg=";
-> +  };
-> +  appimageContents = appimageTools.extractType2 { inherit name src; };
-> +in
-> +appimageTools.wrapType2 {
-> +  inherit name src;
+Changes requested.
 
-`name` defaults to `"${args.pname}-${args.version}"` where `args` is the set of arguments that have actually passed in.
-
-In general, whereever possible, the use of `pname` and `version` is prefered over setting `name` directly.
+How often is this actually the case? Because apparently this wasn't a problem until now and with error surpression things can be missed more easily.
+Also, have you checked how this behaves if enabling a single app fails? If it fails immediately it'd mean that all apps declared *after* the failing app wouldn't be touched at all which seems rather undesirable. So if we *really want* error surpression, we should run `app:enable` for each app IMHO. Do you agree?
