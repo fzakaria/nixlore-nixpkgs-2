@@ -1,68 +1,43 @@
-From: "Euan Kemp" <euank@euank.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.wal2json: init at 2.4
-Date: Tue, 17 May 2022 23:25:00 +0000
-Message-ID: <173434.patch.4720f3ac737e@nixpkgs.nixlore.dev>
-In-Reply-To: <173434@nixpkgs.nixlore.dev>
-References: <173434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.setuptools: add distutils patch to support cross-compilation
+Date: Tue, 17 May 2022 23:33:06 +0000
+Message-ID: <173435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173434/commits/4720f3ac737e7db54f487f89be4479bc6da659fc
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173435
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/wal2json.nix | 31 ++++++++++++++++++++
- pkgs/servers/sql/postgresql/packages.nix     |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/servers/sql/postgresql/ext/wal2json.nix
+###### Description of changes
 
-diff --git a/pkgs/servers/sql/postgresql/ext/wal2json.nix b/pkgs/servers/sql/postgresql/ext/wal2json.nix
-new file mode 100644
-index 000000000000..d00e3a175328
---- /dev/null
-+++ b/pkgs/servers/sql/postgresql/ext/wal2json.nix
-@@ -0,0 +1,31 @@
-+{ lib, stdenv, fetchFromGitHub, bison, flex, postgresql }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "wal2json";
-+  version = "2.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "eulerto";
-+    repo = "wal2json";
-+    rev = "wal2json_${builtins.replaceStrings ["."] ["_"] version}";
-+    sha256 = "sha256-EB+tCaILWsU9fDhqosl6EyMoYBd6SHISFfyxiZ9pNOk=";
-+  };
-+
-+  buildInputs = [ postgresql ];
-+
-+  makeFlags = [ "USE_PGXS=1" ];
-+
-+  installPhase = ''
-+    install -D -t $out/lib *.so
-+    install -D -t $out/share/postgresql/extension sql/*.sql
-+  '';
-+
-+  meta = with lib; {
-+    description = "PostgreSQL JSON output plugin for changeset extraction";
-+    homepage = "https://github.com/eulerto/wal2json";
-+    changelog = "https://github.com/eulerto/wal2json/releases/tag/wal2json_${version}";
-+    maintainers = with maintainers; [ euank ];
-+    platforms = postgresql.meta.platforms;
-+    license = licenses.bsd3;
-+  };
-+}
-diff --git a/pkgs/servers/sql/postgresql/packages.nix b/pkgs/servers/sql/postgresql/packages.nix
-index c789e92c8e3c..775dee206edf 100644
---- a/pkgs/servers/sql/postgresql/packages.nix
-+++ b/pkgs/servers/sql/postgresql/packages.nix
-@@ -65,4 +65,6 @@ self: super: {
-     repmgr = super.callPackage ./ext/repmgr.nix { };
- 
-     rum = super.callPackage ./ext/rum.nix { };
-+
-+    wal2json = super.callPackage ./ext/wal2json.nix { };
- }
+This is mostly the same patch applied to stdlib distutils, except rebased and reworked a bit. This fixes cross-compilation of Python packages with C extension modules now that setuptools uses bundled distutils. I will make another try at getting this patch upstreamed.
+
+Fixes #168861.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173435
+base-commit: b03728f0295945a1236f44310ab6703cfb6c3af0
