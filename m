@@ -1,27 +1,27 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] playwright: init at 1.22.0
-Date: Tue, 17 May 2022 21:10:06 +0000
-Message-ID: <171577.rc875264332@nixpkgs.nixlore.dev>
-In-Reply-To: <171577.rc874181582@nixpkgs.nixlore.dev>
-References: <171577@nixpkgs.nixlore.dev> <171577.rc874181582@nixpkgs.nixlore.dev>
+Date: Tue, 17 May 2022 21:25:21 +0000
+Message-ID: <171577.rc875273954@nixpkgs.nixlore.dev>
+In-Reply-To: <171577.patch.cd562ab86264@nixpkgs.nixlore.dev>
+References: <171577@nixpkgs.nixlore.dev> <171577.patch.cd562ab86264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171577#discussion_r875264332
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171577#discussion_r875273954
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
-> @@ -0,0 +1,112 @@
+> @@ -0,0 +1,84 @@
 > [...]
-> +    repo = "playwright-python";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-+q95w1UMCEZeYeXvlLagixUAROakdJFrIBy1rPMyYZc=";
-> +  };
-> +
-> +  format = "pyproject";
-> +
-> +  playwright-driver = stdenv.mkDerivation {
+> +      pyee
+> +      pillow
+> +      pixelmatch
+> +      autobahn
+> +      pyopenssl
+> +      service-identity
+> +      requests
+> +      objgraph
 
-ah, that's what I was missing. Thanks so much <3
+What's up with the indent here? Please run `nixpkgs-fmt`
