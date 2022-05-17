@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matchbox: pull upstream fix fo -fno-common toolchains
-Date: Tue, 17 May 2022 15:58:07 +0000
-Message-ID: <173414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matchbox: pull upstream fix fo -fno-common toolchains
+Date: Tue, 17 May 2022 15:58:08 +0000
+Message-ID: <173414.patch.3286faa7e5e4@nixpkgs.nixlore.dev>
+In-Reply-To: <173414@nixpkgs.nixlore.dev>
+References: <173414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173414/commits/3286faa7e5e4ee65468521cf61d0da654dd2890b
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +16,33 @@ Without thce change build fails on upstream gcc-10 as:
 
     ld: mbtheme.o:/build/matchbox-window-manager-1.2/src/structs.h:229: multiple definition of
       `MBAtomEnum'; main.o:/build/matchbox-window-manager-1.2/src/structs.h:229: first defined here
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173414
-base-commit: 8010c0acc4dbdf37ff5d07c62c0967a589069dc5
+ .../applications/window-managers/matchbox/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/window-managers/matchbox/default.nix b/pkgs/applications/window-managers/matchbox/default.nix
+index 51bb3010d330..f12ed0ea0a7f 100644
+--- a/pkgs/applications/window-managers/matchbox/default.nix
++++ b/pkgs/applications/window-managers/matchbox/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, pkg-config, libmatchbox, libX11, libXext }:
++{ lib, stdenv, fetchurl, fetchpatch, pkg-config, libmatchbox, libX11, libXext }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "matchbox";
+@@ -13,6 +13,15 @@ stdenv.mkDerivation rec {
+     sha256 = "1zyfq438b466ygcz78nvsmnsc5bhg4wcfnpxb43kbkwpyx53m8l1";
+   };
+ 
++  patches = [
++    # Pull upstream fix for -fno-common tollchains:
++    (fetchpatch {
++      name = "fno-common.patch";
++      url = "https://git.yoctoproject.org/matchbox-window-manager/patch/?id=844f61069896fe3f549ab425d731c061028f697c";
++      sha256 = "1md2s7q094hn4gzg21pfyz8d426y07d5rbx2icas9nvc8jj7bwfc";
++    })
++  ];
++
+   meta = {
+     description = "X window manager for non-desktop embedded systems";
+     homepage = "https://www.yoctoproject.org/software-item/matchbox/";
