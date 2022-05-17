@@ -1,23 +1,27 @@
-From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proxychains{,-ng}: install default config
-Date: Tue, 17 May 2022 16:59:36 +0000
-Message-ID: <172896.r975817423@nixpkgs.nixlore.dev>
-In-Reply-To: <172896@nixpkgs.nixlore.dev>
-References: <172896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-gtk: init at unstable-2022-02-24
+Date: Tue, 17 May 2022 17:00:12 +0000
+Message-ID: <173050.rc875059715@nixpkgs.nixlore.dev>
+In-Reply-To: <173050.rc873074923@nixpkgs.nixlore.dev>
+References: <173050@nixpkgs.nixlore.dev> <173050.rc873074923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172896#pullrequestreview-975817423
-X-GitHub-Login: ZenithalHourlyRate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173050#discussion_r875059715
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/data/themes/catppuccin-gtk/default.nix b/pkgs/data/themes/catppuccin-gtk/default.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +  preInstall = ''
+> +    mkdir -p $out/share/themes
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    bash scripts/install.sh -d $out/share/themes -t ${color} \
 
-Works for me on x86_64-linux
-```
-nix-build -A proxychains-ng
-nix-build -A proxychains
-```
-
-Reviewed-by: ZenithalHourlyRate <ZenithalHourlyRate@users.noreply.github.com>
+Could we maybe patch that out for now instead?
