@@ -1,47 +1,27 @@
-From: "cab" <cab404@mailbox.org>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-sync: unstable-2021-07-14 -> unstable-2022-03-20
-Date: Tue, 17 May 2022 00:14:17 +0000
-Message-ID: <173329.patch.dd96e9f56763@nixpkgs.nixlore.dev>
-In-Reply-To: <173329@nixpkgs.nixlore.dev>
-References: <173329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] j: 902-release-b -> 904-beta-c
+Date: Tue, 17 May 2022 00:15:37 +0000
+Message-ID: <173164.rc874253137@nixpkgs.nixlore.dev>
+In-Reply-To: <173164.rc873200819@nixpkgs.nixlore.dev>
+References: <173164@nixpkgs.nixlore.dev> <173164.rc873200819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173329/commits/dd96e9f5676382ba412d371d03067b300d2b3d54
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173164#discussion_r874253137
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/git-sync/default.nix  | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/interpreters/j/default.nix b/pkgs/development/interpreters/j/default.nix
+> @@ -1,40 +1,42 @@
+> [...]
+> -  doCheck = true;
+> -
+> -  # Causes build failure due to warning
+> -  hardeningDisable = lib.optional stdenv.cc.isClang "strictoverflow";
+> +  platform =
+> +    if (stdenv.isAarch32 || stdenv.isAarch64) then "raspberry"
+> +    else if stdenv.isLinux then "linux"
+> +    else if stdenv.isDarwin then "darwin"
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-sync/default.nix b/pkgs/applications/version-management/git-and-tools/git-sync/default.nix
-index 14696903542b..83314802ca91 100644
---- a/pkgs/applications/version-management/git-and-tools/git-sync/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-sync/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "git-sync";
--  version = "unstable-2021-07-14";
-+  version = "unstable-2022-03-20";
- 
-   src = fetchFromGitHub {
-     owner = "simonthum";
-     repo = "git-sync";
--    rev = "7d3d34bf3ee2483fba00948f5b97f964b849a590";
--    sha256 = "sha256-PuYREW5NBkYF1tlcLTbOI8570nvHn5ifN8OIInfNNxI=";
-+    rev = "8466b77a38b3d5e8b4ed9e3cb1b635e475eeb415";
-+    sha256 = "sha256-8rCwpmHV6wgFCLzPJOKzwN5mG8uD5KIlGFwcgQD+SK4=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     mkdir -p $out/bin
-     cp -a git-* $out/bin/
-+    cp -a contrib/git-* $out/bin/
-   '';
- 
-   wrapperPath = with lib; makeBinPath [
+Looking at the [original code](https://github.com/jsoftware/jsource/blob/4f422d11a4006c8c68db2ef815d871e88bc398e5/make2/build_all.sh#L21), it is a bit weirder. I think I will rewrite the Nix expression in order to match it.
