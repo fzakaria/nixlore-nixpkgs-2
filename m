@@ -1,15 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citra: rename to citra-nightly, init citra-canary
-Date: Tue, 17 May 2022 23:03:30 +0000
-Message-ID: <173433.r976182944@nixpkgs.nixlore.dev>
-In-Reply-To: <173433@nixpkgs.nixlore.dev>
-References: <173433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrow-cpp: Remove redundant compiler override
+Date: Tue, 17 May 2022 23:10:28 +0000
+Message-ID: <173432.merged.1652829028@nixpkgs.nixlore.dev>
+In-Reply-To: <173432@nixpkgs.nixlore.dev>
+References: <173432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173433#pullrequestreview-976182944
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173432
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the work! It's much appreciated :blush:
+Merged into master as 7d40f8bf5d58ba84c18ef4a748dc1e157cf14c76.
