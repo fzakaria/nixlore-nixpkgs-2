@@ -1,21 +1,15 @@
-From: "iNecas" <iNecas@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slack crashes at start or intermittently - Wayland/XWayland
-Date: Tue, 17 May 2022 14:12:31 +0000
-Message-ID: <173385.c1128923364@nixpkgs.nixlore.dev>
-In-Reply-To: <173385@nixpkgs.nixlore.dev>
-References: <173385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] imagemagick: 7.1.0-33 -> 7.1.0-34
+Date: Tue, 17 May 2022 14:15:00 +0000
+Message-ID: <173398.merged.1652796900@nixpkgs.nixlore.dev>
+In-Reply-To: <173398@nixpkgs.nixlore.dev>
+References: <173398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173385#issuecomment-1128923364
-X-GitHub-Login: iNecas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173398
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've started observing this after upgrading `nix: 2.8pre20220411_f7276bc → 2.8pre20220505_f4102de`, slack was not touched during the upgrade, but I see some relevant changes when doing `diff-closures` (no versions changes though):
-
-```
-mako: +27.5 KiB
-wayland: +376.0 KiB
-wayland-protocols: +472.6 KiB
-```
+Merged into release-21.11 as 254ee2b340f4aee6160429b235e9229c996a2992.
