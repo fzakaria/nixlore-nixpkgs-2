@@ -1,15 +1,24 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stb: add pkgconfig file
-Date: Tue, 17 May 2022 16:02:26 +0000
-Message-ID: <173412.c1129050249@nixpkgs.nixlore.dev>
-In-Reply-To: <173412@nixpkgs.nixlore.dev>
-References: <173412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: split documentation into separate outputs
+Date: Tue, 17 May 2022 16:03:25 +0000
+Message-ID: <173325.rc875006666@nixpkgs.nixlore.dev>
+In-Reply-To: <173325.rc874739676@nixpkgs.nixlore.dev>
+References: <173325@nixpkgs.nixlore.dev> <173325.rc874739676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173412#issuecomment-1129050249
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173325#discussion_r875006666
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build stb curaengine
+> diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
+> @@ -81,6 +82,9 @@ EOF
+>        ${lib.getBin buildPackages.zsh}/bin/zsh -c "zcompile $out/etc/zprofile"
+>      ''}
+>      mv $out/etc/zprofile $out/etc/zprofile_zwc_is_used
+> +
+> +    mkdir -p $out/share/doc/
+> +    mv $out/share/zsh/htmldoc $out/share/doc/zsh-$version
+
+This way you can build nice `buildEnv` with documentation of different versions.
