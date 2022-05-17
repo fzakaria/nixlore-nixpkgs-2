@@ -1,24 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] beets: major refactoring
-Date: Tue, 17 May 2022 07:38:12 +0000
-Message-ID: <172032.rc874471393@nixpkgs.nixlore.dev>
-In-Reply-To: <172032.rc870162923@nixpkgs.nixlore.dev>
-References: <172032@nixpkgs.nixlore.dev> <172032.rc870162923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/redmine: Rework module
+Date: Tue, 17 May 2022 09:03:48 +0000
+Message-ID: <171930.c1128611423@nixpkgs.nixlore.dev>
+In-Reply-To: <171930@nixpkgs.nixlore.dev>
+References: <171930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172032#discussion_r874471393
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171930#issuecomment-1128611423
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
-> @@ -39,6 +39,7 @@ lib.makeExtensible (self: {
->        hash = "sha256-yWwxYSzSSmx2UfCn0EBH23hQGZKSRn/c8ryvxLUeHdM=";
->      };
->      pluginOverrides = {
-> +      # unstable has a new plugin, so we register it here.
-
-I don't think this distinction really matters, we can iterate on it in the future.
-
-Do you have any blocking concerns?
+Release notes are still needed ;)
