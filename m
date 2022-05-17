@@ -1,34 +1,27 @@
-From: "Brian Leung" <leungbk@posteo.net>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sumneko-lua-language-server: disable cwd support only on x86-darwin
-Date: Tue, 17 May 2022 04:19:44 +0000
-Message-ID: <173346.patch.4571db9a8845@nixpkgs.nixlore.dev>
-In-Reply-To: <173346@nixpkgs.nixlore.dev>
-References: <173346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inkscape: 1.1.2 -> 1.2
+Date: Tue, 17 May 2022 04:34:51 +0000
+Message-ID: <173184.rc874356098@nixpkgs.nixlore.dev>
+In-Reply-To: <173184.rc873205974@nixpkgs.nixlore.dev>
+References: <173184@nixpkgs.nixlore.dev> <173184.rc873205974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173346/commits/4571db9a8845176195b00df3028d6b02adde7325
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173184#discussion_r874356098
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No reason that we shouldn't have it on aarch64-darwin.
----
- .../development/tools/sumneko-lua-language-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
+> @@ -53,11 +53,14 @@ let
+> [...]
+>  
+> -  src = fetchurl {
+> -    url = "https://media.inkscape.org/dl/resources/file/${pname}-${version}.tar.xz";
+> -    sha256 = "sha256-P/5UoG0LJaTNi260JFNu8e0gW+E0Q6Oc1DfIx7ibltE=";
+> +  src = fetchFromGitLab {
+> +    owner = "inkscape";
+> +    repo = "inkscape";
+> +    rev = "dc2aedaf03f19bd890529a9e4720a02465fa1b6c";
 
-diff --git a/pkgs/development/tools/sumneko-lua-language-server/default.nix b/pkgs/development/tools/sumneko-lua-language-server/default.nix
-index 11dfb26386f1..9e73c566ef89 100644
---- a/pkgs/development/tools/sumneko-lua-language-server/default.nix
-+++ b/pkgs/development/tools/sumneko-lua-language-server/default.nix
-@@ -24,8 +24,8 @@ stdenv.mkDerivation rec {
-     darwin.apple_sdk.frameworks.Foundation
-   ];
- 
--  # Disable cwd support on darwin, because it requires macOS>=10.15
--  preConfigure = lib.optionalString stdenv.isDarwin ''
-+  # Disable cwd support on x86 darwin, because it requires macOS>=10.15
-+  preConfigure = lib.optionalString (stdenv.isDarwin && stdenv.isx86_64) ''
-     for file in 3rd/bee.lua/bee/subprocess/subprocess_posix.cpp 3rd/luamake/3rd/bee.lua/bee/subprocess/subprocess_posix.cpp; do
-       substituteInPlace $file --replace '#define USE_POSIX_SPAWN 1' ""
-     done
+Do you mean the official tarball, or the GitLab auto-generated one? The latter is useless when project contains submodules, just like on GitHub. If the former, then that needs to be reported upstream.
