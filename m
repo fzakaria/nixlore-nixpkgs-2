@@ -1,17 +1,17 @@
-From: "cpu" <cpu@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blightmud: 3.5.0 -> 3.6.2
-Date: Tue, 17 May 2022 14:21:49 +0000
-Message-ID: <173148.c1128934657@nixpkgs.nixlore.dev>
-In-Reply-To: <173148@nixpkgs.nixlore.dev>
-References: <173148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtiff: add patches for CVE-2022-1354 & CVE-2022-1355
+Date: Tue, 17 May 2022 14:22:24 +0000
+Message-ID: <173327.c1128935326@nixpkgs.nixlore.dev>
+In-Reply-To: <173327@nixpkgs.nixlore.dev>
+References: <173327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173148#issuecomment-1128934657
-X-GitHub-Login: cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173327#issuecomment-1128935326
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ah, upstream cut a new 3.6.2 release. I will update this PR to use that shortly. 
+> the listed fix does _not_ fix the poc
 
-Force pushed a rebase in 8a073a3 that upgrades to 3.6.2. PR description updated accordingly.
+What do you mean by the listed fix?
