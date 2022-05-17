@@ -1,27 +1,21 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Request to package codecov uploader
-Date: Tue, 17 May 2022 07:09:30 +0000
-Message-ID: <173359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.starline: 0.1.5 -> 0.2.0
+Date: Tue, 17 May 2022 07:10:34 +0000
+Message-ID: <173298.c1128497248@nixpkgs.nixlore.dev>
+In-Reply-To: <173298@nixpkgs.nixlore.dev>
+References: <173298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173359
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173298#issuecomment-1128497248
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 173298` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The new codecov uploader is https://github.com/codecov/uploader. It deprecates all language-specific codecov uploaders.
+  3 packages built:
 
-@fabaff 
-
-**Metadata**
-
-* homepage URL: https://docs.codecov.com/docs/codecov-uploader
-* source URL: https://github.com/codecov/uploader
-* license: apl2
-* platforms: unix, linux, darwin, windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/173359
+- home-assistant-component-tests.starline
+- python310Packages.starline
+- python39Packages.starline
