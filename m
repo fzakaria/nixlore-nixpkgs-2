@@ -1,24 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.graphtage: 0.2.5 -> 0.2.6
-Date: Tue, 17 May 2022 02:12:35 +0000
-Message-ID: <173332.r974745517@nixpkgs.nixlore.dev>
-In-Reply-To: <173332@nixpkgs.nixlore.dev>
-References: <173332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] j: 902-release-b -> 904-beta-c
+Date: Tue, 17 May 2022 02:12:38 +0000
+Message-ID: <173164.rc874296089@nixpkgs.nixlore.dev>
+In-Reply-To: <173164.rc873200819@nixpkgs.nixlore.dev>
+References: <173164@nixpkgs.nixlore.dev> <173164.rc873200819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173332#pullrequestreview-974745517
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173164#discussion_r874296089
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/interpreters/j/default.nix b/pkgs/development/interpreters/j/default.nix
+> @@ -1,40 +1,42 @@
+> [...]
+> -  doCheck = true;
+> -
+> -  # Causes build failure due to warning
+> -  hardeningDisable = lib.optional stdenv.cc.isClang "strictoverflow";
+> +  platform =
+> +    if (stdenv.isAarch32 || stdenv.isAarch64) then "raspberry"
+> +    else if stdenv.isLinux then "linux"
+> +    else if stdenv.isDarwin then "darwin"
 
-LGTM
-
-Result of nixpkgs-review pr 173332 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python310Packages.graphtage
-- python39Packages.graphtage
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@7c6f434c now everything is working as expected!
