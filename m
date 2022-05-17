@@ -1,21 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "reversebeginner" <reversebeginner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2022-05-12
-Date: Tue, 17 May 2022 06:55:32 +0000
-Message-ID: <172729.c1128485206@nixpkgs.nixlore.dev>
-In-Reply-To: <172729@nixpkgs.nixlore.dev>
-References: <172729@nixpkgs.nixlore.dev>
+Subject: Re: Cannot Install redpanda
+Date: Tue, 17 May 2022 07:09:59 +0000
+Message-ID: <172784.c1128496777@nixpkgs.nixlore.dev>
+In-Reply-To: <172784@nixpkgs.nixlore.dev>
+References: <172784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172729#issuecomment-1128485206
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172784#issuecomment-1128496777
+X-GitHub-Login: reversebeginner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current regression list:
-- https://hydra.nixos.org/eval/1762195?compare=1762151
-- https://hydra.nixos.org/eval/1762195?compare=1762176  (as aarch64-darwin is separate from _trunk_ jobset)
+I see your PR in the [upstream](https://github.com/redpanda-data/redpanda/issues/4773). I actually can unzip it, but still can't run the binary with the same error messages.
 
-I consider that merge-able, except that 20k builds are still queued.
+```bash
+$ wget https://github.com/redpanda-data/redpanda/releases/download/v22.1.3/rpk-linux-amd64.zip
+$ unzip rpk-linux-amd64.zip
+Archive:  rpk-linux-amd64.zip
+  inflating: rpk
 
-EDIT: updated the links to newer eval.
+$ ./rpk --help
+bash: ./rpk: No such file or directory
+```
