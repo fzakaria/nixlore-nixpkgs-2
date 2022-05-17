@@ -1,39 +1,63 @@
-From: "0xquark" <0xquark@users.noreply.github.com>
+From: "Karanjot Singh" <thestrangequarks@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zulu: build for aarch64-darwin
-Date: Tue, 17 May 2022 18:40:39 +0000
-Message-ID: <173427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zulu: build for aarch64-darwin
+Date: Tue, 17 May 2022 18:40:40 +0000
+Message-ID: <173427.patch.335132c1428d@nixpkgs.nixlore.dev>
+In-Reply-To: <173427@nixpkgs.nixlore.dev>
+References: <173427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173427/commits/335132c1428dfbcb2fcd310bea2c2d86d8756921
 X-GitHub-Login: 0xquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+zulu: build for aarch64-darwin
 
-###### Things done
+fixed indentation and spaces
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+minor changes and formatting
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173427
-base-commit: cf74f5d089269afe0efec377806ed1943314ef7c
+ pkgs/development/compilers/zulu/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/compilers/zulu/default.nix b/pkgs/development/compilers/zulu/default.nix
+index 1b961c3f9e40..a3731a97045e 100644
+--- a/pkgs/development/compilers/zulu/default.nix
++++ b/pkgs/development/compilers/zulu/default.nix
+@@ -25,12 +25,14 @@ let
+   version = "11.52.13";
+   openjdk = "11.0.13";
+ 
+-  sha256_linux = "77a126669b26b3a89e0117b0f28cddfcd24fcd7699b2c1d35f921487148b9a9f";
+-  sha256_darwin = "a96f9f859350f977319ebb5c2a999c182ab6b99b24c60e19d97c54367868a63e";
++  sha256_x64_linux = "77a126669b26b3a89e0117b0f28cddfcd24fcd7699b2c1d35f921487148b9a9f";
++  sha256_x64_darwin = "a96f9f859350f977319ebb5c2a999c182ab6b99b24c60e19d97c54367868a63e";
++  sha256_aarch64_darwin = "dmzfergSUVz39T30PT/6ZtT8JNqv5lzdX7zUsXsFGJg=";
+ 
+   platform = if stdenv.isDarwin then "macosx" else "linux";
+-  hash = if stdenv.isDarwin then sha256_darwin else sha256_linux;
++  hash = if stdenv.isAarch64 && stdenv.isDarwin then sha256_aarch64_darwin else if stdenv.isDarwin then sha256_x64_darwin else sha256_x64_linux;
+   extension = if stdenv.isDarwin then "zip" else "tar.gz";
++  architecture = if stdenv.isAarch64 then "aarch64" else "x64";
+ 
+   runtimeDependencies = [
+     cups
+@@ -45,7 +47,7 @@ in stdenv.mkDerivation {
+   pname = "zulu";
+ 
+   src = fetchurl {
+-    url = "https://cdn.azul.com/zulu/bin/zulu${version}-ca-jdk${openjdk}-${platform}_x64.${extension}";
++    url = "https://cdn.azul.com/zulu/bin/zulu${version}-ca-jdk${openjdk}-${platform}_${architecture}.${extension}";
+     sha256 = hash;
+   };
+ 
+@@ -116,7 +118,7 @@ in stdenv.mkDerivation {
+       operating systems, containers, hypervisors and Cloud platforms.
+     '';
+     maintainers = with maintainers; [ fpletz ];
+-    platforms = [ "x86_64-linux" "x86_64-darwin" ];
++    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
+     mainProgram = "java";
+   };
+ }
