@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/installer: add bcachefs tests
-Date: Mon, 09 May 2022 16:51:48 +0000
-Message-ID: <156071.c1121341367@nixpkgs.nixlore.dev>
-In-Reply-To: <156071@nixpkgs.nixlore.dev>
-References: <156071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citra: refactor & update
+Date: Tue, 17 May 2022 23:07:50 +0000
+Message-ID: <156525.c1129404167@nixpkgs.nixlore.dev>
+In-Reply-To: <156525@nixpkgs.nixlore.dev>
+References: <156525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156071#issuecomment-1121341367
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156525#issuecomment-1129404167
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-they are but the nixos test vm's aren't run on darwin so they would just be skipped once the queue got to them
+My apologies, I completely forgot about this one. A friend of mine opened up an updated pull request implementing similar features: https://github.com/NixOS/nixpkgs/pull/173433
