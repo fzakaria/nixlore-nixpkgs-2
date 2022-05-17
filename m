@@ -1,41 +1,24 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] witness: 0.1.7 -> 0.1.8
-Date: Tue, 17 May 2022 12:15:21 +0000
-Message-ID: <173386.patch.af4488d9c558@nixpkgs.nixlore.dev>
-In-Reply-To: <173386@nixpkgs.nixlore.dev>
-References: <173386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: split documentation into separate outputs
+Date: Tue, 17 May 2022 12:17:34 +0000
+Message-ID: <173325.rc874739676@nixpkgs.nixlore.dev>
+In-Reply-To: <173325.patch.b8f1cd1e97c0@nixpkgs.nixlore.dev>
+References: <173325@nixpkgs.nixlore.dev> <173325.patch.b8f1cd1e97c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173386/commits/af4488d9c5588ca8f27cffd22834dca75eb62aaa
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173325#discussion_r874739676
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/witness/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
+> @@ -81,6 +82,9 @@ EOF
+>        ${lib.getBin buildPackages.zsh}/bin/zsh -c "zcompile $out/etc/zprofile"
+>      ''}
+>      mv $out/etc/zprofile $out/etc/zprofile_zwc_is_used
+> +
+> +    mkdir -p $out/share/doc/
+> +    mv $out/share/zsh/htmldoc $out/share/doc/zsh-$version
 
-diff --git a/pkgs/tools/security/witness/default.nix b/pkgs/tools/security/witness/default.nix
-index 921d524be6ac..f443d765b571 100644
---- a/pkgs/tools/security/witness/default.nix
-+++ b/pkgs/tools/security/witness/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "witness";
--  version = "0.1.7";
-+  version = "0.1.8";
- 
-   src = fetchFromGitHub {
-     owner = "testifysec";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-fkY3/UmHzggmysrae8VCY3NMBxC/LcWoQcXBELEzJlM=";
-+    sha256 = "sha256-i76sw5ysWDZwuNt7CYtpVy9mEV643i4YaMxksglyPWw=";
-   };
--  vendorSha256 = "sha256-ajWIjQXLvFQB1AVYyGjyWMrWIyue/d1uU5HHNf4/UcU=";
-+  vendorSha256 = "sha256-A3fnAWEJ7SeUnDfIIOkbHIhUBRB8INcqMleOLL3LHF0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+What is the reason for including the $version in the path?
