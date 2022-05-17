@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubioath-desktop: 5.0.5 -> 5.1.0
-Date: Mon, 16 May 2022 07:41:45 +0000
-Message-ID: <167613.merged.1652686905@nixpkgs.nixlore.dev>
-In-Reply-To: <167613@nixpkgs.nixlore.dev>
-References: <167613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-inventory: 0.7-pre -> 0.10
+Date: Tue, 17 May 2022 08:19:00 +0000
+Message-ID: <167888.merged.1652775540@nixpkgs.nixlore.dev>
+In-Reply-To: <167888@nixpkgs.nixlore.dev>
+References: <167888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167613
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167888
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4cf4d90f610556a08af371b6741d8c528b2a8a0.
+Merged into master as f893d1e499023b2dccb50d6cc5af8afd466674e2.
