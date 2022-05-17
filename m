@@ -1,17 +1,19 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: move matrix services into their category
-Date: Tue, 17 May 2022 14:07:06 +0000
-Message-ID: <172819.r975542011@nixpkgs.nixlore.dev>
-In-Reply-To: <172819@nixpkgs.nixlore.dev>
-References: <172819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] installation-cd: add more guest tools to NixOS graphical installation base
+Date: Tue, 17 May 2022 14:13:27 +0000
+Message-ID: <172668.c1128924519@nixpkgs.nixlore.dev>
+In-Reply-To: <172668@nixpkgs.nixlore.dev>
+References: <172668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172819#pullrequestreview-975542011
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172668#issuecomment-1128924519
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>or having it conditionally set if the package is not marked broken for the kernel in use?
 
-Reviewed-by: sumnerevans <sumnerevans@users.noreply.github.com>
+that sounds good
+
+it would be great if any virtualization was tested before release, but that might be a different task. i don't think these additions cause any issues
