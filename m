@@ -1,48 +1,30 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "kira64xyz" <kira64xyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.setuptools: add distutils patch to support cross-compilation
-Date: Tue, 17 May 2022 23:33:07 +0000
-Message-ID: <173435.patch.2294dace6ae3@nixpkgs.nixlore.dev>
-In-Reply-To: <173435@nixpkgs.nixlore.dev>
-References: <173435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yutto: init at 2.0.0b13
+Date: Tue, 17 May 2022 23:36:47 +0000
+Message-ID: <173134.rc875352936@nixpkgs.nixlore.dev>
+In-Reply-To: <173134.patch.845591e71bfd@nixpkgs.nixlore.dev>
+References: <173134@nixpkgs.nixlore.dev> <173134.patch.845591e71bfd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173435/commits/2294dace6ae30d095719a6dd8413242ec61ca8e5
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173134#discussion_r875352936
+X-GitHub-Login: kira64xyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is mostly the same patch applied to stdlib distutils, except rebased
-and reworked a bit. This fixes cross-compilation of Python packages with
-C extension modules now that setuptools uses bundled distutils.
----
- pkgs/development/python-modules/setuptools/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> diff --git a/pkgs/tools/misc/yutto/default.nix b/pkgs/tools/misc/yutto/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    aiohttp
+> +    aiofiles
+> +    biliass
+> +    dicttoxml
+> +    colorama
+> +  ];
+> +
+> +
 
-diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
-index 1d9592022d16..772d9c79c2b1 100644
---- a/pkgs/development/python-modules/setuptools/default.nix
-+++ b/pkgs/development/python-modules/setuptools/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- , python
- , bootstrapped-pip
- , lib
-@@ -27,6 +28,14 @@ let
-     patches = [
-       ./tag-date.patch
-       ./setuptools-distutils-C++.patch
-+      # Use sysconfigdata to find headers. Fixes cross-compilation of extension modules.
-+      # https://github.com/pypa/distutils/pull/145
-+      (fetchpatch {
-+        url = "https://github.com/pypa/distutils/commit/aed7294b7b0c228cc0666a8b04f2959bf310ab57.patch";
-+        hash = "sha256-/9+TKv0nllBfnj48zcXLrOgyBj52dBIVbrpnIaQ4O84=";
-+        stripLen = 2;
-+        extraPrefix = "setuptools/_distutils/";
-+      })
-     ];
- 
-     buildPhase = ''
+```suggestion
+  pythonImportsCheck = [ module_name ];
+```
+See [the documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonimportscheck-using-pythonimportscheck) for more information
