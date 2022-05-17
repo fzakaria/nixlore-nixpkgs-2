@@ -1,39 +1,37 @@
-From: "r3dl3g" <r3dl3g@users.noreply.github.com>
+From: "Armin Rothfuss" <armin@rothfuss-web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qtcreator: 5.0.2 -> 5.0.3
-Date: Tue, 17 May 2022 06:28:52 +0000
-Message-ID: <173357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qtcreator: 5.0.2 -> 5.0.3
+Date: Tue, 17 May 2022 06:28:53 +0000
+Message-ID: <173357.patch.c7c81ff13e69@nixpkgs.nixlore.dev>
+In-Reply-To: <173357@nixpkgs.nixlore.dev>
+References: <173357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173357/commits/c7c81ff13e69f13ec9a4f18d01b0d025410b2924
 X-GitHub-Login: r3dl3g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173357
-base-commit: b4fe25d1616bfff34acd82d5c5c8deacbc3532d4
+ pkgs/development/tools/qtcreator/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/qtcreator/default.nix b/pkgs/development/tools/qtcreator/default.nix
+index 57a0f188dc8f..04557a27f740 100644
+--- a/pkgs/development/tools/qtcreator/default.nix
++++ b/pkgs/development/tools/qtcreator/default.nix
+@@ -20,12 +20,12 @@ in
+ 
+ mkDerivation rec {
+   pname = "qtcreator";
+-  version = "5.0.2";
++  version = "5.0.3";
+   baseVersion = builtins.concatStringsSep "." (lib.take 2 (builtins.splitVersion version));
+ 
+   src = fetchurl {
+     url = "http://download.qt-project.org/official_releases/${pname}/${baseVersion}/${version}/qt-creator-opensource-src-${version}.tar.xz";
+-    sha256 = "1bf07150226da46237f26f5eaa9f090ce81ed79b9bc75e0dfa6328043e360103";
++    sha256 = "1sz21ijzvhf5avblikffykbqa8zdq3sbg32g2dmyxv5w211v3lvz";
+   };
+ 
+   buildInputs = [ qtbase qtscript qtquickcontrols qtdeclarative elfutils.dev ] ++
