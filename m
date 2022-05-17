@@ -1,15 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "samrose" <samrose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vm-test-run-boot-bios-usb blocker
-Date: Wed, 11 May 2022 20:39:32 +0000
-Message-ID: <104642.closed.1652301572@nixpkgs.nixlore.dev>
-In-Reply-To: <104642@nixpkgs.nixlore.dev>
-References: <104642@nixpkgs.nixlore.dev>
+Subject: Re: vim: YouCompleteMe autocompletion fails for Golang
+Date: Tue, 17 May 2022 15:06:47 +0000
+Message-ID: <104664.c1128987964@nixpkgs.nixlore.dev>
+In-Reply-To: <104664@nixpkgs.nixlore.dev>
+References: <104664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104642
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104664#issuecomment-1128987964
+X-GitHub-Login: samrose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+It looks like this is related to #83977 where  @ryneeverett  wrote:
+
+> I believe the issue is the library is not added to the PYTHONPATH because ycmd is built with the generic mkDerivation rather than buildPythonPackage.
