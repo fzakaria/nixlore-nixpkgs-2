@@ -1,24 +1,20 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh: split documentation into separate outputs
-Date: Tue, 17 May 2022 16:03:25 +0000
-Message-ID: <173325.rc875006666@nixpkgs.nixlore.dev>
-In-Reply-To: <173325.rc874739676@nixpkgs.nixlore.dev>
-References: <173325@nixpkgs.nixlore.dev> <173325.rc874739676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] linux_5_17: add hardened kernel
+Date: Tue, 17 May 2022 16:05:00 +0000
+Message-ID: <173415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173325#discussion_r875006666
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173415
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
-> @@ -81,6 +82,9 @@ EOF
->        ${lib.getBin buildPackages.zsh}/bin/zsh -c "zcompile $out/etc/zprofile"
->      ''}
->      mv $out/etc/zprofile $out/etc/zprofile_zwc_is_used
-> +
-> +    mkdir -p $out/share/doc/
-> +    mv $out/share/zsh/htmldoc $out/share/doc/zsh-$version
+Bot-based backport to `release-21.11`, triggered by a label in #173185.
 
-This way you can build nice `buildEnv` with documentation of different versions.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173415
+base-commit: 254ee2b340f4aee6160429b235e9229c996a2992
