@@ -1,40 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.dulwich: 0.20.36 -> 0.20.38
-Date: Tue, 17 May 2022 15:12:51 +0000
-Message-ID: <173407.patch.bf3dca0b580f@nixpkgs.nixlore.dev>
-In-Reply-To: <173407@nixpkgs.nixlore.dev>
-References: <173407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vivaldi-widevine: hash update for upstream zip
+Date: Tue, 17 May 2022 15:13:36 +0000
+Message-ID: <173408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173407/commits/bf3dca0b580f40c4ab4ff24d0f8c7975a910246e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173408
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dulwich/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Seems like the upstream distro had been updated w/o version bump.
 
-diff --git a/pkgs/development/python-modules/dulwich/default.nix b/pkgs/development/python-modules/dulwich/default.nix
-index 479af3a676fd..b10d29a59434 100644
---- a/pkgs/development/python-modules/dulwich/default.nix
-+++ b/pkgs/development/python-modules/dulwich/default.nix
-@@ -17,7 +17,7 @@
- }:
- 
- buildPythonPackage rec {
--  version = "0.20.36";
-+  version = "0.20.38";
-   pname = "dulwich";
-   format = "setuptools";
- 
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-2s7xVJwSdffS1v7NLyz6O6ozB9AJpRTAwjIDP2uqXSE=";
-+    hash = "sha256-c0Z5DYc1yG+7xbcLZ08O+UCWweUJm6cnNJFigjmBf8g=";
-   };
- 
-   LC_ALL = "en_US.UTF-8";
+See https://github.com/NixOS/nixpkgs/issues/82469#issuecomment-1128991410=
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173408
+base-commit: 21e908dbeb8bf30615725aeb88288b42fd872b79
