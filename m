@@ -1,13 +1,13 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "cheriimoya" <cheriimoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/users-group: Add 'homeMode' option.
-Date: Mon, 16 May 2022 17:30:24 +0000
-Message-ID: <168168.rc873986175@nixpkgs.nixlore.dev>
+Date: Tue, 17 May 2022 08:15:03 +0000
+Message-ID: <168168.rc874510349@nixpkgs.nixlore.dev>
 In-Reply-To: <168168.rc871040556@nixpkgs.nixlore.dev>
 References: <168168@nixpkgs.nixlore.dev> <168168.rc871040556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168168#discussion_r873986175
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168168#discussion_r874510349
+X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,8 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +      homeMode = mkOption {
 > +        type = types.strMatching "[0-7]{1,5}";
 
-I agree that `homeMode = "7"` is uncommon, but it's exactly the same behavior as the unix `chmod` command and what most would expect. The current `[0-7]{1,5}` allows for arbitrary settings with expected results. I don't like having hardcoded settings if avoiding it is simple and gives the expected result in conformance with the standard tool for the job.
-
-If you really don't want to allow a single digit, then I would rather propose `[0-7]{3,5}`. This way one is forced to set the basic permissions and can still use the special ones if needed. 
-
-My preference is still for the initial proposal for the given reasons.
+after sleeping over this, i think we can leave it like this.
+IF a user is touching this option they probably know what they're doing so i guess its fine to leave it as is.
+i've also tested perls chown behavior and it seems like perl is implying a leading zero, so it actually doesn't matter if you use `444`, `0444` or `00444` (only tested on directories).
