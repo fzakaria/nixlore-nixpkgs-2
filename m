@@ -1,39 +1,63 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mysql: 8.0.28 -> 8.0.29
-Date: Wed, 18 May 2022 14:59:56 +0000
-Message-ID: <173501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mysql: 8.0.28 -> 8.0.29
+Date: Wed, 18 May 2022 14:59:57 +0000
+Message-ID: <173501.patch.0ce4fec78597@nixpkgs.nixlore.dev>
+In-Reply-To: <173501@nixpkgs.nixlore.dev>
+References: <173501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173501/commits/0ce4fec78597d266f0d56fbc02586d8f694d0fc3
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173501
-base-commit: 48037fd90426e44e4bf03e6479e88a11453b9b66
+ pkgs/servers/sql/mysql/8.0.x.nix | 6 ++----
+ pkgs/top-level/all-packages.nix  | 6 +++---
+ 2 files changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/servers/sql/mysql/8.0.x.nix b/pkgs/servers/sql/mysql/8.0.x.nix
+index f897e018d693..f7611d253e5b 100644
+--- a/pkgs/servers/sql/mysql/8.0.x.nix
++++ b/pkgs/servers/sql/mysql/8.0.x.nix
+@@ -6,11 +6,11 @@
+ let
+ self = stdenv.mkDerivation rec {
+   pname = "mysql";
+-  version = "8.0.28";
++  version = "8.0.29";
+ 
+   src = fetchurl {
+     url = "https://dev.mysql.com/get/Downloads/MySQL-${self.mysqlVersion}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-2Gk2nrbeTyuy2407Mbe3OWjjVuX/xDVPS5ZlirHkiyI=";
++    sha256 = "sha256-USFw+m94ppTW8Y0ZfpmdJxbuaNxUHXZE3ZIqNmNAcmY=";
+   };
+ 
+   nativeBuildInputs = [ bison cmake pkg-config ]
+@@ -20,8 +20,6 @@ self = stdenv.mkDerivation rec {
+   postPatch = ''
+     substituteInPlace cmake/libutils.cmake --replace /usr/bin/libtool libtool
+     substituteInPlace cmake/os/Darwin.cmake --replace /usr/bin/libtool libtool
+-    substituteInPlace cmake/fido2.cmake \
+-    --replace ''$\{MY_PKG_CONFIG_EXECUTABLE\} "${pkg-config}/bin/pkg-config"
+   '';
+ 
+   buildInputs = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bd2206f92bbe..2ee77250d455 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22229,9 +22229,9 @@ with pkgs;
+   mysql80 = callPackage ../servers/sql/mysql/8.0.x.nix {
+     inherit (darwin) cctools developer_cmds DarwinTools;
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+-    boost = boost173; # Configure checks for specific version.
+-    protobuf = protobuf3_11;
+-    icu =  icu67;
++    boost = boost177; # Configure checks for specific version.
++    protobuf = protobuf3_19;
++    icu = icu69;
+   };
+ 
+   mysql_jdbc = callPackage ../servers/sql/mysql/jdbc { };
