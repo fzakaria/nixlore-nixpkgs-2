@@ -1,76 +1,43 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "neilmayhew" <neilmayhew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krane: fix build by updating dependencies
-Date: Wed, 18 May 2022 02:30:47 +0000
-Message-ID: <173447.patch.1a02999d5d80@nixpkgs.nixlore.dev>
-In-Reply-To: <173447@nixpkgs.nixlore.dev>
-References: <173447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jl: 0.0.5 -> 0.1.0
+Date: Wed, 18 May 2022 02:31:34 +0000
+Message-ID: <173448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173447/commits/1a02999d5d802d72040bace983c4efe93752bcd0
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173448
+X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jsonpath v1.1.1 was revoked from rubygems
+###### Description of changes
 
-```
-error: cannot download jsonpath-1.1.1.gem from any mirror
-```
+Upgrade `jl` and mark it as no longer broken.
+
+Closes #168256
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/cluster/krane/Gemfile.lock | 4 ++--
- pkgs/applications/networking/cluster/krane/gemset.nix   | 8 ++++----
- 2 files changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/krane/Gemfile.lock b/pkgs/applications/networking/cluster/krane/Gemfile.lock
-index ba7e5bb0a633..e886f40c8a57 100644
---- a/pkgs/applications/networking/cluster/krane/Gemfile.lock
-+++ b/pkgs/applications/networking/cluster/krane/Gemfile.lock
-@@ -1,7 +1,7 @@
- GEM
-   remote: https://rubygems.org/
-   specs:
--    activesupport (7.0.2.3)
-+    activesupport (7.0.3)
-       concurrent-ruby (~> 1.0, >= 1.0.2)
-       i18n (>= 1.6, < 2)
-       minitest (>= 5.1)
-@@ -60,7 +60,7 @@ GEM
-       ffi-compiler (>= 1.0, < 2.0)
-     i18n (1.10.0)
-       concurrent-ruby (~> 1.0)
--    jsonpath (1.1.1)
-+    jsonpath (1.1.2)
-       multi_json
-     jwt (2.3.0)
-     krane (2.4.6)
-diff --git a/pkgs/applications/networking/cluster/krane/gemset.nix b/pkgs/applications/networking/cluster/krane/gemset.nix
-index 058910072a78..3c18789c0953 100644
---- a/pkgs/applications/networking/cluster/krane/gemset.nix
-+++ b/pkgs/applications/networking/cluster/krane/gemset.nix
-@@ -5,10 +5,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "1jpydd414j0fig3r0f6ci67mchclg6cq2qgqbq9zplrbg40pzfi8";
-+      sha256 = "0z05zyc57f8ywvdvls6nx93vrhyyzzpgz729mwampz1qb8vvcspj";
-       type = "gem";
-     };
--    version = "7.0.2.3";
-+    version = "7.0.3";
-   };
-   addressable = {
-     dependencies = ["public_suffix"];
-@@ -276,10 +276,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "0slr38w21gwizkq4nk6c7l7lcqc2c733zfn5fq1pmbwy5bwiggad";
-+      sha256 = "0fkdjic88hh0accp0sbx5mcrr9yaqwampf5c3214212d4i614138";
-       type = "gem";
-     };
--    version = "1.1.1";
-+    version = "1.1.2";
-   };
-   jwt = {
-     groups = ["default"];
+GitHub: https://github.com/NixOS/nixpkgs/pull/173448
+base-commit: 52dc75a4fee3fdbcb792cb6fba009876b912bfe0
