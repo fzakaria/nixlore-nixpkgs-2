@@ -1,15 +1,15 @@
-From: "genofire" <genofire@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fluffychat: 1.11.1
-Date: Fri, 13 May 2022 22:50:02 +0000
-Message-ID: <163515.c1126560886@nixpkgs.nixlore.dev>
-In-Reply-To: <163515@nixpkgs.nixlore.dev>
-References: <163515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbot: 3.4.1 -> 3.5.0
+Date: Wed, 18 May 2022 01:28:50 +0000
+Message-ID: <163486.c1129474109@nixpkgs.nixlore.dev>
+In-Reply-To: <163486@nixpkgs.nixlore.dev>
+References: <163486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163515#issuecomment-1126560886
-X-GitHub-Login: genofire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163486#issuecomment-1129474109
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.4.0 released on 2022-05-06
+Sorry, I forgot about this PR. Buildbot was updated as part of a mass Python update, but it is broken at runtime, so I will open a new PR to fix it.
