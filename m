@@ -1,46 +1,57 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] nixos/pantheon: use pantheon.gnome-settings-daemon
-Date: Wed, 18 May 2022 05:48:15 +0000
-Message-ID: <173459.patch.6f23ca82bd16@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] nixos/pantheon: also treat gnome-font-viewer as non-core apps
+Date: Wed, 18 May 2022 05:48:16 +0000
+Message-ID: <173459.patch.b93b4f71f21e@nixpkgs.nixlore.dev>
 In-Reply-To: <173459@nixpkgs.nixlore.dev>
 References: <173459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173459/commits/6f23ca82bd169d6f169d64e359bb80311a410068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173459/commits/b93b4f71f21e4ff931d669f02cbabe04412d8965
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pantheon.gnome-settings-daemon *is* gnome.gnome-settings-daemon338,
-doing this so I don't need to update this on every GSD update.
 ---
- nixos/modules/services/x11/desktop-managers/pantheon.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../services/x11/desktop-managers/pantheon.nix       | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-index 004d14b634d4..7db031b04c40 100644
+index 7db031b04c40..cdf5a0ce0880 100644
 --- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
 +++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-@@ -167,10 +167,10 @@ in
-         isSystem = true;
-       };
-       services.udev.packages = [
--        pkgs.gnome.gnome-settings-daemon338
-+        pkgs.pantheon.gnome-settings-daemon
-       ];
-       systemd.packages = [
--        pkgs.gnome.gnome-settings-daemon338
-+        pkgs.pantheon.gnome-settings-daemon
-       ];
-       programs.dconf.enable = true;
-       networking.networkmanager.enable = mkDefault true;
-@@ -216,7 +216,7 @@ in
+@@ -212,12 +212,10 @@ in
+         elementary-capnet-assist
+         elementary-notifications
+         elementary-settings-daemon
++        gnome-settings-daemon
+         pantheon-agent-geoclue2
          pantheon-agent-polkit
-       ]) ++ (utils.removePackagesByName [
-         gnome.gnome-font-viewer
--        gnome.gnome-settings-daemon338
-+        pantheon.gnome-settings-daemon
-       ] config.environment.pantheon.excludePackages);
+-      ]) ++ (utils.removePackagesByName [
+-        gnome.gnome-font-viewer
+-        pantheon.gnome-settings-daemon
+-      ] config.environment.pantheon.excludePackages);
++      ]);
  
        programs.evince.enable = mkDefault true;
+       programs.file-roller.enable = mkDefault true;
+@@ -272,7 +270,9 @@ in
+     })
+ 
+     (mkIf serviceCfg.apps.enable {
+-      environment.systemPackages = with pkgs.pantheon; utils.removePackagesByName ([
++      environment.systemPackages = utils.removePackagesByName ([
++        pkgs.gnome.gnome-font-viewer
++      ] ++ (with pkgs.pantheon; [
+         elementary-calculator
+         elementary-calendar
+         elementary-camera
+@@ -290,7 +290,7 @@ in
+         # Only install appcenter if flatpak is enabled before
+         # https://github.com/NixOS/nixpkgs/issues/15932 is resolved.
+         appcenter
+-      ]) config.environment.pantheon.excludePackages;
++      ])) config.environment.pantheon.excludePackages;
+ 
+       # needed by screenshot
+       fonts.fonts = [
