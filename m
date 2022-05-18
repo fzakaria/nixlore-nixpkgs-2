@@ -1,13 +1,13 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nextcloud-client: 3.5.0 -> 3.5.1
-Date: Wed, 18 May 2022 14:34:46 +0000
-Message-ID: <173419.rc875978461@nixpkgs.nixlore.dev>
-In-Reply-To: <173419.patch.c5f9c896c5eb@nixpkgs.nixlore.dev>
-References: <173419@nixpkgs.nixlore.dev> <173419.patch.c5f9c896c5eb@nixpkgs.nixlore.dev>
+Date: Wed, 18 May 2022 14:37:27 +0000
+Message-ID: <173419.rc875981703@nixpkgs.nixlore.dev>
+In-Reply-To: <173419.rc875978461@nixpkgs.nixlore.dev>
+References: <173419@nixpkgs.nixlore.dev> <173419.rc875978461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173419#discussion_r875978461
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173419#discussion_r875981703
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    # don't write cacheDir into home directory
 > -    (fetchpatch {
 
-Will be nice to remove the unused `fetchpatch` from args.
+Whoops, I forgot about that. Done now.
