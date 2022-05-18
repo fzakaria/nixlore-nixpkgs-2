@@ -1,35 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "muscaln" <muscaln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tinygo: 0.16.0 -> 0.23.0
-Date: Tue, 17 May 2022 11:00:37 +0000
-Message-ID: <157129.c1128727614@nixpkgs.nixlore.dev>
+Date: Wed, 18 May 2022 20:50:30 +0000
+Message-ID: <157129.c1130533752@nixpkgs.nixlore.dev>
 In-Reply-To: <157129@nixpkgs.nixlore.dev>
 References: <157129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157129#issuecomment-1128727614
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157129#issuecomment-1130533752
+X-GitHub-Login: muscaln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From https://hydra.nixos.org/build/176125851/nixlog/3
-```console
-tinygo.org/x/go-llvm
-# tinygo.org/x/go-llvm
-ld: library not found for -lcurses
-clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
-crypto/sha512
-github.com/google/shlex
-go/token
-go/scanner
-go/ast
-golang.org/x/tools/go/ast/astutil
-github.com/tinygo-org/tinygo/cgo
-# github.com/tinygo-org/tinygo/cgo
-ld: library not found for -lffi
-clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
-go/internal/typeparams
-go/parser
-```
-
-We're already including libffi so that should be alright, we need to do something about ``-lcurses`` though for x86_64-darwin.
+Included all libraries mentioned in [this file](https://github.com/tinygo-org/go-llvm/blob/master/llvm_config_darwin_llvm13.go). `curses` is just a symlink to `ncurses` in [brew formula](https://github.com/Homebrew/homebrew-core/blob/e2432e3f014ce1632a503985687f83c771bf1fa7/Formula/ncurses.rb#L67) :) I can't test the build but it should.
