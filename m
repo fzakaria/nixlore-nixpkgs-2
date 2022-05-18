@@ -1,36 +1,45 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "elken" <elken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Bring `ldid` to a top level package
-Date: Wed, 18 May 2022 07:07:49 +0000
-Message-ID: <173467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacsWrapper: don't apply hardcoded substitution
+Date: Wed, 18 May 2022 07:09:17 +0000
+Message-ID: <173468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173467
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173468
+X-GitHub-Login: elken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+###### Description of changes
 
-The `ldid` is an alternative to using `codesign` to sign apple darwin binaries. I can see that there's a PR that was merged in that brought `ldid` in to `pkgs.ios-cross-compile.ldid`, but `ldid` is also useful for apple executables like `vercel/pkg` bundled executables.
+Currently breaks cask which is trying to interpret the flags as its own
+arguments.
 
-https://github.com/NixOS/nixpkgs/blob/451f200f676de18f7ecb54b1652d064c04a3c959/pkgs/development/compilers/ios-cross-compile/9.2.nix#L16-L21
+This PR attempts to resolve that. It worked when I tried a local build and in a
+shell, but I'm still new to nix so this may not be a perfect fix.
 
-There's not really an offical `ldid` implementation as there are many maintained forks:
+###### Things done
 
-* https://github.com/tpoechtrager/ldid - used by `pkgs.ios-cross-compile.ldid`
-* https://github.com/xerub/ldid
-* https://github.com/ProcursusTeam/ldid - seems the most active and the one used by ArchLinux (https://aur.archlinux.org/packages?O=0&SeB=nd&K=ldid&outdated=&SB=p&SO=d&PP=50&submit=Go)
-* https://github.com/sbingner/ldid
-
-So I think it's worth considering which one is the most active.
-
-**Metadata**
-
-* homepage URL: https://iphonedev.wiki/index.php/Ldid
-* source URL: unknown
-* license: AGPL-3.0 license
-* platforms: linux
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/173467
+GitHub: https://github.com/NixOS/nixpkgs/pull/173468
+base-commit: d188303cfcaf3fe69111a39502a0e004a730b4e7
