@@ -1,42 +1,145 @@
-From: "PlumpMath" <PlumpMath@users.noreply.github.com>
+From: "plumpmath@gmail.com" <plumpmath@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/33] nbb: init at 0.5.103
-Date: Wed, 18 May 2022 03:20:11 +0000
-Message-ID: <173452@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/33] nbb: init at 0.5.103
+Date: Wed, 18 May 2022 03:20:12 +0000
+Message-ID: <173452.patch.0736effd973f@nixpkgs.nixlore.dev>
+In-Reply-To: <173452@nixpkgs.nixlore.dev>
+References: <173452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173452/commits/0736effd973f50a682c77e31b979c60de8210567
 X-GitHub-Login: PlumpMath
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add the nbb for clojurescript (babashka) interpreting in node.js
-https://github.com/babashka/nbb
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173452
-base-commit: ffaf07b91571d24c9acdd923da6db2e5079c1cb6
+ maintainers/maintainer-list.nix               |  6 ++
+ .../interpreters/clojure/nbb/default.nix      | 88 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 96 insertions(+)
+ create mode 100644 pkgs/development/interpreters/clojure/nbb/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6d8ac1d16a28..e41671af7dd0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10131,6 +10131,12 @@
+     githubId = 358550;
+     name = "Philip Lykke Carlsen";
+   };
++  PlumpMath = {
++    email = "plumpmath@hotmail.com";
++    github = "PlumpMath";
++    githubId = 1218365;
++    name = "Lee Jong Hoon";
++  };
+   plumps = {
+     email = "maks.bronsky@web.de";
+     github = "plumps";
+diff --git a/pkgs/development/interpreters/clojure/nbb/default.nix b/pkgs/development/interpreters/clojure/nbb/default.nix
+new file mode 100644
+index 000000000000..374f7396a906
+--- /dev/null
++++ b/pkgs/development/interpreters/clojure/nbb/default.nix
+@@ -0,0 +1,88 @@
++{ lib
++, stdenv
++, fetchurl
++, babashka
++, cacert
++, clojure
++, git
++, jdk
++, nbb
++, nodejs
++, fetchFromGitHub
++, makeWrapper
++, runCommand }:
++
++stdenv.mkDerivation rec {
++  pname = "nbb";
++  version = "0.5.103";
++
++  src = fetchFromGitHub {
++    owner = "babashka";
++    repo = pname;
++    rev = "release_v${version}";
++    sha256 = "2H+mDleLp3PQCByRDJtSnuBf7dRhnZAUBOdQ/vHsYgE=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  buildInputs = [ babashka cacert git jdk nodejs ];
++
++  configurePhase = ''
++    runHook preConfigure
++
++    mkdir -p .m2
++    substituteInPlace deps.edn --replace ':paths' ':mvn/local-repo "./.m2" :paths'
++    substituteInPlace bb.edn --replace ':paths' ':mvn/local-repo "./.m2" :paths'
++
++    runHook postConfigure
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    export DEPS_CLJ_TOOLS_DIR=${clojure}
++    export DEPS_CLJ_TOOLS_VERSION=${clojure.version}
++    mkdir .cpcache .gitlibs
++    export GITLIBS=.gitlibs
++    export CLJ_CACHE=.cpcache
++
++    mkdir -pv $out/bin
++    bb release
++    cp -rf ./* $out/
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    makeWrapper '${nodejs}/bin/node' "$out/bin/nbb" \
++    --add-flags "$out/lib/node_modules/nbb/lib/nbb_main.js"
++
++    runHook postInstall
++  '';
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    $out/bin/nbb --help > /dev/null
++  '';
++
++  passthru.tests = {
++    simple = runCommand "${pname}-test" {} ''
++      [ $(${nbb}/bin/nbb -e '(+ 1 2)') = '3' ]
++      touch $out
++    '';
++  };
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    description = "Not babashka. Node.js babashka!? Ad-hoc CLJS scripting on Node.js.";
++    homepage = "https://github.com/babashka/nbb";
++    license = licenses.epl10;
++    maintainers = with maintainers; [
++      PlumpMath
++    ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f0e8501e81a8..3a1e6c678f50 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14360,6 +14360,8 @@ with pkgs;
+ 
+   ngn-k = callPackage ../development/interpreters/ngn-k { };
+ 
++  nbb = callPackage ../development/interpreters/clojure/nbb { };
++
+   obb = callPackage ../development/interpreters/clojure/obb.nix { };
+ 
+   octave = callPackage ../development/interpreters/octave {
