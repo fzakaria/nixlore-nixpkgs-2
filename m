@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "vielmetti" <vielmetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 113: qemu-6.2.0: 1 advisory [8.8]
-Date: Mon, 16 May 2022 13:36:36 +0000
-Message-ID: <168683.c1127686049@nixpkgs.nixlore.dev>
-In-Reply-To: <168683@nixpkgs.nixlore.dev>
-References: <168683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-21.11] Linux kernels 2022-04-13
+Date: Wed, 18 May 2022 14:33:40 +0000
+Message-ID: <168718.c1130097025@nixpkgs.nixlore.dev>
+In-Reply-To: <168718@nixpkgs.nixlore.dev>
+References: <168718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168683#issuecomment-1127686049
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168718#issuecomment-1130097025
+X-GitHub-Login: vielmetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream patch (not yet merged by the looks of it): https://lists.nongnu.org/archive/html/qemu-devel/2022-04/msg00273.html
+Please reference [CVE-2022-0847](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-0847) "Dirty Pipe".
