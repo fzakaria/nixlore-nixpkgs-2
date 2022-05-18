@@ -1,22 +1,21 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hedgedoc: ensure upload directory exists
-Date: Wed, 18 May 2022 18:11:09 +0000
-Message-ID: <173249.rc876199314@nixpkgs.nixlore.dev>
-In-Reply-To: <173249.patch.0a5d00612458@nixpkgs.nixlore.dev>
-References: <173249@nixpkgs.nixlore.dev> <173249.patch.0a5d00612458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.velbus-aio: 2022.2.4 -> 2022.5.1
+Date: Wed, 18 May 2022 18:11:52 +0000
+Message-ID: <173521.c1130345764@nixpkgs.nixlore.dev>
+In-Reply-To: <173521@nixpkgs.nixlore.dev>
+References: <173521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173249#discussion_r876199314
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173521#issuecomment-1130345764
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
-> @@ -1020,6 +1020,7 @@ in
->          ${pkgs.envsubst}/bin/envsubst \
->            -o ${cfg.workDir}/config.json \
->            -i ${prettyJSON cfg.configuration}
-> +        mkdir -p ${cfg.configuration.uploadsPath}
+Result of `nixpkgs-review pr 173521` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think a tmpfiles rule would be a better fit here
+  3 packages built:
+
+- home-assistant-component-tests.velbus
+- python310Packages.velbus-aio
+- python39Packages.velbus-aio
