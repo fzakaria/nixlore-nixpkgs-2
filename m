@@ -1,15 +1,20 @@
-From: "muscaln" <muscaln@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tinygo: 0.16.0 -> 0.23.0
-Date: Wed, 18 May 2022 20:50:30 +0000
-Message-ID: <157129.c1130533752@nixpkgs.nixlore.dev>
+Date: Wed, 18 May 2022 20:57:24 +0000
+Message-ID: <157129.r977639660@nixpkgs.nixlore.dev>
 In-Reply-To: <157129@nixpkgs.nixlore.dev>
 References: <157129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157129#issuecomment-1130533752
-X-GitHub-Login: muscaln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157129#pullrequestreview-977639660
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Included all libraries mentioned in [this file](https://github.com/tinygo-org/go-llvm/blob/master/llvm_config_darwin_llvm13.go). `curses` is just a symlink to `ncurses` in [brew formula](https://github.com/Homebrew/homebrew-core/blob/e2432e3f014ce1632a503985687f83c771bf1fa7/Formula/ncurses.rb#L67) :) I can't test the build but it should.
+Approved.
+
+Builds, tests, runs. LGTM
+I don't have a way to test if x86_64-darwin is building, so hopefully someone with access to ofborg can verify this.
+
+Reviewed-by: Madouura <Madouura@users.noreply.github.com>
