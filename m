@@ -1,27 +1,41 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkscape: 1.1.2 -> 1.2
-Date: Wed, 18 May 2022 22:28:13 +0000
-Message-ID: <173184.rc876431291@nixpkgs.nixlore.dev>
-In-Reply-To: <173184.rc873205974@nixpkgs.nixlore.dev>
-References: <173184@nixpkgs.nixlore.dev> <173184.rc873205974@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_why3:_1.4.1_=E2=86=92_1.5.0?=
+Date: Wed, 18 May 2022 22:31:01 +0000
+Message-ID: <173542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173184#discussion_r876431291
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173542
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
-> @@ -53,11 +53,14 @@ let
-> [...]
->  
-> -  src = fetchurl {
-> -    url = "https://media.inkscape.org/dl/resources/file/${pname}-${version}.tar.xz";
-> -    sha256 = "sha256-P/5UoG0LJaTNi260JFNu8e0gW+E0Q6Oc1DfIx7ibltE=";
-> +  src = fetchFromGitLab {
-> +    owner = "inkscape";
-> +    repo = "inkscape";
-> +    rev = "dc2aedaf03f19bd890529a9e4720a02465fa1b6c";
+###### Description of changes
 
-The latter. I'll hold out for the official one. Thanks for the heads up.
+Update why3, fix why3.withProvers, and do not change `frama-c` as it is not ready.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173542
+base-commit: 4ca72ffe4e3f60ba48b5a10a3e22f328f96a6d7f
