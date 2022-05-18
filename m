@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] `lib.types.functionTo` type merging and docs
-Date: Wed, 18 May 2022 13:53:43 +0000
-Message-ID: <172813.c1130047045@nixpkgs.nixlore.dev>
-In-Reply-To: <172813@nixpkgs.nixlore.dev>
-References: <172813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added all current available AWS regions
+Date: Wed, 18 May 2022 14:19:10 +0000
+Message-ID: <172855.r977056227@nixpkgs.nixlore.dev>
+In-Reply-To: <172855@nixpkgs.nixlore.dev>
+References: <172855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172813#issuecomment-1130047045
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172855#pullrequestreview-977056227
+X-GitHub-Login: AmineChikhaoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've polyfilled it where I need it, and 21.11 is almost eol. That makes the backport seem a bit unnecessary, so I'll skip it unless something changes.
+Approved.
+
+Reviewed-by: AmineChikhaoui <AmineChikhaoui@users.noreply.github.com>
