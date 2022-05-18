@@ -1,29 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openldap: 2.4.58 -> 2.6.2
-Date: Wed, 18 May 2022 11:40:56 +0000
-Message-ID: <173439.rc875790613@nixpkgs.nixlore.dev>
-In-Reply-To: <173439.patch.1d24e9ae37c3@nixpkgs.nixlore.dev>
-References: <173439@nixpkgs.nixlore.dev> <173439.patch.1d24e9ae37c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dulwich: 0.20.36 -> 0.20.38
+Date: Wed, 18 May 2022 11:41:33 +0000
+Message-ID: <173407.merged.1652874093@nixpkgs.nixlore.dev>
+In-Reply-To: <173407@nixpkgs.nixlore.dev>
+References: <173407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173439#discussion_r875790613
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173407
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
-> @@ -1,90 +1,110 @@
-> [...]
-> +    "CC=${stdenv.cc.targetPrefix}cc"
-> +    "STRIP="  # Disable install stripping as it breaks cross-compiling. We strip binaries anyway in fixupPhase.
-> +    "prefix=${placeholder "out"}"
-> +    "systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
-> +    # contrib modules require these
-> +    "moduledir=${placeholder "out"}/lib/modules"
-> +    "mandir=${placeholder "out"}/share/man"
-> +
-
-```suggestion
-
-```
+Merged into master as dfa355535cffbdf9a7583be5eab3c0e3b0dbd40c.
