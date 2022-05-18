@@ -1,41 +1,83 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "Bryan A. S" <bryanasdev000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jira-cli-go: init at 0.3.0
-Date: Wed, 18 May 2022 01:36:05 +0000
-Message-ID: <173440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jira-cli-go: init at 0.3.0
+Date: Wed, 18 May 2022 01:36:06 +0000
+Message-ID: <173440.patch.d93811b49270@nixpkgs.nixlore.dev>
+In-Reply-To: <173440@nixpkgs.nixlore.dev>
+References: <173440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173440/commits/d93811b49270ab1df0317227bd5a4b1dfdf25c93
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Init jira-cli-go (alternative name, since a python version exists as `jira-cli`) at 0.3.0.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173440
-base-commit: 00e9d7ab7a184d23027ee994771904d69dcc7c07
+ .../development/tools/jira-cli-go/default.nix | 44 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/tools/jira-cli-go/default.nix
+
+diff --git a/pkgs/development/tools/jira-cli-go/default.nix b/pkgs/development/tools/jira-cli-go/default.nix
+new file mode 100644
+index 000000000000..a6503bede433
+--- /dev/null
++++ b/pkgs/development/tools/jira-cli-go/default.nix
+@@ -0,0 +1,44 @@
++{ lib, buildGoModule, fetchFromGitHub, less, more, installShellFiles, testVersion, jira-cli-go }:
++
++buildGoModule rec {
++  pname = "jira-cli-go";
++  version = "0.3.0";
++
++  src = fetchFromGitHub {
++    owner = "ankitpokhrel";
++    repo = "jira-cli";
++    rev = "v${version}";
++    sha256 = "sha256-sPoFv3Gzue5H6TJuQZJvqB/Dx/URp9Kt2UuIvKSnAxg=";
++  };
++
++  vendorSha256 = "sha256-UO30/D65vpu3PgEsfSDL3nYgkwo5Cj+1WKiokk7KKKg=";
++
++  ldflags = [
++    "-s" "-w"
++    "-X github.com/ankitpokhrel/jira-cli/internal/version.GitCommit=${src.rev}"
++    "-X github.com/ankitpokhrel/jira-cli/internal/version.SourceDateEpoch=0"
++    "-X github.com/ankitpokhrel/jira-cli/internal/version.Version=${version}"
++  ];
++
++  checkInputs = [ less more ]; # Tests expect a pager in $PATH
++
++  passthru.tests.version = testVersion {
++    package = jira-cli-go;
++    command = "jira version";
++    inherit version;
++  };
++
++  nativeBuildInputs = [ installShellFiles ];
++  postInstall = ''
++    installShellCompletion --cmd jira \
++    --bash <($out/bin/jira completion bash) \
++    --zsh <($out/bin/jira completion zsh)
++  '';
++
++  meta = with lib; {
++    description = "Feature-rich interactive Jira command line";
++    homepage = "https://github.com/ankitpokhrel/jira-cli";
++    license = licenses.mit;
++    maintainers = with maintainers; [ bryanasdev000 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bd2206f92bbe..31a30a23bef7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7269,6 +7269,8 @@ with pkgs;
+ 
+   jira-cli = callPackage ../development/tools/jira_cli { };
+ 
++  jira-cli-go = callPackage ../development/tools/jira-cli-go { };
++
+   jirafeau = callPackage ../servers/web-apps/jirafeau { };
+ 
+   jitterentropy = callPackage ../development/libraries/jitterentropy { };
