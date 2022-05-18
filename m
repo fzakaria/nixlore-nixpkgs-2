@@ -1,17 +1,17 @@
-From: "renesat" <renesat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warpd: init at 1.2.2
-Date: Wed, 18 May 2022 08:59:55 +0000
-Message-ID: <171304.c1129754403@nixpkgs.nixlore.dev>
-In-Reply-To: <171304@nixpkgs.nixlore.dev>
-References: <171304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: Fix broken error suppression in setup script
+Date: Wed, 18 May 2022 09:12:35 +0000
+Message-ID: <171227.c1129767256@nixpkgs.nixlore.dev>
+In-Reply-To: <171227@nixpkgs.nixlore.dev>
+References: <171227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171304#issuecomment-1129754403
-X-GitHub-Login: renesat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171227#issuecomment-1129767256
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@poita66. I agree with rename package to warp-x11/warp-wayland. I can also try build package for wayland, but without test.
+Hmm, actually, why not both? ;) 
 
-And I didn't notice that he has releases, and I'll change PR for the latest one ([v1.2.1](https://github.com/rvaiya/warpd/releases/tag/v1.2.2))  🤷‍♂️
+Seriously, the comment is obviously obsolete and should be removed, but if `app:enable` fails for a single app and stops (not sure fi that's actually the case, so please check that first) we should run `app:enable` for each declared app, right?
