@@ -1,15 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alfis: 0.7.0 -> 0.7.3
+Subject: [PATCH 0/1] [Backport release-21.11] git-workspace: 0.9.0 -> 1.0.3
 Date: Wed, 18 May 2022 23:21:17 +0000
-Message-ID: <173237.c1130717109@nixpkgs.nixlore.dev>
-In-Reply-To: <173237@nixpkgs.nixlore.dev>
-References: <173237@nixpkgs.nixlore.dev>
+Message-ID: <173547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173237#issuecomment-1130717109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173547
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #173546 for `release-21.11`.
+Bot-based backport to `release-21.11`, triggered by a label in #173240.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173547
+base-commit: 2d474d6a4a43a0348b78db68dc00c491032cf5cf
