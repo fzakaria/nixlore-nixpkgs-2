@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.marshmallow: 3.13.0 -> 3.15.0
-Date: Wed, 18 May 2022 15:03:46 +0000
-Message-ID: <173429.merged.1652886226@nixpkgs.nixlore.dev>
-In-Reply-To: <173429@nixpkgs.nixlore.dev>
-References: <173429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python310Packages.angr: 9.2.3 -> 9.2.4
+Date: Wed, 18 May 2022 15:04:03 +0000
+Message-ID: <173490.merged.1652886243@nixpkgs.nixlore.dev>
+In-Reply-To: <173490@nixpkgs.nixlore.dev>
+References: <173490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173490
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb97c3ad8f473a102b8e486b94f034effb2f1c68.
+Merged into master as ed15d74a333929b7aa88702a87d8988d3605de7c.
