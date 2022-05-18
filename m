@@ -1,23 +1,31 @@
-From: "aforemny" <aforemny@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] add mechanism for handling `meta.sourceProvenance` attributes
-Date: Mon, 16 May 2022 11:57:03 +0000
-Message-ID: <161098.r973794774@nixpkgs.nixlore.dev>
-In-Reply-To: <161098@nixpkgs.nixlore.dev>
-References: <161098@nixpkgs.nixlore.dev>
+Date: Wed, 18 May 2022 21:05:12 +0000
+Message-ID: <161098.rc876378109@nixpkgs.nixlore.dev>
+In-Reply-To: <161098.rc873613951@nixpkgs.nixlore.dev>
+References: <161098@nixpkgs.nixlore.dev> <161098.rc873613951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161098#pullrequestreview-973794774
-X-GitHub-Login: aforemny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161098#discussion_r876378109
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/source-types.nix b/lib/source-types.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  };
+> +
+> +  mkSourceType = sourceTypeDeclaration: let
+> +    applyDefaults = sourceType: defaultSourceType // sourceType;
+> +  in lib.pipe sourceTypeDeclaration [
+> +    applyDefaults
+> +  ];
+> +in mkSourceType tset) {
 
-Thank you @risicle for driving this. I am very excited to see this in Nixpkgs!
+This is a perfect example of where I said
 
-I have added my review, which mostly contains remarks to further my own understanding. Please, feel free to resolve as you see fit (ie. to resolve without changes is OK, too)!
+> This is heavily based on patterns used by the meta.licenses infrastructure, so may appear overengineered for its initial level of use. I felt it was more important to follow existing patterns than go for simplicity and risk the two features evolving differently.
 
-I could test this, and it behaves to my expectation. So, it LGTM!
-
-Reviewed-by: aforemny <aforemny@users.noreply.github.com>
+I'm trying to avoid divergence between the two.
