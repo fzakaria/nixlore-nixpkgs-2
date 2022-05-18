@@ -1,40 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git: 2.36.0 -> 2.36.1
-Date: Wed, 18 May 2022 21:36:41 +0000
-Message-ID: <173539.patch.d97482f6c6a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.36.0 -> 2.36.1
+Date: Wed, 18 May 2022 21:36:59 +0000
+Message-ID: <173539.c1130574890@nixpkgs.nixlore.dev>
 In-Reply-To: <173539@nixpkgs.nixlore.dev>
 References: <173539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173539/commits/d97482f6c6a1f4e2a4bfe523d6767f218f56abd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173539#issuecomment-1130574890
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/git/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index c09de9968511..6e33c013dc92 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -26,7 +26,7 @@ assert sendEmailSupport -> perlSupport;
- assert svnSupport -> perlSupport;
- 
- let
--  version = "2.36.0";
-+  version = "2.36.1";
-   svn = subversionClient.override { perlBindings = perlSupport; };
-   gitwebPerlLibs = with perlPackages; [ CGI HTMLParser CGIFast FCGI FCGIProcManager HTMLTagCloud ];
- in
-@@ -39,7 +39,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
--    sha256 = "sha256-r16/wWWEZPXQ1For/YhMk1+2B6EMwCHZW8gHeIYcwdM=";
-+    sha256 = "0w43a35mhc2qf2gjkxjlnkf2lq8g0snf34iy5gqx2678yq7llpa0";
-   };
- 
-   outputs = [ "out" ] ++ lib.optional withManual "doc";
+@ofborg build gitMinimal git gitFull
