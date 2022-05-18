@@ -1,27 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jira-cli-go: init at 0.3.0
-Date: Wed, 18 May 2022 22:58:34 +0000
-Message-ID: <173440.rc876444970@nixpkgs.nixlore.dev>
-In-Reply-To: <173440.rc876382181@nixpkgs.nixlore.dev>
-References: <173440@nixpkgs.nixlore.dev> <173440.rc876382181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ansible-core: 2.12.5 -> 2.13.0
+Date: Wed, 18 May 2022 22:59:34 +0000
+Message-ID: <173324.merged.1652914774@nixpkgs.nixlore.dev>
+In-Reply-To: <173324@nixpkgs.nixlore.dev>
+References: <173324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173440#discussion_r876444970
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173324
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/jira-cli-go/default.nix b/pkgs/development/tools/jira-cli-go/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  ldflags = [
-> +    "-s" "-w"
-> +    "-X github.com/ankitpokhrel/jira-cli/internal/version.GitCommit=${src.rev}"
-> +    "-X github.com/ankitpokhrel/jira-cli/internal/version.SourceDateEpoch=0"
-> +    "-X github.com/ankitpokhrel/jira-cli/internal/version.Version=${version}"
-> +  ];
-> +
-> +  checkInputs = with pkgs; [ less more ]; # Tests expect a pager in $PATH
-
-Done, thanks!
+Merged into master as e43d82b19c427cfc17fc12e3d93e5119a84038ee.
