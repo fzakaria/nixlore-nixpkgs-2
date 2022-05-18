@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexget: 3.3.9 -> 3.3.10
-Date: Wed, 18 May 2022 15:34:56 +0000
-Message-ID: <173504.patch.e9c727e0e5f2@nixpkgs.nixlore.dev>
-In-Reply-To: <173504@nixpkgs.nixlore.dev>
-References: <173504@nixpkgs.nixlore.dev>
+Subject: baresip: module_path in config set upon first invocation to current derivation and never updated
+Date: Wed, 18 May 2022 15:37:19 +0000
+Message-ID: <173505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173504/commits/e9c727e0e5f2749106cd5bedd4f759f03c0fbb50
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173505
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/flexget/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index d74378378b96..b50c05fd180f 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -5,14 +5,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "flexget";
--  version = "3.3.9";
-+  version = "3.3.10";
- 
-   # Fetch from GitHub in order to use `requirements.in`
-   src = fetchFromGitHub {
-     owner = "flexget";
-     repo = "flexget";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-29V22B1Nkgj/qc6uyAOSOZ1rrjjtf75I9Eycu8I5ysQ=";
-+    hash = "sha256-ESUkGHUVToM5rxpEa0zMo/LxWfPgovkNqDU5IAqQBZg=";
-   };
- 
-   postPatch = ''
+In its configuration file baresip has a variable `module_path` that points to the directory holding its modules in the form of shared libraries. This variable is set upon the first invocation of the programme to the location of the current derivation. However, it remains set as updates occur and at some point if the old derivation is removed – or the format of the shared libraries were to deviate – the programme crashes.
+
+Thank you to clever over on IRC (#nixos@libera.chat) for the debugging help.
+
+### Steps To Reproduce
+
+1. Install baresip with Nix.
+2. Launch baresip: Configuration file is written, pointing `module_path` to the current derivation.
+3. Wait until a new derivation appears and your current one is garbage collected.
+4. Watch baresip go down in flames as it can no longer find its modules as `module_path` now points to a non-existent path.
+
+### Expected behavior
+
+Probably no reliance on `module_path` for Nix as it is incompatible with our packaging. Patch?
+
+### Notify maintainers
+
+@elohmeier and @7c6f434c.
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+> nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.115, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos-21.11.337526.8b3398bc758, home-manager-21.11, nixos-unstable-22.05pre378063.1d7db1b9e4c"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/173505
