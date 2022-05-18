@@ -1,17 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3: fix overriding of interpreters, closes #163639
-Date: Wed, 18 May 2022 15:28:59 +0000
-Message-ID: <169475.c1130165597@nixpkgs.nixlore.dev>
+Date: Wed, 18 May 2022 17:25:07 +0000
+Message-ID: <169475.c1130287565@nixpkgs.nixlore.dev>
 In-Reply-To: <169475@nixpkgs.nixlore.dev>
 References: <169475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169475#issuecomment-1130165597
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169475#issuecomment-1130287565
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, the issue originated exactly because the build Python was not overridden. That is solved now. Unfortunately it is not possible to pass in derivations to the spliced sets because then they're for the wrong purpose (build/host/target).
+> Did you test with multiple packages?
 
-I think it is really difficult to override a build derivation in a spliced package set without globally overriding that derivation (in this case the Python interpreter) with an overlay.
+Yes, the same issue occurs if you replace `cffi` in my example with any other Python package that has non-Python `buildInputs`, such as `numpy`, `pyaudio` or `pygobject3`.
