@@ -1,51 +1,91 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.pg8000: 1.28.3 -> 1.29.1
-Date: Wed, 18 May 2022 09:23:10 +0000
-Message-ID: <173477.patch.3c6a6e5eed85@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python310Packages.testing-postgresql: disable on older Python releases
+Date: Wed, 18 May 2022 09:23:11 +0000
+Message-ID: <173477.patch.47d7ecfcea24@nixpkgs.nixlore.dev>
 In-Reply-To: <173477@nixpkgs.nixlore.dev>
 References: <173477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173477/commits/3c6a6e5eed857fa704c4a3cc21085cf80a9b2552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173477/commits/47d7ecfcea24ce6c4806fe4edae4cba3c324313c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pg8000/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../testing-postgresql/default.nix            | 44 +++++++++++++++----
+ 1 file changed, 36 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pg8000/default.nix b/pkgs/development/python-modules/pg8000/default.nix
-index 54241dde5702..4ae1daa17951 100644
---- a/pkgs/development/python-modules/pg8000/default.nix
-+++ b/pkgs/development/python-modules/pg8000/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/testing-postgresql/default.nix b/pkgs/development/python-modules/testing-postgresql/default.nix
+index 7ebff6ccc365..fd88ea03bf72 100644
+--- a/pkgs/development/python-modules/testing-postgresql/default.nix
++++ b/pkgs/development/python-modules/testing-postgresql/default.nix
+@@ -1,32 +1,60 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, postgresql, testing-common-database
+-, pg8000, pytestCheckHook, psycopg2, sqlalchemy }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pg8000
++, postgresql
++, psycopg2
++, pytestCheckHook
++, pythonOlder
++, sqlalchemy
++, testing-common-database
++}:
  
  buildPythonPackage rec {
-   pname = "pg8000";
--  version = "1.28.3";
-+  version = "1.29.1";
-   format = "pyproject";
- 
--  disabled = pythonOlder "3.6";
+-  pname = "testing.postgresql";
++  pname = "testing-postgresql";
+   # Version 1.3.0 isn't working so let's use the latest commit from GitHub
+   version = "unstable-2017-10-31";
++  format = "setuptools";
++
 +  disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-1hA3s/Iff8fVz+TupoN4klnnzLnu9fcinLxi8x6mujI=";
-+    hash = "sha256-gLT03ksCVIMreUhRHg3UY0LRwERszU/diStj0C5PvHs=";
+   src = fetchFromGitHub {
+     owner = "tk0miya";
+-    repo = pname;
++    repo = "testing.postgresql";
+     rev = "c81ded434d00ec8424de0f9e1f4063c778c6aaa8";
+-    sha256 = "1asqsi38di768i1sc1qm1k068dj0906ds6lnx7xcbxws0s25m2q3";
++    sha256 = "sha256-A4tahAaa98X66ZYa3QxIQDZkwAwVB6ZDRObEhkbUWKs=";
    };
  
-   propagatedBuildInputs = [
-@@ -26,6 +26,10 @@ buildPythonPackage rec {
-     importlib-metadata
-   ];
++  propagatedBuildInputs = [
++    testing-common-database
++    pg8000
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    psycopg2
++    sqlalchemy
++  ];
++
+   # Add PostgreSQL to search path
+   prePatch = ''
+     substituteInPlace src/testing/postgresql.py \
+       --replace "/usr/local/pgsql" "${postgresql}"
+   '';
  
+-  propagatedBuildInputs = [ testing-common-database pg8000 ];
 +  postPatch = ''
-+    sed '/^\[metadata\]/a version = ${version}' setup.cfg
++    substituteInPlace setup.py \
++      --replace "pg8000 >= 1.10" "pg8000"
 +  '';
 +
-   # Tests require a running PostgreSQL instance
-   doCheck = false;
++  pythonImportsCheck = [
++    "testing.postgresql"
++  ];
  
+   # Fix tests for Darwin build. See:
+   # https://github.com/NixOS/nixpkgs/pull/74716#issuecomment-598546916
+   __darwinAllowLocalNetworking = true;
+ 
+-  checkInputs = [ pytestCheckHook psycopg2 sqlalchemy ];
+-
+   meta = with lib; {
+     description = "Use temporary postgresql instance in testing";
+     homepage = "https://github.com/tk0miya/testing.postgresql";
