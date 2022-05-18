@@ -1,15 +1,25 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curtail: init at 1.3.0
-Date: Wed, 18 May 2022 17:31:49 +0000
-Message-ID: <173397.c1130293569@nixpkgs.nixlore.dev>
-In-Reply-To: <173397@nixpkgs.nixlore.dev>
-References: <173397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: start deprecating non-list configureFlags
+Date: Wed, 18 May 2022 17:32:42 +0000
+Message-ID: <173172.rc876166261@nixpkgs.nixlore.dev>
+In-Reply-To: <173172.rc876154764@nixpkgs.nixlore.dev>
+References: <173172@nixpkgs.nixlore.dev> <173172.rc876154764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173397#issuecomment-1130293569
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173172#discussion_r876166261
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have re-opened this pull request due to force pushes as PR #173520. It now works!
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -331,8 +331,8 @@ else let
+>  
+>        # This parameter is sometimes a string, sometimes null, and sometimes a list, yuck
+>        configureFlags = let inherit (lib) optional elem; in
+> -        (/**/ if lib.isString configureFlags then [configureFlags]
+> -         else if configureFlags == null      then []
+> +        (/**/ if lib.isString configureFlags then lib.warn "String 'configureFlags' is deprecated and will be removed in release 23.05. Please use a list of strings. ${pos.file}" [configureFlags]
+> +         else if configureFlags == null      then lib.warn "Null 'configureFlags' is deprecated and will be removed in release 23.05. Please use a empty list instead '[]'. ${pos.file}" []
+
+thanks
