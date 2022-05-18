@@ -1,15 +1,17 @@
-From: "alex-robbins" <alex-robbins@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-tweaks: "Suspend when lid closed" option leaks store path in home directory
-Date: Tue, 17 May 2022 21:37:42 +0000
-Message-ID: <140336.c1129340570@nixpkgs.nixlore.dev>
-In-Reply-To: <140336@nixpkgs.nixlore.dev>
-References: <140336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Stdenv overhaul `broken` flag
+Date: Wed, 18 May 2022 08:33:09 +0000
+Message-ID: <140325.c1129727560@nixpkgs.nixlore.dev>
+In-Reply-To: <140325@nixpkgs.nixlore.dev>
+References: <140325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140336#issuecomment-1129340570
-X-GitHub-Login: alex-robbins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140325#issuecomment-1129727560
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It finally happened for me; that store path got GC'd. The result is nothing unexpected but I thought I'd write it down: Gnome quietly starts suspending on lid switch again (no error message except presumably in the system log). It can be fixed by toggling the setting once (to remove the .desktop file) and back again (to recreate a fresh one with a working store path).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/packages-marked-as-broken-should-come-with-an-explanation/19187/8
