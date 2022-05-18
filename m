@@ -1,41 +1,56 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildbot: fix dependencies
-Date: Wed, 18 May 2022 01:36:28 +0000
-Message-ID: <173441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildbot: fix dependencies
+Date: Wed, 18 May 2022 01:36:29 +0000
+Message-ID: <173441.patch.bbb20d3b9e35@nixpkgs.nixlore.dev>
+In-Reply-To: <173441@nixpkgs.nixlore.dev>
+References: <173441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173441/commits/bbb20d3b9e35356276e9baa49adf3718d0d59893
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-buildbot was missing msgpack as a propagated build input, but somehow it was available at build time so the failure didn't show up until runtime. I also removed unidiff, which was an optional dependency that was accidentally made required in 3.1.0 and fixed in 3.2.0.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+buildbot was missing msgpack as a propagated build input, but somehow it was
+available at build time so the failure didn't show up until runtime. I also
+removed unidiff, which was an optional dependency that was accidentally made
+required in 3.1.0 and fixed in 3.2.0.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173441
-base-commit: 73588a5c738e5a2bac700f31490c5023e41a0059
+ pkgs/development/python-modules/buildbot/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/buildbot/default.nix b/pkgs/development/python-modules/buildbot/default.nix
+index 2eff37314e83..611177212271 100644
+--- a/pkgs/development/python-modules/buildbot/default.nix
++++ b/pkgs/development/python-modules/buildbot/default.nix
+@@ -1,8 +1,9 @@
+ { stdenv, lib, buildPythonPackage, fetchPypi, makeWrapper, isPy3k
+-, python, twisted, jinja2, zope_interface, sqlalchemy, alembic, python-dateutil
+-, txaio, autobahn, pyjwt, pyyaml, unidiff, treq, txrequests, pypugjs, boto3
+-, moto, mock, lz4, setuptoolsTrial, isort, pylint, flake8, buildbot-worker
+-, buildbot-pkg, buildbot-plugins, parameterized, git, openssh, glibcLocales
++, python, twisted, jinja2, msgpack, zope_interface, sqlalchemy, alembic
++, python-dateutil, txaio, autobahn, pyjwt, pyyaml, treq, txrequests, pypugjs
++, boto3, moto, mock, lz4, setuptoolsTrial, isort, pylint, flake8
++, buildbot-worker, buildbot-pkg, buildbot-plugins, parameterized, git, openssh
++, glibcLocales
+ , nixosTests
+ }:
+ 
+@@ -42,6 +43,7 @@ let
+       # core
+       twisted
+       jinja2
++      msgpack
+       zope_interface
+       sqlalchemy
+       alembic
+@@ -50,7 +52,6 @@ let
+       autobahn
+       pyjwt
+       pyyaml
+-      unidiff
+     ]
+       # tls
+       ++ twisted.extras-require.tls;
