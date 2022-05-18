@@ -1,15 +1,17 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sssd: 2.6.3 -> 2.7.0
-Date: Wed, 18 May 2022 13:57:29 +0000
-Message-ID: <173483.c1130051336@nixpkgs.nixlore.dev>
-In-Reply-To: <173483@nixpkgs.nixlore.dev>
-References: <173483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libsForQt5.mauiPackages: init at 2.1.2
+Date: Wed, 18 May 2022 13:58:03 +0000
+Message-ID: <173337.r977016147@nixpkgs.nixlore.dev>
+In-Reply-To: <173337@nixpkgs.nixlore.dev>
+References: <173337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173483#issuecomment-1130051336
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173337#pullrequestreview-977016147
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build sssd
+Approved.
+
+Reviewed-by: onny <onny@users.noreply.github.com>
