@@ -1,45 +1,58 @@
-From: "Garmelon" <Garmelon@users.noreply.github.com>
+From: "Joscha" <joscha@plugh.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vscode-extensions.rust-lang.rust-analyzer: 0.2.1048 -> 0.3.1059
-Date: Wed, 18 May 2022 22:10:47 +0000
-Message-ID: <173540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vscode-extensions.matklad.rust-analyzer: Point links to new repo location
+Date: Wed, 18 May 2022 22:10:48 +0000
+Message-ID: <173540.patch.a57d8e82bd0b@nixpkgs.nixlore.dev>
+In-Reply-To: <173540@nixpkgs.nixlore.dev>
+References: <173540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173540/commits/a57d8e82bd0b2a00bf005772a2f200b72d1a07a3
 X-GitHub-Login: Garmelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR updates the rust-analyzer vscode extension to the latest version. It also moves the extension from `vscode-extensions.matklad.rust-analyzer` to `vscode-extensions.rust-lang.rust-analyzer` because the extension's publisher was changed on the vscode marketplace. For backwards compatibility, `vscode-extensions.matklad.rust-analyzer` still points to the extension. I don't know how to deprecate it.
-
-It seems like the vscode extension's update script was ran regularly, but the actual release tag and associated hash was not updated as frequently, so I added a reminder to the update script.
-
-Closes  #173388.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173540
-base-commit: f224a4f1b32b3e813783d22de54e231cd8ea2448
+ .../editors/vscode/extensions/rust-analyzer/default.nix   | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/rust-analyzer/default.nix b/pkgs/applications/editors/vscode/extensions/rust-analyzer/default.nix
+index c11add5021ca..00cb5712ec7d 100644
+--- a/pkgs/applications/editors/vscode/extensions/rust-analyzer/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/rust-analyzer/default.nix
+@@ -23,7 +23,7 @@ let
+   releaseTag = "2022-03-07";
+ 
+   src = fetchFromGitHub {
+-    owner = "rust-analyzer";
++    owner = "rust-lang";
+     repo = "rust-analyzer";
+     rev = releaseTag;
+     sha256 = "sha256-/qKh4utesAjlyG8A3hEmSx+HBgh48Uje6ZRtUGz5f0g=";
+@@ -47,7 +47,7 @@ let
+       darwin.apple_sdk.frameworks.Security
+     ];
+ 
+-    # Follows https://github.com/rust-analyzer/rust-analyzer/blob/41949748a6123fd6061eb984a47f4fe780525e63/xtask/src/dist.rs#L39-L65
++    # Follows https://github.com/rust-lang/rust-analyzer/blob/41949748a6123fd6061eb984a47f4fe780525e63/xtask/src/dist.rs#L39-L65
+     postInstall = ''
+       jq '
+         .version = $ENV.version |
+@@ -58,7 +58,7 @@ let
+ 
+       mkdir -p $vsix
+       # vsce ask for continue due to missing LICENSE.md
+-      # Should be removed after https://github.com/rust-analyzer/rust-analyzer/commit/acd5c1f19bf7246107aaae7b6fe3f676a516c6d2
++      # Should be removed after https://github.com/rust-lang/rust-analyzer/commit/acd5c1f19bf7246107aaae7b6fe3f676a516c6d2
+       echo y | npx vsce package -o $vsix/${pname}.zip
+     '';
+   };
+@@ -80,7 +80,7 @@ vscode-utils.buildVscodeExtension {
+ 
+   meta = with lib; {
+     description = "An alternative rust language server to the RLS";
+-    homepage = "https://github.com/rust-analyzer/rust-analyzer";
++    homepage = "https://github.com/rust-lang/rust-analyzer";
+     license = with licenses; [ mit asl20 ];
+     maintainers = with maintainers; [ ];
+     platforms = platforms.all;
