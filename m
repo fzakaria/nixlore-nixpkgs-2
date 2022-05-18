@@ -1,75 +1,88 @@
 From: "Michael Livshin" <repo@cmm.kakpryg.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] deadbeefPlugins.mpris2: 1.12 -> 1.14
-Date: Wed, 18 May 2022 11:35:15 +0000
-Message-ID: <173484.patch.5bec894dc12d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] deadbeefPlugins.playlist-manager: init at unstable-2021-05-02
+Date: Wed, 18 May 2022 11:35:16 +0000
+Message-ID: <173484.patch.dd52d4036719@nixpkgs.nixlore.dev>
 In-Reply-To: <173484@nixpkgs.nixlore.dev>
 References: <173484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173484/commits/5bec894dc12d68a95f764009c7187c057601e58e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173484/commits/dd52d403671974d1a89e1b723a593c91528e2995
 X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Use proper fetchFromGitHub
-
-* Reflect that the source moved under DeaDBeeF-Player
-
-* De-rec
 ---
- .../audio/deadbeef/plugins/mpris2.nix         | 35 ++++++++++++++-----
- 1 file changed, 26 insertions(+), 9 deletions(-)
+ .../deadbeef/plugins/playlist-manager.nix     | 50 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/applications/audio/deadbeef/plugins/playlist-manager.nix
 
-diff --git a/pkgs/applications/audio/deadbeef/plugins/mpris2.nix b/pkgs/applications/audio/deadbeef/plugins/mpris2.nix
-index d0c1b4f9e500..d0b0d0a86567 100644
---- a/pkgs/applications/audio/deadbeef/plugins/mpris2.nix
-+++ b/pkgs/applications/audio/deadbeef/plugins/mpris2.nix
-@@ -1,21 +1,38 @@
--{ lib, stdenv, fetchurl, pkg-config, deadbeef, glib }:
+diff --git a/pkgs/applications/audio/deadbeef/plugins/playlist-manager.nix b/pkgs/applications/audio/deadbeef/plugins/playlist-manager.nix
+new file mode 100644
+index 000000000000..cf8269798894
+--- /dev/null
++++ b/pkgs/applications/audio/deadbeef/plugins/playlist-manager.nix
+@@ -0,0 +1,50 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
-+, deadbeef
-+, autoreconfHook
 +, pkg-config
-+, glib
++, deadbeef
++, gtk3
 +}:
- 
--stdenv.mkDerivation rec {
-+let
-   pname = "deadbeef-mpris2-plugin";
--  version = "1.12";
-+  version = "1.14";
-+in stdenv.mkDerivation {
-+  inherit pname version;
- 
--  src = fetchurl {
--    url = "https://github.com/Serranya/deadbeef-mpris2-plugin/releases/download/v${version}/${pname}-${version}.tar.xz";
--    sha256 = "0s3y4ka4qf38cypc0xspy79q0g5y1kqx6ldad7yr6a45nw6j95jh";
++
++stdenv.mkDerivation {
++  pname = "deadbeef-playlist-manager-plugin";
++  version = "unstable-2021-05-02";
++
 +  src = fetchFromGitHub {
-+    owner = "DeaDBeeF-Player";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-w7ccIhcPjbjs18kb3ZdM9JtSail9ik3uyAc40T8lHho=";
-   };
- 
--  nativeBuildInputs = [ pkg-config ];
++    owner = "kpcee";
++    repo = "deadbeef-playlist-manager";
++    rev = "b1393022b2d9ea0a19b845420146e0fc56cd9c0a";
++    sha256 = "sha256-dsKthlQ0EuX4VhO8K9VTyX3zN8ytzDUbSi/xSMB4xRw=";
++  };
++
 +  nativeBuildInputs = [
-+    autoreconfHook
 +    pkg-config
 +  ];
- 
--  buildInputs = [ deadbeef glib ];
++
 +  buildInputs = [
 +    deadbeef
-+    glib
++    gtk3
 +  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib/deadbeef/
++    cp *.so $out/lib/deadbeef/
++
++    runHook postInstall
++  '';
++
++  buildFlags = [
++    "CFLAGS=-I${deadbeef}/include/deadbeef"
++    "gtk3"
++  ];
++
++  meta = with lib; {
++    description = "Removes duplicate and vanished files from the current playlist";
++    homepage = "https://github.com/kpcee/deadbeef-playlist-manager";
++    license = licenses.gpl2Plus;
++    maintainers = [ maintainers.cmm ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5fc46b0005eb..fc2a47ffe402 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25719,6 +25719,7 @@ with pkgs;
+     lyricbar = callPackage ../applications/audio/deadbeef/plugins/lyricbar.nix { };
+     mpris2 = callPackage ../applications/audio/deadbeef/plugins/mpris2.nix { };
+     statusnotifier = callPackage ../applications/audio/deadbeef/plugins/statusnotifier.nix { };
++    playlist-manager = callPackage ../applications/audio/deadbeef/plugins/playlist-manager.nix { };
+   };
  
-   meta = with lib; {
-     description = "MPRISv2 plugin for the DeaDBeeF music player";
--    homepage = "https://github.com/Serranya/deadbeef-mpris2-plugin/";
-+    homepage = "https://github.com/DeaDBeeF-Player/deadbeef-mpris2-plugin/";
-     license = licenses.gpl2;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.abbradar ];
+   deadbeef-with-plugins = callPackage ../applications/audio/deadbeef/wrapper.nix {
