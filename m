@@ -1,17 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [21.11] php81: init at 8.1.6
-Date: Wed, 18 May 2022 12:38:28 +0000
-Message-ID: <173220.r976878821@nixpkgs.nixlore.dev>
-In-Reply-To: <173220@nixpkgs.nixlore.dev>
-References: <173220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openldap: 2.4.58 -> 2.6.2
+Date: Wed, 18 May 2022 12:45:47 +0000
+Message-ID: <173439.rc875848256@nixpkgs.nixlore.dev>
+In-Reply-To: <173439.rc875792265@nixpkgs.nixlore.dev>
+References: <173439@nixpkgs.nixlore.dev> <173439.rc875792265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173220#pullrequestreview-976878821
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173439#discussion_r875848256
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
+> @@ -1,90 +1,110 @@
+> [...]
+> +    "systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
+> +    # contrib modules require these
+> +    "moduledir=${placeholder "out"}/lib/modules"
+> +    "mandir=${placeholder "out"}/share/man"
+> +
+> +  ];
+> +
+> +  extraContribModules = [
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Wouldn't it make sense to expose this as a package option? Or would adding more modules require using `overrideAttrs` anyway?
