@@ -1,40 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesa: 22.0.2 -> 22.0.3
-Date: Wed, 18 May 2022 21:25:12 +0000
-Message-ID: <173538.patch.44c5652c1919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 22.0.2 -> 22.0.3
+Date: Wed, 18 May 2022 21:28:25 +0000
+Message-ID: <173538.c1130568899@nixpkgs.nixlore.dev>
 In-Reply-To: <173538@nixpkgs.nixlore.dev>
 References: <173538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173538/commits/44c5652c191901a25a63740c43a6ec0f45ec1959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173538#issuecomment-1130568899
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mesa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 1e84498d9a9e..ea10f988c353 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -33,7 +33,7 @@ with lib;
- let
-   # Release calendar: https://www.mesa3d.org/release-calendar.html
-   # Release frequency: https://www.mesa3d.org/releasing.html#schedule
--  version = "22.0.2";
-+  version = "22.0.3";
-   branch  = versions.major version;
- 
- self = stdenv.mkDerivation {
-@@ -47,7 +47,7 @@ self = stdenv.mkDerivation {
-       "ftp://ftp.freedesktop.org/pub/mesa/${version}/mesa-${version}.tar.xz"
-       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
-     ];
--    sha256 = "11b8mcplvis7nadcwi1jf3529i2za2q1bkb7609q0rnfvihaakyz";
-+    sha256 = "1fgbs2k495z6r6iax1qsvs4n2qz2hnb9gimg3bvvm6ka4zsk0awz";
-   };
- 
-   # TODO:
+@ofborg test tinywl sway
