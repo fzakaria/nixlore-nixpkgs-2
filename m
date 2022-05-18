@@ -1,41 +1,47 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Thomas Nixon" <tom@tomn.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] zoom-us: 5.9.6.2225 -> 5.10.4.2845 on x86_64-linux
-Date: Wed, 18 May 2022 08:48:52 +0000
-Message-ID: <173474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] zoom-us: 5.9.6.2225 -> 5.10.4.2845 on x86_64-linux
+Date: Wed, 18 May 2022 08:48:53 +0000
+Message-ID: <173474.patch.bb17d93a56ae@nixpkgs.nixlore.dev>
+In-Reply-To: <173474@nixpkgs.nixlore.dev>
+References: <173474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173474/commits/bb17d93a56ae3bc47255c6f2136f56afee87d231
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Close #166085 .
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173474
-base-commit: 5253e41f4005b555f7fc0e3816ac07d3b3d82de5
+ .../networking/instant-messengers/zoom-us/default.nix     | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+index db38a2d0e862..6d74b2ee121e 100644
+--- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+@@ -33,13 +33,11 @@ let
+   inherit (stdenv.hostPlatform) system;
+   throwSystem = throw "Unsupported system: ${system}";
+ 
+-  # Zoom versions are released at different times for each platform and linux
+-  # is stuck on 5.9.6 until https://github.com/NixOS/nixpkgs/pull/166085 is
+-  # resolved
++  # Zoom versions are released at different times for each platform
+   version = {
+     aarch64-darwin = "5.10.4.6592";
+     x86_64-darwin = "5.10.4.6592";
+-    x86_64-linux = "5.9.6.2225";
++    x86_64-linux = "5.10.4.2845";
+    }.${system} or throwSystem;
+ 
+   srcs = {
+@@ -53,7 +51,7 @@ let
+     };
+     x86_64-linux = fetchurl {
+       url = "https://zoom.us/client/${version}/zoom_x86_64.pkg.tar.xz";
+-      sha256 = "0rynpw2fjn9j75f34rk0rgqn9wzyzgzmwh1a3xcx7hqingv45k53";
++      sha256 = "9gspydrGaEjzAM0nK1u0XNm07HTupJ2wnPxCFWy+Nts=";
+     };
+   };
+ 
