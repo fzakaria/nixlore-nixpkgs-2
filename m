@@ -1,43 +1,57 @@
-From: "shanesveller" <shanesveller@users.noreply.github.com>
+From: "Shane Sveller" <shanesveller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqlx-cli: 0.5.11 -> 0.5.13
-Date: Wed, 18 May 2022 15:50:21 +0000
-Message-ID: <173507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlx-cli: 0.5.11 -> 0.5.13
+Date: Wed, 18 May 2022 15:50:22 +0000
+Message-ID: <173507.patch.61e1418f8aff@nixpkgs.nixlore.dev>
+In-Reply-To: <173507@nixpkgs.nixlore.dev>
+References: <173507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173507/commits/61e1418f8affb9616f71d26c14e01824a722bcde
 X-GitHub-Login: shanesveller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-- [0.5.13](https://github.com/launchbadge/sqlx/blob/v0.5.13/CHANGELOG.md#0513---2022-04-15)
-- [0.5.12](https://github.com/launchbadge/sqlx/blob/v0.5.13/CHANGELOG.md#0512---2022-04-13)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/launchbadge/sqlx/blob/v0.5.13/CHANGELOG.md#0513---2022-04-15
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173507
-base-commit: 3f39d66c9e8b5bd47d65499b1254cb62e02b7df2
+ pkgs/development/tools/rust/sqlx-cli/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/sqlx-cli/default.nix b/pkgs/development/tools/rust/sqlx-cli/default.nix
+index 005c5cfc4749..f20864b43f33 100644
+--- a/pkgs/development/tools/rust/sqlx-cli/default.nix
++++ b/pkgs/development/tools/rust/sqlx-cli/default.nix
+@@ -1,17 +1,17 @@
+-{ stdenv, lib, rustPlatform, fetchFromGitHub, pkg-config, openssl, SystemConfiguration, CoreFoundation, Security, libiconv }:
++{ stdenv, lib, rustPlatform, fetchFromGitHub, pkg-config, openssl, SystemConfiguration, CoreFoundation, Security, libiconv, testers, sqlx-cli }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "sqlx-cli";
+-  version = "0.5.11";
++  version = "0.5.13";
+ 
+   src = fetchFromGitHub {
+     owner = "launchbadge";
+     repo = "sqlx";
+     rev = "v${version}";
+-    sha256 = "sha256-Tz7YzGkQUwH0U14dvsttP2GpnM9kign6L9PkAVs3dEc=";
++    sha256 = "sha256-uUIvzUDDv6WUA25zMhaL2Tn3wHTu/IRgzmnB119BLvk=";
+   };
+ 
+-  cargoSha256 = "sha256-EKuRaVxwotgTPj95GJnrQGbulsFPClSettwS5f0TzoM=";
++  cargoSha256 = "sha256-IHbOuW2FPt2cH0/ld28fp1uBrJadVsJ8izG0JrZy488=";
+ 
+   doCheck = false;
+   cargoBuildFlags = [ "-p sqlx-cli" ];
+@@ -20,6 +20,11 @@ rustPlatform.buildRustPackage rec {
+   buildInputs = lib.optionals stdenv.isLinux [ openssl ]
+     ++ lib.optionals stdenv.isDarwin [ SystemConfiguration CoreFoundation Security libiconv ];
+ 
++  passthru.tests.version = testers.testVersion {
++    package = sqlx-cli;
++    command = "sqlx --version";
++  };
++
+   meta = with lib; {
+     description =
+       "SQLx's associated command-line utility for managing databases, migrations, and enabling offline mode with sqlx::query!() and friends.";
