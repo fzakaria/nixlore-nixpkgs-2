@@ -1,39 +1,51 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "Wanja Zaeske" <wanja.zaeske@dlr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sssd: 2.6.3 -> 2.7.0
-Date: Wed, 18 May 2022 11:07:34 +0000
-Message-ID: <173483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sssd: fix #151597
+Date: Wed, 18 May 2022 11:07:35 +0000
+Message-ID: <173483.patch.97d5a9af0245@nixpkgs.nixlore.dev>
+In-Reply-To: <173483@nixpkgs.nixlore.dev>
+References: <173483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173483/commits/97d5a9af0245d78aeb6233c88261a3935641696e
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+this adds a call to makeWrapper, that sets an env var to let some of
+sssd binaries discover required modules
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173483
-base-commit: 5af6abdea251cab10acf0e9b09b7ee1071d87c4e
+ pkgs/os-specific/linux/sssd/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
+index 22602d12bd5a..bf0404823de2 100644
+--- a/pkgs/os-specific/linux/sssd/default.nix
++++ b/pkgs/os-specific/linux/sssd/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, glibc, augeas, dnsutils, c-ares, curl,
++{ lib, stdenv, fetchFromGitHub, autoreconfHook, makeWrapper, glibc, augeas, dnsutils, c-ares, curl,
+   cyrus_sasl, ding-libs, libnl, libunistring, nss, samba, nfs-utils, doxygen,
+   python3, pam, popt, talloc, tdb, tevent, pkg-config, ldb, openldap,
+   pcre2, libkrb5, cifs-utils, glib, keyutils, dbus, fakeroot, libxslt, libxml2,
+@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   enableParallelBuilding = true;
+-  nativeBuildInputs = [ autoreconfHook pkg-config doxygen ];
++  nativeBuildInputs = [ autoreconfHook makeWrapper pkg-config doxygen ];
+   buildInputs = [ augeas dnsutils c-ares curl cyrus_sasl ding-libs libnl libunistring nss
+                   samba nfs-utils p11-kit python3 popt
+                   talloc tdb tevent ldb pam openldap pcre2 libkrb5
+@@ -87,6 +87,11 @@ stdenv.mkDerivation rec {
+     rm -f "$out"/modules/ldb/memberof.la
+     find "$out" -depth -type d -exec rmdir --ignore-fail-on-non-empty {} \;
+   '';
++  postFixup = ''
++    for f in $out/bin/sss{ctl,_cache,_debuglevel,_override,_seed}; do
++      wrapProgram $f --prefix LDB_MODULES_PATH : $out/modules/ldb
++    done
++  '';
+ 
+   passthru.tests = { inherit (nixosTests) sssd sssd-ldap; };
+ 
