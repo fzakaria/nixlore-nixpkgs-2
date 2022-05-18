@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] latencytop: fix hardcoded path to /bin/mount
-Date: Wed, 18 May 2022 23:29:26 +0000
-Message-ID: <171877.merged.1652916566@nixpkgs.nixlore.dev>
-In-Reply-To: <171877@nixpkgs.nixlore.dev>
-References: <171877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.incremental: adopt, add tests, fix dependencies
+Date: Wed, 18 May 2022 23:52:17 +0000
+Message-ID: <171882.merged.1652917937@nixpkgs.nixlore.dev>
+In-Reply-To: <171882@nixpkgs.nixlore.dev>
+References: <171882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171877
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171882
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d441aabf076b73657657901a064649c5e287fafe.
+Merged into staging as 1e930acd3dcc078b2b6bb2d09db26b756c15160f.
