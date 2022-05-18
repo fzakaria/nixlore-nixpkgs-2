@@ -1,42 +1,44 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "Aaron Bieber" <aaron@bolddaemon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rex: init at 1.13.4
-Date: Wed, 18 May 2022 03:53:20 +0000
-Message-ID: <173454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perlPackages.AWSSignature4: init at 1.02
+Date: Wed, 18 May 2022 03:53:21 +0000
+Message-ID: <173454.patch.4eb9c577b729@nixpkgs.nixlore.dev>
+In-Reply-To: <173454@nixpkgs.nixlore.dev>
+References: <173454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173454/commits/4eb9c577b7296f37ab35067979c29f3c76c4edb4
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-This PR adds Rex, a framework for automating system tasks. It also adds perlPackages.AWSSignature4 as it is needed by rex.
-
-More info on rex can be found here: https://www.rexify.org/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173454
-base-commit: fdf46783c776c84389e7ee46193e5a18adc119f6
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 3c97d570a905..2453bb92f407 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -1329,6 +1329,21 @@ let
+     buildInputs = [ DBI ];
+   };
+ 
++  AWSSignature4 = perlPackages.buildPerlModule {
++    pname = "AWS-Signature4";
++    version = "1.02";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/L/LD/LDS/AWS-Signature4-1.02.tar.gz";
++      sha256 =
++        "20bbc16cb3454fe5e8cf34fe61f1a91fe26c3f17e449ff665fcbbb92ab443ebd";
++    };
++    propagatedBuildInputs = with perlPackages; [ LWP TimeDate URI ];
++    meta = {
++      description = "Create a version4 signature for Amazon Web Services";
++      license = with lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   autovivification = buildPerlPackage {
+     pname = "autovivification";
+     version = "0.18";
