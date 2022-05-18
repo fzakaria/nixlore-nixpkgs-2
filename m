@@ -1,27 +1,19 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-gtk: init at unstable-2022-02-24
-Date: Wed, 18 May 2022 10:49:12 +0000
-Message-ID: <173050.rc875749466@nixpkgs.nixlore.dev>
-In-Reply-To: <173050.rc873074923@nixpkgs.nixlore.dev>
-References: <173050@nixpkgs.nixlore.dev> <173050.rc873074923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] installation-cd: add more guest tools to NixOS graphical installation base
+Date: Wed, 18 May 2022 11:28:33 +0000
+Message-ID: <172668.c1129892168@nixpkgs.nixlore.dev>
+In-Reply-To: <172668@nixpkgs.nixlore.dev>
+References: <172668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173050#discussion_r875749466
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172668#issuecomment-1129892168
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/catppuccin-gtk/default.nix b/pkgs/data/themes/catppuccin-gtk/default.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +  preInstall = ''
-> +    mkdir -p $out/share/themes
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    bash scripts/install.sh -d $out/share/themes -t ${color} \
+It is currently not possible to conditionally enable the VBox guest additions (or to be more precise, to conditionally evaluate `boot.kernelPackages.virtualboxGuestAdditions.meta.broken`), because it forms the following cycle:
 
-Sure.
+`guest.enable -(here)-> boot.kernelPackages -(bcachefs)-> boot.supportedFilesystems -(virtualbox)-> guest.enable`
+
+Fixing such circular dependencies seems like a more fundamental issue that I'll consider addressing in an RFC. I suggest we leave this disabled for now, and possibly revisit it whenever the cyclic dependencies are addressed.
