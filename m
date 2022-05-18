@@ -1,27 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Introduce `dockerTools.buildNixShellImage`
-Date: Wed, 18 May 2022 09:36:05 +0000
-Message-ID: <172736.rc875684599@nixpkgs.nixlore.dev>
-In-Reply-To: <172736.rc873874868@nixpkgs.nixlore.dev>
-References: <172736@nixpkgs.nixlore.dev> <172736.rc873874868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-gtk: init at unstable-2022-02-24
+Date: Wed, 18 May 2022 10:49:12 +0000
+Message-ID: <173050.rc875749466@nixpkgs.nixlore.dev>
+In-Reply-To: <173050.rc873074923@nixpkgs.nixlore.dev>
+References: <173050@nixpkgs.nixlore.dev> <173050.rc873074923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#discussion_r875684599
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173050#discussion_r875749466
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/images/dockertools.section.md b/doc/builders/images/dockertools.section.md
-> @@ -312,3 +312,108 @@ buildImage {
+> diff --git a/pkgs/data/themes/catppuccin-gtk/default.nix b/pkgs/data/themes/catppuccin-gtk/default.nix
+> @@ -0,0 +1,96 @@
 > [...]
+> +  preInstall = ''
+> +    mkdir -p $out/share/themes
+> +  '';
 > +
-> +    *Default:* the `drv`'s name + `"-env"`
+> +  installPhase = ''
+> +    runHook preInstall
 > +
-> +`tag` _optional_
-> +
-> +: Tag of the generated image.
-> +
-> +    *Default:* the output path's hash
+> +    bash scripts/install.sh -d $out/share/themes -t ${color} \
 
-Did this
+Sure.
