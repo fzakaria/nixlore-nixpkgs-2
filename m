@@ -1,179 +1,40 @@
 From: "Lee Jong Hoon" <plumpmath@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/33] Add files via upload
-Date: Wed, 18 May 2022 03:20:36 +0000
-Message-ID: <173452.patch.20bccd6a7a8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/33] Update default.nix
+Date: Wed, 18 May 2022 03:20:37 +0000
+Message-ID: <173452.patch.751361d27911@nixpkgs.nixlore.dev>
 In-Reply-To: <173452@nixpkgs.nixlore.dev>
 References: <173452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173452/commits/20bccd6a7a8a0c8862993a3176a245a8e103ce07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173452/commits/751361d2791193aa41fd0944989ae20bd1bb9ee6
 X-GitHub-Login: PlumpMath
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../interpreters/clojure/nbb/deps.nix         | 143 +++++++++---------
- 1 file changed, 71 insertions(+), 72 deletions(-)
+ pkgs/development/interpreters/clojure/nbb/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/interpreters/clojure/nbb/deps.nix b/pkgs/development/interpreters/clojure/nbb/deps.nix
-index 9a020d26b742..73a41a841e99 100644
---- a/pkgs/development/interpreters/clojure/nbb/deps.nix
-+++ b/pkgs/development/interpreters/clojure/nbb/deps.nix
-@@ -2,84 +2,83 @@
- { fetchMavenArtifact, fetchgit, lib }:
+diff --git a/pkgs/development/interpreters/clojure/nbb/default.nix b/pkgs/development/interpreters/clojure/nbb/default.nix
+index 099d7058e680..ecf8784dff01 100644
+--- a/pkgs/development/interpreters/clojure/nbb/default.nix
++++ b/pkgs/development/interpreters/clojure/nbb/default.nix
+@@ -67,12 +67,11 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
  
- let repos = [
--        "https://repo1.maven.org/maven2/"
--        "https://repo.clojars.org/" ];
-+  "https://repo1.maven.org/maven2/"
-+  "https://repo.clojars.org/" ];
+-  passthru.tests = {
+-    simple = runCommand "${pname}-test" {} ''
+-      [ $(${nbb}/bin/nbb -e '(+ 1 2)') = '3' ]
+-      touch $out
+-    '';
+-  };
++  doInstallCheck = true;
++  
++  installCheckPhase = ''
++    [ $($out/bin/nbb -e '(+ 1 2)') = '3' ]
++  '';
  
--  in rec {
--      makePaths = {extraClasspaths ? []}:
--        if (builtins.typeOf extraClasspaths != "list")
--        then builtins.throw "extraClasspaths must be of type 'list'!"
--        else (lib.concatMap (dep:
--          builtins.map (path:
--            if builtins.isString path then
--              path
--            else if builtins.hasAttr "jar" path then
--              path.jar
--            else if builtins.hasAttr "outPath" path then
--              path.outPath
--            else
--              path
--            )
--          dep.paths)
--        packages) ++ extraClasspaths;
--      makeClasspaths = {extraClasspaths ? []}:
--       if (builtins.typeOf extraClasspaths != "list")
--       then builtins.throw "extraClasspaths must be of type 'list'!"
--       else builtins.concatStringsSep ":" (makePaths {inherit extraClasspaths;});
--      packageSources = builtins.map (dep: dep.src) packages;
--      packages = [
--  (rec {
--    name = "com.github.seancorfield/honeysql";
--    src = fetchgit {
--      name = "honeysql";
--      url = "https://github.com/seancorfield/honeysql.git";
--      rev = "796c734cbad0fa7c13392b4c87a914105a7e755e";
--      sha256 = "1id7c8wy6zz4mgry9yj4h1xhgnmxb4bh4xwjv3rk8hlcfziznpl1";
--    };
--    paths = map (path: src + path) [
--      "/src"
--    ];
--  })
-+in rec {
-+  makePaths = {extraClasspaths ? []}:
-+  if (builtins.typeOf extraClasspaths != "list")
-+  then builtins.throw "extraClasspaths must be of type 'list'!"
-+  else (lib.concatMap (dep:
-+  builtins.map (path:
-+  if builtins.isString path then
-+  path
-+  else if builtins.hasAttr "jar" path then
-+  path.jar
-+  else if builtins.hasAttr "outPath" path then
-+  path.outPath
-+  else
-+  path
-+  )
-+  dep.paths)
-+  packages) ++ extraClasspaths;
-+  makeClasspaths = {extraClasspaths ? []}:
-+  if (builtins.typeOf extraClasspaths != "list")
-+  then builtins.throw "extraClasspaths must be of type 'list'!"
-+  else builtins.concatStringsSep ":" (makePaths {inherit extraClasspaths;});
-+  packageSources = builtins.map (dep: dep.src) packages;
-+  packages = [
-+    (rec {
-+      name = "com.github.seancorfield/honeysql";
-+      src = fetchgit {
-+        name = "honeysql";
-+        url = "https://github.com/seancorfield/honeysql.git";
-+        rev = "796c734cbad0fa7c13392b4c87a914105a7e755e";
-+        sha256 = "1id7c8wy6zz4mgry9yj4h1xhgnmxb4bh4xwjv3rk8hlcfziznpl1";
-+      };
-+      paths = map (path: src + path) [
-+        "/src"
-+      ];
-+    })
+   enableParallelBuilding = true;
  
--  rec {
--    name = "clojure/org.clojure";
--    src = fetchMavenArtifact {
--      inherit repos;
--      artifactId = "clojure";
--      groupId = "org.clojure";
--      sha512 = "1925300a0fe4cc9fc3985910bb04ae65a19ce274dacc5ec76e708cfa87a7952a0a77282b083d0aebb2206afff619af73a57f0d661a3423601586f0829cc7956b";
--      version = "1.11.1";
-+    rec {
-+      name = "clojure/org.clojure";
-+      src = fetchMavenArtifact {
-+        inherit repos;
-+        artifactId = "clojure";
-+        groupId = "org.clojure";
-+        sha512 = "1925300a0fe4cc9fc3985910bb04ae65a19ce274dacc5ec76e708cfa87a7952a0a77282b083d0aebb2206afff619af73a57f0d661a3423601586f0829cc7956b";
-+        version = "1.11.1";
- 
--    };
--    paths = [ src ];
--  }
-+      };
-+      paths = [ src ];
-+    }
- 
--  rec {
--    name = "spec.alpha/org.clojure";
--    src = fetchMavenArtifact {
--      inherit repos;
--      artifactId = "spec.alpha";
--      groupId = "org.clojure";
--      sha512 = "ddfe4fa84622abd8ac56e2aa565a56e6bdc0bf330f377ff3e269ddc241bb9dbcac332c13502dfd4c09c2c08fe24d8d2e8cf3d04a1bc819ca5657b4e41feaa7c2";
--      version = "0.3.218";
-+    rec {
-+      name = "spec.alpha/org.clojure";
-+      src = fetchMavenArtifact {
-+        inherit repos;
-+        artifactId = "spec.alpha";
-+        groupId = "org.clojure";
-+        sha512 = "ddfe4fa84622abd8ac56e2aa565a56e6bdc0bf330f377ff3e269ddc241bb9dbcac332c13502dfd4c09c2c08fe24d8d2e8cf3d04a1bc819ca5657b4e41feaa7c2";
-+        version = "0.3.218";
- 
--    };
--    paths = [ src ];
--  }
-+      };
-+      paths = [ src ];
-+    }
- 
--  rec {
--    name = "core.specs.alpha/org.clojure";
--    src = fetchMavenArtifact {
--      inherit repos;
--      artifactId = "core.specs.alpha";
--      groupId = "org.clojure";
--      sha512 = "f521f95b362a47bb35f7c85528c34537f905fb3dd24f2284201e445635a0df701b35d8419d53c6507cc78d3717c1f83cda35ea4c82abd8943cd2ab3de3fcad70";
--      version = "0.2.62";
-+    rec {
-+      name = "core.specs.alpha/org.clojure";
-+      src = fetchMavenArtifact {
-+        inherit repos;
-+        artifactId = "core.specs.alpha";
-+        groupId = "org.clojure";
-+        sha512 = "f521f95b362a47bb35f7c85528c34537f905fb3dd24f2284201e445635a0df701b35d8419d53c6507cc78d3717c1f83cda35ea4c82abd8943cd2ab3de3fcad70";
-+        version = "0.2.62";
- 
--    };
--    paths = [ src ];
--  }
-+      };
-+      paths = [ src ];
-+    }
- 
-   ];
--  }
--  
-\ No newline at end of file
-+}
