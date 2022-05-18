@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kraftnix" <kraftnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.lxmf: 0.1.5 -> 0.1.6
-Date: Wed, 18 May 2022 17:52:09 +0000
-Message-ID: <173514.c1130315925@nixpkgs.nixlore.dev>
-In-Reply-To: <173514@nixpkgs.nixlore.dev>
-References: <173514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: revert #172850 for nix
+Date: Wed, 18 May 2022 18:00:12 +0000
+Message-ID: <173522.c1130326629@nixpkgs.nixlore.dev>
+In-Reply-To: <173522@nixpkgs.nixlore.dev>
+References: <173522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173514#issuecomment-1130315925
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173522#issuecomment-1130326629
+X-GitHub-Login: kraftnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 173514` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.lxmf
-- python310Packages.nomadnet
-- python39Packages.lxmf
-- python39Packages.nomadnet
+This revert fixes my neovim treesitter issue with nix as detailed in https://github.com/cstrahan/tree-sitter-nix/issues/27 while following `nixos-unstable`.
