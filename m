@@ -1,33 +1,27 @@
-From: "Thomas Nixon" <tom@tomn.co.uk>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] zoom-us: change wrapper name to fix IPC
-Date: Wed, 18 May 2022 08:48:56 +0000
-Message-ID: <173474.patch.fa585a07f65f@nixpkgs.nixlore.dev>
-In-Reply-To: <173474@nixpkgs.nixlore.dev>
-References: <173474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python310Packages.hatchling: 0.25.0 -> 1.0.0
+Date: Wed, 18 May 2022 09:00:42 +0000
+Message-ID: <173450.rc875648915@nixpkgs.nixlore.dev>
+In-Reply-To: <173450.rc875512400@nixpkgs.nixlore.dev>
+References: <173450@nixpkgs.nixlore.dev> <173450.rc875512400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173474/commits/fa585a07f65f4ee954758c67db6c75463a6f6560
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173450#discussion_r875648915
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/zoom-us/default.nix         | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/hatchling/default.nix b/pkgs/development/python-modules/hatchling/default.nix
+> @@ -15,21 +15,21 @@
+> [...]
+>  buildPythonPackage {
+>    inherit pname version;
+>    format = "pyproject";
+>  
+>    src = fetchPypi {
+>      inherit pname version;
+> -    hash = "sha256-k/bjZvGaOjZshVr6w3Jb7XaC1dAOlIaraFQKCth2ZII=";
+> +    hash = "d235a5fa8aff89e8d9d6d4033594aa4c3bc00ec5e31d3e80c153bfcf951b4f98";
 
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index 4a4fc1d28e75..1b15c2aa0cca 100644
---- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -153,7 +153,9 @@ stdenv.mkDerivation rec {
-     done
- 
-     # ZoomLauncher sets LD_LIBRARY_PATH before execing zoom
--    wrapProgram $out/opt/zoom/zoom \
-+    # IPC breaks if the executable name does not end in 'zoom'
-+    mv $out/opt/zoom/zoom $out/opt/zoom/.zoom
-+    makeWrapper $out/opt/zoom/.zoom $out/opt/zoom/zoom \
-       --prefix LD_LIBRARY_PATH ":" ${libs}
- 
-     rm $out/bin/zoom
+Ideally we would use hash instead of sha256, but what you've given it is no SRI hash.
