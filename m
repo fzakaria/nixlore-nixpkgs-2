@@ -1,12 +1,12 @@
 From: "pnmadelaine" <pnmadelaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/nextcloud: add overwriteWebroot option
-Date: Wed, 18 May 2022 14:06:43 +0000
-Message-ID: <140898.rc875944068@nixpkgs.nixlore.dev>
+Date: Wed, 18 May 2022 14:12:03 +0000
+Message-ID: <140898.rc875950409@nixpkgs.nixlore.dev>
 In-Reply-To: <140898.rc875025690@nixpkgs.nixlore.dev>
 References: <140898@nixpkgs.nixlore.dev> <140898.rc875025690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140898#discussion_r875944068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140898#discussion_r875950409
 X-GitHub-Login: pnmadelaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -            priority = 500;
 > +          "^~ ${webrootOrSlash}" = {
 
-`${webrootOrSlash}` doesn't have a trailing slash when a subdir of the webroot is defined.
-I know that nginx sometimes behaves weirdly with trailing slash in locations.
-I just tried to stick to https://docs.nextcloud.com/server/latest/admin_manual/installation/nginx.html#nextcloud-in-a-subdir-of-the-nginx-webroot as much as possible.
+assuming `overwriteWebroot == null`:
+- using `${webrootOrSlash}` everywhere we would end up with locations with two starting slashes
+- using `${webroot}` everywhere we would end up with empty locations
