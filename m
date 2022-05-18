@@ -1,40 +1,36 @@
-From: "mstarzyk" <mstarzyk@users.noreply.github.com>
+From: "Maciek Starzyk" <mstarzyk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] txr: 274 -> 275
-Date: Wed, 18 May 2022 18:31:17 +0000
-Message-ID: <173527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] txr: 274 -> 275
+Date: Wed, 18 May 2022 18:31:18 +0000
+Message-ID: <173527.patch.45456de2c17e@nixpkgs.nixlore.dev>
+In-Reply-To: <173527@nixpkgs.nixlore.dev>
+References: <173527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173527/commits/45456de2c17eb064e4050e8a5bad48b79b14120a
 X-GitHub-Login: mstarzyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-[Release notes](https://www.kylheku.com/cgit/txr/tree/RELNOTES)
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173527
-base-commit: 71f5501528f25e4843c26d5fc9acedee333b98a6
+ pkgs/tools/misc/txr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/txr/default.nix b/pkgs/tools/misc/txr/default.nix
+index 4b521ed9ddaa..e667c988ca6f 100644
+--- a/pkgs/tools/misc/txr/default.nix
++++ b/pkgs/tools/misc/txr/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "txr";
+-  version = "274";
++  version = "275";
+ 
+   src = fetchurl {
+     url = "http://www.kylheku.com/cgit/txr/snapshot/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-bWgz0kmPLN0V0rkFRiCqxkBjhN8FV9fL+Vu8GSw9Ja4=";
++    sha256 = "sha256-HmykTyh5F49CBa1w7o/HV6Q5Lsx1Qkxe0JBHQdGxVB4=";
+   };
+ 
+   buildInputs = [ libffi ];
