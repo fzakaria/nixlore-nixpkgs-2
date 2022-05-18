@@ -1,88 +1,41 @@
-From: "Michael Livshin" <repo@cmm.kakpryg.net>
+From: "maxhille" <maxhille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] deadbeefPlugins.playlist-manager: init at unstable-2021-05-02
-Date: Wed, 18 May 2022 11:35:16 +0000
-Message-ID: <173484.patch.dd52d4036719@nixpkgs.nixlore.dev>
-In-Reply-To: <173484@nixpkgs.nixlore.dev>
-References: <173484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ledger-live-desktop: 2.40.4 -> 2.41.3
+Date: Wed, 18 May 2022 11:36:04 +0000
+Message-ID: <173485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173484/commits/dd52d403671974d1a89e1b723a593c91528e2995
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173485
+X-GitHub-Login: maxhille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../deadbeef/plugins/playlist-manager.nix     | 50 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/applications/audio/deadbeef/plugins/playlist-manager.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/audio/deadbeef/plugins/playlist-manager.nix b/pkgs/applications/audio/deadbeef/plugins/playlist-manager.nix
-new file mode 100644
-index 000000000000..cf8269798894
---- /dev/null
-+++ b/pkgs/applications/audio/deadbeef/plugins/playlist-manager.nix
-@@ -0,0 +1,50 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, pkg-config
-+, deadbeef
-+, gtk3
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "deadbeef-playlist-manager-plugin";
-+  version = "unstable-2021-05-02";
-+
-+  src = fetchFromGitHub {
-+    owner = "kpcee";
-+    repo = "deadbeef-playlist-manager";
-+    rev = "b1393022b2d9ea0a19b845420146e0fc56cd9c0a";
-+    sha256 = "sha256-dsKthlQ0EuX4VhO8K9VTyX3zN8ytzDUbSi/xSMB4xRw=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    deadbeef
-+    gtk3
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/lib/deadbeef/
-+    cp *.so $out/lib/deadbeef/
-+
-+    runHook postInstall
-+  '';
-+
-+  buildFlags = [
-+    "CFLAGS=-I${deadbeef}/include/deadbeef"
-+    "gtk3"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Removes duplicate and vanished files from the current playlist";
-+    homepage = "https://github.com/kpcee/deadbeef-playlist-manager";
-+    license = licenses.gpl2Plus;
-+    maintainers = [ maintainers.cmm ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5fc46b0005eb..fc2a47ffe402 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25719,6 +25719,7 @@ with pkgs;
-     lyricbar = callPackage ../applications/audio/deadbeef/plugins/lyricbar.nix { };
-     mpris2 = callPackage ../applications/audio/deadbeef/plugins/mpris2.nix { };
-     statusnotifier = callPackage ../applications/audio/deadbeef/plugins/statusnotifier.nix { };
-+    playlist-manager = callPackage ../applications/audio/deadbeef/plugins/playlist-manager.nix { };
-   };
- 
-   deadbeef-with-plugins = callPackage ../applications/audio/deadbeef/wrapper.nix {
+Updates ledger-live-desktop to latest version. Compare last update PR at https://github.com/NixOS/nixpkgs/pull/167385
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173485
+base-commit: 3f13f714066d2593d59d0eab894bbc5fb956950c
