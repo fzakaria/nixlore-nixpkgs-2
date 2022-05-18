@@ -1,41 +1,39 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: Document that the staging branches may be restricted
-Date: Wed, 18 May 2022 15:38:34 +0000
-Message-ID: <173506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: Document that the staging branches may be restricted
+Date: Wed, 18 May 2022 15:38:35 +0000
+Message-ID: <173506.patch.dabac4bf0c5e@nixpkgs.nixlore.dev>
+In-Reply-To: <173506@nixpkgs.nixlore.dev>
+References: <173506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173506/commits/dabac4bf0c5eefbb07402189d9ba6efce3ff7b34
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Not sure if this is the best way to phrase it, but it's a start
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173506
-base-commit: cc244236412c215135388136c0955531cf33d79b
+ doc/contributing/submitting-changes.chapter.md | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
+index 6f87e015b9cf..cded53cdd981 100644
+--- a/doc/contributing/submitting-changes.chapter.md
++++ b/doc/contributing/submitting-changes.chapter.md
+@@ -238,12 +238,16 @@ The `master` branch is the main development branch. It should only see non-break
+ 
+ The `staging` branch is a development branch where mass-rebuilds go. Mass rebuilds are commits that cause rebuilds for many packages, like more than 500 (or perhaps, if it's 'light' packages, 1000). It should only see non-breaking mass-rebuild commits. That means it is not to be used for testing, and changes must have been well tested already. If the branch is already in a broken state, please refrain from adding extra new breakages.
+ 
++During the process of a releasing a new NixOS version, this branch or the release-critical packages can be restricted to non-breaking changes.
++
+ ### Staging-next branch {#submitting-changes-staging-next-branch}
+ 
+ The `staging-next` branch is for stabilizing mass-rebuilds submitted to the `staging` branch prior to merging them into `master`. Mass-rebuilds must go via the `staging` branch. It must only see non-breaking commits that are fixing issues blocking it from being merged into the `master ` branch.
+ 
+ If the branch is already in a broken state, please refrain from adding extra new breakages. Stabilize it for a few days and then merge into master.
+ 
++During the process of a releasing a new NixOS version, this branch or the release-critical packages can be restricted to non-breaking changes.
++
+ ### Stable release branches {#submitting-changes-stable-release-branches}
+ 
+ The same staging workflow applies to stable release branches, but the main branch is called `release-*` instead of `master`.
