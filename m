@@ -1,33 +1,39 @@
-From: "Joscha" <joscha@plugh.de>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vscode-extensions.rust-lang.rust-analyzer: 0.2.1048 -> 0.3.1059
-Date: Wed, 18 May 2022 22:10:50 +0000
-Message-ID: <173540.patch.63825f7496ca@nixpkgs.nixlore.dev>
-In-Reply-To: <173540@nixpkgs.nixlore.dev>
-References: <173540@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform: 1.1.9 -> 1.2.0
+Date: Wed, 18 May 2022 22:24:41 +0000
+Message-ID: <173541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173540/commits/63825f7496caa2f02e1650aec4e760c58c8abbe1
-X-GitHub-Login: Garmelon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173541
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update changes the extension's publisher from "matklad" to
-"rust-lang" and moves it to `vscode-extensions.rust-lang.rust-analyzer`,
-but keeps `vscode-extensions.matklad.rust-analyzer` for backwards
-compatibility. It also bumps the version number from 0.2.xxx to 0.3.xxx,
-as described in changelog #129.5:
-https://rust-analyzer.github.io/thisweek/2022/05/17/changelog-129-5.html
+###### Description of changes
+https://github.com/hashicorp/terraform/releases/tag/v1.2.0
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../rust-analyzer/build-deps/package.json     |    5 +-
- .../extensions/rust-analyzer/default.nix      |    6 +-
- .../node-packages/node-packages.nix           | 5204 +++++++++--------
- 3 files changed, 2648 insertions(+), 2567 deletions(-)
-
-[nixlore: this patch is 583011 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/applications/editors/vscode/extensions/rust-analyzer/build-deps/package.json b/pkgs/applications/editors/vscode/extensions/rust-analyzer/build-deps/package.json
-diff --git a/pkgs/applications/editors/vscode/extensions/rust-analyzer/default.nix b/pkgs/applications/editors/vscode/extensions/rust-analyzer/default.nix
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/63825f7496caa2f02e1650aec4e760c58c8abbe1.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/173541
+base-commit: 4ca72ffe4e3f60ba48b5a10a3e22f328f96a6d7f
