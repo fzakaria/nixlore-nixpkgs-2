@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _9pfs: add -fcommon workaround
-Date: Wed, 18 May 2022 12:02:38 +0000
-Message-ID: <173009.merged.1652875358@nixpkgs.nixlore.dev>
-In-Reply-To: <173009@nixpkgs.nixlore.dev>
-References: <173009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] element-{web,desktop}: compile from source
+Date: Wed, 18 May 2022 12:50:43 +0000
+Message-ID: <172928.c1129966253@nixpkgs.nixlore.dev>
+In-Reply-To: <172928@nixpkgs.nixlore.dev>
+References: <172928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173009
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172928#issuecomment-1129966253
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51c998bdd9f0d6e809cf31acb95cccb627075004.
+This looks good to me, but I don't really know anything about this type of node.js app packaging. E.g. why the `package.json` can't be fetched/taken from `src`. Would that lead to IFD?
+
+If anyone else is knowledgeable about this kind of stuff, feel free to approve, then I'll merge.
