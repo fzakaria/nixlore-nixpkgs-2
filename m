@@ -1,15 +1,28 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mojave-gtk-theme: unstable-2021-12-20 -> 2022-05-12
-Date: Wed, 18 May 2022 22:58:12 +0000
-Message-ID: <172758.merged.1652914692@nixpkgs.nixlore.dev>
-In-Reply-To: <172758@nixpkgs.nixlore.dev>
-References: <172758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/plasma5: reduce overlapping withs
+Date: Wed, 18 May 2022 23:03:37 +0000
+Message-ID: <172777.r977736975@nixpkgs.nixlore.dev>
+In-Reply-To: <172777@nixpkgs.nixlore.dev>
+References: <172777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172777#pullrequestreview-977736975
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abc884ab15fe07f995ea6b565a210876cad0003b.
+Changes requested.
+
+```
+artturin@nixos ~/nixpkgs (git)-[plasma5-with] % nix build ".#nixosTests.plasma5"
+error: undefined variable 'frameworkintegration'
+
+       at /nix/store/5zqhrc1ic6dmqp5cqlk503kdg7hr6hcv-source/nixos/modules/services/x11/desktop-managers/plasma5.nix:266:11:
+
+          265|         [
+          266|           frameworkintegration
+             |           ^
+          267|           kactivities
+(use '--show-trace' to show detailed location information)
+```
