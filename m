@@ -1,82 +1,45 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.marshmallow: 3.13.0 -> 3.15.0
-Date: Wed, 18 May 2022 06:58:06 +0000
-Message-ID: <173429.c1129642152@nixpkgs.nixlore.dev>
-In-Reply-To: <173429@nixpkgs.nixlore.dev>
-References: <173429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ympd: add -fcommon workaround
+Date: Wed, 18 May 2022 07:01:59 +0000
+Message-ID: <173466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173429#issuecomment-1129642152
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173466
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 173429` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Workaround build failure on -fno-common toolchains like upstream
+gcc-10. Otherwise build fails as:
 
-  5 packages marked as broken and skipped:
+    ld: CMakeFiles/ympd.dir/src/mpd_client.c.o:(.bss+0x0): multiple definition of `mpd';
+      CMakeFiles/ympd.dir/src/ympd.c.o:(.bss+0x20): first defined here
 
-- apache-airflow
-- python310Packages.apache-airflow
-- python310Packages.hug
-- python39Packages.apache-airflow
-- python39Packages.hug
+###### Description of changes
 
-  1 package failed to build:
+###### Things done
 
-- sublime-music
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  52 packages built:
-
-- ansible-doctor (python39Packages.ansible-doctor)
-- esphome
-- faraday-agent-dispatcher
-- flashfocus
-- home-assistant-component-tests.renault
-- home-assistant-component-tests.sia
-- json-schema-for-humans (python39Packages.json-schema-for-humans)
-- platformio
-- python310Packages.aiohttp-apispec
-- python310Packages.ansible-doctor
-- python310Packages.apispec
-- python310Packages.dataclasses-json
-- python310Packages.deezer-python
-- python310Packages.environs
-- python310Packages.faraday-agent-parameters-types
-- python310Packages.flask-appbuilder
-- python310Packages.flask_marshmallow
-- python310Packages.gradient
-- python310Packages.json-schema-for-humans
-- python310Packages.lektor
-- python310Packages.marshmallow
-- python310Packages.marshmallow-dataclass
-- python310Packages.marshmallow-enum
-- python310Packages.marshmallow-oneofschema
-- python310Packages.marshmallow-polyfield
-- python310Packages.marshmallow-sqlalchemy
-- python310Packages.pysiaalarm
-- python310Packages.pytenable
-- python310Packages.renault-api
-- python310Packages.spyse-python
-- python310Packages.webargs
-- python39Packages.aiohttp-apispec
-- python39Packages.apispec
-- python39Packages.dataclasses-json
-- python39Packages.deezer-python
-- python39Packages.environs
-- python39Packages.faraday-agent-parameters-types
-- python39Packages.flask-appbuilder
-- python39Packages.flask_marshmallow
-- python39Packages.gradient
-- python39Packages.lektor
-- python39Packages.marshmallow
-- python39Packages.marshmallow-dataclass
-- python39Packages.marshmallow-enum
-- python39Packages.marshmallow-oneofschema
-- python39Packages.marshmallow-polyfield
-- python39Packages.marshmallow-sqlalchemy
-- python39Packages.pysiaalarm
-- python39Packages.pytenable
-- python39Packages.renault-api
-- python39Packages.webargs
-- tribler
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173466
+base-commit: d188303cfcaf3fe69111a39502a0e004a730b4e7
