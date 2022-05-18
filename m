@@ -1,49 +1,41 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: baresip: module_path in config set upon first invocation to current derivation and never updated
-Date: Wed, 18 May 2022 15:37:19 +0000
-Message-ID: <173505@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: Document that the staging branches may be restricted
+Date: Wed, 18 May 2022 15:38:34 +0000
+Message-ID: <173506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173505
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173506
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-In its configuration file baresip has a variable `module_path` that points to the directory holding its modules in the form of shared libraries. This variable is set upon the first invocation of the programme to the location of the current derivation. However, it remains set as updates occur and at some point if the old derivation is removed – or the format of the shared libraries were to deviate – the programme crashes.
+Not sure if this is the best way to phrase it, but it's a start
 
-Thank you to clever over on IRC (#nixos@libera.chat) for the debugging help.
+###### Things done
 
-### Steps To Reproduce
-
-1. Install baresip with Nix.
-2. Launch baresip: Configuration file is written, pointing `module_path` to the current derivation.
-3. Wait until a new derivation appears and your current one is garbage collected.
-4. Watch baresip go down in flames as it can no longer find its modules as `module_path` now points to a non-existent path.
-
-### Expected behavior
-
-Probably no reliance on `module_path` for Nix as it is incompatible with our packaging. Patch?
-
-### Notify maintainers
-
-@elohmeier and @7c6f434c.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-> nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.115, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11.337526.8b3398bc758, home-manager-21.11, nixos-unstable-22.05pre378063.1d7db1b9e4c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/173505
+GitHub: https://github.com/NixOS/nixpkgs/pull/173506
+base-commit: cc244236412c215135388136c0955531cf33d79b
