@@ -1,141 +1,37 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/43] treewide: pkgs/development: mark broken for darwin
-Date: Thu, 19 May 2022 21:04:40 +0000
-Message-ID: <173671.patch.03bc5717445b@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/43] pqrs: mark broken
+Date: Thu, 19 May 2022 21:04:41 +0000
+Message-ID: <173671.patch.edde4da42e7e@nixpkgs.nixlore.dev>
 In-Reply-To: <173671@nixpkgs.nixlore.dev>
 References: <173671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173671/commits/03bc5717445bbccda21d10eeecb6ded4c12d08fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173671/commits/edde4da42e7e00fd07dc84d7d6cc34d26ebbb1fd
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/gnu-apl/default.nix    | 1 +
- pkgs/development/interpreters/hugs/default.nix       | 1 +
- pkgs/development/interpreters/maude/default.nix      | 1 +
- pkgs/development/interpreters/racket/default.nix     | 1 +
- pkgs/development/interpreters/tinyscheme/default.nix | 1 +
- pkgs/development/interpreters/wasmer/default.nix     | 4 +++-
- pkgs/development/interpreters/wasmtime/default.nix   | 1 +
- pkgs/development/misc/datafusion/default.nix         | 1 +
- pkgs/development/mobile/xpwn/default.nix             | 1 +
- 9 files changed, 11 insertions(+), 1 deletion(-)
+ pkgs/development/tools/pqrs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/gnu-apl/default.nix b/pkgs/development/interpreters/gnu-apl/default.nix
-index 836a09961faf..3bcada9aa8f0 100644
---- a/pkgs/development/interpreters/gnu-apl/default.nix
-+++ b/pkgs/development/interpreters/gnu-apl/default.nix
-@@ -33,6 +33,7 @@ stdenv.mkDerivation rec {
-   '';
+diff --git a/pkgs/development/tools/pqrs/default.nix b/pkgs/development/tools/pqrs/default.nix
+index 8ae5fd6450f0..8740dc700421 100644
+--- a/pkgs/development/tools/pqrs/default.nix
++++ b/pkgs/development/tools/pqrs/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, rustPlatform, fetchFromGitHub }:
++{ lib, rustPlatform, fetchFromGitHub }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "pqrs";
+@@ -14,7 +14,7 @@ rustPlatform.buildRustPackage rec {
+   cargoSha256 = "0mjwazsnryhlfyzcik8052q0imz5f104x86k6b5rncbbbjaj17q1";
  
    meta = with lib; {
-+    broken = stdenv.isDarwin;
-     description = "Free interpreter for the APL programming language";
-     homepage    = "https://www.gnu.org/software/apl/";
-     license     = licenses.gpl3Plus;
-diff --git a/pkgs/development/interpreters/hugs/default.nix b/pkgs/development/interpreters/hugs/default.nix
-index b903ab425c6d..ed02b41b7668 100644
---- a/pkgs/development/interpreters/hugs/default.nix
-+++ b/pkgs/development/interpreters/hugs/default.nix
-@@ -40,6 +40,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   meta = with lib; {
-+    broken = stdenv.isDarwin;
-     homepage = "https://www.haskell.org/hugs";
-     description = "Haskell interpreter";
-     maintainers = with maintainers; [ joachifm ];
-diff --git a/pkgs/development/interpreters/maude/default.nix b/pkgs/development/interpreters/maude/default.nix
-index 30055dc7a3dd..96a715cbbc7c 100644
---- a/pkgs/development/interpreters/maude/default.nix
-+++ b/pkgs/development/interpreters/maude/default.nix
-@@ -57,6 +57,7 @@ stdenv.mkDerivation {
-   enableParallelBuilding = false;
- 
-   meta = {
-+    broken = stdenv.isDarwin;
-     homepage = "http://maude.cs.illinois.edu/";
-     description = "High-level specification language";
-     license = lib.licenses.gpl2Plus;
-diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
-index 77dffd20595b..451910e192a8 100644
---- a/pkgs/development/interpreters/racket/default.nix
-+++ b/pkgs/development/interpreters/racket/default.nix
-@@ -137,6 +137,7 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = false;
- 
-   meta = with lib; {
-+    broken = stdenv.isDarwin;
-     description = "A programmable programming language";
-     longDescription = ''
-       Racket is a full-spectrum programming language. It goes beyond
-diff --git a/pkgs/development/interpreters/tinyscheme/default.nix b/pkgs/development/interpreters/tinyscheme/default.nix
-index 0590062b3a4b..5c7ed9d27ead 100644
---- a/pkgs/development/interpreters/tinyscheme/default.nix
-+++ b/pkgs/development/interpreters/tinyscheme/default.nix
-@@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
-+    broken = stdenv.isDarwin;
-     description = "Lightweight Scheme implementation";
-     longDescription = ''
-       TinyScheme is a lightweight Scheme interpreter that implements as large a
-diff --git a/pkgs/development/interpreters/wasmer/default.nix b/pkgs/development/interpreters/wasmer/default.nix
-index 1537dcee67d3..9ca0e52627be 100644
---- a/pkgs/development/interpreters/wasmer/default.nix
-+++ b/pkgs/development/interpreters/wasmer/default.nix
-@@ -1,4 +1,5 @@
--{ lib
-+{ stdenv
-+, lib
- , rustPlatform
- , fetchFromGitHub
- , cmake
-@@ -38,6 +39,7 @@ rustPlatform.buildRustPackage rec {
-   LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
- 
-   meta = with lib; {
-+    broken = stdenv.isDarwin;
-     description = "The Universal WebAssembly Runtime";
-     longDescription = ''
-       Wasmer is a standalone WebAssembly runtime for running WebAssembly outside
-diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
-index fd5ff80e7afc..47bdaf862362 100644
---- a/pkgs/development/interpreters/wasmtime/default.nix
-+++ b/pkgs/development/interpreters/wasmtime/default.nix
-@@ -32,6 +32,7 @@ rustPlatform.buildRustPackage rec {
-   ];
- 
-   meta = with lib; {
-+    broken = stdenv.isDarwin;
-     description = "Standalone JIT-style runtime for WebAssembly, using Cranelift";
-     homepage = "https://github.com/bytecodealliance/wasmtime";
-     license = licenses.asl20;
-diff --git a/pkgs/development/misc/datafusion/default.nix b/pkgs/development/misc/datafusion/default.nix
-index 88859b976129..a2e90dab6125 100644
---- a/pkgs/development/misc/datafusion/default.nix
-+++ b/pkgs/development/misc/datafusion/default.nix
-@@ -25,6 +25,7 @@ rustPlatform.buildRustPackage {
-   cargoSha256 = "sha256-Q0SjVofl1+sex15sSU9s7PgKeHG2b0gJPSqz7YZFOVs=";
- 
-   meta = with lib; {
-+    broken = stdenv.isDarwin;
-     description = "cli for Apache Arrow DataFusion";
-     homepage = "https://arrow.apache.org/datafusion";
-     license = licenses.asl20;
-diff --git a/pkgs/development/mobile/xpwn/default.nix b/pkgs/development/mobile/xpwn/default.nix
-index 075a247f12c9..70f8cf3d95ef 100644
---- a/pkgs/development/mobile/xpwn/default.nix
-+++ b/pkgs/development/mobile/xpwn/default.nix
-@@ -25,6 +25,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ zlib libpng bzip2 libusb-compat-0_1 openssl ];
- 
-   meta = with lib; {
-+    broken = stdenv.isDarwin;
-     homepage    = "http://planetbeing.lighthouseapp.com/projects/15246-xpwn";
-     description = "Custom NOR firmware loader/IPSW generator for the iPhone";
-     license     = licenses.gpl3Plus;
+-    broken = stdenv.isDarwin;
++    broken = true; # since 2021-07-05 on hydra
+     description = "CLI tool to inspect Parquet files";
+     homepage = "https://github.com/manojkarthick/pqrs";
+     license = with licenses; [ mit /* or */ asl20 ];
