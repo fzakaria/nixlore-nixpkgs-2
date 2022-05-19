@@ -1,49 +1,50 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Make getExe (writeScript x y) work
-Date: Thu, 19 May 2022 21:38:42 +0000
-Message-ID: <173675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Make getExe (writeScript x y) work
+Date: Thu, 19 May 2022 21:38:43 +0000
+Message-ID: <173675.patch.df0e96bfc87b@nixpkgs.nixlore.dev>
+In-Reply-To: <173675@nixpkgs.nixlore.dev>
+References: <173675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173675/commits/df0e96bfc87b5255bd3ca6fda9a08500a05a88be
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Broken, because path is missing:
-```
-nix-repl> lib.getExe (writeScript "hi" "hello")
-"/nix/store/q8ybdl7z2v0sz0r6y9pkxb1bjk5xf0zd-hi/bin/hi"
-```
-After PR:
-```
-nix-repl> lib.getExe (writeScript "hi" "hello")
-"/nix/store/q8ybdl7z2v0sz0r6y9pkxb1bjk5xf0zd-hi"
-```
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173675
-base-commit: 588c4f214ee5c98d3925666d84555025e5e6ea5c
+ lib/meta.nix                            | 2 +-
+ pkgs/build-support/trivial-builders.nix | 5 ++++-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/lib/meta.nix b/lib/meta.nix
+index 74b94211552b..7dbba4eadeaa 100644
+--- a/lib/meta.nix
++++ b/lib/meta.nix
+@@ -139,5 +139,5 @@ rec {
+        => "/nix/store/am9ml4f4ywvivxnkiaqwr0hyxka1xjsf-mustache-go-1.3.0/bin/mustache"
+   */
+   getExe = x:
+-    "${lib.getBin x}/bin/${x.meta.mainProgram or (lib.getName x)}";
++    x.exe or "${lib.getBin x}/bin/${x.meta.mainProgram or (lib.getName x)}";
+ }
+diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+index c889b3865f65..62902bf60954 100644
+--- a/pkgs/build-support/trivial-builders.nix
++++ b/pkgs/build-support/trivial-builders.nix
+@@ -69,11 +69,14 @@ rec {
+     # name of the resulting derivation
+     # TODO(@Artturin): enable strictDeps always
+     }: buildCommand:
+-    stdenv.mkDerivation ({
++    stdenv.mkDerivation (finalAttrs: {
+       enableParallelBuilding = true;
+       inherit buildCommand name;
+       passAsFile = [ "buildCommand" ]
+         ++ (derivationArgs.passAsFile or []);
++      passthru = lib.optionalAttrs (finalAttrs.executable or false == true) {
++        exe = finalAttrs.finalPackage + finalAttrs.destination or "";
++      };
+     }
+     // (lib.optionalAttrs runLocal {
+           preferLocalBuild = true;
