@@ -1,20 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] libwpe: 1.10.1 -> 1.12.0
-Date: Thu, 19 May 2022 02:28:07 +0000
-Message-ID: <173564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libwpe: 1.10.1 -> 1.12.0
+Date: Thu, 19 May 2022 02:28:08 +0000
+Message-ID: <173564.patch.0376dd24cf2a@nixpkgs.nixlore.dev>
+In-Reply-To: <173564@nixpkgs.nixlore.dev>
+References: <173564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173564/commits/0376dd24cf2a9bd2a012d8fa13128eb413b925f3
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #149947.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit c6201cd8e42a7eb433d4dc6ca10b5300d2d78c09)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173564
-base-commit: bf38b30debdca9e345fc79496dc535021fd51e91
+ pkgs/development/libraries/libwpe/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libwpe/default.nix b/pkgs/development/libraries/libwpe/default.nix
+index 1fcb91a7fb39..66de5847d78e 100644
+--- a/pkgs/development/libraries/libwpe/default.nix
++++ b/pkgs/development/libraries/libwpe/default.nix
+@@ -10,11 +10,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libwpe";
+-  version = "1.10.1";
++  version = "1.12.0";
+ 
+   src = fetchurl {
+     url = "https://wpewebkit.org/releases/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-oyez/88jVtvoFIwdtLvcU1nX5xY9F39nVRqDk7FErfA=";
++    sha256 = "sha256-6O7KIoprTDYpTPtj99O6mtpHpDCQSlqXOzyZyWpEwYw=";
+   };
+ 
+   nativeBuildInputs = [
