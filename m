@@ -1,50 +1,84 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] badrobot: init at 0.1.2
-Date: Thu, 19 May 2022 12:07:58 +0000
-Message-ID: <173610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] badrobot: init at 0.1.2
+Date: Thu, 19 May 2022 12:07:59 +0000
+Message-ID: <173610.patch.a87b4752a9e1@nixpkgs.nixlore.dev>
+In-Reply-To: <173610@nixpkgs.nixlore.dev>
+References: <173610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173610/commits/a87b4752a9e181466bd92b5eda0e19a8db97490d
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Package badrobot for nixpkgs - Kubernetes Operator Security Audit Tool
-
-https://github.com/controlplaneio/badrobot
-
-[Tweezering Kubernetes Resources: Operating on Operators - Kevin Ward, ControlPlane](https://kccnceu2022.sched.com/event/ytpr)
-
-15:25 - 16:00 CEST - KubeCon Valencia
-
-  Spoiler warning
-[slides](https://static.sched.com/hosted_files/kccnceu2022/33/KubeCon_EU_2022_Tweezering_Kubernetes_Resources_Operating_on_Operators.pptx.pdf)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173610
-base-commit: 23aee34b6fd6e681741ec9a30bedaf85161bd27b
+ pkgs/tools/security/badrobot/default.nix | 45 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/tools/security/badrobot/default.nix
+
+diff --git a/pkgs/tools/security/badrobot/default.nix b/pkgs/tools/security/badrobot/default.nix
+new file mode 100644
+index 000000000000..30123d3c4f7a
+--- /dev/null
++++ b/pkgs/tools/security/badrobot/default.nix
+@@ -0,0 +1,45 @@
++{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
++
++buildGoModule rec {
++  pname = "badrobot";
++  version = "0.1.2";
++
++  src = fetchFromGitHub {
++    owner = "controlplaneio";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-LGoNM8wu1qaq4cVEzR723/cueZlndE1Z2PCYEOU+nPQ=";
++  };
++  vendorSha256 = "sha256-FS4kFVi+3NOJOfWfy5m/hDrQvCzpmsNSB/PliF6cVps=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/controlplaneio/badrobot/cmd.version=v${version}"
++  ];
++
++  postInstall = ''
++    installShellCompletion --cmd badrobot \
++      --bash <($out/bin/badrobot completion bash) \
++      --fish <($out/bin/badrobot completion fish) \
++      --zsh <($out/bin/badrobot completion zsh)
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/controlplaneio/badrobot";
++    changelog = "https://github.com/controlplaneio/badrobot/blob/v${version}/CHANGELOG.md";
++    description = "Operator Security Audit Tool";
++    longDescription = ''
++      Badrobot is a Kubernetes Operator audit tool. It statically analyses
++      manifests for high risk configurations such as lack of security
++      restrictions on the deployed controller and the permissions of an
++      associated clusterole. The risk analysis is primarily focussed on the
++      likelihood that a compromised Operator would be able to obtain full
++      cluster permissions.
++    '';
++    license = with licenses; [ asl20 ];
++    maintainers = with maintainers; [ jk ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9d99d208f711..6c08979b1ab2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2577,6 +2577,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
++  badrobot = callPackage ../tools/security/badrobot {};
++
+   bao = callPackage ../tools/security/bao {};
+ 
+   bar = callPackage ../tools/system/bar {};
