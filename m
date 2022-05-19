@@ -1,17 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] element-{web,desktop}: compile from source
-Date: Thu, 19 May 2022 15:58:33 +0000
-Message-ID: <172928.c1131903446@nixpkgs.nixlore.dev>
-In-Reply-To: <172928@nixpkgs.nixlore.dev>
-References: <172928@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_jasmin-compiler:_21.0_=E2=86=92_2022.04.0?=
+Date: Thu, 19 May 2022 17:17:45 +0000
+Message-ID: <172861.c1131978755@nixpkgs.nixlore.dev>
+In-Reply-To: <172861@nixpkgs.nixlore.dev>
+References: <172861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172928#issuecomment-1131903446
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172861#issuecomment-1131978755
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll pull in those changes, they look good. Why did you remove the wget for the package.json files though?
+> Backporting is trivial, causes no harm, and might be useful.
 
-@sumnerevans ah sorry, that was left over from when I was playing with removing them
+None of these are reasons to backport.
