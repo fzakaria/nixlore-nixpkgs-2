@@ -1,40 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.dulwich: 0.20.39 -> 0.20.40
-Date: Thu, 19 May 2022 16:11:29 +0000
-Message-ID: <173644.patch.f227fb7b605c@nixpkgs.nixlore.dev>
-In-Reply-To: <173644@nixpkgs.nixlore.dev>
-References: <173644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ucommon: fix error handling compatibility
+Date: Thu, 19 May 2022 16:14:06 +0000
+Message-ID: <173641.c1131919125@nixpkgs.nixlore.dev>
+In-Reply-To: <173641@nixpkgs.nixlore.dev>
+References: <173641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173644/commits/f227fb7b605cf5321e61a12ea0c4fa9749562421
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173641#issuecomment-1131919125
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dulwich/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 173641` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/dulwich/default.nix b/pkgs/development/python-modules/dulwich/default.nix
-index 92b315e83099..ea3511e843a3 100644
---- a/pkgs/development/python-modules/dulwich/default.nix
-+++ b/pkgs/development/python-modules/dulwich/default.nix
-@@ -17,7 +17,7 @@
- }:
- 
- buildPythonPackage rec {
--  version = "0.20.39";
-+  version = "0.20.40";
-   pname = "dulwich";
-   format = "setuptools";
- 
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-VKPFHgTaF+8bhpiqpWEg+CLz5Qllhl5X36iTnP+rLB0=";
-+    hash = "sha256-vtcO/gt91RpHvOqbmEqwamdddDi3izLaHLr891D7utc=";
-   };
- 
-   LC_ALL = "en_US.UTF-8";
+  1 package marked as broken and skipped:
+
+- sipwitch
+
+  3 packages built:
+
+- ccrtp
+- twinkle
+- ucommon
