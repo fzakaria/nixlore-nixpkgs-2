@@ -1,19 +1,15 @@
-From: "muscaln" <muscaln@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jira-cli-go: init at 0.3.0
-Date: Thu, 19 May 2022 06:49:39 +0000
-Message-ID: <173440.c1131296753@nixpkgs.nixlore.dev>
-In-Reply-To: <173440@nixpkgs.nixlore.dev>
-References: <173440@nixpkgs.nixlore.dev>
+Subject: Re: Add booster initramfs generator package
+Date: Thu, 19 May 2022 06:53:25 +0000
+Message-ID: <173437.c1131299221@nixpkgs.nixlore.dev>
+In-Reply-To: <173437@nixpkgs.nixlore.dev>
+References: <173437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173440#issuecomment-1131296753
-X-GitHub-Login: muscaln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173437#issuecomment-1131299221
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 173440` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- jira-cli-go
+We are currently moving towards using systemd in initrd for NixOS, but if you would like to package `booster` in Nix for inclusion in nixpkgs, a PR would be welcome. In theory we could include a NixOS option for using `booster` instead in NixOS's initrd, but I don't expect we'll be able to maintain 3 different initrd infrastructures (the old shell script infra, the new systemd infra, and a new booster infra)
