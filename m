@@ -1,29 +1,24 @@
-From: "aforemny" <aforemny@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] add mechanism for handling `meta.sourceProvenance` attributes
-Date: Thu, 19 May 2022 08:18:15 +0000
-Message-ID: <161098.rc876751767@nixpkgs.nixlore.dev>
-In-Reply-To: <161098.rc873634776@nixpkgs.nixlore.dev>
-References: <161098@nixpkgs.nixlore.dev> <161098.rc873634776@nixpkgs.nixlore.dev>
+Date: Thu, 19 May 2022 19:52:30 +0000
+Message-ID: <161098.rc877478107@nixpkgs.nixlore.dev>
+In-Reply-To: <161098.rc873620145@nixpkgs.nixlore.dev>
+References: <161098@nixpkgs.nixlore.dev> <161098.rc873620145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161098#discussion_r876751767
-X-GitHub-Login: aforemny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161098#discussion_r877478107
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -86,12 +89,41 @@ let
-> [...]
-> +
-> +  # Alow granular checks to allow only some non-source-built packages
-> +  # Example:
-> +  # {pkgs, ...}:
-> +  # {
-> +  #   allowNonSource = false;
-> +  #   allowNonSourcePredicate = (x: pkgs.lib.hasPrefix "pulumi" x.name);
-> +  # }
+> @@ -217,6 +251,7 @@ let
+>      downloadPage = str;
+>      changelog = either (listOf str) str;
+>      license = either (listOf lib.types.attrs) (either lib.types.attrs str);
+> +    sourceProvenance = either (listOf lib.types.attrs) (either lib.types.attrs str);
 
-Thanks @a-m-joseph, that is what I am looking for/ is the example that I rather see included here as I imagine it being more helpful to anyone looking there.
+> It is much easier to add more options later than to remove options.
 
-I agree that it does not read nicely, but adding helper functions that help with that (and possibly also the license case) can be done in a separate PR after.
+My point is it might be better to not merge this PR _at all_, in favour of an improved one that you two appear to be discussing productively. My time is and attention is limited at the moment and I'm finding it hard to keep up with the discussion enough to do it justice.
