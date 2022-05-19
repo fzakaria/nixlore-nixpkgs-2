@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deepdiff: fixup after incorrect update
-Date: Thu, 19 May 2022 06:25:56 +0000
-Message-ID: <173575.c1131273474@nixpkgs.nixlore.dev>
-In-Reply-To: <173575@nixpkgs.nixlore.dev>
-References: <173575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dropbox: 11.30.0 -> 11.31.0
+Date: Thu, 19 May 2022 06:28:50 +0000
+Message-ID: <173560.r978013326@nixpkgs.nixlore.dev>
+In-Reply-To: <173560@nixpkgs.nixlore.dev>
+References: <173560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173575#issuecomment-1131273474
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173560#pullrequestreview-978013326
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, any testing around PR https://github.com/NixOS/nixpkgs/pull/173575 will have to be redone, as the old version was mistakenly tested.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
