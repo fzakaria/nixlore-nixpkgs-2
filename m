@@ -1,41 +1,35 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] postgresqlPackages.pg_safeupdate: 1.2 -> 1.4
-Date: Thu, 19 May 2022 10:52:52 +0000
-Message-ID: <173605.patch.c6a441476654@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] postgresql_10: 10.20 -> 10.21
+Date: Thu, 19 May 2022 10:52:53 +0000
+Message-ID: <173605.patch.5a19730b5d34@nixpkgs.nixlore.dev>
 In-Reply-To: <173605@nixpkgs.nixlore.dev>
 References: <173605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173605/commits/c6a4414766547f32ba4b70261c42db3578ddafff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173605/commits/5a19730b5d346134bd7e8bc64185d5d430790cd3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the build with PostgreSQL 14.
+https://www.postgresql.org/docs/release/10.21/
 ---
- pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix | 4 ++--
+ pkgs/servers/sql/postgresql/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix b/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
-index b2a58b6bc3e4..5e9976c014d3 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index 0998ddb573da..4199e2696e9a 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -202,9 +202,9 @@ let
+ in self: {
  
- stdenv.mkDerivation rec {
-   pname = "pg-safeupdate";
--  version = "1.2";
-+  version = "1.4";
- 
-   buildInputs = [ postgresql ];
- 
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-     owner  = "eradman";
-     repo   = pname;
-     rev    = version;
--    sha256 = "010m57jcv5v8pyfm1cqs3a306y750lvnvla9m5d98v5vdx3349jg";
-+    sha256 = "sha256-1cyvVEC9MQGMr7Tg6EUbsVBrMc8ahdFS3+CmDkmAq4Y=";
-   };
- 
-   installPhase = ''
+   postgresql_10 = self.callPackage generic {
+-    version = "10.20";
++    version = "10.21";
+     psqlSchema = "10.0"; # should be 10, but changing it is invasive
+-    sha256 = "sha256-h94W1ZvP5C+mBcMSxZvl4pToo+astlXdetR8u5MKZZ8=";
++    sha256 = "sha256-0yGYhW1Sqab11QZC74ZoesBYvW78pcntV754CElvRdE=";
+     this = self.postgresql_10;
+     thisAttr = "postgresql_10";
+     inherit self;
