@@ -1,39 +1,73 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.unittest-xml-reporting: enable tests, adopt
-Date: Thu, 19 May 2022 08:38:23 +0000
-Message-ID: <173587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.unittest-xml-reporting: enable tests, adopt
+Date: Thu, 19 May 2022 08:38:24 +0000
+Message-ID: <173587.patch.3d060814cb7c@nixpkgs.nixlore.dev>
+In-Reply-To: <173587@nixpkgs.nixlore.dev>
+References: <173587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173587/commits/3d060814cb7cd516d2846f1662ebd36a8e583fae
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173587
-base-commit: 1af51894e2ce539a1fe8e3c49e3acdec783438f9
+ .../unittest-xml-reporting/default.nix        | 37 ++++++++++++-------
+ 1 file changed, 24 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/unittest-xml-reporting/default.nix b/pkgs/development/python-modules/unittest-xml-reporting/default.nix
+index c4ee1f955e44..c59b3428c096 100644
+--- a/pkgs/development/python-modules/unittest-xml-reporting/default.nix
++++ b/pkgs/development/python-modules/unittest-xml-reporting/default.nix
+@@ -1,26 +1,37 @@
+-{lib, fetchPypi, buildPythonPackage, isPy27, six, lxml }:
++{ lib
++, fetchFromGitHub
++, buildPythonPackage
++, lxml
++, pythonOlder
++, pytestCheckHook
++}:
+ 
+ buildPythonPackage rec {
+   pname = "unittest-xml-reporting";
+   version = "3.2.0";
+-  disabled = isPy27;
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "xmlrunner";
++    repo = "unittest-xml-reporting";
++    rev = version;
++    sha256 = "sha256-lOJ/+8CVJUXdIaZLLF5PpPkG0DzlNgo46kRZ1Xy7Ju0=";
++  };
+ 
+   propagatedBuildInputs = [
+     lxml
+-    six
+   ];
+ 
+-  # The tarball from Pypi doesn't actually contain the unit tests
+-  doCheck = false;
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "xmlrunner" ];
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-7djTFwtAw6gbjPkQ9GxqMErihH7AEDbQLpwPm4V2LSg=";
+-  };
+   meta = with lib; {
+-    homepage = "https://github.com/xmlrunner/unittest-xml-reporting/tree/master/";
+-    description = "A unittest runner that can save test results to XML files";
+-    license = lib.licenses.bsd2;
+-    maintainers = with lib.maintainers; [ rprospero ];
++    homepage = "https://github.com/xmlrunner/unittest-xml-reporting";
++    description = "unittest-based test runner with Ant/JUnit like XML reporting";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ rprospero SuperSandro2000 ];
+   };
+ }
