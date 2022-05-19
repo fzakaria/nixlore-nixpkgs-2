@@ -1,41 +1,75 @@
-From: "magnouvean" <magnouvean@users.noreply.github.com>
+From: "magnouvean" <fd9d54f6-bb7d-4ce3-a4b3-42a3f60e088c@aleeas.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] ferdium: init at 6.0.0-nightly.40
-Date: Thu, 19 May 2022 07:58:00 +0000
-Message-ID: <173582@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] ferdium: init at 6.0.0-nightly.40
+Date: Thu, 19 May 2022 07:58:01 +0000
+Message-ID: <173582.patch.583325d6e612@nixpkgs.nixlore.dev>
+In-Reply-To: <173582@nixpkgs.nixlore.dev>
+References: <173582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173582/commits/583325d6e6126f44bc1982f7541e3d66dc483480
 X-GitHub-Login: magnouvean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Ferdium is a recent fork of ferdi (which again is a fork of Franz) which has become quite popular. Like ferdi it keeps web applications in one place. See: https://ferdium.org/ for more info about the app.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173582
-base-commit: 8c0b9e40121863f6be90f2dedb4335f476e34996
+ .../instant-messengers/ferdium/default.nix    | 34 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/applications/networking/instant-messengers/ferdium/default.nix
+
+diff --git a/pkgs/applications/networking/instant-messengers/ferdium/default.nix b/pkgs/applications/networking/instant-messengers/ferdium/default.nix
+new file mode 100644
+index 000000000000..2787091fe842
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/ferdium/default.nix
+@@ -0,0 +1,34 @@
++{ lib, mkFranzDerivation, fetchurl, xorg, xdg-utils, buildEnv, writeShellScriptBin }:
++
++let
++  mkFranzDerivation' = mkFranzDerivation.override {
++    xdg-utils = buildEnv {
++      name = "xdg-utils-for-ferdi";
++      paths = [
++        xdg-utils
++        (lib.hiPrio (writeShellScriptBin "xdg-open" ''
++          unset GDK_BACKEND
++          exec ${xdg-utils}/bin/xdg-open "$@"
++        ''))
++      ];
++    };
++  };
++in
++mkFranzDerivation' rec {
++  pname = "ferdium";
++  name = "Ferdium";
++  version = "6.0.0-nightly.40";
++  src = fetchurl {
++    url = "https://github.com/ferdium/ferdium-app/releases/download/v6.0.0-nightly.40/ferdium_6.0.0-nightly.40_amd64.deb";
++    sha256 = "sha256-pDVWVUQRJqFyaMGIhMekNzz8DVq+B8M3fD0JC8+7x2E=";
++  };
++  extraBuildInputs = [ xorg.libxshmfence ];
++  meta = with lib; {
++    description = "All your services in one place built by the community";
++    homepage = "https://ferdium.org/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ magnouvean ];
++    platforms = [ "x86_64-linux" ];
++    hydraPlatforms = [ ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2ed6a5e2c3e7..3690d1fbea7d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5967,6 +5967,10 @@ with pkgs;
+     mkFranzDerivation = callPackage ../applications/networking/instant-messengers/franz/generic.nix { };
+   };
+ 
++  ferdium = callPackage ../applications/networking/instant-messengers/ferdium {
++    mkFranzDerivation = callPackage ../applications/networking/instant-messengers/franz/generic.nix { };
++  };
++
+   fq = callPackage ../development/tools/fq { };
+ 
+   franz = callPackage ../applications/networking/instant-messengers/franz {
