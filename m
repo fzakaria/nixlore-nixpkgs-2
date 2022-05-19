@@ -1,49 +1,103 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/43] treewide: pkgs/servers/sql: mark 2 psql extension broken
-Date: Thu, 19 May 2022 21:04:47 +0000
-Message-ID: <173671.patch.033d5579c2e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/43] treewide: pkgs/desktops: mark broken for darwin
+Date: Thu, 19 May 2022 21:04:48 +0000
+Message-ID: <173671.patch.7a6854882297@nixpkgs.nixlore.dev>
 In-Reply-To: <173671@nixpkgs.nixlore.dev>
 References: <173671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173671/commits/033d5579c2e965a35b4d7b41249d809c844906d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173671/commits/7a685488229770b53fffaf81e1aec561a9476130
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/age.nix        | 2 +-
- pkgs/servers/sql/postgresql/ext/cstore_fdw.nix | 1 +
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ pkgs/desktops/gnustep/libobjc2/default.nix  | 1 +
+ pkgs/desktops/lxqt/compton-conf/default.nix | 4 +++-
+ pkgs/desktops/lxqt/libsysstat/default.nix   | 4 +++-
+ pkgs/desktops/lxqt/qtermwidget/default.nix  | 4 +++-
+ pkgs/desktops/mate/mate-menus/default.nix   | 1 +
+ 5 files changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/age.nix b/pkgs/servers/sql/postgresql/ext/age.nix
-index 18afd509c4da..781a1c86be26 100644
---- a/pkgs/servers/sql/postgresql/ext/age.nix
-+++ b/pkgs/servers/sql/postgresql/ext/age.nix
-@@ -54,12 +54,12 @@ stdenv.mkDerivation rec {
-   };
+diff --git a/pkgs/desktops/gnustep/libobjc2/default.nix b/pkgs/desktops/gnustep/libobjc2/default.nix
+index 8cf47d1fb7bb..c524c42c92f4 100644
+--- a/pkgs/desktops/gnustep/libobjc2/default.nix
++++ b/pkgs/desktops/gnustep/libobjc2/default.nix
+@@ -16,6 +16,7 @@ stdenv.mkDerivation rec {
+   cmakeFlags = [ "-DCMAKE_INSTALL_LIBDIR=lib" ];
  
    meta = with lib; {
-+    broken = true;
-     description = "A graph database extension for PostgreSQL";
-     homepage = "https://age.apache.org/";
-     changelog = "https://github.com/apache/incubator-age/releases/tag/v${version}";
-     maintainers = with maintainers; [ ];
-     platforms = postgresql.meta.platforms;
-     license = licenses.asl20;
--    broken = versionOlder postgresql.version "11.0";
-   };
- }
-diff --git a/pkgs/servers/sql/postgresql/ext/cstore_fdw.nix b/pkgs/servers/sql/postgresql/ext/cstore_fdw.nix
-index d88d693f073d..2e248893631a 100644
---- a/pkgs/servers/sql/postgresql/ext/cstore_fdw.nix
-+++ b/pkgs/servers/sql/postgresql/ext/cstore_fdw.nix
++    broken = stdenv.isDarwin;
+     description = "Objective-C runtime for use with GNUstep";
+     homepage = "http://gnustep.org/";
+     license = licenses.mit;
+diff --git a/pkgs/desktops/lxqt/compton-conf/default.nix b/pkgs/desktops/lxqt/compton-conf/default.nix
+index 807dcc92e845..d6a167aa3ff4 100644
+--- a/pkgs/desktops/lxqt/compton-conf/default.nix
++++ b/pkgs/desktops/lxqt/compton-conf/default.nix
+@@ -1,4 +1,5 @@
+-{ lib
++{ stdenv
++, lib
+ , mkDerivation
+ , fetchFromGitHub
+ , cmake
+@@ -40,6 +41,7 @@ mkDerivation rec {
+   passthru.updateScript = lxqt.lxqtUpdateScript { inherit pname version src; };
+ 
+   meta = with lib; {
++    broken = stdenv.isDarwin;
+     homepage = "https://github.com/lxqt/compton-conf";
+     description = "GUI configuration tool for compton X composite manager";
+     license = licenses.lgpl21Plus;
+diff --git a/pkgs/desktops/lxqt/libsysstat/default.nix b/pkgs/desktops/lxqt/libsysstat/default.nix
+index 35c7acd301a9..138be56bd5c3 100644
+--- a/pkgs/desktops/lxqt/libsysstat/default.nix
++++ b/pkgs/desktops/lxqt/libsysstat/default.nix
+@@ -1,4 +1,5 @@
+-{ lib
++{ stdenv
++, lib
+ , mkDerivation
+ , fetchFromGitHub
+ , cmake
+@@ -30,6 +31,7 @@ mkDerivation rec {
+   passthru.updateScript = lxqtUpdateScript { inherit pname version src; };
+ 
+   meta = with lib; {
++    broken = stdenv.isDarwin;
+     description = "Library used to query system info and statistics";
+     homepage = "https://github.com/lxqt/libsysstat";
+     license = licenses.lgpl21Plus;
+diff --git a/pkgs/desktops/lxqt/qtermwidget/default.nix b/pkgs/desktops/lxqt/qtermwidget/default.nix
+index e6c999042621..04e80e74d503 100644
+--- a/pkgs/desktops/lxqt/qtermwidget/default.nix
++++ b/pkgs/desktops/lxqt/qtermwidget/default.nix
+@@ -1,4 +1,5 @@
+-{ lib
++{ stdenv
++, lib
+ , mkDerivation
+ , fetchFromGitHub
+ , cmake
+@@ -32,6 +33,7 @@ mkDerivation rec {
+   passthru.updateScript = lxqtUpdateScript { inherit pname version src; };
+ 
+   meta = with lib; {
++    broken = stdenv.isDarwin;
+     homepage = "https://github.com/lxqt/qtermwidget";
+     description = "A terminal emulator widget for Qt 5";
+     license = licenses.gpl2Plus;
+diff --git a/pkgs/desktops/mate/mate-menus/default.nix b/pkgs/desktops/mate/mate-menus/default.nix
+index 09c251f4083e..2d384d4687b3 100644
+--- a/pkgs/desktops/mate/mate-menus/default.nix
++++ b/pkgs/desktops/mate/mate-menus/default.nix
 @@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
-   '';
+   passthru.updateScript = mateUpdateScript { inherit pname version; };
  
    meta = with lib; {
-+    broken      = true;
-     description = "Columnar storage for PostgreSQL";
-     homepage    = "https://www.citusdata.com/";
-     maintainers = with maintainers; [ thoughtpolice ];
++    broken = stdenv.isDarwin;
+     description = "Menu system for MATE";
+     homepage = "https://github.com/mate-desktop/mate-menus";
+     license = with licenses; [ gpl2Plus lgpl2Plus ];
