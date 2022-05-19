@@ -1,39 +1,53 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/gitea: convert simple settings to freeform settings
-Date: Thu, 19 May 2022 20:17:57 +0000
-Message-ID: <173669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/gitea: fix statix warnings
+Date: Thu, 19 May 2022 20:17:58 +0000
+Message-ID: <173669.patch.236b05341302@nixpkgs.nixlore.dev>
+In-Reply-To: <173669@nixpkgs.nixlore.dev>
+References: <173669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173669/commits/236b053413023b2f0cc82e49be7d9ea551e1487e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173669
-base-commit: 5f9b871b72b24f066b1a1e189efd0669f2888c49
+ nixos/modules/services/misc/gitea.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+index 82345ad78631..8ec7fe28af6d 100644
+--- a/nixos/modules/services/misc/gitea.nix
++++ b/nixos/modules/services/misc/gitea.nix
+@@ -85,7 +85,7 @@ in
+ 
+         port = mkOption {
+           type = types.port;
+-          default = (if !usePostgresql then 3306 else pg.port);
++          default = if !usePostgresql then 3306 else pg.port;
+           defaultText = literalExpression ''
+             if config.${opt.database.type} != "postgresql"
+             then 3306
+@@ -502,7 +502,7 @@ in
+         replaceSecretBin = "${pkgs.replace-secret}/bin/replace-secret";
+       in ''
+         # copy custom configuration and generate a random secret key if needed
+-        ${optionalString (cfg.useWizard == false) ''
++        ${optionalString (!cfg.useWizard) ''
+           function gitea_setup {
+             cp -f ${configFile} ${runConfig}
+ 
+@@ -622,10 +622,10 @@ in
+ 
+     # Create database passwordFile default when password is configured.
+     services.gitea.database.passwordFile =
+-      (mkDefault (toString (pkgs.writeTextFile {
++      mkDefault (toString (pkgs.writeTextFile {
+         name = "gitea-database-password";
+         text = cfg.database.password;
+-      })));
++      }));
+ 
+     systemd.services.gitea-dump = mkIf cfg.dump.enable {
+        description = "gitea dump";
