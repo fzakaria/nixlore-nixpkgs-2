@@ -1,15 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "muscaln" <muscaln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yap: add -fcommon workaround
-Date: Thu, 19 May 2022 07:17:36 +0000
-Message-ID: <173471.merged.1652944656@nixpkgs.nixlore.dev>
-In-Reply-To: <173471@nixpkgs.nixlore.dev>
-References: <173471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] curtail: init at 1.3.0
+Date: Thu, 19 May 2022 07:25:27 +0000
+Message-ID: <173520.c1131326817@nixpkgs.nixlore.dev>
+In-Reply-To: <173520@nixpkgs.nixlore.dev>
+References: <173520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173471
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173520#issuecomment-1131326817
+X-GitHub-Login: muscaln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8b36a3fba98d3d5023cbd7550b122e891b24b9b.
+Result of `nixpkgs-review pr 173520` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- curtail
