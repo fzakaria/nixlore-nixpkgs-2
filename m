@@ -1,58 +1,42 @@
-From: "Jade Lovelace" <jadel@mercury.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages/fast-tags: disable testsuite and unbreak
-Date: Thu, 19 May 2022 18:09:52 +0000
-Message-ID: <173658.patch.a3cd88c2453d@nixpkgs.nixlore.dev>
-In-Reply-To: <173658@nixpkgs.nixlore.dev>
-References: <173658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.bond-api: 0.1.17 -> 0.1.18
+Date: Thu, 19 May 2022 18:21:48 +0000
+Message-ID: <173659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173658/commits/a3cd88c2453d5f59ea7cb9d999de5307d27d781a
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173659
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix      | 3 +++
- .../haskell-modules/configuration-hackage2nix/broken.yaml      | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix          | 1 -
- 3 files changed, 3 insertions(+), 2 deletions(-)
+###### Description of changes
+https://github.com/prystupa/bond-api/releases/tag/v0.1.18
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 394ff8bfe290..2ae68b388bb7 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -20,6 +20,9 @@ with haskellLib;
- 
- self: super: {
- 
-+  # tests failure pending https://github.com/elaforge/fast-tags/issues/61
-+  fast-tags = dontCheck super.fast-tags;
-+
-   # There are numerical tests on random data, that may fail occasionally
-   lapack = dontCheck super.lapack;
- 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 15002095d231..ba8efbcbae33 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -1403,7 +1403,6 @@ broken-packages:
-   - fast-nats
-   - fastpbkdf2
-   - FastPush
--  - fast-tags
-   - FastxPipe
-   - fathead-util
-   - fb
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 49aa598dd9ad..f1c057b58a8a 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -93307,7 +93307,6 @@ self: {
-        description = "Fast incremental vi and emacs tags";
-        license = lib.licenses.bsd3;
-        hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "fast-tagsoup" = callPackage
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+closes https://github.com/NixOS/nixpkgs/pull/173713
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173659
+base-commit: cc2ead5d96c8099d945c8dd3da89e1ac6ed7ab8d
