@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-modules/packages: Improve `checkFlags` handling
-Date: Thu, 19 May 2022 06:28:21 +0000
-Message-ID: <171177.c1131278301@nixpkgs.nixlore.dev>
-In-Reply-To: <171177@nixpkgs.nixlore.dev>
-References: <171177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pkgconfig: fix pkg-config not always being in PATH
+Date: Thu, 19 May 2022 09:46:43 +0000
+Message-ID: <171270.c1131480677@nixpkgs.nixlore.dev>
+In-Reply-To: <171270@nixpkgs.nixlore.dev>
+References: <171270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171177#issuecomment-1131278301
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171270#issuecomment-1131480677
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be ideal to fix _most_ of these packages in the same pull request.  Ping respective `meta.maintainers` (if any) for help.
+> Adding `propagatedNativeBuildInputs = [ pkg-config ];` back to `pkgs/development/python-modules/pkgconfig/default.nix` is enough to fix the Sage problem. Apologies if anyone saw a now-deleted comment that said the opposite. Below are some output logs which may or may not be useful.
+
+The situation here is a bit complicated. If thtat does not break other users of pkgconfig I would be fine with adding that back.
