@@ -1,15 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.setuptools: add distutils patch to support cross-compilation
-Date: Thu, 19 May 2022 01:18:50 +0000
-Message-ID: <173435.c1130925320@nixpkgs.nixlore.dev>
-In-Reply-To: <173435@nixpkgs.nixlore.dev>
-References: <173435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yt-dlp: 2022.04.08 -> 2022.05.18
+Date: Thu, 19 May 2022 01:19:25 +0000
+Message-ID: <173470.merged.1652923165@nixpkgs.nixlore.dev>
+In-Reply-To: <173470@nixpkgs.nixlore.dev>
+References: <173470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173435#issuecomment-1130925320
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173470
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsCross.armv7l-hf-multiplatform.python3Packages.numpy
+Merged into master as ce53931c74425dbd8d73eef53cc7b2f49fb60655.
