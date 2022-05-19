@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.phik: fix build
-Date: Thu, 19 May 2022 09:36:28 +0000
-Message-ID: <172751.c1131470708@nixpkgs.nixlore.dev>
-In-Reply-To: <172751@nixpkgs.nixlore.dev>
-References: <172751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] installation-cd: add more guest tools to NixOS graphical installation base
+Date: Thu, 19 May 2022 10:12:33 +0000
+Message-ID: <172668.merged.1652955153@nixpkgs.nixlore.dev>
+In-Reply-To: <172668@nixpkgs.nixlore.dev>
+References: <172668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172751#issuecomment-1131470708
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172668
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3.pkgs.phik
+Merged into master as 90e10f361f0a87082adb3553bfddaa63f150dd57.
