@@ -1,37 +1,38 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] ncurses: Fix building against ucrt
-Date: Thu, 19 May 2022 10:52:44 +0000
-Message-ID: <173605.patch.5e8a857310a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] ghcHEAD: Fix Windows cross-compilation with lld.
+Date: Thu, 19 May 2022 10:52:45 +0000
+Message-ID: <173605.patch.ece10a711f5a@nixpkgs.nixlore.dev>
 In-Reply-To: <173605@nixpkgs.nixlore.dev>
 References: <173605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173605/commits/5e8a857310a580d6f7a3d56ec99295792143d496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173605/commits/ece10a711f5a2c406d8907c66c99c61f776c2ac1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ncurses/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+By specifying pkgs.libffi here instead of letting callPackage handle
+it, we confuse the splicing logic and put the host libffi into
+NIX_LDFLAGS_FOR_TARGET. This previously hasn't been a problem, as we
+also pass an explicit configure flag pointing to the target libffi,
+and so the only side-effect is a senseless -rpath flag.
 
-diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-index 2740b95986c9..a661f5f216c2 100644
---- a/pkgs/development/libraries/ncurses/default.nix
-+++ b/pkgs/development/libraries/ncurses/default.nix
-@@ -46,7 +46,13 @@ stdenv.mkDerivation rec {
-     ];
+ld.lld (rightly) does not recognize the -rpath flag when targeting
+Windows, however, so this causes build failures.
+---
+ pkgs/top-level/haskell-packages.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index c46a7f1bcd24..fac1d546832d 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -145,7 +145,6 @@ in {
+       inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
+       buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_12;
+       llvmPackages = pkgs.llvmPackages_12;
+-      libffi = pkgs.libffi;
+     };
  
-   # Only the C compiler, and explicitly not C++ compiler needs this flag on solaris:
--  CFLAGS = lib.optionalString stdenv.isSunOS "-D_XOPEN_SOURCE_EXTENDED";
-+  CFLAGS =
-+    # Only the C compiler, and explicitly not C++ compiler needs this flag on solaris:
-+    /**/ if stdenv.isSunOS then "-D_XOPEN_SOURCE_EXTENDED"
-+    # ucrt doesn't support X_OK to access() without this flag
-+    else if stdenv.hostPlatform.libc == "ucrt" then "-D__USE_MINGW_ACCESS"
-+    else "";
-+
- 
-   depsBuildBuild = [
-     buildPackages.stdenv.cc
+     ghcjs = compiler.ghcjs810;
