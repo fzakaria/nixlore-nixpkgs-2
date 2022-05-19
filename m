@@ -1,31 +1,30 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/43] CHOWTapeModel: mark broken on aarch64
-Date: Thu, 19 May 2022 21:04:14 +0000
-Message-ID: <173671.patch.859aa7da131e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/43] adwaita-qt: mark broken on Darwin since it doesn't build with qt514
+Date: Thu, 19 May 2022 21:04:15 +0000
+Message-ID: <173671.patch.70c66de14533@nixpkgs.nixlore.dev>
 In-Reply-To: <173671@nixpkgs.nixlore.dev>
 References: <173671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173671/commits/859aa7da131edfd6cad7fe8edd4495b171a50afc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173671/commits/70c66de145339a8c9ba02989644627041888bd69
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Darwin is still using qt514 instead of qt515.
 ---
- pkgs/applications/audio/CHOWTapeModel/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/data/themes/adwaita-qt/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/audio/CHOWTapeModel/default.nix b/pkgs/applications/audio/CHOWTapeModel/default.nix
-index 3eff818cca90..c36de2cb878d 100644
---- a/pkgs/applications/audio/CHOWTapeModel/default.nix
-+++ b/pkgs/applications/audio/CHOWTapeModel/default.nix
-@@ -74,5 +74,8 @@ stdenv.mkDerivation rec {
-     license = with licenses; [ gpl3Only ];
-     maintainers = with maintainers; [ magnetophon ];
-     platforms = platforms.linux;
-+    # error: 'vvtanh' was not declared in this scope; did you mean 'tanh'?
-+    # error: no matching function for call to 'juce::dsp::SIMDRegister<double>::SIMDRegister(xsimd::simd_batch_traits<xsimd::batch<double, 2> >::batch_bool_type)'
-+    broken = stdenv.isAarch64; # since 2021-12-27 on hydra (update to 2.10): https://hydra.nixos.org/build/162558991
+diff --git a/pkgs/data/themes/adwaita-qt/default.nix b/pkgs/data/themes/adwaita-qt/default.nix
+index 37cca06a69c3..869c9beb9b7c 100644
+--- a/pkgs/data/themes/adwaita-qt/default.nix
++++ b/pkgs/data/themes/adwaita-qt/default.nix
+@@ -53,5 +53,6 @@ mkDerivation rec {
+     license = licenses.gpl2Plus;
+     maintainers = teams.gnome.members ++ (with maintainers; [ ]);
+     platforms = platforms.all;
++    broken = stdenv.isDarwin; # broken since 2021-12-05 on hydra, broken until qt515 will be used for darwin
    };
  }
