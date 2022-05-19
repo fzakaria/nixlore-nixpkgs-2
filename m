@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_webkitgtk:_2.36.1_=E2=86=92_2.36.2?=
-Date: Thu, 19 May 2022 05:19:14 +0000
-Message-ID: <173529.merged.1652937554@nixpkgs.nixlore.dev>
-In-Reply-To: <173529@nixpkgs.nixlore.dev>
-References: <173529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferium: init at 4.1.1
+Date: Thu, 19 May 2022 05:20:27 +0000
+Message-ID: <173201.c1131212476@nixpkgs.nixlore.dev>
+In-Reply-To: <173201@nixpkgs.nixlore.dev>
+References: <173201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173529
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173201#issuecomment-1131212476
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0e8b9daf6d781a881ddfc1d580ce1f056d9a23e.
+Might wanna disable darwin for now: https://logs.nix.ci/?key=nixos/nixpkgs.173201&attempt_id=32174c2a-65e6-42a6-9c23-ded86d81f98d.
+
+E.g. by setting meta.platforms = lib.platforms.linux. Unless you plan to maintain darwin support or if someone volunteers.
