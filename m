@@ -1,15 +1,29 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mosquitto: add bind_interface listener option, fix assertion messages
-Date: Thu, 19 May 2022 09:14:52 +0000
-Message-ID: <172983.c1131448081@nixpkgs.nixlore.dev>
-In-Reply-To: <172983@nixpkgs.nixlore.dev>
-References: <172983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.phik: fix build
+Date: Thu, 19 May 2022 09:35:37 +0000
+Message-ID: <172751.rc876839660@nixpkgs.nixlore.dev>
+In-Reply-To: <172751.patch.29bfa538b65c@nixpkgs.nixlore.dev>
+References: <172751@nixpkgs.nixlore.dev> <172751.patch.29bfa538b65c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172983#issuecomment-1131448081
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172751#discussion_r876839660
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lilyball have you had the chance to test whether this fixes your problem?
+> diff --git a/pkgs/development/python-modules/phik/default.nix b/pkgs/development/python-modules/phik/default.nix
+> @@ -50,8 +52,11 @@ buildPythonPackage rec {
+> [...]
+>      ninja
+> +    scikit-build
+>    ];
+>  
+> +  pythonImportCheck = [ "phik" ];
+> +
+>    postInstall = ''
+>    rm -r $out/bin
+
+```suggestion
+    rm -r $out/bin
+```
