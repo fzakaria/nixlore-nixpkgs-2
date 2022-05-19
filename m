@@ -1,15 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghcjs: use exceptions-0.10.5 instead of missing 0.10.4
-Date: Thu, 19 May 2022 06:30:36 +0000
-Message-ID: <173523.merged.1652941836@nixpkgs.nixlore.dev>
-In-Reply-To: <173523@nixpkgs.nixlore.dev>
-References: <173523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Document that the staging branches may be restricted
+Date: Thu, 19 May 2022 06:31:58 +0000
+Message-ID: <173506.r978016089@nixpkgs.nixlore.dev>
+In-Reply-To: <173506@nixpkgs.nixlore.dev>
+References: <173506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173523
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173506#pullrequestreview-978016089
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40951f532dd74f38d754748d808b34e363b74976.
+Approved.
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
