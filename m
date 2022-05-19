@@ -1,60 +1,65 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] libqrtr-glib: only enable gtk-doc when not cross-compiling
-Date: Thu, 19 May 2022 10:52:26 +0000
-Message-ID: <173605.patch.bf64063fc306@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] mingw-w64: 9.0.0 -> 10.0.0
+Date: Thu, 19 May 2022 10:52:27 +0000
+Message-ID: <173605.patch.4447d4071bc6@nixpkgs.nixlore.dev>
 In-Reply-To: <173605@nixpkgs.nixlore.dev>
 References: <173605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173605/commits/bf64063fc306010857fccbf84a584544351a4621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173605/commits/4447d4071bc69e2e18aef96aa14fc0ec835fd5cd
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise this error is shown when cross-compiling:
-
-configure: WARNING:
-  You will not be able to create source packages with 'make dist'
-  because gtk-doc >= 1.0 is not found.
-checking for gtkdoc-check... gtkdoc-check.test
-checking for gtkdoc-check... /nix/store/c54j3jcj3cijg9kf54lcr94lsc09xd4r-gtk-doc-1.33.2/bin/gtkdoc-check
-checking for gtkdoc-rebase... /nix/store/c54j3jcj3cijg9kf54lcr94lsc09xd4r-gtk-doc-1.33.2/bin/gtkdoc-rebase
-checking for gtkdoc-mkpdf... /nix/store/c54j3jcj3cijg9kf54lcr94lsc09xd4r-gtk-doc-1.33.2/bin/gtkdoc-mkpdf
-checking whether to build gtk-doc documentation... yes
-configure: error:
-  You must have gtk-doc >= 1.0 installed to build documentation for
-  libqrtr-glib. Please install gtk-doc or disable building the
-  documentation by adding '--disable-gtk-doc' to './configure'.
-
-Also enable strictDeps to prevent future issues.
 ---
- pkgs/development/libraries/libqrtr-glib/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ .../os-specific/windows/mingw-w64/default.nix | 23 ++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libqrtr-glib/default.nix b/pkgs/development/libraries/libqrtr-glib/default.nix
-index 29097710a697..aefc61f1ccf7 100644
---- a/pkgs/development/libraries/libqrtr-glib/default.nix
-+++ b/pkgs/development/libraries/libqrtr-glib/default.nix
-@@ -20,6 +20,12 @@ stdenv.mkDerivation rec {
-     sha256 = "MNh5sq3m+PRh3vOmd3VdtcAji6v2iNXIPAOz5qvjXO4=";
+diff --git a/pkgs/os-specific/windows/mingw-w64/default.nix b/pkgs/os-specific/windows/mingw-w64/default.nix
+index 38293e65f70f..85527157eeaf 100644
+--- a/pkgs/os-specific/windows/mingw-w64/default.nix
++++ b/pkgs/os-specific/windows/mingw-w64/default.nix
+@@ -1,14 +1,31 @@
+ { lib, stdenv, windows, fetchurl }:
+ 
+ let
+-  version = "9.0.0";
++  version = "10.0.0";
++
++  knownArches = [ "32" "64" "arm32" "arm64" ];
++  enabledArch =
++    if stdenv.targetPlatform.isAarch32
++    then "arm32"
++    else if stdenv.targetPlatform.isAarch64
++    then "arm64"
++    else if stdenv.targetPlatform.isx86_32
++    then "32"
++    else if stdenv.targetPlatform.isx86_64
++    then "64"
++    else null;
++  archFlags =
++    if enabledArch == null
++    then [] # maybe autoconf will save us
++    else map (arch: lib.enableFeature (arch == enabledArch) "lib${arch}") knownArches;
++
+ in stdenv.mkDerivation {
+   pname = "mingw-w64";
+   inherit version;
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/mingw-w64/mingw-w64-v${version}.tar.bz2";
+-    sha256 = "10a15bi4lyfi0k0haj0klqambicwma6yi7vssgbz8prg815vja8r";
++    sha256 = "sha256-umtDCu1yxjo3aFMfaj/8Kw/eLFejslFFDc9ImolPCJQ=";
    };
  
-+  strictDeps = true;
-+
-+  depsBuildBuild = [
-+    pkg-config
-+  ];
-+
-   nativeBuildInputs = [
-     pkg-config
-     gobject-introspection
-@@ -32,7 +38,7 @@ stdenv.mkDerivation rec {
-     glib
-   ];
+   outputs = [ "out" "dev" ];
+@@ -16,7 +33,7 @@ in stdenv.mkDerivation {
+   configureFlags = [
+     "--enable-idl"
+     "--enable-secure-api"
+-  ];
++  ] ++ archFlags;
  
--  configureFlags = [
-+  configureFlags = lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [
-     "--enable-gtk-doc"
-   ];
+   enableParallelBuilding = true;
  
