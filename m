@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc922Binary: init at 9.2.2
-Date: Thu, 19 May 2022 17:47:52 +0000
-Message-ID: <168003.c1132008652@nixpkgs.nixlore.dev>
-In-Reply-To: <168003@nixpkgs.nixlore.dev>
-References: <168003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparrow: init at 1.6.4
+Date: Thu, 19 May 2022 19:17:12 +0000
+Message-ID: <167727.c1132107319@nixpkgs.nixlore.dev>
+In-Reply-To: <167727@nixpkgs.nixlore.dev>
+References: <167727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168003#issuecomment-1132008652
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167727#issuecomment-1132107319
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsMusl.haskell.packages.ghc922Binary.hscolour
+Can you please update this to Sparrow 1.6.4 please? I'll review immediately afterwards.
