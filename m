@@ -1,49 +1,46 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] e2fsprogs: patch for CVE-2022-1304
-Date: Thu, 19 May 2022 10:53:15 +0000
-Message-ID: <173605.patch.4abc8088b7c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] gtk4: patch fixing g-c-c crashes
+Date: Thu, 19 May 2022 10:53:16 +0000
+Message-ID: <173605.patch.5d15a099b94b@nixpkgs.nixlore.dev>
 In-Reply-To: <173605@nixpkgs.nixlore.dev>
 References: <173605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173605/commits/4abc8088b7c4c6c7d87a9b65ed10461bcdd85266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173605/commits/5d15a099b94be16ee619053ed6bcbddefd561a19
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did a basic smoke test of e2fsck.
 ---
- pkgs/tools/filesystems/e2fsprogs/default.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/gtk/4.x.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
-index d4c4738be751..7273d805a320 100644
---- a/pkgs/tools/filesystems/e2fsprogs/default.nix
-+++ b/pkgs/tools/filesystems/e2fsprogs/default.nix
-@@ -23,15 +23,20 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals stdenv.isLinux [ fuse ];
+diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
+index e59e471a51eb..a93459c1f874 100644
+--- a/pkgs/development/libraries/gtk/4.x.nix
++++ b/pkgs/development/libraries/gtk/4.x.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , substituteAll
+ , fetchurl
++, fetchpatch
+ , pkg-config
+ , gettext
+ , graphene
+@@ -77,6 +78,15 @@ stdenv.mkDerivation rec {
+     sha256 = "pXrNDkSCmBcA/fhllsdBPLYe9H915HR/2oCegjG42Ww=";
+   };
  
-   # Only use glibc's __GNUC_PREREQ(X,Y) (checks if compiler is gcc version >= X.Y) when using glibc
--  patches = if stdenv.hostPlatform.libc == "glibc" then null
--    else [
--      (fetchpatch {
 +  patches = [
++    # Fix GNOME Control Center crash.
++    # https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/4670
 +    (fetchpatch {
-+      name = "CVE-2022-1304.patch";
-+      url = "https://git.kernel.org/pub/scm/fs/ext2/e2fsprogs.git/patch/?id=ab51d587bb9b229b1fade1afd02e1574c1ba5c76";
-+      sha256 = "sha256-YEEow34/81NBOc6F6FS6i505FCQ7GHeIz0a0qWNs7Fg=";
-+    })
-+  ] ++ lib.optionals (stdenv.hostPlatform.libc == "glibc") [
-+    (fetchpatch {
-       url = "https://raw.githubusercontent.com/void-linux/void-packages/9583597eb3e6e6b33f61dbc615d511ce030bc443/srcpkgs/e2fsprogs/patches/fix-glibcism.patch";
-       sha256 = "1gfcsr0i3q8q2f0lqza8na0iy4l4p3cbii51ds6zmj0y4hz2dwhb";
-       excludes = [ "lib/ext2fs/hashmap.h" ];
-       extraPrefix = "";
--      })
--    ];
++      url = "https://gitlab.gnome.org/GNOME/gtk/-/commit/ae0166973795e750f08b89f9f0ef974d7ac48bc7.patch";
++      sha256 = "qPOplocE+RcTFIEveJe8YLKiUpe7o6CiA834rZpS0Fs=";
 +    })
 +  ];
- 
-   postPatch = ''
-     # Remove six failing tests
++
+   nativeBuildInputs = [
+     gettext
+     gobject-introspection
