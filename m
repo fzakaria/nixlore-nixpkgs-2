@@ -1,30 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] SDL_compat: init at 1.2.52
-Date: Thu, 19 May 2022 12:59:02 +0000
-Message-ID: <172299.rc877024039@nixpkgs.nixlore.dev>
-In-Reply-To: <172299.patch.6bfcd51c8a1d@nixpkgs.nixlore.dev>
-References: <172299@nixpkgs.nixlore.dev> <172299.patch.6bfcd51c8a1d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/99] Fix broken CMake-generated pkg-config files
+Date: Thu, 19 May 2022 13:38:18 +0000
+Message-ID: <172150.rc877067761@nixpkgs.nixlore.dev>
+In-Reply-To: <172150.rc877011611@nixpkgs.nixlore.dev>
+References: <172150@nixpkgs.nixlore.dev> <172150.rc877011611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172299#discussion_r877024039
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150#discussion_r877067761
+X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/rott/default.nix b/pkgs/games/rott/default.nix
-> @@ -1,5 +1,26 @@
+> diff --git a/pkgs/development/libraries/drumstick/default.nix b/pkgs/development/libraries/drumstick/default.nix
+> @@ -18,6 +18,20 @@ stdenv.mkDerivation rec {
 > [...]
-> +}:
->  
-> +let
-> +  # Allow the game to be launched from a user's PATH and load the game data from the user's home directory.
-> +  launcher = writeShellScript "rott" ''
-> +    set -eEuo pipefail
-> +    dir=$HOME/.rott/data
-> +    test -e $dir || mkdir -p $dir
+> +      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
+> +      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
+> +    substituteInPlace drumstick-rt.pc.in \
+> +      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
+> +      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
+> +    substituteInPlace drumstick-widgets.pc.in \
+> +      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
+> +      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
 
-```suggestion
-mkdir -p $dir
-```
-``mkdir -p`` shouldn't fail if the directory exists and noop.
+(For this package specifically the fix is already committed and upstream promised a release soon so I’ll try and wait for that.)
