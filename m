@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 114: zoneminder-1.36.10: 1 advisory [9.8]
-Date: Thu, 19 May 2022 17:37:32 +0000
-Message-ID: <172530.closed.1652981852@nixpkgs.nixlore.dev>
-In-Reply-To: <172530@nixpkgs.nixlore.dev>
-References: <172530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rt-tests: init at 2.3
+Date: Thu, 19 May 2022 18:28:46 +0000
+Message-ID: <172330.c1132055724@nixpkgs.nixlore.dev>
+In-Reply-To: <172330@nixpkgs.nixlore.dev>
+References: <172330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172530
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172330#issuecomment-1132055724
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This breaks the unstable-small channel, because it contains an unquoted url
