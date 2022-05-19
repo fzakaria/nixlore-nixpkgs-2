@@ -1,15 +1,20 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update kittywitch's name, email and keys
-Date: Thu, 19 May 2022 21:21:51 +0000
-Message-ID: <173663.merged.1652995311@nixpkgs.nixlore.dev>
-In-Reply-To: <173663@nixpkgs.nixlore.dev>
-References: <173663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformio: 5.2.5 -> 6.0.1
+Date: Thu, 19 May 2022 21:26:03 +0000
+Message-ID: <173670.c1132221665@nixpkgs.nixlore.dev>
+In-Reply-To: <173670@nixpkgs.nixlore.dev>
+References: <173670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173663
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173670#issuecomment-1132221665
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35de448c4530c562bfd0d1c2a2d0bf76d1d4e468.
+Result of `nixpkgs-review pr 173670` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- esphome
+- platformio
