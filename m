@@ -1,40 +1,35 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/43] blender: mark broken on all darwins
-Date: Thu, 19 May 2022 21:04:43 +0000
-Message-ID: <173671.patch.117ee3af2ac6@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/43] tippecanoe: mark broken on darwin as well
+Date: Thu, 19 May 2022 21:04:44 +0000
+Message-ID: <173671.patch.c312ae98a15a@nixpkgs.nixlore.dev>
 In-Reply-To: <173671@nixpkgs.nixlore.dev>
 References: <173671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173671/commits/117ee3af2ac60518c7ecb80e08b0a058542f598b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173671/commits/c312ae98a15aef70ba7eedbbd66c31fb8d705759
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/blender/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/tippecanoe/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-index f6d8bf747ac5..4aceeeb9e355 100644
---- a/pkgs/applications/misc/blender/default.nix
-+++ b/pkgs/applications/misc/blender/default.nix
-@@ -159,6 +159,8 @@ stdenv.mkDerivation rec {
-   '';
+diff --git a/pkgs/applications/misc/tippecanoe/default.nix b/pkgs/applications/misc/tippecanoe/default.nix
+index 9aeb726e5c2c..e92636bad20f 100644
+--- a/pkgs/applications/misc/tippecanoe/default.nix
++++ b/pkgs/applications/misc/tippecanoe/default.nix
+@@ -20,11 +20,11 @@ stdenv.mkDerivation rec {
+   doCheck = true;
  
    meta = with lib; {
-+    # darwin.patch doesn't apply anymore, needs update
-+    broken = stdenv.isDarwin;
-     description = "3D Creation/Animation/Publishing System";
-     homepage = "https://www.blender.org";
-     # They comment two licenses: GPLv2 and Blender License, but they
-@@ -166,8 +168,6 @@ stdenv.mkDerivation rec {
-     # OptiX, enabled with cudaSupport, is non-free.
-     license = with licenses; [ gpl2Plus ] ++ optional cudaSupport unfree;
-     platforms = [ "x86_64-linux" "x86_64-darwin" ];
--    # darwin.patch doesn't apply anymore, might need update
--    broken = (stdenv.isDarwin && stdenv.isx86_64);
-     maintainers = with maintainers; [ goibhniu veprbl ];
++    broken = stdenv.isDarwin || stdenv.isAarch64;
+     description = "Build vector tilesets from large collections of GeoJSON features";
+     homepage = "https://github.com/mapbox/tippecanoe";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ sikmir ];
+     platforms = with platforms; linux ++ darwin;
+-    broken = stdenv.hostPlatform.isAarch64;
    };
  }
