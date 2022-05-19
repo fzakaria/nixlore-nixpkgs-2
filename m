@@ -1,23 +1,19 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heisenbridge: 1.12.0 -> 1.13.0
-Date: Thu, 19 May 2022 20:50:08 +0000
-Message-ID: <173639.r979248914@nixpkgs.nixlore.dev>
-In-Reply-To: <173639@nixpkgs.nixlore.dev>
-References: <173639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wordpress: Add wordpressPackages
+Date: Thu, 19 May 2022 20:54:03 +0000
+Message-ID: <173622.rc877532663@nixpkgs.nixlore.dev>
+In-Reply-To: <173622@nixpkgs.nixlore.dev>
+References: <173622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173639#pullrequestreview-979248914
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173622#discussion_r877532663
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/web-apps/wordpress/packages/wordplress-plugins.json b/pkgs/servers/web-apps/wordpress/packages/wordplress-plugins.json
+> @@ -0,0 +1,21 @@
+> +[
 
-Result of `nixpkgs-review pr 173639` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- heisenbridge
-
-Reviewed-by: sumnerevans <sumnerevans@users.noreply.github.com>
+typo in filename
