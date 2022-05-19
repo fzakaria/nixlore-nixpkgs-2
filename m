@@ -1,12 +1,12 @@
 From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kitty: 0.24.4 -> 0.25.0
-Date: Thu, 19 May 2022 08:30:10 +0000
-Message-ID: <170545.c1131399015@nixpkgs.nixlore.dev>
+Date: Thu, 19 May 2022 09:35:25 +0000
+Message-ID: <170545.c1131469696@nixpkgs.nixlore.dev>
 In-Reply-To: <170545@nixpkgs.nixlore.dev>
 References: <170545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170545#issuecomment-1131399015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170545#issuecomment-1131469696
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
