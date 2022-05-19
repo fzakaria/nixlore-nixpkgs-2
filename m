@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libsForQt5.plasmaMobileGear: 21.08 -> 22.04
-Date: Tue, 17 May 2022 18:23:35 +0000
-Message-ID: <153329.merged.1652811815@nixpkgs.nixlore.dev>
-In-Reply-To: <153329@nixpkgs.nixlore.dev>
-References: <153329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bird-lg : add package and create service
+Date: Thu, 19 May 2022 00:40:01 +0000
+Message-ID: <153481.rc876488497@nixpkgs.nixlore.dev>
+In-Reply-To: <153481.patch.0f63bd3ba84c@nixpkgs.nixlore.dev>
+References: <153481@nixpkgs.nixlore.dev> <153481.patch.0f63bd3ba84c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153329
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153481#discussion_r876488497
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1550635eaaf53ebcf26dd58ed217ce8bedfb6302.
+> diff --git a/nixos/modules/services/networking/bird-lg.nix b/nixos/modules/services/networking/bird-lg.nix
+> @@ -0,0 +1,269 @@
+> [...]
+> +      group = mkOption {
+> +        type = types.str;
+> +        default = "bird-lg";
+> +        description = "Group to run the service.";
+> +      };
+> +
+> +      frontend = {
+> +        enable = mkEnableOption "Bird Looking Glass Frontend Webserver";
+
+Is the idea to put this behind a reverse proxy?
