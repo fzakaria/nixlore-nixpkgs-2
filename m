@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "JCoMcL" <JCoMcL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_networkmanager:_1.36.4_=E2=86=92_1.38.0?=
-Date: Thu, 19 May 2022 07:57:57 +0000
-Message-ID: <173195.merged.1652947077@nixpkgs.nixlore.dev>
-In-Reply-To: <173195@nixpkgs.nixlore.dev>
-References: <173195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cgal: init at unstable-20220516
+Date: Thu, 19 May 2022 08:08:10 +0000
+Message-ID: <173278.c1131376831@nixpkgs.nixlore.dev>
+In-Reply-To: <173278@nixpkgs.nixlore.dev>
+References: <173278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173195
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173278#issuecomment-1131376831
+X-GitHub-Login: JCoMcL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6475fd2fd6c0967ad6668e23a28ab15b59da6f46.
+Fair enough, I think that's everything
