@@ -1,15 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lab: 0.24.0 -> 0.25.0
-Date: Thu, 19 May 2022 09:19:05 +0000
-Message-ID: <173562.merged.1652951945@nixpkgs.nixlore.dev>
-In-Reply-To: <173562@nixpkgs.nixlore.dev>
-References: <173562@nixpkgs.nixlore.dev>
+Subject: libffi: test fails on riscv64 hardware
+Date: Thu, 19 May 2022 09:24:05 +0000
+Message-ID: <173590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173562
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173590
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5da52e7834f1eb5e0a685cedbac635c5b475538.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build ``libffi`` on riscv64 hardware (not sure if QEMU applies)
+
+### Build log
+https://gist.github.com/Madouura/949d61a944a1857898abb68807e0f1b3
+
+### Additional context
+#168826
+https://github.com/libffi/libffi/issues/714
+
+### Notify maintainers
+
+@matthewbauer
+
+### Metadata
+ - system: `"riscv64-linux"`
+ - host os: `Linux 5.17.5, NixOS, 22.05 (Quokka), 22.05pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.0`
+ - channels(root): `"nixos"`
+ - channels(nixos): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/173590
