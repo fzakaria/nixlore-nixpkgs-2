@@ -1,28 +1,16 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apitrace: 7.1-572-g26966134 -> 11.0
-Date: Mon, 16 May 2022 12:32:20 +0000
-Message-ID: <164600.c1127615139@nixpkgs.nixlore.dev>
-In-Reply-To: <164600@nixpkgs.nixlore.dev>
-References: <164600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchurl: Allow passing curl options with spaces
+Date: Thu, 19 May 2022 21:54:13 +0000
+Message-ID: <164662.c1132241992@nixpkgs.nixlore.dev>
+In-Reply-To: <164662@nixpkgs.nixlore.dev>
+References: <164662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164600#issuecomment-1127615139
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164662#issuecomment-1132241992
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there is a hash mismatch:
-```
-error: hash mismatch in fixed-output derivation '/nix/store/hacj047x2i8m6v7w3a59w5wrnsahyc04-source.drv':
-         specified: sha256-90Dx1gk2uqXUDHaaaQFMLHB9NAM2yBruGX1AD9OStVA=
-            got:    sha256-DFu8Hm2gjpaIqx+MGnxsT77ecTa0XtwiXJABnE9AbiI=
-```
-and I also got a problem with the ./glibc-2.34-compat.patch
-```
-patching sources
-applying patch /nix/store/9yb61256pdx1l412jghys3lid31j4hxm-glibc-2.34-compat.patch
-patching file wrappers/dlsym.cpp
-Hunk #1 FAILED at 34.
-1 out of 1 hunk FAILED -- saving rejects to file wrappers/dlsym.cpp.rej
-```
+Could you add a test using [`testers.invalidateFetcherByDrvHash`](https://nixos.org/manual/nixpkgs/unstable/#tester-invalidateFetcherByDrvHash)?
+The entrypoint for such tests is in `pkgs/test/default.nix`.
