@@ -1,21 +1,27 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] persistent-evdev: init at unstable-2022-01-14
-Date: Wed, 18 May 2022 21:52:22 +0000
-Message-ID: <163226.rc876411918@nixpkgs.nixlore.dev>
-In-Reply-To: <163226.patch.3f1ec25f902b@nixpkgs.nixlore.dev>
-References: <163226@nixpkgs.nixlore.dev> <163226.patch.3f1ec25f902b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pulumi: init at 3.25.1
+Date: Thu, 19 May 2022 14:58:43 +0000
+Message-ID: <163062.rc877178434@nixpkgs.nixlore.dev>
+In-Reply-To: <163062.rc836438274@nixpkgs.nixlore.dev>
+References: <163062@nixpkgs.nixlore.dev> <163062.rc836438274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163226#discussion_r876411918
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163062#discussion_r877178434
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/persistent-evdev.nix b/nixos/modules/services/misc/persistent-evdev.nix
-> @@ -0,0 +1,64 @@
-> +{ config, lib, pkgs, ... }:
+> diff --git a/pkgs/development/python-modules/pulumi/default.nix b/pkgs/development/python-modules/pulumi/default.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +      --replace '$(shell cd ../../ && pulumictl get version --language python)' '${version}'
 > +
-> +with lib;
+> +    substituteInPlace ../requirements.txt \
+> +      --replace 'pylint==2.10.2' 'pylint>=2.10.2'
+> +
+> +    substituteInPlace setup.py \
+> +      --replace "$" "" \
+> +      --replace "{VERSION}" "${version}"
 
-Please try to avoid this: https://nix.dev/anti-patterns/language#with-attrset-expression
+I dont think this is valid anymore
