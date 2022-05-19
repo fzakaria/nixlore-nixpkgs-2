@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.icontract: init at 2.6.1
-Date: Thu, 19 May 2022 16:32:41 +0000
-Message-ID: <173140.c1131937351@nixpkgs.nixlore.dev>
-In-Reply-To: <173140@nixpkgs.nixlore.dev>
-References: <173140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.deal: init at 4.23.3
+Date: Thu, 19 May 2022 16:32:42 +0000
+Message-ID: <173141.c1131937373@nixpkgs.nixlore.dev>
+In-Reply-To: <173141@nixpkgs.nixlore.dev>
+References: <173141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173140#issuecomment-1131937351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173141#issuecomment-1131937373
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
