@@ -1,17 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ants: unbreak build with gcc stdenv
-Date: Thu, 19 May 2022 20:23:44 +0000
-Message-ID: <173305.r979218022@nixpkgs.nixlore.dev>
+Date: Thu, 19 May 2022 20:24:06 +0000
+Message-ID: <173305.merged.1652991846@nixpkgs.nixlore.dev>
 In-Reply-To: <173305@nixpkgs.nixlore.dev>
 References: <173305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173305#pullrequestreview-979218022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173305
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Merged into master as aec48af439d69dbde35e3141d5980bc8804d518d.
