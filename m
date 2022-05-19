@@ -1,82 +1,96 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] wrapCCWith: structured argument for wrapper flags
-Date: Thu, 19 May 2022 10:52:21 +0000
-Message-ID: <173605.patch.89a0dd24143b@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] llvm-14: use nixSupport arguments with wrapCCWith
+Date: Thu, 19 May 2022 10:52:22 +0000
+Message-ID: <173605.patch.ff802de61e44@nixpkgs.nixlore.dev>
 In-Reply-To: <173605@nixpkgs.nixlore.dev>
 References: <173605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173605/commits/89a0dd24143b3f604451ad2f31c27faf3e274b88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173605/commits/ff802de61e44ab70363d245c251ec2b427def6b5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Take a "nixSupport" argument that is an attrset of lists to append
-to "$out/nix-support/${name}" where name is the name of the
-attribute. This attrset is available from the passthru of the
-wrapped compiler.
-
-This is an alternative to imperatively issuing flags with
-extraBuildCommands and makes it possible to append or filter
-flags with an override.
 ---
- pkgs/build-support/cc-wrapper/default.nix | 9 ++++++++-
- pkgs/top-level/all-packages.nix           | 3 ++-
- 2 files changed, 10 insertions(+), 2 deletions(-)
+ .../development/compilers/llvm/14/default.nix | 46 ++++++++++---------
+ 1 file changed, 24 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 3738f628b187..ac6257220fd1 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -14,6 +14,7 @@
- , nativeTools, noLibc ? false, nativeLibc, nativePrefix ? ""
- , propagateDoc ? cc != null && cc ? man
- , extraTools ? [], extraPackages ? [], extraBuildCommands ? ""
-+, nixSupport ? {}
- , isGNU ? false, isClang ? cc.isClang or false, gnugrep ? null
- , buildPackages ? {}
- , libcxx ? null
-@@ -155,6 +156,8 @@ stdenv.mkDerivation {
-             (setenv "NIX_CFLAGS_COMPILE_${suffixSalt}" (concat (getenv "NIX_CFLAGS_COMPILE_${suffixSalt}") " -isystem " arg "/include"))))
-         '(${concatStringsSep " " (map (pkg: "\"${pkg}\"") pkgs)}))
-     '';
-+
-+    inherit nixSupport;
-   };
+diff --git a/pkgs/development/compilers/llvm/14/default.nix b/pkgs/development/compilers/llvm/14/default.nix
+index 4e5e85684a2a..b18b558d5b8e 100644
+--- a/pkgs/development/compilers/llvm/14/default.nix
++++ b/pkgs/development/compilers/llvm/14/default.nix
+@@ -158,16 +158,17 @@ let
+       ] ++ lib.optionals (!stdenv.targetPlatform.isWasm) [
+         targetLlvmLibraries.libunwind
+       ];
+-      extraBuildCommands = ''
+-        echo "-rtlib=compiler-rt -Wno-unused-command-line-argument" >> $out/nix-support/cc-cflags
+-        echo "-B${targetLlvmLibraries.compiler-rt}/lib" >> $out/nix-support/cc-cflags
+-      '' + lib.optionalString (!stdenv.targetPlatform.isWasm) ''
+-        echo "--unwindlib=libunwind" >> $out/nix-support/cc-cflags
+-      '' + lib.optionalString (!stdenv.targetPlatform.isWasm && stdenv.targetPlatform.useLLVM or false) ''
+-        echo "-lunwind" >> $out/nix-support/cc-ldflags
+-      '' + lib.optionalString stdenv.targetPlatform.isWasm ''
+-        echo "-fno-exceptions" >> $out/nix-support/cc-cflags
+-      '' + mkExtraBuildCommands cc;
++      extraBuildCommands = mkExtraBuildCommands cc;
++      nixSupport.cc-cflags =
++        [ "-rtlib=compiler-rt"
++          "-Wno-unused-command-line-argument"
++          "-B${targetLlvmLibraries.compiler-rt}/lib"
++        ]
++        ++ lib.optional (!stdenv.targetPlatform.isWasm) "--unwindlib=libunwind"
++        ++ lib.optional
++          (!stdenv.targetPlatform.isWasm && stdenv.targetPlatform.useLLVM or false)
++          "-lunwind"
++        ++ lib.optional stdenv.targetPlatform.isWasm "-fno-exceptions";
+     };
  
-   dontBuild = true;
-@@ -521,7 +524,11 @@ stdenv.mkDerivation {
-     ##
-     ## Extra custom steps
-     ##
--    + extraBuildCommands;
-+    + extraBuildCommands
-+    + lib.strings.concatStringsSep "; "
-+      (lib.attrsets.mapAttrsToList
-+        (name: value: "echo ${toString value} >> $out/nix-support/${name}")
-+        nixSupport);
+     clangNoLibcxx = wrapCCWith rec {
+@@ -177,11 +178,12 @@ let
+       extraPackages = [
+         targetLlvmLibraries.compiler-rt
+       ];
+-      extraBuildCommands = ''
+-        echo "-rtlib=compiler-rt" >> $out/nix-support/cc-cflags
+-        echo "-B${targetLlvmLibraries.compiler-rt}/lib" >> $out/nix-support/cc-cflags
+-        echo "-nostdlib++" >> $out/nix-support/cc-cflags
+-      '' + mkExtraBuildCommands cc;
++      extraBuildCommands = mkExtraBuildCommands cc;
++      nixSupport.cc-cflags = [
++        "-rtlib=compiler-rt"
++        "-B${targetLlvmLibraries.compiler-rt}/lib"
++        "-nostdlib++"
++      ];
+     };
  
-   inherit expand-response-params;
+     clangNoLibc = wrapCCWith rec {
+@@ -191,10 +193,11 @@ let
+       extraPackages = [
+         targetLlvmLibraries.compiler-rt
+       ];
+-      extraBuildCommands = ''
+-        echo "-rtlib=compiler-rt" >> $out/nix-support/cc-cflags
+-        echo "-B${targetLlvmLibraries.compiler-rt}/lib" >> $out/nix-support/cc-cflags
+-      '' + mkExtraBuildCommands cc;
++      extraBuildCommands = mkExtraBuildCommands cc;
++      nixSupport.cc-cflags = [
++        "-rtlib=compiler-rt"
++        "-B${targetLlvmLibraries.compiler-rt}/lib"
++      ];
+     };
  
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e665d0bdc23d..cc3872f7bf89 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13932,6 +13932,7 @@ with pkgs;
-       # default.
-       libcxx ? null
-     , extraPackages ? lib.optional (cc.isGNU or false && stdenv.targetPlatform.isMinGW) threadsCross
-+    , nixSupport ? {}
-     , ...
-     } @ extraArgs:
-       callPackage ../build-support/cc-wrapper (let self = {
-@@ -13943,7 +13944,7 @@ with pkgs;
-     isGNU = cc.isGNU or false;
-     isClang = cc.isClang or false;
+     clangNoCompilerRt = wrapCCWith rec {
+@@ -202,9 +205,8 @@ let
+       libcxx = null;
+       bintools = bintoolsNoLibc';
+       extraPackages = [ ];
+-      extraBuildCommands = ''
+-        echo "-nostartfiles" >> $out/nix-support/cc-cflags
+-      '' + mkExtraBuildCommands0 cc;
++      extraBuildCommands = mkExtraBuildCommands0 cc;
++      nixSupport.cc-cflags = [ "-nostartfiles" ];
+     };
  
--    inherit cc bintools libc libcxx extraPackages zlib;
-+    inherit cc bintools libc libcxx extraPackages nixSupport zlib;
-   } // extraArgs; in self);
- 
-   wrapCC = cc: wrapCCWith {
+     clangNoCompilerRtWithLibc = wrapCCWith rec {
