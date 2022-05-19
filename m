@@ -1,90 +1,59 @@
-From: "linsui" <linsui555@gmail.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crow-translate: 2.9.5 -> 2.9.8
-Date: Thu, 19 May 2022 13:36:58 +0000
-Message-ID: <173620.patch.8a5e2c9a2312@nixpkgs.nixlore.dev>
-In-Reply-To: <173620@nixpkgs.nixlore.dev>
-References: <173620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clamav: Fix CLI clamav programs not finding configuration files
+Date: Thu, 19 May 2022 13:41:14 +0000
+Message-ID: <173619.c1131707744@nixpkgs.nixlore.dev>
+In-Reply-To: <173619@nixpkgs.nixlore.dev>
+References: <173619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173620/commits/8a5e2c9a231256bfaa30618900bd06819876b3b7
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173619#issuecomment-1131707744
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/crow-translate/default.nix           | 36 ++++++++++---------
- 1 file changed, 19 insertions(+), 17 deletions(-)
+EDIT:
+Ah, from `clamdscan --help`, the `--fdpass` option fixes it.
+```
+    --fdpass                           Pass filedescriptor to clamd (useful if clamd is running as a different user)
+    --stream                           Force streaming files to clamd (for debugging and unit testing)
+```
+```
+/tmp at 14:44:15 zsh
+❯ clamdscan --fdpass hello.txt
+/tmp/hello.txt: OK
 
-diff --git a/pkgs/applications/misc/crow-translate/default.nix b/pkgs/applications/misc/crow-translate/default.nix
-index 09a7595765d9..dfd072fa5d92 100644
---- a/pkgs/applications/misc/crow-translate/default.nix
-+++ b/pkgs/applications/misc/crow-translate/default.nix
-@@ -1,11 +1,11 @@
- { lib
- , stdenv
--, nix-update-script
--, fetchFromGitHub
-+, fetchzip
- , substituteAll
- , cmake
- , extra-cmake-modules
- , qttools
-+, kwayland
- , leptonica
- , tesseract4
- , qtmultimedia
-@@ -16,14 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "crow-translate";
--  version = "2.9.5";
-+  version = "2.9.8";
- 
--  src = fetchFromGitHub {
--    owner = "crow-translate";
--    repo = pname;
--    rev = version;
--    sha256 = "sha256-AzwJJ85vxXsc0+W3QM8citN5f0AD6APQVd9628cfLgI=";
--    fetchSubmodules = true;
-+  src = fetchzip {
-+    url = "https://github.com/${pname}/${pname}/releases/download/${version}/${pname}-${version}-source.tar.gz";
-+    hash = "sha256-ZqiQVpKwGpglSc05Y1r6uScZyG4qnklPXqTGKxpS3f8=";
-   };
- 
-   patches = [
-@@ -34,21 +31,26 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
--  nativeBuildInputs = [ cmake extra-cmake-modules qttools wrapQtAppsHook ];
-+  nativeBuildInputs = [
-+    cmake
-+    extra-cmake-modules
-+    qttools
-+    wrapQtAppsHook
-+  ];
- 
--  buildInputs = [ leptonica tesseract4 qtmultimedia qtx11extras ];
-+  buildInputs = [
-+    kwayland
-+    leptonica
-+    tesseract4
-+    qtmultimedia
-+    qtx11extras
-+  ];
- 
-   postInstall = ''
-     substituteInPlace $out/share/applications/io.crow_translate.CrowTranslate.desktop \
-       --replace "Exec=qdbus" "Exec=${lib.getBin qttools}/bin/qdbus"
-   '';
- 
--  passthru = {
--    updateScript = nix-update-script {
--      attrPath = pname;
--    };
--  };
--
-   meta = with lib; {
-     description = "A simple and lightweight translator that allows to translate and speak text using Google, Yandex and Bing";
-     homepage = "https://crow-translate.github.io/";
+----------- SCAN SUMMARY -----------
+Infected files: 0
+Time: 0.000 sec (0 m 0 s)
+Start Date: 2022:05:19 14:44:16
+End Date:   2022:05:19 14:44:16
+```
+-------
+
+For some reason, `clamdscan` is unhappy about being able to access files, I suspect this is due to running under the `clamav` user maybe? But creating a file under the `clamav` user (still in `/tmp`) has the same problem.
+```
+❯ echo 'Hello, world' > hello.txt
+
+/tmp at 14:39:02 zsh
+❯ clamdscan hello.txt
+/tmp/hello.txt: File path check failure: No such file or directory. ERROR
+/tmp/hello.txt: File path check failure: No such file or directory. ERROR
+
+----------- SCAN SUMMARY -----------
+Infected files: 0
+Total errors: 2
+Time: 0.000 sec (0 m 0 s)
+Start Date: 2022:05:19 14:39:03
+End Date:   2022:05:19 14:39:03
+
+/tmp at 14:39:03 ✖ 2 zsh
+❯ clamdscan --stream hello.txt
+/tmp/hello.txt: OK
+
+----------- SCAN SUMMARY -----------
+Infected files: 0
+Time: 0.000 sec (0 m 0 s)
+Start Date: 2022:05:19 14:39:05
+End Date:   2022:05:19 14:39:05
+```
