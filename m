@@ -1,23 +1,29 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "muscaln" <muscaln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] SDL_compat: init at 1.2.52
-Date: Thu, 19 May 2022 09:52:08 +0000
-Message-ID: <172299.rc876856093@nixpkgs.nixlore.dev>
-In-Reply-To: <172299.rc872509404@nixpkgs.nixlore.dev>
-References: <172299@nixpkgs.nixlore.dev> <172299.rc872509404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rt-tests: init at 2.3
+Date: Thu, 19 May 2022 11:22:00 +0000
+Message-ID: <172330.rc876934890@nixpkgs.nixlore.dev>
+In-Reply-To: <172330.patch.cd309d3d845f@nixpkgs.nixlore.dev>
+References: <172330@nixpkgs.nixlore.dev> <172330.patch.cd309d3d845f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172299#discussion_r876856093
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172330#discussion_r876934890
+X-GitHub-Login: muscaln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20418,13 +20418,17 @@ with pkgs;
->      autoreconfHook = buildPackages.autoreconfHook269;
->    };
->  
-> -  SDL = callPackage ../development/libraries/SDL ({
-> +  SDL_classic = callPackage ../development/libraries/SDL ({
+> diff --git a/pkgs/os-specific/linux/rt-tests/default.nix b/pkgs/os-specific/linux/rt-tests/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    url = "https://git.kernel.org/pub/scm/utils/rt-tests/rt-tests.git/snapshot/${pname}-${version}.tar.gz";
+> +    sha256 = "Q+rNdpRdsmW2gcsrfwg12EzpvO6qlEP/Mb/OWQMNmr8=";
+> +  };
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  buildInputs = [ numactl python3 ];
+> +
+> +  makeFlags = [ "prefix=$(out)" "DESTDIR=" "PYLIB=$(out)/${pkgs.python3.sitePackages}" ];
 
-classic is how upstream refers to it. Additionally, `SDL_compat` is *also* SDL v1.
+```suggestion
+  makeFlags = [ "prefix=$(out)" "DESTDIR=" "PYLIB=$(out)/${python3.sitePackages}" ];
+```
