@@ -1,42 +1,60 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] gdb: fix w/musl, touchup postPatch expr
-Date: Thu, 19 May 2022 10:52:25 +0000
-Message-ID: <173605.patch.cd1d65cfc1cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] libqrtr-glib: only enable gtk-doc when not cross-compiling
+Date: Thu, 19 May 2022 10:52:26 +0000
+Message-ID: <173605.patch.bf64063fc306@nixpkgs.nixlore.dev>
 In-Reply-To: <173605@nixpkgs.nixlore.dev>
 References: <173605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173605/commits/cd1d65cfc1cf96049488ee2139b5e73563109c84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173605/commits/bf64063fc306010857fccbf84a584544351a4621
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Take advantage of the bump and drop the if/null construct for optionalString.
----
- pkgs/development/tools/misc/gdb/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Otherwise this error is shown when cross-compiling:
 
-diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
-index bc760f79be91..f2dd043b14ad 100644
---- a/pkgs/development/tools/misc/gdb/default.nix
-+++ b/pkgs/development/tools/misc/gdb/default.nix
-@@ -35,12 +35,15 @@ stdenv.mkDerivation rec {
-     hash = "sha256-DheTv48rVNU/Rt6oTM/URvSPgbKXsoxPf8AXuBjWn+0=";
+configure: WARNING:
+  You will not be able to create source packages with 'make dist'
+  because gtk-doc >= 1.0 is not found.
+checking for gtkdoc-check... gtkdoc-check.test
+checking for gtkdoc-check... /nix/store/c54j3jcj3cijg9kf54lcr94lsc09xd4r-gtk-doc-1.33.2/bin/gtkdoc-check
+checking for gtkdoc-rebase... /nix/store/c54j3jcj3cijg9kf54lcr94lsc09xd4r-gtk-doc-1.33.2/bin/gtkdoc-rebase
+checking for gtkdoc-mkpdf... /nix/store/c54j3jcj3cijg9kf54lcr94lsc09xd4r-gtk-doc-1.33.2/bin/gtkdoc-mkpdf
+checking whether to build gtk-doc documentation... yes
+configure: error:
+  You must have gtk-doc >= 1.0 installed to build documentation for
+  libqrtr-glib. Please install gtk-doc or disable building the
+  documentation by adding '--disable-gtk-doc' to './configure'.
+
+Also enable strictDeps to prevent future issues.
+---
+ pkgs/development/libraries/libqrtr-glib/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libqrtr-glib/default.nix b/pkgs/development/libraries/libqrtr-glib/default.nix
+index 29097710a697..aefc61f1ccf7 100644
+--- a/pkgs/development/libraries/libqrtr-glib/default.nix
++++ b/pkgs/development/libraries/libqrtr-glib/default.nix
+@@ -20,6 +20,12 @@ stdenv.mkDerivation rec {
+     sha256 = "MNh5sq3m+PRh3vOmd3VdtcAji6v2iNXIPAOz5qvjXO4=";
    };
  
--  postPatch = if stdenv.isDarwin then ''
-+  postPatch = lib.optionalString stdenv.isDarwin ''
-     substituteInPlace gdb/darwin-nat.c \
-       --replace '#include "bfd/mach-o.h"' '#include "mach-o.h"'
--  '' else if stdenv.hostPlatform.isMusl then ''
-+  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
-+    substituteInPlace sim/erc32/erc32.c  --replace sys/fcntl.h fcntl.h
-+    substituteInPlace sim/erc32/interf.c  --replace sys/fcntl.h fcntl.h
-+    substituteInPlace sim/erc32/sis.c  --replace sys/fcntl.h fcntl.h
-     substituteInPlace sim/ppc/emul_unix.c --replace sys/termios.h termios.h
--  '' else null;
-+  '';
++  strictDeps = true;
++
++  depsBuildBuild = [
++    pkg-config
++  ];
++
+   nativeBuildInputs = [
+     pkg-config
+     gobject-introspection
+@@ -32,7 +38,7 @@ stdenv.mkDerivation rec {
+     glib
+   ];
  
-   patches = [
-     ./debug-info-from-env.patch
+-  configureFlags = [
++  configureFlags = lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [
+     "--enable-gtk-doc"
+   ];
+ 
