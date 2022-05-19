@@ -1,32 +1,39 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] lib/types.nix: listOf.check needs to check the elements
-Date: Thu, 19 May 2022 03:21:34 +0000
-Message-ID: <173568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] lib/types.nix: listOf.check needs to check the elements
+Date: Thu, 19 May 2022 03:21:35 +0000
+Message-ID: <173568.patch.f886d6e9e8cd@nixpkgs.nixlore.dev>
+In-Reply-To: <173568@nixpkgs.nixlore.dev>
+References: <173568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173568/commits/f886d6e9e8cd1e7ad07089a8a80f1fe027c5392d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Prior to this commit, the `check` method in the `listOf` type in `lib/types.nix` would accept *any* list, even if the list was not in fact a "list of" the specified type.  This meant that for checking purposes, `listOf bool` and `listOf int` were the same thing.
+Prior to this commit, the `check` method in the `listOf` type in
+`lib/types.nix` would accept *any* list, even if the list was not in
+fact a "list of" the specified type.  This meant that for checking
+purposes, `listOf bool` and `listOf int` were the same thing.
 
 This commit fixes that problem.
-
-If the behavior above was in fact deliberate (which I would find surprising), please explain the reasoning to me and I will amend this commit to instead insert a comment explaining why this is the case.
-
-This PR also makes a minor adjustment to the type declaration for `meta.license`.  Previously this field could be a list of `license`s or a list of `str`, but not a heterogeneous list with some `license`s and some `str`s.  Since many packages are in fact using heterogeneous mixed lists of `license`-and-`str`, and the old `types.nix` wasn't checking the old type declaration, I have [updated the declaration](https://github.com/NixOS/nixpkgs/pull/173568/files#diff-8d6de52a69f8de7972d373a09d7a0747f88017b71242cd7bc241d61dd431101dR228) to agree with the current usage.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173568
-base-commit: 4aca02bc589d39c428df0714d6ca3019d41deceb
+ lib/types.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/lib/types.nix b/lib/types.nix
+index 2590d3e8710b..7cce5178b451 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -397,8 +397,8 @@ rec {
+ 
+     listOf = elemType: mkOptionType rec {
+       name = "listOf";
+-      description = "list of ${elemType.description}";
+-      check = isList;
++      description = "list of ${elemType.description}s";
++      check = v: isList v && all (elemType.check) v;
+       merge = loc: defs:
+         map (x: x.value) (filter (x: x ? value) (concatLists (imap1 (n: def:
+           imap1 (m: def':
