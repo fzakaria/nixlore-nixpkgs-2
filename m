@@ -1,29 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/33] nbb: init at 0.5.103
-Date: Thu, 19 May 2022 18:00:18 +0000
-Message-ID: <173452.rc877372424@nixpkgs.nixlore.dev>
-In-Reply-To: <173452.patch.5c1df669ba7e@nixpkgs.nixlore.dev>
-References: <173452@nixpkgs.nixlore.dev> <173452.patch.5c1df669ba7e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_i3lock-blur:_pull_patch_pending_upstream_inclus?= =?utf-8?q?ion_for_-fno-common_to=E2=80=A6?=
+Date: Thu, 19 May 2022 18:02:59 +0000
+Message-ID: <173121.c1132021772@nixpkgs.nixlore.dev>
+In-Reply-To: <173121@nixpkgs.nixlore.dev>
+References: <173121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173452#discussion_r877372424
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173121#issuecomment-1132021772
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/clojure/nbb/default.nix b/pkgs/development/interpreters/clojure/nbb/default.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  doInstallCheck = true;
-> +  installCheckPhase = ''
-> +    $out/bin/nbb --help > /dev/null
-> +    '';
+Result of `nixpkgs-review pr 173121` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  '';
-```
+  1 package built:
+
+- i3lock-blur
