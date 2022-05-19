@@ -1,240 +1,288 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/43] treewide: pkgs/development/compilers: mark broken for darwin
-Date: Thu, 19 May 2022 21:04:36 +0000
-Message-ID: <173671.patch.0b45cae8a354@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/43] treewide: pkgs/development/tools: mark broken for darwin
+Date: Thu, 19 May 2022 21:04:37 +0000
+Message-ID: <173671.patch.13e0d337037b@nixpkgs.nixlore.dev>
 In-Reply-To: <173671@nixpkgs.nixlore.dev>
 References: <173671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173671/commits/0b45cae8a35412e461c13c5037dcdc99c06b7451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173671/commits/13e0d337037b3f59eccbbdf3bc1fe7b1e55c93fd
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/cmdstan/default.nix            | 1 +
- pkgs/development/compilers/dmd/default.nix                | 1 +
- pkgs/development/compilers/dotnet/build-dotnet.nix        | 1 +
- pkgs/development/compilers/gforth/default.nix             | 1 +
- pkgs/development/compilers/jwasm/default.nix              | 1 +
- pkgs/development/compilers/llvm/13/lldb/default.nix       | 2 ++
- pkgs/development/compilers/llvm/5/lld/default.nix         | 1 +
- pkgs/development/compilers/llvm/8/lldb/default.nix        | 1 +
- pkgs/development/compilers/llvm/9/lldb/default.nix        | 1 +
- pkgs/development/compilers/lobster/default.nix            | 1 +
- pkgs/development/compilers/mono/generic.nix               | 1 +
- pkgs/development/compilers/sagittarius-scheme/default.nix | 1 +
- pkgs/development/compilers/scryer-prolog/default.nix      | 4 +++-
- pkgs/development/compilers/souffle/default.nix            | 1 +
- pkgs/development/compilers/terra/default.nix              | 1 +
- pkgs/development/compilers/tinycc/default.nix             | 1 +
- 16 files changed, 19 insertions(+), 1 deletion(-)
+ pkgs/development/tools/analysis/coan/default.nix          | 1 +
+ pkgs/development/tools/analysis/dotenv-linter/default.nix | 4 +++-
+ pkgs/development/tools/analysis/panopticon/default.nix    | 3 ++-
+ pkgs/development/tools/analysis/qcachegrind/default.nix   | 1 +
+ pkgs/development/tools/analysis/radare2/default.nix       | 1 +
+ pkgs/development/tools/analysis/tartan/default.nix        | 1 +
+ pkgs/development/tools/azcopy/default.nix                 | 3 ++-
+ pkgs/development/tools/golangci-lint/default.nix          | 3 ++-
+ pkgs/development/tools/hobbes/default.nix                 | 1 +
+ pkgs/development/tools/kafka-delta-ingest/default.nix     | 1 +
+ pkgs/development/tools/misc/xxgdb/default.nix             | 1 +
+ pkgs/development/tools/parsing/ragel/default.nix          | 1 +
+ pkgs/development/tools/pgloader/default.nix               | 1 +
+ pkgs/development/tools/pqrs/default.nix                   | 3 ++-
+ pkgs/development/tools/regclient/default.nix              | 3 ++-
+ pkgs/development/tools/scenebuilder/default.nix           | 1 +
+ pkgs/development/tools/scenic-view/default.nix            | 1 +
+ pkgs/development/tools/simavr/default.nix                 | 1 +
+ 18 files changed, 25 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/compilers/cmdstan/default.nix b/pkgs/development/compilers/cmdstan/default.nix
-index 40fdcb29013e..b0d056679b27 100644
---- a/pkgs/development/compilers/cmdstan/default.nix
-+++ b/pkgs/development/compilers/cmdstan/default.nix
-@@ -42,6 +42,7 @@ stdenv.mkDerivation rec {
-   preFixup = "rm -rf $(pwd)";
- 
-   meta = {
-+    broken = stdenv.isDarwin;
-     description = "Command-line interface to Stan";
-     longDescription = ''
-       Stan is a probabilistic programming language implementing full Bayesian
-diff --git a/pkgs/development/compilers/dmd/default.nix b/pkgs/development/compilers/dmd/default.nix
-index 5626acf4bb53..a2c555aa5306 100644
---- a/pkgs/development/compilers/dmd/default.nix
-+++ b/pkgs/development/compilers/dmd/default.nix
-@@ -196,6 +196,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/tools/analysis/coan/default.nix b/pkgs/development/tools/analysis/coan/default.nix
+index b7261705545c..3a1b26f1cc8a 100644
+--- a/pkgs/development/tools/analysis/coan/default.nix
++++ b/pkgs/development/tools/analysis/coan/default.nix
+@@ -22,6 +22,7 @@ stdenv.mkDerivation rec {
    '';
  
    meta = with lib; {
 +    broken = stdenv.isDarwin;
-     description = "Official reference compiler for the D language";
-     homepage = "https://dlang.org/";
-     # Everything is now Boost licensed, even the backend.
-diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
-index e16049e8594b..7f93a0562a4e 100644
---- a/pkgs/development/compilers/dotnet/build-dotnet.nix
-+++ b/pkgs/development/compilers/dotnet/build-dotnet.nix
-@@ -86,6 +86,7 @@ in stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
-+    broken = stdenv.isDarwin;
-     description = builtins.getAttr type descriptions;
-     homepage = "https://dotnet.github.io/";
-     license = licenses.mit;
-diff --git a/pkgs/development/compilers/gforth/default.nix b/pkgs/development/compilers/gforth/default.nix
-index 3b60d9fb179f..a57dea7b1b62 100644
---- a/pkgs/development/compilers/gforth/default.nix
-+++ b/pkgs/development/compilers/gforth/default.nix
-@@ -34,6 +34,7 @@ in stdenv.mkDerivation rec {
-   '';
- 
-   meta = {
-+    broken = stdenv.isDarwin;
-     description = "The Forth implementation of the GNU project";
-     homepage = "https://github.com/forthy42/gforth";
-     license = lib.licenses.gpl3;
-diff --git a/pkgs/development/compilers/jwasm/default.nix b/pkgs/development/compilers/jwasm/default.nix
-index 88e9450ef9d6..b2e298fa65bc 100644
---- a/pkgs/development/compilers/jwasm/default.nix
-+++ b/pkgs/development/compilers/jwasm/default.nix
-@@ -32,6 +32,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
-+    broken = stdenv.isDarwin;
-     homepage = "https://github.com/Baron-von-Riedesel/JWasm/";
-     description = "A MASM-compatible x86 assembler";
-     license = licenses.gpl2Plus;
-diff --git a/pkgs/development/compilers/llvm/13/lldb/default.nix b/pkgs/development/compilers/llvm/13/lldb/default.nix
-index 96d8b19ee419..d5a24753856a 100644
---- a/pkgs/development/compilers/llvm/13/lldb/default.nix
-+++ b/pkgs/development/compilers/llvm/13/lldb/default.nix
-@@ -102,6 +102,7 @@ stdenv.mkDerivation (rec {
-   '';
- 
-   meta = llvm_meta // {
-+    broken = stdenv.isDarwin;
-     homepage = "https://lldb.llvm.org/";
-     description = "A next-generation high-performance debugger";
+     description = "The C preprocessor chainsaw";
      longDescription = ''
-@@ -134,6 +135,7 @@ stdenv.mkDerivation (rec {
-   doCheck = false;
- 
-   meta = llvm_meta // {
-+    broken = stdenv.isDarwin;
-     description = "man pages for LLDB ${version}";
-   };
- })
-diff --git a/pkgs/development/compilers/llvm/5/lld/default.nix b/pkgs/development/compilers/llvm/5/lld/default.nix
-index 239cb84c2ceb..ad0ba40bf998 100644
---- a/pkgs/development/compilers/llvm/5/lld/default.nix
-+++ b/pkgs/development/compilers/llvm/5/lld/default.nix
-@@ -28,6 +28,7 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "lib" "dev" ];
- 
-   meta = llvm_meta // {
-+    broken = stdenv.isDarwin;
-     homepage = "https://lld.llvm.org/";
-     description = "The LLVM linker (unwrapped)";
-     longDescription = ''
-diff --git a/pkgs/development/compilers/llvm/8/lldb/default.nix b/pkgs/development/compilers/llvm/8/lldb/default.nix
-index b6025f722ebb..f6d77d0b00f4 100644
---- a/pkgs/development/compilers/llvm/8/lldb/default.nix
-+++ b/pkgs/development/compilers/llvm/8/lldb/default.nix
-@@ -80,6 +80,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = llvm_meta // {
-+    broken = stdenv.isDarwin;
-     homepage = "https://lldb.llvm.org/";
-     description = "A next-generation high-performance debugger";
-     longDescription = ''
-diff --git a/pkgs/development/compilers/llvm/9/lldb/default.nix b/pkgs/development/compilers/llvm/9/lldb/default.nix
-index 63edc60828eb..644911b905cc 100644
---- a/pkgs/development/compilers/llvm/9/lldb/default.nix
-+++ b/pkgs/development/compilers/llvm/9/lldb/default.nix
-@@ -80,6 +80,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = llvm_meta // {
-+    broken = stdenv.isDarwin;
-     homepage = "https://lldb.llvm.org/";
-     description = "A next-generation high-performance debugger";
-     longDescription = ''
-diff --git a/pkgs/development/compilers/lobster/default.nix b/pkgs/development/compilers/lobster/default.nix
-index cc36a7b50b62..b224a7e66d02 100644
---- a/pkgs/development/compilers/lobster/default.nix
-+++ b/pkgs/development/compilers/lobster/default.nix
-@@ -51,6 +51,7 @@ stdenv.mkDerivation rec {
-   passthru.tests.can-run-hello-world = callPackage ./test-can-run-hello-world.nix {};
- 
-   meta = with lib; {
-+    broken = stdenv.isDarwin;
-     homepage = "https://strlen.com/lobster/";
-     description = "The Lobster programming language";
-     longDescription = ''
-diff --git a/pkgs/development/compilers/mono/generic.nix b/pkgs/development/compilers/mono/generic.nix
-index 901848c693a4..7083945e73ab 100644
---- a/pkgs/development/compilers/mono/generic.nix
-+++ b/pkgs/development/compilers/mono/generic.nix
-@@ -76,6 +76,7 @@ stdenv.mkDerivation rec {
-   inherit enableParallelBuilding;
- 
-   meta = with lib; {
-+    broken = stdenv.isDarwin;
-     homepage = "https://mono-project.com/";
-     description = "Cross platform, open source .NET development framework";
-     platforms = with platforms; darwin ++ linux;
-diff --git a/pkgs/development/compilers/sagittarius-scheme/default.nix b/pkgs/development/compilers/sagittarius-scheme/default.nix
-index b4ca25533943..5cac2a8457d9 100644
---- a/pkgs/development/compilers/sagittarius-scheme/default.nix
-+++ b/pkgs/development/compilers/sagittarius-scheme/default.nix
-@@ -32,6 +32,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libffi boehmgc openssl zlib ] ++ lib.optional odbcSupport libiodbc;
- 
-   meta = with lib; {
-+    broken = stdenv.isDarwin;
-     description = "An R6RS/R7RS Scheme system";
-     longDescription = ''
-       Sagittarius Scheme is a free Scheme implementation supporting
-diff --git a/pkgs/development/compilers/scryer-prolog/default.nix b/pkgs/development/compilers/scryer-prolog/default.nix
-index 9010cdef1dd7..0d4d843664ca 100644
---- a/pkgs/development/compilers/scryer-prolog/default.nix
-+++ b/pkgs/development/compilers/scryer-prolog/default.nix
+       A software engineering tool for analysing preprocessor-based
+diff --git a/pkgs/development/tools/analysis/dotenv-linter/default.nix b/pkgs/development/tools/analysis/dotenv-linter/default.nix
+index 49331dbfceb5..f1cf795d2e78 100644
+--- a/pkgs/development/tools/analysis/dotenv-linter/default.nix
++++ b/pkgs/development/tools/analysis/dotenv-linter/default.nix
 @@ -1,4 +1,5 @@
 -{ lib
 +{ stdenv
 +, lib
- , fetchFromGitHub
- , fetchpatch
  , rustPlatform
-@@ -41,6 +42,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl gmp libmpc mpfr ];
+ , fetchFromGitHub
+ }:
+@@ -17,6 +18,7 @@ rustPlatform.buildRustPackage rec {
+   cargoSha256 = "sha256-q59hpnXc00OzrJk1KOWbIPQYfIE+7ku9XtTDXHgwQBg=";
  
    meta = with lib; {
 +    broken = stdenv.isDarwin;
-     description = "A modern Prolog implementation written mostly in Rust.";
-     homepage = "https://github.com/mthom/scryer-prolog";
-     license = with licenses; [ bsd3 ];
-diff --git a/pkgs/development/compilers/souffle/default.nix b/pkgs/development/compilers/souffle/default.nix
-index df8ad5d360e2..967cbbb8ae72 100644
---- a/pkgs/development/compilers/souffle/default.nix
-+++ b/pkgs/development/compilers/souffle/default.nix
-@@ -35,6 +35,7 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" ];
+     description = "Lightning-fast linter for .env files. Written in Rust";
+     homepage = "https://dotenv-linter.github.io";
+     license = licenses.mit;
+diff --git a/pkgs/development/tools/analysis/panopticon/default.nix b/pkgs/development/tools/analysis/panopticon/default.nix
+index 500ca632fcf0..953e371d1822 100644
+--- a/pkgs/development/tools/analysis/panopticon/default.nix
++++ b/pkgs/development/tools/analysis/panopticon/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchFromGitHub, rustPlatform, qt5, git, cmake
++{ stdenv, lib, fetchFromGitHub, rustPlatform, qt5, git, cmake
+ , pkg-config, makeWrapper }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -36,6 +36,7 @@ rustPlatform.buildRustPackage rec {
+      '';
  
    meta = with lib; {
 +    broken = stdenv.isDarwin;
-     description = "A translator of declarative Datalog programs into the C++ language";
-     homepage    = "https://souffle-lang.github.io/";
-     platforms   = platforms.unix;
-diff --git a/pkgs/development/compilers/terra/default.nix b/pkgs/development/compilers/terra/default.nix
-index 9919973de241..c0b9d7f71447 100644
---- a/pkgs/development/compilers/terra/default.nix
-+++ b/pkgs/development/compilers/terra/default.nix
-@@ -80,6 +80,7 @@ in stdenv.mkDerivation rec {
+     description = "A libre cross-platform disassembler";
+     longDescription = ''
+       Panopticon is a cross platform disassembler for reverse
+diff --git a/pkgs/development/tools/analysis/qcachegrind/default.nix b/pkgs/development/tools/analysis/qcachegrind/default.nix
+index ff27c68bee3c..6a463c566091 100644
+--- a/pkgs/development/tools/analysis/qcachegrind/default.nix
++++ b/pkgs/development/tools/analysis/qcachegrind/default.nix
+@@ -35,6 +35,7 @@ stdenv.mkDerivation {
    '';
  
    meta = with lib; {
 +    broken = stdenv.isDarwin;
-     description = "A low-level counterpart to Lua";
-     homepage = "https://terralang.org/";
-     platforms = platforms.x86_64;
-diff --git a/pkgs/development/compilers/tinycc/default.nix b/pkgs/development/compilers/tinycc/default.nix
-index 9da506900bcd..ced8312dbf5a 100644
---- a/pkgs/development/compilers/tinycc/default.nix
-+++ b/pkgs/development/compilers/tinycc/default.nix
-@@ -60,6 +60,7 @@ stdenv.mkDerivation rec {
+     description = "A Qt GUI to visualize profiling data";
+     license = licenses.gpl2Plus;
+     platforms = platforms.unix;
+diff --git a/pkgs/development/tools/analysis/radare2/default.nix b/pkgs/development/tools/analysis/radare2/default.nix
+index 6bb7d2545c0f..8547748f7f8a 100644
+--- a/pkgs/development/tools/analysis/radare2/default.nix
++++ b/pkgs/development/tools/analysis/radare2/default.nix
+@@ -110,6 +110,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   meta = with lib; {
++    broken = stdenv.isDarwin;
+     description = "unix-like reverse engineering framework and commandline tools";
+     homepage = "https://radare.org/";
+     license = licenses.gpl2Plus;
+diff --git a/pkgs/development/tools/analysis/tartan/default.nix b/pkgs/development/tools/analysis/tartan/default.nix
+index 0ac4bf325282..1106d017cba1 100644
+--- a/pkgs/development/tools/analysis/tartan/default.nix
++++ b/pkgs/development/tools/analysis/tartan/default.nix
+@@ -43,6 +43,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   meta = with lib; {
++    broken = stdenv.isDarwin;
+     description = "Tools and Clang plugins for developing code with GLib";
+     homepage = "https://freedesktop.org/wiki/Software/tartan";
+     license = licenses.gpl3Plus;
+diff --git a/pkgs/development/tools/azcopy/default.nix b/pkgs/development/tools/azcopy/default.nix
+index 47a7bf723f02..89436a310683 100644
+--- a/pkgs/development/tools/azcopy/default.nix
++++ b/pkgs/development/tools/azcopy/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchFromGitHub, buildGoModule }:
++{ stdenv, lib, fetchFromGitHub, buildGoModule }:
+ 
+ buildGoModule rec {
+   pname = "azure-storage-azcopy";
+@@ -22,6 +22,7 @@ buildGoModule rec {
+   '';
+ 
+   meta = with lib; {
++    broken = stdenv.isDarwin;
+     maintainers = with maintainers; [ colemickens ];
+     license = licenses.mit;
+     description = "The new Azure Storage data transfer utility - AzCopy v10";
+diff --git a/pkgs/development/tools/golangci-lint/default.nix b/pkgs/development/tools/golangci-lint/default.nix
+index b47bdcbc1543..a39bbe8c3fd1 100644
+--- a/pkgs/development/tools/golangci-lint/default.nix
++++ b/pkgs/development/tools/golangci-lint/default.nix
+@@ -1,4 +1,4 @@
+-{ buildGoModule, fetchFromGitHub, lib, installShellFiles }:
++{ stdenv, buildGoModule, fetchFromGitHub, lib, installShellFiles }:
+ 
+ buildGoModule rec {
+   pname = "golangci-lint";
+@@ -31,6 +31,7 @@ buildGoModule rec {
+   '';
+ 
+   meta = with lib; {
++    broken = stdenv.isDarwin;
+     description = "Fast linters Runner for Go";
+     homepage = "https://golangci-lint.run/";
+     license = licenses.gpl3Plus;
+diff --git a/pkgs/development/tools/hobbes/default.nix b/pkgs/development/tools/hobbes/default.nix
+index 1dd28af3bf4c..148a1ccae089 100644
+--- a/pkgs/development/tools/hobbes/default.nix
++++ b/pkgs/development/tools/hobbes/default.nix
+@@ -33,6 +33,7 @@ stdenv.mkDerivation {
    checkTarget = "test";
  
    meta = with lib; {
 +    broken = stdenv.isDarwin;
-     homepage = "https://repo.or.cz/tinycc.git";
-     description = "Small, fast, and embeddable C compiler and interpreter";
+     description = "A language and an embedded JIT compiler";
      longDescription = ''
+       Hobbes is a a language, embedded compiler, and runtime for efficient
+diff --git a/pkgs/development/tools/kafka-delta-ingest/default.nix b/pkgs/development/tools/kafka-delta-ingest/default.nix
+index 9287b4d90874..cd46711a0f06 100644
+--- a/pkgs/development/tools/kafka-delta-ingest/default.nix
++++ b/pkgs/development/tools/kafka-delta-ingest/default.nix
+@@ -37,6 +37,7 @@ rustPlatform.buildRustPackage rec {
+   doCheck = false;
+ 
+   meta = with lib; {
++    broken = stdenv.isDarwin;
+     description = "A highly efficient daemon for streaming data from Kafka into Delta Lake";
+     homepage = "https://github.com/delta-io/kafka-delta-ingest";
+     license = licenses.asl20;
+diff --git a/pkgs/development/tools/misc/xxgdb/default.nix b/pkgs/development/tools/misc/xxgdb/default.nix
+index cd14705e1ebd..480500b92e1b 100644
+--- a/pkgs/development/tools/misc/xxgdb/default.nix
++++ b/pkgs/development/tools/misc/xxgdb/default.nix
+@@ -35,6 +35,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
++    broken = stdenv.isDarwin;
+     description = "A simple but powerful graphical interface to gdb";
+     license = licenses.mit;
+     maintainers = with maintainers; [ emilytrau ];
+diff --git a/pkgs/development/tools/parsing/ragel/default.nix b/pkgs/development/tools/parsing/ragel/default.nix
+index 8e000cd0fc29..e4a4ab162fa4 100644
+--- a/pkgs/development/tools/parsing/ragel/default.nix
++++ b/pkgs/development/tools/parsing/ragel/default.nix
+@@ -26,6 +26,7 @@ let
+       doCheck = true;
+ 
+       meta = with lib; {
++        broken = stdenv.isDarwin;
+         homepage = "https://www.colm.net/open-source/ragel/";
+         description = "State machine compiler";
+         inherit license;
+diff --git a/pkgs/development/tools/pgloader/default.nix b/pkgs/development/tools/pgloader/default.nix
+index b33216a5fac3..7e4c5c56ba30 100644
+--- a/pkgs/development/tools/pgloader/default.nix
++++ b/pkgs/development/tools/pgloader/default.nix
+@@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
++    broken = stdenv.isDarwin;
+     homepage = "https://pgloader.io/";
+     description = "Loads data into PostgreSQL and allows you to implement Continuous Migration from your current database to PostgreSQL";
+     maintainers = with maintainers; [ mguentner ];
+diff --git a/pkgs/development/tools/pqrs/default.nix b/pkgs/development/tools/pqrs/default.nix
+index 24efea2036a6..8ae5fd6450f0 100644
+--- a/pkgs/development/tools/pqrs/default.nix
++++ b/pkgs/development/tools/pqrs/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, rustPlatform, fetchFromGitHub }:
++{ stdenv, lib, rustPlatform, fetchFromGitHub }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "pqrs";
+@@ -14,6 +14,7 @@ rustPlatform.buildRustPackage rec {
+   cargoSha256 = "0mjwazsnryhlfyzcik8052q0imz5f104x86k6b5rncbbbjaj17q1";
+ 
+   meta = with lib; {
++    broken = stdenv.isDarwin;
+     description = "CLI tool to inspect Parquet files";
+     homepage = "https://github.com/manojkarthick/pqrs";
+     license = with licenses; [ mit /* or */ asl20 ];
+diff --git a/pkgs/development/tools/regclient/default.nix b/pkgs/development/tools/regclient/default.nix
+index e046b5b0029f..2eb28d8b36f2 100644
+--- a/pkgs/development/tools/regclient/default.nix
++++ b/pkgs/development/tools/regclient/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ stdenv, lib, buildGoModule, fetchFromGitHub }:
+ 
+ let bins = [ "regbot" "regctl" "regsync" ]; in
+ 
+@@ -33,6 +33,7 @@ buildGoModule rec {
+     );
+ 
+   meta = with lib; {
++    broken = stdenv.isDarwin;
+     description = "Docker and OCI Registry Client in Go and tooling using those libraries";
+     homepage = "https://github.com/regclient/regclient";
+     license = licenses.asl20;
+diff --git a/pkgs/development/tools/scenebuilder/default.nix b/pkgs/development/tools/scenebuilder/default.nix
+index 77928a1f22a5..a3a0dba509b3 100644
+--- a/pkgs/development/tools/scenebuilder/default.nix
++++ b/pkgs/development/tools/scenebuilder/default.nix
+@@ -106,6 +106,7 @@ in stdenv.mkDerivation rec {
+   desktopItems = [ desktopItem ];
+ 
+   meta = with lib; {
++    broken = stdenv.isDarwin;
+     description = "A visual, drag'n'drop, layout tool for designing JavaFX application user interfaces.";
+     homepage = "https://gluonhq.com/products/scene-builder/";
+     license = licenses.bsd3;
+diff --git a/pkgs/development/tools/scenic-view/default.nix b/pkgs/development/tools/scenic-view/default.nix
+index 1322cfc751a8..3d53a117de78 100644
+--- a/pkgs/development/tools/scenic-view/default.nix
++++ b/pkgs/development/tools/scenic-view/default.nix
+@@ -96,6 +96,7 @@ in stdenv.mkDerivation rec {
+   desktopItems = [ desktopItem ];
+ 
+   meta = with lib; {
++    broken = stdenv.isDarwin;
+     description = "JavaFx application to visualize and modify the scenegraph of running JavaFx applications.";
+     longDescription = ''
+       A JavaFX application designed to make it simple to understand the current state of your application scenegraph
+diff --git a/pkgs/development/tools/simavr/default.nix b/pkgs/development/tools/simavr/default.nix
+index b7490d4108d5..8aa9ccd5388a 100644
+--- a/pkgs/development/tools/simavr/default.nix
++++ b/pkgs/development/tools/simavr/default.nix
+@@ -35,6 +35,7 @@ stdenv.mkDerivation rec {
+   checkTarget = "-C tests run_tests";
+ 
+   meta = with lib; {
++    broken = stdenv.isDarwin;
+     description = "A lean and mean Atmel AVR simulator";
+     homepage    = "https://github.com/buserror/simavr";
+     license     = licenses.gpl3;
