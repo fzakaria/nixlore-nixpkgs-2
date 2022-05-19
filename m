@@ -1,46 +1,71 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protocol: fix build
-Date: Thu, 19 May 2022 10:58:54 +0000
-Message-ID: <173606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protocol: fix build
+Date: Thu, 19 May 2022 10:58:55 +0000
+Message-ID: <173606.patch.af292cd16381@nixpkgs.nixlore.dev>
+In-Reply-To: <173606@nixpkgs.nixlore.dev>
+References: <173606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173606/commits/af292cd163813965164bfb54ff72867dded07d45
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix build (https://hydra.nixos.org/build/177026361)
-
-- update license
-- update pname
-- update buildPythonApplication
-
-ZHF: #172160
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173606
-base-commit: f25d106e1dd2a75806c8f9260306af72c47e6ab7
+ .../networking/protocol/default.nix           | 21 +++++++++++++------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 16 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/protocol/default.nix b/pkgs/applications/networking/protocol/default.nix
+index 6690a75485bd..535cc3aa3171 100644
+--- a/pkgs/applications/networking/protocol/default.nix
++++ b/pkgs/applications/networking/protocol/default.nix
+@@ -1,8 +1,12 @@
+-{ lib, buildPythonApplication, fetchFromGitHub }:
++{ lib
++, python3
++, fetchFromGitHub
++}:
+ 
+-buildPythonApplication {
+-  pname = "protocol-unstable";
+-  version = "2019-03-28";
++python3.pkgs.buildPythonApplication rec {
++  pname = "protocol";
++  version = "unstable-2019-03-28";
++  format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "luismartingarcia";
+@@ -11,10 +15,15 @@ buildPythonApplication {
+     sha256 = "13l10jhf4vghanmhh3pn91b2jdciispxy0qadz4n08blp85qn9cm";
+   };
+ 
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "scripts=['protocol', 'constants.py', 'specs.py']" "scripts=['protocol'], py_modules=['constants', 'specs']"
++  '';
++
+   meta = with lib; {
+-    description = "An ASCII Header Generator for Network Protocols";
++    description = "ASCII Header Generator for Network Protocols";
+     homepage = "https://github.com/luismartingarcia/protocol";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ teto ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9d99d208f711..a1056b931f69 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34417,7 +34417,7 @@ with pkgs;
+ 
+   pt = callPackage ../applications/misc/pt { };
+ 
+-  protocol = python3Packages.callPackage ../applications/networking/protocol { };
++  protocol = callPackage ../applications/networking/protocol { };
+ 
+   pykms = callPackage ../tools/networking/pykms { };
+ 
