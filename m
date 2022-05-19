@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brogue: pull upstream fix for -fno-common toolchains
-Date: Thu, 19 May 2022 14:19:00 +0000
-Message-ID: <173625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brogue: pull upstream fix for -fno-common toolchains
+Date: Thu, 19 May 2022 14:19:01 +0000
+Message-ID: <173625.patch.a48f96780911@nixpkgs.nixlore.dev>
+In-Reply-To: <173625@nixpkgs.nixlore.dev>
+References: <173625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173625/commits/a48f96780911ea828a05f95a57fe02c1e4fa5318
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +16,33 @@ Without the change build fails on upstream gcc-10 as:
 
     ld: src/brogue/Time.o:/build/brogue-1.7.5/src/brogue/IncludeGlobals.h:51:
       multiple definition of `messageArchive'; src/brogue/Architect.o:/build/brogue-1.7.5/src/brogue/IncludeGlobals.h:51: first defined here
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173625
-base-commit: 00e9d7ab7a184d23027ee994771904d69dcc7c07
+ pkgs/games/brogue/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/games/brogue/default.nix b/pkgs/games/brogue/default.nix
+index d4f1f8faeeba..891c9a40ec12 100644
+--- a/pkgs/games/brogue/default.nix
++++ b/pkgs/games/brogue/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, SDL, ncurses, libtcod, makeDesktopItem }:
++{ lib, stdenv, fetchurl, fetchpatch, SDL, ncurses, libtcod, makeDesktopItem }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "brogue";
+@@ -8,6 +8,15 @@ stdenv.mkDerivation rec {
+     url = "https://sites.google.com/site/broguegame/brogue-${version}-linux-amd64.tbz2";
+     sha256 = "0i042zb3axjf0cpgpdh8hvfn66dbfizidyvw0iymjk2n760z2kx7";
+   };
++  patches = [
++    # Pull upstream fix for -fno-common toolchains:
++    #  https://github.com/tmewett/BrogueCE/pull/63
++    (fetchpatch {
++      name = "fno-common.patch";
++      url = "https://github.com/tmewett/BrogueCE/commit/2c7ed0c48d9efd06bf0a2589ba967c0a22a8fa87.patch";
++      sha256 = "19lr2fa25dh79klm4f4kqyyqq7w5xmw9z0fvylkcckqvcv7dwhp3";
++    })
++  ];
+ 
+   prePatch = ''
+     sed -i Makefile -e 's,LIBTCODDIR=.*,LIBTCODDIR=${libtcod},g' \
