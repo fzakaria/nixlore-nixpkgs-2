@@ -1,21 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildMozillaMach: Add distribution identifier and distribution.ini
-Date: Thu, 19 May 2022 21:26:32 +0000
-Message-ID: <173205.c1132221995@nixpkgs.nixlore.dev>
-In-Reply-To: <173205@nixpkgs.nixlore.dev>
-References: <173205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.setuptools: add distutils patch to support cross-compilation
+Date: Thu, 19 May 2022 22:48:15 +0000
+Message-ID: <173435.rc877597203@nixpkgs.nixlore.dev>
+In-Reply-To: <173435.rc877334385@nixpkgs.nixlore.dev>
+References: <173435@nixpkgs.nixlore.dev> <173435.rc877334385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173205#issuecomment-1132221995
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173435#discussion_r877597203
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Visible here:
+> diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
+> @@ -27,6 +28,13 @@ let
+>      patches = [
+>        ./tag-date.patch
+>        ./setuptools-distutils-C++.patch
+> +      # Use sysconfigdata to find headers. Fixes cross-compilation of extension modules.
+> +      (fetchpatch {
 
-#### about:support
-![20220519_23h26m04s_grim](https://user-images.githubusercontent.com/131599/169407390-2f54df56-98f7-41f6-abd0-c82b1b08f166.png)
-
-#### About window
-![20220519_23h22m45s_grim](https://user-images.githubusercontent.com/131599/169407391-cf623ba3-f426-4d1b-bd81-695ef29ce023.png)
+I was wondering about that as well. I'm not sure how to know whether that is the case.
