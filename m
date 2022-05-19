@@ -1,40 +1,23 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btar: add -fcommon workaround
-Date: Thu, 19 May 2022 14:40:20 +0000
-Message-ID: <173632.patch.b9fcbcb596cc@nixpkgs.nixlore.dev>
-In-Reply-To: <173632@nixpkgs.nixlore.dev>
-References: <173632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/types: allow custom `submoduleWith` descriptions
+Date: Thu, 19 May 2022 14:46:01 +0000
+Message-ID: <173621.c1131814077@nixpkgs.nixlore.dev>
+In-Reply-To: <173621@nixpkgs.nixlore.dev>
+References: <173621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173632/commits/b9fcbcb596ccad6ec8f9fc9067b37c8e7eb74614
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173621#issuecomment-1131814077
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Workaround build failure on -fno-common toolchains like upstream
-gcc-10. Otherwise build fails as:
+> We really need to simplify the `payload`/`binOp` logic at some point... something like
 
-    ld: listindex.o:/build/btar-1.1.1/loadindex.h:12: multiple definition of
-      `ptr'; main.o:/build/btar-1.1.1/loadindex.h:12: first defined here
----
- pkgs/tools/backup/btar/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+This exists to support type merging, which is a very useful feature.
 
-diff --git a/pkgs/tools/backup/btar/default.nix b/pkgs/tools/backup/btar/default.nix
-index c77aa5b82b62..00fee9414765 100644
---- a/pkgs/tools/backup/btar/default.nix
-+++ b/pkgs/tools/backup/btar/default.nix
-@@ -16,6 +16,12 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+  # Workaround build failure on -fno-common toolchains like upstream
-+  # gcc-10. Otherwise build fails as:
-+  #   ld: listindex.o:/build/btar-1.1.1/loadindex.h:12: multiple definition of
-+  #     `ptr'; main.o:/build/btar-1.1.1/loadindex.h:12: first defined here
-+  NIX_CFLAGS_COMPILE = "-fcommon";
-+
-   buildInputs = [ librsync ];
- 
-   makeFlags = [ "PREFIX=$(out)" ];
+Personally, I don't like to be wrong, so I prefer to ask questions. Somewhat conversely, I like to answer whereas I don't like to refute. :peace_symbol: 
+
+> would be nice, short of a meta-type system.
+
+We do have a type for types, or did you have something else in mind?
