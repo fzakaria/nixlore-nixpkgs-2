@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openldap: use upstream unit defaults
-Date: Thu, 19 May 2022 21:51:21 +0000
-Message-ID: <173668.c1132240135@nixpkgs.nixlore.dev>
-In-Reply-To: <173668@nixpkgs.nixlore.dev>
-References: <173668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.60.0 -> 1.61.0
+Date: Thu, 19 May 2022 22:00:45 +0000
+Message-ID: <173631.c1132246587@nixpkgs.nixlore.dev>
+In-Reply-To: <173631@nixpkgs.nixlore.dev>
+References: <173631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173668#issuecomment-1132240135
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173631#issuecomment-1132246587
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+firefox and thunderbird are fine on x86_64-linux
