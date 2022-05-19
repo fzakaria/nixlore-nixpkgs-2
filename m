@@ -1,15 +1,29 @@
-From: "duxovni" <duxovni@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] binaryen: 102 -> 105; emscripten: 3.0.0 -> 3.1.10
-Date: Thu, 19 May 2022 17:19:10 +0000
-Message-ID: <172741.c1131980424@nixpkgs.nixlore.dev>
-In-Reply-To: <172741@nixpkgs.nixlore.dev>
-References: <172741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kde/gear: 22.04.0 -> 22.04.1
+Date: Thu, 19 May 2022 17:20:33 +0000
+Message-ID: <172733.rc877328309@nixpkgs.nixlore.dev>
+In-Reply-To: <172733.patch.aa96ef34f474@nixpkgs.nixlore.dev>
+References: <172733@nixpkgs.nixlore.dev> <172733.patch.aa96ef34f474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172741#issuecomment-1131980424
-X-GitHub-Login: duxovni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172733#discussion_r877328309
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I was pretty far off the mark in my previous comment, tracked it down to an emscripten bug - when `emcc` is called from inside `emconfigure` and also needs to populate its cache from scratch, it incorrectly retains the `EMMAKEN_JUST_CONFIGURE` variable while building the cache. This, in conjunction with the `atexit` changes, causes those errors. It looks like a pretty simple fix, I'll link the PR here and we can backport the patch if needed.
+> diff --git a/pkgs/applications/office/calligra/default.nix b/pkgs/applications/office/calligra/default.nix
+> @@ -30,18 +30,23 @@ mkDerivation rec {
+> [...]
+>        name = "build_c++17_poppler.patch";
+>        url = "https://github.com/archlinux/svntogit-packages/raw/bbbe35f97eb1033798f1cf95d427890168598199/trunk/068cd9ae.patch";
+>        sha256 = "sha256-d9/ILwSeW+ov11DF191hzIaUafO/rjQrAeONwqDSKbA=";
+>      })
+> +    # Fixes for building calligra with modern poppler[-qt5]
+> +    (fetchpatch {
+> +      name = "calligra-poppler-22.03.patch";
+> +      url = "https://invent.kde.org/office/calligra/-/commit/236bacbe.patch";
+
+```suggestion
+      url = "https://invent.kde.org/office/calligra/-/commit/236bacbe13739414e919de868283b0caf2df5d8a.patch";
+```
