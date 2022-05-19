@@ -1,49 +1,17 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moarvm: add patch fixing build of bundled mimalloc on darwin
-Date: Thu, 19 May 2022 22:29:40 +0000
-Message-ID: <173679.patch.7d56d31d8229@nixpkgs.nixlore.dev>
-In-Reply-To: <173679@nixpkgs.nixlore.dev>
-References: <173679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib/types.nix: listOf.check needs to check the elements
+Date: Thu, 19 May 2022 22:31:47 +0000
+Message-ID: <173568.c1132267500@nixpkgs.nixlore.dev>
+In-Reply-To: <173568@nixpkgs.nixlore.dev>
+References: <173568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173679/commits/7d56d31d822967dbd9d082889d2666cf81f1426c
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173568#issuecomment-1132267500
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-same patch as introduced to our own mimalloc in
-9ba8bda31328209bed6d4c0212735ff0e3c2cf95
----
- pkgs/development/interpreters/rakudo/moarvm.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+> Btw there's another PR that wanted to do the same, but with a different motivation and an alternate solution: #168295
 
-diff --git a/pkgs/development/interpreters/rakudo/moarvm.nix b/pkgs/development/interpreters/rakudo/moarvm.nix
-index 08c225603eb3..da7e66efff1b 100644
---- a/pkgs/development/interpreters/rakudo/moarvm.nix
-+++ b/pkgs/development/interpreters/rakudo/moarvm.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchurl
-+, fetchpatch
- , perl
- , CoreServices
- , ApplicationServices
-@@ -15,6 +16,16 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-+3HNE5EkZEgrmbM/DAbp/XxRoVHG5jKpIgz5PFhV/a8=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "mimalloc-older-macos-fixes.patch";
-+      url = "https://github.com/microsoft/mimalloc/commit/40e0507a5959ee218f308d33aec212c3ebeef3bb.patch";
-+      stripLen = 1;
-+      extraPrefix = "3rdparty/mimalloc/";
-+      sha256 = "1gcbn1850vy7xzalhn9ffnsg6x1ywi3fmnxvnal3m6lmb4kz5kb1";
-+    })
-+  ];
-+
-   postPatch = ''
-     patchShebangs .
-   '' + lib.optionalString stdenv.isDarwin ''
+Thanks for linking to that; that PR is closed and wouldn't pass CI if reopened.  It also makes `checkMeta` on-by-default which is a policy change that I would prefer not get mixed up with the issue I'm addressing here.
