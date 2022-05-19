@@ -1,91 +1,41 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] makeBinaryWrapper: add extractCmd
-Date: Thu, 19 May 2022 10:52:51 +0000
-Message-ID: <173605.patch.88369997e1db@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] postgresqlPackages.pg_safeupdate: 1.2 -> 1.4
+Date: Thu, 19 May 2022 10:52:52 +0000
+Message-ID: <173605.patch.c6a441476654@nixpkgs.nixlore.dev>
 In-Reply-To: <173605@nixpkgs.nixlore.dev>
 References: <173605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173605/commits/88369997e1db7e1819b7b940fc2740f188d6608d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173605/commits/c6a4414766547f32ba4b70261c42db3578ddafff
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A small shell script that can be used to extract a binary wrapper's
-makeCWrapper call from its embedded docstring, without depending on
-makeBinaryWrapper.
+This fixes the build with PostgreSQL 14.
 ---
- pkgs/applications/networking/browsers/firefox/wrapper.nix  | 4 ++--
- .../setup-hooks/make-binary-wrapper/default.nix            | 6 ++++++
- .../setup-hooks/make-binary-wrapper/make-binary-wrapper.sh | 7 ++++---
- 3 files changed, 12 insertions(+), 5 deletions(-)
+ pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 3da36e520c37..438301583262 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, makeDesktopItem, makeWrapper, lndir, config
-+{ stdenv, lib, makeDesktopItem, makeWrapper, makeBinaryWrapper, lndir, config
- , fetchurl, zip, unzip, jq, xdg-utils, writeText
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix b/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
+index b2a58b6bc3e4..5e9976c014d3 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
+@@ -2,7 +2,7 @@
  
- ## various stuff that can be plugged in
-@@ -229,7 +229,7 @@ let
-           # Symbolic link: wrap the link's target.
-           oldExe="$(readlink -v --canonicalize-existing "$executablePath")"
-           rm "$executablePath"
--        elif wrapperCmd=$(strings -dw "$executablePath" | sed -n '/^makeCWrapper/,/^$/ p'); [[ $wrapperCmd ]]; then
-+        elif wrapperCmd=$(${makeBinaryWrapper.extractCmd} "$executablePath"); [[ $wrapperCmd ]]; then
-           # If the executable is a binary wrapper, we need to update its target to
-           # point to $out, but we can't just edit the binary in-place because of length
-           # issues. So we extract the command used to create the wrapper and add the
-diff --git a/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix b/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
-index a78d52fb42c7..318624011b7a 100644
---- a/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
-+++ b/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
-@@ -3,6 +3,7 @@
- , darwin
- , makeSetupHook
- , dieHook
-+, writeShellScript
- , tests
- , cc ? stdenv.cc
- , sanitizers ? []
-@@ -18,6 +19,11 @@ makeSetupHook {
-       san = lib.escapeShellArgs (map (s: "-fsanitize=${s}") sanitizers);
-     in "${cc}/bin/cc ${san}";
+ stdenv.mkDerivation rec {
+   pname = "pg-safeupdate";
+-  version = "1.2";
++  version = "1.4";
  
-+    # Extract the function call used to create a binary wrapper from its embedded docstring
-+    passthru.extractCmd = writeShellScript "extract-binary-wrapper-cmd" ''
-+      strings -dw "$1" | sed -n '/^makeCWrapper/,/^$/ p'
-+    '';
-+
-     passthru.tests = tests.makeBinaryWrapper;
+   buildInputs = [ postgresql ];
+ 
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     owner  = "eradman";
+     repo   = pname;
+     rev    = version;
+-    sha256 = "010m57jcv5v8pyfm1cqs3a306y750lvnvla9m5d98v5vdx3349jg";
++    sha256 = "sha256-1cyvVEC9MQGMr7Tg6EUbsVBrMc8ahdFS3+CmDkmAq4Y=";
    };
- } ./make-binary-wrapper.sh
-diff --git a/pkgs/build-support/setup-hooks/make-binary-wrapper/make-binary-wrapper.sh b/pkgs/build-support/setup-hooks/make-binary-wrapper/make-binary-wrapper.sh
-index ff3f1d3f0c7f..6b8f5d60eb65 100644
---- a/pkgs/build-support/setup-hooks/make-binary-wrapper/make-binary-wrapper.sh
-+++ b/pkgs/build-support/setup-hooks/make-binary-wrapper/make-binary-wrapper.sh
-@@ -311,8 +311,9 @@ void set_env_suffix(char *env, char *sep, char *suffix) {
- "
- }
  
--# Embed a C string which shows up as readable text in the compiled binary wrapper
--# documentationString ARGS
-+# Embed a C string which shows up as readable text in the compiled binary wrapper,
-+# giving instructions for recreating the wrapper.
-+# Keep in sync with makeBinaryWrapper.extractCmd
- docstring() {
-     printf '%s' "const char * DOCSTRING = \"$(escapeStringLiteral "
- 
-@@ -333,7 +334,7 @@ makeCWrapper $(formatArgs "$@")
- 
- # formatArgs EXECUTABLE ARGS
- formatArgs() {
--    printf '%s' "$1"
-+    printf '%s' "${1@Q}"
-     shift
-     while [ $# -gt 0 ]; do
-         case "$1" in
+   installPhase = ''
