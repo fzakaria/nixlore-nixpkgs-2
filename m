@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protocol: fix build
-Date: Thu, 19 May 2022 23:29:37 +0000
-Message-ID: <173606.merged.1653002977@nixpkgs.nixlore.dev>
-In-Reply-To: <173606@nixpkgs.nixlore.dev>
-References: <173606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib/types.nix: listOf.check needs to check the elements
+Date: Thu, 19 May 2022 23:32:37 +0000
+Message-ID: <173568.c1132298437@nixpkgs.nixlore.dev>
+In-Reply-To: <173568@nixpkgs.nixlore.dev>
+References: <173568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173606
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173568#issuecomment-1132298437
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d635ee99e38f683e6a6fa8da44847eb7e914acbd.
+> > `{ _type = "if"; ... }` is an attrset, not a string.
+> 
+> Or is it?
+
+Yes, [according to the nix language specification](https://nixos.org/manual/nix/unstable/expressions/language-values.html) it is an attrset, not a string.
