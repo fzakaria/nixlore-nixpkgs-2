@@ -1,13 +1,13 @@
-From: "bb2020" <bb2020@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/udisks2: add option mountOnMedia
-Date: Thu, 19 May 2022 08:25:06 +0000
-Message-ID: <153098.rc876758564@nixpkgs.nixlore.dev>
+Date: Thu, 19 May 2022 11:24:57 +0000
+Message-ID: <153098.rc876937475@nixpkgs.nixlore.dev>
 In-Reply-To: <153098.rc777202573@nixpkgs.nixlore.dev>
 References: <153098@nixpkgs.nixlore.dev> <153098.rc777202573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153098#discussion_r876758564
-X-GitHub-Login: bb2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153098#discussion_r876937475
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    systemd.tmpfiles.rules = [ "d /var/lib/udisks2 0755 root root -" ]
 > +      ++ optional cfg.mountAtMedia "D! /media 0755 root root - ";
 
-This is a good idea as `/run/media` is already a `tmpfs`, but `UDISKS_FILESYSTEM_SHARED` environment variable kinda hardcodes the shared directory as `/media`.
+I read some more documentation from upstream and I was mistaken in my assumption. Those `tmpfiles` rules assume mounting to `/run/media/$USER` which I'm guessing is not what you want...
+
+What is your main motivation in this PR? If we better understand what your goal is maybe we can find the best solution easier.
+
+My goal here is to keep us inline with upstream intentions and other distros.
