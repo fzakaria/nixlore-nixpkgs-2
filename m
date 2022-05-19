@@ -1,40 +1,53 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_yandex-disk:_0.1.6.1074_=E2=86=92_0.1.6.1080,_fix_b?= =?utf-8?q?uild?=
-Date: Thu, 19 May 2022 08:14:46 +0000
-Message-ID: <173584@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_yandex-disk:_0.1.6.1074_=E2=86=92_0.1.6.1080?=
+Date: Thu, 19 May 2022 08:14:47 +0000
+Message-ID: <173584.patch.11eb2d295de1@nixpkgs.nixlore.dev>
+In-Reply-To: <173584@nixpkgs.nixlore.dev>
+References: <173584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173584/commits/11eb2d295de1121432b35f8d2d9ede458ccdd677
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Yandex removes the old .rpm from their servers, so we need to use Web Archive for reproducability.
-#172160
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173584
-base-commit: 83d3be5302d22e4b6961dea11cd21f995b2eae30
+ pkgs/tools/filesystems/yandex-disk/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/yandex-disk/default.nix b/pkgs/tools/filesystems/yandex-disk/default.nix
+index e837350abd6f..4b8de7402a62 100644
+--- a/pkgs/tools/filesystems/yandex-disk/default.nix
++++ b/pkgs/tools/filesystems/yandex-disk/default.nix
+@@ -4,21 +4,26 @@ let
+   p = if stdenv.is64bit then {
+       arch = "x86_64";
+       gcclib = "${stdenv.cc.cc.lib}/lib64";
+-      sha256 = "e4f579963199f05476657f0066beaa32d1261aef2203382f3919e1ed4bc4594e";
++      sha256 = "sha256-HH/pLZmDr6m/B3e6MHafDGnNWR83oR2y1ijVMR/LOF0=";
++      webarchive = "20220519080155";
+     }
+     else {
+       arch = "i386";
+       gcclib = "${stdenv.cc.cc.lib}/lib";
+-      sha256 = "69113bf33ba0c57a363305b76361f2866c3b8394b173eed0f49db1f50bfe0373";
++      sha256 = "sha256-28dmdnJf+qh9r3F0quwlYXB/UqcOzcHzuzFq8vt2bf0=";
++      webarchive = "20220519080430";
+     };
+ in
+ stdenv.mkDerivation rec {
+ 
+   pname = "yandex-disk";
+-  version = "0.1.6.1074";
++  version = "0.1.6.1080";
+ 
+   src = fetchurl {
+-    url = "https://repo.yandex.ru/yandex-disk/rpm/stable/${p.arch}/${pname}-${version}-1.fedora.${p.arch}.rpm";
++    urls = [
++      "https://repo.yandex.ru/yandex-disk/rpm/stable/${p.arch}/${pname}-${version}-1.fedora.${p.arch}.rpm"
++      "https://web.archive.org/web/${p.webarchive}/https://repo.yandex.ru/yandex-disk/rpm/stable/${p.arch}/${pname}-${version}-1.fedora.${p.arch}.rpm"
++    ];
+     sha256 = p.sha256;
+   };
+ 
