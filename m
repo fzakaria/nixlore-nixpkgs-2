@@ -1,41 +1,105 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bond-api: 0.1.17 -> 0.1.18
-Date: Thu, 19 May 2022 18:21:49 +0000
-Message-ID: <173659.patch.bb2d65d1422f@nixpkgs.nixlore.dev>
-In-Reply-To: <173659@nixpkgs.nixlore.dev>
-References: <173659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.dulwich: 0.20.39 -> 0.20.40
+Date: Thu, 19 May 2022 18:24:05 +0000
+Message-ID: <173644.c1132048763@nixpkgs.nixlore.dev>
+In-Reply-To: <173644@nixpkgs.nixlore.dev>
+References: <173644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173659/commits/bb2d65d1422f4f5f480fc9a6ed51d9484abfae10
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173644#issuecomment-1132048763
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/prystupa/bond-api/releases/tag/v0.1.18
----
- pkgs/development/python-modules/bond-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 173644` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/bond-api/default.nix b/pkgs/development/python-modules/bond-api/default.nix
-index 555caa6033ca..1a07de6dccef 100644
---- a/pkgs/development/python-modules/bond-api/default.nix
-+++ b/pkgs/development/python-modules/bond-api/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "bond-api";
--  version = "0.1.17";
-+  version = "0.1.18";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "prystupa";
-     repo = "bond-api";
-     rev = "v${version}";
--    hash = "sha256-fuVYyDy3fG+XobFe2GCzMWRWPk8VDPLU4RHJzcF5MLg=";
-+    hash = "sha256-+87/j94eHyW3EMMBK+aXaNTVoNxsixeLusyBsPWa9yM=";
-   };
- 
-   propagatedBuildInputs = [
+  2 packages marked as broken and skipped:
+
+- python310Packages.optuna
+- python39Packages.optuna
+
+  4 packages failed to build:
+
+- hydra_unstable
+- python39Packages.oslo-concurrency
+- python39Packages.subunit2sql
+- python39Packages.tempest
+
+  75 packages built:
+
+- breezy (python39Packages.breezy)
+- cabal2nix
+- dep2nix
+- devpi-client
+- dvc
+- dvc-with-remotes
+- errbot
+- flatpak-builder
+- klaus (python39Packages.klaus)
+- nix-prefetch-bzr
+- nix-prefetch-scripts
+- nix-update-source
+- openstackclient (python39Packages.python-openstackclient)
+- python310Packages.breezy
+- python310Packages.check-manifest
+- python310Packages.cliff
+- python310Packages.dulwich
+- python310Packages.hacking
+- python310Packages.hg-git
+- python310Packages.keystoneauth1
+- python310Packages.klaus
+- python310Packages.openstackdocstheme
+- python310Packages.openstacksdk
+- python310Packages.osc-lib
+- python310Packages.oslo-concurrency
+- python310Packages.oslo-config
+- python310Packages.oslo-context
+- python310Packages.oslo-db
+- python310Packages.oslo-i18n
+- python310Packages.oslo-log
+- python310Packages.oslo-serialization
+- python310Packages.oslo-utils
+- python310Packages.python-cinderclient
+- python310Packages.python-glanceclient
+- python310Packages.python-heatclient
+- python310Packages.python-ironicclient
+- python310Packages.python-keystoneclient
+- python310Packages.python-manilaclient
+- python310Packages.python-novaclient
+- python310Packages.python-openstackclient
+- python310Packages.python-swiftclient
+- python310Packages.scmrepo
+- python310Packages.stestr
+- python310Packages.subunit2sql
+- python310Packages.tempest
+- python39Packages.check-manifest
+- python39Packages.cliff
+- python39Packages.dulwich
+- python39Packages.hacking
+- python39Packages.hg-git
+- python39Packages.keystoneauth1
+- python39Packages.openstackdocstheme
+- python39Packages.openstacksdk
+- python39Packages.osc-lib
+- python39Packages.oslo-config
+- python39Packages.oslo-context
+- python39Packages.oslo-db
+- python39Packages.oslo-i18n
+- python39Packages.oslo-log
+- python39Packages.oslo-serialization
+- python39Packages.oslo-utils
+- python39Packages.python-cinderclient
+- python39Packages.python-glanceclient
+- python39Packages.python-heatclient
+- python39Packages.python-ironicclient
+- python39Packages.python-keystoneclient
+- python39Packages.python-manilaclient
+- python39Packages.python-novaclient
+- swiftclient (python39Packages.python-swiftclient)
+- python39Packages.scmrepo
+- python39Packages.stestr
+- rabbitvcs
+- reno
+- vcstool
+- xandikos
