@@ -1,17 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferium: init at 4.1.1
-Date: Thu, 19 May 2022 05:20:27 +0000
-Message-ID: <173201.c1131212476@nixpkgs.nixlore.dev>
-In-Reply-To: <173201@nixpkgs.nixlore.dev>
-References: <173201@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_networkmanager=5Fstrongswan:_1.5.2_=E2=86=92_1.?= =?utf-8?q?6.0?=
+Date: Thu, 19 May 2022 05:21:38 +0000
+Message-ID: <173291.merged.1652937698@nixpkgs.nixlore.dev>
+In-Reply-To: <173291@nixpkgs.nixlore.dev>
+References: <173291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173201#issuecomment-1131212476
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173291
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might wanna disable darwin for now: https://logs.nix.ci/?key=nixos/nixpkgs.173201&attempt_id=32174c2a-65e6-42a6-9c23-ded86d81f98d.
-
-E.g. by setting meta.platforms = lib.platforms.linux. Unless you plan to maintain darwin support or if someone volunteers.
+Merged into master as 8fae44de8fe6fd91f3db75c99958a57d529e27b1.
