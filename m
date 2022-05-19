@@ -1,39 +1,90 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.parsedmarc: 7.0.1 -> 8.2.0
-Date: Thu, 19 May 2022 21:50:29 +0000
-Message-ID: <173677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.msgraph-core: init at 0.2.2
+Date: Thu, 19 May 2022 21:50:30 +0000
+Message-ID: <173677.patch.f4129f97aacb@nixpkgs.nixlore.dev>
+In-Reply-To: <173677@nixpkgs.nixlore.dev>
+References: <173677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173677/commits/f4129f97aacb73f5cda3659a1167bfdbc2720b6b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173677
-base-commit: 35de448c4530c562bfd0d1c2a2d0bf76d1d4e468
+ .../python-modules/msgraph-core/default.nix   | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/msgraph-core/default.nix
+
+diff --git a/pkgs/development/python-modules/msgraph-core/default.nix b/pkgs/development/python-modules/msgraph-core/default.nix
+new file mode 100644
+index 000000000000..22e18e5975f2
+--- /dev/null
++++ b/pkgs/development/python-modules/msgraph-core/default.nix
+@@ -0,0 +1,51 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, flit-core
++, requests
++, pytestCheckHook
++, responses
++}:
++
++buildPythonPackage rec {
++  pname = "msgraph-core";
++  version = "0.2.2";
++
++  disabled = pythonOlder "3.5";
++
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "microsoftgraph";
++    repo = "msgraph-sdk-python-core";
++    rev = "v${version}";
++    hash = "sha256-eRRlG3GJX3WeKTNJVWgNTTHY56qiUGOlxtvEZ2xObLA=";
++  };
++
++  nativeBuildInputs = [
++    flit-core
++  ];
++
++  propagatedBuildInputs = [
++    requests
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    responses
++  ];
++
++  disabledTestPaths = [
++    "tests/integration"
++  ];
++
++  pythonImportsCheck = [ "msgraph.core" ];
++
++  meta = {
++    description = "Core component of the Microsoft Graph Python SDK";
++    homepage = "https://github.com/microsoftgraph/msgraph-sdk-python-core";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e9f377f58584..f79e3d5ff6e9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6311,6 +6311,8 @@ in {
+ 
+   micloud = callPackage ../development/python-modules/micloud { };
+ 
++  msgraph-core = callPackage ../development/python-modules/msgraph-core { };
++
+   netmap = callPackage ../development/python-modules/netmap { };
+ 
+   openai = callPackage ../development/python-modules/openai { };
