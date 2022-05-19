@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "PhilTaken" <PhilTaken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: manpages: empty $out/bin
-Date: Tue, 17 May 2022 23:51:14 +0000
-Message-ID: <154761.closed.1652831474@nixpkgs.nixlore.dev>
-In-Reply-To: <154761@nixpkgs.nixlore.dev>
-References: <154761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking: add option neededForBoot
+Date: Thu, 19 May 2022 10:27:43 +0000
+Message-ID: <155017.c1131518666@nixpkgs.nixlore.dev>
+In-Reply-To: <155017@nixpkgs.nixlore.dev>
+References: <155017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154761
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155017#issuecomment-1131518666
+X-GitHub-Login: PhilTaken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@rien are you still working on this? I could use this to set the mtu for a wireguard interface that doesn't exist yet when systemd blocks the boot-up process.
