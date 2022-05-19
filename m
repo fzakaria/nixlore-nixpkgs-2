@@ -1,37 +1,31 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/43] cataclysm-dda-git: mark broken on x86_64-darwin
-Date: Thu, 19 May 2022 21:04:31 +0000
-Message-ID: <173671.patch.941458e0b950@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/43] ccl: mark broken on x86_64-darwin
+Date: Thu, 19 May 2022 21:04:32 +0000
+Message-ID: <173671.patch.6d9a33741eec@nixpkgs.nixlore.dev>
 In-Reply-To: <173671@nixpkgs.nixlore.dev>
 References: <173671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173671/commits/941458e0b95044596693fafa3eefdc3d07398a1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173671/commits/6d9a33741eecbf01e5ddaa080abb53108bcbb8f6
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/cataclysm-dda/git.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/ccl/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/games/cataclysm-dda/git.nix b/pkgs/games/cataclysm-dda/git.nix
-index 3dc0e944b5ef..9578480b7940 100644
---- a/pkgs/games/cataclysm-dda/git.nix
-+++ b/pkgs/games/cataclysm-dda/git.nix
-@@ -1,4 +1,4 @@
--{ lib, callPackage, CoreFoundation, fetchFromGitHub, pkgs, wrapCDDA, attachPkgs
-+{ stdenv, lib, callPackage, CoreFoundation, fetchFromGitHub, pkgs, wrapCDDA, attachPkgs
- , tiles ? true, Cocoa
- , debug ? false
- , useXdgDir ? false
-@@ -29,6 +29,8 @@ let
-     meta = common.meta // {
-       maintainers = with lib.maintainers;
-       common.meta.maintainers ++ [ rardiol ];
-+      # /nix/store/s8xaq3x7mcysvd752in2nihb1nr6svsl-SDL2-2.0.20-dev/include/SDL2/SDL_events.h:645:65: error: use of old-style cast [-Werror,-Wold-style-cast]
-+      broken = (stdenv.isDarwin && stdenv.isx86_64);
-     };
-   });
- in
+diff --git a/pkgs/development/compilers/ccl/default.nix b/pkgs/development/compilers/ccl/default.nix
+index 761ae5ba0197..cd8433444963 100644
+--- a/pkgs/development/compilers/ccl/default.nix
++++ b/pkgs/development/compilers/ccl/default.nix
+@@ -121,6 +121,8 @@ stdenv.mkDerivation rec {
+     homepage    = "https://ccl.clozure.com/";
+     maintainers = with maintainers; [ raskin muflax tohl ];
+     platforms   = attrNames options;
++    # assembler failures during build, x86_64-darwin broken since 2020-10-14
++    broken      = (stdenv.isDarwin && stdenv.isx86_64);
+     license     = licenses.asl20;
+   };
+ }
