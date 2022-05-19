@@ -1,60 +1,74 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos/profiles/minimal: add release notes
-Date: Thu, 19 May 2022 18:29:31 +0000
-Message-ID: <173661.patch.731d4961aab5@nixpkgs.nixlore.dev>
-In-Reply-To: <173661@nixpkgs.nixlore.dev>
-References: <173661@nixpkgs.nixlore.dev>
+Subject: home-assistant with many (all) components fails
+Date: Thu, 19 May 2022 18:38:00 +0000
+Message-ID: <173662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173661/commits/731d4961aab5b414f0665adc8e849595930af923
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173662
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../from_md/release-notes/rl-2305.section.xml     | 15 +++++++++++++++
- nixos/doc/manual/release-notes/rl-2305.section.md |  4 ++++
- 2 files changed, 19 insertions(+)
+Perhaps an extreme edge case here, but...
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
-index b28855da1f68..de8a830b0209 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
-@@ -195,6 +195,21 @@
-           deprecated when NixOS 22.11 reaches end of life.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          To reduce closure size in
-+          <literal>nixos/modules/profiles/minimal.nix</literal> profile
-+          disabled installation documentations and manuals. Also
-+          disabled <literal>logrotate</literal> and
-+          <literal>udisks2</literal> services.
-+        </para>
-+      </listitem>
-+      <listitem>
-+        <para>
-+          The minimal ISO image now use
-+          <literal>nixos/modules/profiles/minimal.nix</literal> profile.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           A new <literal>virtualisation.rosetta</literal> module was
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index 23dd6926be40..049a620eb455 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -60,6 +60,10 @@ In addition to numerous new and upgraded packages, this release has the followin
-   `services.dnsmasq.extraConfig` will be deprecated when NixOS 22.11 reaches
-   end of life.
- 
-+- To reduce closure size in `nixos/modules/profiles/minimal.nix` profile disabled installation documentations and manuals. Also disabled `logrotate` and `udisks2` services.
-+
-+- The minimal ISO image now use `nixos/modules/profiles/minimal.nix` profile.
-+
- - A new `virtualisation.rosetta` module was added to allow running `x86_64` binaries through [Rosetta](https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment) inside virtualised NixOS guests on Apple silicon. This feature works by default with the [UTM](https://docs.getutm.app/) virtualisation [package](https://search.nixos.org/packages?channel=unstable&show=utm&from=0&size=1&sort=relevance&type=packages&query=utm).
- 
- - Resilio sync secret keys can now be provided using a secrets file at runtime, preventing these secrets from ending up in the Nix store.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable home-assistant with all components
+```nix
+services.home-assistant = {
+    enable = true;
+    package = (pkgs.home-assistant.override {
+        extraComponents = pkgs.home-assistant.availableComponents;
+    }).overrideAttrs (oldAttrs: {
+        doInstallCheck = false;
+    });
+};
+```
+2. Initiate a nixos-rebuild
+
+### Build log
+```
+# nixos-rebuild boot
+building the system configuration...
+warning: Git tree '/etc/nixos' is dirty
+error: builder for '/nix/store/0lzpr7vd9v82wwc0v75pzhj6340lqckz-homeassistant-2022.4.7.drv' failed with exit code 1;
+       last 2 log lines:
+       > 
+       > ErroSysError{executing '/nix/store/ldyxgarwyhqfvsck38g0s8caxqgmxcfk-bash-5.1-p16/bin/bash': Argument list too long
+       For full logs, run 'nix log /nix/store/0lzpr7vd9v82wwc0v75pzhj6340lqckz-homeassistant-2022.4.7.drv'.
+error: 1 dependencies of derivation '/nix/store/9xxs84k2qcray42n8lkkb3c7rcgfdl3g-unit-home-assistant.service.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/awkm0k1sb4d0j19akv3jfdv3hgqsxywv-system-units.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/771rqmapglix76rzr2k2swws4ylj3cc5-etc.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/qdrgm7m4zpp9g3x8fij67l816cpqw8dd-nixos-system-2maccabees-22.05.20220426.e10da1c.drv' failed to build
+
+```
+
+### Additional context
+It might be something of an edge case to want to enable all available components, but the failure to build does not bode well for anyone who does require a large number of components.
+
+I'm running on 21.11 and changed the build to include all components while upgrading to unstable.
+
+### Notify maintainers
+@fab
+@globin 
+@hexa
+@Mic92 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+# nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-linux"`
+ - host os: `Linux 5.10.52, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0`
+ - channels(root): `"nixos-21.11.336854.29abf698b38"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/173662
