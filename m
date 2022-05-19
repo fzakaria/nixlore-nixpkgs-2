@@ -1,40 +1,25 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adtool: add -fcommon workaround
-Date: Thu, 19 May 2022 13:59:13 +0000
-Message-ID: <173624.patch.eb4ae8d1f6ad@nixpkgs.nixlore.dev>
-In-Reply-To: <173624@nixpkgs.nixlore.dev>
-References: <173624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/types: allow custom `submoduleWith` descriptions
+Date: Thu, 19 May 2022 14:11:20 +0000
+Message-ID: <173621.rc877113191@nixpkgs.nixlore.dev>
+In-Reply-To: <173621.r978661078@nixpkgs.nixlore.dev>
+References: <173621@nixpkgs.nixlore.dev> <173621.r978661078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173624/commits/eb4ae8d1f6ad7329a174a4014dd6d401d3699504
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173621#discussion_r877113191
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Workaround build failure on -fno-common toolchains like upstream
-gcc-10. Otherwise build fails as:
+> diff --git a/lib/trivial.nix b/lib/trivial.nix
+> @@ -103,6 +103,9 @@ rec {
+>    /* bitwise “not” */
+>    bitNot = builtins.sub (-1);
+>  
+> +  /* A variant of the `or` keyword that works with `null` values. */
+> +  maybe = x: y: if x != null then x else y;
 
-    ld: ../../src/lib/libactive_directory.a(active_directory.o):/build/adtool-1.3.3/src/lib/active_directory.h:31:
-      multiple definition of `system_config_file'; adtool.o:/build/adtool-1.3.3/src/tools/../../src/lib/active_directory.h:31: first defined here
----
- pkgs/tools/admin/adtool/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+This isn't Haskell's `maybe`, and it doesn't help readability at all, and this isn't even `Maybe` but "Nullable", which, crucially, can not have a type allowing `null` as its type argument, making it a very leaky abstraction. We really must not think about `null` as `Nothing :: Maybe a`.
 
-diff --git a/pkgs/tools/admin/adtool/default.nix b/pkgs/tools/admin/adtool/default.nix
-index d7f6ffadaca9..f1bc5851c793 100644
---- a/pkgs/tools/admin/adtool/default.nix
-+++ b/pkgs/tools/admin/adtool/default.nix
-@@ -19,6 +19,12 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ openldap ];
- 
-+  # Workaround build failure on -fno-common toolchains like upstream
-+  # gcc-10. Otherwise build fails as:
-+  #   ld: ../../src/lib/libactive_directory.a(active_directory.o):/build/adtool-1.3.3/src/lib/active_directory.h:31:
-+  #     multiple definition of `system_config_file'; adtool.o:/build/adtool-1.3.3/src/tools/../../src/lib/active_directory.h:31: first defined here
-+  NIX_CFLAGS_COMPILE = "-fcommon";
-+
-   enableParallelBuilding = true;
- 
-   postInstall = ''
+Furthermore, your change doesn't need this function. Please remove it.
