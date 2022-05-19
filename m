@@ -1,15 +1,16 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages/fast-tags: disable testsuite and unbreak
-Date: Thu, 19 May 2022 19:38:49 +0000
-Message-ID: <173658.c1132125853@nixpkgs.nixlore.dev>
-In-Reply-To: <173658@nixpkgs.nixlore.dev>
-References: <173658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/peertube: use redis.servers
+Date: Thu, 19 May 2022 19:40:48 +0000
+Message-ID: <173664.c1132127423@nixpkgs.nixlore.dev>
+In-Reply-To: <173664@nixpkgs.nixlore.dev>
+References: <173664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173658#issuecomment-1132125853
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173664#issuecomment-1132127423
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test behavior looks concerning, not sure if we can just disable the test suite and move on without feedback from upstream.
+My guess is that PeerTube doesn't store important data in the Redis database and creating a clean database during an upgrade won't affect how PeerTube works.
+The mastodon service does not use `stateVersion` either.
