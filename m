@@ -1,29 +1,29 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] add mechanism for handling `meta.sourceProvenance` attributes
-Date: Thu, 19 May 2022 05:24:05 +0000
-Message-ID: <161098.rc876604727@nixpkgs.nixlore.dev>
-In-Reply-To: <161098.rc876557725@nixpkgs.nixlore.dev>
-References: <161098@nixpkgs.nixlore.dev> <161098.rc876557725@nixpkgs.nixlore.dev>
+Date: Thu, 19 May 2022 05:25:08 +0000
+Message-ID: <161098.rc876605176@nixpkgs.nixlore.dev>
+In-Reply-To: <161098.rc873611814@nixpkgs.nixlore.dev>
+References: <161098@nixpkgs.nixlore.dev> <161098.rc873611814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161098#discussion_r876604727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161098#discussion_r876605176
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -86,12 +89,41 @@ let
+> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+> @@ -215,3 +215,31 @@ Unfree package that cannot be redistributed. You can build it yourself, but you
 > [...]
 > +
-> +  # Alow granular checks to allow only some non-source-built packages
-> +  # Example:
-> +  # {pkgs, ...}:
-> +  # {
-> +  #   allowNonSource = false;
-> +  #   allowNonSourcePredicate = (x: pkgs.lib.hasPrefix "pulumi" x.name);
-> +  # }
+> +### `lib.sourceTypes.fromSource` {#lib.sourceTypes.fromSource}
+> +
+> +Package elements which are produced by a nixpkgs derivation which builds them from source code.
+> +
+> +### `lib.sourceTypes.binaryNativeCode` {#lib.sourceTypes.binaryNativeCode}
+> +
+> +Native code to be executed on the target system's CPU, built by a third party. This includes packages which wrap a downloaded AppImage or Flatpak.
 
-I have tested this predicate.
+> Agreed
 
-Note that this predicate assumes that `str` is removed from the list of allowable `sourceProvenance` values, as @aforemny suggested [here](https://github.com/NixOS/nixpkgs/pull/161098#discussion_r873620145).  If that suggestion is not incorporated then this will not work.
+@risicle, you can incorporate the suggestion into your PR by clicking the "commit suggestion" (or something like that) button in the github UI.
