@@ -1,15 +1,28 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2022-05-18 - last for 22.05
-Date: Thu, 19 May 2022 17:58:57 +0000
-Message-ID: <173605.c1132018502@nixpkgs.nixlore.dev>
-In-Reply-To: <173605@nixpkgs.nixlore.dev>
-References: <173605@nixpkgs.nixlore.dev>
+Subject: increase max file descriptors on darwin by default
+Date: Thu, 19 May 2022 18:00:06 +0000
+Message-ID: <173657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173605#issuecomment-1132018502
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173657
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think 5d15a099b94be16ee619053ed6bcbddefd561a19 (from https://github.com/NixOS/nixpkgs/pull/172925) should be dropped / reverted since gtk was updated to 4.6.4 since: https://github.com/NixOS/nixpkgs/pull/173095.
+`OSError: [Errno 24] Too many open files` in (presumably) many builds on darwin
+
+https://hydra.nixos.org/build/177045387/log
+
+example of a pr fixing such a issue https://github.com/NixOS/nixpkgs/pull/173219
+
+adding the following on darwin fixes the issue
+`ulimit -n 4096 `
+
+however according to https://github.com/NixOS/nix/pull/5726 that should be done with launchd on darwin already so is that setting not always applied?
+
+command to check
+```nix build --impure --expr '(import <nixpkgs> {}).runCommand "hi" {} "ulimit -a > $out"```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/173657
