@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] installation-cd: add more guest tools to NixOS graphical installation base
-Date: Thu, 19 May 2022 13:29:47 +0000
-Message-ID: <172668.rc877057913@nixpkgs.nixlore.dev>
-In-Reply-To: <172668.patch.fb4fc93a3eac@nixpkgs.nixlore.dev>
-References: <172668@nixpkgs.nixlore.dev> <172668.patch.fb4fc93a3eac@nixpkgs.nixlore.dev>
+Date: Thu, 19 May 2022 13:47:43 +0000
+Message-ID: <172668.rc877078831@nixpkgs.nixlore.dev>
+In-Reply-To: <172668.rc877057913@nixpkgs.nixlore.dev>
+References: <172668@nixpkgs.nixlore.dev> <172668.rc877057913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172668#discussion_r877057913
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172668#discussion_r877078831
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # which lags behind kernel releases, potentially causing broken builds.
 > +  virtualisation.virtualbox.guest.enable = false;
 
-should be a mkDefault so users can still enable it in their own isos without mkForce
+That topic was already discussed above and the resolution was to stay consistent with the rest.
