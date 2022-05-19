@@ -1,22 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildMozillaMach: Add distribution identifier and distribution.ini
-Date: Thu, 19 May 2022 10:29:24 +0000
-Message-ID: <173205.rc876890290@nixpkgs.nixlore.dev>
-In-Reply-To: <173205.patch.318fae87c0b6@nixpkgs.nixlore.dev>
-References: <173205@nixpkgs.nixlore.dev> <173205.patch.318fae87c0b6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] curtail: init at 1.3.0
+Date: Thu, 19 May 2022 10:52:11 +0000
+Message-ID: <173520.c1131539505@nixpkgs.nixlore.dev>
+In-Reply-To: <173520@nixpkgs.nixlore.dev>
+References: <173520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173205#discussion_r876890290
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173520#issuecomment-1131539505
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -161,6 +163,20 @@ let
->        ln -s $lib $out/lib/wasm32-wasi
->      done
->    '';
-> +
-
-might be worth adding a comment here explaining what this does/why we add this file
+I had left out Pango in the build inputs on refactoring. I’ve added it back now.
