@@ -1,57 +1,17 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nghttp3: 0.4.0 -> 0.4.1
-Date: Thu, 19 May 2022 19:57:56 +0000
-Message-ID: <173667.patch.e7ae976b6f5d@nixpkgs.nixlore.dev>
-In-Reply-To: <173667@nixpkgs.nixlore.dev>
-References: <173667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/peertube: use redis.servers
+Date: Thu, 19 May 2022 20:03:06 +0000
+Message-ID: <173664.c1132144659@nixpkgs.nixlore.dev>
+In-Reply-To: <173664@nixpkgs.nixlore.dev>
+References: <173664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173667/commits/e7ae976b6f5d6275cbdbf102a02e8054192ff1c0
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173664#issuecomment-1132144659
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nghttp3/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> My guess is that PeerTube doesn't store important data in the Redis database and creating a clean database during an upgrade won't affect how PeerTube works. The mastodon service does not use `stateVersion` either.
 
-diff --git a/pkgs/development/libraries/nghttp3/default.nix b/pkgs/development/libraries/nghttp3/default.nix
-index 6a2ae909a0c0..32e3917e72c1 100644
---- a/pkgs/development/libraries/nghttp3/default.nix
-+++ b/pkgs/development/libraries/nghttp3/default.nix
-@@ -1,19 +1,21 @@
- { lib, stdenv, fetchFromGitHub
--, autoreconfHook, pkg-config
--, cunit, file, ncurses
-+, autoreconfHook, pkg-config, file
-+, cunit, ncurses
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "nghttp3";
--  version = "0.4.0";
-+  version = "0.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "ngtcp2";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-toGTkgJLdSLNWCPJFpT63IxF3xANbvtkhJo5NUg/ZBg=";
-+    sha256 = "sha256-1+0ln0J8dqHqmE+fsawhbfbbMNlCkDpJx4xomUuoHdE=";
-   };
- 
-+  outputs = [ "out" "dev" "doc" ];
-+
-   nativeBuildInputs = [ autoreconfHook pkg-config file ];
-   checkInputs = [ cunit ncurses ];
- 
-@@ -21,8 +23,6 @@ stdenv.mkDerivation rec {
-     substituteInPlace ./configure --replace /usr/bin/file ${file}/bin/file
-   '';
- 
--  outputs = [ "out" "dev" ];
--
-   doCheck = true;
-   enableParallelBuilding = true;
- 
+https://docs.joinpeertube.org/maintain-migration and https://docs.joinpeertube.org/contribute-architecture indicate that you're right.
