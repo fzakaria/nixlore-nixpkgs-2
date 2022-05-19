@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add missing dependencies for shotwell-video-thumbnailer
-Date: Thu, 19 May 2022 17:51:12 +0000
-Message-ID: <173616.r979010676@nixpkgs.nixlore.dev>
-In-Reply-To: <173616@nixpkgs.nixlore.dev>
-References: <173616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.azure-mgmt-servicelinker: 1.0.0 -> 1.1.0
+Date: Thu, 19 May 2022 17:51:36 +0000
+Message-ID: <173617.merged.1652982696@nixpkgs.nixlore.dev>
+In-Reply-To: <173617@nixpkgs.nixlore.dev>
+References: <173617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173616#pullrequestreview-979010676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173617
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please follow the commit naming guide.
+Merged into master as c6bad1ebc172e414f3096cfe8f2016c731d328a0.
