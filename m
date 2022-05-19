@@ -1,13 +1,13 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] add mechanism for handling `meta.sourceProvenance` attributes
-Date: Thu, 19 May 2022 19:52:30 +0000
-Message-ID: <161098.rc877478107@nixpkgs.nixlore.dev>
+Date: Thu, 19 May 2022 22:18:13 +0000
+Message-ID: <161098.rc877583413@nixpkgs.nixlore.dev>
 In-Reply-To: <161098.rc873620145@nixpkgs.nixlore.dev>
 References: <161098@nixpkgs.nixlore.dev> <161098.rc873620145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161098#discussion_r877478107
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161098#discussion_r877583413
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,10 @@ Content-Transfer-Encoding: 8bit
 >      license = either (listOf lib.types.attrs) (either lib.types.attrs str);
 > +    sourceProvenance = either (listOf lib.types.attrs) (either lib.types.attrs str);
 
-> It is much easier to add more options later than to remove options.
+> My time is and attention is limited at the moment and I'm finding it hard to keep up with the discussion enough to do it justice.
 
-My point is it might be better to not merge this PR _at all_, in favour of an improved one that you two appear to be discussing productively. My time is and attention is limited at the moment and I'm finding it hard to keep up with the discussion enough to do it justice.
+@risicle, one of the reasons why I use github's "suggest changes" feature is to make it very very easy for you to integrate them.  Just two mouse clicks.
+
+If you don't have time for that, you will need to close this PR and I will reopen it and take responsibility for carrying it across the finish line.
+
+Github does not have any way to reassign pull requests.
