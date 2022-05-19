@@ -1,31 +1,45 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] nixos/profiles/minimal: disable udisks service
-Date: Thu, 19 May 2022 18:29:27 +0000
-Message-ID: <173661.patch.362d351845c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] iso/minimal: use minimal profile
+Date: Thu, 19 May 2022 18:29:28 +0000
+Message-ID: <173661.patch.191d2115eabe@nixpkgs.nixlore.dev>
 In-Reply-To: <173661@nixpkgs.nixlore.dev>
 References: <173661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173661/commits/362d351845c7522e880824ee12ade8b4f8956bc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173661/commits/191d2115eabe6160fb74745a5047bdfade7082de
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/profiles/minimal.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../installer/cd-dvd/installation-cd-minimal.nix    | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/profiles/minimal.nix b/nixos/modules/profiles/minimal.nix
-index 2bf630be3f71..bd1b2b452189 100644
---- a/nixos/modules/profiles/minimal.nix
-+++ b/nixos/modules/profiles/minimal.nix
-@@ -22,6 +22,8 @@ with lib;
+diff --git a/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix b/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix
+index 97506045e0e1..50073acf216b 100644
+--- a/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix
++++ b/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix
+@@ -1,14 +1,17 @@
+ # This module defines a small NixOS installation CD.  It does not
+ # contain any graphical stuff.
  
-   services.logrotate.enable = mkDefault false;
+-{ ... }:
++{ lib, ... }:
  
-+  services.udisks2.enable = mkDefault false;
+ {
+-  imports =
+-    [ ./installation-cd-base.nix
+-    ];
++  imports = [
++    ../../profiles/minimal.nix
++    ./installation-cd-base.nix
++  ];
+ 
+-  isoImage.edition = "minimal";
++  documentation.man.enable = lib.mkOverride 500 true;
+ 
+   fonts.fontconfig.enable = false;
 +
-   xdg.autostart.enable = mkDefault false;
-   xdg.icons.enable = mkDefault false;
-   xdg.mime.enable = mkDefault false;
++  isoImage.edition = "minimal";
+ }
