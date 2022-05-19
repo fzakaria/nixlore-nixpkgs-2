@@ -1,95 +1,38 @@
 From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/35] sourcehut.hgsrht: 0.29.4 -> 0.31.2
-Date: Thu, 19 May 2022 22:21:21 +0000
-Message-ID: <173678.patch.667916806e6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/35] sourcehut.hubsrht: 0.14.4 -> 0.14.14
+Date: Thu, 19 May 2022 22:21:22 +0000
+Message-ID: <173678.patch.2df6143acdfd@nixpkgs.nixlore.dev>
 In-Reply-To: <173678@nixpkgs.nixlore.dev>
 References: <173678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173678/commits/667916806e6fc9ff0b0ca0c19ac8d503787148dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173678/commits/2df6143acdfd2502f27db8ccff125a337624b3ff
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/misc/sourcehut/default.nix       |  5 ++++
- .../version-management/sourcehut/hg.nix       | 29 +++++++++++++++++--
- 2 files changed, 32 insertions(+), 2 deletions(-)
+ pkgs/applications/version-management/sourcehut/hub.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
-index 310b45f0f4db..45b8943ed8e7 100644
---- a/nixos/modules/services/misc/sourcehut/default.nix
-+++ b/nixos/modules/services/misc/sourcehut/default.nix
-@@ -1134,6 +1134,11 @@ in
-         timerConfig.OnCalendar = ["daily"];
-         timerConfig.AccuracySec = "1h";
-       };
-+      extraServices.hgsrht-api = {
-+        serviceConfig.Restart = "always";
-+        serviceConfig.RestartSec = "2s";
-+        serviceConfig.ExecStart = "${pkgs.sourcehut.hgsrht}/bin/hgsrht-api -b ${cfg.listenAddress}:${toString (cfg.hg.port + 100)}";
-+      };
-       extraConfig = mkMerge [
-         {
-           users.users.${cfg.hg.user}.shell = pkgs.bash;
-diff --git a/pkgs/applications/version-management/sourcehut/hg.nix b/pkgs/applications/version-management/sourcehut/hg.nix
-index f3e778b2f31b..2aa4cc2c5059 100644
---- a/pkgs/applications/version-management/sourcehut/hg.nix
-+++ b/pkgs/applications/version-management/sourcehut/hg.nix
-@@ -1,21 +1,41 @@
- { lib
- , fetchhg
-+, buildGoModule
- , buildPythonPackage
- , srht
- , hglib
- , scmsrht
- , unidiff
- , python
-+, unzip
- }:
+diff --git a/pkgs/applications/version-management/sourcehut/hub.nix b/pkgs/applications/version-management/sourcehut/hub.nix
+index 511ec359fc4b..75d9efe5bd93 100644
+--- a/pkgs/applications/version-management/sourcehut/hub.nix
++++ b/pkgs/applications/version-management/sourcehut/hub.nix
+@@ -6,13 +6,13 @@
  
  buildPythonPackage rec {
-   pname = "hgsrht";
--  version = "0.29.4";
-+  version = "0.31.2";
+   pname = "hubsrht";
+-  version = "0.14.4";
++  version = "0.14.14";
  
-   src = fetchhg {
-     url = "https://hg.sr.ht/~sircmpwn/hg.sr.ht";
+   src = fetchFromSourcehut {
+     owner = "~sircmpwn";
+     repo = "hub.sr.ht";
      rev = version;
--    sha256 = "Jn9M/R5tJK/GeJDWGo3LWCK2nwsfI9zh+/yo2M+X6Sk=";
-+    sha256 = "F0dBykSSrlis+mumULLxvKNxD75DWR9+IDTYbmhkMDI=";
-+  };
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace "all: api hgsrht-keys" ""
-+  '';
-+
-+  hgsrht-api = buildGoModule ({
-+    inherit src version;
-+    pname = "hgsrht-api";
-+    modRoot = "api";
-+    vendorSha256 = "sha256-W7A22qSIgJgcfS7xYNrmbYKaZBXbDtPilM9I6DxmTeU=";
-+  } // import ./fix-gqlgen-trimpath.nix {inherit unzip;});
-+
-+  hgsrht-keys = buildGoModule {
-+    inherit src version;
-+    pname = "hgsrht-keys";
-+    modRoot = "hgsrht-keys";
-+    vendorSha256 = "sha256-7ti8xCjSrxsslF7/1X/GY4FDl+69hPL4UwCDfjxmJLU=";
+-    sha256 = "sha256-7HF+jykWGqzPWA0YtJZQZU7pnID1yexcqLkEf2HpnSs=";
++    sha256 = "sha256-4n6oQ+AAvdJY/5KflxAp62chjyrlSUkmt319DKZk33w=";
    };
  
    nativeBuildInputs = srht.nativeBuildInputs;
-@@ -32,6 +52,11 @@ buildPythonPackage rec {
-     export SRHT_PATH=${srht}/${python.sitePackages}/srht
-   '';
- 
-+  postInstall = ''
-+    ln -s ${hgsrht-api}/bin/api $out/bin/hgsrht-api
-+    ln -s ${hgsrht-keys}/bin/hgsrht-keys $out/bin/hgsrht-keys
-+  '';
-+
-   pythonImportsCheck = [ "hgsrht" ];
- 
-   meta = with lib; {
