@@ -1,19 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "edrex" <edrex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: v8 fails to build on darwin
-Date: Sat, 14 May 2022 09:30:19 +0000
-Message-ID: <158076.c1126679524@nixpkgs.nixlore.dev>
-In-Reply-To: <158076@nixpkgs.nixlore.dev>
-References: <158076@nixpkgs.nixlore.dev>
+Subject: Re: electron,google-chrome: Ozone/Wayland is broken
+Date: Thu, 19 May 2022 21:13:06 +0000
+Message-ID: <158175.c1132213038@nixpkgs.nixlore.dev>
+In-Reply-To: <158175@nixpkgs.nixlore.dev>
+References: <158175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158076#issuecomment-1126679524
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158175#issuecomment-1132213038
+X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Out of interest was a solution to `-fuse-ld=lld` found? or was the plan to just patch it out?
+Suggest we close this (@primeos) and open specific issues for each problem to get things in good shape (and we can still reference this one to act as an index).
 
-I had a similar issue building deno because they moved aarch64-darwin to use that linker for speed, in the end I just patched it out
+The VSCode instability I mentioned is tracked upstream in https://github.com/microsoft/vscode/issues/148507.
 
-https://github.com/denoland/deno/blob/main/.cargo/config#L14
+Obsidian is running very well for me native, however it needs a wrapper patch to use wayland by default or respect `NIXOS_OZONE_WL=1`. For now launch with `obsidian --ozone-platform=wayland`.
