@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aioesphomeapi: 10.8.2 -> 10.10.0
-Date: Thu, 19 May 2022 03:08:19 +0000
-Message-ID: <173567.patch.2dfa988e0c6a@nixpkgs.nixlore.dev>
-In-Reply-To: <173567@nixpkgs.nixlore.dev>
-References: <173567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] lib/types.nix: listOf.check needs to check the elements
+Date: Thu, 19 May 2022 03:21:34 +0000
+Message-ID: <173568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173567/commits/2dfa988e0c6ac90a8b3a072c204ff9c8164ec4d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173568
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioesphomeapi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
-index 06389d50677b..a73bb3321625 100644
---- a/pkgs/development/python-modules/aioesphomeapi/default.nix
-+++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioesphomeapi";
--  version = "10.8.2";
-+  version = "10.10.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,8 +20,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "esphome";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-zvilMBx9H2VDmu13IiAiCqXEGkbpAJpGnt4Ea7FlGVI=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-j1YYzyOLuH+COBDXJUpkUx8H2K8F5tC5LB8ysZKi6oI=";
-   };
- 
-   propagatedBuildInputs = [
+Prior to this commit, the `check` method in the `listOf` type in `lib/types.nix` would accept *any* list, even if the list was not in fact a "list of" the specified type.  This meant that for checking purposes, `listOf bool` and `listOf int` were the same thing.
+
+This commit fixes that problem.
+
+If the behavior above was in fact deliberate (which I would find surprising), please explain the reasoning to me and I will amend this commit to instead insert a comment explaining why this is the case.
+
+This PR also makes a minor adjustment to the type declaration for `meta.license`.  Previously this field could be a list of `license`s or a list of `str`, but not a heterogeneous list with some `license`s and some `str`s.  Since many packages are in fact using heterogeneous mixed lists of `license`-and-`str`, and the old `types.nix` wasn't checking the old type declaration, I have [updated the declaration](https://github.com/NixOS/nixpkgs/pull/173568/files#diff-8d6de52a69f8de7972d373a09d7a0747f88017b71242cd7bc241d61dd431101dR228) to agree with the current usage.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173568
+base-commit: 4aca02bc589d39c428df0714d6ca3019d41deceb
