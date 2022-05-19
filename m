@@ -1,27 +1,19 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "Builditluc" <Builditluc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jira-cli-go: init at 0.3.0
-Date: Thu, 19 May 2022 15:34:46 +0000
-Message-ID: <173440.rc877220662@nixpkgs.nixlore.dev>
-In-Reply-To: <173440.rc876830418@nixpkgs.nixlore.dev>
-References: <173440@nixpkgs.nixlore.dev> <173440.rc876830418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiki-tui: 0.4.7 -> 0.4.8
+Date: Thu, 19 May 2022 16:14:04 +0000
+Message-ID: <173555.c1131919099@nixpkgs.nixlore.dev>
+In-Reply-To: <173555@nixpkgs.nixlore.dev>
+References: <173555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173440#discussion_r877220662
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173555#issuecomment-1131919099
+X-GitHub-Login: Builditluc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/jira-cli-go/default.nix b/pkgs/development/tools/jira-cli-go/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +buildGoModule rec {
-> +  pname = "jira-cli-go";
-> +  version = "0.3.0";
-> +
-> +  src = fetchFromGitHub {
-> +    rev = "v${version}";
-> +    owner = "ankitpokhrel";
-> +    repo = "jira-cli";
+Result of `nixpkgs-review pr 173555` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Done.
+  1 package built:
+
+- wiki-tui
