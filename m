@@ -1,12 +1,12 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.pulumi: init at 3.25.1
-Date: Thu, 19 May 2022 14:58:43 +0000
-Message-ID: <163062.rc877178434@nixpkgs.nixlore.dev>
-In-Reply-To: <163062.rc836438274@nixpkgs.nixlore.dev>
-References: <163062@nixpkgs.nixlore.dev> <163062.rc836438274@nixpkgs.nixlore.dev>
+Date: Thu, 19 May 2022 14:59:53 +0000
+Message-ID: <163062.rc877179869@nixpkgs.nixlore.dev>
+In-Reply-To: <163062.rc836437444@nixpkgs.nixlore.dev>
+References: <163062@nixpkgs.nixlore.dev> <163062.rc836437444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163062#discussion_r877178434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163062#discussion_r877179869
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --replace "$" "" \
 > +      --replace "{VERSION}" "${version}"
 
-I dont think this is valid anymore
+done
