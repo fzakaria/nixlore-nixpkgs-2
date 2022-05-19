@@ -1,76 +1,139 @@
 From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/35] nixos/sourcehut: increase RestartSec to better avoid degraded states
-Date: Thu, 19 May 2022 22:21:37 +0000
-Message-ID: <173678.patch.b31ca8ba304d@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/35] sourcehut: code-style formatting
+Date: Thu, 19 May 2022 22:21:38 +0000
+Message-ID: <173678.patch.afcc7a1e9ff8@nixpkgs.nixlore.dev>
 In-Reply-To: <173678@nixpkgs.nixlore.dev>
 References: <173678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173678/commits/b31ca8ba304d52a83439aa85f147d10c62875ee6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173678/commits/afcc7a1e9ff86004f2e27fcf576d96eeaabf0e65
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/sourcehut/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/applications/version-management/sourcehut/builds.nix   | 2 +-
+ .../version-management/sourcehut/fix-gqlgen-trimpath.nix    | 6 +-----
+ pkgs/applications/version-management/sourcehut/git.nix      | 2 +-
+ pkgs/applications/version-management/sourcehut/hg.nix       | 3 ++-
+ pkgs/applications/version-management/sourcehut/lists.nix    | 2 +-
+ pkgs/applications/version-management/sourcehut/meta.nix     | 2 +-
+ pkgs/applications/version-management/sourcehut/pages.nix    | 2 +-
+ 7 files changed, 8 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
-index f5e4742d9027..3a9c2808dec2 100644
---- a/nixos/modules/services/misc/sourcehut/default.nix
-+++ b/nixos/modules/services/misc/sourcehut/default.nix
-@@ -907,7 +907,7 @@ in
-       port = 5002;
-       extraServices.buildsrht-api = {
-         serviceConfig.Restart = "always";
--        serviceConfig.RestartSec = "2s";
-+        serviceConfig.RestartSec = "5s";
-         serviceConfig.ExecStart = "${pkgs.sourcehut.buildsrht}/bin/buildsrht-api -b ${cfg.listenAddress}:${toString (cfg.builds.port + 100)}";
-       };
-       # TODO: a celery worker on the master and worker are apparently needed
-@@ -1088,7 +1088,7 @@ in
-       ];
-       extraServices.gitsrht-api = {
-         serviceConfig.Restart = "always";
--        serviceConfig.RestartSec = "2s";
-+        serviceConfig.RestartSec = "5s";
-         serviceConfig.ExecStart = "${pkgs.sourcehut.gitsrht}/bin/gitsrht-api -b ${cfg.listenAddress}:${toString (cfg.git.port + 100)}";
-       };
-       extraServices.gitsrht-fcgiwrap = mkIf cfg.nginx.enable {
-@@ -1136,7 +1136,7 @@ in
-       };
-       extraServices.hgsrht-api = {
-         serviceConfig.Restart = "always";
--        serviceConfig.RestartSec = "2s";
-+        serviceConfig.RestartSec = "5s";
-         serviceConfig.ExecStart = "${pkgs.sourcehut.hgsrht}/bin/hgsrht-api -b ${cfg.listenAddress}:${toString (cfg.hg.port + 100)}";
-       };
-       extraConfig = mkMerge [
-@@ -1201,7 +1201,7 @@ in
-       webhooks = true;
-       extraServices.listssrht-api = {
-         serviceConfig.Restart = "always";
--        serviceConfig.RestartSec = "2s";
-+        serviceConfig.RestartSec = "5s";
-         serviceConfig.ExecStart = "${pkgs.sourcehut.listssrht}/bin/listssrht-api -b ${cfg.listenAddress}:${toString (cfg.lists.port + 100)}";
-       };
-       # Receive the mail from Postfix and enqueue them into Redis and PostgreSQL
-@@ -1258,7 +1258,7 @@ in
-       };
-       extraServices.metasrht-api = {
-         serviceConfig.Restart = "always";
--        serviceConfig.RestartSec = "2s";
-+        serviceConfig.RestartSec = "5s";
-         preStart = "set -x\n" + concatStringsSep "\n\n" (attrValues (mapAttrs (k: s:
-           let srvMatch = builtins.match "^([a-z]*)\\.sr\\.ht$" k;
-               srv = head srvMatch;
-@@ -1370,7 +1370,7 @@ in
-       webhooks = true;
-       extraServices.todosrht-api = {
-         serviceConfig.Restart = "always";
--        serviceConfig.RestartSec = "2s";
-+        serviceConfig.RestartSec = "5s";
-         serviceConfig.ExecStart = "${pkgs.sourcehut.todosrht}/bin/todosrht-api -b ${cfg.listenAddress}:${toString (cfg.todo.port + 100)}";
-       };
-       extraServices.todosrht-lmtp = {
+diff --git a/pkgs/applications/version-management/sourcehut/builds.nix b/pkgs/applications/version-management/sourcehut/builds.nix
+index 99d6a05c4eb7..f951af1763a2 100644
+--- a/pkgs/applications/version-management/sourcehut/builds.nix
++++ b/pkgs/applications/version-management/sourcehut/builds.nix
+@@ -26,7 +26,7 @@ let
+     pname = "buildsrht-api";
+     modRoot = "api";
+     vendorSha256 = "sha256-roTwqtg4Y846PNtLdRN/LV3Jd0LVElqjFy3DJcrwoaI=";
+-  } // import ./fix-gqlgen-trimpath.nix {inherit unzip;});
++  } // import ./fix-gqlgen-trimpath.nix { inherit unzip; });
+ 
+   buildsrht-worker = buildGoModule {
+     inherit src version;
+diff --git a/pkgs/applications/version-management/sourcehut/fix-gqlgen-trimpath.nix b/pkgs/applications/version-management/sourcehut/fix-gqlgen-trimpath.nix
+index 1f94913292e0..1a45c8112ba8 100644
+--- a/pkgs/applications/version-management/sourcehut/fix-gqlgen-trimpath.nix
++++ b/pkgs/applications/version-management/sourcehut/fix-gqlgen-trimpath.nix
+@@ -4,14 +4,12 @@
+     # No need to workaround -trimpath: it's not used in go-modules,
+     # but do download `go generate`'s dependencies nonetheless.
+     preBuild = ''
+-      set -x
+       go generate ./loaders
+       go generate ./graph
+-      set +x
+     '';
+   });
+ 
+-  # Workaround:
++  # Workaround this error:
+   #   go: git.sr.ht/~emersion/go-emailthreads@v0.0.0-20220412093310-4fd792e343ba: module lookup disabled by GOPROXY=off
+   #   tidy failed: go mod tidy failed: exit status 1
+   #   graph/generate.go:10: running "go": exit status 1
+@@ -22,11 +20,9 @@
+   # This is to give `go generate ./graph` access to gqlgen's *.gotpl files
+   # If it fails, the gqlgenVersion may have to be updated.
+   preBuild = let gqlgenVersion = "0.17.2"; in ''
+-    set -x
+     ${unzip}/bin/unzip ''${GOPROXY#"file://"}/github.com/99designs/gqlgen/@v/v${gqlgenVersion}.zip
+     go generate ./loaders
+     go generate ./graph
+     rm -rf github.com
+-    set +x
+   '';
+ }
+diff --git a/pkgs/applications/version-management/sourcehut/git.nix b/pkgs/applications/version-management/sourcehut/git.nix
+index a721da0ecd36..d25443554b20 100644
+--- a/pkgs/applications/version-management/sourcehut/git.nix
++++ b/pkgs/applications/version-management/sourcehut/git.nix
+@@ -23,7 +23,7 @@ let
+     pname = "gitsrht-api";
+     modRoot = "api";
+     vendorSha256 = "sha256-0YI20liP0X1McfiSUy29zJk2UqqAPBIfIfPLoJOE1uI=";
+-  } // import ./fix-gqlgen-trimpath.nix {inherit unzip;});
++  } // import ./fix-gqlgen-trimpath.nix { inherit unzip; });
+ 
+   gitDispatch = buildGoModule {
+     inherit src version;
+diff --git a/pkgs/applications/version-management/sourcehut/hg.nix b/pkgs/applications/version-management/sourcehut/hg.nix
+index 60f3f3d4aee3..f4e61d11959a 100644
+--- a/pkgs/applications/version-management/sourcehut/hg.nix
++++ b/pkgs/applications/version-management/sourcehut/hg.nix
+@@ -21,6 +21,7 @@ buildPythonPackage rec {
+     sha256 = "F0dBykSSrlis+mumULLxvKNxD75DWR9+IDTYbmhkMDI=";
+     vc = "hg";
+   };
++
+   postPatch = ''
+     substituteInPlace Makefile \
+       --replace "all: api hgsrht-keys" ""
+@@ -31,7 +32,7 @@ buildPythonPackage rec {
+     pname = "hgsrht-api";
+     modRoot = "api";
+     vendorSha256 = "sha256-W7A22qSIgJgcfS7xYNrmbYKaZBXbDtPilM9I6DxmTeU=";
+-  } // import ./fix-gqlgen-trimpath.nix {inherit unzip;});
++  } // import ./fix-gqlgen-trimpath.nix { inherit unzip; });
+ 
+   hgsrht-keys = buildGoModule {
+     inherit src version;
+diff --git a/pkgs/applications/version-management/sourcehut/lists.nix b/pkgs/applications/version-management/sourcehut/lists.nix
+index b9a00ffd2139..4d5b514f651c 100644
+--- a/pkgs/applications/version-management/sourcehut/lists.nix
++++ b/pkgs/applications/version-management/sourcehut/lists.nix
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     pname = "listssrht-api";
+     modRoot = "api";
+     vendorSha256 = "sha256-xnmMkRSokbhWD+kz0XQ9AinYdm6/50FRBISURPvlzD0=";
+-  } // import ./fix-gqlgen-trimpath.nix {inherit unzip;});
++  } // import ./fix-gqlgen-trimpath.nix { inherit unzip;});
+ 
+   postPatch = ''
+     substituteInPlace Makefile \
+diff --git a/pkgs/applications/version-management/sourcehut/meta.nix b/pkgs/applications/version-management/sourcehut/meta.nix
+index 896279addd3d..cac013442586 100644
+--- a/pkgs/applications/version-management/sourcehut/meta.nix
++++ b/pkgs/applications/version-management/sourcehut/meta.nix
+@@ -33,7 +33,7 @@ let
+     pname = "metasrht-api";
+     modRoot = "api";
+     vendorSha256 = "sha256-3s9PYUy4qS06zyTIRDvnAmhfrjVLBa/03Nu3tMcIReI=";
+-  } // import ./fix-gqlgen-trimpath.nix {inherit unzip;});
++  } // import ./fix-gqlgen-trimpath.nix { inherit unzip; });
+ 
+ in
+ buildPythonPackage rec {
+diff --git a/pkgs/applications/version-management/sourcehut/pages.nix b/pkgs/applications/version-management/sourcehut/pages.nix
+index faa6dbb4d49d..7569744e9c7d 100644
+--- a/pkgs/applications/version-management/sourcehut/pages.nix
++++ b/pkgs/applications/version-management/sourcehut/pages.nix
+@@ -30,4 +30,4 @@ buildGoModule (rec {
+   };
+   # There is no ./loaders but this does not cause troubles
+   # to go generate
+-} // import ./fix-gqlgen-trimpath.nix {inherit unzip;})
++} // import ./fix-gqlgen-trimpath.nix { inherit unzip; })
