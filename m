@@ -1,42 +1,46 @@
-From: "Vo Anh Duy" <vo@anhduy.io>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lima: 0.10.0 -> 0.11.0
-Date: Thu, 19 May 2022 22:45:23 +0000
-Message-ID: <173682.patch.b05f025ce78b@nixpkgs.nixlore.dev>
-In-Reply-To: <173682@nixpkgs.nixlore.dev>
-References: <173682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib/types.nix: listOf.check needs to check the elements
+Date: Thu, 19 May 2022 23:08:06 +0000
+Message-ID: <173568.c1132285125@nixpkgs.nixlore.dev>
+In-Reply-To: <173568@nixpkgs.nixlore.dev>
+References: <173568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173682/commits/b05f025ce78b0d15aa48fba6100bf1a6662e09fc
-X-GitHub-Login: voanhduy1512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173568#issuecomment-1132285125
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/lima/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> The error message produced by `nix-instantiate --eval --strict` seems totally justified to me. After all, `{ _type = "if"; ... }` is an attrset, not a string.
 
-diff --git a/pkgs/applications/virtualization/lima/default.nix b/pkgs/applications/virtualization/lima/default.nix
-index c937cce79b14..0ced37bb40f6 100644
---- a/pkgs/applications/virtualization/lima/default.nix
-+++ b/pkgs/applications/virtualization/lima/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "lima";
--  version = "0.10.0";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "lima-vm";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-xlpNJjSBw1iL8CjbWE6v4u7Vq5PjkGv0tQKU5eRN13w=";
-+    sha256 = "sha256-OqsLHxY7dZKN/zazeDASBt5UsQGieU5laIUeshtS55w=";
-   };
- 
--  vendorSha256 = "sha256-uTkCi969RQ4K0ZJ2vOgqv3OJgzVVRX7b2sXNfmR6qoA=";
-+  vendorSha256 = "sha256-0Z+SAEHFJio+N7ATiviBkLPn6cNFlhE3Dsj8CxVtf7c=";
- 
-   nativeBuildInputs = [ makeWrapper installShellFiles ];
- 
+Or is it? As above, the result before this PR is a `{ foo = [ "test" ]; }` and with these latest changes you can still plausibly mess up:
+```nix
+((import ./lib).evalModules {
+  modules = [
+    ({ lib, ... }: {
+
+      options.foo = lib.mkOption {
+        type = lib.types.listOf lib.types.str;
+      };
+
+      config.foo = [
+        (lib.mkIf true "test")
+        "this is okay"
+        "but the next one won't be:"
+        (lib.mkIf true { oopsie = "doopsie"; }) # <-- added this
+      ];
+    })
+  ];
+}).config
+```
+```nix
+#ckie@cookiemonster ~/git/nixpkgs -> nix-instantiate --eval --strict types.nix
+ error: A definition for option `foo.[definition 1-entry 4]' is not of type `string'. Definition values:
+        - In `<unknown-file>':
+            {
+              oopsie = "doopsie";
+            }
+#(use '--show-trace' to show detailed location information)
+```
+I expected it to evaluate fine and show it in the list but it didn't. I am very confused at why it is now actually evaluating the `mkIf`. Very weird but I am too tired right now to debug this.
