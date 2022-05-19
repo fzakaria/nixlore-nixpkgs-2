@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.schema-salad: 8.2.20220204150214 -> 8.3.20220518163624
-Date: Thu, 19 May 2022 09:40:04 +0000
-Message-ID: <173593.patch.6c2872175e44@nixpkgs.nixlore.dev>
-In-Reply-To: <173593@nixpkgs.nixlore.dev>
-References: <173593@nixpkgs.nixlore.dev>
+Subject: zstd: building contrib fails on riscv64 hardware
+Date: Thu, 19 May 2022 09:41:27 +0000
+Message-ID: <173594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173593/commits/6c2872175e4419ca51bed23e36986cbcc14d52df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173594
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/schema-salad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build ``zstd`` on riscv64 hardware (not sure if QEMU applies)
 
-diff --git a/pkgs/development/python-modules/schema-salad/default.nix b/pkgs/development/python-modules/schema-salad/default.nix
-index 995c7e206faf..87786d3a46cb 100644
---- a/pkgs/development/python-modules/schema-salad/default.nix
-+++ b/pkgs/development/python-modules/schema-salad/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "schema-salad";
--  version = "8.2.20220204150214";
-+  version = "8.3.20220518163624";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-PlPb/nE3eWueUTWSDpa7JxPe2ee+KFna5VTR3IsClwQ=";
-+    hash = "sha256-um3w+6v6chfZW8wE+LNHF8cZzF9GjABph6hg1fF2mGE=";
-   };
- 
-   propagatedBuildInputs = [
+### Build log
+https://gist.github.com/Madouura/a3fd7780a069d6def34a0e57469fe095
+
+### Additional context
+#168826
+https://github.com/facebook/zstd/issues/3134
+
+### Notify maintainers
+
+@orivej
+
+### Metadata
+ - system: `"riscv64-linux"`
+ - host os: `Linux 5.17.5, NixOS, 22.05 (Quokka), 22.05pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.0`
+ - channels(root): `"nixos"`
+ - channels(nixos): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/173594
