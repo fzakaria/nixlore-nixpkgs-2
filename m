@@ -1,39 +1,15 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "terraform: maintained by numtide"
-Date: Thu, 19 May 2022 11:27:25 +0000
-Message-ID: <173608.patch.948dbbc90a0e@nixpkgs.nixlore.dev>
-In-Reply-To: <173608@nixpkgs.nixlore.dev>
-References: <173608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protocol: fix build
+Date: Thu, 19 May 2022 11:32:44 +0000
+Message-ID: <173606.c1131574990@nixpkgs.nixlore.dev>
+In-Reply-To: <173606@nixpkgs.nixlore.dev>
+References: <173606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173608/commits/948dbbc90a0e6af13b9d193225c36ade9ef1d195
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173606#issuecomment-1131574990
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 2e365a077df2428af1e0a477263c5b7b4eb12158.
-
-It adds too many maintainers for ofborg. https://github.com/NixOS/nixpkgs/pull/173541#issuecomment-1130683480
----
- pkgs/applications/networking/cluster/terraform/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index b4191bbd78c8..73f618cb0294 100644
---- a/pkgs/applications/networking/cluster/terraform/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -63,10 +63,11 @@ let
-           kalbasit
-           marsam
-           maxeaubrey
--          techknowlogick
-           timstott
-+          zimbatm
-           zowoq
--        ] ++ teams.numtide.members;
-+          techknowlogick
-+        ];
-       };
-     } // attrs');
- 
+thanks for doing this. I upstreamed this one before overlays were a thing (or that I got comfortable with them). Considering it's a very niche program I think it's fine to just drop it. I can do it if you prefer.
