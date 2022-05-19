@@ -1,134 +1,201 @@
 From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/35] sourcehut.buildsrht: 0.75.2 -> 0.79.1
-Date: Thu, 19 May 2022 22:21:19 +0000
-Message-ID: <173678.patch.61b42d1044fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/35] sourcehut.gitsrht: 0.77.3 -> 0.78.18
+Date: Thu, 19 May 2022 22:21:20 +0000
+Message-ID: <173678.patch.c5c7cf7d6688@nixpkgs.nixlore.dev>
 In-Reply-To: <173678@nixpkgs.nixlore.dev>
 References: <173678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173678/commits/61b42d1044fb92322f23fa8a0818f0f48519e8d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173678/commits/c5c7cf7d668824cca259525db17c6578eff06d7b
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/misc/sourcehut/default.nix       | 13 +++++++---
- .../version-management/sourcehut/builds.nix   | 25 ++++++++++++++-----
- 2 files changed, 28 insertions(+), 10 deletions(-)
+ .../services/misc/sourcehut/default.nix       |  5 ++
+ .../version-management/sourcehut/git.nix      | 54 +++++++++++--------
+ ...-Revert-Add-webhook-queue-monitoring.patch | 29 +++-------
+ 3 files changed, 44 insertions(+), 44 deletions(-)
 
 diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
-index 5a6d011a729a..746ddbf8f440 100644
+index 746ddbf8f440..310b45f0f4db 100644
 --- a/nixos/modules/services/misc/sourcehut/default.nix
 +++ b/nixos/modules/services/misc/sourcehut/default.nix
-@@ -905,6 +905,11 @@ in
-       inherit configIniOfService;
-       srvsrht = "buildsrht";
-       port = 5002;
-+      extraServices.buildsrht-api = {
+@@ -1086,6 +1086,11 @@ in
+           };
+         })
+       ];
++      extraServices.gitsrht-api = {
 +        serviceConfig.Restart = "always";
 +        serviceConfig.RestartSec = "2s";
-+        serviceConfig.ExecStart = "${pkgs.sourcehut.buildsrht}/bin/buildsrht-api -b ${cfg.listenAddress}:${toString (cfg.builds.port + 100)}";
++        serviceConfig.ExecStart = "${pkgs.sourcehut.gitsrht}/bin/gitsrht-api -b ${cfg.listenAddress}:${toString (cfg.git.port + 100)}";
 +      };
-       # TODO: a celery worker on the master and worker are apparently needed
-       extraServices.buildsrht-worker = let
-         qemuPackage = pkgs.qemu_kvm;
-@@ -928,13 +933,13 @@ in
-           fi
-         '';
+       extraServices.gitsrht-fcgiwrap = mkIf cfg.nginx.enable {
          serviceConfig = {
--          ExecStart = "${pkgs.sourcehut.buildsrht}/bin/builds.sr.ht-worker";
-+          ExecStart = "${pkgs.sourcehut.buildsrht}/bin/buildsrht-worker";
-           BindPaths = [ cfg.settings."builds.sr.ht::worker".buildlogs ];
-           LogsDirectory = [ "sourcehut/${serviceName}" ];
-           RuntimeDirectory = [ "sourcehut/${serviceName}/subdir" ];
-           StateDirectory = [ "sourcehut/${serviceName}" ];
-           TimeoutStartSec = "1800s";
--          # builds.sr.ht-worker looks up ../config.ini
-+          # buildsrht-worker looks up ../config.ini
-           WorkingDirectory = "-"+"/run/sourcehut/${serviceName}/subdir";
-         };
-       };
-@@ -952,12 +957,12 @@ in
-           ) cfg.builds.images
-         );
-         image_dir_pre = pkgs.symlinkJoin {
--          name = "builds.sr.ht-worker-images-pre";
-+          name = "buildsrht-worker-images-pre";
-           paths = image_dirs;
-             # FIXME: not working, apparently because ubuntu/latest is a broken link
-             # ++ [ "${pkgs.sourcehut.buildsrht}/lib/images" ];
-         };
--        image_dir = pkgs.runCommand "builds.sr.ht-worker-images" { } ''
-+        image_dir = pkgs.runCommand "buildsrht-worker-images" { } ''
-           mkdir -p $out/images
-           cp -Lr ${image_dir_pre}/* $out/images
-         '';
-diff --git a/pkgs/applications/version-management/sourcehut/builds.nix b/pkgs/applications/version-management/sourcehut/builds.nix
-index 350afd07fe19..e2cc01eb9c70 100644
---- a/pkgs/applications/version-management/sourcehut/builds.nix
-+++ b/pkgs/applications/version-management/sourcehut/builds.nix
-@@ -1,7 +1,7 @@
+           # Socket is passed by gitsrht-fcgiwrap.socket
+diff --git a/pkgs/applications/version-management/sourcehut/git.nix b/pkgs/applications/version-management/sourcehut/git.nix
+index 318bee4cf517..e56022604fa7 100644
+--- a/pkgs/applications/version-management/sourcehut/git.nix
++++ b/pkgs/applications/version-management/sourcehut/git.nix
+@@ -1,47 +1,57 @@
  { lib
  , fetchFromSourcehut
 -, buildPythonPackage
  , buildGoModule
 +, buildPythonPackage
- , srht
- , redis
- , celery
-@@ -9,21 +9,29 @@
- , markdown
- , ansi2html
  , python
+ , srht
+ , pygit2
+ , scmsrht
 +, unzip
  }:
  let
--  version = "0.75.2";
-+  version = "0.79.1";
+-  version = "0.77.3";
++  version = "0.78.18";
  
    src = fetchFromSourcehut {
      owner = "~sircmpwn";
-     repo = "builds.sr.ht";
+     repo = "git.sr.ht";
      rev = version;
--    sha256 = "sha256-SwyxMzmp9baRQ0vceuEn/OpfIv7z7jwq/l67hdOHXjM=";
-+    sha256 = "sha256-8fZ6KdD+9+n0uO3jm0AUyG08oCUNFq1K55ZOwLbkpHk=";
+-    sha256 = "sha256-eJvXCcmdiUzTK0EqNJkLEZsAfr6toD/378HObnMbOWM=";
++    sha256 = "sha256-pGWphdFKaOIBIKWMxfNAFqXZQx/qHcrwb5Ylj9uag7s=";
    };
  
--  buildWorker = src: buildGoModule {
-+  buildsrht-api = buildGoModule ({
+-  buildShell = src: buildGoModule {
++  gitApi = buildGoModule ({
      inherit src version;
--    pname = "builds-sr-ht-worker";
-+    pname = "buildsrht-api";
+-    pname = "gitsrht-shell";
+-    vendorSha256 = "sha256-aqUFICp0C2reqb2p6JCPAUIRsxzSv0t9BHoNWrTYfqk=";
+-  };
++    pname = "gitsrht-api";
 +    modRoot = "api";
-+    vendorSha256 = "sha256-roTwqtg4Y846PNtLdRN/LV3Jd0LVElqjFy3DJcrwoaI=";
++    vendorSha256 = "sha256-0YI20liP0X1McfiSUy29zJk2UqqAPBIfIfPLoJOE1uI=";
 +  } // import ./fix-gqlgen-trimpath.nix {inherit unzip;});
  
-+  buildsrht-worker = buildGoModule {
-+    inherit src version;
-+    sourceRoot = "source/worker";
-+    pname = "buildsrht-worker";
-     vendorSha256 = "sha256-Pf1M9a43eK4jr6QMi6kRHA8DodXQU0pqq9ua5VC3ER0=";
+-  buildDispatcher = src: buildGoModule {
++  gitDispatch = buildGoModule {
+     inherit src version;
+-    pname = "gitsrht-dispatcher";
++    pname = "gitsrht-dispatch";
++    modRoot = "gitsrht-dispatch";
+     vendorSha256 = "sha256-qWXPHo86s6iuRBhRMtmD5jxnAWKdrWHtA/iSUkdw89M=";
    };
+ 
+-  buildKeys = src: buildGoModule {
++  gitKeys = buildGoModule {
+     inherit src version;
+     pname = "gitsrht-keys";
++    modRoot = "gitsrht-keys";
+     vendorSha256 = "sha256-9pojS69HCKVHUceyOpGtv9ewcxFD4WsOVsEzkmWJkF4=";
+   };
+ 
+-  buildUpdateHook = src: buildGoModule {
++  gitShell = buildGoModule {
+     inherit src version;
+-    pname = "gitsrht-update-hook";
+-    vendorSha256 = "sha256-sBlG7EFqdDm7CkAHVX50Mf4N3sl1rPNmWExG/bfbfGA=";
++    pname = "gitsrht-shell";
++    modRoot = "gitsrht-shell";
++    vendorSha256 = "sha256-WqfvSPuVsOHA//86u33atMfeA11+DJhjLmWy8Ivq0NI=";
+   };
+ 
+-  updateHook = buildUpdateHook "${src}/gitsrht-update-hook";
++  gitUpdateHook = buildGoModule {
++    inherit src version;
++    pname = "gitsrht-update-hook";
++    modRoot = "gitsrht-update-hook";
++    vendorSha256 = "sha256-Bc3yPabS2S+qiroHFKrtkII/CfzBDYQ6xWxKHAME+Tc=";
++  };
+ 
  in
-@@ -35,6 +43,10 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+@@ -52,6 +62,10 @@ buildPythonPackage rec {
      # Revert change breaking Unix socket support for Redis
-     patches/redis-socket/build/0001-Revert-Add-build-submission-and-queue-monitoring.patch
+     patches/redis-socket/git/0001-Revert-Add-webhook-queue-monitoring.patch
    ];
 +  postPatch = ''
 +    substituteInPlace Makefile \
-+      --replace "all: api worker" ""
++      --replace "all: api gitsrht-dispatch gitsrht-keys gitsrht-shell gitsrht-update-hook" ""
 +  '';
  
    nativeBuildInputs = srht.nativeBuildInputs;
  
-@@ -58,7 +70,8 @@ buildPythonPackage rec {
+@@ -68,14 +82,12 @@ buildPythonPackage rec {
  
-     cp -r images $out/lib
-     cp contrib/submit_image_build $out/bin/builds.sr.ht
--    cp ${buildWorker "${src}/worker"}/bin/worker $out/bin/builds.sr.ht-worker
-+    ln -s ${buildsrht-api}/bin/api $out/bin/buildsrht-api
-+    ln -s ${buildsrht-worker}/bin/worker $out/bin/buildsrht-worker
+   postInstall = ''
+     mkdir -p $out/bin
+-    cp ${buildShell "${src}/gitsrht-shell"}/bin/gitsrht-shell $out/bin/gitsrht-shell
+-    cp ${buildDispatcher "${src}/gitsrht-dispatch"}/bin/gitsrht-dispatch $out/bin/gitsrht-dispatch
+-    cp ${buildKeys "${src}/gitsrht-keys"}/bin/gitsrht-keys $out/bin/gitsrht-keys
+-    cp ${updateHook}/bin/gitsrht-update-hook $out/bin/gitsrht-update-hook
++    ln -s ${gitApi}/bin/api $out/bin/gitsrht-api
++    ln -s ${gitDispatch}/bin/gitsrht-dispatch $out/bin/gitsrht-dispatch
++    ln -s ${gitKeys}/bin/gitsrht-keys $out/bin/gitsrht-keys
++    ln -s ${gitShell}/bin/gitsrht-shell $out/bin/gitsrht-shell
++    ln -s ${gitUpdateHook}/bin/gitsrht-update-hook $out/bin/gitsrht-update-hook
    '';
+-  passthru = {
+-    inherit updateHook;
+-  };
  
-   pythonImportsCheck = [ "buildsrht" ];
+   pythonImportsCheck = [ "gitsrht" ];
+ 
+diff --git a/pkgs/applications/version-management/sourcehut/patches/redis-socket/git/0001-Revert-Add-webhook-queue-monitoring.patch b/pkgs/applications/version-management/sourcehut/patches/redis-socket/git/0001-Revert-Add-webhook-queue-monitoring.patch
+index 4c526dd23e11..f9235102b958 100644
+--- a/pkgs/applications/version-management/sourcehut/patches/redis-socket/git/0001-Revert-Add-webhook-queue-monitoring.patch
++++ b/pkgs/applications/version-management/sourcehut/patches/redis-socket/git/0001-Revert-Add-webhook-queue-monitoring.patch
+@@ -1,22 +1,8 @@
+-From 5ccb5386304c26f25b0a9eb10ce9edb6da32f91a Mon Sep 17 00:00:00 2001
+-From: Julien Moutinho <julm+srht@sourcephile.fr>
+-Date: Sat, 12 Feb 2022 00:11:59 +0100
+-Subject: [PATCH git.sr.ht] Revert "Add webhook queue monitoring"
+-
+-This reverts commit 7ea630b776947ab82438d0ffa263b0f9d33ebff3.
+-
+-Which has broken Unix socket support for Redis.
+-See https://lists.sr.ht/~sircmpwn/sr.ht-dev/%3C20211208082636.65665-1-me%40ignaskiela.eu%3E#%3C20211216033723.wefibfulfjhqnhem@sourcephile.fr%3E
+----
+- gitsrht/app.py      | 3 ---
+- gitsrht/webhooks.py | 5 +----
+- 2 files changed, 1 insertion(+), 7 deletions(-)
+-
+ diff --git a/gitsrht/app.py b/gitsrht/app.py
+-index e9ccb56..4928851 100644
++index eaae395..731bb03 100644
+ --- a/gitsrht/app.py
+ +++ b/gitsrht/app.py
+-@@ -48,9 +48,6 @@ class GitApp(ScmSrhtFlask):
++@@ -55,9 +55,6 @@ class GitApp(SrhtFlask):
+          self.add_template_filter(url_quote)
+          self.add_template_filter(commit_links)
+  
+@@ -27,15 +13,15 @@ index e9ccb56..4928851 100644
+          def inject():
+              notice = session.get("notice")
+ diff --git a/gitsrht/webhooks.py b/gitsrht/webhooks.py
+-index 8a203fe..6240d50 100644
++index 36486d0..0109428 100644
+ --- a/gitsrht/webhooks.py
+ +++ b/gitsrht/webhooks.py
+-@@ -7,13 +7,10 @@ if not hasattr(db, "session"):
++@@ -7,12 +7,10 @@ if not hasattr(db, "session"):
+      db.init()
+  from srht.webhook import Event
+  from srht.webhook.celery import CeleryWebhook, make_worker
+ -from srht.metrics import RedisQueueCollector
+- from scmsrht.webhooks import UserWebhook
+++from scmsrht.webhooks import UserWebhook
+  import sqlalchemy as sa
+  
+ -webhook_broker = cfg("git.sr.ht", "webhooks")
+@@ -43,8 +29,5 @@ index 8a203fe..6240d50 100644
+ -webhook_metrics_collector = RedisQueueCollector(webhook_broker, "srht_webhooks", "Webhook queue length")
+ +worker = make_worker(broker=cfg("git.sr.ht", "webhooks"))
+  
+- class RepoWebhook(CeleryWebhook):
++ class UserWebhook(CeleryWebhook):
+      events = [
+--- 
+-2.34.1
+-
