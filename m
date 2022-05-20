@@ -1,29 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.pathos: 0.2.5 -> 0.2.8
-Date: Fri, 20 May 2022 13:08:46 +0000
-Message-ID: <173764.c1132881830@nixpkgs.nixlore.dev>
-In-Reply-To: <173764@nixpkgs.nixlore.dev>
-References: <173764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/43] treewide: start marking packages broken
+Date: Fri, 20 May 2022 13:09:25 +0000
+Message-ID: <173671.rc878127070@nixpkgs.nixlore.dev>
+In-Reply-To: <173671.patch.223184228cbc@nixpkgs.nixlore.dev>
+References: <173671@nixpkgs.nixlore.dev> <173671.patch.223184228cbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173764#issuecomment-1132881830
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173671#discussion_r878127070
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 173764` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/virtualization/awless/default.nix b/pkgs/tools/virtualization/awless/default.nix
+> @@ -1,4 +1,4 @@
+> -{ lib, buildGoPackage, fetchFromGitHub }:
+> +{ stdenv, lib, buildGoPackage, fetchFromGitHub }:
+>  
+>  buildGoPackage rec {
+>    pname = "awless";
 
-  2 packages failed to build:
+> Bluntly said unfortunately, this project has stopped, no development is done on it and it is not worth submitting PRs. I was a contributor but I am no longer in the company (Wallix)
 
-- python310Packages.sagemaker
-- python39Packages.sagemaker
+2021-06-02
 
-  6 packages built:
+https://github.com/wallix/awless/issues/297#issuecomment-853186227
 
-- python310Packages.pathos
-- python310Packages.pox
-- python310Packages.ppft
-- python39Packages.pathos
-- python39Packages.pox
-- python39Packages.ppft
+last commit was 2018-12-10!
+
+---
+
+I think we should probably remove awless
+
+The maintainers of this derivation haven't committed to nixpkgs since 2017 and 2019 respectively although @swdunlop has commented recently so :wave:
+Any thoughts?
