@@ -1,15 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [TEST, DO NOT MERGE] makeBinaryWrapper: remove cc from deps
-Date: Fri, 20 May 2022 16:17:24 +0000
-Message-ID: <172257.c1133089557@nixpkgs.nixlore.dev>
-In-Reply-To: <172257@nixpkgs.nixlore.dev>
-References: <172257@nixpkgs.nixlore.dev>
+Subject: Re: ZERO Hydra Failures 22.05
+Date: Fri, 20 May 2022 18:23:28 +0000
+Message-ID: <172160.c1133190517@nixpkgs.nixlore.dev>
+In-Reply-To: <172160@nixpkgs.nixlore.dev>
+References: <172160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172257#issuecomment-1133089557
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172160#issuecomment-1133190517
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK!
+I don’t see a filter option on the hydra page. How can I filter for failed jobs on my system?
+
+![Screenshot from 2022-05-20 20-23-20](https://user-images.githubusercontent.com/48802534/169589767-6a36cdf4-d5e4-4cd0-b966-f1532af790a2.png)
