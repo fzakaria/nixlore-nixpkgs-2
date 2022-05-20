@@ -1,15 +1,25 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] valgrind: 3.18.1 -> 3.19.0
-Date: Fri, 20 May 2022 20:59:29 +0000
-Message-ID: <173804.c1133369627@nixpkgs.nixlore.dev>
-In-Reply-To: <173804@nixpkgs.nixlore.dev>
-References: <173804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.xmltodict: 0.12.0 -> 0.13.0
+Date: Fri, 20 May 2022 21:01:27 +0000
+Message-ID: <173766.rc878543269@nixpkgs.nixlore.dev>
+In-Reply-To: <173766.patch.c381b1baa591@nixpkgs.nixlore.dev>
+References: <173766@nixpkgs.nixlore.dev> <173766.patch.c381b1baa591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173804#issuecomment-1133369627
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173766#discussion_r878543269
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This'll be a mass rebuild and need to go to staging btw.
+> diff --git a/pkgs/development/python-modules/sopel/default.nix b/pkgs/development/python-modules/sopel/default.nix
+> @@ -33,15 +39,17 @@ buildPythonPackage rec {
+>      xmltodict
+>    ];
+>  
+> -  # remove once https://github.com/sopel-irc/sopel/pull/1653 lands
+> +  checkInputs = [
+> +    pytestCheckHook
+> +  ];
+
+Why did you move that? The position before was better.
