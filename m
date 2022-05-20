@@ -1,27 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/43] treewide: start marking packages broken
-Date: Fri, 20 May 2022 13:48:23 +0000
-Message-ID: <173671.rc878165717@nixpkgs.nixlore.dev>
-In-Reply-To: <173671@nixpkgs.nixlore.dev>
-References: <173671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] go-modules/packages: Run unit tests under subdirs
+Date: Fri, 20 May 2022 13:48:29 +0000
+Message-ID: <173702.c1132922778@nixpkgs.nixlore.dev>
+In-Reply-To: <173702@nixpkgs.nixlore.dev>
+References: <173702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173671#discussion_r878165717
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173702#issuecomment-1132922778
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/beets/common.nix b/pkgs/tools/audio/beets/common.nix
-> @@ -143,5 +143,12 @@ python3Packages.buildPythonApplication rec {
-> [...]
->      platforms = platforms.linux;
-> +    # ModuleNotFoundErrors during build:
-> +    # - requests_oauthlib
-> +    # - discogs_client
-> +    # - mpd
-> +    # - xdg
-> +    # - flask
-> +    broken = true;
-
-This is incorrect, `beets` builds and runs fine (with current master).
+Since `checkFlags` never works, why not use `testFlags` instead?
