@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmrconfig: pull upstram fix for -fno-common toolchains
-Date: Fri, 20 May 2022 08:17:28 +0000
-Message-ID: <173723.merged.1653034648@nixpkgs.nixlore.dev>
-In-Reply-To: <173723@nixpkgs.nixlore.dev>
-References: <173723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/openldap: use upstream unit defaults
+Date: Fri, 20 May 2022 08:20:13 +0000
+Message-ID: <173668.merged.1653034813@nixpkgs.nixlore.dev>
+In-Reply-To: <173668@nixpkgs.nixlore.dev>
+References: <173668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173723
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173668
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4af64cb82730fc94833d18bde4719d6cb77f830.
+Merged into staging-next as cd139069fd40ab06aebfce9d51989e50e8b005ff.
