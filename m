@@ -1,27 +1,22 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "unbel13ver" <unbel13ver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] np2kai: Fix Darwin build
-Date: Fri, 20 May 2022 09:41:37 +0000
-Message-ID: <173739.c1132696272@nixpkgs.nixlore.dev>
-In-Reply-To: <173739@nixpkgs.nixlore.dev>
-References: <173739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valgrind: fix build error for aarch64+Musl
+Date: Fri, 20 May 2022 09:42:44 +0000
+Message-ID: <173595.rc877952670@nixpkgs.nixlore.dev>
+In-Reply-To: <173595.rc877241140@nixpkgs.nixlore.dev>
+References: <173595@nixpkgs.nixlore.dev> <173595.rc877241140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173739#issuecomment-1132696272
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173595#discussion_r877952670
+X-GitHub-Login: unbel13ver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 173739` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/analysis/valgrind/default.nix b/pkgs/development/tools/analysis/valgrind/default.nix
+> @@ -19,6 +19,10 @@ stdenv.mkDerivation rec {
+>        url = "https://bugsfiles.kde.org/attachment.cgi?id=143535";
+>        sha256 = "036zyk30rixjvpylw3c7n171n4gpn6zcp7h6ya2dz4h5r478l9i6";
+>      })
+> +    (fetchpatch {
 
-  1 package built:
-
-- np2kai
-
----
-
-Result of `nixpkgs-review pr 173739` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- np2kai
+Addressed
