@@ -1,46 +1,27 @@
-From: "Matthias Treydte" <mt@waldheinz.de>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nginx: simplify the postInstall phase
-Date: Fri, 20 May 2022 07:31:11 +0000
-Message-ID: <173721.patch.ecb166b3e389@nixpkgs.nixlore.dev>
-In-Reply-To: <173721@nixpkgs.nixlore.dev>
-References: <173721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heisenbridge: 1.12.0 -> 1.13.0
+Date: Fri, 20 May 2022 07:32:13 +0000
+Message-ID: <173639.rc877830368@nixpkgs.nixlore.dev>
+In-Reply-To: <173639.rc877558888@nixpkgs.nixlore.dev>
+References: <173639@nixpkgs.nixlore.dev> <173639.rc877558888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173721/commits/ecb166b3e3890504af0828bfd2e03edd6f720971
-X-GitHub-Login: waldheinz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173639#discussion_r877830368
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per suggestion from @ajs124, we can rely on the
-"move-sbin" setup hook to move the executable
-to $out/bin instead of doing it manually and
-simplify accoringly.
----
- pkgs/servers/http/nginx/generic.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/servers/heisenbridge/default.nix b/pkgs/servers/heisenbridge/default.nix
+> @@ -1,13 +1,13 @@
+> [...]
+> +  version = "1.13.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "hifi";
+>      repo = pname;
+> -    rev = "v${version}";
+> -    sha256 = "sha256-10y0sWpOLbjbGBpOjr1/tJrhcOsCwcm2sSO5kHfmJZA=";
+> +    rev = "refs/tags/v${version}";
 
-diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-index 039139e9083c..4e0572b10393 100644
---- a/pkgs/servers/http/nginx/generic.nix
-+++ b/pkgs/servers/http/nginx/generic.nix
-@@ -22,7 +22,7 @@ outer@{ lib, stdenv, fetchurl, fetchpatch, openssl, zlib, pcre, libxml2, libxslt
- , extraPatches ? []
- , fixPatch ? p: p
- , preConfigure ? ""
--, postInstall ? null
-+, postInstall ? ""
- , meta ? null
- , nginx-doc ? outer.nginx-doc
- , passthru ? { tests = {}; }
-@@ -165,9 +165,7 @@ stdenv.mkDerivation {
-   postInstall =
-     let
-       noSourceRefs = lib.concatMapStrings (m: "remove-references-to -t ${m.src} $out/sbin/nginx\n") modules;
--    in noSourceRefs + (if postInstall != null then postInstall else ''
--      mv $out/sbin $out/bin
--    '');
-+    in noSourceRefs + postInstall;
- 
-   passthru = {
-     modules = modules;
+I think this is caused by https://github.com/NixOS/nixpkgs/commit/7f5915b04801f383a3504a011601e2fb09dfedf8
