@@ -1,71 +1,27 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trivy: mark x86_64-darwin broken
-Date: Fri, 20 May 2022 18:12:52 +0000
-Message-ID: <173793.patch.7c0dd3ff5bbe@nixpkgs.nixlore.dev>
-In-Reply-To: <173793@nixpkgs.nixlore.dev>
-References: <173793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/43] treewide: start marking packages broken
+Date: Fri, 20 May 2022 18:14:48 +0000
+Message-ID: <173671.rc878425002@nixpkgs.nixlore.dev>
+In-Reply-To: <173671.rc878127070@nixpkgs.nixlore.dev>
+References: <173671@nixpkgs.nixlore.dev> <173671.rc878127070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173793/commits/7c0dd3ff5bbe908bb1bbd86ef864625f6f47afee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173671#discussion_r878425002
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/trivy/default.nix | 10 ++++------
- pkgs/top-level/all-packages.nix    |  1 -
- 2 files changed, 4 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/tools/virtualization/awless/default.nix b/pkgs/tools/virtualization/awless/default.nix
+> @@ -1,4 +1,4 @@
+> -{ lib, buildGoPackage, fetchFromGitHub }:
+> +{ stdenv, lib, buildGoPackage, fetchFromGitHub }:
+>  
+>  buildGoPackage rec {
+>    pname = "awless";
 
-diff --git a/pkgs/tools/admin/trivy/default.nix b/pkgs/tools/admin/trivy/default.nix
-index f769850224b8..a3bd6bca4dc1 100644
---- a/pkgs/tools/admin/trivy/default.nix
-+++ b/pkgs/tools/admin/trivy/default.nix
-@@ -2,8 +2,6 @@
- , stdenv
- , buildGoModule
- , fetchFromGitHub
--, CoreFoundation
--, Security
- }:
- 
- buildGoModule rec {
-@@ -20,16 +18,13 @@ buildGoModule rec {
- 
-   excludedPackages = "misc";
- 
--  buildInputs = lib.optionals (stdenv.isDarwin && stdenv.isx86_64)
--    [ CoreFoundation Security ];
--
-   ldflags = [
-     "-s"
-     "-w"
-     "-X main.version=v${version}"
-   ];
- 
--  # Tests requires network access
-+  # Tests require network access
-   doCheck = false;
- 
-   doInstallCheck = true;
-@@ -54,5 +49,8 @@ buildGoModule rec {
-     '';
-     license = licenses.asl20;
-     maintainers = with maintainers; [ jk ];
-+    # Need updated macOS SDK
-+    # https://github.com/NixOS/nixpkgs/issues/101229
-+    broken = (stdenv.isDarwin && stdenv.isx86_64);
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 98186dd4c455..dd758634f548 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5464,7 +5464,6 @@ with pkgs;
- 
-   trivy = callPackage ../tools/admin/trivy {
-     buildGoModule = buildGo118Module;
--    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
-   };
- 
-   trompeloeil = callPackage ../development/libraries/trompeloeil { };
+The dependencies are super old and who knows what vulnerabilities are in there since most scanners dont consume dep format
+
+There are packages that have had commits in the last 2 years we've dropped as unmaintained, this one is almost 4
+
+If someone wants to migrate it to go modules and update the dependencies then sure
