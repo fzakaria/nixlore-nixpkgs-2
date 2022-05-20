@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libsForQt5.mauiPackages: init at 2.1.2
-Date: Fri, 20 May 2022 10:05:09 +0000
-Message-ID: <173337.r979850208@nixpkgs.nixlore.dev>
-In-Reply-To: <173337@nixpkgs.nixlore.dev>
-References: <173337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.deal: init at 4.23.3
+Date: Fri, 20 May 2022 10:05:21 +0000
+Message-ID: <173141.rc877973486@nixpkgs.nixlore.dev>
+In-Reply-To: <173141.rc877308805@nixpkgs.nixlore.dev>
+References: <173141@nixpkgs.nixlore.dev> <173141.rc877308805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173337#pullrequestreview-979850208
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173141#discussion_r877973486
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/deal/default.nix b/pkgs/development/python-modules/deal/default.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +  version = "4.23.3";
+> +  format = "pyproject";
+> +  disabled = pythonOlder "3.7";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "life4";
+> +    repo = pname;
+> +    rev = "refs/tags/${version}";
 
-Thanks for finding this!
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+please see comment above
