@@ -1,22 +1,15 @@
-From: "unbel13ver" <unbel13ver@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: fix build error for aarch64+Musl
-Date: Fri, 20 May 2022 09:42:44 +0000
-Message-ID: <173595.rc877952670@nixpkgs.nixlore.dev>
-In-Reply-To: <173595.rc877241140@nixpkgs.nixlore.dev>
-References: <173595@nixpkgs.nixlore.dev> <173595.rc877241140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croc: 9.5.5 -> 9.5.6
+Date: Fri, 20 May 2022 09:42:54 +0000
+Message-ID: <173592.merged.1653039774@nixpkgs.nixlore.dev>
+In-Reply-To: <173592@nixpkgs.nixlore.dev>
+References: <173592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173595#discussion_r877952670
-X-GitHub-Login: unbel13ver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173592
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/valgrind/default.nix b/pkgs/development/tools/analysis/valgrind/default.nix
-> @@ -19,6 +19,10 @@ stdenv.mkDerivation rec {
->        url = "https://bugsfiles.kde.org/attachment.cgi?id=143535";
->        sha256 = "036zyk30rixjvpylw3c7n171n4gpn6zcp7h6ya2dz4h5r478l9i6";
->      })
-> +    (fetchpatch {
-
-Addressed
+Merged into master as 1fecfc90d17a68d535fce396388cf0dcd8215c73.
