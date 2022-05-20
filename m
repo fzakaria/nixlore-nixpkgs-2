@@ -1,42 +1,45 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monotone: add patch reverting old clang hack
-Date: Fri, 20 May 2022 20:40:41 +0000
-Message-ID: <173801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] monotone: add patch reverting old clang hack
+Date: Fri, 20 May 2022 20:40:42 +0000
+Message-ID: <173801.patch.335334d1c65f@nixpkgs.nixlore.dev>
+In-Reply-To: <173801@nixpkgs.nixlore.dev>
+References: <173801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173801/commits/335334d1c65fc86a0c2922fdf6417473da5bdf5d
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-ZHF: #172160
-
-Modern clang has `__float128` and the old declaration hack now causes a build failure
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+modern clang has __float128 and the old declaration hack causes a
+build failure
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173801
-base-commit: 0dbbfdd03f48b3f042857bfcf419e62da2957256
+ pkgs/applications/version-management/monotone/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/applications/version-management/monotone/default.nix b/pkgs/applications/version-management/monotone/default.nix
+index 34c3e611d405..6f62a381a504 100644
+--- a/pkgs/applications/version-management/monotone/default.nix
++++ b/pkgs/applications/version-management/monotone/default.nix
+@@ -2,6 +2,7 @@
+ , lua, pcre, sqlite, perl, pkg-config, expect, less
+ , bzip2, gmp, openssl
+ , autoreconfHook, texinfo
++, fetchpatch
+ }:
+ 
+ let
+@@ -33,6 +34,12 @@ stdenv.mkDerivation rec {
+   patches = [
+     ./monotone-1.1-Adapt-to-changes-in-pcre-8.42.patch
+     ./monotone-1.1-adapt-to-botan2.patch
++    (fetchpatch {
++      name = "rm-clang-float128-hack.patch";
++      url = "https://github.com/7c6f434c/monotone-mirror/commit/5f01a3a9326a8dbdae7fc911b208b7c319e5f456.patch";
++      revert = true;
++      sha256 = "0fzjdv49dx5lzvqhkvk50lkccagwx8h0bfha4a0k6l4qh36f9j7c";
++    })
+   ];
+ 
+   postPatch = ''
