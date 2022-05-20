@@ -1,89 +1,19 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spidermonkey_91: unpin icu, drop yasm, refactor
-Date: Fri, 20 May 2022 22:09:37 +0000
-Message-ID: <173810.patch.71e22b76fcf1@nixpkgs.nixlore.dev>
-In-Reply-To: <173810@nixpkgs.nixlore.dev>
-References: <173810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signald: 0.17.0 -> 0.18.5, reduce closure
+Date: Fri, 20 May 2022 22:10:46 +0000
+Message-ID: <173765.r980704602@nixpkgs.nixlore.dev>
+In-Reply-To: <173765@nixpkgs.nixlore.dev>
+References: <173765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173810/commits/71e22b76fcf17baa28a463b8a3168848c36f06ce
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173765#pullrequestreview-980704602
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split the argument list into build and runtime dependencies and sort
-everything alphabetically.
+Approved.
 
-Unpin icu, it works with icu70, which is the latest version at this
-time.
+Nice, builds fine and I tested relaying signal→matrix messages.
 
-Remove yasm, it's not needed in firefox either.
----
- .../interpreters/spidermonkey/91.nix          | 33 ++++++++++---------
- 1 file changed, 18 insertions(+), 15 deletions(-)
-
-diff --git a/pkgs/development/interpreters/spidermonkey/91.nix b/pkgs/development/interpreters/spidermonkey/91.nix
-index f1f5c7bb56a0..025c05498637 100644
---- a/pkgs/development/interpreters/spidermonkey/91.nix
-+++ b/pkgs/development/interpreters/spidermonkey/91.nix
-@@ -1,20 +1,24 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , fetchurl
--, pkg-config
-+
-+# build time
-+, buildPackages
-+, cargo
-+, m4
- , perl
-+, pkg-config
- , python3
--, zip
--, buildPackages
-+, rust-cbindgen
-+, rustc
- , which
-+, zip
-+
-+# runtime
-+, icu
-+, nspr
- , readline
- , zlib
--, icu69
--, cargo
--, rustc
--, rust-cbindgen
--, yasm
--, nspr
--, m4
- }:
- 
- stdenv.mkDerivation rec {
-@@ -31,20 +35,19 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [
-     cargo
--    rustc.llvmPackages.llvm # for llvm-objdump
-+    m4
-     perl
-     pkg-config
-     python3
-     rust-cbindgen
-     rustc
-+    rustc.llvmPackages.llvm # for llvm-objdump
-     which
--    yasm # to buid icu? seems weird
-     zip
--    m4
-   ];
- 
-   buildInputs = [
--    icu69
-+    icu
-     nspr
-     readline
-     zlib
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
