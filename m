@@ -1,23 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiohttp: remove trustme test dependency
-Date: Fri, 20 May 2022 23:13:18 +0000
-Message-ID: <173809.rc878591105@nixpkgs.nixlore.dev>
-In-Reply-To: <173809.rc878583267@nixpkgs.nixlore.dev>
-References: <173809@nixpkgs.nixlore.dev> <173809.rc878583267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginx: take care not to pull in module sources as runtime deps
+Date: Fri, 20 May 2022 23:14:30 +0000
+Message-ID: <173721.rc878591357@nixpkgs.nixlore.dev>
+In-Reply-To: <173721.rc878307392@nixpkgs.nixlore.dev>
+References: <173721@nixpkgs.nixlore.dev> <173721.rc878307392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173809#discussion_r878591105
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173721#discussion_r878591357
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
-> @@ -67,7 +66,6 @@ buildPythonPackage rec {
->      pytest-mock
->      pytestCheckHook
->      re-assert
+> diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+> @@ -158,9 +158,16 @@ stdenv.mkDerivation {
+> [...]
+> +
+> +  disallowedReferences = map (m: m.src) modules;
+> +
+> +  postInstall =
+> +    let
+> +      noSourceRefs = lib.concatMapStrings (m: "remove-references-to -t ${m.src} $out/sbin/nginx\n") modules;
+> +    in noSourceRefs + (if postInstall != null then postInstall else ''
+> +      mv $out/sbin $out/bin
 
-Agreed, trustme looks very much like an optional dependency of the test suite and this is the correct solution.
+Ah, don't worry. Didn't read the diff well enough.
 
-https://github.com/aio-libs/aiohttp/blob/cc6dc0c49f5d002485f9a3cdf9bc3127a3ac1388/tests/conftest.py#L14-L22
+> Don't all derivations provide their executables in 'bin' only?
+
+They do, but: https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/setup-hooks/move-sbin.sh
+
+This whole thing is kind of weird, tbh. If you feel like it's out of scope, we can go ahead as is, but we could also just change the `postInstall ? null` to `postInstall ? ""` and remove this `mv` and replace the whole `if … then … else` thing with a simple `+`. Although… maybe that needs a `\n` before the `+`? Is that why you're using `concatMapStrings` instead of `concatMapStringsSep`?
