@@ -1,36 +1,38 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] valgrind: 3.18.1 -> 3.19.0
-Date: Fri, 20 May 2022 20:56:54 +0000
-Message-ID: <173804.patch.9f2cad9c5e4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] drop included patch
+Date: Fri, 20 May 2022 20:56:55 +0000
+Message-ID: <173804.patch.e85e2dac212d@nixpkgs.nixlore.dev>
 In-Reply-To: <173804@nixpkgs.nixlore.dev>
 References: <173804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173804/commits/9f2cad9c5e4acc41bb59055c982d7aa197e5fcde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173804/commits/e85e2dac212d68203955bdf9741332aeacbd4e07
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/analysis/valgrind/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/analysis/valgrind/default.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
 
 diff --git a/pkgs/development/tools/analysis/valgrind/default.nix b/pkgs/development/tools/analysis/valgrind/default.nix
-index 6e736df235f0..2546697cfad7 100644
+index 2546697cfad7..f5c2f71d6288 100644
 --- a/pkgs/development/tools/analysis/valgrind/default.nix
 +++ b/pkgs/development/tools/analysis/valgrind/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "valgrind";
--  version = "3.18.1";
-+  version = "3.19.0";
- 
-   src = fetchurl {
-     url = "https://sourceware.org/pub/${pname}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-AIWaoTp3Lt33giIl9LRu4NOa++Bx0yd42k2ZmECB9/U=";
-+    sha256 = "sha256-3V40SG8aSD/3vnMAzBa01rJGkJh4d8MnjXl1NNZzjwI=";
+@@ -12,15 +12,6 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-3V40SG8aSD/3vnMAzBa01rJGkJh4d8MnjXl1NNZzjwI=";
    };
  
-   patches = [
+-  patches = [
+-    # Fix tests on Musl.
+-    # https://bugs.kde.org/show_bug.cgi?id=445300
+-    (fetchpatch {
+-      url = "https://bugsfiles.kde.org/attachment.cgi?id=143535";
+-      sha256 = "036zyk30rixjvpylw3c7n171n4gpn6zcp7h6ya2dz4h5r478l9i6";
+-    })
+-  ];
+-
+   outputs = [ "out" "dev" "man" "doc" ];
+ 
+   hardeningDisable = [ "pie" "stackprotector" ];
