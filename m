@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pip-audit: 2.3.0 -> 2.3.0
-Date: Fri, 20 May 2022 10:26:07 +0000
-Message-ID: <173735.c1132740144@nixpkgs.nixlore.dev>
-In-Reply-To: <173735@nixpkgs.nixlore.dev>
-References: <173735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.periodictable: 1.6.0 -> 1.6.1
+Date: Fri, 20 May 2022 10:28:00 +0000
+Message-ID: <173693.merged.1653042480@nixpkgs.nixlore.dev>
+In-Reply-To: <173693@nixpkgs.nixlore.dev>
+References: <173693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173735#issuecomment-1132740144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173693
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 173735` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- pip-audit
+Merged into master as d4286966e33f4f933131bb7dbda0ae76a00d69fc.
