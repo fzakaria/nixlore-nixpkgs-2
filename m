@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildMozillaMach: Add distribution identifier and distribution.ini
-Date: Fri, 20 May 2022 21:17:26 +0000
-Message-ID: <173205.merged.1653081446@nixpkgs.nixlore.dev>
-In-Reply-To: <173205@nixpkgs.nixlore.dev>
-References: <173205@nixpkgs.nixlore.dev>
+Subject: Re: nixos/postgresql: some options aren't working
+Date: Fri, 20 May 2022 22:14:34 +0000
+Message-ID: <173256.c1133427021@nixpkgs.nixlore.dev>
+In-Reply-To: <173256@nixpkgs.nixlore.dev>
+References: <173256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173205
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173256#issuecomment-1133427021
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51717872195aabaff5ba415b55f180d0f26410fe.
+cc @talyz @Ma27
