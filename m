@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dspam: add -fcommon workaround
-Date: Fri, 20 May 2022 08:00:49 +0000
-Message-ID: <173725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dspam: add -fcommon workaround
+Date: Fri, 20 May 2022 08:00:50 +0000
+Message-ID: <173725.patch.84fad7bf602a@nixpkgs.nixlore.dev>
+In-Reply-To: <173725@nixpkgs.nixlore.dev>
+References: <173725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173725/commits/84fad7bf602a98707f489180f39dce128e3c8bc8
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,31 +17,24 @@ gcc-10. Otherwise build fails as:
 
     ld: .libs/hash_drv.o:/build/dspam-3.10.2/src/util.h:96: multiple definition of `verified_user';
       .libs/libdspam.o:/build/dspam-3.10.2/src/util.h:96: first defined here
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173725
-base-commit: 2a8f89575a005a72e487a7ecaab402bf2604f3ee
+ pkgs/servers/mail/dspam/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/servers/mail/dspam/default.nix b/pkgs/servers/mail/dspam/default.nix
+index 8d73542bec68..e2388e6a9491 100644
+--- a/pkgs/servers/mail/dspam/default.nix
++++ b/pkgs/servers/mail/dspam/default.nix
+@@ -53,6 +53,12 @@ in stdenv.mkDerivation rec {
+   ] ++ lib.optional withMySQL "--with-mysql-includes=${mysql57.connector-c}/include/mysql"
+     ++ lib.optional withPgSQL "--with-pgsql-libraries=${postgresql.lib}/lib";
+ 
++  # Workaround build failure on -fno-common toolchains like upstream
++  # gcc-10. Otherwise build fails as:
++  #   ld: .libs/hash_drv.o:/build/dspam-3.10.2/src/util.h:96: multiple definition of `verified_user';
++  #     .libs/libdspam.o:/build/dspam-3.10.2/src/util.h:96: first defined here
++  NIX_CFLAGS_COMPILE = "-fcommon";
++
+   # Lots of things are hardwired to paths like sysconfdir. That's why we install with both "prefix" and "DESTDIR"
+   # and fix directory structure manually after that.
+   installFlags = [ "DESTDIR=$(out)" ];
