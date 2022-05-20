@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libsForQt5.mauiPackages: init at 2.1.2
-Date: Fri, 20 May 2022 10:05:55 +0000
-Message-ID: <173337.c1132722547@nixpkgs.nixlore.dev>
-In-Reply-To: <173337@nixpkgs.nixlore.dev>
-References: <173337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.deal: init at 4.23.3
+Date: Fri, 20 May 2022 10:06:34 +0000
+Message-ID: <173141.rc877974418@nixpkgs.nixlore.dev>
+In-Reply-To: <173141.rc874010054@nixpkgs.nixlore.dev>
+References: <173141@nixpkgs.nixlore.dev> <173141.rc874010054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173337#issuecomment-1132722547
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173141#discussion_r877974418
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda damnit. I just wanted to merge this. Can you rebase? Feel free to merge yourself after you resolved the conflict in aliases.nix if you don't change something else.
+> diff --git a/pkgs/development/python-modules/vaa/default.nix b/pkgs/development/python-modules/vaa/default.nix
+> @@ -0,0 +1,55 @@
+> +{ lib
+> +, buildPythonPackage
+> +, fetchFromGitHub
+> +
+> +  #build
+
+Ok
