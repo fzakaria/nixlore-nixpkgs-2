@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Static bioinformatics packages: samtools, megahit, prodigal, and bwa
-Date: Fri, 20 May 2022 15:10:06 +0000
-Message-ID: <171469.c1133021163@nixpkgs.nixlore.dev>
-In-Reply-To: <171469@nixpkgs.nixlore.dev>
-References: <171469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: Fix broken error suppression in setup script
+Date: Fri, 20 May 2022 22:37:23 +0000
+Message-ID: <171227.c1133438820@nixpkgs.nixlore.dev>
+In-Reply-To: <171227@nixpkgs.nixlore.dev>
+References: <171227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171469#issuecomment-1133021163
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171227#issuecomment-1133438820
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/is-it-possible-to-achieve-static-linking-with-musl-openmp/19253/1
+@arnottcr has confirmed for me that `app:enable` will install all other apps when one or more fail to install.  Simply removing comment from the code.
