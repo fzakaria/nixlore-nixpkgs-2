@@ -1,42 +1,22 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xsuspender: 1.1 -> 1.3
-Date: Fri, 20 May 2022 14:25:39 +0000
-Message-ID: <173774.patch.f963b7f10769@nixpkgs.nixlore.dev>
-In-Reply-To: <173774@nixpkgs.nixlore.dev>
-References: <173774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libfreeaptx: avoid rebuilding on Linux for now
+Date: Fri, 20 May 2022 14:30:21 +0000
+Message-ID: <173775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173774/commits/f963b7f107698386be154daffd06e9d3828acf6f
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173775
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Among other things fixes build failure on gcc-10:
+Commit 152765ca8b caused thousands of rebuilds;
+let's save doing that work on nixpkgs master.
 
-    ld: CMakeFiles/xsuspender.dir/xsuspender.c.o:(.bss+0x8): multiple definition of
-      `queued_entries'; CMakeFiles/xsuspender.dir/config.c.o:(.bss+0x8): first defined here
+###### Things done
+
+The usual checklist doesn't apply.  This commit returns hashes on non-darwin to the state before PR #173689.  It's a bit counter-intuitive that empty strings do not get filtered but `null` values do...
+
 ---
- pkgs/applications/misc/xsuspender/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/xsuspender/default.nix b/pkgs/applications/misc/xsuspender/default.nix
-index c09c9329aab3..d6790759bab4 100644
---- a/pkgs/applications/misc/xsuspender/default.nix
-+++ b/pkgs/applications/misc/xsuspender/default.nix
-@@ -5,13 +5,13 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "xsuspender";
--  version = "1.1";
-+  version = "1.3";
- 
-   src = fetchFromGitHub {
-     owner = "kernc";
-     repo = "xsuspender";
-     rev = version;
--    sha256 = "03lbga68dxg89d227sdwk1f5xj4r1pmj0qh2kasi2cqh8ll7qv4b";
-+    sha256 = "1c6ab1s9bbkjbmcfv2mny273r66dlz7sgxsmzfwi0fm2vcb2lwim";
-   };
- 
-   outputs = [ "out" "man" "doc" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/173775
+base-commit: 7ee64873f3d58ec84bedf25a1b05a6c8e0907fe3
