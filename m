@@ -1,25 +1,31 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syft: mark x86_64-darwin broken
-Date: Fri, 20 May 2022 21:17:52 +0000
-Message-ID: <173770.rc878550800@nixpkgs.nixlore.dev>
-In-Reply-To: <173770.rc878542237@nixpkgs.nixlore.dev>
-References: <173770@nixpkgs.nixlore.dev> <173770.rc878542237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pytesseract: 0.3.9 -> 0.3.10, enable tests
+Date: Fri, 20 May 2022 21:24:13 +0000
+Message-ID: <173752.rc878553570@nixpkgs.nixlore.dev>
+In-Reply-To: <173752.patch.3b9965c34abf@nixpkgs.nixlore.dev>
+References: <173752@nixpkgs.nixlore.dev> <173752.patch.3b9965c34abf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173770#discussion_r878550800
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173752#discussion_r878553570
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/syft/default.nix b/pkgs/tools/admin/syft/default.nix
-> @@ -23,6 +23,8 @@ buildGoModule rec {
->    vendorSha256 = "sha256-nb7QcdmwAfYDTzCFNjs7uKwK/gng2iMD36ANaFSsftk=";
+> diff --git a/pkgs/development/python-modules/pytesseract/default.nix b/pkgs/development/python-modules/pytesseract/default.nix
+> @@ -1,13 +1,17 @@
+> [...]
+>    format = "pyproject";
 >  
->    nativeBuildInputs = [ installShellFiles ];
-> +  buildInputs = lib.optionals (stdenv.isDarwin && stdenv.isx86_64)
-> +    [ CoreFoundation ];
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    sha256 = "sha256-fiuvx/SNG7cUQ85GM6VvXiGSWpjyIKNsM2KX7c0ZVtA=";
+> +  src = fetchFromGitHub {
+> +    repo = pname;
+> +    owner = "madmaze";
 
-I forgot to remove this
-
-https://github.com/NixOS/nixpkgs/pull/173770#discussion_r878315545
+```suggestion
+    owner = "madmaze";
+    repo = pname;
+```
+otherwise muscle memory will fail when trying to visit github.com page.
