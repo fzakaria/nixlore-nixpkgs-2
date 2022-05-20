@@ -1,17 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hydra-unstable: 2022-02-07 -> 2022-05-03
-Date: Fri, 20 May 2022 05:54:07 +0000
-Message-ID: <173218.r979548833@nixpkgs.nixlore.dev>
+Date: Fri, 20 May 2022 05:56:56 +0000
+Message-ID: <173218.c1132503431@nixpkgs.nixlore.dev>
 In-Reply-To: <173218@nixpkgs.nixlore.dev>
 References: <173218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173218#pullrequestreview-979548833
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173218#issuecomment-1132503431
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+I tried rebuilding multiple times, no luck to reproduce the failure, does ofborg configure nix daemon in a particular way that makes this happen?
