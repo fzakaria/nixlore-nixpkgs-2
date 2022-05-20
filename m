@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages/fast-tags: disable testsuite and unbreak
-Date: Fri, 20 May 2022 09:30:02 +0000
-Message-ID: <173658.closed.1653039002@nixpkgs.nixlore.dev>
-In-Reply-To: <173658@nixpkgs.nixlore.dev>
-References: <173658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildMozillaMach: add support for MLS
+Date: Fri, 20 May 2022 09:30:55 +0000
+Message-ID: <173738.r979809960@nixpkgs.nixlore.dev>
+In-Reply-To: <173738@nixpkgs.nixlore.dev>
+References: <173738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173658
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173738#pullrequestreview-979809960
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+🎉
+
+Reviewed-by: K900 <K900@users.noreply.github.com>
