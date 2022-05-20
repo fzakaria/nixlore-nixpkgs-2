@@ -1,42 +1,83 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bzip3: init at 1.1.3
-Date: Fri, 20 May 2022 06:11:34 +0000
-Message-ID: <173709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bzip3: init at 1.1.3
+Date: Fri, 20 May 2022 06:11:35 +0000
+Message-ID: <173709.patch.c9e173fe09e3@nixpkgs.nixlore.dev>
+In-Reply-To: <173709@nixpkgs.nixlore.dev>
+References: <173709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173709/commits/c9e173fe09e33545ba936a0ee681df5200bae8f1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-A faster alternative to bzip2, compiled using clang for performance reasons.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Should I `rm $out/lib/libbzip3.la`? I don't see a way to disable its build using make flags, especially since the executable is statically linked.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173709
-base-commit: 51ba3f1ac9b5225112ceadf3473af0a2ba63ffea
+ pkgs/tools/compression/bzip3/default.nix | 42 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  4 +++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/tools/compression/bzip3/default.nix
+
+diff --git a/pkgs/tools/compression/bzip3/default.nix b/pkgs/tools/compression/bzip3/default.nix
+new file mode 100644
+index 000000000000..7fce055ce9fc
+--- /dev/null
++++ b/pkgs/tools/compression/bzip3/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++}:
++
++stdenv.mkDerivation rec {
++  pname = "bzip3";
++  version = "1.1.3";
++
++  outputs = [ "bin" "dev" "out" ];
++
++  src = fetchFromGitHub {
++    owner = "kspalaiologos";
++    repo = "bzip3";
++    rev = version;
++    hash = "sha256-puGtaL76p4BzSiTPf3qFgXN4pz90CDU9dziGIszk3to=";
++  };
++
++  postPatch = ''
++    echo -n "${version}" > .tarball-version
++    patchShebangs build-aux
++  '';
++
++  nativeBuildInputs = [
++    autoreconfHook
++  ];
++
++  configureFlags = [
++    "--disable-arch-native"
++  ];
++
++  meta = {
++    description = "A better and stronger spiritual successor to BZip2";
++    homepage = "https://github.com/kspalaiologos/bzip3";
++    changelog = "https://github.com/kspalaiologos/bzip3/blob/${src.rev}/NEWS";
++    license = lib.licenses.lgpl3Plus;
++    maintainers = with lib.maintainers; [ dotlambda ];
++    # upstream supports Darwin but I couldn't get it to work
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0d763d9f5d1e..34e5d0d008ed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4490,6 +4490,10 @@ with pkgs;
+ 
+   bzip2_1_1 = callPackage ../tools/compression/bzip2/1_1.nix { };
+ 
++  bzip3 = callPackage ../tools/compression/bzip3 {
++    stdenv = clangStdenv;
++  };
++
+   cabextract = callPackage ../tools/archivers/cabextract { };
+ 
+   cadaver = callPackage ../tools/networking/cadaver { };
