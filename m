@@ -1,69 +1,53 @@
-From: =?utf-8?q?L=C3=A9o_Stefanesco?= <leo.lveb@gmail.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ispc: unstable-2021-04-02 -> 1.18.0
-Date: Fri, 20 May 2022 23:22:39 +0000
-Message-ID: <173818.patch.de18b4b8938e@nixpkgs.nixlore.dev>
-In-Reply-To: <173818@nixpkgs.nixlore.dev>
-References: <173818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux-pine64: init
+Date: Fri, 20 May 2022 23:24:57 +0000
+Message-ID: <173819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173818/commits/de18b4b8938e226c5c5af35ae7c16ebfe2711989
-X-GitHub-Login: ineol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173819
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ispc/default.nix | 24 ++++++---------------
- 1 file changed, 6 insertions(+), 18 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/ispc/default.nix b/pkgs/development/compilers/ispc/default.nix
-index bbe17e0755ce..c11cc1b40897 100644
---- a/pkgs/development/compilers/ispc/default.nix
-+++ b/pkgs/development/compilers/ispc/default.nix
-@@ -2,40 +2,28 @@
- , cmake, which, m4, python3, bison, flex, llvmPackages
- 
-   # the default test target is sse4, but that is not supported by all Hydra agents
--, testedTargets ? [ "sse2" ]
-+, testedTargets ? [ "sse2-i32x8" ]
- }:
- 
- stdenv.mkDerivation rec {
-   pname   = "ispc";
--  version = "unstable-2021-04-02";
-+  version = "1.18.0";
- 
-   src = fetchFromGitHub {
-     owner  = pname;
-     repo   = pname;
--    # ISPC release 1.15.0 doesn't build against LLVM 11.1, only against 11.0. So we
--    # use latest ISPC main branch for now, until they support an LLVM version we have.
--    # https://github.com/ispc/ispc/issues/2027#issuecomment-784470530
--    rev    = "3e8313568265d2adfbf95bd6b6e1a4c70ef59bed";
--    sha256 = "sha256-gvr+VpoacmwQlP5gT4MnfmKdACZWJduVMIpR0YRzseg=";
-+    rev    = "v1.18.0";
-+    sha256 = "sha256-eI/zUhZDTd2SiFltjrs8kxvQQOPHpqhArGyOW+och3E=";
-   };
- 
--  patches = [
--    # Fix cmake error: `Failed to find clang++`
--    # https://github.com/ispc/ispc/pull/2055
--    (fetchpatch {
--      url = "https://github.com/erictapen/ispc/commit/338119b2f4e11fcf0b0852de296c320928e572a2.patch";
--      sha256 = "sha256-+RqDq1LMWomu/K4SgK0Nip47b1RwyM6W0cTSNGD4+m4=";
--    })
--  ];
--
-   nativeBuildInputs = [ cmake which m4 bison flex python3 llvmPackages.llvm.dev ];
-   buildInputs = with llvmPackages; [
--    llvm llvmPackages.libclang
-+    llvm libclang openmp
-   ];
- 
-   postPatch = ''
-     substituteInPlace CMakeLists.txt \
--      --replace curses ncurses
-+      --replace CURSES_CURSES_LIBRARY CURSES_NCURSES_LIBRARY
-     substituteInPlace cmake/GenerateBuiltins.cmake \
-       --replace 'bit 32 64' 'bit 64'
-   '';
+Introduce https://gitlab.com/pine64-org/linux, which is a kernel maintained by a cross-distro project intended to mainline support for PinePhone Pro.
+
+Typically mobile device-specific packages such as Linux kernels would go in Mobile NixOS, as I typically do: https://github.com/NixOS/mobile-nixos/pulls/tomfitzhenry.
+
+However, Mobile NixOS has its own stage-1 and is opinionated on how generations should work, in a way that reduces uniformity between my systems.
+
+Fortunately, samueldr's https://tow-boot.org/ has made "ARM booting boring", and so this allows people to use their preferred distro as-is.
+
+This PR will allow PinePhone Pro users to benefit from recent improvement to NixOS boot/installation such as: systemd initrd, Calamares (https://github.com/NixOS/mobile-nixos/issues/474), installation docs, amongst other things.
+
+I've been using this on my PinePhone Pro for >1 month.
+
+What about PinePhone users? https://gitlab.com/pine64-org/linux only supports PinePhone Pro, not PinePhone. For PinePhone support, interested users would have to use its canonical kernel https://github.com/megous/linux/tree/orange-pi-5.17, but I'm not aware of cross-distro efforts to mainline that.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173819
+base-commit: 98bcd08cb1778d103bac1149621b3568014aadbd
