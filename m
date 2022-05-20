@@ -1,43 +1,38 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yubikey-touch-detector: add missing systemd units and docs
-Date: Fri, 20 May 2022 02:43:39 +0000
-Message-ID: <173696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yubikey-touch-detector: add missing systemd units and docs
+Date: Fri, 20 May 2022 02:43:40 +0000
+Message-ID: <173696.patch.d90a4c3339b5@nixpkgs.nixlore.dev>
+In-Reply-To: <173696@nixpkgs.nixlore.dev>
+References: <173696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173696/commits/d90a4c3339b589bb902bbcf65da5d4b168e32564
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add a few missing bits. Doesn't change the functionality.
-
-Been using this for a while with this patch.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173696
-base-commit: c4f3c4e1d886fdecf73032910e68b87a141b3fbd
+ pkgs/tools/security/yubikey-touch-detector/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/tools/security/yubikey-touch-detector/default.nix b/pkgs/tools/security/yubikey-touch-detector/default.nix
+index 5ea91c3012fd..e728b1b62c41 100644
+--- a/pkgs/tools/security/yubikey-touch-detector/default.nix
++++ b/pkgs/tools/security/yubikey-touch-detector/default.nix
+@@ -16,6 +16,15 @@ buildGoModule rec {
+ 
+   buildInputs = [ libnotify ];
+ 
++  postInstall = ''
++    install -Dm444 -t $out/share/doc/${pname} *.md
++
++    install -Dm444 -t $out/lib/systemd/user *.{service,socket}
++
++    substituteInPlace $out/lib/systemd/user/*.service \
++      --replace /usr/bin/yubikey-touch-detector "$out/bin/yubikey-touch-detector --libnotify"
++  '';
++
+   meta = with lib; {
+     description = "A tool to detect when your YubiKey is waiting for a touch (to send notification or display a visual indicator on the screen).";
+     homepage = "https://github.com/maximbaz/yubikey-touch-detector";
