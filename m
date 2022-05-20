@@ -1,34 +1,49 @@
-From: "Philippe Schaaf" <philippe.schaaf@secunet.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: init snpschaaf
-Date: Fri, 20 May 2022 08:45:25 +0000
-Message-ID: <173730.patch.d17f9fbc86c9@nixpkgs.nixlore.dev>
-In-Reply-To: <173730@nixpkgs.nixlore.dev>
-References: <173730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.feedparser: 6.0.8 -> 6.0.9
+Date: Fri, 20 May 2022 08:45:30 +0000
+Message-ID: <173726.c1132643998@nixpkgs.nixlore.dev>
+In-Reply-To: <173726@nixpkgs.nixlore.dev>
+References: <173726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173730/commits/d17f9fbc86c9aae6a11cb1c693a9d1477c22699a
-X-GitHub-Login: snpschaaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173726#issuecomment-1132643998
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Philippe Schaaf <philippe.schaaf@secunet.com>
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Result of `nixpkgs-review pr 173726` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0083993e7ef3..57238fa56a5a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14582,4 +14582,10 @@
-       fingerprint = "41EA 00B4 00F9 6970 1CB2  D3AF EF90 E3E9 8B8F 5C0B";
-     }];
-   };
-+  snpschaaf = {
-+    email = "philipe.schaaf@secunet.com";
-+    name = "Philippe Schaaf";
-+    github = "snpschaaf";
-+    githubId = 105843013;
-+  };
- }
+  31 packages built:
+
+- appdaemon
+- calibre
+- canto-curses
+- canto-daemon
+- flexget
+- foxtrotgps
+- gnome-feeds
+- gpodder
+- greg
+- home-assistant-component-tests.feedreader
+- kmymoney
+- octoprint
+- pubs
+- python310Packages.feedparser
+- python310Packages.limnoria
+- python310Packages.weboob
+- python310Packages.woob
+- python39Packages.feedparser
+- python39Packages.limnoria
+- python39Packages.weboob
+- python39Packages.woob
+- quodlibet
+- quodlibet-full
+- quodlibet-without-gst-plugins
+- quodlibet-xine
+- quodlibet-xine-full
+- rss2email
+- sabnzbd
+- tartube
+- tartube-yt-dlp
+- tribler
