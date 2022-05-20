@@ -1,39 +1,45 @@
 From: "Malte Brandy" <malte.brandy@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/29] haskellPackages.genric-arbitrary: remove obsolete patch
-Date: Fri, 20 May 2022 20:29:36 +0000
-Message-ID: <173800.patch.47c1c35f7e76@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/29] haskellPackages.size-based: remove obsolete patch
+Date: Fri, 20 May 2022 20:29:37 +0000
+Message-ID: <173800.patch.9da0f836bf96@nixpkgs.nixlore.dev>
 In-Reply-To: <173800@nixpkgs.nixlore.dev>
 References: <173800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173800/commits/47c1c35f7e762d38a2afa24180d1e207441997b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173800/commits/9da0f836bf96e52ca73c48bd34ebc60ba552b34c
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix           | 10 ----------
- 1 file changed, 10 deletions(-)
+ .../haskell-modules/configuration-common.nix     | 16 ----------------
+ 1 file changed, 16 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 3842907cdfc1..09270fee6b70 100644
+index 09270fee6b70..1c874bb52f63 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1165,16 +1165,6 @@ self: super: {
-   # https://github.com/danfran/cabal-macosx/issues/13
-   cabal-macosx = dontCheck super.cabal-macosx;
+@@ -782,22 +782,6 @@ self: super: {
+   # The tests spuriously fail
+   libmpd = dontCheck super.libmpd;
  
--  # Causes Test.QuickCheck.resize: negative size crashes e.g. in test suites
--  # https://github.com/typeable/generic-arbitrary/issues/14
--  generic-arbitrary = appendPatches [
--    (pkgs.fetchpatch {
--      name = "generic-arbitrary-no-negative-resize.patch";
--      url = "https://github.com/typeable/generic-arbitrary/commit/c13d119d8ad0d43860ecdb93b357b0239e366a6c.patch";
--      sha256 = "1jgbd2jn575icqw9nfdzh57nacm3pn8n53ka52129pnfjqfzyhsi";
+-  # For template-haskell 2.16 and 2.17 support: https://github.com/JonasDuregard/sized-functors/pull/10
+-  size-based = overrideCabal
+-    (drv: {
+-      # make all line endings unix, otherwise patching fails
+-      prePatch = ''
+-        find . -type f -print0 | xargs -0 ${pkgs.buildPackages.dos2unix}/bin/dos2unix
+-      '' + (drv.prePatch or "");
+-      patches = [
+-        (fetchpatch {
+-          url = "https://github.com/JonasDuregard/sized-functors/pull/10/commits/fe6bf78a1b97ff7429630d0e8974c9bc40945dcf.patch";
+-          sha256 = "sha256-mMsXOqLqSbGl9Q0txiZiciPtGT7f12lnhlpFsnCwamk=";
+-        })
+-      ];
 -    })
--  ] super.generic-arbitrary;
+-    super.size-based;
 -
-   # https://github.com/DanielG/cabal-helper/pull/123
-   cabal-helper = doJailbreak super.cabal-helper;
+   # https://github.com/diagrams/diagrams-braille/issues/1
+   diagrams-braille = doJailbreak super.diagrams-braille;
  
