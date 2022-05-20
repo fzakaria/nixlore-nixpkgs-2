@@ -1,15 +1,16 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "binarydigitz01" <binarydigitz01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.switchboard-plug-security-privacy: 2.3.0 -> 2.4.0
-Date: Fri, 20 May 2022 11:24:27 +0000
-Message-ID: <173601.merged.1653045867@nixpkgs.nixlore.dev>
-In-Reply-To: <173601@nixpkgs.nixlore.dev>
-References: <173601@nixpkgs.nixlore.dev>
+Subject: Re: Lutris fix
+Date: Fri, 20 May 2022 11:24:51 +0000
+Message-ID: <173712.c1132788015@nixpkgs.nixlore.dev>
+In-Reply-To: <173712@nixpkgs.nixlore.dev>
+References: <173712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173601
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173712#issuecomment-1132788015
+X-GitHub-Login: binarydigitz01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a503ec66157ff77317c37bb9cab956da511adf79.
+I was trying to follow this comment: https://github.com/lutris/lutris/issues/4175#issuecomment-1082578219
+but I was not able to write in /nix/store, so if someone can provide me a suitable solution, that would be great as well!
