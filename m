@@ -1,41 +1,58 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "Jade Lovelace" <jadel@mercury.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.friendly: jailbreak for ghc-9.0.2/optparse-applicative-0.16
-Date: Fri, 20 May 2022 21:02:10 +0000
-Message-ID: <173805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.friendly: jailbreak for ghc-9.0.2/optparse-applicative 0.16
+Date: Fri, 20 May 2022 21:02:11 +0000
+Message-ID: <173805.patch.7bbe4df45ad7@nixpkgs.nixlore.dev>
+In-Reply-To: <173805@nixpkgs.nixlore.dev>
+References: <173805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173805/commits/7bbe4df45ad7beac2fd662125b51770e2830e689
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Filed upstream: https://github.com/edsko/friendly/issues/5
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173805
-base-commit: 9b6f7450b2b0f2d46b7ae6321e1a3ce88f0fd1a0
+ pkgs/development/haskell-modules/configuration-common.nix      | 3 +++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml      | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix          | 1 -
+ 3 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index d7b295fb7e2a..3842907cdfc1 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -165,6 +165,9 @@ self: super: {
+     })
+   ] super.flat;
+ 
++  # Too strict bounds on base, optparse-applicative: https://github.com/edsko/friendly/issues/5
++  friendly = doJailbreak super.friendly;
++
+   # Too strict bound on hspec: https://github.com/ivan-m/graphviz/issues/55
+   graphviz = doJailbreak super.graphviz;
+ 
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 5d0b0dafaff2..b46cd05a2f28 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1552,7 +1552,6 @@ broken-packages:
+   - fresh
+   - friday-devil
+   - friday-scale-dct
+-  - friendly
+   - frown
+   - frp-arduino
+   - frpnow
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index e48290efb286..e159529e1d97 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -100365,7 +100365,6 @@ self: {
+        description = "Attempt to pretty-print any input";
+        license = lib.licenses.bsd3;
+        hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "friendly-time" = callPackage
