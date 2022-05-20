@@ -1,59 +1,15 @@
-From: "Azat Bahawi" <azat@bahawi.net>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] setroot: fix build
-Date: Fri, 20 May 2022 22:12:46 +0000
-Message-ID: <173812.patch.91198c998770@nixpkgs.nixlore.dev>
-In-Reply-To: <173812@nixpkgs.nixlore.dev>
-References: <173812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: add gsettings-desktop-schemas to FHS env
+Date: Fri, 20 May 2022 22:14:14 +0000
+Message-ID: <173811.c1133426840@nixpkgs.nixlore.dev>
+In-Reply-To: <173811@nixpkgs.nixlore.dev>
+References: <173811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173812/commits/91198c9987707342d9b321f08e015f1126c9944d
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173811#issuecomment-1133426840
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/setroot/default.nix | 21 ++++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/tools/X11/setroot/default.nix b/pkgs/tools/X11/setroot/default.nix
-index 014ac4c54be7..bc7b468caaf8 100644
---- a/pkgs/tools/X11/setroot/default.nix
-+++ b/pkgs/tools/X11/setroot/default.nix
-@@ -1,9 +1,7 @@
--{ lib, stdenv, fetchFromGitHub, libX11, imlib2
--, enableXinerama ? true, libXinerama ? null
-+{ lib, stdenv, fetchFromGitHub, libX11, imlib2, pkg-config, fetchpatch
-+, enableXinerama ? true, libXinerama
- }:
- 
--assert enableXinerama -> libXinerama != null;
--
- stdenv.mkDerivation rec {
-   version = "2.0.2";
-   pname = "setroot";
-@@ -15,12 +13,21 @@ stdenv.mkDerivation rec {
-     sha256 = "0w95828v0splk7bj5kfacp4pq6wxpyamvyjmahyvn5hc3ycq21mq";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/ttzhou/setroot/commit/d8ff8edd7d7594d276d741186bf9ccf0bce30277.patch";
-+      sha256 = "sha256-e0iMSpiOmTOpQnp599fjH2UCPU4Oq1VKXcVypVoR9hw=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-   buildInputs = [ libX11 imlib2 ]
--    ++ lib.optional enableXinerama libXinerama;
-+    ++ lib.optionals enableXinerama [ libXinerama ];
- 
--  buildFlags = [ "CC=${stdenv.cc.targetPrefix}cc" (if enableXinerama then "xinerama=1" else "xinerama=0") ] ;
-+  buildFlags = [ (if enableXinerama then "xinerama=1" else "xinerama=0") ] ;
- 
--  installFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
-+  installFlags = [ "PREFIX=$(out)" ];
- 
-   meta = with lib; {
-     description = "Simple X background setter inspired by imlibsetroot and feh";
+I've taken the export statement from another package that uses a fhs and sets up the schemas manually. It works but I'm not sure of this is correct for a multiarch installation.
