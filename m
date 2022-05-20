@@ -1,17 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferium: init at 4.1.1
-Date: Fri, 20 May 2022 13:15:49 +0000
-Message-ID: <173201.r980098650@nixpkgs.nixlore.dev>
-In-Reply-To: <173201@nixpkgs.nixlore.dev>
-References: <173201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.icontract: init at 2.6.1
+Date: Fri, 20 May 2022 13:18:51 +0000
+Message-ID: <173140.rc878135670@nixpkgs.nixlore.dev>
+In-Reply-To: <173140.rc877311200@nixpkgs.nixlore.dev>
+References: <173140@nixpkgs.nixlore.dev> <173140.rc877311200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173201#pullrequestreview-980098650
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173140#discussion_r878135670
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is how we typically pass in darwin frameworks
+> diff --git a/pkgs/development/python-modules/icontract/default.nix b/pkgs/development/python-modules/icontract/default.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-QyuegyjVyRLQS0DjBJXpTDNeBM7LigGJ5cztVOO7e3Y=";
+> +  };
+> +
+> +  preCheck = ''
+> +    # needs to be set for tests
+> +    # see https://github.com/Parquery/icontract/blob/aaeb1b06780a34b05743377e4cb2458780e808d3/precommit.py#L57
+> +    export ICONTRACT_SLOW=1
 
-Also the PR title needs to reflect the commit
+done
