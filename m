@@ -1,38 +1,53 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/29] haskellPackages: update stackage and hackage
-Date: Fri, 20 May 2022 20:29:25 +0000
-Message-ID: <173800@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/29] haskell-modules/generic-builder.nix: use mktemp instead of TMPDIR
+Date: Fri, 20 May 2022 20:29:26 +0000
+Message-ID: <173800.patch.91e4fa278e30@nixpkgs.nixlore.dev>
+In-Reply-To: <173800@nixpkgs.nixlore.dev>
+References: <173800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173800/commits/91e4fa278e3095285fc5cb56681a4aff076ca805
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### This Merge
+Using $TMPDIR here is problematic because it is not always cleared at
+the end of each build, for instance when using "nix-shell --run
+genericBuild". This can cause confusing errors when a nix-shell build
+is trying to pull in dependencies from a previous build since it tries
+to use older package conf files.
 
-This PR is the regular merge of the `haskell-updates` branch into `master`.
-
-This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
-
-We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
-
-### haskellPackages Workflow Summary
-
-Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
-
-The short version is this:
-* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
-* The community fixes builds of Haskell packages on that branch.
-* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
-* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
-* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
-
+To fix, we can just use mktemp which will guarantee us a clean
+directory for each build. Should have no effect in nix-build, but will
+fix a common issue with using generic-builder in nix-shell.
 ---
+ pkgs/development/haskell-modules/generic-builder.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-This is the follow-up to #172982. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/173800
-base-commit: 01c1bb59d04b4ab2455fe27c0747807323f46576
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index bc43c39676c8..e637e446e649 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -338,9 +338,10 @@ stdenv.mkDerivation ({
+     echo "Build with ${ghc}."
+     ${optionalString (isLibrary && hyperlinkSource) "export PATH=${hscolour}/bin:$PATH"}
+ 
+-    setupPackageConfDir="$TMPDIR/setup-package.conf.d"
++    builddir="$(mktemp -d)"
++    setupPackageConfDir="$builddir/setup-package.conf.d"
+     mkdir -p $setupPackageConfDir
+-    packageConfDir="$TMPDIR/package.conf.d"
++    packageConfDir="$builddir/package.conf.d"
+     mkdir -p $packageConfDir
+ 
+     setupCompileFlags="${concatStringsSep " " setupCompileFlags}"
+@@ -418,7 +419,7 @@ stdenv.mkDerivation ({
+     done
+ 
+     echo setupCompileFlags: $setupCompileFlags
+-    ${nativeGhcCommand} $setupCompileFlags --make -o Setup -odir $TMPDIR -hidir $TMPDIR $i
++    ${nativeGhcCommand} $setupCompileFlags --make -o Setup -odir $builddir -hidir $builddir $i
+ 
+     runHook postCompileBuildDriver
+   '';
