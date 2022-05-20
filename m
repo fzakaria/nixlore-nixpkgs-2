@@ -1,38 +1,21 @@
-From: "Heinz Deinhart" <w_github@nix.at>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddnet 16.0.3 -> 16.1
-Date: Fri, 20 May 2022 07:15:41 +0000
-Message-ID: <173718.patch.b56e64b99bf9@nixpkgs.nixlore.dev>
-In-Reply-To: <173718@nixpkgs.nixlore.dev>
-References: <173718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bond-api: 0.1.17 -> 0.1.18
+Date: Fri, 20 May 2022 07:18:49 +0000
+Message-ID: <173659.c1132563867@nixpkgs.nixlore.dev>
+In-Reply-To: <173659@nixpkgs.nixlore.dev>
+References: <173659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173718/commits/b56e64b99bf90f1d2c9c5fad7b021dc5f505e9f8
-X-GitHub-Login: atemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173659#issuecomment-1132563867
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/ddnet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 173659` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/games/ddnet/default.nix b/pkgs/games/ddnet/default.nix
-index 54335279feda..a79f0cd77426 100644
---- a/pkgs/games/ddnet/default.nix
-+++ b/pkgs/games/ddnet/default.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ddnet";
--  version = "16.0.3";
-+  version = "16.1";
- 
-   src = fetchFromGitHub {
-     owner = "ddnet";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-9hjVAtnn+dTBNCu6E90CtjGTAStmVTsQFm2UYq68xcM=";
-+    sha256 = "sha256-9qKGaISEHtfKLmTGWLgOz4vfq7BqvDr17AdjCqPDu+Q=";
-   };
- 
-   nativeBuildInputs = [ cmake ninja pkg-config ];
+  3 packages built:
+
+- home-assistant-component-tests.bond
+- python310Packages.bond-api
+- python39Packages.bond-api
