@@ -1,23 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger: separate python output
-Date: Fri, 20 May 2022 10:29:36 +0000
-Message-ID: <173694.rc877994649@nixpkgs.nixlore.dev>
-In-Reply-To: <173694.patch.ef8d5637f4a9@nixpkgs.nixlore.dev>
-References: <173694@nixpkgs.nixlore.dev> <173694.patch.ef8d5637f4a9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.parsedmarc: 7.0.1 -> 8.2.0
+Date: Fri, 20 May 2022 10:30:41 +0000
+Message-ID: <173677.c1132744021@nixpkgs.nixlore.dev>
+In-Reply-To: <173677@nixpkgs.nixlore.dev>
+References: <173677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173694#discussion_r877994649
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173677#issuecomment-1132744021
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/ledger/default.nix b/pkgs/applications/office/ledger/default.nix
-> @@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
->    # however, that would write to a different nixstore path, pass our own sitePackages location
->    prePatch = lib.optionalString usePython ''
->      substituteInPlace src/CMakeLists.txt \
-> -      --replace 'DESTINATION ''${Python_SITEARCH}' 'DESTINATION "${python3.sitePackages}"'
-> +      --replace 'DESTINATION ''${Python_SITEARCH}' 'DESTINATION "${placeholder "py"}/lib/${python3.libPrefix}/site-packages"'
+Result of `nixpkgs-review pr 173677` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-${python3.sitePackages}
+  4 packages built:
+
+- python310Packages.msgraph-core
+- python310Packages.parsedmarc
+- python39Packages.msgraph-core
+- python39Packages.parsedmarc
