@@ -1,27 +1,22 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginx: take care not to pull in module sources as runtime deps
-Date: Fri, 20 May 2022 16:02:44 +0000
-Message-ID: <173721.rc878307392@nixpkgs.nixlore.dev>
-In-Reply-To: <173721.patch.ecb166b3e389@nixpkgs.nixlore.dev>
-References: <173721@nixpkgs.nixlore.dev> <173721.patch.ecb166b3e389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: mark x86_64-darwin broken
+Date: Fri, 20 May 2022 16:06:00 +0000
+Message-ID: <173770.rc878310949@nixpkgs.nixlore.dev>
+In-Reply-To: <173770.patch.a168dedd87af@nixpkgs.nixlore.dev>
+References: <173770@nixpkgs.nixlore.dev> <173770.patch.a168dedd87af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173721#discussion_r878307392
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173770#discussion_r878310949
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-> @@ -158,9 +158,16 @@ stdenv.mkDerivation {
-> [...]
-> +
-> +  disallowedReferences = map (m: m.src) modules;
-> +
-> +  postInstall =
-> +    let
-> +      noSourceRefs = lib.concatMapStrings (m: "remove-references-to -t ${m.src} $out/sbin/nginx\n") modules;
-> +    in noSourceRefs + (if postInstall != null then postInstall else ''
-> +      mv $out/sbin $out/bin
+> diff --git a/pkgs/tools/admin/syft/default.nix b/pkgs/tools/admin/syft/default.nix
+> @@ -23,6 +23,8 @@ buildGoModule rec {
+>    vendorSha256 = "sha256-nb7QcdmwAfYDTzCFNjs7uKwK/gng2iMD36ANaFSsftk=";
+>  
+>    nativeBuildInputs = [ installShellFiles ];
+> +  buildInputs = lib.optionals (stdenv.isDarwin && stdenv.isx86_64)
 
-why is this needed?
+Need to add `stdenv` somewhere after `lib` in the function args at the top.
