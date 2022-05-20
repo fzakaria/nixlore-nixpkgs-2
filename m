@@ -1,15 +1,19 @@
-From: "snpschaaf" <snpschaaf@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mkdocs-gitlab-plugin: init at 0.1.4
-Date: Fri, 20 May 2022 08:56:51 +0000
-Message-ID: <173612.c1132653367@nixpkgs.nixlore.dev>
-In-Reply-To: <173612@nixpkgs.nixlore.dev>
-References: <173612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.habanero: 1.2.0 -> 1.2.2
+Date: Fri, 20 May 2022 08:57:44 +0000
+Message-ID: <173729.r979764946@nixpkgs.nixlore.dev>
+In-Reply-To: <173729@nixpkgs.nixlore.dev>
+References: <173729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173612#issuecomment-1132653367
-X-GitHub-Login: snpschaaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173729#pullrequestreview-979764946
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maintainers/maintainer-list.nix entry is added with #173730
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
