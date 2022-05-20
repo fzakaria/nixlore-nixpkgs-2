@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.werkzeug: 2.1.0 -> 2.1.1
-Date: Thu, 19 May 2022 23:19:25 +0000
-Message-ID: <169368.closed.1653002365@nixpkgs.nixlore.dev>
-In-Reply-To: <169368@nixpkgs.nixlore.dev>
-References: <169368@nixpkgs.nixlore.dev>
+Subject: Re: can't launch pgadmin4 on master
+Date: Fri, 20 May 2022 10:38:19 +0000
+Message-ID: <169322.c1132750448@nixpkgs.nixlore.dev>
+In-Reply-To: <169322@nixpkgs.nixlore.dev>
+References: <169322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169368
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169322#issuecomment-1132750448
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I added locally `mainProgram = "pgadmin4";` but other than that thanks for the fix
