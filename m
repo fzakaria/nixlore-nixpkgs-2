@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.python-gvm: 21.11.0 -> 22.5.0
-Date: Fri, 20 May 2022 07:24:30 +0000
-Message-ID: <173719.patch.810c8fc4f2d9@nixpkgs.nixlore.dev>
-In-Reply-To: <173719@nixpkgs.nixlore.dev>
-References: <173719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.djangorestframework-dataclasses: init at 1.1.1
+Date: Fri, 20 May 2022 07:26:54 +0000
+Message-ID: <173654.r979646590@nixpkgs.nixlore.dev>
+In-Reply-To: <173654@nixpkgs.nixlore.dev>
+References: <173654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173719/commits/810c8fc4f2d999e30050cbadff8ad1fd8605941e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173654#pullrequestreview-979646590
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-gvm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/python-gvm/default.nix b/pkgs/development/python-modules/python-gvm/default.nix
-index b98c44581887..620f8621bbd1 100644
---- a/pkgs/development/python-modules/python-gvm/default.nix
-+++ b/pkgs/development/python-modules/python-gvm/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-gvm";
--  version = "21.11.0";
-+  version = "22.5.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,8 +20,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "greenbone";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-H3cM+4YA6obYbo7qm7BhLlQxW4DKV6A3X0ZKsXWPDBs=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-BtxF/c1fmi0QSme+ZYKQHEwLPN7qNTa9i24OXc+2Jb0=";
-   };
- 
-   nativeBuildInputs = [
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.maintainers` is set
+- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/173654#issuecomment-1132566242)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
