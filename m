@@ -1,15 +1,15 @@
-From: "psionic-k" <psionic-k@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.systems: fix rustTarget for WASI
-Date: Sun, 15 May 2022 03:26:36 +0000
-Message-ID: <146274.c1126851625@nixpkgs.nixlore.dev>
-In-Reply-To: <146274@nixpkgs.nixlore.dev>
-References: <146274@nixpkgs.nixlore.dev>
+Subject: Re: tor-browser-bundle-bin segmentation fault
+Date: Fri, 20 May 2022 16:05:12 +0000
+Message-ID: <146401.c1133074717@nixpkgs.nixlore.dev>
+In-Reply-To: <146401@nixpkgs.nixlore.dev>
+References: <146401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146274#issuecomment-1126851625
-X-GitHub-Login: psionic-k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146401#issuecomment-1133074717
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:pray:
+Hardened malloc tor-browser still segfaults on my system.
