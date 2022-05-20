@@ -1,36 +1,38 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] svtplay-dl: 4.11 -> 4.12
-Date: Fri, 20 May 2022 20:47:40 +0000
-Message-ID: <173802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] svtplay-dl: 4.11 -> 4.12
+Date: Fri, 20 May 2022 20:47:41 +0000
+Message-ID: <173802.patch.c5c52c6a1419@nixpkgs.nixlore.dev>
+In-Reply-To: <173802@nixpkgs.nixlore.dev>
+References: <173802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173802/commits/c5c52c6a141952105e9502bb6f154b6074fe25a1
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bump svtplay-dl.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173802
-base-commit: 0dbbfdd03f48b3f042857bfcf419e62da2957256
+ pkgs/tools/misc/svtplay-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/svtplay-dl/default.nix b/pkgs/tools/misc/svtplay-dl/default.nix
+index 1ed9a9fd237c..091ff8d03900 100644
+--- a/pkgs/tools/misc/svtplay-dl/default.nix
++++ b/pkgs/tools/misc/svtplay-dl/default.nix
+@@ -9,13 +9,13 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "svtplay-dl";
+-  version = "4.11";
++  version = "4.12";
+ 
+   src = fetchFromGitHub {
+     owner = "spaam";
+     repo = "svtplay-dl";
+     rev = version;
+-    sha256 = "1ybip45bfmvajw046v6mxjbf3vv0y7zgfb454rjy56zhx40l232v";
++    sha256 = "0vkrbizfgchnzinyyl5ppmbqs156j6mmy1gqxj41d3082w1gqr09";
+   };
+ 
+   pythonPaths = [ cryptography pyyaml requests ];
