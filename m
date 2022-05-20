@@ -1,25 +1,25 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_mkgmap:_4897_=E2=86=92_4902?=
-Date: Fri, 20 May 2022 23:40:01 +0000
-Message-ID: <173820.patch.2d4420c5714a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_mkgmap-splitter:_647_=E2=86=92_651?=
+Date: Fri, 20 May 2022 23:40:02 +0000
+Message-ID: <173820.patch.0efd06111c55@nixpkgs.nixlore.dev>
 In-Reply-To: <173820@nixpkgs.nixlore.dev>
 References: <173820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173820/commits/2d4420c5714a9a239cc2a18827a00e7dac73eec2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173820/commits/0efd06111c55343ab0e0ed63e14885e0289565e1
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/mkgmap/default.nix | 10 ++++++----
+ pkgs/applications/misc/mkgmap/splitter/default.nix | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/misc/mkgmap/default.nix b/pkgs/applications/misc/mkgmap/default.nix
-index 976c3c7978a9..89a64457fd57 100644
---- a/pkgs/applications/misc/mkgmap/default.nix
-+++ b/pkgs/applications/misc/mkgmap/default.nix
+diff --git a/pkgs/applications/misc/mkgmap/splitter/default.nix b/pkgs/applications/misc/mkgmap/splitter/default.nix
+index 97f74becede7..9956b61c9cfe 100644
+--- a/pkgs/applications/misc/mkgmap/splitter/default.nix
++++ b/pkgs/applications/misc/mkgmap/splitter/default.nix
 @@ -1,5 +1,6 @@
  { lib, stdenv
  , fetchurl
@@ -27,20 +27,20 @@ index 976c3c7978a9..89a64457fd57 100644
  , substituteAll
  , jdk
  , jre
-@@ -14,11 +15,12 @@ let
+@@ -13,11 +14,12 @@ let
  in
  stdenv.mkDerivation rec {
-   pname = "mkgmap";
--  version = "4897";
-+  version = "4902";
+   pname = "splitter";
+-  version = "647";
++  version = "651";
  
 -  src = fetchurl {
--    url = "https://www.mkgmap.org.uk/download/mkgmap-r${version}-src.tar.gz";
--    sha256 = "RR8o8stOnL6nnEkCtRT9tgo8foSxd6ASTsRcGDgbQRk=";
+-    url = "https://www.mkgmap.org.uk/download/splitter-r${version}-src.tar.gz";
+-    sha256 = "j9TJ+9WuItueztWjYoD9s9x8wfsga2QCIY5X2+s3Z1c=";
 +  src = fetchsvn {
-+    url = "https://svn.mkgmap.org.uk/mkgmap/mkgmap/trunk";
++    url = "https://svn.mkgmap.org.uk/mkgmap/splitter/trunk";
 +    rev = version;
-+    sha256 = "sha256-djqa6loaFUYfAhgmF6Lm+4M4Xgzyiw1bXqK4XWqT/tY=";
++    sha256 = "sha256-j6U+Wvxef151NEwkpuv4VdMac/cOT9YZUgkt+YPGCuk=";
    };
  
    patches = [
