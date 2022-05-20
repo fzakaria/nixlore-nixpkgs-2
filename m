@@ -1,17 +1,15 @@
-From: "Atry" <Atry@users.noreply.github.com>
+From: "bbenno" <bbenno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdwarf_0_4: init at 0.4.0
-Date: Fri, 20 May 2022 00:23:41 +0000
-Message-ID: <170927.c1132321443@nixpkgs.nixlore.dev>
-In-Reply-To: <170927@nixpkgs.nixlore.dev>
-References: <170927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gollum: 5.2.1 -> 5.2.3
+Date: Fri, 20 May 2022 09:19:10 +0000
+Message-ID: <171053.c1132675106@nixpkgs.nixlore.dev>
+In-Reply-To: <171053@nixpkgs.nixlore.dev>
+References: <171053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170927#issuecomment-1132321443
-X-GitHub-Login: Atry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171053#issuecomment-1132675106
+X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please remove the merge commit from this PR. It only causes havoc when rebasing.
-
-Rebased to remove the merge commit
+@erictapen @jgillich @nicknovitski, could You please give some feedback on this PR? Should I split it?
