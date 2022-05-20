@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-cross.nix: fix RISC-V embedded
-Date: Fri, 20 May 2022 17:34:03 +0000
-Message-ID: <173784.r980468074@nixpkgs.nixlore.dev>
-In-Reply-To: <173784@nixpkgs.nixlore.dev>
-References: <173784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbb: pull fix pending upstream inclusion for gcc-13 support
+Date: Fri, 20 May 2022 17:37:49 +0000
+Message-ID: <173714.c1133156306@nixpkgs.nixlore.dev>
+In-Reply-To: <173714@nixpkgs.nixlore.dev>
+References: <173714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173784#pullrequestreview-980468074
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173714#issuecomment-1133156306
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Build failures look unrelated to tbb tweak. They are mostly `glibc` and `gcc` update fallouts.
