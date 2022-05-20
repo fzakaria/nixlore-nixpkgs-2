@@ -1,22 +1,27 @@
 From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wordpress: allow updating builtin themes and plugins
-Date: Fri, 20 May 2022 09:11:26 +0000
-Message-ID: <135966.rc877920842@nixpkgs.nixlore.dev>
-In-Reply-To: <135966.rc877503545@nixpkgs.nixlore.dev>
-References: <135966@nixpkgs.nixlore.dev> <135966.rc877503545@nixpkgs.nixlore.dev>
+Date: Fri, 20 May 2022 09:15:04 +0000
+Message-ID: <135966.rc877924559@nixpkgs.nixlore.dev>
+In-Reply-To: <135966.rc877502115@nixpkgs.nixlore.dev>
+References: <135966@nixpkgs.nixlore.dev> <135966.rc877502115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135966#discussion_r877920842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135966#discussion_r877924559
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/wordpress.nix b/nixos/modules/services/web-apps/wordpress.nix
-> @@ -298,6 +340,8 @@ in
->            message = ''services.wordpress.sites."${hostName}".database.passwordFile cannot be specified if services.wordpress.sites."${hostName}".database.createLocally is set to true.'';
->          }) eachSite);
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -34491,6 +34493,14 @@ with pkgs;
+> [...]
+>    wordpress = callPackage ../servers/web-apps/wordpress { };
 >  
-> +    warnings = mapAttrsToList (hostName: _: ''services.wordpress."${hostName}".plugins is deprecated and replaced by pkgs.wordpress.override { wpPlugins = [ ... ]; }. More info in the option documentation.'') (filterAttrs (n: v: v.plugins != []) eachSite)
+> +  wordpressPackages = callPackage ../servers/web-apps/wordpress/themes-and-plugins {
+> +    plugins = lib.importJSON ../servers/web-apps/wordpress/themes-and-plugins/plugins.json;
+> +    themes = lib.importJSON ../servers/web-apps/wordpress/themes-and-plugins/themes.json;
+> +    languages = lib.importJSON ../servers/web-apps/wordpress/themes-and-plugins/languages.json;
+> +    pluginLanguages = lib.importJSON ../servers/web-apps/wordpress/themes-and-plugins/pluginLanguages.json;
+> +    themeLanguages = lib.importJSON ../servers/web-apps/wordpress/themes-and-plugins/themeLanguages.json;
 
-I think another reason is that we need to remove the builtin themes to allow them to update and this can only be done easily in a backwards compatible way by doing this in the overridden package.
+I think I'll leave it. As nix is a lazy language it doesn't matter and it creates some visibility that this feature is still missing. Don't have any hard opinion on this though.
