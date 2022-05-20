@@ -1,17 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] tuxfetch: init at 0.1.0
-Date: Fri, 20 May 2022 15:33:32 +0000
-Message-ID: <173307.r980307087@nixpkgs.nixlore.dev>
-In-Reply-To: <173307@nixpkgs.nixlore.dev>
-References: <173307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libsForQt5.mauiPackages: init at 2.1.2
+Date: Fri, 20 May 2022 15:43:37 +0000
+Message-ID: <173337.r980320422@nixpkgs.nixlore.dev>
+In-Reply-To: <173337@nixpkgs.nixlore.dev>
+References: <173337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173307#pullrequestreview-980307087
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173337#pullrequestreview-980320422
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash the commit of the package into one but keep the commit for `maintainers/maintainer-list.nix` separated.
+Approved.
 
-Use `tuxfetch: init at 0.1.0` (according to the [guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes)).
+Reviewed-by: onny <onny@users.noreply.github.com>
