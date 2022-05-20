@@ -1,22 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.rstcheck: 3.3.1 -> 5.0.0
-Date: Fri, 20 May 2022 15:56:00 +0000
-Message-ID: <173785.c1133065345@nixpkgs.nixlore.dev>
-In-Reply-To: <173785@nixpkgs.nixlore.dev>
-References: <173785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginx: take care not to pull in module sources as runtime deps
+Date: Fri, 20 May 2022 16:02:44 +0000
+Message-ID: <173721.rc878307392@nixpkgs.nixlore.dev>
+In-Reply-To: <173721.patch.ecb166b3e389@nixpkgs.nixlore.dev>
+References: <173721@nixpkgs.nixlore.dev> <173721.patch.ecb166b3e389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173785#issuecomment-1133065345
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173721#discussion_r878307392
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 173785` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+> @@ -158,9 +158,16 @@ stdenv.mkDerivation {
+> [...]
+> +
+> +  disallowedReferences = map (m: m.src) modules;
+> +
+> +  postInstall =
+> +    let
+> +      noSourceRefs = lib.concatMapStrings (m: "remove-references-to -t ${m.src} $out/sbin/nginx\n") modules;
+> +    in noSourceRefs + (if postInstall != null then postInstall else ''
+> +      mv $out/sbin $out/bin
 
-  4 packages built:
-
-- python310Packages.rstcheck
-- python310Packages.types-docutils
-- rstcheck (python39Packages.rstcheck)
-- python39Packages.types-docutils
+why is this needed?
