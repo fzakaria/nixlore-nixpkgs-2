@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] buildMozillaMach: add support for MLS
-Date: Fri, 20 May 2022 09:26:31 +0000
-Message-ID: <173738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] buildMozillaMach: add support for MLS
+Date: Fri, 20 May 2022 09:26:32 +0000
+Message-ID: <173738.patch.1ba9dfbd9746@nixpkgs.nixlore.dev>
+In-Reply-To: <173738@nixpkgs.nixlore.dev>
+References: <173738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173738/commits/1ba9dfbd974616ecf9735742fab179de64065f15
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,31 +20,32 @@ N.B: This key belongs to the NixOS project, please don't use ours, but
 instead request your own.
 
 [1] https://location.services.mozilla.com/terms
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173738
-base-commit: 9ce5907d02442d2613d3f69cc61949839e576d29
+ pkgs/applications/networking/browsers/firefox/common.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index b2008a201d3d..d4b6046ec08c 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -102,6 +102,7 @@
+ , crashreporterSupport ? !privacySupport
+ , geolocationSupport ? !privacySupport
+ , googleAPISupport ? geolocationSupport
++, mlsAPISupport ? geolocationSupport
+ , webrtcSupport ? !privacySupport
+ 
+ # digital rights managemewnt
+@@ -298,6 +299,12 @@ buildStdenv.mkDerivation ({
+     # 60.5+ & 66+ did split the google API key arguments: https://bugzilla.mozilla.org/show_bug.cgi?id=1531176
+     configureFlagsArray+=("--with-google-location-service-api-keyfile=$TMPDIR/ga")
+     configureFlagsArray+=("--with-google-safebrowsing-api-keyfile=$TMPDIR/ga")
++  '' + lib.optionalString mlsAPISupport ''
++    # Mozilla Location services API key
++    # Note: These are for NixOS/nixpkgs use ONLY. For your own distribution,
++    # please get your own set of keys at https://location.services.mozilla.com/api.
++    echo "dfd7836c-d458-4917-98bb-421c82d3c8a0" > $TMPDIR/mls-api-key
++    configureFlagsArray+=("--with-mozilla-api-keyfile=$TMPDIR/mls-api-key")
+   '' + lib.optionalString enableOfficialBranding ''
+     export MOZILLA_OFFICIAL=1
+   '';
