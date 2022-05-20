@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.deal: init at 4.23.3
-Date: Fri, 20 May 2022 12:07:55 +0000
-Message-ID: <173141.rc878076529@nixpkgs.nixlore.dev>
-In-Reply-To: <173141.rc877307737@nixpkgs.nixlore.dev>
-References: <173141@nixpkgs.nixlore.dev> <173141.rc877307737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] kde/frameworks: 5.93 -> 5.94
+Date: Fri, 20 May 2022 12:17:33 +0000
+Message-ID: <173266.rc878083591@nixpkgs.nixlore.dev>
+In-Reply-To: <173266.patch.39a77086e1c5@nixpkgs.nixlore.dev>
+References: <173266@nixpkgs.nixlore.dev> <173266.patch.39a77086e1c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173141#discussion_r878076529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173266#discussion_r878083591
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/deal/default.nix b/pkgs/development/python-modules/deal/default.nix
-> @@ -0,0 +1,107 @@
+> diff --git a/pkgs/development/libraries/kde-frameworks/kapidox.nix b/pkgs/development/libraries/kde-frameworks/kapidox.nix
+> @@ -1,9 +1,25 @@
 > [...]
-> +  disabledTests = [
-> +    # needs internet access
-> +    "test_smoke_has"
-> +    "test_pure_offline"
-> +    "test_raises_doesnt_override_another_contract"
-> +    "test_raises_doesnt_override_another_contract_async"
-> +    "test_raises_generator"
-> +    # AttributeError: module 'vaa' has no attribute 'Error'
+>    pname = "kapidox";
+> -  nativeBuildInputs = [ extra-cmake-modules python3 python3.pkgs.setuptools ];
+> -  postFixup = ''
+> -    moveToOutput bin $bin
+> +  buildInputs = with python3.pkgs; [ jinja2 pyyaml requests ];
+> +  nativeBuildInputs = with python3.pkgs; [ qtbase setuptools ];
+> +
+> +  patchPhase = ''
 
-Okay, hopefully this works.
+```suggestion
+  postPatch = ''
+```
