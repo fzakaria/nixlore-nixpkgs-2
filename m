@@ -1,49 +1,22 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "mikix" <mikix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_goldendict:_2021-03-09_=E2=86=92_2022-05-10,_fix_bu?= =?utf-8?q?ild_on_darwin?=
-Date: Fri, 20 May 2022 15:01:52 +0000
-Message-ID: <173779.patch.b6d6a89fad74@nixpkgs.nixlore.dev>
-In-Reply-To: <173779@nixpkgs.nixlore.dev>
-References: <173779@nixpkgs.nixlore.dev>
+Subject: deja-dup: Deja Dup's Google support will break in September 2022 for versions < 43.3
+Date: Fri, 20 May 2022 15:05:23 +0000
+Message-ID: <173780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173779/commits/b6d6a89fad7416983a81b1e15263c1327f12c828
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173780
+X-GitHub-Login: mikix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/goldendict/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Hello! I'm the upstream maintainer of Deja Dup. Google will be removing a particular oauth workflow that Deja Dup uses in September.
 
-diff --git a/pkgs/applications/misc/goldendict/default.nix b/pkgs/applications/misc/goldendict/default.nix
-index f0eed5c1e2fc..097dbe58ec54 100644
---- a/pkgs/applications/misc/goldendict/default.nix
-+++ b/pkgs/applications/misc/goldendict/default.nix
-@@ -10,13 +10,13 @@
- 
- mkDerivation rec {
-   pname = "goldendict";
--  version = "2021-03-09";
-+  version = "2022-05-10";
- 
-   src = fetchFromGitHub {
-     owner = "goldendict";
-     repo = pname;
--    rev = "b2e673961d28ca5eb920a909091252d3321f09d6";
--    sha256 = "sha256-+AAamnICq0/B54ggFpgF/Uupm1a4YiEYgHXrhIK4M0E=";
-+    rev = "f810c6bd724e61977b4e94ca2d8abfa5bd766379";
-+    sha256 = "sha256-gNM+iahoGQy8TlNFLQx5ksITzQznv7MWMX/88QCTnL0";
-   };
- 
-   patches = [
-@@ -27,7 +27,8 @@ mkDerivation rec {
- 
-   postPatch = ''
-     substituteInPlace goldendict.pro \
--      --replace "hunspell-1.6.1" "hunspell-${lib.versions.majorMinor hunspell.version}"
-+      --replace "hunspell-1.6.1" "hunspell-${lib.versions.majorMinor hunspell.version}" \
-+      --replace "opencc.2" "opencc"
-   '';
- 
-   nativeBuildInputs = [ pkg-config qmake ];
+This means that any new authentications for users trying to connect Deja Dup to their Google account will fail after that date (existing users that have already authenticated themselves will continue to work).
+
+If possible, updating to 43.3 will fix this. But for older releases (Nix 21.05 and 21.11 are on 42.7 at time of writing, I believe), I recommend a backported patch.
+
+Here's a wiki page for more information about the issue, including backported patches for older versions: https://wiki.gnome.org/Apps/DejaDup/GoogleAuthChange2022
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/173780
