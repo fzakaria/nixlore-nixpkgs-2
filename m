@@ -1,53 +1,37 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/29] haskell-modules/generic-builder.nix: use mktemp instead of TMPDIR
-Date: Fri, 20 May 2022 20:29:26 +0000
-Message-ID: <173800.patch.91e4fa278e30@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/29] haskellPackages.mkDerivation: show test outputs as they happen
+Date: Fri, 20 May 2022 20:29:27 +0000
+Message-ID: <173800.patch.8f5c420450bd@nixpkgs.nixlore.dev>
 In-Reply-To: <173800@nixpkgs.nixlore.dev>
 References: <173800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173800/commits/91e4fa278e3095285fc5cb56681a4aff076ca805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173800/commits/8f5c420450bd431c09d92d009fff5bf0e024c12a
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using $TMPDIR here is problematic because it is not always cleared at
-the end of each build, for instance when using "nix-shell --run
-genericBuild". This can cause confusing errors when a nix-shell build
-is trying to pull in dependencies from a previous build since it tries
-to use older package conf files.
-
-To fix, we can just use mktemp which will guarantee us a clean
-directory for each build. Should have no effect in nix-build, but will
-fix a common issue with using generic-builder in nix-shell.
+Currently, the test output is only printed if the test suite fails. If a
+test suite gets stuck, however, and is hit with a timeout by Hydra, it
+can help to have the log available when diagnosing the issue.
 ---
- pkgs/development/haskell-modules/generic-builder.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/haskell-modules/generic-builder.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index bc43c39676c8..e637e446e649 100644
+index bc43c39676c8..af4d31ab2a89 100644
 --- a/pkgs/development/haskell-modules/generic-builder.nix
 +++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -338,9 +338,10 @@ stdenv.mkDerivation ({
-     echo "Build with ${ghc}."
-     ${optionalString (isLibrary && hyperlinkSource) "export PATH=${hscolour}/bin:$PATH"}
- 
--    setupPackageConfDir="$TMPDIR/setup-package.conf.d"
-+    builddir="$(mktemp -d)"
-+    setupPackageConfDir="$builddir/setup-package.conf.d"
-     mkdir -p $setupPackageConfDir
--    packageConfDir="$TMPDIR/package.conf.d"
-+    packageConfDir="$builddir/package.conf.d"
-     mkdir -p $packageConfDir
- 
-     setupCompileFlags="${concatStringsSep " " setupCompileFlags}"
-@@ -418,7 +419,7 @@ stdenv.mkDerivation ({
-     done
- 
-     echo setupCompileFlags: $setupCompileFlags
--    ${nativeGhcCommand} $setupCompileFlags --make -o Setup -odir $TMPDIR -hidir $TMPDIR $i
-+    ${nativeGhcCommand} $setupCompileFlags --make -o Setup -odir $builddir -hidir $builddir $i
- 
-     runHook postCompileBuildDriver
+@@ -469,7 +469,10 @@ stdenv.mkDerivation ({
+   # `--test-option`, so Cabal passes it to the underlying test suite binary.
+   checkPhase = ''
+     runHook preCheck
+-    checkFlagsArray+=(${lib.escapeShellArgs (builtins.map (opt: "--test-option=${opt}") testFlags)})
++    checkFlagsArray+=(
++      "--show-details=streaming"
++      ${lib.escapeShellArgs (builtins.map (opt: "--test-option=${opt}") testFlags)}
++    )
+     ${setupCommand} test ${testTarget} $checkFlags ''${checkFlagsArray:+"''${checkFlagsArray[@]}"}
+     runHook postCheck
    '';
