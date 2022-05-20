@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xsuspender: 1.1 -> 1.3
-Date: Fri, 20 May 2022 20:58:11 +0000
-Message-ID: <173774.merged.1653080291@nixpkgs.nixlore.dev>
-In-Reply-To: <173774@nixpkgs.nixlore.dev>
-References: <173774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tigervnc: add support for darwin
+Date: Fri, 20 May 2022 20:58:18 +0000
+Message-ID: <173797.rc878541773@nixpkgs.nixlore.dev>
+In-Reply-To: <173797.rc878535973@nixpkgs.nixlore.dev>
+References: <173797@nixpkgs.nixlore.dev> <173797.rc878535973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173774
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173797#discussion_r878541773
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 261effe7c9e78ac3ca2c21623efd69cbb87b0d42.
+> diff --git a/pkgs/tools/admin/tigervnc/default.nix b/pkgs/tools/admin/tigervnc/default.nix
+> @@ -76,31 +92,70 @@ stdenv.mkDerivation rec {
+> [...]
+> +    libSM
+> +    libXft
+> +    libxkbfile
+> +    libXfont2
+> +    libpciaccess
+>      libGLU
+> -  ] ++ xorg.xorgserver.buildInputs;
+> +  ] ++ xorg.xorgserver.buildInputs
+
+I myself am not sure why all the `xorg` logic is structured the way it is -- it seems like a lot of it dates 4 or 6 or more years -- but since the xorg packages were causing build errors on darwin I assumed the simplest approach would to make anything `xorg` related conditional for Linux-only.
