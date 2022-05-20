@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] [Backport release-21.11] Linux kernel updates
-Date: Fri, 20 May 2022 11:22:59 +0000
-Message-ID: <173680.merged.1653045779@nixpkgs.nixlore.dev>
-In-Reply-To: <173680@nixpkgs.nixlore.dev>
-References: <173680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.switchboard-plug-security-privacy: 2.3.0 -> 2.4.0
+Date: Fri, 20 May 2022 11:23:14 +0000
+Message-ID: <173601.c1132786625@nixpkgs.nixlore.dev>
+In-Reply-To: <173601@nixpkgs.nixlore.dev>
+References: <173601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173680
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173601#issuecomment-1132786625
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as b441d14d06958b02409f0c6267b46f0aff6b8c43.
+Result of `nixpkgs-review pr 173601` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- pantheon.elementary-greeter
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
