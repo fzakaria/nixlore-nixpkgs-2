@@ -1,17 +1,15 @@
-From: "jrobsonchase" <jrobsonchase@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: fix systemd-boot-builder dowgrade to fail
-Date: Fri, 20 May 2022 14:35:32 +0000
-Message-ID: <172849.r980221893@nixpkgs.nixlore.dev>
-In-Reply-To: <172849@nixpkgs.nixlore.dev>
-References: <172849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notary: 0.6.1 -> 0.7.0
+Date: Fri, 20 May 2022 14:42:26 +0000
+Message-ID: <173027.closed.1653057746@nixpkgs.nixlore.dev>
+In-Reply-To: <173027@nixpkgs.nixlore.dev>
+References: <173027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172849#pullrequestreview-980221893
-X-GitHub-Login: jrobsonchase
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173027
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jrobsonchase <jrobsonchase@users.noreply.github.com>
+Closed without merging.
