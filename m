@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ssh-mitm: 2.0.0 -> 2.0.1
-Date: Fri, 20 May 2022 20:54:41 +0000
-Message-ID: <173786.merged.1653080081@nixpkgs.nixlore.dev>
-In-Reply-To: <173786@nixpkgs.nixlore.dev>
-References: <173786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrpp: fix build on darwin
+Date: Fri, 20 May 2022 20:54:43 +0000
+Message-ID: <173768.c1133364945@nixpkgs.nixlore.dev>
+In-Reply-To: <173768@nixpkgs.nixlore.dev>
+References: <173768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173786
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173768#issuecomment-1133364945
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63f6e2d8a406d9bb3f32641787335c4a4b77557d.
+@ofborg eval
