@@ -1,22 +1,41 @@
-From: "mikix" <mikix@users.noreply.github.com>
+From: "chaychoong" <chaychoong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: deja-dup: Deja Dup's Google support will break in September 2022 for versions < 43.3
-Date: Fri, 20 May 2022 15:05:23 +0000
-Message-ID: <173780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flyctl: 0.0.323 -> 0.0.328
+Date: Fri, 20 May 2022 15:07:46 +0000
+Message-ID: <173781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173780
-X-GitHub-Login: mikix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173781
+X-GitHub-Login: chaychoong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello! I'm the upstream maintainer of Deja Dup. Google will be removing a particular oauth workflow that Deja Dup uses in September.
+###### Description of changes
 
-This means that any new authentications for users trying to connect Deja Dup to their Google account will fail after that date (existing users that have already authenticated themselves will continue to work).
+Not sure why @[r-ryantm](https://github.com/r-ryantm) isn't updating this package, so here's a manual bump
 
-If possible, updating to 43.3 will fix this. But for older releases (Nix 21.05 and 21.11 are on 42.7 at time of writing, I believe), I recommend a backported patch.
+###### Things done
 
-Here's a wiki page for more information about the issue, including backported patches for older versions: https://wiki.gnome.org/Apps/DejaDup/GoogleAuthChange2022
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/173780
+GitHub: https://github.com/NixOS/nixpkgs/pull/173781
+base-commit: f2db28ca7cca3f0e8ff74b65c5326f0dc0483288
