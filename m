@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.google-resumable-media: 2.3.2 -> 2.3.3
-Date: Fri, 20 May 2022 12:32:10 +0000
-Message-ID: <173756.merged.1653049930@nixpkgs.nixlore.dev>
-In-Reply-To: <173756@nixpkgs.nixlore.dev>
-References: <173756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mob: 3.0.0 -> 3.1.3
+Date: Fri, 20 May 2022 12:33:35 +0000
+Message-ID: <173732.r980036446@nixpkgs.nixlore.dev>
+In-Reply-To: <173732@nixpkgs.nixlore.dev>
+References: <173732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173756
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173732#pullrequestreview-980036446
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1d195cc1f6ac8c9e754473e97327721976b7175.
+Approved.
+
+Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
