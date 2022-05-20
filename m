@@ -1,42 +1,35 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] release-cross.nix: fix RISC-V embedded
-Date: Fri, 20 May 2022 15:23:41 +0000
-Message-ID: <173784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release-cross.nix: fix RISC-V embedded
+Date: Fri, 20 May 2022 15:23:42 +0000
+Message-ID: <173784.patch.8d6c60001c77@nixpkgs.nixlore.dev>
+In-Reply-To: <173784@nixpkgs.nixlore.dev>
+References: <173784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173784/commits/8d6c60001c7727ee96b13e3ab186f9181f15e00c
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 This was previously using the "riscv32" and "riscv64" examples, which
 are Linux platforms, not embedded platforms.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173784
-base-commit: f0d68829b28ecfa6d51f4871bd543b5f571edb7a
+ pkgs/top-level/release-cross.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
+index 205558d666a1..13a49179bcbd 100644
+--- a/pkgs/top-level/release-cross.nix
++++ b/pkgs/top-level/release-cross.nix
+@@ -195,8 +195,8 @@ in
+   powerpcle-embedded = mapTestOnCross lib.systems.examples.ppcle-embedded embedded;
+   i686-embedded = mapTestOnCross lib.systems.examples.i686-embedded embedded;
+   x86_64-embedded = mapTestOnCross lib.systems.examples.x86_64-embedded embedded;
+-  riscv64-embedded = mapTestOnCross lib.systems.examples.riscv64 embedded;
+-  riscv32-embedded = mapTestOnCross lib.systems.examples.riscv32 embedded;
++  riscv64-embedded = mapTestOnCross lib.systems.examples.riscv64-embedded embedded;
++  riscv32-embedded = mapTestOnCross lib.systems.examples.riscv32-embedded embedded;
+ 
+   x86_64-netbsd = mapTestOnCross lib.systems.examples.x86_64-netbsd common;
+ 
