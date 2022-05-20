@@ -1,17 +1,21 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mob: 3.0.0 -> 3.1.3
-Date: Fri, 20 May 2022 12:33:35 +0000
-Message-ID: <173732.r980036446@nixpkgs.nixlore.dev>
-In-Reply-To: <173732@nixpkgs.nixlore.dev>
-References: <173732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clamav: Fix CLI clamav programs not finding configuration files
+Date: Fri, 20 May 2022 12:38:29 +0000
+Message-ID: <173619.rc878100200@nixpkgs.nixlore.dev>
+In-Reply-To: <173619.rc877355927@nixpkgs.nixlore.dev>
+References: <173619@nixpkgs.nixlore.dev> <173619.rc877355927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173732#pullrequestreview-980036446
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173619#discussion_r878100200
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/security/clamav/default.nix b/pkgs/tools/security/clamav/default.nix
+> @@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+>    };
+>  
+>    # Flaky test, remove this when https://github.com/Cisco-Talos/clamav/issues/343 is fixed
 
-Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
+That was in combination with the other comment.
