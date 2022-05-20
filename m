@@ -1,27 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.icontract: init at 2.6.1
-Date: Fri, 20 May 2022 13:18:51 +0000
-Message-ID: <173140.rc878135670@nixpkgs.nixlore.dev>
-In-Reply-To: <173140.rc877311200@nixpkgs.nixlore.dev>
-References: <173140@nixpkgs.nixlore.dev> <173140.rc877311200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sketchybar: 2.5.0 -> 2.5.2
+Date: Fri, 20 May 2022 13:32:58 +0000
+Message-ID: <173282.c1132907023@nixpkgs.nixlore.dev>
+In-Reply-To: <173282@nixpkgs.nixlore.dev>
+References: <173282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173140#discussion_r878135670
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173282#issuecomment-1132907023
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/icontract/default.nix b/pkgs/development/python-modules/icontract/default.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-QyuegyjVyRLQS0DjBJXpTDNeBM7LigGJ5cztVOO7e3Y=";
-> +  };
-> +
-> +  preCheck = ''
-> +    # needs to be set for tests
-> +    # see https://github.com/Parquery/icontract/blob/aaeb1b06780a34b05743377e4cb2458780e808d3/precommit.py#L57
-> +    export ICONTRACT_SLOW=1
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-done
+https://discourse.nixos.org/t/prs-ready-for-review/3032/876
