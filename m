@@ -1,17 +1,15 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-cross.nix: fix RISC-V embedded
-Date: Fri, 20 May 2022 15:24:15 +0000
-Message-ID: <173784.r980293329@nixpkgs.nixlore.dev>
-In-Reply-To: <173784@nixpkgs.nixlore.dev>
-References: <173784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.pathos: 0.2.5 -> 0.2.8
+Date: Fri, 20 May 2022 15:25:21 +0000
+Message-ID: <173764.c1133035439@nixpkgs.nixlore.dev>
+In-Reply-To: <173764@nixpkgs.nixlore.dev>
+References: <173764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173784#pullrequestreview-980293329
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173764#issuecomment-1133035439
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lschuermann <lschuermann@users.noreply.github.com>
+@ofborg eval
