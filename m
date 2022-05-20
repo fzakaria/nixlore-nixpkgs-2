@@ -1,15 +1,21 @@
-From: "kephas" <kephas@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] karate: init at 1.2.0
-Date: Fri, 20 May 2022 15:29:43 +0000
-Message-ID: <158007.c1133039358@nixpkgs.nixlore.dev>
-In-Reply-To: <158007@nixpkgs.nixlore.dev>
-References: <158007@nixpkgs.nixlore.dev>
+Date: Fri, 20 May 2022 16:03:07 +0000
+Message-ID: <158007.rc878307768@nixpkgs.nixlore.dev>
+In-Reply-To: <158007.patch.fe4fbbd5cd86@nixpkgs.nixlore.dev>
+References: <158007@nixpkgs.nixlore.dev> <158007.patch.fe4fbbd5cd86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158007#issuecomment-1133039358
-X-GitHub-Login: kephas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158007#discussion_r878307768
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@06kellyjac  All your suggestions should be applied.
+> diff --git a/pkgs/development/tools/karate/default.nix b/pkgs/development/tools/karate/default.nix
+> @@ -0,0 +1,37 @@
+> +{ lib, stdenvNoCC, pkgs, fetchurl, jre, makeWrapper }:
+
+```suggestion
+{ lib, stdenvNoCC, fetchurl, jre, makeWrapper }:
+```
