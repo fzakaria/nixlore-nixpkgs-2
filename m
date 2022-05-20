@@ -1,68 +1,78 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.types-docutils: init at 0.18.3
-Date: Fri, 20 May 2022 15:45:18 +0000
-Message-ID: <173785.patch.055652935e2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.rstcheck: 3.3.1 -> 5.0.0
+Date: Fri, 20 May 2022 15:45:19 +0000
+Message-ID: <173785.patch.8f64b92d8fb5@nixpkgs.nixlore.dev>
 In-Reply-To: <173785@nixpkgs.nixlore.dev>
 References: <173785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173785/commits/055652935e2f81c70db8e932137dc5c37436c913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173785/commits/8f64b92d8fb54e17b9a8e80655f0fb1ed22d6f39
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/types-docutils/default.nix | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/types-docutils/default.nix
+ .../python-modules/rstcheck/default.nix       | 42 ++++++++++++++++---
+ 1 file changed, 37 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/types-docutils/default.nix b/pkgs/development/python-modules/types-docutils/default.nix
-new file mode 100644
-index 000000000000..ed7e9126a842
---- /dev/null
-+++ b/pkgs/development/python-modules/types-docutils/default.nix
-@@ -0,0 +1,29 @@
+diff --git a/pkgs/development/python-modules/rstcheck/default.nix b/pkgs/development/python-modules/rstcheck/default.nix
+index 606b2879908e..5bf519e99ec6 100644
+--- a/pkgs/development/python-modules/rstcheck/default.nix
++++ b/pkgs/development/python-modules/rstcheck/default.nix
+@@ -1,18 +1,50 @@
+-{ lib, fetchFromGitHub, buildPythonPackage, docutils }:
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, docutils
++, fetchFromGitHub
++, poetry-core
++, pytestCheckHook
++, pythonOlder
++, types-docutils
++, typing-extensions
 +}:
+ 
+ buildPythonPackage rec {
+   pname = "rstcheck";
+-  version = "3.3.1";
++  version = "5.0.0";
++  format = "pyproject";
 +
-+buildPythonPackage rec {
-+  pname = "types-docutils";
-+  version = "0.18.3";
-+  format = "setuptools";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-oO+DHcIGNfNQ+pz/WRIxwx0n51dx5Z/WyXm2wMfgMpI=";
-+  };
-+
-+  # Module doesn't have tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "docutils-stubs"
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "myint";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-4AhENuT+LtUMCi+aaI/rKa2gHti8sKGLdVGjdRithXI=";
++    hash = "sha256-vTUa/eP6/flxRLBuzdHoNoPoGAg6XWwu922az8tLgJM=";
+   };
+ 
+-  pythonImportsCheck = [ "rstcheck" ];
+-  propagatedBuildInputs = [ docutils ];
++  nativeBuildInputs = [
++    poetry-core
 +  ];
 +
-+  meta = with lib; {
-+    description = "Typing stubs for docutils";
-+    homepage = "https://github.com/python/typeshed";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 10e12ecb5012..454cf150e22d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10570,6 +10570,8 @@ in {
- 
-   types-decorator = callPackage ../development/python-modules/types-decorator { };
- 
-+  types-docutils = callPackage ../development/python-modules/types-docutils { };
++  propagatedBuildInputs = [
++    docutils
++    types-docutils
++    typing-extensions
++  ];
 +
-   types-enum34 = callPackage ../development/python-modules/types-enum34 { };
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "rstcheck"
++  ];
++
++  preCheck = ''
++    # The tests need to find and call the rstcheck executable
++    export PATH="$PATH:$out/bin";
++  '';
  
-   types-freezegun = callPackage ../development/python-modules/types-freezegun { };
+   meta = with lib; {
+     description = "Checks syntax of reStructuredText and code blocks nested within it";
