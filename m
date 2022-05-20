@@ -1,15 +1,20 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "seberm" <seberm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dockutil 2.0.5 -> 3.0.2
-Date: Wed, 18 May 2022 01:57:38 +0000
-Message-ID: <167488.merged.1652839058@nixpkgs.nixlore.dev>
-In-Reply-To: <167488@nixpkgs.nixlore.dev>
-References: <167488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whoogle-search: create new package
+Date: Fri, 20 May 2022 09:38:55 +0000
+Message-ID: <167249.c1132693764@nixpkgs.nixlore.dev>
+In-Reply-To: <167249@nixpkgs.nixlore.dev>
+References: <167249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167488
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167249#issuecomment-1132693764
+X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ff9578411c81cf2ac8040579de413a152a12a5e.
+Hello,
+is any action needed from my side? Or when this MR is going to be merged?
+
+Thank you!
+
+Ota
