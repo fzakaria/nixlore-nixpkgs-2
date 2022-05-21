@@ -1,61 +1,71 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] avahi: drop intltool & outdated flags
-Date: Sat, 21 May 2022 17:32:01 +0000
-Message-ID: <173913.patch.c55e200bb085@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] avahi: Simplify pkg-config cross fix
+Date: Sat, 21 May 2022 17:32:02 +0000
+Message-ID: <173913.patch.14dafc194f2b@nixpkgs.nixlore.dev>
 In-Reply-To: <173913@nixpkgs.nixlore.dev>
 References: <173913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173913/commits/c55e200bb0855b4276438c71a8730d184e73a573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173913/commits/14dafc194f2b1166084110de1689efac20f1b6af
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- intltool was replaced by vanilla gettext https://github.com/lathiat/avahi/commit/3d5a0c68057e2ed76187a0bb565baaa10d566003
-- gtk2 and qt4 disabled by default https://github.com/lathiat/avahi/commit/f060abee2807c943821d88839c013ce15db17b58
-- qt3 disabled by default https://github.com/lathiat/avahi/commit/6ae71484f4dcbc0240bc2bce002470c9704e6fec
-- howl-compat was disabled by default 17 years ago https://github.com/lathiat/avahi/commit/16d9e30dd7fa052bd7e6dd37927d7f27bec90ef1
+Building `pkgsCross.aarch64-multiplatform.avahi` would fail in the past with:
+
+    checking for pkg-config... no
+    configure: error: pkg-config is required to install this program
+
+To fix that, two independent workarounds were applied, each sufficient:
+
+- 34e4d0fd98aa66a0f46a6eb96dabadbbd44294b9
+- 65a5313de5d34d73e2930bd132fe476f57f1b60f
+
+These days, it is more common to just add `pkg-config` to `depsBuildBuild`.
 ---
- pkgs/development/libraries/avahi/default.nix | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+ pkgs/development/libraries/avahi/default.nix | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
-index e3e959b56ef2..3f0577705f3b 100644
+index 3f0577705f3b..d3e20b0422b5 100644
 --- a/pkgs/development/libraries/avahi/default.nix
 +++ b/pkgs/development/libraries/avahi/default.nix
-@@ -8,7 +8,6 @@
- , perlPackages
- , expat
- , gettext
--, intltool
- , glib
- , libiconv
- , libevent
-@@ -81,10 +80,8 @@ stdenv.mkDerivation rec {
-   ]);
+@@ -25,11 +25,6 @@
  
-   configureFlags = [
--    "--disable-qt3"
-     "--disable-gdbm"
-     "--disable-mono"
--    "--disable-gtk"
-     "--with-dbus-sys=${placeholder "out"}/share/dbus-1/system.d"
-     (lib.enableFeature gtk3Support "gtk3")
-     (lib.enableFeature qt4Support "qt4")
-@@ -115,14 +112,10 @@ stdenv.mkDerivation rec {
-   '';
+ assert qt4Support -> qt4 != null;
  
-   postInstall =
--    # Maintain compat for mdnsresponder and howl
-+    # Maintain compat for mdnsresponder
-     lib.optionalString withLibdnssdCompat ''
-       ln -s avahi-compat-libdns_sd/dns_sd.h "$out/include/dns_sd.h"
-     '';
--  /*  # these don't exist (anymore?)
--    ln -s avahi-compat-howl $out/include/howl
--    ln -s avahi-compat-howl.pc $out/lib/pkgconfig/howl.pc
--  */
+-let
+-  # despite the configure script claiming it supports $PKG_CONFIG, it doesnt respect it
+-  pkg-config-helper = writeShellScriptBin "pkg-config" ''exec $PKG_CONFIG "$@"'';
+-in
+-
+ stdenv.mkDerivation rec {
+   pname = "avahi${lib.optionalString withLibdnssdCompat "-compat"}";
+   version = "0.8";
+@@ -48,9 +43,12 @@ stdenv.mkDerivation rec {
+     })
+   ];
  
-   passthru.tests = {
-     smoke-test = nixosTests.avahi;
++  depsBuildBuild = [
++    pkg-config
++  ];
++
+   nativeBuildInputs = [
+     pkg-config
+-    pkg-config-helper
+     gettext
+     glib
+   ];
+@@ -100,11 +98,6 @@ stdenv.mkDerivation rec {
+ 
+   NIX_CFLAGS_COMPILE = "-DAVAHI_SERVICE_DIR=\"/etc/avahi/services\"";
+ 
+-  prePatch = ''
+-    substituteInPlace configure \
+-      --replace pkg-config "$PKG_CONFIG"
+-  '';
+-
+   preBuild = lib.optionalString stdenv.isDarwin ''
+     sed -i '20 i\
+     #define __APPLE_USE_RFC_2292' \
