@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtags: fix build
-Date: Sat, 21 May 2022 13:09:00 +0000
-Message-ID: <173873.merged.1653138540@nixpkgs.nixlore.dev>
-In-Reply-To: <173873@nixpkgs.nixlore.dev>
-References: <173873@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_email:_pull_patch_pending_upstream_inclusion_fo?= =?utf-8?q?r_-fno-common_toolchai=E2=80=A6?=
+Date: Sat, 21 May 2022 13:11:52 +0000
+Message-ID: <173851.merged.1653138712@nixpkgs.nixlore.dev>
+In-Reply-To: <173851@nixpkgs.nixlore.dev>
+References: <173851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173873
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173851
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b87b69fae93ec650af830042c879453aa46135a1.
+Merged into master as 705f5cf21e727052455bc2eee831e718404059a9.
