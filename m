@@ -1,15 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pandas: skip test_rolling_var_numerical_issues
-Date: Sat, 21 May 2022 21:52:31 +0000
-Message-ID: <173929.c1133773674@nixpkgs.nixlore.dev>
-In-Reply-To: <173929@nixpkgs.nixlore.dev>
-References: <173929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hammer: bump revision and fix build
+Date: Sat, 21 May 2022 21:52:48 +0000
+Message-ID: <173880.c1133773709@nixpkgs.nixlore.dev>
+In-Reply-To: <173880@nixpkgs.nixlore.dev>
+References: <173880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173929#issuecomment-1133773674
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173880#issuecomment-1133773709
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I changed the base from master to staging. Sorry about the thing GitHub did with the reviewers.
+@risicle Done. I've also added myself as a maintainer since there was none.
