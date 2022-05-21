@@ -1,47 +1,30 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] texinfo: enable strictDeps and use libintl instead of gettext optional
-Date: Sat, 21 May 2022 17:00:09 +0000
-Message-ID: <173909.patch.b0dce7f79b7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] trivial-builders.nix: add TODO
+Date: Sat, 21 May 2022 17:00:10 +0000
+Message-ID: <173909.patch.39b85d1c2a85@nixpkgs.nixlore.dev>
 In-Reply-To: <173909@nixpkgs.nixlore.dev>
 References: <173909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173909/commits/b0dce7f79b7c0efaffbdecbc0a576481ce608932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173909/commits/39b85d1c2a85c91d5d14235cd5aeb8a3a3fae5e1
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libintl is null on linux and gettext on darwin
 ---
- pkgs/development/tools/misc/texinfo/common.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/build-support/trivial-builders.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
-index 26732657eb9f..3940843b8b0d 100644
---- a/pkgs/development/tools/misc/texinfo/common.nix
-+++ b/pkgs/development/tools/misc/texinfo/common.nix
-@@ -1,6 +1,6 @@
- { version, sha256, patches ? [] }:
- 
--{ lib, stdenv, buildPackages, fetchurl, perl, xz, gettext
-+{ lib, stdenv, buildPackages, fetchurl, perl, xz, libintl, bash
- 
- # we are a dependency of gcc, this simplifies bootstraping
- , interactive ? false, ncurses, procps
-@@ -33,13 +33,13 @@ stdenv.mkDerivation {
-   NATIVE_TOOLS_CFLAGS = if crossBuildTools then "-I${getDev buildPackages.ncurses}/include" else null;
-   NATIVE_TOOLS_LDFLAGS = if crossBuildTools then "-L${getLib buildPackages.ncurses}/lib" else null;
- 
-+  strictDeps = true;
-   # We need a native compiler to build perl XS extensions
-   # when cross-compiling.
-   depsBuildBuild = [ buildPackages.stdenv.cc perl ];
- 
--  buildInputs = [ xz.bin ]
-+  buildInputs = [ xz.bin bash libintl ]
-     ++ optionals stdenv.isSunOS [ libiconv gawk ]
--    ++ optionals stdenv.isDarwin [ gettext ]
-     ++ optional interactive ncurses;
- 
-   configureFlags = [ "PERL=${buildPackages.perl}/bin/perl" ]
+diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+index 57c439fc0eb5..7e0c84e24ec3 100644
+--- a/pkgs/build-support/trivial-builders.nix
++++ b/pkgs/build-support/trivial-builders.nix
+@@ -68,6 +68,7 @@ rec {
+     # extra arguments to pass to stdenv.mkDerivation
+     , name
+     # name of the resulting derivation
++    # TODO(@Artturin): enable strictDeps always
+     }: buildCommand:
+     stdenv.mkDerivation ({
+       inherit buildCommand name;
