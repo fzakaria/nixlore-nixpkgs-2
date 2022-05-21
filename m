@@ -1,205 +1,42 @@
-From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] airgeddon: init at 11.01
-Date: Sat, 21 May 2022 14:04:39 +0000
-Message-ID: <173885.patch.1e5b8da09de9@nixpkgs.nixlore.dev>
-In-Reply-To: <173885@nixpkgs.nixlore.dev>
-References: <173885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.vulture: 2.3 -> 2.4
+Date: Sat, 21 May 2022 14:06:24 +0000
+Message-ID: <173886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173885/commits/1e5b8da09de9dcb6ee56744d86a31de247fbe829
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173886
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/airgeddon/default.nix | 166 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |   2 +
- 2 files changed, 168 insertions(+)
- create mode 100644 pkgs/tools/networking/airgeddon/default.nix
+###### Description of changes
+https://github.com/jendrikseipp/vulture/releases/tag/v2.4
 
-diff --git a/pkgs/tools/networking/airgeddon/default.nix b/pkgs/tools/networking/airgeddon/default.nix
-new file mode 100644
-index 000000000000..2effd5508522
---- /dev/null
-+++ b/pkgs/tools/networking/airgeddon/default.nix
-@@ -0,0 +1,166 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, makeWrapper
-+  # Required
-+, aircrack-ng
-+, bash
-+, coreutils-full
-+, gawk
-+, gnugrep
-+, gnused
-+, iproute2
-+, iw
-+, pciutils
-+, procps
-+, tmux
-+  # X11 Front
-+, xterm
-+, xorg
-+  # what the author calls "Internals"
-+, usbutils
-+, wget
-+, ethtool
-+, util-linux
-+, ccze
-+  # Optionals
-+  # Missing in nixpkgs: beef, hostapd-wpe, asleap
-+, bettercap
-+, bully
-+, crunch
-+, dhcp
-+, dnsmasq
-+, ettercap
-+, hashcat
-+, hcxdumptool
-+, hcxtools
-+, hostapd
-+, john
-+, lighttpd
-+, mdk4
-+, nftables
-+, openssl
-+, pixiewps
-+, reaverwps-t6x # Could be the upstream version too
-+, wireshark-cli
-+  # Undocumented requirements (there is also ping)
-+, apparmor-bin-utils
-+, curl
-+, glibc
-+, ncurses
-+, networkmanager
-+, systemd
-+  # Support groups
-+, supportWpaWps ? true # Most common use-case
-+, supportHashCracking ? false
-+, supportEvilTwin ? false
-+, supportX11 ? false # Allow using xterm instead of tmux, hard to test
-+}:
-+let
-+  deps = [
-+    aircrack-ng
-+    bash
-+    coreutils-full
-+    curl
-+    gawk
-+    glibc
-+    gnugrep
-+    gnused
-+    iproute2
-+    iw
-+    networkmanager
-+    ncurses
-+    pciutils
-+    procps
-+    tmux
-+    usbutils
-+    wget
-+    ethtool
-+    util-linux
-+    ccze
-+    systemd
-+  ] ++ lib.optionals supportWpaWps [
-+    bully
-+    pixiewps
-+    reaverwps-t6x
-+  ] ++ lib.optionals supportHashCracking [
-+    crunch
-+    hashcat
-+    hcxdumptool
-+    hcxtools
-+    john
-+    wireshark-cli
-+  ] ++ lib.optionals supportEvilTwin [
-+    bettercap
-+    dhcp
-+    dnsmasq
-+    ettercap
-+    hostapd
-+    lighttpd
-+    openssl
-+    mdk4
-+    nftables
-+    apparmor-bin-utils
-+  ] ++ lib.optionals supportX11 [
-+    xterm
-+    xorg.xset
-+    xorg.xdpyinfo
-+  ];
-+in
-+stdenv.mkDerivation rec {
-+  pname = "airgeddon";
-+  version = "11.01";
-+
-+  src = fetchFromGitHub {
-+    owner = "v1s1t0r1sh3r3";
-+    repo = "airgeddon";
-+    rev = "v${version}";
-+    sha256 = "3TjaLEcerRk69Ys4kj7vOMCRUd0ifFJzL4MB5ifoK68=";
-+  };
-+
-+  strictDeps = true;
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  # What these replacings do?
-+  # - Disable the auto-updates (we'll run from a read-only directory);
-+  # - Silence the checks (NixOS will enforce the PATH, it will only see the tools as we listed);
-+  # - Use "tmux", we're not patching XTerm commands;
-+  # - Remove PWD and $0 references, forcing it to use the paths from store;
-+  # - Force our PATH to all tmux sessions.
-+  postPatch = ''
-+    patchShebangs airgeddon.sh
-+    sed -i '
-+      s|AIRGEDDON_AUTO_UPDATE=true|AIRGEDDON_AUTO_UPDATE=false|
-+      s|AIRGEDDON_SILENT_CHECKS=false|AIRGEDDON_SILENT_CHECKS=true|
-+      s|AIRGEDDON_WINDOWS_HANDLING=xterm|AIRGEDDON_WINDOWS_HANDLING=tmux|
-+      ' .airgeddonrc
-+
-+    sed -Ei '
-+      s|\$\(pwd\)|${placeholder "out"}/share/airgeddon;scriptfolder=${placeholder "out"}/share/airgeddon/|
-+      s|\$\{0\}|${placeholder "out"}/bin/airgeddon|
-+      s|tmux send-keys -t "([^"]+)" "|tmux send-keys -t "\1" "export PATH=\\"$PATH\\"; |
-+      ' airgeddon.sh
-+  '';
-+
-+  # ATTENTION: No need to chdir around, we're removing the occurrences of "$(pwd)"
-+  postInstall = ''
-+    wrapProgram $out/bin/airgeddon --prefix PATH : ${lib.makeBinPath deps}
-+  '';
-+
-+  # Install only the interesting files
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm 755 airgeddon.sh "$out/bin/airgeddon"
-+    install -dm 755 "$out/share/airgeddon"
-+    cp -dr .airgeddonrc known_pins.db language_strings.sh plugins/ "$out/share/airgeddon/"
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Multi-use TUI to audit wireless networks. ";
-+    homepage = "https://github.com/v1s1t0r1sh3r3/airgeddon";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ pedrohlc ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cdfcf5ff5266..5e3bcc6e9737 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1071,6 +1071,8 @@ with pkgs;
- 
-   airfield = callPackage ../tools/networking/airfield { };
- 
-+  airgeddon = callPackage ../tools/networking/airgeddon { };
-+
-   apache-airflow = with python3.pkgs; toPythonApplication apache-airflow;
- 
-   airsonic = callPackage ../servers/misc/airsonic { };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc @mcwitt
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173886
+base-commit: 4250203e7cb75d7e7123e6055b85f05b29a3f81a
