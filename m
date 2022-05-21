@@ -1,19 +1,15 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gqrx: add wrapGAppsHook
-Date: Sat, 21 May 2022 10:52:23 +0000
-Message-ID: <173864.r980816907@nixpkgs.nixlore.dev>
+Date: Sat, 21 May 2022 10:56:08 +0000
+Message-ID: <173864.c1133599673@nixpkgs.nixlore.dev>
 In-Reply-To: <173864@nixpkgs.nixlore.dev>
 References: <173864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173864#pullrequestreview-980816907
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173864#issuecomment-1133599673
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Problem fixed, I'm using NixOS on sway anyway
-
-Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>
+@QuantMint: Thanks for testing.
