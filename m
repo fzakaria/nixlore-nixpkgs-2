@@ -1,57 +1,102 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] stt-models: init
-Date: Sat, 21 May 2022 08:13:37 +0000
-Message-ID: <173847.patch.ae87b79ff574@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] gst-deepspeech: init at unstable-2021-04-08
+Date: Sat, 21 May 2022 08:13:38 +0000
+Message-ID: <173847.patch.abe561672f06@nixpkgs.nixlore.dev>
 In-Reply-To: <173847@nixpkgs.nixlore.dev>
 References: <173847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173847/commits/ae87b79ff574515f6db617a845b5c08fff614557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173847/commits/abe561672f06732a831dd9f73d97ddf1b960c9ce
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/audio/stt/models.nix | 18 ++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/tools/audio/stt/models.nix
+ .../libraries/gst-deepspeech/default.nix      | 63 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/libraries/gst-deepspeech/default.nix
 
-diff --git a/pkgs/tools/audio/stt/models.nix b/pkgs/tools/audio/stt/models.nix
+diff --git a/pkgs/development/libraries/gst-deepspeech/default.nix b/pkgs/development/libraries/gst-deepspeech/default.nix
 new file mode 100644
-index 000000000000..ea3514cb2b98
+index 000000000000..d15a529f93dd
 --- /dev/null
-+++ b/pkgs/tools/audio/stt/models.nix
-@@ -0,0 +1,18 @@
-+{
-+  fetchurl,
++++ b/pkgs/development/libraries/gst-deepspeech/default.nix
+@@ -0,0 +1,63 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, fetchurl
++, autoreconfHook
++, pkg-config
++, gst_all_1
++, stt
++, stt-models
++, unstableGitUpdater
 +}:
 +
-+{
-+  english = {
-+    # https://coqui.ai/english/coqui/v0.9.3
-+    scorer = fetchurl {
-+      url = "https://coqui.gateway.scarf.sh/english/coqui/v0.9.3/coqui-stt-0.9.3-models.scorer";
-+      sha256 = "0M+SarnKtUqKfXAAO5MbLWLr2RBe05LR7JyEACmGd5k=";
-+    };
++stdenv.mkDerivation rec {
++  pname = "gst-deepspeech";
++  version = "unstable-2021-04-08";
 +
-+    tflite = fetchurl {
-+      url = "https://coqui.gateway.scarf.sh/english/coqui/v0.9.3/model.tflite";
-+      sha256 = "Coj5j/Fcm/dgv32gNbna+uJA5+sACvN2+H4FKq4zEgM=";
++  outputs = [ "out" "dev" ];
++
++  src = fetchFromGitHub {
++    owner = "Elleo";
++    repo = "gst-deepspeech";
++    rev = "2aef372a7a1064c90ffb70c12721657bf92fca66";
++    sha256 = "9XGSUYV6jRMsMSA8TO7y7u9T7NihB4azzKJfZ/OPcLI=";
++  };
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++  ];
++
++  buildInputs = [
++    gst_all_1.gstreamer
++    gst_all_1.gst-plugins-base
++    stt
++  ];
++
++  postPatch = ''
++    # https://github.com/Elleo/gst-deepspeech/pull/20
++    substituteInPlace src/gstdeepspeech.cc \
++      --replace "/usr/share/deepspeech/models/deepspeech-0.9.3-models.pbmm" "${stt-models.english.tflite}" \
++      --replace "/usr/share/deepspeech/models/deepspeech-0.9.3-models.scorer" "${stt-models.english.scorer}" \
++      --replace "#include <deepspeech.h>" "" \
++      --replace "DS_" "STT_"
++    substituteInPlace src/gstdeepspeech.h \
++      --replace '#include "deepspeech.h"' "#include <coqui-stt.h>"
++    substituteInPlace src/Makefile.am \
++      --replace "-ldeepspeech" "-lstt"
++  '';
++
++  passthru = {
++    updateScript = unstableGitUpdater {
++      url = "${src.meta.homepage}.git";
 +    };
++  };
++
++  meta = {
++    description = "GStreamer plug-in for STT";
++    homepage = "https://github.com/Elleo/gst-deepspeech";
++    license = lib.licenses.lgpl2Plus;
++    maintainers = with lib.maintainers; [ jtojnar ];
++    platforms = stt.meta.platforms;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 743d67d5d6aa..15d8e08fc7e7 100644
+index 15d8e08fc7e7..23b9a4d40187 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32210,6 +32210,8 @@ with pkgs;
+@@ -17564,6 +17564,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) AudioToolbox AVFoundation Cocoa CoreFoundation CoreMedia CoreServices CoreVideo DiskArbitration Foundation IOKit MediaToolbox OpenGL VideoToolbox;
+   });
  
-   stt = callPackage ../tools/audio/stt { };
- 
-+  stt-models = recurseIntoAttrs (callPackages ../tools/audio/stt/models.nix { });
++  gst-deepspeech = callPackage ../development/libraries/gst-deepspeech { };
 +
-   stuntrally = callPackage ../games/stuntrally {
-     ogre = ogre1_9;
-     mygui = mygui.override {
+   gusb = callPackage ../development/libraries/gusb { };
+ 
+   qt-mobility = callPackage ../development/libraries/qt-mobility {};
