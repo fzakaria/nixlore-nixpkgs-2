@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.x509:_0.15.2_=E2=86=92_0.16.0?=
-Date: Sat, 21 May 2022 14:57:40 +0000
-Message-ID: <172997.merged.1653145060@nixpkgs.nixlore.dev>
-In-Reply-To: <172997@nixpkgs.nixlore.dev>
-References: <172997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubeseal: 0.17.0 -> 0.17.5
+Date: Sat, 21 May 2022 15:24:07 +0000
+Message-ID: <172725.merged.1653146647@nixpkgs.nixlore.dev>
+In-Reply-To: <172725@nixpkgs.nixlore.dev>
+References: <172725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172997
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172725
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aba7099e7c2186035b60b4a0ec9233e0194a1644.
+Merged into master as bfb3846da2027447d45a1fa804e7ed93a60c3af8.
