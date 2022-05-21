@@ -1,37 +1,27 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] tuxfetch: init at 0.1.0
-Date: Sat, 21 May 2022 10:40:57 +0000
-Message-ID: <173307.r980816113@nixpkgs.nixlore.dev>
+Date: Sat, 21 May 2022 10:44:17 +0000
+Message-ID: <173307.c1133598256@nixpkgs.nixlore.dev>
 In-Reply-To: <173307@nixpkgs.nixlore.dev>
 References: <173307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173307#pullrequestreview-980816113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173307#issuecomment-1133598256
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't get the system's information:
+On another host I get:
 
 ```bash
-...ew/pr-173307-1]$ ./results/tuxfetch/bin/tuxfetch 
-         .LINUS.
-        $GENTOO$     ,"""""""""""""".
-       @portage@|    | Linux Rules! |
-       M|@||@) M|   _;..............'
-       @,-----,@| -'
-      C ^\__/^ rust
-     aur        arch
-    rpm          suse
-   deb            enos
-   MMM            MMMM
-   MMM            MMMM
- __| ".        |\OS"vim
+...ew/pr-173307]$ ./results/tuxfetch/bin/tuxfetch 
+[...]
+     aur        arch                        |UpTime    : 4d 4h 13m 
+    rpm          suse                       |Terminal  : .nix-review-wra
+   deb            enos                      |WM        : 
+   MMM            MMMM                      |CPU       : Intel Core Processor (Skylake, IBRS)
+thread 'main' panicked at 'index out of bounds: the len is 1 but the index is 2', /build/tuxfetch-0.1.0-vendor.tar.gz/nixinfo/src/lib.rs:73:17
+ __| ".        |\OS"vim                                                                                                                       note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
  |    `.       | `' \al
-/     \.______.|     .'
-\____  |Windows|   .'Imma
-     `-'       `--' god
-                       thread 'main' panicked at 'called `Result::unwrap()` on an `Err` value: Custom { kind: Other, error: "Cursor position detection timed out." }', src/main.rs:18:43
-                note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
