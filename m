@@ -1,17 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] karate: init at 1.2.0
-Date: Fri, 20 May 2022 16:03:57 +0000
-Message-ID: <158007.r980359294@nixpkgs.nixlore.dev>
-In-Reply-To: <158007@nixpkgs.nixlore.dev>
-References: <158007@nixpkgs.nixlore.dev>
+Subject: Re: Remove end-of-life spidermonkey versions (78, 91, 102, 115, 128, 140)
+Date: Sat, 21 May 2022 17:06:58 +0000
+Message-ID: <157874.c1133670526@nixpkgs.nixlore.dev>
+In-Reply-To: <157874@nixpkgs.nixlore.dev>
+References: <157874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158007#pullrequestreview-980359294
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157874#issuecomment-1133670526
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Small changes required
+I'd like to remind the people here that branch-off is scheduled for tomorrow and depending on how good the staging builds progress, we will branch off rather soon.
