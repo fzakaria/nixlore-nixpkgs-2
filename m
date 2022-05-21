@@ -1,16 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchurl: Allow passing curl options with spaces
-Date: Thu, 19 May 2022 21:54:13 +0000
-Message-ID: <164662.c1132241992@nixpkgs.nixlore.dev>
-In-Reply-To: <164662@nixpkgs.nixlore.dev>
-References: <164662@nixpkgs.nixlore.dev>
+Subject: Re: Crystal fails to compile on macos
+Date: Sat, 21 May 2022 17:07:05 +0000
+Message-ID: <164648.c1133670542@nixpkgs.nixlore.dev>
+In-Reply-To: <164648@nixpkgs.nixlore.dev>
+References: <164648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164662#issuecomment-1132241992
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164648#issuecomment-1133670542
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you add a test using [`testers.invalidateFetcherByDrvHash`](https://nixos.org/manual/nixpkgs/unstable/#tester-invalidateFetcherByDrvHash)?
-The entrypoint for such tests is in `pkgs/test/default.nix`.
+I'd like to remind the people here that branch-off is scheduled for tomorrow and depending on how good the staging builds progress, we will branch off rather soon.
