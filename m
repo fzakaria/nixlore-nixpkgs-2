@@ -1,35 +1,47 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] bison: explicitly set strictDeps
-Date: Sat, 21 May 2022 17:00:08 +0000
-Message-ID: <173909.patch.62e002d1cd8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] texinfo: enable strictDeps and use libintl instead of gettext optional
+Date: Sat, 21 May 2022 17:00:09 +0000
+Message-ID: <173909.patch.b0dce7f79b7c@nixpkgs.nixlore.dev>
 In-Reply-To: <173909@nixpkgs.nixlore.dev>
 References: <173909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173909/commits/62e002d1cd8e46a2a635116ea895fb7df83553db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173909/commits/b0dce7f79b7c0efaffbdecbc0a576481ce608932
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see the comment
+libintl is null on linux and gettext on darwin
 ---
- pkgs/development/tools/parsing/bison/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/tools/misc/texinfo/common.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/parsing/bison/default.nix b/pkgs/development/tools/parsing/bison/default.nix
-index 3d2daba239a3..f9a3b17cd7cb 100644
---- a/pkgs/development/tools/parsing/bison/default.nix
-+++ b/pkgs/development/tools/parsing/bison/default.nix
-@@ -18,6 +18,11 @@ stdenv.mkDerivation rec {
-   # Otherwise tests fail due to incorrect unicode symbol oconversion.
-   configurePlatforms = [ "build" "host" ];
+diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
+index 26732657eb9f..3940843b8b0d 100644
+--- a/pkgs/development/tools/misc/texinfo/common.nix
++++ b/pkgs/development/tools/misc/texinfo/common.nix
+@@ -1,6 +1,6 @@
+ { version, sha256, patches ? [] }:
  
-+  # there's a /bin/sh shebang in bin/yacc which when no strictDeps is patched with the build stdenv shell
-+  # however when cross-compiling it would still be patched with the build stdenv shell which would be wrong
-+  # cannot add bash to buildInputs due to infinite recursion
-+  strictDeps = stdenv.hostPlatform != stdenv.buildPlatform;
-+
-   nativeBuildInputs = [ m4 perl ] ++ lib.optional stdenv.isSunOS help2man;
-   propagatedBuildInputs = [ m4 ];
+-{ lib, stdenv, buildPackages, fetchurl, perl, xz, gettext
++{ lib, stdenv, buildPackages, fetchurl, perl, xz, libintl, bash
  
+ # we are a dependency of gcc, this simplifies bootstraping
+ , interactive ? false, ncurses, procps
+@@ -33,13 +33,13 @@ stdenv.mkDerivation {
+   NATIVE_TOOLS_CFLAGS = if crossBuildTools then "-I${getDev buildPackages.ncurses}/include" else null;
+   NATIVE_TOOLS_LDFLAGS = if crossBuildTools then "-L${getLib buildPackages.ncurses}/lib" else null;
+ 
++  strictDeps = true;
+   # We need a native compiler to build perl XS extensions
+   # when cross-compiling.
+   depsBuildBuild = [ buildPackages.stdenv.cc perl ];
+ 
+-  buildInputs = [ xz.bin ]
++  buildInputs = [ xz.bin bash libintl ]
+     ++ optionals stdenv.isSunOS [ libiconv gawk ]
+-    ++ optionals stdenv.isDarwin [ gettext ]
+     ++ optional interactive ncurses;
+ 
+   configureFlags = [ "PERL=${buildPackages.perl}/bin/perl" ]
