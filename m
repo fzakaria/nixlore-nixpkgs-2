@@ -1,44 +1,174 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] avahi: cleanup
-Date: Sat, 21 May 2022 17:31:59 +0000
-Message-ID: <173913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] avahi: format the expression
+Date: Sat, 21 May 2022 17:32:00 +0000
+Message-ID: <173913.patch.d5cf13f483e7@nixpkgs.nixlore.dev>
+In-Reply-To: <173913@nixpkgs.nixlore.dev>
+References: <173913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173913/commits/d5cf13f483e7805b4a8aa9b703d7d5d86dda631a
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- avahi: format the expression
-- avahi: drop intltool & outdated flags
-- avahi: Simplify pkg-config cross fix
-- avahi: simplify path handling
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Use `nixpkgs-fmt`.
+- Order attributes according to common convention.
+- Use `enableFeature` consistently.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173913
-base-commit: 7bba99707cc77e0bca1c76c44641541a32302855
+ pkgs/development/libraries/avahi/default.nix | 112 +++++++++++++------
+ 1 file changed, 77 insertions(+), 35 deletions(-)
+
+diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
+index 1732b5df04e2..e3e959b56ef2 100644
+--- a/pkgs/development/libraries/avahi/default.nix
++++ b/pkgs/development/libraries/avahi/default.nix
+@@ -1,14 +1,28 @@
+-{ fetchurl, fetchpatch, lib, stdenv, pkg-config, libdaemon, dbus, perlPackages
+-, expat, gettext, intltool, glib, libiconv, writeShellScriptBin, libevent
++{ fetchurl
++, fetchpatch
++, lib
++, stdenv
++, pkg-config
++, libdaemon
++, dbus
++, perlPackages
++, expat
++, gettext
++, intltool
++, glib
++, libiconv
++, libevent
+ , nixosTests
+-, gtk3Support ? false, gtk3 ? null
++, gtk3Support ? false
++, gtk3 ? null
+ , qt4 ? null
+ , qt4Support ? false
+ , qt5 ? null
+ , qt5Support ? false
+ , withLibdnssdCompat ? false
+ , python ? null
+-, withPython ? false }:
++, withPython ? false
++}:
+ 
+ assert qt4Support -> qt4 != null;
+ 
+@@ -26,46 +40,74 @@ stdenv.mkDerivation rec {
+     sha256 = "1npdixwxxn3s9q1f365x9n9rc5xgfz39hxf23faqvlrklgbhj0q6";
+   };
+ 
+-  prePatch = ''
+-    substituteInPlace configure \
+-      --replace pkg-config "$PKG_CONFIG"
+-  '';
+-
+   patches = [
+     ./no-mkdir-localstatedir.patch
++
+     (fetchpatch {
+       url = "https://github.com/lathiat/avahi/commit/9d31939e55280a733d930b15ac9e4dda4497680c.patch";
+       sha256 = "sha256-BXWmrLWUvDxKPoIPRFBpMS3T4gijRw0J+rndp6iDybU=";
+     })
+   ];
+ 
+-  buildInputs = [ libdaemon dbus glib expat libiconv libevent ]
+-    ++ (with perlPackages; [ perl XMLParser ])
+-    ++ (lib.optional gtk3Support gtk3)
+-    ++ (lib.optional qt4Support qt4)
+-    ++ (lib.optional qt5Support qt5);
+-
+-  propagatedBuildInputs =
+-    lib.optionals withPython (with python.pkgs; [ python pygobject3 dbus-python ]);
+-
+-  nativeBuildInputs = [ pkg-config pkg-config-helper gettext intltool glib ];
+-
+-  configureFlags =
+-    [ "--disable-qt3" "--disable-gdbm" "--disable-mono"
+-      "--disable-gtk" "--with-dbus-sys=${placeholder "out"}/share/dbus-1/system.d"
+-      (lib.enableFeature gtk3Support "gtk3")
+-      "--${if qt4Support then "enable" else "disable"}-qt4"
+-      "--${if qt5Support then "enable" else "disable"}-qt5"
+-      (lib.enableFeature withPython "python")
+-      "--localstatedir=/var" "--with-distro=none"
+-      # A systemd unit is provided by the avahi-daemon NixOS module
+-      "--with-systemdsystemunitdir=no" ]
+-    ++ lib.optional withLibdnssdCompat "--enable-compat-libdns_sd"
++  nativeBuildInputs = [
++    pkg-config
++    pkg-config-helper
++    gettext
++    glib
++  ];
++
++  buildInputs = [
++    libdaemon
++    dbus
++    glib
++    expat
++    libiconv
++    libevent
++  ] ++ (with perlPackages; [
++    perl
++    XMLParser
++  ]) ++ lib.optionals gtk3Support [
++    gtk3
++  ] ++ lib.optionals qt4Support [
++    qt4
++  ] ++ lib.optionals qt5Support [
++    qt5
++  ];
++
++  propagatedBuildInputs = lib.optionals withPython (with python.pkgs; [
++    python
++    pygobject3
++    dbus-python
++  ]);
++
++  configureFlags = [
++    "--disable-qt3"
++    "--disable-gdbm"
++    "--disable-mono"
++    "--disable-gtk"
++    "--with-dbus-sys=${placeholder "out"}/share/dbus-1/system.d"
++    (lib.enableFeature gtk3Support "gtk3")
++    (lib.enableFeature qt4Support "qt4")
++    (lib.enableFeature qt5Support "qt5")
++    (lib.enableFeature withPython "python")
++    "--localstatedir=/var"
++    "--with-distro=none"
++    # A systemd unit is provided by the avahi-daemon NixOS module
++    "--with-systemdsystemunitdir=no"
++  ] ++ lib.optionals withLibdnssdCompat [
++    "--enable-compat-libdns_sd"
++  ] ++ lib.optionals stdenv.isDarwin [
+     # autoipd won't build on darwin
+-    ++ lib.optional stdenv.isDarwin "--disable-autoipd";
++    "--disable-autoipd"
++  ];
+ 
+   NIX_CFLAGS_COMPILE = "-DAVAHI_SERVICE_DIR=\"/etc/avahi/services\"";
+ 
++  prePatch = ''
++    substituteInPlace configure \
++      --replace pkg-config "$PKG_CONFIG"
++  '';
++
+   preBuild = lib.optionalString stdenv.isDarwin ''
+     sed -i '20 i\
+     #define __APPLE_USE_RFC_2292' \
+@@ -89,9 +131,9 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "mDNS/DNS-SD implementation";
+-    homepage    = "http://avahi.org";
+-    license     = licenses.lgpl2Plus;
+-    platforms   = platforms.unix;
++    homepage = "http://avahi.org";
++    license = licenses.lgpl2Plus;
++    platforms = platforms.unix;
+     maintainers = with maintainers; [ lovek323 globin ];
+ 
+     longDescription = ''
