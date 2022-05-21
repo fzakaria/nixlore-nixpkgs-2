@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-stage-1: Add basic LUKS support
-Date: Tue, 03 May 2022 18:29:39 +0000
-Message-ID: <168554.c1116423987@nixpkgs.nixlore.dev>
-In-Reply-To: <168554@nixpkgs.nixlore.dev>
-References: <168554@nixpkgs.nixlore.dev>
+Subject: Re: Upgrade to go 1.18 by default for 22.05
+Date: Sat, 21 May 2022 17:08:22 +0000
+Message-ID: <168534.c1133670776@nixpkgs.nixlore.dev>
+In-Reply-To: <168534@nixpkgs.nixlore.dev>
+References: <168534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168554#issuecomment-1116423987
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168534#issuecomment-1133670776
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-unlock-some-luks-devices-with-a-keyfile-on-a-first-luks-device/18949/5
+I'd like to remind the people here that branch-off is scheduled for tomorrow and depending on how good the staging builds progress, we will branch off rather soon.
