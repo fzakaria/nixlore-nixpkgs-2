@@ -1,32 +1,15 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] zeronet: mark as vulnerable
-Date: Sat, 21 May 2022 15:20:37 +0000
-Message-ID: <173900.patch.373c5e82862c@nixpkgs.nixlore.dev>
-In-Reply-To: <173900@nixpkgs.nixlore.dev>
-References: <173900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wal-g: 1.1 -> 2.0.0
+Date: Sat, 21 May 2022 15:21:00 +0000
+Message-ID: <173826.merged.1653146460@nixpkgs.nixlore.dev>
+In-Reply-To: <173826@nixpkgs.nixlore.dev>
+References: <173826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173900/commits/373c5e82862c1d401e262aa3cdd1d9ebf99ff8bc
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173826
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/p2p/zeronet/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/applications/networking/p2p/zeronet/default.nix b/pkgs/applications/networking/p2p/zeronet/default.nix
-index 19da740938c7..02b0c91e2da9 100644
---- a/pkgs/applications/networking/p2p/zeronet/default.nix
-+++ b/pkgs/applications/networking/p2p/zeronet/default.nix
-@@ -37,5 +37,9 @@ python3Packages.buildPythonApplication rec {
-     homepage = "https://zeronet.io/";
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ fgaz ];
-+    knownVulnerabilities = [ ''
-+      Unmaintained. Probable XSS/code injection vulnerability.
-+      Switching to the maintained zeronet-conservancy package is recommended
-+    '' ];
-   };
- }
+Merged into master as 32f4f320b0c2030a76a07d3154a9488e968ca6a1.
