@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] intercal: fix build on -fno-common toolchains
-Date: Sat, 21 May 2022 10:00:13 +0000
-Message-ID: <173857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] intercal: fix build on -fno-common toolchains
+Date: Sat, 21 May 2022 10:00:14 +0000
+Message-ID: <173857.patch.fced75ac0316@nixpkgs.nixlore.dev>
+In-Reply-To: <173857@nixpkgs.nixlore.dev>
+References: <173857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173857/commits/fced75ac031676f0fa03bc9990fadec1f3148b36
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +16,34 @@ Without the change build fails on upstream gcc-10 as:
 
     ld: parser.o:/build/intercal-0.31/parser.c:1501: multiple definition of
       `yydebug'; src/perpet.o:/build/intercal-0.31/src/perpet.c:88: first defined here
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173857
-base-commit: 87673fe7498be99819cf5bf17532b198ff4b8f33
+ pkgs/development/compilers/intercal/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/intercal/default.nix b/pkgs/development/compilers/intercal/default.nix
+index d696b6801ed5..f3383bdcb5ff 100644
+--- a/pkgs/development/compilers/intercal/default.nix
++++ b/pkgs/development/compilers/intercal/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl
++{ lib, stdenv, fetchurl, fetchpatch
+ , pkg-config
+ , bison, flex
+ , makeWrapper }:
+@@ -14,6 +14,16 @@ stdenv.mkDerivation rec {
+     sha256 = "1z2gpa5rbqb7jscqlf258k0b0jc7d2zkyipb5csjpj6d3sw45n4k";
+   };
+ 
++  patches = [
++    # Pull patch pending upstream inclusion for -fno-common toolchains:
++    #   https://gitlab.com/esr/intercal/-/issues/4
++    (fetchpatch {
++      name = "fno-common.patch";
++      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/dev-lang/c-intercal/files/c-intercal-31.0-no-common.patch?id=a110a98b4de6f280d770ba3cc92a4612326205a3";
++      sha256 = "03523fc40042r2ryq5val27prlim8pld4950qqpawpism4w3y1p2";
++    })
++  ];
++
+   buildInputs =
+   [ pkg-config bison flex makeWrapper ];
+ 
