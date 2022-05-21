@@ -1,41 +1,76 @@
-From: "earldouglas" <earldouglas@users.noreply.github.com>
+From: "James Earl Douglas" <james@earldouglas.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rscw: init at 0.1e
-Date: Sat, 21 May 2022 12:56:04 +0000
-Message-ID: <173883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rscw: init at 0.1e
+Date: Sat, 21 May 2022 12:56:05 +0000
+Message-ID: <173883.patch.949f4a227b50@nixpkgs.nixlore.dev>
+In-Reply-To: <173883@nixpkgs.nixlore.dev>
+References: <173883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173883/commits/949f4a227b5076751140c3df094dd63bc0b08f3f
 X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add a new package `rscw` for receiving CW through the soundcard.  See the project's homepage at <https://www.pa3fwm.nl/software/rscw/>
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173883
-base-commit: 2e64043c017b856d931ecc52f3d025c662d6e0f6
+ pkgs/applications/radio/rscw/default.nix | 37 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/applications/radio/rscw/default.nix
+
+diff --git a/pkgs/applications/radio/rscw/default.nix b/pkgs/applications/radio/rscw/default.nix
+new file mode 100644
+index 000000000000..3c42b3b81330
+--- /dev/null
++++ b/pkgs/applications/radio/rscw/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, stdenv
++, fetchurl
++, fftw
++, gtk2
++, pkg-config
++}:
++
++stdenv.mkDerivation rec {
++  pname = "rscw";
++  version = "0.1e";
++
++  src = fetchurl {
++    url = "https://www.pa3fwm.nl/software/${pname}/${pname}-${version}.tgz";
++    sha256 = "1hxwxmqc5jinr14ya1idigqigc8qhy1vimzcwy2vmwdjay2sqik2";
++  };
++
++  setSourceRoot = "sourceRoot=`pwd`";
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ gtk2 fftw ];
++
++  installPhase = ''
++    install -D -m 0755 noisycw $out/bin/noisycw
++    install -D -m 0755 rs12tlmdec $out/bin/rs12tlmdec
++    install -D -m 0755 rscw $out/bin/rscw
++    install -D -m 0755 rscwx $out/bin/rscwx
++  '';
++
++  meta = with lib; {
++    description = "Receive CW through the soundcard";
++    homepage = "https://www.pa3fwm.nl/software/rscw/";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ earldouglas ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a5e31ffed00e..b04e1bef00d1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9983,6 +9983,8 @@ with pkgs;
+ 
+   rrdtool = callPackage ../tools/misc/rrdtool { };
+ 
++  rscw = callPackage ../applications/radio/rscw { };
++
+   rset = callPackage ../tools/admin/rset { };
+ 
+   rshijack = callPackage ../tools/networking/rshijack { };
