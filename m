@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.numpy-stl: 2.17.0 -> 2.17.1
-Date: Sat, 21 May 2022 14:32:57 +0000
-Message-ID: <173557.merged.1653143577@nixpkgs.nixlore.dev>
-In-Reply-To: <173557@nixpkgs.nixlore.dev>
-References: <173557@nixpkgs.nixlore.dev>
+Subject: Re: gnat fails to build which in turn breaks ghdl
+Date: Sat, 21 May 2022 14:34:24 +0000
+Message-ID: <173830.c1133644452@nixpkgs.nixlore.dev>
+In-Reply-To: <173830@nixpkgs.nixlore.dev>
+References: <173830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173557
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173830#issuecomment-1133644452
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebcd3510724041dfc11129bb6173d3be0f5874ca.
+Upstream report: https://sourceware.org/bugzilla/show_bug.cgi?id=29162  (includes suggested patch)
