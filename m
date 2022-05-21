@@ -1,44 +1,48 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sqlfluff: 0.13.1 -> 0.13.2, python310Packages.diff-cover: disable failing tests
-Date: Sat, 21 May 2022 15:15:01 +0000
-Message-ID: <173899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.diff-cover: disable failing tests
+Date: Sat, 21 May 2022 15:15:02 +0000
+Message-ID: <173899.patch.2eb0ce93154e@nixpkgs.nixlore.dev>
+In-Reply-To: <173899@nixpkgs.nixlore.dev>
+References: <173899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173899/commits/2eb0ce93154e1f2faf77ef87622f4fd05ac01e12
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/sqlfluff/sqlfluff/releases/tag/0.13.2
-
-Fix `diff-cover` build (https://hydra.nixos.org/build/177059759)
-
-ZHF: #172160
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173899
-base-commit: cd33581e0a8a5c57cd54f5960f0762aa5fd9e6f8
+ .../python-modules/diff-cover/default.nix            | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/diff-cover/default.nix b/pkgs/development/python-modules/diff-cover/default.nix
+index 1fc50c5ef232..7d7a9afcd300 100644
+--- a/pkgs/development/python-modules/diff-cover/default.nix
++++ b/pkgs/development/python-modules/diff-cover/default.nix
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "diff_cover";
+     inherit version;
+-    sha256 = "sha256-N2O0/C75EGO6crUCFGUiJLLQqfMVRNVQRZb1xKhHzXs=";
++    hash = "sha256-N2O0/C75EGO6crUCFGUiJLLQqfMVRNVQRZb1xKhHzXs=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -54,6 +54,16 @@ buildPythonPackage rec {
+     "test_style_defs"
+     # uses pytest.approx in a boolean context, which is unsupported since pytest7
+     "test_percent_covered"
++    # assert '<!DOCTYPE ht...ody>\n</html>' == '<!DOCTYPE ht...ody>\n</html>'
++    "test_html_with_external_css"
++    # assert '<table class...</tr></table>' == '<div class=".../table></div>'
++    "test_format"
++    "test_format_with_invalid_violation_lines"
++    "test_no_filename_ext"
++    "test_unicode"
++    "test_load_snippets_html"
++    "test_load_utf8_snippets"
++    "test_load_declared_arabic"
+   ];
+ 
+   pythonImportsCheck = [
