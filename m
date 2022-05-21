@@ -1,24 +1,17 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "mbbx6spp" <mbbx6spp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helm: 3.8.2 -> 3.9.0
-Date: Sat, 21 May 2022 03:26:53 +0000
-Message-ID: <173533.rc878636437@nixpkgs.nixlore.dev>
-In-Reply-To: <173533.rc878634277@nixpkgs.nixlore.dev>
-References: <173533@nixpkgs.nixlore.dev> <173533.rc878634277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] purescript: 0.15.0 -> 0.15.2
+Date: Sat, 21 May 2022 04:16:00 +0000
+Message-ID: <173489.r980783701@nixpkgs.nixlore.dev>
+In-Reply-To: <173489@nixpkgs.nixlore.dev>
+References: <173489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173533#discussion_r878636437
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173489#pullrequestreview-980783701
+X-GitHub-Login: mbbx6spp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-> @@ -2,16 +2,16 @@
->  
->  buildGoModule rec {
->    pname = "kubernetes-helm";
-> -  version = "3.8.2";
-> +  version = "3.9.0";
->    gitCommit = "6e3701edea09e5d55a8ca2aae03a68917630e91b";
+Approved.
 
-Thanks for the reminder, I've now updated it.
+Reviewed-by: mbbx6spp <mbbx6spp@users.noreply.github.com>
