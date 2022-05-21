@@ -1,42 +1,57 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wal-g: 1.1 -> 2.0.0
-Date: Sat, 21 May 2022 01:45:03 +0000
-Message-ID: <173826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wal-g: 1.1 -> 2.0.0
+Date: Sat, 21 May 2022 01:45:04 +0000
+Message-ID: <173826.patch.e78207de3dbb@nixpkgs.nixlore.dev>
+In-Reply-To: <173826@nixpkgs.nixlore.dev>
+References: <173826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173826/commits/e78207de3dbb51d0e2b6b03d1225efc4a3fbe8de
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
 https://github.com/wal-g/wal-g/releases/tag/v2.0.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173826
-base-commit: faceeac963528f6bd64efda7448ad7973e7b5dbf
+ pkgs/tools/backup/wal-g/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/backup/wal-g/default.nix b/pkgs/tools/backup/wal-g/default.nix
+index 80f3b6bbf8de..3b0a990b52cc 100644
+--- a/pkgs/tools/backup/wal-g/default.nix
++++ b/pkgs/tools/backup/wal-g/default.nix
+@@ -1,17 +1,19 @@
+-{ lib, buildGoModule, fetchFromGitHub, brotli, libsodium }:
++{ lib, buildGoModule, fetchFromGitHub, brotli, libsodium, installShellFiles }:
+ 
+ buildGoModule rec {
+   pname = "wal-g";
+-  version = "1.1";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "wal-g";
+     repo = "wal-g";
+     rev = "v${version}";
+-    sha256 = "1hiym5id310rvw7vr8wir2vpf0p5qz71rx6v5i2gpjqml7c97cls";
++    sha256 = "sha256-xltKchk7RtP5tkoUhnJqVb17WW6qW/lSFdHivCbW5zY=";
+   };
+ 
+-  vendorSha256 = "09z9x20zna1czhfpl47i98r8163a266mnr6xi17npjsfdvsjkppn";
++  vendorSha256 = "sha256-w9AVcld8Gd1kYE2PkN8RVZ+/xlOZChKoWZFKvqhJuWI=";
++
++  nativeBuildInputs = [ installShellFiles ];
+ 
+   buildInputs = [ brotli libsodium ];
+ 
+@@ -23,6 +25,9 @@ buildGoModule rec {
+ 
+   postInstall = ''
+     mv $out/bin/pg $out/bin/wal-g
++    installShellCompletion --cmd wal-g \
++      --bash <($out/bin/wal-g completion bash) \
++      --zsh <($out/bin/wal-g completion zsh)
+   '';
+ 
+   meta = with lib; {
