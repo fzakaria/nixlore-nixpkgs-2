@@ -1,71 +1,81 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] avahi: Simplify pkg-config cross fix
-Date: Sat, 21 May 2022 17:32:02 +0000
-Message-ID: <173913.patch.14dafc194f2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] avahi: simplify path handling
+Date: Sat, 21 May 2022 17:32:03 +0000
+Message-ID: <173913.patch.8fa4e66def1a@nixpkgs.nixlore.dev>
 In-Reply-To: <173913@nixpkgs.nixlore.dev>
 References: <173913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173913/commits/14dafc194f2b1166084110de1689efac20f1b6af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173913/commits/8fa4e66def1aa4d465d6ab26d155074cf2ec4381
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building `pkgsCross.aarch64-multiplatform.avahi` would fail in the past with:
-
-    checking for pkg-config... no
-    configure: error: pkg-config is required to install this program
-
-To fix that, two independent workarounds were applied, each sufficient:
-
-- 34e4d0fd98aa66a0f46a6eb96dabadbbd44294b9
-- 65a5313de5d34d73e2930bd132fe476f57f1b60f
-
-These days, it is more common to just add `pkg-config` to `depsBuildBuild`.
 ---
- pkgs/development/libraries/avahi/default.nix | 15 ++++-----------
- 1 file changed, 4 insertions(+), 11 deletions(-)
+ pkgs/development/libraries/avahi/default.nix         | 12 +++++++++---
+ .../libraries/avahi/no-mkdir-localstatedir.patch     | 12 ------------
+ 2 files changed, 9 insertions(+), 15 deletions(-)
+ delete mode 100644 pkgs/development/libraries/avahi/no-mkdir-localstatedir.patch
 
 diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
-index 3f0577705f3b..d3e20b0422b5 100644
+index d3e20b0422b5..7ab9220be71e 100644
 --- a/pkgs/development/libraries/avahi/default.nix
 +++ b/pkgs/development/libraries/avahi/default.nix
-@@ -25,11 +25,6 @@
+@@ -35,8 +35,6 @@ stdenv.mkDerivation rec {
+   };
  
- assert qt4Support -> qt4 != null;
- 
--let
--  # despite the configure script claiming it supports $PKG_CONFIG, it doesnt respect it
--  pkg-config-helper = writeShellScriptBin "pkg-config" ''exec $PKG_CONFIG "$@"'';
--in
+   patches = [
+-    ./no-mkdir-localstatedir.patch
 -
- stdenv.mkDerivation rec {
-   pname = "avahi${lib.optionalString withLibdnssdCompat "-compat"}";
-   version = "0.8";
-@@ -48,9 +43,12 @@ stdenv.mkDerivation rec {
-     })
+     (fetchpatch {
+       url = "https://github.com/lathiat/avahi/commit/9d31939e55280a733d930b15ac9e4dda4497680c.patch";
+       sha256 = "sha256-BXWmrLWUvDxKPoIPRFBpMS3T4gijRw0J+rndp6iDybU=";
+@@ -80,12 +78,15 @@ stdenv.mkDerivation rec {
+   configureFlags = [
+     "--disable-gdbm"
+     "--disable-mono"
++    # Use non-deprecated path https://github.com/lathiat/avahi/pull/376
+     "--with-dbus-sys=${placeholder "out"}/share/dbus-1/system.d"
+     (lib.enableFeature gtk3Support "gtk3")
+     (lib.enableFeature qt4Support "qt4")
+     (lib.enableFeature qt5Support "qt5")
+     (lib.enableFeature withPython "python")
+     "--localstatedir=/var"
++    "--runstatedir=/run"
++    "--sysconfdir=/etc"
+     "--with-distro=none"
+     # A systemd unit is provided by the avahi-daemon NixOS module
+     "--with-systemdsystemunitdir=no"
+@@ -96,7 +97,12 @@ stdenv.mkDerivation rec {
+     "--disable-autoipd"
    ];
  
-+  depsBuildBuild = [
-+    pkg-config
+-  NIX_CFLAGS_COMPILE = "-DAVAHI_SERVICE_DIR=\"/etc/avahi/services\"";
++  installFlags = [
++    # Override directories to install into the package.
++    # Replace with runstatedir once is merged https://github.com/lathiat/avahi/pull/377
++    "avahi_runtime_dir=${placeholder "out"}/run"
++    "sysconfdir=${placeholder "out"}/etc"
 +  ];
-+
-   nativeBuildInputs = [
-     pkg-config
--    pkg-config-helper
-     gettext
-     glib
-   ];
-@@ -100,11 +98,6 @@ stdenv.mkDerivation rec {
  
-   NIX_CFLAGS_COMPILE = "-DAVAHI_SERVICE_DIR=\"/etc/avahi/services\"";
- 
--  prePatch = ''
--    substituteInPlace configure \
--      --replace pkg-config "$PKG_CONFIG"
--  '';
--
    preBuild = lib.optionalString stdenv.isDarwin ''
      sed -i '20 i\
-     #define __APPLE_USE_RFC_2292' \
+diff --git a/pkgs/development/libraries/avahi/no-mkdir-localstatedir.patch b/pkgs/development/libraries/avahi/no-mkdir-localstatedir.patch
+deleted file mode 100644
+index 72965c9f0282..000000000000
+--- a/pkgs/development/libraries/avahi/no-mkdir-localstatedir.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-Don't "mkdir $(localstatedir)" since we can't do it (/var).
+-
+---- a/avahi-daemon/Makefile.in
+-+++ b/avahi-daemon/Makefile.in
+-@@ -1625,7 +1625,6 @@ xmllint:
+- 	done
+- 
+- install-data-local:
+--	test -z "$(avahi_runtime_dir)" || $(MKDIR_P) "$(DESTDIR)$(avahi_runtime_dir)"
+- 
+- update-systemd:
+- 	curl http://cgit.freedesktop.org/systemd/plain/src/sd-daemon.c > sd-daemon.c
