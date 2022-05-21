@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubeseal: 0.17.0 -> 0.17.5
-Date: Sat, 21 May 2022 15:24:07 +0000
-Message-ID: <172725.merged.1653146647@nixpkgs.nixlore.dev>
-In-Reply-To: <172725@nixpkgs.nixlore.dev>
-References: <172725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.protonvpn-nm-lib: add dependencies
+Date: Sat, 21 May 2022 17:15:26 +0000
+Message-ID: <172939.c1133674817@nixpkgs.nixlore.dev>
+In-Reply-To: <172939@nixpkgs.nixlore.dev>
+References: <172939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172725
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172939#issuecomment-1133674817
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfb3846da2027447d45a1fa804e7ed93a60c3af8.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/878
