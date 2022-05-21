@@ -1,27 +1,17 @@
-From: "jappeace" <jappeace@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/keter: init at 2.0.1
-Date: Thu, 19 May 2022 22:39:16 +0000
-Message-ID: <162484.rc877592963@nixpkgs.nixlore.dev>
-In-Reply-To: <162484.rc875964613@nixpkgs.nixlore.dev>
-References: <162484@nixpkgs.nixlore.dev> <162484.rc875964613@nixpkgs.nixlore.dev>
+Subject: Re: Disallow declaring options named `config` and `options` (and others)
+Date: Sat, 21 May 2022 13:54:40 +0000
+Message-ID: <162398.c1133638498@nixpkgs.nixlore.dev>
+In-Reply-To: <162398@nixpkgs.nixlore.dev>
+References: <162398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162484#discussion_r877592963
-X-GitHub-Login: jappeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162398#issuecomment-1133638498
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/keter/config.nix b/nixos/modules/services/web-servers/keter/config.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +    exec ${bundleCfg.package}/bin/${bundleCfg.executable}
-> +  '';
-> +
-> +in {
-> +  # This is keter, which loads our app on deploy, and checks if it is healthy
-> +  # be very careful putting anything in here that changes,
-> +  # any change to the systemd unit can cause brief windows of downtime
-> +  # because nixos has to restart the unit.
+> Anything that makes this a bit stricter and exposes the underlying structure is a good thing. I would even be in favour of forcing the `imports`, `config`, ... prefixes by default unless a `collapse = true;` option was passed.
 
-Where should I put this?
+I agree. Having multiple ways to do the same basic thing made NixOS options quite confusing to me when I started, and still sometimes tricks me today.
