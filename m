@@ -1,22 +1,17 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildkite-agents: NixOS module fails if hostname is too long
-Date: Sat, 21 May 2022 13:28:46 +0000
-Message-ID: <173884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/43] treewide: start marking packages broken
+Date: Sat, 21 May 2022 13:30:56 +0000
+Message-ID: <173671.c1133634810@nixpkgs.nixlore.dev>
+In-Reply-To: <173671@nixpkgs.nixlore.dev>
+References: <173671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173884
-X-GitHub-Login: tazjin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173671#issuecomment-1133634810
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+I dont think anything so-far related to ZHF has actually pinged maintainers.
 
-If the hostname of a machine is too long, the NixOS module for Buildkite agents fails because it creates usernames as `buildkite-agent-$hostname-$n` which ends up exceeding the 31 character limit.
-
-There is an option `services.buildkite-agents.<name>.name` which is documented as being able to override this, but it seems like its value is never used so overriding the name is impossible.
-
-I'm investigating why this is happening now.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/173884
+Only the maintainers actively watching the issue, running the Hydra check scripts, checking the new website tracker, will have seen which of their packages are broken.
