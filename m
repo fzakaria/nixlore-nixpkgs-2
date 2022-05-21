@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sageWithDoc: clean up sagedoc.nix
-Date: Sat, 21 May 2022 04:31:03 +0000
-Message-ID: <173543.merged.1653107463@nixpkgs.nixlore.dev>
-In-Reply-To: <173543@nixpkgs.nixlore.dev>
-References: <173543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python310Packages.hatchling: 0.25.0 -> 1.0.0
+Date: Sat, 21 May 2022 05:48:22 +0000
+Message-ID: <173450.r980790828@nixpkgs.nixlore.dev>
+In-Reply-To: <173450@nixpkgs.nixlore.dev>
+References: <173450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173543
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173450#pullrequestreview-980790828
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91c498f0f2505d6f1af5a0151312d282deba201b.
+Approved.
+
+Usually you should squash the commits but that can be done upon merging.
+
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
