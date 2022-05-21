@@ -1,81 +1,58 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] avahi: simplify path handling
-Date: Sat, 21 May 2022 17:32:03 +0000
-Message-ID: <173913.patch.8fa4e66def1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] avahi: remove Qt 4 support
+Date: Sat, 21 May 2022 17:32:04 +0000
+Message-ID: <173913.patch.eb31cd04f1ac@nixpkgs.nixlore.dev>
 In-Reply-To: <173913@nixpkgs.nixlore.dev>
 References: <173913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173913/commits/8fa4e66def1aa4d465d6ab26d155074cf2ec4381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173913/commits/eb31cd04f1ac7aaa7d0f95cad42d36e148ebec23
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/development/libraries/avahi/default.nix         | 12 +++++++++---
- .../libraries/avahi/no-mkdir-localstatedir.patch     | 12 ------------
- 2 files changed, 9 insertions(+), 15 deletions(-)
- delete mode 100644 pkgs/development/libraries/avahi/no-mkdir-localstatedir.patch
+ pkgs/development/libraries/avahi/default.nix | 7 -------
+ 1 file changed, 7 deletions(-)
 
 diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
-index d3e20b0422b5..7ab9220be71e 100644
+index 7ab9220be71e..e24217434557 100644
 --- a/pkgs/development/libraries/avahi/default.nix
 +++ b/pkgs/development/libraries/avahi/default.nix
-@@ -35,8 +35,6 @@ stdenv.mkDerivation rec {
-   };
+@@ -14,8 +14,6 @@
+ , nixosTests
+ , gtk3Support ? false
+ , gtk3 ? null
+-, qt4 ? null
+-, qt4Support ? false
+ , qt5 ? null
+ , qt5Support ? false
+ , withLibdnssdCompat ? false
+@@ -23,8 +21,6 @@
+ , withPython ? false
+ }:
  
-   patches = [
--    ./no-mkdir-localstatedir.patch
+-assert qt4Support -> qt4 != null;
 -
-     (fetchpatch {
-       url = "https://github.com/lathiat/avahi/commit/9d31939e55280a733d930b15ac9e4dda4497680c.patch";
-       sha256 = "sha256-BXWmrLWUvDxKPoIPRFBpMS3T4gijRw0J+rndp6iDybU=";
-@@ -80,12 +78,15 @@ stdenv.mkDerivation rec {
-   configureFlags = [
-     "--disable-gdbm"
-     "--disable-mono"
-+    # Use non-deprecated path https://github.com/lathiat/avahi/pull/376
+ stdenv.mkDerivation rec {
+   pname = "avahi${lib.optionalString withLibdnssdCompat "-compat"}";
+   version = "0.8";
+@@ -63,8 +59,6 @@ stdenv.mkDerivation rec {
+     XMLParser
+   ]) ++ lib.optionals gtk3Support [
+     gtk3
+-  ] ++ lib.optionals qt4Support [
+-    qt4
+   ] ++ lib.optionals qt5Support [
+     qt5
+   ];
+@@ -81,7 +75,6 @@ stdenv.mkDerivation rec {
+     # Use non-deprecated path https://github.com/lathiat/avahi/pull/376
      "--with-dbus-sys=${placeholder "out"}/share/dbus-1/system.d"
      (lib.enableFeature gtk3Support "gtk3")
-     (lib.enableFeature qt4Support "qt4")
+-    (lib.enableFeature qt4Support "qt4")
      (lib.enableFeature qt5Support "qt5")
      (lib.enableFeature withPython "python")
      "--localstatedir=/var"
-+    "--runstatedir=/run"
-+    "--sysconfdir=/etc"
-     "--with-distro=none"
-     # A systemd unit is provided by the avahi-daemon NixOS module
-     "--with-systemdsystemunitdir=no"
-@@ -96,7 +97,12 @@ stdenv.mkDerivation rec {
-     "--disable-autoipd"
-   ];
- 
--  NIX_CFLAGS_COMPILE = "-DAVAHI_SERVICE_DIR=\"/etc/avahi/services\"";
-+  installFlags = [
-+    # Override directories to install into the package.
-+    # Replace with runstatedir once is merged https://github.com/lathiat/avahi/pull/377
-+    "avahi_runtime_dir=${placeholder "out"}/run"
-+    "sysconfdir=${placeholder "out"}/etc"
-+  ];
- 
-   preBuild = lib.optionalString stdenv.isDarwin ''
-     sed -i '20 i\
-diff --git a/pkgs/development/libraries/avahi/no-mkdir-localstatedir.patch b/pkgs/development/libraries/avahi/no-mkdir-localstatedir.patch
-deleted file mode 100644
-index 72965c9f0282..000000000000
---- a/pkgs/development/libraries/avahi/no-mkdir-localstatedir.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--Don't "mkdir $(localstatedir)" since we can't do it (/var).
--
----- a/avahi-daemon/Makefile.in
--+++ b/avahi-daemon/Makefile.in
--@@ -1625,7 +1625,6 @@ xmllint:
-- 	done
-- 
-- install-data-local:
---	test -z "$(avahi_runtime_dir)" || $(MKDIR_P) "$(DESTDIR)$(avahi_runtime_dir)"
-- 
-- update-systemd:
-- 	curl http://cgit.freedesktop.org/systemd/plain/src/sd-daemon.c > sd-daemon.c
