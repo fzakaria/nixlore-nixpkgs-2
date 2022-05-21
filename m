@@ -1,23 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyhumps: 3.5.3 -> 3.7.1
-Date: Sat, 21 May 2022 21:13:42 +0000
-Message-ID: <173926.c1133769230@nixpkgs.nixlore.dev>
-In-Reply-To: <173926@nixpkgs.nixlore.dev>
-References: <173926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stash: init at 0.15.0
+Date: Sat, 21 May 2022 21:19:04 +0000
+Message-ID: <173799.rc878762042@nixpkgs.nixlore.dev>
+In-Reply-To: <173799.rc878748441@nixpkgs.nixlore.dev>
+References: <173799@nixpkgs.nixlore.dev> <173799.rc878748441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173926#issuecomment-1133769230
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173799#discussion_r878762042
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 173926` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/stash/default.nix b/pkgs/servers/stash/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +
+> +  name = "stash-${version}";
+> +
+> +  executable = fetchurl {
+> +    inherit (plat) sha256;
+> +    url = "https://github.com/stashapp/stash/releases/download/v${version}/stash-${plat.name}";
+> +    executable = true;
+> +  };
 
-  5 packages built:
-
-- home-assistant-component-tests.overkiz
-- python310Packages.pyhumps
-- python310Packages.pyoverkiz
-- python39Packages.pyhumps
-- python39Packages.pyoverkiz
+The web bits probably need `mkYarnPackage` and are likely a bit involved, but certainly preferable.
