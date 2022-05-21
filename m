@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: 9.18.1 -> 9.18.3
-Date: Sat, 21 May 2022 17:33:57 +0000
-Message-ID: <173683.c1133703259@nixpkgs.nixlore.dev>
-In-Reply-To: <173683@nixpkgs.nixlore.dev>
-References: <173683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zeronet-conservancy: init, zeronet: mark as vulnerable
+Date: Sat, 21 May 2022 17:34:33 +0000
+Message-ID: <173900.rc878741729@nixpkgs.nixlore.dev>
+In-Reply-To: <173900.rc878730277@nixpkgs.nixlore.dev>
+References: <173900@nixpkgs.nixlore.dev> <173900.rc878730277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173683#issuecomment-1133703259
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173900#discussion_r878741729
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` happy, macos 10.15 & nixos x86_64. Builds on nixos aarch64. `pkgsMusl` and `pkgsCross.aarch64-multiplatform` variants build. `bind.tests` passes, x86_64.
+> diff --git a/pkgs/applications/networking/p2p/zeronet-conservancy/default.nix b/pkgs/applications/networking/p2p/zeronet-conservancy/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    longDescription = ''
+> +      zeronet-conservancy is a fork/continuation of ZeroNet project (that has
+> +      been abandoned by its creator) that is dedicated to sustaining existing
+> +      p2p network and developing its values of decentralization and freedom,
+> +      while gradually switching to a better designed network.
+> +    '';
+> +    homepage = "https://github.com/zeronet-conservancy/zeronet-conservancy";
+> +    license = licenses.gpl2;
+
+thanks, didn't notice the upgrade. fixed!
