@@ -1,25 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.tweepy: 4.9.0 -> 4.10.0
-Date: Sat, 21 May 2022 20:39:49 +0000
-Message-ID: <173924.c1133765397@nixpkgs.nixlore.dev>
-In-Reply-To: <173924@nixpkgs.nixlore.dev>
-References: <173924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.stripe: 3.0.0 -> 3.1.0
+Date: Sat, 21 May 2022 20:40:44 +0000
+Message-ID: <173837.merged.1653165644@nixpkgs.nixlore.dev>
+In-Reply-To: <173837@nixpkgs.nixlore.dev>
+References: <173837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173924#issuecomment-1133765397
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173837
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 173924` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- ioccheck
-- python310Packages.pyalgotrade
-- python310Packages.tweepy
-- python39Packages.pyalgotrade
-- python39Packages.tweepy
-- semiphemeral
-- turses
+Merged into master as 2e64043c017b856d931ecc52f3d025c662d6e0f6.
