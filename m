@@ -1,39 +1,85 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant: support logi_circle component
-Date: Sat, 21 May 2022 02:49:43 +0000
-Message-ID: <173834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.logi-circle: init at 0.2.3
+Date: Sat, 21 May 2022 02:49:44 +0000
+Message-ID: <173834.patch.bf16887832c0@nixpkgs.nixlore.dev>
+In-Reply-To: <173834@nixpkgs.nixlore.dev>
+References: <173834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173834/commits/bf16887832c097cf659db8519543c270a61acfaa
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173834
-base-commit: bd275feff751071bbfd4d9efb297a46855cd2ea6
+ .../python-modules/logi-circle/default.nix    | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/logi-circle/default.nix
+
+diff --git a/pkgs/development/python-modules/logi-circle/default.nix b/pkgs/development/python-modules/logi-circle/default.nix
+new file mode 100644
+index 000000000000..4894bfe26290
+--- /dev/null
++++ b/pkgs/development/python-modules/logi-circle/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, aiohttp
++, python-slugify
++, pytz
++, aresponses
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "logi-circle";
++  version = "0.2.3";
++
++  disabled = pythonOlder "3.6";
++
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "evanjd";
++    repo = "python-logi-circle";
++    rev = "v${version}";
++    hash = "sha256-Q+uoaimJjn6MiO3jXGYyZ6cS0tqI06Azkq1QbNq2FN8=";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++    python-slugify
++    pytz
++  ];
++
++  checkInputs = [
++    aresponses
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "logi_circle" ];
++
++  meta = {
++    description = "A Python library to communicate with Logi Circle cameras";
++    homepage = "https://github.com/evanjd/python-logi-circle";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 717ca161efe2..804fab12d95e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4982,6 +4982,8 @@ in {
+ 
+   logfury = callPackage ../development/python-modules/logfury { };
+ 
++  logi-circle = callPackage ../development/python-modules/logi-circle { };
++
+   logical-unification = callPackage ../development/python-modules/logical-unification { };
+ 
+   logilab_astng = callPackage ../development/python-modules/logilab_astng { };
