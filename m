@@ -1,174 +1,61 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] avahi: format the expression
-Date: Sat, 21 May 2022 17:32:00 +0000
-Message-ID: <173913.patch.d5cf13f483e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] avahi: drop intltool & outdated flags
+Date: Sat, 21 May 2022 17:32:01 +0000
+Message-ID: <173913.patch.c55e200bb085@nixpkgs.nixlore.dev>
 In-Reply-To: <173913@nixpkgs.nixlore.dev>
 References: <173913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173913/commits/d5cf13f483e7805b4a8aa9b703d7d5d86dda631a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173913/commits/c55e200bb0855b4276438c71a8730d184e73a573
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Use `nixpkgs-fmt`.
-- Order attributes according to common convention.
-- Use `enableFeature` consistently.
+- intltool was replaced by vanilla gettext https://github.com/lathiat/avahi/commit/3d5a0c68057e2ed76187a0bb565baaa10d566003
+- gtk2 and qt4 disabled by default https://github.com/lathiat/avahi/commit/f060abee2807c943821d88839c013ce15db17b58
+- qt3 disabled by default https://github.com/lathiat/avahi/commit/6ae71484f4dcbc0240bc2bce002470c9704e6fec
+- howl-compat was disabled by default 17 years ago https://github.com/lathiat/avahi/commit/16d9e30dd7fa052bd7e6dd37927d7f27bec90ef1
 ---
- pkgs/development/libraries/avahi/default.nix | 112 +++++++++++++------
- 1 file changed, 77 insertions(+), 35 deletions(-)
+ pkgs/development/libraries/avahi/default.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
 diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
-index 1732b5df04e2..e3e959b56ef2 100644
+index e3e959b56ef2..3f0577705f3b 100644
 --- a/pkgs/development/libraries/avahi/default.nix
 +++ b/pkgs/development/libraries/avahi/default.nix
-@@ -1,14 +1,28 @@
--{ fetchurl, fetchpatch, lib, stdenv, pkg-config, libdaemon, dbus, perlPackages
--, expat, gettext, intltool, glib, libiconv, writeShellScriptBin, libevent
-+{ fetchurl
-+, fetchpatch
-+, lib
-+, stdenv
-+, pkg-config
-+, libdaemon
-+, dbus
-+, perlPackages
-+, expat
-+, gettext
-+, intltool
-+, glib
-+, libiconv
-+, libevent
- , nixosTests
--, gtk3Support ? false, gtk3 ? null
-+, gtk3Support ? false
-+, gtk3 ? null
- , qt4 ? null
- , qt4Support ? false
- , qt5 ? null
- , qt5Support ? false
- , withLibdnssdCompat ? false
- , python ? null
--, withPython ? false }:
-+, withPython ? false
-+}:
+@@ -8,7 +8,6 @@
+ , perlPackages
+ , expat
+ , gettext
+-, intltool
+ , glib
+ , libiconv
+ , libevent
+@@ -81,10 +80,8 @@ stdenv.mkDerivation rec {
+   ]);
  
- assert qt4Support -> qt4 != null;
+   configureFlags = [
+-    "--disable-qt3"
+     "--disable-gdbm"
+     "--disable-mono"
+-    "--disable-gtk"
+     "--with-dbus-sys=${placeholder "out"}/share/dbus-1/system.d"
+     (lib.enableFeature gtk3Support "gtk3")
+     (lib.enableFeature qt4Support "qt4")
+@@ -115,14 +112,10 @@ stdenv.mkDerivation rec {
+   '';
  
-@@ -26,46 +40,74 @@ stdenv.mkDerivation rec {
-     sha256 = "1npdixwxxn3s9q1f365x9n9rc5xgfz39hxf23faqvlrklgbhj0q6";
-   };
+   postInstall =
+-    # Maintain compat for mdnsresponder and howl
++    # Maintain compat for mdnsresponder
+     lib.optionalString withLibdnssdCompat ''
+       ln -s avahi-compat-libdns_sd/dns_sd.h "$out/include/dns_sd.h"
+     '';
+-  /*  # these don't exist (anymore?)
+-    ln -s avahi-compat-howl $out/include/howl
+-    ln -s avahi-compat-howl.pc $out/lib/pkgconfig/howl.pc
+-  */
  
--  prePatch = ''
--    substituteInPlace configure \
--      --replace pkg-config "$PKG_CONFIG"
--  '';
--
-   patches = [
-     ./no-mkdir-localstatedir.patch
-+
-     (fetchpatch {
-       url = "https://github.com/lathiat/avahi/commit/9d31939e55280a733d930b15ac9e4dda4497680c.patch";
-       sha256 = "sha256-BXWmrLWUvDxKPoIPRFBpMS3T4gijRw0J+rndp6iDybU=";
-     })
-   ];
- 
--  buildInputs = [ libdaemon dbus glib expat libiconv libevent ]
--    ++ (with perlPackages; [ perl XMLParser ])
--    ++ (lib.optional gtk3Support gtk3)
--    ++ (lib.optional qt4Support qt4)
--    ++ (lib.optional qt5Support qt5);
--
--  propagatedBuildInputs =
--    lib.optionals withPython (with python.pkgs; [ python pygobject3 dbus-python ]);
--
--  nativeBuildInputs = [ pkg-config pkg-config-helper gettext intltool glib ];
--
--  configureFlags =
--    [ "--disable-qt3" "--disable-gdbm" "--disable-mono"
--      "--disable-gtk" "--with-dbus-sys=${placeholder "out"}/share/dbus-1/system.d"
--      (lib.enableFeature gtk3Support "gtk3")
--      "--${if qt4Support then "enable" else "disable"}-qt4"
--      "--${if qt5Support then "enable" else "disable"}-qt5"
--      (lib.enableFeature withPython "python")
--      "--localstatedir=/var" "--with-distro=none"
--      # A systemd unit is provided by the avahi-daemon NixOS module
--      "--with-systemdsystemunitdir=no" ]
--    ++ lib.optional withLibdnssdCompat "--enable-compat-libdns_sd"
-+  nativeBuildInputs = [
-+    pkg-config
-+    pkg-config-helper
-+    gettext
-+    glib
-+  ];
-+
-+  buildInputs = [
-+    libdaemon
-+    dbus
-+    glib
-+    expat
-+    libiconv
-+    libevent
-+  ] ++ (with perlPackages; [
-+    perl
-+    XMLParser
-+  ]) ++ lib.optionals gtk3Support [
-+    gtk3
-+  ] ++ lib.optionals qt4Support [
-+    qt4
-+  ] ++ lib.optionals qt5Support [
-+    qt5
-+  ];
-+
-+  propagatedBuildInputs = lib.optionals withPython (with python.pkgs; [
-+    python
-+    pygobject3
-+    dbus-python
-+  ]);
-+
-+  configureFlags = [
-+    "--disable-qt3"
-+    "--disable-gdbm"
-+    "--disable-mono"
-+    "--disable-gtk"
-+    "--with-dbus-sys=${placeholder "out"}/share/dbus-1/system.d"
-+    (lib.enableFeature gtk3Support "gtk3")
-+    (lib.enableFeature qt4Support "qt4")
-+    (lib.enableFeature qt5Support "qt5")
-+    (lib.enableFeature withPython "python")
-+    "--localstatedir=/var"
-+    "--with-distro=none"
-+    # A systemd unit is provided by the avahi-daemon NixOS module
-+    "--with-systemdsystemunitdir=no"
-+  ] ++ lib.optionals withLibdnssdCompat [
-+    "--enable-compat-libdns_sd"
-+  ] ++ lib.optionals stdenv.isDarwin [
-     # autoipd won't build on darwin
--    ++ lib.optional stdenv.isDarwin "--disable-autoipd";
-+    "--disable-autoipd"
-+  ];
- 
-   NIX_CFLAGS_COMPILE = "-DAVAHI_SERVICE_DIR=\"/etc/avahi/services\"";
- 
-+  prePatch = ''
-+    substituteInPlace configure \
-+      --replace pkg-config "$PKG_CONFIG"
-+  '';
-+
-   preBuild = lib.optionalString stdenv.isDarwin ''
-     sed -i '20 i\
-     #define __APPLE_USE_RFC_2292' \
-@@ -89,9 +131,9 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "mDNS/DNS-SD implementation";
--    homepage    = "http://avahi.org";
--    license     = licenses.lgpl2Plus;
--    platforms   = platforms.unix;
-+    homepage = "http://avahi.org";
-+    license = licenses.lgpl2Plus;
-+    platforms = platforms.unix;
-     maintainers = with maintainers; [ lovek323 globin ];
- 
-     longDescription = ''
+   passthru.tests = {
+     smoke-test = nixosTests.avahi;
