@@ -1,41 +1,34 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] marlin-calc: fix build with gcc 11
-Date: Sat, 21 May 2022 14:55:01 +0000
-Message-ID: <173895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] marlin-calc: fix build with gcc 11
+Date: Sat, 21 May 2022 14:55:02 +0000
+Message-ID: <173895.patch.a45304532427@nixpkgs.nixlore.dev>
+In-Reply-To: <173895@nixpkgs.nixlore.dev>
+References: <173895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173895/commits/a45304532427215ecc983201b5e0829934e13e18
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/172160
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173895
-base-commit: b93e77f77207f20fe59d029f5b0e20814e22c266
+ pkgs/tools/misc/marlin-calc/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/tools/misc/marlin-calc/default.nix b/pkgs/tools/misc/marlin-calc/default.nix
+index cdcdad99477a..38a4f4ffb358 100644
+--- a/pkgs/tools/misc/marlin-calc/default.nix
++++ b/pkgs/tools/misc/marlin-calc/default.nix
+@@ -11,6 +11,11 @@ stdenv.mkDerivation {
+     sha256 = "14sqajm361gnrcqv84g7kbmyqm8pppbhqsabszc4j2cn7vbwkdg5";
+   };
+ 
++  postPatch = ''
++    # missing header for gcc >= 11
++    sed -i '1i#include <limits>' Marlin/src/module/calc.cpp
++  '';
++
+   buildPhase = ''
+     cd Marlin/src
+     c++ module/planner.cpp module/calc.cpp feature/fwretract.cpp \
