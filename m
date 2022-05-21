@@ -1,21 +1,15 @@
 From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests: nginx-http3 test
-Date: Sat, 21 May 2022 19:13:46 +0000
-Message-ID: <169105.rc878750722@nixpkgs.nixlore.dev>
-In-Reply-To: <169105.rc873606715@nixpkgs.nixlore.dev>
-References: <169105@nixpkgs.nixlore.dev> <169105.rc873606715@nixpkgs.nixlore.dev>
+Date: Sat, 21 May 2022 19:13:55 +0000
+Message-ID: <169105.c1133754458@nixpkgs.nixlore.dev>
+In-Reply-To: <169105@nixpkgs.nixlore.dev>
+References: <169105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169105#discussion_r878750722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169105#issuecomment-1133754458
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nginx-http3.nix b/nixos/tests/nginx-http3.nix
-> @@ -0,0 +1,145 @@
-> +import ./make-test-python.nix ({lib, pkgs, ...}:
-> +let
-> +  test-certificates = pkgs.runCommandLocal "test-certificates" { } ''
-
-Fixed!
+@GrahamcOfBorg test nginx-http3
