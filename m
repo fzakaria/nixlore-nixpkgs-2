@@ -1,38 +1,23 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] foremost: add -fcommon workaround
-Date: Sat, 21 May 2022 09:05:09 +0000
-Message-ID: <173852.patch.be02f1b12ade@nixpkgs.nixlore.dev>
-In-Reply-To: <173852@nixpkgs.nixlore.dev>
-References: <173852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiohttp: remove trustme test dependency
+Date: Sat, 21 May 2022 09:10:16 +0000
+Message-ID: <173809.rc878672344@nixpkgs.nixlore.dev>
+In-Reply-To: <173809.rc878583267@nixpkgs.nixlore.dev>
+References: <173809@nixpkgs.nixlore.dev> <173809.rc878583267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173852/commits/be02f1b12adee732695d975251ef6fdc675fc9bf
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173809#discussion_r878672344
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Workaround build failure on -fno-common toolchains like upstream
-gcc-10. Otherwise build fails as:
+> diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+> @@ -67,7 +66,6 @@ buildPythonPackage rec {
+>      pytest-mock
+>      pytestCheckHook
+>      re-assert
 
-    ld: api.o:(.bss+0xbdba0): multiple definition of `wildcard'; main.o:(.bss+0xbd760): first defined here
----
- pkgs/tools/system/foremost/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Ah, interesting. I checked `setup.cfg` and found no sign of it, and saw that the tests still passed. But I didn't go into the tests themselves.
 
-diff --git a/pkgs/tools/system/foremost/default.nix b/pkgs/tools/system/foremost/default.nix
-index 24f207e95f14..1d0a2fa3188f 100644
---- a/pkgs/tools/system/foremost/default.nix
-+++ b/pkgs/tools/system/foremost/default.nix
-@@ -11,6 +11,11 @@ stdenv.mkDerivation rec {
- 
-   patches = [ ./makefile.patch ];
- 
-+  # -fcommon: Workaround build failure on -fno-common toolchains like upstream
-+  # gcc-10. Otherwise build fails as:
-+  #   ld: api.o:(.bss+0xbdba0): multiple definition of `wildcard'; main.o:(.bss+0xbd760): first defined here
-+  NIX_CFLAGS_COMPILE = "-fcommon";
-+
-   makeFlags = [ "PREFIX=$(out)" ];
- 
-   enableParallelBuilding = true;
+I've added the same test as in `pyopenssl`, with a comment so folks can re-add this one on darwin when it is fixed.
