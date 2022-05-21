@@ -1,36 +1,20 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abcmidi: 2022.05.05 -> 2022.05.20
-Date: Sat, 21 May 2022 17:14:26 +0000
-Message-ID: <173912.patch.2645baa77ca6@nixpkgs.nixlore.dev>
-In-Reply-To: <173912@nixpkgs.nixlore.dev>
-References: <173912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-barcode: 0.13.1 -> 0.14.0
+Date: Sat, 21 May 2022 17:15:32 +0000
+Message-ID: <173911.c1133674969@nixpkgs.nixlore.dev>
+In-Reply-To: <173911@nixpkgs.nixlore.dev>
+References: <173911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173912/commits/2645baa77ca64415878997ea1962210983e1aa1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173911#issuecomment-1133674969
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/abcmidi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 173911` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/audio/abcmidi/default.nix b/pkgs/tools/audio/abcmidi/default.nix
-index c50a49255c9f..1d025582c183 100644
---- a/pkgs/tools/audio/abcmidi/default.nix
-+++ b/pkgs/tools/audio/abcmidi/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "abcMIDI";
--  version = "2022.05.05";
-+  version = "2022.05.20";
- 
-   src = fetchzip {
-     url = "https://ifdo.ca/~seymour/runabc/${pname}-${version}.zip";
--    hash = "sha256-QGCws+S6Mfv0uQcfKg2DbRWS34UAeG17Z+YAyswVAFc=";
-+    hash = "sha256-mTIpy5HHKQxpqN5mHnDvmq6lA0++etj93WCcX1i046I=";
-   };
- 
-   meta = with lib; {
+  2 packages built:
+
+- python310Packages.python-barcode
+- python39Packages.python-barcode
