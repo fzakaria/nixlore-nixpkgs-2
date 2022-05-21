@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kssd: pull upstream fix for -fno-common tollchains
-Date: Sat, 21 May 2022 10:23:48 +0000
-Message-ID: <173867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kssd: pull upstream fix for -fno-common tollchains
+Date: Sat, 21 May 2022 10:23:49 +0000
+Message-ID: <173867.patch.eb0590ec3dfd@nixpkgs.nixlore.dev>
+In-Reply-To: <173867@nixpkgs.nixlore.dev>
+References: <173867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173867/commits/eb0590ec3dfd6f0c2f35e936e3b3ac4367e771a5
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,31 +18,34 @@ Without the change build fails on upstream gcc-10 as:
       ccgA4lYl.o:(.bss+0x8): first defined here
     ld: ccD2iWhk.o:(.bss+0x0): multiple definition of `long_domain';
       ccgA4lYl.o:(.bss+0x0): first defined here
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173867
-base-commit: cb6fac46c1cba416a7ae76064f1fdb769399e55d
+ pkgs/applications/science/biology/kssd/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/biology/kssd/default.nix b/pkgs/applications/science/biology/kssd/default.nix
+index 2da7f627cb40..34d997252f5b 100644
+--- a/pkgs/applications/science/biology/kssd/default.nix
++++ b/pkgs/applications/science/biology/kssd/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, zlib, automake, autoconf, libtool }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, zlib, automake, autoconf, libtool }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "kssd";
+@@ -11,6 +11,16 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-8jzYqo9LXF66pQ1EIusm+gba2VbTYpJz2K3NVlA3QxY=";
+   };
+ 
++  patches = [
++    # Pull upstream patch for -fno-common toolchain support:
++    #   https://github.com/yhg926/public_kssd/pull/9
++    (fetchpatch {
++      name = "fno-common.patch";
++      url = "https://github.com/yhg926/public_kssd/commit/cdd1e8aae256146f5913a3b4c723b638d53bdf27.patch";
++      sha256 = "sha256-HhaTRqPfKR+ouh0PwEH6u22pbuqbX2OypRzw8BXm0W4=";
++    })
++  ];
++
+   nativeBuildInputs = [ autoconf automake ];
+   buildInputs = [ zlib libtool ];
+ 
