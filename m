@@ -1,67 +1,79 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Minimal: enable strictDeps
-Date: Sat, 21 May 2022 17:00:12 +0000
-Message-ID: <173909.patch.6b46fa896e5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] glibc: enable strictDeps
+Date: Sat, 21 May 2022 17:00:13 +0000
+Message-ID: <173909.patch.0f9ee45a6d9c@nixpkgs.nixlore.dev>
 In-Reply-To: <173909@nixpkgs.nixlore.dev>
 References: <173909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173909/commits/6b46fa896e5a92795894ff191e96c4fe51d99b87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173909/commits/0f9ee45a6d9cb043ca29f84fcb977c3f15cc005d
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-remove unused let binding from the main expr
-
-verified that cross-compiling still works
+verified by building and diffing 'glibc' and 'glibcInfo'
 ---
- pkgs/development/interpreters/python/cpython/default.nix | 7 +++----
- pkgs/development/interpreters/python/default.nix         | 2 ++
- 2 files changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/glibc/common.nix |  1 +
+ pkgs/development/libraries/glibc/info.nix   |  2 +-
+ pkgs/development/libraries/glibc/mtrace.nix | 10 ++++++----
+ 3 files changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 4463dc8e9ba0..cc2aede6a366 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -104,8 +104,6 @@ let
+diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
+index 91c3d55926a3..9ba56ae5c617 100644
+--- a/pkgs/development/libraries/glibc/common.nix
++++ b/pkgs/development/libraries/glibc/common.nix
+@@ -203,6 +203,7 @@ stdenv.mkDerivation ({
  
-   version = with sourceVersion; "${major}.${minor}.${patch}${suffix}";
+   outputs = [ "out" "bin" "dev" "static" ];
  
--  strictDeps = true;
--
-   nativeBuildInputs = optionals (!stdenv.isDarwin) [
-     autoreconfHook
-     pkg-config
-@@ -186,7 +184,8 @@ in with passthru; stdenv.mkDerivation {
-   pname = "python3";
-   inherit version;
++  strictDeps = true;
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+   nativeBuildInputs = [ bison python3Minimal ] ++ extraNativeBuildInputs;
+   buildInputs = [ linuxHeaders ] ++ lib.optionals withGd [ gd libpng ] ++ extraBuildInputs;
+diff --git a/pkgs/development/libraries/glibc/info.nix b/pkgs/development/libraries/glibc/info.nix
+index 7c4f3f63bf1c..04b0dc00a894 100644
+--- a/pkgs/development/libraries/glibc/info.nix
++++ b/pkgs/development/libraries/glibc/info.nix
+@@ -7,7 +7,7 @@ callPackage ./common.nix {} {
  
--  inherit buildInputs nativeBuildInputs;
-+  inherit nativeBuildInputs;
-+  buildInputs = [ bash ] ++ buildInputs; # bash is only for patchShebangs
+   configureFlags = [ "--enable-add-ons" ];
  
-   src = fetchurl {
-     url = with sourceVersion; "https://www.python.org/ftp/python/${major}.${minor}.${patch}/Python-${version}.tar.xz";
-@@ -465,7 +464,7 @@ in with passthru; stdenv.mkDerivation {
+-  buildInputs = [ texinfo perl ];
++  extraNativeBuildInputs = [ texinfo perl ];
  
-   preFixup = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-     # Ensure patch-shebangs uses shebangs of host interpreter.
--    export PATH=${lib.makeBinPath [ "$out" bash ]}:$PATH
-+    export PATH=${lib.makeBinPath [ "$out" ]}:$PATH
+   buildPhase = "make info";
+ 
+diff --git a/pkgs/development/libraries/glibc/mtrace.nix b/pkgs/development/libraries/glibc/mtrace.nix
+index fed24aff2796..4dbcb19af2a4 100644
+--- a/pkgs/development/libraries/glibc/mtrace.nix
++++ b/pkgs/development/libraries/glibc/mtrace.nix
+@@ -8,7 +8,7 @@
+ # `glibc` needs to be overridden here because it's still needed to `./configure` the source in order
+ # to have a build environment where we can call the needed make target.
+ 
+-glibc.overrideAttrs ({ meta ? {}, ... }: {
++glibc.overrideAttrs (oldAttrs: {
+   pname = "glibc-mtrace";
+ 
+   buildPhase = ''
+@@ -25,14 +25,16 @@ glibc.overrideAttrs ({ meta ? {}, ... }: {
+     mv malloc/mtrace $out/bin/
    '';
  
-   # Add CPython specific setup-hook that configures distutils.sysconfig to
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index d9ade27def64..02a77fca5c9f 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -231,6 +231,8 @@ in {
-     enableLTO = false;
-     mimetypesSupport = false;
-   } // sources.python39)).overrideAttrs(old: {
-+    # TODO(@Artturin): Add this to the main cpython expr
-+    strictDeps = true;
-     pname = "python3-minimal";
-     meta = old.meta // {
-       maintainers = [];
+-  # Perl interpreter used for `mtrace`.
+-  buildInputs = [ perl ];
++  # Perl checked during configure
++  nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ perl ];
++  # Perl shebang used for `mtrace`.
++  buildInputs = oldAttrs.buildInputs ++ [ perl ];
+ 
+   # Reset a few things declared by `pkgs.glibc`.
+   outputs = [ "out" ];
+   separateDebugInfo = false;
+ 
+-  meta = meta // {
++  meta = oldAttrs.meta // {
+     description = "Perl script used to interpret and provide human readable output of the trace log contained in the file mtracedata, whose contents were produced by mtrace(3).";
+   };
+ })
