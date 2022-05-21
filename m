@@ -1,38 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sqlfluff: 0.13.1 -> 0.13.2
-Date: Sat, 21 May 2022 15:15:03 +0000
-Message-ID: <173899.patch.cf28801975b8@nixpkgs.nixlore.dev>
-In-Reply-To: <173899@nixpkgs.nixlore.dev>
-References: <173899@nixpkgs.nixlore.dev>
+Subject: Re: error: builder for '/nix/store/8mzicrff2qpz8bhqlx8rkw7pvnmpbpla-python3.9-deepdiff-5.7.0.drv' failed with exit code 1
+Date: Sat, 21 May 2022 15:18:17 +0000
+Message-ID: <173897.c1133651216@nixpkgs.nixlore.dev>
+In-Reply-To: <173897@nixpkgs.nixlore.dev>
+References: <173897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173899/commits/cf28801975b8f5e18a6287284ef15b1aa9953b9f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173897#issuecomment-1133651216
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/sqlfluff/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/database/sqlfluff/default.nix b/pkgs/development/tools/database/sqlfluff/default.nix
-index fbb435128ddd..14f39f0e58a1 100644
---- a/pkgs/development/tools/database/sqlfluff/default.nix
-+++ b/pkgs/development/tools/database/sqlfluff/default.nix
-@@ -5,13 +5,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "sqlfluff";
--  version = "0.13.1";
-+  version = "0.13.2";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-hFpz2p8lJ4HpuSMZ8IDtqp2PIJFqEcelbYVAQpldu4o=";
-+    hash = "sha256-tPcj4QTqO03SKyZh7OQbXvjJPheUeWGhWfqpy/IBrk4=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+Fixed by https://github.com/NixOS/nixpkgs/pull/173575 and builds on master
