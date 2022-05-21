@@ -1,17 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/43] treewide: start marking packages broken
-Date: Sat, 21 May 2022 13:30:56 +0000
-Message-ID: <173671.c1133634810@nixpkgs.nixlore.dev>
-In-Reply-To: <173671@nixpkgs.nixlore.dev>
-References: <173671@nixpkgs.nixlore.dev>
+Subject: Re: buildkite-agents: NixOS module fails if hostname is too long
+Date: Sat, 21 May 2022 13:32:00 +0000
+Message-ID: <173884.c1133634945@nixpkgs.nixlore.dev>
+In-Reply-To: <173884@nixpkgs.nixlore.dev>
+References: <173884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173671#issuecomment-1133634810
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173884#issuecomment-1133634945
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I dont think anything so-far related to ZHF has actually pinged maintainers.
-
-Only the maintainers actively watching the issue, running the Hydra check scripts, checking the new website tracker, will have seen which of their packages are broken.
+I set name to `name = builtins.trace "inner" "inner";` and it never traces; I'm wondering if there is some mixup of the `name` from the k/v pairs and the `name` attribute of the inner set.
