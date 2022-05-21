@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.0.1143 -> 2.0.1147
-Date: Sat, 21 May 2022 20:19:35 +0000
-Message-ID: <173871.merged.1653164375@nixpkgs.nixlore.dev>
-In-Reply-To: <173871@nixpkgs.nixlore.dev>
-References: <173871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zeronet-conservancy: init, zeronet: mark as vulnerable
+Date: Sat, 21 May 2022 20:19:40 +0000
+Message-ID: <173900.c1133763067@nixpkgs.nixlore.dev>
+In-Reply-To: <173900@nixpkgs.nixlore.dev>
+References: <173900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173871
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173900#issuecomment-1133763067
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4363a22d7600b3ecf843f32c19b699f5a1283ca4.
+> the web ui fails 
+
+nevermind, I was testing it the wrong way. it actually works ok!
+
+can we merge before branch-off?
