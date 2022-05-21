@@ -1,17 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: official zeronet is abandoned, please patch or replace with active forks
-Date: Sat, 21 May 2022 15:23:50 +0000
-Message-ID: <173276.c1133652011@nixpkgs.nixlore.dev>
-In-Reply-To: <173276@nixpkgs.nixlore.dev>
-References: <173276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-barcode: 0.13.1 -> 0.14.0
+Date: Sat, 21 May 2022 16:57:57 +0000
+Message-ID: <173443.c1133669076@nixpkgs.nixlore.dev>
+In-Reply-To: <173443@nixpkgs.nixlore.dev>
+References: <173443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173276#issuecomment-1133652011
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173443#issuecomment-1133669076
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The zeronet package is indeed vulnerable. I did some research about the fork and I'm in favor of pushing users towards zeronet-conservancy.
+> This package should use passthru.extras-require.
 
-I opened #173900 to address this.
+Can you please explain? This is the first time I have seen about `extras-require`, so I have no idea of what needs to be applied.
