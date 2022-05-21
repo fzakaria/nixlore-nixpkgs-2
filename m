@@ -1,43 +1,47 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.dirty-equals: init at 0.4
-Date: Sat, 21 May 2022 20:09:35 +0000
-Message-ID: <173920.patch.d328f0f8e994@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.watchfiles: init at 0.14.1
+Date: Sat, 21 May 2022 20:09:36 +0000
+Message-ID: <173920.patch.2b7d41931795@nixpkgs.nixlore.dev>
 In-Reply-To: <173920@nixpkgs.nixlore.dev>
 References: <173920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173920/commits/d328f0f8e99409abb3e789a8c6e2f20cf240cf0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173920/commits/2b7d41931795319f55a364de969e7aadb2f110e7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dirty-equals/default.nix   | 49 +++++++++++++++++++
+ .../python-modules/watchfiles/default.nix     | 68 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/dirty-equals/default.nix
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/development/python-modules/watchfiles/default.nix
 
-diff --git a/pkgs/development/python-modules/dirty-equals/default.nix b/pkgs/development/python-modules/dirty-equals/default.nix
+diff --git a/pkgs/development/python-modules/watchfiles/default.nix b/pkgs/development/python-modules/watchfiles/default.nix
 new file mode 100644
-index 000000000000..0a448b8de7f8
+index 000000000000..9735b188594f
 --- /dev/null
-+++ b/pkgs/development/python-modules/dirty-equals/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/watchfiles/default.nix
+@@ -0,0 +1,68 @@
 +{ lib
++, anyio
 +, buildPythonPackage
 +, fetchFromGitHub
-+, poetry-core
-+, pytestCheckHook
++, rustPlatform
++, setuptools-rust
 +, pythonOlder
-+, pytz
-+, typing-extensions
++, dirty-equals
++, pytest-mock
++, pytest-timeout
++, pytestCheckHook
++, python
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dirty-equals";
-+  version = "0.4";
-+  format = "pyproject";
++  pname = "watchfiles";
++  version = "0.14.1";
++  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
 +
@@ -45,44 +49,59 @@ index 000000000000..0a448b8de7f8
 +    owner = "samuelcolvin";
 +    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-rh7N/VRx4sv/MhhGPkaYCn2d19Sv5er2CkG6/fJuXX4=";
++    hash = "sha256-XjmmyL7ZRqkYwGGk6/KkxL7e/JA43tQN4W3knTtc7t0=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    sha256 = "sha256-sZMj1HQ37gAG3WM+qBMhcCQ2MuUGom23lF8c4L0RQzM=";
 +  };
 +
 +  nativeBuildInputs = [
-+    poetry-core
-+  ];
++    setuptools-rust
++  ] ++ (with rustPlatform; [
++    cargoSetupHook
++    rust.cargo
++    rust.rustc
++  ]);
 +
 +  propagatedBuildInputs = [
-+    pytz
-+  ] ++ lib.optionals (pythonOlder "3.8") [
-+    typing-extensions
++    anyio
 +  ];
 +
 +  checkInputs = [
++    dirty-equals
++    pytest-mock
++    pytest-timeout
 +    pytestCheckHook
 +  ];
 +
 +  pythonImportsCheck = [
-+    "dirty_equals"
++    "watchfiles"
 +  ];
 +
++  preCheck = ''
++    cd tests
++  '';
++
 +  meta = with lib; {
-+    description = "Module for doing dirty (but extremely useful) things with equals";
-+    homepage = "https://github.com/samuelcolvin/dirty-equals";
-+    license = with licenses; [ mit ];
++    description = "Simple, modern file watching and code reload";
++    homepage = "https://watchfiles.helpmanual.io/";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 341af1df20fa..b47f25c4c747 100644
+index b47f25c4c747..3150b5ebd5ed 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2245,6 +2245,8 @@ in {
+@@ -10954,6 +10954,8 @@ in {
+     inherit (pkgs.darwin.apple_sdk.frameworks) CoreServices;
+   };
  
-   directv = callPackage ../development/python-modules/directv { };
- 
-+  dirty-equals = callPackage ../development/python-modules/dirty-equals { };
++  watchfiles = callPackage ../development/python-modules/watchfiles { };
 +
-   discid = callPackage ../development/python-modules/discid { };
+   watchgod = callPackage ../development/python-modules/watchgod { };
  
-   discogs-client = callPackage ../development/python-modules/discogs-client { };
+   waterfurnace = callPackage ../development/python-modules/waterfurnace { };
