@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.python-manilaclient: 3.3.0 -> 3.4.0
-Date: Sat, 21 May 2022 11:04:16 +0000
-Message-ID: <173850.merged.1653131056@nixpkgs.nixlore.dev>
-In-Reply-To: <173850@nixpkgs.nixlore.dev>
-References: <173850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.60.0 -> 1.61.0
+Date: Sat, 21 May 2022 11:06:49 +0000
+Message-ID: <173631.c1133601058@nixpkgs.nixlore.dev>
+In-Reply-To: <173631@nixpkgs.nixlore.dev>
+References: <173631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173850
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173631#issuecomment-1133601058
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4dabaf492134d1f65ab5815995a46b47111c0802.
+A friend reports that fd builds fine from this PR on aarch64-darwin
