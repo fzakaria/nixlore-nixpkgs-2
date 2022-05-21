@@ -1,27 +1,17 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/43] treewide: start marking packages broken
-Date: Sat, 21 May 2022 14:39:55 +0000
-Message-ID: <173671.rc878702847@nixpkgs.nixlore.dev>
-In-Reply-To: <173671.rc878165717@nixpkgs.nixlore.dev>
-References: <173671@nixpkgs.nixlore.dev> <173671.rc878165717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beets: correctly ignore tests
+Date: Sat, 21 May 2022 14:40:59 +0000
+Message-ID: <173892.r980833565@nixpkgs.nixlore.dev>
+In-Reply-To: <173892@nixpkgs.nixlore.dev>
+References: <173892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173671#discussion_r878702847
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173892#pullrequestreview-980833565
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/beets/common.nix b/pkgs/tools/audio/beets/common.nix
-> @@ -143,5 +143,12 @@ python3Packages.buildPythonApplication rec {
-> [...]
->      platforms = platforms.linux;
-> +    # ModuleNotFoundErrors during build:
-> +    # - requests_oauthlib
-> +    # - discogs_client
-> +    # - mpd
-> +    # - xdg
-> +    # - flask
-> +    broken = true;
+Approved.
 
-#173892
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
