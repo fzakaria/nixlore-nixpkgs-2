@@ -1,41 +1,52 @@
-From: "tssm" <tssm@users.noreply.github.com>
+From: "Tae Selene Sandoval Murgan" <tssm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovim: Pass CoreServices when building on darwin
-Date: Sat, 21 May 2022 19:09:49 +0000
-Message-ID: <173918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovim: Pass CoreServices when building on darwin
+Date: Sat, 21 May 2022 19:09:50 +0000
+Message-ID: <173918.patch.f7e2353e0b03@nixpkgs.nixlore.dev>
+In-Reply-To: <173918@nixpkgs.nixlore.dev>
+References: <173918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173918/commits/f7e2353e0b03be01b22fb1c01d75a459580eed6c
 X-GitHub-Login: tssm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Neovim doesn't build on macOS any more unless CoreServices is passed.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173918
-base-commit: 5e569985669ad3131088d506c3f697c66531190e
+ pkgs/applications/editors/neovim/default.nix | 3 ++-
+ pkgs/top-level/all-packages.nix              | 1 +
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+index b4858b21eeed..cd046b1871fa 100644
+--- a/pkgs/applications/editors/neovim/default.nix
++++ b/pkgs/applications/editors/neovim/default.nix
+@@ -3,6 +3,7 @@
+ , unibilium, gperf
+ , libvterm-neovim
+ , tree-sitter
++, CoreServices
+ , glibcLocales ? null, procps ? null
+ 
+ # now defaults to false because some tests can be flaky (clipboard etc), see
+@@ -60,7 +61,7 @@ in
+       neovimLuaEnv
+       tree-sitter
+       unibilium
+-    ] ++ optional stdenv.isDarwin libiconv
++    ] ++ optionals stdenv.isDarwin [ libiconv CoreServices ]
+       ++ optionals doCheck [ glibcLocales procps ]
+     ;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9b6fcf7046c4..1906f274ef57 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30269,6 +30269,7 @@ with pkgs;
+   wrapNeovimUnstable = callPackage ../applications/editors/neovim/wrapper.nix { };
+   wrapNeovim = neovim-unwrapped: lib.makeOverridable (neovimUtils.legacyWrapper neovim-unwrapped);
+   neovim-unwrapped = callPackage ../applications/editors/neovim {
++    CoreServices =  darwin.apple_sdk.frameworks.CoreServices;
+     lua = luajit;
+   };
+ 
