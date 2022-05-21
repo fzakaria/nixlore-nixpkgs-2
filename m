@@ -1,36 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.python-swiftclient: 3.13.1 -> 4.0.0
-Date: Sat, 21 May 2022 02:33:13 +0000
-Message-ID: <173833.patch.53baa40afcab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.python-swiftclient: disable on older Python releases
+Date: Sat, 21 May 2022 02:33:14 +0000
+Message-ID: <173833.patch.7988d6ba4932@nixpkgs.nixlore.dev>
 In-Reply-To: <173833@nixpkgs.nixlore.dev>
 References: <173833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173833/commits/53baa40afcab6c6d0cb305a76fbf947e84f0a4c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173833/commits/7988d6ba49323a83c5724ef2777bc4aaa66befb3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/python-swiftclient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/python-swiftclient/default.nix  | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/python-swiftclient/default.nix b/pkgs/development/python-modules/python-swiftclient/default.nix
-index 8c1e38ed45e0..44f1882f65a5 100644
+index 44f1882f65a5..ed72db7a5821 100644
 --- a/pkgs/development/python-modules/python-swiftclient/default.nix
 +++ b/pkgs/development/python-modules/python-swiftclient/default.nix
-@@ -10,11 +10,11 @@
- 
+@@ -11,13 +11,19 @@
  buildPythonApplication rec {
    pname = "python-swiftclient";
--  version = "3.13.1";
-+  version = "4.0.0";
+   version = "4.0.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-LSbJC2OS9r76f7sW/Np75Eqibiropb7icF0dHIE4M/A=";
-+    sha256 = "sha256-V7bx/yO0ZoQ4AqaBb0trvGiWtq0F1ld6/udiK+OilTg=";
+-    sha256 = "sha256-V7bx/yO0ZoQ4AqaBb0trvGiWtq0F1ld6/udiK+OilTg=";
++    hash = "sha256-V7bx/yO0ZoQ4AqaBb0trvGiWtq0F1ld6/udiK+OilTg=";
    };
  
-   propagatedBuildInputs = [ pbr python-keystoneclient ];
+-  propagatedBuildInputs = [ pbr python-keystoneclient ];
++  propagatedBuildInputs = [
++    pbr
++    python-keystoneclient
++  ];
+ 
+   checkInputs = [
+     mock
+@@ -33,7 +39,9 @@ buildPythonApplication rec {
+     stestr run
+   '';
+ 
+-  pythonImportsCheck = [ "swiftclient" ];
++  pythonImportsCheck = [
++    "swiftclient"
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/openstack/python-swiftclient";
