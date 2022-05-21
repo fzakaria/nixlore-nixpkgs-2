@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty: 0.10.0 -> 0.10.1
-Date: Sat, 21 May 2022 16:38:15 +0000
-Message-ID: <162289.c1133665994@nixpkgs.nixlore.dev>
-In-Reply-To: <162289@nixpkgs.nixlore.dev>
-References: <162289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/keter: init at 2.0.1
+Date: Sat, 21 May 2022 23:26:10 +0000
+Message-ID: <162484.rc878771312@nixpkgs.nixlore.dev>
+In-Reply-To: <162484.patch.a4d72ad6289a@nixpkgs.nixlore.dev>
+References: <162484@nixpkgs.nixlore.dev> <162484.patch.a4d72ad6289a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162289#issuecomment-1133665994
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162484#discussion_r878771312
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/tests/keter.nix b/nixos/tests/keter.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +          domain = "localhost";
+> +          executable =
+> +            let
+> +              exe = pkgs.writeShellScript "run" ''
+> +                ${pkgs.python3}/bin/python -m http.server $PORT
+> +              '';
+> +            in
+> +            "${exe}";
 
-https://discourse.nixos.org/t/do-gui-applications-not-work-on-non-nixos-using-nixpkgs-only/19070/14
+Is there really a reason you have to wrap this? What breaks?
+
+(Also, this could be a one-liner: `executable = "${pkgs.writeShellScript "run" "${pkgs.python3}/bin/blahblahyoucanfillintherest"}"`
