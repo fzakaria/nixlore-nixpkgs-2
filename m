@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/prometheus.alertmanagerIrcRelay: init
-Date: Sat, 21 May 2022 22:19:09 +0000
-Message-ID: <171276.rc878766683@nixpkgs.nixlore.dev>
-In-Reply-To: <171276.patch.0810a6e018ee@nixpkgs.nixlore.dev>
-References: <171276@nixpkgs.nixlore.dev> <171276.patch.0810a6e018ee@nixpkgs.nixlore.dev>
+Date: Sat, 21 May 2022 22:37:42 +0000
+Message-ID: <171276.rc878767832@nixpkgs.nixlore.dev>
+In-Reply-To: <171276.rc878766683@nixpkgs.nixlore.dev>
+References: <171276@nixpkgs.nixlore.dev> <171276.rc878766683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171276#discussion_r878766683
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171276#discussion_r878767832
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    configuration = mkOption {
 
-```suggestion
-    settings = mkOption {
-```
-
-Should follow RFC42 and likely use pkgs.formats.yaml.
+Thanks for this feedback. I have applied it and just force pushed a newer version.
