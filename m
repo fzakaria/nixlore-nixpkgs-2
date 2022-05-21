@@ -1,39 +1,35 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] treewide: enable strictDeps in bootstrap packages
-Date: Sat, 21 May 2022 17:00:07 +0000
-Message-ID: <173909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] bison: explicitly set strictDeps
+Date: Sat, 21 May 2022 17:00:08 +0000
+Message-ID: <173909.patch.62e002d1cd8e@nixpkgs.nixlore.dev>
+In-Reply-To: <173909@nixpkgs.nixlore.dev>
+References: <173909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173909/commits/62e002d1cd8e46a2a635116ea895fb7df83553db
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+see the comment
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173909
-base-commit: 9069477be3223389e3e90b264ebdac64f4cc997f
+ pkgs/development/tools/parsing/bison/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/tools/parsing/bison/default.nix b/pkgs/development/tools/parsing/bison/default.nix
+index 3d2daba239a3..f9a3b17cd7cb 100644
+--- a/pkgs/development/tools/parsing/bison/default.nix
++++ b/pkgs/development/tools/parsing/bison/default.nix
+@@ -18,6 +18,11 @@ stdenv.mkDerivation rec {
+   # Otherwise tests fail due to incorrect unicode symbol oconversion.
+   configurePlatforms = [ "build" "host" ];
+ 
++  # there's a /bin/sh shebang in bin/yacc which when no strictDeps is patched with the build stdenv shell
++  # however when cross-compiling it would still be patched with the build stdenv shell which would be wrong
++  # cannot add bash to buildInputs due to infinite recursion
++  strictDeps = stdenv.hostPlatform != stdenv.buildPlatform;
++
+   nativeBuildInputs = [ m4 perl ] ++ lib.optional stdenv.isSunOS help2man;
+   propagatedBuildInputs = [ m4 ];
+ 
