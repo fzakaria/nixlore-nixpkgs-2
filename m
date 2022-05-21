@@ -1,19 +1,21 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud22: drop
-Date: Sat, 21 May 2022 16:43:22 +0000
-Message-ID: <173906.r980860931@nixpkgs.nixlore.dev>
-In-Reply-To: <173906@nixpkgs.nixlore.dev>
-References: <173906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlfluff: 0.13.1 -> 0.13.2, python310Packages.diff-cover: disable failing tests
+Date: Sat, 21 May 2022 16:47:53 +0000
+Message-ID: <173899.c1133667368@nixpkgs.nixlore.dev>
+In-Reply-To: <173899@nixpkgs.nixlore.dev>
+References: <173899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173906#pullrequestreview-980860931
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173899#issuecomment-1133667368
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Version 22 will be EOLed in July 2022[1] and we shouldn't have
-> unsupported software in the soon-to-be-released NixOS 22.05, hence
-> dropping it already.
+Result of `nixpkgs-review pr 173899` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I agree.
+  3 packages built:
+
+- python310Packages.diff-cover
+- python39Packages.diff-cover
+- sqlfluff
