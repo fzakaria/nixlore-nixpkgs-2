@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsi686Linux.gdb: fix formatting for 32-bit systems
-Date: Sat, 21 May 2022 08:01:46 +0000
-Message-ID: <173844.c1133560246@nixpkgs.nixlore.dev>
-In-Reply-To: <173844@nixpkgs.nixlore.dev>
-References: <173844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pip-audit: 2.3.0 -> 2.3.0
+Date: Sat, 21 May 2022 08:04:32 +0000
+Message-ID: <173735.merged.1653120272@nixpkgs.nixlore.dev>
+In-Reply-To: <173735@nixpkgs.nixlore.dev>
+References: <173735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173844#issuecomment-1133560246
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173735
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, looking at the affected format strings at https://sourceware.org/pipermail/gdb-patches/2022-May/189288.html they only attempt to print digits and don't chase any pointers. That should only print garbage values.
+Merged into master as b6f75b022553a6642b4517efb3f5c647f21451bd.
