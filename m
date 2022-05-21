@@ -1,46 +1,15 @@
-From: "linsui" <linsui555@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amberol: 0.6.1 -> 0.6.2
-Date: Sat, 21 May 2022 04:03:44 +0000
-Message-ID: <173838.patch.7e4ecdb319e3@nixpkgs.nixlore.dev>
-In-Reply-To: <173838@nixpkgs.nixlore.dev>
-References: <173838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.stripe: 3.0.0 -> 3.1.0
+Date: Sat, 21 May 2022 04:19:05 +0000
+Message-ID: <173837.c1133527743@nixpkgs.nixlore.dev>
+In-Reply-To: <173837@nixpkgs.nixlore.dev>
+References: <173837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173838/commits/7e4ecdb319e3609651a98fe82f49de2d7cf230c5
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173837#issuecomment-1133527743
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/amberol/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/audio/amberol/default.nix b/pkgs/applications/audio/amberol/default.nix
-index c0b90592cd24..615a79644252 100644
---- a/pkgs/applications/audio/amberol/default.nix
-+++ b/pkgs/applications/audio/amberol/default.nix
-@@ -19,20 +19,20 @@
- 
- stdenv.mkDerivation rec {
-   pname = "amberol";
--  version = "0.6.1";
-+  version = "0.6.2";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = pname;
-     rev = version;
--    hash = "sha256-mbRBLhnALPFoHwvx05o0lH5Ld4BN+hPY2OyajgTFsek=";
-+    hash = "sha256-cY4VZRtmDrIgjHa5pMOVO+lpPU+VHhLonpwTxKn834M=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-/5AHwbolEWsj3ChLFJxQaccfookEGvSSkehw0THYnSE=";
-+    hash = "sha256-z3R2UG31s7lV6c+dNChMvzimXfPbxDvuOL+Nduxwawg=";
-   };
- 
-   postPatch = ''
+@eadwu @ju1m Maybe one of you wants to take over maintainership?
