@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] np2kai: Fix Darwin build
-Date: Sat, 21 May 2022 09:59:44 +0000
-Message-ID: <173739.merged.1653127184@nixpkgs.nixlore.dev>
-In-Reply-To: <173739@nixpkgs.nixlore.dev>
-References: <173739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformio: needs xdg-user-dirs
+Date: Sat, 21 May 2022 09:59:48 +0000
+Message-ID: <173599.c1133592084@nixpkgs.nixlore.dev>
+In-Reply-To: <173599@nixpkgs.nixlore.dev>
+References: <173599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173739
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173599#issuecomment-1133592084
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87673fe7498be99819cf5bf17532b198ff4b8f33.
+Thanks for the PR. Could you please elaborate when pio crashes? I just run it in a pure nix-shell and nothing failed.
