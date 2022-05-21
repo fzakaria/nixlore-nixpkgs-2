@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytesseract: 0.3.9 -> 0.3.10, enable tests
-Date: Sat, 21 May 2022 14:17:59 +0000
-Message-ID: <173752.merged.1653142679@nixpkgs.nixlore.dev>
-In-Reply-To: <173752@nixpkgs.nixlore.dev>
-References: <173752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra_unstable: temporarily remove flaky ldap test
+Date: Sat, 21 May 2022 14:23:43 +0000
+Message-ID: <173887.c1133642917@nixpkgs.nixlore.dev>
+In-Reply-To: <173887@nixpkgs.nixlore.dev>
+References: <173887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173752
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173887#issuecomment-1133642917
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccc7986205c9bd36f0ac420c102f9da70658dafa.
+Thanks! Let's see what ofborg does with this :).
