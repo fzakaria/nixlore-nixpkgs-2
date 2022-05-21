@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-devedition-bin-unwrapped: 101.0b2 -> 101.0b3
-Date: Fri, 20 May 2022 23:02:32 +0000
-Message-ID: <171756.closed.1653087752@nixpkgs.nixlore.dev>
-In-Reply-To: <171756@nixpkgs.nixlore.dev>
-References: <171756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qemu: add workaround for nested virtualisation
+Date: Sat, 21 May 2022 09:24:16 +0000
+Message-ID: <171789.merged.1653125056@nixpkgs.nixlore.dev>
+In-Reply-To: <171789@nixpkgs.nixlore.dev>
+References: <171789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171756
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171789
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as ab72035bb706847b360925dbd5aec9897e49227a.
