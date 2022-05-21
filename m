@@ -1,39 +1,24 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/ihatemoney: fix test
-Date: Sat, 21 May 2022 12:10:54 +0000
-Message-ID: <173881.patch.5a0577265e7c@nixpkgs.nixlore.dev>
-In-Reply-To: <173881@nixpkgs.nixlore.dev>
-References: <173881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsi686Linux.gdb: fix formatting for 32-bit systems
+Date: Sat, 21 May 2022 12:12:25 +0000
+Message-ID: <173844.rc878688845@nixpkgs.nixlore.dev>
+In-Reply-To: <173844.patch.63d81ddf9f45@nixpkgs.nixlore.dev>
+References: <173844@nixpkgs.nixlore.dev> <173844.patch.63d81ddf9f45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173881/commits/5a0577265e7c644603a42da0fe7f907b199d57e4
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173844#discussion_r878688845
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ihm blocks on smtpd accepting the email
----
- nixos/tests/ihatemoney/default.nix | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+> diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
+> @@ -96,6 +97,9 @@ stdenv.mkDerivation rec {
+>      "--with-mpfr=${mpfr.dev}"
+>      "--with-expat" "--with-libexpat-prefix=${expat.dev}"
+>      "--with-auto-load-safe-path=${builtins.concatStringsSep ":" safePaths}"
+> +
+> +    # Avoid build failures on fresh toolchain when new warnings appear.
+> +    "--disable-werror"
 
-diff --git a/nixos/tests/ihatemoney/default.nix b/nixos/tests/ihatemoney/default.nix
-index cd5f073343da..894a97d43d35 100644
---- a/nixos/tests/ihatemoney/default.nix
-+++ b/nixos/tests/ihatemoney/default.nix
-@@ -32,14 +32,7 @@ let
-         };
-       };
-       # ihatemoney needs a local smtp server otherwise project creation just crashes
--      services.opensmtpd = {
--        enable = true;
--        serverConfiguration = ''
--          listen on lo
--          action foo relay
--          match from any for any action foo
--        '';
--      };
-+      services.postfix.enable = true;
-     };
-     testScript = ''
-       machine.wait_for_open_port(8000)
+💯❤
