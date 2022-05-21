@@ -1,29 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "isobit" <isobit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gdm: add option to configure monitors.xml
-Date: Sat, 21 May 2022 17:55:10 +0000
-Message-ID: <107850.r980865873@nixpkgs.nixlore.dev>
+Date: Sat, 21 May 2022 19:07:50 +0000
+Message-ID: <107850.c1133753586@nixpkgs.nixlore.dev>
 In-Reply-To: <107850@nixpkgs.nixlore.dev>
 References: <107850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107850#pullrequestreview-980865873
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107850#issuecomment-1133753586
+X-GitHub-Login: isobit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+My thought was that the `/run/gdm` home setup was enough of a quirk of the NixOS GDM setup that it would be helpful to have an option that handles the symlinking, if users wanted a system level config (as opposed to `~/.config/monitors.xml`). If you feel strongly though I'm fine closing this and keeping it in my personal config.
 
-Sorry, I feel that this is too niche a feature to warrant a NixOS option. It does not really add anything over users customizing the contents of `/run/gdm/.config/monitors.xml` themselves, other that somewhat obscure documentation that already understaffed GNOME team would have to end up maintaining.
-
-By the way, if you use home-manager through NixOS configuration, you can just do:
-```nix
-  home-manager.users.gdm = {
-    home.file.".config/monitors.xml".text = ''
-      <monitors version="2">
-        …
-      </monitors>
-    '';
-  };
-```
-Though note that `gdm` will have to be in `nix.settings.allowed-users` NixOS option in order for the home-manager activation systemd service to be able to run. This is true unless you override the NixOS option, since the option defaults to `[ "*" ]`.
+To elaborate a bit, the issue that I and other users in the discourse thread ran into was needing the config to exist at the system level so that even the GDM login screen would display on a preferred monitor, so `~/.config/monitors.xml` was insufficient. It wasn't apparent how that could be configured since it wasn't simply the config file itself.
