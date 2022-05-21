@@ -1,45 +1,97 @@
-From: "Wabri" <Wabri@users.noreply.github.com>
+From: "GabrielePuliti" <gabriele.puliti@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rambox: 1.5.0 -> 2.0.5 and remove deprecated CE
-Date: Sat, 21 May 2022 14:55:06 +0000
-Message-ID: <173896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rambox: 1.5.0 -> 2.0.5 and remove deprecated CE
+Date: Sat, 21 May 2022 14:55:07 +0000
+Message-ID: <173896.patch.939b6fbea063@nixpkgs.nixlore.dev>
+In-Reply-To: <173896@nixpkgs.nixlore.dev>
+References: <173896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173896/commits/939b6fbea06334e3578b6228ca698e5c4f6e701c
 X-GitHub-Login: Wabri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update package rambox from 1.5.0 to 2.0.5 , here you can find the release: https://github.com/ramboxapp/download/releases/tag/v2.0.5
-
-Since rambox community edition is no longer maintained and not work anymore, I remove it. Here the link to the deprecated repository: https://github.com/ramboxapp/community-edition
-
-I think this pr could close #161741 issue!
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173896
-base-commit: b93e77f77207f20fe59d029f5b0e20814e22c266
+ .../instant-messengers/rambox/default.nix     | 10 +++-----
+ .../instant-messengers/rambox/pro.nix         | 25 -------------------
+ .../instant-messengers/rambox/rambox.nix      |  1 -
+ 3 files changed, 3 insertions(+), 33 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/rambox/pro.nix
+
+diff --git a/pkgs/applications/networking/instant-messengers/rambox/default.nix b/pkgs/applications/networking/instant-messengers/rambox/default.nix
+index 1d7888f78c81..d9db5682c7c5 100644
+--- a/pkgs/applications/networking/instant-messengers/rambox/default.nix
++++ b/pkgs/applications/networking/instant-messengers/rambox/default.nix
+@@ -5,17 +5,13 @@ let
+ in
+ mkRambox rec {
+   pname = "rambox";
+-  version = "0.7.9";
++  version = "2.0.5";
+ 
+   src = {
+     x86_64-linux = fetchurl {
+-      url = "https://github.com/ramboxapp/community-edition/releases/download/${version}/Rambox-${version}-linux-x86_64.AppImage";
++      url = "https://github.com/ramboxapp/download/releases/download/v${version}/Rambox-${version}-linux-x64.AppImage";
+       sha256 = "19y4cmrfp79dr4hgl698imp4f3l1nhgvhh76j5laxg46ld71knil";
+     };
+-    i686-linux = fetchurl {
+-      url = "https://github.com/ramboxapp/community-edition/releases/download/${version}/Rambox-${version}-linux-i386.AppImage";
+-      sha256 = "13wiciyshyrabq2mvnssl2d6svia1kdvwx3dl26249iyif96xxvq";
+-    };
+   }.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
+ 
+   meta = with lib; {
+@@ -23,7 +19,7 @@ mkRambox rec {
+     homepage = "https://rambox.pro";
+     license = licenses.mit;
+     maintainers = with maintainers; [];
+-    platforms = [ "i686-linux" "x86_64-linux" ];
++    platforms = [ "x86_64-linux" ];
+     hydraPlatforms = [];
+   };
+ }
+diff --git a/pkgs/applications/networking/instant-messengers/rambox/pro.nix b/pkgs/applications/networking/instant-messengers/rambox/pro.nix
+deleted file mode 100644
+index e8b48232ee33..000000000000
+--- a/pkgs/applications/networking/instant-messengers/rambox/pro.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ stdenv, callPackage, fetchurl, lib }:
+-
+-let
+-  mkRambox = opts: callPackage (import ./rambox.nix opts) { };
+-in mkRambox rec {
+-  pname = "rambox-pro";
+-  version = "1.5.0";
+-
+-  desktopName = "Rambox Pro";
+-
+-  src = {
+-    x86_64-linux = fetchurl {
+-      url = "https://github.com/ramboxapp/download/releases/download/v${version}/RamboxPro-${version}-linux-x64.AppImage";
+-      sha256 = "1g7lrjm8yxklqpc2mp8gy0g61wfilr15dl80r3sh6pa5b4k5spir";
+-    };
+-  }.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
+-
+-  meta = with lib; {
+-    description = "Messaging and emailing app that combines common web applications into one";
+-    homepage = "https://rambox.pro";
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ cawilliamson ];
+-    platforms = [ "x86_64-linux" ];
+-  };
+-}
+diff --git a/pkgs/applications/networking/instant-messengers/rambox/rambox.nix b/pkgs/applications/networking/instant-messengers/rambox/rambox.nix
+index b9b5175d3b87..d9cc45ea243d 100644
+--- a/pkgs/applications/networking/instant-messengers/rambox/rambox.nix
++++ b/pkgs/applications/networking/instant-messengers/rambox/rambox.nix
+@@ -21,7 +21,6 @@ in appimageTools.wrapType2 rec {
+ 
+   extraInstallCommands = ''
+     mkdir -p $out/share/applications $out/share/icons/hicolor/256x256/apps
+-    # CE uses rambox-<version>, Pro uses rambox
+     mv $out/bin/rambox* $out/bin/${pname}
+     install -Dm644 ${appimageContents}/usr/share/icons/hicolor/256x256/apps/rambox*.png $out/share/icons/hicolor/256x256/apps/${pname}.png
+     install -Dm644 ${desktopItem}/share/applications/* $out/share/applications
