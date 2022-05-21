@@ -1,27 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Smaug123" <Smaug123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/43] treewide: start marking packages broken
-Date: Sat, 21 May 2022 10:39:51 +0000
-Message-ID: <173671.rc878680521@nixpkgs.nixlore.dev>
-In-Reply-To: <173671.rc878165717@nixpkgs.nixlore.dev>
-References: <173671@nixpkgs.nixlore.dev> <173671.rc878165717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.60.0 -> 1.61.0
+Date: Sat, 21 May 2022 10:40:22 +0000
+Message-ID: <173631.c1133597797@nixpkgs.nixlore.dev>
+In-Reply-To: <173631@nixpkgs.nixlore.dev>
+References: <173631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173671#discussion_r878680521
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173631#issuecomment-1133597797
+X-GitHub-Login: Smaug123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/beets/common.nix b/pkgs/tools/audio/beets/common.nix
-> @@ -143,5 +143,12 @@ python3Packages.buildPythonApplication rec {
-> [...]
->      platforms = platforms.linux;
-> +    # ModuleNotFoundErrors during build:
-> +    # - requests_oauthlib
-> +    # - discogs_client
-> +    # - mpd
-> +    # - xdg
-> +    # - flask
-> +    broken = true;
+Certainly, I was intending to do this all over again on master afterwards, but this PR takes many days to build; my M1 Max has been maxed out for two days now, so "afterwards" is not yet.
 
-Hmm, this definitely fails: `nix build .#beetsPackages.beets-minimal`, but `nix build .#beets` indeed works fine.
+(For what it's worth, the number of times I've been rescued by random snippets of nix build traces on apparently unrelated GitHub issues makes me strongly prefer to default to putting them somewhere, and there's not really any official place to do it.)
