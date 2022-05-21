@@ -1,42 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rdflib: fix typo
-Date: Sat, 21 May 2022 17:08:28 +0000
-Message-ID: <173910.patch.92d14637bce3@nixpkgs.nixlore.dev>
-In-Reply-To: <173910@nixpkgs.nixlore.dev>
-References: <173910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-barcode: 0.13.1 -> 0.14.0
+Date: Sat, 21 May 2022 17:09:16 +0000
+Message-ID: <173911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173910/commits/92d14637bce3dbbc9c75bf46e6873c5376577dd4
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173911
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rdflib/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/rdflib/default.nix b/pkgs/development/python-modules/rdflib/default.nix
-index 1a587d8d61ac..1aa998911343 100644
---- a/pkgs/development/python-modules/rdflib/default.nix
-+++ b/pkgs/development/python-modules/rdflib/default.nix
-@@ -43,7 +43,7 @@ buildPythonPackage rec {
-     importlib-metadata
-   ];
- 
--  passthru.extra-requires = {
-+  passthru.extras-require = {
-     html = [
-       html5lib
-     ];
-@@ -55,8 +55,8 @@ buildPythonPackage rec {
-   checkInputs = [
-     pytestCheckHook
-   ]
--  ++ passthru.extra-requires.networkx
--  ++ passthru.extra-requires.html;
-+  ++ passthru.extras-require.networkx
-+  ++ passthru.extras-require.html;
- 
-   pytestFlagsArray = [
-     # requires network access
+Supersedes #173443
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173911
+base-commit: 0fc7fd8959850cbb100acf28b3b6af15711f4c2d
