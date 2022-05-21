@@ -1,17 +1,19 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] platformio: 5.2.5 -> 6.0.1
-Date: Sat, 21 May 2022 18:56:48 +0000
-Message-ID: <173670.c1133752076@nixpkgs.nixlore.dev>
-In-Reply-To: <173670@nixpkgs.nixlore.dev>
-References: <173670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbitcoin: fix gcc11 compilation by patch
+Date: Sat, 21 May 2022 19:03:17 +0000
+Message-ID: <173915.r980870389@nixpkgs.nixlore.dev>
+In-Reply-To: <173915@nixpkgs.nixlore.dev>
+References: <173915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173670#issuecomment-1133752076
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173915#pullrequestreview-980870389
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mindavi: All those tests I have deactivated are being skipped as they require Internet access. I'd guess, that's the reason for most cases.
+Approved.
 
-I'll think about reporting it upstream to, e.g., allowing those to be skipped automatically. Thanks for your suggestion - and yes, checking why those tests are failing is a PITA.
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64. `pkgsMusl` and `pkgsCross.aarch64-multiplatform` variants build happily.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
