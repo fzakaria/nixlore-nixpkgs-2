@@ -1,15 +1,30 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildkite-agents: NixOS module fails if hostname is too long
-Date: Sat, 21 May 2022 13:32:00 +0000
-Message-ID: <173884.c1133634945@nixpkgs.nixlore.dev>
-In-Reply-To: <173884@nixpkgs.nixlore.dev>
-References: <173884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rscw: init at 0.1e
+Date: Sat, 21 May 2022 13:35:08 +0000
+Message-ID: <173883.rc878696352@nixpkgs.nixlore.dev>
+In-Reply-To: <173883.patch.949f4a227b50@nixpkgs.nixlore.dev>
+References: <173883@nixpkgs.nixlore.dev> <173883.patch.949f4a227b50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173884#issuecomment-1133634945
-X-GitHub-Login: tazjin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173883#discussion_r878696352
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I set name to `name = builtins.trace "inner" "inner";` and it never traces; I'm wondering if there is some mixup of the `name` from the k/v pairs and the `name` attribute of the inner set.
+> diff --git a/pkgs/applications/radio/rscw/default.nix b/pkgs/applications/radio/rscw/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  setSourceRoot = "sourceRoot=`pwd`";
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ gtk2 fftw ];
+> +
+> +  installPhase = ''
+> +    mkdir -pv $out/bin
+> +    install -m 0755 noisycw $out/bin/noisycw
+
+```suggestion
+    install -Dm 0755 noisycw $out/bin/noisycw
+```
+-D creates the directory for us
