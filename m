@@ -1,15 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update ly to 0.5.0
-Date: Tue, 17 May 2022 02:15:31 +0000
-Message-ID: <150515.c1128328125@nixpkgs.nixlore.dev>
-In-Reply-To: <150515@nixpkgs.nixlore.dev>
-References: <150515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signald: reduce closure size by switching to a custom JRE bundle
+Date: Sat, 21 May 2022 00:11:49 +0000
+Message-ID: <150493.closed.1653091909@nixpkgs.nixlore.dev>
+In-Reply-To: <150493@nixpkgs.nixlore.dev>
+References: <150493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150515#issuecomment-1128328125
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150493
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm root can access Enlightenment if I write the `.xinitrc` and on `ly` I use the xinitrc option. Not completely sure if I need to enable something to allow the access to the virtual console for any user (as it doesn't have permissions).
+Closed without merging.
