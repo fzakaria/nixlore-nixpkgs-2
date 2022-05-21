@@ -1,15 +1,22 @@
-From: "mehmooda" <mehmooda@users.noreply.github.com>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] breakpointHook: Allow use of breakpointHook when cross-compiling
-Date: Sat, 21 May 2022 13:22:08 +0000
-Message-ID: <173604.c1133633613@nixpkgs.nixlore.dev>
-In-Reply-To: <173604@nixpkgs.nixlore.dev>
-References: <173604@nixpkgs.nixlore.dev>
+Subject: buildkite-agents: NixOS module fails if hostname is too long
+Date: Sat, 21 May 2022 13:28:46 +0000
+Message-ID: <173884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173604#issuecomment-1133633613
-X-GitHub-Login: mehmooda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173884
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently if you add breakpointHook to nativeBuildInputs and then try to build pkgsCross.mingwW64.(package). It doesn't even try to build
+### Describe the bug
+
+If the hostname of a machine is too long, the NixOS module for Buildkite agents fails because it creates usernames as `buildkite-agent-$hostname-$n` which ends up exceeding the 31 character limit.
+
+There is an option `services.buildkite-agents.<name>.name` which is documented as being able to override this, but it seems like its value is never used so overriding the name is impossible.
+
+I'm investigating why this is happening now.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/173884
