@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhandy: support cross-compilation
-Date: Sat, 21 May 2022 10:34:41 +0000
-Message-ID: <171711.merged.1653129281@nixpkgs.nixlore.dev>
-In-Reply-To: <171711@nixpkgs.nixlore.dev>
-References: <171711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-modules/generic-builder.nix: use mktemp instead of TMPDIR
+Date: Sat, 21 May 2022 14:44:40 +0000
+Message-ID: <171685.merged.1653144280@nixpkgs.nixlore.dev>
+In-Reply-To: <171685@nixpkgs.nixlore.dev>
+References: <171685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171711
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171685
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e499907b1fc60d7fd0544f8648738f7134189eb.
+Merged into haskell-updates as 10dcd7db61ddda645ccdd931bc9b4f07a4df94b8.
