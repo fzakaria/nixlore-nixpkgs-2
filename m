@@ -1,129 +1,81 @@
 From: "Thomas Watson" <twatson52@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pdal_2_3: init at 2.3.0
-Date: Sat, 21 May 2022 00:10:31 +0000
-Message-ID: <173821.patch.2f13626ac596@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cloudcompare: 2.12.0 -> 2.12.1, fix build
+Date: Sat, 21 May 2022 00:10:32 +0000
+Message-ID: <173821.patch.4c711c386ae2@nixpkgs.nixlore.dev>
 In-Reply-To: <173821@nixpkgs.nixlore.dev>
 References: <173821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173821/commits/2f13626ac596f0ed0466228e05269f8ca5831512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173821/commits/4c711c386ae2053519facaf598ecb8f010bdcb37
 X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reqiured for CloudCompare 2.12. Also includes patch for GCC 11.
+Fixes build by using PDAL 2.3.0 as there are problems with 2.4.0.
 ---
- pkgs/development/libraries/pdal/2_3.nix | 89 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 +
- 2 files changed, 91 insertions(+)
- create mode 100644 pkgs/development/libraries/pdal/2_3.nix
+ .../applications/graphics/cloudcompare/default.nix | 14 ++------------
+ pkgs/top-level/all-packages.nix                    |  4 +++-
+ 2 files changed, 5 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/libraries/pdal/2_3.nix b/pkgs/development/libraries/pdal/2_3.nix
-new file mode 100644
-index 000000000000..094697ba1c18
---- /dev/null
-+++ b/pkgs/development/libraries/pdal/2_3.nix
-@@ -0,0 +1,89 @@
-+{ lib, stdenv
-+, fetchFromGitHub
-+, fetchpatch
-+, cmake
-+, pkg-config
-+, openscenegraph
-+, curl
-+, gdal
-+, hdf5-cpp
-+, LASzip
-+, libe57format
-+, libgeotiff
-+, libxml2
-+, postgresql
-+, tiledb
-+, xercesc
-+, zlib
-+, zstd
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "pdal";
-+  version = "2.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "PDAL";
-+    repo = "PDAL";
-+    rev = version;
-+    sha256 = "sha256-DKIraCyp8fcgnVp5dFrtQ4Wq96cQGC9SiAPLS6htUZc=";
-+  };
-+
-+  patches = [
-+    # fix build with GCC 11
-+    (fetchpatch {
-+      url = "https://github.com/PDAL/PDAL/commit/47e1eb2dc884d1b8c5caa8e3b48ef90f4f12c68d.patch";
-+      hash = "sha256-Ls2LkVpbwQAMt2Iuq0zq9D9l2eyP8m1IO3poCnbxGDU=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    openscenegraph
-+    curl
-+    gdal
-+    hdf5-cpp
-+    LASzip
-+    libe57format
-+    libgeotiff
-+    libxml2
-+    postgresql
-+    tiledb
-+    xercesc
-+    zlib
-+    zstd
-+  ];
-+
-+  cmakeFlags = [
-+    "-DBUILD_PLUGIN_E57=ON"
-+    "-DBUILD_PLUGIN_HDF=ON"
-+    "-DBUILD_PLUGIN_PGPOINTCLOUD=ON"
-+    "-DBUILD_PLUGIN_TILEDB=ON"
-+
-+    # Plugins can probably not be made work easily:
-+    "-DBUILD_PLUGIN_CPD=OFF"
-+    "-DBUILD_PLUGIN_FBX=OFF" # Autodesk FBX SDK is gratis+proprietary; not packaged in nixpkgs
-+    "-DBUILD_PLUGIN_GEOWAVE=OFF"
-+    "-DBUILD_PLUGIN_I3S=OFF"
-+    "-DBUILD_PLUGIN_ICEBRIDGE=OFF"
-+    "-DBUILD_PLUGIN_MATLAB=OFF"
-+    "-DBUILD_PLUGIN_MBIO=OFF"
-+    "-DBUILD_PLUGIN_MRSID=OFF"
-+    "-DBUILD_PLUGIN_NITF=OFF"
-+    "-DBUILD_PLUGIN_OCI=OFF"
-+    "-DBUILD_PLUGIN_RDBLIB=OFF" # Riegl rdblib is proprietary; not packaged in nixpkgs
-+    "-DBUILD_PLUGIN_RIVLIB=OFF"
-+  ];
-+
-+  meta = with lib; {
-+    description = "PDAL is Point Data Abstraction Library. GDAL for point cloud data";
-+    homepage = "https://pdal.io";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ nh2 ];
-+    platforms = platforms.all;
-+  };
-+}
+diff --git a/pkgs/applications/graphics/cloudcompare/default.nix b/pkgs/applications/graphics/cloudcompare/default.nix
+index 1d5556b6a8b5..acbf572cb41d 100644
+--- a/pkgs/applications/graphics/cloudcompare/default.nix
++++ b/pkgs/applications/graphics/cloudcompare/default.nix
+@@ -2,7 +2,6 @@
+ , stdenv
+ , mkDerivation
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+ , boost
+ , cgal_5
+@@ -24,24 +23,16 @@
+ 
+ mkDerivation rec {
+   pname = "cloudcompare";
+-  version = "2.12.0";
++  version = "2.12.1";
+ 
+   src = fetchFromGitHub {
+     owner = "CloudCompare";
+     repo = "CloudCompare";
+     rev = "v${version}";
+-    sha256 = "sha256-hu3ckVocExi9lvxelHAwKb/MZacH4CcCE+vIzElgP/A=";
++    sha256 = "sha256-gX07Km+DNnsz5eDAC2RueMHjmIfQvgGnNOujZ/yM/vE=";
+     fetchSubmodules = true;
+   };
+ 
+-  patches = [
+-    # fix issues compiling on aarch64. remove once upgraded past 2.12.0
+-    (fetchpatch {
+-      url = "https://github.com/CloudCompare/CloudCompare/commit/7e71861fdbd6ea704add5ba69343f47d8fc3d5ae.patch";
+-      sha256 = "sha256-CRUPjxtKUbsqOyYsjKF+dRZ+E3rqrv5mS3ZaOay2wk8=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     eigen # header-only
+@@ -115,6 +106,5 @@ mkDerivation rec {
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ nh2 ];
+     platforms = with platforms; linux; # only tested here; might work on others
+-    broken = stdenv.isLinux; # plugins/core/IO/qPDALIO/CMakeFiles/QPDAL_IO_PLUGIN.dir/src/LASFilter.cpp.o] Error 1
+   };
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 98186dd4c455..7ca4a0384a4f 100644
+index 7ca4a0384a4f..6597b29fecd8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20027,6 +20027,8 @@ with pkgs;
+@@ -15174,7 +15174,9 @@ with pkgs;
  
-   pdal = callPackage ../development/libraries/pdal { } ;
+   cloud-nuke = callPackage ../development/tools/cloud-nuke { };
  
-+  pdal_2_3 = callPackage ../development/libraries/pdal/2_3.nix { } ;
-+
-   pdf2xml = callPackage ../development/libraries/pdf2xml {} ;
+-  cloudcompare = libsForQt5.callPackage ../applications/graphics/cloudcompare {};
++  cloudcompare = libsForQt5.callPackage ../applications/graphics/cloudcompare {
++    pdal = pdal_2_3;
++  };
  
-   pe-parse = callPackage ../development/libraries/pe-parse { };
+   cloudflare-warp = callPackage ../tools/networking/cloudflare-warp { };
+ 
