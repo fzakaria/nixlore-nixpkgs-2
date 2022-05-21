@@ -1,15 +1,17 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: Fix broken error suppression in setup script
-Date: Fri, 20 May 2022 22:37:23 +0000
-Message-ID: <171227.c1133438820@nixpkgs.nixlore.dev>
-In-Reply-To: <171227@nixpkgs.nixlore.dev>
-References: <171227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdb: 11.2 -> 12.1
+Date: Sat, 21 May 2022 05:58:02 +0000
+Message-ID: <171216.c1133541978@nixpkgs.nixlore.dev>
+In-Reply-To: <171216@nixpkgs.nixlore.dev>
+References: <171216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171227#issuecomment-1133438820
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171216#issuecomment-1133541978
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arnottcr has confirmed for me that `app:enable` will install all other apps when one or more fail to install.  Simply removing comment from the code.
+This broke on i686-linux due to `-Wformat` issues (likely also on other 32-bit platforms).  Log: https://hydra.nixos.org/log/pwc8dmrff3x261s9vdrgblg81rfdgdmg-gdb-12.1.drv
+
+EDIT: I can't see any patch on their ML or git.
