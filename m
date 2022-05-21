@@ -1,26 +1,22 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] dotnet-sdk: 6.0.202 -> 6.0.300
-Date: Sat, 21 May 2022 00:01:01 +0000
-Message-ID: <173116.rc878602543@nixpkgs.nixlore.dev>
-In-Reply-To: <173116.patch.bcbdfeb41567@nixpkgs.nixlore.dev>
-References: <173116@nixpkgs.nixlore.dev> <173116.patch.bcbdfeb41567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] kde/frameworks: 5.93 -> 5.94
+Date: Sat, 21 May 2022 00:40:32 +0000
+Message-ID: <173266.rc878609683@nixpkgs.nixlore.dev>
+In-Reply-To: <173266.rc878084702@nixpkgs.nixlore.dev>
+References: <173266@nixpkgs.nixlore.dev> <173266.rc878084702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173116#discussion_r878602543
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173266#discussion_r878609683
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ArchiSteamFarm/updater.sh b/pkgs/applications/misc/ArchiSteamFarm/updater.sh
-> @@ -27,8 +31,9 @@ export DOTNET_NOLOGO=1
->  export DOTNET_CLI_TELEMETRY_OPTOUT=1
+> diff --git a/pkgs/development/libraries/kde-frameworks/kapidox.nix b/pkgs/development/libraries/kde-frameworks/kapidox.nix
+> @@ -1,9 +1,25 @@
+> -{ mkDerivation, lib, extra-cmake-modules, python3 }:
+> +{ mkDerivation, python3, qtbase }:
 >  
->  for i in $platforms; do
-> -  nix-shell -p dotnet-sdk_6 --argstr system $i --run "
-> +  nix-shell -I nixpkgs="$nixpkgs_path" -p dotnet-sdk_6 --argstr system $i --run "
->       mkdir ./nuget_pkgs-$i
-> +     dotnet --info
+>  mkDerivation {
 
-```suggestion
-```
+Is the trouble worth it? Not like we build several python libraries/applications for all supported python environments/versions, the build is just a couple of `setup.py` commands, only enough to satisfy this marginally required dependency. Also, I tried it a little, and my Nix knowledge may not be enough, as it may involve passing the whole attrset of pythonPackages as parameters of the derivation, as is done with the `libsForQt5` set, but I'm not sure about the safe way to do this with both in the same call.
