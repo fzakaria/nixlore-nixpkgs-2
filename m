@@ -1,39 +1,76 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant: support steam_online component
-Date: Sat, 21 May 2022 01:28:35 +0000
-Message-ID: <173824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.steamodd: init at 4.23
+Date: Sat, 21 May 2022 01:28:36 +0000
+Message-ID: <173824.patch.633969f0748b@nixpkgs.nixlore.dev>
+In-Reply-To: <173824@nixpkgs.nixlore.dev>
+References: <173824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173824/commits/633969f0748bf8c2885ca4c6192c98a18273958d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173824
-base-commit: 32fbff6266661230330d0890c0c04cbba93f1b94
+ .../python-modules/steamodd/default.nix       | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/steamodd/default.nix
+
+diff --git a/pkgs/development/python-modules/steamodd/default.nix b/pkgs/development/python-modules/steamodd/default.nix
+new file mode 100644
+index 000000000000..7db250e5ac33
+--- /dev/null
++++ b/pkgs/development/python-modules/steamodd/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "steamodd";
++  version = "4.23";
++
++  format = "setuptools";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "b95b288a8249937b9183539eef76563a6b1df286a1db04f25141e46d8814eae9";
++  };
++
++  # tests require API key
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "steam.api"
++    "steam.apps"
++    "steam.items"
++    "steam.loc"
++    "steam.remote_storage"
++    "steam.sim"
++    "steam.user"
++    "steam.vdf"
++  ];
++
++  meta = {
++    description = "High level Steam API implementation with low level reusable core";
++    homepage = "https://github.com/Lagg/steamodd";
++    license = lib.licenses.isc;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 717ca161efe2..3287bcee7ef3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9947,6 +9947,8 @@ in {
+ 
+   stdlib-list = callPackage ../development/python-modules/stdlib-list { };
+ 
++  steamodd = callPackage ../development/python-modules/steamodd { };
++
+   stem = callPackage ../development/python-modules/stem { };
+ 
+   stestr = callPackage ../development/python-modules/stestr { };
