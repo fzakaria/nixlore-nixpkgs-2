@@ -1,15 +1,27 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] haskellPackages: update stackage and hackage
-Date: Sat, 21 May 2022 10:39:38 +0000
-Message-ID: <173800.c1133597710@nixpkgs.nixlore.dev>
-In-Reply-To: <173800@nixpkgs.nixlore.dev>
-References: <173800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/43] treewide: start marking packages broken
+Date: Sat, 21 May 2022 10:39:51 +0000
+Message-ID: <173671.rc878680521@nixpkgs.nixlore.dev>
+In-Reply-To: <173671.rc878165717@nixpkgs.nixlore.dev>
+References: <173671@nixpkgs.nixlore.dev> <173671.rc878165717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173800#issuecomment-1133597710
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173671#discussion_r878680521
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth hercules-ci-agent has a build failure, which you probably understand better than I do: https://hydra.nixos.org/build/177779194/nixlog/1/tail
+> diff --git a/pkgs/tools/audio/beets/common.nix b/pkgs/tools/audio/beets/common.nix
+> @@ -143,5 +143,12 @@ python3Packages.buildPythonApplication rec {
+> [...]
+>      platforms = platforms.linux;
+> +    # ModuleNotFoundErrors during build:
+> +    # - requests_oauthlib
+> +    # - discogs_client
+> +    # - mpd
+> +    # - xdg
+> +    # - flask
+> +    broken = true;
+
+Hmm, this definitely fails: `nix build .#beetsPackages.beets-minimal`, but `nix build .#beets` indeed works fine.
