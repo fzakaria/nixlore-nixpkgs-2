@@ -1,42 +1,89 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.dremel3dpy: init at 0.3.4
-Date: Sat, 21 May 2022 10:13:36 +0000
-Message-ID: <173863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.dremel3dpy: init at 0.3.4
+Date: Sat, 21 May 2022 10:13:37 +0000
+Message-ID: <173863.patch.fd189dcd25d9@nixpkgs.nixlore.dev>
+In-Reply-To: <173863@nixpkgs.nixlore.dev>
+References: <173863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173863/commits/fd189dcd25d96df676d41b3a19ab587bef5eaa6f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Module for interacting with Dremel 3D printers
-
-https://github.com/godely/dremel3dpy
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173863
-base-commit: cb6fac46c1cba416a7ae76064f1fdb769399e55d
+ .../python-modules/dremel3dpy/default.nix     | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dremel3dpy/default.nix
+
+diff --git a/pkgs/development/python-modules/dremel3dpy/default.nix b/pkgs/development/python-modules/dremel3dpy/default.nix
+new file mode 100644
+index 000000000000..06de83a778ae
+--- /dev/null
++++ b/pkgs/development/python-modules/dremel3dpy/default.nix
+@@ -0,0 +1,50 @@
++{ lib
++, async-timeout
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, requests
++, urllib3
++, validators
++, yarl
++}:
++
++buildPythonPackage rec {
++  pname = "dremel3dpy";
++  version = "0.3.4";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-zKbHKdgMx76cYGPvPVSm39si0LfyDA4L1CcKaQzEpCw=";
++  };
++
++  propagatedBuildInputs = [
++    async-timeout
++    requests
++    urllib3
++    validators
++    yarl
++  ];
++
++  postPatch = ''
++    # Ignore the pinning
++    sed -i -e "s/==[0-9.]*//" setup.py
++  '';
++
++  # Module has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "dremel3dpy"
++  ];
++
++  meta = with lib; {
++    description = "Module for interacting with Dremel 3D printers";
++    homepage = "https://github.com/godely/dremel3dpy";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7cbb08c74360..62a704ad890a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2528,6 +2528,8 @@ in {
+ 
+   dragonfly = callPackage ../development/python-modules/dragonfly { };
+ 
++  dremel3dpy = callPackage ../development/python-modules/dremel3dpy { };
++
+   drf-jwt = callPackage ../development/python-modules/drf-jwt { };
+ 
+   drf-nested-routers = callPackage ../development/python-modules/drf-nested-routers { };
