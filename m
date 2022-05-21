@@ -1,97 +1,102 @@
-From: "GabrielePuliti" <gabriele.puliti@protonmail.com>
+From: "dainslef" <dainslef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rambox: 1.5.0 -> 2.0.5 and remove deprecated CE
-Date: Sat, 21 May 2022 14:55:07 +0000
-Message-ID: <173896.patch.939b6fbea063@nixpkgs.nixlore.dev>
-In-Reply-To: <173896@nixpkgs.nixlore.dev>
-References: <173896@nixpkgs.nixlore.dev>
+Subject: error: builder for '/nix/store/8mzicrff2qpz8bhqlx8rkw7pvnmpbpla-python3.9-deepdiff-5.7.0.drv' failed with exit code 1
+Date: Sat, 21 May 2022 14:55:34 +0000
+Message-ID: <173897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173896/commits/939b6fbea06334e3578b6228ca698e5c4f6e701c
-X-GitHub-Login: Wabri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173897
+X-GitHub-Login: dainslef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/rambox/default.nix     | 10 +++-----
- .../instant-messengers/rambox/pro.nix         | 25 -------------------
- .../instant-messengers/rambox/rambox.nix      |  1 -
- 3 files changed, 3 insertions(+), 33 deletions(-)
- delete mode 100644 pkgs/applications/networking/instant-messengers/rambox/pro.nix
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. I just try to upgrade my OS to the latest version.
+2. Build failed with message `error: builder for '/nix/store/8mzicrff2qpz8bhqlx8rkw7pvnmpbpla-python3.9-deepdiff-5.7.0.drv' failed with exit code 1`.
 
-diff --git a/pkgs/applications/networking/instant-messengers/rambox/default.nix b/pkgs/applications/networking/instant-messengers/rambox/default.nix
-index 1d7888f78c81..d9db5682c7c5 100644
---- a/pkgs/applications/networking/instant-messengers/rambox/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/rambox/default.nix
-@@ -5,17 +5,13 @@ let
- in
- mkRambox rec {
-   pname = "rambox";
--  version = "0.7.9";
-+  version = "2.0.5";
- 
-   src = {
-     x86_64-linux = fetchurl {
--      url = "https://github.com/ramboxapp/community-edition/releases/download/${version}/Rambox-${version}-linux-x86_64.AppImage";
-+      url = "https://github.com/ramboxapp/download/releases/download/v${version}/Rambox-${version}-linux-x64.AppImage";
-       sha256 = "19y4cmrfp79dr4hgl698imp4f3l1nhgvhh76j5laxg46ld71knil";
-     };
--    i686-linux = fetchurl {
--      url = "https://github.com/ramboxapp/community-edition/releases/download/${version}/Rambox-${version}-linux-i386.AppImage";
--      sha256 = "13wiciyshyrabq2mvnssl2d6svia1kdvwx3dl26249iyif96xxvq";
--    };
-   }.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
- 
-   meta = with lib; {
-@@ -23,7 +19,7 @@ mkRambox rec {
-     homepage = "https://rambox.pro";
-     license = licenses.mit;
-     maintainers = with maintainers; [];
--    platforms = [ "i686-linux" "x86_64-linux" ];
-+    platforms = [ "x86_64-linux" ];
-     hydraPlatforms = [];
-   };
- }
-diff --git a/pkgs/applications/networking/instant-messengers/rambox/pro.nix b/pkgs/applications/networking/instant-messengers/rambox/pro.nix
-deleted file mode 100644
-index e8b48232ee33..000000000000
---- a/pkgs/applications/networking/instant-messengers/rambox/pro.nix
-+++ /dev/null
-@@ -1,25 +0,0 @@
--{ stdenv, callPackage, fetchurl, lib }:
--
--let
--  mkRambox = opts: callPackage (import ./rambox.nix opts) { };
--in mkRambox rec {
--  pname = "rambox-pro";
--  version = "1.5.0";
--
--  desktopName = "Rambox Pro";
--
--  src = {
--    x86_64-linux = fetchurl {
--      url = "https://github.com/ramboxapp/download/releases/download/v${version}/RamboxPro-${version}-linux-x64.AppImage";
--      sha256 = "1g7lrjm8yxklqpc2mp8gy0g61wfilr15dl80r3sh6pa5b4k5spir";
--    };
--  }.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
--
--  meta = with lib; {
--    description = "Messaging and emailing app that combines common web applications into one";
--    homepage = "https://rambox.pro";
--    license = licenses.unfree;
--    maintainers = with maintainers; [ cawilliamson ];
--    platforms = [ "x86_64-linux" ];
--  };
--}
-diff --git a/pkgs/applications/networking/instant-messengers/rambox/rambox.nix b/pkgs/applications/networking/instant-messengers/rambox/rambox.nix
-index b9b5175d3b87..d9cc45ea243d 100644
---- a/pkgs/applications/networking/instant-messengers/rambox/rambox.nix
-+++ b/pkgs/applications/networking/instant-messengers/rambox/rambox.nix
-@@ -21,7 +21,6 @@ in appimageTools.wrapType2 rec {
- 
-   extraInstallCommands = ''
-     mkdir -p $out/share/applications $out/share/icons/hicolor/256x256/apps
--    # CE uses rambox-<version>, Pro uses rambox
-     mv $out/bin/rambox* $out/bin/${pname}
-     install -Dm644 ${appimageContents}/usr/share/icons/hicolor/256x256/apps/rambox*.png $out/share/icons/hicolor/256x256/apps/${pname}.png
-     install -Dm644 ${desktopItem}/share/applications/* $out/share/applications
+### Build log
+```
+============================= test session starts ==============================
+platform linux -- Python 3.9.12, pytest-7.1.1, pluggy-1.0.0
+rootdir: /build/source, configfile: pytest.ini
+...
+collected 653 items                                                            
+
+tests/test_anyset.py .....                                               [  0%]
+tests/test_cache.py ss....                                               [  1%]
+tests/test_command.py .......................                            [  5%]
+tests/test_delta.py .................................................... [ 13%]
+...................................                                      [ 18%]
+tests/test_diff_math.py ....                                             [ 19%]
+tests/test_diff_numpy.py ............                                    [ 20%]
+tests/test_diff_other.py .........                                       [ 22%]
+tests/test_diff_text.py ................................................ [ 29%]
+........................................................sss............. [ 40%]
+...................                                                      [ 43%]
+tests/test_diff_tree.py .............s                                   [ 45%]
+tests/test_distance.py ...............................F......            [ 51%]
+tests/test_hash.py ..................................................... [ 59%]
+...........................                                              [ 63%]
+tests/test_helper.py ...................................                 [ 69%]
+tests/test_ignore_order.py ............................................. [ 76%]
+..................                                                       [ 78%]
+tests/test_lfucache.py ....                                              [ 79%]
+tests/test_model.py .....................                                [ 82%]
+tests/test_operators.py ......                                           [ 83%]
+tests/test_path.py ............                                          [ 85%]
+tests/test_search.py ................................................... [ 93%]
+..........                                                               [ 94%]
+tests/test_serialization.py ..................................           [100%]
+
+=================================== FAILURES ===================================
+_ TestDeepDistance.test_get_numeric_types_distance[num11-num21-1-0.002707370659621624] _
+
+self = <tests.test_distance.TestDeepDistance object at 0x7fffce187fa0>
+num1 = datetime.datetime(2022, 5, 21, 14, 45, 15, 637294)
+num2 = datetime.datetime(2022, 8, 29, 14, 45, 15, 637297), max_ = 1
+expected = 0.002707370659621624
+
+    @pytest.mark.parametrize('num1, num2, max_, expected', [
+        (10, -10.1, .3, 0.3),
+        (datetime.datetime.utcnow(), datetime.datetime.utcnow() + datetime.timedelta(days=100), 1, 0.002707370659621624),
+        (1589703146.9556487, 1001589703146.9557, 1, 0.9968306702929068),
+        (datetime.time(10, 11), datetime.time(12, 11), .5, 0.0447093889716),
+        (datetime.timedelta(days=2), datetime.timedelta(12, 11), .5, 0.35714415626180646),
+        (datetime.date(2018, 1, 1), datetime.date(2020, 1, 10), 1, 0.0005013129787148886),
+    ])
+    def test_get_numeric_types_distance(self, num1, num2, max_, expected):
+        result = get_numeric_types_distance(num1, num2, max_)
+>       assert abs(expected - result) < 0.0001
+E       assert 0.00010097970492985468 < 0.0001
+E        +  where 0.00010097970492985468 = abs((0.002707370659621624 - 0.0026063909546917693))
+
+tests/test_distance.py:220: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_distance.py::TestDeepDistance::test_get_numeric_types_distance[num11-num21-1-0.002707370659621624]
+=================== 1 failed, 646 passed, 6 skipped in 8.28s ===================
+error: builder for '/nix/store/8mzicrff2qpz8bhqlx8rkw7pvnmpbpla-python3.9-deepdiff-5.7.0.drv' failed with exit code 1
+...
+```
+### Additional context
+The same build failed problem takes place in all of my devices.
+I first find this build failed problem two days ago.
+
+### Notify maintainers
+@Mic92
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.17.7-zen1, NixOS, 22.05 (Quokka), 22.05pre378063.1d7db1b9e4c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/173897
