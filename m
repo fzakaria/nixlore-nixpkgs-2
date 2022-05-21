@@ -1,41 +1,58 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cni-flannel-plugin: 1.0.0 -> 1.1.0
-Date: Sat, 21 May 2022 05:30:25 +0000
-Message-ID: <173841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cni-flannel-plugin: 1.0.0 -> 1.1.0
+Date: Sat, 21 May 2022 05:30:26 +0000
+Message-ID: <173841.patch.3c627fc5d37c@nixpkgs.nixlore.dev>
+In-Reply-To: <173841@nixpkgs.nixlore.dev>
+References: <173841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173841/commits/3c627fc5d37c8c77d33bf097131ee4c0f3c53230
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/flannel-io/cni-plugin/releases/tag/v1.1.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173841
-base-commit: 91c498f0f2505d6f1af5a0151312d282deba201b
+ pkgs/tools/networking/flannel/plugin.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/flannel/plugin.nix b/pkgs/tools/networking/flannel/plugin.nix
+index db55a3dfd04c..957d5415164e 100644
+--- a/pkgs/tools/networking/flannel/plugin.nix
++++ b/pkgs/tools/networking/flannel/plugin.nix
+@@ -2,16 +2,23 @@
+ 
+ buildGoModule rec {
+   pname = "cni-plugin-flannel";
+-  version = "1.0.0";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "flannel-io";
+     repo = "cni-plugin";
+     rev = "v${version}";
+-    sha256 = "sha256-zWxw4LZIlkT88yGTnxdupq7cUSacNRxPzzp01O9USDw=";
++    sha256 = "sha256-Rq1hVZazeF39YGiuuWC8adff3AhPsSLnnfVpGCaMqgc=";
+   };
+ 
+-  vendorSha256 = "sha256-zteMlrvRTVxOFlBy+z/qfiSii8+c8PMapwIsdbN+Aig=";
++  vendorSha256 = "sha256-ddwNJZzdyO/wEdy0C7Z8IoOWXY4jggcgIHxmRUGGf9s=";
++
++  ldflags = [
++    "-s" "-w"
++    "-X main.Version=${version}"
++    "-X main.Commit=${version}"
++    "-X main.Program=flannel"
++  ];
+ 
+   postInstall = ''
+     mv $out/bin/cni-plugin $out/bin/flannel
+@@ -22,7 +29,7 @@ buildGoModule rec {
+ 
+   installCheckPhase = ''
+     runHook preInstallCheck
+-    $out/bin/flannel 2>&1 | fgrep -q v$version
++    $out/bin/flannel 2>&1 | fgrep -q $version
+     runHook postInstallCheck
+   '';
+ 
