@@ -1,38 +1,41 @@
-From: "Hjdskes" <Hjdskes@users.noreply.github.com>
+From: "tssm" <tssm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.b2: init at 0.8.0
-Date: Sat, 21 May 2022 19:06:26 +0000
-Message-ID: <173796.c1133753423@nixpkgs.nixlore.dev>
-In-Reply-To: <173796@nixpkgs.nixlore.dev>
-References: <173796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovim: Pass CoreServices when building on darwin
+Date: Sat, 21 May 2022 19:09:49 +0000
+Message-ID: <173918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173796#issuecomment-1133753423
-X-GitHub-Login: Hjdskes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173918
+X-GitHub-Login: tssm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @zowoq! I'm not sure what I'm doing wrong, but trying to use this in my configuration with Nix Flakes I am running into this:
+###### Description of changes
 
-```
-╷
-│ Error: Failed to load plugin schemas
-│ 
-│ Error while loading schemas for plugin components: Failed to obtain provider schema: Could not load the schema for provider registry.terraform.io/backblaze/b2: failed to instantiate provider "registry.terraform.io/backblaze/b2" to
-│ obtain schema: Unrecognized remote plugin message: 
-│ 
-│ This usually means that the plugin is either invalid or simply
-│ needs to be recompiled to support the latest protocol...
-╵
-```
+Neovim doesn't build on macOS any more unless CoreServices is passed.
 
-I suspect it's a capitalization issue, as per:
+###### Things done
 
-```
- λ ls /nix/store/bhzpkwa0s8axr5nzqkmb0y2p6g0c0iih-terraform-1.2.0/libexec/terraform-providers/registry.terraform.io/
-Backblaze
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Notice that it's a capital B, whereas the registry url uses a small b.
-
-EDIT: my configuration is simply `pkgs.terraform.withPlugins (p: [ p.b2 ])`. This happens when I run `terraform apply`. `terraform init` works fine.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173918
+base-commit: 5e569985669ad3131088d506c3f697c66531190e
