@@ -1,48 +1,40 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] orangefs: pull upstream fix for -fno-common toolchains
-Date: Sun, 22 May 2022 17:34:26 +0000
-Message-ID: <174030.patch.b12c35dcf6a2@nixpkgs.nixlore.dev>
-In-Reply-To: <174030@nixpkgs.nixlore.dev>
-References: <174030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nautilus-open-any-terminal: 0.2.16 -> 0.3.0
+Date: Sun, 22 May 2022 17:34:30 +0000
+Message-ID: <174031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174030/commits/b12c35dcf6a26359f552e7f2085e1c761b16e4b8
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174031
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change upstream gcc-10 fails to build as:
+###### Description of changes
+[update](https://github.com/Stunkymonkey/nautilus-open-any-terminal/releases/tag/0.3.0)
 
-    ld: src/common/mgmt/pint-worker-external.po:(.data.rel.local+0x0): multiple definition of
-      `PINT_worker_external_impl'; src/common/mgmt/pint-mgmt.po:(.bss+0x20): first defined here
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/filesystems/orangefs/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/filesystems/orangefs/default.nix b/pkgs/tools/filesystems/orangefs/default.nix
-index f6a35437fb92..0b4ec481fc71 100644
---- a/pkgs/tools/filesystems/orangefs/default.nix
-+++ b/pkgs/tools/filesystems/orangefs/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, bison, flex, autoreconfHook
-+{ lib, stdenv, fetchurl, fetchpatch, bison, flex, autoreconfHook
- , openssl, db, attr, perl, tcsh
- } :
- 
-@@ -11,6 +11,15 @@ stdenv.mkDerivation rec {
-     sha256 = "0c2yla615j04ygclfavh8g5miqhbml2r0zs2c5mvkacf9in7p7sq";
-   };
- 
-+  patches = [
-+    # Pull upstream fix for -fno-common toolchains
-+    (fetchpatch {
-+      name = "fno-common.patch";
-+      url = "https://github.com/waltligon/orangefs/commit/f472beb50356bea657d1c32f1ca8a73e4718fd57.patch";
-+      sha256 = "0jaq1ffdxgymjciddsy8h8r87nwbif4v5yv4wd7jxysn25a0hdai";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ bison flex perl autoreconfHook ];
-   buildInputs = [ openssl db attr tcsh ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/174031
+base-commit: 88d05579ad237f42bf76801ccf0bcaf82a753f4e
