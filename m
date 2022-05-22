@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python310Packages.fontparts: 0.10.4 -> 0.10.5
-Date: Sun, 22 May 2022 22:10:55 +0000
-Message-ID: <174053.patch.02da75e7ae45@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] nixos/postfix: make postfix-setup RemainAfterExit
+Date: Sun, 22 May 2022 22:10:56 +0000
+Message-ID: <174053.patch.27530ba856d1@nixpkgs.nixlore.dev>
 In-Reply-To: <174053@nixpkgs.nixlore.dev>
 References: <174053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/02da75e7ae45a9316a9765ad807878aa08d065ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/27530ba856d1d5bbd064fcf17e1ab6e43ec6aa77
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fontparts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Otherwise, it wouldn't get restarted when a new system configuration
+was activatad, so the Postfix configuration wouldn't be updated.
 
-diff --git a/pkgs/development/python-modules/fontparts/default.nix b/pkgs/development/python-modules/fontparts/default.nix
-index 16d594eab04f..f394af315a19 100644
---- a/pkgs/development/python-modules/fontparts/default.nix
-+++ b/pkgs/development/python-modules/fontparts/default.nix
-@@ -6,13 +6,13 @@
+Fixes: fb2fa1b50fe ("nixos/postfix: pull setup into its own unit")
+---
+ nixos/modules/services/mail/postfix.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
+index da14b6eef7ed..de00c87b95a5 100644
+--- a/nixos/modules/services/mail/postfix.nix
++++ b/nixos/modules/services/mail/postfix.nix
+@@ -725,6 +725,7 @@ in
  
- buildPythonPackage rec {
-   pname = "fontParts";
--  version = "0.10.4";
-+  version = "0.10.5";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1ic453q86s5hsw8mxnclk1vr4qp69fd67gywhv23zqwz9a7kb7lh";
-+    sha256 = "sha256-VriGYcpd2uVDMXeF3DXGKCMRQ9pTjDkrUOt2YSUgd5M=";
-     extension = "zip";
-   };
- 
+       systemd.services.postfix-setup =
+         { description = "Setup for Postfix mail server";
++          serviceConfig.RemainAfterExit = true;
+           serviceConfig.Type = "oneshot";
+           script = ''
+             # Backwards compatibility
