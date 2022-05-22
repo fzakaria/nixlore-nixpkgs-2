@@ -1,69 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.embrace: disable on older Python releases
-Date: Sun, 22 May 2022 09:20:06 +0000
-Message-ID: <173966.patch.18c617fb3692@nixpkgs.nixlore.dev>
-In-Reply-To: <173966@nixpkgs.nixlore.dev>
-References: <173966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.yappi. 1.3.3 -> 1.3.5
+Date: Sun, 22 May 2022 09:26:50 +0000
+Message-ID: <173965.c1133854909@nixpkgs.nixlore.dev>
+In-Reply-To: <173965@nixpkgs.nixlore.dev>
+References: <173965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173966/commits/18c617fb3692c5d176ea1579e2adc33a74b39329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173965#issuecomment-1133854909
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/embrace/default.nix        | 31 +++++++++++++++----
- 1 file changed, 25 insertions(+), 6 deletions(-)
+Result of `nixpkgs-review pr 173965` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/embrace/default.nix b/pkgs/development/python-modules/embrace/default.nix
-index 9b80c5d689b1..c342c9be5a0b 100644
---- a/pkgs/development/python-modules/embrace/default.nix
-+++ b/pkgs/development/python-modules/embrace/default.nix
-@@ -1,21 +1,40 @@
--{ stdenv, lib, buildPythonPackage, fetchFromSourcehut,
--  sqlparse, wrapt, pytestCheckHook }:
-+{ lib
-+, stdenv
-+, buildPythonPackage
-+, fetchFromSourcehut
-+, pytestCheckHook
-+, pythonOlder
-+, sqlparse
-+, wrapt
-+}:
- 
- buildPythonPackage rec {
-   pname = "embrace";
-   version = "4.1.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromSourcehut {
-     vc = "hg";
-     owner = "~olly";
-     repo = "embrace-sql";
-     rev = "v${version}-release";
--    sha256 = "sha256-R6Ug4f8KFZNzaNWqWZkLvOwtsawCuerzvHlysr7bd6M=";
-+    hash = "sha256-R6Ug4f8KFZNzaNWqWZkLvOwtsawCuerzvHlysr7bd6M=";
-   };
- 
--  propagatedBuildInputs = [ sqlparse wrapt ];
--  checkInputs = [ pytestCheckHook ];
--  pythonImportsCheck = [ "embrace" ];
-+  propagatedBuildInputs = [
-+    sqlparse
-+    wrapt
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "embrace"
-+  ];
- 
-   # Some test for hot-reload fails on Darwin, but the rest of the library
-   # should remain usable. (https://todo.sr.ht/~olly/embrace-sql/4)
+  3 packages built:
+
+- python310Packages.yappi
+- python39Packages.yappi
+- tribler
