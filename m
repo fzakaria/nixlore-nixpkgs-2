@@ -1,55 +1,15 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freetype: patch for multiple CVEs
-Date: Sun, 22 May 2022 13:41:13 +0000
-Message-ID: <173991.patch.c5ee24a8949b@nixpkgs.nixlore.dev>
-In-Reply-To: <173991@nixpkgs.nixlore.dev>
-References: <173991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyskyqremote: 0.3.11 -> 0.3.12
+Date: Sun, 22 May 2022 13:41:19 +0000
+Message-ID: <173983.merged.1653226879@nixpkgs.nixlore.dev>
+In-Reply-To: <173983@nixpkgs.nixlore.dev>
+References: <173983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173991/commits/c5ee24a8949bfa23eccfbb938f735f4d97e988f8
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173983
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes:
-
-- CVE-2022-27404
-- CVE-2022-27405
-- CVE-2022-27406
----
- pkgs/development/libraries/freetype/default.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/freetype/default.nix b/pkgs/development/libraries/freetype/default.nix
-index 6c66561f29f2..79f21f3f7d35 100644
---- a/pkgs/development/libraries/freetype/default.nix
-+++ b/pkgs/development/libraries/freetype/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl
-+{ lib, stdenv, fetchurl, fetchpatch
- , buildPackages, pkgsHostHost
- , pkg-config, which, makeWrapper
- , zlib, bzip2, libpng, gnumake, glib
-@@ -27,6 +27,21 @@ stdenv.mkDerivation rec {
-     ++ lib.optional (!stdenv.isLinux) gnumake;
- 
-   patches = [
-+    (fetchpatch {
-+      name = "CVE-2022-27404.patch";
-+      url = "https://gitlab.freedesktop.org/freetype/freetype/-/commit/53dfdcd8198d2b3201a23c4bad9190519ba918db.patch";
-+      sha256 = "185yj99i38iwzfl8yg1bkv2xc3ij0vwdh0wc592jl4jj1251n7yi";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-27405.patch";
-+      url = "https://gitlab.freedesktop.org/freetype/freetype/-/commit/22a0cccb4d9d002f33c1ba7a4b36812c7d4f46b5.patch";
-+      sha256 = "1lxkhk55r3pr8ixh0a39ip95296ln5xfavg071z6g8sshjw2l8wn";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-27406.patch";
-+      url = "https://gitlab.freedesktop.org/freetype/freetype/-/commit/0c2bdb01a2e1d24a3e592377a6d0822856e10df2.patch";
-+      sha256 = "18l10xmyrwjaiygnl15d2l130va9g8xw37wazc3wc8j004akq2rv";
-+    })
-     ./enable-table-validation.patch
-   ] ++ lib.optional useEncumberedCode ./enable-subpixel-rendering.patch;
- 
+Merged into master as 7283d3942f7947949a131cfa81e5fd0688af3de3.
