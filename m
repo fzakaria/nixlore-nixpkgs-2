@@ -1,8 +1,8 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xedit: fix build on darwin
-Date: Sun, 22 May 2022 19:42:06 +0000
-Message-ID: <167634.closed.1653248526@nixpkgs.nixlore.dev>
+Date: Sun, 22 May 2022 19:42:16 +0000
+Message-ID: <167634.reopened.1653248536@nixpkgs.nixlore.dev>
 In-Reply-To: <167634@nixpkgs.nixlore.dev>
 References: <167634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
