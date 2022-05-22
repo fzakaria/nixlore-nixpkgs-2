@@ -1,13 +1,13 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] inkscape: 1.1.2 -> 1.2
-Date: Sun, 22 May 2022 18:55:16 +0000
-Message-ID: <173184.rc878911488@nixpkgs.nixlore.dev>
+Date: Sun, 22 May 2022 19:22:05 +0000
+Message-ID: <173184.rc878914497@nixpkgs.nixlore.dev>
 In-Reply-To: <173184.rc873205974@nixpkgs.nixlore.dev>
 References: <173184@nixpkgs.nixlore.dev> <173184.rc873205974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173184#discussion_r878911488
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173184#discussion_r878914497
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "inkscape";
 > +    rev = "dc2aedaf03f19bd890529a9e4720a02465fa1b6c";
 
-The [official tarball](https://media.inkscape.org/dl/resources/file/inkscape-1.2_2022-05-15_dc2aedaf03.tar.xz) linked from the [release page](https://inkscape.org/release/inkscape-1.2/) comes with submodules included.
+Updated.
