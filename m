@@ -1,58 +1,44 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cifs-utils: 6.14 -> 6.15
-Date: Sun, 22 May 2022 17:32:05 +0000
-Message-ID: <174029.patch.6322d6be3ae1@nixpkgs.nixlore.dev>
-In-Reply-To: <174029@nixpkgs.nixlore.dev>
-References: <174029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] orangefs: pull upstream fix for -fno-common toolchains
+Date: Sun, 22 May 2022 17:34:25 +0000
+Message-ID: <174030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174029/commits/6322d6be3ae19dfa1474ef2dbc5968487d03c92e
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174030
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.samba.org/archive/samba-technical/2022-April/137335.html
----
- pkgs/os-specific/linux/cifs-utils/default.nix | 22 +++----------------
- 1 file changed, 3 insertions(+), 19 deletions(-)
+Without the change upstream gcc-10 fails to build as:
 
-diff --git a/pkgs/os-specific/linux/cifs-utils/default.nix b/pkgs/os-specific/linux/cifs-utils/default.nix
-index e4635a915efb..ba790f2eaca4 100644
---- a/pkgs/os-specific/linux/cifs-utils/default.nix
-+++ b/pkgs/os-specific/linux/cifs-utils/default.nix
-@@ -1,31 +1,15 @@
--{ stdenv, lib, fetchurl, fetchpatch, autoreconfHook, docutils, pkg-config
-+{ stdenv, lib, fetchurl, autoreconfHook, docutils, pkg-config
- , libkrb5, keyutils, pam, talloc, python3 }:
- 
- stdenv.mkDerivation rec {
-   pname = "cifs-utils";
--  version = "6.14";
-+  version = "6.15";
- 
-   src = fetchurl {
-     url = "mirror://samba/pub/linux-cifs/cifs-utils/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-ZgnoB0tUISlf8BKjHwLM2aBYQVxhnIE2Lrt4jb8HVrg=";
-+    sha256 = "sha256-p7aUDpMlDBZ2pvpmturZG3jNQ6X+6ZzEYkWci5zx5vQ=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      # Fix buffer-overflow in handling of ip= parameter in mount.cifs
--      # https://www.openwall.com/lists/oss-security/2022/04/27/5
--      name = "CVE-2022-27239.patch";
--      url = "https://github.com/piastry/cifs-utils/commit/007c07fd91b6d42f8bd45187cf78ebb06801139d.patch";
--      sha256 = "sha256-3uoHso2q17r2bcEW+ZjYUWsW4OIGYA7kxYZxQQy0JOg=";
--    })
--    (fetchpatch {
--      # Fix disclosure of invalid credential configuration in verbose mode
--      name = "CVE-2022-29869.patch";
--      url = "https://github.com/piastry/cifs-utils/commit/8acc963a2e7e9d63fe1f2e7f73f5a03f83d9c379.patch";
--      sha256 = "sha256-MjfreeL1ME550EYK9LPOUAAjIk1BoMGfb+pQe3A1bz8=";
--    })
--  ];
--
-   nativeBuildInputs = [ autoreconfHook docutils pkg-config ];
- 
-   buildInputs = [ libkrb5 keyutils pam talloc python3 ];
+    ld: src/common/mgmt/pint-worker-external.po:(.data.rel.local+0x0): multiple definition of
+      `PINT_worker_external_impl'; src/common/mgmt/pint-mgmt.po:(.bss+0x20): first defined here
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174030
+base-commit: 88d05579ad237f42bf76801ccf0bcaf82a753f4e
