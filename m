@@ -1,46 +1,49 @@
-From: "linsui" <linsui555@gmail.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] amberol: 0.6.2 - > 0.6.3
-Date: Sun, 22 May 2022 22:10:25 +0000
-Message-ID: <174053.patch.d397ef001030@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] clash: 1.10.0 -> 1.10.6
+Date: Sun, 22 May 2022 22:10:26 +0000
+Message-ID: <174053.patch.896efa265c4c@nixpkgs.nixlore.dev>
 In-Reply-To: <174053@nixpkgs.nixlore.dev>
 References: <174053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/d397ef0010303eba110ff3a352f4434104a99536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/896efa265c4cde8a78c21af066be38f77ce2a84d
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/amberol/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/clash/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/audio/amberol/default.nix b/pkgs/applications/audio/amberol/default.nix
-index 615a79644252..4f4b79b62006 100644
---- a/pkgs/applications/audio/amberol/default.nix
-+++ b/pkgs/applications/audio/amberol/default.nix
-@@ -19,20 +19,20 @@
+diff --git a/pkgs/tools/networking/clash/default.nix b/pkgs/tools/networking/clash/default.nix
+index c73e487904ef..d3125d13adab 100644
+--- a/pkgs/tools/networking/clash/default.nix
++++ b/pkgs/tools/networking/clash/default.nix
+@@ -2,21 +2,19 @@
  
- stdenv.mkDerivation rec {
-   pname = "amberol";
--  version = "0.6.2";
-+  version = "0.6.3";
+ buildGoModule rec {
+   pname = "clash";
+-  version = "1.10.0";
++  version = "1.10.6";
  
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
+   src = fetchFromGitHub {
+     owner = "Dreamacro";
      repo = pname;
-     rev = version;
--    hash = "sha256-cY4VZRtmDrIgjHa5pMOVO+lpPU+VHhLonpwTxKn834M=";
-+    hash = "sha256-KV3nYJbLaQxpMpC7aCzfpNMe9bYpZKrdoOtYA++eC74=";
+     rev = "v${version}";
+-    sha256 = "sha256-cAJjW+NzG48HcDRx12LLdj8VYyIroL+GWqrUrpHOOIk=";
++    sha256 = "sha256-v9MUMgHIpHDUEmB5vXOIOkSriX+PCPtiiHHB4H5FeMw=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-z3R2UG31s7lV6c+dNChMvzimXfPbxDvuOL+Nduxwawg=";
-+    hash = "sha256-UjHL/5iVht2jPnOiYjoIKWJdvwQQkNuKfF8rpi48j3c=";
-   };
+-  vendorSha256 = "sha256-hE2MgjaVme+4vG7+rmJXfjycd3N2R6cA5iSUUTFcQXE=";
++  vendorSha256 = "sha256-egbXCRmC862tctapMUWTcNej1g6a9wCt2JIC9DSEP6k=";
  
-   postPatch = ''
+-  postPatch = ''
+-    # Do not build testing suit
+-    rm -rf ./test
+-  '';
++  # Do not build testing suit
++  excludedPackages = [ "./test" ];
+ 
+   CGO_ENABLED = 0;
+ 
