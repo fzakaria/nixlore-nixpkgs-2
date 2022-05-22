@@ -1,41 +1,107 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] box64: init at 0.1.8
-Date: Sun, 22 May 2022 13:28:36 +0000
-Message-ID: <173987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] box64: init at 0.1.8
+Date: Sun, 22 May 2022 13:28:37 +0000
+Message-ID: <173987.patch.ba114c44650d@nixpkgs.nixlore.dev>
+In-Reply-To: <173987@nixpkgs.nixlore.dev>
+References: <173987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173987/commits/ba114c44650d42f10cec28080c1de96866342b65
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Init for x86_64 emulator on aarch64 systems. Fixes #173686
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Robert Schütz <github@dotlambda.de>
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173987
-base-commit: d91c644006b5bf62f76e12ed2a293be4b6957b9f
+ pkgs/applications/emulators/box64/default.nix | 66 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/applications/emulators/box64/default.nix
+
+diff --git a/pkgs/applications/emulators/box64/default.nix b/pkgs/applications/emulators/box64/default.nix
+new file mode 100644
+index 000000000000..e383333c4208
+--- /dev/null
++++ b/pkgs/applications/emulators/box64/default.nix
+@@ -0,0 +1,66 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, python3
++}:
++
++stdenv.mkDerivation rec {
++  pname = "box64";
++  version = "0.1.8";
++
++  src = fetchFromGitHub {
++    owner = "ptitSeb";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-6k8Enbafnj19ATtgmw8W7LxtRpM3Ousj1bpZbbtq8TM=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    python3
++  ];
++
++  cmakeFlags = [
++    "-DNOGIT=1"
++  ] ++ (
++    if stdenv.hostPlatform.system == "aarch64-linux" then
++      [
++        "-DARM_DYNAREC=ON"
++      ]
++    else [
++      "-DLD80BITS=1"
++      "-DNOALIGN=1"
++    ]
++  );
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm 0755 box64 "$out/bin/box64"
++    runHook postInstall
++  '';
++
++  doCheck = true;
++
++  checkPhase = ''
++    runHook preCheck
++    ctest
++    runHook postCheck
++  '';
++
++  doInstallCheck = true;
++
++  installCheckPhase = ''
++    runHook preInstallCheck
++    $out/bin/box64 -v
++    runHook postInstallCheck
++  '';
++
++  meta = with lib; {
++    homepage = "https://box86.org/";
++    description = "Lets you run x86_64 Linux programs on non-x86_64 Linux systems";
++    license = licenses.mit;
++    maintainers = with maintainers; [ gador ];
++    platforms = [ "x86_64-linux" "aarch64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6707508cc04f..ad504ae775eb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1255,6 +1255,8 @@ with pkgs;
+     wxGTK = wxGTK30;
+   };
+ 
++  box64 = callPackage ../applications/emulators/box64 { };
++
+   caprice32 = callPackage ../applications/emulators/caprice32 { };
+ 
+   ccemux = callPackage ../applications/emulators/ccemux { };
