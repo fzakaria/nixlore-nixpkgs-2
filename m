@@ -1,19 +1,15 @@
-From: "Alexnortung" <Alexnortung@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Session crashes at launch
-Date: Sun, 22 May 2022 14:57:29 +0000
-Message-ID: <174002.c1133913922@nixpkgs.nixlore.dev>
-In-Reply-To: <174002@nixpkgs.nixlore.dev>
-References: <174002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] box64: init at 0.1.8
+Date: Sun, 22 May 2022 14:59:22 +0000
+Message-ID: <173987.c1133914292@nixpkgs.nixlore.dev>
+In-Reply-To: <173987@nixpkgs.nixlore.dev>
+References: <173987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174002#issuecomment-1133913922
-X-GitHub-Login: Alexnortung
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173987#issuecomment-1133914292
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pretty sure this is an upstream bug.
-I had the same issue, I made it work again by deleting sessions `.config` folder (`~/.config/Session`).
-This will log you out so make sure you have saved your recovery phrase first.
-
-Let me know if it works.
+I doubt it's meant to run on aarch64-darwin, since the M1 option targets Asahi Linux (aarch64-linux).
