@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gramps: 5.1.4 -> 5.1.5
-Date: Sat, 21 May 2022 12:46:59 +0000
-Message-ID: <167234.c1133628599@nixpkgs.nixlore.dev>
-In-Reply-To: <167234@nixpkgs.nixlore.dev>
-References: <167234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lndconnect: 0.2.0 -> 0.2.1
+Date: Sun, 22 May 2022 00:52:08 +0000
+Message-ID: <167117.merged.1653180728@nixpkgs.nixlore.dev>
+In-Reply-To: <167117@nixpkgs.nixlore.dev>
+References: <167117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167234#issuecomment-1133628599
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167117
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased
+Merged into master as 01304b6928c1362106b2ae242514e4111b64bb00.
