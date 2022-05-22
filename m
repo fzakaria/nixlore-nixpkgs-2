@@ -1,45 +1,45 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] panotools: 2.9.20 -> 2.9.21
-Date: Sun, 22 May 2022 17:05:39 +0000
-Message-ID: <174022.patch.c3182eace3fe@nixpkgs.nixlore.dev>
-In-Reply-To: <174022@nixpkgs.nixlore.dev>
-References: <174022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oonf-olsrd2: add -fcommon workaround
+Date: Sun, 22 May 2022 17:08:37 +0000
+Message-ID: <174023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174022/commits/c3182eace3fe93b30e4e245254bd0503c6bd183f
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174023
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-33293
+Workaround build failure on -fno-common toolchains like upstream
+gcc-10. Otherwise build fails as:
 
-https://sourceforge.net/projects/panotools/files/libpano13/libpano13-2.9.21/
+    ld: CMakeFiles/oonf_dlep_proxy.dir/router/dlep_router_session.c.o:(.bss+0x0):
+      multiple definition of `LOG_DLEP_ROUTER'; CMakeFiles/oonf_dlep_proxy.dir/router/dlep_router.c.o:(.bss+0x0): first defined here
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/graphics/panotools/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/graphics/panotools/default.nix b/pkgs/applications/graphics/panotools/default.nix
-index 52351fab4ce5..dbc5b973fe9c 100644
---- a/pkgs/applications/graphics/panotools/default.nix
-+++ b/pkgs/applications/graphics/panotools/default.nix
-@@ -1,15 +1,16 @@
--{ fetchurl, lib, stdenv, libjpeg, libpng, libtiff, perl }:
-+{ fetchurl, lib, stdenv, libjpeg, libpng, libtiff, perl, cmake }:
- 
- stdenv.mkDerivation rec {
-   pname = "libpano13";
--  version = "2.9.20";
-+  version = "2.9.21";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/panotools/${pname}-${version}.tar.gz";
--    sha256 = "12cv4886l1czfjwy7k6ipgf3zjksgwhdjzr2s9fdg33vqcv2hlrv";
-+    sha256 = "sha256-eeWhRSGZMF4pYUYnIO9ZQRUnecEnxblvw0DSSS5jNZA=";
-   };
- 
-   buildInputs = [ perl libjpeg libpng libtiff ];
-+  nativeBuildInputs = [ cmake ];
- 
-   # one of the tests succeeds on my machine but fails on Hydra (no idea why)
-   #doCheck = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/174023
+base-commit: 88d05579ad237f42bf76801ccf0bcaf82a753f4e
