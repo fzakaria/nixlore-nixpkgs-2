@@ -1,27 +1,27 @@
-From: "waldheinz" <waldheinz@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: fix systemd-boot-builder dowgrade to fail
-Date: Sun, 22 May 2022 08:51:05 +0000
-Message-ID: <172849.rc878824952@nixpkgs.nixlore.dev>
-In-Reply-To: <172849.rc878217471@nixpkgs.nixlore.dev>
-References: <172849@nixpkgs.nixlore.dev> <172849.rc878217471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: make static binaries not depend on Nix store paths
+Date: Sun, 22 May 2022 09:34:08 +0000
+Message-ID: <172892.rc878830449@nixpkgs.nixlore.dev>
+In-Reply-To: <172892.rc878754018@nixpkgs.nixlore.dev>
+References: <172892@nixpkgs.nixlore.dev> <172892.rc878754018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172849#discussion_r878824952
-X-GitHub-Login: waldheinz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172892#discussion_r878830449
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-> @@ -244,26 +258,26 @@ def main() -> None:
+> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+> @@ -43,7 +43,17 @@ stdenv.mkDerivation rec {
 > [...]
-> +            raise Exception("could not determine systemd-boot version")
-> +
-> +        sdboot_version = sdboot_version_match.group(2)
-> +        systemd_version = systemd_version_match.group(1)
-> +
-> +        if should_update(sdboot_version, systemd_version):
-> +            print("updating systemd-boot from %s to %s" % (sdboot_version, systemd_version))
->              subprocess.check_call(["@systemd@/bin/bootctl", "--path=@efiSysMountPoint@", "update"])
+>        "--enable-sp-funcs"
+>        "--enable-term-driver"
+> -    ];
+> +  ] ++ lib.optionals (stdenv.hostPlatform.isUnix && stdenv.hostPlatform.isStatic) [
+> +      # For static binaries, the point is to have a standalone binary with
+> +      # minimum dependencies. So here we make sure that binaries using this
+> +      # package won't depend on a terminfo database located in the Nix store.
+> +      "--with-terminfo-dirs=${lib.concatStringsSep ":" [
 
-I added an `else` case to inform the user the script chose to not update `systemd-boot`. I struggled a bit to find a wording that includes both, the installed and available version which is not too awkward. I hope it's ok this way.
+If the system terminfo directory is always searched then you can disregard my comment.
