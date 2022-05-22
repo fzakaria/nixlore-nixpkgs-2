@@ -1,17 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Alexnortung" <Alexnortung@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] session-desktop-appimage: 1.8.4 -> 1.8.6
-Date: Sun, 22 May 2022 15:26:39 +0000
-Message-ID: <174004.r980987888@nixpkgs.nixlore.dev>
-In-Reply-To: <174004@nixpkgs.nixlore.dev>
-References: <174004@nixpkgs.nixlore.dev>
+Subject: Re: Session crashes at launch
+Date: Sun, 22 May 2022 15:28:43 +0000
+Message-ID: <174002.c1133920198@nixpkgs.nixlore.dev>
+In-Reply-To: <174002@nixpkgs.nixlore.dev>
+References: <174002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174004#pullrequestreview-980987888
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174002#issuecomment-1133920198
+X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+I am not using wayland so I would not be able to test it right now.
+Also I don't feel like I have time to add it right now, but feel free to add it in a PR :)
