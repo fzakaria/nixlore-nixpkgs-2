@@ -1,46 +1,33 @@
-From: "linsui" <linsui555@gmail.com>
+From: "Paul-Nicolas Madelaine" <pnm@pnm.tf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] amberol: 0.6.1 -> 0.6.2
-Date: Sun, 22 May 2022 22:09:51 +0000
-Message-ID: <174053.patch.7e4ecdb319e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] amaranth: patch out use of deprecated jinja2 function
+Date: Sun, 22 May 2022 22:09:52 +0000
+Message-ID: <174053.patch.b32208c32c58@nixpkgs.nixlore.dev>
 In-Reply-To: <174053@nixpkgs.nixlore.dev>
 References: <174053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/7e4ecdb319e3609651a98fe82f49de2d7cf230c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/b32208c32c584bdcabc96c9a087419d550bd18b9
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/amberol/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/amaranth/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/audio/amberol/default.nix b/pkgs/applications/audio/amberol/default.nix
-index c0b90592cd24..615a79644252 100644
---- a/pkgs/applications/audio/amberol/default.nix
-+++ b/pkgs/applications/audio/amberol/default.nix
-@@ -19,20 +19,20 @@
+diff --git a/pkgs/development/python-modules/amaranth/default.nix b/pkgs/development/python-modules/amaranth/default.nix
+index 99fe555e3f3d..938b44202b9b 100644
+--- a/pkgs/development/python-modules/amaranth/default.nix
++++ b/pkgs/development/python-modules/amaranth/default.nix
+@@ -57,6 +57,10 @@ buildPythonPackage rec {
+     substituteInPlace setup.py \
+       --replace "Jinja2~=2.11" "Jinja2>=2.11" \
+       --replace "pyvcd~=0.2.2" "pyvcd"
++
++    # jinja2.contextfunction was removed in jinja2 v3.1
++    substituteInPlace amaranth/build/plat.py \
++      --replace "@jinja2.contextfunction" "@jinja2.pass_context"
+   '';
  
- stdenv.mkDerivation rec {
-   pname = "amberol";
--  version = "0.6.1";
-+  version = "0.6.2";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = pname;
-     rev = version;
--    hash = "sha256-mbRBLhnALPFoHwvx05o0lH5Ld4BN+hPY2OyajgTFsek=";
-+    hash = "sha256-cY4VZRtmDrIgjHa5pMOVO+lpPU+VHhLonpwTxKn834M=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-/5AHwbolEWsj3ChLFJxQaccfookEGvSSkehw0THYnSE=";
-+    hash = "sha256-z3R2UG31s7lV6c+dNChMvzimXfPbxDvuOL+Nduxwawg=";
-   };
- 
-   postPatch = ''
+   pythonImportsCheck = [ "amaranth" ];
