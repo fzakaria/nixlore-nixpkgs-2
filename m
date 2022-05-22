@@ -1,33 +1,33 @@
 From: "techknowlogick" <techknowlogick@gitea.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] nomad_1_1: 1.1.12 -> 1.1.14
-Date: Sun, 22 May 2022 22:09:48 +0000
-Message-ID: <174053.patch.a369c390b7db@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] nomad_1_2: 1.2.7 -> 1.2.8
+Date: Sun, 22 May 2022 22:09:49 +0000
+Message-ID: <174053.patch.829459e679ab@nixpkgs.nixlore.dev>
 In-Reply-To: <174053@nixpkgs.nixlore.dev>
 References: <174053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/a369c390b7db90c33ab66bcf9323a672b0f3eed3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/829459e679ab98139d0be7f89f50d42dad07fbb8
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/nomad/1.1.nix | 6 +++---
+ pkgs/applications/networking/cluster/nomad/1.2.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/nomad/1.1.nix b/pkgs/applications/networking/cluster/nomad/1.1.nix
-index bbc1dc9949bb..aa5d723b70c8 100644
---- a/pkgs/applications/networking/cluster/nomad/1.1.nix
-+++ b/pkgs/applications/networking/cluster/nomad/1.1.nix
+diff --git a/pkgs/applications/networking/cluster/nomad/1.2.nix b/pkgs/applications/networking/cluster/nomad/1.2.nix
+index a45d5b2e98d9..c888581ae4d8 100644
+--- a/pkgs/applications/networking/cluster/nomad/1.2.nix
++++ b/pkgs/applications/networking/cluster/nomad/1.2.nix
 @@ -6,7 +6,7 @@
  
  callPackage ./generic.nix {
    inherit buildGoModule nvidia_x11 nvidiaGpuSupport;
--  version = "1.1.12";
--  sha256 = "19y52sn4qz0vx9s188nf7rkr7y2cbq6h33l98sr4w85kmainn86s";
--  vendorSha256 = "0p582y2q6zpyn7vmv1p8p8r2gbh786pqc6lpipgr7rpxbnxf5v4b";
-+  version = "1.1.14";
-+  sha256 = "0jzcmv6kw555lz7mrm673qgjfmzm4pznibbz9qn3w1jj4x9ddncy";
-+  vendorSha256 = "04nyd37viz521qb3frcy39alha0bpx029cy3kswldhh7wbyp7284";
+-  version = "1.2.7";
+-  sha256 = "13whyjl0shr00mn46f361ybz90zwkiyab9ygcs0hrs75lgvkmfm9";
+-  vendorSha256 = "177gv0h8bhxd5j78sf4is86zzq8xl9schg1hbyh0hmwg4whhqm8a";
++  version = "1.2.8";
++  sha256 = "11yn8g9wsdb35q97wn5vy93kgbn5462k0a33wxlfdz14i5h00yj8";
++  vendorSha256 = "06wyfnlm37qjvd1pwzygflfpcp9p52f61wgi6pb9l7hnqy2ph6j5";
  }
