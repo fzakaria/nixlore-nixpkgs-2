@@ -1,68 +1,17 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "aaschmid" <aaschmid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_ocamlPackages.sedlex:_2.4_=E2=86=92_2.5?=
-Date: Sun, 22 May 2022 18:43:08 +0000
-Message-ID: <174035.patch.138f2534513c@nixpkgs.nixlore.dev>
-In-Reply-To: <174035@nixpkgs.nixlore.dev>
-References: <174035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colima: embed version and git revision
+Date: Sun, 22 May 2022 18:59:16 +0000
+Message-ID: <173914.r981007014@nixpkgs.nixlore.dev>
+In-Reply-To: <173914@nixpkgs.nixlore.dev>
+References: <173914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174035/commits/138f2534513cc0449d9524773476f9fa0aad2431
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173914#pullrequestreview-981007014
+X-GitHub-Login: aaschmid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/sedlex/default.nix           | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/ocaml-modules/sedlex/default.nix b/pkgs/development/ocaml-modules/sedlex/default.nix
-index 9f4badbc7cad..0a18424acac2 100644
---- a/pkgs/development/ocaml-modules/sedlex/default.nix
-+++ b/pkgs/development/ocaml-modules/sedlex/default.nix
-@@ -8,38 +8,34 @@
- , uchar
- }:
- 
--if lib.versionOlder ocaml.version "4.08"
--then throw "sedlex is not available for OCaml ${ocaml.version}"
--else
--
- let
--  unicodeVersion = "13.0.0";
-+  unicodeVersion = "14.0.0";
-   baseUrl = "https://www.unicode.org/Public/${unicodeVersion}";
- 
-   DerivedCoreProperties = fetchurl {
-     url = "${baseUrl}/ucd/DerivedCoreProperties.txt";
--    sha256 = "0j12x112cd8fpgazkc8izxnhhpia44p1m36ff8yapslxndcmzm55";
-+    sha256 = "sha256:1g77s8g9443dd92f82pbkim7rk51s7xdwa3mxpzb1lcw8ryxvvg3";
-   };
-   DerivedGeneralCategory = fetchurl {
-     url = "${baseUrl}/ucd/extracted/DerivedGeneralCategory.txt";
--    sha256 = "0w6mkz4w79k23bnmwgfxc4yqc2ypv8ilrjn6nk25hrafksbg00j5";
-+    sha256 = "sha256:080l3bwwppm7gnyga1hzhd07b55viklimxpdsx0fsxhr8v47krnd";
-   };
-   PropList = fetchurl {
-     url = "${baseUrl}/ucd/PropList.txt";
--    sha256 = "1ks0585wimygbk2wqi9hqg8gyl25iffvdad5vya1zgsxs8z5lns8";
-+    sha256 = "sha256:08k75jzl7ws9l3sm1ywsj24qa4qvzn895wggdpp5nyj1a2wgvpbb";
-   };
- in
- buildDunePackage rec {
-   pname = "sedlex";
--  version = "2.4";
-+  version = "2.5";
- 
--  useDune2 = true;
-+  minimalOCamlVersion = "4.08";
- 
-   src = fetchFromGitHub {
-     owner = "ocaml-community";
-     repo = "sedlex";
-     rev = "v${version}";
--    sha256 = "13g8az4zqg6hrnxmy3qrasslppzlag13dd1dsr8vlpg2vpfmfv6i";
-+    sha256 = "sha256:062a5dvrzvb81l3a9phljrhxfw9nlb61q341q0a6xn65hll3z2wy";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: aaschmid <aaschmid@users.noreply.github.com>
