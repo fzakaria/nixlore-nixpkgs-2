@@ -1,32 +1,23 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.custom-ca: fix meta evaluation
-Date: Sun, 22 May 2022 13:58:53 +0000
-Message-ID: <173996.patch.bf1aabe3c1b1@nixpkgs.nixlore.dev>
-In-Reply-To: <173996@nixpkgs.nixlore.dev>
-References: <173996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: enable strictDeps in bootstrap packages
+Date: Sun, 22 May 2022 14:02:17 +0000
+Message-ID: <173909.rc878867881@nixpkgs.nixlore.dev>
+In-Reply-To: <173909.rc878863113@nixpkgs.nixlore.dev>
+References: <173909@nixpkgs.nixlore.dev> <173909.rc878863113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173996/commits/bf1aabe3c1b1ca19e8c2f1ef60338b3b4683a77e
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173909#discussion_r878867881
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test case: nix eval -f. nixosTests.custom-ca.firefox.meta
----
- nixos/tests/custom-ca.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+> @@ -104,8 +104,6 @@ let
+>  
+>    version = with sourceVersion; "${major}.${minor}.${patch}${suffix}";
+>  
+> -  strictDeps = true;
+> -
 
-diff --git a/nixos/tests/custom-ca.nix b/nixos/tests/custom-ca.nix
-index 8e91bd3eead2..73e47c3c9d0d 100644
---- a/nixos/tests/custom-ca.nix
-+++ b/nixos/tests/custom-ca.nix
-@@ -11,6 +11,8 @@
- with import ../lib/testing-python.nix { inherit system pkgs; };
- 
- let
-+  inherit (pkgs) lib;
-+
-   makeCert = { caName, domain }: pkgs.runCommand "example-cert"
-   { buildInputs = [ pkgs.gnutls ]; }
-   ''
+OK
