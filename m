@@ -1,38 +1,42 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] miranda: add -fcommon workaround
-Date: Sun, 22 May 2022 22:10:53 +0000
-Message-ID: <174053.patch.24241c7dedf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] solr: remove maintainer, mark as vulnerable
+Date: Sun, 22 May 2022 22:10:54 +0000
+Message-ID: <174053.patch.eb270e849c5e@nixpkgs.nixlore.dev>
 In-Reply-To: <174053@nixpkgs.nixlore.dev>
 References: <174053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/24241c7dedf37e4fb0560850849bb1e5cede8adc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/eb270e849c5e3d2868816e12f4498304f1a23fb6
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Workaround build failure on -fno-common toolchains like upstream
-gcc-10. Otherwise build fails as:
+The solr update in #161875 has gone nowhere sofar, while multiple CVEs
+are lingering, which makes this a prime candidate to mark insecure.
 
-    ld: types.o:(.bss+0x11b0): multiple definition of `current_file'; y.tab.o:(.bss+0x70): first defined here
+The maintainer has indicated they wanted to remove themself, which has
+not happened yet, so this takes care of that.
+
+https://github.com/NixOS/nixpkgs/pull/161875#issuecomment-1058025102
 ---
- pkgs/development/compilers/miranda/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/servers/search/solr/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/miranda/default.nix b/pkgs/development/compilers/miranda/default.nix
-index 7b29699f151d..332f3d83e263 100644
---- a/pkgs/development/compilers/miranda/default.nix
-+++ b/pkgs/development/compilers/miranda/default.nix
-@@ -52,6 +52,11 @@ stdenv.mkDerivation rec {
-     })
-   ];
+diff --git a/pkgs/servers/search/solr/default.nix b/pkgs/servers/search/solr/default.nix
+index 479a7616ae15..a3b75134107b 100644
+--- a/pkgs/servers/search/solr/default.nix
++++ b/pkgs/servers/search/solr/default.nix
+@@ -33,7 +33,11 @@ stdenv.mkDerivation rec {
+     description = "Open source enterprise search platform from the Apache Lucene project";
+     license = licenses.asl20;
+     platforms = platforms.all;
+-    maintainers = with maintainers; [ aanderse ];
++    maintainers = with maintainers; [ ];
++    knownVulnerabilities = [
++      "Multiple security issues throughout 2021, see https://solr.apache.org/security.html"
++      "Package is outdated and has no maintainer"
++    ];
+   };
  
-+  # Workaround build failure on -fno-common toolchains like upstream
-+  # gcc-10. Otherwise build fails as:
-+  #   ld: types.o:(.bss+0x11b0): multiple definition of `current_file'; y.tab.o:(.bss+0x70): first defined here
-+  NIX_CFLAGS_COMPILE = "-fcommon";
-+
-   makeFlags = [
-     "CC=${stdenv.cc.targetPrefix}cc"
-     "CFLAGS=-O2"
+ }
