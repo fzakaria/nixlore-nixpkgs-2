@@ -1,49 +1,23 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcsxr: add -fcommon workaround
-Date: Sun, 22 May 2022 19:36:42 +0000
-Message-ID: <174037.patch.1572de8d203c@nixpkgs.nixlore.dev>
-In-Reply-To: <174037@nixpkgs.nixlore.dev>
-References: <174037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] makeBinaryWrapper: fix codesign on aarch64-darwin
+Date: Sun, 22 May 2022 19:51:07 +0000
+Message-ID: <174038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174037/commits/1572de8d203cbddeab81e4f005db55eb81276693
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174038
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Workaround build failure on -fno-common toolchains like upstream
-gcc-10. Otherwise build fails as:
+Fixes https://github.com/NixOS/nixpkgs/pull/172749#issuecomment-1133759233
 
-    ld: AboutDlg.o:/build/pcsxr/gui/Linux.h:42: multiple definition of `cfgfile';
-      LnxMain.o:/build/pcsxr/gui/Linux.h:42: first defined here
+Reverts 8b79ef2c on aarch64-darwin, no-op on other platforms.
+
+~I don't know for sure what's going on, but given that the issue involves code signing, and `cc` was originally added to `deps` to fix code signing issues, I think this is likely to fix the issue.~ https://github.com/NixOS/nixpkgs/pull/172749#issuecomment-1133997561
+
+(Adding `cc` to the propagated build inputs is still not great, so unless https://github.com/NixOS/nixpkgs/issues/148189 gets fixed we will probably want to refine that to something like `buildEnv { paths = [ cctools ]; pathsToLink = [ "/bin/codesign_allocate" ]; }`, but now is not the time to experiment.)
+
 ---
- pkgs/applications/emulators/pcsxr/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/emulators/pcsxr/default.nix b/pkgs/applications/emulators/pcsxr/default.nix
-index e3126efe82db..2c178dc72f5c 100644
---- a/pkgs/applications/emulators/pcsxr/default.nix
-+++ b/pkgs/applications/emulators/pcsxr/default.nix
-@@ -56,6 +56,12 @@ stdenv.mkDerivation rec {
-     xorg.libXxf86vm
-   ];
- 
-+  # Workaround build failure on -fno-common toolchains like upstream
-+  # gcc-10. Otherwise build fails as:
-+  #   ld: AboutDlg.o:/build/pcsxr/gui/Linux.h:42: multiple definition of `cfgfile';
-+  #     LnxMain.o:/build/pcsxr/gui/Linux.h:42: first defined here
-+  NIX_CFLAGS_COMPILE = "-fcommon";
-+
-   dynarecTarget =
-    if stdenv.isx86_64 then "x86_64"
-    else if stdenv.isi686 then "x86"
-@@ -81,7 +87,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Playstation 1 emulator";
--    homepage = "https://pcsxr.codeplex.com/";
-+    homepage = "https://github.com/iCatButler/pcsxr";
-     maintainers = with maintainers; [ rardiol ];
-     license = licenses.gpl2Plus;
-     platforms = platforms.all;
+GitHub: https://github.com/NixOS/nixpkgs/pull/174038
+base-commit: 107b6041bc98bd60040bf9305df2e9cdfd71c255
