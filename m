@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] air: 1.28.0 -> 1.29.0
-Date: Sat, 21 May 2022 22:01:42 +0000
-Message-ID: <170493.merged.1653170502@nixpkgs.nixlore.dev>
-In-Reply-To: <170493@nixpkgs.nixlore.dev>
-References: <170493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcre2: 10.39 -> 10.40
+Date: Sun, 22 May 2022 11:54:43 +0000
+Message-ID: <170521.r980950098@nixpkgs.nixlore.dev>
+In-Reply-To: <170521@nixpkgs.nixlore.dev>
+References: <170521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170493
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170521#pullrequestreview-980950098
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcd16a1129224fbf46505e90ee057a6bf4ee4978.
+Approved.
+
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
