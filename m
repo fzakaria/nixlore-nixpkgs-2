@@ -1,38 +1,27 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miranda: add -fcommon workaround
-Date: Sun, 22 May 2022 10:22:11 +0000
-Message-ID: <173975.patch.24241c7dedf3@nixpkgs.nixlore.dev>
-In-Reply-To: <173975@nixpkgs.nixlore.dev>
-References: <173975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openvpn3: refactor the build
+Date: Sun, 22 May 2022 10:25:40 +0000
+Message-ID: <173937.rc878836647@nixpkgs.nixlore.dev>
+In-Reply-To: <173937.patch.445f0e645e3d@nixpkgs.nixlore.dev>
+References: <173937@nixpkgs.nixlore.dev> <173937.patch.445f0e645e3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173975/commits/24241c7dedf37e4fb0560850849bb1e5cede8adc
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173937#discussion_r878836647
+X-GitHub-Login: j4m3s-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Workaround build failure on -fno-common toolchains like upstream
-gcc-10. Otherwise build fails as:
+> diff --git a/pkgs/tools/networking/openvpn3/default.nix b/pkgs/tools/networking/openvpn3/default.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +    rm -r ./vendor/googletest
+> +    cp -r ${gtest.src} ./vendor/googletest
+> +    rm -r ./openvpn3-core
+> +    cp -r ${openvpn3-core} ./openvpn3-core
+> +
+> +    chmod -R +w ./.
+> +    patchShebangs .
+> +    echo "3.git:HEAD:c4fa5a69" > openvpn3-core-version
 
-    ld: types.o:(.bss+0x11b0): multiple definition of `current_file'; y.tab.o:(.bss+0x70): first defined here
----
- pkgs/development/compilers/miranda/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/compilers/miranda/default.nix b/pkgs/development/compilers/miranda/default.nix
-index 7b29699f151d..332f3d83e263 100644
---- a/pkgs/development/compilers/miranda/default.nix
-+++ b/pkgs/development/compilers/miranda/default.nix
-@@ -52,6 +52,11 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+  # Workaround build failure on -fno-common toolchains like upstream
-+  # gcc-10. Otherwise build fails as:
-+  #   ld: types.o:(.bss+0x11b0): multiple definition of `current_file'; y.tab.o:(.bss+0x70): first defined here
-+  NIX_CFLAGS_COMPILE = "-fcommon";
-+
-   makeFlags = [
-     "CC=${stdenv.cc.targetPrefix}cc"
-     "CFLAGS=-O2"
+If this is not a fake version, maybe add a comment next to `rev` so that it's updated as well when someone else will bump the version
