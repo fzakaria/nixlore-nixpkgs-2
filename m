@@ -1,34 +1,29 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/postfix: make postfix-setup RemainAfterExit
-Date: Sun, 22 May 2022 10:36:26 +0000
-Message-ID: <173978.patch.27530ba856d1@nixpkgs.nixlore.dev>
-In-Reply-To: <173978@nixpkgs.nixlore.dev>
-References: <173978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginx: take care not to pull in module sources as runtime deps
+Date: Sun, 22 May 2022 10:39:47 +0000
+Message-ID: <173721.rc878838384@nixpkgs.nixlore.dev>
+In-Reply-To: <173721.patch.ecb166b3e389@nixpkgs.nixlore.dev>
+References: <173721@nixpkgs.nixlore.dev> <173721.patch.ecb166b3e389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173978/commits/27530ba856d1d5bbd064fcf17e1ab6e43ec6aa77
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173721#discussion_r878838384
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, it wouldn't get restarted when a new system configuration
-was activatad, so the Postfix configuration wouldn't be updated.
+> diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+> @@ -158,9 +158,14 @@ stdenv.mkDerivation {
+> [...]
+> -  '';
+> +  nativeBuildInputs = [ removeReferencesTo ];
+> +
+> +  disallowedReferences = map (m: m.src) modules;
+> +
+> +  postInstall =
+> +    let
+> +      noSourceRefs = lib.concatMapStrings (m: "remove-references-to -t ${m.src} $out/sbin/nginx\n") modules;
 
-Fixes: fb2fa1b50fe ("nixos/postfix: pull setup into its own unit")
----
- nixos/modules/services/mail/postfix.nix | 1 +
- 1 file changed, 1 insertion(+)
+You could not `let` this, but just use the `lib.concatMapStrings […]` directly. That's up to your preference though.
 
-diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
-index da14b6eef7ed..de00c87b95a5 100644
---- a/nixos/modules/services/mail/postfix.nix
-+++ b/nixos/modules/services/mail/postfix.nix
-@@ -725,6 +725,7 @@ in
- 
-       systemd.services.postfix-setup =
-         { description = "Setup for Postfix mail server";
-+          serviceConfig.RemainAfterExit = true;
-           serviceConfig.Type = "oneshot";
-           script = ''
-             # Backwards compatibility
+One more and hopefully last real question: Is there any chance that any module (we have in nixpkgs) actually depends on this? As in, needs access to its `.src` store-path?
