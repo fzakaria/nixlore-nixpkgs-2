@@ -1,15 +1,19 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "bbenno" <bbenno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wineWowPackages.staging fails to build
-Date: Sun, 22 May 2022 11:11:05 +0000
-Message-ID: <170946.c1133872164@nixpkgs.nixlore.dev>
-In-Reply-To: <170946@nixpkgs.nixlore.dev>
-References: <170946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gollum: 5.2.1 -> 5.2.3
+Date: Sun, 22 May 2022 11:12:24 +0000
+Message-ID: <171053.c1133872391@nixpkgs.nixlore.dev>
+In-Reply-To: <171053@nixpkgs.nixlore.dev>
+References: <171053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170946#issuecomment-1133872164
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171053#issuecomment-1133872391
+X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, I'm keeping an eye on it. But would it be possible to make a PR against staging-next directly with a commit just to enable the parallel wine build? When I made the binutils PR the flag was not yet set to `false` on staging so I couldn't add a commit for that at the time.
+> Could you squash the two commits regarding the update script and the two commits regarding the dependencies?
+
+Sure, I force-pushed again.
+
+Thank you very much for your patient support! :heart:
