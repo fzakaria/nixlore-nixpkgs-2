@@ -1,29 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginx: take care not to pull in module sources as runtime deps
-Date: Sun, 22 May 2022 10:39:47 +0000
-Message-ID: <173721.rc878838384@nixpkgs.nixlore.dev>
-In-Reply-To: <173721.patch.ecb166b3e389@nixpkgs.nixlore.dev>
-References: <173721@nixpkgs.nixlore.dev> <173721.patch.ecb166b3e389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.60.0 -> 1.61.0
+Date: Sun, 22 May 2022 10:46:45 +0000
+Message-ID: <173631.c1133867977@nixpkgs.nixlore.dev>
+In-Reply-To: <173631@nixpkgs.nixlore.dev>
+References: <173631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173721#discussion_r878838384
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173631#issuecomment-1133867977
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-> @@ -158,9 +158,14 @@ stdenv.mkDerivation {
-> [...]
-> -  '';
-> +  nativeBuildInputs = [ removeReferencesTo ];
-> +
-> +  disallowedReferences = map (m: m.src) modules;
-> +
-> +  postInstall =
-> +    let
-> +      noSourceRefs = lib.concatMapStrings (m: "remove-references-to -t ${m.src} $out/sbin/nginx\n") modules;
-
-You could not `let` this, but just use the `lib.concatMapStrings […]` directly. That's up to your preference though.
-
-One more and hopefully last real question: Is there any chance that any module (we have in nixpkgs) actually depends on this? As in, needs access to its `.src` store-path?
+aarch64-linux and aarch64-darwin can build `fd`.
