@@ -1,48 +1,30 @@
-From: "nixpkgs-upkeep-bot" <skainsworth@gmail.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] vscodium: 1.67.1 -> 1.67.2
-Date: Sun, 22 May 2022 22:09:43 +0000
-Message-ID: <174053.patch.9c48424780ee@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_019/100]_postgresql11Packages.pipelinedb:_mark_as_broken?= =?utf-8?q?_for_PostgreSQL=E2=89=A011?=
+Date: Sun, 22 May 2022 22:09:44 +0000
+Message-ID: <174053.patch.ae9058c49f31@nixpkgs.nixlore.dev>
 In-Reply-To: <174053@nixpkgs.nixlore.dev>
 References: <174053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/9c48424780eeb991925ae0c41d483d23b2dcaf85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/ae9058c49f3191cdae6dd427c28d39622c1af7a0
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/vscodium.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/servers/sql/postgresql/ext/pipelinedb.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index 9fde99f3f58a..4686c532373c 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -14,11 +14,11 @@ let
-   archive_fmt = if stdenv.isDarwin then "zip" else "tar.gz";
- 
-   sha256 = {
--    x86_64-linux = "0hsq3b8j58xjl8pkrd5x3qh0lsl9gwbd9wgvhzlnx2h94iasr1v5";
--    x86_64-darwin = "04fbl8kp3af7xcicx17ay2piwy4y3yiyn9723hlmmf7s359rr1wn";
--    aarch64-linux = "0jljsa61zr3symfdsjx9jj4s3y1kqslxh8gc1gqx45zlm5rzr7k8";
--    aarch64-darwin = "1swkc0qb1xif8hj6cjp3jq1iqdfqsa681hhp7mxvrpqg0i2zppk3";
--    armv7l-linux = "1ssbdc4b11xmd45m7bzhdh6szx331pzah2mjpqjg7cz3ray3xvwy";
-+    x86_64-linux = "1ns4cpkihbrwgh8pvn1kjlnipssinjkxy28szidnz6q71zyvsjyw";
-+    x86_64-darwin = "05v0gxal74igc29qjy0ficlyna17bzh1lpfqvyxdpg22is894h2l";
-+    aarch64-linux = "1x6lhcvdly3a2n0shp2vlgk3s2pj9byxn9dc9pjg4k5ff24dql7l";
-+    aarch64-darwin = "03knkj0y6n45lin0v6288zbq1nz5qh81ijyw1w3zrpd7pijn9j0x";
-+    armv7l-linux = "0iwlr5q1qwq3jgldrhz4bbyl3xmdhd4ss690x1lqb4vxm2m7v5jw";
-   }.${system};
- 
-   sourceRoot = if stdenv.isDarwin then "" else ".";
-@@ -28,7 +28,7 @@ in
- 
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.67.1";
-+    version = "1.67.2";
-     pname = "vscodium";
- 
-     executableName = "codium";
+diff --git a/pkgs/servers/sql/postgresql/ext/pipelinedb.nix b/pkgs/servers/sql/postgresql/ext/pipelinedb.nix
+index 06c36a4ff6c3..6403138fd704 100644
+--- a/pkgs/servers/sql/postgresql/ext/pipelinedb.nix
++++ b/pkgs/servers/sql/postgresql/ext/pipelinedb.nix
+@@ -34,6 +34,6 @@ stdenv.mkDerivation rec {
+     license = licenses.asl20;
+     platforms = postgresql.meta.platforms;
+     maintainers = [ maintainers.marsam ];
+-    broken = versionOlder postgresql.version "10";
++    broken = versions.major postgresql.version != "11";
+   };
+ }
