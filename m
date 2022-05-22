@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: builder for '/nix/store/8mzicrff2qpz8bhqlx8rkw7pvnmpbpla-python3.9-deepdiff-5.7.0.drv' failed with exit code 1
-Date: Sun, 22 May 2022 15:25:27 +0000
-Message-ID: <173897.closed.1653233127@nixpkgs.nixlore.dev>
-In-Reply-To: <173897@nixpkgs.nixlore.dev>
-References: <173897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] session-desktop-appimage: 1.8.4 -> 1.8.6
+Date: Sun, 22 May 2022 15:26:39 +0000
+Message-ID: <174004.r980987888@nixpkgs.nixlore.dev>
+In-Reply-To: <174004@nixpkgs.nixlore.dev>
+References: <174004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173897
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174004#pullrequestreview-980987888
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
