@@ -1,93 +1,65 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] llvmPackages_5: drop because unused
-Date: Sun, 22 May 2022 23:25:51 +0000
-Message-ID: <174059.patch.26174cbf6242@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] llvmPackages_6: drop because unused
+Date: Sun, 22 May 2022 23:25:52 +0000
+Message-ID: <174059.patch.ed6a082ab37b@nixpkgs.nixlore.dev>
 In-Reply-To: <174059@nixpkgs.nixlore.dev>
 References: <174059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174059/commits/26174cbf62429e37fbbca20b1dc7cf3de1fcf66f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174059/commits/ed6a082ab37b5fa18660d1a0b9006a1f10bb2b57
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../llvm/5/clang/LLVMgold-path.patch          |  14 -
- .../compilers/llvm/5/clang/default.nix        | 126 ------
- .../llvm/5/clang/gnu-install-dirs.patch       | 242 -----------
- .../compilers/llvm/5/clang/purity.patch       |  30 --
- .../compilers/llvm/5/compiler-rt/armv7l.patch |  23 --
- .../llvm/5/compiler-rt/codesign.patch         | 155 -------
- .../5/compiler-rt/compiler-rt-5-cstddef.patch |  10 -
- .../compilers/llvm/5/compiler-rt/default.nix  | 107 -----
- .../llvm/5/compiler-rt/gnu-install-dirs.patch | 103 -----
- .../llvm/5/compiler-rt/sys-ustat.patch        |  58 ---
- pkgs/development/compilers/llvm/5/default.nix | 128 ------
- .../compilers/llvm/5/libcxx/default.nix       |  59 ---
- .../llvm/5/libcxx/gnu-install-dirs.patch      |  72 ----
- .../compilers/llvm/5/libcxxabi/default.nix    |  61 ---
- .../llvm/5/libcxxabi/gnu-install-dirs.patch   |  28 --
- .../compilers/llvm/5/lld/default.nix          |  42 --
- .../llvm/5/lld/gnu-install-dirs.patch         |  68 ---
- .../compilers/llvm/5/lldb/default.nix         |  86 ----
- .../llvm/5/lldb/gnu-install-dirs.patch        |  76 ----
- .../compilers/llvm/5/llvm/default.nix         | 279 -------------
- .../compilers/llvm/5/llvm/fix-gcc9.patch      |  33 --
- .../llvm/5/llvm/gnu-install-dirs-polly.patch  | 106 -----
- .../llvm/5/llvm/gnu-install-dirs.patch        | 386 ------------------
- .../compilers/llvm/5/openmp/default.nix       |  34 --
+ .../compilers/llvm/6/clang/default.nix        | 126 ------
+ .../llvm/6/clang/gnu-install-dirs.patch       | 258 ------------
+ .../compilers/llvm/6/clang/purity.patch       |  30 --
+ .../compilers/llvm/6/compiler-rt/armv7l.patch |  32 --
+ .../llvm/6/compiler-rt/codesign.patch         | 155 -------
+ .../compilers/llvm/6/compiler-rt/default.nix  | 107 -----
+ .../llvm/6/compiler-rt/gnu-install-dirs.patch | 107 -----
+ pkgs/development/compilers/llvm/6/default.nix | 129 ------
+ .../compilers/llvm/6/libcxx/default.nix       |  65 ---
+ .../llvm/6/libcxx/gnu-install-dirs.patch      |  72 ----
+ .../compilers/llvm/6/libcxxabi/default.nix    |  61 ---
+ .../llvm/6/libcxxabi/gnu-install-dirs.patch   |  28 --
+ .../compilers/llvm/6/lld/default.nix          |  43 --
+ .../llvm/6/lld/gnu-install-dirs.patch         |  68 ---
+ .../compilers/llvm/6/lldb/default.nix         |  86 ----
+ .../llvm/6/lldb/gnu-install-dirs.patch        |  76 ----
+ .../compilers/llvm/6/llvm/default.nix         | 272 ------------
+ .../llvm/6/llvm/gnu-install-dirs-polly.patch  | 106 -----
+ .../llvm/6/llvm/gnu-install-dirs.patch        | 386 ------------------
+ .../compilers/llvm/6/openmp/default.nix       |  34 --
  pkgs/top-level/all-packages.nix               |   1 -
- 25 files changed, 2327 deletions(-)
- delete mode 100644 pkgs/development/compilers/llvm/5/clang/LLVMgold-path.patch
- delete mode 100644 pkgs/development/compilers/llvm/5/clang/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/5/clang/gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/llvm/5/clang/purity.patch
- delete mode 100644 pkgs/development/compilers/llvm/5/compiler-rt/armv7l.patch
- delete mode 100644 pkgs/development/compilers/llvm/5/compiler-rt/codesign.patch
- delete mode 100644 pkgs/development/compilers/llvm/5/compiler-rt/compiler-rt-5-cstddef.patch
- delete mode 100644 pkgs/development/compilers/llvm/5/compiler-rt/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/5/compiler-rt/gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/llvm/5/compiler-rt/sys-ustat.patch
- delete mode 100644 pkgs/development/compilers/llvm/5/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/5/libcxx/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/5/libcxx/gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/llvm/5/libcxxabi/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/5/libcxxabi/gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/llvm/5/lld/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/5/lld/gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/llvm/5/lldb/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/5/lldb/gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/llvm/5/llvm/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/5/llvm/fix-gcc9.patch
- delete mode 100644 pkgs/development/compilers/llvm/5/llvm/gnu-install-dirs-polly.patch
- delete mode 100644 pkgs/development/compilers/llvm/5/llvm/gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/llvm/5/openmp/default.nix
+ 21 files changed, 2242 deletions(-)
+ delete mode 100644 pkgs/development/compilers/llvm/6/clang/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/6/clang/gnu-install-dirs.patch
+ delete mode 100644 pkgs/development/compilers/llvm/6/clang/purity.patch
+ delete mode 100644 pkgs/development/compilers/llvm/6/compiler-rt/armv7l.patch
+ delete mode 100644 pkgs/development/compilers/llvm/6/compiler-rt/codesign.patch
+ delete mode 100644 pkgs/development/compilers/llvm/6/compiler-rt/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/6/compiler-rt/gnu-install-dirs.patch
+ delete mode 100644 pkgs/development/compilers/llvm/6/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/6/libcxx/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/6/libcxx/gnu-install-dirs.patch
+ delete mode 100644 pkgs/development/compilers/llvm/6/libcxxabi/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/6/libcxxabi/gnu-install-dirs.patch
+ delete mode 100644 pkgs/development/compilers/llvm/6/lld/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/6/lld/gnu-install-dirs.patch
+ delete mode 100644 pkgs/development/compilers/llvm/6/lldb/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/6/lldb/gnu-install-dirs.patch
+ delete mode 100644 pkgs/development/compilers/llvm/6/llvm/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/6/llvm/gnu-install-dirs-polly.patch
+ delete mode 100644 pkgs/development/compilers/llvm/6/llvm/gnu-install-dirs.patch
+ delete mode 100644 pkgs/development/compilers/llvm/6/openmp/default.nix
 
-diff --git a/pkgs/development/compilers/llvm/5/clang/LLVMgold-path.patch b/pkgs/development/compilers/llvm/5/clang/LLVMgold-path.patch
+diff --git a/pkgs/development/compilers/llvm/6/clang/default.nix b/pkgs/development/compilers/llvm/6/clang/default.nix
 deleted file mode 100644
-index 6a09c91b5132..000000000000
---- a/pkgs/development/compilers/llvm/5/clang/LLVMgold-path.patch
-+++ /dev/null
-@@ -1,14 +0,0 @@
--diff --git a/lib/Driver/ToolChains/CommonArgs.cpp b/lib/Driver/ToolChains/CommonArgs.cpp
--index 00bd60bc24bb..17416b0bd3c0 100644
----- a/lib/Driver/ToolChains/CommonArgs.cpp
--+++ b/lib/Driver/ToolChains/CommonArgs.cpp
--@@ -376,8 +376,7 @@ void tools::AddGoldPlugin(const ToolChain &ToolChain, const ArgList &Args,
--   // as gold requires -plugin to come before any -plugin-opt that -Wl might
--   // forward.
--   CmdArgs.push_back("-plugin");
---  std::string Plugin =
---      ToolChain.getDriver().Dir + "/../lib" CLANG_LIBDIR_SUFFIX "/LLVMgold.so";
--+  std::string Plugin = "@libllvmLibdir@" "/LLVMgold.so";
--   CmdArgs.push_back(Args.MakeArgString(Plugin));
-- 
--   // Try to pass driver level flags relevant to LTO code generation down to
-diff --git a/pkgs/development/compilers/llvm/5/clang/default.nix b/pkgs/development/compilers/llvm/5/clang/default.nix
-deleted file mode 100644
-index df3d26139866..000000000000
---- a/pkgs/development/compilers/llvm/5/clang/default.nix
+index ee8859c159a1..000000000000
+--- a/pkgs/development/compilers/llvm/6/clang/default.nix
 +++ /dev/null
 @@ -1,126 +0,0 @@
 -{ lib, stdenv, llvm_meta, fetch, substituteAll, cmake, libxml2, libllvm, version, clang-tools-extra_src, python3
@@ -101,7 +73,7 @@ index df3d26139866..000000000000
 -    pname = "clang";
 -    inherit version;
 -
--    src = fetch "cfe" "0018520c4qxf5hgjdqgpz2dgl3faf4gsz87fdlb8zdmx99rfk77s";
+-    src = fetch "cfe" "0rxn4rh7rrnsqbdgp4gzc8ishbkryhpl1kd3mpnxzpxxhla3y93w";
 -
 -    unpackPhase = ''
 -      unpackFile $src
@@ -136,7 +108,7 @@ index df3d26139866..000000000000
 -      ./purity.patch
 -      ./gnu-install-dirs.patch
 -      (substituteAll {
--        src = ./LLVMgold-path.patch;
+-        src = ../../clang-6-10-LLVMgold-path.patch;
 -        libllvmLibdir = "${libllvm.lib}/lib";
 -      })
 -    ];
@@ -216,14 +188,14 @@ index df3d26139866..000000000000
 -    };
 -  });
 -in self
-diff --git a/pkgs/development/compilers/llvm/5/clang/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/5/clang/gnu-install-dirs.patch
+diff --git a/pkgs/development/compilers/llvm/6/clang/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/6/clang/gnu-install-dirs.patch
 deleted file mode 100644
-index 7e6903222f45..000000000000
---- a/pkgs/development/compilers/llvm/5/clang/gnu-install-dirs.patch
+index bdbbae955169..000000000000
+--- a/pkgs/development/compilers/llvm/6/clang/gnu-install-dirs.patch
 +++ /dev/null
-@@ -1,242 +0,0 @@
+@@ -1,258 +0,0 @@
 -diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 2667b1d6892e..87c5ad58738f 100644
+-index 2eee8e6148f7..63efc7d2fdd0 100644
 ---- a/CMakeLists.txt
 -+++ b/CMakeLists.txt
 -@@ -5,6 +5,8 @@ cmake_minimum_required(VERSION 3.4.3)
@@ -235,7 +207,7 @@ index 7e6903222f45..000000000000
 -   # Rely on llvm-config.
 -   set(CONFIG_OUTPUT)
 -   find_program(LLVM_CONFIG "llvm-config")
--@@ -344,7 +346,7 @@ include_directories(BEFORE
+-@@ -365,7 +367,7 @@ include_directories(BEFORE
 - 
 - if (NOT LLVM_INSTALL_TOOLCHAIN_ONLY)
 -   install(DIRECTORY include/clang include/clang-c
@@ -244,7 +216,7 @@ index 7e6903222f45..000000000000
 -     FILES_MATCHING
 -     PATTERN "*.def"
 -     PATTERN "*.h"
--@@ -353,7 +355,7 @@ if (NOT LLVM_INSTALL_TOOLCHAIN_ONLY)
+-@@ -374,7 +376,7 @@ if (NOT LLVM_INSTALL_TOOLCHAIN_ONLY)
 -     )
 - 
 -   install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/include/clang
@@ -253,7 +225,7 @@ index 7e6903222f45..000000000000
 -     FILES_MATCHING
 -     PATTERN "CMakeFiles" EXCLUDE
 -     PATTERN "*.inc"
--@@ -361,7 +363,7 @@ if (NOT LLVM_INSTALL_TOOLCHAIN_ONLY)
+-@@ -382,7 +384,7 @@ if (NOT LLVM_INSTALL_TOOLCHAIN_ONLY)
 -     )
 - 
 -   install(PROGRAMS utils/bash-autocomplete.sh
@@ -263,7 +235,7 @@ index 7e6903222f45..000000000000
 - endif()
 - 
 -diff --git a/cmake/modules/AddClang.cmake b/cmake/modules/AddClang.cmake
--index e657059744a4..19da44638fe6 100644
+-index c09a8423f9f6..39f37e0097eb 100644
 ---- a/cmake/modules/AddClang.cmake
 -+++ b/cmake/modules/AddClang.cmake
 -@@ -99,9 +99,9 @@ macro(add_clang_library name)
@@ -278,8 +250,8 @@ index 7e6903222f45..000000000000
 -+        RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 - 
 -       if (${ARG_SHARED} AND NOT CMAKE_CONFIGURATION_TYPES)
--         add_custom_target(install-${name}
--@@ -143,7 +143,7 @@ macro(add_clang_tool name)
+-         add_llvm_install_targets(install-${name}
+-@@ -141,7 +141,7 @@ macro(add_clang_tool name)
 - 
 -     install(TARGETS ${name}
 -       ${export_to_clangtargets}
@@ -288,7 +260,7 @@ index 7e6903222f45..000000000000
 -       COMPONENT ${name})
 - 
 -     if(NOT CMAKE_CONFIGURATION_TYPES)
--@@ -160,5 +160,5 @@ endmacro()
+-@@ -156,5 +156,5 @@ endmacro()
 - macro(add_clang_symlink name dest)
 -   add_llvm_tool_symlink(${name} ${dest} ALWAYS_GENERATE)
 -   # Always generate install targets
@@ -296,10 +268,10 @@ index 7e6903222f45..000000000000
 -+  llvm_install_symlink(${name} ${dest} ${CMAKE_INSTALL_FULL_BINDIR} ALWAYS_GENERATE)
 - endmacro()
 -diff --git a/lib/Headers/CMakeLists.txt b/lib/Headers/CMakeLists.txt
--index a621c02644e3..e140efc9c83c 100644
+-index 97ba3edea1c5..9d2bc5714af5 100644
 ---- a/lib/Headers/CMakeLists.txt
 -+++ b/lib/Headers/CMakeLists.txt
--@@ -129,13 +129,13 @@ install(
+-@@ -142,13 +142,13 @@ install(
 -   FILES ${files} ${CMAKE_CURRENT_BINARY_DIR}/arm_neon.h
 -   COMPONENT clang-headers
 -   PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
@@ -314,12 +286,12 @@ index 7e6903222f45..000000000000
 -+  DESTINATION ${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}/clang/${CLANG_VERSION}/include/cuda_wrappers)
 - 
 - if (NOT CMAKE_CONFIGURATION_TYPES) # don't add this for IDE's.
--   add_custom_target(install-clang-headers
+-   add_llvm_install_targets(install-clang-headers
 -diff --git a/tools/c-index-test/CMakeLists.txt b/tools/c-index-test/CMakeLists.txt
--index ad990e010eef..92e52d05afb9 100644
+-index d38c7bb28709..c9b5499cb756 100644
 ---- a/tools/c-index-test/CMakeLists.txt
 -+++ b/tools/c-index-test/CMakeLists.txt
--@@ -48,7 +48,7 @@ if (NOT LLVM_INSTALL_TOOLCHAIN_ONLY)
+-@@ -50,7 +50,7 @@ if (NOT LLVM_INSTALL_TOOLCHAIN_ONLY)
 -     set_property(TARGET c-index-test APPEND PROPERTY INSTALL_RPATH
 -        "@executable_path/../../lib")
 -   else()
@@ -329,20 +301,20 @@ index 7e6903222f45..000000000000
 - 
 -   install(TARGETS c-index-test
 -diff --git a/tools/clang-check/CMakeLists.txt b/tools/clang-check/CMakeLists.txt
--index 04151a8e0331..13918d91c4ba 100644
+-index c5ace26c2914..97bdfca7d896 100644
 ---- a/tools/clang-check/CMakeLists.txt
 -+++ b/tools/clang-check/CMakeLists.txt
--@@ -19,4 +19,4 @@ target_link_libraries(clang-check
+-@@ -20,4 +20,4 @@ target_link_libraries(clang-check
 -   )
 - 
 - install(TARGETS clang-check
 --  RUNTIME DESTINATION bin)
 -+  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 -diff --git a/tools/clang-format/CMakeLists.txt b/tools/clang-format/CMakeLists.txt
--index a13633eaefc4..9b0094783690 100644
+-index a295e8cd0b2a..1973ff82c7f6 100644
 ---- a/tools/clang-format/CMakeLists.txt
 -+++ b/tools/clang-format/CMakeLists.txt
--@@ -20,20 +20,20 @@ if( LLVM_USE_SANITIZE_COVERAGE )
+-@@ -21,20 +21,20 @@ if( LLVM_LIB_FUZZING_ENGINE OR LLVM_USE_SANITIZE_COVERAGE )
 - endif()
 - 
 - install(PROGRAMS clang-format-bbedit.applescript
@@ -369,26 +341,42 @@ index 7e6903222f45..000000000000
 --  DESTINATION bin
 -+  DESTINATION ${CMAKE_INSTALL_BINDIR}
 -   COMPONENT clang-format)
+-diff --git a/tools/clang-func-mapping/CMakeLists.txt b/tools/clang-func-mapping/CMakeLists.txt
+-index ae28e28d532d..8ecb2e37a8f7 100644
+---- a/tools/clang-func-mapping/CMakeLists.txt
+-+++ b/tools/clang-func-mapping/CMakeLists.txt
+-@@ -20,4 +20,4 @@ target_link_libraries(clang-func-mapping
+-   )
+- 
+- install(TARGETS clang-func-mapping
+--  RUNTIME DESTINATION bin)
+-+  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 -diff --git a/tools/clang-offload-bundler/CMakeLists.txt b/tools/clang-offload-bundler/CMakeLists.txt
--index 6161d08ae587..a003292d1676 100644
+-index 8718015be76a..7a038f39622e 100644
 ---- a/tools/clang-offload-bundler/CMakeLists.txt
 -+++ b/tools/clang-offload-bundler/CMakeLists.txt
--@@ -21,4 +21,4 @@ target_link_libraries(clang-offload-bundler
+-@@ -22,4 +22,4 @@ target_link_libraries(clang-offload-bundler
 -   ${CLANG_OFFLOAD_BUNDLER_LIB_DEPS}
 -   )
 - 
 --install(TARGETS clang-offload-bundler RUNTIME DESTINATION bin)
 -+install(TARGETS clang-offload-bundler RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
--diff --git a/tools/clang-rename/CMakeLists.txt b/tools/clang-rename/CMakeLists.txt
--index 771e3bdea6f0..d1396e62b28f 100644
----- a/tools/clang-rename/CMakeLists.txt
--+++ b/tools/clang-rename/CMakeLists.txt
--@@ -14,11 +14,11 @@ target_link_libraries(clang-rename
+-diff --git a/tools/clang-refactor/CMakeLists.txt b/tools/clang-refactor/CMakeLists.txt
+-index d2029066b9b7..9bc152a675af 100644
+---- a/tools/clang-refactor/CMakeLists.txt
+-+++ b/tools/clang-refactor/CMakeLists.txt
+-@@ -21,4 +21,4 @@ target_link_libraries(clang-refactor
 -   clangToolingRefactor
 -   )
 - 
---install(TARGETS clang-rename RUNTIME DESTINATION bin)
--+install(TARGETS clang-rename RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+--install(TARGETS clang-refactor RUNTIME DESTINATION bin)
+-+install(TARGETS clang-refactor RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+-diff --git a/tools/clang-rename/CMakeLists.txt b/tools/clang-rename/CMakeLists.txt
+-index 9689e1c6804d..6087716510a9 100644
+---- a/tools/clang-rename/CMakeLists.txt
+-+++ b/tools/clang-rename/CMakeLists.txt
+-@@ -16,8 +16,8 @@ target_link_libraries(clang-rename
+-   )
 - 
 - install(PROGRAMS clang-rename.py
 --  DESTINATION share/clang
@@ -399,10 +387,10 @@ index 7e6903222f45..000000000000
 -+  DESTINATION ${CMAKE_INSTALL_DATADIR}/clang
 -   COMPONENT clang-rename)
 -diff --git a/tools/libclang/CMakeLists.txt b/tools/libclang/CMakeLists.txt
--index 2dd670307636..1fe576f77ddb 100644
+-index 44406378207b..3b64b18ad4a5 100644
 ---- a/tools/libclang/CMakeLists.txt
 -+++ b/tools/libclang/CMakeLists.txt
--@@ -121,7 +121,7 @@ endif()
+-@@ -130,7 +130,7 @@ endif()
 - if(INTERNAL_INSTALL_PREFIX)
 -   set(LIBCLANG_HEADERS_INSTALL_DESTINATION "${INTERNAL_INSTALL_PREFIX}/include")
 - else()
@@ -464,10 +452,10 @@ index 7e6903222f45..000000000000
 -   endforeach()
 - 
 -   add_custom_target(scan-view ALL DEPENDS ${Depends})
-diff --git a/pkgs/development/compilers/llvm/5/clang/purity.patch b/pkgs/development/compilers/llvm/5/clang/purity.patch
+diff --git a/pkgs/development/compilers/llvm/6/clang/purity.patch b/pkgs/development/compilers/llvm/6/clang/purity.patch
 deleted file mode 100644
 index b30d0d0b5d5b..000000000000
---- a/pkgs/development/compilers/llvm/5/clang/purity.patch
+--- a/pkgs/development/compilers/llvm/6/clang/purity.patch
 +++ /dev/null
 @@ -1,30 +0,0 @@
 -From 4add81bba40dcec62c4ea4481be8e35ac53e89d8 Mon Sep 17 00:00:00 2001
@@ -500,28 +488,28 @@ index b30d0d0b5d5b..000000000000
 --- 
 -2.11.0
 -
-diff --git a/pkgs/development/compilers/llvm/5/compiler-rt/armv7l.patch b/pkgs/development/compilers/llvm/5/compiler-rt/armv7l.patch
+diff --git a/pkgs/development/compilers/llvm/6/compiler-rt/armv7l.patch b/pkgs/development/compilers/llvm/6/compiler-rt/armv7l.patch
 deleted file mode 100644
-index 77bf2640c477..000000000000
---- a/pkgs/development/compilers/llvm/5/compiler-rt/armv7l.patch
+index ca2ed632faa2..000000000000
+--- a/pkgs/development/compilers/llvm/6/compiler-rt/armv7l.patch
 +++ /dev/null
-@@ -1,23 +0,0 @@
--diff -ur compiler-rt-5.0.2.src/cmake/builtin-config-ix.cmake compiler-rt-5.0.2.src-patched/cmake/builtin-config-ix.cmake
----- compiler-rt-5.0.2.src/cmake/builtin-config-ix.cmake	2017-05-25 00:53:24.000000000 +0900
--+++ compiler-rt-5.0.2.src-patched/cmake/builtin-config-ix.cmake	2020-05-10 03:24:24.937433155 +0900
+@@ -1,32 +0,0 @@
+-diff -ur compiler-rt-6.0.1.src/cmake/builtin-config-ix.cmake compiler-rt-6.0.1.src-patched/cmake/builtin-config-ix.cmake
+---- compiler-rt-6.0.1.src/cmake/builtin-config-ix.cmake	2017-12-01 06:04:11.000000000 +0900
+-+++ compiler-rt-6.0.1.src-patched/cmake/builtin-config-ix.cmake	2020-05-10 03:30:01.939694303 +0900
 -@@ -24,7 +24,7 @@
 - 
 - 
 - set(ARM64 aarch64)
 --set(ARM32 arm armhf armv6m armv7m armv7em armv7 armv7s armv7k)
 -+set(ARM32 arm armhf armv6m armv7m armv7em armv7 armv7s armv7k armv7l)
-- set(X86 i386 i686)
+- set(X86 i386)
 - set(X86_64 x86_64)
 - set(MIPS32 mips mipsel)
--diff -ur compiler-rt-5.0.2.src/lib/builtins/CMakeLists.txt compiler-rt-5.0.2.src-patched/lib/builtins/CMakeLists.txt
----- compiler-rt-5.0.2.src/lib/builtins/CMakeLists.txt	2017-07-13 04:33:30.000000000 +0900
--+++ compiler-rt-5.0.2.src-patched/lib/builtins/CMakeLists.txt	2020-05-10 03:24:45.945075423 +0900
--@@ -444,6 +444,7 @@
+-diff -ur compiler-rt-6.0.1.src/lib/builtins/CMakeLists.txt compiler-rt-6.0.1.src-patched/lib/builtins/CMakeLists.txt
+---- compiler-rt-6.0.1.src/lib/builtins/CMakeLists.txt	2017-12-25 06:11:32.000000000 +0900
+-+++ compiler-rt-6.0.1.src-patched/lib/builtins/CMakeLists.txt	2020-05-10 03:30:44.814964156 +0900
+-@@ -452,6 +452,7 @@
 - set(armv7_SOURCES ${arm_SOURCES})
 - set(armv7s_SOURCES ${arm_SOURCES})
 - set(armv7k_SOURCES ${arm_SOURCES})
@@ -529,10 +517,19 @@ index 77bf2640c477..000000000000
 - set(arm64_SOURCES ${aarch64_SOURCES})
 - 
 - # macho_embedded archs
-diff --git a/pkgs/development/compilers/llvm/5/compiler-rt/codesign.patch b/pkgs/development/compilers/llvm/5/compiler-rt/codesign.patch
+-@@ -521,7 +522,7 @@
+-       set(_arch ${arch})
+-       if("${arch}" STREQUAL "armv6m")
+-         set(_arch "arm|armv6m")
+--      elseif("${arch}" MATCHES "^(armhf|armv7|armv7s|armv7k|armv7m|armv7em)$")
+-+      elseif("${arch}" MATCHES "^(armhf|armv7|armv7s|armv7k|armv7l|armv7m|armv7em)$")
+-         set(_arch "arm")
+-       endif()
+- 
+diff --git a/pkgs/development/compilers/llvm/6/compiler-rt/codesign.patch b/pkgs/development/compilers/llvm/6/compiler-rt/codesign.patch
 deleted file mode 100644
 index 8f4c76bca1eb..000000000000
---- a/pkgs/development/compilers/llvm/5/compiler-rt/codesign.patch
+--- a/pkgs/development/compilers/llvm/6/compiler-rt/codesign.patch
 +++ /dev/null
 @@ -1,155 +0,0 @@
 -From 3dec5f3475a26aeb4678627795c4b67c6b7b4785 Mon Sep 17 00:00:00 2001
@@ -690,26 +687,10 @@ index 8f4c76bca1eb..000000000000
 --- 
 -2.14.1
 -
-diff --git a/pkgs/development/compilers/llvm/5/compiler-rt/compiler-rt-5-cstddef.patch b/pkgs/development/compilers/llvm/5/compiler-rt/compiler-rt-5-cstddef.patch
+diff --git a/pkgs/development/compilers/llvm/6/compiler-rt/default.nix b/pkgs/development/compilers/llvm/6/compiler-rt/default.nix
 deleted file mode 100644
-index e7abf9735b90..000000000000
---- a/pkgs/development/compilers/llvm/5/compiler-rt/compiler-rt-5-cstddef.patch
-+++ /dev/null
-@@ -1,10 +0,0 @@
----- a/lib/xray/xray_buffer_queue.h
--+++ b/lib/xray/xray_buffer_queue.h
--@@ -17,6 +17,7 @@
-- 
-- #include "sanitizer_common/sanitizer_atomic.h"
-- #include "sanitizer_common/sanitizer_mutex.h"
--+#include <cstddef>
-- #include <deque>
-- #include <unordered_set>
-- #include <utility>
-diff --git a/pkgs/development/compilers/llvm/5/compiler-rt/default.nix b/pkgs/development/compilers/llvm/5/compiler-rt/default.nix
-deleted file mode 100644
-index f6f59bb6d99b..000000000000
---- a/pkgs/development/compilers/llvm/5/compiler-rt/default.nix
+index 41442a2f1838..000000000000
+--- a/pkgs/development/compilers/llvm/6/compiler-rt/default.nix
 +++ /dev/null
 @@ -1,107 +0,0 @@
 -{ lib, stdenv, llvm_meta, version, fetch, cmake, python3, libllvm, libcxxabi }:
@@ -725,7 +706,7 @@ index f6f59bb6d99b..000000000000
 -stdenv.mkDerivation {
 -  pname = "compiler-rt";
 -  inherit version;
--  src = fetch "compiler-rt" "0ipd4jdxpczgr2w6lzrabymz6dhzj69ywmyybjjc1q397zgrvziy";
+-  src = fetch "compiler-rt" "1fcr3jn24yr8lh36nc0c4ikli4744i2q9m1ik67p1jymwwaixkgl";
 -
 -  nativeBuildInputs = [ cmake python3 libllvm.dev ];
 -  buildInputs = lib.optional stdenv.hostPlatform.isDarwin libcxxabi;
@@ -769,10 +750,7 @@ index f6f59bb6d99b..000000000000
 -    # https://github.com/llvm/llvm-project/commit/947f9692440836dcb8d88b74b69dd379d85974ce
 -    ../../common/compiler-rt/glibc.patch
 -    ./gnu-install-dirs.patch
--
--    ./sys-ustat.patch
 -    ../../common/compiler-rt/libsanitizer-no-cyclades-9.patch
--    ./compiler-rt-5-cstddef.patch
 -  ] ++ lib.optional stdenv.hostPlatform.isAarch32 ./armv7l.patch;
 -
 -  # TSAN requires XPC on Darwin, which we have no public/free source files for. We can depend on the Apple frameworks
@@ -780,7 +758,10 @@ index f6f59bb6d99b..000000000000
 -  # can build this. If we didn't do it, basically the entire nixpkgs on Darwin would have an unfree dependency and we'd
 -  # get no binary cache for the entire platform. If you really find yourself wanting the TSAN, make this controllable by
 -  # a flag and turn the flag off during the stdenv build.
--  postPatch = lib.optionalString stdenv.isDarwin ''
+-  postPatch = lib.optionalString (!stdenv.isDarwin) ''
+-    substituteInPlace cmake/builtin-config-ix.cmake \
+-      --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
+-  '' + lib.optionalString stdenv.isDarwin ''
 -    substituteInPlace cmake/config-ix.cmake \
 -      --replace 'set(COMPILER_RT_HAS_TSAN TRUE)' 'set(COMPILER_RT_HAS_TSAN FALSE)'
 -  '' + lib.optionalString (useLLVM) ''
@@ -819,17 +800,17 @@ index f6f59bb6d99b..000000000000
 -    broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64;
 -  };
 -}
-diff --git a/pkgs/development/compilers/llvm/5/compiler-rt/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/5/compiler-rt/gnu-install-dirs.patch
+diff --git a/pkgs/development/compilers/llvm/6/compiler-rt/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/6/compiler-rt/gnu-install-dirs.patch
 deleted file mode 100644
-index 618e597e96d4..000000000000
---- a/pkgs/development/compilers/llvm/5/compiler-rt/gnu-install-dirs.patch
+index 8daf03994b57..000000000000
+--- a/pkgs/development/compilers/llvm/6/compiler-rt/gnu-install-dirs.patch
 +++ /dev/null
-@@ -1,103 +0,0 @@
+@@ -1,107 +0,0 @@
 -diff --git a/CMakeLists.txt b/CMakeLists.txt
--index f997c53410c1..ac079d89b57b 100644
+-index 4b953b212829..a10b69aa67dc 100644
 ---- a/CMakeLists.txt
 -+++ b/CMakeLists.txt
--@@ -12,6 +12,7 @@ cmake_minimum_required(VERSION 3.4.3)
+-@@ -8,6 +8,7 @@ cmake_minimum_required(VERSION 3.4.3)
 - # Check if compiler-rt is built as a standalone project.
 - if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR OR COMPILER_RT_STANDALONE_BUILD)
 -   project(CompilerRT C CXX ASM)
@@ -838,10 +819,10 @@ index 618e597e96d4..000000000000
 - endif()
 - 
 -diff --git a/cmake/Modules/AddCompilerRT.cmake b/cmake/Modules/AddCompilerRT.cmake
--index bc5fb9ff722b..91fb79d1980c 100644
+-index 139b6140011c..502354a37d67 100644
 ---- a/cmake/Modules/AddCompilerRT.cmake
 -+++ b/cmake/Modules/AddCompilerRT.cmake
--@@ -344,7 +344,7 @@ macro(add_compiler_rt_resource_file target_name file_name component)
+-@@ -439,7 +439,7 @@ macro(add_compiler_rt_resource_file target_name file_name component)
 -   add_custom_target(${target_name} DEPENDS ${dst_file})
 -   # Install in Clang resource directory.
 -   install(FILES ${file_name}
@@ -850,7 +831,7 @@ index 618e597e96d4..000000000000
 -     COMPONENT ${component})
 -   add_dependencies(${component} ${target_name})
 - 
--@@ -361,7 +361,7 @@ macro(add_compiler_rt_script name)
+-@@ -456,7 +456,7 @@ macro(add_compiler_rt_script name)
 -   add_custom_target(${name} DEPENDS ${dst})
 -   install(FILES ${dst}
 -     PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE
@@ -860,10 +841,10 @@ index 618e597e96d4..000000000000
 - 
 - # Builds custom version of libc++ and installs it in <prefix>.
 -diff --git a/cmake/Modules/CompilerRTDarwinUtils.cmake b/cmake/Modules/CompilerRTDarwinUtils.cmake
--index f646975475bb..75885bf305b8 100644
+-index a25540bf46d1..77ea739fea74 100644
 ---- a/cmake/Modules/CompilerRTDarwinUtils.cmake
 -+++ b/cmake/Modules/CompilerRTDarwinUtils.cmake
--@@ -391,7 +391,7 @@ macro(darwin_add_embedded_builtin_libraries)
+-@@ -375,7 +375,7 @@ macro(darwin_add_embedded_builtin_libraries)
 -     set(DARWIN_macho_embedded_LIBRARY_OUTPUT_DIR
 -       ${COMPILER_RT_OUTPUT_DIR}/lib/macho_embedded)
 -     set(DARWIN_macho_embedded_LIBRARY_INSTALL_DIR
@@ -873,10 +854,10 @@ index 618e597e96d4..000000000000
 -     set(CFLAGS_armv7 "-target thumbv7-apple-darwin-eabi")
 -     set(CFLAGS_i386 "-march=pentium")
 -diff --git a/cmake/base-config-ix.cmake b/cmake/base-config-ix.cmake
--index b38c6ca96fac..a4580414cbc8 100644
+-index b208f0852408..cacf4e8fb69d 100644
 ---- a/cmake/base-config-ix.cmake
 -+++ b/cmake/base-config-ix.cmake
--@@ -43,11 +43,11 @@ if (LLVM_TREE_AVAILABLE)
+-@@ -46,11 +46,11 @@ if (LLVM_TREE_AVAILABLE)
 - else()
 -     # Take output dir and install path from the user.
 -   set(COMPILER_RT_OUTPUT_DIR ${CMAKE_CURRENT_BINARY_DIR} CACHE PATH
@@ -891,7 +872,7 @@ index 618e597e96d4..000000000000
 -   option(COMPILER_RT_INCLUDE_TESTS "Generate and build compiler-rt unit tests." OFF)
 -   option(COMPILER_RT_ENABLE_WERROR "Fail and stop if warning is triggered" OFF)
 -   # Use a host compiler to compile/link tests.
--@@ -67,9 +67,9 @@ if(NOT DEFINED COMPILER_RT_OS_DIR)
+-@@ -70,9 +70,9 @@ if(NOT DEFINED COMPILER_RT_OS_DIR)
 -   string(TOLOWER ${CMAKE_SYSTEM_NAME} COMPILER_RT_OS_DIR)
 - endif()
 - set(COMPILER_RT_LIBRARY_OUTPUT_DIR
@@ -904,20 +885,24 @@ index 618e597e96d4..000000000000
 - if(APPLE)
 -   # On Darwin if /usr/include doesn't exist, the user probably has Xcode but not
 -diff --git a/include/CMakeLists.txt b/include/CMakeLists.txt
--index ec3bf40b95e6..af119f10ee2b 100644
+-index f7efb102ab63..ab8a94d9ff40 100644
 ---- a/include/CMakeLists.txt
 -+++ b/include/CMakeLists.txt
--@@ -44,8 +44,8 @@ set_target_properties(compiler-rt-headers PROPERTIES FOLDER "Compiler-RT Misc")
-- # Install sanitizer headers.
+-@@ -47,12 +47,12 @@ set_target_properties(compiler-rt-headers PROPERTIES FOLDER "Compiler-RT Misc")
 - install(FILES ${SANITIZER_HEADERS}
+-   COMPONENT compiler-rt-headers
 -   PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
 --  DESTINATION ${COMPILER_RT_INSTALL_PATH}/include/sanitizer)
 -+  DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_FULL_INCLUDEDIR}/sanitizer)
 - # Install xray headers.
 - install(FILES ${XRAY_HEADERS}
+-   COMPONENT compiler-rt-headers
 -   PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
 --  DESTINATION ${COMPILER_RT_INSTALL_PATH}/include/xray)
 -+  DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_FULL_INCLUDEDIR}/xray)
+- 
+- if (NOT CMAKE_CONFIGURATION_TYPES) # don't add this for IDEs.
+-   add_custom_target(install-compiler-rt-headers
 -diff --git a/lib/dfsan/CMakeLists.txt b/lib/dfsan/CMakeLists.txt
 -index 2c486bff821b..0ee715da95f8 100644
 ---- a/lib/dfsan/CMakeLists.txt
@@ -928,76 +913,12 @@ index 618e597e96d4..000000000000
 - install(FILES ${dfsan_abilist_filename}
 --        DESTINATION ${COMPILER_RT_INSTALL_PATH})
 -+        DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_PREFIX})
-diff --git a/pkgs/development/compilers/llvm/5/compiler-rt/sys-ustat.patch b/pkgs/development/compilers/llvm/5/compiler-rt/sys-ustat.patch
+diff --git a/pkgs/development/compilers/llvm/6/default.nix b/pkgs/development/compilers/llvm/6/default.nix
 deleted file mode 100644
-index d9e9a10d8600..000000000000
---- a/pkgs/development/compilers/llvm/5/compiler-rt/sys-ustat.patch
+index 4acfe6cd85d7..000000000000
+--- a/pkgs/development/compilers/llvm/6/default.nix
 +++ /dev/null
-@@ -1,58 +0,0 @@
--From 521935db9de17ad08748fd050137ac83b7734835 Mon Sep 17 00:00:00 2001
--From: Craig Topper <craig.topper@intel.com>
--Date: Thu, 24 May 2018 17:59:47 +0000
--Subject: [PATCH] sanitizer: Use pre-computed size of struct ustat for Linux
--
--<sys/ustat.h> has been removed from glibc 2.28 by:
--
--commit cf2478d53ad7071e84c724a986b56fe17f4f4ca7
--Author: Adhemerval Zanella <adhemerval.zanella@linaro.org>
--Date: Sun Mar 18 11:28:59 2018 +0800
--
--Deprecate ustat syscall interface
--This patch uses pre-computed size of struct ustat for Linux to fix
--
--https://bugs.llvm.org/show_bug.cgi?id=37418
--
--Patch by H.J. Lu.
--
--Differential Revision: https://reviews.llvm.org/D47281
--
--git-svn-id: https://llvm.org/svn/llvm-project/compiler-rt/trunk@333213 91177308-0d34-0410-b5e6-96231b3b80d8
-----
-- .../sanitizer_platform_limits_posix.cc            | 15 +++++++++++++--
-- 1 file changed, 13 insertions(+), 2 deletions(-)
--
--diff --git a/lib/sanitizer_common/sanitizer_platform_limits_posix.cc b/lib/sanitizer_common/sanitizer_platform_limits_posix.cc
--index 94b8f3f627..936d818673 100644
----- a/lib/sanitizer_common/sanitizer_platform_limits_posix.cc
--+++ b/lib/sanitizer_common/sanitizer_platform_limits_posix.cc
--@@ -159,7 +159,6 @@ typedef struct user_fpregs elf_fpregset_t;
-- # include <sys/procfs.h>
-- #endif
-- #include <sys/user.h>
---#include <sys/ustat.h>
-- #include <linux/cyclades.h>
-- #include <linux/if_eql.h>
-- #include <linux/if_plip.h>
--@@ -253,7 +252,19 @@ namespace __sanitizer {
-- #endif // SANITIZER_LINUX || SANITIZER_FREEBSD
-- 
-- #if SANITIZER_LINUX && !SANITIZER_ANDROID
---  unsigned struct_ustat_sz = sizeof(struct ustat);
--+  // Use pre-computed size of struct ustat to avoid <sys/ustat.h> which
--+  // has been removed from glibc 2.28.
--+#if defined(__aarch64__) || defined(__s390x__) || defined (__mips64) \
--+  || defined(__powerpc64__) || defined(__arch64__) || defined(__sparcv9) \
--+  || defined(__x86_64__)
--+#define SIZEOF_STRUCT_USTAT 32
--+#elif defined(__arm__) || defined(__i386__) || defined(__mips__) \
--+  || defined(__powerpc__) || defined(__s390__)
--+#define SIZEOF_STRUCT_USTAT 20
--+#else
--+#error Unknown size of struct ustat
--+#endif
--+  unsigned struct_ustat_sz = SIZEOF_STRUCT_USTAT;
--   unsigned struct_rlimit64_sz = sizeof(struct rlimit64);
--   unsigned struct_statvfs64_sz = sizeof(struct statvfs64);
-- #endif // SANITIZER_LINUX && !SANITIZER_ANDROID
-diff --git a/pkgs/development/compilers/llvm/5/default.nix b/pkgs/development/compilers/llvm/5/default.nix
-deleted file mode 100644
-index ef9886fb5ea7..000000000000
---- a/pkgs/development/compilers/llvm/5/default.nix
-+++ /dev/null
-@@ -1,128 +0,0 @@
+@@ -1,129 +0,0 @@
 -{ lowPrio, newScope, pkgs, lib, stdenv, cmake, gccForLibs
 -, libxml2, python3, isl, fetchurl, overrideCC, wrapCCWith
 -, buildLlvmTools # tools, but from the previous stage, for cross
@@ -1005,7 +926,7 @@ index ef9886fb5ea7..000000000000
 -}:
 -
 -let
--  release_version = "5.0.2";
+-  release_version = "6.0.1";
 -  version = release_version; # differentiating these is important for rc's
 -  targetConfig = stdenv.targetPlatform.config;
 -
@@ -1014,7 +935,7 @@ index ef9886fb5ea7..000000000000
 -    inherit sha256;
 -  };
 -
--  clang-tools-extra_src = fetch "clang-tools-extra" "018b3fiwah8f8br5i26qmzh6sjvzchpn358sn8v079m49f2jldm3";
+-  clang-tools-extra_src = fetch "clang-tools-extra" "1w8ml7fyn4vyxmy59n2qm4r1k1kgwgwkaldp6m45fdv4g0kkfbhd";
 -
 -  llvm_meta = {
 -    license     = lib.licenses.ncsa;
@@ -1057,6 +978,7 @@ index ef9886fb5ea7..000000000000
 -
 -    llvm-manpages = lowPrio (tools.libllvm.override {
 -      enableManpages = true;
+-      enableSharedLibraries = false;
 -      python3 = pkgs.python3;  # don't use python-boot
 -    });
 -
@@ -1126,19 +1048,19 @@ index ef9886fb5ea7..000000000000
 -  });
 -
 -in { inherit tools libraries release_version; } // libraries // tools
-diff --git a/pkgs/development/compilers/llvm/5/libcxx/default.nix b/pkgs/development/compilers/llvm/5/libcxx/default.nix
+diff --git a/pkgs/development/compilers/llvm/6/libcxx/default.nix b/pkgs/development/compilers/llvm/6/libcxx/default.nix
 deleted file mode 100644
-index 44026fba187b..000000000000
---- a/pkgs/development/compilers/llvm/5/libcxx/default.nix
+index 7077081c5917..000000000000
+--- a/pkgs/development/compilers/llvm/6/libcxx/default.nix
 +++ /dev/null
-@@ -1,59 +0,0 @@
+@@ -1,65 +0,0 @@
 -{ lib, stdenv, llvm_meta, fetch, cmake, python3, libcxxabi, fixDarwinDylibNames, version }:
 -
 -stdenv.mkDerivation {
 -  pname = "libcxx";
 -  inherit version;
 -
--  src = fetch "libcxx" "1672aaf95fgy4xsfra8pw24f6r93zwzpan1033hkcm8p2glqipvf";
+-  src = fetch "libcxx" "0rzw4qvxp6qx4l4h9amrq02gp7hbg8lw4m0sy3k60f50234gnm3n";
 -
 -  postUnpack = ''
 -    unpackFile ${libcxxabi.src}
@@ -1152,6 +1074,12 @@ index 44026fba187b..000000000000
 -  ] ++ lib.optionals stdenv.hostPlatform.isMusl [
 -    ../../libcxx-0001-musl-hacks.patch
 -  ];
+-
+-  # Prevent errors like "error: 'foo' is unavailable: introduced in macOS yy.zz"
+-  postPatch = ''
+-    substituteInPlace include/__config \
+-      --replace "#define _LIBCPP_USE_AVAILABILITY_APPLE" ""
+-  '';
 -
 -  prePatch = ''
 -    substituteInPlace lib/CMakeLists.txt --replace "/usr/lib/libc++" "\''${LIBCXX_LIBCXXABI_LIB_PATH}/libc++"
@@ -1191,14 +1119,14 @@ index 44026fba187b..000000000000
 -    license = with lib.licenses; [ mit ncsa ];
 -  };
 -}
-diff --git a/pkgs/development/compilers/llvm/5/libcxx/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/5/libcxx/gnu-install-dirs.patch
+diff --git a/pkgs/development/compilers/llvm/6/libcxx/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/6/libcxx/gnu-install-dirs.patch
 deleted file mode 100644
-index d9ea0dc7dfd0..000000000000
---- a/pkgs/development/compilers/llvm/5/libcxx/gnu-install-dirs.patch
+index 33ff9ef123a4..000000000000
+--- a/pkgs/development/compilers/llvm/6/libcxx/gnu-install-dirs.patch
 +++ /dev/null
 @@ -1,72 +0,0 @@
 -diff --git a/CMakeLists.txt b/CMakeLists.txt
--index ca5afba86d19..ed69e4043c3d 100644
+-index 9e8e9d5e3d9b..e1d6d2392b92 100644
 ---- a/CMakeLists.txt
 -+++ b/CMakeLists.txt
 -@@ -22,6 +22,8 @@ set(CMAKE_MODULE_PATH
@@ -1208,10 +1136,10 @@ index d9ea0dc7dfd0..000000000000
 -+  include(GNUInstallDirs)
 -+
 -   set(PACKAGE_NAME libcxx)
--   set(PACKAGE_VERSION 5.0.0)
+-   set(PACKAGE_VERSION 6.0.0)
 -   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
 -diff --git a/cmake/Modules/HandleLibCXXABI.cmake b/cmake/Modules/HandleLibCXXABI.cmake
--index b1f6bee8f945..1b455fceed7f 100644
+-index 558e11ba2cc1..c6a99cec0191 100644
 ---- a/cmake/Modules/HandleLibCXXABI.cmake
 -+++ b/cmake/Modules/HandleLibCXXABI.cmake
 -@@ -55,7 +55,7 @@ macro(setup_abi_lib abidefines abilib abifiles abidirs)
@@ -1220,11 +1148,11 @@ index d9ea0dc7dfd0..000000000000
 -           install(FILES "${LIBCXX_BINARY_INCLUDE_DIR}/${fpath}"
 --            DESTINATION ${LIBCXX_INSTALL_PREFIX}include/c++/v1/${dstdir}
 -+            DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dstdir}
--             COMPONENT libcxx
+-             COMPONENT cxx-headers
 -             PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
 -             )
 -diff --git a/include/CMakeLists.txt b/include/CMakeLists.txt
--index 5a1b2ccdc426..106d3d6c1d3c 100644
+-index b98e09260ca1..c920f48697bc 100644
 ---- a/include/CMakeLists.txt
 -+++ b/include/CMakeLists.txt
 -@@ -20,7 +20,7 @@ endif()
@@ -1246,10 +1174,10 @@ index d9ea0dc7dfd0..000000000000
 -       RENAME __config
 -       COMPONENT cxx-headers)
 -diff --git a/lib/CMakeLists.txt b/lib/CMakeLists.txt
--index 578651423f3b..277befd631ac 100644
+-index aa5ebf1568ec..36d85b94c3ba 100644
 ---- a/lib/CMakeLists.txt
 -+++ b/lib/CMakeLists.txt
--@@ -355,8 +355,8 @@ if (LIBCXX_INSTALL_LIBRARY)
+-@@ -357,8 +357,8 @@ if (LIBCXX_INSTALL_LIBRARY)
 -     set(experimental_lib cxx_experimental)
 -   endif()
 -   install(TARGETS ${LIBCXX_TARGETS} ${experimental_lib}
@@ -1260,7 +1188,7 @@ index d9ea0dc7dfd0..000000000000
 -     )
 -   # NOTE: This install command must go after the cxx install command otherwise
 -   # it will not be executed after the library symlinks are installed.
--@@ -364,7 +364,7 @@ if (LIBCXX_INSTALL_LIBRARY)
+-@@ -366,7 +366,7 @@ if (LIBCXX_INSTALL_LIBRARY)
 -     # Replace the libc++ filename with $<TARGET_LINKER_FILE:cxx>
 -     # after we required CMake 3.0.
 -     install(FILES "${LIBCXX_LIBRARY_DIR}/libc++${CMAKE_SHARED_LIBRARY_SUFFIX}"
@@ -1269,10 +1197,10 @@ index d9ea0dc7dfd0..000000000000
 -       COMPONENT libcxx)
 -   endif()
 - endif()
-diff --git a/pkgs/development/compilers/llvm/5/libcxxabi/default.nix b/pkgs/development/compilers/llvm/5/libcxxabi/default.nix
+diff --git a/pkgs/development/compilers/llvm/6/libcxxabi/default.nix b/pkgs/development/compilers/llvm/6/libcxxabi/default.nix
 deleted file mode 100644
-index 5146e20089b7..000000000000
---- a/pkgs/development/compilers/llvm/5/libcxxabi/default.nix
+index 6a03d8a1835e..000000000000
+--- a/pkgs/development/compilers/llvm/6/libcxxabi/default.nix
 +++ /dev/null
 @@ -1,61 +0,0 @@
 -{ lib, stdenv, llvm_meta, cmake, fetch, libcxx, libunwind, llvm, version }:
@@ -1281,7 +1209,7 @@ index 5146e20089b7..000000000000
 -  pname = "libcxxabi";
 -  inherit version;
 -
--  src = fetch "libcxxabi" "12lp799rskr4fc2xr64qn4jfkjnfd8b1aymvsxyn4k9ar7r9pgqv";
+-  src = fetch "libcxxabi" "0prqvdj317qrc8nddaq1hh2ag9algkd9wbkj3y4mr5588k12x7r0";
 -
 -  outputs = [ "out" "dev" ];
 -
@@ -1336,14 +1264,14 @@ index 5146e20089b7..000000000000
 -    maintainers = llvm_meta.maintainers ++ [ lib.maintainers.vlstill ];
 -  };
 -}
-diff --git a/pkgs/development/compilers/llvm/5/libcxxabi/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/5/libcxxabi/gnu-install-dirs.patch
+diff --git a/pkgs/development/compilers/llvm/6/libcxxabi/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/6/libcxxabi/gnu-install-dirs.patch
 deleted file mode 100644
-index 760d7194f7b9..000000000000
---- a/pkgs/development/compilers/llvm/5/libcxxabi/gnu-install-dirs.patch
+index 649d28d6c459..000000000000
+--- a/pkgs/development/compilers/llvm/6/libcxxabi/gnu-install-dirs.patch
 +++ /dev/null
 @@ -1,28 +0,0 @@
 -diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 4db3328deb9c..74b39acfe588 100644
+-index 1adbdb338322..2978631e1c58 100644
 ---- a/CMakeLists.txt
 -+++ b/CMakeLists.txt
 -@@ -20,6 +20,8 @@ set(CMAKE_MODULE_PATH
@@ -1353,33 +1281,34 @@ index 760d7194f7b9..000000000000
 -+  include(GNUInstallDirs)
 -+
 -   set(PACKAGE_NAME libcxxabi)
--   set(PACKAGE_VERSION 5.0.0)
+-   set(PACKAGE_VERSION 6.0.0)
 -   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
 -diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
--index adcc412880c9..71758665af05 100644
+-index 240f6d0d103b..7ad5c31ec7b4 100644
 ---- a/src/CMakeLists.txt
 -+++ b/src/CMakeLists.txt
--@@ -174,8 +174,8 @@ endif()
-- add_custom_target(cxxabi DEPENDS ${LIBCXXABI_TARGETS})
+-@@ -181,8 +181,8 @@ add_custom_target(cxxabi DEPENDS ${LIBCXXABI_TARGETS})
 - 
-- install(TARGETS ${LIBCXXABI_TARGETS}
---  LIBRARY DESTINATION ${LIBCXXABI_INSTALL_PREFIX}lib${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
---  ARCHIVE DESTINATION ${LIBCXXABI_INSTALL_PREFIX}lib${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
--+  LIBRARY DESTINATION ${LIBCXXABI_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
--+  ARCHIVE DESTINATION ${LIBCXXABI_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
--   )
+- if (LIBCXXABI_INSTALL_LIBRARY)
+-   install(TARGETS ${LIBCXXABI_TARGETS}
+--    LIBRARY DESTINATION ${LIBCXXABI_INSTALL_PREFIX}lib${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
+--    ARCHIVE DESTINATION ${LIBCXXABI_INSTALL_PREFIX}lib${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
+-+    LIBRARY DESTINATION ${LIBCXXABI_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
+-+    ARCHIVE DESTINATION ${LIBCXXABI_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
+-     )
+- endif()
 - 
-- if (NOT CMAKE_CONFIGURATION_TYPES)
-diff --git a/pkgs/development/compilers/llvm/5/lld/default.nix b/pkgs/development/compilers/llvm/5/lld/default.nix
+diff --git a/pkgs/development/compilers/llvm/6/lld/default.nix b/pkgs/development/compilers/llvm/6/lld/default.nix
 deleted file mode 100644
-index 239cb84c2ceb..000000000000
---- a/pkgs/development/compilers/llvm/5/lld/default.nix
+index 81dd39c39eb8..000000000000
+--- a/pkgs/development/compilers/llvm/6/lld/default.nix
 +++ /dev/null
-@@ -1,42 +0,0 @@
+@@ -1,43 +0,0 @@
 -{ lib, stdenv, llvm_meta
 -, buildLlvmTools
 -, fetch
 -, cmake
+-, libxml2
 -, libllvm
 -, version
 -}:
@@ -1388,14 +1317,14 @@ index 239cb84c2ceb..000000000000
 -  pname = "lld";
 -  inherit version;
 -
--  src = fetch "lld" "1ah75rjly6747jk1zbwca3z0svr9b09ylgxd4x9ns721xir6sia6";
+-  src = fetch pname "04afcfq2h7ysyqxxhyhb7ig4p0vdw7mi63kh8mffl74j0rc781p7";
 -
 -  patches = [
 -    ./gnu-install-dirs.patch
 -  ];
 -
 -  nativeBuildInputs = [ cmake ];
--  buildInputs = [ libllvm ];
+-  buildInputs = [ libllvm libxml2 ];
 -
 -  cmakeFlags = [
 -    "-DLLVM_CONFIG_PATH=${libllvm.dev}/bin/llvm-config${lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "-native"}"
@@ -1418,14 +1347,14 @@ index 239cb84c2ceb..000000000000
 -    '';
 -  };
 -}
-diff --git a/pkgs/development/compilers/llvm/5/lld/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/5/lld/gnu-install-dirs.patch
+diff --git a/pkgs/development/compilers/llvm/6/lld/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/6/lld/gnu-install-dirs.patch
 deleted file mode 100644
-index ed673870dec5..000000000000
---- a/pkgs/development/compilers/llvm/5/lld/gnu-install-dirs.patch
+index 8c6886c68907..000000000000
+--- a/pkgs/development/compilers/llvm/6/lld/gnu-install-dirs.patch
 +++ /dev/null
 @@ -1,68 +0,0 @@
 -diff --git a/CMakeLists.txt b/CMakeLists.txt
--index e2ab0e35f1ab..f68e23d2a70d 100644
+-index e2fbdbfbbb47..d601b231ebb8 100644
 ---- a/CMakeLists.txt
 -+++ b/CMakeLists.txt
 -@@ -6,6 +6,8 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
@@ -1447,7 +1376,7 @@ index ed673870dec5..000000000000
 -     PATTERN "*.h"
 -     PATTERN ".svn" EXCLUDE
 -diff --git a/cmake/modules/AddLLD.cmake b/cmake/modules/AddLLD.cmake
--index fd1d44199ca6..2ec1831ed8f6 100644
+-index 0d951799cdfe..7d8546ba87f8 100644
 ---- a/cmake/modules/AddLLD.cmake
 -+++ b/cmake/modules/AddLLD.cmake
 -@@ -20,9 +20,9 @@ macro(add_lld_library name)
@@ -1462,8 +1391,8 @@ index ed673870dec5..000000000000
 -+      RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 - 
 -     if (${ARG_SHARED} AND NOT CMAKE_CONFIGURATION_TYPES)
--       add_custom_target(install-${name}
--@@ -56,7 +56,7 @@ macro(add_lld_tool name)
+-       add_llvm_install_targets(install-${name}
+-@@ -54,7 +54,7 @@ macro(add_lld_tool name)
 - 
 -     install(TARGETS ${name}
 -       ${export_to_lldtargets}
@@ -1472,7 +1401,7 @@ index ed673870dec5..000000000000
 -       COMPONENT ${name})
 - 
 -     if(NOT CMAKE_CONFIGURATION_TYPES)
--@@ -73,5 +73,5 @@ endmacro()
+-@@ -69,5 +69,5 @@ endmacro()
 - macro(add_lld_symlink name dest)
 -   add_llvm_tool_symlink(${name} ${dest} ALWAYS_GENERATE)
 -   # Always generate install targets
@@ -1480,10 +1409,10 @@ index ed673870dec5..000000000000
 -+  llvm_install_symlink(${name} ${dest} ${CMAKE_INSTALL_FULL_BINDIR} ALWAYS_GENERATE)
 - endmacro()
 -diff --git a/tools/lld/CMakeLists.txt b/tools/lld/CMakeLists.txt
--index 2df10697ff66..94aa8d092220 100644
+-index d8829493fc22..df748a0e749b 100644
 ---- a/tools/lld/CMakeLists.txt
 -+++ b/tools/lld/CMakeLists.txt
--@@ -13,7 +13,7 @@ target_link_libraries(lld
+-@@ -16,7 +16,7 @@ target_link_libraries(lld
 -   )
 - 
 - install(TARGETS lld
@@ -1491,11 +1420,11 @@ index ed673870dec5..000000000000
 -+  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 - 
 - if(NOT LLD_SYMLINKS_TO_CREATE)
--   set(LLD_SYMLINKS_TO_CREATE lld-link ld.lld)
-diff --git a/pkgs/development/compilers/llvm/5/lldb/default.nix b/pkgs/development/compilers/llvm/5/lldb/default.nix
+-   set(LLD_SYMLINKS_TO_CREATE lld-link ld.lld ld64.lld wasm-ld)
+diff --git a/pkgs/development/compilers/llvm/6/lldb/default.nix b/pkgs/development/compilers/llvm/6/lldb/default.nix
 deleted file mode 100644
-index 951e9c8e1ac6..000000000000
---- a/pkgs/development/compilers/llvm/5/lldb/default.nix
+index da3c4a73a590..000000000000
+--- a/pkgs/development/compilers/llvm/6/lldb/default.nix
 +++ /dev/null
 @@ -1,86 +0,0 @@
 -{ lib, stdenv, llvm_meta
@@ -1519,7 +1448,7 @@ index 951e9c8e1ac6..000000000000
 -  pname = "lldb";
 -  inherit version;
 -
--  src = fetch "lldb" "05j2a63yzln43852nng8a7y47spzlyr1cvdmgmbxgd29c8r0bfkq";
+-  src = fetch "lldb" "05178zkyh84x32n91md6wm22lkzzrrfwa5cpmgzn0yrg3y2771bb";
 -
 -  patches = [
 -    # Fix PythonString::GetString for >=python-3.7
@@ -1584,14 +1513,14 @@ index 951e9c8e1ac6..000000000000
 -    '';
 -  };
 -}
-diff --git a/pkgs/development/compilers/llvm/5/lldb/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/5/lldb/gnu-install-dirs.patch
+diff --git a/pkgs/development/compilers/llvm/6/lldb/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/6/lldb/gnu-install-dirs.patch
 deleted file mode 100644
-index 5c6193b028fa..000000000000
---- a/pkgs/development/compilers/llvm/5/lldb/gnu-install-dirs.patch
+index a240ecaab17d..000000000000
+--- a/pkgs/development/compilers/llvm/6/lldb/gnu-install-dirs.patch
 +++ /dev/null
 @@ -1,76 +0,0 @@
 -diff --git a/CMakeLists.txt b/CMakeLists.txt
--index ada293811b3e..6c2149309f65 100644
+-index c6b082e104e5..568a99837e1f 100644
 ---- a/CMakeLists.txt
 -+++ b/CMakeLists.txt
 -@@ -7,6 +7,8 @@ set(CMAKE_MODULE_PATH
@@ -1604,10 +1533,10 @@ index 5c6193b028fa..000000000000
 - include(LLDBConfig)
 - include(AddLLDB)
 -diff --git a/cmake/modules/AddLLDB.cmake b/cmake/modules/AddLLDB.cmake
--index 4c6f1efd673d..179a12b49cce 100644
+-index 2fd8b384d9e3..4db5e786c493 100644
 ---- a/cmake/modules/AddLLDB.cmake
 -+++ b/cmake/modules/AddLLDB.cmake
--@@ -54,14 +54,14 @@ function(add_lldb_library name)
+-@@ -56,14 +56,14 @@ function(add_lldb_library name)
 -         endif()
 -         install(TARGETS ${name}
 -           COMPONENT ${name}
@@ -1624,58 +1553,57 @@ index 5c6193b028fa..000000000000
 -+          ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX})
 -       endif()
 -       if (NOT CMAKE_CONFIGURATION_TYPES)
--         add_custom_target(install-${name}
--@@ -126,7 +126,7 @@ function(add_lldb_executable name)
+-         add_llvm_install_targets(install-${name}
+-@@ -132,7 +132,7 @@ function(add_lldb_executable name)
 -   if(ARG_GENERATE_INSTALL AND NOT (ARG_INCLUDE_IN_FRAMEWORK AND LLDB_BUILD_FRAMEWORK ))
 -     install(TARGETS ${name}
 -           COMPONENT ${name}
 --          RUNTIME DESTINATION bin)
 -+          RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 -     if (NOT CMAKE_CONFIGURATION_TYPES)
--       add_custom_target(install-${name}
--                         DEPENDS ${name}
+-       add_llvm_install_targets(install-${name}
+-                                DEPENDS ${name}
 -diff --git a/cmake/modules/LLDBConfig.cmake b/cmake/modules/LLDBConfig.cmake
--index 726552675f47..f1f769f34446 100644
+-index 24878b5913f3..b9d27788bb87 100644
 ---- a/cmake/modules/LLDBConfig.cmake
 -+++ b/cmake/modules/LLDBConfig.cmake
--@@ -276,7 +276,7 @@ include_directories(BEFORE
+-@@ -278,7 +278,7 @@ include_directories(BEFORE
 - if (NOT LLVM_INSTALL_TOOLCHAIN_ONLY)
 -   install(DIRECTORY include/
--     COMPONENT lldb_headers
+-     COMPONENT lldb-headers
 --    DESTINATION include
 -+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 -     FILES_MATCHING
 -     PATTERN "*.h"
 -     PATTERN ".svn" EXCLUDE
--@@ -286,7 +286,7 @@ if (NOT LLVM_INSTALL_TOOLCHAIN_ONLY)
+-@@ -288,7 +288,7 @@ if (NOT LLVM_INSTALL_TOOLCHAIN_ONLY)
 - 
 -   install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/include/
--     COMPONENT lldb_headers
+-     COMPONENT lldb-headers
 --    DESTINATION include
 -+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 -     FILES_MATCHING
 -     PATTERN "*.h"
 -     PATTERN ".svn" EXCLUDE
--diff --git a/tools/intel-mpx/CMakeLists.txt b/tools/intel-mpx/CMakeLists.txt
--index 29ba9a1cacec..30e2f9334b95 100644
----- a/tools/intel-mpx/CMakeLists.txt
--+++ b/tools/intel-mpx/CMakeLists.txt
--@@ -12,4 +12,4 @@ target_link_libraries(lldb-intel-mpxtable
--                       PUBLIC liblldb LLVMSupport)
+-diff --git a/tools/intel-features/CMakeLists.txt b/tools/intel-features/CMakeLists.txt
+-index b5316540fdf3..3c3c882d503f 100644
+---- a/tools/intel-features/CMakeLists.txt
+-+++ b/tools/intel-features/CMakeLists.txt
+-@@ -64,4 +64,4 @@ if (NOT LLDB_DISABLE_PYTHON AND LLDB_BUILD_INTEL_PT)
+- endif()
 - 
-- install(TARGETS lldb-intel-mpxtable
---  LIBRARY DESTINATION bin)
--+  LIBRARY DESTINATION ${CMAKE_INSTALL_BINDIR})
-diff --git a/pkgs/development/compilers/llvm/5/llvm/default.nix b/pkgs/development/compilers/llvm/5/llvm/default.nix
+- install(TARGETS lldbIntelFeatures
+--  LIBRARY DESTINATION lib${LLVM_LIBDIR_SUFFIX})
+-+  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX})
+diff --git a/pkgs/development/compilers/llvm/6/llvm/default.nix b/pkgs/development/compilers/llvm/6/llvm/default.nix
 deleted file mode 100644
-index 253aaade6939..000000000000
---- a/pkgs/development/compilers/llvm/5/llvm/default.nix
+index 622b90e58e87..000000000000
+--- a/pkgs/development/compilers/llvm/6/llvm/default.nix
 +++ /dev/null
-@@ -1,279 +0,0 @@
+@@ -1,272 +0,0 @@
 -{ lib, stdenv, llvm_meta
 -, pkgsBuildBuild
 -, fetch
--, fetchpatch
 -, cmake
 -, python3
 -, libffi
@@ -1686,9 +1614,10 @@ index 253aaade6939..000000000000
 -, release_version
 -, zlib
 -, buildLlvmTools
+-, fetchpatch
 -, debugVersion ? false
 -, enableManpages ? false
--, enableSharedLibraries ? !enableManpages
+-, enableSharedLibraries ? !stdenv.hostPlatform.isStatic
 -, enablePolly ? false
 -}:
 -
@@ -1705,8 +1634,8 @@ index 253aaade6939..000000000000
 -  pname = "llvm";
 -  inherit version;
 -
--  src = fetch "llvm" "0g1bbj2n6xv4p1n6hh17vj3vpvg56wacipc81dgwga9mg2lys8nm";
--  polly_src = fetch "polly" "1f4i1qsw7ywx25v262p8syz339zcbvfkx295xz26hmqrn944xa6x";
+-  src = fetch "llvm" "1qpls3vk85lydi5b4axl0809fv932qgsqgdgrk098567z4jc7mmn";
+-  polly_src = fetch "polly" "1k2frwg5mkqh0raia8xf69h3jhdw7a5nxd6vjscjn44cdkgmyxp7";
 -
 -  unpackPhase = ''
 -    unpackFile $src
@@ -1727,18 +1656,16 @@ index 253aaade6939..000000000000
 -  propagatedBuildInputs = [ ncurses zlib ];
 -
 -  patches = [
+-    # Patches to fix tests, included in llvm_7
 -    (fetchpatch {
--      url = "https://bugzilla.redhat.com/attachment.cgi?id=1389687";
--      name = "llvm-gcc8-type-mismatch.patch";
--      sha256 = "0ga2123aclq3x9w72d0rm0az12m8c1i4r1106vh701hf4cghgbch";
+-      url = "https://github.com/llvm-mirror/llvm/commit/737553be0c9c25c497b45a241689994f177d5a5d.patch";
+-      sha256 = "0hnaxnkx7zy5yg98f1ggv8a9l0r6g19n6ygqsv26masrnlcbccli";
 -    })
--    ./fix-gcc9.patch
--    #(fetchpatch {
--    #  name = "llvm-fix-gcc9.patch";
--    #  url = "https://reviews.llvm.org/file/data/zs3ck5ryvc5n672fd2kw/PHID-FILE-byoqefzwmkd7qnlip4v2/file";
--    #  sha256 = "0injj1hqgrbcbihhwp2nbal88jfykad30r54f2cdcx7gws2fcy8i";
--    #  stripLen = 1;
--    #})
+-    (fetchpatch {
+-      url = "https://github.com/llvm-mirror/llvm/commit/1c0dd31a7837c3e2f1c4ac14e4d5ac640688bd1f.patch";
+-      includes = [ "test/tools/gold/X86/common.ll" ];
+-      sha256 = "0fxgrxmfnjx17w3lcq19rk68b2xksh1bynz3ina784kma7hp4wdb";
+-    })
 -
 -    # When cross-compiling we configure llvm-config-native with an approximation
 -    # of the flags used for the normal LLVM build. To avoid the need for building
@@ -1766,11 +1693,6 @@ index 253aaade6939..000000000000
 -    substituteInPlace unittests/Support/CMakeLists.txt \
 -      --replace "Path.cpp" ""
 -    rm unittests/Support/Path.cpp
--
--    # llvm-5 does not support dwarf-5 style info, fails on gcc-11.
--    rm test/tools/llvm-symbolizer/print_context.c
--  '' + optionalString stdenv.isAarch64 ''
--    patch -p0 < ${../../aarch64.patch}
 -  '' + optionalString stdenv.hostPlatform.isMusl ''
 -    patch -p1 -i ${../../TLI-musl.patch}
 -    substituteInPlace unittests/Support/CMakeLists.txt \
@@ -1791,6 +1713,8 @@ index 253aaade6939..000000000000
 -      test/Other/pass-pipeline-parsing.ll \
 -      test/Transforms/Inline/cgscc-incremental-invalidate.ll \
 -      test/Transforms/Inline/clear-analyses.ll \
+-      test/Transforms/LoopUnroll/unroll-loop-invalidation.ll \
+-      test/Transforms/SROA/dead-inst.ll \
 -      ; do
 -      echo "PATCH: $f"
 -      substituteInPlace $f \
@@ -1824,21 +1748,19 @@ index 253aaade6939..000000000000
 -    "-DLLVM_INSTALL_UTILS=ON"  # Needed by rustc
 -    "-DLLVM_BUILD_TESTS=${if doCheck then "ON" else "OFF"}"
 -    "-DLLVM_ENABLE_FFI=ON"
--
 -    "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
 -    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.hostPlatform.config}"
--    "-DTARGET_TRIPLE=${stdenv.hostPlatform.config}"
--  ]
--  ++ lib.optionals enableManpages [
+-    "-DLLVM_EXPERIMENTAL_TARGETS_TO_BUILD=WebAssembly"
+-    "-DLLVM_ENABLE_DUMP=ON"
+-  ] ++ optionals enableManpages [
 -    "-DLLVM_BUILD_DOCS=ON"
 -    "-DLLVM_ENABLE_SPHINX=ON"
 -    "-DSPHINX_OUTPUT_MAN=ON"
 -    "-DSPHINX_OUTPUT_HTML=OFF"
 -    "-DSPHINX_WARNINGS_AS_ERRORS=OFF"
--  ]
--  ++ lib.optional (!isDarwin)
+-  ] ++ optionals (!isDarwin) [
 -    "-DLLVM_BINUTILS_INCDIR=${libbfd.dev}/include"
--  ++ lib.optionals (isDarwin) [
+-  ] ++ optionals (isDarwin) [
 -    "-DLLVM_ENABLE_LIBCXX=ON"
 -    "-DCAN_TARGET_i386=false"
 -  ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
@@ -1951,49 +1873,10 @@ index 253aaade6939..000000000000
 -    description = "man pages for LLVM ${version}";
 -  };
 -})
-diff --git a/pkgs/development/compilers/llvm/5/llvm/fix-gcc9.patch b/pkgs/development/compilers/llvm/5/llvm/fix-gcc9.patch
+diff --git a/pkgs/development/compilers/llvm/6/llvm/gnu-install-dirs-polly.patch b/pkgs/development/compilers/llvm/6/llvm/gnu-install-dirs-polly.patch
 deleted file mode 100644
-index eaf71f1468de..000000000000
---- a/pkgs/development/compilers/llvm/5/llvm/fix-gcc9.patch
-+++ /dev/null
-@@ -1,33 +0,0 @@
--diff --git a/lib/Target/Mips/MipsFastISel.cpp b/lib/Target/Mips/MipsFastISel.cpp
--index f79cb0e6..c6279046 100644
----- a/lib/Target/Mips/MipsFastISel.cpp
--+++ b/lib/Target/Mips/MipsFastISel.cpp
--@@ -70,6 +70,7 @@
-- #include <cassert>
-- #include <cstdint>
-- #include <new>
--+#include <array>
-- 
-- #define DEBUG_TYPE "mips-fastisel"
-- 
--@@ -1309,13 +1310,13 @@ bool MipsFastISel::fastLowerArguments() {
--     return false;
--   }
-- 
---  const ArrayRef<MCPhysReg> GPR32ArgRegs = {Mips::A0, Mips::A1, Mips::A2,
---                                            Mips::A3};
---  const ArrayRef<MCPhysReg> FGR32ArgRegs = {Mips::F12, Mips::F14};
---  const ArrayRef<MCPhysReg> AFGR64ArgRegs = {Mips::D6, Mips::D7};
---  ArrayRef<MCPhysReg>::iterator NextGPR32 = GPR32ArgRegs.begin();
---  ArrayRef<MCPhysReg>::iterator NextFGR32 = FGR32ArgRegs.begin();
---  ArrayRef<MCPhysReg>::iterator NextAFGR64 = AFGR64ArgRegs.begin();
--+   std::array<MCPhysReg, 4> GPR32ArgRegs = {{Mips::A0, Mips::A1, Mips::A2,
--+                                            Mips::A3}};
--+   std::array<MCPhysReg, 2> FGR32ArgRegs = {{Mips::F12, Mips::F14}};
--+   std::array<MCPhysReg, 2> AFGR64ArgRegs = {{Mips::D6, Mips::D7}};
--+   auto NextGPR32 = GPR32ArgRegs.begin();
--+   auto NextFGR32 = FGR32ArgRegs.begin();
--+   auto NextAFGR64 = AFGR64ArgRegs.begin();
-- 
--   struct AllocatedReg {
--     const TargetRegisterClass *RC;
-diff --git a/pkgs/development/compilers/llvm/5/llvm/gnu-install-dirs-polly.patch b/pkgs/development/compilers/llvm/5/llvm/gnu-install-dirs-polly.patch
-deleted file mode 100644
-index 40f6fa06036c..000000000000
---- a/pkgs/development/compilers/llvm/5/llvm/gnu-install-dirs-polly.patch
+index b4fda24a55f3..000000000000
+--- a/pkgs/development/compilers/llvm/6/llvm/gnu-install-dirs-polly.patch
 +++ /dev/null
 @@ -1,106 +0,0 @@
 -diff --git a/tools/polly/CMakeLists.txt b/tools/polly/CMakeLists.txt
@@ -2090,7 +1973,7 @@ index 40f6fa06036c..000000000000
 -   set_property(GLOBAL APPEND PROPERTY LLVM_EXPORTS ${name})
 - endmacro(add_polly_library)
 -diff --git a/tools/polly/lib/External/CMakeLists.txt b/tools/polly/lib/External/CMakeLists.txt
--index 286c04fba287..07905e68f595 100644
+-index b3c6e73a7a00..c67acf8576c7 100644
 ---- a/tools/polly/lib/External/CMakeLists.txt
 -+++ b/tools/polly/lib/External/CMakeLists.txt
 -@@ -268,7 +268,7 @@ if (POLLY_BUNDLED_ISL)
@@ -2102,17 +1985,17 @@ index 40f6fa06036c..000000000000
 -       FILES_MATCHING
 -       PATTERN "*.h"
 -       PATTERN "CMakeFiles" EXCLUDE
-diff --git a/pkgs/development/compilers/llvm/5/llvm/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/5/llvm/gnu-install-dirs.patch
+diff --git a/pkgs/development/compilers/llvm/6/llvm/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/6/llvm/gnu-install-dirs.patch
 deleted file mode 100644
-index 3f6d6acb83f7..000000000000
---- a/pkgs/development/compilers/llvm/5/llvm/gnu-install-dirs.patch
+index 987f97210fb8..000000000000
+--- a/pkgs/development/compilers/llvm/6/llvm/gnu-install-dirs.patch
 +++ /dev/null
 @@ -1,386 +0,0 @@
 -diff --git a/CMakeLists.txt b/CMakeLists.txt
--index c1e03aed4809..8b8bbb8c403e 100644
+-index f8da6cf92119..881e4cda4971 100644
 ---- a/CMakeLists.txt
 -+++ b/CMakeLists.txt
--@@ -279,15 +279,21 @@ if (CMAKE_BUILD_TYPE AND
+-@@ -271,15 +271,21 @@ if (CMAKE_BUILD_TYPE AND
 -   message(FATAL_ERROR "Invalid value for CMAKE_BUILD_TYPE: ${CMAKE_BUILD_TYPE}")
 - endif()
 - 
@@ -2135,7 +2018,7 @@ index 3f6d6acb83f7..000000000000
 - # They are used as destination of target generators.
 - set(LLVM_RUNTIME_OUTPUT_INTDIR ${CMAKE_CURRENT_BINARY_DIR}/${CMAKE_CFG_INTDIR}/bin)
 - set(LLVM_LIBRARY_OUTPUT_INTDIR ${CMAKE_CURRENT_BINARY_DIR}/${CMAKE_CFG_INTDIR}/lib${LLVM_LIBDIR_SUFFIX})
--@@ -512,9 +518,9 @@ option (LLVM_ENABLE_DOXYGEN "Use doxygen to generate llvm API documentation." OF
+-@@ -510,9 +516,9 @@ option (LLVM_ENABLE_DOXYGEN "Use doxygen to generate llvm API documentation." OF
 - option (LLVM_ENABLE_SPHINX "Use Sphinx to generate llvm documentation." OFF)
 - option (LLVM_ENABLE_OCAMLDOC "Build OCaml bindings documentation." ON)
 - 
@@ -2147,7 +2030,7 @@ index 3f6d6acb83f7..000000000000
 -     CACHE STRING "OCamldoc-generated HTML documentation install directory")
 - 
 - option (LLVM_BUILD_EXTERNAL_COMPILER_RT
--@@ -945,7 +951,7 @@ add_subdirectory(cmake/modules)
+-@@ -944,7 +950,7 @@ endif()
 - 
 - if (NOT LLVM_INSTALL_TOOLCHAIN_ONLY)
 -   install(DIRECTORY include/llvm include/llvm-c
@@ -2156,7 +2039,7 @@ index 3f6d6acb83f7..000000000000
 -     COMPONENT llvm-headers
 -     FILES_MATCHING
 -     PATTERN "*.def"
--@@ -957,7 +963,7 @@ if (NOT LLVM_INSTALL_TOOLCHAIN_ONLY)
+-@@ -956,7 +962,7 @@ if (NOT LLVM_INSTALL_TOOLCHAIN_ONLY)
 -     )
 - 
 -   install(DIRECTORY ${LLVM_INCLUDE_DIR}/llvm
@@ -2166,10 +2049,10 @@ index 3f6d6acb83f7..000000000000
 -     FILES_MATCHING
 -     PATTERN "*.def"
 -diff --git a/cmake/modules/AddLLVM.cmake b/cmake/modules/AddLLVM.cmake
--index 1c922651b133..d555fd627a4f 100644
+-index fd5627eecbb2..29e09c6f3f8a 100644
 ---- a/cmake/modules/AddLLVM.cmake
 -+++ b/cmake/modules/AddLLVM.cmake
--@@ -589,11 +589,11 @@ macro(add_llvm_library name)
+-@@ -621,11 +621,11 @@ macro(add_llvm_library name)
 -   else()
 -     if (NOT LLVM_INSTALL_TOOLCHAIN_ONLY OR ${name} STREQUAL "LTO" OR
 -         (LLVM_LINK_LLVM_DYLIB AND ${name} STREQUAL "LLVM"))
@@ -2183,7 +2066,7 @@ index 3f6d6acb83f7..000000000000
 -         else()
 -           set(install_type LIBRARY)
 -         endif()
--@@ -637,9 +637,9 @@ macro(add_llvm_loadable_module name)
+-@@ -667,9 +667,9 @@ macro(add_llvm_loadable_module name)
 -       if (NOT LLVM_INSTALL_TOOLCHAIN_ONLY)
 -         if(WIN32 OR CYGWIN)
 -           # DLL platform
@@ -2195,7 +2078,7 @@ index 3f6d6acb83f7..000000000000
 -         endif()
 - 
 -         if(${name} IN_LIST LLVM_DISTRIBUTION_COMPONENTS OR
--@@ -651,7 +651,7 @@ macro(add_llvm_loadable_module name)
+-@@ -681,7 +681,7 @@ macro(add_llvm_loadable_module name)
 -         install(TARGETS ${name}
 -                 ${export_to_llvmexports}
 -                 LIBRARY DESTINATION ${dlldir}
@@ -2204,7 +2087,7 @@ index 3f6d6acb83f7..000000000000
 -       endif()
 -       set_property(GLOBAL APPEND PROPERTY LLVM_EXPORTS ${name})
 -     endif()
--@@ -864,7 +864,7 @@ macro(add_llvm_example name)
+-@@ -892,7 +892,7 @@ macro(add_llvm_example name)
 -   endif()
 -   add_llvm_executable(${name} ${ARGN})
 -   if( LLVM_BUILD_EXAMPLES )
@@ -2213,7 +2096,7 @@ index 3f6d6acb83f7..000000000000
 -   endif()
 -   set_target_properties(${name} PROPERTIES FOLDER "Examples")
 - endmacro(add_llvm_example name)
--@@ -1275,7 +1275,7 @@ function(llvm_install_library_symlink name dest type)
+-@@ -1410,7 +1410,7 @@ function(llvm_install_library_symlink name dest type)
 -   set(full_name ${CMAKE_${type}_LIBRARY_PREFIX}${name}${CMAKE_${type}_LIBRARY_SUFFIX})
 -   set(full_dest ${CMAKE_${type}_LIBRARY_PREFIX}${dest}${CMAKE_${type}_LIBRARY_SUFFIX})
 - 
@@ -2222,7 +2105,7 @@ index 3f6d6acb83f7..000000000000
 -   if(WIN32 AND "${type}" STREQUAL "SHARED")
 -     set(output_dir bin)
 -   endif()
--@@ -1293,7 +1293,7 @@ function(llvm_install_library_symlink name dest type)
+-@@ -1426,7 +1426,7 @@ function(llvm_install_library_symlink name dest type)
 -   endif()
 - endfunction()
 - 
@@ -2231,7 +2114,7 @@ index 3f6d6acb83f7..000000000000
 -   cmake_parse_arguments(ARG "ALWAYS_GENERATE" "COMPONENT" "" ${ARGN})
 -   foreach(path ${CMAKE_MODULE_PATH})
 -     if(EXISTS ${path}/LLVMInstallSymlink.cmake)
--@@ -1316,7 +1316,7 @@ function(llvm_install_symlink name dest)
+-@@ -1449,7 +1449,7 @@ function(llvm_install_symlink name dest)
 -   set(full_dest ${dest}${CMAKE_EXECUTABLE_SUFFIX})
 - 
 -   install(SCRIPT ${INSTALL_SYMLINK}
@@ -2240,7 +2123,7 @@ index 3f6d6acb83f7..000000000000
 -           COMPONENT ${component})
 - 
 -   if (NOT CMAKE_CONFIGURATION_TYPES AND NOT ARG_ALWAYS_GENERATE)
--@@ -1400,7 +1400,8 @@ function(add_llvm_tool_symlink link_name target)
+-@@ -1531,7 +1531,8 @@ function(add_llvm_tool_symlink link_name target)
 -     endif()
 - 
 -     if ((TOOL_IS_TOOLCHAIN OR NOT LLVM_INSTALL_TOOLCHAIN_ONLY) AND LLVM_BUILD_TOOLS)
@@ -2250,7 +2133,7 @@ index 3f6d6acb83f7..000000000000
 -     endif()
 -   endif()
 - endfunction()
--@@ -1452,9 +1453,9 @@ function(llvm_setup_rpath name)
+-@@ -1583,9 +1584,9 @@ function(llvm_setup_rpath name)
 - 
 -   if (APPLE)
 -     set(_install_name_dir INSTALL_NAME_DIR "@rpath")
@@ -2263,7 +2146,7 @@ index 3f6d6acb83f7..000000000000
 -       set_property(TARGET ${name} APPEND_STRING PROPERTY
 -                    LINK_FLAGS " -Wl,-z,origin ")
 -diff --git a/cmake/modules/AddOCaml.cmake b/cmake/modules/AddOCaml.cmake
--index 1d8094cc505f..afdbe6e6d19c 100644
+-index 02bab6846376..eff26adb2efc 100644
 ---- a/cmake/modules/AddOCaml.cmake
 -+++ b/cmake/modules/AddOCaml.cmake
 -@@ -140,9 +140,9 @@ function(add_ocaml_library name)
@@ -2279,7 +2162,7 @@ index 3f6d6acb83f7..000000000000
 -   list(APPEND ocaml_flags "-ldopt" "-Wl,-rpath,${ocaml_rpath}")
 - 
 -diff --git a/cmake/modules/AddSphinxTarget.cmake b/cmake/modules/AddSphinxTarget.cmake
--index 4540c5c36c8e..4cefb17fbd55 100644
+-index 22e3dcb776aa..ba77b9c195e2 100644
 ---- a/cmake/modules/AddSphinxTarget.cmake
 -+++ b/cmake/modules/AddSphinxTarget.cmake
 -@@ -73,7 +73,7 @@ function (add_sphinx_target builder project)
@@ -2292,7 +2175,7 @@ index 3f6d6acb83f7..000000000000
 - 
 -         # '/.' indicates: copy the contents of the directory directly into
 -diff --git a/cmake/modules/CMakeLists.txt b/cmake/modules/CMakeLists.txt
--index ac4b0b7c0304..21a6a3da8667 100644
+-index 6074e8358594..9d0be6c2ced5 100644
 ---- a/cmake/modules/CMakeLists.txt
 -+++ b/cmake/modules/CMakeLists.txt
 -@@ -1,4 +1,4 @@
@@ -2330,7 +2213,7 @@ index 3f6d6acb83f7..000000000000
 -   message("Creating ${name}")
 - 
 -diff --git a/docs/CMake.rst b/docs/CMake.rst
--index b6ebf37adc92..34c73d2869e0 100644
+-index 05edec64da33..6db014f04656 100644
 ---- a/docs/CMake.rst
 -+++ b/docs/CMake.rst
 -@@ -196,7 +196,7 @@ CMake manual, or execute ``cmake --help-variable VARIABLE_NAME``.
@@ -2342,7 +2225,7 @@ index 3f6d6acb83f7..000000000000
 - 
 - **CMAKE_C_FLAGS**:STRING
 -   Extra flags to use when compiling C source files.
--@@ -461,8 +461,8 @@ LLVM-specific variables
+-@@ -465,8 +465,8 @@ LLVM-specific variables
 - 
 - **LLVM_INSTALL_DOXYGEN_HTML_DIR**:STRING
 -   The path to install Doxygen-generated HTML documentation to. This path can
@@ -2353,7 +2236,7 @@ index 3f6d6acb83f7..000000000000
 - 
 - **LLVM_ENABLE_SPHINX**:BOOL
 -   If specified, CMake will search for the ``sphinx-build`` executable and will make
--@@ -493,13 +493,33 @@ LLVM-specific variables
+-@@ -497,13 +497,33 @@ LLVM-specific variables
 - 
 - **LLVM_INSTALL_SPHINX_HTML_DIR**:STRING
 -   The path to install Sphinx-generated HTML documentation to. This path can
@@ -2391,7 +2274,7 @@ index 3f6d6acb83f7..000000000000
 - 
 - **LLVM_CREATE_XCODE_TOOLCHAIN**:BOOL
 -   OS X Only: If enabled CMake will generate a target named
--@@ -651,9 +671,11 @@ the ``cmake`` command or by setting it directly in ``ccmake`` or ``cmake-gui``).
+-@@ -660,9 +680,11 @@ the ``cmake`` command or by setting it directly in ``ccmake`` or ``cmake-gui``).
 - 
 - This file is available in two different locations.
 - 
@@ -2494,10 +2377,10 @@ index 3f6d6acb83f7..000000000000
 -+    DESTINATION ${CMAKE_INSTALL_DATADIR}/opt-viewer
 -     COMPONENT opt-viewer)
 - endforeach (file)
-diff --git a/pkgs/development/compilers/llvm/5/openmp/default.nix b/pkgs/development/compilers/llvm/5/openmp/default.nix
+diff --git a/pkgs/development/compilers/llvm/6/openmp/default.nix b/pkgs/development/compilers/llvm/6/openmp/default.nix
 deleted file mode 100644
-index 3a1f97919dc3..000000000000
---- a/pkgs/development/compilers/llvm/5/openmp/default.nix
+index bc21220af7c7..000000000000
+--- a/pkgs/development/compilers/llvm/6/openmp/default.nix
 +++ /dev/null
 @@ -1,34 +0,0 @@
 -{ lib
@@ -2514,7 +2397,7 @@ index 3a1f97919dc3..000000000000
 -  pname = "openmp";
 -  inherit version;
 -
--  src = fetch "openmp" "0p2n52676wlq6y9q99n5pivq6pvvda1p994r69fxj206ahn59jir";
+-  src = fetch "openmp" "0nhwfba9c351r16zgyjyfwdayr98nairky3c2f0b2lc360mwmbv6";
 -
 -  nativeBuildInputs = [ cmake perl ];
 -  buildInputs = [ llvm ];
@@ -2535,14 +2418,14 @@ index 3a1f97919dc3..000000000000
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e50917ea399a..5223fb78af67 100644
+index 5223fb78af67..31d8090b491f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13368,7 +13368,6 @@ with pkgs;
+@@ -13367,7 +13367,6 @@ with pkgs;
+   llvm_9  = llvmPackages_9.llvm;
    llvm_8  = llvmPackages_8.llvm;
    llvm_7  = llvmPackages_7.llvm;
-   llvm_6  = llvmPackages_6.llvm;
--  llvm_5  = llvmPackages_5.llvm;
+-  llvm_6  = llvmPackages_6.llvm;
  
    llvmPackages = let
      latest_version = lib.toInt
