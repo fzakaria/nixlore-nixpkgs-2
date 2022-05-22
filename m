@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.jwcrypto: 1.3 -> 1.3.1
-Date: Sun, 22 May 2022 08:38:13 +0000
-Message-ID: <173951.merged.1653208693@nixpkgs.nixlore.dev>
-In-Reply-To: <173951@nixpkgs.nixlore.dev>
-References: <173951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] vscodium: 1.67.1 -> 1.67.2
+Date: Sun, 22 May 2022 08:38:24 +0000
+Message-ID: <173958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173951
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173958
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d24c5a32aeb245027525f9a7fe48a34ae7b8d5c6.
+Bot-based backport to `release-21.11`, triggered by a label in #173685.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173958
+base-commit: 47b7aed6ddfd1dc75c5cd7b3c4a929729f79d98f
