@@ -1,40 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.yappi. 1.3.3 -> 1.3.5
-Date: Sun, 22 May 2022 09:19:25 +0000
-Message-ID: <173965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.yappi. 1.3.3 -> 1.3.5
+Date: Sun, 22 May 2022 09:19:26 +0000
+Message-ID: <173965.patch.2fa955e28c51@nixpkgs.nixlore.dev>
+In-Reply-To: <173965@nixpkgs.nixlore.dev>
+References: <173965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173965/commits/2fa955e28c513b21d85de2cfe0c9a488857f968f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/sumerc/yappi/blob/master/CHANGELOG
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173965
-base-commit: fb12daa91f9775b2ca91e629c7721e636ec861a5
+ .../python-modules/yappi/default.nix           | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/yappi/default.nix b/pkgs/development/python-modules/yappi/default.nix
+index af650f6db3b8..8ebc8767a85b 100644
+--- a/pkgs/development/python-modules/yappi/default.nix
++++ b/pkgs/development/python-modules/yappi/default.nix
+@@ -2,24 +2,28 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , gevent
+-, isPy27
+ , python
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "yappi";
+-  version = "1.3.2";
++  version = "1.3.5";
++  format = "setuptools";
+ 
+-  disabled = isPy27; # invalid syntax
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "sumerc";
+     repo = pname;
+-    rev = "8bf7a650066f104f59c3cae4a189ec15e7d51c8c";
+-    sha256 = "1q8lr9n0lny2g3mssy3mksbl9m4k1kqn1a4yv1hfqsahxdvpw2dp";
++    # https://github.com/sumerc/yappi/issues/102
++    rev = "1f41868a2cdfd1e935a5a60808f7bb09c871fa53";
++    hash = "sha256-XxUAYrDQAY7fD9yTSmoRUmWJEs+L6KSQ0/bIVf/o9ag=";
+   };
+ 
+-  patches = [ ./tests.patch ];
++  patches = [
++    ./tests.patch
++  ];
+ 
+   checkInputs = [
+     gevent
+@@ -34,8 +38,8 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/sumerc/yappi";
+     description = "Python profiler that supports multithreading and measuring CPU time";
++    homepage = "https://github.com/sumerc/yappi";
+     license = licenses.mit;
+     maintainers = with maintainers; [ orivej ];
+   };
