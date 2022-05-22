@@ -1,12 +1,12 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] mariadb_107: 10.7.3 -> 10.7.4
-Date: Sun, 22 May 2022 11:09:54 +0000
-Message-ID: <173980.patch.0b100ea34378@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] mariadb_108: 10.8.2 -> 10.8.3
+Date: Sun, 22 May 2022 11:09:55 +0000
+Message-ID: <173980.patch.58aae8875068@nixpkgs.nixlore.dev>
 In-Reply-To: <173980@nixpkgs.nixlore.dev>
 References: <173980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173980/commits/0b100ea34378e80f4594e68421d736fb429ca790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173980/commits/58aae887506864ef0108fedb1bee34716096c6a8
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,16 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index 2520c9a1fbaf..7b7bdaf82360 100644
+index 7b7bdaf82360..50989a42e3e3 100644
 --- a/pkgs/servers/sql/mariadb/default.nix
 +++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -253,8 +253,8 @@ in {
-   };
-   mariadb_107 = mariadbPackage {
-     # Supported until 2023-02
--    version = "10.7.3";
--    sha256 = "1m2wa67vvdm61ap8spl18b9vqkmsnq4rfd0248l17jf9zwcnja6s";
-+    version = "10.7.4";
-+    sha256 = "0ws17azsw3f26pkphjkyxmmi9qbv9gwidvz0ll6g482m6afrrpbk";
+@@ -258,7 +258,7 @@ in {
    };
    mariadb_108 = mariadbPackage {
      # Supported until 2023-05
+-    version = "10.8.2";
+-    sha256 = "0v4mms3mihylnqlc0ifvwzykah6lkdd39lmxbv5vnhbsh7wggq0l";
++    version = "10.8.3";
++    sha256 = "14h80lfb9b3rv3fd8nkljbqhx6dmwjnqkz6c3ynixb3na72sszl8";
+   };
+ }
