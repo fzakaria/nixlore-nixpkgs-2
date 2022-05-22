@@ -1,35 +1,25 @@
-From: "linj" <linj.dev@outlook.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nvidia: remove a useless option
-Date: Sun, 22 May 2022 22:49:37 +0000
-Message-ID: <174057.patch.d5a9c1dd08da@nixpkgs.nixlore.dev>
-In-Reply-To: <174057@nixpkgs.nixlore.dev>
-References: <174057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.airtouch4pyapi: make compatible with Home Assistant
+Date: Sun, 22 May 2022 22:51:00 +0000
+Message-ID: <174056.rc878936779@nixpkgs.nixlore.dev>
+In-Reply-To: <174056.rc878936508@nixpkgs.nixlore.dev>
+References: <174056@nixpkgs.nixlore.dev> <174056.rc878936508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174057/commits/d5a9c1dd08dab74d5d76b5ceb3079ab91e1778c6
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174056#discussion_r878936779
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the doc[1], NVreg_DynamicPowerManagement is a kernel
-module parameter, which it is already set as. So it should not be set
-as an xorg option.
+> diff --git a/pkgs/development/python-modules/airtouch4pyapi/default.nix b/pkgs/development/python-modules/airtouch4pyapi/default.nix
+> @@ -16,8 +16,8 @@ buildPythonPackage rec {
+>      owner = "LonePurpleWolf";
+>      repo = pname;
+>      # https://github.com/LonePurpleWolf/airtouch4pyapi/issues/5
+> -    rev = "34783888846783c058fe79cec16feda45504f701";
+> -    sha256 = "17c7fm72p085pg9msvsfdggbskvm12a6jlb5bw1cndrqsqcrxywx";
+> +    rev = "5b5d91fad63495c83422e7a850897946ac95b25d";
+> +    hash = "sha256-lhKFsXbyEgx8+0h37kunV3IYZwcHGJCyFElzgxH/iZE=";
 
-[1]: https://download.nvidia.com/XFree86/Linux-x86_64/515.43.04/README/dynamicpowermanagement.html#DriverSettingsfe624
----
- nixos/modules/hardware/video/nvidia.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index 210d45ac8415..a5412b0de764 100644
---- a/nixos/modules/hardware/video/nvidia.nix
-+++ b/nixos/modules/hardware/video/nvidia.nix
-@@ -255,7 +255,6 @@ in
-         ''
-           BusID "${pCfg.nvidiaBusId}"
-           ${optionalString syncCfg.allowExternalGpu "Option \"AllowExternalGpus\""}
--          ${optionalString cfg.powerManagement.finegrained "Option \"NVreg_DynamicPowerManagement=0x02\""}
-         '';
-       screenSection =
-         ''
+We can, but is that really so much better given that we're already fetching a random commit (which happens to be HEAD right now)?
