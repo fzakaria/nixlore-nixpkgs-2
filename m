@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gollum: 5.2.1 -> 5.2.3
-Date: Sun, 22 May 2022 13:06:48 +0000
-Message-ID: <171053.c1133892526@nixpkgs.nixlore.dev>
-In-Reply-To: <171053@nixpkgs.nixlore.dev>
-References: <171053@nixpkgs.nixlore.dev>
+Subject: Re: wineWowPackages.staging fails to build
+Date: Sun, 22 May 2022 13:32:19 +0000
+Message-ID: <170946.c1133897484@nixpkgs.nixlore.dev>
+In-Reply-To: <170946@nixpkgs.nixlore.dev>
+References: <170946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171053#issuecomment-1133892526
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170946#issuecomment-1133897484
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, thanks for your contribution :)
+Closed via https://github.com/NixOS/nixpkgs/pull/172617 and  https://github.com/NixOS/nixpkgs/pull/173981 .
