@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 114: ffmpeg-5.0.1: 1 advisory [5.5]
-Date: Sun, 22 May 2022 16:12:41 +0000
-Message-ID: <172484.closed.1653235961@nixpkgs.nixlore.dev>
-In-Reply-To: <172484@nixpkgs.nixlore.dev>
-References: <172484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emscriptenStdenv: create writable cache directory
+Date: Sun, 22 May 2022 17:49:47 +0000
+Message-ID: <172207.merged.1653241787@nixpkgs.nixlore.dev>
+In-Reply-To: <172207@nixpkgs.nixlore.dev>
+References: <172207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172484
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172207
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 749c2d5b7250a0ea09b47cb68bdf1819c4f786d6.
