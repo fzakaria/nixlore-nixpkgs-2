@@ -1,43 +1,40 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snore: fix build
-Date: Sun, 22 May 2022 01:08:57 +0000
-Message-ID: <173943.patch.3e4ca50b847d@nixpkgs.nixlore.dev>
-In-Reply-To: <173943@nixpkgs.nixlore.dev>
-References: <173943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jtc: fix build
+Date: Sun, 22 May 2022 01:16:05 +0000
+Message-ID: <173944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173943/commits/3e4ca50b847dbde7283afa836b3ae8f82fcb8084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173944
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/snore/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+###### Description of changes
+ZHF: https://github.com/NixOS/nixpkgs/issues/172160
 
-diff --git a/pkgs/tools/misc/snore/default.nix b/pkgs/tools/misc/snore/default.nix
-index 92c3de77c842..e9d7d42d772f 100644
---- a/pkgs/tools/misc/snore/default.nix
-+++ b/pkgs/tools/misc/snore/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub }:
-+{ lib, stdenv, fetchFromGitHub, fetchpatch }:
- 
- stdenv.mkDerivation rec {
-   version = "0.2";
-@@ -11,6 +11,14 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-EOwbRqtQEuGZ+aeCBNVfLUq4m/bFWJTvMDM6a+y74qc=";
-   };
- 
-+  patches = [
-+    # Fix POSIX_C_SOURCE macro. Remove with the next release.
-+    (fetchpatch {
-+      url = "https://github.com/clamiax/snore/commit/284e5aa56e775803d24879954136401a106aa063.patch";
-+      sha256 = "sha256-len8E8h9CXC25WB2lmnLLJ0PR903tgllDh9K2RqzQk0=";
-+    })
-+  ];
-+
-   makeFlags = [ "PREFIX=${placeholder "out"}" ];
- 
-   meta = with lib; {
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173944
+base-commit: 772e39b23727a5e69bf021fe1bde079b965580e8
