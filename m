@@ -1,41 +1,31 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui@inbox.lv>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchgit: use all_proxy
-Date: Sun, 22 May 2022 08:50:49 +0000
-Message-ID: <173963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchgit: set http.proxy globally for submodules
+Date: Sun, 22 May 2022 08:50:50 +0000
+Message-ID: <173963.patch.0f8d818869c8@nixpkgs.nixlore.dev>
+In-Reply-To: <173963@nixpkgs.nixlore.dev>
+References: <173963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173963/commits/0f8d818869c825e4c141e856952dbe8b7ae36fbb
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-If only all_proxy is set, uset it in fetchgit.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/173963
-base-commit: 19beafae2d84f2c7f0f737b14ea49bbfdb297fc2
+ pkgs/build-support/fetchgit/nix-prefetch-git | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
+index a3ea0297673d..7ac3dec91f7f 100755
+--- a/pkgs/build-support/fetchgit/nix-prefetch-git
++++ b/pkgs/build-support/fetchgit/nix-prefetch-git
+@@ -120,7 +120,7 @@ init_remote(){
+         git config remote.origin.partialclonefilter "blob:none"
+         echo "$sparseCheckout" | git sparse-checkout set --stdin ${nonConeMode:+--no-cone}
+     fi
+-    ( [ -n "$http_proxy" ] && clean_git config http.proxy "$http_proxy" ) || true
++    ( [ -n "$http_proxy" ] && clean_git config --global http.proxy "$http_proxy" ) || true
+ }
+ 
+ # Return the reference of an hash if it exists on the remote repository.
