@@ -1,24 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.beautifultable: 1.0.1 -> 1.1.0
-Date: Sun, 22 May 2022 22:16:42 +0000
-Message-ID: <174052.c1133998924@nixpkgs.nixlore.dev>
-In-Reply-To: <174052@nixpkgs.nixlore.dev>
-References: <174052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libdigidocpp: Fix PKCS11 module library path
+Date: Sun, 22 May 2022 22:19:27 +0000
+Message-ID: <174055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174052#issuecomment-1133998924
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174055
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 174052` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+By default, the OpenSC module is loaded as relative filename, i.e.
+"opensc-pkcs11.so" is searched for in the default library path.
 
-  6 packages built:
+Point `LD_LIBRARY_PATH` for `digidoc-tool` to the OpenSC package just
+like pkgs/tools/seurity/qdigidoc/deafult.nix already does.
 
-- python310Packages.beautifultable
-- python310Packages.karton-mwdb-reporter
-- python310Packages.mwdblib
-- python39Packages.beautifultable
-- python39Packages.karton-mwdb-reporter
-- python39Packages.mwdblib
+This makes `digidoc-tool` work by default without manually setting
+`LD_LIBRARY_PATH` or passing `--pkcs11=/path/to/module`.
+
+@jagajaga @flokli
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174055
+base-commit: 7d26f29bc7329088558f0c9f8c258dc4f05ce82b
