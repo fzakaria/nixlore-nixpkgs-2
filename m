@@ -1,23 +1,39 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] makeBinaryWrapper: fix codesign on aarch64-darwin
-Date: Sun, 22 May 2022 19:51:07 +0000
-Message-ID: <174038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] makeBinaryWrapper: fix codesign on aarch64-darwin
+Date: Sun, 22 May 2022 19:51:08 +0000
+Message-ID: <174038.patch.1cc6f08cdd8e@nixpkgs.nixlore.dev>
+In-Reply-To: <174038@nixpkgs.nixlore.dev>
+References: <174038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174038/commits/1cc6f08cdd8ebb37e33473e81893b4f480eabe16
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/pull/172749#issuecomment-1133759233
-
 Reverts 8b79ef2c on aarch64-darwin, no-op on other platforms.
-
-~I don't know for sure what's going on, but given that the issue involves code signing, and `cc` was originally added to `deps` to fix code signing issues, I think this is likely to fix the issue.~ https://github.com/NixOS/nixpkgs/pull/172749#issuecomment-1133997561
-
-(Adding `cc` to the propagated build inputs is still not great, so unless https://github.com/NixOS/nixpkgs/issues/148189 gets fixed we will probably want to refine that to something like `buildEnv { paths = [ cctools ]; pathsToLink = [ "/bin/codesign_allocate" ]; }`, but now is not the time to experiment.)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174038
-base-commit: 107b6041bc98bd60040bf9305df2e9cdfd71c255
+ pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix b/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
+index fd0fa3ea0097..34bed3bb297d 100644
+--- a/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
++++ b/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
+@@ -1,6 +1,5 @@
+ { stdenv
+ , lib
+-, darwin
+ , makeSetupHook
+ , dieHook
+ , writeShellScript
+@@ -12,7 +11,7 @@
+ makeSetupHook {
+   deps = [ dieHook ]
+     # https://github.com/NixOS/nixpkgs/issues/148189
+-    ++ lib.optional (stdenv.isDarwin && stdenv.isAarch64) darwin.cctools;
++    ++ lib.optional (stdenv.isDarwin && stdenv.isAarch64) cc;
+ 
+   substitutions = {
+     cc = "${cc}/bin/cc ${lib.escapeShellArgs (map (s: "-fsanitize=${s}") sanitizers)}";
