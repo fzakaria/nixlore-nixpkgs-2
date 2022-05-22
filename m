@@ -1,23 +1,15 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchzip: extraPostFetch -> postFetch && tests
-Date: Sun, 22 May 2022 13:59:30 +0000
-Message-ID: <173430.rc878866377@nixpkgs.nixlore.dev>
-In-Reply-To: <173430.patch.5a6a31e54dda@nixpkgs.nixlore.dev>
-References: <173430@nixpkgs.nixlore.dev> <173430.patch.5a6a31e54dda@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geogebra: 5-0-680-0 -> 5-0-706-0
+Date: Sun, 22 May 2022 14:14:06 +0000
+Message-ID: <173402.merged.1653228846@nixpkgs.nixlore.dev>
+In-Reply-To: <173402@nixpkgs.nixlore.dev>
+References: <173402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173430#discussion_r878866377
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173402
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
-> @@ -60,11 +63,14 @@ in {
->        mv "$unpackDir" "$out"
->      '')
->      + ''
-> +      ${postFetch}
-> +    '' + ''
-
-Oh, nice. Simpler than I thought this would have to be.
+Merged into master as 7d66e939277e4d7ee182361505c5ed275af311d4.
