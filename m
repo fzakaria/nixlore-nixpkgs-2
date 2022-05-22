@@ -1,31 +1,20 @@
-From: "KFearsoff" <KFearsoff@users.noreply.github.com>
+From: "tanshihaj" <tanshihaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openvpn3: refactor the build
-Date: Sun, 22 May 2022 17:09:52 +0000
-Message-ID: <173937.rc878900122@nixpkgs.nixlore.dev>
-In-Reply-To: <173937.rc878837080@nixpkgs.nixlore.dev>
-References: <173937@nixpkgs.nixlore.dev> <173937.rc878837080@nixpkgs.nixlore.dev>
+Subject: Re: Help with building qtbase for aarch64-darwin
+Date: Sun, 22 May 2022 17:09:53 +0000
+Message-ID: <174008.c1133936543@nixpkgs.nixlore.dev>
+In-Reply-To: <174008@nixpkgs.nixlore.dev>
+References: <174008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173937#discussion_r878900122
-X-GitHub-Login: KFearsoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174008#issuecomment-1133936543
+X-GitHub-Login: tanshihaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/openvpn3.nix b/nixos/modules/services/networking/openvpn3.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +let
-> +  cfg = config.services.openvpn3;
-> +in
-> +{
-> +  ###### interface
-> +
-> +  options.services.openvpn3.client = {
+> Has the Apple SDK been updated to the latest version? You definitely need the latest version to compile Qt 5.15 on Darwin, on any architecture.
 
-In my experience, a lot of VPNs override the default DNS server, and I think it's a common practice. At least, I had the same problem when connecting to the company's VPNs quite a few times. I think it's an intentional feature; furthermore, I think disabling it is impossible, and even if it was, it would break a lot of things.
-
-The solution I see is improving the documentation. If you are connecting via Network Manager, there's a pretty simple solution: you can change the DNS backend to `systemd-resolved`, and it will enable conditional DNS. Most people want that, I suppose. 
-
-That's, however, out of the scope of this PR. I would love to see discussion about the issue, though!
+You mean the one installed in system? If yes I'm a bit confused:
+- I thought that nixpkgs shouldn't use system's SDK to make build predictable
+- It seems that max supported version for Qt 5.15.3 is [11.0](https://github.com/qt/qtbase/blob/v5.15.3-lts-lgpl/mkspecs/common/macx.conf#L15)
+- My system's Apple SDK version is 12.1 while max available is 12.3. Are you sure that this upgrade will fix the issue?
