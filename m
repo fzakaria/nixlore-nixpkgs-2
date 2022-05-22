@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: packages using elk6Version have reached EOL
-Date: Sun, 22 May 2022 10:50:57 +0000
-Message-ID: <173449.c1133868670@nixpkgs.nixlore.dev>
-In-Reply-To: <173449@nixpkgs.nixlore.dev>
-References: <173449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] kde/frameworks: 5.93 -> 5.94
+Date: Sun, 22 May 2022 11:30:08 +0000
+Message-ID: <173266.rc878844803@nixpkgs.nixlore.dev>
+In-Reply-To: <173266.rc878084702@nixpkgs.nixlore.dev>
+References: <173266@nixpkgs.nixlore.dev> <173266.rc878084702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173449#issuecomment-1133868670
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173266#discussion_r878844803
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The maintainers have last touched kibana in 2019/05 and 2015/09 respectively. I think it's unrealistic that they will clean this up and someone else needs to do it.
+> diff --git a/pkgs/development/libraries/kde-frameworks/kapidox.nix b/pkgs/development/libraries/kde-frameworks/kapidox.nix
+> @@ -1,9 +1,25 @@
+> -{ mkDerivation, lib, extra-cmake-modules, python3 }:
+> +{ mkDerivation, python3, qtbase }:
+>  
+>  mkDerivation {
+
+Alternately, we could just drop this package. It's never been used in Nixpkgs. I'm not even sure it has ever been buildable before.
