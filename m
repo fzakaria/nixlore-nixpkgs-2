@@ -1,31 +1,29 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] iptables: 1.8.7 -> 1.8.8
-Date: Sun, 22 May 2022 20:48:58 +0000
-Message-ID: <173114.c1133975550@nixpkgs.nixlore.dev>
-In-Reply-To: <173114@nixpkgs.nixlore.dev>
-References: <173114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inkscape: 1.1.2 -> 1.2
+Date: Sun, 22 May 2022 21:31:12 +0000
+Message-ID: <173184.rc878928392@nixpkgs.nixlore.dev>
+In-Reply-To: <173184.patch.c1e680f8da4a@nixpkgs.nixlore.dev>
+References: <173184@nixpkgs.nixlore.dev> <173184.patch.c1e680f8da4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173114#issuecomment-1133975550
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173184#discussion_r878928392
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added patch - https://git.netfilter.org/iptables/commit/?id=f319389525b066b7dc6d389c88f16a0df3b8f189
-```
-Gcc complains about missing types. Some commits introduced u_int* instead
-of uint*. Use uint treewide.
+> diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
+> @@ -53,11 +53,11 @@ let
+> [...]
+>    pname = "inkscape";
+> -  version = "1.1.2";
+> +  version = "1.2";
+>  
+>    src = fetchurl {
+> -    url = "https://media.inkscape.org/dl/resources/file/${pname}-${version}.tar.xz";
+> -    sha256 = "sha256-P/5UoG0LJaTNi260JFNu8e0gW+E0Q6Oc1DfIx7ibltE=";
+> +    url = "https://media.inkscape.org/dl/resources/file/${pname}-${version}_2022-05-15_dc2aedaf03.tar.xz";
 
-Fixes errors in the form of:
-In file included from xtables-legacy-multi.c:5:
-xshared.h:83:56: error: unknown type name 'u_int16_t'; did you mean 'uint16_t'?
-    83 | set_option(unsigned int *options, unsigned int option, u_int16_t *invflg,
-        |                                                        ^~~~~~~~~
-        |                                                        uint16_t
-make[6]: *** [Makefile:712: xtables_legacy_multi-xtables-legacy-multi.o] Error 1
-
-Avoid libipq API breakage by adjusting libipq.h include accordingly. For
-arpt_mangle.h kernel uAPI header, apply same change as in kernel commit
-e91ded8db5747 ("uapi: netfilter_arp: use __u8 instead of u_int8_t").
+```suggestion
+    url = "https://media.inkscape.org/dl/resources/file/inkscape-${version}.tar.xz";
 ```
