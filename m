@@ -1,48 +1,51 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] pe-parse: drop `no-sign-conversion` compile flag
-Date: Sun, 22 May 2022 22:09:34 +0000
-Message-ID: <174053.patch.4929c80451ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] pjsip: 2.12 -> 2.12.1
+Date: Sun, 22 May 2022 22:09:35 +0000
+Message-ID: <174053.patch.7ac64fcbae91@nixpkgs.nixlore.dev>
 In-Reply-To: <174053@nixpkgs.nixlore.dev>
 References: <174053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/4929c80451ec2132a074a6e075a42efd3a2b2ddf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/7ac64fcbae91104edc2d3505302f4b8064e4665d
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has merged a patch to fix the issue so we can use that instead
-of being lax when compiling.
----
- pkgs/development/libraries/pe-parse/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Release notes: https://github.com/pjsip/pjproject/releases/tag/2.12.1
 
-diff --git a/pkgs/development/libraries/pe-parse/default.nix b/pkgs/development/libraries/pe-parse/default.nix
-index c8689d15e24b..d9ccb4447b2f 100644
---- a/pkgs/development/libraries/pe-parse/default.nix
-+++ b/pkgs/development/libraries/pe-parse/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, cmake }:
-+{ stdenv, lib, fetchFromGitHub, cmake, fetchpatch }:
+Fixes: CVE-2022-24754, CVE-2022-24763, CVE-2022-24764,
+       CVE-2022-24786, CVE-2022-24792, CVE-2022-24793
+---
+ pkgs/applications/networking/pjsip/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/pjsip/default.nix b/pkgs/applications/networking/pjsip/default.nix
+index 6406337541f8..ba9081e25aad 100644
+--- a/pkgs/applications/networking/pjsip/default.nix
++++ b/pkgs/applications/networking/pjsip/default.nix
+@@ -2,22 +2,17 @@
  
  stdenv.mkDerivation rec {
-   pname = "pe-parse";
-@@ -11,10 +11,14 @@ stdenv.mkDerivation rec {
-     hash = "sha256-HwWlMRhpB/sa/JRyAZF7LZzkXCCyuxB+gtDAfHt7e6k=";
+   pname = "pjsip";
+-  version = "2.12";
++  version = "2.12.1";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = "pjproject";
+     rev = version;
+-    sha256 = "sha256-snp9+PlffU9Ay8o42PM8SqyP60hu9nozp457HM+0bM8=";
++    sha256 = "sha256-HIDL4xzzTu3irzrIOf8qSNCAvHGOMpi8EDeqZb8mMnc=";
    };
  
--  nativeBuildInputs = [ cmake ];
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/trailofbits/pe-parse/commit/eecdb3d36eb44e306398a2e66e85490f9bdcc74c.patch";
-+      hash = "sha256-pd6D/JMctiQqJxnJU9Nm/GDVf4/CaIGeXx1UfdcCupo=";
-+    })
-+  ];
+   patches = [
+     ./fix-aarch64.patch
+-    (fetchpatch {
+-      name = "CVE-2022-24764.patch";
+-      url = "https://github.com/pjsip/pjproject/commit/560a1346f87aabe126509bb24930106dea292b00.patch";
+-      sha256 = "1fy78v3clm0gby7qcq3ny6f7d7f4qnn01lkqq67bf2s85k2phisg";
+-    })
+   ];
  
--  # See https://github.com/trailofbits/pe-parse/issues/169
--  NIX_CFLAGS_COMPILE = "-Wno-sign-conversion";
-+  nativeBuildInputs = [ cmake ];
- 
-   doInstallCheck = true;
-   installCheckPhase = ''
+   buildInputs = [ openssl libsamplerate ]
