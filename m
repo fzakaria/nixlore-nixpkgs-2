@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.yappi. 1.3.3 -> 1.3.5
-Date: Sun, 22 May 2022 09:26:50 +0000
-Message-ID: <173965.c1133854909@nixpkgs.nixlore.dev>
-In-Reply-To: <173965@nixpkgs.nixlore.dev>
-References: <173965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nomad_1_1 & nomad_1_2: security fixes
+Date: Sun, 22 May 2022 09:35:19 +0000
+Message-ID: <173822.merged.1653212119@nixpkgs.nixlore.dev>
+In-Reply-To: <173822@nixpkgs.nixlore.dev>
+References: <173822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173965#issuecomment-1133854909
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173822
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 173965` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- python310Packages.yappi
-- python39Packages.yappi
-- tribler
+Merged into master as 346444374650d1bb0b3121a374bce0212c24152a.
