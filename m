@@ -1,69 +1,67 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python310Packages.embrace: disable on older Python releases
-Date: Sun, 22 May 2022 22:10:37 +0000
-Message-ID: <174053.patch.18c617fb3692@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] python310Packages.yappi. 1.3.3 -> 1.3.5
+Date: Sun, 22 May 2022 22:10:38 +0000
+Message-ID: <174053.patch.2fa955e28c51@nixpkgs.nixlore.dev>
 In-Reply-To: <174053@nixpkgs.nixlore.dev>
 References: <174053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/18c617fb3692c5d176ea1579e2adc33a74b39329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/2fa955e28c513b21d85de2cfe0c9a488857f968f
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/embrace/default.nix        | 31 +++++++++++++++----
- 1 file changed, 25 insertions(+), 6 deletions(-)
+ .../python-modules/yappi/default.nix           | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/embrace/default.nix b/pkgs/development/python-modules/embrace/default.nix
-index 9b80c5d689b1..c342c9be5a0b 100644
---- a/pkgs/development/python-modules/embrace/default.nix
-+++ b/pkgs/development/python-modules/embrace/default.nix
-@@ -1,21 +1,40 @@
--{ stdenv, lib, buildPythonPackage, fetchFromSourcehut,
--  sqlparse, wrapt, pytestCheckHook }:
-+{ lib
-+, stdenv
-+, buildPythonPackage
-+, fetchFromSourcehut
-+, pytestCheckHook
+diff --git a/pkgs/development/python-modules/yappi/default.nix b/pkgs/development/python-modules/yappi/default.nix
+index af650f6db3b8..8ebc8767a85b 100644
+--- a/pkgs/development/python-modules/yappi/default.nix
++++ b/pkgs/development/python-modules/yappi/default.nix
+@@ -2,24 +2,28 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , gevent
+-, isPy27
+ , python
 +, pythonOlder
-+, sqlparse
-+, wrapt
-+}:
+ }:
  
  buildPythonPackage rec {
-   pname = "embrace";
-   version = "4.1.0";
+   pname = "yappi";
+-  version = "1.3.2";
++  version = "1.3.5";
 +  format = "setuptools";
-+
+ 
+-  disabled = isPy27; # invalid syntax
 +  disabled = pythonOlder "3.7";
  
-   src = fetchFromSourcehut {
-     vc = "hg";
-     owner = "~olly";
-     repo = "embrace-sql";
-     rev = "v${version}-release";
--    sha256 = "sha256-R6Ug4f8KFZNzaNWqWZkLvOwtsawCuerzvHlysr7bd6M=";
-+    hash = "sha256-R6Ug4f8KFZNzaNWqWZkLvOwtsawCuerzvHlysr7bd6M=";
+   src = fetchFromGitHub {
+     owner = "sumerc";
+     repo = pname;
+-    rev = "8bf7a650066f104f59c3cae4a189ec15e7d51c8c";
+-    sha256 = "1q8lr9n0lny2g3mssy3mksbl9m4k1kqn1a4yv1hfqsahxdvpw2dp";
++    # https://github.com/sumerc/yappi/issues/102
++    rev = "1f41868a2cdfd1e935a5a60808f7bb09c871fa53";
++    hash = "sha256-XxUAYrDQAY7fD9yTSmoRUmWJEs+L6KSQ0/bIVf/o9ag=";
    };
  
--  propagatedBuildInputs = [ sqlparse wrapt ];
--  checkInputs = [ pytestCheckHook ];
--  pythonImportsCheck = [ "embrace" ];
-+  propagatedBuildInputs = [
-+    sqlparse
-+    wrapt
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "embrace"
+-  patches = [ ./tests.patch ];
++  patches = [
++    ./tests.patch
 +  ];
  
-   # Some test for hot-reload fails on Darwin, but the rest of the library
-   # should remain usable. (https://todo.sr.ht/~olly/embrace-sql/4)
+   checkInputs = [
+     gevent
+@@ -34,8 +38,8 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/sumerc/yappi";
+     description = "Python profiler that supports multithreading and measuring CPU time";
++    homepage = "https://github.com/sumerc/yappi";
+     license = licenses.mit;
+     maintainers = with maintainers; [ orivej ];
+   };
