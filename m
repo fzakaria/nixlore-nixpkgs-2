@@ -1,39 +1,21 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] makeBinaryWrapper: fix codesign on aarch64-darwin
-Date: Sun, 22 May 2022 19:51:08 +0000
-Message-ID: <174038.patch.1cc6f08cdd8e@nixpkgs.nixlore.dev>
-In-Reply-To: <174038@nixpkgs.nixlore.dev>
-References: <174038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rasterio: fix on darwin
+Date: Sun, 22 May 2022 19:56:39 +0000
+Message-ID: <174026.r981011625@nixpkgs.nixlore.dev>
+In-Reply-To: <174026@nixpkgs.nixlore.dev>
+References: <174026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174038/commits/1cc6f08cdd8ebb37e33473e81893b4f480eabe16
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174026#pullrequestreview-981011625
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverts 8b79ef2c on aarch64-darwin, no-op on other platforms.
----
- pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix b/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
-index fd0fa3ea0097..34bed3bb297d 100644
---- a/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
-+++ b/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
-@@ -1,6 +1,5 @@
- { stdenv
- , lib
--, darwin
- , makeSetupHook
- , dieHook
- , writeShellScript
-@@ -12,7 +11,7 @@
- makeSetupHook {
-   deps = [ dieHook ]
-     # https://github.com/NixOS/nixpkgs/issues/148189
--    ++ lib.optional (stdenv.isDarwin && stdenv.isAarch64) darwin.cctools;
-+    ++ lib.optional (stdenv.isDarwin && stdenv.isAarch64) cc;
- 
-   substitutions = {
-     cc = "${cc}/bin/cc ${lib.escapeShellArgs (map (s: "-fsanitize=${s}") sanitizers)}";
+`nixpkgs-review` happy, macos 10.15, nixos x86_64
+
+FWIW my guess is the test failure on darwin is down to the same host trying build the python 3.9 & 3.10 variants at the same time and colliding on port 8000, darwin not having network namespaces - I propose a slightly drastic solution for that in #147054
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
