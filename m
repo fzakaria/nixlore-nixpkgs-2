@@ -1,23 +1,20 @@
-From: "gkleen" <gkleen@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/appvm: init at unstable-2021-12-20
-Date: Sun, 22 May 2022 08:48:45 +0000
-Message-ID: <173761.rc878824339@nixpkgs.nixlore.dev>
-In-Reply-To: <173761@nixpkgs.nixlore.dev>
-References: <173761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] vscode: 1.67.1 -> 1.67.2
+Date: Sun, 22 May 2022 08:49:04 +0000
+Message-ID: <173961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173761#discussion_r878824339
-X-GitHub-Login: gkleen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173961
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-> @@ -249,7 +249,7 @@
->        <listitem>
->          <para>
->            <link xlink:href="https://github.com/ngoduykhanh/PowerDNS-Admin">PowerDNS-Admin</link>,
-> -          a web interface for the PowerDNS server. Available at
-> +          a web interface fo/r the PowerDNS server. Available at
+Bot-based backport to `release-21.11`, triggered by a label in #173684.
 
-?
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/173961
+base-commit: 47b7aed6ddfd1dc75c5cd7b3c4a929729f79d98f
