@@ -1,42 +1,28 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solr: remove maintainer, mark as vulnerable
-Date: Sun, 22 May 2022 10:26:26 +0000
-Message-ID: <173976.patch.eb270e849c5e@nixpkgs.nixlore.dev>
-In-Reply-To: <173976@nixpkgs.nixlore.dev>
-References: <173976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openvpn3: refactor the build
+Date: Sun, 22 May 2022 10:28:51 +0000
+Message-ID: <173937.rc878837080@nixpkgs.nixlore.dev>
+In-Reply-To: <173937@nixpkgs.nixlore.dev>
+References: <173937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173976/commits/eb270e849c5e3d2868816e12f4498304f1a23fb6
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173937#discussion_r878837080
+X-GitHub-Login: j4m3s-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The solr update in #161875 has gone nowhere sofar, while multiple CVEs
-are lingering, which makes this a prime candidate to mark insecure.
+> diff --git a/nixos/modules/services/networking/openvpn3.nix b/nixos/modules/services/networking/openvpn3.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +let
+> +  cfg = config.services.openvpn3;
+> +in
+> +{
+> +  ###### interface
+> +
+> +  options.services.openvpn3.client = {
 
-The maintainer has indicated they wanted to remove themself, which has
-not happened yet, so this takes care of that.
-
-https://github.com/NixOS/nixpkgs/pull/161875#issuecomment-1058025102
----
- pkgs/servers/search/solr/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/search/solr/default.nix b/pkgs/servers/search/solr/default.nix
-index 479a7616ae15..a3b75134107b 100644
---- a/pkgs/servers/search/solr/default.nix
-+++ b/pkgs/servers/search/solr/default.nix
-@@ -33,7 +33,11 @@ stdenv.mkDerivation rec {
-     description = "Open source enterprise search platform from the Apache Lucene project";
-     license = licenses.asl20;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ aanderse ];
-+    maintainers = with maintainers; [ ];
-+    knownVulnerabilities = [
-+      "Multiple security issues throughout 2021, see https://solr.apache.org/security.html"
-+      "Package is outdated and has no maintainer"
-+    ];
-   };
- 
- }
+I've been using openvpn3 for a couple months now (based on the original PR package). It seems that openvpn3 is changing your DNS servers (via `/etc/resolv.conf` at runtime. I think it'd be a good default not to do that (if possible via a settings) for privacy reasons. 
+Or *at least* document it.
