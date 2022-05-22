@@ -1,26 +1,15 @@
-From: "OneDeuxTriSeiGo" <OneDeuxTriSeiGo@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib: add strings.toIntBase10 to parse zero-padded strings
-Date: Sun, 22 May 2022 20:44:21 +0000
-Message-ID: <173949.rc878923332@nixpkgs.nixlore.dev>
-In-Reply-To: <173949.rc878893010@nixpkgs.nixlore.dev>
-References: <173949@nixpkgs.nixlore.dev> <173949.rc878893010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] html-tidy: fix cross-compilation
+Date: Sun, 22 May 2022 20:52:14 +0000
+Message-ID: <173736.c1133976412@nixpkgs.nixlore.dev>
+In-Reply-To: <173736@nixpkgs.nixlore.dev>
+References: <173736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173949#discussion_r878923332
-X-GitHub-Login: OneDeuxTriSeiGo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173736#issuecomment-1133976412
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-> @@ -312,6 +312,34 @@ runTests {
->      expected = true;
->    };
->  
-> +  testToInt = testAllTrue [
-
-This should be possible via tryEval. It's done for `toInt` later to demonstrate the functionality of tryEval itself. 
-
-Example: https://github.com/NixOS/nixpkgs/blob/79196b6ab885df354dc8c31f9dbbf1ed28c76f17/lib/tests/misc.nix#L405
-
-I'll try and make this change tonight.
+Thanks, that makes more sense to me :)
