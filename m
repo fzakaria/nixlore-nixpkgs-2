@@ -1,40 +1,26 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] probe-run: 0.3.2 -> 0.3.3
-Date: Sun, 22 May 2022 16:55:49 +0000
-Message-ID: <174021.patch.7414d60e52ae@nixpkgs.nixlore.dev>
-In-Reply-To: <174021@nixpkgs.nixlore.dev>
-References: <174021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: enable strictDeps in bootstrap packages
+Date: Sun, 22 May 2022 17:05:02 +0000
+Message-ID: <173909.c1133935680@nixpkgs.nixlore.dev>
+In-Reply-To: <173909@nixpkgs.nixlore.dev>
+References: <173909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174021/commits/7414d60e52ae06525e5605e202fabae213dd8afd
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173909#issuecomment-1133935680
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/probe-run/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@ofborg eval
 
-diff --git a/pkgs/development/tools/rust/probe-run/default.nix b/pkgs/development/tools/rust/probe-run/default.nix
-index a668fdd11725..dea5d4be52ff 100644
---- a/pkgs/development/tools/rust/probe-run/default.nix
-+++ b/pkgs/development/tools/rust/probe-run/default.nix
-@@ -3,14 +3,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "probe-run";
--  version = "0.3.2";
-+  version = "0.3.3";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-SXA77LXM1SuBJ8BH+ahwJl/3gWsCbdLXBiHZdJySWq0=";
-+    sha256 = "sha256-7o0aRiCxWoDoMysXIPyiBqH/8TtFo87im6Y0OFL0cTA=";
-   };
- 
--  cargoSha256 = "sha256-e9POSuA/I7IUKUOxMTfCWxNn0AicojpGQpxamzmHa7g=";
-+  cargoSha256 = "sha256-vREz3FTZXMrc18LXIycJXX6SgW6IKGIgL/+79dMfNjk=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ libusb1 ]
+the failure is unrelated and gitMinimal builds locally
+
+```
+Test Summary Report-------------------
+t2200-add-update.sh                              (Wstat: 256 Tests: 17 Failed: 1)
+  Failed test:  15  Non-zero exit status: 1
+Files=949, Tests=24140, 57 wallclock secs ( 9.29 usr  3.23 sys + 544.43 cusr 1176.85 csys = 1733.80 CPU)Result: FAILmake[1]: *** [Makefile:56: prove] Error 1make[1]: Leaving directory '/build/git-2.36.0/t'make: *** [Makefile:2949: test] Error 2error: builder for '/nix/store/ay96gmi1fn62vqjhhcr2vkpkya74k3h7-git-minimal-2.36.0.drv' failed with exit code 2;       last 10 log lines:       > Test Summary Report       > -------------------       > t2200-add-update.sh                              (Wstat: 256 Tests: 17 Failed: 1)       >   Failed test:  15       >   Non-zero exit status: 1       > Files=949, Tests=24140, 57 wallclock secs ( 9.29 usr  3.23 sys + 544.43 cusr 1176.85 csys = 1733.80 CPU)       > Result: FAIL       > make[1]: *** [Makefile:56: prove] Error 1       > make[1]: Leaving directory '/build/git-2.36.0/t'       > make: *** [Makefile:2949: test] Error 2       For full logs, run 'nix log /nix/store/ay96gmi1fn62vqjhhcr2vkpkya74k3h7-git-minimal-2.36.0.drv'.
+```
+
+bash was built succesfully on all ofborg platforms
