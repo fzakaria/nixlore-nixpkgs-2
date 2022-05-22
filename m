@@ -1,40 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.ssh-mitm: 2.0.2 -> 2.0.3
-Date: Sun, 22 May 2022 21:50:01 +0000
-Message-ID: <174050.patch.1191cec77b19@nixpkgs.nixlore.dev>
-In-Reply-To: <174050@nixpkgs.nixlore.dev>
-References: <174050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: enable strictDeps in bootstrap packages
+Date: Sun, 22 May 2022 21:50:03 +0000
+Message-ID: <173909.rc878930515@nixpkgs.nixlore.dev>
+In-Reply-To: <173909.rc878863090@nixpkgs.nixlore.dev>
+References: <173909@nixpkgs.nixlore.dev> <173909.rc878863090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174050/commits/1191cec77b19fbf93bc4dace8fd2eb9f6c7447c5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173909#discussion_r878930515
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ssh-mitm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/parsing/bison/default.nix b/pkgs/development/tools/parsing/bison/default.nix
+> @@ -18,6 +18,11 @@ stdenv.mkDerivation rec {
+>    # Otherwise tests fail due to incorrect unicode symbol oconversion.
+>    configurePlatforms = [ "build" "host" ];
+>  
+> +  # there's a /bin/sh shebang in bin/yacc which when no strictDeps is patched with the build stdenv shell
+> +  # however when cross-compiling it would still be patched with the build stdenv shell which would be wrong
+> +  # cannot add bash to buildInputs due to infinite recursion
+> +  strictDeps = stdenv.hostPlatform != stdenv.buildPlatform;
 
-diff --git a/pkgs/development/python-modules/ssh-mitm/default.nix b/pkgs/development/python-modules/ssh-mitm/default.nix
-index 22e30c7e1acc..de5d9132c914 100644
---- a/pkgs/development/python-modules/ssh-mitm/default.nix
-+++ b/pkgs/development/python-modules/ssh-mitm/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "ssh-mitm";
--  version = "2.0.2";
-+  version = "2.0.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    hash = "sha256-cFahID4+PMQPG/pDAR0bU5MZAa8LsNiirxrzGi2c/EE=";
-+    hash = "sha256-TU+jrPZtE9SasUudg1BujvIi3uH+WRdW2TReTFYtntc=";
-   };
- 
-   propagatedBuildInputs = [
+making it explicit prevents a rebuild when `strictDepsByDefault` is true
