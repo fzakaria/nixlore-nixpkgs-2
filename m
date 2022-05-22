@@ -1,15 +1,56 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Help with building qtbase for aarch64-darwin
-Date: Sun, 22 May 2022 23:17:58 +0000
-Message-ID: <174008.c1134016012@nixpkgs.nixlore.dev>
-In-Reply-To: <174008@nixpkgs.nixlore.dev>
-References: <174008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: enable strictDeps in bootstrap packages
+Date: Sun, 22 May 2022 23:18:30 +0000
+Message-ID: <173909.c1134016220@nixpkgs.nixlore.dev>
+In-Reply-To: <173909@nixpkgs.nixlore.dev>
+References: <173909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174008#issuecomment-1134016012
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173909#issuecomment-1134016220
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I mean the one in Nixpkgs. The last time I looked at Qt on Darwin, Nixpkgs was 2 versions behind on the SDK with no sign of updating it soon.
+2 approvals
+bash and sway compile successfully
+bash cross-compiles
+output diffs look ok (checked with [diffing](https://github.com/Artturin/diffing))
+
+therefore i will soon merge 
+
+diffs checked by doing  `git diff --name-only HEAD HEAD~6 | rev | cut -d '/' -f 2 | rev > attrlist` then cleaned it up manually
+and then ran `diffing --force --file attrlist`
+
+```
+nukeReferences
+pkg-config
+perl
+python
+expat
+glibc
+gmp
+isl
+libelf
+libffi
+libidn2
+libmpc
+libunistring
+mpfr
+zlib
+autoconf-archive
+autoconf
+automake
+binutils
+gnum4
+libtool
+patchelf
+pkg-config
+texinfo
+bison
+linuxHeaders
+bzip2
+xz
+file
+which
+```
