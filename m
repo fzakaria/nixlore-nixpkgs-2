@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openambit: pull upstream fix for -fno-common toolchains
-Date: Sun, 22 May 2022 17:14:58 +0000
-Message-ID: <174024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openambit: pull upstream fix for -fno-common toolchains
+Date: Sun, 22 May 2022 17:14:59 +0000
+Message-ID: <174024.patch.8b0bbe71efa9@nixpkgs.nixlore.dev>
+In-Reply-To: <174024@nixpkgs.nixlore.dev>
+References: <174024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174024/commits/8b0bbe71efa9686a1219932305ce7f21541cb0c9
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +16,35 @@ Without the change build fails on upstream gcc-10 as:
 
     ld: CMakeFiles/ambit.dir/libambit.c.o:(.rodata+0x40): multiple definition of
       `ambit_waypoint_types_from_movescount'; CMakeFiles/ambit.dir/device_driver_ambit.c.o:(.rodata+0x20): first defined here
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174024
-base-commit: 130bff590ed8266c39a44e3944fd30e28897a8b3
+ pkgs/applications/misc/openambit/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/applications/misc/openambit/default.nix b/pkgs/applications/misc/openambit/default.nix
+index 5ef6d4ae84d4..f3429a05ee6e 100644
+--- a/pkgs/applications/misc/openambit/default.nix
++++ b/pkgs/applications/misc/openambit/default.nix
+@@ -1,5 +1,6 @@
+ { cmake
+ , fetchFromGitHub
++, fetchpatch
+ , lib
+ , libusb1
+ , mkDerivation
+@@ -21,6 +22,16 @@ mkDerivation rec {
+     sha256 = "1074kvkamwnlkwdajsw1799wddcfkjh2ay6l842r0s4cvrxrai85";
+   };
+ 
++  patches = [
++    # Pull upstream patch for -fno-common toolchain support:
++    #   https://github.com/openambitproject/openambit/pull/244
++    (fetchpatch {
++      name = "fno-common.patch";
++      url = "https://github.com/openambitproject/openambit/commit/b6d97eab417977b6dbe355e0b071d0a56cc3df6b.patch";
++      sha256 = "1p0dg902mlcfjvs01dxl9wv2b50ayp4330p38d14q87mn0c2xl5d";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake qttools ];
+   buildInputs = [ libusb1 python3 qtbase udev zlib ];
+ 
