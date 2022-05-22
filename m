@@ -1,46 +1,26 @@
-From: "linsui" <linsui555@gmail.com>
+From: "aaschmid" <aaschmid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amberol: 0.6.2 - > 0.6.3
-Date: Sun, 22 May 2022 09:36:31 +0000
-Message-ID: <173967.patch.d397ef001030@nixpkgs.nixlore.dev>
-In-Reply-To: <173967@nixpkgs.nixlore.dev>
-References: <173967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colima: embed version and git revision
+Date: Sun, 22 May 2022 09:37:17 +0000
+Message-ID: <173914.rc878830762@nixpkgs.nixlore.dev>
+In-Reply-To: <173914.patch.6a065534bb3f@nixpkgs.nixlore.dev>
+References: <173914@nixpkgs.nixlore.dev> <173914.patch.6a065534bb3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173967/commits/d397ef0010303eba110ff3a352f4434104a99536
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173914#discussion_r878830762
+X-GitHub-Login: aaschmid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/amberol/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
+> @@ -14,13 +14,25 @@ buildGoModule rec {
+>      owner = "abiosoft";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-g7q2DmtyArtW7Ii2XF5umXQ0+BlCSa1Q7VNNuIuX65k=";
+> +    sha256 = "sha256-KYW3gxf21aWnuRHkysOjArzMSNH3m3XDoi6Sic3N+Po=";
+> +
+> +    # We need the git revision
+> +    leaveDotGit = true;
 
-diff --git a/pkgs/applications/audio/amberol/default.nix b/pkgs/applications/audio/amberol/default.nix
-index 615a79644252..4f4b79b62006 100644
---- a/pkgs/applications/audio/amberol/default.nix
-+++ b/pkgs/applications/audio/amberol/default.nix
-@@ -19,20 +19,20 @@
- 
- stdenv.mkDerivation rec {
-   pname = "amberol";
--  version = "0.6.2";
-+  version = "0.6.3";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = pname;
-     rev = version;
--    hash = "sha256-cY4VZRtmDrIgjHa5pMOVO+lpPU+VHhLonpwTxKn834M=";
-+    hash = "sha256-KV3nYJbLaQxpMpC7aCzfpNMe9bYpZKrdoOtYA++eC74=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-z3R2UG31s7lV6c+dNChMvzimXfPbxDvuOL+Nduxwawg=";
-+    hash = "sha256-UjHL/5iVht2jPnOiYjoIKWJdvwQQkNuKfF8rpi48j3c=";
-   };
- 
-   postPatch = ''
+No blocking opinion on this, however with https://github.com/NixOS/nixpkgs/issues/8567 in mind and looking at `pkgs/applications/networking/cluster/helm/default.nix` just hard-coding the git revision, we should maybe follow this approach...
