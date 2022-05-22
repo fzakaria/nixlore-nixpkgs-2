@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] box64: init at 0.1.8
-Date: Sun, 22 May 2022 19:30:40 +0000
-Message-ID: <173987.rc878915399@nixpkgs.nixlore.dev>
-In-Reply-To: <173987.patch.ba114c44650d@nixpkgs.nixlore.dev>
-References: <173987@nixpkgs.nixlore.dev> <173987.patch.ba114c44650d@nixpkgs.nixlore.dev>
+Date: Sun, 22 May 2022 19:35:53 +0000
+Message-ID: <173987.rc878915972@nixpkgs.nixlore.dev>
+In-Reply-To: <173987.rc878915399@nixpkgs.nixlore.dev>
+References: <173987@nixpkgs.nixlore.dev> <173987.rc878915399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173987#discussion_r878915399
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173987#discussion_r878915972
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "-DNOGIT=1"
 > +    "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
 
-Why?
+because it seems to be one of the default flags. See [here](https://github.com/ptitSeb/box64/blob/main/docs/COMPILE.md#for-x86_64-linux)
