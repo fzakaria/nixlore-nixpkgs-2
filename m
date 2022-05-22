@@ -1,40 +1,28 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rkdeveloptool-pine64: init at unstable-2021-09-04
-Date: Sun, 22 May 2022 18:34:16 +0000
-Message-ID: <173997.rc878909256@nixpkgs.nixlore.dev>
-In-Reply-To: <173997.patch.4647a8f70a8c@nixpkgs.nixlore.dev>
-References: <173997@nixpkgs.nixlore.dev> <173997.patch.4647a8f70a8c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colima: embed version and git revision
+Date: Sun, 22 May 2022 18:39:59 +0000
+Message-ID: <173914.rc878909877@nixpkgs.nixlore.dev>
+In-Reply-To: <173914.rc878830762@nixpkgs.nixlore.dev>
+References: <173914@nixpkgs.nixlore.dev> <173914.rc878830762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173997#discussion_r878909256
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173914#discussion_r878909877
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/rkdeveloptool-pine64/default.nix b/pkgs/misc/rkdeveloptool-pine64/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  meta =
-> +    let
-> +      inherit (lib) maintainers;
-> +    in
-> +    {
-> +      homepage = "https://gitlab.com/pine64-org/quartz-bsp/rkdeveloptool/";
-> +      description = "A tool from Rockchip to communicate with Rockusb devices (pine64 fork)";
-> +      license = lib.licenses.gpl2;
+> diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
+> @@ -14,13 +14,25 @@ buildGoModule rec {
+>      owner = "abiosoft";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-g7q2DmtyArtW7Ii2XF5umXQ0+BlCSa1Q7VNNuIuX65k=";
+> +    sha256 = "sha256-KYW3gxf21aWnuRHkysOjArzMSNH3m3XDoi6Sic3N+Po=";
+> +
+> +    # We need the git revision
+> +    leaveDotGit = true;
 
-Unfree? Unclear freedom? Like, I get that it's technically probably okay, but not a verified license, right?
+[Import From Derivation](https://nixos.wiki/wiki/Import_From_Derivation).
 
- - https://gitlab.com/pine64-org/quartz-bsp/rkdeveloptool/-/blob/cce7d2a5c4efd4e7727c440868141229354b327b/Property.hpp#L27-30
-
-Files with license info in the repo (SPDX header here) lists it as GPL-2.0+
-
- - https://gitlab.com/pine64-org/quartz-bsp/rkdeveloptool/-/blob/cce7d2a5c4efd4e7727c440868141229354b327b/RKBoot.cpp#L5
- - https://gitlab.com/pine64-org/quartz-bsp/rkdeveloptool/-/blob/cce7d2a5c4efd4e7727c440868141229354b327b/RKComm.cpp#L5
- - https://gitlab.com/pine64-org/quartz-bsp/rkdeveloptool/-/blob/cce7d2a5c4efd4e7727c440868141229354b327b/RKDevice.cpp#L5
- - https://gitlab.com/pine64-org/quartz-bsp/rkdeveloptool/-/blob/cce7d2a5c4efd4e7727c440868141229354b327b/RKImage.cpp#L5
- - https://gitlab.com/pine64-org/quartz-bsp/rkdeveloptool/-/blob/cce7d2a5c4efd4e7727c440868141229354b327b/RKLog.cpp#L5
- - https://gitlab.com/pine64-org/quartz-bsp/rkdeveloptool/-/blob/cce7d2a5c4efd4e7727c440868141229354b327b/RKScan.cpp#L5
- - https://gitlab.com/pine64-org/quartz-bsp/rkdeveloptool/-/blob/cce7d2a5c4efd4e7727c440868141229354b327b/crc.cpp#L5
- - https://gitlab.com/pine64-org/quartz-bsp/rkdeveloptool/-/blob/cce7d2a5c4efd4e7727c440868141229354b327b/main.cpp#L5
+It's no good for evaluation performance.
