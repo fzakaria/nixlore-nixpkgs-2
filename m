@@ -1,17 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: update crystal to 1.4.x
-Date: Sat, 21 May 2022 18:38:26 +0000
-Message-ID: <167044.c1133749541@nixpkgs.nixlore.dev>
-In-Reply-To: <167044@nixpkgs.nixlore.dev>
-References: <167044@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 112: pjsip-2.12: 2 advisories [9.8]
+Date: Sun, 22 May 2022 10:00:44 +0000
+Message-ID: <166684.closed.1653213644@nixpkgs.nixlore.dev>
+In-Reply-To: <166684@nixpkgs.nixlore.dev>
+References: <166684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167044#issuecomment-1133749541
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166684
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i'll do it now
-
-EDIT: https://github.com/NixOS/nixpkgs/pull/173928
+Closed.
