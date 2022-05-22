@@ -1,13 +1,13 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "bbenno" <bbenno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] gollum: 5.2.1 -> 5.2.3
-Date: Sat, 21 May 2022 23:30:51 +0000
-Message-ID: <171053.rc878771604@nixpkgs.nixlore.dev>
+Date: Sun, 22 May 2022 01:21:18 +0000
+Message-ID: <171053.rc878778953@nixpkgs.nixlore.dev>
 In-Reply-To: <171053.rc878594887@nixpkgs.nixlore.dev>
 References: <171053@nixpkgs.nixlore.dev> <171053.rc878594887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171053#discussion_r878771604
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171053#discussion_r878778953
+X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,18 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -
 > -  passthru.updateScript = bundlerUpdateScript "gollum";
 
-Sounds good, but now I'm getting an eval error again ;)
-
-```
-$ nix shell .#gollum.updateScript
-error: undefined variable 'bundlerUpdateScript'
-
-       at /nix/store/zk5d4z6l5znpbxqlaq1j9bbflwyii3ig-source/pkgs/applications/misc/gollum/default.nix:13:27:
-
-           12|
-           13|   passthru.updateScript = bundlerUpdateScript "gollum";
-             |                           ^
-           14|
-
-
-```
+^^ sorry. I forgot to include `bundlerUpdateScript` in `default.nix`. I force-pushed f882b180c55de786c21f9dc2c078425e2d01a579 resolving the issue.
