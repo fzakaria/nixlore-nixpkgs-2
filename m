@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.airtouch4pyapi: make compatible with Home Assistant
-Date: Sun, 22 May 2022 22:57:23 +0000
-Message-ID: <174056.rc878937449@nixpkgs.nixlore.dev>
+Date: Sun, 22 May 2022 22:58:13 +0000
+Message-ID: <174056.rc878937522@nixpkgs.nixlore.dev>
 In-Reply-To: <174056.rc878936508@nixpkgs.nixlore.dev>
 References: <174056@nixpkgs.nixlore.dev> <174056.rc878936508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174056#discussion_r878937449
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174056#discussion_r878937522
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    rev = "5b5d91fad63495c83422e7a850897946ac95b25d";
 > +    hash = "sha256-lhKFsXbyEgx8+0h37kunV3IYZwcHGJCyFElzgxH/iZE=";
 
-This make src the upstream version and the patch indicates something is not alright upstream, which is … a statement.
+But it *is* upstream, just only on PyPI ;-)
