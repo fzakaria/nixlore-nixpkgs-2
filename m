@@ -1,27 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qt6: init at 6.3.0
-Date: Sun, 22 May 2022 10:48:53 +0000
-Message-ID: <169296.rc878839549@nixpkgs.nixlore.dev>
-In-Reply-To: <169296.patch.5baa20d7c8bd@nixpkgs.nixlore.dev>
-References: <169296@nixpkgs.nixlore.dev> <169296.patch.5baa20d7c8bd@nixpkgs.nixlore.dev>
+Date: Sun, 22 May 2022 10:50:03 +0000
+Message-ID: <169296.c1133868519@nixpkgs.nixlore.dev>
+In-Reply-To: <169296@nixpkgs.nixlore.dev>
+References: <169296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169296#discussion_r878839549
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169296#issuecomment-1133868519
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-> @@ -0,0 +1,234 @@
-> [...]
-> +  dontUseGnConfigure = true;
-> +
-> +  # ninja builds some components with -Wno-format,
-> +  # which cannot be set at the same time as -Wformat-security
-> +  hardeningDisable = [ "format" ];
-> +
-> +  patches = [
-> +    (fetchpatch {
+I'm in favor of getting this in and looking through I don't see any obvious issues (but this is quite large and I just skimmed). I did see some open comments that should be processed though.
 
-What does this patch do?
+I'm in favor of doing iterative improvements after getting this in rather than trying to get this perfect in 1 go. Do try to address current comments as best as possible though.
+
+I'd really like to see attempts to work with upstream or a nicer way to fix the cmake stuff, this looks kinda wonky and who knows what it may cause in the future.
