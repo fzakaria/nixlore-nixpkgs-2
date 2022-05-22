@@ -1,23 +1,28 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "aaschmid" <aaschmid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: enable strictDeps in bootstrap packages
-Date: Sun, 22 May 2022 13:34:49 +0000
-Message-ID: <173909.rc878863191@nixpkgs.nixlore.dev>
-In-Reply-To: <173909.patch.6b46fa896e5a@nixpkgs.nixlore.dev>
-References: <173909@nixpkgs.nixlore.dev> <173909.patch.6b46fa896e5a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colima: embed version and git revision
+Date: Sun, 22 May 2022 13:35:03 +0000
+Message-ID: <173914.rc878863225@nixpkgs.nixlore.dev>
+In-Reply-To: <173914.rc878830762@nixpkgs.nixlore.dev>
+References: <173914@nixpkgs.nixlore.dev> <173914.rc878830762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173909#discussion_r878863191
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173914#discussion_r878863225
+X-GitHub-Login: aaschmid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-> @@ -231,6 +231,8 @@ in {
->      enableLTO = false;
->      mimetypesSupport = false;
->    } // sources.python39)).overrideAttrs(old: {
-> +    # TODO(@Artturin): Add this to the main cpython expr
-> +    strictDeps = true;
+> diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
+> @@ -14,13 +14,25 @@ buildGoModule rec {
+>      owner = "abiosoft";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-g7q2DmtyArtW7Ii2XF5umXQ0+BlCSa1Q7VNNuIuX65k=";
+> +    sha256 = "sha256-KYW3gxf21aWnuRHkysOjArzMSNH3m3XDoi6Sic3N+Po=";
+> +
+> +    # We need the git revision
+> +    leaveDotGit = true;
 
-Wasn't it there before?
+Yes, I saw the `rm` but I am unsure if this solves the indeterminism. We could simply add the ref manually as well but I have no strong opinion on it.
+
+What does IFD mean?
