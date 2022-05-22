@@ -1,27 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] element-{web,desktop}: compile from source
-Date: Sun, 22 May 2022 12:50:41 +0000
-Message-ID: <172928.rc878857009@nixpkgs.nixlore.dev>
-In-Reply-To: <172928.rc878779413@nixpkgs.nixlore.dev>
-References: <172928@nixpkgs.nixlore.dev> <172928.rc878779413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.protonvpn-nm-lib: add dependencies
+Date: Sun, 22 May 2022 13:04:36 +0000
+Message-ID: <172939.c1133892149@nixpkgs.nixlore.dev>
+In-Reply-To: <172939@nixpkgs.nixlore.dev>
+References: <172939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172928#discussion_r878857009
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172939#issuecomment-1133892149
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/element/element-web.nix b/pkgs/applications/networking/instant-messengers/element/element-web.nix
-> @@ -8,32 +19,70 @@ let
-> [...]
->      runHook postInstall
->    '';
->  
-> +  # Do not attempt generating a tarball for element-web again.
-> +  # note: `doDist = false;` does not work.
-> +  distPhase = ''
-> +    true
-> +  '';
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-I think @Artturing was saying then people could move from `distPhase = "true";` to `doDist = false;` once its fixed
+Result of `nixpkgs-review pr 172939` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and are new build failure:
+
+- protonvpn-gui: log was empty
+
+3 packages built:
+
+- protonvpn-cli
+- python310Packages.protonvpn-nm-lib
+- python39Packages.protonvpn-nm-lib
