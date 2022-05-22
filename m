@@ -1,25 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: enable strictDeps in bootstrap packages
-Date: Sun, 22 May 2022 21:50:03 +0000
-Message-ID: <173909.rc878930515@nixpkgs.nixlore.dev>
-In-Reply-To: <173909.rc878863090@nixpkgs.nixlore.dev>
-References: <173909@nixpkgs.nixlore.dev> <173909.rc878863090@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gopass:_1.14.1_=E2=86=92_1.14.2?=
+Date: Sun, 22 May 2022 21:53:45 +0000
+Message-ID: <173959.merged.1653256425@nixpkgs.nixlore.dev>
+In-Reply-To: <173959@nixpkgs.nixlore.dev>
+References: <173959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173909#discussion_r878930515
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173959
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/bison/default.nix b/pkgs/development/tools/parsing/bison/default.nix
-> @@ -18,6 +18,11 @@ stdenv.mkDerivation rec {
->    # Otherwise tests fail due to incorrect unicode symbol oconversion.
->    configurePlatforms = [ "build" "host" ];
->  
-> +  # there's a /bin/sh shebang in bin/yacc which when no strictDeps is patched with the build stdenv shell
-> +  # however when cross-compiling it would still be patched with the build stdenv shell which would be wrong
-> +  # cannot add bash to buildInputs due to infinite recursion
-> +  strictDeps = stdenv.hostPlatform != stdenv.buildPlatform;
-
-making it explicit prevents a rebuild when `strictDepsByDefault` is true
+Merged into master as 130bff590ed8266c39a44e3944fd30e28897a8b3.
