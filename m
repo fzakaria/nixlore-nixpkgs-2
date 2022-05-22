@@ -1,64 +1,45 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rasterio: fix on darwin
-Date: Sun, 22 May 2022 17:19:40 +0000
-Message-ID: <174026.patch.5b020adcf61a@nixpkgs.nixlore.dev>
-In-Reply-To: <174026@nixpkgs.nixlore.dev>
-References: <174026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openbgpd: add -fcommon workaround
+Date: Sun, 22 May 2022 17:20:31 +0000
+Message-ID: <174027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174026/commits/5b020adcf61ac51c7381a1bace1326c4c2b27d8f
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174027
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rasterio/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Workaround build failure on -fno-common toolchains like upstream
+gcc-10. Otherwise build fails as:
 
-diff --git a/pkgs/development/python-modules/rasterio/default.nix b/pkgs/development/python-modules/rasterio/default.nix
-index 8c73268e6b8d..d7edf7927a8e 100644
---- a/pkgs/development/python-modules/rasterio/default.nix
-+++ b/pkgs/development/python-modules/rasterio/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , buildPythonPackage
- , fetchFromGitHub
- , pythonOlder
-@@ -17,6 +18,7 @@
- , matplotlib
- , numpy
- , snuggs
-+, setuptools
- 
- # tests
- , hypothesis
-@@ -55,6 +57,7 @@ buildPythonPackage rec {
-     matplotlib
-     numpy
-     snuggs
-+    setuptools # needs pkg_resources at runtime
-   ];
- 
-   preCheck = ''
-@@ -73,10 +76,19 @@ buildPythonPackage rec {
-     "-m 'not network'"
-   ];
- 
-+  disabledTests = lib.optionals stdenv.isDarwin [
-+    "test_reproject_error_propagation"
-+  ];
-+
-   pythonImportsCheck = [
-     "rasterio"
-   ];
- 
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    $out/bin/rio --version | grep ${version} > /dev/null
-+  '';
-+
-   meta = with lib; {
-     description = "Python package to read and write geospatial raster data";
-     homepage = "https://rasterio.readthedocs.io/en/latest/";
+    ld: bgpd-rde_peer.o:/build/source/src/bgpd/bgpd.h:133: multiple definition of `bgpd_process';
+      bgpd-bgpd.o:/build/source/src/bgpd/bgpd.h:133: first defined here
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174027
+base-commit: 88d05579ad237f42bf76801ccf0bcaf82a753f4e
