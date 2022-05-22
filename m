@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages: clean "cudatoolkit" up
-Date: Sun, 22 May 2022 20:42:19 +0000
-Message-ID: <173462.c1133973747@nixpkgs.nixlore.dev>
-In-Reply-To: <173462@nixpkgs.nixlore.dev>
-References: <173462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.16.7 -> 1.16.8
+Date: Sun, 22 May 2022 20:47:16 +0000
+Message-ID: <173310.r981015559@nixpkgs.nixlore.dev>
+In-Reply-To: <173310@nixpkgs.nixlore.dev>
+References: <173310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173462#issuecomment-1133973747
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173310#pullrequestreview-981015559
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use docker personally, but I think the proposed changes make sense. We should always be aiming to keep things as slim as possible IMHO.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
