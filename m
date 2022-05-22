@@ -1,49 +1,32 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] menu-cache: pull patch pending upstream inclusion for -fno-common toolchains
-Date: Sun, 22 May 2022 22:10:51 +0000
-Message-ID: <174053.patch.a4850d6ea20e@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] python310Packages.yappi: releases are now tagged
+Date: Sun, 22 May 2022 22:10:52 +0000
+Message-ID: <174053.patch.ac7479cd2f5a@nixpkgs.nixlore.dev>
 In-Reply-To: <174053@nixpkgs.nixlore.dev>
 References: <174053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/a4850d6ea20e2be75b97467ccbe77e412bc99c9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/ac7479cd2f5ac4e98938871dbb5d4bec2d08c785
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change build fails on upstream gcc-10 as:
-
-    ld: menu-compose.o:/build/menu-cache-1.1.0/menu-cache-gen/menu-tags.h:25: multiple definition of
-      `menuTag_Menu'; main.o:/build/menu-cache-1.1.0/menu-cache-gen/menu-tags.h:25: first defined here
 ---
- pkgs/development/libraries/menu-cache/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/yappi/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/menu-cache/default.nix b/pkgs/development/libraries/menu-cache/default.nix
-index 66fadee0b31f..e05d387846a6 100644
---- a/pkgs/development/libraries/menu-cache/default.nix
-+++ b/pkgs/development/libraries/menu-cache/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, glib, pkg-config, libfm-extra }:
-+{ lib, stdenv, fetchurl, fetchpatch, glib, pkg-config, libfm-extra }:
- 
- stdenv.mkDerivation rec {
-   pname = "menu-cache";
-@@ -9,6 +9,16 @@ stdenv.mkDerivation rec {
-     sha256 = "1iry4zlpppww8qai2cw4zid4081hh7fz8nzsp5lqyffbkm2yn0pd";
+diff --git a/pkgs/development/python-modules/yappi/default.nix b/pkgs/development/python-modules/yappi/default.nix
+index 8ebc8767a85b..2763055a0eb1 100644
+--- a/pkgs/development/python-modules/yappi/default.nix
++++ b/pkgs/development/python-modules/yappi/default.nix
+@@ -16,8 +16,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "sumerc";
+     repo = pname;
+-    # https://github.com/sumerc/yappi/issues/102
+-    rev = "1f41868a2cdfd1e935a5a60808f7bb09c871fa53";
++    rev = version;
+     hash = "sha256-XxUAYrDQAY7fD9yTSmoRUmWJEs+L6KSQ0/bIVf/o9ag=";
    };
  
-+  patches = [
-+    # Pull patch pending upstream inclusion for -fno-common toolchain support:
-+    #   https://github.com/lxde/menu-cache/pull/19
-+    (fetchpatch {
-+      name = "fno-common.patch";
-+      url = "https://github.com/lxde/menu-cache/commit/1ce739649b4d66339a03fc0ec9ee7a2f7c141780.patch";
-+      sha256 = "08x3h0w2pl8ifj83v9jkf4j3zxcwsyzh251divlhhnwx0rw1pyn7";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [ glib libfm-extra ];
