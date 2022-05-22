@@ -1,15 +1,20 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Help with building qtbase for aarch64-darwin
-Date: Sun, 22 May 2022 16:46:47 +0000
-Message-ID: <174008.c1133933048@nixpkgs.nixlore.dev>
-In-Reply-To: <174008@nixpkgs.nixlore.dev>
-References: <174008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.datadiff: 1.1.6 -> 2.0.0
+Date: Sun, 22 May 2022 16:48:36 +0000
+Message-ID: <174018.c1133933307@nixpkgs.nixlore.dev>
+In-Reply-To: <174018@nixpkgs.nixlore.dev>
+References: <174018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174008#issuecomment-1133933048
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174018#issuecomment-1133933307
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has the Apple SDK been updated to the latest version? You definitely need the latest version to compile Qt 5.15 on Darwin, on any architecture.
+Result of `nixpkgs-review pr 174018` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.datadiff
+- python39Packages.datadiff
