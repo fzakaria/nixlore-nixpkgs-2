@@ -1,40 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metabase: 0.42.1 -> 0.43.1
-Date: Sun, 22 May 2022 16:27:34 +0000
-Message-ID: <174014.patch.fa22eab4c131@nixpkgs.nixlore.dev>
-In-Reply-To: <174014@nixpkgs.nixlore.dev>
-References: <174014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hammer: bump revision and fix build
+Date: Sun, 22 May 2022 16:27:54 +0000
+Message-ID: <173880.c1133930238@nixpkgs.nixlore.dev>
+In-Reply-To: <173880@nixpkgs.nixlore.dev>
+References: <173880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174014/commits/fa22eab4c1313eeb57a8c77b4bf6b01bd3f05e6e
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173880#issuecomment-1133930238
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-24853, CVE-2022-24854 and CVE-2022-24855
-
-https://github.com/metabase/metabase/releases/tag/v0.43.1
-https://github.com/metabase/metabase/releases/tag/v0.43.0
----
- pkgs/servers/metabase/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/metabase/default.nix b/pkgs/servers/metabase/default.nix
-index 814626fec125..f31b2547f52c 100644
---- a/pkgs/servers/metabase/default.nix
-+++ b/pkgs/servers/metabase/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "metabase";
--  version = "0.42.1";
-+  version = "0.43.1";
- 
-   src = fetchurl {
-     url = "https://downloads.metabase.com/v${version}/metabase.jar";
--    hash = "sha256-PmcVVAS/5mDhmOSoFvkZeYkbvFD/KOcgVYuScwD4Olg=";
-+    hash = "sha256-WGbIsmCWsSxgE7Ktr539qTt/o5cJrYi0yu3ZkfbxOV0=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+@risicle Sorry, my bad. Should work now tho.
