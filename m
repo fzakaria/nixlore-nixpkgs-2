@@ -1,41 +1,26 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] home-assistant: don't run pylint tests
-Date: Sun, 22 May 2022 21:04:15 +0000
-Message-ID: <174045.patch.1b815c86c1fd@nixpkgs.nixlore.dev>
-In-Reply-To: <174045@nixpkgs.nixlore.dev>
-References: <174045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbus: fix paths in catalog
+Date: Sun, 22 May 2022 21:04:42 +0000
+Message-ID: <174043.rc878925679@nixpkgs.nixlore.dev>
+In-Reply-To: <174043.patch.c49dc99e1132@nixpkgs.nixlore.dev>
+References: <174043@nixpkgs.nixlore.dev> <174043.patch.c49dc99e1132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174045/commits/1b815c86c1fd62732c342d5901c9a7b2c0c99579
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174043#discussion_r878925679
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+> @@ -98,6 +102,11 @@ stdenv.mkDerivation rec {
+>  
+>    doCheck = true;
+>  
+> +  makeFlags = [
+> +    # Fix paths in XML catalog broken by mismatching build/install datadir.
+> +    "dtddir=${placeholder "out"}/share/xml/dbus-1"
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index ff5c69b04fb8..b23b9bc32520 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -282,9 +282,6 @@ in python.pkgs.buildPythonApplication rec {
-     respx
-     stdlib-list
-     tqdm
--    # required by tests/pylint
--    astroid
--    pylint
-     # required by tests/auth/mfa_modules
-     pyotp
-   ] ++ lib.concatMap (component: getPackages component python.pkgs) [
-@@ -308,6 +305,8 @@ in python.pkgs.buildPythonApplication rec {
-   ];
- 
-   disabledTestPaths = [
-+    # we don't care about code quality
-+    "tests/pylint"
-     # don't bulk test all components
-     "tests/components"
-     # pyotp since v2.4.0 complains about the short mock keys, hass pins v2.3.0
+Alternative might be a more targetted approach by overriding `"dbusdatadir=${placeholder "out"}/share/dbus-1"` in `installFlags` and `"dbusdatadir=${placeholder "out"}/etc/dbus-1"` in `makeFlags`, instead of setting custom `datadir`.
+
+Ideally, we would just drop the custom `datadir` altogether. Unfortunately, it caused issues in the past and got reverted: https://github.com/NixOS/nixpkgs/commit/b3b123a104f448e1f377b162cbd52af461fdecb2
