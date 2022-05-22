@@ -1,15 +1,26 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.67.1 -> 1.67.2
-Date: Sun, 22 May 2022 08:38:27 +0000
-Message-ID: <173685.c1133845475@nixpkgs.nixlore.dev>
-In-Reply-To: <173685@nixpkgs.nixlore.dev>
-References: <173685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colima: embed version and git revision
+Date: Sun, 22 May 2022 08:39:22 +0000
+Message-ID: <173914.rc878818717@nixpkgs.nixlore.dev>
+In-Reply-To: <173914.rc878751871@nixpkgs.nixlore.dev>
+References: <173914@nixpkgs.nixlore.dev> <173914.rc878751871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173685#issuecomment-1133845475
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173914#discussion_r878818717
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #173958 for `release-21.11`.
+> diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
+> @@ -14,13 +14,25 @@ buildGoModule rec {
+>      owner = "abiosoft";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-g7q2DmtyArtW7Ii2XF5umXQ0+BlCSa1Q7VNNuIuX65k=";
+> +    sha256 = "sha256-KYW3gxf21aWnuRHkysOjArzMSNH3m3XDoi6Sic3N+Po=";
+> +
+> +    # We need the git revision
+> +    leaveDotGit = true;
+
+Look closer, I delete the .git dir in the next few lines
