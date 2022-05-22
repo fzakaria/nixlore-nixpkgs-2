@@ -1,49 +1,41 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netperf: pull patch pending upstream inclusion for -fno-common toolchain support
-Date: Sun, 22 May 2022 16:39:44 +0000
-Message-ID: <174017.patch.a4774b5b1b6e@nixpkgs.nixlore.dev>
-In-Reply-To: <174017@nixpkgs.nixlore.dev>
-References: <174017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib: add strings.toIntBase10 to parse zero-padded strings
+Date: Sun, 22 May 2022 16:41:39 +0000
+Message-ID: <173949.rc878897075@nixpkgs.nixlore.dev>
+In-Reply-To: <173949.patch.ed7117384161@nixpkgs.nixlore.dev>
+References: <173949@nixpkgs.nixlore.dev> <173949.patch.ed7117384161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174017/commits/a4774b5b1b6ee17908c456727eb22d3508c8fe84
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173949#discussion_r878897075
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change build fails on upstream gcc-10 as:
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -754,15 +754,27 @@ rec {
+> [...]
+> +      isNonZeroEmpty = match "[[:space:]]*" (lib.last strippedInput) == [];
+> +      isZeroNonEmpty = head strippedInput != "";
+> +      mayBeInt = fromJSON (lib.last strippedInput);
+> +    in
+> +      if isNonZeroEmpty && isZeroNonEmpty
+> +      then 0
+> +      else
+> +      if isInt mayBeInt
 
-    ld: nettest_omni.o:(.bss+0x4230): multiple definition of
-      `loc_sndavoid'; nettest_bsd.o:(.bss+0x1c): first defined here
----
- pkgs/applications/networking/netperf/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+```suggestion
+      strippedInput = match "[[:space:]]*0*([[:digit:]]+)[[:space:]]*" str;
+      isZero = (match "[[:space:]]*0+[[:space:]]*" str) == [];
+      mayBeInt = fromJSON (lib.head strippedInput);
+    in
+      if isZero
+      then 0
+      else
+      if strippedInput != null && isInt mayBeInt
+```
 
-diff --git a/pkgs/applications/networking/netperf/default.nix b/pkgs/applications/networking/netperf/default.nix
-index 880ebdd2d4ef..7722ab479c56 100644
---- a/pkgs/applications/networking/netperf/default.nix
-+++ b/pkgs/applications/networking/netperf/default.nix
-@@ -1,4 +1,4 @@
--{ libsmbios, lib, stdenv, autoreconfHook, fetchFromGitHub }:
-+{ libsmbios, lib, stdenv, autoreconfHook, fetchFromGitHub, fetchpatch }:
- 
- stdenv.mkDerivation {
-   pname = "netperf";
-@@ -11,6 +11,16 @@ stdenv.mkDerivation {
-     sha256 = "s4G1ZN+6LERdEMDkc+12ZQgTi6K+ppUYUCGn4faCS9c=";
-   };
- 
-+  patches = [
-+    # Pul fix pending upstream inclusion for -fno-common toolchains:
-+    #   https://github.com/HewlettPackard/netperf/pull/46
-+    (fetchpatch {
-+      name = "fno-common.patch";
-+      url = "https://github.com/HewlettPackard/netperf/commit/c6a2e17fe35f0e68823451fedfdf5b1dbecddbe3.patch";
-+      sha256 = "P/lRa6EakSalKWDTgZ7bWeGleaTLLa5UhzulxKd1xE4=";
-+    })
-+  ];
-+
-   buildInputs = lib.optional (with stdenv.hostPlatform; isx86 && isLinux) libsmbios;
-   nativeBuildInputs = [ autoreconfHook ];
-   autoreconfPhase = ''
+I find this form makes it easier to read for someone who may not even be familiar with regex.
+Since we do not support floating point JSON numbers, it is safe to just match against digit.
+
+Also, ... I'm not totally sure if this function should strip spaces.
