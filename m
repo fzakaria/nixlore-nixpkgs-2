@@ -1,15 +1,21 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hologram: unstable-2018-03-19 -> 1.2.1
-Date: Sat, 21 May 2022 15:30:49 +0000
-Message-ID: <168857.merged.1653147049@nixpkgs.nixlore.dev>
-In-Reply-To: <168857@nixpkgs.nixlore.dev>
-References: <168857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notepad-next: init at 0.5.1
+Date: Sun, 22 May 2022 12:05:57 +0000
+Message-ID: <169039.c1133881286@nixpkgs.nixlore.dev>
+In-Reply-To: <169039@nixpkgs.nixlore.dev>
+References: <169039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168857
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169039#issuecomment-1133881286
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1fd483d92e26a18dcd8580675de6837cff30ab5.
+
+
+
+
+> @jojnar Top :) Thanks for helping out - are we ready to merge this until a new release is out? I will remove the current fixes then 👍🏻
+
+@jtojnar sorry, wrong mention :)
