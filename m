@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pandas: skip test_rolling_var_numerical_issues
-Date: Sun, 22 May 2022 04:10:56 +0000
-Message-ID: <173929.merged.1653192656@nixpkgs.nixlore.dev>
-In-Reply-To: <173929@nixpkgs.nixlore.dev>
-References: <173929@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gtk3:_3.24.33-2022-03-11_=E2=86=92_3.24.34?=
+Date: Sun, 22 May 2022 04:43:34 +0000
+Message-ID: <173902.c1133817377@nixpkgs.nixlore.dev>
+In-Reply-To: <173902@nixpkgs.nixlore.dev>
+References: <173902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173929
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173902#issuecomment-1133817377
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 161d4ff8768db35891ae60dbe73a6c6703095ddf.
+```
+error: cycle detected in build of '/nix/store/4ckqwg6r3kzmw15iaq3f03jvwnnincng-gtk+3-3.24.34.drv' in the references of output 'dev' from output 'out'
+```
+
+The darwin failure looks weird, is that something related to #172616? :thinking:
