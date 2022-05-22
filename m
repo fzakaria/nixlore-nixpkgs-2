@@ -1,26 +1,28 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/43] treewide: start marking packages broken
-Date: Sun, 22 May 2022 13:06:49 +0000
-Message-ID: <173671.rc878859334@nixpkgs.nixlore.dev>
-In-Reply-To: <173671@nixpkgs.nixlore.dev>
-References: <173671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colima: embed version and git revision
+Date: Sun, 22 May 2022 13:07:11 +0000
+Message-ID: <173914.rc878859372@nixpkgs.nixlore.dev>
+In-Reply-To: <173914.rc878830762@nixpkgs.nixlore.dev>
+References: <173914@nixpkgs.nixlore.dev> <173914.rc878830762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173671#discussion_r878859334
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173914#discussion_r878859372
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/bitcoin-classic/default.nix b/pkgs/applications/blockchains/bitcoin-classic/default.nix
-> @@ -70,7 +70,10 @@ stdenv.mkDerivation rec {
->      homepage = "https://bitcoinclassic.com/";
->      maintainers = with maintainers; [ jefdaj ];
->      license = licenses.mit;
-> -    broken = stdenv.isDarwin;
-> +    # x86_64-linux:
-> +    # dbwrapper.h:26:49: error: ISO C++17 does not allow dynamic exception specifications
-> +    #   void HandleError(const leveldb::Status& status) throw(dbwrapper_error);
-> +    broken = stdenv.isDarwin || (stdenv.isLinux && stdenv.isx86_64);
+> diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
+> @@ -14,13 +14,25 @@ buildGoModule rec {
+>      owner = "abiosoft";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-g7q2DmtyArtW7Ii2XF5umXQ0+BlCSa1Q7VNNuIuX65k=";
+> +    sha256 = "sha256-KYW3gxf21aWnuRHkysOjArzMSNH3m3XDoi6Sic3N+Po=";
+> +
+> +    # We need the git revision
+> +    leaveDotGit = true;
 
-Please revert. #173984
+Please take a look at the next few lines, the .git dir is removed after embedding the revision.
+
+Your code snippet does IFD and that's not allowed in Nixpkgs.
