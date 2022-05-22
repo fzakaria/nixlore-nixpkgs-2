@@ -1,53 +1,27 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "waldheinz" <waldheinz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_gopass:_1.14.1_=E2=86=92_1.14.2?=
-Date: Sun, 22 May 2022 08:40:37 +0000
-Message-ID: <173959.patch.4c7efec3b55f@nixpkgs.nixlore.dev>
-In-Reply-To: <173959@nixpkgs.nixlore.dev>
-References: <173959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginx: take care not to pull in module sources as runtime deps
+Date: Sun, 22 May 2022 08:41:11 +0000
+Message-ID: <173721.rc878818969@nixpkgs.nixlore.dev>
+In-Reply-To: <173721.rc878307392@nixpkgs.nixlore.dev>
+References: <173721@nixpkgs.nixlore.dev> <173721.rc878307392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173959/commits/4c7efec3b55f98c10b8d840423d51d40a2ec2434
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173721#discussion_r878818969
+X-GitHub-Login: waldheinz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gopass/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+> @@ -158,9 +158,16 @@ stdenv.mkDerivation {
+> [...]
+> +
+> +  disallowedReferences = map (m: m.src) modules;
+> +
+> +  postInstall =
+> +    let
+> +      noSourceRefs = lib.concatMapStrings (m: "remove-references-to -t ${m.src} $out/sbin/nginx\n") modules;
+> +    in noSourceRefs + (if postInstall != null then postInstall else ''
+> +      mv $out/sbin $out/bin
 
-diff --git a/pkgs/tools/security/gopass/default.nix b/pkgs/tools/security/gopass/default.nix
-index 4e3926d7f064..f283a911a62c 100644
---- a/pkgs/tools/security/gopass/default.nix
-+++ b/pkgs/tools/security/gopass/default.nix
-@@ -13,7 +13,7 @@
- 
- buildGoModule rec {
-   pname = "gopass";
--  version = "1.14.1";
-+  version = "1.14.2";
- 
-   nativeBuildInputs = [ installShellFiles makeWrapper ];
- 
-@@ -21,10 +21,10 @@ buildGoModule rec {
-     owner = "gopasspw";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-vdMOD6Zrl718jcntjEzOG+4Rr0aqhm0YidA0x3Gseqg=";
-+    sha256 = "sha256-JhLFax0UR/AVl/736pdsAyyQF/555YmLWLnZrsLDjlA=";
-   };
- 
--  vendorSha256 = "sha256-mdPAZrcdlq7R7DRIfuxf4PCpEJoJjzo/+TDKAVglk7A=";
-+  vendorSha256 = "sha256-ESIlmY3SzmfWLqLxf62dOhAsHPOKc2YYSOhzpJCjvCQ=";
- 
-   subPackages = [ "." ];
- 
-@@ -57,7 +57,7 @@ buildGoModule rec {
-     description = "The slightly more awesome Standard Unix Password Manager for Teams. Written in Go";
-     homepage = "https://www.gopass.pw/";
-     license = licenses.mit;
--    maintainers = with maintainers; [ rvolosatovs ];
-+    maintainers = with maintainers; [ rvolosatovs sikmir ];
-     changelog = "https://github.com/gopasspw/gopass/raw/v${version}/CHANGELOG.md";
- 
-     longDescription = ''
+Thanks for the suggestion, I cleaned up the `postInstall` phase accoringly in another commit.
