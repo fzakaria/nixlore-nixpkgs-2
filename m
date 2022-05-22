@@ -1,38 +1,41 @@
-From: "Bryan A. S" <bryanasdev000@gmail.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] irpf: 2022-1.4 -> 2022-1.5
-Date: Sun, 22 May 2022 22:10:03 +0000
-Message-ID: <174053.patch.d3c580bb7262@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] zchaff: use clangStdenv
+Date: Sun, 22 May 2022 22:10:04 +0000
+Message-ID: <174053.patch.519f0b9e582a@nixpkgs.nixlore.dev>
 In-Reply-To: <174053@nixpkgs.nixlore.dev>
 References: <174053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/d3c580bb7262e9660e4fe71a9778caa7ad16d832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/519f0b9e582a18c4b7e686b39df9c1c565364940
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes build on Linux
 ---
- pkgs/applications/finance/irpf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/science/logic/zchaff/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/finance/irpf/default.nix b/pkgs/applications/finance/irpf/default.nix
-index 0cca2ea6cd35..2c821b73ba78 100644
---- a/pkgs/applications/finance/irpf/default.nix
-+++ b/pkgs/applications/finance/irpf/default.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/applications/science/logic/zchaff/default.nix b/pkgs/applications/science/logic/zchaff/default.nix
+index 8eedd9b43e53..5fd73a8def8d 100644
+--- a/pkgs/applications/science/logic/zchaff/default.nix
++++ b/pkgs/applications/science/logic/zchaff/default.nix
+@@ -1,6 +1,6 @@
+-{ lib, stdenv, fetchurl }:
++{ lib, clangStdenv, fetchurl }:
  
- stdenvNoCC.mkDerivation rec {
-   pname = "irpf";
--  version = "2022-1.4";
-+  version = "2022-1.5";
+-stdenv.mkDerivation rec {
++clangStdenv.mkDerivation rec {
+   pname = "zchaff";
+   version = "2004.5.13";
  
-   src = let
-     year = lib.head (lib.splitVersion version);
-   in fetchzip {
-     url = "https://downloadirpf.receita.fazenda.gov.br/irpf/${year}/irpf/arquivos/IRPF${version}.zip";
--    sha256 = "sha256-AKBcBkoPDBknUOyndf9hNigzDHjjgi2v0n1Rs+//j/8=";
-+    sha256 = "sha256-FJqLjERTVQC6KvLSrCzR9RTIiJEfHvOwX7CRdUmHf/U=";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
    };
  
-   nativeBuildInputs = [ unzip makeWrapper copyDesktopItems ];
+   patches = [ ./sat_solver.patch ];
+-  makeFlags = [ "CC=${stdenv.cc.targetPrefix}c++" ];
++  makeFlags = [ "CC=${clangStdenv.cc.targetPrefix}c++" ];
+   installPhase= ''
+     runHook preInstall
+     install -Dm755 -t $out/bin zchaff
