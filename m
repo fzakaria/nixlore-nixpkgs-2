@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "soupglasses" <soupglasses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] kde/frameworks: 5.93 -> 5.94
-Date: Sun, 22 May 2022 12:03:25 +0000
-Message-ID: <173266.merged.1653221005@nixpkgs.nixlore.dev>
-In-Reply-To: <173266@nixpkgs.nixlore.dev>
-References: <173266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add imsofi
+Date: Sun, 22 May 2022 12:54:11 +0000
+Message-ID: <173246.c1133890395@nixpkgs.nixlore.dev>
+In-Reply-To: <173246@nixpkgs.nixlore.dev>
+References: <173246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173266
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173246#issuecomment-1133890395
+X-GitHub-Login: soupglasses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9069477be3223389e3e90b264ebdac64f4cc997f.
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/173402
