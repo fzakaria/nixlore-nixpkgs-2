@@ -1,15 +1,15 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libsForQt5.qtspeech: add speechd dependency
-Date: Sun, 22 May 2022 11:39:46 +0000
-Message-ID: <173941.merged.1653219586@nixpkgs.nixlore.dev>
+Date: Sun, 22 May 2022 11:39:50 +0000
+Message-ID: <173941.c1133876600@nixpkgs.nixlore.dev>
 In-Reply-To: <173941@nixpkgs.nixlore.dev>
 References: <173941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173941#issuecomment-1133876600
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d1917bde710979a5c2f8662094d27ac3bbcef37.
+Thanks!
