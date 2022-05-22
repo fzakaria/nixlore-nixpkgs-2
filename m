@@ -1,33 +1,36 @@
-From: "Paul-Nicolas Madelaine" <pnm@pnm.tf>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] amaranth: patch out use of deprecated jinja2 function
-Date: Sun, 22 May 2022 22:09:52 +0000
-Message-ID: <174053.patch.b32208c32c58@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python310Packages.pybullet: 3.2.4 -> 3.2.5
+Date: Sun, 22 May 2022 22:09:53 +0000
+Message-ID: <174053.patch.a99ea82e3785@nixpkgs.nixlore.dev>
 In-Reply-To: <174053@nixpkgs.nixlore.dev>
 References: <174053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/b32208c32c584bdcabc96c9a087419d550bd18b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/a99ea82e37855324dd378d9da31a73969a74429c
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/amaranth/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/pybullet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/amaranth/default.nix b/pkgs/development/python-modules/amaranth/default.nix
-index 99fe555e3f3d..938b44202b9b 100644
---- a/pkgs/development/python-modules/amaranth/default.nix
-+++ b/pkgs/development/python-modules/amaranth/default.nix
-@@ -57,6 +57,10 @@ buildPythonPackage rec {
-     substituteInPlace setup.py \
-       --replace "Jinja2~=2.11" "Jinja2>=2.11" \
-       --replace "pyvcd~=0.2.2" "pyvcd"
-+
-+    # jinja2.contextfunction was removed in jinja2 v3.1
-+    substituteInPlace amaranth/build/plat.py \
-+      --replace "@jinja2.contextfunction" "@jinja2.pass_context"
-   '';
+diff --git a/pkgs/development/python-modules/pybullet/default.nix b/pkgs/development/python-modules/pybullet/default.nix
+index 24c0014a1184..c93cc59d9138 100644
+--- a/pkgs/development/python-modules/pybullet/default.nix
++++ b/pkgs/development/python-modules/pybullet/default.nix
+@@ -8,11 +8,11 @@
  
-   pythonImportsCheck = [ "amaranth" ];
+ buildPythonPackage rec {
+   pname = "pybullet";
+-  version = "3.2.4";
++  version = "3.2.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-lZ6FvABRMkucSroj15Nlt33iFvnO68OS+dVR/mOg68Y=";
++    sha256 = "sha256-G8ua+4eghr4bLeGPCE0f2rgZTaG/cfJkdDyia6o5w1E=";
+   };
+ 
+   buildInputs = [
