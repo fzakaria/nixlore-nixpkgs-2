@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freebayes: add -fcommon workaround
-Date: Sun, 22 May 2022 05:39:15 +0000
-Message-ID: <173017.merged.1653197955@nixpkgs.nixlore.dev>
-In-Reply-To: <173017@nixpkgs.nixlore.dev>
-References: <173017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk: fix missing immodules.cache
+Date: Sun, 22 May 2022 06:03:38 +0000
+Message-ID: <172616.c1133825390@nixpkgs.nixlore.dev>
+In-Reply-To: <172616@nixpkgs.nixlore.dev>
+References: <172616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173017
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172616#issuecomment-1133825390
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b468e68b7cd9fd78ab0ffbf28dd767eac3fb253.
+@ofborg build gtk3
