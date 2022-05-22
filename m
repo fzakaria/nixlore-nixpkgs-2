@@ -1,19 +1,22 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngrok: 2.3.40 -> 3.0.4
-Date: Sun, 22 May 2022 13:14:42 +0000
-Message-ID: <168505.r980959243@nixpkgs.nixlore.dev>
-In-Reply-To: <168505@nixpkgs.nixlore.dev>
-References: <168505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] go1.16: remove
+Date: Sun, 22 May 2022 13:35:24 +0000
+Message-ID: <168480.rc878863265@nixpkgs.nixlore.dev>
+In-Reply-To: <168480.rc878763338@nixpkgs.nixlore.dev>
+References: <168480@nixpkgs.nixlore.dev> <168480.rc878763338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168505#pullrequestreview-980959243
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168480#discussion_r878863265
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -8630,11 +8618,6 @@ with pkgs;
+>    # with different versions we pin Go for all versions.
+>    # Upstream partially documents used Go versions here
+>    # https://github.com/hashicorp/nomad/blob/master/contributing/golang.md
+> -  nomad_1_1 = callPackage ../applications/networking/cluster/nomad/1.1.nix {
 
-The changes look good 👍
-
-Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>
+A throw to be precise.
