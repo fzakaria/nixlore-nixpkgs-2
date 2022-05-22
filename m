@@ -1,51 +1,57 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "Will Cohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] pjsip: 2.12 -> 2.12.1
-Date: Sun, 22 May 2022 22:09:35 +0000
-Message-ID: <174053.patch.7ac64fcbae91@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] emscriptenStdenv: fix cache location
+Date: Sun, 22 May 2022 22:09:36 +0000
+Message-ID: <174053.patch.b5f228c836aa@nixpkgs.nixlore.dev>
 In-Reply-To: <174053@nixpkgs.nixlore.dev>
 References: <174053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/7ac64fcbae91104edc2d3505302f4b8064e4665d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/b5f228c836aa88a73f94e89ef830ad9ad427f56d
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/pjsip/pjproject/releases/tag/2.12.1
-
-Fixes: CVE-2022-24754, CVE-2022-24763, CVE-2022-24764,
-       CVE-2022-24786, CVE-2022-24792, CVE-2022-24793
 ---
- pkgs/applications/networking/pjsip/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/development/em-modules/generic/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/pjsip/default.nix b/pkgs/applications/networking/pjsip/default.nix
-index 6406337541f8..ba9081e25aad 100644
---- a/pkgs/applications/networking/pjsip/default.nix
-+++ b/pkgs/applications/networking/pjsip/default.nix
-@@ -2,22 +2,17 @@
+diff --git a/pkgs/development/em-modules/generic/default.nix b/pkgs/development/em-modules/generic/default.nix
+index 8bfbf6ec3099..a85972029416 100644
+--- a/pkgs/development/em-modules/generic/default.nix
++++ b/pkgs/development/em-modules/generic/default.nix
+@@ -1,4 +1,4 @@
+-{ pkgs, lib, emscripten, python2 }:
++{ pkgs, lib, emscripten, python3 }:
  
- stdenv.mkDerivation rec {
-   pname = "pjsip";
--  version = "2.12";
-+  version = "2.12.1";
+ { buildInputs ? [], nativeBuildInputs ? []
  
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = "pjproject";
-     rev = version;
--    sha256 = "sha256-snp9+PlffU9Ay8o42PM8SqyP60hu9nozp457HM+0bM8=";
-+    sha256 = "sha256-HIDL4xzzTu3irzrIOf8qSNCAvHGOMpi8EDeqZb8mMnc=";
-   };
+@@ -12,8 +12,8 @@ pkgs.stdenv.mkDerivation (
  
-   patches = [
-     ./fix-aarch64.patch
--    (fetchpatch {
--      name = "CVE-2022-24764.patch";
--      url = "https://github.com/pjsip/pjproject/commit/560a1346f87aabe126509bb24930106dea292b00.patch";
--      sha256 = "1fy78v3clm0gby7qcq3ny6f7d7f4qnn01lkqq67bf2s85k2phisg";
--    })
-   ];
+   pname = "emscripten-${lib.getName args}";
+   version = lib.getVersion args;
+-  buildInputs = [ emscripten python2 ] ++ buildInputs;
+-  nativeBuildInputs = [ emscripten python2 ] ++ nativeBuildInputs;
++  buildInputs = [ emscripten python3 ] ++ buildInputs;
++  nativeBuildInputs = [ emscripten python3 ] ++ nativeBuildInputs;
  
-   buildInputs = [ openssl libsamplerate ]
+   # fake conftest results with emscripten's python magic
+   EMCONFIGURE_JS=2;
+@@ -25,6 +25,9 @@ pkgs.stdenv.mkDerivation (
+ 
+     emconfigure ./configure --prefix=$out
+ 
++    mkdir -p .emscriptencache
++    export EM_CACHE=$(pwd)/.emscriptencache
++
+     runHook postConfigure
+   '';
+ 
+@@ -32,6 +35,7 @@ pkgs.stdenv.mkDerivation (
+     runHook preBuild
+ 
+     HOME=$TMPDIR
++
+     emmake make
+ 
+     runHook postBuild
