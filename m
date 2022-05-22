@@ -1,27 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: make static binaries not depend on Nix store paths
-Date: Sun, 22 May 2022 09:34:08 +0000
-Message-ID: <172892.rc878830449@nixpkgs.nixlore.dev>
-In-Reply-To: <172892.rc878754018@nixpkgs.nixlore.dev>
-References: <172892@nixpkgs.nixlore.dev> <172892.rc878754018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: make dependencies on pam and libcap optional
+Date: Sun, 22 May 2022 11:33:59 +0000
+Message-ID: <173052.c1133875689@nixpkgs.nixlore.dev>
+In-Reply-To: <173052@nixpkgs.nixlore.dev>
+References: <173052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172892#discussion_r878830449
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173052#issuecomment-1133875689
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-> @@ -43,7 +43,17 @@ stdenv.mkDerivation rec {
-> [...]
->        "--enable-sp-funcs"
->        "--enable-term-driver"
-> -    ];
-> +  ] ++ lib.optionals (stdenv.hostPlatform.isUnix && stdenv.hostPlatform.isStatic) [
-> +      # For static binaries, the point is to have a standalone binary with
-> +      # minimum dependencies. So here we make sure that binaries using this
-> +      # package won't depend on a terminfo database located in the Nix store.
-> +      "--with-terminfo-dirs=${lib.concatStringsSep ":" [
-
-If the system terminfo directory is always searched then you can disregard my comment.
+This looks good to me, thank you!
