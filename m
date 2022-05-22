@@ -1,39 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] python310Packages.faraday-plugins: 1.6.5 -> 1.6.6
-Date: Sun, 22 May 2022 22:10:34 +0000
-Message-ID: <174053.patch.44c68b8a89a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] Revert "git-blame-ignore-revs: fix typo"
+Date: Sun, 22 May 2022 22:10:35 +0000
+Message-ID: <174053.patch.63de9746fdf9@nixpkgs.nixlore.dev>
 In-Reply-To: <174053@nixpkgs.nixlore.dev>
 References: <174053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/44c68b8a89a6e183c4c93340b37dce094774d024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174053/commits/63de9746fdf99e31d21a013c6a4ad399fadf9b13
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/faraday-plugins/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .git-blame-ignore-revs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/faraday-plugins/default.nix b/pkgs/development/python-modules/faraday-plugins/default.nix
-index 92a9eb9edc0c..3d7ad0cdf7d6 100644
---- a/pkgs/development/python-modules/faraday-plugins/default.nix
-+++ b/pkgs/development/python-modules/faraday-plugins/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "faraday-plugins";
--  version = "1.6.5";
-+  version = "1.6.6";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "infobyte";
-     repo = "faraday_plugins";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-mzzUbUBlzOyFpDaoUwwjxC3dqbheLWAt8gXrIH0XXss=";
-+    sha256 = "sha256-clhWUKpX4q3aXq7HrrGPda+qjPD/GuPS7PRZ7c4xxxI=";
-   };
- 
-   propagatedBuildInputs = [
+diff --git a/.git-blame-ignore-revs b/.git-blame-ignore-revs
+index c4496ccce0e4..4a581f9dcea3 100644
+--- a/.git-blame-ignore-revs
++++ b/.git-blame-ignore-revs
+@@ -13,7 +13,7 @@
+ # To not have to set the option in every repository it is needed in,
+ # save the following script in your path with the name "git-bblame"
+ # now you can run
+-# $ git blame $FILE
++# $ git bblame $FILE
+ # to use the .git-blame-ignore-revs file if it is present.
+ #
+ # #!/usr/bin/env bash
