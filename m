@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.67.1 -> 1.67.2
-Date: Sun, 22 May 2022 08:44:17 +0000
-Message-ID: <173684.merged.1653209057@nixpkgs.nixlore.dev>
-In-Reply-To: <173684@nixpkgs.nixlore.dev>
-References: <173684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: backport all including v18
+Date: Sun, 22 May 2022 08:45:07 +0000
+Message-ID: <173602.c1133846490@nixpkgs.nixlore.dev>
+In-Reply-To: <173602@nixpkgs.nixlore.dev>
+References: <173602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173684
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173602#issuecomment-1133846490
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb12daa91f9775b2ca91e629c7721e636ec861a5.
+@vcunat actually - what is the schedule for merging staging into release eventually?
