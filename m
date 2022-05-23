@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ncurses: 6.3 -> 6.3-p20220507
-Date: Mon, 23 May 2022 20:21:38 +0000
-Message-ID: <172734.merged.1653337298@nixpkgs.nixlore.dev>
+Date: Mon, 23 May 2022 20:46:22 +0000
+Message-ID: <172734.c1135122472@nixpkgs.nixlore.dev>
 In-Reply-To: <172734@nixpkgs.nixlore.dev>
 References: <172734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172734
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172734#issuecomment-1135122472
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5aec8b7af32b533f6516f36ab403215f9bc0e73f.
+Successfully created backport PR #174186 for `staging-22.05`.
