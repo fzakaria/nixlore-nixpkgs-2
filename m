@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.keyring: 23.5.0 -> 23.5.1
-Date: Mon, 23 May 2022 15:37:38 +0000
-Message-ID: <174074.merged.1653320258@nixpkgs.nixlore.dev>
-In-Reply-To: <174074@nixpkgs.nixlore.dev>
-References: <174074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plymouth: Fix non-systemd initrd boot
+Date: Mon, 23 May 2022 15:37:47 +0000
+Message-ID: <174090.c1134830473@nixpkgs.nixlore.dev>
+In-Reply-To: <174090@nixpkgs.nixlore.dev>
+References: <174090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174074
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174090#issuecomment-1134830473
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1e156610bb0b2e63844443cc4006762e4ddf4c7.
+Thank you!
