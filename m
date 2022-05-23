@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: enable strictDeps in bootstrap packages
-Date: Mon, 23 May 2022 04:37:14 +0000
-Message-ID: <173909.r981130046@nixpkgs.nixlore.dev>
-In-Reply-To: <173909@nixpkgs.nixlore.dev>
-References: <173909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: null package
+Date: Mon, 23 May 2022 05:02:42 +0000
+Message-ID: <174032.c1134183070@nixpkgs.nixlore.dev>
+In-Reply-To: <174032@nixpkgs.nixlore.dev>
+References: <174032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173909#pullrequestreview-981130046
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174032#issuecomment-1134183070
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Lots of packages use `= null` for bootstrapping. What if some package picks this up instead of the literal `null`?
