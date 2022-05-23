@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.django-allauth: 0.47.0 -> 0.50.0, adopt
-Date: Mon, 23 May 2022 19:28:58 +0000
-Message-ID: <173548.merged.1653334138@nixpkgs.nixlore.dev>
-In-Reply-To: <173548@nixpkgs.nixlore.dev>
-References: <173548@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/gnupg:_default_to_a_reasonable_pinentry_p?= =?utf-8?q?rogram_on_headless_sys=E2=80=A6?=
+Date: Mon, 23 May 2022 19:29:16 +0000
+Message-ID: <173512.merged.1653334156@nixpkgs.nixlore.dev>
+In-Reply-To: <173512@nixpkgs.nixlore.dev>
+References: <173512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173512
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47550f7bc85dfe0b7144ceb59f03b6313b4a40cc.
+Merged into master as 49d6b4aa34d7581d90eb13cafe5e893fd4a1abf6.
