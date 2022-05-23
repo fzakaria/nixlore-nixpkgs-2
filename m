@@ -1,62 +1,44 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cagebreak wayland compositor failed to launch
-Date: Mon, 23 May 2022 22:58:45 +0000
-Message-ID: <174201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mastodon: allow overriding yarnSha256
+Date: Mon, 23 May 2022 23:06:14 +0000
+Message-ID: <174202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174201
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174202
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Running cagebreak(wayland compositor from the terminal results in error messages)
+- mastodon: add yarnSha256
+- nixos/mastodon: add extraSecrets option
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. nix-env -iA nixpkgs.cagebreak
-2. reboot
-3. cagebreak
+###### Description of changes
 
-### Expected behavior
-launch/start a wayland session
+this adds yarnSha256 argument to allow for forks to work properly again, and adds extraSecrets option for things like AWS_SECRET_ACCESS_KEY that would otherwise have to go in plaintext extraConfig.
 
-### Screenshots
-`MESA-LOADER: failed to open crocus: /run/opengl-driver/lib/dri/crocus_dri.so: cannot open shared object file: No such file or directory (search paths /run/opengl-driver/lib/dri, suffix_dri)`
+###### Things done
 
-`failed to load driver: crocus`
-
-`MESA-LOADER: failed to open kms_swrast: /run/opengl-driver/lib/dri/kms_swrast_dri.so: cannot open shared object file: No such file or directory (search paths /run/opengl-driver/lib/dri, suffix_dri)`
-
-`failed to load driver: kms_swrast`
-
-`MESA-LOADER: failed to open swrast: /run/opengl-driver/lib/dri/swrast_dri.so: cannot open shared object file: No such file or directory (search paths /run/opengl-driver/lib/dri, suffix_dri)`
-
-`failed to load swrast driver`
-
-`00:00:00:008 [backend/drm/renderer.c:29] Failed to create GBM device`
-
-`00:00:00:008 [backend/drm/backend.c:237] Failed to create initialize renderer`
-
-`00:00:00:023 [backend/backend.c:230] Failed to create DRM backend`
-
-`00:00:00:023 [backend/backend.c:371] Failed to open any DRM device`
-
-`00:00:00:078 [../cagebreak.c:323] Unable to create the wlroots backend`
-
-### Additional context
-installed nix from alpinelinux edge repositories, using on alpinelinux
-
-### Notify maintainers
-<<[nicolas@normie.dev](mailto:nicolas@normie.dev)>>
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-error: file `nixpkgs` was not foun din the Nix package search path (add it using $NIX_PATH or -I), at (string):1:13
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/174201
+GitHub: https://github.com/NixOS/nixpkgs/pull/174202
+base-commit: 6f044ed7aac2f5f078b1de6da521718df1a95041
