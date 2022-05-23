@@ -1,22 +1,29 @@
-From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkYarnPackage: EACCES: permission denied, unlink '/nix/store/...
-Date: Mon, 23 May 2022 19:11:35 +0000
-Message-ID: <174114.c1135042797@nixpkgs.nixlore.dev>
-In-Reply-To: <174114@nixpkgs.nixlore.dev>
-References: <174114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] libimobiledevice and friends: upgrade and cleanup
+Date: Mon, 23 May 2022 19:11:51 +0000
+Message-ID: <174072.rc879790229@nixpkgs.nixlore.dev>
+In-Reply-To: <174072.rc879590367@nixpkgs.nixlore.dev>
+References: <174072@nixpkgs.nixlore.dev> <174072.rc879590367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174114#issuecomment-1135042797
-X-GitHub-Login: Silver-Golden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174072#discussion_r879790229
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth ye I know, apologies for teh ping and pulling you into this. the form to create teh issue said:
+> diff --git a/pkgs/development/libraries/libusbmuxd/default.nix b/pkgs/development/libraries/libusbmuxd/default.nix
+> @@ -1,24 +1,44 @@
+> [...]
+>    };
+>  
+> -  nativeBuildInputs = [ autoreconfHook pkg-config ];
+> -  buildInputs = [ libplist ];
+> +  # write version including last tagged release so downstream package version
+> +  # checks will pass
+> +  postPatch = ''
+> +    echo '2.0.2-${version}' > .tarball-version
 
-> Please @ people who are in the `meta.maintainers` list of the offending package or module.  
-> If in doubt, check `git blame` for whoever last touched something.
+I changed all the package versions to the RFC107 format and `pkg-config` is happy with it.
 
-Since as far as I can tell there are no mantainers listed, well ``git blame`` (and you are a member of Nix/Nixpkgs/NixOS).
-
-Would you have any idea who to ping?
+I declined to add an update script because these packages need to be upgraded together and really should be subject to hardware testing. I'll leave the decision to the package maintainers.
