@@ -1,111 +1,73 @@
 From: "Thomas Watson" <twatson52@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] libimobiledevice: unstable-2021-06-02 -> 1.3.0+date=2022-05-22, cleanup
-Date: Mon, 23 May 2022 04:33:56 +0000
-Message-ID: <174072.patch.d56d8c466974@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] ideviceinstaller: 1.1.1 -> 1.1.1+date=2022-05-09, cleanup
+Date: Mon, 23 May 2022 04:33:57 +0000
+Message-ID: <174072.patch.3a6216a5e269@nixpkgs.nixlore.dev>
 In-Reply-To: <174072@nixpkgs.nixlore.dev>
 References: <174072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174072/commits/d56d8c4669748cb4d50a94a5b60066b09458aa92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174072/commits/3a6216a5e269ba6b30c5f5eb7d61d83a4a445a0d
 X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libimobiledevice/default.nix    | 31 ++++++++++++-------
- pkgs/top-level/all-packages.nix               |  4 ++-
- 2 files changed, 22 insertions(+), 13 deletions(-)
+ pkgs/tools/misc/ideviceinstaller/default.nix | 31 +++++++++++++++-----
+ 1 file changed, 24 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/libimobiledevice/default.nix b/pkgs/development/libraries/libimobiledevice/default.nix
-index 94fce176127c..8ded220678d0 100644
---- a/pkgs/development/libraries/libimobiledevice/default.nix
-+++ b/pkgs/development/libraries/libimobiledevice/default.nix
-@@ -2,45 +2,52 @@
- , stdenv
- , fetchFromGitHub
- , autoreconfHook
--, libtool
- , pkg-config
- , gnutls
- , libgcrypt
--, libtasn1
--, glib
- , libplist
-+, libtasn1
- , libusbmuxd
-+, libimobiledevice-glue
-+, SystemConfiguration
-+, CoreFoundation
- }:
+diff --git a/pkgs/tools/misc/ideviceinstaller/default.nix b/pkgs/tools/misc/ideviceinstaller/default.nix
+index f25c2eb62f6b..13cb6584f0a3 100644
+--- a/pkgs/tools/misc/ideviceinstaller/default.nix
++++ b/pkgs/tools/misc/ideviceinstaller/default.nix
+@@ -1,17 +1,34 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, usbmuxd, libzip, libimobiledevice }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, pkg-config
++, usbmuxd
++, libimobiledevice
++, libzip
++}:
  
  stdenv.mkDerivation rec {
-   pname = "libimobiledevice";
--  version = "unstable-2021-06-02";
-+  version = "1.3.0+date=2022-05-22";
-+
-+  outputs = [ "out" "dev" ];
+   pname = "ideviceinstaller";
+-  version = "1.1.1";
++  version = "1.1.1+date=2022-05-09";
  
    src = fetchFromGitHub {
--    owner = pname;
-+    owner = "libimobiledevice";
+     owner = "libimobiledevice";
      repo = pname;
--    rev = "ca324155f8b33babf907704828c7903608db0aa2";
--    sha256 = "sha256-Q7THwld1+elMJQ14kRnlIJDohFt7MW7JeyIUGC0k52I=";
-+    rev = "12394bc7be588be83c352d7441102072a89dd193";
-+    hash = "sha256-2K4gZrFnE4hlGlthcKB4n210bTK3+6NY4TYVIoghXJM=";
+-    rev = version;
+-    sha256 = "1xp0sjgfx2z19x9mxihn18ybsmrnrcfc55zbh5a44g3vrmagmlzz";
++    rev = "3909271599917bc4a3a996f99bdd3f88c49577fa";
++    hash = "sha256-dw3nda2PNddSFPzcx2lv0Nh1KLFXwPBbDBhhwEaB6d0=";
    };
  
--  outputs = [ "out" "dev" ];
-+  postPatch = ''
-+    echo '${version}' > .tarball-version
-+  '';
- 
-   nativeBuildInputs = [
-     autoreconfHook
--    libtool
-     pkg-config
-   ];
- 
-   propagatedBuildInputs = [
--    glib
-     gnutls
-     libgcrypt
-     libplist
-     libtasn1
-     libusbmuxd
-+    libimobiledevice-glue
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    SystemConfiguration
-+    CoreFoundation
-   ];
- 
--  configureFlags = [ "--disable-openssl" "--without-cython" ];
-+  configureFlags = [ "--with-gnutls" "--without-cython" ];
+-  nativeBuildInputs = [ autoreconfHook pkg-config usbmuxd libimobiledevice libzip ];
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++  ];
++
++  buildInputs = [
++    usbmuxd
++    libimobiledevice
++    libzip
++  ];
  
    meta = with lib; {
-     homepage = "https://github.com/libimobiledevice/libimobiledevice";
-@@ -58,7 +65,7 @@ stdenv.mkDerivation rec {
-       devices to the Linux Desktop.
+     homepage = "https://github.com/libimobiledevice/ideviceinstaller";
+@@ -21,8 +38,8 @@ stdenv.mkDerivation rec {
+       of an iOS device allowing to install, upgrade, uninstall, archive, restore
+       and enumerate installed or archived apps.
      '';
-     license = licenses.lgpl21Plus;
+-    license = licenses.gpl2;
 -    platforms = platforms.linux ++ platforms.darwin;
++    license = licenses.gpl2Plus;
 +    platforms = platforms.unix;
-     maintainers = with maintainers; [ infinisil ];
+     maintainers = with maintainers; [ aristid infinisil ];
    };
  }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dce261ca8817..6a7712ffcd9c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18678,7 +18678,9 @@ with pkgs;
- 
-   libieee1284 = callPackage ../development/libraries/libieee1284 { };
- 
--  libimobiledevice = callPackage ../development/libraries/libimobiledevice { };
-+  libimobiledevice = callPackage ../development/libraries/libimobiledevice {
-+    inherit (darwin.apple_sdk.frameworks) SystemConfiguration CoreFoundation;
-+  };
- 
-   libimobiledevice-glue = callPackage ../development/libraries/libimobiledevice-glue { };
- 
