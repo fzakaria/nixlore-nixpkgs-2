@@ -1,19 +1,17 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgroundcontrol: 4.2.0 -> 4.2.1
-Date: Mon, 23 May 2022 17:18:28 +0000
-Message-ID: <173942.r982121524@nixpkgs.nixlore.dev>
-In-Reply-To: <173942@nixpkgs.nixlore.dev>
-References: <173942@nixpkgs.nixlore.dev>
+Subject: Re: Lutris fix
+Date: Mon, 23 May 2022 17:22:12 +0000
+Message-ID: <173712.c1134942966@nixpkgs.nixlore.dev>
+In-Reply-To: <173712@nixpkgs.nixlore.dev>
+References: <173712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173942#pullrequestreview-982121524
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173712#issuecomment-1134942966
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I've been using Lutris on NixOS unstable for a while, it works fine.
 
-Built on `x86_64-linux` and tested that it can connect to a vehicle. Everything seems to work.
-
-Reviewed-by: tpwrules <tpwrules@users.noreply.github.com>
+I suppose it would be better to backport the lutris version from unstable to 21.11 if possible, rather than adding the fix.
