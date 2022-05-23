@@ -1,40 +1,48 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "Arjan Schrijver" <github@anymore.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ntfy-sh: 1.22.0 -> 1.24.0
-Date: Mon, 23 May 2022 07:52:07 +0000
-Message-ID: <174083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ntfy-sh: 1.22.0 -> 1.23.0
+Date: Mon, 23 May 2022 07:52:08 +0000
+Message-ID: <174083.patch.386ccee2fb2d@nixpkgs.nixlore.dev>
+In-Reply-To: <174083@nixpkgs.nixlore.dev>
+References: <174083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174083/commits/386ccee2fb2df8f671584cb73ec1eb2b7114fdaa
 X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Version bump of [ntfy-sh](https://ntfy.sh)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174083
-base-commit: ad81f8dbeff52b2746c1859a879e09e3c7f4c02c
+ pkgs/tools/misc/ntfy-sh/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/ntfy-sh/default.nix b/pkgs/tools/misc/ntfy-sh/default.nix
+index 68275f4c7014..ca45473c1748 100644
+--- a/pkgs/tools/misc/ntfy-sh/default.nix
++++ b/pkgs/tools/misc/ntfy-sh/default.nix
+@@ -2,21 +2,21 @@
+ 
+ buildGoModule rec {
+   pname = "ntfy-sh";
+-  version = "1.22.0";
++  version = "1.23.0";
+ 
+   src = fetchFromGitHub {
+     owner = "binwiederhier";
+     repo = "ntfy";
+     rev = "v${version}";
+-    sha256 = "sha256-30j62GaO5SXG78c6vMpLZ+ixy1zesjXoX3L9Et/7uhU=";
++    sha256 = "sha256-eWVcMHP/YJxlxVRYLfnizbAeCqmtkHGaUG/oibCpDVU=";
+   };
+ 
+-  vendorSha256 = "sha256-Sx6l5GJ72A0SHEHyVtlte8Ed9fuJzZAkJzC0zpCbvK8=";
++  vendorSha256 = "sha256-axuZKkKAnlPQeuTIfYTWF5WqgPYxVttIlFE/e1qv6pc=";
+ 
+   doCheck = false;
+ 
+   preBuild = ''
+-    make server-deps-static-sites
++    make cli-deps-static-sites
+   '';
+ 
+   meta = with lib; {
