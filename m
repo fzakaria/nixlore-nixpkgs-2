@@ -1,25 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: use PHP 8 avoiding broken 2FA app
-Date: Mon, 23 May 2022 18:29:12 +0000
-Message-ID: <174145.c1135003755@nixpkgs.nixlore.dev>
-In-Reply-To: <174145@nixpkgs.nixlore.dev>
-References: <174145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.gcadapter-oc-kmod: 1.4 -> unstable-2021-12-11
+Date: Mon, 23 May 2022 18:33:56 +0000
+Message-ID: <174121.r982202134@nixpkgs.nixlore.dev>
+In-Reply-To: <174121@nixpkgs.nixlore.dev>
+References: <174121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174145#issuecomment-1135003755
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174121#pullrequestreview-982202134
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.11
-git worktree add -d .worktree/backport-174145-to-release-21.11 origin/release-21.11
-cd .worktree/backport-174145-to-release-21.11
-git checkout -b backport-174145-to-release-21.11
-ancref=$(git merge-base d9c647d7d8b3c1989c28cbefdfca6680f820bd23 f3f0b60006cc992856061a16d9dc5bcf4ab20cfa)
-git cherry-pick -x $ancref..f3f0b60006cc992856061a16d9dc5bcf4ab20cfa
-```
+Looks like the only necessary change is the -Wno-declaration-after-statement added to the makefile, so it should also be possible to add that to cflags and remain on a tagged release. Either way, LGTM
+
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
