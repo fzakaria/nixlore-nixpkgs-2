@@ -1,137 +1,100 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/22] python310Packages.intake: 0.6.4 -> 0.6.5
-Date: Mon, 23 May 2022 10:43:17 +0000
-Message-ID: <174098.patch.ebf4be8a886c@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/22] python310Packages.fsspec: 2022.3.0 -> 2022.5.0
+Date: Mon, 23 May 2022 10:43:18 +0000
+Message-ID: <174098.patch.5ddf4c5a90b8@nixpkgs.nixlore.dev>
 In-Reply-To: <174098@nixpkgs.nixlore.dev>
 References: <174098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174098/commits/ebf4be8a886c249caac72321f6ef63c391b81fb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174098/commits/5ddf4c5a90b849c238877ff059f74168fce3cfa0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/intake/default.nix         | 64 ++++++++++++-------
- 1 file changed, 41 insertions(+), 23 deletions(-)
+ .../python-modules/fsspec/default.nix         | 34 +++++++++++--------
+ 1 file changed, 20 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/intake/default.nix b/pkgs/development/python-modules/intake/default.nix
-index 0228ae6bcf23..6f895b45ed03 100644
---- a/pkgs/development/python-modules/intake/default.nix
-+++ b/pkgs/development/python-modules/intake/default.nix
-@@ -6,7 +6,6 @@
- , entrypoints
+diff --git a/pkgs/development/python-modules/fsspec/default.nix b/pkgs/development/python-modules/fsspec/default.nix
+index 7ff157748891..844f39681648 100644
+--- a/pkgs/development/python-modules/fsspec/default.nix
++++ b/pkgs/development/python-modules/fsspec/default.nix
+@@ -1,29 +1,32 @@
+ { lib
+ , stdenv
++, aiohttp
+ , buildPythonPackage
  , fetchFromGitHub
- , fsspec
--, holoviews
- , hvplot
- , intake-parquet
- , jinja2
-@@ -27,7 +26,8 @@
+-, pythonOlder
+-, pytestCheckHook
+ , numpy
+-, aiohttp
+-, pytest-vcr
+-, pytest-mock
++, paramiko
+ , pytest-asyncio
++, pytest-mock
++, pytest-vcr
++, pytestCheckHook
++, pythonOlder
+ , requests
+-, paramiko
+ , smbprotocol
++, tqdm
+ }:
  
  buildPythonPackage rec {
-   pname = "intake";
--  version = "0.6.4";
-+  version = "0.6.5";
+   pname = "fsspec";
+-  version = "2022.3.0";
+-  disabled = pythonOlder "3.6";
++  version = "2022.5.0";
 +  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
-   disabled = pythonOlder "3.7";
- 
-@@ -35,57 +35,75 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = pname;
+   src = fetchFromGitHub {
+     owner = "intake";
+     repo = "filesystem_spec";
      rev = version;
--    sha256 = "194cdd6lx92zcpkn3wgm490kxvw0c58ziix8hcihsr5ayfr1wdsl";
-+    hash = "sha256-ABMXWUVptpOSPB1jQ57iXk/UG92puNCICzXo3ZMG2Pk=";
+-    sha256 = "sha256-jTF8R0kaHMsCYg+7YFi21Homn63K+ulp9NDZC/jkIXM=";
++    hash = "sha256-WOzw9UPF8LZuOhp5p/CJUUJcYpAfixV6GiI8tfnoklc=";
    };
  
    propagatedBuildInputs = [
-     appdirs
--    bokeh
-     dask
-     entrypoints
-     fsspec
--    holoviews
--    hvplot
--    jinja2
-     msgpack
--    msgpack-numpy
--    numpy
-+    jinja2
-     pandas
--    panel
--    pyarrow
--    python-snappy
-     pyyaml
--    requests
--    tornado
+@@ -31,13 +34,14 @@ buildPythonPackage rec {
+     paramiko
+     requests
+     smbprotocol
++    tqdm
    ];
  
    checkInputs = [
-     intake-parquet
+     numpy
+-    pytest-vcr
+-    pytest-mock
+     pytest-asyncio
++    pytest-mock
++    pytest-vcr
      pytestCheckHook
--  ];
-+  ] ++ passthru.optional-dependencies.server;
-+
-+  passthru.optional-dependencies = {
-+    server = [
-+      msgpack
-+      python-snappy
-+      tornado
-+    ];
-+    dataframe = [
-+      msgpack-numpy
-+      pyarrow
-+    ];
-+    plot = [
-+      hvplot
-+      bokeh
-+      panel
-+    ];
-+    remote = [
-+      requests
-+    ];
-+  };
+   ];
  
-   postPatch = ''
-     substituteInPlace setup.py \
-       --replace "'pytest-runner'" ""
-   '';
+@@ -58,13 +62,15 @@ buildPythonPackage rec {
+     "test_touch"
+   ];
  
--  # test_discover requires driver_with_entrypoints-0.1.dist-info, which is not included in tarball
--  # test_filtered_compressed_cache requires calvert_uk_filter.tar.gz, which is not included in tarball
-   preCheck = ''
--    HOME=$TMPDIR
--    PATH=$out/bin:$PATH
-+    export HOME=$(mktemp -d);
-+    export PATH="$PATH:$out/bin";
-   '';
+-  pythonImportsCheck = [ "fsspec" ];
++  pythonImportsCheck = [
++    "fsspec"
++  ];
  
-   disabledTests = [
--    # Disable tests which touch network and are broken
-+    # Disable tests which touch network
-+    "http"
-+    "test_dir"
-     "test_discover"
-     "test_filtered_compressed_cache"
-+    "test_flatten_flag"
-     "test_get_dir"
--    "test_remote_cat"
--    "http"
-+    "test_pagination"
-+    "test_read_part_compressed"
-+    "test_read_partition"
-     "test_read_pattern"
-     "test_remote_arr"
--    "test_flatten_flag"
-+    "test_remote_cat"
-+    # ValueError
-+    "test_mlist_parameter"
-+    # ImportError
-+    "test_dataframe"
-+    "test_ndarray"
-+    "test_python"
-     # Timing-based, flaky on darwin and possibly others
-     "TestServerV1Source.test_idle_timer"
-   ] ++ lib.optionals (stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "10.13") [
+   meta = with lib; {
+-    homepage = "https://github.com/intake/filesystem_spec";
+     description = "A specification that Python filesystems should adhere to";
++    homepage = "https://github.com/intake/filesystem_spec";
+     changelog = "https://github.com/fsspec/filesystem_spec/raw/${version}/docs/source/changelog.rst";
+     license = licenses.bsd3;
+-    maintainers = [ maintainers.costrouc ];
++    maintainers = with maintainers; [ costrouc ];
+   };
+ }
