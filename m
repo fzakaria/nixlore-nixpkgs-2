@@ -1,27 +1,24 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/users-group: Add 'homeMode' option.
-Date: Mon, 23 May 2022 05:48:40 +0000
-Message-ID: <168168.rc879044308@nixpkgs.nixlore.dev>
-In-Reply-To: <168168.rc878742631@nixpkgs.nixlore.dev>
-References: <168168@nixpkgs.nixlore.dev> <168168.rc878742631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/systems/inspect.nix: replace isPowerPC with isPower32BigEndian
+Date: Mon, 23 May 2022 08:50:50 +0000
+Message-ID: <168113.rc879184613@nixpkgs.nixlore.dev>
+In-Reply-To: <168113.r981364784@nixpkgs.nixlore.dev>
+References: <168113@nixpkgs.nixlore.dev> <168113.r981364784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168168#discussion_r879044308
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168113#discussion_r879184613
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/update-users-groups.pl b/nixos/modules/config/update-users-groups.pl
-> @@ -223,10 +223,9 @@ sub parseUser {
-> [...]
+> diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+> @@ -356,6 +356,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+>  - The F-PROT antivirus (`fprot` package) and its service module were removed because it
+>    reached [end-of-life](https://kb.cyren.com/av-support/index.php?/Knowledgebase/Article/View/434/0/end-of-sale--end-of-life-for-f-prot-and-csam).
 >  
->      # Ensure home directory incl. ownership and permissions.
-> -    if ($u->{createHome}) {
-> -        make_path($u->{home}, { mode => 0700 }) if ! -e $u->{home} and ! $is_dry;
-> +    if ($u->{createHome} and !$is_dry) {
-> +        make_path($u->{home}, { mode => oct($u->{homeMode}) }) if ! -e $u->{home};
->          chown $u->{uid}, $u->{gid}, $u->{home};
-> -        chmod 0700, $u->{home};
+> +- The `isPowerPC` predicate, found on `platform` attrsets (`hostPlatform`, `buildPlatform`, `targetPlatform`, etc) has been removed in order to reduce confusioon.  The predicate was was defined such that it matches only the 32-bit big-endian members of the POWER/PowerPC family, despite having a name which would imply a broader set of systems.  If you wereusing this predicate, you can replace `foo.isPowerPC` with `(with foo; isPower && is32bit && isBigEndian)`.
 
-Good catch! I've re-added the line.
+```suggestion
+- The `isPowerPC` predicate, found on `platform` attrsets (`hostPlatform`, `buildPlatform`, `targetPlatform`, etc) has been removed in order to reduce confusion.  The predicate was was defined such that it matches only the 32-bit big-endian members of the POWER/PowerPC family, despite having a name which would imply a broader set of systems.  If you were using this predicate, you can replace `foo.isPowerPC` with `(with foo; isPower && is32bit && isBigEndian)`.
+```
