@@ -1,35 +1,28 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] box64: init at 0.1.8
-Date: Mon, 23 May 2022 08:10:53 +0000
-Message-ID: <173987.c1134330893@nixpkgs.nixlore.dev>
-In-Reply-To: <173987@nixpkgs.nixlore.dev>
-References: <173987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rkdeveloptool-pine64: init at unstable-2021-09-04
+Date: Mon, 23 May 2022 08:13:03 +0000
+Message-ID: <173997.rc879146931@nixpkgs.nixlore.dev>
+In-Reply-To: <173997.rc878909256@nixpkgs.nixlore.dev>
+References: <173997@nixpkgs.nixlore.dev> <173997.rc878909256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173987#issuecomment-1134330893
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173997#discussion_r879146931
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`vectoroids` seems like an easy test.
+> diff --git a/pkgs/misc/rkdeveloptool-pine64/default.nix b/pkgs/misc/rkdeveloptool-pine64/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  meta =
+> +    let
+> +      inherit (lib) maintainers;
+> +    in
+> +    {
+> +      homepage = "https://gitlab.com/pine64-org/quartz-bsp/rkdeveloptool/";
+> +      description = "A tool from Rockchip to communicate with Rockusb devices (pine64 fork)";
+> +      license = lib.licenses.gpl2;
 
-```sh
-# Build Box64
-nix-build . -A box64
-mv result box64
-
-# Fetch target game
-nix-build . --argstr system "x86_64-linux" -A vectoroids
-mv result vectoroids
-
-# Fetch & expose native libraries for game
-for lib in SDL SDL_image SDL_mixer; do
-  export LD_LIBRARY_PATH="${LD_LIBRARY_PATH-}${LD_LIBRARY_PATH:+:}$(nix-build . --no-out-link -A $lib)/lib"
-done
-
-# Run
-./box64/bin/box64 ./vectoroids/bin/vectoroids
-```
-
-![IMG_20220523_100915](https://user-images.githubusercontent.com/23431373/169773819-841e990e-ecd8-41ed-bbeb-4490e726ff85.jpg)
+The original rkdeveloptool is marked as GPL-2 in nixpkgs (from which most of these files are inherited).
+I didn't look much further than that considering that this is a fork, and therefore by extension, also licensed under the same terms.
