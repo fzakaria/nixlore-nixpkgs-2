@@ -1,31 +1,37 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] airgeddon: init at 11.01
-Date: Mon, 23 May 2022 20:53:53 +0000
-Message-ID: <173885.rc879857885@nixpkgs.nixlore.dev>
-In-Reply-To: <173885.rc879574130@nixpkgs.nixlore.dev>
-References: <173885@nixpkgs.nixlore.dev> <173885.rc879574130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdigidocpp: Fix PKCS11 module library path
+Date: Mon, 23 May 2022 21:09:02 +0000
+Message-ID: <174055.rc879868211@nixpkgs.nixlore.dev>
+In-Reply-To: <174055.rc879233306@nixpkgs.nixlore.dev>
+References: <174055@nixpkgs.nixlore.dev> <174055.rc879233306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173885#discussion_r879857885
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174055#discussion_r879868211
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/airgeddon/default.nix b/pkgs/tools/networking/airgeddon/default.nix
-> @@ -0,0 +1,126 @@
+> diff --git a/pkgs/development/libraries/libdigidocpp/default.nix b/pkgs/development/libraries/libdigidocpp/default.nix
+> @@ -10,13 +10,18 @@ stdenv.mkDerivation rec {
 > [...]
-> +      ' .airgeddonrc
-> +
-> +    sed -Ei '
-> +      s|\$\(pwd\)|${placeholder "out"}/share/airgeddon;scriptfolder=${placeholder "out"}/share/airgeddon/|
-> +      s|\$\{0\}|${placeholder "out"}/bin/airgeddon|
-> +      s|tmux send-keys -t "([^"]+)" "|tmux send-keys -t "\1" "export PATH=\\"$PATH\\"; |
-> +      ' airgeddon.sh
-> +  '';
+>    buildInputs = [
+>      minizip pcsclite opensc openssl xercesc
+>      xml-security-c xsd zlib xalanc
+>    ];
+>  
+> +  postInstall = ''
+> +    wrapProgram $out/bin/digidoc-tool \
+> +      --prefix LD_LIBRARY_PATH : ${opensc}/lib/pkcs11/
 
-Hehe. I keep a search open, so I'd noticed your comment this morning. I noticed how large airgeddon was and was going to be a bit surprised if there wasn't a blocker in there somewhere.
+In any case, this should at least include a comment with a link to the upstream PR, so people can track the upstreaming status.
 
-I assume it'll just make a good addition to the list of ~white-whales, but I'll try to find time to poke at it tonight in case there's something that I know a way past.
+In the case of this application here, all that's needed should be a
 
-@PedroHLC thanks for posting the gist :)
+```
++  cmakeFlags = [
++    "-DPKCS11_MODULE=${opensc}/lib/opensc-pkcs11.so"
++  ];
+```
+
+This currently doesn't work on Linux, as the upstream `FindPKCS11.cmake` unconditionally sets the value - I sent a PR in https://github.com/open-eid/cmake/pull/35 to fix this, which seems a bit cleaner than just setting a random environment variable during the build.
