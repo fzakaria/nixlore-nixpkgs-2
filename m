@@ -1,15 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vulkan-tools: enable support for Darwin
-Date: Mon, 23 May 2022 05:12:15 +0000
-Message-ID: <169379.c1134188799@nixpkgs.nixlore.dev>
-In-Reply-To: <169379@nixpkgs.nixlore.dev>
-References: <169379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apko: init at 0.3.3
+Date: Mon, 23 May 2022 09:55:14 +0000
+Message-ID: <169312.c1134455869@nixpkgs.nixlore.dev>
+In-Reply-To: <169312@nixpkgs.nixlore.dev>
+References: <169312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169379#issuecomment-1134188799
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169312#issuecomment-1134455869
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased against master and retested on Darwin.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/882
