@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openldap: 2.4.58 -> 2.6.2
-Date: Mon, 23 May 2022 14:37:13 +0000
-Message-ID: <173439.c1134760635@nixpkgs.nixlore.dev>
-In-Reply-To: <173439@nixpkgs.nixlore.dev>
-References: <173439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] dotnet-sdk: 6.0.202 -> 6.0.300
+Date: Mon, 23 May 2022 14:46:36 +0000
+Message-ID: <173116.c1134771067@nixpkgs.nixlore.dev>
+In-Reply-To: <173116@nixpkgs.nixlore.dev>
+References: <173116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173439#issuecomment-1134760635
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173116#issuecomment-1134771067
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marking adtool broken in #174129
+The code looks good now, thanks! Could you just squash the commits so that there's one for each change/package?
