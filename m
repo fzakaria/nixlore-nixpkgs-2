@@ -1,54 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "TilCreator" <TilCreator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.xmlschema: update disable
-Date: Mon, 23 May 2022 14:40:15 +0000
-Message-ID: <174130.patch.6f14f38b278a@nixpkgs.nixlore.dev>
-In-Reply-To: <174130@nixpkgs.nixlore.dev>
-References: <174130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] larynx: Init at 1.1.0 (WIP)
+Date: Mon, 23 May 2022 14:41:29 +0000
+Message-ID: <174131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174130/commits/6f14f38b278a213ab5d2135bac1af4d142f53ff2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174131
+X-GitHub-Login: TilCreator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xmlschema/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+###### Description of changes
+Adds [Larynx](https://github.com/rhasspy/larynx)
 
-diff --git a/pkgs/development/python-modules/xmlschema/default.nix b/pkgs/development/python-modules/xmlschema/default.nix
-index b64f32b9879b..1a619359196c 100644
---- a/pkgs/development/python-modules/xmlschema/default.nix
-+++ b/pkgs/development/python-modules/xmlschema/default.nix
-@@ -8,16 +8,17 @@
- }:
- 
- buildPythonPackage rec {
--  version = "1.11.1";
-   pname = "xmlschema";
-+  version = "1.11.1";
-+  format = "setuptools";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "sissaschool";
-     repo = "xmlschema";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-ccbVYvQBM4U8wgNXlgi5qYxUZHpajWs/eVXbCFdG5bU=";
-+    hash = "sha256-ccbVYvQBM4U8wgNXlgi5qYxUZHpajWs/eVXbCFdG5bU=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -42,7 +43,9 @@ buildPythonPackage rec {
-     "tests/test_validation.py"
-   ];
- 
--  pythonImportsCheck = [ "xmlschema" ];
-+  pythonImportsCheck = [
-+    "xmlschema"
-+  ];
- 
-   meta = with lib; {
-     description = "XML Schema validator and data conversion library for Python";
+This PR is very much WIP and does not build jet as it requires [onnxruntime](https://github.com/NixOS/nixpkgs/commit/9647ac239f2b7273a6359cbe3d44803c5beee829) with python bindings.
+
+Like any good sciency ml project the repo looks a little cluttered and there are still extra model files to handle.
+
+####### Waiting on
+- https://github.com/NixOS/nixpkgs/pull/186643
+- https://github.com/rhasspy/larynx/issues/60
+- https://github.com/rhasspy/larynx/issues/28
+  As the package is still pretty useless without speechd support for most people (should be possible already with custom config)
+
+###### Things done
+Add larynx and phonemes2ids
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174131
+base-commit: c11d9597c1b3cdc4fb44cbab48deec2cfbaa5281
