@@ -1,94 +1,64 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "MaxSchlueter" <MaxSchlueter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/22] python310Packages.dask: 2022.05.0 -> 2022.05.2
-Date: Mon, 23 May 2022 10:43:25 +0000
-Message-ID: <174098.patch.2c703c097fa1@nixpkgs.nixlore.dev>
-In-Reply-To: <174098@nixpkgs.nixlore.dev>
-References: <174098@nixpkgs.nixlore.dev>
+Subject: gnome-keyring: unable to create new keyring
+Date: Mon, 23 May 2022 11:01:03 +0000
+Message-ID: <174099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174098/commits/2c703c097fa10eea3a13fe5a852bb8e25577a4c8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174099
+X-GitHub-Login: MaxSchlueter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dask/default.nix           | 20 +++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+### Describe the bug
+I'm unable to create a new keyring in Seahorse, I get a popup window with the following message:
 
-diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
-index 0eba754f1d3b..3aec3e25228c 100644
---- a/pkgs/development/python-modules/dask/default.nix
-+++ b/pkgs/development/python-modules/dask/default.nix
-@@ -21,11 +21,12 @@
- , pyyaml
- , scipy
- , toolz
-+, zarr
- }:
- 
- buildPythonPackage rec {
-   pname = "dask";
--  version = "2022.05.0";
-+  version = "2022.05.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -34,7 +35,7 @@ buildPythonPackage rec {
-     owner = "dask";
-     repo = pname;
-     rev = version;
--    hash = "sha256-HFRi08RujlwatCPIRaVr9aBZRq9wBx5JRZrELB3hZks=";
-+    hash = "sha256-8M70Pf31PhYnBPRhSG55eWg6gK0lxsIFKF+cRCsf0/U=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -50,6 +51,9 @@ buildPythonPackage rec {
-     array = [
-       numpy
-     ];
-+    complete = [
-+      distributed
-+    ];
-     dataframe = [
-       numpy
-       pandas
-@@ -70,6 +74,7 @@ buildPythonPackage rec {
-     pytest-rerunfailures
-     pytest-xdist
-     scipy
-+    zarr
-   ];
- 
-   dontUseSetuptoolsCheck = true;
-@@ -92,12 +97,19 @@ buildPythonPackage rec {
-     "--reruns 3"
-     # Don't run tests that require network access
-     "-m 'not network'"
-+    # Ignore warning about pyarrow 5.0.0 feautres
-+    "-W"
-+    "ignore::FutureWarning"
-   ];
- 
-   disabledTests = lib.optionals stdenv.isDarwin [
-     # Test requires features of python3Packages.psutil that are
-     # blocked in sandboxed-builds
-     "test_auto_blocksize_csv"
-+    # AttributeError: 'str' object has no attribute 'decode'
-+    "test_read_dir_nometa"
-+  ] ++ [
-+    "test_chunksize_files"
-   ];
- 
-   __darwinAllowLocalNetworking = true;
-@@ -113,10 +125,6 @@ buildPythonPackage rec {
-     "dask.diagnostics"
-   ];
- 
--  passthru.optional-dependencies = {
--    complete = [ distributed ];
--  };
--
-   meta = with lib; {
-     description = "Minimal task scheduling abstraction";
-     homepage = "https://dask.org/";
+**Couldn't add keyring**
+No such secret collection at path: /
+
+### Steps To Reproduce
+Put the following in your system's configuration:
+```
+services = {
+  gnome.gnome-keyring.enable = true;
+};
+
+programs = {
+  seahorse.enable = true;
+  dconf.enable = true;
+};
+```
+and try to create a new keyring using Seahorse.
+
+### Expected behavior
+The new keyring is created.
+
+### Additional context
+I couldn't unlock the Login keyring anymore, so I went ahead and deleted both `login.keyring` and `user.keystore` files from `~/.local/share/keyrings/` to try to create a new one that would hopefully fix my problem. The following lines show up in the journal when starting `gnome-keyring-daemon`:
+
+```
+dbus-daemon[2190]: [session uid=1000 pid=2190] Activating service name='org.gnome.keyring.SystemPrompter' requested by ':1.21' (uid=1000 pid=2206 comm="/nix/store/2hs8yxxl7gh1n94mni87kdfi7gyni0nk-gnome-" label="kernel")
+org.gnome.keyring.SystemPrompter[13654]: Unable to init server: Could not connect: Connection refused
+gcr-prompter[13654]: cannot open display: 
+dbus-daemon[2190]: [session uid=1000 pid=2190] Activated service 'org.gnome.keyring.SystemPrompter' failed: Process org.gnome.keyring.SystemPrompter exited with stat
+```
+
+### Notify maintainers
+@teams.gnome.members
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.117, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.5.0pre20211206_d1aaa7e`
+ - channels(root): `"nixos-21.11pre301044.87807e64a5e, home-manager, nixos-hardware"`
+ - channels(max): `""`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/174099
