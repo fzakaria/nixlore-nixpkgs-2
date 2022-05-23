@@ -1,80 +1,41 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "gdc: match gcc version"
-Date: Mon, 23 May 2022 13:22:28 +0000
-Message-ID: <174115.patch.a6819e01dbaf@nixpkgs.nixlore.dev>
-In-Reply-To: <174115@nixpkgs.nixlore.dev>
-References: <174115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.pktgen: 21.11.0 -> 22.04.1
+Date: Mon, 23 May 2022 13:25:36 +0000
+Message-ID: <174116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174115/commits/a6819e01dbafe608227a7cdb3f2c21f0cdb39a94
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174116
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/gcc/11/default.nix | 7 ++-----
- pkgs/top-level/all-packages.nix               | 5 ++---
- 2 files changed, 4 insertions(+), 8 deletions(-)
+21.11.0 didn't build with our version of DPDK.
 
-diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
-index 1dc9ed0a2679..607c9eeac2f0 100644
---- a/pkgs/development/compilers/gcc/11/default.nix
-+++ b/pkgs/development/compilers/gcc/11/default.nix
-@@ -3,7 +3,6 @@
- , langAda ? false
- , langObjC ? stdenv.targetPlatform.isDarwin
- , langObjCpp ? stdenv.targetPlatform.isDarwin
--, langD ? false
- , langGo ? false
- , reproducibleBuild ? true
- , profiledCompiler ? false
-@@ -72,7 +71,6 @@ let majorVersion = "11";
-         sha256 = ""; # TODO: uncomment and check hash when available.
-       }) */
-       ++ optional langAda ../gnat-cflags-11.patch
--      ++ optional langD ../libphobos.patch
-       ++ optional langFortran ../gfortran-driving.patch
-       ++ optional (targetPlatform.libc == "musl" && targetPlatform.isPower) ../ppc-musl.patch
- 
-@@ -222,7 +220,6 @@ stdenv.mkDerivation ({
-       enableShared
- 
-       langC
--      langD
-       langCC
-       langFortran
-       langAda
-@@ -263,14 +260,14 @@ stdenv.mkDerivation ({
- 
-   inherit
-     (import ../common/extra-target-flags.nix {
--      inherit lib stdenv crossStageStatic langD libcCross threadsCross;
-+      inherit lib stdenv crossStageStatic libcCross threadsCross;
-     })
-     EXTRA_FLAGS_FOR_TARGET
-     EXTRA_LDFLAGS_FOR_TARGET
-     ;
- 
-   passthru = {
--    inherit langC langCC langObjC langObjCpp langAda langFortran langGo langD version;
-+    inherit langC langCC langObjC langObjCpp langAda langFortran langGo version;
-     isGNU = true;
-   };
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 97a767e06fab..cd8c570c73a9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12979,9 +12979,8 @@ with pkgs;
-   gcc-arm-embedded-10 = callPackage ../development/compilers/gcc-arm-embedded/10 {};
-   gcc-arm-embedded = gcc-arm-embedded-10;
- 
--  # Has to match the default gcc so that there are no linking errors when
--  # using C/C++ libraries in D packages
--  gdc = wrapCC (gcc.cc.override {
-+  gdc = gdc9;
-+  gdc9 = wrapCC (gcc9.cc.override {
-     name = "gdc";
-     langCC = false;
-     langC = false;
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174116
+base-commit: 39d2b597e3ac10537fe2c36cc5258c3b79284753
