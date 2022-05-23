@@ -1,36 +1,20 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build weston demo clients
-Date: Mon, 23 May 2022 05:49:04 +0000
-Message-ID: <174076@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/18] staging-next-21.11: iteration 15 - 2022-05-23
+Date: Mon, 23 May 2022 05:51:13 +0000
+Message-ID: <174077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174076
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174077
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-I want to test my Wayland setup, so i searched for an glxgears alternative, which seem to be weston-gears. It is not included in the package.
-
-Please add the client demos:
-
-- 'weston-terminal' is a simple terminal emulator, not very compliant at all, but works well enough for bash
-- 'weston-flower' draws a flower on the screen, testing the frame protocol
-- 'weston-gears' glxgears, but for wayland
-- 'weston-smoke' tests SHM buffer sharing
-- 'weston-image' loads the image files passed on the command line and shows them
-- 'weston-view' does the same for pdf files
-- 'weston-resizor' demonstrates smooth window resizing (use up and down keys)
-- 'weston-eventdemo' reports libtoytoolkit's events to console (see weston-eventdemo --help)
-
-https://wayland.freedesktop.org/building.html
-https://gitlab.freedesktop.org/wayland/weston/-/tree/main/clients
-
-## Technical details
-
-cc @primeos
+- documentation: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-staging-next-branch
+- jobset: https://hydra.nixos.org/jobset/nixpkgs/staging-next-21.11
+- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-21.11/unstable#tabs-constituents
+- previous staging-next-21.11 PR: https://github.com/NixOS/nixpkgs/pull/173174
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/174076
+GitHub: https://github.com/NixOS/nixpkgs/pull/174077
+base-commit: 1c813bbdc330b45fe922c642eb610902aecd5673
