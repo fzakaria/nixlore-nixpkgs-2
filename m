@@ -1,56 +1,31 @@
-From: "jrobsonchase" <jrobsonchase@users.noreply.github.com>
+From: "Josh Robson Chase" <josh@robsonchase.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] innernet: package systemd units
-Date: Mon, 23 May 2022 15:17:28 +0000
-Message-ID: <174135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] innernet: package systemd units
+Date: Mon, 23 May 2022 15:17:29 +0000
+Message-ID: <174135.patch.31c82b62ff71@nixpkgs.nixlore.dev>
+In-Reply-To: <174135@nixpkgs.nixlore.dev>
+References: <174135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174135/commits/31c82b62ff71115d93e5d71279229235d8f6099f
 X-GitHub-Login: jrobsonchase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add (and patch) the provided systemd units.
-
-Enables starting innernet servers/clients in nixos config with something like this in lieu of an actual module:
-```nix
-{ pkgs, ... }: {
-  systemd = {
-    packages = [ pkgs.innernet ];
-    targets = {
-      innernet-interfaces = {
-        description = "All innernet interfaces";
-        wantedBy = [ "multi-user.target" ];
-        wants = (map (i: "innernet@${i}.service") listOfInterfaces);
-      };
-    };
-  };
-}
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174135
-base-commit: c2738707defc3acd1a7c8e77f38c406c38495d45
+ pkgs/tools/networking/innernet/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/networking/innernet/default.nix b/pkgs/tools/networking/innernet/default.nix
+index 6f7669ff6f7f..9c0ed203af40 100644
+--- a/pkgs/tools/networking/innernet/default.nix
++++ b/pkgs/tools/networking/innernet/default.nix
+@@ -37,6 +37,8 @@ rustPlatform.buildRustPackage rec {
+     installManPage doc/innernet.8.gz
+     installShellCompletion doc/innernet.completions.{bash,fish,zsh}
+     installShellCompletion doc/innernet-server.completions.{bash,fish,zsh}
++    find . -regex '.*\.\(target\|service\)' | xargs install -Dt $out/lib/systemd/system
++    find $out/lib/systemd/system -type f | xargs sed -i "s|/usr/bin/innernet|$out/bin/innernet|"
+   '';
+ 
+   passthru.tests = {
