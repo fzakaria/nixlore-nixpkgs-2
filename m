@@ -1,51 +1,42 @@
-From: "velartrill" <velartrill@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: opentoonz broken by upstream openblas
-Date: Mon, 23 May 2022 15:43:40 +0000
-Message-ID: <174137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] github-runner: 2.291.1 -> 2.292.0
+Date: Mon, 23 May 2022 15:55:59 +0000
+Message-ID: <174138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174137
-X-GitHub-Login: velartrill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174138
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-currently nixpkgs uses the system `openblas` library for building opentoonz, instead of the bundled version of `openblas`. however, upstream `openblas` is not compatible with opentoonz -- OT will build "successfully" with it, but attempting to use its "plastic tool" (a core function of the program, i note) will cause the program to crash, with `openblas` complaining
+###### Description of changes
 
-     ** On entry to DTRSV  parameter number  6 had an illegal value
+release notes: https://github.com/actions/runner/releases/tag/v2.292.0
+diff: https://github.com/actions/runner/compare/v2.291.1...v2.292.0
 
-the fix is as simple as deleting `openblas` from the opentoonz `buildInputs` list in [pkgs/applications/graphics/opentoonz/default.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/graphics/opentoonz/default.nix)
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. install opentoonz
-2. draw something
-3. select the drawn layer, click the "plastic" tool (or press `x`),
-4. click "create mesh" in the top toolbar, then click OK
-5. make sure "build skeleton" is selected in the top bar, then add at least one vertex point
-6. switch to animate mode (or even just click another layer, IME)
-7. profit
-
-### Expected behavior
-the program continues running, without segfaulting or spewing fortran error messages
-
-### Notify maintainers
-
-@chkno
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.39, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11.337635.cbd40c72b26"`
- - channels(lexi): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/174137
+GitHub: https://github.com/NixOS/nixpkgs/pull/174138
+base-commit: 4b2827e6a180274a4df35f0754cc6353ca853998
