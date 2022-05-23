@@ -1,98 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/22] python310Packages.dask-glm: handle optional dependencies
-Date: Mon, 23 May 2022 10:43:23 +0000
-Message-ID: <174098.patch.d3b15127f43e@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/22] python310Packages.dask-ml: handle optional dependencies
+Date: Mon, 23 May 2022 10:43:24 +0000
+Message-ID: <174098.patch.e14ef6c1f1d6@nixpkgs.nixlore.dev>
 In-Reply-To: <174098@nixpkgs.nixlore.dev>
 References: <174098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174098/commits/d3b15127f43eb8302b1be9319bc8a5567e414107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174098/commits/e14ef6c1f1d62644e0971ab2aff5a828c99118fd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dask-glm/default.nix       | 54 ++++++++++++++-----
- 1 file changed, 42 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/dask-ml/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dask-glm/default.nix b/pkgs/development/python-modules/dask-glm/default.nix
-index 9072a691c20a..bd9b468064dd 100644
---- a/pkgs/development/python-modules/dask-glm/default.nix
-+++ b/pkgs/development/python-modules/dask-glm/default.nix
-@@ -1,33 +1,63 @@
- { lib
- , buildPythonPackage
--, fetchPypi
- , cloudpickle
- , dask
--, numpy, toolz # dask[array]
-+, distributed
-+, fetchPypi
- , multipledispatch
--, setuptools-scm
--, scipy
--, scikit-learn
- , pytestCheckHook
-+, pythonOlder
-+, scikit-learn
-+, scipy
-+, setuptools-scm
-+, sparse
+diff --git a/pkgs/development/python-modules/dask-ml/default.nix b/pkgs/development/python-modules/dask-ml/default.nix
+index d069532cffad..ee3365955db5 100644
+--- a/pkgs/development/python-modules/dask-ml/default.nix
++++ b/pkgs/development/python-modules/dask-ml/default.nix
+@@ -13,7 +13,6 @@
+ , scikit-learn
+ , scipy
+ , setuptools-scm
+-, toolz
  }:
  
  buildPythonPackage rec {
--  version = "0.2.0";
-   pname = "dask-glm";
-+  version = "0.2.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
+@@ -33,7 +32,6 @@ buildPythonPackage rec {
+   ];
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "58b86cebf04fe5b9e58092e1c467e32e60d01e11b71fdc628baaa9fc6d1adee5";
-+    hash = "sha256-WLhs6/BP5bnlgJLhxGfjLmDQHhG3H9xii6qp/G0a3uU=";
-   };
+   propagatedBuildInputs = [
+-    dask
+     dask-glm
+     distributed
+     multipledispatch
+@@ -43,8 +41,8 @@ buildPythonPackage rec {
+     pandas
+     scikit-learn
+     scipy
+-    toolz
+-  ];
++  ] ++ dask.optional-dependencies.array
++    ++ dask.optional-dependencies.dataframe;
  
--  nativeBuildInputs = [ setuptools-scm ];
--  checkInputs = [ pytestCheckHook ];
--  propagatedBuildInputs = [ cloudpickle dask numpy toolz multipledispatch scipy scikit-learn ];
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
-+
-+  propagatedBuildInputs = [
-+    cloudpickle
-+    distributed
-+    multipledispatch
-+    scikit-learn
-+    scipy
-+    sparse
-+  ] ++ dask.optional-dependencies.array;
-+
-+  checkInputs = [
-+    sparse
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "dask_glm"
-+  ];
-+
-+  disabledTestPaths = [
-+    # Circular dependency with dask-ml
-+    "dask_glm/tests/test_estimators.py"
-+    # Test tries to imort an obsolete method
-+    "dask_glm/tests/test_utils.py"
-+  ];
- 
-   meta = with lib; {
--    homepage = "https://github.com/dask/dask-glm/";
-     description = "Generalized Linear Models with Dask";
-+    homepage = "https://github.com/dask/dask-glm/";
-     license = licenses.bsd3;
--    maintainers = [ maintainers.costrouc ];
-+    maintainers = with maintainers; [ costrouc ];
-   };
- }
+   # has non-standard build from source, and pypi doesn't include tests
+   doCheck = false;
