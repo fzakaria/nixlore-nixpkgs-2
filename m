@@ -1,40 +1,92 @@
 From: "Skyler Grey" <skyler3665@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add minion3665
-Date: Mon, 23 May 2022 10:17:32 +0000
-Message-ID: <174095.patch.3bb9f75827ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pridefetch: init at 1.0.0
+Date: Mon, 23 May 2022 10:17:33 +0000
+Message-ID: <174095.patch.f598554c7344@nixpkgs.nixlore.dev>
 In-Reply-To: <174095@nixpkgs.nixlore.dev>
 References: <174095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174095/commits/3bb9f75827ee59f914dca0b0357a05259ec59354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174095/commits/f598554c7344a45bde1ed3207aad83c3131a3a9d
 X-GitHub-Login: Minion3665
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+pridefetch is a cli tool to display system information (similarly
+to neofetch or pfetch) in your terminal along with a pride flag.
 ---
- maintainers/maintainer-list.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/tools/misc/pridefetch/default.nix | 51 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/tools/misc/pridefetch/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d8eaff4a0d8d..6d7c57ca2366 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8418,6 +8418,17 @@
-       fingerprint = "3196 83D3 9A1B 4DE1 3DC2  51FD FEA8 88C9 F5D6 4F62";
-     }];
-   };
-+  minion3665 = {
-+    name = "Skyler Grey";
-+    email = "skyler3665@gmail.com";
-+    matrix = "@minion3665:matrix.org";
-+    github = "Minion3665";
-+    githubId = 34243578;
-+    keys = [{
-+      longkeyid = "rsa4096/0x1AFD10256B3C714D";
-+      fingerprint = "D520 AC8D 7C96 9212 5B2B  BD3A 1AFD 1025 6B3C 714D";
-+    }];
+diff --git a/pkgs/tools/misc/pridefetch/default.nix b/pkgs/tools/misc/pridefetch/default.nix
+new file mode 100644
+index 000000000000..9a93c6770e81
+--- /dev/null
++++ b/pkgs/tools/misc/pridefetch/default.nix
+@@ -0,0 +1,51 @@
++{ lib, stdenv, fetchFromGitHub, python3, zip }: let
++  version = "1.0.0";
++  sha256 = "sha256-/o4er8bO/3HUFXzP+sC+5DYv9EwmxW05o1RT5fEulEg=";
++
++  pname = "pridefetch";
++  src = fetchFromGitHub {
++    owner = "SpyHoodle";
++    repo = pname;
++    rev = "v" + version;
++    inherit sha256;
 +  };
-   mir06 = {
-     email = "armin.leuprecht@uni-graz.at";
-     github = "mir06";
++in stdenv.mkDerivation {
++  inherit pname version src;
++  nativeBuildInputs = [
++    zip
++  ];
++  buildInputs = [
++    (python3.withPackages (pythonPackages: with pythonPackages; [
++      distro
++    ]))
++  ];
++  buildPhase = ''
++    runHook preBuild
++    pushd src
++    zip -r ../pridefetch.zip ./*
++    popd
++    echo '#!/usr/bin/env python' | cat - pridefetch.zip > pridefetch
++    rm pridefetch.zip
++    runHook postBuild
++  '';
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin
++    mv pridefetch $out/bin/pridefetch
++    chmod +x $out/bin/pridefetch
++    runHook postInstall
++  '';
++  meta = with lib; {
++    description = "Print out system statistics with pride flags";
++    longDescription = ''
++      Pridefetch prints your system statistics (similarly to neofetch, screenfetch or pfetch) along with a pride flag.
++      The flag which is printed is configurable, as well as the width of the output.
++    '';
++    homepage = "https://github.com/SpyHoodle/pridefetch";
++    license = licenses.mit;
++    maintainers = [
++      maintainers.minion3665
++    ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e50917ea399a..7c601ba16033 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -406,6 +406,8 @@ with pkgs;
+ 
+   pridecat = callPackage ../tools/misc/pridecat { };
+ 
++  pridefetch = callPackage ../tools/misc/pridefetch { };
++
+   proto-contrib = callPackage ../development/tools/proto-contrib { };
+ 
+   protoc-gen-doc = callPackage ../development/tools/protoc-gen-doc { };
