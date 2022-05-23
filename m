@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] mariadb_106: 10.6.7 -> 10.6.8
-Date: Mon, 23 May 2022 15:17:50 +0000
-Message-ID: <173982.merged.1653319070@nixpkgs.nixlore.dev>
-In-Reply-To: <173982@nixpkgs.nixlore.dev>
-References: <173982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kvdo: mark kernel module as broken for other kernels than 5.15
+Date: Mon, 23 May 2022 15:22:24 +0000
+Message-ID: <173957.c1134813953@nixpkgs.nixlore.dev>
+In-Reply-To: <173957@nixpkgs.nixlore.dev>
+References: <173957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173982
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173957#issuecomment-1134813953
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 1c813bbdc330b45fe922c642eb610902aecd5673.
+I think I prefer the implementation in #174103 cc @alyssais
