@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchzip: extraPostFetch -> postFetch && tests
-Date: Mon, 23 May 2022 14:14:55 +0000
-Message-ID: <173430.c1134734318@nixpkgs.nixlore.dev>
-In-Reply-To: <173430@nixpkgs.nixlore.dev>
-References: <173430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openldap: 2.4.58 -> 2.6.2
+Date: Mon, 23 May 2022 14:37:13 +0000
+Message-ID: <173439.c1134760635@nixpkgs.nixlore.dev>
+In-Reply-To: <173439@nixpkgs.nixlore.dev>
+References: <173439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173430#issuecomment-1134734318
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173439#issuecomment-1134760635
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build fetchzip.tests
+Marking adtool broken in #174129
