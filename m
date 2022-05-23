@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: manual fails to build on master
-Date: Mon, 23 May 2022 19:00:59 +0000
-Message-ID: <174164.c1135033172@nixpkgs.nixlore.dev>
-In-Reply-To: <174164@nixpkgs.nixlore.dev>
-References: <174164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 0.46.1 -> 0.46.2
+Date: Mon, 23 May 2022 19:01:29 +0000
+Message-ID: <174151.c1135033623@nixpkgs.nixlore.dev>
+In-Reply-To: <174151@nixpkgs.nixlore.dev>
+References: <174151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174164#issuecomment-1135033172
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174151#issuecomment-1135033623
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Diff between manual-combined.xml before and after the offending change](https://gist.github.com/sternenseemann/4ba8c4699dcbf2409a553f10730fd1ba)
+Result of `nixpkgs-review pr 174151` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- syft
