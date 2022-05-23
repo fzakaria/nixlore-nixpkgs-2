@@ -1,27 +1,45 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python310Packages.djangorestframework:_3.12.4_-?= =?utf-8?q?>_3.13.1,_enable_tests=E2=80=A6?=
-Date: Mon, 23 May 2022 19:41:36 +0000
-Message-ID: <173586.rc879809573@nixpkgs.nixlore.dev>
-In-Reply-To: <173586.patch.efe825af166c@nixpkgs.nixlore.dev>
-References: <173586@nixpkgs.nixlore.dev> <173586.patch.efe825af166c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: add gsettings-desktop-schemas to FHS env
+Date: Mon, 23 May 2022 19:55:26 +0000
+Message-ID: <173811.rc879818561@nixpkgs.nixlore.dev>
+In-Reply-To: <173811.rc878936953@nixpkgs.nixlore.dev>
+References: <173811@nixpkgs.nixlore.dev> <173811.rc878936953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173586#discussion_r879809573
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173811#discussion_r879818561
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/djangorestframework/default.nix b/pkgs/development/python-modules/djangorestframework/default.nix
-> @@ -1,26 +1,52 @@
-> -{ lib, buildPythonPackage, fetchFromGitHub, django, pytz, isPy27 }:
-> +{ lib
-> +, buildPythonPackage
-> +, fetchFromGitHub
-> +, coreapi
-> +, django
-> +, django-guardian
+> diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+> @@ -111,6 +112,9 @@ in buildFHSUserEnv rec {
+>      gdk-pixbuf
+>      fontconfig
+>  
+> +    # Hadean Lands dependecies
+> +    gsettings-desktop-schemas
 
-> error: Function called without required argument "django-guardian" at /home/hexa/git/nixos/master/pkgs/development/python-modules/djangorestframework/default.nix:6, did you mean "django_guardian"?
+I still haven't gotten it to work.
 
-Missing the rename.
+steam-run has a very similar environment, so I used it to test a few things;
+
+```
+nix run -f . steam-run -- bash -c export
+(...)
+declare -x XDG_DATA_DIRS="/nix/store/lmpz9axrfpir2ig76vdl0nddjr3w53gv-desktops/share:/home/addy/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/home/addy/.nix-profile/share:/etc/profiles/per-user/addy/share:/nix/var/nix/profiles/default/share:/run/current-system/sw/share:/run/opengl-driver/share:/run/opengl-driver-32/share"
+```
+
+I.e. `/usr/share` is missing.
+
+`gsettings list-schemas` also doesn't show any schemas
+
+The profiles are installed though, so that worked:
+
+```
+nix run -f . steam-run -- ls -lah /usr/share/gsettings-schemas
+(...)
+dr-xr-xr-x 1 nobody nogroup  16 Jan  1  1970 gsettings-desktop-schemas-42.0
+dr-xr-xr-x 1 nobody nogroup  16 Jan  1  1970 gtk+3-3.24.33
+```
+When I add `/usr/share` to `XDG_DATA_DIRS` everything works. Shouldn't it be there by default though?
