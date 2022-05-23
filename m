@@ -1,23 +1,15 @@
-From: "ajkavanagh" <ajkavanagh@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stage-1-systemd: Add keymap support
-Date: Thu, 19 May 2022 21:26:38 +0000
-Message-ID: <168600.c1132222059@nixpkgs.nixlore.dev>
-In-Reply-To: <168600@nixpkgs.nixlore.dev>
-References: <168600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obfs4: 0.0.11 -> 0.0.13
+Date: Mon, 23 May 2022 15:31:10 +0000
+Message-ID: <168719.c1134823462@nixpkgs.nixlore.dev>
+In-Reply-To: <168719@nixpkgs.nixlore.dev>
+References: <168719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168600#issuecomment-1132222059
-X-GitHub-Login: ajkavanagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168719#issuecomment-1134823462
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any reason why this patch may be causing an issue with setting `console.keyMap = "uk";` in the `configuration.nix`?  I'm new to NixOS (trying installation on framework) and using unstable (which is probably a mistake), but I can't get nixos-rebuild to take the option.  Error is:
-```
-error: The option `console.keyMap` is defined multiple times.
-
-Definition values:
-- In `...configuration.nix`: "uk"
-- In `...config/console.nix`: <deriviation ....>
-```
-e.g. 'it' seems to think that that console.nix is setting `console.keyMap`?
+we're at 0.0.12 now and 0.0.13 does not actually look released. the latest commit cbf3f3cfa09cf48c42aebd1b96fd7952f1ddb25d says: `Changes in version 0.0.13 - UNRELEASED:`
