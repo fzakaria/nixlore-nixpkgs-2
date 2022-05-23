@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monado: 21.0.0 -> unstable-2022-05-28
-Date: Mon, 23 May 2022 05:14:25 +0000
-Message-ID: <173907.c1134190185@nixpkgs.nixlore.dev>
-In-Reply-To: <173907@nixpkgs.nixlore.dev>
-References: <173907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkdisplayinfo: init at 0.1
+Date: Mon, 23 May 2022 05:14:26 +0000
+Message-ID: <173947.c1134190197@nixpkgs.nixlore.dev>
+In-Reply-To: <173947@nixpkgs.nixlore.dev>
+References: <173947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173907#issuecomment-1134190185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173947#issuecomment-1134190197
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
