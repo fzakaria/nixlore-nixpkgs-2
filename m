@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] html-tidy: fix cross-compilation
-Date: Mon, 23 May 2022 16:23:25 +0000
-Message-ID: <173736.rc879654055@nixpkgs.nixlore.dev>
-In-Reply-To: <173736.patch.710918b8fe20@nixpkgs.nixlore.dev>
-References: <173736@nixpkgs.nixlore.dev> <173736.patch.710918b8fe20@nixpkgs.nixlore.dev>
+Date: Mon, 23 May 2022 16:32:38 +0000
+Message-ID: <173736.rc879663815@nixpkgs.nixlore.dev>
+In-Reply-To: <173736.rc879654055@nixpkgs.nixlore.dev>
+References: <173736@nixpkgs.nixlore.dev> <173736.rc879654055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173736#discussion_r879654055
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173736#discussion_r879663815
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  cmakeFlags = [];
 > +  nativeBuildInputs = [ cmake libxslt/*manpage*/ ]
 
-We are missing manpage here?
+No, that comment just says that libxslt required for building man page.
