@@ -1,15 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dbus: 1.12.20 -> 1.14.0
-Date: Sun, 22 May 2022 21:16:17 +0000
-Message-ID: <172367.c1133983072@nixpkgs.nixlore.dev>
-In-Reply-To: <172367@nixpkgs.nixlore.dev>
-References: <172367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] SDL_compat: init at 1.2.52
+Date: Mon, 23 May 2022 01:07:11 +0000
+Message-ID: <172299.c1134051389@nixpkgs.nixlore.dev>
+In-Reply-To: <172299@nixpkgs.nixlore.dev>
+References: <172299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172367#issuecomment-1133983072
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172299#issuecomment-1134051389
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the catalog paths are broken, see https://github.com/NixOS/nixpkgs/pull/174043
+I'll merge this in the next few days unless there's opposition.
+Please note, the switch to `SDL_compat` is now *opt-in* instead.
