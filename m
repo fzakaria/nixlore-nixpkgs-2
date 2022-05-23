@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gnupg: fix bugs in EdDSA/YubiKey support
-Date: Mon, 23 May 2022 20:32:16 +0000
-Message-ID: <174184.rc879843417@nixpkgs.nixlore.dev>
-In-Reply-To: <174184.patch.8c7a9b3557d2@nixpkgs.nixlore.dev>
-References: <174184@nixpkgs.nixlore.dev> <174184.patch.8c7a9b3557d2@nixpkgs.nixlore.dev>
+Date: Mon, 23 May 2022 20:33:45 +0000
+Message-ID: <174184.rc879844356@nixpkgs.nixlore.dev>
+In-Reply-To: <174184.rc879843417@nixpkgs.nixlore.dev>
+References: <174184@nixpkgs.nixlore.dev> <174184.rc879843417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174184#discussion_r879843417
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174184#discussion_r879844356
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      ./accept-subkeys-with-a-good-revocation-but-no-self-sig.patch
 > +    ./0001-agent-Fix-signing-messages-over-475-bytes.patch
 
-Have these been sent upstream? If so, please link to the submission.
+I believe @puckipedia has attempted to send these upstream, but their mailing list never picked up the messages. I can't upstream any of these myself, since I expect they'll hassle me about my name.
