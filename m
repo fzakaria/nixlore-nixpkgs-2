@@ -1,12 +1,12 @@
 From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] openvpn3: refactor the build
-Date: Mon, 23 May 2022 09:22:06 +0000
-Message-ID: <173937.rc879215763@nixpkgs.nixlore.dev>
+Date: Mon, 23 May 2022 09:24:09 +0000
+Message-ID: <173937.rc879217911@nixpkgs.nixlore.dev>
 In-Reply-To: <173937.rc878836647@nixpkgs.nixlore.dev>
 References: <173937@nixpkgs.nixlore.dev> <173937.rc878836647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173937#discussion_r879215763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173937#discussion_r879217911
 X-GitHub-Login: j4m3s-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    patchShebangs .
 > +    echo "3.git:HEAD:c4fa5a69" > openvpn3-core-version
 
-Hence the comment being a good start imo. :) (I've seen a few other packages working that way)
-I'd prefer amend and force push, but ultimately I don't think it matters that much since it's merged and squashed in the end.
+I agree using 17_beta plus a patch seems better. (And if you can add a comment saying that the patch may be removed once 18_beta is released if it can be removed)
