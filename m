@@ -1,19 +1,27 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polymc: 1.2.2 -> 1.3.0
-Date: Mon, 23 May 2022 16:21:42 +0000
-Message-ID: <174128.c1134881806@nixpkgs.nixlore.dev>
-In-Reply-To: <174128@nixpkgs.nixlore.dev>
-References: <174128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] libimobiledevice and friends: upgrade and cleanup
+Date: Mon, 23 May 2022 16:22:44 +0000
+Message-ID: <174072.rc879653418@nixpkgs.nixlore.dev>
+In-Reply-To: <174072.rc879578320@nixpkgs.nixlore.dev>
+References: <174072@nixpkgs.nixlore.dev> <174072.rc879578320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174128#issuecomment-1134881806
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174072#discussion_r879653418
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 174128` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/libimobiledevice/default.nix b/pkgs/development/libraries/libimobiledevice/default.nix
+> @@ -2,45 +2,51 @@
+> [...]
+>    nativeBuildInputs = [
+>      autoreconfHook
+> -    libtool
+>      pkg-config
+>    ];
+>  
+>    propagatedBuildInputs = [
+> -    glib
 
-  1 package built:
-
-- polymc
+It hasn't for a decade. I double checked the pkg-config and glib is indeed not mentioned.
