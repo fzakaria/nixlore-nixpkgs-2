@@ -1,29 +1,27 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] box64: init at 0.1.8
-Date: Mon, 23 May 2022 06:12:15 +0000
-Message-ID: <173987.rc879056387@nixpkgs.nixlore.dev>
-In-Reply-To: <173987.rc879054810@nixpkgs.nixlore.dev>
-References: <173987@nixpkgs.nixlore.dev> <173987.rc879054810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monado: 21.0.0 -> unstable-2022-05-28
+Date: Mon, 23 May 2022 06:29:59 +0000
+Message-ID: <173907.rc879066165@nixpkgs.nixlore.dev>
+In-Reply-To: <173907.patch.e428b1bca3b4@nixpkgs.nixlore.dev>
+References: <173907@nixpkgs.nixlore.dev> <173907.patch.e428b1bca3b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173987#discussion_r879056387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173907#discussion_r879066165
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/box64/default.nix b/pkgs/applications/emulators/box64/default.nix
-> @@ -0,0 +1,67 @@
+> diff --git a/pkgs/applications/graphics/monado/default.nix b/pkgs/applications/graphics/monado/default.nix
+> @@ -46,25 +46,16 @@
 > [...]
-> +  nativeBuildInputs = [
-> +    cmake
-> +    python3
-> +  ];
-> +
-> +  cmakeFlags = [
-> +    "-DNOGIT=1"
-> +    "-DCMAKE_BUILD_TYPE=Release"
+> -    # https://github.com/NixOS/nixpkgs/issues/137245
+> -    # Fix warning after Vulkan 1.2.174 VK_NULL_HANDLE change
+> -    (fetchpatch {
+> -      url = "https://gitlab.freedesktop.org/monado/monado/-/commit/c47775a95d8e139a2f234063793eb6726f830510.patch";
+> -      sha256 = "093ymvi9ifpk4vyjcwhhci9cnscxwbv5f80xdbppcqa0j92nmkmp";
+> -    })
+> -  ];
+> -
 
-or will our setuphook override the default of the package?
-EDIT:
-I just tested it and it seems our setuphook overrides the default set by the package. So the flag got removed
+Since removing the patches, `fetchPatch` can be removed from above
