@@ -1,19 +1,36 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unibilium, libtermkey: fix cross-compilation
-Date: Mon, 23 May 2022 05:41:31 +0000
-Message-ID: <174060.r981163231@nixpkgs.nixlore.dev>
-In-Reply-To: <174060@nixpkgs.nixlore.dev>
-References: <174060@nixpkgs.nixlore.dev>
+Subject: Build weston demo clients
+Date: Mon, 23 May 2022 05:49:04 +0000
+Message-ID: <174076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174060#pullrequestreview-981163231
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174076
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
 
-Diff LGTM, but can you target staging? https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+I want to test my Wayland setup, so i searched for an glxgears alternative, which seem to be weston-gears. It is not included in the package.
 
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Please add the client demos:
+
+- 'weston-terminal' is a simple terminal emulator, not very compliant at all, but works well enough for bash
+- 'weston-flower' draws a flower on the screen, testing the frame protocol
+- 'weston-gears' glxgears, but for wayland
+- 'weston-smoke' tests SHM buffer sharing
+- 'weston-image' loads the image files passed on the command line and shows them
+- 'weston-view' does the same for pdf files
+- 'weston-resizor' demonstrates smooth window resizing (use up and down keys)
+- 'weston-eventdemo' reports libtoytoolkit's events to console (see weston-eventdemo --help)
+
+https://wayland.freedesktop.org/building.html
+https://gitlab.freedesktop.org/wayland/weston/-/tree/main/clients
+
+## Technical details
+
+cc @primeos
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/174076
