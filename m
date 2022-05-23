@@ -1,41 +1,40 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.rtl88x2bu: unstable-2022-02-22 -> unstable-2022-05-23
-Date: Mon, 23 May 2022 12:18:54 +0000
-Message-ID: <174109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.rtl88x2bu: unstable-2022-02-22 -> unstable-2022-05-23
+Date: Mon, 23 May 2022 12:18:55 +0000
+Message-ID: <174109.patch.cfa9e8473239@nixpkgs.nixlore.dev>
+In-Reply-To: <174109@nixpkgs.nixlore.dev>
+References: <174109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174109/commits/cfa9e84732390a19de29d48f3d116f18530db6b9
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes build with Linux 5.18.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174109
-base-commit: 9d7aff488a8f9429d9e6cd82c10dffbf21907fb1
+ pkgs/os-specific/linux/rtl88x2bu/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/rtl88x2bu/default.nix b/pkgs/os-specific/linux/rtl88x2bu/default.nix
+index e092d145abd2..cd13c48779ea 100644
+--- a/pkgs/os-specific/linux/rtl88x2bu/default.nix
++++ b/pkgs/os-specific/linux/rtl88x2bu/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rtl88x2bu";
+-  version = "${kernel.version}-unstable-2022-02-22";
++  version = "${kernel.version}-unstable-2022-05-23";
+ 
+   src = fetchFromGitHub {
+     owner = "morrownr";
+     repo = "88x2bu-20210702";
+-    rev = "6a5b7f005c071ffa179b6183ee034c98ed30db80";
+-    sha256 = "sha256-BqTyJpICW3D4EfHHoN5svasteJnunu2Uz449u/CmNE0=";
++    rev = "3fbe980a9a8cee223e4671449128212cf7514b3c";
++    sha256 = "1p4bp8g94ny385nl3m2ca824dbm6lhjvh7s5rqyzk220il2sa0nd";
+   };
+ 
+   hardeningDisable = [ "pic" ];
