@@ -1,15 +1,24 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isso: 0.12.6.1 -> 0.12.6.2
-Date: Sat, 21 May 2022 17:35:03 +0000
-Message-ID: <170057.merged.1653154503@nixpkgs.nixlore.dev>
-In-Reply-To: <170057@nixpkgs.nixlore.dev>
-References: <170057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plymouth: Add systemd stage 1 support
+Date: Mon, 23 May 2022 09:09:01 +0000
+Message-ID: <170136.rc879202976@nixpkgs.nixlore.dev>
+In-Reply-To: <170136.patch.acca3f4b812c@nixpkgs.nixlore.dev>
+References: <170136@nixpkgs.nixlore.dev> <170136.patch.acca3f4b812c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170057
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170136#discussion_r879202976
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 195eab5e078f77daa0605ebd9e4247ca11be507d.
+> diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
+> @@ -198,18 +282,18 @@ in
+>        EOF
+>      '';
+>  
+> -    boot.initrd.extraUtilsCommandsTest = ''
+> +    boot.initrd.extraUtilsCommandsTest = mkIf (!config.boot.initrd.enable) ''
+
+Is this option (here and below) supposed to be `!config.boot.initrd.enable` or `!config.boot.initrd.systemd.enable`?
+(I don’t get a plymouth bootsplash anymore since my latest update)
