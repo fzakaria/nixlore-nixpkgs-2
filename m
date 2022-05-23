@@ -1,35 +1,35 @@
-From: "chivay" <chivay@users.noreply.github.com>
+From: "Hubert Jasudowicz" <hubert.jasudowicz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] saleae-logic-2: 2.3.52 -> 2.3.53
-Date: Mon, 23 May 2022 19:27:00 +0000
-Message-ID: <174170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] saleae-logic-2: 2.3.52 -> 2.3.53
+Date: Mon, 23 May 2022 19:27:01 +0000
+Message-ID: <174170.patch.ff2a8c608387@nixpkgs.nixlore.dev>
+In-Reply-To: <174170@nixpkgs.nixlore.dev>
+References: <174170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174170/commits/ff2a8c6083870e6ffe68bf1d5e705cd6e21ec77a
 X-GitHub-Login: chivay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174170
-base-commit: 5e202a5e4915e4577730350b12da7071a35c44e8
+ pkgs/development/tools/misc/saleae-logic-2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/saleae-logic-2/default.nix b/pkgs/development/tools/misc/saleae-logic-2/default.nix
+index a0f1b097a98a..04526f59bd49 100644
+--- a/pkgs/development/tools/misc/saleae-logic-2/default.nix
++++ b/pkgs/development/tools/misc/saleae-logic-2/default.nix
+@@ -1,10 +1,10 @@
+ { lib, fetchurl, makeDesktopItem, appimageTools }:
+ let
+   name = "saleae-logic-2";
+-  version = "2.3.52";
++  version = "2.3.53";
+   src = fetchurl {
+     url = "https://downloads.saleae.com/logic2/Logic-${version}-master.AppImage";
+-    sha256 = "sha256-Z1xDVb1qFPtTi40dZ1CBw6ZqtQbYjuUjeUinBV+wdw8=";
++    sha256 = "sha256-RZrOyL0tb1nH5SX7P6d4TFkxSwDZiJUpu1eZaXqX3ew=";
+   };
+   desktopItem = makeDesktopItem {
+     inherit name;
