@@ -1,49 +1,57 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] seahorse: fix missing icons
-Date: Mon, 23 May 2022 11:45:35 +0000
-Message-ID: <174102.patch.e3e91f0c3375@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_7/7]_gnome.gnome-keyring:_40.0_=E2=86=92_42.1?=
+Date: Mon, 23 May 2022 11:45:36 +0000
+Message-ID: <174102.patch.2d6c4410424e@nixpkgs.nixlore.dev>
 In-Reply-To: <174102@nixpkgs.nixlore.dev>
 References: <174102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174102/commits/e3e91f0c33757126568adba98a3844d1f86bcdbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174102/commits/2d6c4410424e75048144b147cb3e6ad51432fd82
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Recent `wrapGAppsHook` change stopped `gcr` from being added to `XDG_DATA_DIRS`:
-https://github.com/NixOS/nixpkgs/commit/b1e73fa2e086f1033a33d93524ae2a1781d12b95
-But gcr installs icons expected by Seahorse to the hicolor theme so we need to add it back.
+https://gitlab.gnome.org/GNOME/gnome-keyring/-/compare/40.0...42.1
 
-Also drop adwaita-icon-theme since whether it will be used depends on user’s environment.
+The systemd-activation support does not appear to me to be ready yet: https://gitlab.gnome.org/GNOME/gnome-keyring/-/merge_requests/35
 ---
- pkgs/desktops/gnome/apps/seahorse/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/desktops/gnome/core/gnome-keyring/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/apps/seahorse/default.nix b/pkgs/desktops/gnome/apps/seahorse/default.nix
-index 6387f6caefd5..60b1e2d572ed 100644
---- a/pkgs/desktops/gnome/apps/seahorse/default.nix
-+++ b/pkgs/desktops/gnome/apps/seahorse/default.nix
-@@ -51,7 +51,6 @@ stdenv.mkDerivation rec {
-     gcr
-     gsettings-desktop-schemas
-     gnupg
--    gnome.adwaita-icon-theme
-     gpgme
-     libsecret
-     avahi
-@@ -78,6 +77,13 @@ stdenv.mkDerivation rec {
-     export HOME=$TMPDIR
-   '';
+diff --git a/pkgs/desktops/gnome/core/gnome-keyring/default.nix b/pkgs/desktops/gnome/core/gnome-keyring/default.nix
+index afbec6f8c5d1..22a94de5e84d 100644
+--- a/pkgs/desktops/gnome/core/gnome-keyring/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-keyring/default.nix
+@@ -10,6 +10,7 @@
+ , libxslt
+ , gettext
+ , gcr
++, autoreconfHook
+ , libcap_ng
+ , libselinux
+ , p11-kit
+@@ -22,19 +23,21 @@
  
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      # Pick up icons from Gcr
-+      --prefix XDG_DATA_DIRS : "${gcr}/share"
-+    )
-+  '';
-+
-   passthru = {
-     updateScript = gnome.updateScript {
-       packageName = pname;
+ stdenv.mkDerivation rec {
+   pname = "gnome-keyring";
+-  version = "40.0";
++  version = "42.1";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-keyring/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "0cdrlcw814zayhvlaxqs1sm9bqlfijlp22dzzd0g5zg2isq4vlm3";
++    sha256 = "x/TQQMx2prf+Z+CO+RBpEcPIDUD8iMv8jiaEpMlG4+Y=";
+   };
+ 
+   nativeBuildInputs = [
+     pkg-config
+     gettext
+     libxslt
++    # Upstream uses ancient autotools to pre-generate the scripts.
++    autoreconfHook
+     docbook-xsl-nons
+     docbook_xml_dtd_43
+     wrapGAppsHook
