@@ -1,13 +1,13 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hydra-unstable: 2022-02-07 -> 2022-05-03
-Date: Mon, 23 May 2022 06:24:34 +0000
-Message-ID: <173218.rc879063039@nixpkgs.nixlore.dev>
+Date: Mon, 23 May 2022 06:28:33 +0000
+Message-ID: <173218.rc879065335@nixpkgs.nixlore.dev>
 In-Reply-To: <173218.rc873365802@nixpkgs.nixlore.dev>
 References: <173218@nixpkgs.nixlore.dev> <173218.rc873365802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173218#discussion_r879063039
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173218#discussion_r879065335
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -  hydra_unstable = callPackage ../development/tools/misc/hydra/unstable.nix { nix = nixVersions.nix_2_6; };
 > +  hydra_unstable = callPackage ../development/tools/misc/hydra/unstable.nix { };
 
-Why was the pin moved from v2.8 to v2.6?
+> Note that the latest version of hydra in this patchset doesn't work with nix_2_4 or nix_2_8 (test failures), so I picked nix_2_6 
+
+It was explained in the prior pr.
