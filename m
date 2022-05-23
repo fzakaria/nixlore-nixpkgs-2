@@ -1,40 +1,122 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sticky: init at 1.8
-Date: Mon, 23 May 2022 13:56:41 +0000
-Message-ID: <174119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sticky: init at 1.8
+Date: Mon, 23 May 2022 13:56:42 +0000
+Message-ID: <174119.patch.2b71239bb273@nixpkgs.nixlore.dev>
+In-Reply-To: <174119@nixpkgs.nixlore.dev>
+References: <174119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174119/commits/2b71239bb27383a3af93b38db6d376c4242bfa11
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-A sticky notes app for the linux desktop
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174119
-base-commit: 18cce1008e8fdae525d4a3211c58a9da56628dcf
+ pkgs/applications/misc/sticky/default.nix | 83 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 85 insertions(+)
+ create mode 100644 pkgs/applications/misc/sticky/default.nix
+
+diff --git a/pkgs/applications/misc/sticky/default.nix b/pkgs/applications/misc/sticky/default.nix
+new file mode 100644
+index 000000000000..9039854f74e3
+--- /dev/null
++++ b/pkgs/applications/misc/sticky/default.nix
+@@ -0,0 +1,83 @@
++{ lib
++, python3
++, fetchFromGitHub
++, wrapGAppsHook
++, cinnamon
++, glib
++, gspell
++, gtk3
++, gobject-introspection
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "sticky";
++  version = "1.8";
++  format = "other";
++
++  src = fetchFromGitHub {
++    owner = "linuxmint";
++    repo = pname;
++    rev = version;
++    hash = "sha256-VSD/QsG7G9hji5m6NSEkCoVM+XK3t4KmCqbocTbZwE4=";
++  };
++
++  postPatch = ''
++    sed -i -e "s|/usr/share|$out/share|" usr/lib/sticky/*.py
++  '';
++
++  nativeBuildInputs = [
++    gobject-introspection
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    glib
++    gobject-introspection
++    cinnamon.xapps
++    gspell
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    pygobject3
++    xapp
++  ];
++
++  postBuild = ''
++    glib-compile-schemas usr/share/glib-2.0/schemas
++  '';
++
++  # hook for gobject-introspection doesn't like strictDeps
++  # https://github.com/NixOS/nixpkgs/issues/56943
++  strictDeps = false;
++
++  # no tests
++  doCheck = false;
++
++  dontWrapGApps = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    mv usr/lib $out
++    mv usr/share $out
++    patchShebangs $out/lib/sticky
++    mv $out/lib/sticky/sticky.py $out/bin/sticky
++    sed -i -e "1aimport sys;sys.path.append('$out/lib/sticky')" $out/bin/sticky
++
++    runHook postInstall
++  '';
++
++  # Arguments to be passed to `makeWrapper`, only used by buildPython*
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
++  meta = with lib; {
++    description = "A sticky notes app for the linux desktop";
++    homepage = "https://github.com/linuxmint/sticky";
++    license = licenses.gpl2Only;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ linsui ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8ac0b34ce0ea..bf5f7e84b2b0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34464,6 +34464,8 @@ with pkgs;
+ 
+   sndio = callPackage ../misc/sndio { };
+ 
++  sticky = callPackage ../applications/misc/sticky { };
++
+   stork = callPackage ../applications/misc/stork { };
+ 
+   oclgrind = callPackage ../development/tools/analysis/oclgrind { };
