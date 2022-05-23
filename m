@@ -1,84 +1,93 @@
 From: "Thomas Watson" <twatson52@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] libirecovery: 1.0.0 -> 1.0.0+date=2022-04-04, cleanup
-Date: Mon, 23 May 2022 04:33:59 +0000
-Message-ID: <174072.patch.3eb7843e6ee0@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] idevicerestore: 1.0.0 -> 1.0.0+date=2022-05-22, cleanup
+Date: Mon, 23 May 2022 04:34:00 +0000
+Message-ID: <174072.patch.7b8daf060448@nixpkgs.nixlore.dev>
 In-Reply-To: <174072@nixpkgs.nixlore.dev>
 References: <174072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174072/commits/3eb7843e6ee02320e505b9db5237af1164536473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174072/commits/7b8daf06044825c72647956591187509a32a7667
 X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libirecovery/default.nix        | 29 ++++++++++---------
- 1 file changed, 15 insertions(+), 14 deletions(-)
+ pkgs/tools/misc/idevicerestore/default.nix | 22 ++++++++++++++--------
+ pkgs/top-level/all-packages.nix            |  4 +---
+ 2 files changed, 15 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/libirecovery/default.nix b/pkgs/development/libraries/libirecovery/default.nix
-index c10d46577ff6..1de958dfb3a5 100644
---- a/pkgs/development/libraries/libirecovery/default.nix
-+++ b/pkgs/development/libraries/libirecovery/default.nix
-@@ -1,35 +1,37 @@
--{ lib, stdenv, fetchFromGitHub, automake, autoconf, libtool, pkg-config
+diff --git a/pkgs/tools/misc/idevicerestore/default.nix b/pkgs/tools/misc/idevicerestore/default.nix
+index 3e4739ee032a..d874d72ec65d 100644
+--- a/pkgs/tools/misc/idevicerestore/default.nix
++++ b/pkgs/tools/misc/idevicerestore/default.nix
+@@ -1,23 +1,30 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config
 +{ lib
 +, stdenv
 +, fetchFromGitHub
 +, autoreconfHook
 +, pkg-config
- , libusb1
- , readline
-+, libimobiledevice-glue
+ , curl
+ , libimobiledevice
+ , libirecovery
+ , libzip
+ , libusbmuxd
+-, IOKit
  }:
  
  stdenv.mkDerivation rec {
-   pname = "libirecovery";
+   pname = "idevicerestore";
 -  version = "1.0.0";
-+  version = "1.0.0+date=2022-04-04";
-+
-+  outputs = [ "out" "dev" ];
++  version = "1.0.0+date=2022-05-22";
  
    src = fetchFromGitHub {
      owner = "libimobiledevice";
      repo = pname;
 -    rev = version;
--    sha256 = "0p9ncqnz5kb7qisw00ynvasw1hax5qx241h9nwppi2g544i9lbnr";
-+    rev = "82d235703044c5af9da8ad8f77351fd2046dac47";
-+    hash = "sha256-OESN9qme+TlSt+ZMbR4F3z/3RN0I12R7fcSyURBqUVk=";
+-    sha256 = "1w7ywp77xc6v4hifi3j9ywrj447vv7fkwg2w26w0lq95f3bkblqr";
++    rev = "f80a876b3598de4eb551bafcb279947c527fae33";
++    hash = "sha256-I9zZQcZFd0hfeEJM7jltJtVJ6V5C5rA/S8gINiCnJdY=";
    };
  
--  outputs = [ "out" "dev" ];
--
++  postPatch = ''
++    echo '${version}' > .tarball-version
++  '';
++
    nativeBuildInputs = [
--    autoconf
--    automake
--    libtool
-+    autoreconfHook
+     autoreconfHook
      pkg-config
-   ];
+@@ -32,7 +39,7 @@ stdenv.mkDerivation rec {
+     # Not listing other dependencies specified in
+     # https://github.com/libimobiledevice/idevicerestore/blob/8a882038b2b1e022fbd19eaf8bea51006a373c06/README#L20
+     # because they are inherited `libimobiledevice`.
+-  ] ++ lib.optionals stdenv.isDarwin [ IOKit ];
++  ];
  
-   buildInputs = [
-     libusb1
-     readline
-+    libimobiledevice-glue
-   ];
- 
--  preConfigure = "NOCONFIGURE=1 ./autogen.sh";
--
-   # Packager note: Not clear whether this needs a NixOS configuration,
-   # as only the `idevicerestore` binary was tested so far (which worked
-   # without further configuration).
-@@ -46,10 +48,9 @@ stdenv.mkDerivation rec {
-       provided.
+   meta = with lib; {
+     homepage = "https://github.com/libimobiledevice/idevicerestore";
+@@ -52,8 +59,7 @@ stdenv.mkDerivation rec {
+       This will download and restore a device to the latest firmware available.
      '';
-     homepage = "https://github.com/libimobiledevice/libirecovery";
--    license = licenses.lgpl21;
-+    license = licenses.lgpl21Only;
-     maintainers = with maintainers; [ nh2 ];
-     mainProgram = "irecovery";
--    # Upstream description says it works on more platforms, but packager hasn't tried that yet
+     license = licenses.lgpl21Plus;
+-    # configure.ac suggests it should work for mingw as well but not tried yet
 -    platforms = platforms.linux ++ platforms.darwin;
 +    platforms = platforms.unix;
+     maintainers = with maintainers; [ nh2 ];
    };
  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6a7712ffcd9c..db6bfc991a4c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7048,9 +7048,7 @@ with pkgs;
+ 
+   ifuse = callPackage ../tools/filesystems/ifuse { };
+   ideviceinstaller = callPackage ../tools/misc/ideviceinstaller { };
+-  idevicerestore = callPackage ../tools/misc/idevicerestore {
+-    inherit (darwin) IOKit;
+-  };
++  idevicerestore = callPackage ../tools/misc/idevicerestore { };
+ 
+   inherit (callPackages ../tools/filesystems/irods rec {
+     stdenv = llvmPackages.libcxxStdenv;
