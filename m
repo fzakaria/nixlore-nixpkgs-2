@@ -1,82 +1,45 @@
-From: "mingchuan" <ming@culpring.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] krita: Fix python plugins, add missing dependencies
-Date: Mon, 23 May 2022 11:29:37 +0000
-Message-ID: <174101.patch.0c77eaeba444@nixpkgs.nixlore.dev>
-In-Reply-To: <174101@nixpkgs.nixlore.dev>
-References: <174101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] GNOME updates
+Date: Mon, 23 May 2022 11:45:29 +0000
+Message-ID: <174102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174101/commits/0c77eaeba4448c76251b57f62474b0977ed02c25
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174102
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builtin python plugins (e.g. ten brushes) was not working because krita
-cannot find sip during build. (Upstream changed how this works in recent
-versions)
+###### Description of changes
 
-libmypaint is for MyPaint brush engine introduced in
-krita 5. Builtin mypaint brushes won't work without this dependency.
+- gnome.seahorse: 41.0 → 42.0
+- orca: 42.0 → 42.1
+- shotwell: 0.30.15 → 0.30.16
+- evince: 42.2 → 42.3
+- gupnp-tools: 0.10.2 → 0.10.3
 
-libwebp is for exporting to WebP format.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/graphics/krita/generic.nix | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/graphics/krita/generic.nix b/pkgs/applications/graphics/krita/generic.nix
-index a0819a203e72..825e8882a557 100644
---- a/pkgs/applications/graphics/krita/generic.nix
-+++ b/pkgs/applications/graphics/krita/generic.nix
-@@ -3,7 +3,7 @@
- , kguiaddons, ki18n, kitemmodels, kitemviews, kwindowsystem
- , kio, kcrash, breeze-icons
- , boost, libraw, fftw, eigen, exiv2, libheif, lcms2, gsl, openexr, giflib
--, openjpeg, opencolorio_1, vc, poppler, curl, ilmbase
-+, openjpeg, opencolorio_1, vc, poppler, curl, ilmbase, libmypaint, libwebp
- , qtmultimedia, qtx11extras, quazip
- , python3Packages
- 
-@@ -23,13 +23,13 @@ mkDerivation rec {
-     inherit sha256;
-   };
- 
--  nativeBuildInputs = [ cmake extra-cmake-modules python3Packages.sip_4 makeWrapper ];
-+  nativeBuildInputs = [ cmake extra-cmake-modules python3Packages.sip makeWrapper ];
- 
-   buildInputs = [
-     karchive kconfig kwidgetsaddons kcompletion kcoreaddons kguiaddons
-     ki18n kitemmodels kitemviews kwindowsystem kio kcrash breeze-icons
-     boost libraw fftw eigen exiv2 lcms2 gsl openexr libheif giflib
--    openjpeg opencolorio_1 poppler curl ilmbase
-+    openjpeg opencolorio_1 poppler curl ilmbase libmypaint libwebp
-     qtmultimedia qtx11extras quazip
-     python3Packages.pyqt5
-   ] ++ lib.optional stdenv.hostPlatform.isx86 vc;
-@@ -37,6 +37,17 @@ mkDerivation rec {
-   NIX_CFLAGS_COMPILE = [ "-I${ilmbase.dev}/include/OpenEXR" ]
-     ++ lib.optional stdenv.cc.isGNU "-Wno-deprecated-copy";
- 
-+  # Krita runs custom python scripts in CMake with custom PYTHONPATH which krita determined in their CMake script.
-+  # Patch the PYTHONPATH so python scripts can import sip successfully.
-+  postPatch = let
-+    pythonPath = python3Packages.makePythonPath (with python3Packages; [ sip setuptools ]);
-+  in ''
-+    substituteInPlace cmake/modules/FindSIP.cmake \
-+      --replace 'PYTHONPATH=''${_sip_python_path}' 'PYTHONPATH=${pythonPath}'
-+    substituteInPlace cmake/modules/SIPMacros.cmake \
-+      --replace 'PYTHONPATH=''${_krita_python_path}' 'PYTHONPATH=${pythonPath}'
-+  '';
-+
-   cmakeFlags = [
-     "-DPYQT5_SIP_DIR=${python3Packages.pyqt5}/${python3Packages.python.sitePackages}/PyQt5/bindings"
-     "-DPYQT_SIP_DIR_OVERRIDE=${python3Packages.pyqt5}/${python3Packages.python.sitePackages}/PyQt5/bindings"
-@@ -52,7 +63,7 @@ mkDerivation rec {
-   meta = with lib; {
-     description = "A free and open source painting application";
-     homepage = "https://krita.org/";
--    maintainers = with maintainers; [ abbradar ];
-+    maintainers = with maintainers; [ abbradar sifmelcara ];
-     platforms = platforms.linux;
-     license = licenses.gpl3Only;
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/174102
+base-commit: 375e41bca40a8931f5b77b5976244e8c1bb4e19c
