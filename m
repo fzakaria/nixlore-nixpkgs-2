@@ -1,188 +1,31 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] libimobiledevice and friends: upgrade and cleanup
-Date: Mon, 23 May 2022 14:53:39 +0000
-Message-ID: <174072.c1134779400@nixpkgs.nixlore.dev>
-In-Reply-To: <174072@nixpkgs.nixlore.dev>
-References: <174072@nixpkgs.nixlore.dev>
+Subject: Packaging request: selectdefaultapplication
+Date: Mon, 23 May 2022 14:58:57 +0000
+Message-ID: <174133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174072#issuecomment-1134779400
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174133
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  2 packages marked as broken and skipped:
+![](https://github.com/sandsmark/selectdefaultapplication/raw/master/screenshot.png)
+Selectdefaultapplication is a very simple GUI application that lets you define default applications on Linux in a sane way.
+Basically it just loads all installed applications by reading their .desktop files, reads the MimeType fields to see what it supports, and updates ~/.config/mimeapps.list with what the user wants.
+Not all desktop environments provide such a tool, prompting for an agnostic tool.
 
-- gnome.gnome-documents
-- xmonad_log_applet
+**Metadata**
 
-  165 packages built:
+* homepage URL: https://github.com/sandsmark/selectdefaultapplication
+* source URL: https://github.com/sandsmark/selectdefaultapplication
+* license: gpl2
+* platforms: linux
 
-- adapta-gtk-theme
-- almanah
-- bubblemail
-- calls
-- chatty
-- chrome-gnome-shell
-- cinnamon.cinnamon-common
-- cinnamon.cinnamon-control-center
-- cinnamon.cinnamon-gsettings-overrides
-- cinnamon.cinnamon-screensaver
-- cinnamon.cinnamon-session
-- cinnamon.cinnamon-settings-daemon
-- cinnamon.cjs
-- cinnamon.nemo
-- clementine
-- clementineUnfree
-- clight
-- droidcam
-- dropbox-cli
-- eiciel
-- elementary-planner
-- empathy
-- eolie
-- evolution
-- evolution-data-server
-- evolution-ews
-- evolutionWithPlugins
-- folks
-- gfbgraph
-- gnome-console
-- gnome-inform7
-- gnome-online-accounts
-- gnome-photos
-- gnome-recipes
-- gnome.cheese
-- gnome.file-roller
-- gnome.geary
-- gnome.gnome-applets
-- gnome.gnome-bluetooth
-- gnome.gnome-books
-- gnome.gnome-boxes
-- gnome.gnome-calendar
-- gnome.gnome-contacts
-- gnome.gnome-control-center
-- gnome.gnome-disk-utility
-- gnome.gnome-flashback
-- gnome.gnome-initial-setup
-- gnome.gnome-maps
-- gnome.gnome-music
-- gnome.gnome-notes
-- gnome.gnome-online-miners
-- gnome.gnome-panel
-- gnome.gnome-power-manager
-- gnome.gnome-session
-- gnome.gnome-settings-daemon
-- gnome.gnome-settings-daemon338
-- gnome.gnome-shell
-- gnome.gnome-terminal
-- gnome.gnome-todo
-- gnome.gnome-tweaks
-- gnome.gnome-user-share
-- gnome.gpaste
-- gnome.gvfs
-- gnome.mutter
-- gnome.mutter338
-- gnome.nautilus
-- gnome.nautilus-python
-- gnome.totem
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gnomeExtensions.system-monitor
-- grilo-plugins
-- gtkpod
-- gvfs
-- ideviceinstaller
-- idevicerestore
-- ifuse
-- kodi (kodiPackages.kodi)
-- kodi-gbm
-- kodi-wayland
-- kodiPackages.a4ksubtitles
-- kodiPackages.archive_tool
-- kodiPackages.iagl
-- kodiPackages.inputstream-adaptive
-- kodiPackages.inputstream-ffmpegdirect
-- kodiPackages.inputstream-rtmp
-- kodiPackages.joystick
-- kodiPackages.kodi-platform
-- kodiPackages.libretro
-- kodiPackages.libretro-genplus
-- kodiPackages.libretro-mgba
-- kodiPackages.libretro-snes9x
-- kodiPackages.netflix
-- kodiPackages.pvr-hdhomerun
-- kodiPackages.pvr-hts
-- kodiPackages.pvr-iptvsimple
-- kodiPackages.steam-controller
-- kodiPackages.vfs-libarchive
-- kodiPackages.vfs-sftp
-- libgdata
-- libgpod
-- libimobiledevice
-- libimobiledevice-glue
-- libirecovery
-- libplist
-- libusbmuxd
-- libzapojit
-- mailnagWithPlugins
-- mate.mate-applets
-- mate.mate-power-manager
-- mate.mate-tweak
-- mixxx
-- monitor
-- nautilus-open-any-terminal
-- pantheon.elementary-calendar
-- pantheon.elementary-greeter
-- pantheon.elementary-gsettings-schemas
-- pantheon.elementary-mail
-- pantheon.elementary-music
-- pantheon.elementary-session-settings
-- pantheon.elementary-tasks
-- pantheon.file-roller-contract
-- pantheon.gala
-- pantheon.switchboard-plug-a11y
-- pantheon.switchboard-plug-bluetooth
-- pantheon.switchboard-plug-keyboard
-- pantheon.switchboard-plug-mouse-touchpad
-- pantheon.switchboard-plug-onlineaccounts
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-a11y
-- pantheon.wingpanel-indicator-bluetooth
-- pantheon.wingpanel-indicator-datetime
-- pantheon.wingpanel-indicator-keyboard
-- pantheon.wingpanel-indicator-network
-- pantheon.wingpanel-indicator-nightlight
-- pantheon.wingpanel-indicator-notifications
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-indicator-session
-- pantheon.wingpanel-indicator-sound
-- pantheon.wingpanel-with-indicators
-- phoc
-- phosh
-- power-profiles-daemon
-- rabbitvcs
-- rhythmbox
-- rpiplay
-- shotwell
-- strawberry
-- thermald
-- tracker-miners
-- upower
-- usbmuxd
-- uxplay
-- vimix-gtk-themes
-- whitesur-gtk-theme
-- wingpanel-indicator-ayatana
-- xdg-desktop-portal-gtk
-- xfce.xfce4-power-manager
-- xfce.xfce4-settings
-- xfce.xfce4-weather-plugin
+**Additional info:**
+AUR package: https://aur.archlinux.org/packages/selectdefaultapplication-git
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/174133
