@@ -1,24 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Safing's Portmaster
-Date: Mon, 23 May 2022 21:44:24 +0000
-Message-ID: <174194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] s3bro: remove use_2to3
+Date: Mon, 23 May 2022 21:45:56 +0000
+Message-ID: <174191.c1135166378@nixpkgs.nixlore.dev>
+In-Reply-To: <174191@nixpkgs.nixlore.dev>
+References: <174191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174194
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174191#issuecomment-1135166378
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-per-application firewall to block trackers etc.
-
-**Metadata**
-
-* homepage URL: https://safing.io/portmaster/
-* source URL: https://github.com/safing/portmaster, https://github.com/safing/portmaster-ui
-* license: AGPL3, GPL3+
-* platforms: Linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/174194
+ZHF: #172160
