@@ -1,39 +1,39 @@
-From: "ALEX11BR" <ALEX11BR@users.noreply.github.com>
+From: "Popa Ioan Alexandru" <alexioanpopa11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] themechanger: 0.10.2 -> 0.11.0
-Date: Mon, 23 May 2022 23:27:51 +0000
-Message-ID: <174203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] themechanger: 0.10.2 -> 0.11.0
+Date: Mon, 23 May 2022 23:27:52 +0000
+Message-ID: <174203.patch.81e1166bffbe@nixpkgs.nixlore.dev>
+In-Reply-To: <174203@nixpkgs.nixlore.dev>
+References: <174203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174203/commits/81e1166bffbe792d303dac9a84fe751dc53b8d64
 X-GitHub-Login: ALEX11BR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174203
-base-commit: 392b95da611e9ebf71d95767233b21b8102c77bf
+ pkgs/applications/misc/themechanger/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/themechanger/default.nix b/pkgs/applications/misc/themechanger/default.nix
+index d2b92fa250b3..17e5d458b89b 100644
+--- a/pkgs/applications/misc/themechanger/default.nix
++++ b/pkgs/applications/misc/themechanger/default.nix
+@@ -15,14 +15,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "themechanger";
+-  version = "0.10.2";
++  version = "0.11.0";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "ALEX11BR";
+     repo = "ThemeChanger";
+     rev = "v${version}";
+-    sha256 = "00z1npm3lpvf0wc9z2v58pc4nxxh8x9m158kxf1k0qlz536jrzqr";
++    sha256 = "sha256-umRkGPeNDZOmx6pjWLU9rRdHX6QFuHY/dsuQ8oI2YLI=";
+   };
+ 
+   nativeBuildInputs = [
