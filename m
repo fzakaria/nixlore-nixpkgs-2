@@ -1,61 +1,42 @@
-From: "Gaetan Lepage" <gaetan.lepage@inria.fr>
+From: "Garmelon" <Garmelon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mprocs: init at 0.2.2
-Date: Mon, 23 May 2022 10:18:36 +0000
-Message-ID: <174096.patch.22e0c737ad48@nixpkgs.nixlore.dev>
-In-Reply-To: <174096@nixpkgs.nixlore.dev>
-References: <174096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.rust-lang.rust-analyzer: update publisher
+Date: Mon, 23 May 2022 10:35:51 +0000
+Message-ID: <174097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174096/commits/22e0c737ad4807c0eee671dc3f020812606e5187
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174097
+X-GitHub-Login: Garmelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mprocs/default.nix | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/tools/misc/mprocs/default.nix
+###### Description of changes
+Since rust-analyzer's publisher on the VSCode marketplace was changed to `rust-lang`, this makes the extension available under `vscode-extensions.rust-lang.rust-analyzer`. I thought I already did this in PR #173540, but apparently I forgot.
 
-diff --git a/pkgs/tools/misc/mprocs/default.nix b/pkgs/tools/misc/mprocs/default.nix
-new file mode 100644
-index 000000000000..2a14f252f4ad
---- /dev/null
-+++ b/pkgs/tools/misc/mprocs/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, fetchFromGitHub, rustPlatform }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "mprocs";
-+  version = "0.2.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "pvolok";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-9wac2jlh8MLggcYuEHVUPYPjhfzGN+4o1XT8B9pj4f8=";
-+  };
-+
-+  cargoSha256 = "sha256-vGhoM5VMJO+ppLk8DetNZ8UteU6ifdtRe1HNJ0dSB+0=";
-+
-+  meta = with lib; {
-+    description = "A TUI tool to run multiple commands in parallel and show the output of each command separately";
-+    homepage = "https://github.com/pvolok/mprocs";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.GaetanLepage ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f46e86606e3a..fb3e081aea16 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1176,6 +1176,8 @@ with pkgs;
- 
-   midimonster = callPackage ../tools/audio/midimonster { };
- 
-+  mprocs = callPackage ../tools/misc/mprocs { };
-+
-   nominatim = callPackage ../servers/nominatim { };
- 
-   pferd = callPackage ../tools/misc/pferd {};
+This is backwards-compatible in that the extension is still availabe at `vscode-extensions.matklad.rust-analyzer` as well.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174097
+base-commit: e9bdd5fa74bcbae7d0b587bc4c12d2353fd92611
