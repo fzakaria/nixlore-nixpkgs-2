@@ -1,39 +1,41 @@
-From: "Konrad Borowski" <konrad@borowski.pw>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolphin-emu-beta: 5.0-16101 -> 5.0-16380
-Date: Mon, 23 May 2022 17:58:10 +0000
-Message-ID: <174158.patch.94d38b832180@nixpkgs.nixlore.dev>
-In-Reply-To: <174158@nixpkgs.nixlore.dev>
-References: <174158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.bimmer-connected: 0.8.12 -> 0.9.0
+Date: Mon, 23 May 2022 18:02:58 +0000
+Message-ID: <174159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174158/commits/94d38b8321805c569be447573004205a93b942ac
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174159
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/dolphin-emu/master.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/emulators/dolphin-emu/master.nix b/pkgs/applications/emulators/dolphin-emu/master.nix
-index 8780975a84ad..6fbdb36ff4f9 100644
---- a/pkgs/applications/emulators/dolphin-emu/master.nix
-+++ b/pkgs/applications/emulators/dolphin-emu/master.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dolphin-emu";
--  version = "5.0-16101";
-+  version = "5.0-16380";
- 
-   src = fetchFromGitHub {
-     owner = "dolphin-emu";
-     repo = "dolphin";
--    rev = "8ecfa537a242de74d2e372e30d9d79b14584b2fb";
--    sha256 = "3jLGVzTDzEtHWvIb9DFTbJiA9dE9Pm14vYER998Zln0=";
-+    rev = "8335ec70e5fe253eb21509408ca6b5736ed57dfc";
-+    sha256 = "sha256-WRQ3WfMTlIPoYrEFWLHL9KSfhzQl24AlkbWjh3a4fPE=";
-     fetchSubmodules = true;
-   };
- 
+###### Description of changes
+https://github.com/bimmerconnected/bimmer_connected/releases/tag/0.9.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174159
+base-commit: e728029b3070c170a87273ccc873b18e492fcc93
