@@ -1,27 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] promise_jsoo: init at 0.3.1
-Date: Mon, 23 May 2022 20:20:24 +0000
-Message-ID: <172194.rc879835220@nixpkgs.nixlore.dev>
-In-Reply-To: <172194.patch.2a7df3905c4a@nixpkgs.nixlore.dev>
-References: <172194@nixpkgs.nixlore.dev> <172194.patch.2a7df3905c4a@nixpkgs.nixlore.dev>
+Subject: Re: ZERO Hydra Failures 22.05
+Date: Mon, 23 May 2022 20:34:30 +0000
+Message-ID: <172160.c1135112918@nixpkgs.nixlore.dev>
+In-Reply-To: <172160@nixpkgs.nixlore.dev>
+References: <172160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172194#discussion_r879835220
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172160#issuecomment-1135112918
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/promise_jsoo/default.nix b/pkgs/development/ocaml-modules/promise_jsoo/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    js_of_ocaml
-> +    ppxlib
-> +    js_of_ocaml-ppx
-> +    gen_js_api
-> +  ];
-> +  propagatedBuildInputs = [ ojs ];
-
-Are you sure that `js_of_ocaml` need not be also propagated?
+`release-22.05` has been branched off so remember to also add the `backport release-22.05` to your Pull Requests :tada:
