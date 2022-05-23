@@ -1,10 +1,12 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdc: nicer eval failure from versions >= 12
-Date: Mon, 23 May 2022 14:26:24 +0000
-Message-ID: <174125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdc: nicer eval failure from versions >= 12
+Date: Mon, 23 May 2022 14:26:25 +0000
+Message-ID: <174125.patch.cb4e7fd9bc53@nixpkgs.nixlore.dev>
+In-Reply-To: <174125@nixpkgs.nixlore.dev>
+References: <174125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174125/commits/cb4e7fd9bc53b75f8aeaa00b7486b15a3557c790
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,29 +14,63 @@ Content-Transfer-Encoding: 8bit
 
 12 will also be copied into future versions;
 these parts seem OK to be copied by default.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174125
-base-commit: c11d9597c1b3cdc4fb44cbab48deec2cfbaa5281
+ pkgs/development/compilers/gcc/12/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
+index fb76b039fb0a..13d040fc4957 100644
+--- a/pkgs/development/compilers/gcc/12/default.nix
++++ b/pkgs/development/compilers/gcc/12/default.nix
+@@ -3,6 +3,7 @@
+ , langAda ? false
+ , langObjC ? stdenv.targetPlatform.isDarwin
+ , langObjCpp ? stdenv.targetPlatform.isDarwin
++, langD ? false
+ , langGo ? false
+ , reproducibleBuild ? true
+ , profiledCompiler ? false
+@@ -41,6 +42,10 @@ assert stdenv.hostPlatform.isDarwin -> gnused != null;
+ assert langGo -> langCC;
+ assert langAda -> gnatboot != null;
+ 
++# TODO: fixup D bootstapping, probably by using gdc11 (and maybe other changes).
++#   error: GDC is required to build d
++assert !langD;
++
+ # threadsCross is just for MinGW
+ assert threadsCross != null -> stdenv.targetPlatform.isWindows;
+ 
+@@ -68,6 +73,7 @@ let majorVersion = "12";
+         url = "https://github.com/fxcoudert/gcc/compare/releases/gcc-11.1.0...gcc-11.1.0-arm-20210504.diff";
+         sha256 = "sha256-JqCGJAfbOxSmkNyq49aFHteK/RFsCSLQrL9mzUCnaD0=";
+       })
++      ++ optional langD ../libphobos.patch
+ 
+       # Obtain latest patch with ../update-mcfgthread-patches.sh
+       ++ optional (!crossStageStatic && targetPlatform.isMinGW) ./Added-mcf-thread-model-support-from-mcfgthread.patch;
+@@ -208,6 +214,7 @@ stdenv.mkDerivation ({
+       enableShared
+ 
+       langC
++      langD
+       langCC
+       langFortran
+       langAda
+@@ -248,14 +255,14 @@ stdenv.mkDerivation ({
+ 
+   inherit
+     (import ../common/extra-target-flags.nix {
+-      inherit lib stdenv crossStageStatic libcCross threadsCross;
++      inherit lib stdenv crossStageStatic langD libcCross threadsCross;
+     })
+     EXTRA_FLAGS_FOR_TARGET
+     EXTRA_LDFLAGS_FOR_TARGET
+     ;
+ 
+   passthru = {
+-    inherit langC langCC langObjC langObjCpp langAda langFortran langGo version;
++    inherit langC langCC langObjC langObjCpp langAda langFortran langGo langD version;
+     isGNU = true;
+   };
+ 
