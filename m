@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bzip3: init at 1.1.3
-Date: Mon, 23 May 2022 05:47:01 +0000
-Message-ID: <173709.c1134208114@nixpkgs.nixlore.dev>
-In-Reply-To: <173709@nixpkgs.nixlore.dev>
-References: <173709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.beautifultable: 1.0.1 -> 1.1.0
+Date: Mon, 23 May 2022 05:54:33 +0000
+Message-ID: <174052.merged.1653285273@nixpkgs.nixlore.dev>
+In-Reply-To: <174052@nixpkgs.nixlore.dev>
+References: <174052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173709#issuecomment-1134208114
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174052
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd suggest `--disable-arch-native` configure flag, as `-march=native` isn't suitable for defaults in (official) nixpkgs.
+Merged into master as 744992412edac84c74e3a59febda84b20aeb56dd.
