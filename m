@@ -1,21 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vkdisplayinfo: init at 0.1
-Date: Mon, 23 May 2022 18:17:47 +0000
-Message-ID: <173947.c1134992095@nixpkgs.nixlore.dev>
-In-Reply-To: <173947@nixpkgs.nixlore.dev>
-References: <173947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: apply pending PR29162 to unbreak gnat6
+Date: Mon, 23 May 2022 18:17:49 +0000
+Message-ID: <173893.merged.1653329869@nixpkgs.nixlore.dev>
+In-Reply-To: <173893@nixpkgs.nixlore.dev>
+References: <173893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173947#issuecomment-1134992095
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173893
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-
-Result of `nixpkgs-review pr 173947` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- vkdisplayinfo
+Merged into staging as dd0b96be195f248851a02a0c6b8e53ea3f88b35a.
