@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openldap: fix cross-compilation
-Date: Mon, 23 May 2022 04:12:57 +0000
-Message-ID: <174049.c1134155662@nixpkgs.nixlore.dev>
-In-Reply-To: <174049@nixpkgs.nixlore.dev>
-References: <174049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: enable strictDeps in bootstrap packages
+Date: Mon, 23 May 2022 04:37:14 +0000
+Message-ID: <173909.r981130046@nixpkgs.nixlore.dev>
+In-Reply-To: <173909@nixpkgs.nixlore.dev>
+References: <173909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174049#issuecomment-1134155662
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173909#pullrequestreview-981130046
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps conditionally on cross only?  I'm not too fond of the rebuild amount at this stage, if it improves basically nothing (on those rebuild platforms).
+Approved.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
