@@ -1,15 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: 22.3.2.2 -> 22.3.3.44
-Date: Mon, 23 May 2022 15:34:03 +0000
-Message-ID: <168331.closed.1653320043@nixpkgs.nixlore.dev>
-In-Reply-To: <168331@nixpkgs.nixlore.dev>
-References: <168331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/generators: withRecursion: don't break attr-sets with special attrs
+Date: Mon, 23 May 2022 15:55:12 +0000
+Message-ID: <168374.r982012834@nixpkgs.nixlore.dev>
+In-Reply-To: <168374@nixpkgs.nixlore.dev>
+References: <168374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168331
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168374#pullrequestreview-982012834
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
