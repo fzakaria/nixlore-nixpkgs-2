@@ -1,12 +1,12 @@
 From: "Leixb" <Leixb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mprocs: init at 0.2.2
-Date: Mon, 23 May 2022 13:33:48 +0000
-Message-ID: <174096.rc879463374@nixpkgs.nixlore.dev>
+Date: Mon, 23 May 2022 13:34:35 +0000
+Message-ID: <174096.rc879464223@nixpkgs.nixlore.dev>
 In-Reply-To: <174096.patch.22e0c737ad48@nixpkgs.nixlore.dev>
 References: <174096@nixpkgs.nixlore.dev> <174096.patch.22e0c737ad48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174096#discussion_r879463374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174096#discussion_r879464223
 X-GitHub-Login: Leixb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/misc/mprocs/default.nix b/pkgs/tools/misc/mprocs/default.nix
 > @@ -0,0 +1,22 @@
 > [...]
-> +    sha256 = "sha256-9wac2jlh8MLggcYuEHVUPYPjhfzGN+4o1XT8B9pj4f8=";
-> +  };
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "mprocs";
+> +  version = "0.2.2";
 > +
-> +  cargoSha256 = "sha256-vGhoM5VMJO+ppLk8DetNZ8UteU6ifdtRe1HNJ0dSB+0=";
-> +
-> +  meta = with lib; {
-> +    description = "mprocs runs multiple commands in parallel and shows output of each command separately.";
-> +    homepage = "https://github.com/BurntSushi/ripgrep";
+> +  src = fetchFromGitHub {
+> +    owner = "pvolok";
+> +    repo = pname;
+> +    rev = "refs/tags/v${version}";
 
+I don't think `refs/tags` is needed
 ```suggestion
-    homepage = "https://github.com/pvolok/mprocs";
+    rev = "v${version}";
 ```
