@@ -1,24 +1,16 @@
-From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openvpn3: refactor the build
-Date: Mon, 23 May 2022 08:42:55 +0000
-Message-ID: <173937.c1134368326@nixpkgs.nixlore.dev>
-In-Reply-To: <173937@nixpkgs.nixlore.dev>
-References: <173937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2022-05-18 - last for 22.05
+Date: Mon, 23 May 2022 08:56:49 +0000
+Message-ID: <173605.c1134383795@nixpkgs.nixlore.dev>
+In-Reply-To: <173605@nixpkgs.nixlore.dev>
+References: <173605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173937#issuecomment-1134368326
-X-GitHub-Login: j4m3s-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173605#issuecomment-1134383795
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 173937` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  1 package built:
-
-- openvpn3
+Not a blocker IMO, but let me post it:
+- [ ] `dmd` [regressed](https://hydra.nixos.org/build/177684380); maintainers: @ThomasMader, @lionello
