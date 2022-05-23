@@ -1,42 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] s3bro: remove use_2to3
-Date: Mon, 23 May 2022 16:57:15 +0000
-Message-ID: <174148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] s3bro: remove use_2to3
+Date: Mon, 23 May 2022 16:57:16 +0000
+Message-ID: <174148.patch.aa608e458c7f@nixpkgs.nixlore.dev>
+In-Reply-To: <174148@nixpkgs.nixlore.dev>
+References: <174148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174148/commits/aa608e458c7f9eac3a9fdf7c546a7cf82fc4ffd3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix build (https://hydra.nixos.org/build/177072130)
-
-ZHF: #172160
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174148
-base-commit: d9c647d7d8b3c1989c28cbefdfca6680f820bd23
+ pkgs/tools/admin/s3bro/default.nix | 29 +++++++++++++++++++++++------
+ 1 file changed, 23 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/admin/s3bro/default.nix b/pkgs/tools/admin/s3bro/default.nix
+index 35cf7b11e645..ec9a657461a0 100644
+--- a/pkgs/tools/admin/s3bro/default.nix
++++ b/pkgs/tools/admin/s3bro/default.nix
+@@ -1,21 +1,38 @@
+-{ lib, python3Packages }:
++{ lib
++, python3
++}:
+ 
+-python3Packages.buildPythonPackage rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "s3bro";
+   version = "2.8";
++  format = "setuptools";
+ 
+-  src = python3Packages.fetchPypi {
++  src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "0k25g3vch0q772f29jlghda5mjvps55h5lgwhwwbd5g2nlnrrspq";
++    hash = "sha256-+OqcLbXilbY4h/zRAkvRd8taVIOPyiScOAcDyPZ4RUw=";
+   };
+ 
+-  propagatedBuildInputs = with python3Packages; [ boto3 botocore click termcolor ];
++  propagatedBuildInputs = with python3.pkgs; [
++    boto3
++    botocore
++    click
++    termcolor
++  ];
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "use_2to3=True," ""
++  '';
+ 
+   # No tests
+   doCheck = false;
+ 
++  pythonImportsCheck = [
++    "s3bro"
++  ];
++
+   meta = with lib; {
+-    description = "A handy s3 cli tool";
++    description = "s3 CLI tool";
+     homepage = "https://github.com/rsavordelli/s3bro";
+     license = licenses.mit;
+     maintainers = with maintainers; [ psyanticy ];
