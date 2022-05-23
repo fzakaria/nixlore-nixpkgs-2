@@ -1,78 +1,89 @@
 From: "Thomas Watson" <twatson52@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] libimobiledevice-glue: init at 0.pre+date=2022-05-22
-Date: Mon, 23 May 2022 04:33:52 +0000
-Message-ID: <174072.patch.f758d33d2740@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] libplist: 2.2.0 -> 2.2.0+date=2022-04-05, cleanup, use Python 3
+Date: Mon, 23 May 2022 04:33:53 +0000
+Message-ID: <174072.patch.742dc5ea13c3@nixpkgs.nixlore.dev>
 In-Reply-To: <174072@nixpkgs.nixlore.dev>
 References: <174072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174072/commits/f758d33d274063a694f0d1a9db43150639f9a7de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174072/commits/742dc5ea13c3b90a8baa1ce886f4f85eadccb764
 X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New dependency of a number of libimobiledevice tools.
 ---
- .../libimobiledevice-glue/default.nix         | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/libraries/libimobiledevice-glue/default.nix
+ .../libraries/libplist/default.nix            | 38 ++++++++++++-------
+ 1 file changed, 25 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/libraries/libimobiledevice-glue/default.nix b/pkgs/development/libraries/libimobiledevice-glue/default.nix
-new file mode 100644
-index 000000000000..21daddb7ba3d
---- /dev/null
-+++ b/pkgs/development/libraries/libimobiledevice-glue/default.nix
-@@ -0,0 +1,38 @@
+diff --git a/pkgs/development/libraries/libplist/default.nix b/pkgs/development/libraries/libplist/default.nix
+index cac4299f2890..23b1fabce78b 100644
+--- a/pkgs/development/libraries/libplist/default.nix
++++ b/pkgs/development/libraries/libplist/default.nix
+@@ -1,34 +1,46 @@
+-{ lib, stdenv, autoreconfHook, fetchFromGitHub, pkg-config, enablePython ? false, python ? null, glib }:
 +{ lib
 +, stdenv
 +, fetchFromGitHub
 +, autoreconfHook
 +, pkg-config
-+, libplist
++
++, enablePython ? false
++, python3
 +}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libplist";
+-  version = "2.2.0";
++  version = "2.2.0+date=2022-04-05";
 +
-+stdenv.mkDerivation rec {
-+  pname = "libimobiledevice-glue";
-+  version = "0.pre+date=2022-05-22";
-+
-+  outputs = [ "out" "dev" ];
-+
-+  src = fetchFromGitHub {
-+    owner = "libimobiledevice";
-+    repo = pname;
-+    rev = "d2ff7969dcd0a12e4f18f63dab03e6cd03054fcb";
-+    hash = "sha256-BAdpJK6/iUKCNYLaCJQo0VK63AdIafO8wGbNhnvEc/o=";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
++  outputs = [ "bin" "dev" "out" ] ++ lib.optional enablePython "py";
+ 
+   src = fetchFromGitHub {
+     owner = "libimobiledevice";
+     repo = pname;
+-    rev = version;
+-    sha256 = "1vxhpjxniybqsg5wcygmdmr5dv7p2zb34dqnd3bi813rnnzsdjm6";
++    rev = "db93bae96d64140230ad050061632531644c46ad";
++    hash = "sha256-8e/PFDhsyrOgmI3vLT1YhcROmbJgArDAJSe8Z2bZafo=";
+   };
+ 
+-  outputs = ["bin" "dev" "out" ] ++ lib.optional enablePython "py";
++  postPatch = ''
++    echo '${version}' > .tarball-version
++  '';
+ 
+   nativeBuildInputs = [
+-    pkg-config
+     autoreconfHook
+-  ] ++ lib.optionals enablePython [
+-    python
+-    python.pkgs.cython
 +    pkg-config
 +  ];
 +
-+  propagatedBuildInputs = [
-+    libplist
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/libimobiledevice/libimobiledevice-glue";
-+    description = "Library with common code used by the libraries and tools around the libimobiledevice project.";
-+    license = licenses.lgpl21Plus;
++  buildInputs = lib.optionals enablePython [
++    python3
++    python3.pkgs.cython
+   ];
+ 
+   configureFlags = lib.optionals (!enablePython) [
+     "--without-cython"
+   ];
+ 
+-  propagatedBuildInputs = [ glib ];
+-
+   postFixup = lib.optionalString enablePython ''
+-    moveToOutput "lib/${python.libPrefix}" "$py"
++    moveToOutput "lib/${python3.libPrefix}" "$py"
+   '';
+ 
+   meta = with lib; {
+@@ -36,6 +48,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/libimobiledevice/libplist";
+     license = licenses.lgpl21Plus;
+     maintainers = with maintainers; [ infinisil ];
+-    platforms = platforms.linux ++ platforms.darwin;
 +    platforms = platforms.unix;
-+    maintainers = with maintainers; [ infinisil ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e50917ea399a..dce261ca8817 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18680,6 +18680,8 @@ with pkgs;
- 
-   libimobiledevice = callPackage ../development/libraries/libimobiledevice { };
- 
-+  libimobiledevice-glue = callPackage ../development/libraries/libimobiledevice-glue { };
-+
-   libindicator-gtk2 = libindicator.override { gtkVersion = "2"; };
-   libindicator-gtk3 = libindicator.override { gtkVersion = "3"; };
-   libindicator = callPackage ../development/libraries/libindicator { };
+   };
+ }
