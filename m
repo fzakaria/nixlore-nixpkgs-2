@@ -1,41 +1,85 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "Eric Bailey" <eric@ericb.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kops: 1.23.1 -> 1.23.2
-Date: Mon, 23 May 2022 18:58:13 +0000
-Message-ID: <174165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kops: 1.23.1 -> 1.23.2
+Date: Mon, 23 May 2022 18:58:14 +0000
+Message-ID: <174165.patch.2a393862e140@nixpkgs.nixlore.dev>
+In-Reply-To: <174165@nixpkgs.nixlore.dev>
+References: <174165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174165/commits/2a393862e140f592d1f4009f947d5e73ca9e4b8b
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update to the latest patch version and fix the 22.05 release notes, which still mentioned 1.22.4 as the default.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also update 22.05 release notes, which still mentioned 1.22.4 as the default.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174165
-base-commit: a81fb7121a623a7ead76e0635865cd49174ade49
+ .../from_md/release-notes/rl-2205.section.xml | 23 +++++++++++++++----
+ .../manual/release-notes/rl-2205.section.md   |  2 +-
+ .../networking/cluster/kops/default.nix       |  4 ++--
+ 3 files changed, 21 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index cebb90bf32c8..d46d5e0f0345 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -131,13 +131,26 @@
+       <listitem>
+         <para>
+           <link xlink:href="https://kops.sigs.k8s.io"><literal>kops</literal></link>
+-          defaults to 1.22.4, which will enable
++          defaults to 1.23.2, which will enable
+           <link xlink:href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html">Instance
+           Metadata Service Version 2</link> and require tokens on new
+-          clusters with Kubernetes 1.22. This will increase security by
+-          default, but may break some types of workloads. See the
+-          <link xlink:href="https://kops.sigs.k8s.io/releases/1.22-notes/">release
+-          notes</link> for details.
++          clusters with Kubernetes &gt;= 1.22. This will increase
++          security by default, but may break some types of workloads.
++          The default behaviour for
++          <literal>spec.kubeDNS.nodeLocalDNS.forwardToKubeDNS</literal>
++          has changed from <literal>true</literal> to
++          <literal>false</literal>. Cilium now has
++          <literal>disable-cnp-status-updates: true</literal> by
++          default. Set this to false if you rely on the
++          CiliumNetworkPolicy status fields. Support for Kubernetes
++          1.17, the Lyft CNI, Weave CNI on Kubernetes &gt;= 1.23, CentOS
++          7 and 8, Debian 9, RHEL 7, and Ubuntu 16.05 (Xenial) has been
++          removed. See the
++          <link xlink:href="https://kops.sigs.k8s.io/releases/1.22-notes/">1.22
++          release notes</link> and
++          <link xlink:href="https://kops.sigs.k8s.io/releases/1.23-notes/">1.23
++          release notes</link> for more details, including other
++          significant changes.
+         </para>
+       </listitem>
+       <listitem>
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index 3136a9607b60..edb3758dd2f1 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -49,7 +49,7 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - The new [`postgresqlTestHook`](https://nixos.org/manual/nixpkgs/stable/#sec-postgresqlTestHook) runs a PostgreSQL server for the duration of package checks.
+ 
+-- [`kops`](https://kops.sigs.k8s.io) defaults to 1.22.4, which will enable [Instance Metadata Service Version 2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html) and require tokens on new clusters with Kubernetes 1.22. This will increase security by default, but may break some types of workloads. See the [release notes](https://kops.sigs.k8s.io/releases/1.22-notes/) for details.
++- [`kops`](https://kops.sigs.k8s.io) defaults to 1.23.2, which will enable [Instance Metadata Service Version 2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html) and require tokens on new clusters with Kubernetes >= 1.22. This will increase security by default, but may break some types of workloads. The default behaviour for `spec.kubeDNS.nodeLocalDNS.forwardToKubeDNS` has changed from `true` to `false`. Cilium now has `disable-cnp-status-updates: true` by default. Set this to false if you rely on the CiliumNetworkPolicy status fields. Support for Kubernetes 1.17, the Lyft CNI, Weave CNI on Kubernetes >= 1.23, CentOS 7 and 8, Debian 9, RHEL 7, and Ubuntu 16.05 (Xenial) has been removed. See the [1.22 release notes](https://kops.sigs.k8s.io/releases/1.22-notes/) and [1.23 release notes](https://kops.sigs.k8s.io/releases/1.23-notes/) for more details, including other significant changes.
+ 
+ - Module authors can use `mkRenamedOptionModuleWith` to automate the deprecation cycle without annoying out-of-tree module authors and their users.
+ 
+diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
+index 69eafdddf93f..2da8b7894f2b 100644
+--- a/pkgs/applications/networking/cluster/kops/default.nix
++++ b/pkgs/applications/networking/cluster/kops/default.nix
+@@ -65,8 +65,8 @@ rec {
+   };
+ 
+   kops_1_23 = mkKops rec {
+-    version = "1.23.1";
+-    sha256 = "sha256-SiseHs5cMj8DR1f6z9PTbtF/h3Bn9riiLWW5KMYwVUg=";
++    version = "1.23.2";
++    sha256 = "sha256-9GANjGRS9QaJw+CEeMv/f+rEu37QV2YxMvSRSH6+3PM=";
+     rev = "v${version}";
+   };
+ }
