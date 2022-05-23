@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcft: 3.1.1 -> 3.1.2
-Date: Mon, 23 May 2022 19:33:07 +0000
-Message-ID: <174117.c1135062524@nixpkgs.nixlore.dev>
-In-Reply-To: <174117@nixpkgs.nixlore.dev>
-References: <174117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snazy: 0.9.0 -> 0.10.0
+Date: Mon, 23 May 2022 19:35:51 +0000
+Message-ID: <174155.c1135064928@nixpkgs.nixlore.dev>
+In-Reply-To: <174155@nixpkgs.nixlore.dev>
+References: <174155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174117#issuecomment-1135062524
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174155#issuecomment-1135064928
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Result of `nixpkgs-review pr 174155` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- snazy
