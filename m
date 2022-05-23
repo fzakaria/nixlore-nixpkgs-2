@@ -1,15 +1,20 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: use PHP 8 avoiding broken 2FA app
-Date: Mon, 23 May 2022 18:15:58 +0000
-Message-ID: <174145.c1134990095@nixpkgs.nixlore.dev>
-In-Reply-To: <174145@nixpkgs.nixlore.dev>
-References: <174145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-22.05] python39: 3.9.12 -> 3.9.13
+Date: Mon, 23 May 2022 18:16:09 +0000
+Message-ID: <174161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174145#issuecomment-1134990095
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174161
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test nextcloud.basic24
+Bot-based backport to `staging-22.05`, triggered by a label in #174005.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174161
+base-commit: 7ae60dd7068478db5d936a3850b6df859aec21d0
