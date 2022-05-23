@@ -1,43 +1,39 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "Konrad Borowski" <konrad@borowski.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dolphin-emu-beta: 5.0-16101 -> 5.0-16380
-Date: Mon, 23 May 2022 17:58:09 +0000
-Message-ID: <174158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dolphin-emu-beta: 5.0-16101 -> 5.0-16380
+Date: Mon, 23 May 2022 17:58:10 +0000
+Message-ID: <174158.patch.94d38b832180@nixpkgs.nixlore.dev>
+In-Reply-To: <174158@nixpkgs.nixlore.dev>
+References: <174158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174158/commits/94d38b8321805c569be447573004205a93b942ac
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://dolphin-emu.org/blog/2022/05/17/dolphin-progress-report-february-march-and-april-2022/
-
-As a general rule for breaking changes, there is no compatibility of savestates or netplay between versions. No other breaking changes as far as I can tell.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174158
-base-commit: 41cc1d5d9584103be4108c1815c350e07c807036
+ pkgs/applications/emulators/dolphin-emu/master.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/emulators/dolphin-emu/master.nix b/pkgs/applications/emulators/dolphin-emu/master.nix
+index 8780975a84ad..6fbdb36ff4f9 100644
+--- a/pkgs/applications/emulators/dolphin-emu/master.nix
++++ b/pkgs/applications/emulators/dolphin-emu/master.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dolphin-emu";
+-  version = "5.0-16101";
++  version = "5.0-16380";
+ 
+   src = fetchFromGitHub {
+     owner = "dolphin-emu";
+     repo = "dolphin";
+-    rev = "8ecfa537a242de74d2e372e30d9d79b14584b2fb";
+-    sha256 = "3jLGVzTDzEtHWvIb9DFTbJiA9dE9Pm14vYER998Zln0=";
++    rev = "8335ec70e5fe253eb21509408ca6b5736ed57dfc";
++    sha256 = "sha256-WRQ3WfMTlIPoYrEFWLHL9KSfhzQl24AlkbWjh3a4fPE=";
+     fetchSubmodules = true;
+   };
+ 
