@@ -1,15 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: add langD support to gcc 10
-Date: Mon, 23 May 2022 14:27:10 +0000
-Message-ID: <174122.c1134749320@nixpkgs.nixlore.dev>
-In-Reply-To: <174122@nixpkgs.nixlore.dev>
-References: <174122@nixpkgs.nixlore.dev>
+Subject: stdenv.hostPlatform.linker == "gold" does nothing
+Date: Mon, 23 May 2022 14:30:16 +0000
+Message-ID: <174126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174122#issuecomment-1134749320
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174126
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had more in my commit, but I filed that separately as https://github.com/NixOS/nixpkgs/pull/174125
+We allow setting `linker = "gold"` in `crossSystem`, but it currently does nothing because it will pick `binutils` as `bintools`, but the derivation itself will ignore that it's supposed to use gold by default.
+
+cc @Ericson2314
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/174126
