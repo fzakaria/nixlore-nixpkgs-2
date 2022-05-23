@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.xmlschema: 1.11.0 -> 1.11.1
-Date: Mon, 23 May 2022 19:19:33 +0000
-Message-ID: <174130.merged.1653333573@nixpkgs.nixlore.dev>
-In-Reply-To: <174130@nixpkgs.nixlore.dev>
-References: <174130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aspy-refactor-imports: fix url and darwin test failure
+Date: Mon, 23 May 2022 19:19:51 +0000
+Message-ID: <174084.c1135050437@nixpkgs.nixlore.dev>
+In-Reply-To: <174084@nixpkgs.nixlore.dev>
+References: <174084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174130
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174084#issuecomment-1135050437
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49b3cf7e4c57ceffa1d2fb9e48ad2c40684fdcb5.
+@ofborg build python3Packages.aspy-refactor-imports
