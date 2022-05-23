@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvmPackages_{5,6}: drop; dale: 20181024 -> 0.3
-Date: Sun, 22 May 2022 23:57:01 +0000
-Message-ID: <174059.c1134024667@nixpkgs.nixlore.dev>
-In-Reply-To: <174059@nixpkgs.nixlore.dev>
-References: <174059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvidia: remove a useless option
+Date: Mon, 23 May 2022 00:18:46 +0000
+Message-ID: <174057.r981038173@nixpkgs.nixlore.dev>
+In-Reply-To: <174057@nixpkgs.nixlore.dev>
+References: <174057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174059#issuecomment-1134024667
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174057#pullrequestreview-981038173
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Missed a few references, nvm.
+Approved.
+
+Reviewed-by: LunNova <LunNova@users.noreply.github.com>
