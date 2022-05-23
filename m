@@ -1,17 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Manyverse
-Date: Mon, 16 May 2022 14:29:55 +0000
-Message-ID: <153763.c1127750108@nixpkgs.nixlore.dev>
-In-Reply-To: <153763@nixpkgs.nixlore.dev>
-References: <153763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xorg.xorgserver: 1.20.13 -> 21.1.3
+Date: Mon, 23 May 2022 16:14:33 +0000
+Message-ID: <153994.c1134873803@nixpkgs.nixlore.dev>
+In-Reply-To: <153994@nixpkgs.nixlore.dev>
+References: <153994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153763#issuecomment-1127750108
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153994#issuecomment-1134873803
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Been attempting to build; slightly stuck with node dependencies.
-
-I think I will just do what is done with Patchwork and use a built image and repackage it for nixpkgs.
+Let me explicitly mention the revert here: https://github.com/NixOS/nixpkgs/pull/174140
