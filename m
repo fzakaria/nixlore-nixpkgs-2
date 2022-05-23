@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] python3Packages.aspy-refactor-imports: fix url and darwin test failure
-Date: Mon, 23 May 2022 22:05:22 +0000
-Message-ID: <174196.c1135181376@nixpkgs.nixlore.dev>
-In-Reply-To: <174196@nixpkgs.nixlore.dev>
-References: <174196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] wallabag: 2.4.3 -> 2.5.0
+Date: Mon, 23 May 2022 22:06:32 +0000
+Message-ID: <174188.merged.1653343592@nixpkgs.nixlore.dev>
+In-Reply-To: <174188@nixpkgs.nixlore.dev>
+References: <174188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174196#issuecomment-1135181376
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174188
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF #172160
+Merged into release-22.05 as 93eac359fd99f7cbe0b3a9daf0bcc321fdbdff00.
