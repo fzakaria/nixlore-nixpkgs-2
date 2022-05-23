@@ -1,69 +1,41 @@
-From: "ckie" <git-525ff67@ckie.dev>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nasmfmt: init at unstable-2021-04-24
-Date: Mon, 23 May 2022 17:11:02 +0000
-Message-ID: <174150.patch.13352be167d4@nixpkgs.nixlore.dev>
-In-Reply-To: <174150@nixpkgs.nixlore.dev>
-References: <174150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syft: 0.46.1 -> 0.46.2
+Date: Mon, 23 May 2022 17:11:53 +0000
+Message-ID: <174151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174150/commits/13352be167d46248f75094591ce30c7ff6abffe4
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174151
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a little basic formatter for (N)ASM files. I've been getting
-into hobby osdev a bit.
+###### Description of changes
 
-Last and first release was too long ago, so I just picked the latest
-commit.
+Bump syft to `0.46.2`
 
-`buildGoPackage` is used since this doesn't have a `go.mod`.
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/nasmfmt/default.nix | 23 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/tools/nasmfmt/default.nix
-
-diff --git a/pkgs/development/tools/nasmfmt/default.nix b/pkgs/development/tools/nasmfmt/default.nix
-new file mode 100644
-index 000000000000..fb727e0f51c9
---- /dev/null
-+++ b/pkgs/development/tools/nasmfmt/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildGoPackage, fetchFromGitHub, go }:
-+
-+buildGoPackage rec {
-+  pname = "nasmfmt";
-+  version = "unstable-2021-04-24";
-+
-+  src = fetchFromGitHub {
-+    owner = "yamnikov-oleg";
-+    repo = "nasmfmt";
-+    rev = "efba220c5252eb717f080d266dcc8304efdeab40";
-+    sha256 = "sha256-snhXF+IP0qzl43rKQ0Ugfo1zv3RyNfjxnMpjZEBgPQg=";
-+  };
-+
-+  goPackagePath = "github.com/yamnikov-oleg/nasmfmt";
-+
-+  meta = with lib; {
-+    description = "Formatter for NASM source files";
-+    homepage = "https://github.com/yamnikov-oleg/nasmfmt";
-+    platforms = go.meta.platforms;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ckie ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 65c5b9e133f0..fa6ab25e72ec 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13203,6 +13203,8 @@ with pkgs;
- 
-   nasm = callPackage ../development/compilers/nasm { };
- 
-+  nasmfmt = callPackage ../development/tools/nasmfmt { };
-+
-   nvidia_cg_toolkit = callPackage ../development/compilers/nvidia-cg-toolkit { };
- 
-   obliv-c = callPackage ../development/compilers/obliv-c {
+GitHub: https://github.com/NixOS/nixpkgs/pull/174151
+base-commit: 3d97e079dfd07846373178a07df91e44a46aaece
