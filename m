@@ -1,19 +1,28 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openldap: fix cross-compilation
-Date: Mon, 23 May 2022 09:20:16 +0000
-Message-ID: <174049.c1134411618@nixpkgs.nixlore.dev>
-In-Reply-To: <174049@nixpkgs.nixlore.dev>
-References: <174049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openvpn3: refactor the build
+Date: Mon, 23 May 2022 09:22:06 +0000
+Message-ID: <173937.rc879215763@nixpkgs.nixlore.dev>
+In-Reply-To: <173937.rc878836647@nixpkgs.nixlore.dev>
+References: <173937@nixpkgs.nixlore.dev> <173937.rc878836647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174049#issuecomment-1134411618
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173937#discussion_r879215763
+X-GitHub-Login: j4m3s-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should have the same effect as the previously added `STRIP=` in makeFlags, as far as I can tell (didn't research in any way, but strong assumption), the flag was just renamed from `STRIP` to `STRIP_OPTS`.
+> diff --git a/pkgs/tools/networking/openvpn3/default.nix b/pkgs/tools/networking/openvpn3/default.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +    rm -r ./vendor/googletest
+> +    cp -r ${gtest.src} ./vendor/googletest
+> +    rm -r ./openvpn3-core
+> +    cp -r ${openvpn3-core} ./openvpn3-core
+> +
+> +    chmod -R +w ./.
+> +    patchShebangs .
+> +    echo "3.git:HEAD:c4fa5a69" > openvpn3-core-version
 
-Since it's now conditional on cross-compiling, it shouldn't affect _any_ native packages.
-
-I don't really mind if we do this now or after the release (possibly with a backport). If we do it after the release I will make it unconditional again. I'm not in a rush. But I saw it broke on staging-next where master was fine, and I'm trying to keep cross regressions low.
+Hence the comment being a good start imo. :) (I've seen a few other packages working that way)
+I'd prefer amend and force push, but ultimately I don't think it matters that much since it's merged and squashed in the end.
