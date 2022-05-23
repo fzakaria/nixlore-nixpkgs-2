@@ -1,29 +1,20 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/doc: document fakeNss, binSh
-Date: Mon, 23 May 2022 21:34:40 +0000
-Message-ID: <174093.rc879884367@nixpkgs.nixlore.dev>
-In-Reply-To: <174093.rc879773475@nixpkgs.nixlore.dev>
-References: <174093@nixpkgs.nixlore.dev> <174093.rc879773475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] s3bro: remove use_2to3
+Date: Mon, 23 May 2022 21:34:42 +0000
+Message-ID: <174191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174093#discussion_r879884367
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174191
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/images/dockertools.section.md b/doc/builders/images/dockertools.section.md
-> @@ -312,3 +312,31 @@ buildImage {
-> [...]
->  
->  Creating base files like `/etc/passwd` or `/etc/login.defs` is necessary for shadow-utils to manipulate users and groups.
-> +
-> +## fakeNss {#ssec-pkgs-dockerTools-fakeNss}
-> +
-> +If your primary goal is providing a basic skeleton for user lookups to work,
-> +and/or a lesser privileged user, adding `pkgs.fakeNss` to
-> +`build*Image.contents` might be the better choice than a custom script running
+Bot-based backport to `release-22.05`, triggered by a label in #174148.
 
-in the case of `etc/passwd` already being present in another layer, I'd expect the merging (with default priority) to just fail (?).
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Shell commands are way less declarative. The code in `examples.nix` before f7ee2706c2aaef359dd05b6910dcbfa6b3493dee, and the `useradd --system --gid nginx nginx` in there wasn't very reproducible - you're not exactly sure what user id `useradd` will pick.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174191
+base-commit: 7ae60dd7068478db5d936a3850b6df859aec21d0
