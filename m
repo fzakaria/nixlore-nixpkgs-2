@@ -1,32 +1,34 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] python310Packages.numdifftools: init at 0.9.40
-Date: Mon, 23 May 2022 17:15:13 +0000
-Message-ID: <174152.patch.0fb3b8bddfcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] python310Packages.aeppl: init at 0.0.31
+Date: Mon, 23 May 2022 17:15:14 +0000
+Message-ID: <174152.patch.91824e319240@nixpkgs.nixlore.dev>
 In-Reply-To: <174152@nixpkgs.nixlore.dev>
 References: <174152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174152/commits/0fb3b8bddfcb7ddc59693451c7027914035bb730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174152/commits/91824e319240fc6e9a0cc0bcb0bbfaa80aac32fb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/numdifftools/default.nix   | 51 +++++++++++++++++++
+ .../python-modules/aeppl/default.nix          | 51 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/numdifftools/default.nix
+ create mode 100644 pkgs/development/python-modules/aeppl/default.nix
 
-diff --git a/pkgs/development/python-modules/numdifftools/default.nix b/pkgs/development/python-modules/numdifftools/default.nix
+diff --git a/pkgs/development/python-modules/aeppl/default.nix b/pkgs/development/python-modules/aeppl/default.nix
 new file mode 100644
-index 000000000000..bc5914be721c
+index 000000000000..bf7f4b8d02aa
 --- /dev/null
-+++ b/pkgs/development/python-modules/numdifftools/default.nix
++++ b/pkgs/development/python-modules/aeppl/default.nix
 @@ -0,0 +1,51 @@
 +{ lib
++, aesara
 +, buildPythonPackage
 +, fetchFromGitHub
++, numdifftools
 +, numpy
 +, pytestCheckHook
 +, pythonOlder
@@ -34,57 +36,55 @@ index 000000000000..bc5914be721c
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "numdifftools";
-+  version = "0.9.40";
++  pname = "aeppl";
++  version = "0.0.31";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "pbrod";
++    owner = "aesara-devs";
 +    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-YLi9cNHcZ/PlhrhvYOMfRTOt4kinQcfxvqInT8/0Qpg=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-fbBtjU2skvfDCnRRW+9PIObsEOfKhl15qSLw3TGhl4k=";
 +  };
 +
 +  propagatedBuildInputs = [
++    aesara
 +    numpy
 +    scipy
 +  ];
 +
-+  # Tests requires algopy and other modules which are optional and/or not available
-+  doCheck = false;
++  checkInputs = [
++    numdifftools
++    pytestCheckHook
++  ];
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace '"pytest-runner"' ""
-+    # Remove optional dependencies
-+    substituteInPlace requirements.txt \
-+      --replace "algopy>=0.4" "" \
-+      --replace "statsmodels>=0.6" ""
++  preCheck = ''
++    export HOME=$(mktemp -d);
 +  '';
 +
 +  pythonImportsCheck = [
-+    "numdifftools"
++    "aeppl"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Library to solve automatic numerical differentiation problems in one or more variables";
-+    homepage = "https://github.com/pbrod/numdifftools";
-+    license = licenses.bsd3;
++    description = "Library for an Aesara-based PPL";
++    homepage = "https://github.com/aesara-devs/aeppl";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3d4ff7c5ebb8..5e8009a838db 100644
+index 5e8009a838db..d1e09ad6cf48 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5862,6 +5862,8 @@ in {
+@@ -209,6 +209,8 @@ in {
  
-   numcodecs = callPackage ../development/python-modules/numcodecs { };
+   aenum = callPackage ../development/python-modules/aenum { };
  
-+  numdifftools = callPackage ../development/python-modules/numdifftools { };
++  aeppl = callPackage ../development/python-modules/aeppl { };
 +
-   numericalunits = callPackage ../development/python-modules/numericalunits { };
+   aesara = callPackage ../development/python-modules/aesara { };
  
-   numexpr = callPackage ../development/python-modules/numexpr { };
+   aesedb = callPackage ../development/python-modules/aesedb { };
