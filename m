@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hypnotix: init at 2.6
-Date: Mon, 23 May 2022 06:43:45 +0000
-Message-ID: <174080.rc879074420@nixpkgs.nixlore.dev>
-In-Reply-To: <174080.patch.a452e0e2642b@nixpkgs.nixlore.dev>
-References: <174080@nixpkgs.nixlore.dev> <174080.patch.a452e0e2642b@nixpkgs.nixlore.dev>
+Date: Mon, 23 May 2022 06:55:24 +0000
+Message-ID: <174080.rc879082330@nixpkgs.nixlore.dev>
+In-Reply-To: <174080.rc879074420@nixpkgs.nixlore.dev>
+References: <174080@nixpkgs.nixlore.dev> <174080.rc879074420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174080#discussion_r879074420
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174080#discussion_r879082330
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    glib-compile-schemas $out/share/glib-2.0/schemas
 
-Can't we use the hook here?
+Which one?
