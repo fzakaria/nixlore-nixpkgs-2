@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyzbar: fix for darwin
-Date: Mon, 23 May 2022 19:51:50 +0000
-Message-ID: <174175.c1135077902@nixpkgs.nixlore.dev>
-In-Reply-To: <174175@nixpkgs.nixlore.dev>
-References: <174175@nixpkgs.nixlore.dev>
+Subject: Re: mkYarnPackage: EACCES: permission denied, unlink '/nix/store/...
+Date: Mon, 23 May 2022 19:52:47 +0000
+Message-ID: <174114.c1135078632@nixpkgs.nixlore.dev>
+In-Reply-To: <174114@nixpkgs.nixlore.dev>
+References: <174114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174175#issuecomment-1135077902
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174114#issuecomment-1135078632
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python39Packages.pyzbar python310Packages.pyzbar
+Maybe [someone](https://github.com/NixOS/nixpkgs/commits/master/pkgs/development/tools/yarn2nix-moretea/yarn2nix) who's been involved with a real fix or feature and hasn't just merged it. Perhaps @tomberek or @jtojnar?
