@@ -1,41 +1,52 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sage: fix passthru.kernelspec regression
-Date: Mon, 23 May 2022 15:56:05 +0000
-Message-ID: <174139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sage: fix passthru.kernelspec regression
+Date: Mon, 23 May 2022 15:56:06 +0000
+Message-ID: <174139.patch.8711501e9612@nixpkgs.nixlore.dev>
+In-Reply-To: <174139@nixpkgs.nixlore.dev>
+References: <174139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174139/commits/8711501e9612199d5a7014303813f8fae52ccb5e
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/NixOS/nixpkgs/pull/171511#discussion_r879323881
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174139
-base-commit: c22b27cf6bafd91975681409c721d73a9a73c2fd
+ pkgs/applications/science/math/sage/default.nix | 2 +-
+ pkgs/applications/science/math/sage/sage.nix    | 3 ++-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/math/sage/default.nix b/pkgs/applications/science/math/sage/default.nix
+index 44ae40411213..f399099d4dac 100644
+--- a/pkgs/applications/science/math/sage/default.nix
++++ b/pkgs/applications/science/math/sage/default.nix
+@@ -172,6 +172,6 @@ let
+ in
+ # A wrapper around sage that makes sure sage finds its docs (if they were build).
+ callPackage ./sage.nix {
+-  inherit sage-tests sage-with-env sagedoc jupyter-kernel-specs;
++  inherit sage-tests sage-with-env sagedoc jupyter-kernel-definition jupyter-kernel-specs;
+   inherit withDoc requireSageTests;
+ }
+diff --git a/pkgs/applications/science/math/sage/sage.nix b/pkgs/applications/science/math/sage/sage.nix
+index 78fd8d598d0b..87f3e1137b19 100644
+--- a/pkgs/applications/science/math/sage/sage.nix
++++ b/pkgs/applications/science/math/sage/sage.nix
+@@ -2,6 +2,7 @@
+ , makeWrapper
+ , sage-tests
+ , sage-with-env
++, jupyter-kernel-definition
+ , jupyter-kernel-specs
+ , sagedoc
+ , withDoc
+@@ -49,7 +50,7 @@ stdenv.mkDerivation rec {
+     quicktest = sage-tests.override { longTests = false; timeLimit = 600; }; # as many tests as possible in ~10m
+     doc = sagedoc;
+     lib = sage-with-env.env.lib;
+-    kernelspec = jupyter-kernel-specs.definition.sagemath;
++    kernelspec = jupyter-kernel-definition;
+   };
+ 
+   meta = with lib; {
