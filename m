@@ -1,37 +1,54 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/doc: document fakeNss, binSh
-Date: Mon, 23 May 2022 10:05:01 +0000
-Message-ID: <174093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/doc: document fakeNss, binSh
+Date: Mon, 23 May 2022 10:05:02 +0000
+Message-ID: <174093.patch.d84e7842a56b@nixpkgs.nixlore.dev>
+In-Reply-To: <174093@nixpkgs.nixlore.dev>
+References: <174093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174093/commits/d84e7842a56b648d3ef6353983c7096d0447c525
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174093
-base-commit: 886d2294d27a6a3eff61cfe74c8413a99aa57de3
+ doc/builders/images/dockertools.section.md | 28 ++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+
+diff --git a/doc/builders/images/dockertools.section.md b/doc/builders/images/dockertools.section.md
+index 2a41d48cf134..29b5245d687e 100644
+--- a/doc/builders/images/dockertools.section.md
++++ b/doc/builders/images/dockertools.section.md
+@@ -321,3 +321,31 @@ buildImage {
+ ```
+ 
+ Creating base files like `/etc/passwd` or `/etc/login.defs` is necessary for shadow-utils to manipulate users and groups.
++
++## fakeNss {#ssec-pkgs-dockerTools-fakeNss}
++
++If your primary goal is providing a basic skeleton for user lookups to work,
++and/or a lesser privileged user, adding `pkgs.fakeNss` to
++`build*Image.contents` might be the better choice than a custom script running
++`useradd` and friends.
++
++It provides a `/etc/passwd` and `/etc/group`, containing `root` and `nobody`
++users and groups.
++
++It also provides a `/etc/nsswitch.conf`, configuring NSS host resolution to
++first check `/etc/hosts`, before checking DNS, as the default in the absence of
++a config file (`dns [!UNAVAIL=return] files`) is quite unexpected.
++
++You usually might to pair it with binSh, which provides `bin/sh` as a symlink
++to `bashInteractive` (as `/bin/sh` is configured as a shell).
++
++```nix
++buildImage {
++  name = "shadow-basic";
++
++  contents = [
++    binSh
++    fakeNss
++  ]
++}
++```
