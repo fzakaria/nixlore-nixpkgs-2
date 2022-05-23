@@ -1,24 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/plasma5: reduce overlapping withs
-Date: Mon, 23 May 2022 20:47:48 +0000
-Message-ID: <172777.rc879853744@nixpkgs.nixlore.dev>
-In-Reply-To: <172777.rc878848623@nixpkgs.nixlore.dev>
-References: <172777@nixpkgs.nixlore.dev> <172777.rc878848623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.protonvpn-nm-lib: add dependencies
+Date: Mon, 23 May 2022 21:51:54 +0000
+Message-ID: <172939.rc879893507@nixpkgs.nixlore.dev>
+In-Reply-To: <172939.rc878748396@nixpkgs.nixlore.dev>
+References: <172939@nixpkgs.nixlore.dev> <172939.rc878748396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172777#discussion_r879853744
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172939#discussion_r879893507
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-> @@ -455,8 +454,7 @@ in
->        services.xserver.displayManager.defaultSession = mkDefault "plasma";
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -6752,7 +6752,9 @@ in {
 >  
->        environment.systemPackages =
-> -        with libsForQt5;
-> -        with plasma5; with kdeGear; with kdeFrameworks;
-> +        with plasma5; with kdeFrameworks;
+>    protonup = callPackage ../development/python-modules/protonup { };
+>  
+> -  protonvpn-nm-lib = callPackage ../development/python-modules/protonvpn-nm-lib { };
+> +  protonvpn-nm-lib = callPackage ../development/python-modules/protonvpn-nm-lib {
+> +    systemd-pkgs = pkgs.systemd;
 
-Check ci sandro
+Yes, there is a systemd library, with the same name, and both the package and the Python library are needed, or at least importing only the Python library is not enough.
