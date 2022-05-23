@@ -1,92 +1,42 @@
-From: "Skyler Grey" <skyler3665@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pridefetch: init at 1.0.0
-Date: Mon, 23 May 2022 10:17:33 +0000
-Message-ID: <174095.patch.f598554c7344@nixpkgs.nixlore.dev>
-In-Reply-To: <174095@nixpkgs.nixlore.dev>
-References: <174095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mprocs: init at 0.2.2
+Date: Mon, 23 May 2022 10:18:34 +0000
+Message-ID: <174096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174095/commits/f598554c7344a45bde1ed3207aad83c3131a3a9d
-X-GitHub-Login: Minion3665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174096
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pridefetch is a cli tool to display system information (similarly
-to neofetch or pfetch) in your terminal along with a pride flag.
----
- pkgs/tools/misc/pridefetch/default.nix | 51 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/tools/misc/pridefetch/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/pridefetch/default.nix b/pkgs/tools/misc/pridefetch/default.nix
-new file mode 100644
-index 000000000000..9a93c6770e81
---- /dev/null
-+++ b/pkgs/tools/misc/pridefetch/default.nix
-@@ -0,0 +1,51 @@
-+{ lib, stdenv, fetchFromGitHub, python3, zip }: let
-+  version = "1.0.0";
-+  sha256 = "sha256-/o4er8bO/3HUFXzP+sC+5DYv9EwmxW05o1RT5fEulEg=";
-+
-+  pname = "pridefetch";
-+  src = fetchFromGitHub {
-+    owner = "SpyHoodle";
-+    repo = pname;
-+    rev = "v" + version;
-+    inherit sha256;
-+  };
-+in stdenv.mkDerivation {
-+  inherit pname version src;
-+  nativeBuildInputs = [
-+    zip
-+  ];
-+  buildInputs = [
-+    (python3.withPackages (pythonPackages: with pythonPackages; [
-+      distro
-+    ]))
-+  ];
-+  buildPhase = ''
-+    runHook preBuild
-+    pushd src
-+    zip -r ../pridefetch.zip ./*
-+    popd
-+    echo '#!/usr/bin/env python' | cat - pridefetch.zip > pridefetch
-+    rm pridefetch.zip
-+    runHook postBuild
-+  '';
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    mv pridefetch $out/bin/pridefetch
-+    chmod +x $out/bin/pridefetch
-+    runHook postInstall
-+  '';
-+  meta = with lib; {
-+    description = "Print out system statistics with pride flags";
-+    longDescription = ''
-+      Pridefetch prints your system statistics (similarly to neofetch, screenfetch or pfetch) along with a pride flag.
-+      The flag which is printed is configurable, as well as the width of the output.
-+    '';
-+    homepage = "https://github.com/SpyHoodle/pridefetch";
-+    license = licenses.mit;
-+    maintainers = [
-+      maintainers.minion3665
-+    ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e50917ea399a..7c601ba16033 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -406,6 +406,8 @@ with pkgs;
- 
-   pridecat = callPackage ../tools/misc/pridecat { };
- 
-+  pridefetch = callPackage ../tools/misc/pridefetch { };
-+
-   proto-contrib = callPackage ../development/tools/proto-contrib { };
- 
-   protoc-gen-doc = callPackage ../development/tools/protoc-gen-doc { };
+mprocs runs multiple commands in parallel and shows output of each command separately.
+Project homepage: https://github.com/pvolok/mprocs
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174096
+base-commit: 39d2b597e3ac10537fe2c36cc5258c3b79284753
