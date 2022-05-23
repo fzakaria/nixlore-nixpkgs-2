@@ -1,29 +1,16 @@
-From: "KFearsoff" <KFearsoff@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openvpn3: refactor the build
-Date: Mon, 23 May 2022 09:11:30 +0000
-Message-ID: <173937.rc879205410@nixpkgs.nixlore.dev>
-In-Reply-To: <173937.rc878836647@nixpkgs.nixlore.dev>
-References: <173937@nixpkgs.nixlore.dev> <173937.rc878836647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openldap: fix cross-compilation
+Date: Mon, 23 May 2022 09:13:16 +0000
+Message-ID: <174049.c1134403388@nixpkgs.nixlore.dev>
+In-Reply-To: <174049@nixpkgs.nixlore.dev>
+References: <174049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173937#discussion_r879205410
-X-GitHub-Login: KFearsoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174049#issuecomment-1134403388
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openvpn3/default.nix b/pkgs/tools/networking/openvpn3/default.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +    rm -r ./vendor/googletest
-> +    cp -r ${gtest.src} ./vendor/googletest
-> +    rm -r ./openvpn3-core
-> +    cp -r ${openvpn3-core} ./openvpn3-core
-> +
-> +    chmod -R +w ./.
-> +    patchShebangs .
-> +    echo "3.git:HEAD:c4fa5a69" > openvpn3-core-version
-
-About "fragile", I was referring to the fact that it is done by hand. The version setting should really be automated, which is a bit of a pain in this case.
-I've worked on it for a bit and discovered another approach. We can actually build `v17_beta` instead of `master`, and then just backport a crucial commit with a patch. I think that makes more sense.
-Should I submit those changes in a different commit, or should I amend the commit and force push?
+I'm a bit afraid to last-minute merge this, altough the breakages should be minimal.
+Maybe we should wait until the branch-off (this evening european time), target staging with this and assign the `backport staging-22.05` label?
