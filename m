@@ -1,15 +1,34 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] box64: init at 0.1.8
-Date: Mon, 23 May 2022 06:06:53 +0000
-Message-ID: <173987.c1134219705@nixpkgs.nixlore.dev>
-In-Reply-To: <173987@nixpkgs.nixlore.dev>
-References: <173987@nixpkgs.nixlore.dev>
+Date: Mon, 23 May 2022 06:09:25 +0000
+Message-ID: <173987.rc879054810@nixpkgs.nixlore.dev>
+In-Reply-To: <173987.patch.ba114c44650d@nixpkgs.nixlore.dev>
+References: <173987@nixpkgs.nixlore.dev> <173987.patch.ba114c44650d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173987#issuecomment-1134219705
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173987#discussion_r879054810
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@davidak: By running `box64 -v` on the respective system and by running the integrated tests. I noticed the issue you opened at the main repo. It seems it isn't easy to test for package maintainers. It upstream provides an easy test example, I can test it later on.
+> diff --git a/pkgs/applications/emulators/box64/default.nix b/pkgs/applications/emulators/box64/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    cmake
+> +    python3
+> +  ];
+> +
+> +  cmakeFlags = [
+> +    "-DNOGIT=1"
+> +    "-DCMAKE_BUILD_TYPE=Release"
+
+`Release` is the default so it could be removed. If you'd prefer to leave it in case it's ever flipped to something else, please use [`cmakeBuildType`](https://github.com/NixOS/nixpkgs/blob/634141959076a8ab69ca2cca0f266852256d79ee/pkgs/development/tools/build-managers/cmake/setup-hook.sh#L107):
+
+```suggestion
+  cmakeBuildType = "Release";
+  
+  cmakeFlags = [
+    "-DNOGIT=1"
+```
