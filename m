@@ -1,29 +1,19 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua: fix on darwin by using makeBinaryWrapper
-Date: Sun, 22 May 2022 22:12:06 +0000
-Message-ID: <172749.c1133997561@nixpkgs.nixlore.dev>
-In-Reply-To: <172749@nixpkgs.nixlore.dev>
-References: <172749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nvidia-open: init at 515.43.04
+Date: Mon, 23 May 2022 08:52:31 +0000
+Message-ID: <172660.c1134379205@nixpkgs.nixlore.dev>
+In-Reply-To: <172660@nixpkgs.nixlore.dev>
+References: <172660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172749#issuecomment-1133997561
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172660#issuecomment-1134379205
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see what's happening now: stripping binaries invalidates the signature (see https://github.com/NixOS/nixpkgs/pull/105026#discussion_r568593017). This is supposed to be avoided by having a [wrapped version of `strip`](https://github.com/NixOS/nixpkgs/blob/130bff590ed8266c39a44e3944fd30e28897a8b3/pkgs/build-support/bintools-wrapper/default.nix#L373-L389) that recreates the signature, but that wrapped version lives in `cc`, and `cctools` contains the non-wrapped version.
+I wanted to try out this PR, but found out that the open drivers only work for Turing and Ampere cards (GTX 1650 and above plus all of the RTX cards). With my GTX 1080 my desktop environment fails to launch and dmesg says that the card is not supported.
 
-Indeed, in a [previous build](https://hydra.nixos.org/build/176001406/log) of `coq` we can see this:
+Those cards are supported because because they have a GPU System Processor (GSP) on board to do parts of the hardware initialization, so this driver likely really cannot work for older cards.
 
-```
-strip is /nix/store/qlicbgwj6mddbcdcfsqqp7g5fq3rphd1-clang-wrapper-11.1.0/bin/strip
-```
-
-whereas in the [current build](https://hydra.nixos.org/build/177590768/nixlog/2), it's
-
-```
-strip is /nix/store/bi8ya5scc3305x4wa4nay5gmvriq4pxv-cctools-port-949.0.1/bin/strip
-```
-
-I am now convinced that https://github.com/NixOS/nixpkgs/pull/174038 fixes this.
+EDIT: Just adding this info here so others can determine if they can test this PR with their GPU.
