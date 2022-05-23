@@ -1,15 +1,24 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: 6.3 -> 6.3-p20220507
-Date: Mon, 23 May 2022 20:46:22 +0000
-Message-ID: <172734.c1135122472@nixpkgs.nixlore.dev>
-In-Reply-To: <172734@nixpkgs.nixlore.dev>
-References: <172734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/plasma5: reduce overlapping withs
+Date: Mon, 23 May 2022 20:47:48 +0000
+Message-ID: <172777.rc879853744@nixpkgs.nixlore.dev>
+In-Reply-To: <172777.rc878848623@nixpkgs.nixlore.dev>
+References: <172777@nixpkgs.nixlore.dev> <172777.rc878848623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172734#issuecomment-1135122472
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172777#discussion_r879853744
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #174186 for `staging-22.05`.
+> diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+> @@ -455,8 +454,7 @@ in
+>        services.xserver.displayManager.defaultSession = mkDefault "plasma";
+>  
+>        environment.systemPackages =
+> -        with libsForQt5;
+> -        with plasma5; with kdeGear; with kdeFrameworks;
+> +        with plasma5; with kdeFrameworks;
+
+Check ci sandro
