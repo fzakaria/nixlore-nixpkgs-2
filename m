@@ -1,42 +1,61 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] github-runner: 2.291.1 -> 2.292.0
-Date: Mon, 23 May 2022 15:55:59 +0000
-Message-ID: <174138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] github-runner: 2.291.1 -> 2.292.0
+Date: Mon, 23 May 2022 15:56:00 +0000
+Message-ID: <174138.patch.36fbecf10917@nixpkgs.nixlore.dev>
+In-Reply-To: <174138@nixpkgs.nixlore.dev>
+References: <174138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174138/commits/36fbecf10917959e538a81512684510d1efe94b0
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-release notes: https://github.com/actions/runner/releases/tag/v2.292.0
-diff: https://github.com/actions/runner/compare/v2.291.1...v2.292.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174138
-base-commit: 4b2827e6a180274a4df35f0754cc6353ca853998
+ .../tools/continuous-integration/github-runner/default.nix  | 6 +++---
+ .../github-runner/patches/dir-proj.patch                    | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+index abd77dd1f4ae..8718cd8dc80a 100644
+--- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+@@ -46,13 +46,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "github-runner";
+-  version = "2.291.1";
++  version = "2.292.0";
+ 
+   src = fetchFromGitHub {
+     owner = "actions";
+     repo = "runner";
+     rev = "v${version}";
+-    hash = "sha256-0Eijq2vXY+Y2g3bhEhIGnFxTCLXpw7k3iXpgj3x8nL4=";
++    hash = "sha256-vmHUu4coAxFLfi+G4xLjy3+LzFnmGllhWhCXcWuDQnc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -85,7 +85,7 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     # Relax the version requirement
+     substituteInPlace src/global.json \
+-      --replace '6.0.100' '${dotnetSdk.version}'
++      --replace '6.0.300' '${dotnetSdk.version}'
+ 
+     # Disable specific tests
+     substituteInPlace src/dir.proj \
+diff --git a/pkgs/development/tools/continuous-integration/github-runner/patches/dir-proj.patch b/pkgs/development/tools/continuous-integration/github-runner/patches/dir-proj.patch
+index 9a75b12544a8..2bfda30e3244 100644
+--- a/pkgs/development/tools/continuous-integration/github-runner/patches/dir-proj.patch
++++ b/pkgs/development/tools/continuous-integration/github-runner/patches/dir-proj.patch
+@@ -35,7 +35,7 @@ index 1c91e0c..8b27d3f 100644
+  
+      <Target Name="Test" DependsOnTargets="GenerateConstant">
+ -        <Exec Command="dotnet build Test/Test.csproj -c $(BUILDCONFIG) /p:PackageRuntime=$(PackageRuntime)" ConsoleToMSBuild="true" />
+--        <Exec Command="dotnet test Test/Test.csproj --no-build --logger:trx" ConsoleToMSBuild="true" />
++-        <Exec Command="dotnet test Test/Test.csproj -c $(BUILDCONFIG) --no-build --logger:trx" ConsoleToMSBuild="true" />
+ +        <Exec Command="dotnet build Test/Test.csproj --no-restore -c $(BUILDCONFIG) /p:PackageRuntime=$(PackageRuntime)" ConsoleToMSBuild="true" />
+ +        <Exec Command="dotnet test Test/Test.csproj --no-restore --no-build --logger:trx" ConsoleToMSBuild="true" />
+      </Target>
