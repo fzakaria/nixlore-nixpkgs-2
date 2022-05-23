@@ -1,54 +1,46 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_unibilium:_20190811_=E2=86=92_2.1.1,_fix_cross-comp?= =?utf-8?q?ilation?=
-Date: Mon, 23 May 2022 00:23:54 +0000
-Message-ID: <174060.patch.305b8d473edf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libtermkey: fix cross-compilation
+Date: Mon, 23 May 2022 00:23:55 +0000
+Message-ID: <174060.patch.9608aebcca8f@nixpkgs.nixlore.dev>
 In-Reply-To: <174060@nixpkgs.nixlore.dev>
 References: <174060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174060/commits/305b8d473edfe2ba52bc2deddb89013d38609dc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174060/commits/9608aebcca8fa8f0424547f6e41c75fd9e0320fe
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/unibilium/default.nix            | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/development/libraries/libtermkey/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/unibilium/default.nix b/pkgs/development/libraries/unibilium/default.nix
-index f5fd4f82bae2..332b2deddf78 100644
---- a/pkgs/development/libraries/unibilium/default.nix
-+++ b/pkgs/development/libraries/unibilium/default.nix
-@@ -1,22 +1,22 @@
- { stdenv, lib, fetchFromGitHub, libtool, pkg-config, perl, ncurses }:
+diff --git a/pkgs/development/libraries/libtermkey/default.nix b/pkgs/development/libraries/libtermkey/default.nix
+index 9779ad6b9e5f..a96baf0d9f3e 100644
+--- a/pkgs/development/libraries/libtermkey/default.nix
++++ b/pkgs/development/libraries/libtermkey/default.nix
+@@ -2,7 +2,6 @@
  
  stdenv.mkDerivation rec {
--  pname = "unibilium-unstable";
+   pname = "libtermkey";
 -
--  version = "20190811";
-+  pname = "unibilium";
-+  version = "2.1.1";
+   version = "0.22";
  
-   src = fetchFromGitHub {
-     owner = "neovim";
-     repo = "unibilium";
--    rev = "92d929fabaf94ea4feb48149bbc3bbea77c4fab0";
--    sha256 = "1l8p3fpdymba62x1f5d990v72z3m5f5g2yf505g0rlf2ysc5r1di";
-+    rev = "v${version}";
-+    sha256 = "sha256-A/WECvma7u/Mmecvzi0cP168dt4v+zwC8CiFBkqWezA=";
+   src = fetchzip {
+@@ -10,12 +9,13 @@ stdenv.mkDerivation rec {
+     sha256 = "02dks6bj7n23lj005yq41azf95wh3hapmgc2lzyh12vigkjh67rg";
    };
  
 -  makeFlags = [ "PREFIX=$(out)" ]
 -    ++ lib.optional stdenv.isDarwin "LIBTOOL=${libtool}/bin/libtool";
 +  makeFlags = [ "PREFIX=$(out)" "LIBTOOL=${libtool}/bin/libtool" ];
-+
+ 
+   nativeBuildInputs = [ libtool pkg-config ];
+   buildInputs = [ ncurses unibilium ];
+ 
 +  strictDeps = true;
- 
--  nativeBuildInputs = [ pkg-config perl ];
--  buildInputs = [ libtool ncurses ];
-+  nativeBuildInputs = [ pkg-config perl libtool ];
-+  buildInputs = [ ncurses ];
- 
++
    meta = with lib; {
-     description = "A very basic terminfo library";
+     description = "Terminal keypress reading library";
+     homepage = "http://www.leonerd.org.uk/code/libtermkey";
