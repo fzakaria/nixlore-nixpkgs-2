@@ -1,15 +1,19 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s3bro: remove use_2to3
-Date: Mon, 23 May 2022 21:29:33 +0000
-Message-ID: <174148.merged.1653341373@nixpkgs.nixlore.dev>
-In-Reply-To: <174148@nixpkgs.nixlore.dev>
-References: <174148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mlflow: 1.25.1 -> 1.26.0
+Date: Mon, 23 May 2022 21:30:08 +0000
+Message-ID: <174144.r982367068@nixpkgs.nixlore.dev>
+In-Reply-To: <174144@nixpkgs.nixlore.dev>
+References: <174144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174144#pullrequestreview-982367068
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c7d71d90e7d715847809a65fa2463c668e58ab3.
+Approved.
+
+`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
