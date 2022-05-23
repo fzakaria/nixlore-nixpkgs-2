@@ -1,29 +1,19 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vulkan-tools: enable support for Darwin
-Date: Mon, 23 May 2022 12:29:16 +0000
-Message-ID: <169379.c1134613635@nixpkgs.nixlore.dev>
-In-Reply-To: <169379@nixpkgs.nixlore.dev>
-References: <169379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apko: init at 0.3.3
+Date: Mon, 23 May 2022 14:25:21 +0000
+Message-ID: <169312.r981862443@nixpkgs.nixlore.dev>
+In-Reply-To: <169312@nixpkgs.nixlore.dev>
+References: <169312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169379#issuecomment-1134613635
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169312#pullrequestreview-981862443
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 169379` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages failed to build:
+LGTM. Sorry about delay.
 
-- ddnet
-- google-amber
-- libplacebo
-- wgpu-utils
-
-  4 packages built:
-
-- ncnn
-- realesrgan-ncnn-vulkan
-- vulkan-loader
-- vulkan-tools
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
