@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2022-05-18 - last for 22.05
-Date: Mon, 23 May 2022 18:06:43 +0000
-Message-ID: <173605.closed.1653329203@nixpkgs.nixlore.dev>
-In-Reply-To: <173605@nixpkgs.nixlore.dev>
-References: <173605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39: 3.9.12 -> 3.9.13
+Date: Mon, 23 May 2022 18:16:02 +0000
+Message-ID: <174005.c1134990138@nixpkgs.nixlore.dev>
+In-Reply-To: <174005@nixpkgs.nixlore.dev>
+References: <174005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173605
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174005#issuecomment-1134990138
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The process '/usr/bin/git' failed with exit code 1
