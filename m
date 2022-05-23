@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mips64el support
-Date: Mon, 23 May 2022 05:22:08 +0000
-Message-ID: <161158.c1134194925@nixpkgs.nixlore.dev>
-In-Reply-To: <161158@nixpkgs.nixlore.dev>
-References: <161158@nixpkgs.nixlore.dev>
+Subject: Re: dotnet-ef
+Date: Mon, 23 May 2022 07:14:55 +0000
+Message-ID: <161332.c1134273858@nixpkgs.nixlore.dev>
+In-Reply-To: <161332@nixpkgs.nixlore.dev>
+References: <161332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161158#issuecomment-1134194925
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161332#issuecomment-1134273858
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/packages-marked-as-broken-should-come-with-an-explanation/19187/26
+Is it necessary to package it in Nix? [Installing it as dotnet tool](https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-tool-install) works fine.
