@@ -1,87 +1,71 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/22] python310Packages.fastparquet: add optional dependency
-Date: Mon, 23 May 2022 10:43:20 +0000
-Message-ID: <174098.patch.e3d05590f447@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/22] python310Packages.s3fs: disable on older Python releases
+Date: Mon, 23 May 2022 10:43:21 +0000
+Message-ID: <174098.patch.2fd020dcc86f@nixpkgs.nixlore.dev>
 In-Reply-To: <174098@nixpkgs.nixlore.dev>
 References: <174098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174098/commits/e3d05590f4474dd2207a7af42030256b6380cda4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174098/commits/2fd020dcc86fc8c62925baca6124cd4ac0c68929
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fastparquet/default.nix    | 32 ++++++++++++++++---
- 1 file changed, 28 insertions(+), 4 deletions(-)
+ .../python-modules/s3fs/default.nix           | 20 +++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fastparquet/default.nix b/pkgs/development/python-modules/fastparquet/default.nix
-index 30aa6a2ab764..e11aac39f7e6 100644
---- a/pkgs/development/python-modules/fastparquet/default.nix
-+++ b/pkgs/development/python-modules/fastparquet/default.nix
-@@ -8,28 +8,50 @@
- , cramjam
+diff --git a/pkgs/development/python-modules/s3fs/default.nix b/pkgs/development/python-modules/s3fs/default.nix
+index 10e2c3b51608..18332b234154 100644
+--- a/pkgs/development/python-modules/s3fs/default.nix
++++ b/pkgs/development/python-modules/s3fs/default.nix
+@@ -1,19 +1,24 @@
+-{ stdenv
+-, lib
++{ lib
++, stdenv
++, aiobotocore
++, aiohttp
+ , buildPythonPackage
+-, fetchPypi
+ , docutils
+-, aiobotocore
++, fetchPypi
  , fsspec
- , thrift
-+, python-lzo
- , pytestCheckHook
 +, pythonOlder
  }:
  
  buildPythonPackage rec {
-   pname = "fastparquet";
-   version = "0.8.1";
+   pname = "s3fs";
+   version = "2022.5.0";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
  
-   src = fetchFromGitHub {
-     owner = "dask";
-     repo = pname;
-     rev = version;
--    sha256 = "05qb4nz87p9vnrdsyl25hdp5sj35lki64gjza5dahc89fwfdnsmd";
-+    hash = "sha256-rWrbHHcJMahaUV8+YuKkZUhdboNFUK9btjvdg74lCxc=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-tAo8v6+Ay6uvDjMjMRF8ysaSkO/aw0cYT7OrYAP3BGU=";
++    hash = "sha256-tAo8v6+Ay6uvDjMjMRF8ysaSkO/aw0cYT7OrYAP3BGU=";
    };
  
-+  propagatedBuildInputs = [
-+    cramjam
-+    fsspec
-+    numba
-+    numpy
-+    pandas
-+    thrift
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    lzo = [
-+      python-lzo
-+    ];
-+  };
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-   postPatch = ''
-     substituteInPlace setup.py \
-       --replace "'pytest-runner'," "" \
-       --replace "oldest-supported-numpy" "numpy"
-   '';
+   buildInputs = [
+@@ -22,6 +27,7 @@ buildPythonPackage rec {
  
--  propagatedBuildInputs = [ cramjam fsspec numba numpy pandas thrift ];
--  checkInputs = [ pytestCheckHook ];
+   propagatedBuildInputs = [
+     aiobotocore
++    aiohttp
+     fsspec
+   ];
  
-   # Workaround https://github.com/NixOS/nixpkgs/issues/123561
-   preCheck = ''
-@@ -43,7 +65,9 @@ buildPythonPackage rec {
-     rm "$fastparquet_test"
-   '';
+@@ -30,7 +36,9 @@ buildPythonPackage rec {
+   # pythonPackages.
+   doCheck = false;
  
--  pythonImportsCheck = [ "fastparquet" ];
+-  pythonImportsCheck = [ "s3fs" ];
 +  pythonImportsCheck = [
-+    "fastparquet"
++    "s3fs"
 +  ];
  
    meta = with lib; {
-     description = "A python implementation of the parquet format";
+     broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
