@@ -1,59 +1,45 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/plymouth: Fix non-systemd initrd boot
-Date: Mon, 23 May 2022 09:18:32 +0000
-Message-ID: <174090.patch.2cc4bf942722@nixpkgs.nixlore.dev>
-In-Reply-To: <174090@nixpkgs.nixlore.dev>
-References: <174090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_latest: 5.17.9 -> 5.18
+Date: Mon, 23 May 2022 09:24:33 +0000
+Message-ID: <174091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174090/commits/2cc4bf9427221753e1147b71b352a5a2c23a1ad6
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174091
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/plymouth.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
-index 8b57cae3c40d..59037d4e6b4d 100644
---- a/nixos/modules/system/boot/plymouth.nix
-+++ b/nixos/modules/system/boot/plymouth.nix
-@@ -282,18 +282,18 @@ in
-       EOF
-     '';
- 
--    boot.initrd.extraUtilsCommandsTest = mkIf (!config.boot.initrd.enable) ''
-+    boot.initrd.extraUtilsCommandsTest = mkIf (!config.boot.initrd.systemd.enable) ''
-       $out/bin/plymouthd --help >/dev/null
-       $out/bin/plymouth --help >/dev/null
-     '';
- 
--    boot.initrd.extraUdevRulesCommands = mkIf (!config.boot.initrd.enable) ''
-+    boot.initrd.extraUdevRulesCommands = mkIf (!config.boot.initrd.systemd.enable) ''
-       cp ${config.systemd.package}/lib/udev/rules.d/{70-uaccess,71-seat}.rules $out
-       sed -i '/loginctl/d' $out/71-seat.rules
-     '';
- 
-     # We use `mkAfter` to ensure that LUKS password prompt would be shown earlier than the splash screen.
--    boot.initrd.preLVMCommands = mkIf (!config.boot.initrd.enable) (mkAfter ''
-+    boot.initrd.preLVMCommands = mkIf (!config.boot.initrd.systemd.enable) (mkAfter ''
-       mkdir -p /etc/plymouth
-       mkdir -p /run/plymouth
-       ln -s ${configFile} /etc/plymouth/plymouthd.conf
-@@ -307,12 +307,12 @@ in
-       plymouth show-splash
-     '');
- 
--    boot.initrd.postMountCommands = mkIf (!config.boot.initrd.enable) ''
-+    boot.initrd.postMountCommands = mkIf (!config.boot.initrd.systemd.enable) ''
-       plymouth update-root-fs --new-root-dir="$targetRoot"
-     '';
- 
-     # `mkBefore` to ensure that any custom prompts would be visible.
--    boot.initrd.preFailCommands = mkIf (!config.boot.initrd.enable) (mkBefore ''
-+    boot.initrd.preFailCommands = mkIf (!config.boot.initrd.systemd.enable) (mkBefore ''
-       plymouth quit --wait
-     '');
- 
+NSFD_V3 is now always enabled, and enabling debug info now requires selecting a DWARF version instead of just setting DEBUG_INFO=y.
+
+I'm doing some further work to update some out-of-tree modules, mark others as broken, etc. (see my last few PRs), but will not be blocking this PR for anything out-of-tree.
+
+Fixes https://github.com/NixOS/nixpkgs/issues/174480.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174091
+base-commit: ad532c1d80c5a78804894a5db3fcca5dfd1d5851
