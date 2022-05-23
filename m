@@ -1,38 +1,32 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openrazer-daemon,linuxPackages.openrazer,python3.pkgs.openrazer: 3.1.0 -> 3.3.0
-Date: Mon, 23 May 2022 12:10:59 +0000
-Message-ID: <174104.patch.0828004641db@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linuxPackages.openrazer: enable parallel building
+Date: Mon, 23 May 2022 12:11:00 +0000
+Message-ID: <174104.patch.2cdd54c279b5@nixpkgs.nixlore.dev>
 In-Reply-To: <174104@nixpkgs.nixlore.dev>
 References: <174104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174104/commits/0828004641db1dc111f7d14004a7101626980e30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174104/commits/2cdd54c279b563fac6b658b35c214ab1936d7109
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the kernel module build with Linux 5.18.
+Tested at -j48.
 ---
- pkgs/development/python-modules/openrazer/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/openrazer/driver.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/openrazer/common.nix b/pkgs/development/python-modules/openrazer/common.nix
-index 5db17a83e8f3..df45918d74f4 100644
---- a/pkgs/development/python-modules/openrazer/common.nix
-+++ b/pkgs/development/python-modules/openrazer/common.nix
-@@ -1,12 +1,12 @@
- { lib
- , fetchFromGitHub
- }: rec {
--  version = "3.1.0";
-+  version = "3.3.0";
-   src = fetchFromGitHub {
-     owner = "openrazer";
-     repo = "openrazer";
-     rev = "v${version}";
--    sha256 = "133szhi0xsfbnjw47xbvyidflxd8fp7pv78vk5wf9s5ch3hpnvxs";
-+    sha256 = "1lw2cpj2xzwcsn5igrqj3f6m2v5n6zp1xa9vv3j9f9r2fbb48jcl";
-   };
-   meta = with lib; {
-     homepage = "https://openrazer.github.io/";
+diff --git a/pkgs/os-specific/linux/openrazer/driver.nix b/pkgs/os-specific/linux/openrazer/driver.nix
+index 2de63580ac33..f98fe5cfc743 100644
+--- a/pkgs/os-specific/linux/openrazer/driver.nix
++++ b/pkgs/os-specific/linux/openrazer/driver.nix
+@@ -41,6 +41,8 @@ stdenv.mkDerivation (common // {
+     runHook postInstall
+   '';
+ 
++  enableParallelBuilding = true;
++
+   meta = common.meta // {
+     description = "An entirely open source Linux driver that allows you to manage your Razer peripherals on GNU/Linux";
+     broken = kernel.kernelOlder "4.19";
