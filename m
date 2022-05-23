@@ -1,64 +1,41 @@
-From: "MaxSchlueter" <MaxSchlueter@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnome-keyring: unable to create new keyring
-Date: Mon, 23 May 2022 11:01:03 +0000
-Message-ID: <174099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sky: fix #157521
+Date: Mon, 23 May 2022 11:24:54 +0000
+Message-ID: <174100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174099
-X-GitHub-Login: MaxSchlueter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174100
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I'm unable to create a new keyring in Seahorse, I get a popup window with the following message:
+###### Description of changes
 
-**Couldn't add keyring**
-No such secret collection at path: /
+I missed to remove the sky error alias from aliases.nix
 
-### Steps To Reproduce
-Put the following in your system's configuration:
-```
-services = {
-  gnome.gnome-keyring.enable = true;
-};
+###### Things done
 
-programs = {
-  seahorse.enable = true;
-  dconf.enable = true;
-};
-```
-and try to create a new keyring using Seahorse.
-
-### Expected behavior
-The new keyring is created.
-
-### Additional context
-I couldn't unlock the Login keyring anymore, so I went ahead and deleted both `login.keyring` and `user.keystore` files from `~/.local/share/keyrings/` to try to create a new one that would hopefully fix my problem. The following lines show up in the journal when starting `gnome-keyring-daemon`:
-
-```
-dbus-daemon[2190]: [session uid=1000 pid=2190] Activating service name='org.gnome.keyring.SystemPrompter' requested by ':1.21' (uid=1000 pid=2206 comm="/nix/store/2hs8yxxl7gh1n94mni87kdfi7gyni0nk-gnome-" label="kernel")
-org.gnome.keyring.SystemPrompter[13654]: Unable to init server: Could not connect: Connection refused
-gcr-prompter[13654]: cannot open display: 
-dbus-daemon[2190]: [session uid=1000 pid=2190] Activated service 'org.gnome.keyring.SystemPrompter' failed: Process org.gnome.keyring.SystemPrompter exited with stat
-```
-
-### Notify maintainers
-@teams.gnome.members
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.117, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.5.0pre20211206_d1aaa7e`
- - channels(root): `"nixos-21.11pre301044.87807e64a5e, home-manager, nixos-hardware"`
- - channels(max): `""`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/174099
+GitHub: https://github.com/NixOS/nixpkgs/pull/174100
+base-commit: e69af2535c82ab9b85eea6dca1ceb435fee7bb2d
