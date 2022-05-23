@@ -1,15 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alexbakker" <alexbakker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Allow setting `gnome-keyring` components
-Date: Mon, 23 May 2022 15:07:22 +0000
-Message-ID: <166887.c1134795455@nixpkgs.nixlore.dev>
-In-Reply-To: <166887@nixpkgs.nixlore.dev>
-References: <166887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.flask_wtf: 1.0.0 -> 1.0.1
+Date: Mon, 23 May 2022 18:06:19 +0000
+Message-ID: <166778.r982173562@nixpkgs.nixlore.dev>
+In-Reply-To: <166778@nixpkgs.nixlore.dev>
+References: <166778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166887#issuecomment-1134795455
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166778#pullrequestreview-982173562
+X-GitHub-Login: alexbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is not started by systemd service but rather a convoluted combination of PAM module and autostart files. Upstream is working on splitting the modules to separate daemons controlled by systemd, see https://github.com/NixOS/nixpkgs/issues/140824 but it is not there yet.
+Approved.
+
+This looks good to me.
+
+@Mic92 Is there any chance that this can still be included for 22.05?
+
+Reviewed-by: alexbakker <alexbakker@users.noreply.github.com>
