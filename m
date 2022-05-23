@@ -1,45 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python39Packages.manticore: relax crytic-compile constraint
-Date: Mon, 23 May 2022 16:26:11 +0000
-Message-ID: <174143.patch.fd0441753147@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python39Packages.manticore: mark as broken on darwin
+Date: Mon, 23 May 2022 16:26:12 +0000
+Message-ID: <174143.patch.36ea50ffe5e9@nixpkgs.nixlore.dev>
 In-Reply-To: <174143@nixpkgs.nixlore.dev>
 References: <174143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174143/commits/fd044175314798d06d142089cd98c6d32e5d35d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174143/commits/36ea50ffe5e9882185874823405882157c45b5e8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/manticore/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/manticore/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/manticore/default.nix b/pkgs/development/python-modules/manticore/default.nix
-index 2e1bff7e21ef..e41edb488d27 100644
+index e41edb488d27..8b2be2626601 100644
 --- a/pkgs/development/python-modules/manticore/default.nix
 +++ b/pkgs/development/python-modules/manticore/default.nix
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     owner = "trailofbits";
-     repo = "manticore";
-     rev = version;
--    sha256 = "sha256-+17VBfAtkZZIi3SF5Num1Uqg3WjIpgbz3Jx65rD5zkM=";
-+    hash = "sha256-+17VBfAtkZZIi3SF5Num1Uqg3WjIpgbz3Jx65rD5zkM=";
+@@ -130,5 +130,7 @@ buildPythonPackage rec {
+     license = licenses.agpl3Only;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ arturcygan ];
++    # m.c.manticore:WARNING: Manticore is only supported on Linux. Proceed at your own risk!
++    broken = stdenv.isDarwin;
    };
- 
-   propagatedBuildInputs = [
-@@ -52,9 +52,11 @@ buildPythonPackage rec {
-     unicorn
-   ];
- 
--  # Python API is not used in the code, only z3 from PATH
-   postPatch = ''
--    sed -ie s/z3-solver// setup.py
-+    # Python API is not used in the code, only z3 from PATH
-+    substituteInPlace setup.py \
-+      --replace "z3-solver" "" \
-+      --replace "crytic-compile==0.2.2" "crytic-compile>=0.2.2"
-   '';
- 
-   checkInputs = [
+ }
