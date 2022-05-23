@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.custom-ca: fix meta evaluation
-Date: Mon, 23 May 2022 15:52:44 +0000
-Message-ID: <173996.merged.1653321164@nixpkgs.nixlore.dev>
-In-Reply-To: <173996@nixpkgs.nixlore.dev>
-References: <173996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkdisplayinfo: init at 0.1
+Date: Mon, 23 May 2022 16:00:32 +0000
+Message-ID: <173947.c1134859065@nixpkgs.nixlore.dev>
+In-Reply-To: <173947@nixpkgs.nixlore.dev>
+References: <173947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173996
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173947#issuecomment-1134859065
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c70995bae3ffc31956104595ee48eaafb8525f44.
+Done @gador , thanks for the review
