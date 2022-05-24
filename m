@@ -1,13 +1,13 @@
-From: "vobloeb" <vobloeb@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] e2fsprogs: patch for CVE-2022-1304
-Date: Tue, 24 May 2022 10:55:44 +0000
-Message-ID: <172815.rc880359378@nixpkgs.nixlore.dev>
-In-Reply-To: <172815.patch.49d0a5afdc03@nixpkgs.nixlore.dev>
-References: <172815@nixpkgs.nixlore.dev> <172815.patch.49d0a5afdc03@nixpkgs.nixlore.dev>
+Date: Tue, 24 May 2022 14:19:13 +0000
+Message-ID: <172815.rc880574279@nixpkgs.nixlore.dev>
+In-Reply-To: <172815.rc880359378@nixpkgs.nixlore.dev>
+References: <172815@nixpkgs.nixlore.dev> <172815.rc880359378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172815#discussion_r880359378
-X-GitHub-Login: vobloeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172815#discussion_r880574279
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 >        url = "https://raw.githubusercontent.com/void-linux/void-packages/9583597eb3e6e6b33f61dbc615d511ce030bc443/srcpkgs/e2fsprogs/patches/fix-glibcism.patch";
 
-The patch was applied when `stdenv.hostPlatform.libc != "glibc"` and now when `stdenv.hostPlatform.libc == "glibc"`
-
-You see, it was `if stdenv.hostPlatform.libc == "glibc" then null`
-and now
-`lib.optionals (stdenv.hostPlatform.libc == "glibc")`
+https://github.com/NixOS/nixpkgs/pull/174278
