@@ -1,19 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.0.1153 -> 2.0.1160
-Date: Tue, 24 May 2022 21:08:41 +0000
-Message-ID: <174316.c1136434271@nixpkgs.nixlore.dev>
-In-Reply-To: <174316@nixpkgs.nixlore.dev>
-References: <174316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] dump_syms: unstable-2022-05-05 -> 1.0.0
+Date: Tue, 24 May 2022 21:09:21 +0000
+Message-ID: <174320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174316#issuecomment-1136434271
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174320
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 174316` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.05`, triggered by a label in #174312.
 
-  1 package built:
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- checkov
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174320
+base-commit: d7cba8862e7bc29ebbbcc0bd972c0096e31f9a22
