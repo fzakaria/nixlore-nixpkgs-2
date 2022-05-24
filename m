@@ -1,15 +1,15 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: picom fails to start
-Date: Sun, 22 May 2022 15:55:04 +0000
-Message-ID: <136969.c1133924915@nixpkgs.nixlore.dev>
-In-Reply-To: <136969@nixpkgs.nixlore.dev>
-References: <136969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jigasi: init at 1.1-311-g3de47d0 + module
+Date: Tue, 24 May 2022 10:54:35 +0000
+Message-ID: <137003.c1135764439@nixpkgs.nixlore.dev>
+In-Reply-To: <137003@nixpkgs.nixlore.dev>
+References: <137003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136969#issuecomment-1133924915
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137003#issuecomment-1135764439
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've noticed that it happens a lot, when I have a mismatch between the nixpkg my picom was build from and the nixpkgs that the rest of my system uses. Like e.g. when I install picom from unstable because that has bugfixes but am still on 21.11.
+Marking as draft again in order to bring the jigasi package on par with the rest of the jitsi stack on master.
