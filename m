@@ -1,27 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "voidus" <voidus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hypnotix: init at 2.6
-Date: Tue, 24 May 2022 23:13:46 +0000
-Message-ID: <174080.rc881051311@nixpkgs.nixlore.dev>
-In-Reply-To: <174080.rc879074420@nixpkgs.nixlore.dev>
-References: <174080@nixpkgs.nixlore.dev> <174080.rc879074420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watson: patch fixing shell completion
+Date: Tue, 24 May 2022 23:14:51 +0000
+Message-ID: <174315.rc881051715@nixpkgs.nixlore.dev>
+In-Reply-To: <174315.rc881012417@nixpkgs.nixlore.dev>
+References: <174315@nixpkgs.nixlore.dev> <174315.rc881012417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174080#discussion_r881051311
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174315#discussion_r881051715
+X-GitHub-Login: voidus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/hypnotix/default.nix b/pkgs/applications/video/hypnotix/default.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out
-> +    cp -r usr/lib $out
-> +    cp -r usr/share $out
-> +
-> +    glib-compile-schemas $out/share/glib-2.0/schemas
+> diff --git a/pkgs/applications/office/watson/default.nix b/pkgs/applications/office/watson/default.nix
+> @@ -13,6 +13,10 @@ buildPythonApplication rec {
+>      sha256 = "sha256-/AASYeMkt18KPJljAjNPRYOpg/T5xuM10LJq4LrFD0g=";
+>    };
+>  
+> +  patches = [
+> +    ./fix-completions.patch # https://github.com/TailorDev/Watson/pull/473
 
-ping @SuperSandro2000
+I'm not sure what that is, but I will investigate.
+
+In related news, turns out there's some other issues with completion since they updated the click dependency, so I'll mark this WIP until I can look into it.
