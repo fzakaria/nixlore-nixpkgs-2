@@ -1,17 +1,17 @@
-From: "pborzenkov" <pborzenkov@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.NumberPhone: init at 3.8004
-Date: Tue, 24 May 2022 07:55:30 +0000
-Message-ID: <173741.c1135534904@nixpkgs.nixlore.dev>
-In-Reply-To: <173741@nixpkgs.nixlore.dev>
-References: <173741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] nextcloud: 22.2.7 -> 22.2.8, 23.0.4 -> 23.0.5, 24.0.0 -> 24.0.1
+Date: Tue, 24 May 2022 08:14:09 +0000
+Message-ID: <173878.r982783931@nixpkgs.nixlore.dev>
+In-Reply-To: <173878@nixpkgs.nixlore.dev>
+References: <173878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173741#issuecomment-1135534904
-X-GitHub-Login: pborzenkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173878#pullrequestreview-982783931
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> config.allowAliases = false
+Approved.
 
-Thanks! Didn't know about this option before. Will be more careful in the future.
+Reviewed-by: sugar700 <sugar700@users.noreply.github.com>
