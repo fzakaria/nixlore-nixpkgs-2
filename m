@@ -1,15 +1,38 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jami: 20211223.2.37be4c3 -> 20220503.1550.0f35faa
-Date: Tue, 24 May 2022 15:47:57 +0000
-Message-ID: <174275.c1136098633@nixpkgs.nixlore.dev>
-In-Reply-To: <174275@nixpkgs.nixlore.dev>
-References: <174275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wine{Unstable,Staging}: 7.8 -> 7.10
+Date: Tue, 24 May 2022 15:49:23 +0000
+Message-ID: <174195.c1136100201@nixpkgs.nixlore.dev>
+In-Reply-To: <174195@nixpkgs.nixlore.dev>
+References: <174195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174275#issuecomment-1136098633
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174195#issuecomment-1136100201
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao Will you fix the xkb problem along with the qt.conf?
+Result of `nixpkgs-review pr 174195` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  20 packages built:
+
+- grapejuice
+- lutris
+- lutris-free
+- lutris-unwrapped
+- pipelight
+- winbox
+- wine-staging (winePackages.stagingFull)
+- wine64Packages.staging
+- wine64Packages.stagingFull
+- wine64Packages.unstable
+- wine64Packages.unstableFull
+- winePackages.staging
+- winePackages.unstable
+- winePackages.unstableFull
+- wineWowPackages.staging
+- wineWowPackages.stagingFull
+- wineWowPackages.unstable
+- wineWowPackages.unstableFull
+- yabridge
+- yabridgectl
