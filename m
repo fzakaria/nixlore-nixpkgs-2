@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "waldheinz" <waldheinz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd-boot: fix systemd-boot-builder dowgrade to fail
-Date: Tue, 24 May 2022 19:21:01 +0000
-Message-ID: <172849.rc880870670@nixpkgs.nixlore.dev>
-In-Reply-To: <172849.patch.a30de3b849bb@nixpkgs.nixlore.dev>
-References: <172849@nixpkgs.nixlore.dev> <172849.patch.a30de3b849bb@nixpkgs.nixlore.dev>
+Date: Tue, 24 May 2022 19:32:44 +0000
+Message-ID: <172849.rc880879968@nixpkgs.nixlore.dev>
+In-Reply-To: <172849.rc880870670@nixpkgs.nixlore.dev>
+References: <172849@nixpkgs.nixlore.dev> <172849.rc880870670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172849#discussion_r880870670
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172849#discussion_r880879968
+X-GitHub-Login: waldheinz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    if len_from < len_to:
 > +        return False
 
-The type hint is wrong if we return a boolean here.
+Dang, sure, I'll fix it when I have a keyboard in front of me.
