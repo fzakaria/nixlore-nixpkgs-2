@@ -1,15 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e2fsprogs: apply patch unconditionally
-Date: Tue, 24 May 2022 22:47:49 +0000
-Message-ID: <174278.c1136500677@nixpkgs.nixlore.dev>
-In-Reply-To: <174278@nixpkgs.nixlore.dev>
-References: <174278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] e2fsprogs: apply patch unconditionally
+Date: Tue, 24 May 2022 22:47:56 +0000
+Message-ID: <174340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174278#issuecomment-1136500677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174340
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #174339 for `release-21.11`.
+Bot-based backport to `release-22.05`, triggered by a label in #174278.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174340
+base-commit: 34558594761880c09355009be70352de0bf28443
