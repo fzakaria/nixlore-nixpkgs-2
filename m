@@ -1,12 +1,12 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_gpsbabel:_1.7.0_=E2=86=92_1.8.0?=
-Date: Tue, 24 May 2022 19:43:58 +0000
-Message-ID: <174284.rc880888638@nixpkgs.nixlore.dev>
+Date: Tue, 24 May 2022 19:53:57 +0000
+Message-ID: <174284.rc880895933@nixpkgs.nixlore.dev>
 In-Reply-To: <174284.rc880873538@nixpkgs.nixlore.dev>
 References: <174284@nixpkgs.nixlore.dev> <174284.rc880873538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174284#discussion_r880888638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174284#discussion_r880895933
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +, withMapPreview ? (!stdenv.isDarwin), qtwebengine
 > +, withDoc ? false, docbook_xml_dtd_45, docbook_xsl, expat, fop, libxml2, libxslt, perl
 
-Without the ability to turn the build of the docs off, architectures with a broken docs dependency would also lose this package.
+Though agreed the docs should have a separate output
