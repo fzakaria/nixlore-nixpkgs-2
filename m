@@ -1,82 +1,36 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] archivy: simplify expression
-Date: Tue, 24 May 2022 04:06:19 +0000
-Message-ID: <174227.patch.a8a0313b98e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.wtforms: normalize pname
+Date: Tue, 24 May 2022 04:06:20 +0000
+Message-ID: <174227.patch.9ce5e3220a0e@nixpkgs.nixlore.dev>
 In-Reply-To: <174227@nixpkgs.nixlore.dev>
 References: <174227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174227/commits/a8a0313b98e4fd10503513a00afdf749773630fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174227/commits/9ce5e3220a0eac911821de3c353dbc6b8253780d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/archivy/default.nix | 26 ++++------------------
- pkgs/top-level/all-packages.nix            |  2 +-
- 2 files changed, 5 insertions(+), 23 deletions(-)
+ pkgs/development/python-modules/wtforms/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/archivy/default.nix b/pkgs/applications/misc/archivy/default.nix
-index c2cf561524fe..0cb90ce16725 100644
---- a/pkgs/applications/misc/archivy/default.nix
-+++ b/pkgs/applications/misc/archivy/default.nix
-@@ -1,41 +1,23 @@
- { lib
- , stdenv
- , python3
--, fetchPypi
- }:
+diff --git a/pkgs/development/python-modules/wtforms/default.nix b/pkgs/development/python-modules/wtforms/default.nix
+index 95f9d2df65cc..c6a3ecf2088a 100644
+--- a/pkgs/development/python-modules/wtforms/default.nix
++++ b/pkgs/development/python-modules/wtforms/default.nix
+@@ -9,10 +9,11 @@
  
- let
--  defaultOverrides = [
--    (self: super: {
-+  py = python3.override {
-+    packageOverrides = self: super: {
-       wtforms = super.wtforms.overridePythonAttrs (oldAttrs: rec {
-         version = "2.3.1";
--        pname = "WTForms";
+ buildPythonPackage rec {
+   version = "3.0.1";
+-  pname = "WTForms";
++  pname = "wtforms";
  
--        src = super.fetchPypi {
--          inherit pname version;
-+        src = oldAttrs.src.override {
-+          inherit version;
-           sha256 = "sha256-hhoTs65SHWcA2sOydxlwvTVKY7pwQ+zDqCtSiFlqGXI=";
-         };
- 
-         doCheck = false;
-       });
--    })
--  ];
--
--  mkOverride = attrname: version: sha256:
--    self: super: {
--      ${attrname} = super.${attrname}.overridePythonAttrs (oldAttrs: {
--        inherit version;
--        src = oldAttrs.src.override {
--          inherit version sha256;
--        };
--      });
-     };
--
--  py = python3.override {
--    # Put packageOverrides at the start so they are applied after defaultOverrides
--    packageOverrides = lib.foldr lib.composeExtensions (self: super: { }) defaultOverrides;
+   src = fetchPypi {
+-    inherit pname version;
++    pname = "WTForms";
++    inherit version;
+     sha256 = "1g654ghavds387hqxmhg9s8x222x89wbq1ggzxbsyn6x2axindbb";
    };
--
- in
- with py.pkgs;
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dc5b53ab2925..4113d4cd97e3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1736,7 +1736,7 @@ with pkgs;
- 
-   archivemount = callPackage ../tools/filesystems/archivemount { };
- 
--  archivy = python3Packages.callPackage ../applications/misc/archivy { };
-+  archivy = callPackage ../applications/misc/archivy { };
- 
-   arandr = callPackage ../tools/X11/arandr { };
  
