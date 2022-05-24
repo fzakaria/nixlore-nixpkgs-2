@@ -1,44 +1,40 @@
-From: "Simon Kohlmeyer" <simon.kohlmeyer@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] watson: patch fixing shell completion
-Date: Tue, 24 May 2022 20:42:32 +0000
-Message-ID: <174315.patch.7850afe2b4e0@nixpkgs.nixlore.dev>
-In-Reply-To: <174315@nixpkgs.nixlore.dev>
-References: <174315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] checkov: 2.0.1153 -> 2.0.1160
+Date: Tue, 24 May 2022 20:51:53 +0000
+Message-ID: <174316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174315/commits/7850afe2b4e05265afb929b2586aeb5a5280b1c6
-X-GitHub-Login: voidus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174316
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/watson/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+###### Description of changes
+https://github.com/bridgecrewio/checkov/releases
 
-diff --git a/pkgs/applications/office/watson/default.nix b/pkgs/applications/office/watson/default.nix
-index eb3f5496522e..a1a6fd333057 100644
---- a/pkgs/applications/office/watson/default.nix
-+++ b/pkgs/applications/office/watson/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, python3, installShellFiles }:
-+{ lib, fetchFromGitHub, python3, installShellFiles, fetchpatch }:
- 
- with python3.pkgs;
- 
-@@ -13,6 +13,15 @@ buildPythonApplication rec {
-     sha256 = "sha256-/AASYeMkt18KPJljAjNPRYOpg/T5xuM10LJq4LrFD0g=";
-   };
- 
-+  patches = [
-+    # https://github.com/TailorDev/Watson/pull/473
-+    (fetchpatch {
-+      name = "fix-completion.patch";
-+      url = "https://github.com/TailorDev/Watson/commit/43ad061a981eb401c161266f497e34df891a5038.patch";
-+      sha256 = "sha256-v8/asP1wooHKjyy9XXB4Rtf6x+qmGDHpRoHEne/ZCxc=";
-+    })
-+  ];
-+
-   postInstall = ''
-     installShellCompletion --bash --name watson watson.completion
-     installShellCompletion --zsh --name _watson watson.zsh-completion
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174316
+base-commit: 89893d4497a4375b26d4261e7ed3653badf87b3b
