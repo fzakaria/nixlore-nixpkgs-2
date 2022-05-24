@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python310Packages.djangorestframework:_3.12.4_-?= =?utf-8?q?>_3.13.1,_enable_tests=E2=80=A6?=
-Date: Tue, 24 May 2022 16:16:25 +0000
-Message-ID: <173586.merged.1653408985@nixpkgs.nixlore.dev>
-In-Reply-To: <173586@nixpkgs.nixlore.dev>
-References: <173586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lastpass-cli: fix build for -fno-common toolchains
+Date: Tue, 24 May 2022 16:57:25 +0000
+Message-ID: <173869.merged.1653411445@nixpkgs.nixlore.dev>
+In-Reply-To: <173869@nixpkgs.nixlore.dev>
+References: <173869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173586
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173869
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05c89fa88e4f7261417372e6b4e7e7b21b19e0e4.
+Merged into master as bbdaa91580b3df232b4aca4b3afb2b3df837951e.
