@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systeroid: init at 0.1.1
-Date: Tue, 24 May 2022 12:45:50 +0000
-Message-ID: <173806.merged.1653396350@nixpkgs.nixlore.dev>
-In-Reply-To: <173806@nixpkgs.nixlore.dev>
-References: <173806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib: add strings.toIntBase10 to parse zero-padded strings
+Date: Tue, 24 May 2022 13:05:01 +0000
+Message-ID: <173949.r983175685@nixpkgs.nixlore.dev>
+In-Reply-To: <173949@nixpkgs.nixlore.dev>
+References: <173949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173806
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173949#pullrequestreview-983175685
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7cd9d20c462fb86e8119d6e4181add65c014b75.
+Approved.
+
+Reviewed-by: hqurve <hqurve@users.noreply.github.com>
