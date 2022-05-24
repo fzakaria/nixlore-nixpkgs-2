@@ -1,39 +1,70 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] megatools: 1.10.3 -> 1.11.0
-Date: Tue, 24 May 2022 00:27:07 +0000
-Message-ID: <174213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] megatools: fmt
+Date: Tue, 24 May 2022 00:27:08 +0000
+Message-ID: <174213.patch.e8fd232f42c8@nixpkgs.nixlore.dev>
+In-Reply-To: <174213@nixpkgs.nixlore.dev>
+References: <174213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174213/commits/e8fd232f42c8aab7d87619000595a43837b3cbc1
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174213
-base-commit: 72a2c11e15c431a0f4e7c0c1008e6adc15e59e5c
+ pkgs/tools/networking/megatools/default.nix | 36 +++++++++++++++++----
+ 1 file changed, 30 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/networking/megatools/default.nix b/pkgs/tools/networking/megatools/default.nix
+index ac37e93c7360..1e6227359755 100644
+--- a/pkgs/tools/networking/megatools/default.nix
++++ b/pkgs/tools/networking/megatools/default.nix
+@@ -1,5 +1,19 @@
+-{ lib, stdenv, fetchgit, autoreconfHook, pkg-config, glib, fuse, curl, glib-networking
+-, asciidoc, libxml2, docbook_xsl, docbook_xml_dtd_45, libxslt, wrapGAppsNoGuiHook }:
++{ lib
++, stdenv
++, fetchgit
++, autoreconfHook
++, pkg-config
++, glib
++, fuse
++, curl
++, glib-networking
++, asciidoc
++, libxml2
++, docbook_xsl
++, docbook_xml_dtd_45
++, libxslt
++, wrapGAppsNoGuiHook
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "megatools";
+@@ -12,11 +26,21 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [
+-    autoreconfHook pkg-config wrapGAppsNoGuiHook asciidoc libxml2
+-    docbook_xsl docbook_xml_dtd_45 libxslt
++    asciidoc
++    autoreconfHook
++    docbook_xml_dtd_45
++    docbook_xsl
++    libxml2
++    libxslt
++    pkg-config
++    wrapGAppsNoGuiHook
+   ];
+-  buildInputs = [ glib glib-networking curl ]
+-  ++ lib.optionals stdenv.isLinux [ fuse ];
++
++  buildInputs = [
++    curl
++    glib
++    glib-networking
++  ] ++ lib.optionals stdenv.isLinux [ fuse ];
+ 
+   enableParallelBuilding = true;
+ 
