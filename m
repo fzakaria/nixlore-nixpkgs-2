@@ -1,15 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "MatthiasBenaets" <MatthiasBenaets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkYarnPackage: EACCES: permission denied, unlink '/nix/store/...
-Date: Tue, 24 May 2022 11:03:59 +0000
-Message-ID: <174114.c1135772536@nixpkgs.nixlore.dev>
-In-Reply-To: <174114@nixpkgs.nixlore.dev>
-References: <174114@nixpkgs.nixlore.dev>
+Subject: Package request: new-lg4ff
+Date: Tue, 24 May 2022 11:09:45 +0000
+Message-ID: <174265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174114#issuecomment-1135772536
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174265
+X-GitHub-Login: MatthiasBenaets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that offers no hints, see the upstream issue.
+**Project description**
+Improved Linux module driver for Logitech driving wheels.
+With this module, it is possible to make use of force feedback with the connected peripherals, something that hid-logitech does not have.
+
+**Metadata**
+
+* homepage URL: https://github.com/berarma/new-lg4ff
+* source URL: https://github.com/berarma/new-lg4ff
+* license: gpl2
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/174265
