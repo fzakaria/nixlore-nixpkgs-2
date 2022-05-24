@@ -1,48 +1,32 @@
-From: "marsupialgutz" <mars@possums.xyz>
+From: "Mars" <mars@possums.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/25] Removed unneeded things
-Date: Tue, 24 May 2022 00:38:35 +0000
-Message-ID: <174215.patch.392ad989c105@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/25] Update pkgs/applications/window-managers/i3/rounded.nix
+Date: Tue, 24 May 2022 00:38:36 +0000
+Message-ID: <174215.patch.364d5c811177@nixpkgs.nixlore.dev>
 In-Reply-To: <174215@nixpkgs.nixlore.dev>
 References: <174215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174215/commits/392ad989c10551cc73f092774595ec2dc9119000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174215/commits/364d5c8111778ac6406d0e21c1ec3566d3e76102
 X-GitHub-Login: xorwyrm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- nixos/doc/manual/from_md/release-notes/rl-2205.section.xml | 5 -----
- nixos/doc/manual/release-notes/rl-2205.section.md          | 2 --
- 2 files changed, 7 deletions(-)
+ pkgs/applications/window-managers/i3/rounded.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-index 05e8f64c3848..d46d5e0f0345 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-@@ -1293,11 +1293,6 @@
-           loaded.
-         </para>
-       </listitem>
--      <listitem>
--        <para>
--          The <literal>i3-rounded</literal> package was added at version 4.20.1.
--        </para>
--      </listitem>
-       <listitem>
-         <para>
-           The iputils package, which is installed by default, no longer
-diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-index 2eb7b9d9c389..edb3758dd2f1 100644
---- a/nixos/doc/manual/release-notes/rl-2205.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2205.section.md
-@@ -519,8 +519,6 @@ In addition to numerous new and upgraded packages, this release has the followin
+diff --git a/pkgs/applications/window-managers/i3/rounded.nix b/pkgs/applications/window-managers/i3/rounded.nix
+index f5a6fcd9c517..bc48e21b1874 100644
+--- a/pkgs/applications/window-managers/i3/rounded.nix
++++ b/pkgs/applications/window-managers/i3/rounded.nix
+@@ -16,7 +16,7 @@ i3.overrideAttrs (oldAttrs: rec {
+     homepage = "https://github.com/LinoBigatti/i3-rounded";
+     maintainers = with maintainers; [ marsupialgutz ];
+     license = licenses.bsd3;
+-    platforms = platforms.linux ++ platforms.netbsd ++ platforms.openbsd;
++    platforms = platforms.unix;
  
- - `idris2` now requires `--package` when using packages `contrib` and `network`, while previously these idris2 packages were automatically loaded.
- 
--- The `i3-rounded` package was added at version 4.20.1.
--
- - The iputils package, which is installed by default, no longer provides the
-   legacy tools `tftpd` and `traceroute6`. More tools (`ninfod`, `rarpd`, and
-   `rdisc`) are going to be removed in the next release. See
+     longDescription = ''
+       i3-rounded is a fork of i3-gaps that adds rounding to window corners.
