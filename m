@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] powerdns-admin: fix build
-Date: Tue, 24 May 2022 22:22:30 +0000
-Message-ID: <174333.c1136486418@nixpkgs.nixlore.dev>
-In-Reply-To: <174333@nixpkgs.nixlore.dev>
-References: <174333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyhocon: disable failing tests
+Date: Tue, 24 May 2022 22:22:52 +0000
+Message-ID: <174327.r983929297@nixpkgs.nixlore.dev>
+In-Reply-To: <174327@nixpkgs.nixlore.dev>
+References: <174327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174333#issuecomment-1136486418
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174327#pullrequestreview-983929297
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test powerdns-admin
+Approved.
 
-Cached  … lovely.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
