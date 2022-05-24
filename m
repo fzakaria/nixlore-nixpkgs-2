@@ -1,43 +1,24 @@
-From: "coolneng" <akasroua@gmail.com>
+From: "dag-h" <dag-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mopidy-somafm: 2.0.0 -> 2.0.2
-Date: Tue, 24 May 2022 13:00:40 +0000
-Message-ID: <174271.patch.343f7f8f07dc@nixpkgs.nixlore.dev>
-In-Reply-To: <174271@nixpkgs.nixlore.dev>
-References: <174271@nixpkgs.nixlore.dev>
+Subject: Re: gnome-keyring: unable to create new keyring
+Date: Tue, 24 May 2022 13:02:11 +0000
+Message-ID: <174099.c1135895044@nixpkgs.nixlore.dev>
+In-Reply-To: <174099@nixpkgs.nixlore.dev>
+References: <174099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174271/commits/343f7f8f07dcb376cf05658f6e80e3826ef6a470
-X-GitHub-Login: hexop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174099#issuecomment-1135895044
+X-GitHub-Login: dag-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mopidy/somafm.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+I'm using pretty much an identical setup as @MaxSchlueter and am having the same issue. I have tried managing my keyring with home-manager by setting
+```nix
+services.gnome-keyring = {
+  enable = true;
+  components = [ "pkcs11" "secrets" "ssh" ];
+};
+```
+but I still get "No such secret collection at path: /" when creating a new password keyring in Seahorse. For the record I've set `programs.seahorse.enable = true` in my system configuration and added `libgnome-keyring` to my user packages.
 
-diff --git a/pkgs/applications/audio/mopidy/somafm.nix b/pkgs/applications/audio/mopidy/somafm.nix
-index 81c689a343de..a83a3b019aa3 100644
---- a/pkgs/applications/audio/mopidy/somafm.nix
-+++ b/pkgs/applications/audio/mopidy/somafm.nix
-@@ -2,17 +2,15 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "mopidy-somafm";
--  version = "2.0.0";
-+  version = "2.0.2";
- 
-   src = python3Packages.fetchPypi {
-     inherit version;
-     pname = "Mopidy-SomaFM";
--    sha256 = "1j88rrliys8hqvnb35k1xqw88bvrllcb4rb53lgh82byhscsxlf3";
-+    sha256 = "DC0emxkoWfjGHih2C8nINBFByf521Xf+3Ks4JRxNPLM=";
-   };
- 
--  propagatedBuildInputs = [
--    mopidy
--  ];
-+  propagatedBuildInputs = [ mopidy ];
- 
-   doCheck = false;
- 
+@jtojnar the thread you linked seems to be about not having gnome-keyring start, but I can verify that gnome-keyring is running with `pgrep`.
