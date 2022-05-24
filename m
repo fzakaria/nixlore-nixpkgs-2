@@ -1,43 +1,42 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] netdata: 1.33.1 -> 1.34.1
-Date: Tue, 24 May 2022 17:06:42 +0000
-Message-ID: <174290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] netdata: go.d.plugin: 0.31.0 -> 0.32.3
+Date: Tue, 24 May 2022 17:06:43 +0000
+Message-ID: <174290.patch.a77280ef85ba@nixpkgs.nixlore.dev>
+In-Reply-To: <174290@nixpkgs.nixlore.dev>
+References: <174290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174290/commits/a77280ef85ba5af5bfbac0c1fb5000988d7b8943
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-Update packages:
-- netdata: go.d.plugin: 0.31.0 -> 0.32.3
-- netdata: 1.33.1 -> 1.34.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174290
-base-commit: bbdaa91580b3df232b4aca4b3afb2b3df837951e
+ pkgs/tools/system/netdata/go.d.plugin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/system/netdata/go.d.plugin.nix b/pkgs/tools/system/netdata/go.d.plugin.nix
+index edbe39c09f52..ebc552687cf7 100644
+--- a/pkgs/tools/system/netdata/go.d.plugin.nix
++++ b/pkgs/tools/system/netdata/go.d.plugin.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "netdata-go.d.plugin";
+-  version = "0.31.0";
++  version = "0.32.3";
+ 
+   src = fetchFromGitHub {
+     owner = "netdata";
+     repo = "go.d.plugin";
+     rev = "v${version}";
+-    sha256 = "sha256-wS8+C03K/qn8zKIAQvZ7nF7CmFfIvKU/dtm80bTeniM=";
++    sha256 = "sha256-SayFqr6n6OLLUXseYiR8iBIf2xeDEHXHD0qBrgHY6+o=";
+   };
+ 
+-  vendorSha256 = "sha256-17/f6tAxDD5TgjmwnqAlnQSxDhnFidjsN55/sUMDej8=";
++  vendorSha256 = "sha256-tIuHWfAjvr5s2nJSnhnMZIjyy77BbobwgQoDOy4gdGI=";
+ 
+   doCheck = false;
+ 
