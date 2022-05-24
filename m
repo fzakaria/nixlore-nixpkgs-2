@@ -1,27 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] powerdns-admin: fix build
-Date: Tue, 24 May 2022 22:07:26 +0000
-Message-ID: <174329.rc880989047@nixpkgs.nixlore.dev>
-In-Reply-To: <174329.rc880984614@nixpkgs.nixlore.dev>
-References: <174329@nixpkgs.nixlore.dev> <174329.rc880984614@nixpkgs.nixlore.dev>
+Date: Tue, 24 May 2022 22:08:42 +0000
+Message-ID: <174329.c1136478162@nixpkgs.nixlore.dev>
+In-Reply-To: <174329@nixpkgs.nixlore.dev>
+References: <174329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174329#discussion_r880989047
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174329#issuecomment-1136478162
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/powerdns-admin/default.nix b/pkgs/applications/networking/powerdns-admin/default.nix
-> @@ -15,8 +15,27 @@ let
-> [...]
-> +      jsonschema = super.jsonschema.overridePythonAttrs (oldAttrs: rec {
-> +        version = "3.2.0";
-> +    
-> +        src = python3.pkgs.fetchPypi {
-> +          inherit (oldAttrs) pname;
-> +          inherit version;
-> +          hash = "sha256-yKhbKNN3zHc35G4tnytPRO48Dh3qxr9G3e/HGH0weXo=";
-> +        };
-
-Seems to work, thanks
+@ofborg test powerdns-admin
