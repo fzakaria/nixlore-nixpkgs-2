@@ -1,15 +1,22 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adtool: mark broken
-Date: Tue, 24 May 2022 06:34:07 +0000
-Message-ID: <174129.merged.1653374047@nixpkgs.nixlore.dev>
-In-Reply-To: <174129@nixpkgs.nixlore.dev>
-References: <174129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.broadlink: 0.18.1 -> 0.18.2
+Date: Tue, 24 May 2022 06:34:20 +0000
+Message-ID: <174185.c1135466847@nixpkgs.nixlore.dev>
+In-Reply-To: <174185@nixpkgs.nixlore.dev>
+References: <174185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174129
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174185#issuecomment-1135466847
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d8cfc22c36a802e3f57e8873103c5c769c4c6cb.
+Result of `nixpkgs-review pr 174185` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- broadlink-cli
+- home-assistant-component-tests.broadlink
+- python310Packages.broadlink
+- python39Packages.broadlink
