@@ -1,44 +1,40 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6.qtwebengine: fix resource search paths
-Date: Tue, 24 May 2022 16:53:52 +0000
-Message-ID: <174287.patch.eb67fa3b586b@nixpkgs.nixlore.dev>
-In-Reply-To: <174287@nixpkgs.nixlore.dev>
-References: <174287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.hahomematic: 1.5.0 -> 1.5.3
+Date: Tue, 24 May 2022 16:54:11 +0000
+Message-ID: <174288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174287/commits/eb67fa3b586bed4ef020452bc17d8e6d8d516d13
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174288
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-6/modules/qtwebengine.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+###### Description of changes
+https://github.com/danielperna84/hahomematic/releases/tag/1.5.3
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-index 400fe6aba125..81782144c75d 100644
---- a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-@@ -64,6 +64,7 @@
- , lcms2
- , re2
- , libkrb5
-+, xkeyboard_config
- , enableProprietaryCodecs ? true
- }:
- 
-@@ -127,6 +128,13 @@ qtModule rec {
- 
-     sed -i -e '/libpci_loader.*Load/s!"\(libpci\.so\)!"${pciutils}/lib/\1!' \
-       src/3rdparty/chromium/gpu/config/gpu_info_collector_linux.cc
-+
-+    substituteInPlace src/3rdparty/chromium/ui/events/ozone/layout/xkb/xkb_keyboard_layout_engine.cc \
-+      --replace "/usr/share/X11/xkb" "${xkeyboard_config}/share/X11/xkb"
-+
-+    substituteInPlace src/core/web_engine_library_info.cpp \
-+      --replace "QLibraryInfo::path(QLibraryInfo::DataPath)" "\"$out\"" \
-+      --replace "QLibraryInfo::path(QLibraryInfo::TranslationsPath)" "\"$out/translations\""
-   '';
- 
-   cmakeFlags = [
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174288
+base-commit: 05c89fa88e4f7261417372e6b4e7e7b21b19e0e4
