@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] directx-shader-compiler: 1.6.2106 -> 1.6.2112
-Date: Tue, 24 May 2022 22:23:49 +0000
-Message-ID: <174335.merged.1653431029@nixpkgs.nixlore.dev>
-In-Reply-To: <174335@nixpkgs.nixlore.dev>
-References: <174335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] i3-rounded: init at 4.20.1
+Date: Tue, 24 May 2022 22:24:45 +0000
+Message-ID: <174215.rc881009955@nixpkgs.nixlore.dev>
+In-Reply-To: <174215.patch.f33cca2b3aa8@nixpkgs.nixlore.dev>
+References: <174215@nixpkgs.nixlore.dev> <174215.patch.f33cca2b3aa8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174335
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174215#discussion_r881009955
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 34558594761880c09355009be70352de0bf28443.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -1,53 +1,53 @@
+>  /* List of NixOS maintainers.
+> -    ```nix
+
+Please revert the formatting in the begin comment.
