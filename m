@@ -1,38 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wine{Unstable,Staging}: 7.8 -> 7.10
-Date: Tue, 24 May 2022 15:49:23 +0000
-Message-ID: <174195.c1136100201@nixpkgs.nixlore.dev>
-In-Reply-To: <174195@nixpkgs.nixlore.dev>
-References: <174195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jami: 20211223.2.37be4c3 -> 20220503.1550.0f35faa
+Date: Tue, 24 May 2022 15:50:34 +0000
+Message-ID: <174275.c1136101439@nixpkgs.nixlore.dev>
+In-Reply-To: <174275@nixpkgs.nixlore.dev>
+References: <174275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174195#issuecomment-1136100201
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174275#issuecomment-1136101439
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 174195` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  20 packages built:
-
-- grapejuice
-- lutris
-- lutris-free
-- lutris-unwrapped
-- pipelight
-- winbox
-- wine-staging (winePackages.stagingFull)
-- wine64Packages.staging
-- wine64Packages.stagingFull
-- wine64Packages.unstable
-- wine64Packages.unstableFull
-- winePackages.staging
-- winePackages.unstable
-- winePackages.unstableFull
-- wineWowPackages.staging
-- wineWowPackages.stagingFull
-- wineWowPackages.unstable
-- wineWowPackages.unstableFull
-- yabridge
-- yabridgectl
+I'd like to, but given that exams are approaching, no eta.
