@@ -1,45 +1,37 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Update onlykey packages
-Date: Tue, 24 May 2022 03:55:27 +0000
-Message-ID: <174224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] onlykey-cli: 1.2.5 -> 1.2.9
+Date: Tue, 24 May 2022 03:55:28 +0000
+Message-ID: <174224.patch.ca32037807fb@nixpkgs.nixlore.dev>
+In-Reply-To: <174224@nixpkgs.nixlore.dev>
+References: <174224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174224/commits/ca32037807fb686859938ef01c1d31f596ab27ea
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- https://github.com/trustcrypto/python-onlykey/releases/tag/v1.2.9
-- https://github.com/trustcrypto/onlykey-agent/releases/tag/v1.1.13
-- https://github.com/trustcrypto/OnlyKey-App/releases/tag/v5.3.4
-
-This update is required for 22.05; GnuPG hangs with the current version on 22.05.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174224
-base-commit: 72a2c11e15c431a0f4e7c0c1008e6adc15e59e5c
+ pkgs/tools/security/onlykey-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/onlykey-cli/default.nix b/pkgs/tools/security/onlykey-cli/default.nix
+index 934604cae556..4aed6b3235c0 100644
+--- a/pkgs/tools/security/onlykey-cli/default.nix
++++ b/pkgs/tools/security/onlykey-cli/default.nix
+@@ -2,12 +2,12 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "onlykey-cli";
+-  version = "1.2.5";
++  version = "1.2.9";
+ 
+   src = python3Packages.fetchPypi {
+     inherit version;
+     pname = "onlykey";
+-    sha256 = "sha256-7Pr1gXaPF5mctGxDciKKj0YDDQVFFi1+t6QztoKqpAA=";
++    sha256 = "sha256-92CzDZgtmww0eABtjeBo6HNQ00sijWakjXLPJiOXY/A=";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
