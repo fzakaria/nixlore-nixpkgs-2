@@ -1,65 +1,123 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages.yuujinchou: init at 2.0.0
-Date: Tue, 24 May 2022 07:11:48 +0000
-Message-ID: <174245.patch.9ddee86492c6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_ocamlPackages.cooltt:_unstable-2021-05-25_=E2=86=92?= =?utf-8?q?_unstable-2022-04-28?=
+Date: Tue, 24 May 2022 07:11:49 +0000
+Message-ID: <174245.patch.5b1670d41dec@nixpkgs.nixlore.dev>
 In-Reply-To: <174245@nixpkgs.nixlore.dev>
 References: <174245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174245/commits/9ddee86492c6a97d366c5ff05da9bd4a74ed1153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174245/commits/5b1670d41decb70208999230cbc3ccde0f9e0718
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/yuujinchou/default.nix      | 26 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/yuujinchou/default.nix
+ .../ocaml-modules/cooltt/default.nix          | 67 ++++++++++++++++---
+ 1 file changed, 59 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/yuujinchou/default.nix b/pkgs/development/ocaml-modules/yuujinchou/default.nix
-new file mode 100644
-index 000000000000..5a78809d9099
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/yuujinchou/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, fetchFromGitHub, buildDunePackage, qcheck-alcotest }:
-+
-+buildDunePackage rec {
-+  pname = "yuujinchou";
-+  version = "2.0.0";
-+
-+  minimalOCamlVersion = "4.12";
-+
-+  src = fetchFromGitHub {
-+    owner = "RedPRL";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256:1nhz44cyipy922anzml856532m73nn0g7iwkg79yzhq6yb87109w";
-+  };
-+
-+  doCheck = true;
-+  checkInputs = [ qcheck-alcotest ];
-+
-+  meta = {
-+    description = "Name pattern combinators";
-+    inherit (src.meta) homepage;
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.vbgl ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 351409ae3f09..b01af1143e1c 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1457,6 +1457,8 @@ let
+diff --git a/pkgs/development/ocaml-modules/cooltt/default.nix b/pkgs/development/ocaml-modules/cooltt/default.nix
+index 2ece4543c2a7..2dca1a05a214 100644
+--- a/pkgs/development/ocaml-modules/cooltt/default.nix
++++ b/pkgs/development/ocaml-modules/cooltt/default.nix
+@@ -1,41 +1,92 @@
+ { lib
+ , fetchFromGitHub
++, fetchurl
+ , buildDunePackage
+-, cmdliner
++, bwd
++, cmdliner_1_1
++, containers
++, ezjsonm
+ , menhir
+ , menhirLib
+ , ppx_deriving
+ , ppxlib
+ , uuseg
+ , uutf
++, yuujinchou
+ }:
  
-     yuscii = callPackage ../development/ocaml-modules/yuscii { };
- 
-+    yuujinchou = callPackage ../development/ocaml-modules/yuujinchou { };
++let
++  bantorra = buildDunePackage rec {
++    pname = "bantorra";
++    version = "unstable-2022-04-20";
++    src = fetchFromGitHub {
++      owner = "RedPRL";
++      repo = "bantorra";
++      rev = "1e78633d9a2ef7104552a24585bb8bea36d4117b";
++      sha256 = "sha256:15v1cggm7awp11iwl3lzpaar91jzivhdxggp5mr48gd28kfipzk2";
++    };
 +
-     z3 = callPackage ../development/ocaml-modules/z3 {
-       inherit (pkgs) z3;
-     };
++    propagatedBuildInputs = [ ezjsonm ];
++
++    meta = {
++      description = "Extensible Library Management and Path Resolution";
++      homepage = "https://github.com/RedPRL/bantorra";
++      license = lib.licenses.asl20;
++    };
++  };
++  kado = buildDunePackage rec {
++    pname = "kado";
++    version = "unstable-2022-04-30";
++    src = fetchFromGitHub {
++      owner = "RedPRL";
++      repo = "kado";
++      rev = "8dce50e7d759d482b82565090e550d3860d64729";
++      sha256 = "sha256:1xb754fha4s0bgjfqjxzqljvalmkfdwdn5y4ycsp51wiah235bsy";
++    };
++
++    propagatedBuildInputs = [ bwd ];
++
++    doCheck = true;
++
++    meta = {
++      description = "Cofibrations in Cartecian Cubical Type Theory";
++      homepage = "https://github.com/RedPRL/kado";
++      license = lib.licenses.asl20;
++    };
++  };
++in
++
+ buildDunePackage {
+   pname = "cooltt";
+-  version = "unstable-2021-05-25";
++  version = "unstable-2022-04-28";
+ 
+-  minimumOCamlVersion = "4.10";
+-
+-  useDune2 = true;
++  minimalOCamlVersion = "4.13";
+ 
+   src = fetchFromGitHub {
+     owner = "RedPRL";
+     repo = "cooltt";
+-    rev = "8ac06cbf7e05417d777f3ac6a471fe3576249f79";
+-    sha256 = "sha256-JBLNJaRuP/gwlg8RS3cpOpzxChOVKfmFulf5HKhhHh4=";
++    rev = "88511e10cb9e17286f585882dee334f3d8ace47c";
++    sha256 = "sha256:1n9bh86r2n9s3mm7ayfzwjbnjqcphpsf8yqnf4whd3yi930sqisw";
+   };
+ 
+   nativeBuildInputs = [
+-    cmdliner
++    cmdliner_1_1
+     menhir
+     ppxlib
+   ];
+ 
++  buildInputs = [ containers ];
++
+   propagatedBuildInputs = [
++    bantorra
++    bwd
++    ezjsonm
++    kado
+     menhirLib
+     ppx_deriving
+     uuseg
+     uutf
++    yuujinchou
+   ];
+ 
+   meta = with lib; {
