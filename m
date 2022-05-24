@@ -1,15 +1,20 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] asterisk: 16.25.1 -> 16.26.1, 18.11.1 -> 18.12.1, 19.3.1 -> 19.4.1
-Date: Tue, 24 May 2022 12:02:36 +0000
-Message-ID: <174268.c1135828755@nixpkgs.nixlore.dev>
-In-Reply-To: <174268@nixpkgs.nixlore.dev>
-References: <174268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] kops: 1.23.1 -> 1.23.2
+Date: Tue, 24 May 2022 12:03:27 +0000
+Message-ID: <174269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174268#issuecomment-1135828755
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174269
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build asterisk asterisk_16 asterisk_18
+Bot-based backport to `release-22.05`, triggered by a label in #174165.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174269
+base-commit: 9f80fc22c134abd30e95aad19e897af93bf53f9d
