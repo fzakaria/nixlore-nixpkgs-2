@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_python310Packages.django-guardian:_normalise_at?= =?utf-8?q?tr,_add_pythonImportsC=E2=80=A6?=
-Date: Tue, 24 May 2022 12:44:26 +0000
-Message-ID: <173552.merged.1653396266@nixpkgs.nixlore.dev>
-In-Reply-To: <173552@nixpkgs.nixlore.dev>
-References: <173552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi-widevine: hash update for upstream zip
+Date: Tue, 24 May 2022 13:33:15 +0000
+Message-ID: <173408.c1135930412@nixpkgs.nixlore.dev>
+In-Reply-To: <173408@nixpkgs.nixlore.dev>
+References: <173408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173552
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173408#issuecomment-1135930412
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83d085d197292a2c4e3d11ae80612477103aa141.
+please remember to follow our commit msg policy
