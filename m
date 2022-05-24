@@ -1,45 +1,60 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubescape: 2.0.152 -> 2.0.155
-Date: Tue, 24 May 2022 09:03:25 +0000
-Message-ID: <174258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubescape: 2.0.152 -> 2.0.155
+Date: Tue, 24 May 2022 09:03:26 +0000
+Message-ID: <174258.patch.96ba323a968d@nixpkgs.nixlore.dev>
+In-Reply-To: <174258@nixpkgs.nixlore.dev>
+References: <174258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174258/commits/96ba323a968d5f37b651a0f7442d971358653c82
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bump kubescape to `2.0.155`
-
-Be slightly more granular around the tests
-
-cc: @fabaff
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174258
-base-commit: 00b0dfdb2328bd80d94bdf7defc6549c3549bcda
+ pkgs/tools/security/kubescape/default.nix | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/security/kubescape/default.nix b/pkgs/tools/security/kubescape/default.nix
+index 23f52e3b52ed..9b4500019982 100644
+--- a/pkgs/tools/security/kubescape/default.nix
++++ b/pkgs/tools/security/kubescape/default.nix
+@@ -6,15 +6,15 @@
+ 
+ buildGoModule rec {
+   pname = "kubescape";
+-  version = "2.0.152";
++  version = "2.0.155";
+ 
+   src = fetchFromGitHub {
+     owner = "armosec";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-hibXmA2JerfnkGiSnBUCMHGPm4Tefnsl/x2VAS5z0Fo=";
++    hash = "sha256-ZBjwgrF0Pkour1yXMcY4cZt3W2biCzmPd+EYcY4Ppz0=";
+   };
+-  vendorSha256 = "sha256-HfsQfoz1n3FEd2eVBBz3Za2jYCSrozXpL34Z8CgQsTA=";
++  vendorSha256 = "sha256-zj2gDx5333AguLs1Gzu3bYXslDwvPFSbMmOTOFxmq6A=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+@@ -37,7 +37,17 @@ buildGoModule rec {
+       go list ./... | grep -v httphandler
+     }
+ 
+-    rm core/pkg/resourcehandler/{repositoryscanner,urlloader}_test.go
++    # remove tests that use networking
++    rm core/pkg/resourcehandler/urlloader_test.go
++
++    # remove tests that use networking
++    substituteInPlace core/pkg/resourcehandler/repositoryscanner_test.go \
++      --replace "TestScanRepository" "SkipScanRepository" \
++      --replace "TestGit" "SkipGit"
++
++    # without networking the branch context can't be fetched and is empty
++    substituteInPlace core/cautils/scaninfo_test.go \
++      --replace 'assert.Equal(t, "master", ctx.RepoContextMetadata.Branch)' 'assert.Equal(t, "", ctx.RepoContextMetadata.Branch)'
+   '';
+ 
+   postInstall = ''
