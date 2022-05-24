@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ber-metaocaml: make useX11 be a parameter rather than a let-binding
-Date: Tue, 24 May 2022 16:09:51 +0000
-Message-ID: <173814.merged.1653408591@nixpkgs.nixlore.dev>
-In-Reply-To: <173814@nixpkgs.nixlore.dev>
-References: <173814@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python310Packages.djangorestframework:_3.12.4_-?= =?utf-8?q?>_3.13.1,_enable_tests=E2=80=A6?=
+Date: Tue, 24 May 2022 16:16:25 +0000
+Message-ID: <173586.merged.1653408985@nixpkgs.nixlore.dev>
+In-Reply-To: <173586@nixpkgs.nixlore.dev>
+References: <173586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173814
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173586
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b8488f72ac9f6cd964c83c2b1a9d273dc645b5b.
+Merged into master as 05c89fa88e4f7261417372e6b4e7e7b21b19e0e4.
