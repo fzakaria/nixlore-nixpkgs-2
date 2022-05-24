@@ -1,27 +1,27 @@
-From: "ibizaman" <ibizaman@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nxt-python: init at 3.0.1
-Date: Tue, 24 May 2022 15:45:38 +0000
-Message-ID: <174212.rc880680620@nixpkgs.nixlore.dev>
-In-Reply-To: <174212.rc880578963@nixpkgs.nixlore.dev>
-References: <174212@nixpkgs.nixlore.dev> <174212.rc880578963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jami: 20211223.2.37be4c3 -> 20220503.1550.0f35faa
+Date: Tue, 24 May 2022 15:46:27 +0000
+Message-ID: <174275.rc880681434@nixpkgs.nixlore.dev>
+In-Reply-To: <174275.rc880678383@nixpkgs.nixlore.dev>
+References: <174275@nixpkgs.nixlore.dev> <174275.rc880678383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174212#discussion_r880680620
-X-GitHub-Login: ibizaman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174275#discussion_r880681434
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nxt-python/default.nix b/pkgs/development/python-modules/nxt-python/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/jami/daemon.nix b/pkgs/applications/networking/instant-messengers/jami/daemon.nix
+> @@ -58,16 +58,22 @@ let
 > [...]
+> +        rev = version;
+> +        sha256 = "sha256-6t+3b7pvvwi+VD05vxtujabEJmWmJTAeyD/Dapav10Y=";
+> +      };
+>  
+>        patches = old.patches ++ (map (x: patch-src + x) (readLinesToList ./config/pjsip_patches));
 > +
-> +  propagatedBuildInputs = [ pyusb pybluez pytest git ];
-> +
-> +  meta = with lib; {
-> +    description = "Python driver/interface for Lego Mindstorms NXT robot";
-> +    homepage = "https://github.com/schodet/nxt-python";
-> +    license = licenses.gpl3;
-> +    platforms = platforms.unix ++ platforms.darwin ++ platforms.windows;
+> +      configureFlags = (readLinesToList ./config/pjsip_args_common)
+> +        ++ lib.optionals stdenv.isLinux (readLinesToList ./config/pjsip_args_linux);
 
-Ah had no idea about the default, will remove.
+This is mainly for the update scripts.
