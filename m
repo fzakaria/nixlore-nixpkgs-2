@@ -1,39 +1,44 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unison-ucm: M2j -> M2l
-Date: Tue, 24 May 2022 17:59:10 +0000
-Message-ID: <174297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unison-ucm: M2j -> M2l
+Date: Tue, 24 May 2022 17:59:11 +0000
+Message-ID: <174297.patch.7397e96f1e14@nixpkgs.nixlore.dev>
+In-Reply-To: <174297@nixpkgs.nixlore.dev>
+References: <174297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174297/commits/7397e96f1e14203ecb39fd1b25b391b26bb8b25d
 X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174297
-base-commit: 7c8e39e45266d96f22e62ec067416a757930b3a1
+ pkgs/development/compilers/unison/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
+index d027898cf9d6..8baa5baeccc1 100644
+--- a/pkgs/development/compilers/unison/default.nix
++++ b/pkgs/development/compilers/unison/default.nix
+@@ -6,18 +6,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "unison-code-manager";
+-  milestone_id = "M2j";
++  milestone_id = "M2l";
+   version = "1.0.${milestone_id}-alpha";
+ 
+   src = if (stdenv.isDarwin) then
+     fetchurl {
+       url = "https://github.com/unisonweb/unison/releases/download/release/${milestone_id}/ucm-macos.tar.gz";
+-      sha256 = "0lrj37mfqzwg9n757ymjb440jx51kj1s8g6qv9vis9pxckmy0m08";
++      sha256 = "sha256-1jwDICm1tt//92S+ybHhRcNQjeCc5DaM6+RMInLWzFE=";
+     }
+   else
+     fetchurl {
+       url = "https://github.com/unisonweb/unison/releases/download/release/${milestone_id}/ucm-linux.tar.gz";
+-      sha256 = "0qvin1rlkjwijchsijq3vbnn4injawchh2w97kyq7i3idh8ccl59";
++      sha256 = "sha256-ECpg6iNxSVkt/VuspFYTdVyUO/+XxGwB1NmgfMOhb5A=";
+     };
+ 
+   # The tarball is just the prebuilt binary, in the archive root.
