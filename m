@@ -1,55 +1,21 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "exarkun" <exarkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] buildMozillaMach: set geo.provider.network.url for new profiles.
-Date: Tue, 24 May 2022 18:14:28 +0000
-Message-ID: <174298.patch.32bd8a47d876@nixpkgs.nixlore.dev>
-In-Reply-To: <174298@nixpkgs.nixlore.dev>
-References: <174298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.twisted: remove dropin.cache files
+Date: Tue, 24 May 2022 18:15:38 +0000
+Message-ID: <174239.c1136284647@nixpkgs.nixlore.dev>
+In-Reply-To: <174239@nixpkgs.nixlore.dev>
+References: <174239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174298/commits/32bd8a47d876b4bf9877eaa4fae2b44826da8281
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174239#issuecomment-1136284647
+X-GitHub-Login: exarkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use Mozilla Location Service as geolocation provider for new profiles,
-since our Google API key does not seem to work for geolocation at this
-time.
+> One idea that immediately comes to mind is having a cache file per package, e.g. dropin.cache.d/twisted and dropin.cache.d/magic-wormhole-transit-relay. Each package would put its plugins in some kind of "namespace" that should usually match the package name.
 
-Related: https://github.com/NixOS/nixpkgs/issues/173758
-(cherry picked from commit 2d97db78736a4b60f4c6ab39350fa07fedc8ab3c)
----
- .../networking/browsers/firefox/common.nix          | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+This sounds like how it already works in Twisted for the dropins themselves.  For example, Twisted contributes a dropin named "twisted_web" by distributing `twisted/plugins/twisted_web.py`.  magic-wormhole-transit-relay contributes a dropin named "magic_wormhole_transit_relay" by distributing `twisted/plugins/magic_wormhole_transit_relay.py".
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 74833f242c73..06bfddd1d8d9 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -186,6 +186,18 @@ let
-     };
-   });
- 
-+  defaultPrefs = {
-+    "geo.provider.network.url" = {
-+      value = "https://location.services.mozilla.com/v1/geolocate?key=%MOZILLA_API_KEY%";
-+      reason = "Use MLS by default for geolocation, since our Google API Keys are not working";
-+    };
-+  };
-+
-+  defaultPrefsFile = pkgs.writeText "nixos-default-prefs.js" (lib.concatStringsSep "\n" (lib.mapAttrsToList (key: value: ''
-+    // ${value.reason}
-+    pref("${key}", ${builtins.toJSON value.value});
-+  '') defaultPrefs));
-+
- in
- 
- buildStdenv.mkDerivation ({
-@@ -474,6 +486,7 @@ buildStdenv.mkDerivation ({
-   postInstall = ''
-     # Install distribution customizations
-     install -Dvm644 ${distributionIni} $out/lib/${binaryName}/distribution/distribution.ini
-+    install -Dvm644 ${defaultPrefsFile} $out/lib/${binaryName}/browser/defaults/preferences/nixos-default-prefs.js
- 
-   '' + lib.optionalString buildStdenv.isLinux ''
-     # Remove SDK cruft. FIXME: move to a separate output?
+Only when we get to the dropin cache file is there a conflict - and the conflict is by design.  By putting the information for both "twisted_web" and "magic_wormhole_transit_relay" into "dropin.cache", the plugin system only has to read "dropin.cache" - not all of the other dropins in the directory.
+
+If you namespaced the cache then I think the result would undo any possible gain you could receive from the cache existing in the first place.
