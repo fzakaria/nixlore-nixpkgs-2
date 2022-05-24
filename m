@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.types-redis: init at 4.2.5
-Date: Tue, 24 May 2022 18:36:46 +0000
-Message-ID: <174299.r983691549@nixpkgs.nixlore.dev>
+Date: Tue, 24 May 2022 18:36:51 +0000
+Message-ID: <174299.merged.1653417411@nixpkgs.nixlore.dev>
 In-Reply-To: <174299@nixpkgs.nixlore.dev>
 References: <174299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174299#pullrequestreview-983691549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174299
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as c62b9ade28d20e577d3e692b695d1500b20461cd.
