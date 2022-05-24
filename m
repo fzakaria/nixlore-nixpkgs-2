@@ -1,15 +1,19 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "voidus" <voidus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nxt-python: init at 3.0.1
-Date: Tue, 24 May 2022 20:37:15 +0000
-Message-ID: <174212.merged.1653424635@nixpkgs.nixlore.dev>
-In-Reply-To: <174212@nixpkgs.nixlore.dev>
-References: <174212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] watson: patch fixing shell completion
+Date: Tue, 24 May 2022 20:42:31 +0000
+Message-ID: <174315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174212
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174315
+X-GitHub-Login: voidus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89893d4497a4375b26d4261e7ed3653badf87b3b.
+###### Description of changes
+
+This patches a regression in watson. I've also created an upstream pull request, but from looking at other PRs, I think it might take a while before it is merged, so I added the commit from the PR as a patch.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174315
+base-commit: 0e51dce7781574bbe5c99f649ae8bf157c268d76
