@@ -1,29 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] blueprint-compiler: init at 0.1.0
-Date: Tue, 24 May 2022 09:18:41 +0000
-Message-ID: <173782.rc880268196@nixpkgs.nixlore.dev>
-In-Reply-To: <173782.rc880241777@nixpkgs.nixlore.dev>
-References: <173782@nixpkgs.nixlore.dev> <173782.rc880241777@nixpkgs.nixlore.dev>
+Date: Tue, 24 May 2022 09:20:24 +0000
+Message-ID: <173782.c1135634106@nixpkgs.nixlore.dev>
+In-Reply-To: <173782@nixpkgs.nixlore.dev>
+References: <173782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173782#discussion_r880268196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173782#issuecomment-1135634106
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/blueprint/default.nix b/pkgs/development/compilers/blueprint/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    owner = "jwestman";
-> +    repo = pname;
-> +    rev = "06278a64248cec92bb95a958eadfba453943c061";
-> +    sha256 = "sha256-ukvqWvYl4NohKEm6W50eRZ9fmKD4vhH0yzgrCf5HVts=";
-> +  };
-> +
-> +  # Requires pythonfuzz, which I've found difficult to package
-> +  doCheck = false;
+Since this involve GTK, I will ask a review from @jtojnar here.
 
-Huh... I think because this is not a `pythonModule` them.
-
-Ok, fine by me.
+Approving, but please only merge after a review from someone of the GTK team.
