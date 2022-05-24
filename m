@@ -1,51 +1,67 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/3]_ocamlPackages.google-drive-ocamlfuse:_0.7.26_?= =?utf-8?q?=E2=86=92_0.7.27?=
-Date: Tue, 24 May 2022 19:15:45 +0000
-Message-ID: <174305.patch.7b35248f489d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ocamlPackages.tiny_httpd: init at 0.12
+Date: Tue, 24 May 2022 19:15:46 +0000
+Message-ID: <174305.patch.cf7e2b61a68f@nixpkgs.nixlore.dev>
 In-Reply-To: <174305@nixpkgs.nixlore.dev>
 References: <174305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174305/commits/7b35248f489d54ffe4bfca394850fcca9d85797b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174305/commits/cf7e2b61a68fe2c157ef530904830703ce638a79
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/google-drive-ocamlfuse/default.nix    | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../ocaml-modules/tiny_httpd/default.nix      | 28 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/tiny_httpd/default.nix
 
-diff --git a/pkgs/applications/networking/google-drive-ocamlfuse/default.nix b/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
-index 29ae860cdadf..16413f6ba878 100644
---- a/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
-+++ b/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
-@@ -1,22 +1,22 @@
- { lib, buildDunePackage, fetchFromGitHub
- , ocaml_extlib, ocamlfuse, gapi_ocaml, ocaml_sqlite3
-+, ounit
- }:
- 
- buildDunePackage rec {
-   pname = "google-drive-ocamlfuse";
--  version = "0.7.26";
--
--  useDune2 = true;
--
--  minimumOCamlVersion = "4.06";
-+  version = "0.7.27";
- 
-   src = fetchFromGitHub {
-     owner = "astrada";
-     repo = "google-drive-ocamlfuse";
-     rev = "v${version}";
--    sha256 = "sha256-8s3DnpdYIVyJj5rtsof3WpLvX9wCrWU47dp4D6c986s=";
-+    sha256 = "sha256:0dnllnzdc1lg742a4rqhwscnhwm4kv0sqq35bmg59fyws08cj2z8";
-   };
- 
-+  doCheck = true;
-+  checkInputs = [ ounit ];
+diff --git a/pkgs/development/ocaml-modules/tiny_httpd/default.nix b/pkgs/development/ocaml-modules/tiny_httpd/default.nix
+new file mode 100644
+index 000000000000..cb407ef585d9
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/tiny_httpd/default.nix
+@@ -0,0 +1,28 @@
++{ lib, buildDunePackage, fetchFromGitHub
++, result
++, seq
++}:
 +
-   buildInputs = [ ocaml_extlib ocamlfuse gapi_ocaml ocaml_sqlite3 ];
++buildDunePackage rec {
++  pname = "tiny_httpd";
++  version = "0.12";
++
++  minimalOCamlVersion = "4.04";
++
++  src = fetchFromGitHub {
++    owner = "c-cube";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256:1z9hzc0ib7pg9fsjmpggjqwrnip57izr2v0na7vc7s25lxsiag6a";
++  };
++
++  buildInputs = [ result ];
++  propagatedBuildInputs = [ seq ];
++
++  meta = {
++    description = "Minimal HTTP server using good old threads";
++    inherit (src.meta) homepage;
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.vbgl ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 3bbfd736f7f0..905294b8f8b5 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1165,6 +1165,8 @@ let
  
-   meta = {
+     tcpip = callPackage ../development/ocaml-modules/tcpip { };
+ 
++    tiny_httpd = callPackage ../development/ocaml-modules/tiny_httpd { };
++
+     tsort = callPackage ../development/ocaml-modules/tsort { };
+ 
+     tuntap = callPackage ../development/ocaml-modules/tuntap { };
