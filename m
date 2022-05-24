@@ -1,19 +1,20 @@
 From: "muscaln" <muscaln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] curtail: init at 1.3.0
-Date: Tue, 24 May 2022 10:14:33 +0000
-Message-ID: <173520.c1135717075@nixpkgs.nixlore.dev>
+Date: Tue, 24 May 2022 10:18:48 +0000
+Message-ID: <173520.c1135723203@nixpkgs.nixlore.dev>
 In-Reply-To: <173520@nixpkgs.nixlore.dev>
 References: <173520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173520#issuecomment-1135717075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173520#issuecomment-1135723203
 X-GitHub-Login: muscaln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 173520` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Works fine but output has multiple wrappers.
 
-  1 package built:
-
-- curtail
+```
+❯ ls -a /nix/store/zxi8vlhvwmjrcziqdc9al9hd3ks6x88q-curtail-1.3.0/bin/
+.  ..  curtail  .curtail-wrapped  .curtail-wrapped_  ..curtail-wrapped-wrapped  ...curtail-wrapped-wrapped-wrapped
+```
