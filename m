@@ -1,17 +1,36 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "svobot" <svobot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems/inspect.nix: replace isPowerPC with isPower32BigEndian
-Date: Tue, 24 May 2022 08:11:38 +0000
-Message-ID: <168113.c1135550775@nixpkgs.nixlore.dev>
-In-Reply-To: <168113@nixpkgs.nixlore.dev>
-References: <168113@nixpkgs.nixlore.dev>
+Subject: Re: Some plugins for haskell-language-server 8.10.7 are missing
+Date: Tue, 24 May 2022 08:22:17 +0000
+Message-ID: <168064.c1135561327@nixpkgs.nixlore.dev>
+In-Reply-To: <168064@nixpkgs.nixlore.dev>
+References: <168064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168113#issuecomment-1135550775
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168064#issuecomment-1135561327
+X-GitHub-Login: svobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No, it is not -- but thanks for asking.
+I was unable to get the `hlint` and `fourmolu` plugins working even with @maralorn's fixes. I tried making a dev shell with this flake:
+```
+{
+  inputs.nixpkgs.url = github:NixOS/nixpkgs/haskell-updates;
 
-Okay, that also gives downstream more time to find out this platform attribute is missing – as I've discovered there's no good mechanism for removing these attributes with a good error message for downstream users.
+  outputs = { self, nixpkgs }:
+    let
+      pkgs = nixpkgs.legacyPackages.x86_64-linux.haskell.packages.ghc8107;
+    in {
+      devShell.x86_64-linux = pkgs.shellFor {
+        packages = p: [];
+        nativeBuildInputs = with pkgs; [
+            cabal-install
+            ghc
+            ghcid
+            haskell-language-server
+          ];
+      };
+    };
+}
+```
+(I've also tried the `nixpkgs-unstable` branch which should have the fixes merged now.) Am I doing something wrong?
