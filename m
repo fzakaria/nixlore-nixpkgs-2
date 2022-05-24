@@ -1,22 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.google-cloud-logging: 3.0.0 -> 3.1.1
-Date: Tue, 24 May 2022 08:03:31 +0000
-Message-ID: <174214.c1135542477@nixpkgs.nixlore.dev>
-In-Reply-To: <174214@nixpkgs.nixlore.dev>
-References: <174214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] KDE/Spectacle: update kimageannotator to enable annotation in screenshots
+Date: Tue, 24 May 2022 08:04:57 +0000
+Message-ID: <174209.r982770236@nixpkgs.nixlore.dev>
+In-Reply-To: <174209@nixpkgs.nixlore.dev>
+References: <174209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174214#issuecomment-1135542477
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174209#pullrequestreview-982770236
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 174214` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+Tested that annotating screenshots works as expected.
 
-- python310Packages.google-cloud-error-reporting
-- python310Packages.google-cloud-logging
-- python39Packages.google-cloud-error-reporting
-- python39Packages.google-cloud-logging
+But I believe it worked previously too? (see #130007)
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
