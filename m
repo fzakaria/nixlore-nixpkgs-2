@@ -1,126 +1,42 @@
-From: "Milan Hauth" <milahu@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6.qtbase: add patch: use qt.conf from NIXOS_QT_CONF
-Date: Tue, 24 May 2022 19:36:39 +0000
-Message-ID: <174306.patch.5ed7e9feba54@nixpkgs.nixlore.dev>
-In-Reply-To: <174306@nixpkgs.nixlore.dev>
-References: <174306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.sumtypes: 0.1a5 -> 0.1a6
+Date: Tue, 24 May 2022 19:41:46 +0000
+Message-ID: <174307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174306/commits/5ed7e9feba54af9421083f5363ee3fa1861629ef
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174307
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-6/default.nix   |  3 +
- .../libraries/qt-6/qtbase-qtconf.patch        | 86 +++++++++++++++++++
- 2 files changed, 89 insertions(+)
- create mode 100644 pkgs/development/libraries/qt-6/qtbase-qtconf.patch
+###### Description of changes
+Fix build (https://hydra.nixos.org/build/177084243)
 
-diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
-index 231c82cf6e76..d481841a090a 100644
---- a/pkgs/development/libraries/qt-6/default.nix
-+++ b/pkgs/development/libraries/qt-6/default.nix
-@@ -48,6 +48,9 @@ let
-         withGtk3 = true;
-         inherit (srcs.qtbase) src version;
-         inherit bison cups harfbuzz libGL dconf gtk3 developerBuild cmake;
-+        patches = [
-+          ./qtbase-qtconf.patch
-+        ];
-       };
- 
-       qt3d = callPackage ./modules/qt3d.nix { };
-diff --git a/pkgs/development/libraries/qt-6/qtbase-qtconf.patch b/pkgs/development/libraries/qt-6/qtbase-qtconf.patch
-new file mode 100644
-index 000000000000..e0ebd08ea51d
---- /dev/null
-+++ b/pkgs/development/libraries/qt-6/qtbase-qtconf.patch
-@@ -0,0 +1,86 @@
-+set qt paths without modifying the filesystem
-+
-+usage:
-+makeWrapper --set QT_CONF /path/to/qt.conf
-+
-+limitations:
-+same as qt.conf:
-+* every key can have only one path, not a list of paths
-+* with an empty qt.conf, Prefix defaults to $PWD
-+
-+docs:
-+https://doc.qt.io/qt-6/qt-conf.html
-+
-+--- qtbase-everywhere-src-6.3.0/src/corelib/global/qlibraryinfo.cpp
-++++ qtbase-everywhere-src-6.3.0/src/corelib/global/qlibraryinfo.cpp
-+@@ -54,6 +54,9 @@
-+ #include "archdetect.cpp"
-+ #include "qconfig.cpp"
-+ 
-++#include <iostream> // std::cerr
-++#include <iomanip> // std::setw std::left
-++
-+ #ifdef Q_OS_DARWIN
-+ #  include "private/qcore_mac_p.h"
-+ #endif // Q_OS_DARWIN
-+@@ -126,6 +129,26 @@
-+     if (QLibraryInfoPrivate::qtconfManualPath)
-+         return new QSettings(*QLibraryInfoPrivate::qtconfManualPath, QSettings::IniFormat);
-+ 
-++    // use qt.conf path from environment variable NIXOS_QT_CONF
-++    // otherwise, use dirname(argv[0])/qt.conf
-++    QString qtconfigNixos = qgetenv("NIXOS_QT_CONF");
-++    QString qtconfigNixosDebug = qgetenv("NIXOS_QT_CONF_DEBUG");
-++    if (!qtconfigNixos.isEmpty()) {
-++        if (QFile::exists(qtconfigNixos)) {
-++            if (qtconfigNixosDebug == "1")
-++                std::cerr << "NIXOS_QT_CONF_DEBUG: loading qt.conf from " << qtconfigNixos.toStdString() << std::endl;
-++            return new QSettings(qtconfigNixos, QSettings::IniFormat);
-++        }
-++        else {
-++            if (qtconfigNixosDebug == "1")
-++                std::cerr << "NIXOS_QT_CONF_DEBUG: not found qt.conf in " << qtconfigNixos.toStdString() << " -> ignoring" << std::endl;
-++        }
-++    }
-++    else {
-++        if (qtconfigNixosDebug == "1")
-++            std::cerr << "NIXOS_QT_CONF_DEBUG: NIXOS_QT_CONF is empty" << std::endl;
-++    }
-++
-+     QString qtconfig = QStringLiteral(":/qt/etc/qt.conf");
-+     if (QFile::exists(qtconfig))
-+         return new QSettings(qtconfig, QSettings::IniFormat);
-+@@ -628,6 +651,33 @@
-+         }
-+         ret = QDir::cleanPath(baseDir + QLatin1Char('/') + ret);
-+     }
-++
-++#if QT_CONFIG(settings)
-++    static bool qtconfigNixosDebugDone = false;
-++    if (!qtconfigNixosDebugDone) {
-++        qtconfigNixosDebugDone = true;
-++        QString qtconfigNixosDebug = qgetenv("NIXOS_QT_CONF_DEBUG");
-++        if (qtconfigNixosDebug == "1") {
-++            std::cerr << "NIXOS_QT_CONF_DEBUG: QLibraryInfo paths:" << std::endl;
-++            #define P(K) std::cout << "NIXOS_QT_CONF_DEBUG: " << std::left << std::setw(22) \
-++                << #K << " = " << QLibraryInfo::path(QLibraryInfo::K).toStdString() << std::endl;
-++            P(PrefixPath)
-++            P(DocumentationPath)
-++            P(HeadersPath)
-++            P(LibrariesPath)
-++            P(LibraryExecutablesPath)
-++            P(BinariesPath)
-++            P(PluginsPath)
-++            P(QmlImportsPath)
-++            P(ArchDataPath)
-++            P(DataPath)
-++            P(TranslationsPath)
-++            P(ExamplesPath)
-++            P(TestsPath)
-++            P(SettingsPath) // not on windows
-++        }
-++    }
-++#endif // settings
-+     return ret;
-+ }
-+ 
+ZHF: #172160
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174307
+base-commit: 271f15a2384a8744d0b25f3c88484d71b577079b
