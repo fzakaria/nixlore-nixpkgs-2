@@ -1,15 +1,20 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] archivy: simplify expression
-Date: Tue, 24 May 2022 04:45:53 +0000
-Message-ID: <174227.c1135402550@nixpkgs.nixlore.dev>
-In-Reply-To: <174227@nixpkgs.nixlore.dev>
-References: <174227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-22.05] Update onlykey packages
+Date: Tue, 24 May 2022 04:46:10 +0000
+Message-ID: <174231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174227#issuecomment-1135402550
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174231
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-shapely doesn't build on master for `aarch64-darwin`.
+Bot-based backport to `release-22.05`, triggered by a label in #174224.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174231
+base-commit: b80531b35cbcddcaf74ceb685b3a0847c134cbe1
