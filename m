@@ -1,27 +1,29 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gramps: 5.1.4 -> 5.1.5
-Date: Mon, 23 May 2022 19:19:09 +0000
-Message-ID: <167234.rc879794970@nixpkgs.nixlore.dev>
-In-Reply-To: <167234.rc879762200@nixpkgs.nixlore.dev>
-References: <167234@nixpkgs.nixlore.dev> <167234.rc879762200@nixpkgs.nixlore.dev>
+Date: Tue, 24 May 2022 17:38:37 +0000
+Message-ID: <167234.rc880786619@nixpkgs.nixlore.dev>
+In-Reply-To: <167234.patch.16a293e2120b@nixpkgs.nixlore.dev>
+References: <167234@nixpkgs.nixlore.dev> <167234.patch.16a293e2120b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167234#discussion_r879794970
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167234#discussion_r880786619
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/misc/gramps/default.nix b/pkgs/applications/misc/gramps/default.nix
-> @@ -21,47 +61,30 @@ in buildPythonApplication rec {
+> @@ -1,16 +1,56 @@
 > [...]
-> -
-> -    rm -f "$out/lib/${python.libPrefix}"/site-packages/site.py*
-> -
-> -    runHook postInstall
-> +  preCheck = ''
-> +    # HOME must be /tmp rather than mktemp -d in order to skip a specific test
-> +    # https://github.com/gramps-project/gramps/pull/1347
-> +    export HOME="/tmp"
+> - enableOSM ? true, osm-gps-map, glib-networking,
+> - enableGraphviz ? true, graphviz,
+> - enableGhostscript ? true, ghostscript
+> - }:
+> +{ lib
+> +, fetchFromGitHub
+> +, gtk3
+> +, pythonPackages
 
-ah, perfect, I missed that
+```suggestion
+, python3
+```
