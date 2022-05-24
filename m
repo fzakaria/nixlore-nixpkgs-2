@@ -1,41 +1,49 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "AtilaSaraiva" <atilasaraiva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linuxPackages.rtw88: 2021-04-19 to 2022-05-08, removed broken mark.
-Date: Tue, 24 May 2022 03:21:36 +0000
-Message-ID: <174222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackages.rtw88: 2021-04-19 to 2022-05-08
+Date: Tue, 24 May 2022 03:21:37 +0000
+Message-ID: <174222.patch.71749fd81da7@nixpkgs.nixlore.dev>
+In-Reply-To: <174222@nixpkgs.nixlore.dev>
+References: <174222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174222/commits/71749fd81da723a2737c91e2cffe491e6c82c1d1
 X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is the driver for my laptop wifi card. After trying out the new release-22.05 branch I noticed it has been marked as broken, on top of being quite outdated. The broken mark was given with the PR [#136171](https://github.com/NixOS/nixpkgs/pull/136171), given the package was severely outdated, lacking the commits bringing support for kernels >5.14. Thus I'm hereby creating this PR as a solution to both problems.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+added myself to the maintainers
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174222
-base-commit: e698f9713ac0538a7ef74876bbdf85ce108f02fa
+ pkgs/os-specific/linux/rtw88/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/rtw88/default.nix b/pkgs/os-specific/linux/rtw88/default.nix
+index 529ee621892b..b4c9649391c0 100644
+--- a/pkgs/os-specific/linux/rtw88/default.nix
++++ b/pkgs/os-specific/linux/rtw88/default.nix
+@@ -5,13 +5,13 @@ let
+ in
+ stdenv.mkDerivation {
+   pname = "rtw88";
+-  version = "unstable-2021-04-19";
++  version = "unstable-2022-05-08";
+ 
+   src = fetchFromGitHub {
+     owner = "lwfinger";
+     repo = "rtw88";
+-    rev = "0f3cc6a5973bc386d9cb542fc85a6ba027edff5d";
+-    hash = "sha256-PRzWXC1lre8gt1GfVdnaG836f5YK57P9a8tG20yef0w=";
++    rev = "ce979583dff5fc2f6cbce354c3e2dceafee454ca";
++    hash = "sha256-/hEytY5kbOgH/fatboOO5yDxVq6kUtGFQeF2UO7OX28=";
+   };
+ 
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+@@ -33,7 +33,7 @@ stdenv.mkDerivation {
+     description = "The newest Realtek rtlwifi codes";
+     homepage = "https://github.com/lwfinger/rtw88";
+     license = with licenses; [ bsd3 gpl2Only ];
+-    maintainers = with maintainers; [ tvorog ];
++    maintainers = with maintainers; [ tvorog atila ];
+     platforms = platforms.linux;
+     broken = kernel.kernelOlder "4.14" || kernel.kernelAtLeast "5.14";
+     priority = -1;
