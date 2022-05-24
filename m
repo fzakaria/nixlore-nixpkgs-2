@@ -1,24 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monado: 21.0.0 -> unstable-2022-05-28
-Date: Tue, 24 May 2022 17:36:55 +0000
-Message-ID: <173907.rc880785300@nixpkgs.nixlore.dev>
-In-Reply-To: <173907.patch.e428b1bca3b4@nixpkgs.nixlore.dev>
-References: <173907@nixpkgs.nixlore.dev> <173907.patch.e428b1bca3b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkdisplayinfo: init at 0.1
+Date: Tue, 24 May 2022 17:52:12 +0000
+Message-ID: <173947.rc880798823@nixpkgs.nixlore.dev>
+In-Reply-To: <173947.rc880783240@nixpkgs.nixlore.dev>
+References: <173947@nixpkgs.nixlore.dev> <173947.rc880783240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173907#discussion_r880785300
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173947#discussion_r880798823
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/monado/default.nix b/pkgs/applications/graphics/monado/default.nix
-> @@ -130,5 +120,8 @@ stdenv.mkDerivation rec {
->      license = licenses.boost;
->      maintainers = with maintainers; [ expipiplus1 prusnak ];
->      platforms = platforms.linux;
-> +    # Seemed like the most obvious choice, package also includes
-> +    # monado-ctl, monado-gui, monado-service
+> diff --git a/pkgs/tools/graphics/vkdisplayinfo/default.nix b/pkgs/tools/graphics/vkdisplayinfo/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +, ninja
+> +, vulkan-loader
+> +, vulkan-headers
+> +, fetchFromGitHub
+> +}:
+> +stdenv.mkDerivation {
+> +  pname = "vkdisplayinfo";
+> +  version = "0.pre+date=2021-07-04";
 
-```suggestion
-```
+Is this needed? I used the format from RFC 0107
