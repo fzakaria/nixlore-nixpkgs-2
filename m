@@ -1,39 +1,70 @@
 From: "ibizaman" <ibizapeanut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add ibizaman
-Date: Tue, 24 May 2022 00:25:03 +0000
-Message-ID: <174212.patch.4da5aea7a370@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nxt-python: init at 3.0.1
+Date: Tue, 24 May 2022 00:25:04 +0000
+Message-ID: <174212.patch.fb17a97f1728@nixpkgs.nixlore.dev>
 In-Reply-To: <174212@nixpkgs.nixlore.dev>
 References: <174212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174212/commits/4da5aea7a370dd3334197c6a48da72016fa7baa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174212/commits/fb17a97f1728cb59e24e4a88f641ee7208ba3ac0
 X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is the latest version that works with python3.
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../python-modules/nxt-python/default.nix     | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nxt-python/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d8eaff4a0d8d..c0c69d61fd79 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5335,6 +5335,16 @@
-     githubId = 1031119;
-     name = "Ian-Woo Kim";
-   };
-+  ibizaman = {
-+    email = "ibizapeanut@gmail.com";
-+    github = "ibizaman";
-+    githubId = 1044950;
-+    name = "Pierre Penninckx";
-+    keys = [{
-+      longkeyid = "rsa2048/0xD4C5C37E6031A3FE";
-+      fingerprint = "A01F 10C6 7176 B2AE 2A34  1A56 D4C5 C37E 6031 A3FE";
-+    }];
+diff --git a/pkgs/development/python-modules/nxt-python/default.nix b/pkgs/development/python-modules/nxt-python/default.nix
+new file mode 100644
+index 000000000000..880111a4ed75
+--- /dev/null
++++ b/pkgs/development/python-modules/nxt-python/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, buildPythonPackage
++, fetchgit
++, isPy3k
++, pyusb
++, pybluez
++, pytest
++, git
++}:
++
++buildPythonPackage rec {
++  version = "3.0.1";
++  pname = "nxt-python";
++  format = "setuptools";
++
++  src = fetchgit {
++    url = "https://github.com/schodet/nxt-python.git";
++    rev = version;
++    sha256 = "004c0dr6767bjiddvp0pchcx05falhjzj33rkk03rrl0ha2nhxvz";
 +  };
-   iblech = {
-     email = "iblech@speicherleck.de";
-     github = "iblech";
++
++  propagatedBuildInputs = [ pyusb pybluez pytest git ];
++
++  meta = with lib; {
++    description = "Python driver/interface for Lego Mindstorms NXT robot";
++    homepage = "https://github.com/schodet/nxt-python";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ ibizaman ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index dd21231dfecd..2e5962f742de 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5858,6 +5858,8 @@ in {
+ 
+   nvchecker = callPackage ../development/python-modules/nvchecker { };
+ 
++  nxt-python = callPackage ../development/python-modules/nxt-python { };
++
+   python-nvd3 = callPackage ../development/python-modules/python-nvd3 { };
+ 
+   py-deprecate = callPackage ../development/python-modules/py-deprecate { };
