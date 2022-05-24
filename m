@@ -1,27 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stb: add pkgconfig file
-Date: Tue, 24 May 2022 10:34:24 +0000
-Message-ID: <173412.rc880341564@nixpkgs.nixlore.dev>
-In-Reply-To: <173412.patch.fd2ae0765496@nixpkgs.nixlore.dev>
-References: <173412@nixpkgs.nixlore.dev> <173412.patch.fd2ae0765496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [21.11] php81: init at 8.1.6
+Date: Tue, 24 May 2022 11:54:19 +0000
+Message-ID: <173220.merged.1653393259@nixpkgs.nixlore.dev>
+In-Reply-To: <173220@nixpkgs.nixlore.dev>
+References: <173220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173412#discussion_r880341564
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173220
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/stb/default.nix b/pkgs/development/libraries/stb/default.nix
-> @@ -14,8 +14,17 @@ stdenv.mkDerivation {
-> [...]
-> +
-> +    cat << EOF > $out/lib/pkgconfig/stb.pc
-> +    prefix=''${out}
-> +    includedir=\''${prefix}/include/stb
-> +    Cflags: -I\''${includedir}
-> +    Name: stb
-> +    Version: ''${version}
-> +    Description: stb
-
-Can we have a better description?
+Merged into release-21.11 as c85c74ebc7d0094219fe7befb9c5fe263bf79da9.
