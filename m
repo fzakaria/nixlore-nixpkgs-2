@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us killed by SIGILL
-Date: Tue, 24 May 2022 14:39:21 +0000
-Message-ID: <174147.c1136017079@nixpkgs.nixlore.dev>
-In-Reply-To: <174147@nixpkgs.nixlore.dev>
-References: <174147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce: convert old aliases to throws, and remove old throws
+Date: Tue, 24 May 2022 14:42:57 +0000
+Message-ID: <174277.c1136021582@nixpkgs.nixlore.dev>
+In-Reply-To: <174277@nixpkgs.nixlore.dev>
+References: <174277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174147#issuecomment-1136017079
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174277#issuecomment-1136021582
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my zoom is dying too, I got it working for now with `zoom --no-sandbox`
+Should not these be converted to `throw`s first? Otherwise people might not have even noticed that they were using aliases.
