@@ -1,24 +1,19 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: packaging request: swaynag-battery
-Date: Tue, 24 May 2022 10:48:31 +0000
-Message-ID: <174264@nixpkgs.nixlore.dev>
+Subject: Re: mkYarnPackage: EACCES: permission denied, unlink '/nix/store/...
+Date: Tue, 24 May 2022 10:58:29 +0000
+Message-ID: <174114.c1135767775@nixpkgs.nixlore.dev>
+In-Reply-To: <174114@nixpkgs.nixlore.dev>
+References: <174114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174264
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174114#issuecomment-1135767775
+X-GitHub-Login: Silver-Golden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Shows a message on top of all displays (using [swaynag](https://github.com/swaywm/sway/tree/master/swaynag)) when battery is discharging and bellow an appointed threshold. Also, closes the message when a power supply is plugged in.
+Apologies for the delay, took a little bit to figure out where teh outputs were kept.
 
-**Metadata**
+``yarn-error.log`` 
 
-* homepage URL: https://github.com/m00qek/swaynag-battery
-* source URL: https://github.com/m00qek/swaynag-battery.git
-* license: mit
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/174264
+It hit the max chars so I have attached it instead: [yarn-error.log](https://github.com/NixOS/nixpkgs/files/8762001/yarn-error.log)
