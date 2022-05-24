@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] linux_5_17: add hardened kernel
-Date: Tue, 24 May 2022 12:27:11 +0000
-Message-ID: <173415.merged.1653395231@nixpkgs.nixlore.dev>
-In-Reply-To: <173415@nixpkgs.nixlore.dev>
-References: <173415@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_python310Packages.django-guardian:_normalise_at?= =?utf-8?q?tr,_add_pythonImportsC=E2=80=A6?=
+Date: Tue, 24 May 2022 12:44:26 +0000
+Message-ID: <173552.merged.1653396266@nixpkgs.nixlore.dev>
+In-Reply-To: <173552@nixpkgs.nixlore.dev>
+References: <173552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173415
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173552
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as d6ba149dd6cf3726f36ce50d4b66e57db42c8266.
+Merged into master as 83d085d197292a2c4e3d11ae80612477103aa141.
