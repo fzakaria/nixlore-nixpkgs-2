@@ -1,83 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dask-xgboost: remove
-Date: Tue, 24 May 2022 06:44:43 +0000
-Message-ID: <174242.patch.e9fc987d8d66@nixpkgs.nixlore.dev>
-In-Reply-To: <174242@nixpkgs.nixlore.dev>
-References: <174242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.11] nbd: 3.21 -> 3.24
+Date: Tue, 24 May 2022 06:45:23 +0000
+Message-ID: <174243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174242/commits/e9fc987d8d669391c9786890e442c9b49e0110d6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174243
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dask-xgboost/default.nix   | 31 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 33 deletions(-)
- delete mode 100644 pkgs/development/python-modules/dask-xgboost/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/dask-xgboost/default.nix b/pkgs/development/python-modules/dask-xgboost/default.nix
-deleted file mode 100644
-index 1f9be870c975..000000000000
---- a/pkgs/development/python-modules/dask-xgboost/default.nix
-+++ /dev/null
-@@ -1,31 +0,0 @@
--{ lib
--, buildPythonPackage
--, fetchPypi
--, xgboost
--, dask
--, distributed
--}:
--
--buildPythonPackage rec {
--  version = "0.2.0";
--  pname = "dask-xgboost";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "6d9c491dc4099f74a0df66c4d439d296c0f1fba97009fe93e21b2350f295b4ca";
--  };
--
--  propagatedBuildInputs = [ xgboost dask distributed ];
--
--  doCheck = false;
--  pythonImportsCheck = [ "dask_xdgboost" ];
--
--  meta = with lib; {
--    homepage = "https://github.com/dask/dask-xgboost";
--    description = "Interactions between Dask and XGBoost";
--    license = licenses.bsd3;
--    maintainers = [ maintainers.costrouc ];
--    # TypeError: __init__() got an unexpected keyword argument 'iid'
--    broken = true;
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 5e421b9c3369..96efa474a5d1 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -47,6 +47,7 @@ mapAliases ({
-   ConfigArgParse = configargparse; # added 2021-03-18
-   cozy = throw "cozy was removed because it was not actually https://pypi.org/project/Cozy/."; # added 2022-01-14
-   cryptography_vectors = "cryptography_vectors is no longer exposed in python*Packages because it is used for testing cryptography only."; # Added 2022-03-23
-+  dask-xgboost = throw "dask-xgboost was removed because its features are available in xgboost"; # added 2022-05-24
-   dateutil = python-dateutil; # added 2021-07-03
-   demjson = throw "demjson has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; # added 2022-01-18
-   detox = throw "detox is no longer maintained, and was broken since may 2019"; # added 2020-07-04
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dd21231dfecd..f0b5a96af95d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2067,8 +2067,6 @@ in {
- 
-   dask-mpi = callPackage ../development/python-modules/dask-mpi { };
- 
--  dask-xgboost = callPackage ../development/python-modules/dask-xgboost { };
--
-   dask-yarn = callPackage ../development/python-modules/dask-yarn { };
- 
-   databases = callPackage ../development/python-modules/databases { };
+Fixes CVE-2022-26495 and CVE-2022-26496.
+
+https://sourceforge.net/projects/nbd/files/nbd/3.24/relnotes.txt/download
+https://sourceforge.net/projects/nbd/files/nbd/3.23/changelog.txt/download
+https://sourceforge.net/projects/nbd/files/nbd/3.22/relnotes.txt/download
+
+(cherry picked from commit f33ccd6ec992c9e6298462ef40c3f376d92250e9)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174243
+base-commit: 1c813bbdc330b45fe922c642eb610902aecd5673
