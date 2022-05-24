@@ -1,43 +1,29 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] e2fsprogs: apply patch unconditionally
-Date: Tue, 24 May 2022 14:18:44 +0000
-Message-ID: <174278.patch.f0089877040a@nixpkgs.nixlore.dev>
-In-Reply-To: <174278@nixpkgs.nixlore.dev>
-References: <174278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nxt-python: init at 3.0.1
+Date: Tue, 24 May 2022 14:19:46 +0000
+Message-ID: <174212.rc880575015@nixpkgs.nixlore.dev>
+In-Reply-To: <174212@nixpkgs.nixlore.dev>
+References: <174212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174278/commits/f0089877040aa2d97814b9a3f261737115769dd4
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174212#discussion_r880575015
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit 49d0a5afd mistakenly inverted when to apply the patch.
-Maybe it's not needed anymore, as pkgsMusl.e2fsprogs succeeded for me
-even without it, but it looks harmless and better not have it inversed.
-This way we also don't cause a mass rebuild :-)
----
- pkgs/tools/filesystems/e2fsprogs/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+> diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+> @@ -2585,6 +2585,12 @@ cp /var/lib/redis/dump.rdb &quot;/var/lib/redis-mastodon/dump.rdb&quot;
+> [...]
+>          </para>
+>        </listitem>
+> +      <listitem>
+> +        <para>
+> +          The <literal>nxt-python</literal> package was added at version
+> +          3.0.1.
+> +        </para>
+> +      </listitem>
 
-diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
-index 7273d805a320..0958bb2955b1 100644
---- a/pkgs/tools/filesystems/e2fsprogs/default.nix
-+++ b/pkgs/tools/filesystems/e2fsprogs/default.nix
-@@ -22,15 +22,13 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libuuid gettext ]
-     ++ lib.optionals stdenv.isLinux [ fuse ];
- 
--  # Only use glibc's __GNUC_PREREQ(X,Y) (checks if compiler is gcc version >= X.Y) when using glibc
-   patches = [
-     (fetchpatch {
-       name = "CVE-2022-1304.patch";
-       url = "https://git.kernel.org/pub/scm/fs/ext2/e2fsprogs.git/patch/?id=ab51d587bb9b229b1fade1afd02e1574c1ba5c76";
-       sha256 = "sha256-YEEow34/81NBOc6F6FS6i505FCQ7GHeIz0a0qWNs7Fg=";
-     })
--  ] ++ lib.optionals (stdenv.hostPlatform.libc == "glibc") [
--    (fetchpatch {
-+    (fetchpatch { # avoid using missing __GNUC_PREREQ(X,Y)
-       url = "https://raw.githubusercontent.com/void-linux/void-packages/9583597eb3e6e6b33f61dbc615d511ce030bc443/srcpkgs/e2fsprogs/patches/fix-glibcism.patch";
-       sha256 = "1gfcsr0i3q8q2f0lqza8na0iy4l4p3cbii51ds6zmj0y4hz2dwhb";
-       excludes = [ "lib/ext2fs/hashmap.h" ];
+I don't think I've ever seen release notes being written because of a package being added ? 
+
+I'm not opposed to it, but it's not something that's usually done
