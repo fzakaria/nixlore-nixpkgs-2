@@ -1,21 +1,15 @@
-From: "Cobaltarena" <Cobaltarena@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using allRefs results in a SEGV
-Date: Tue, 24 May 2022 08:19:27 +0000
-Message-ID: <174174.c1135558526@nixpkgs.nixlore.dev>
-In-Reply-To: <174174@nixpkgs.nixlore.dev>
-References: <174174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grype: 0.37.0 -> 0.38.0
+Date: Tue, 24 May 2022 08:21:42 +0000
+Message-ID: <174153.c1135560753@nixpkgs.nixlore.dev>
+In-Reply-To: <174153@nixpkgs.nixlore.dev>
+References: <174153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174174#issuecomment-1135558526
-X-GitHub-Login: Cobaltarena
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174153#issuecomment-1135560753
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It probably does, indeed (but I don’t have the right to move it).
-
-My bad, I'll open it there if you think this is not the appropriate repository. 
-
-> I can’t reproduce it however, might be linked to some (inconsistent?) state in ~/.cache/nix
- 
- It is still happening on my side even after deleting ~/.cache/nix.
+Ok, x86_64-darwin failed as expected but since the release branch has been made maybe it doesn't matter anymore
