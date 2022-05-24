@@ -1,10 +1,12 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] e2fsprogs: apply patch unconditionally
-Date: Tue, 24 May 2022 14:18:43 +0000
-Message-ID: <174278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] e2fsprogs: apply patch unconditionally
+Date: Tue, 24 May 2022 14:18:44 +0000
+Message-ID: <174278.patch.f0089877040a@nixpkgs.nixlore.dev>
+In-Reply-To: <174278@nixpkgs.nixlore.dev>
+References: <174278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174278/commits/f0089877040aa2d97814b9a3f261737115769dd4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +16,28 @@ Commit 49d0a5afd mistakenly inverted when to apply the patch.
 Maybe it's not needed anymore, as pkgsMusl.e2fsprogs succeeded for me
 even without it, but it looks harmless and better not have it inversed.
 This way we also don't cause a mass rebuild :-)
-
-###### Things done
-
-- Built on platform(s); no rebuild on glibc platforms
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174278
-base-commit: d49fb307704a89dd19e5affa0beb4e9f87d70103
+ pkgs/tools/filesystems/e2fsprogs/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
+index 7273d805a320..0958bb2955b1 100644
+--- a/pkgs/tools/filesystems/e2fsprogs/default.nix
++++ b/pkgs/tools/filesystems/e2fsprogs/default.nix
+@@ -22,15 +22,13 @@ stdenv.mkDerivation rec {
+   buildInputs = [ libuuid gettext ]
+     ++ lib.optionals stdenv.isLinux [ fuse ];
+ 
+-  # Only use glibc's __GNUC_PREREQ(X,Y) (checks if compiler is gcc version >= X.Y) when using glibc
+   patches = [
+     (fetchpatch {
+       name = "CVE-2022-1304.patch";
+       url = "https://git.kernel.org/pub/scm/fs/ext2/e2fsprogs.git/patch/?id=ab51d587bb9b229b1fade1afd02e1574c1ba5c76";
+       sha256 = "sha256-YEEow34/81NBOc6F6FS6i505FCQ7GHeIz0a0qWNs7Fg=";
+     })
+-  ] ++ lib.optionals (stdenv.hostPlatform.libc == "glibc") [
+-    (fetchpatch {
++    (fetchpatch { # avoid using missing __GNUC_PREREQ(X,Y)
+       url = "https://raw.githubusercontent.com/void-linux/void-packages/9583597eb3e6e6b33f61dbc615d511ce030bc443/srcpkgs/e2fsprogs/patches/fix-glibcism.patch";
+       sha256 = "1gfcsr0i3q8q2f0lqza8na0iy4l4p3cbii51ds6zmj0y4hz2dwhb";
+       excludes = [ "lib/ext2fs/hashmap.h" ];
