@@ -1,31 +1,25 @@
-From: "Philipp Woelfel" <woelfel@ucalgary.ca>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/calibre-web: Add quotes to test for calibre library
-Date: Tue, 24 May 2022 02:11:54 +0000
-Message-ID: <174219.patch.81ed7d886156@nixpkgs.nixlore.dev>
-In-Reply-To: <174219@nixpkgs.nixlore.dev>
-References: <174219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-audit: 0.16.0 -> 0.17.0
+Date: Tue, 24 May 2022 02:16:23 +0000
+Message-ID: <174157.r982515004@nixpkgs.nixlore.dev>
+In-Reply-To: <174157@nixpkgs.nixlore.dev>
+References: <174157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174219/commits/81ed7d886156c0085d900b84415d40eef2362a2d
-X-GitHub-Login: PhilippWoelfel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174157#pullrequestreview-982515004
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/calibre-web.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/services/web-apps/calibre-web.nix b/nixos/modules/services/web-apps/calibre-web.nix
-index 704cd2cfa8a7..2bc817343a9b 100644
---- a/nixos/modules/services/web-apps/calibre-web.nix
-+++ b/nixos/modules/services/web-apps/calibre-web.nix
-@@ -136,7 +136,7 @@ in
- 
-               ${pkgs.sqlite}/bin/sqlite3 ${appDb} "update settings set ${settings}"
-             '' + optionalString (cfg.options.calibreLibrary != null) ''
--              test -f ${cfg.options.calibreLibrary}/metadata.db || { echo "Invalid Calibre library"; exit 1; }
-+              test -f "${cfg.options.calibreLibrary}/metadata.db" || { echo "Invalid Calibre library"; exit 1; }
-             ''
-           );
- 
+##### Reviewed points
+
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package build on aarch64-darwin
+- [x] executables tested on aarch64-darwin
+- [x] all depending packages build
+
+Reviewed-by: newAM <newAM@users.noreply.github.com>
