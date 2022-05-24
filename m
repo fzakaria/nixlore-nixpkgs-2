@@ -1,41 +1,39 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] picoscope, openrazer, it87, esptool: move maintainership to new LumiGuide team
-Date: Tue, 24 May 2022 10:19:52 +0000
-Message-ID: <174261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers/team-list: add LumiGuide team
+Date: Tue, 24 May 2022 10:19:53 +0000
+Message-ID: <174261.patch.70f0cf5d00a5@nixpkgs.nixlore.dev>
+In-Reply-To: <174261@nixpkgs.nixlore.dev>
+References: <174261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174261/commits/70f0cf5d00a5fc05e160ba827b55bddcca357f0b
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I no longer work at LumiGuide, but inherited maintainership of a few packages. This PR adds a lumiguide team and adds it as maintainer to the packages they use and maintain.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174261
-base-commit: e527f7b181aa689b10cdbbcf32d55ea3ff33158d
+ maintainers/team-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 8b21f98409ef..2ea345a652d2 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -355,6 +355,16 @@ with lib.maintainers; {
+     shortName = "Linux Kernel";
+   };
+ 
++  lumiguide = {
++    # Verify additions by approval of an already existing member of the team.
++    members = [
++      roelvandijk
++      lucus16
++    ];
++    scope = "Group registration for LumiGuide employees who collectively maintain packages.";
++    shortName = "Lumiguide employees";
++  };
++
+   lumina = {
+     members = [
+       romildo
