@@ -1,42 +1,35 @@
-From: "7FM" <7FM@users.noreply.github.com>
+From: "7FM" <41307817+7FM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] modem-manager-gui: fix segfault on launch
-Date: Tue, 24 May 2022 21:45:16 +0000
-Message-ID: <174328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] modem-manager-gui: fix segfault on launch
+Date: Tue, 24 May 2022 21:45:17 +0000
+Message-ID: <174328.patch.79c564d9fa78@nixpkgs.nixlore.dev>
+In-Reply-To: <174328@nixpkgs.nixlore.dev>
+References: <174328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174328/commits/79c564d9fa7869226b8463b0825eeb73ca17e517
 X-GitHub-Login: 7FM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes a segmentation fault on startup as described in https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1004258, https://bugs.archlinux.org/task/73403 or https://bugs.launchpad.net/ubuntu/+source/modem-manager-gui/+bug/1971435.
-The patch was taken from https://salsa.debian.org/debian/modem-manager-gui/-/merge_requests/5 and tested using an overlay.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174328
-base-commit: 9f4d63a0530b7893289e35a9fe28fd65e16f1408
+ pkgs/applications/networking/modem-manager-gui/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/applications/networking/modem-manager-gui/default.nix b/pkgs/applications/networking/modem-manager-gui/default.nix
+index 0eb0a02ed01f..841c733a2f1d 100644
+--- a/pkgs/applications/networking/modem-manager-gui/default.nix
++++ b/pkgs/applications/networking/modem-manager-gui/default.nix
+@@ -57,6 +57,12 @@ stdenv.mkDerivation rec {
+       url = "https://salsa.debian.org/debian/modem-manager-gui/-/raw/7c3e67a1cf7788d7a4b86be12803870d79aa27f2/debian/patches/meson0.61.patch";
+       sha256 = "sha256-B+tBPIz5RxOwZWYEWttqSKGw2Wbfk0mnBY0Zy0evvAQ=";
+     })
++    # Fix segfault on launch: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1004258
++    # Segmentation fault at address: 0x20
++    (fetchpatch {
++      url = "https://salsa.debian.org/debian/modem-manager-gui/-/commit/8ccffd6dd6b42625d09d5408f37f155d91411116.patch";
++      sha256 = "sha256-q+B+Bcm3uitJ2IfkCiMo3reFV1C06ekmy1vXWC0oHnw=";
++    })
+   ];
+ 
+   postPatch = ''
