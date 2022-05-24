@@ -1,19 +1,19 @@
-From: "schonfinkel" <schonfinkel@users.noreply.github.com>
+From: "booklearner" <booklearner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ionide.ionide-fsharp: 6.0.1 -> 6.0.4
-Date: Tue, 24 May 2022 02:25:50 +0000
-Message-ID: <174210.r982519579@nixpkgs.nixlore.dev>
-In-Reply-To: <174210@nixpkgs.nixlore.dev>
-References: <174210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dagger: 0.2.7 -> 0.2.11
+Date: Tue, 24 May 2022 02:26:03 +0000
+Message-ID: <174207.c1135329576@nixpkgs.nixlore.dev>
+In-Reply-To: <174207@nixpkgs.nixlore.dev>
+References: <174207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174210#pullrequestreview-982519579
-X-GitHub-Login: schonfinkel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174207#issuecomment-1135329576
+X-GitHub-Login: booklearner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 174207` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Since this is just a minor hash update Id say why not?
+  1 package built:
 
-Reviewed-by: schonfinkel <schonfinkel@users.noreply.github.com>
+- dagger
