@@ -1,17 +1,16 @@
-From: "tomjnixon" <tomjnixon@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us killed by SIGILL
-Date: Tue, 24 May 2022 13:18:10 +0000
-Message-ID: <174147.c1135913681@nixpkgs.nixlore.dev>
-In-Reply-To: <174147@nixpkgs.nixlore.dev>
-References: <174147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] KDE/Spectacle: update kimageannotator to enable annotation in screenshots
+Date: Tue, 24 May 2022 13:23:12 +0000
+Message-ID: <174209.c1135919409@nixpkgs.nixlore.dev>
+In-Reply-To: <174209@nixpkgs.nixlore.dev>
+References: <174209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174147#issuecomment-1135913681
-X-GitHub-Login: tomjnixon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174209#issuecomment-1135919409
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I really don't expect to be able to debug this, but could you post the output of `info proc mapping` and `bt` (and maybe `disassemble` if the output is short, particularly around the `=>` marker) from gdb on the SIGILL core?
-
-To me this really feels like a zoom problem. You don't happen to be using an ancient or unusual processor do you?
+Yes, you're right, the annotation was already present, what got added were options to crop, undo, redo, rotate and modify canvas:
+https://bugs.kde.org/show_bug.cgi?id=430465
