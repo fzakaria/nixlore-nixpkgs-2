@@ -1,15 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.twisted: remove dropin.cache files
-Date: Tue, 24 May 2022 18:28:43 +0000
-Message-ID: <174239.c1136297229@nixpkgs.nixlore.dev>
-In-Reply-To: <174239@nixpkgs.nixlore.dev>
-References: <174239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.qiskit-aer: disable failing test
+Date: Tue, 24 May 2022 18:34:27 +0000
+Message-ID: <174296.c1136302627@nixpkgs.nixlore.dev>
+In-Reply-To: <174296@nixpkgs.nixlore.dev>
+References: <174296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174239#issuecomment-1136297229
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174296#issuecomment-1136302627
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe the best option for Nixpkgs is having something like `twisted.withPackages` that generates `dropin.cache`.
+Result of `nixpkgs-review pr 174296` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  13 packages built:
+
+- python310Packages.qiskit-aer
+- python310Packages.qiskit-finance
+- python310Packages.qiskit-ibmq-provider
+- python310Packages.qiskit-ignis
+- python310Packages.qiskit-nature
+- python310Packages.qiskit-optimization
+- python39Packages.qiskit
+- python39Packages.qiskit-aer
+- python39Packages.qiskit-finance
+- python39Packages.qiskit-ibmq-provider
+- python39Packages.qiskit-ignis
+- python39Packages.qiskit-nature
+- python39Packages.qiskit-optimization
