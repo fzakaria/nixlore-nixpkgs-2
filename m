@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e2fsprogs: apply patch unconditionally
-Date: Tue, 24 May 2022 18:04:56 +0000
-Message-ID: <174278.c1136273927@nixpkgs.nixlore.dev>
-In-Reply-To: <174278@nixpkgs.nixlore.dev>
-References: <174278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-22.05] python39: 3.9.12 -> 3.9.13
+Date: Tue, 24 May 2022 18:07:31 +0000
+Message-ID: <174161.merged.1653415651@nixpkgs.nixlore.dev>
+In-Reply-To: <174161@nixpkgs.nixlore.dev>
+References: <174161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174278#issuecomment-1136273927
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174161
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OfBorg checked the darwin platforms, but as we did apply that patch in there until recently, it's not much of new information.
+Merged into staging-22.05 as 3e8bf7fdeb7d7888fc3e5584920e2b9bebdace7c.
