@@ -1,15 +1,20 @@
-From: "shadowcpy" <shadowcpy@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bisq-desktop: 1.8.4 -> 1.9.1
-Date: Tue, 24 May 2022 18:12:23 +0000
-Message-ID: <174289.closed.1653415943@nixpkgs.nixlore.dev>
-In-Reply-To: <174289@nixpkgs.nixlore.dev>
-References: <174289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-22.05] buildMozillaMach: add support for MLS
+Date: Tue, 24 May 2022 18:14:25 +0000
+Message-ID: <174298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174289
-X-GitHub-Login: shadowcpy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174298
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `release-22.05`, triggered by a label in #173738.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174298
+base-commit: 75560c4747557e08b739fcda8191a0df04b189ac
