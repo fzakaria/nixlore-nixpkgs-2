@@ -1,15 +1,15 @@
 From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromiumBeta: 102.0.5005.49 -> 102.0.5005.61
-Date: Tue, 24 May 2022 23:27:43 +0000
-Message-ID: <174341.merged.1653434863@nixpkgs.nixlore.dev>
-In-Reply-To: <174341@nixpkgs.nixlore.dev>
-References: <174341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromiumDev: 103.0.5056.0 -> 103.0.5060.13
+Date: Tue, 24 May 2022 23:28:07 +0000
+Message-ID: <174342.merged.1653434887@nixpkgs.nixlore.dev>
+In-Reply-To: <174342@nixpkgs.nixlore.dev>
+References: <174342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174342
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1dc077d0d4ba48e080f67fa7af7d29d39f7bf8d.
+Merged into master as e23890fd99c30f7810aad15865f9007eec3bf175.
