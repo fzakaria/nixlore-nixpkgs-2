@@ -1,60 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "exarkun" <exarkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.qiskit-aer: disable failing test
-Date: Tue, 24 May 2022 17:54:58 +0000
-Message-ID: <174296.patch.7acf1bd7159d@nixpkgs.nixlore.dev>
-In-Reply-To: <174296@nixpkgs.nixlore.dev>
-References: <174296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.twisted: remove dropin.cache files
+Date: Tue, 24 May 2022 17:56:38 +0000
+Message-ID: <174239.c1136266239@nixpkgs.nixlore.dev>
+In-Reply-To: <174239@nixpkgs.nixlore.dev>
+References: <174239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174296/commits/7acf1bd7159d26fce2ae81ea2aafa7457156499d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174239#issuecomment-1136266239
+X-GitHub-Login: exarkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/qiskit-aer/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
-index 7fb67c5449bd..6ddfe3bafa59 100644
---- a/pkgs/development/python-modules/qiskit-aer/default.nix
-+++ b/pkgs/development/python-modules/qiskit-aer/default.nix
-@@ -85,6 +85,7 @@ buildPythonPackage rec {
-     "qiskit.providers.aer.backends.qasm_simulator"
-     "qiskit.providers.aer.backends.controller_wrappers" # Checks C++ files built correctly. Only exists if built & moved to output
-   ];
-+
-   disabledTests = [
-     # these tests don't work with cvxpy >= 1.1.15
-     "test_clifford"
-@@ -113,16 +114,20 @@ buildPythonPackage rec {
-     "_144"
-     "test_sparse_output_probabilities"
-     "test_reset_2_qubit"
-+
-+    # Fails with 0.10.4
-+    "test_extended_stabilizer_sparse_output_probs"
-   ];
-+
-   checkInputs = [
-     pytestCheckHook
-     ddt
-     fixtures
-     pytest-timeout
-     qiskit-terra
--    setuptools  # temporary workaround for pbr missing setuptools, see https://github.com/NixOS/nixpkgs/pull/132614
-     testtools
-   ];
-+
-   pytestFlagsArray = [
-     "--timeout=30"
-     "--durations=10"
-@@ -137,6 +142,7 @@ buildPythonPackage rec {
-     # Add qiskit-aer compiled files to cython include search
-     pushd $HOME
-   '';
-+
-   postCheck = "popd";
- 
-   meta = with lib; {
+(btw, I am a Twisted upstream dev, if nixpkgs wants Twisted's plugin cache to work differently so it works better in nixpkgs, feel free to talk to me about it)
