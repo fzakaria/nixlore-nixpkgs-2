@@ -1,17 +1,17 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirt: session-mode libvirt can't always find /run/libvirt/nix-helpers/qemu-bridge-helper
-Date: Tue, 24 May 2022 08:19:02 +0000
-Message-ID: <165897.c1135558079@nixpkgs.nixlore.dev>
-In-Reply-To: <165897@nixpkgs.nixlore.dev>
-References: <165897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.json-data-encoding: 0.10 -> 0.11
+Date: Tue, 24 May 2022 11:07:17 +0000
+Message-ID: <165628.c1135775543@nixpkgs.nixlore.dev>
+In-Reply-To: <165628@nixpkgs.nixlore.dev>
+References: <165628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165897#issuecomment-1135558079
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165628#issuecomment-1135775543
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oof, happy to find this, it would have taken me a long time to figure out I needed to run `systemctl start libvirtd` first.
+> This PR is SPAM
 
-Can't the sudo wrapper point to the file in the nix store?
+Why is this  spam @vbgl? If it doesn't break anything it makes sense to keep packages up to date.
