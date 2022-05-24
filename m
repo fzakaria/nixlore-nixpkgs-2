@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kuma: 1.4.1 -> 1.5.0
-Date: Sat, 21 May 2022 15:35:14 +0000
-Message-ID: <161814.merged.1653147314@nixpkgs.nixlore.dev>
-In-Reply-To: <161814@nixpkgs.nixlore.dev>
-References: <161814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] powerdns-admin: fix build
+Date: Tue, 24 May 2022 22:14:11 +0000
+Message-ID: <161896.c1136481468@nixpkgs.nixlore.dev>
+In-Reply-To: <161896@nixpkgs.nixlore.dev>
+References: <161896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161814
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161896#issuecomment-1136481468
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e63723655a3955e8801b6b8ce64da93b468e9d93.
+Powerdns-admin was fixed differently in #174329
