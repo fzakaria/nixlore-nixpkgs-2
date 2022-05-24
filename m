@@ -1,15 +1,17 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update onlykey packages
-Date: Tue, 24 May 2022 04:40:21 +0000
-Message-ID: <174224.merged.1653367221@nixpkgs.nixlore.dev>
-In-Reply-To: <174224@nixpkgs.nixlore.dev>
-References: <174224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] archivy: simplify expression
+Date: Tue, 24 May 2022 04:40:58 +0000
+Message-ID: <174227.c1135399918@nixpkgs.nixlore.dev>
+In-Reply-To: <174227@nixpkgs.nixlore.dev>
+References: <174227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174224
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174227#issuecomment-1135399918
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8e0d9dac0cd740279610a651b93687d3c47d795.
+> 2 packages failed to build:
+
+Do they build on master? What's the error message?
