@@ -1,37 +1,70 @@
 From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] onlykey-cli: 1.2.5 -> 1.2.9
-Date: Tue, 24 May 2022 03:55:28 +0000
-Message-ID: <174224.patch.ca32037807fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] onlykey-agent: 1.1.11 -> 1.1.13
+Date: Tue, 24 May 2022 03:55:29 +0000
+Message-ID: <174224.patch.9ba84fb7f78b@nixpkgs.nixlore.dev>
 In-Reply-To: <174224@nixpkgs.nixlore.dev>
 References: <174224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174224/commits/ca32037807fb686859938ef01c1d31f596ab27ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174224/commits/9ba84fb7f78b342888bcc7d8f155cce842f3388b
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/onlykey-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/onlykey-agent/default.nix | 22 ++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/security/onlykey-cli/default.nix b/pkgs/tools/security/onlykey-cli/default.nix
-index 934604cae556..4aed6b3235c0 100644
---- a/pkgs/tools/security/onlykey-cli/default.nix
-+++ b/pkgs/tools/security/onlykey-cli/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/tools/security/onlykey-agent/default.nix b/pkgs/tools/security/onlykey-agent/default.nix
+index 84c65b913458..8be0971f964e 100644
+--- a/pkgs/tools/security/onlykey-agent/default.nix
++++ b/pkgs/tools/security/onlykey-agent/default.nix
+@@ -4,18 +4,30 @@
+ }:
  
+ let
++  bech32 = with python3Packages; buildPythonPackage rec {
++    pname = "bech32";
++    version = "1.2.0";
++
++    src = fetchPypi {
++      inherit pname version;
++      sha256 = "sha256-fW24IUYDvXhx/PpsCCbvaLhbCr2Q+iHChanF4h0r2Jk=";
++    };
++  };
++
+   # onlykey requires a patched version of libagent
+   lib-agent = with python3Packages; libagent.overridePythonAttrs (oa: rec{
+-    version = "1.0.2";
++    version = "1.0.4";
+     src = fetchPypi {
+       inherit version;
+       pname = "lib-agent";
+-      sha256 = "sha256-NAimivO3m4UUPM4JgLWGq2FbXOaXdQEL/DqZAcy+kEw=";
++      sha256 = "sha256-MwtufyJVPWuK7bbX+9Kv6wEi/zq4ftXrfjrMOYpcIfc=";
+     };
+     propagatedBuildInputs = oa.propagatedBuildInputs or [ ] ++ [
+-      pynacl
++      bech32
++      cryptography
+       docutils
+       pycryptodome
++      pynacl
+       wheel
+     ];
+ 
+@@ -32,11 +44,11 @@ let
+ in
  python3Packages.buildPythonApplication rec {
-   pname = "onlykey-cli";
--  version = "1.2.5";
-+  version = "1.2.9";
+   pname = "onlykey-agent";
+-  version = "1.1.11";
++  version = "1.1.13";
  
    src = python3Packages.fetchPypi {
-     inherit version;
-     pname = "onlykey";
--    sha256 = "sha256-7Pr1gXaPF5mctGxDciKKj0YDDQVFFi1+t6QztoKqpAA=";
-+    sha256 = "sha256-92CzDZgtmww0eABtjeBo6HNQ00sijWakjXLPJiOXY/A=";
+     inherit pname version;
+-    sha256 = "sha256-YH/cqQOVy5s6dTp2JwxM3s4xRTXgwhOr00whtHAwZZI=";
++    sha256 = "sha256-GAb6crtW6rLAbFtdi6fAGCPjXpKFhravguoGjuNcIxc=";
    };
  
-   propagatedBuildInputs = with python3Packages; [
+   propagatedBuildInputs = with python3Packages; [ lib-agent onlykey-cli ];
