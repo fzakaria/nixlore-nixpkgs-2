@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: switch default from gcc10 to gcc11
-Date: Tue, 24 May 2022 18:42:41 +0000
-Message-ID: <174282.c1136309634@nixpkgs.nixlore.dev>
-In-Reply-To: <174282@nixpkgs.nixlore.dev>
-References: <174282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtwebengine: fix resource search paths
+Date: Tue, 24 May 2022 18:43:29 +0000
+Message-ID: <174287.r983698676@nixpkgs.nixlore.dev>
+In-Reply-To: <174287@nixpkgs.nixlore.dev>
+References: <174287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174282#issuecomment-1136309634
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174287#pullrequestreview-983698676
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah maybe I catched the merge of staging-next into master, its good to know that this doesn't cause a mass-rebuild/stdenv-rebuild.
+Approved.
+
+Reviewed-by: milahu <milahu@users.noreply.github.com>
