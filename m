@@ -1,34 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] blueprint-compiler: init at 0.1.0
-Date: Tue, 24 May 2022 09:29:50 +0000
-Message-ID: <173782.rc880279955@nixpkgs.nixlore.dev>
-In-Reply-To: <173782.patch.7d4af5de4090@nixpkgs.nixlore.dev>
-References: <173782@nixpkgs.nixlore.dev> <173782.patch.7d4af5de4090@nixpkgs.nixlore.dev>
+Date: Tue, 24 May 2022 09:30:47 +0000
+Message-ID: <173782.rc880280972@nixpkgs.nixlore.dev>
+In-Reply-To: <173782.rc880241777@nixpkgs.nixlore.dev>
+References: <173782@nixpkgs.nixlore.dev> <173782.rc880241777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173782#discussion_r880279955
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173782#discussion_r880280972
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/compilers/blueprint/default.nix b/pkgs/development/compilers/blueprint/default.nix
-> @@ -0,0 +1,45 @@
+> @@ -0,0 +1,39 @@
 > [...]
-> +  doCheck = false;
+> +    owner = "jwestman";
+> +    repo = pname;
+> +    rev = "06278a64248cec92bb95a958eadfba453943c061";
+> +    sha256 = "sha256-ukvqWvYl4NohKEm6W50eRZ9fmKD4vhH0yzgrCf5HVts=";
+> +  };
 > +
-> +  nativeBuildInputs = [
-> +    meson
-> +    ninja
-> +    python3.pkgs.wrapPython
-> +  ];
-> +  propagatedBuildInputs = [
+> +  # Requires pythonfuzz, which I've found difficult to package
+> +  doCheck = false;
 
-I would not propagate these to avoid closure contamination. Switch this to `buildInputs` and add explicit:
-
-```nix
-preFixup = ''
-  makeWrapperArgs+=(
-    --prefix PATH : "${lib.makeBinPath [ gobject-introspection ]}"
-  )
-'';
+I am not sure this is necessary though. If the only use is the application itself the way it currently is fine.
