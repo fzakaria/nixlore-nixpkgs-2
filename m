@@ -1,13 +1,13 @@
-From: "ranfdev" <ranfdev@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] blueprint-compiler: init at 0.1.0
-Date: Tue, 24 May 2022 09:26:06 +0000
-Message-ID: <173782.rc880276039@nixpkgs.nixlore.dev>
+Date: Tue, 24 May 2022 09:29:24 +0000
+Message-ID: <173782.rc880279464@nixpkgs.nixlore.dev>
 In-Reply-To: <173782.rc880241777@nixpkgs.nixlore.dev>
 References: <173782@nixpkgs.nixlore.dev> <173782.rc880241777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173782#discussion_r880276039
-X-GitHub-Login: ranfdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173782#discussion_r880279464
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  # Requires pythonfuzz, which I've found difficult to package
 > +  doCheck = false;
 
-There is a module `blueprintcompiler` in the source code.
+I think to be allowed to import it, you need to package it as a Python module and not a standalone application. To do so you would need to move it to `python-modules` subdirectory.
 
-It's just that I can't get it imported with `pythonImportsCheck`
+You can still expose the application in `all-modules` itself using the `toPythonApplication` function.
