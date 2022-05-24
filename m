@@ -1,41 +1,85 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pantheon.elementary-mail: 6.4.0 -> 7.0.0
-Date: Tue, 24 May 2022 01:07:20 +0000
-Message-ID: <174217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pantheon.elementary-mail: 6.4.0 -> 7.0.0
+Date: Tue, 24 May 2022 01:07:21 +0000
+Message-ID: <174217.patch.7e72954cad80@nixpkgs.nixlore.dev>
+In-Reply-To: <174217@nixpkgs.nixlore.dev>
+References: <174217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174217/commits/7e72954cad8010abc743a44b72a969a36f5bf3c4
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-#170361
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174217
-base-commit: f866bfdf023cd56d65b63c1fada9db3185eda189
+ .../pantheon/apps/elementary-mail/default.nix | 20 ++++---------------
+ 1 file changed, 4 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/elementary-mail/default.nix b/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
+index e56f85005de7..1dc000f66adf 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
+@@ -1,14 +1,12 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , nix-update-script
+ , pkg-config
+ , meson
+ , ninja
+ , python3
+ , vala
+-, desktop-file-utils
+ , gtk3
+ , libxml2
+ , libhandy
+@@ -16,36 +14,25 @@
+ , folks
+ , libgdata
+ , sqlite
++, glib-networking
+ , granite
+ , evolution-data-server
+-, appstream
+ , wrapGAppsHook
+ , libgee
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-mail";
+-  version = "6.4.0";
++  version = "7.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "mail";
+     rev = version;
+-    sha256 = "sha256-ooqVNMgeAqGlFcfachPPfhSiKTEEcNGv5oWdM7VLWOc=";
++    sha256 = "sha256-DO3nybH7tb/ISrSQ3+Oj612m64Ov6X0GAWePMbKjCc4=";
+   };
+ 
+-  patches = [
+-    # Fix build with vala 0.56
+-    # https://github.com/elementary/mail/pull/765
+-    (fetchpatch {
+-      url = "https://github.com/elementary/mail/commit/c3aa61d226f49147d7685cc00013469ff4df369a.patch";
+-      sha256 = "sha256-OxNBGIC1hrEaFSufQ59Wb0AMfdzqPt6diL4g3hbL/Ig=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+-    appstream
+-    desktop-file-utils
+     libxml2
+     meson
+     ninja
+@@ -58,6 +45,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     evolution-data-server
+     folks
++    glib-networking
+     granite
+     gtk3
+     libgdata
