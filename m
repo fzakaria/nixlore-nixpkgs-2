@@ -1,38 +1,71 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php: Upgrade from PHP 8.0 to 8.1 as default PHP
-Date: Tue, 24 May 2022 17:32:08 +0000
-Message-ID: <174295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php: Upgrade from PHP 8.0 to 8.1 as default PHP
+Date: Tue, 24 May 2022 17:32:09 +0000
+Message-ID: <174295.patch.868e5192385b@nixpkgs.nixlore.dev>
+In-Reply-To: <174295@nixpkgs.nixlore.dev>
+References: <174295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174295/commits/868e5192385b8aab48a1e1c842e4317f912bc0ad
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [X] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174295
-base-commit: 0292979f815e34504f47e530a7cd475339a26b89
+ nixos/doc/manual/from_md/release-notes/rl-2211.section.xml | 7 ++++++-
+ nixos/doc/manual/release-notes/rl-2211.section.md          | 2 ++
+ pkgs/top-level/all-packages.nix                            | 2 +-
+ 3 files changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index 4abcf0165a4b..79268b398e60 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -10,7 +10,7 @@
+       In addition to numerous new and upgraded packages, this release
+       has the following highlights:
+     </para>
+-    <itemizedlist spacing="compact">
++    <itemizedlist>
+       <listitem>
+         <para>
+           During cross-compilation, tests are now executed if the test
+@@ -31,6 +31,11 @@
+           <literal>stdenv.buildPlatform.canExecute stdenv.hostPlatform</literal>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          PHP now defaults to PHP 8.1, updated from 8.0.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-22.11-new-services">
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index 6dec063f4032..7d2eacce57fe 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -17,6 +17,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+   built for `stdenv.hostPlatform` (i.e. produced by `stdenv.cc`) by evaluating
+   `stdenv.buildPlatform.canExecute stdenv.hostPlatform`.
+ 
++- PHP now defaults to PHP 8.1, updated from 8.0.
++
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
+ ## New Services {#sec-release-22.11-new-services}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 52667051b855..ac0f65c04d87 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14355,7 +14355,7 @@ with pkgs;
+   # PHP interpreters, packages and extensions.
+   #
+   # Set default PHP interpreter, extensions and packages
+-  php = php80;
++  php = php81;
+   phpExtensions = php.extensions;
+   phpPackages = php.packages;
+ 
