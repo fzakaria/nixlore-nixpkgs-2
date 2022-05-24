@@ -1,15 +1,17 @@
-From: "waldheinz" <waldheinz@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: fix systemd-boot-builder dowgrade to fail
-Date: Tue, 24 May 2022 10:42:23 +0000
-Message-ID: <172849.c1135754138@nixpkgs.nixlore.dev>
-In-Reply-To: <172849@nixpkgs.nixlore.dev>
-References: <172849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: move matrix services into their category
+Date: Tue, 24 May 2022 10:50:07 +0000
+Message-ID: <172819.r982998768@nixpkgs.nixlore.dev>
+In-Reply-To: <172819@nixpkgs.nixlore.dev>
+References: <172819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172849#issuecomment-1135754138
-X-GitHub-Login: waldheinz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172819#pullrequestreview-982998768
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I improved the commit with what @mweinelt suggestend and additionally renamed the variables to have `available_` (what we'd like to update to) and `installed_` (what's currently installed) prefixes, making the code easier to follow.
+Approved.
+
+Reviewed-by: piegamesde <piegamesde@users.noreply.github.com>
