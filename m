@@ -1,41 +1,51 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_ocamlPackages.google-drive-ocamlfuse:_0.7.26_?= =?utf-8?q?=E2=86=92_0.7.28?=
-Date: Tue, 24 May 2022 19:15:44 +0000
-Message-ID: <174305@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_ocamlPackages.google-drive-ocamlfuse:_0.7.26_?= =?utf-8?q?=E2=86=92_0.7.27?=
+Date: Tue, 24 May 2022 19:15:45 +0000
+Message-ID: <174305.patch.7b35248f489d@nixpkgs.nixlore.dev>
+In-Reply-To: <174305@nixpkgs.nixlore.dev>
+References: <174305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174305/commits/7b35248f489d54ffe4bfca394850fcca9d85797b
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-cc maintainer @obadz
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174305
-base-commit: b70152ec071689a11c9d20acdb7cf60ce5202fad
+ .../networking/google-drive-ocamlfuse/default.nix    | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/google-drive-ocamlfuse/default.nix b/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
+index 29ae860cdadf..16413f6ba878 100644
+--- a/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
++++ b/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
+@@ -1,22 +1,22 @@
+ { lib, buildDunePackage, fetchFromGitHub
+ , ocaml_extlib, ocamlfuse, gapi_ocaml, ocaml_sqlite3
++, ounit
+ }:
+ 
+ buildDunePackage rec {
+   pname = "google-drive-ocamlfuse";
+-  version = "0.7.26";
+-
+-  useDune2 = true;
+-
+-  minimumOCamlVersion = "4.06";
++  version = "0.7.27";
+ 
+   src = fetchFromGitHub {
+     owner = "astrada";
+     repo = "google-drive-ocamlfuse";
+     rev = "v${version}";
+-    sha256 = "sha256-8s3DnpdYIVyJj5rtsof3WpLvX9wCrWU47dp4D6c986s=";
++    sha256 = "sha256:0dnllnzdc1lg742a4rqhwscnhwm4kv0sqq35bmg59fyws08cj2z8";
+   };
+ 
++  doCheck = true;
++  checkInputs = [ ounit ];
++
+   buildInputs = [ ocaml_extlib ocamlfuse gapi_ocaml ocaml_sqlite3 ];
+ 
+   meta = {
