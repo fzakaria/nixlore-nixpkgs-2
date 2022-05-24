@@ -1,21 +1,42 @@
-From: "exarkun" <exarkun@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.twisted: remove dropin.cache files
-Date: Tue, 24 May 2022 17:54:12 +0000
-Message-ID: <174239.c1136264005@nixpkgs.nixlore.dev>
-In-Reply-To: <174239@nixpkgs.nixlore.dev>
-References: <174239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.qiskit-aer: disable failing test
+Date: Tue, 24 May 2022 17:54:57 +0000
+Message-ID: <174296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174239#issuecomment-1136264005
-X-GitHub-Login: exarkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174296
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> They can lead to conflicts in python3.withPackages environments.
+###### Description of changes
+Fix build (https://hydra.nixos.org/build/177832058)
 
-nixpkgs' python environments are complex and I'm not sure I understand them completely, however if these dropin.cache files are removed, every application that tries to load Twisted plugins will have to re-discover them all at runtime (each time) and then emit a warning about how it cannot write out a new dropin.cache file.
+ZHF: #172160
 
-It seems to me that, instead, the dropin.cache files should be merged into the resulting environment.
+###### Things done
 
-Maybe this means it's actually `withPackages` job to write the file in the first place, instead of the job of each individual Python package?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174296
+base-commit: 7c8e39e45266d96f22e62ec067416a757930b3a1
