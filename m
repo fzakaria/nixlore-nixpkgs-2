@@ -1,39 +1,47 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fcitx5-qt: add support for qt6 applications
-Date: Tue, 24 May 2022 02:00:33 +0000
-Message-ID: <174218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fcitx5-qt: add support for qt6 applications
+Date: Tue, 24 May 2022 02:00:34 +0000
+Message-ID: <174218.patch.e6b6a9d2a2df@nixpkgs.nixlore.dev>
+In-Reply-To: <174218@nixpkgs.nixlore.dev>
+References: <174218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174218/commits/e6b6a9d2a2df011dec0ef39774a7bc3cbda7a866
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174218
-base-commit: e3c9246d8fe9ed2e97dcbef9d57087f800b3f28a
+ pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
+index a300892e5df4..eae69ceff659 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
+@@ -8,6 +8,7 @@
+ , libxcb
+ , libXdmcp
+ , qtbase
++, qt6
+ }:
+ 
+ mkDerivation rec {
+@@ -24,11 +25,15 @@ mkDerivation rec {
+   preConfigure = ''
+     substituteInPlace qt5/platforminputcontext/CMakeLists.txt \
+       --replace \$"{CMAKE_INSTALL_QT5PLUGINDIR}" $out/${qtbase.qtPluginPrefix}
++    substituteInPlace qt6/platforminputcontext/CMakeLists.txt \
++      --replace \$"{CMAKE_INSTALL_QT6PLUGINDIR}" $out/${qt6.qtbase.qtPluginPrefix}
+   '';
+ 
+   cmakeFlags = [
++    # adding qt6 to buildInputs would result in error: detected mismatched Qt dependencies
++    "-DCMAKE_PREFIX_PATH=${qt6.qtbase.dev}"
+     "-DENABLE_QT4=0"
+-    "-DENABLE_QT6=0"
++    "-DENABLE_QT6=1"
+   ];
+ 
+   nativeBuildInputs = [
