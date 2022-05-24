@@ -1,44 +1,27 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumDev: 103.0.5056.0 -> 103.0.5060.13
-Date: Tue, 24 May 2022 22:52:34 +0000
-Message-ID: <174342.patch.f52ca60fd634@nixpkgs.nixlore.dev>
-In-Reply-To: <174342@nixpkgs.nixlore.dev>
-References: <174342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python39Packages.functorch: init at 0.1.1
+Date: Tue, 24 May 2022 22:59:06 +0000
+Message-ID: <174248.rc881045439@nixpkgs.nixlore.dev>
+In-Reply-To: <174248.patch.65450bdd42b9@nixpkgs.nixlore.dev>
+References: <174248@nixpkgs.nixlore.dev> <174248.patch.65450bdd42b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174342/commits/f52ca60fd6340871203689de97c909a3e0e760b1
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174248#discussion_r881045439
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/development/python-modules/functorch/default.nix b/pkgs/development/python-modules/functorch/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  # `setup.py` imports `torch.utils.cpp_extension`.
+> +  nativeBuildInputs = [
+> +    ninja
+> +    pytorch
+> +    which
+> +  ];
+> +
+> +  # Tests require expecttest which is not yet packaged as of 2022-05-24.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 031439f75d23..aeaabe11da36 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -32,15 +32,15 @@
-     }
-   },
-   "dev": {
--    "version": "103.0.5056.0",
--    "sha256": "1mvi7yc38cxn39wqm8ybrn862gaw293rb6lwcszc6rmzwd9jmd29",
--    "sha256bin64": "06371adaz8llzfjykc72vjvpy3xrgvqzz9kdrr82jdx1pjdbv29d",
-+    "version": "103.0.5060.13",
-+    "sha256": "1y7nadfmw4yxc2za7ln3h7xywlzdiscmsa8kjar17gmqz6ic69id",
-+    "sha256bin64": "0crs07sjqhgpr22vxa7c52ai8xvxp6c4cs82kaqzc5cgg97076gq",
-     "deps": {
-       "gn": {
--        "version": "2022-05-09",
-+        "version": "2022-05-11",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "bf4e17dc67b2a2007475415e3f9e1d1cf32f6e35",
--        "sha256": "0d2lb4alsx32zsdw3jxpxbzal350mim237p2y984h4r6fd1ddzyi"
-+        "rev": "578a7fe4c3c6b0bc2ae1fd2e37f14857d09895bf",
-+        "sha256": "03dqfrdpf5xxl64dby3qmbwpzdq2gsa8g7xl438py3a629rgxg63"
-       }
-     }
-   },
+Might be worth packaging. Unfortunately, it comes up rather regularly, I even keep an [expression](https://github.com/SomeoneSerge/pkgs/blob/master/pkgs/ezy-expecttest.nix) for it
