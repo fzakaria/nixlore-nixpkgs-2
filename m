@@ -1,48 +1,90 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] asterisk: 16.25.1 -> 16.26.1, 18.11.1 -> 18.12.1, 19.3.1 -> 19.4.1
-Date: Tue, 24 May 2022 12:01:22 +0000
-Message-ID: <174268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] asterisk: update updateScript to include python deps
+Date: Tue, 24 May 2022 12:01:23 +0000
+Message-ID: <174268.patch.237b5838d3b3@nixpkgs.nixlore.dev>
+In-Reply-To: <174268@nixpkgs.nixlore.dev>
+References: <174268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174268/commits/237b5838d3b34b8a48dc6b65f7abd6538e26ec12
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Fixed update script to work with `maintainers/scripts/update.nix`
-- Bump asterisk versions
-
-Fixes #172476
-Fixes #172474
-Fixes #172473
-
-Backport for nixos 21.11: #172475, #172472
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174268
-base-commit: 3798f3c16813373b434169d787f871b6276df507
+ pkgs/servers/asterisk/default.nix | 12 +++++++++++-
+ pkgs/servers/asterisk/update.py   |  9 +++++++--
+ 2 files changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/asterisk/default.nix b/pkgs/servers/asterisk/default.nix
+index eb8560a98b35..8c07b6f91acd 100644
+--- a/pkgs/servers/asterisk/default.nix
++++ b/pkgs/servers/asterisk/default.nix
+@@ -4,6 +4,7 @@
+   lua, speex, libopus, opusfile, libogg,
+   srtp, wget, curl, iksemel, pkg-config,
+   autoconf, libtool, automake,
++  python39, writeScript,
+   withOpus ? true,
+ }:
+ 
+@@ -120,6 +121,12 @@ let
+     };
+   }) (lib.importJSON ./versions.json);
+ 
++  updateScript_python = python39.withPackages (p: with p; [ packaging beautifulsoup4 requests ]);
++  updateScript = writeScript "asterisk-update" ''
++    #!/usr/bin/env bash
++    exec ${updateScript_python}/bin/python ${toString ./update.py}
++  '';
++
+ in {
+   # Supported releases (as of 2022-04-05).
+   # Source: https://wiki.asterisk.org/wiki/display/AST/Asterisk+Versions
+@@ -131,6 +138,9 @@ in {
+   # 19.x    Standard   2021-11-02  2022-11-02  2023-11-02
+   asterisk-lts = versions.asterisk_18;
+   asterisk-stable = versions.asterisk_19;
+-  asterisk = versions.asterisk_19;
++  asterisk = versions.asterisk_19.overrideAttrs (o: let
++  in {
++    passthru = (o.passthru or {}) // { inherit updateScript; };
++  });
+ 
+ } // versions
+diff --git a/pkgs/servers/asterisk/update.py b/pkgs/servers/asterisk/update.py
+index 5a7fabf9d676..f8804744956f 100755
+--- a/pkgs/servers/asterisk/update.py
++++ b/pkgs/servers/asterisk/update.py
+@@ -1,8 +1,11 @@
+ #!/usr/bin/env nix-shell
+ #!nix-shell -i python3 -p python39 python39.pkgs.packaging python39.pkgs.beautifulsoup4 python39.pkgs.requests
++# mirrored in ./default.nix
+ from packaging import version
+ from bs4 import BeautifulSoup
+ import re, requests, json
++import os, sys
++from pathlib import Path
+ 
+ URL = "https://downloads.asterisk.org/pub/telephony/asterisk"
+ 
+@@ -23,8 +26,10 @@ for mv in major_versions.keys():
+         "sha256": sha
+     }
+ 
++versions_path = Path(sys.argv[0]).parent / "versions.json"
++
+ try:
+-    with open("versions.json", "r") as in_file:
++    with open(versions_path, "r") as in_file:
+         in_data = json.loads(in_file.read())
+         for v in in_data.keys():
+             print(v + ":", in_data[v]["version"], "->", out[v]["version"])
+@@ -32,5 +37,5 @@ except:
+     # nice to have for the PR, not a requirement
+     pass
+ 
+-with open("versions.json", "w") as out_file:
++with open(versions_path, "w") as out_file:
+     out_file.write(json.dumps(out, sort_keys=True, indent=2) + "\n")
