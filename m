@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 11.0.11 -> 11.0.13
-Date: Tue, 24 May 2022 20:36:21 +0000
-Message-ID: <174249.c1136406555@nixpkgs.nixlore.dev>
-In-Reply-To: <174249@nixpkgs.nixlore.dev>
-References: <174249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nxt-python: init at 3.0.1
+Date: Tue, 24 May 2022 20:37:15 +0000
+Message-ID: <174212.merged.1653424635@nixpkgs.nixlore.dev>
+In-Reply-To: <174212@nixpkgs.nixlore.dev>
+References: <174212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174249#issuecomment-1136406555
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174212
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #174314 for `release-22.05`.
+Merged into master as 89893d4497a4375b26d4261e7ed3653badf87b3b.
