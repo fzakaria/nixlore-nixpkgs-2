@@ -1,25 +1,21 @@
-From: "MatthiasBenaets" <MatthiasBenaets@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: new-lg4ff
-Date: Tue, 24 May 2022 11:09:45 +0000
-Message-ID: <174265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages: Add buildFromCabalSdist (faster, tested)
+Date: Tue, 24 May 2022 11:18:20 +0000
+Message-ID: <174176.c1135785243@nixpkgs.nixlore.dev>
+In-Reply-To: <174176@nixpkgs.nixlore.dev>
+References: <174176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174265
-X-GitHub-Login: MatthiasBenaets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174176#issuecomment-1135785243
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Improved Linux module driver for Logitech driving wheels.
-With this module, it is possible to make use of force feedback with the connected peripherals, something that hid-logitech does not have.
+> Do you have a reason for adding those functions in another file then the original one?
 
-**Metadata**
+It needs to access the package set for `buildHaskellPackages.cabal-install`, which is not something we can access in `haskell.lib`, unless there's some trickery I'm not aware of.
 
-* homepage URL: https://github.com/berarma/new-lg4ff
-* source URL: https://github.com/berarma/new-lg4ff
-* license: gpl2
-* platforms: linux
+> How common do we think would people encounter breakage if we just changed the existing buildFromSdist?
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/174265
+It seems that `cabal sdist` does not support custom `./Setup sdist` behavior, so hypothetically, a package could have its own custom / customized `sdist` logic that the new function won't invoke. This seems unlikely though, as `cabal-install` command users would already be unable to use such custom logic.
