@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-22.05] buildMozillaMach: add support for MLS
-Date: Tue, 24 May 2022 18:21:05 +0000
-Message-ID: <174298.merged.1653416465@nixpkgs.nixlore.dev>
-In-Reply-To: <174298@nixpkgs.nixlore.dev>
-References: <174298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyzbar: fix for darwin
+Date: Tue, 24 May 2022 18:21:40 +0000
+Message-ID: <174175.c1136290628@nixpkgs.nixlore.dev>
+In-Reply-To: <174175@nixpkgs.nixlore.dev>
+References: <174175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174298
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174175#issuecomment-1136290628
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 7f99bde23dd872406377bd1d54075b756492238c.
+Looks like qt is currently broken on aarch64-darwin, and it's apparently a dependency of zbar.
