@@ -1,46 +1,75 @@
-From: "arcuru" <arcuru@users.noreply.github.com>
+From: "Patrick Jackson" <patrick@jackson.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] transmission-remote-gtk: 1.4.1 -> 1.5.1
-Date: Tue, 24 May 2022 23:05:44 +0000
-Message-ID: <174343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] transmission-remote-gtk: 1.4.1 -> 1.5.1
+Date: Tue, 24 May 2022 23:05:45 +0000
+Message-ID: <174343.patch.9ea251b6c15b@nixpkgs.nixlore.dev>
+In-Reply-To: <174343@nixpkgs.nixlore.dev>
+References: <174343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174343/commits/9ea251b6c15b1e80b04d51d5da4c493c9f65588b
 X-GitHub-Login: arcuru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Changelogs:
-- 1.4.1 -> 1.4.2: https://github.com/transmission-remote-gtk/transmission-remote-gtk/releases/tag/1.4.2
-- 1.4.2 -> 1.5.0: https://github.com/transmission-remote-gtk/transmission-remote-gtk/releases/tag/1.5.0
-- 1.5.0 -> 1.5.1: https://github.com/transmission-remote-gtk/transmission-remote-gtk/releases/tag/1.5.1
-
-This update includes an upstream fix for the -fno-common migration, see #110571
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174343
-base-commit: 824ad4fe309cfdadcb8614c0cfb2f1784325f615
+ .../p2p/transmission-remote-gtk/default.nix   | 34 +++++++------------
+ 1 file changed, 12 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/applications/networking/p2p/transmission-remote-gtk/default.nix b/pkgs/applications/networking/p2p/transmission-remote-gtk/default.nix
+index c89e53977067..6c6cc99f5a1a 100644
+--- a/pkgs/applications/networking/p2p/transmission-remote-gtk/default.nix
++++ b/pkgs/applications/networking/p2p/transmission-remote-gtk/default.nix
+@@ -1,40 +1,30 @@
+-{ lib, stdenv, autoconf, automake, libtool, wrapGAppsHook, fetchFromGitHub, pkg-config
+-, intltool, gtk3, json-glib, curl, glib, autoconf-archive, appstream-glib, fetchpatch }:
+-
++{ lib, stdenv, wrapGAppsHook, fetchFromGitHub, pkg-config, gtk3, json-glib, curl
++, glib, appstream-glib, desktop-file-utils, meson, ninja, geoip, gettext
++, libappindicator, libmrss, libproxy }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "transmission-remote-gtk";
+-  version = "1.4.1";
++  version = "1.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "transmission-remote-gtk";
+     repo = "transmission-remote-gtk";
+     rev = version;
+-    sha256 = "1pipc1f94jdppv597mqmcj2kw2rdvaqcbl512v7z8vir76p1a7gk";
++    sha256 = "4/ID12JukDDvJzWupc76r7W8Us5erwv8oXZhDnB6VDk=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/transmission-remote-gtk/transmission-remote-gtk/commit/0f5cc8a9942e220ea0f7d0b17db4a78d094e3b65.patch";
+-      sha256 = "195rsjpbc0gzmr9bycvq4mra7abp3hd9by3a5vvcmxsh5ipikycf";
+-    })
+-  ];
+-
+-  preConfigure = "./autogen.sh";
+-
+-  nativeBuildInputs= [
+-    autoconf automake libtool wrapGAppsHook
+-    pkg-config intltool autoconf-archive
+-    appstream-glib
+-  ];
++  nativeBuildInputs =
++    [ desktop-file-utils wrapGAppsHook meson ninja pkg-config appstream-glib ];
+ 
+-  buildInputs = [ gtk3 json-glib curl glib ];
++  buildInputs =
++    [ gtk3 json-glib curl glib gettext libmrss geoip libproxy libappindicator ];
+ 
+-  doCheck = false; # fails with style validation error
++  doCheck = false; # Requires network access
+ 
+   meta = with lib; {
+     description = "GTK remote control for the Transmission BitTorrent client";
+-    homepage = "https://github.com/ajf8/transmission-remote-gtk";
++    homepage =
++      "https://github.com/transmission-remote-gtk/transmission-remote-gtk";
+     license = licenses.gpl2;
+     maintainers = [ maintainers.ehmry ];
+     platforms = platforms.linux;
