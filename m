@@ -1,50 +1,23 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_ocamlPackages.google-drive-ocamlfuse:_0.7.27_?= =?utf-8?q?=E2=86=92_0.7.28?=
-Date: Tue, 24 May 2022 19:15:47 +0000
-Message-ID: <174305.patch.f1992e9c9737@nixpkgs.nixlore.dev>
-In-Reply-To: <174305@nixpkgs.nixlore.dev>
-References: <174305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_latest: 5.17.9 -> 5.18
+Date: Tue, 24 May 2022 19:16:23 +0000
+Message-ID: <174091.rc880866544@nixpkgs.nixlore.dev>
+In-Reply-To: <174091.patch.fa7ae8876f0b@nixpkgs.nixlore.dev>
+References: <174091@nixpkgs.nixlore.dev> <174091.patch.fa7ae8876f0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174305/commits/f1992e9c973719985067fade76da1d7bd6566dcf
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174091#discussion_r880866544
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/google-drive-ocamlfuse/default.nix          | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -38,8 +38,9 @@ let
+>        # Necessary for BTF
+>        DEBUG_INFO                = mkMerge [
+>          (whenOlder "5.2" (if (features.debug or false) then yes else no))
+> -        (whenAtLeast "5.2" yes)
+> +        (whenBetween "5.2" "5.18" yes)
 
-diff --git a/pkgs/applications/networking/google-drive-ocamlfuse/default.nix b/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
-index 16413f6ba878..02df4313f7fc 100644
---- a/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
-+++ b/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
-@@ -1,23 +1,24 @@
- { lib, buildDunePackage, fetchFromGitHub
- , ocaml_extlib, ocamlfuse, gapi_ocaml, ocaml_sqlite3
-+, tiny_httpd
- , ounit
- }:
- 
- buildDunePackage rec {
-   pname = "google-drive-ocamlfuse";
--  version = "0.7.27";
-+  version = "0.7.28";
- 
-   src = fetchFromGitHub {
-     owner = "astrada";
-     repo = "google-drive-ocamlfuse";
-     rev = "v${version}";
--    sha256 = "sha256:0dnllnzdc1lg742a4rqhwscnhwm4kv0sqq35bmg59fyws08cj2z8";
-+    sha256 = "sha256:1layxqz5iz6wnvk83579m1im9vzq608h7n1h04znpkan0fls6nad";
-   };
- 
-   doCheck = true;
-   checkInputs = [ ounit ];
- 
--  buildInputs = [ ocaml_extlib ocamlfuse gapi_ocaml ocaml_sqlite3 ];
-+  buildInputs = [ ocaml_extlib ocamlfuse gapi_ocaml ocaml_sqlite3 tiny_httpd ];
- 
-   meta = {
-     inherit (src.meta) homepage;
+I dug up https://salsa.debian.org/kernel-team/linux/-/commit/6834606ba61e797a3bfd88731a0e8924b1566170 which means we only need to set DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT to y on 5.18.
