@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "waldheinz" <waldheinz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd-boot: fix systemd-boot-builder dowgrade to fail
-Date: Tue, 24 May 2022 10:13:43 +0000
-Message-ID: <172849.rc880323429@nixpkgs.nixlore.dev>
-In-Reply-To: <172849.patch.a30de3b849bb@nixpkgs.nixlore.dev>
-References: <172849@nixpkgs.nixlore.dev> <172849.patch.a30de3b849bb@nixpkgs.nixlore.dev>
+Date: Tue, 24 May 2022 10:24:29 +0000
+Message-ID: <172849.rc880333029@nixpkgs.nixlore.dev>
+In-Reply-To: <172849.rc880323429@nixpkgs.nixlore.dev>
+References: <172849@nixpkgs.nixlore.dev> <172849.rc880323429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172849#discussion_r880323429
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172849#discussion_r880333029
+X-GitHub-Login: waldheinz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +        if systemd_version_match is None:
 > +            raise Exception("could not determine systemd-boot version")
 
-This is unreachable code.
+I don't see why, per
+
+> https://docs.python.org/3/library/re.html#re.search
+
+`re.search` may return `None`, and `systemd_version_match` is
+
+```
+systemd_version_match = re.search("^\((.*)\)$", systemd)
+```
