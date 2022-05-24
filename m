@@ -1,45 +1,112 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.twisted: remove dropin.cache files
-Date: Tue, 24 May 2022 06:35:39 +0000
-Message-ID: <174239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.twisted: remove dropin.cache files
+Date: Tue, 24 May 2022 06:35:40 +0000
+Message-ID: <174239.patch.26e87ed44871@nixpkgs.nixlore.dev>
+In-Reply-To: <174239@nixpkgs.nixlore.dev>
+References: <174239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174239/commits/26e87ed448716fd5a245ad9bb9a2c8dfe0c11637
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for changes
 They can lead to conflicts in python3.withPackages environments.
-fixes https://github.com/NixOS/nixpkgs/issues/164775
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Should this be backported?
-cc @NixOS/release-engineers
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174239
-base-commit: 84325112d51d8f9c84374683021274153ddb3eaf
+ .../interpreters/python/hooks/default.nix         |  8 ++++++++
+ .../hooks/twisted-remove-dropin-cache-hook.sh     | 15 +++++++++++++++
+ .../python-modules/twisted/default.nix            | 12 +++++-------
+ pkgs/top-level/python-packages.nix                |  1 +
+ 4 files changed, 29 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/development/interpreters/python/hooks/twisted-remove-dropin-cache-hook.sh
+
+diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
+index 34c6a72662d7..f0a04b38b5d2 100644
+--- a/pkgs/development/interpreters/python/hooks/default.nix
++++ b/pkgs/development/interpreters/python/hooks/default.nix
+@@ -155,6 +155,14 @@ in rec {
+       };
+     } ./setuptools-build-hook.sh) {};
+ 
++  twistedRemoveDropinCacheHook = callPackage ({ }:
++    makeSetupHook {
++      name = "twisted-remove-dropin-cache-hook";
++      substitutions = {
++        inherit pythonSitePackages;
++      };
++    } ./twisted-remove-dropin-cache-hook.sh) { };
++
+   setuptoolsCheckHook = callPackage ({ setuptools }:
+     makeSetupHook {
+       name = "setuptools-check-hook";
+diff --git a/pkgs/development/interpreters/python/hooks/twisted-remove-dropin-cache-hook.sh b/pkgs/development/interpreters/python/hooks/twisted-remove-dropin-cache-hook.sh
+new file mode 100644
+index 000000000000..dac13cd1adfa
+--- /dev/null
++++ b/pkgs/development/interpreters/python/hooks/twisted-remove-dropin-cache-hook.sh
+@@ -0,0 +1,15 @@
++# Setup hook for removing dropin.cache from the plugins folder
++echo "Sourcing twisted-remove-dropin-cache-hook.sh"
++
++# dropin.cache files are used to cache information about what plugins are
++# present in the directory which contains them. See
++# https://twistedmatrix.com/documents/current/core/howto/plugin.html#plugin-caching
++# They can lead to collisions in e.g. python3.withPackages environments.
++
++twistedRemoveDropinCachePhase () {
++    rm -f $out/@pythonSitePackages@/twisted/plugins/dropin.cache
++}
++
++if [ -z "${dontUseTwistedRemoveDropinCache-}" ]; then
++    preDistPhases+=" twistedRemoveDropinCachePhase"
++fi
+diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
+index e02c81a42dfd..ea6ee2141933 100644
+--- a/pkgs/development/python-modules/twisted/default.nix
++++ b/pkgs/development/python-modules/twisted/default.nix
+@@ -4,6 +4,7 @@
+ , pythonOlder
+ , fetchPypi
+ , python
++, twistedRemoveDropinCacheHook
+ , appdirs
+ , attrs
+ , automat
+@@ -56,6 +57,10 @@ buildPythonPackage rec {
+     sha256 = "sha256-oEeZD1ffrh4L0rffJSbU8W3NyEN3TcEIt4xS8qXxNoA=";
+   };
+ 
++  propagatedNativeBuildInputs = [
++    twistedRemoveDropinCacheHook
++  ];
++
+   propagatedBuildInputs = [
+     attrs
+     automat
+@@ -106,13 +111,6 @@ buildPythonPackage rec {
+       "ctypes.util.find_library(\"c\")" "'${stdenv.glibc.out}/lib/libc.so.6'"
+   '';
+ 
+-  # Generate Twisted's plug-in cache. Twisted users must do it as well. See
+-  # http://twistedmatrix.com/documents/current/core/howto/plugin.html#auto3
+-  # and http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=477103 for details.
+-  postFixup = ''
+-    $out/bin/twistd --help > /dev/null
+-  '';
+-
+   checkInputs = [
+     git
+     glibcLocales
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 02b38b79c0ce..c51f6d0320aa 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -125,6 +125,7 @@ in {
+     pythonRemoveTestsDirHook
+     setuptoolsBuildHook
+     setuptoolsCheckHook
++    twistedRemoveDropinCacheHook
+     venvShellHook
+     wheelUnpackHook;
+ 
