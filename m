@@ -1,17 +1,29 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ranfdev" <ranfdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] blueprint-compiler: init at 0.1.0
-Date: Tue, 24 May 2022 09:20:34 +0000
-Message-ID: <173782.r982882209@nixpkgs.nixlore.dev>
-In-Reply-To: <173782@nixpkgs.nixlore.dev>
-References: <173782@nixpkgs.nixlore.dev>
+Date: Tue, 24 May 2022 09:26:06 +0000
+Message-ID: <173782.rc880276039@nixpkgs.nixlore.dev>
+In-Reply-To: <173782.rc880241777@nixpkgs.nixlore.dev>
+References: <173782@nixpkgs.nixlore.dev> <173782.rc880241777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173782#pullrequestreview-982882209
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173782#discussion_r880276039
+X-GitHub-Login: ranfdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/blueprint/default.nix b/pkgs/development/compilers/blueprint/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    owner = "jwestman";
+> +    repo = pname;
+> +    rev = "06278a64248cec92bb95a958eadfba453943c061";
+> +    sha256 = "sha256-ukvqWvYl4NohKEm6W50eRZ9fmKD4vhH0yzgrCf5HVts=";
+> +  };
+> +
+> +  # Requires pythonfuzz, which I've found difficult to package
+> +  doCheck = false;
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+There is a module `blueprintcompiler` in the source code.
+
+It's just that I can't get it imported with `pythonImportsCheck`
