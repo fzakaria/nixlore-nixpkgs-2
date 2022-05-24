@@ -1,23 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watson: patch fixing shell completion
-Date: Tue, 24 May 2022 22:26:37 +0000
-Message-ID: <174315.rc881012417@nixpkgs.nixlore.dev>
-In-Reply-To: <174315.patch.7850afe2b4e0@nixpkgs.nixlore.dev>
-References: <174315@nixpkgs.nixlore.dev> <174315.patch.7850afe2b4e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyhocon: disable failing tests
+Date: Tue, 24 May 2022 22:26:52 +0000
+Message-ID: <174327.merged.1653431212@nixpkgs.nixlore.dev>
+In-Reply-To: <174327@nixpkgs.nixlore.dev>
+References: <174327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174315#discussion_r881012417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174327
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/watson/default.nix b/pkgs/applications/office/watson/default.nix
-> @@ -13,6 +13,10 @@ buildPythonApplication rec {
->      sha256 = "sha256-/AASYeMkt18KPJljAjNPRYOpg/T5xuM10LJq4LrFD0g=";
->    };
->  
-> +  patches = [
-> +    ./fix-completions.patch # https://github.com/TailorDev/Watson/pull/473
-
-Can we fetchpatch this?
+Merged into master as 4c0b6a5a4e064ae0117a7697a0d16029593ae560.
