@@ -1,15 +1,17 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] lib: add strings.toIntBase10 to parse zero-padded strings
-Date: Tue, 24 May 2022 13:10:53 +0000
-Message-ID: <173949.c1135905232@nixpkgs.nixlore.dev>
+Date: Tue, 24 May 2022 13:11:13 +0000
+Message-ID: <173949.c1135905945@nixpkgs.nixlore.dev>
 In-Reply-To: <173949@nixpkgs.nixlore.dev>
 References: <173949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173949#issuecomment-1135905232
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173949#issuecomment-1135905945
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Im not too sure if it should be backported, but I think it makes sense for it to be given that its a small change that would be nice to have in the next release.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/511
