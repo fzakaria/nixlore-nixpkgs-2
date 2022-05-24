@@ -1,19 +1,17 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "ranfdev" <ranfdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkcl: pull upstream fix for -fno-common toolchains
-Date: Tue, 24 May 2022 19:08:15 +0000
-Message-ID: <173977.c1136332021@nixpkgs.nixlore.dev>
-In-Reply-To: <173977@nixpkgs.nixlore.dev>
-References: <173977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blueprint-compiler: init at 0.1.0
+Date: Tue, 24 May 2022 19:08:55 +0000
+Message-ID: <173782.c1136332686@nixpkgs.nixlore.dev>
+In-Reply-To: <173782@nixpkgs.nixlore.dev>
+References: <173782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173977#issuecomment-1136332021
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173782#issuecomment-1136332686
+X-GitHub-Login: ranfdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 173977` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+It's this one: https://gitlab.gnome.org/jwestman/blueprint-compiler/-/issues/58.
 
-  1 package built:
-
-- mkcl
+Adding `gobject-introspection` to `propagatedBuildInputs` fixed the problem when using blueprint-compiler in my app, but as I said, that doesn't fix the problem when running blueprint-compiler from `nix shell`.
