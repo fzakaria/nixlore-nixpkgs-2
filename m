@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vscode-with-extensions: allow extensions from user home
-Date: Mon, 25 Apr 2022 10:20:57 +0000
-Message-ID: <151219.c1108378939@nixpkgs.nixlore.dev>
-In-Reply-To: <151219@nixpkgs.nixlore.dev>
-References: <151219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libffi: Pass `--build` and `--host` to configure script
+Date: Wed, 25 May 2022 05:38:41 +0000
+Message-ID: <151065.c1136748921@nixpkgs.nixlore.dev>
+In-Reply-To: <151065@nixpkgs.nixlore.dev>
+References: <151065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151219#issuecomment-1108378939
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151065#issuecomment-1136748921
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/827
+Hopefully we get this in: https://github.com/NixOS/nixpkgs/pull/87909, which will obsolete this PR.
