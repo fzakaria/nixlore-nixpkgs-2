@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 114: asterisk-18.11.1: 3 advisories [9.8]
-Date: Tue, 24 May 2022 19:54:46 +0000
-Message-ID: <172474.closed.1653422086@nixpkgs.nixlore.dev>
-In-Reply-To: <172474@nixpkgs.nixlore.dev>
-References: <172474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-camo: init at 2.4.0
+Date: Wed, 25 May 2022 03:14:38 +0000
+Message-ID: <172447.c1136678621@nixpkgs.nixlore.dev>
+In-Reply-To: <172447@nixpkgs.nixlore.dev>
+References: <172447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172474
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172447#issuecomment-1136678621
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@SuperSandro2000 Interesting. I haven't written one of those yet, but maybe now's the time to try :)
