@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shfmt: 3.5.0 -> 3.5.1
-Date: Wed, 25 May 2022 01:33:57 +0000
-Message-ID: <174208.merged.1653442437@nixpkgs.nixlore.dev>
-In-Reply-To: <174208@nixpkgs.nixlore.dev>
-References: <174208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtbase: add patch: use qt.conf from NIXOS_QT_CONF
+Date: Wed, 25 May 2022 01:36:45 +0000
+Message-ID: <174306.c1136611738@nixpkgs.nixlore.dev>
+In-Reply-To: <174306@nixpkgs.nixlore.dev>
+References: <174306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174208
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174306#issuecomment-1136611738
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68dfbe0683f3738f06062be4dcef7736d081670d.
+Better prefixes the variable name with NIX or NIXPKGS to avoid possible conflicts or confusions.
