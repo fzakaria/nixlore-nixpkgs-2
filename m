@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.ansible-doctor: 1.3.0 -> 1.3.3
-Date: Wed, 25 May 2022 14:06:49 +0000
-Message-ID: <174517.patch.bdf509da5fda@nixpkgs.nixlore.dev>
-In-Reply-To: <174517@nixpkgs.nixlore.dev>
-References: <174517@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unifi7: 7.1.65 -> 7.1.66
+Date: Wed, 25 May 2022 14:08:07 +0000
+Message-ID: <174518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174517/commits/bdf509da5fdab98f024f75c8cbb4804f9a2e1639
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174518
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansible-doctor/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/ansible-doctor/default.nix b/pkgs/development/python-modules/ansible-doctor/default.nix
-index d988f69683ec..d5bf7e5eecde 100644
---- a/pkgs/development/python-modules/ansible-doctor/default.nix
-+++ b/pkgs/development/python-modules/ansible-doctor/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "ansible-doctor";
--  version = "1.3.0";
-+  version = "1.3.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -25,8 +25,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "thegeeklab";
-     repo = "ansible-doctor";
--    rev = "v${version}";
--    hash = "sha256-lJKJE9UccknQg8aqt/6qmjKKaICBxaCH5e8fdmie6u8=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-49BKDdA+SodM4v1qARrEMRfUEFLxpT4XV7N5LVTPG0s=";
-   };
- 
-   nativeBuildInputs = [
+unifi update. works here on a small installation.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174518
+base-commit: e9df47e3ad852ef46e4daeb98f90a5938e08f325
