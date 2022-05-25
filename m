@@ -1,91 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php74Extensions.blackfire: 1.77.0 -> 1.78.0
-Date: Wed, 25 May 2022 11:08:05 +0000
-Message-ID: <174472.patch.7e0fcdea78fa@nixpkgs.nixlore.dev>
-In-Reply-To: <174472@nixpkgs.nixlore.dev>
-References: <174472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv/setup.sh: fix parallel make
+Date: Wed, 25 May 2022 11:12:28 +0000
+Message-ID: <174473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174472/commits/7e0fcdea78fa9b183f730a48c54d1e32de1750f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174473
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/misc/blackfire/php-probe.nix        | 32 +++++++++----------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+###### Description of changes
+The stdenv setup phase set both the `j` and the `l` option for `make` to `$NIX_BUILD_CORES` (e.g. `nix-build`'s `--cores` option).
+However, the `l` option sets an upper bound for the system load. If this load is exceeded, `make` basically runs with `-j 1`.
+This leads to unwanted behavior and slow builds. For example: on a system with 48 cores and a load of 24, `make` will
+only run one job at a time if `$NIX_BUILD_CORES` is set to less than 24, leaving the system under utilized.
+It is not clear to me why `l` should be set to `$NIX_BUILD_CORES`. This PR removes the `l` option from the setup phase.
 
-diff --git a/pkgs/development/tools/misc/blackfire/php-probe.nix b/pkgs/development/tools/misc/blackfire/php-probe.nix
-index 7abca124920f..33fb3594db40 100644
---- a/pkgs/development/tools/misc/blackfire/php-probe.nix
-+++ b/pkgs/development/tools/misc/blackfire/php-probe.nix
-@@ -18,35 +18,35 @@ let
-     "8.1" = "blackfire-20210902";
-   }.${phpMajor} or (throw "Unsupported PHP version.");
- 
--  version = "1.77.0";
-+  version = "1.78.0";
- 
-   hashes = {
-     "x86_64-linux" = {
-       system = "amd64";
--      sha256 = "oC4pANYT2XtF3ju+pT2TCb6iJSlNm6t+Xkawb88xWUo=";
-+      sha256 = "67LeltpIDo4Izu1us8Hy0QIkuApJY9IMWWYfNEMNU1Y=";
-     };
-     "i686-linux" = {
-       system = "i386";
--      sha256 = "zdebak5RWuPqCJ3eReKjtDLnCXtjtVFnSqvqC4U0+RE=";
-+      sha256 = "1B65ENoUeCQIPO60wbOZYA3iCOHdae5VHCPQZjOUUzE=";
-     };
-     "aarch64-linux" = {
-       system = "arm64";
--      sha256 = "5J1JcD/ZFxV0FWaySv037x1xjmCdM/zHiBfmRuCidjs=";
-+      sha256 = "VEo86VFMgow8/pTu02st4LRn4BqI+RCTfGjOwmM0XgU=";
-     };
-     "aarch64-darwin" = {
-       system = "arm64";
-       sha256 = {
-         "7.4" = {
--          normal = "vKOH+yPDyf8KxX0DoEnrp2HXYfDAxVD708MZrRGMEEk=";
--          zts = "cpeOtDRhPA35utai8G1Dosuqhf76hiqvwe+Em9cFhDo=";
-+          normal = "fDECyGE8JVpE1SEuolk58rmx4Qk0kfvSegC9OGXCG6I=";
-+          zts = "foDJbd69EMXGpzb078jSnVR22AderNp+5LjJYZ8J8Bg=";
-         };
-         "8.0" = {
--          normal = "v6PD1+Ghvtoq1wzAXwqi9elyC9/NwzX0EDdtQtCfeL4=";
--          zts = "Dqs0P8X7ScDJCPYKuqlumnLz4kB7cEOnVbDACQ02sko=";
-+          normal = "0Kl+i9VRZ1UlClfdKF3LE381+SJGSwlUD9uv3S0kQBk=";
-+          zts = "bg7OD2m53wFGIFwwzis4QHhwdXDUvqayH/bGjtBRORM=";
-         };
-         "8.1" = {
--          normal = "mCZ1avC8FsqYdGYNepeqWgSK2kqVo1E0VjhofxdaSyk=";
--          zts = "zliaM2VbaDEgNBr5ETe1GdYNyTZy5te92LedZiolx/8=";
-+          normal = "cNI3u1qDHtJOfppDH6VUh02mmZq35krH0HCsidxqEfs=";
-+          zts = "qMfTxxQJ8WgZAy20mevxSVJv6fuSwcmHGBzyNmTezs4=";
-         };
-       };
-     };
-@@ -54,16 +54,16 @@ let
-       system = "amd64";
-       sha256 = {
-         "7.4" = {
--          normal = "nLsrpRnR9zo3d/a0+TFBlNcAebknpBQc101ysqPs+dU=";
--          zts = "o7R8zmhIOtiNDS8Se3Dog+cn9HyTHzS4jquXdzGQQOU=";
-+          normal = "EtTQf6iHnfNsZqWcuXqd3qVBp3IRlSOqjcry0EX/b6A=";
-+          zts = "RCTkRG5Iz/tj/ftRpxU/zM3b0kZoYNBC39xr7BY1sqQ=";
-         };
-         "8.0" = {
--          normal = "Pe2/GNDiS5DuSXCffO0jo5dRl0qkh1RgBVL3JzLwVkQ=";
--          zts = "zu7QgaKbBNQkby7bLv+NKLSIa79UXMONEf171EO+uNE=";
-+          normal = "omS7QJrm3QzGJnguCpZWimORw6hIEJUGk6Hb8OIjhRQ=";
-+          zts = "eKutEbe65NTx3xaBfs1fYcifaw7NwfWyxJ4jB6uN/+k=";
-         };
-         "8.1" = {
--          normal = "3SOlLeLCM4crWY6U+/zmtWmNYg2j0HC/3FWCmCi7lOo=";
--          zts = "GG8s+Pd0K6SEUzRV96Ba2mYfLgQMuGNzRoUtmz9m0NY=";
-+          normal = "mlqygQMQkf/mC7xmdHDS8lWEkegcvpdwFVKz6oGAxD4=";
-+          zts = "mg5CK3CQ/EsI+Z0aVRsoO0axM9BTRum3l/VVO7XNfpA=";
-         };
-       };
-     };
+For reference from the  [GNU make manual](https://www.gnu.org/software/make/manual/make.html#Parallel):
+"When the system is heavily loaded, you will probably want to run fewer jobs than when it is lightly loaded. You can use the ‘-l’ option to tell make to limit the number of jobs to run at once, based on the load average. The ‘-l’ or ‘--max-load’ option is followed by a floating-point number. For example,
+```
+-l 2.5
+```
+will not let make start more than one job if the load average is above 2.5. The ‘-l’ option with no following number removes the load limit, if one was given with a previous ‘-l’ option."
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174473
+base-commit: 2342303c1c92b8a588d43551d469cbd886cb1d52
