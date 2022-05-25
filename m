@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.39.122 -> 1.40.113
-Date: Wed, 25 May 2022 01:57:57 +0000
-Message-ID: <174372.patch.54ba715d0025@nixpkgs.nixlore.dev>
-In-Reply-To: <174372@nixpkgs.nixlore.dev>
-References: <174372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boundary: 0.8.0 -> 0.8.1
+Date: Wed, 25 May 2022 01:58:15 +0000
+Message-ID: <174369.c1136628403@nixpkgs.nixlore.dev>
+In-Reply-To: <174369@nixpkgs.nixlore.dev>
+References: <174369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174372/commits/54ba715d0025ffd8a05a8fd888ebea7073d63002
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174369#issuecomment-1136628403
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 174369` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 2d131b4279a6..f17bdcd8f9fd 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -90,11 +90,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.39.122";
-+  version = "1.40.113";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "sha256-UJtVFvcVzfpdDbCkXs9UetS/1IUIn1mxUy7TcaXL5Jo=";
-+    sha256 = "sha256-+lJjLfxEOf82uvcVaRbWYQ93KEzWGVrzXvI9Rt1U9Bc=";
-   };
- 
-   dontConfigure = true;
+  1 package built:
+
+- boundary
