@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.mwoauth: 0.3.7 -> 0.3.8
-Date: Wed, 25 May 2022 16:47:37 +0000
-Message-ID: <174416.merged.1653497257@nixpkgs.nixlore.dev>
-In-Reply-To: <174416@nixpkgs.nixlore.dev>
-References: <174416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] coredns: 1.9.1 -> 1.9.2
+Date: Wed, 25 May 2022 16:47:40 +0000
+Message-ID: <174549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174416
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174549
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea3f23b46756d6a157932f0dfa225fe4551a702e.
+Bot-based backport to `release-22.05`, triggered by a label in #174524.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174549
+base-commit: 50b9bcc9a48fd6b3ca9a69f38766a7ea5287b2bc
