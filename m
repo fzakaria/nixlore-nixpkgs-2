@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.drf-spectacular: init at 0.22.1
-Date: Wed, 25 May 2022 22:35:09 +0000
-Message-ID: <174574.c1137914304@nixpkgs.nixlore.dev>
-In-Reply-To: <174574@nixpkgs.nixlore.dev>
-References: <174574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] pkgsStatic.python3: fix build
+Date: Wed, 25 May 2022 22:40:00 +0000
+Message-ID: <174625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174574#issuecomment-1137914304
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174625
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Bot-based backport to `release-22.05`, triggered by a label in #174285.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174625
+base-commit: 55636a152d5f7c50d8e3906336faa890b2f3a775
