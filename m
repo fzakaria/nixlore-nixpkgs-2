@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thomashoneyman" <thomashoneyman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dapr-cli: 1.7.0 -> 1.7.1
-Date: Wed, 25 May 2022 15:02:24 +0000
-Message-ID: <174528.patch.035a5226701d@nixpkgs.nixlore.dev>
-In-Reply-To: <174528@nixpkgs.nixlore.dev>
-References: <174528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] purescript: 0.15.2 -> 0.15.3-3
+Date: Wed, 25 May 2022 15:15:26 +0000
+Message-ID: <174485.c1137423451@nixpkgs.nixlore.dev>
+In-Reply-To: <174485@nixpkgs.nixlore.dev>
+References: <174485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174528/commits/035a5226701d744ea70695c2214fcde30759a638
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174485#issuecomment-1137423451
+X-GitHub-Login: thomashoneyman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/dapr/cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I agree these should not be in nixpkgs (I'm on the PureScript core team). These prereleases are meant for users to be able to check compiler work continuously and are not intended as stable releases. For example, while these prereleases can be downwloaded from NPM using `npm i purescript@next`, a normal installation `npm i purescript` will not download a prerelease version.
 
-diff --git a/pkgs/development/tools/dapr/cli/default.nix b/pkgs/development/tools/dapr/cli/default.nix
-index d0d32de0ce13..2b09f72b868d 100644
---- a/pkgs/development/tools/dapr/cli/default.nix
-+++ b/pkgs/development/tools/dapr/cli/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "dapr-cli";
--  version = "1.7.0";
-+  version = "1.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "dapr";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-+P1oXG+uvnFDGis5pz9VUQ4n1C7mjuetXz1OtN7IIrg=";
-+    sha256 = "sha256-gEYN9r5hHRya1nqle8qHaUaOpuBN8cSLJx2FBRqyztw=";
-   };
- 
--  vendorSha256 = "sha256-EvOyOy7DFQtFavOC9eBUZRJsj3pNdx7jumVmZ/THdaM=";
-+  vendorSha256 = "sha256-RGEoewLDKo+D9Wp/v8PI/LPjCh2rFrdLO/AS4RWFliY=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Perhaps this is something that could be changed in https://github.com/ryantm/nixpkgs-update so that prereleases are omitted, at least for this package?
