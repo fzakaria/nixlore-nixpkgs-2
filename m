@@ -1,46 +1,48 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] make-options-doc: Allow transformOptions to override visibility
-Date: Wed, 25 May 2022 10:52:37 +0000
-Message-ID: <174470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] make-options-doc: Filter options after transformOptions
+Date: Wed, 25 May 2022 10:52:38 +0000
+Message-ID: <174470.patch.75bc6da23794@nixpkgs.nixlore.dev>
+In-Reply-To: <174470@nixpkgs.nixlore.dev>
+References: <174470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174470/commits/75bc6da23794da02b8bd4fd3bb9acadb17029315
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for changes
-
-This allows the caller to decide what to include. It can be used to change the visibility of options, or to select only options from a specific source.
-
-`transformOptions` was introduced in #66328
-
-Somewhat related: #174460
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-     - NixOS docs are identical, as expected
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This allows the user-supplied function to change the visibility
+of options.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174470
-base-commit: aac95cb157ec00b38c04a98b578c460ab46ccc20
+ nixos/lib/make-options-doc/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
+index 353fdb87a9f1..3324ef7fcd6f 100644
+--- a/nixos/lib/make-options-doc/default.nix
++++ b/nixos/lib/make-options-doc/default.nix
+@@ -47,8 +47,11 @@ let
+     else if lib.isFunction x then "<function>"
+     else x;
+ 
+-  optionsList = lib.flip map optionsListVisible
+-   (opt: transformOptions opt
++  rawOpts = lib.optionAttrSetToDocList options;
++  transformedOpts = map transformOptions rawOpts;
++  filteredOpts = lib.filter (opt: opt.visible && !opt.internal) transformedOpts;
++  optionsList = lib.flip map filteredOpts
++   (opt: opt
+     // lib.optionalAttrs (opt ? example) { example = substSpecial opt.example; }
+     // lib.optionalAttrs (opt ? default) { default = substSpecial opt.default; }
+     // lib.optionalAttrs (opt ? type) { type = substSpecial opt.type; }
+@@ -90,9 +93,6 @@ let
+         '';
+     in "<itemizedlist>${lib.concatStringsSep "\n" (map (p: describe (unpack p)) packages)}</itemizedlist>";
+ 
+-  # Remove invisible and internal options.
+-  optionsListVisible = lib.filter (opt: opt.visible && !opt.internal) (lib.optionAttrSetToDocList options);
+-
+   optionsNix = builtins.listToAttrs (map (o: { name = o.name; value = removeAttrs o ["name" "visible" "internal"]; }) optionsList);
+ 
+ in rec {
