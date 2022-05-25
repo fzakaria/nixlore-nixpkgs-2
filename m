@@ -1,17 +1,15 @@
-From: "mjrussell" <mjrussell@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some plugins for haskell-language-server 8.10.7 are missing
-Date: Tue, 24 May 2022 14:01:11 +0000
-Message-ID: <168064.c1135968968@nixpkgs.nixlore.dev>
-In-Reply-To: <168064@nixpkgs.nixlore.dev>
-References: <168064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/systems/inspect.nix: replace isPowerPC with isPower32BigEndian
+Date: Wed, 25 May 2022 07:47:09 +0000
+Message-ID: <168113.c1136906249@nixpkgs.nixlore.dev>
+In-Reply-To: <168113@nixpkgs.nixlore.dev>
+References: <168113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168064#issuecomment-1135968968
-X-GitHub-Login: mjrussell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168113#issuecomment-1136906249
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yesterday I got HLS 8.10.7 working with nix on an M1 Mac and see the same error about a non exhaustive pattern match.
-
-Happy to test or try to fix something upstream in HLS since I'd like to contribute more there
+I've squashed the branch and moved the Changelog entry to the 21.11 release notes. Let me know if you're happy with the commit message and I'll merge.
