@@ -1,38 +1,44 @@
-From: "1sixth" <1sixth@shinta.ro>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qbittorrent: 4.4.2 -> 4.4.3
-Date: Wed, 25 May 2022 11:18:12 +0000
-Message-ID: <174477.patch.4f1a81505f2d@nixpkgs.nixlore.dev>
-In-Reply-To: <174477@nixpkgs.nixlore.dev>
-References: <174477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nginxStable: 1.20.2 -> 1.22.0
+Date: Wed, 25 May 2022 11:18:13 +0000
+Message-ID: <174448.c1137115992@nixpkgs.nixlore.dev>
+In-Reply-To: <174448@nixpkgs.nixlore.dev>
+References: <174448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174477/commits/4f1a81505f2d7294b8cbdd86799ca752474d45d4
-X-GitHub-Login: 1sixth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174448#issuecomment-1137115992
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/p2p/qbittorrent/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
-index e00af5fdc805..61a20ffb8ad2 100644
---- a/pkgs/applications/networking/p2p/qbittorrent/default.nix
-+++ b/pkgs/applications/networking/p2p/qbittorrent/default.nix
-@@ -12,13 +12,13 @@ assert trackerSearch -> (python3 != null);
- with lib;
- mkDerivation rec {
-   pname = "qbittorrent";
--  version = "4.4.2";
-+  version = "4.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "qbittorrent";
-     repo = "qBittorrent";
-     rev = "release-${version}";
--    sha256 = "sha256-xBNN9YYKMDcoL1wvERjlAjV8vb2GVgwwlHtb5y0+f+8=";
-+    sha256 = "sha256-Gcjs7Yueuw76/4is4ZyvlVr6xZ8D+So1+PjZGg6Curk=";
+Build with pcre2:
+```diff
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d6522bc2186..9351041083c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22002,11 +22002,13 @@ with pkgs;
+     modules = [ nginxModules.rtmp nginxModules.dav nginxModules.moreheaders ];
+     # Use latest boringssl to allow http3 support
+     openssl = quictls;
++    pcre = pcre2;
    };
- 
-   enableParallelBuilding = true;
+
+   nginxStable = callPackage ../servers/http/nginx/stable.nix {
+     zlib = zlib-ng.override { withZlibCompat = true; };
+     openssl = openssl_3_0;
++    pcre = pcre2;
+     withPerl = false;
+     # We don't use `with` statement here on purpose!
+     # See https://github.com/NixOS/nixpkgs/pull/10474#discussion_r42369334
+@@ -22016,6 +22018,7 @@ with pkgs;
+   nginxMainline = callPackage ../servers/http/nginx/mainline.nix {
+     zlib = zlib-ng.override { withZlibCompat = true; };
+     openssl = openssl_3_0;
++    pcre = pcre2;
+     withKTLS = true;
+     withPerl = false;
+     # We don't use `with` statement here on purpose!
+
+```
