@@ -1,58 +1,45 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "peeley" <peeley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Super+/ is broken in pop-shell, because the pop-launcher is missing from our package
-Date: Wed, 25 May 2022 00:12:00 +0000
-Message-ID: <174353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] selectdefaultapplication: init at unstable-2021-08-12
+Date: Wed, 25 May 2022 00:12:29 +0000
+Message-ID: <174354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174353
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174354
+X-GitHub-Login: peeley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-When I bring up the pop-shell (gnome extension) launcher with the key `Super+/`, it tries to exec `pop-launcher`, which does not exist. `nix-locate pop-launcher` turns up nothing, so it seems like NixOS is not packaging it properly somehow. This executable being missing makes the launcher not do anything when you type into it.
-```
-May 24 17:02:01 chonkpad .gnome-shell-wr[2017]: pop-shell: [DEBUG] starting pop-launcher service
-May 24 17:02:01 chonkpad .gnome-shell-wr[2017]: pop-shell: [ERROR] failed to spawn pop-launcher: GLib.SpawnError: Failed to execute child process “pop-launcher” (No such file or directory)
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. add `gnomeExtensions.pop-shell` to `environment.systemPackages` of a GNOME system
-2. enable it in "Extensions" app
-3. log out+log back in
-4. hit `Super+/`
+Creates the package definition for `selectdefaultapplication`, an application to select default applications for various file types on Linux systems.
 
-### Expected behavior
+Also adds myself (nsnelson) to the maintainer list and as the maintainer of `selectdefaultapplication`.
 
-The launcher should do something.
+Closes #174133.
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+###### Things done
 
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@genofire
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-nixpkgs rev 41ff747f882914c1f8c233207ce280ac9d0c867f
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.17.5, NixOS, 22.05 (Quokka), 22.05pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.0`
- - nixpkgs: `/nix/store/4hwpsjcdsrvxjibhys9n326agch5a4rd-nixpkgs-src`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/174353
+GitHub: https://github.com/NixOS/nixpkgs/pull/174354
+base-commit: 6cce09ce7f12e039318168ccfb0344426e17eec8
