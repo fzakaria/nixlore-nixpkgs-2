@@ -1,40 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librsvg: 2.54.1 -> 2.54.3
-Date: Wed, 25 May 2022 07:34:32 +0000
-Message-ID: <174436.patch.2bab6e81ef9f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librsvg: 2.54.1 -> 2.54.3
+Date: Wed, 25 May 2022 07:39:10 +0000
+Message-ID: <174436.r984351309@nixpkgs.nixlore.dev>
 In-Reply-To: <174436@nixpkgs.nixlore.dev>
 References: <174436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174436/commits/2bab6e81ef9f067f101f7f3b6578199541d756ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174436#pullrequestreview-984351309
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/librsvg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index a1dde0bdb794..fe097b6c6677 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -27,7 +27,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "librsvg";
--  version = "2.54.1";
-+  version = "2.54.3";
- 
-   outputs = [ "out" "dev" "installedTests" ] ++ lib.optionals withIntrospection [
-     "devdoc"
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1VV++9zEFaQYDhEWt/c2y3EbJT0RDZX6huyDD3ACZiU=";
-+    sha256 = "ZhWPLvRt3iYAJoRsTaEC5KndTlKTAQ8wlJxswm3W7+g=";
-   };
- 
-   cargoVendorDir = "vendor";
+(https://ftp.gnome.org/pub/GNOME/sources/librsvg/2.54/librsvg-2.54.2.news)
+
+> Version 2.54.2
+> ==============
+>
+> - #823 <https://gitlab.gnome.org/GNOME/librsvg/issues/823> - Fix regressions when computing element geometries.
+>
+> - Add a --disable-gtk-doc option for the configure script, so people can disable generating documentation for cross-compiling (Matt Turner).
+>
+> - MSVC: Support generating documentation, and passing introspection paths (Chun-wei Fan)
+
+(https://ftp.gnome.org/pub/GNOME/sources/librsvg/2.54/librsvg-2.54.3.news)
+
+> Version 2.54.3
+> ==============
+>
+> - #866 <https://gitlab.gnome.org/GNOME/librsvg/issues/866> - Fix detection of gi-docgen (David King, Jan Alexander Steffens).
+>
+> - Install the generated documentation in the correct place so that
+>   Devhelp can find it (thanks to Jan Tojnar for pointing this out).
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
