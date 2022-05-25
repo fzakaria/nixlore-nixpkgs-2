@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 2022.5.0 -> 2022.5.1
-Date: Wed, 25 May 2022 07:54:00 +0000
-Message-ID: <174396.merged.1653465240@nixpkgs.nixlore.dev>
-In-Reply-To: <174396@nixpkgs.nixlore.dev>
-References: <174396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyvicare: 2.16.1 -> 2.16.2
+Date: Wed, 25 May 2022 07:54:59 +0000
+Message-ID: <174431.merged.1653465299@nixpkgs.nixlore.dev>
+In-Reply-To: <174431@nixpkgs.nixlore.dev>
+References: <174431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174396
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174431
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a801219b3c065424a62c613d7f182c78b1022ba.
+Merged into master as 5862243e1ab8c0a19cb448f523c27c167dcd826b.
