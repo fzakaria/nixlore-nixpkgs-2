@@ -1,44 +1,15 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] graphviz: add reverse deps to passthru.tests
-Date: Wed, 25 May 2022 12:20:05 +0000
-Message-ID: <174495.patch.7b447b515152@nixpkgs.nixlore.dev>
-In-Reply-To: <174495@nixpkgs.nixlore.dev>
-References: <174495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.vendor-reset: patch for Linux 5.18
+Date: Wed, 25 May 2022 12:21:06 +0000
+Message-ID: <174134.merged.1653481266@nixpkgs.nixlore.dev>
+In-Reply-To: <174134@nixpkgs.nixlore.dev>
+References: <174134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174495/commits/7b447b51515244a5f7d00f20e7cc801950835220
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174134
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-taken from the packages mentioned in the previous bump PR 168502
----
- pkgs/tools/graphics/graphviz/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/tools/graphics/graphviz/default.nix b/pkgs/tools/graphics/graphviz/default.nix
-index ad263b86e1fd..5798ec569185 100644
---- a/pkgs/tools/graphics/graphviz/default.nix
-+++ b/pkgs/tools/graphics/graphviz/default.nix
-@@ -19,6 +19,8 @@
- , xorg
- , ApplicationServices
- , python3
-+, fltk
-+, exiv2
- , withXorg ? true
- }:
- 
-@@ -93,6 +95,11 @@ stdenv.mkDerivation {
-       --replace /usr/bin/vimdot $out/bin/vimdot \
-   '';
- 
-+  passthru.tests = {
-+    inherit (python3.pkgs) pygraphviz;
-+    inherit fltk exiv2;
-+  };
-+
-   meta = with lib; {
-     homepage = "https://graphviz.org";
-     description = "Graph visualization tools";
+Merged into master as 7519523f8364e3ecd16cb378afa428e7e3917f91.
