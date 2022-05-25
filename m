@@ -1,47 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] difftastic: 0.27.0 -> 0.28.0
-Date: Wed, 25 May 2022 13:47:22 +0000
-Message-ID: <174516.patch.22fabb8e1f8a@nixpkgs.nixlore.dev>
-In-Reply-To: <174516@nixpkgs.nixlore.dev>
-References: <174516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.rtw88: 2021-04-19 to 2022-05-08, removed broken mark.
+Date: Wed, 25 May 2022 13:50:44 +0000
+Message-ID: <174222.rc881679649@nixpkgs.nixlore.dev>
+In-Reply-To: <174222.rc881641567@nixpkgs.nixlore.dev>
+References: <174222@nixpkgs.nixlore.dev> <174222.rc881641567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174516/commits/22fabb8e1f8aa9bdfbe3abe6d9e3eb73fc5ea256
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174222#discussion_r881679649
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/difftastic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/os-specific/linux/rtw88/default.nix b/pkgs/os-specific/linux/rtw88/default.nix
+> @@ -5,13 +5,13 @@ let
+> [...]
+> +  version = "unstable-2022-05-08";
+>  
+>    src = fetchFromGitHub {
+>      owner = "lwfinger";
+>      repo = "rtw88";
+> -    rev = "0f3cc6a5973bc386d9cb542fc85a6ba027edff5d";
+> -    hash = "sha256-PRzWXC1lre8gt1GfVdnaG836f5YK57P9a8tG20yef0w=";
+> +    rev = "ce979583dff5fc2f6cbce354c3e2dceafee454ca";
 
-diff --git a/pkgs/tools/text/difftastic/default.nix b/pkgs/tools/text/difftastic/default.nix
-index 500aae3fc080..f33eee62549f 100644
---- a/pkgs/tools/text/difftastic/default.nix
-+++ b/pkgs/tools/text/difftastic/default.nix
-@@ -9,13 +9,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "difftastic";
--  version = "0.27.0";
-+  version = "0.28.0";
- 
-   src = fetchFromGitHub {
-     owner = "wilfred";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-jdkyDsuOOG1dJmgRmMp2KhY9ermccjrxK2JAIzpO6nw=";
-+    sha256 = "sha256-krY1NbFilUHn6ePMRX4+EddsIu33Y7W8Wt5bIeB6wRE=";
-   };
- 
-   depsExtraArgs = {
-@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage rec {
-       popd
-     '';
-   };
--  cargoSha256 = "12a12ng9wz2rrj3xzhgrqlg3lxpqxwdgvkz3fxny17nysmmpnhvv";
-+  cargoSha256 = "sha256-nE6sl8n12fHLWH/tEXZhDjVBxGDoLyFDtVC5GFNClzM=";
- 
-   passthru.tests.version = testers.testVersion { package = difftastic; };
- 
+Oh thanks for letting me know, and also for the review! Fixed.
