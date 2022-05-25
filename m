@@ -1,27 +1,29 @@
-From: "aaschmid" <aaschmid@users.noreply.github.com>
+From: "InternetUnexplorer" <InternetUnexplorer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colima: 0.3.4 -> 0.4.2
-Date: Wed, 25 May 2022 22:17:44 +0000
-Message-ID: <174013.rc882158175@nixpkgs.nixlore.dev>
-In-Reply-To: <174013.patch.09c911a42a35@nixpkgs.nixlore.dev>
-References: <174013@nixpkgs.nixlore.dev> <174013.patch.09c911a42a35@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Plasma 5.25
+Date: Wed, 25 May 2022 22:39:24 +0000
+Message-ID: <173794.c1137916736@nixpkgs.nixlore.dev>
+In-Reply-To: <173794@nixpkgs.nixlore.dev>
+References: <173794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174013#discussion_r882158175
-X-GitHub-Login: aaschmid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173794#issuecomment-1137916736
+X-GitHub-Login: InternetUnexplorer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
-> @@ -1,25 +1,27 @@
-> [...]
->    };
->  
->    nativeBuildInputs = [ installShellFiles makeWrapper ];
->  
-> -  vendorSha256 = "sha256-Z4+qwoX04VnLsUIYRfOowFLgcaA9w8oGRl77jzFigIc=";
-> +  vendorSha256 = "sha256-91Ex3RPWxOHyZcR3Bo+bRdDAFw2mEGiC/uNKjdX2kuw=";
-> +
-> +  doCheck = false;
+Thanks for doing this!
 
-Deactivated tests for now as they do not work on Nix build at the moment. See https://github.com/abiosoft/colima/issues/304 for the discussion.
+It looks like `xdg-desktop-portal-kde` ≥5.24.90 requires `plasma-wayland-protocols` ≥1.7.0; I made a PR to your fork for that.
+
+Other than that, `libkscreen` doesn't seem to build:
+```sh
+$ nix build github:hamburger1984/nixpkgs/plasma-5.25-beta#plasma5Packages.libkscreen
+```
+```
+/build/libkscreen-5.24.90/src/doctor/dpmsclient.cpp:19:10: fatal error: qwayland-dpms.h: No such file or directory
+   19 | #include "qwayland-dpms.h"
+      |          ^~~~~~~~~~~~~~~~~
+compilation terminated.
+```
+I can't figure out which dependency is supposed to provide that (maybe `qtwayland`? but I'm not familiar with how the Qt stuff is packaged), so I thought I'd leave it here in case anyone else has ideas.
