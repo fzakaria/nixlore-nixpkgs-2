@@ -1,41 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] broadlink-cli: 0.18.1 -> 0.18.2
-Date: Wed, 25 May 2022 02:02:07 +0000
-Message-ID: <174373.patch.07a3ec03e54c@nixpkgs.nixlore.dev>
-In-Reply-To: <174373@nixpkgs.nixlore.dev>
-References: <174373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plexRaw: 1.26.1.5798-99a4a6ac9 -> 1.26.2.5797-5bd057d2b
+Date: Wed, 25 May 2022 02:03:09 +0000
+Message-ID: <174374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174373/commits/07a3ec03e54cb526d1101bd85c06592c70b52e32
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174374
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/broadlink-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/broadlink-cli/default.nix b/pkgs/tools/misc/broadlink-cli/default.nix
-index ee99e643b1f7..1d9a45cb5610 100644
---- a/pkgs/tools/misc/broadlink-cli/default.nix
-+++ b/pkgs/tools/misc/broadlink-cli/default.nix
-@@ -2,15 +2,15 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "broadlink-cli";
--  version = "0.18.1";
-+  version = "0.18.2";
- 
-   # the tools are available as part of the source distribution from GH but
-   # not pypi, so we have to fetch them here.
-   src = fetchFromGitHub {
-     owner  = "mjg59";
-     repo   = "python-broadlink";
--    rev    = version;
--    sha256 = "sha256-x7RVCu5xOwhUOxXIHP7ZAe1/9F9ecf9RgL9I53e9Mcw=";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-JX+Io5EP1OgtP7T+UQtkfCPWE1rd3MTrCYRhU9C0+0c=";
-   };
- 
-   format = "other";
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174374
+base-commit: 68dfbe0683f3738f06062be4dcef7736d081670d
