@@ -1,20 +1,51 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "AtilaSaraiva" <atilasaraiva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-22.05] linuxPackages.rtw88: 2021-04-19 to 2022-05-08, removed broken mark.
-Date: Wed, 25 May 2022 20:26:31 +0000
-Message-ID: <174602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackages.rtw88: 2021-04-19 to 2022-05-08
+Date: Wed, 25 May 2022 20:26:32 +0000
+Message-ID: <174602.patch.f57bf57c8d1e@nixpkgs.nixlore.dev>
+In-Reply-To: <174602@nixpkgs.nixlore.dev>
+References: <174602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174602/commits/f57bf57c8d1e98d54a56b1c2ab1adeac469b1a3f
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #174222.
+added myself to the maintainers
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 71749fd81da723a2737c91e2cffe491e6c82c1d1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174602
-base-commit: d76be3882cd92662fb3b28f0235423b1b4b74fe3
+ pkgs/os-specific/linux/rtw88/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/rtw88/default.nix b/pkgs/os-specific/linux/rtw88/default.nix
+index 529ee621892b..b4c9649391c0 100644
+--- a/pkgs/os-specific/linux/rtw88/default.nix
++++ b/pkgs/os-specific/linux/rtw88/default.nix
+@@ -5,13 +5,13 @@ let
+ in
+ stdenv.mkDerivation {
+   pname = "rtw88";
+-  version = "unstable-2021-04-19";
++  version = "unstable-2022-05-08";
+ 
+   src = fetchFromGitHub {
+     owner = "lwfinger";
+     repo = "rtw88";
+-    rev = "0f3cc6a5973bc386d9cb542fc85a6ba027edff5d";
+-    hash = "sha256-PRzWXC1lre8gt1GfVdnaG836f5YK57P9a8tG20yef0w=";
++    rev = "ce979583dff5fc2f6cbce354c3e2dceafee454ca";
++    hash = "sha256-/hEytY5kbOgH/fatboOO5yDxVq6kUtGFQeF2UO7OX28=";
+   };
+ 
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+@@ -33,7 +33,7 @@ stdenv.mkDerivation {
+     description = "The newest Realtek rtlwifi codes";
+     homepage = "https://github.com/lwfinger/rtw88";
+     license = with licenses; [ bsd3 gpl2Only ];
+-    maintainers = with maintainers; [ tvorog ];
++    maintainers = with maintainers; [ tvorog atila ];
+     platforms = platforms.linux;
+     broken = kernel.kernelOlder "4.14" || kernel.kernelAtLeast "5.14";
+     priority = -1;
