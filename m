@@ -1,22 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] php: Drop PHP 7.4
-Date: Wed, 25 May 2022 17:36:04 +0000
-Message-ID: <174555.c1137617434@nixpkgs.nixlore.dev>
-In-Reply-To: <174555@nixpkgs.nixlore.dev>
-References: <174555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexRaw: 1.26.1.5798-99a4a6ac9 -> 1.26.2.5797-5bd057d2b
+Date: Wed, 25 May 2022 17:47:38 +0000
+Message-ID: <174374.merged.1653500858@nixpkgs.nixlore.dev>
+In-Reply-To: <174374@nixpkgs.nixlore.dev>
+References: <174374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174555#issuecomment-1137617434
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174374
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1 package blacklisted:
-nixos-install-tools
-
-1 package failed to build:
-arcanist
-
-13 packages built:
-cutelyst easyeffects engelsystem lsp-plugins php80Extensions.couchbase php80Extensions.ds php81Extensions.couchbase php81Extensions.ds pulseeffects-legacy snipe-it unit uwsgi virtlyst
+Merged into master as 41a7a6caabeed1bfd596ac7accb88a7d4e1d189a.
