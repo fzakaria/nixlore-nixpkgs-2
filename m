@@ -1,17 +1,19 @@
-From: "tljuniper" <tljuniper@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mkdocs-macros: init at 0.7.0
-Date: Wed, 25 May 2022 08:21:49 +0000
-Message-ID: <173267.c1136941490@nixpkgs.nixlore.dev>
-In-Reply-To: <173267@nixpkgs.nixlore.dev>
-References: <173267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] activate-linux: init at unstable-2022-05-22
+Date: Wed, 25 May 2022 09:43:45 +0000
+Message-ID: <173391.c1137026795@nixpkgs.nixlore.dev>
+In-Reply-To: <173391@nixpkgs.nixlore.dev>
+References: <173391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173267#issuecomment-1136941490
-X-GitHub-Login: tljuniper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173391#issuecomment-1137026795
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just rebased this due to a conflict with another added package.
+Result of `nixpkgs-review pr 173391` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@jonringer @FRidh is there anything else that I still need to do to move this PR ahead? I'd love to use this in a local project.
+  1 package built:
+
+- activate-linux
