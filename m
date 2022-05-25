@@ -1,17 +1,20 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: can't launch pgadmin4 on master
-Date: Wed, 25 May 2022 16:58:19 +0000
-Message-ID: <169322.c1137556514@nixpkgs.nixlore.dev>
+Date: Wed, 25 May 2022 17:15:19 +0000
+Message-ID: <169322.c1137581812@nixpkgs.nixlore.dev>
 In-Reply-To: <169322@nixpkgs.nixlore.dev>
 References: <169322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169322#issuecomment-1137556514
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169322#issuecomment-1137581812
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've created the /etc/pgadmin/config_system.py and it seems to take it into account since it triggers errors when badly formatted but I can't manage to disable SERVER_MODE (setting it to None or False accomplishes nothing).
+Desktop Mode didn't work for me. It just disables the multi-user Mode and one cannot set a user/pw programmatically. Se the discussion around it [here](https://github.com/NixOS/nixpkgs/pull/161521#pullrequestreview-891271702).  
+There is no reason (IMHO) to not use SERVER_MODE. Even for single-user usecase.
 
-reading https://www.pgadmin.org/docs/pgadmin4/6.9/desktop_deployment.html#desktop-runtime-standalone-application it seems like the packaging should contain something that can be run in desktop mode without any pyuthon overrides (no critique, just trying to understand how it works).
+What exactly do you mean with python overrides? 
+
+If you are on a non-nixos system and can't use the systemd service, I'd suggest creating the directories mentioned above and starting `pgadmin4`. This is how it worked for me before the systemd service got introduced. Theoretically you can override the directories `pgadmin4` uses with the config file. However, I found it easiest to just use `/var/lib/pgadmin` and `/var/log/pgadmin`
