@@ -1,81 +1,42 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] glibc: enable strictDeps
-Date: Wed, 25 May 2022 13:11:12 +0000
-Message-ID: <174508.patch.1765e2a03f4a@nixpkgs.nixlore.dev>
-In-Reply-To: <174508@nixpkgs.nixlore.dev>
-References: <174508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgmetrics: 1.12.0 -> 1.13.0
+Date: Wed, 25 May 2022 13:13:20 +0000
+Message-ID: <174509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174508/commits/1765e2a03f4a58ff68d76c9a68dbacf17af2aa86
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174509
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-verified by building and diffing 'glibc' and 'glibcInfo'
 
-(cherry picked from commit 0f9ee45a6d9cb043ca29f84fcb977c3f15cc005d)
+###### Description of changes
+
+https://github.com/rapidloop/pgmetrics/releases/tag/v1.13.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/glibc/common.nix |  1 +
- pkgs/development/libraries/glibc/info.nix   |  2 +-
- pkgs/development/libraries/glibc/mtrace.nix | 10 ++++++----
- 3 files changed, 8 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index ce4a0e2ad281..b9933edcb59c 100644
---- a/pkgs/development/libraries/glibc/common.nix
-+++ b/pkgs/development/libraries/glibc/common.nix
-@@ -211,6 +211,7 @@ stdenv.mkDerivation ({
- 
-   outputs = [ "out" "bin" "dev" "static" ];
- 
-+  strictDeps = true;
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
-   nativeBuildInputs = [ bison python3Minimal ] ++ extraNativeBuildInputs;
-   buildInputs = [ linuxHeaders ] ++ lib.optionals withGd [ gd libpng ] ++ extraBuildInputs;
-diff --git a/pkgs/development/libraries/glibc/info.nix b/pkgs/development/libraries/glibc/info.nix
-index 7c4f3f63bf1c..04b0dc00a894 100644
---- a/pkgs/development/libraries/glibc/info.nix
-+++ b/pkgs/development/libraries/glibc/info.nix
-@@ -7,7 +7,7 @@ callPackage ./common.nix {} {
- 
-   configureFlags = [ "--enable-add-ons" ];
- 
--  buildInputs = [ texinfo perl ];
-+  extraNativeBuildInputs = [ texinfo perl ];
- 
-   buildPhase = "make info";
- 
-diff --git a/pkgs/development/libraries/glibc/mtrace.nix b/pkgs/development/libraries/glibc/mtrace.nix
-index fed24aff2796..4dbcb19af2a4 100644
---- a/pkgs/development/libraries/glibc/mtrace.nix
-+++ b/pkgs/development/libraries/glibc/mtrace.nix
-@@ -8,7 +8,7 @@
- # `glibc` needs to be overridden here because it's still needed to `./configure` the source in order
- # to have a build environment where we can call the needed make target.
- 
--glibc.overrideAttrs ({ meta ? {}, ... }: {
-+glibc.overrideAttrs (oldAttrs: {
-   pname = "glibc-mtrace";
- 
-   buildPhase = ''
-@@ -25,14 +25,16 @@ glibc.overrideAttrs ({ meta ? {}, ... }: {
-     mv malloc/mtrace $out/bin/
-   '';
- 
--  # Perl interpreter used for `mtrace`.
--  buildInputs = [ perl ];
-+  # Perl checked during configure
-+  nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ perl ];
-+  # Perl shebang used for `mtrace`.
-+  buildInputs = oldAttrs.buildInputs ++ [ perl ];
- 
-   # Reset a few things declared by `pkgs.glibc`.
-   outputs = [ "out" ];
-   separateDebugInfo = false;
- 
--  meta = meta // {
-+  meta = oldAttrs.meta // {
-     description = "Perl script used to interpret and provide human readable output of the trace log contained in the file mtracedata, whose contents were produced by mtrace(3).";
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/174509
+base-commit: 6df916ac83eb937cf8fa770de649b86d523d5e0a
