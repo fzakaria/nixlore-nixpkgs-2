@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3.pkgs.osmpythontools: 0.3.3 -> 0.3.4
-Date: Sun, 15 May 2022 11:22:12 +0000
-Message-ID: <160880.merged.1652613732@nixpkgs.nixlore.dev>
-In-Reply-To: <160880@nixpkgs.nixlore.dev>
-References: <160880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weylus: build from source and fix desktop shortcut
+Date: Wed, 25 May 2022 07:32:52 +0000
+Message-ID: <161052.rc881315978@nixpkgs.nixlore.dev>
+In-Reply-To: <161052.patch.72902b24f43c@nixpkgs.nixlore.dev>
+References: <161052@nixpkgs.nixlore.dev> <161052.patch.72902b24f43c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160880
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161052#discussion_r881315978
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14566f9902bd7aa3e3e63c69f571a2e7d5b57655.
+> diff --git a/pkgs/applications/graphics/weylus/default.nix b/pkgs/applications/graphics/weylus/default.nix
+> @@ -1,71 +1,86 @@
+> [...]
+> +  ];
+> +
+> +  cargoSha256 = "1pigmch0sy9ipsafd83b8q54xwqjxdaif363n1q8n46arq4v81j0";
+> +
+> +  cargoBuildFlags = [ "--features=ffmpeg-system" ];
+> +  cargoTestFlags = [ "--features=ffmpeg-system" ];
+>  
+> -  postFixup = let
+
+GST_PLUGIN_PATH is still required (https://github.com/H-M-H/Weylus/issues/155#issuecomment-1120149472). I've opened #174434 to re-add it on Linux.
