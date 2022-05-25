@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Request: Tuxedo Control Center
-Date: Sat, 21 May 2022 06:36:31 +0000
-Message-ID: <132206.c1133548063@nixpkgs.nixlore.dev>
-In-Reply-To: <132206@nixpkgs.nixlore.dev>
-References: <132206@nixpkgs.nixlore.dev>
+Subject: Re: Wine WOW builds don't support 32-bit gstreamer
+Date: Wed, 25 May 2022 02:37:58 +0000
+Message-ID: <132352.c1136660440@nixpkgs.nixlore.dev>
+In-Reply-To: <132352@nixpkgs.nixlore.dev>
+References: <132352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132206#issuecomment-1133548063
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132352#issuecomment-1136660440
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any News on That? Any More help Required?
+This is still relevant. In particular, I discovered this because EA's Origin crashes after running for a while due to errors like `(wine:1436525): GStreamer-WARNING **: 18:13:19.092: Failed to load plugin [...] Wrong ELF class: ELFCLASS64`.
