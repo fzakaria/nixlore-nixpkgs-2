@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.05] tracee: init at 0.7.0
-Date: Wed, 25 May 2022 16:52:10 +0000
-Message-ID: <174536.c1137547803@nixpkgs.nixlore.dev>
-In-Reply-To: <174536@nixpkgs.nixlore.dev>
-References: <174536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 20.10.15 -> 20.10.16
+Date: Wed, 25 May 2022 16:56:24 +0000
+Message-ID: <174546.c1137553652@nixpkgs.nixlore.dev>
+In-Reply-To: <174546@nixpkgs.nixlore.dev>
+References: <174546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174536#issuecomment-1137547803
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174546#issuecomment-1137553652
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/882
+The 21.11 backport won't work, which is subpar. Docker also needs bumping in 21.11 to build with go 1.17, and I honestly don't have the will to make it happen right now.
