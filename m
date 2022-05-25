@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: 2.11.1 -> 2.11.2
-Date: Wed, 25 May 2022 14:52:39 +0000
-Message-ID: <174521.merged.1653490359@nixpkgs.nixlore.dev>
-In-Reply-To: <174521@nixpkgs.nixlore.dev>
-References: <174521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi7: 7.1.65 -> 7.1.66
+Date: Wed, 25 May 2022 14:53:13 +0000
+Message-ID: <174518.merged.1653490393@nixpkgs.nixlore.dev>
+In-Reply-To: <174518@nixpkgs.nixlore.dev>
+References: <174518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174521
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174518
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2836cfa1b14937cbc9eb100ff29b1059942d478c.
+Merged into master as 6ce1097662b5b574701a46d934342276a48d99d2.
