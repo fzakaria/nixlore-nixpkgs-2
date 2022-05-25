@@ -1,17 +1,19 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] weylus: Add GST plugins to GST_PLUGIN_PATH, weylus: 0.11.4 -> unstable-2022-06-07
-Date: Wed, 25 May 2022 08:02:13 +0000
-Message-ID: <174434.c1136920174@nixpkgs.nixlore.dev>
-In-Reply-To: <174434@nixpkgs.nixlore.dev>
-References: <174434@nixpkgs.nixlore.dev>
+Subject: Re: vim with ctrlp plugin unable to read/write temporary files
+Date: Wed, 25 May 2022 08:03:46 +0000
+Message-ID: <174420.c1136921658@nixpkgs.nixlore.dev>
+In-Reply-To: <174420@nixpkgs.nixlore.dev>
+References: <174420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174434#issuecomment-1136920174
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174420#issuecomment-1136921658
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It runs on xwayland on Gnome. How can I force it using wayland?
+this looks deep so you are probably better troubleshooting this on your own. Not sure that's nix related and seems like you already have a clue:
 
-For me the config window also runs in XWayland, but screen capture and event injection work with "Wayland/PipeWire Support" ticked.
+>  ctrlp creates a tmpdir and pipes the output to /tmp/<temp dir>/1 .../2 etc for subsequent invocations. And that file is not being created when run as non-root
+
+otherwise I can recommand fzf-lua / telescope but it's on neovim.
