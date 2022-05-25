@@ -1,63 +1,69 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/19] php.extensions.apcu_bc: Deinit due to broken in all attributes after php74 deprecation
-Date: Wed, 25 May 2022 17:08:31 +0000
-Message-ID: <174555.patch.c2cee3f76e7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/19] php.extensions.php_excel: Deinit due to broken in all attributes after php74 deprecation
+Date: Wed, 25 May 2022 17:08:32 +0000
+Message-ID: <174555.patch.00fa9e195eb2@nixpkgs.nixlore.dev>
 In-Reply-To: <174555@nixpkgs.nixlore.dev>
 References: <174555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174555/commits/c2cee3f76e7aa6fcac9e6e8af24201b7edbb00be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174555/commits/00fa9e195eb2d747447f89b8bde3a24a54e647b7
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../php-packages/apcu_bc/default.nix          | 24 -------------------
+ .../php-packages/php_excel/default.nix        | 30 -------------------
  pkgs/top-level/php-packages.nix               |  2 --
- 2 files changed, 26 deletions(-)
- delete mode 100644 pkgs/development/php-packages/apcu_bc/default.nix
+ 2 files changed, 32 deletions(-)
+ delete mode 100644 pkgs/development/php-packages/php_excel/default.nix
 
-diff --git a/pkgs/development/php-packages/apcu_bc/default.nix b/pkgs/development/php-packages/apcu_bc/default.nix
+diff --git a/pkgs/development/php-packages/php_excel/default.nix b/pkgs/development/php-packages/php_excel/default.nix
 deleted file mode 100644
-index e487a075dbde..000000000000
---- a/pkgs/development/php-packages/apcu_bc/default.nix
+index 0930926a06e0..000000000000
+--- a/pkgs/development/php-packages/php_excel/default.nix
 +++ /dev/null
-@@ -1,24 +0,0 @@
--{ buildPecl, lib, pcre2, php }:
--
+@@ -1,30 +0,0 @@
+-{ buildPecl, fetchurl, lib, libxl, php }:
+-let
+-  pname = "php_excel";
+-  phpVersion = "php7";
+-  version = "1.0.2";
+-in
 -buildPecl {
--  pname = "apcu_bc";
+-  inherit pname version;
 -
--  version = "1.0.5";
--  sha256 = "0ma00syhk2ps9k9p02jz7rii6x3i2p986il23703zz5npd6y9n20";
+-  src = fetchurl {
+-    url = "https://github.com/iliaal/php_excel/releases/download/Excel-1.0.2-PHP7/excel-${version}-${phpVersion}.tgz";
+-    sha256 = "0dpvih9gpiyh1ml22zi7hi6kslkilzby00z1p8x248idylldzs2n";
+-  };
 -
--  peclDeps = [ php.extensions.apcu ];
+-  buildInputs = [ libxl ];
 -
--  buildInputs = [ pcre2 ];
--
--  postInstall = ''
--    mv $out/lib/php/extensions/apc.so $out/lib/php/extensions/apcu_bc.so
--  '';
+-  configureFlags = [
+-    "--with-excel"
+-    "--with-libxl-incdir=${libxl}/include_c"
+-    "--with-libxl-libdir=${libxl}/lib"
+-  ];
 -
 -  meta = with lib; {
--    description = "APCu Backwards Compatibility Module";
+-    description = "PHP Extension interface to the Excel writing/reading library";
 -    license = licenses.php301;
--    homepage = "https://pecl.php.net/package/apcu_bc";
--    maintainers = teams.php.members;
--    broken = versionAtLeast php.version "8";
+-    homepage = "https://github.com/iliaal/php_excel";
+-    maintainers = lib.teams.php.members;
+-    broken = lib.versionAtLeast php.version "8.0";
 -  };
 -}
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 3637a7a4bcf1..e28817ac17cd 100644
+index e28817ac17cd..91e6da336ba8 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -196,8 +196,6 @@ lib.makeScope pkgs.newScope (self: with self; {
+@@ -258,8 +258,6 @@ lib.makeScope pkgs.newScope (self: with self; {
  
-     apcu = callPackage ../development/php-packages/apcu { };
+     pdo_sqlsrv = callPackage ../development/php-packages/pdo_sqlsrv { };
  
--    apcu_bc = callPackage ../development/php-packages/apcu_bc { };
+-    php_excel = callPackage ../development/php-packages/php_excel { };
 -
-     ast = callPackage ../development/php-packages/ast { };
+     pinba = callPackage ../development/php-packages/pinba { };
  
-     blackfire = pkgs.callPackage ../development/tools/misc/blackfire/php-probe.nix { inherit php; };
+     protobuf = callPackage ../development/php-packages/protobuf { };
