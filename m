@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jakuzure" <jakuzure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloud-nuke: 0.11.3 -> 0.11.6
-Date: Wed, 25 May 2022 09:53:05 +0000
-Message-ID: <174456.patch.e8a1d8a01903@nixpkgs.nixlore.dev>
-In-Reply-To: <174456@nixpkgs.nixlore.dev>
-References: <174456@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Package_=E2=80=98python3.9-pyopenssl-22.0.0=E2=80=99_is_marked_?= =?utf-8?q?as_broken,_refusing_to_evaluate?=
+Date: Wed, 25 May 2022 09:58:21 +0000
+Message-ID: <174457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174456/commits/e8a1d8a019038a1e64bb125b610b2ea22f41c2cc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174457
+X-GitHub-Login: jakuzure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/cloud-nuke/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+```
+error: Package ‘python3.9-pyopenssl-22.0.0’ in /nix/store/x5k4pqinh3ijsmvaa4pzypaw7hvdjhl5-nixpkgs/nixpkgs/pkgs/development/python-modules/pyopenssl/default.nix:73 is marked as broken, refusing to evaluate.
 
-diff --git a/pkgs/development/tools/cloud-nuke/default.nix b/pkgs/development/tools/cloud-nuke/default.nix
-index 719e13a5e12a..7f98d9ee3767 100644
---- a/pkgs/development/tools/cloud-nuke/default.nix
-+++ b/pkgs/development/tools/cloud-nuke/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "cloud-nuke";
--  version = "0.11.3";
-+  version = "0.11.6";
- 
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-iMPTRPsULrwXbx1xQ9db1s0p9a6YejXkwp7sqZ1ayYU=";
-+    sha256 = "sha256-wsCe32Ui+czM0+qpMxgTahJ7FlcnFMkueEkrcwm1sdE=";
-   };
- 
-   vendorSha256 = "sha256-McCbogZvgm9pnVjay9O2CxAh+653JnDMcU4CHD0PTPI=";
+       a) To temporarily allow broken packages, you can use an environment variable
+          for a single invocation of the nix tools.
+
+            $ export NIXPKGS_ALLOW_BROKEN=1
+
+        Note: For `nix shell`, `nix build`, `nix develop` or any other Nix 2.4+
+        (Flake) command, `--impure` must be passed in order to read this
+        environment variable.
+
+       b) For `nixos-rebuild` you can set
+         { nixpkgs.config.allowBroken = true; }
+       in configuration.nix to override this.
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+         { allowBroken = true; }
+       to ~/.config/nixpkgs/config.nix.
+(use '--show-trace' to show detailed location information)
+```
+
+### Steps To Reproduce
+Trying to install above package on an M1 mac
+
+### Expected behavior
+No error message, couldn't find an open issue on Github about this yet
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 21.4.0, macOS 12.3.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"darwin, home-manager, nixpkgs"`
+ - channels(chrz): `"darwin, home-manager, nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/174457
