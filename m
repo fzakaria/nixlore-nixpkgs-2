@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] docker-credential-gcr: 2.1.2 -> 2.1.4
-Date: Wed, 25 May 2022 16:25:57 +0000
-Message-ID: <174544.merged.1653495957@nixpkgs.nixlore.dev>
-In-Reply-To: <174544@nixpkgs.nixlore.dev>
-References: <174544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] make-options-doc: Support Nix-provided declaration links
+Date: Wed, 25 May 2022 16:26:13 +0000
+Message-ID: <174460.c1137502078@nixpkgs.nixlore.dev>
+In-Reply-To: <174460@nixpkgs.nixlore.dev>
+References: <174460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174544
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174460#issuecomment-1137502078
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 50b9bcc9a48fd6b3ca9a69f38766a7ea5287b2bc.
+Can we remove the special cases for NixOS and Nixops? Or at least push them out of the XSL file
