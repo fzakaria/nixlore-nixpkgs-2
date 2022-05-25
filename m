@@ -1,39 +1,46 @@
-From: "sintemal" <sebastian@sebastianfritsch.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghidra-bin: 10.1.1 -> 10.1.4
-Date: Wed, 25 May 2022 22:22:02 +0000
-Message-ID: <174622.patch.511b94b52514@nixpkgs.nixlore.dev>
-In-Reply-To: <174622@nixpkgs.nixlore.dev>
-References: <174622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ungoogled-chromium: 101.0.4951.64 -> 102.0.5005.61
+Date: Wed, 25 May 2022 22:23:01 +0000
+Message-ID: <174623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174622/commits/511b94b52514170c8d95cee1a550293d6d6b1154
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174623
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d079f3654d1f670044b554af734260c40ac8c24a)
----
- pkgs/tools/security/ghidra/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
+```
+INFO: Path has no substitutions: tools/md_browser/base.css
+patchPhase completed in 1 minutes 6 seconds
+configuring
+Done. Made 16970 targets from 2807 files in 6465ms
+building
+ninja: Entering directory `out/Release'
+```
+###### Things done
 
-diff --git a/pkgs/tools/security/ghidra/default.nix b/pkgs/tools/security/ghidra/default.nix
-index d65d7abc4de6..a359258f3227 100644
---- a/pkgs/tools/security/ghidra/default.nix
-+++ b/pkgs/tools/security/ghidra/default.nix
-@@ -24,12 +24,12 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "ghidra";
--  version = "10.1.1";
--  versiondate = "20211221";
-+  version = "10.1.4";
-+  versiondate = "20220519";
- 
-   src = fetchzip {
-     url = "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_${version}_build/ghidra_${version}_PUBLIC_${versiondate}.zip";
--    sha256 = "1aib24hjfavy31vq0pasbzix9lpqrb90m3hp4n0iakg6ck8jcl5r";
-+    sha256 = "sha256-cOrmM+uE2ajGaYg9CmDHT3/hje7K9cmsq6u9MjkCHWk=";
-   };
- 
-   nativeBuildInputs = [
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174623
+base-commit: af02d617c737c385aad1789d0de1d9e6a4e608e7
