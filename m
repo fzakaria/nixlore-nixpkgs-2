@@ -1,29 +1,20 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: can't launch pgadmin4 on master
-Date: Wed, 25 May 2022 09:05:25 +0000
-Message-ID: <169322.c1136988794@nixpkgs.nixlore.dev>
+Date: Wed, 25 May 2022 10:20:42 +0000
+Message-ID: <169322.c1137063759@nixpkgs.nixlore.dev>
 In-Reply-To: <169322@nixpkgs.nixlore.dev>
 References: <169322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169322#issuecomment-1136988794
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169322#issuecomment-1137063759
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NOTE: mainProgram set in https://github.com/NixOS/nixpkgs/pull/174010
+The `/var/lib/postgresql/13` path has basically nothing to do with `pgadmin4`, but with `postgresql`.
 
-Sorry to bump the thread for an unrelated issue but I am a bit puzzled by pgadmin4 on nixos and thought you might know since it's a silly question. 
+The directory `/var/lib/pgadmin` and `/var/log/pgadmin` need to exist first and permission need to be set to the user running `pgadmin4`.
+I did run `pgadmin4` without the systemd service before and this is what worked for me.
 
-First of all it's weird that `-h` or `--help` is useless:
-```
-$ pgadmin4 --help
-ERROR  : Failed to create the directory /var/lib/pgadmin:
-           [Errno 13] Permission denied: '/var/lib/pgadmin'
-HINT :   Create the directory /var/lib/pgadmin, ensure it is writeable by
-         'teto', and try again, or, create a config_local.py file
-         and override the SQLITE_PATH setting per
-         https://www.pgadmin.org/docs/pgadmin4/6.8/config_py.html
-```
-Seems like the path on unstable is rather `/var/lib/postgresql/13` so I followed the hint, added the config_local.py with `SQLITE_PATH="/var/lib/postgresql/13"` to no avail. How do you use pgadmin @gador ? do you use it on non-nixos then ?
+Setting another directory for Pgadmin is described in their docs.
