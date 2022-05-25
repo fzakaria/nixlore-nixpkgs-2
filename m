@@ -1,19 +1,20 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] GNOME updates
-Date: Wed, 25 May 2022 16:21:12 +0000
-Message-ID: <174102.r985122696@nixpkgs.nixlore.dev>
-In-Reply-To: <174102@nixpkgs.nixlore.dev>
-References: <174102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] docker-compose_2: 2.5.0 -> 2.5.1
+Date: Wed, 25 May 2022 16:21:58 +0000
+Message-ID: <174541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174102#pullrequestreview-985122696
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174541
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.05`, triggered by a label in #174486.
 
-Looking through the changelogs everything seems fine. Probably should backport this to 22.05 already tho.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: amaxine <amaxine@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174541
+base-commit: 433256051312bd3a1c700eac7ff4b4055f792e38
