@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] linuxPackages.pktgen: 21.11.0 -> 22.04.1
-Date: Wed, 25 May 2022 12:39:42 +0000
-Message-ID: <174504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.pktgen: 21.11.0 -> 22.04.1
+Date: Wed, 25 May 2022 12:39:43 +0000
+Message-ID: <174116.c1137189019@nixpkgs.nixlore.dev>
+In-Reply-To: <174116@nixpkgs.nixlore.dev>
+References: <174116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174116#issuecomment-1137189019
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #174116.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/174504
-base-commit: 433256051312bd3a1c700eac7ff4b4055f792e38
+Successfully created backport PR #174504 for `release-22.05`.
