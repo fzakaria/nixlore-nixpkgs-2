@@ -1,29 +1,29 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apko: init at 0.3.3
-Date: Wed, 25 May 2022 08:15:53 +0000
-Message-ID: <169312.rc881357862@nixpkgs.nixlore.dev>
-In-Reply-To: <169312.rc880793965@nixpkgs.nixlore.dev>
-References: <169312@nixpkgs.nixlore.dev> <169312.rc880793965@nixpkgs.nixlore.dev>
+Subject: Re: can't launch pgadmin4 on master
+Date: Wed, 25 May 2022 09:05:25 +0000
+Message-ID: <169322.c1136988794@nixpkgs.nixlore.dev>
+In-Reply-To: <169322@nixpkgs.nixlore.dev>
+References: <169322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169312#discussion_r881357862
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169322#issuecomment-1136988794
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/apko/default.nix b/pkgs/development/tools/apko/default.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +    leaveDotGit = true;
-> +    postFetch = ''
-> +      cd "$out"
-> +      git rev-parse HEAD > $out/COMMIT
-> +      # '0000-00-00T00:00:00Z'
-> +      date -u -d "@$(git log -1 --pretty=%ct)" "+'%Y-%m-%dT%H:%M:%SZ'" > $out/SOURCE_DATE_EPOCH
-> +      find "$out" -name .git -print0 | xargs -0 rm -rf
-> +    '';
+NOTE: mainProgram set in https://github.com/NixOS/nixpkgs/pull/174010
 
-I thought about modifying the fetcher to have a `withMetadata` flag or something and that would go in a separate output or something, I need to play with it
+Sorry to bump the thread for an unrelated issue but I am a bit puzzled by pgadmin4 on nixos and thought you might know since it's a silly question. 
 
-My first thought around it was it would also be this kind of fetchgit then get the details but then I thought maybe it could grab the tarball and just fetch the other details via APIs etc
+First of all it's weird that `-h` or `--help` is useless:
+```
+$ pgadmin4 --help
+ERROR  : Failed to create the directory /var/lib/pgadmin:
+           [Errno 13] Permission denied: '/var/lib/pgadmin'
+HINT :   Create the directory /var/lib/pgadmin, ensure it is writeable by
+         'teto', and try again, or, create a config_local.py file
+         and override the SQLITE_PATH setting per
+         https://www.pgadmin.org/docs/pgadmin4/6.8/config_py.html
+```
+Seems like the path on unstable is rather `/var/lib/postgresql/13` so I followed the hint, added the config_local.py with `SQLITE_PATH="/var/lib/postgresql/13"` to no avail. How do you use pgadmin @gador ? do you use it on non-nixos then ?
