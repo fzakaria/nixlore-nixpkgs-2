@@ -1,44 +1,50 @@
-From: "Rouven Czerwinski" <rouven@czerwinskis.de>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seatd: 0.6.4 -> 0.7.0
-Date: Wed, 25 May 2022 05:04:05 +0000
-Message-ID: <174409.patch.a16d56e7b406@nixpkgs.nixlore.dev>
-In-Reply-To: <174409@nixpkgs.nixlore.dev>
-References: <174409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pipewire: Never set an empty LD_LIBRARY_PATH
+Date: Wed, 25 May 2022 05:05:13 +0000
+Message-ID: <174410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174409/commits/a16d56e7b4067315a65cc5f7a5e9886fc21e4e6e
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174410
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package bump to 0.7.0. The most important change for NixOS is a polling
-bug fix for the logind backend. Previously sway would receive the DRM FD
-pause event only after the DRM FD was unpaused, this is fixed in this
-release.
+###### Description of changes
 
-Signed-off-by: Rouven Czerwinski <rouven@czerwinskis.de>
+An empty `LD_LIBRARY_PATH` may confuse some applications into appending `:`, creating an empty segment that insecurely refers to the current directory, not the absence of directories.
+```console
+$ env | grep LD_LIBRARY_PATH
+LD_LIBRARY_PATH=
+
+$ grep LD_LIBRARY_PATH /etc/set-environment /etc/pam/environment 
+/etc/set-environment:export LD_LIBRARY_PATH=""
+/etc/set-environment:  export LD_LIBRARY_PATH=$LD_LIBRARY_PATH${LD_LIBRARY_PATH:+:}/nix/store/jpsbpy22mp4i3byrs38ac12fxkbvi2mw-gnome-shell-42.1/lib
+/etc/set-environment:  export LD_LIBRARY_PATH=$LD_LIBRARY_PATH${LD_LIBRARY_PATH:+:}/nix/store/vfrda3yj60c43a1ss2rchxc37d037f6z-gnome-shell-extensions-42.1/lib
+/etc/pam/environment:LD_LIBRARY_PATH   DEFAULT=""
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/misc/seatd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/seatd/default.nix b/pkgs/applications/misc/seatd/default.nix
-index 177476900aa9..22a1b9e74b78 100644
---- a/pkgs/applications/misc/seatd/default.nix
-+++ b/pkgs/applications/misc/seatd/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "seatd";
--  version = "0.6.4";
-+  version = "0.7.0";
- 
-   src = fetchFromSourcehut {
-     owner = "~kennylevinsen";
-     repo = "seatd";
-     rev = version;
--    sha256 = "1k0wz68aqr9xgpyrfrsmrjn5b634qmm7fwv2d73w112hjmgvjxk5";
-+    sha256 = "sha256-m8xoL90GI822FTgCXuVr3EejLAMUStkPKVoV7w8ayIE=";
-   };
- 
-   outputs = [ "bin" "out" "dev" "man" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/174410
+base-commit: 137121f74ede085fc1912c836e2a58b5c78d4158
