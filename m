@@ -1,15 +1,35 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] [Backport release-22.05] Mark broken kernel packages for Linux 5.18
-Date: Wed, 25 May 2022 22:21:49 +0000
-Message-ID: <174500.merged.1653517309@nixpkgs.nixlore.dev>
-In-Reply-To: <174500@nixpkgs.nixlore.dev>
-References: <174500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] routedns: init at 0.1.5
+Date: Wed, 25 May 2022 22:22:01 +0000
+Message-ID: <174446.rc882160282@nixpkgs.nixlore.dev>
+In-Reply-To: <174446.patch.829167bd27d6@nixpkgs.nixlore.dev>
+References: <174446@nixpkgs.nixlore.dev> <174446.patch.829167bd27d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174500
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174446#discussion_r882160282
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 55636a152d5f7c50d8e3906336faa890b2f3a775.
+> diff --git a/nixos/modules/services/networking/routedns.nix b/nixos/modules/services/networking/routedns.nix
+> @@ -0,0 +1,82 @@
+> +{
+> +  config,
+> +  lib,
+> +  pkgs,
+> +  ...
+> +}:
+> +with lib; let
+
+```suggestion
+{ config
+, lib
+, pkgs
+, ...
+}:
+
+with lib;
+
+let
+```
