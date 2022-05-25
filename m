@@ -1,20 +1,44 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Alvar Penning" <post@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] logrotate: 3.19.0 -> 3.20.1
-Date: Wed, 25 May 2022 18:23:50 +0000
-Message-ID: <174575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] logrotate: 3.19.0 -> 3.20.1
+Date: Wed, 25 May 2022 18:23:51 +0000
+Message-ID: <174575.patch.186c857daa17@nixpkgs.nixlore.dev>
+In-Reply-To: <174575@nixpkgs.nixlore.dev>
+References: <174575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174575/commits/186c857daa17cc41385a9da277686a67ca92315e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #174565.
+Fixes CVE-2022-1348.
 
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+- https://github.com/logrotate/logrotate/releases/tag/3.20.0
+- https://github.com/logrotate/logrotate/releases/tag/3.20.1
 
+(cherry picked from commit 0e006cd850af4cee9d6f1c223c53d34eccf9bfb5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174575
-base-commit: 0b9b8355994fffc96e3377eae8fe8ca1541b7bad
+ pkgs/tools/system/logrotate/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/logrotate/default.nix b/pkgs/tools/system/logrotate/default.nix
+index 4c9536cd7cf4..da3732aaab69 100644
+--- a/pkgs/tools/system/logrotate/default.nix
++++ b/pkgs/tools/system/logrotate/default.nix
+@@ -5,13 +5,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "logrotate";
+-  version = "3.19.0";
++  version = "3.20.1";
+ 
+   src = fetchFromGitHub {
+     owner = "logrotate";
+     repo = "logrotate";
+     rev = version;
+-    sha256 = "sha256-YAoMRLgKPqHsXdXBigl6dPJDkZIAMYK/likhTd/LpkY=";
++    sha256 = "sha256-IegYAV7Mrw9GKMQOE5Bk0J/2ljfHzPlIipyYm3LrUcU=";
+   };
+ 
+   # Logrotate wants to access the 'mail' program; to be done.
