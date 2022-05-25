@@ -1,69 +1,44 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "wpcarro" <wpcarro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clboss: init at 0.12
-Date: Wed, 25 May 2022 17:12:01 +0000
-Message-ID: <174556.patch.faf5052a23a0@nixpkgs.nixlore.dev>
-In-Reply-To: <174556@nixpkgs.nixlore.dev>
-References: <174556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildGoModule: prefer verbose output when NIX_DEBUG set
+Date: Wed, 25 May 2022 17:12:45 +0000
+Message-ID: <174557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174556/commits/faf5052a23a0057385b0afbc2815a3995f337bf5
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174557
+X-GitHub-Login: wpcarro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../blockchains/clboss/default.nix            | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/applications/blockchains/clboss/default.nix
+> The -v flag causes vendor to print the names of vendored modules and packages
+> to standard error.
 
-diff --git a/pkgs/applications/blockchains/clboss/default.nix b/pkgs/applications/blockchains/clboss/default.nix
-new file mode 100644
-index 000000000000..c6ffe8e07f98
---- /dev/null
-+++ b/pkgs/applications/blockchains/clboss/default.nix
-@@ -0,0 +1,30 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, pkg-config
-+, curlWithGnuTls
-+, libev
-+, sqlite
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "clboss";
-+  version = "0.12";
-+
-+  src = fetchurl {
-+    url = "https://github.com/ZmnSCPxj/clboss/releases/download/${version}/clboss-${version}.tar.gz";
-+    hash = "sha256-UZcSfbpp3vPsD3CDukp+r5Z60h0UEWTduqF4DhJ+H2U=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config libev curlWithGnuTls sqlite ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with lib; {
-+    description = "Automated C-Lightning Node Manager";
-+    homepage = "https://github.com/ZmnSCPxj/clboss";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ prusnak ];
-+    platforms = platforms.linux ++ platforms.darwin;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a492aed9cd1c..43a1e25d8462 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31045,6 +31045,8 @@ with pkgs;
- 
-   chia-plotter = callPackage ../applications/blockchains/chia-plotter { };
- 
-+  clboss = callPackage ../applications/blockchains/clboss { };
-+
-   clightning = callPackage ../applications/blockchains/clightning { };
- 
-   besu = callPackage ../applications/blockchains/besu { };
+The `-v` flag helped me debug a `buildGoModule` derivation yesterday evening.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174557
+base-commit: 7af77daa5a413472b015e5009ca2e88f58286dea
