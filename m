@@ -1,27 +1,28 @@
 From: "jappeace" <jappeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/keter: init at 2.0.1
-Date: Wed, 25 May 2022 09:12:46 +0000
-Message-ID: <162484.rc881418319@nixpkgs.nixlore.dev>
-In-Reply-To: <162484.rc875969815@nixpkgs.nixlore.dev>
-References: <162484@nixpkgs.nixlore.dev> <162484.rc875969815@nixpkgs.nixlore.dev>
+Date: Wed, 25 May 2022 09:22:59 +0000
+Message-ID: <162484.rc881428805@nixpkgs.nixlore.dev>
+In-Reply-To: <162484.rc878771312@nixpkgs.nixlore.dev>
+References: <162484@nixpkgs.nixlore.dev> <162484.rc878771312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162484#discussion_r881418319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162484#discussion_r881428805
 X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/keter/default.nix b/nixos/modules/services/web-servers/keter/default.nix
-> @@ -0,0 +1,105 @@
+> diff --git a/nixos/tests/keter.nix b/nixos/tests/keter.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +        };
-> +    };
-> +
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
-> +    systemd.services.keter = keterConfig.keter;
-> +    systemd.services.keter-load-bundle = keterConfig.load-keter-bundle;
+> +          domain = "localhost";
+> +          executable =
+> +            let
+> +              exe = pkgs.writeShellScript "run" ''
+> +                ${pkgs.python3}/bin/python -m http.server $PORT
+> +              '';
+> +            in
+> +            "${exe}";
 
-hehe, yes, turns out airports aren't great for pushing so it didn't end up online even though I made the comment :sweat_smile:
+there was indeed no need to wrap this.
+I didn't make it a 1 liner because that would make it go over 80 char limit.
