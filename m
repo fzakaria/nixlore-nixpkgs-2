@@ -1,41 +1,31 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Vitor_de_Lima_Matos?= <andre.vmatos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux_zen: 5.17.7-zen1 -> 5.18.0-zen1
-Date: Wed, 25 May 2022 18:28:14 +0000
-Message-ID: <174577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kernel/update-zen.sh: add support to .0 patch versions
+Date: Wed, 25 May 2022 18:28:15 +0000
+Message-ID: <174577.patch.3c4e372c3f5a@nixpkgs.nixlore.dev>
+In-Reply-To: <174577@nixpkgs.nixlore.dev>
+References: <174577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174577/commits/3c4e372c3f5a7ad8ff1182120a4ee99f9042abc4
 X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Bump zen kernel to [v5.18, released in 24 May 2022](https://github.com/zen-kernel/zen-kernel/releases/tag/v5.18-zen1).
-Also fixes update script for `.0` patch versions.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174577
-base-commit: 1e2fcc635f5c7814d59e1d36c6053288a1015e76
+ pkgs/os-specific/linux/kernel/update-zen.sh | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/update-zen.sh b/pkgs/os-specific/linux/kernel/update-zen.sh
+index 48b29b6dd43d..0984031b2814 100755
+--- a/pkgs/os-specific/linux/kernel/update-zen.sh
++++ b/pkgs/os-specific/linux/kernel/update-zen.sh
+@@ -7,6 +7,8 @@ old=$(nix-instantiate --eval -A linuxPackages_zen.kernel.modDirVersion "$nixpkgs
+ old="${old%\"}"
+ old="${old#\"}"
+ new=$(curl https://github.com/zen-kernel/zen-kernel/releases.atom | grep -m1 -o -E '[0-9.]+-zen[0-9]+')
++# add ".0" patch to modDirVersion when minor only
++new=$(echo "$new" | sed -E 's/^([0-9]+)\.([0-9]+)-(\w+)$/\1.\2.0-\3/')
+ if [[ "$new" == "$old" ]]; then
+     echo "already up-to-date"
+     exit 0
