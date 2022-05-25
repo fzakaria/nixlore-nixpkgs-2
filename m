@@ -1,34 +1,41 @@
-From: "Thomas Nixon" <tom@tomn.co.uk>
+From: =?utf-8?q?Sebastian_Reu=C3=9Fe?= <seb@schattenkopie.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] zoom-us: change wrapper name to fix IPC
-Date: Wed, 25 May 2022 06:53:02 +0000
-Message-ID: <174427.patch.742f1bdea645@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] zoom-us: 5.10.4.2845 -> 5.10.6.3192 on x86_64-linux
+Date: Wed, 25 May 2022 06:53:03 +0000
+Message-ID: <174427.patch.e0c7ffdb651c@nixpkgs.nixlore.dev>
 In-Reply-To: <174427@nixpkgs.nixlore.dev>
 References: <174427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174427/commits/742f1bdea64539ea15d05ef59f6a36306199edb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174427/commits/e0c7ffdb651cf12c765df945351fbf8f43124a58
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fa585a07f65f4ee954758c67db6c75463a6f6560)
+Fixes #174147
+
+(cherry picked from commit 1b27e162e537681b318b4610d0bffb2a74c47b70)
 ---
- .../networking/instant-messengers/zoom-us/default.nix         | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../networking/instant-messengers/zoom-us/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index 4ac13d928a42..6f2c3171e1b0 100644
+index 6f2c3171e1b0..257a85c0a1e8 100644
 --- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -125,7 +125,9 @@ stdenv.mkDerivation rec {
-     done
+@@ -44,13 +44,13 @@ let
+   version = {
+     aarch64-darwin = "5.10.4.6592";
+     x86_64-darwin = "5.10.4.6592";
+-    x86_64-linux = "5.10.4.2845";
++    x86_64-linux = "5.10.6.3192";
+    }.${system} or throwSystem;
  
-     # ZoomLauncher sets LD_LIBRARY_PATH before execing zoom
--    wrapProgram $out/opt/zoom/zoom \
-+    # IPC breaks if the executable name does not end in 'zoom'
-+    mv $out/opt/zoom/zoom $out/opt/zoom/.zoom
-+    makeWrapper $out/opt/zoom/.zoom $out/opt/zoom/zoom \
-       --prefix LD_LIBRARY_PATH ":" ${libs}
+   srcs = {
+     x86_64-linux = fetchurl {
+       url = "https://zoom.us/client/${version}/zoom_x86_64.pkg.tar.xz";
+-      sha256 = "9gspydrGaEjzAM0nK1u0XNm07HTupJ2wnPxCFWy+Nts=";
++      sha256 = "8QIkF5+875VFoGK6T0CROsqML6bJDG934c1gkuz8Klk=";
+     };
+   };
  
-     rm $out/bin/zoom
