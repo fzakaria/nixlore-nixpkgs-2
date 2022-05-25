@@ -1,27 +1,32 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-insta: 1.13.0 -> 1.14.0
-Date: Wed, 25 May 2022 17:53:57 +0000
-Message-ID: <174484.r985253414@nixpkgs.nixlore.dev>
-In-Reply-To: <174484@nixpkgs.nixlore.dev>
-References: <174484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watson: patch fixing shell completion
+Date: Wed, 25 May 2022 17:57:46 +0000
+Message-ID: <174315.rc881961769@nixpkgs.nixlore.dev>
+In-Reply-To: <174315.rc881012417@nixpkgs.nixlore.dev>
+References: <174315@nixpkgs.nixlore.dev> <174315.rc881012417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174484#pullrequestreview-985253414
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174315#discussion_r881961769
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/office/watson/default.nix b/pkgs/applications/office/watson/default.nix
+> @@ -13,6 +13,10 @@ buildPythonApplication rec {
+>      sha256 = "sha256-/AASYeMkt18KPJljAjNPRYOpg/T5xuM10LJq4LrFD0g=";
+>    };
+>  
+> +  patches = [
+> +    ./fix-completions.patch # https://github.com/TailorDev/Watson/pull/473
 
-`cargo-insta` subcommand works well.
+```suggestion
+    # https://github.com/TailorDev/Watson/pull/473
+    (fetchpatch {
+      name = "fix-completion.patch";
+      url = "https://github.com/TailorDev/Watson/commit/8ee6ef0f307fce6a8a93018652449604cd9937cf.patch";
+      sha256 = "sha256-/vqY4eMzvealw2BdoG5jGzLMNGqZ3Oq5K+uGTH0Fyaw=";
+    })
+```
 
----
-
-Result of `nixpkgs-review pr 174484` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- cargo-insta
-
-Reviewed-by: oxalica <oxalica@users.noreply.github.com>
+And include `fetchpatch` above.
