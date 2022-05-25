@@ -1,43 +1,51 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3: 3.9 -> 3.10
-Date: Wed, 25 May 2022 23:07:18 +0000
-Message-ID: <174629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3: 3.9 -> 3.10
+Date: Wed, 25 May 2022 23:07:19 +0000
+Message-ID: <174629.patch.ed2eb066aa28@nixpkgs.nixlore.dev>
+In-Reply-To: <174629@nixpkgs.nixlore.dev>
+References: <174629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174629/commits/ed2eb066aa2897e64269655e68d32419fe349919
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updating the default version for the next release cycle to Python 3.10.
-
-https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#cpython-update-schedule
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Defaults python3 to Python 3.10 while still keeping Python 3.9 around
+until after the 22.11 release.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174629
-base-commit: e8a8945108156e3382562cb257fea26e9ac585ec
+ pkgs/top-level/all-packages.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b8ccf20676a3..22e5e669384e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14411,11 +14411,11 @@ with pkgs;
+   # available as `pythonPackages.tkinter` and can be used as any other Python package.
+   # When switching these sets, please update docs at ../../doc/languages-frameworks/python.md
+   python2 = python27;
+-  python3 = python39;
++  python3 = python310;
+ 
+   # pythonPackages further below, but assigned here because they need to be in sync
+   python2Packages = dontRecurseIntoAttrs python27Packages;
+-  python3Packages = dontRecurseIntoAttrs python39Packages;
++  python3Packages = dontRecurseIntoAttrs python310Packages;
+ 
+   pypy = pypy2;
+   pypy2 = pypy27;
+@@ -14457,6 +14457,12 @@ with pkgs;
+     bluezSupport = true;
+     x11Support = true;
+   };
++  python310Full = python310.override {
++    self = python310Full;
++    pythonAttr = "python310Full";
++    bluezSupport = true;
++    x11Support = true;
++  };
+ 
+   pythonInterpreters = callPackage ./../development/interpreters/python { };
+   inherit (pythonInterpreters) python27 python37 python38 python39 python310 python311 python3Minimal pypy27 pypy38 pypy37 rustpython;
