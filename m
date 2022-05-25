@@ -1,40 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python39Packages.graspologic: mark as broken
-Date: Wed, 25 May 2022 14:16:26 +0000
-Message-ID: <174522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python39Packages.graspologic: mark as broken
+Date: Wed, 25 May 2022 14:16:27 +0000
+Message-ID: <174522.patch.9102b1cc65c0@nixpkgs.nixlore.dev>
+In-Reply-To: <174522@nixpkgs.nixlore.dev>
+References: <174522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174522/commits/9102b1cc65c05edb0ada9b1391c942bb3862dfd4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-` graspologic-native` is a dependency and is not available.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174522
-base-commit: ea3f23b46756d6a157932f0dfa225fe4551a702e
+ pkgs/development/python-modules/graspologic/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/graspologic/default.nix b/pkgs/development/python-modules/graspologic/default.nix
+index 1a246461e5f7..f16ba5fc4c77 100644
+--- a/pkgs/development/python-modules/graspologic/default.nix
++++ b/pkgs/development/python-modules/graspologic/default.nix
+@@ -45,5 +45,7 @@ buildPythonPackage rec {
+     description = "A package for graph statistical algorithms";
+     license = licenses.asl20;  # changing to `licenses.mit` in next release
+     maintainers = with maintainers; [ bcdarwin ];
++    # graspologic-native is not available
++    broken = true;
+   };
+ }
