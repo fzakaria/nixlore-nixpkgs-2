@@ -1,36 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aeolus: 0.9.9 -> 0.10.4
-Date: Wed, 25 May 2022 00:10:44 +0000
-Message-ID: <174352.patch.6c6d100c5fbe@nixpkgs.nixlore.dev>
-In-Reply-To: <174352@nixpkgs.nixlore.dev>
-References: <174352@nixpkgs.nixlore.dev>
+Subject: Super+/ is broken in pop-shell, because the pop-launcher is missing from our package
+Date: Wed, 25 May 2022 00:12:00 +0000
+Message-ID: <174353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174352/commits/6c6d100c5fbe5d7a02d66638e2f66018c2290a86
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174353
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/aeolus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/audio/aeolus/default.nix b/pkgs/applications/audio/aeolus/default.nix
-index d8ef7d2b4fa5..df61d3896155 100644
---- a/pkgs/applications/audio/aeolus/default.nix
-+++ b/pkgs/applications/audio/aeolus/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "aeolus";
--  version = "0.9.9";
-+  version = "0.10.4";
- 
-   src = fetchurl {
-     url = "https://kokkinizita.linuxaudio.org/linuxaudio/downloads/${pname}-${version}.tar.bz2";
--    sha256 = "04y1j36y7vc93bv299vfiawbww4ym6q7avfx8vw6rmxr817zrch3";
-+    sha256 = "sha256-J9xrd/N4LrvGgi89Yj4ob4ZPUAEchrXJJQ+YVJ29Qhk=";
-   };
- 
-   buildInputs = [
+When I bring up the pop-shell (gnome extension) launcher with the key `Super+/`, it tries to exec `pop-launcher`, which does not exist. `nix-locate pop-launcher` turns up nothing, so it seems like NixOS is not packaging it properly somehow. This executable being missing makes the launcher not do anything when you type into it.
+```
+May 24 17:02:01 chonkpad .gnome-shell-wr[2017]: pop-shell: [DEBUG] starting pop-launcher service
+May 24 17:02:01 chonkpad .gnome-shell-wr[2017]: pop-shell: [ERROR] failed to spawn pop-launcher: GLib.SpawnError: Failed to execute child process “pop-launcher” (No such file or directory)
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. add `gnomeExtensions.pop-shell` to `environment.systemPackages` of a GNOME system
+2. enable it in "Extensions" app
+3. log out+log back in
+4. hit `Super+/`
+
+### Expected behavior
+
+The launcher should do something.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@genofire
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+nixpkgs rev 41ff747f882914c1f8c233207ce280ac9d0c867f
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.17.5, NixOS, 22.05 (Quokka), 22.05pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.0`
+ - nixpkgs: `/nix/store/4hwpsjcdsrvxjibhys9n326agch5a4rd-nixpkgs-src`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/174353
