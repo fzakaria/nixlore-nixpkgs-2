@@ -1,30 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NelsonJeppesen" <NelsonJeppesen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] curtail: init at 1.3.0
-Date: Tue, 24 May 2022 22:40:45 +0000
-Message-ID: <173520.rc881030403@nixpkgs.nixlore.dev>
-In-Reply-To: <173520@nixpkgs.nixlore.dev>
-References: <173520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty-themes: 2022-02-03 -> 2022-05-04
+Date: Wed, 25 May 2022 02:02:22 +0000
+Message-ID: <173445.c1136631236@nixpkgs.nixlore.dev>
+In-Reply-To: <173445@nixpkgs.nixlore.dev>
+References: <173445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173520#discussion_r881030403
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173445#issuecomment-1136631236
+X-GitHub-Login: NelsonJeppesen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/curtail/default.nix b/pkgs/applications/graphics/curtail/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +, libwebp
-> +, optipng
-> +, pngquant
-> +}:
-> +
-> +python3.pkgs.buildPythonApplication rec {
-> +  pname = "curtail";
-> +  version = "1.3.0";
+I was finally able to test this
 
-```suggestion
-  version = "1.3.0";
-  format = "other";
-```
+I was able to use this branch and have home-manager use the newer theme `Dark Pride`
+
+It all looks good to me!
