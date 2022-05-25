@@ -1,31 +1,62 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Minimal: 3.9 -> 3.10
-Date: Wed, 25 May 2022 23:07:22 +0000
-Message-ID: <174629.patch.3f6aecff226e@nixpkgs.nixlore.dev>
-In-Reply-To: <174629@nixpkgs.nixlore.dev>
-References: <174629@nixpkgs.nixlore.dev>
+Subject: canon-cups-ufr2 can't find rastertoufr2
+Date: Wed, 25 May 2022 23:11:48 +0000
+Message-ID: <174630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174629/commits/3f6aecff226ee2f2f7d15cfc5fc88fc1cc7ecde3
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174630
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/python/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
+Installation of my Canon Color imageCLASS MF644Cdw results in the following error message within the cups interface, as well as a complete inability to print:
+```
+Idle - "File "/nix/store/lkgpynyyzfgg0r6bwh1l17r60vpgwq15-cups-progs/lib/cups/filter/rastertoufr2" not available: No such file or directory"
+```
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index d411c374bd11..566b22d51e72 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -230,7 +230,7 @@ in {
-     enableOptimizations = false;
-     enableLTO = false;
-     mimetypesSupport = false;
--  } // sources.python39)).overrideAttrs(old: {
-+  } // sources.python310)).overrideAttrs(old: {
-     # TODO(@Artturin): Add this to the main cpython expr
-     strictDeps = true;
-     pname = "python3-minimal";
+
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Have the following in configuration.nix on either unstable or staging-22.05 (the version of canon-cups-ufr2 in 21.05 is _way_ too old to have support for my printer)
+```nix
+services.printing = {
+    enable = true;
+    drivers = with pkgs; [
+      canon-cups-ufr2
+    ];
+  };
+
+  # Enable avahi for printer discovery
+  services.avahi = {
+    enable = true;
+    nssmdns = true;
+  };
+```
+2. Attempt to install printer through cups using either autodiscovery or manually specifying the ip address, specifying `canon` for the make and `~Canon MF642C/643C/644C UFR II (en)` for the model
+3. Attempt to print something or visit the cups printer status page
+
+### Expected behavior
+Cups is able to find the required filter
+
+### Additional context
+`rastertoufr2` is indeed not a part of `cups-progs`, from what I was able to figure out, it looks like its supposed to be provided by `canon-cups-ufr2` but the required binary is either not installed properly, the drivers need a patch/workaround to find it on nixos, or both
+
+### Notify maintainers
+@dmayle 
+### Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.17.7-zen1, NixOS, 22.05 (Quokka), 22.05.20220525.1774dcc`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos, nixos-unstable"`
+ - channels(nathan): `"nixpkgs-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/174630
