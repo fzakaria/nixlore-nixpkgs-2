@@ -1,15 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] python310Packages.pot: 0.8.1.0 -> 0.8.2
-Date: Wed, 25 May 2022 21:07:27 +0000
-Message-ID: <174614.c1137849349@nixpkgs.nixlore.dev>
-In-Reply-To: <174614@nixpkgs.nixlore.dev>
-References: <174614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] go_1_18: fix pkgsCross.raspberryPi.pkgsBuildHost.go_1_18
+Date: Wed, 25 May 2022 21:08:08 +0000
+Message-ID: <174612.c1137849873@nixpkgs.nixlore.dev>
+In-Reply-To: <174612@nixpkgs.nixlore.dev>
+References: <174612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174614#issuecomment-1137849349
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174612#issuecomment-1137849873
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #172160
+there's this test warning though 
+```
+390⋮    │/nix/store/2b99rpx8zwdjjqkrvk7kqgn9mxhiidjy-binutils-2.38/bin/ld: cannot find -lc: No such file or directory
+ 391⋮    │collect2: error: ld returned 1 exit status
+ 392⋮    │No support for static linking found (lacks libc.a?), skip cgo static linking test.
+```
