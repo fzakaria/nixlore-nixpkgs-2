@@ -1,42 +1,59 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgmetrics: 1.12.0 -> 1.13.0
-Date: Wed, 25 May 2022 13:13:20 +0000
-Message-ID: <174509@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgmetrics: 1.12.0 -> 1.13.0
+Date: Wed, 25 May 2022 13:13:21 +0000
+Message-ID: <174509.patch.e81a247cb6bf@nixpkgs.nixlore.dev>
+In-Reply-To: <174509@nixpkgs.nixlore.dev>
+References: <174509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174509/commits/e81a247cb6bff134af31cbdcb2b3d1c1634c94af
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
 https://github.com/rapidloop/pgmetrics/releases/tag/v1.13.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174509
-base-commit: 6df916ac83eb937cf8fa770de649b86d523d5e0a
+ pkgs/tools/misc/pgmetrics/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix       | 4 +++-
+ 2 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/pgmetrics/default.nix b/pkgs/tools/misc/pgmetrics/default.nix
+index b6cc6e4acc35..41e6694267fc 100644
+--- a/pkgs/tools/misc/pgmetrics/default.nix
++++ b/pkgs/tools/misc/pgmetrics/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "pgmetrics";
+-  version = "1.12.0";
++  version = "1.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "rapidloop";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1fwc4qc17fqmzx08kiyfx5iwgzr14dxk9i8zjd9bq5gk281v0ybd";
++    sha256 = "sha256-VDobaU+zY1ubVBrb/pdKKfSWCYTRDz1ssqZ0Fsv0KBc=";
+   };
+ 
+-  vendorSha256 = "18da45axjl8l3qb6f3w5v2c7clz4bjhdz2bck20j729k7693hpsl";
++  vendorSha256 = "sha256-aE/TZ0QlGYvuMVZDntXmYkUKos5NTI/ncRPp9A4CScY=";
+ 
+   doCheck = false;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d9a20d8406cd..dacf0c051da8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9309,7 +9309,9 @@ with pkgs;
+ 
+   pgcenter = callPackage ../tools/misc/pgcenter { };
+ 
+-  pgmetrics = callPackage ../tools/misc/pgmetrics { };
++  pgmetrics = callPackage ../tools/misc/pgmetrics {
++    buildGoModule = buildGo118Module;
++  };
+ 
+   pgsync = callPackage ../development/tools/database/pgsync { };
+ 
