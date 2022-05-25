@@ -1,28 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.24.4 -> 0.25.0
-Date: Tue, 24 May 2022 22:20:59 +0000
-Message-ID: <170545.rc881004566@nixpkgs.nixlore.dev>
-In-Reply-To: <170545.patch.41d4a1696165@nixpkgs.nixlore.dev>
-References: <170545@nixpkgs.nixlore.dev> <170545.patch.41d4a1696165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] srb2,srb2kart: init
+Date: Wed, 25 May 2022 13:57:23 +0000
+Message-ID: <170295.rc881688119@nixpkgs.nixlore.dev>
+In-Reply-To: <170295.rc868411749@nixpkgs.nixlore.dev>
+References: <170295@nixpkgs.nixlore.dev> <170295.rc868411749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170545#discussion_r881004566
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170295#discussion_r881688119
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
-> @@ -80,21 +80,20 @@ buildPythonApplication rec {
+> diff --git a/pkgs/games/srb2kart/default.nix b/pkgs/games/srb2kart/default.nix
+> @@ -0,0 +1,128 @@
 > [...]
-> -      sha256 = "sha256-1IGONSVCVo5SmLKw90eqxaI5Mwc764O1ur+aMsc7h94=";
-> +      name = "increase-pty-lines.patch";
-> +      url = "https://github.com/kovidgoyal/kitty/commit/eb84990f5a8edc458e04d24cc1cda05316d74ceb.patch";
-> +      sha256 = "sha256-eOANfhGPMoN4FqxtIGDBu5X0O3RPLABDnL+LKqSLROI=";
->      })
-> +    # Fix to ensure that files in tar files used by SSH kitten have write permissions.
-> +    ./tarball-restore-write-permissions.patch
-> +  ] ++ lib.optional stdenv.isDarwin [
+> +    libpng
+> +    curl
+> +  ];
+> +
+> +  cmakeFlags = [
+> +    "-DSRB2_ASSET_DIRECTORY=${assets}"
+> +    # Some includes are not detected automatically for some reason.
+> +    "-DSDL2_INCLUDE_DIR=${SDL2}/include"
 
-```suggestion
-```
+Nope, same error
