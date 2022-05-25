@@ -1,37 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calamares: 3.2.57 -> 3.2.58.1
+Subject: Linux 5.18 fails to build
 Date: Wed, 25 May 2022 11:31:42 +0000
-Message-ID: <174479.patch.81eb2b766514@nixpkgs.nixlore.dev>
-In-Reply-To: <174479@nixpkgs.nixlore.dev>
-References: <174479@nixpkgs.nixlore.dev>
+Message-ID: <174480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174479/commits/81eb2b766514cda5fcaeec033d10f1eeb127853f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174480
+X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/calamares/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Run `nix build github:johnrichardrinehart/johnos#nixosConfigurations.simple-live-iso.pkgs.JohnOS-kernel.kernel`
 
-diff --git a/pkgs/tools/misc/calamares/default.nix b/pkgs/tools/misc/calamares/default.nix
-index a73a2821cbf2..025dafadbef2 100644
---- a/pkgs/tools/misc/calamares/default.nix
-+++ b/pkgs/tools/misc/calamares/default.nix
-@@ -7,12 +7,12 @@
- 
- mkDerivation rec {
-   pname = "calamares";
--  version = "3.2.57";
-+  version = "3.2.58.1";
- 
-   # release including submodule
-   src = fetchurl {
-     url = "https://github.com/calamares/calamares/releases/download/v${version}/${pname}-${version}.tar.gz";
--    sha256 = "ef7f564ec2cd8baaf94a44982ce1db88c1192696617f21538d0b8472a63b4c2b";
-+    sha256 = "sha256-bKvWKxiZRW26h97o6tdwD3Q648c3QkCDe3cwWFa0eYo=";
-   };
- 
-   patches = lib.optionals nixos-extensions [
+### Build log
+Tail of the build log
+```
+QUESTION: Memtest, NAME: MEMTEST, ALTS: Y/n/?, ANSWER: y
+GOT: y
+QUESTION: Microsoft Hyper-V driver testing, NAME: HYPERV_TESTING, ALTS: N/y/?, ANSWER: 
+GOT: 
+GOT: #
+GOT: # configuration written to .config
+GOT: #
+GOT: make[1]: Leaving directory '/build/linux-5.18/build'
+GOT: make: Leaving directory '/build/linux-5.18'
+warning: unused option: ASHMEM
+error: unused option: DEBUG_INFO
+warning: unused option: DEBUG_INFO_BTF
+warning: unused option: DEBUG_STACKOVERFLOW
+warning: unused option: EXT4_ENCRYPTION
+warning: unused option: F2FS_FS_ENCRYPTION
+error: unused option: NFSD_V3
+warning: unused option: RCU_PERF_TEST
+warning: unused option: XEN_SCRUB_PAGES
+warning: unused option: XEN_SELFBALLOONING
+warning: unused option: XEN_STUB
+warning: unused option: XEN_TMEM
+```
+The build failure seems related to these unused options. I tried removing the corresponding lines (in a local directory - so I changed my `input.nixpkgs` url to the filesystem path). in `/pkgs/os-specific/linux/kernel/common-config.nix` but it didn't fix anything.
+
+### Additional context
+
+It seems that kernel 5.18 phased out some options. Instead of warning us, there's an explicit error. I have no idea how to fix this since `extraConfig` is great for adding lines to the kernel config, but not great at removing them.
+
+### Notify maintainers
+
+@xaverdh @copumpkin @teto (I'm not exactly sure who to notify about this so I just kind of scanned `git blame`s of `common-config.nix` and `top-level/linux-kernels.nix`. Please let me know if there's someone more appropriate to notify.)
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Not sure how to do this for this specific package (no `default.nix`).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/174480
