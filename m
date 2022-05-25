@@ -1,45 +1,94 @@
-From: "tljuniper" <tljuniper@users.noreply.github.com>
+From: "tljuniper" <48209000+tljuniper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/test-driver: additional Python packages in test driver
-Date: Wed, 25 May 2022 08:14:02 +0000
-Message-ID: <174441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/test-driver: add option to add extra python packages to test code
+Date: Wed, 25 May 2022 08:14:03 +0000
+Message-ID: <174441.patch.a99736e399c6@nixpkgs.nixlore.dev>
+In-Reply-To: <174441@nixpkgs.nixlore.dev>
+References: <174441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174441/commits/a99736e399c68db364485f127ae86e7ce3970f75
 X-GitHub-Login: tljuniper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This adds an additional optional parameter to the test driver that allows for adding custom Python packages to be used by the test driver code.
-
-There's also a new section in the docs that explains how to use this.
-
-Fixes #172325.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174441
-base-commit: b92013d842d28cd3d53cdf168e4dd1042cdac4e7
+ nixos/lib/test-driver/default.nix | 14 ++++++++++++--
+ nixos/lib/testing-python.nix      |  8 +++++---
+ 2 files changed, 17 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/lib/test-driver/default.nix b/nixos/lib/test-driver/default.nix
+index 3aee91343189..a79207267abd 100644
+--- a/nixos/lib/test-driver/default.nix
++++ b/nixos/lib/test-driver/default.nix
+@@ -10,6 +10,7 @@
+ , socat
+ , tesseract4
+ , vde2
++, extraPythonPackages ? (_ : [])
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+@@ -17,8 +18,17 @@ python3Packages.buildPythonApplication rec {
+   version = "1.1";
+   src = ./.;
+ 
+-  propagatedBuildInputs = [ coreutils netpbm python3Packages.colorama python3Packages.ptpython qemu_pkg socat vde2 ]
+-    ++ (lib.optionals enableOCR [ imagemagick_light tesseract4 ]);
++  propagatedBuildInputs = [
++    coreutils
++    netpbm
++    python3Packages.colorama
++    python3Packages.ptpython
++    qemu_pkg
++    socat
++    vde2
++  ]
++    ++ (lib.optionals enableOCR [ imagemagick_light tesseract4 ])
++    ++ extraPythonPackages python3Packages;
+ 
+   doCheck = true;
+   checkInputs = with python3Packages; [ mypy pylint black ];
+diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+index 4ab3cf53045a..79b55f8d1d68 100644
+--- a/nixos/lib/testing-python.nix
++++ b/nixos/lib/testing-python.nix
+@@ -52,12 +52,13 @@ rec {
+     , skipLint ? false
+     , passthru ? {}
+     , interactive ? false
++    , extraPythonPackages ? (_ :[])
+   }:
+     let
+       # Reifies and correctly wraps the python test driver for
+       # the respective qemu version and with or without ocr support
+       testDriver = pkgs.callPackage ./test-driver {
+-        inherit enableOCR;
++        inherit enableOCR extraPythonPackages;
+         qemu_pkg = qemu_test;
+         imagemagick_light = imagemagick_light.override { inherit libtiff; };
+         tesseract4 = tesseract4.override { enableLanguages = [ "eng" ]; };
+@@ -161,6 +162,7 @@ rec {
+         (if meta.description or null != null
+           then builtins.unsafeGetAttrPos "description" meta
+           else builtins.unsafeGetAttrPos "testScript" t)
++    , extraPythonPackages ? (_ : [])
+     } @ t:
+     let
+       mkNodes = qemu_pkg:
+@@ -213,13 +215,13 @@ rec {
+           );
+ 
+       driver = setupDriverForTest {
+-        inherit testScript enableOCR skipLint passthru;
++        inherit testScript enableOCR skipLint passthru extraPythonPackages;
+         testName = name;
+         qemu_pkg = pkgs.qemu_test;
+         nodes = mkNodes pkgs.qemu_test;
+       };
+       driverInteractive = setupDriverForTest {
+-        inherit testScript enableOCR skipLint passthru;
++        inherit testScript enableOCR skipLint passthru extraPythonPackages;
+         testName = name;
+         qemu_pkg = pkgs.qemu;
+         nodes = mkNodes pkgs.qemu;
