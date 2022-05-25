@@ -1,13 +1,13 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kitty: 0.24.4 -> 0.25.0
-Date: Wed, 25 May 2022 17:02:30 +0000
-Message-ID: <170545.rc881906879@nixpkgs.nixlore.dev>
+Date: Wed, 25 May 2022 18:51:42 +0000
+Message-ID: <170545.rc882011258@nixpkgs.nixlore.dev>
 In-Reply-To: <170545.rc881004566@nixpkgs.nixlore.dev>
 References: <170545@nixpkgs.nixlore.dev> <170545.rc881004566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170545#discussion_r881906879
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170545#discussion_r882011258
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ./tarball-restore-write-permissions.patch
 > +  ] ++ lib.optional stdenv.isDarwin [
 
-Curious what you are thinking here. My instinct is only apply patches on the platform where they are needed.
+If patches don't break other platforms we always want to apply them to prevent bit rotten and keep the code the same across platforms. It makes debugging and updating easier.
