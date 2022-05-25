@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snakemake: 7.7.0 -> 7.8.0
+Subject: [PATCH 1/1] fnlfmt: 0.2.2 -> 0.2.3
 Date: Wed, 25 May 2022 19:51:48 +0000
-Message-ID: <174592.patch.1609d76c2039@nixpkgs.nixlore.dev>
-In-Reply-To: <174592@nixpkgs.nixlore.dev>
-References: <174592@nixpkgs.nixlore.dev>
+Message-ID: <174593.patch.3e74cc9087d0@nixpkgs.nixlore.dev>
+In-Reply-To: <174593@nixpkgs.nixlore.dev>
+References: <174593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174592/commits/1609d76c20395c5a03642de27cacfb3051d50395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174593/commits/3e74cc9087d0a267f4233bcd9cfb839d64335bd8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/misc/snakemake/default.nix | 4 ++--
+ pkgs/development/tools/fnlfmt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/misc/snakemake/default.nix b/pkgs/applications/science/misc/snakemake/default.nix
-index 4132bd0fa964..95f81dc91fe8 100644
---- a/pkgs/applications/science/misc/snakemake/default.nix
-+++ b/pkgs/applications/science/misc/snakemake/default.nix
-@@ -5,14 +5,14 @@
+diff --git a/pkgs/development/tools/fnlfmt/default.nix b/pkgs/development/tools/fnlfmt/default.nix
+index 86ca6b843d24..6097864475f2 100644
+--- a/pkgs/development/tools/fnlfmt/default.nix
++++ b/pkgs/development/tools/fnlfmt/default.nix
+@@ -2,13 +2,13 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "snakemake";
--  version = "7.7.0";
-+  version = "7.8.0";
-   format = "setuptools";
+ stdenv.mkDerivation rec {
+   pname = "fnlfmt";
+-  version = "0.2.2";
++  version = "0.2.3";
  
-   src = fetchFromGitHub {
-     owner = "snakemake";
+   src = fetchFromSourcehut {
+     owner = "~technomancy";
      repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-KAnilLq7hZy5IU8d95D9sHSGfqibAvUAW3bRH/JwGnw=";
-+    hash = "sha256-LEQYcxFwqifA9UajHhPlY32gqrGHDTzbI5G3IH+JdZg=";
+     rev = version;
+-    sha256 = "sha256-ZuSXeAhxfH0F/Y0nwqisxLMwh21Kub7viNcXD3FVYOc=";
++    sha256 = "sha256-FKmr5Xihyk+ikYN8WXBq5UFJziwEb8xaUBswNt/JMBg=";
    };
  
-   propagatedBuildInputs = with python3.pkgs; [
+   nativeBuildInputs = [ fennel ];
