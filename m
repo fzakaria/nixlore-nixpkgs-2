@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fsverity-utils: init at 1.5
-Date: Tue, 24 May 2022 18:50:59 +0000
-Message-ID: <154572.rc880847205@nixpkgs.nixlore.dev>
+Date: Wed, 25 May 2022 21:24:21 +0000
+Message-ID: <154572.rc882127576@nixpkgs.nixlore.dev>
 In-Reply-To: <154572.rc880790442@nixpkgs.nixlore.dev>
 References: <154572@nixpkgs.nixlore.dev> <154572.rc880790442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154572#discussion_r880847205
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154572#discussion_r882127576
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +, enableShared ? !stdenv.hostPlatform.isStatic
 > +, enableManpages ? false
 
-It wasnt about the size, it was about avoiding building pandoc on static/musl builds
-
-I can make it default on
+I am not sure if we should add such flags. Couldn't we add pandoc to the packages that get build by hydra with a static/musl variant? That would improve this universally.
