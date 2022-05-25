@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.cloudsmith-api: 1.42.3 -> 1.61.3
-Date: Wed, 25 May 2022 16:58:31 +0000
-Message-ID: <174553.patch.07e20cd5c8f0@nixpkgs.nixlore.dev>
-In-Reply-To: <174553@nixpkgs.nixlore.dev>
-References: <174553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 20.10.15 -> 20.10.16
+Date: Wed, 25 May 2022 17:01:20 +0000
+Message-ID: <174546.c1137560569@nixpkgs.nixlore.dev>
+In-Reply-To: <174546@nixpkgs.nixlore.dev>
+References: <174546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174553/commits/07e20cd5c8f05f2c3081fb1cf7a0dfea68d2b308
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174546#issuecomment-1137560569
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cloudsmith-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/python-modules/cloudsmith-api/default.nix b/pkgs/development/python-modules/cloudsmith-api/default.nix
-index 032035506005..1d5a2047a7c3 100644
---- a/pkgs/development/python-modules/cloudsmith-api/default.nix
-+++ b/pkgs/development/python-modules/cloudsmith-api/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "cloudsmith-api";
--  version = "1.42.3";
-+  version = "1.61.3";
- 
-   format = "wheel";
- 
-   src = fetchPypi {
-     pname = "cloudsmith_api";
-     inherit format version;
--    sha256 = "sha256-P0QuKkyFk3jvYJwtul0/eUTrDyj2QKAjU/Ac+4VCYYk=";
-+    sha256 = "sha256-Y8CnbX9rhtk8sebJKo5kyqFwCkJgBjz3dgm58VHRPhY=";
-   };
- 
-   propagatedBuildInputs = [
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.11
+git worktree add -d .worktree/backport-174546-to-release-21.11 origin/release-21.11
+cd .worktree/backport-174546-to-release-21.11
+git checkout -b backport-174546-to-release-21.11
+ancref=$(git merge-base 7fa8d8b2e206be87de8e4128441384f171c8a33b f21fb9441f7fdb48fb5ee4463a082d9fda3474c9)
+git cherry-pick -x $ancref..f21fb9441f7fdb48fb5ee4463a082d9fda3474c9
+```
