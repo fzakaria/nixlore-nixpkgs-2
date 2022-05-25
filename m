@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pot: 0.8.1.0 -> 0.8.2
-Date: Wed, 25 May 2022 20:58:22 +0000
-Message-ID: <174581.merged.1653512302@nixpkgs.nixlore.dev>
-In-Reply-To: <174581@nixpkgs.nixlore.dev>
-References: <174581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] linux_latest: 5.17.9 -> 5.18
+Date: Wed, 25 May 2022 21:00:59 +0000
+Message-ID: <174611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174581
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174611
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e2fcc635f5c7814d59e1d36c6053288a1015e76.
+Bot-based backport to `release-22.05`, triggered by a label in #174091.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174611
+base-commit: d76be3882cd92662fb3b28f0235423b1b4b74fe3
