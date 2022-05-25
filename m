@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.django_hijack: 3.2.0 -> 3.2.1
-Date: Wed, 25 May 2022 18:33:58 +0000
-Message-ID: <174579.patch.2cde336e3abe@nixpkgs.nixlore.dev>
-In-Reply-To: <174579@nixpkgs.nixlore.dev>
-References: <174579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logrotate: 3.19.0 -> 3.20.1
+Date: Wed, 25 May 2022 18:42:26 +0000
+Message-ID: <174565.c1137706415@nixpkgs.nixlore.dev>
+In-Reply-To: <174565@nixpkgs.nixlore.dev>
+References: <174565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174579/commits/2cde336e3abee58f7a8b00edb8e6037c93e7ff94
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174565#issuecomment-1137706415
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-hijack/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I just tried to apply the two commits on top of logrotate version 3.18.1, as present in the release-21.11 branch. However, not even the `logrotate.c` file can be patched, as there were to many changes in between. As I don't want to introduce further issues, I don't want to create a patch by myself. Thus, could we just backport this PR?
 
-diff --git a/pkgs/development/python-modules/django-hijack/default.nix b/pkgs/development/python-modules/django-hijack/default.nix
-index 78cce76ca5b0..326db4e3232a 100644
---- a/pkgs/development/python-modules/django-hijack/default.nix
-+++ b/pkgs/development/python-modules/django-hijack/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "django-hijack";
--  version = "3.2.0";
-+  version = "3.2.1";
- 
-   # the wheel comes with pre-built assets, allowing us to avoid fighting
-   # with npm/webpack/gettext to build them ourselves.
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     pname = "django_hijack";
-     dist = "py3";
-     python = "py3";
--    sha256 = "1ixn7ppmbq1bgqahwv3z57hk80ql7sxpwl8jms7y8w5z1h91cn86";
-+    sha256 = "sha256-sHI3ULJH5bH2n2AKQLHVEkBAYfM5GOC/+0qpKDFOods=";
-   };
- 
-   propagatedBuildInputs = [ django django_compat ];
+__Edit:__ Those are the commits in question:
+- https://github.com/logrotate/logrotate/commit/1f76a381e2caa0603ae3dbc51ed0f1aa0d6658b9
+- https://github.com/logrotate/logrotate/commit/addbd293242b0b78aa54f054e6c1d249451f137d
+
+They were also mentioned at the oss-security list, <https://www.openwall.com/lists/oss-security/2022/05/25/5>.
