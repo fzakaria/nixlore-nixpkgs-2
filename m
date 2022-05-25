@@ -1,30 +1,30 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] linuxPackages.facetimehd: mark broken on Linux 5.18
-Date: Wed, 25 May 2022 12:34:25 +0000
-Message-ID: <174500.patch.f0e1b403952e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] linuxPackages.intel-speed-select: mark broken on Linux 5.18
+Date: Wed, 25 May 2022 12:34:26 +0000
+Message-ID: <174500.patch.9a9ce2ff30f6@nixpkgs.nixlore.dev>
 In-Reply-To: <174500@nixpkgs.nixlore.dev>
 References: <174500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174500/commits/f0e1b403952ee39bf318ab5942d94c9fdb5c32d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174500/commits/9a9ce2ff30f699ee96b528417a5e1f53fe97da1d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cd6418bfe124c8feb54a523ebdf49b81b8e06a43)
+(cherry picked from commit e34fb41128168f771dbfffa4cd8927869dd9cc44)
 ---
- pkgs/os-specific/linux/facetimehd/default.nix | 1 +
+ pkgs/os-specific/linux/intel-speed-select/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/os-specific/linux/facetimehd/default.nix b/pkgs/os-specific/linux/facetimehd/default.nix
-index 27bbfcc67671..28abc20ea3f3 100644
---- a/pkgs/os-specific/linux/facetimehd/default.nix
-+++ b/pkgs/os-specific/linux/facetimehd/default.nix
-@@ -39,5 +39,6 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/os-specific/linux/intel-speed-select/default.nix b/pkgs/os-specific/linux/intel-speed-select/default.nix
+index 89b4feff7a50..2caad335d57c 100644
+--- a/pkgs/os-specific/linux/intel-speed-select/default.nix
++++ b/pkgs/os-specific/linux/intel-speed-select/default.nix
+@@ -16,5 +16,6 @@ stdenv.mkDerivation {
+     homepage = "https://www.kernel.org/";
      license = licenses.gpl2;
-     maintainers = with maintainers; [ womfoo grahamc kraem ];
-     platforms = [ "i686-linux" "x86_64-linux" ];
+     platforms = [ "i686-linux" "x86_64-linux" ]; # x86-specific
 +    broken = kernel.kernelAtLeast "5.18";
    };
  }
