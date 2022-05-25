@@ -1,17 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.graspologic: mark as broken
-Date: Wed, 25 May 2022 19:28:33 +0000
-Message-ID: <174522.r985363999@nixpkgs.nixlore.dev>
-In-Reply-To: <174522@nixpkgs.nixlore.dev>
-References: <174522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] holdingnuts: remove
+Date: Wed, 25 May 2022 19:33:30 +0000
+Message-ID: <174346.merged.1653507210@nixpkgs.nixlore.dev>
+In-Reply-To: <174346@nixpkgs.nixlore.dev>
+References: <174346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174522#pullrequestreview-985363999
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174346
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Merged into master as 871f9530db299f24be002a003311efc5c02a8ad4.
