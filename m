@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages: etc
-Date: Wed, 25 May 2022 13:24:48 +0000
-Message-ID: <173112.rc881649873@nixpkgs.nixlore.dev>
-In-Reply-To: <173112.patch.a02ad76640b3@nixpkgs.nixlore.dev>
-References: <173112@nixpkgs.nixlore.dev> <173112.patch.a02ad76640b3@nixpkgs.nixlore.dev>
+Date: Wed, 25 May 2022 14:05:34 +0000
+Message-ID: <173112.rc881697824@nixpkgs.nixlore.dev>
+In-Reply-To: <173112.rc881649873@nixpkgs.nixlore.dev>
+References: <173112@nixpkgs.nixlore.dev> <173112.rc881649873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173112#discussion_r881649873
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173112#discussion_r881697824
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > -  buildInputs = with ocamlPackages; [ ocaml findlib menhir menhirLib ] ++ [ coq coq2html ];
 > +  buildInputs = with coq.ocamlPackages; [ menhir menhirLib ] ++ [ coq2html ];
 
-Why these changes? CompCert is not a plugin for Coq.
-
-Moreover, I want to compile CompCert with OCaml 5.0 even if Coq is stuck with OCaml 3.12.
+I think this is a side effect of my previous mistake, I will fix ASAP. Thanks for your eagle eye.
