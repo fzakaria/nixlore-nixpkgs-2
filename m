@@ -1,17 +1,15 @@
-From: "GovanifY" <GovanifY@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghidra-bin: 10.1.1 -> 10.1.4
-Date: Wed, 25 May 2022 18:58:18 +0000
-Message-ID: <174491.r985333570@nixpkgs.nixlore.dev>
-In-Reply-To: <174491@nixpkgs.nixlore.dev>
-References: <174491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pykrakenapi: 0.3.0 -> 0.3.1
+Date: Wed, 25 May 2022 19:00:48 +0000
+Message-ID: <174160.c1137733545@nixpkgs.nixlore.dev>
+In-Reply-To: <174160@nixpkgs.nixlore.dev>
+References: <174160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174491#pullrequestreview-985333570
-X-GitHub-Login: GovanifY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174160#issuecomment-1137733545
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GovanifY <GovanifY@users.noreply.github.com>
+@ofborg build python3Packages.pykrakenapi
