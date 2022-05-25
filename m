@@ -1,23 +1,20 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "wpcarro" <wpcarro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] libreoffice: add update script and 7.2.5 -> 7.3.3
-Date: Wed, 25 May 2022 19:19:46 +0000
-Message-ID: <174578.rc882031873@nixpkgs.nixlore.dev>
-In-Reply-To: <174578.rc882012342@nixpkgs.nixlore.dev>
-References: <174578@nixpkgs.nixlore.dev> <174578.rc882012342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: prefer verbose output when NIX_DEBUG set
+Date: Wed, 25 May 2022 19:22:04 +0000
+Message-ID: <174557.c1137761986@nixpkgs.nixlore.dev>
+In-Reply-To: <174557@nixpkgs.nixlore.dev>
+References: <174557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174578#discussion_r882031873
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174557#issuecomment-1137761986
+X-GitHub-Login: wpcarro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -27754,7 +27754,7 @@ with pkgs;
->    };
->  
->    libreoffice = if stdenv.isDarwin
-> -    then callPackage ../applications/office/libreoffice/darwin.nix {}
-> +    then callPackage ../applications/office/libreoffice/darwin/darwin.nix {}
+> > The -v flag causes vendor to print the names of vendored modules and packages
+> > to standard error.
+> 
+> Doesn't this also spam the build log with lots of useless lines?
 
-@SuperSandro2000 This only works if we rename `darwin.nix` -> `default.nix`. Did you mean that?
+It's not spam when `go mod vendor` breaks imo :man_shrugging:
