@@ -1,149 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] gdk-pixbuf: multiple module files
-Date: Wed, 25 May 2022 20:52:07 +0000
-Message-ID: <153275.rc882105975@nixpkgs.nixlore.dev>
-In-Reply-To: <153275.patch.fd073f94cf97@nixpkgs.nixlore.dev>
-References: <153275@nixpkgs.nixlore.dev> <153275.patch.fd073f94cf97@nixpkgs.nixlore.dev>
+Date: Wed, 25 May 2022 20:55:16 +0000
+Message-ID: <153275.rc882108200@nixpkgs.nixlore.dev>
+In-Reply-To: <153275.patch.0b5b13b36df4@nixpkgs.nixlore.dev>
+References: <153275@nixpkgs.nixlore.dev> <153275.patch.0b5b13b36df4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153275#discussion_r882105975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153275#discussion_r882108200
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh b/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
-> @@ -10,8 +10,13 @@ find_gio_modules() {
+> diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+> @@ -621,6 +621,17 @@ In addition to numerous new and upgraded packages, this release has the followin
 > [...]
-> -    if [ -n "$GDK_PIXBUF_MODULE_FILE" ]; then
-> -        gappsWrapperArgs+=(--set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE")
-> +
-> +    gappsWrapperArgs+=(--prefix GDK_PIXBUF_MODULE_FILE : "@standardGdkPixbufModules@")
-> +
-> +    if [ -n "$extraGdkPixbufModules" ]; then
-> +        for pkg in $extraGdkPixbufModules; do
-> +            gappsWrapperArgs+=(--prefix GDK_PIXBUF_MODULE_FILE : "$pkg/@gdkPixbufCacheFile@")
+> +  - Setting modules through `wrapGAppsHook`: 
+> +    `wrapGAppsHook` now automatically includes modules from `gdk-pixbuf` and `librsvg`. This is backwards-compatible for most packages.
+> +    It no longer looks for a module file in `$GDK_PIXBUF_MODULE_FILE` in the build environment, `gdk-pixbuf` no longer sets it when added to `buildInputs`, and you no longer need to add `gdk-pixbuf` or `librsvg` to `buildInputs` unless the program directly depends on it.
+> +    To include additional gdk-pixbuf modules, set `extraGdkPixbufModules` with an array of packages.
+> +  - Manually wrapping `$GDK_PIXBUF_MODULE_FILE`:
+> +    The `librsvg` loaders.cache still contains all of the loaders from `gdk-pixbuf`. This might change in the future, so it is recommended that you explicitly include both.
+> +    As this change allows users to extend programs with their own loaders, it is recommended that you `--prefix` rather than `--set` `$GDK_PIXBUF_MODULE_FILE` with your values.
+> +    For example: `makeWrapper ... --prefix GDK_PIXBUF_MODULE_FILE : "${librsvg}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache:${gdk-pixbuf}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"`
 
-I imagine we would create two dummy loaders producing images of different colours like the following to test that the priorities are correct (`extraGdkPixbufModules` takes priority over both `standardGdkPixbufModules` and `GDK_PIXBUF_MODULE_FILE` from environment).
-```c
-#include <gdk-pixbuf/gdk-pixbuf-io.h>
-
-
-#ifndef
-#define PIXBUF_COLOR "#ff0000"
-#endif
-
-
-G_MODULE_EXPORT void fill_vtable(GdkPixbufModule* module);
-
-G_MODULE_EXPORT void fill_info(GdkPixbufFormat* info);
-
-
-typedef struct {
-    GdkPixbufModuleUpdatedFunc update_func;
-    GdkPixbufModulePreparedFunc prepare_func;
-    GdkPixbufModuleSizeFunc size_func;
-    gpointer user_data;
-} TestPixbufCtx;
-
-
-static gpointer begin_load(
-    GdkPixbufModuleSizeFunc size_func,
-    GdkPixbufModulePreparedFunc prepare_func,
-    GdkPixbufModuleUpdatedFunc update_func,
-    gpointer user_data,
-    GError** error
-) {
-    TestPixbufCtx* tpc;
-
-    tpc = g_new0(TestPixbufCtx, 1);
-    tpc->size_func = size_func;
-    tpc->prepare_func = prepare_func;
-    tpc->update_func = update_func;
-    tpc->user_data = user_data;
-
-    return tpc;
-}
-
-
-static char * xpm[] = {
-    // width, height, #colors, #chars_per_pixel
-    "1 1 1 1",
-    // palette
-    "a c " PIXBUF_COLOR,
-    // image
-    "a"
-};
-
-static gboolean stop_load(gpointer context, GError** error) {
-    TestPixbufCtx* tpc = (TestPixbufCtx*) context;
-    int width, height;
-    int requested_width, requested_height;
-    g_autoptr(GdkPixbuf) pixbuf;
-
-
-    width = 1;
-    height = 1;
-    requested_width = width;
-    requested_height = height;
-
-    if (tpc->size_func) {
-        (*tpc->size_func)(&requested_width, &requested_height, tpc->user_data);
-    }
-
-    pixbuf = gdk_pixbuf_new_from_xpm(xpm);
-
-    if (tpc->prepare_func) {
-        (*tpc->prepare_func)(pixbuf, NULL, tpc->user_data);
-    }
-
-    if (tpc->update_func != NULL) {
-        (*tpc->update_func)(pixbuf, 0, 0, gdk_pixbuf_get_width(pixbuf), gdk_pixbuf_get_height(pixbuf), tpc->user_data);
-    }
-
-    g_clear_object(&pixbuf);
-    g_free(tpc);
-
-    return TRUE;
-}
-
-
-static gboolean load_increment(gpointer context, const guchar* buf, guint size, GError** error) {
-    return TRUE;
-}
-
-
-void fill_vtable(GdkPixbufModule* module) {
-    module->begin_load = begin_load;
-    module->stop_load = stop_load;
-    module->load_increment = load_increment;
-}
-
-
-void fill_info(GdkPixbufFormat* info) {
-    static GdkPixbufModulePattern signature[] = {
-        {"GIF8", "", 100},
-        {NULL, NULL, 0}
-    };
-
-    static gchar* mime_types[] = {
-        "image/gif",
-        NULL
-    };
-
-    static gchar* extensions[] = {
-        "gif",
-        NULL
-    };
-
-    info->name = "test";
-    info->signature = signature;
-    info->domain = NULL;
-    info->description = "Loader for testing priority of loaders";
-    info->mime_types = mime_types;
-    info->extensions = extensions;
-    info->flags = GDK_PIXBUF_FORMAT_THREADSAFE;
-    info->disabled = FALSE;
-    info->license = "MIT";
-}
-```
+Maybe also note something like “But using `wrapGAppsHook`/`wrapGAppsNoGuiHook` with `extraGdkPixbufModules` is preferred.” to be safe.
