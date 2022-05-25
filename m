@@ -1,45 +1,34 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Thomas Nixon" <tom@tomn.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] zoom: add dep for udev, fix launching
-Date: Wed, 25 May 2022 06:53:01 +0000
-Message-ID: <174427.patch.7647f191559c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] zoom-us: change wrapper name to fix IPC
+Date: Wed, 25 May 2022 06:53:02 +0000
+Message-ID: <174427.patch.742f1bdea645@nixpkgs.nixlore.dev>
 In-Reply-To: <174427@nixpkgs.nixlore.dev>
 References: <174427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174427/commits/7647f191559c0325caf01419a434cd84f1e24f36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174427/commits/742f1bdea64539ea15d05ef59f6a36306199edb6
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 215155b44065e6b2652535f720fa04ac20e8980f)
+(cherry picked from commit fa585a07f65f4ee954758c67db6c75463a6f6560)
 ---
  .../networking/instant-messengers/zoom-us/default.nix         | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index b0247326e0c8..4ac13d928a42 100644
+index 4ac13d928a42..6f2c3171e1b0 100644
 --- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -25,6 +25,7 @@
- , wayland
- , xorg
- , libxkbcommon
-+, udev
- , zlib
-   # Runtime
- , coreutils
-@@ -85,11 +86,12 @@ let
-     xorg.libXrandr
-     xorg.libXrender
-     xorg.libxshmfence
--    zlib
-     xorg.xcbutilimage
-     xorg.xcbutilkeysyms
-     xorg.libXfixes
-     xorg.libXtst
-+    udev
-+    zlib
-   ] ++ lib.optional (pulseaudioSupport) libpulseaudio);
+@@ -125,7 +125,9 @@ stdenv.mkDerivation rec {
+     done
  
- in
+     # ZoomLauncher sets LD_LIBRARY_PATH before execing zoom
+-    wrapProgram $out/opt/zoom/zoom \
++    # IPC breaks if the executable name does not end in 'zoom'
++    mv $out/opt/zoom/zoom $out/opt/zoom/.zoom
++    makeWrapper $out/opt/zoom/.zoom $out/opt/zoom/zoom \
+       --prefix LD_LIBRARY_PATH ":" ${libs}
+ 
+     rm $out/bin/zoom
