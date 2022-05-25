@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] gdk-pixbuf: multiple module files
-Date: Wed, 25 May 2022 18:58:36 +0000
-Message-ID: <153275.rc882016579@nixpkgs.nixlore.dev>
-In-Reply-To: <153275.patch.0b5b13b36df4@nixpkgs.nixlore.dev>
-References: <153275@nixpkgs.nixlore.dev> <153275.patch.0b5b13b36df4@nixpkgs.nixlore.dev>
+Date: Wed, 25 May 2022 18:59:19 +0000
+Message-ID: <153275.rc882017170@nixpkgs.nixlore.dev>
+In-Reply-To: <153275.rc882016579@nixpkgs.nixlore.dev>
+References: <153275@nixpkgs.nixlore.dev> <153275.rc882016579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153275#discussion_r882016579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153275#discussion_r882017170
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- How `gdk-pixbuf` modules are set has changed.
 
-22.05 has already been branched off so this needs to go to 22.11 release notes.
+Also do not forget to run `nixos/doc/manual/md-to-db.sh` to generate the DocBook file so CI is happy.
