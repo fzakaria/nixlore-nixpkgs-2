@@ -1,39 +1,76 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.djangorestframework-recursive: init at 0.1.2
-Date: Wed, 25 May 2022 18:17:09 +0000
-Message-ID: <174572@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.djangorestframework-recursive: init at 0.1.2
+Date: Wed, 25 May 2022 18:17:10 +0000
+Message-ID: <174572.patch.e004ecff1c69@nixpkgs.nixlore.dev>
+In-Reply-To: <174572@nixpkgs.nixlore.dev>
+References: <174572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174572/commits/e004ecff1c69b2d7a031b0731842333431463b55
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174572
-base-commit: cbed6f38aee5972a33b4ac5fb7b8d56629742faa
+ .../djangorestframework-recursive/default.nix | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/djangorestframework-recursive/default.nix
+
+diff --git a/pkgs/development/python-modules/djangorestframework-recursive/default.nix b/pkgs/development/python-modules/djangorestframework-recursive/default.nix
+new file mode 100644
+index 000000000000..e8dfe0c11550
+--- /dev/null
++++ b/pkgs/development/python-modules/djangorestframework-recursive/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildPythonPackage
++, django
++, djangorestframework
++, fetchFromGitHub
++}:
++
++buildPythonPackage rec {
++  pname = "djangorestframework-recursive";
++  version = "0.1.2";
++
++  src = fetchFromGitHub {
++    owner = "heywbj";
++    repo = "django-rest-framework-recursive";
++    rev = version;
++    sha256 = "sha256-Q/6yxpz3c402sMZudAeFIht9+5GmTRlzM51AMAx5muY=";
++  };
++
++  propagatedBuildInputs = [
++    django
++    djangorestframework
++  ];
++
++  # incompatible with newer django versions
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "rest_framework_recursive"
++  ];
++
++  meta = with lib; {
++    description = " Recursive Serialization for Django REST framework ";
++    homepage = "https://github.com/heywbj/django-rest-framework-recursive";
++    license = licenses.isc;
++    maintainers = with maintainers; [ SuperSandro2000 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 245a82531d1c..0f10b43dfd67 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2394,6 +2394,8 @@ in {
+ 
+   djangorestframework-camel-case = callPackage ../development/python-modules/djangorestframework-camel-case { };
+ 
++  djangorestframework-recursive = callPackage ../development/python-modules/djangorestframework-recursive { };
++
+   djangorestframework-simplejwt = callPackage ../development/python-modules/djangorestframework-simplejwt { };
+ 
+   django_reversion = callPackage ../development/python-modules/django_reversion { };
