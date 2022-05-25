@@ -1,41 +1,44 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "Ellie Hermaszewska" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] CODEOWNERS: remove expipiplus1 from haskell
-Date: Wed, 25 May 2022 01:13:01 +0000
-Message-ID: <174363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] CODEOWNERS: remove expipiplus1 from haskell
+Date: Wed, 25 May 2022 01:13:02 +0000
+Message-ID: <174363.patch.cbf736eb3906@nixpkgs.nixlore.dev>
+In-Reply-To: <174363@nixpkgs.nixlore.dev>
+References: <174363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174363/commits/cbf736eb3906fd1d4c3efba40d3846140a616b9b
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Hopefully temporarily, just too many notifications at the moment
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174363
-base-commit: 995d517578cb0f72bdf7c5761b8da5d62159e345
+ .github/CODEOWNERS | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 00c8dabe918f..557542772cf7 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -98,13 +98,13 @@
+ /pkgs/development/interpreters/python/hooks                 @FRidh @jonringer
+ 
+ # Haskell
+-/doc/languages-frameworks/haskell.section.md  @cdepillabout @sternenseemann @maralorn @expipiplus1
+-/maintainers/scripts/haskell                  @cdepillabout @sternenseemann @maralorn @expipiplus1
+-/pkgs/development/compilers/ghc               @cdepillabout @sternenseemann @maralorn @expipiplus1
+-/pkgs/development/haskell-modules             @cdepillabout @sternenseemann @maralorn @expipiplus1
+-/pkgs/test/haskell                            @cdepillabout @sternenseemann @maralorn @expipiplus1
+-/pkgs/top-level/release-haskell.nix           @cdepillabout @sternenseemann @maralorn @expipiplus1
+-/pkgs/top-level/haskell-packages.nix          @cdepillabout @sternenseemann @maralorn @expipiplus1
++/doc/languages-frameworks/haskell.section.md  @cdepillabout @sternenseemann @maralorn
++/maintainers/scripts/haskell                  @cdepillabout @sternenseemann @maralorn
++/pkgs/development/compilers/ghc               @cdepillabout @sternenseemann @maralorn
++/pkgs/development/haskell-modules             @cdepillabout @sternenseemann @maralorn
++/pkgs/test/haskell                            @cdepillabout @sternenseemann @maralorn
++/pkgs/top-level/release-haskell.nix           @cdepillabout @sternenseemann @maralorn
++/pkgs/top-level/haskell-packages.nix          @cdepillabout @sternenseemann @maralorn
+ 
+ # Perl
+ /pkgs/development/interpreters/perl @stigtsp @zakame
