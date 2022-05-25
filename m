@@ -1,15 +1,15 @@
-From: "CobaltCause" <CobaltCause@users.noreply.github.com>
+From: "matthew-salerno" <matthew-salerno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wine WOW builds don't support 32-bit gstreamer
-Date: Wed, 25 May 2022 02:37:58 +0000
-Message-ID: <132352.c1136660440@nixpkgs.nixlore.dev>
-In-Reply-To: <132352@nixpkgs.nixlore.dev>
-References: <132352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Add NordVPN Package and Module
+Date: Wed, 25 May 2022 06:34:55 +0000
+Message-ID: <132082.c1136798009@nixpkgs.nixlore.dev>
+In-Reply-To: <132082@nixpkgs.nixlore.dev>
+References: <132082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132352#issuecomment-1136660440
-X-GitHub-Login: CobaltCause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132082#issuecomment-1136798009
+X-GitHub-Login: matthew-salerno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is still relevant. In particular, I discovered this because EA's Origin crashes after running for a while due to errors like `(wine:1436525): GStreamer-WARNING **: 18:13:19.092: Failed to load plugin [...] Wrong ELF class: ELFCLASS64`.
+I realized I was working off an old commit so this might have been fixed but I got lynx working by adding pkgs.gawk to the path
