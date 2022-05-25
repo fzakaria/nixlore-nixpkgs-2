@@ -1,56 +1,44 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] graphviz: 2.50.0 -> 3.0.0
-Date: Wed, 25 May 2022 12:20:04 +0000
-Message-ID: <174495.patch.bde885a181eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] graphviz: add reverse deps to passthru.tests
+Date: Wed, 25 May 2022 12:20:05 +0000
+Message-ID: <174495.patch.7b447b515152@nixpkgs.nixlore.dev>
 In-Reply-To: <174495@nixpkgs.nixlore.dev>
 References: <174495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174495/commits/bde885a181ebec6096505c77e66f6516889313c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174495/commits/7b447b51515244a5f7d00f20e7cc801950835220
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/graphviz/graphviz/-/tags/3.0.0
-
-also fixed the substituteInPlace
-
-it was replacing /usr/bin/vim to $(command -v vi)m
+taken from the packages mentioned in the previous bump PR 168502
 ---
- pkgs/tools/graphics/graphviz/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/tools/graphics/graphviz/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/tools/graphics/graphviz/default.nix b/pkgs/tools/graphics/graphviz/default.nix
-index 924ac901f6a8..ad263b86e1fd 100644
+index ad263b86e1fd..5798ec569185 100644
 --- a/pkgs/tools/graphics/graphviz/default.nix
 +++ b/pkgs/tools/graphics/graphviz/default.nix
-@@ -27,14 +27,14 @@ let
- in
- stdenv.mkDerivation {
-   pname = "graphviz";
--  version = "2.50.0";
-+  version = "3.0.0";
+@@ -19,6 +19,8 @@
+ , xorg
+ , ApplicationServices
+ , python3
++, fltk
++, exiv2
+ , withXorg ? true
+ }:
  
-   src = fetchFromGitLab {
-     owner = "graphviz";
-     repo = "graphviz";
-     # use rev as tags have disappeared before
--    rev = "ca43e4c6a217650447e2928c2e9cb493c73ebd7d";
--    sha256 = "1psfgr8y4hh9yyzl04f7xbqb2y9k1xbja051j6b06q9dx7bmkmky";
-+    rev = "24cf7232bb8728823466e0ef536862013893e567";
-+    sha256 = "sha256-qqrpCJ9WP8wadupp4YRJMMaSCeFIDuFDQvEOpbG/wGM=";
-   };
- 
-   nativeBuildInputs = [
-@@ -88,8 +88,8 @@ stdenv.mkDerivation {
-   postFixup = optionalString withXorg ''
-     substituteInPlace $out/bin/dotty --replace '`which lefty`' $out/bin/lefty
-     substituteInPlace $out/bin/vimdot \
--      --replace /usr/bin/vi '$(command -v vi)' \
--      --replace /usr/bin/vim '$(command -v vim)' \
-+      --replace '"/usr/bin/vi"' '"$(command -v vi)"' \
-+      --replace '"/usr/bin/vim"' '"$(command -v vim)"' \
+@@ -93,6 +95,11 @@ stdenv.mkDerivation {
        --replace /usr/bin/vimdot $out/bin/vimdot \
    '';
  
++  passthru.tests = {
++    inherit (python3.pkgs) pygraphviz;
++    inherit fltk exiv2;
++  };
++
+   meta = with lib; {
+     homepage = "https://graphviz.org";
+     description = "Graph visualization tools";
