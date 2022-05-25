@@ -1,15 +1,27 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] logrotate: 3.19.0 -> 3.20.1
-Date: Wed, 25 May 2022 18:56:14 +0000
-Message-ID: <174583.closed.1653504974@nixpkgs.nixlore.dev>
-In-Reply-To: <174583@nixpkgs.nixlore.dev>
-References: <174583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] libreoffice: add update script and 7.2.5 -> 7.3.3
+Date: Wed, 25 May 2022 18:56:16 +0000
+Message-ID: <174578.rc882014813@nixpkgs.nixlore.dev>
+In-Reply-To: <174578.patch.8315cf274bf0@nixpkgs.nixlore.dev>
+References: <174578@nixpkgs.nixlore.dev> <174578.patch.8315cf274bf0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174583
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174578#discussion_r882014813
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/office/libreoffice/darwin/darwin.nix b/pkgs/applications/office/libreoffice/darwin/darwin.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +        set -o nounset
+> +        set -o pipefail
+> +
+> +        # reset version first so that both platforms are always updated and in sync
+> +        update-source-version libreoffice 0 ${nullHash} --system=aarch64-darwin
+> +        update-source-version libreoffice ${newVersion} ${newAarch64Sha256} --system=aarch64-darwin
+> +        update-source-version libreoffice 0 ${nullHash} --system=x86_64-darwin
+> +        update-source-version libreoffice ${newVersion} ${newX86_64Sha256} --system=x86_64-darwin
+
+We shouldn't need to reset the version first. This can be done in one go.
