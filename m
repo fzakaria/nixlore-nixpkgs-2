@@ -1,59 +1,39 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_7/7]_gnome.gnome-keyring:_40.0_=E2=86=92_42.1?=
-Date: Wed, 25 May 2022 17:32:21 +0000
-Message-ID: <174561.patch.e5f47298b71c@nixpkgs.nixlore.dev>
-In-Reply-To: <174561@nixpkgs.nixlore.dev>
-References: <174561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyrogram: 2.0.24 -> 2.0.25
+Date: Wed, 25 May 2022 17:35:07 +0000
+Message-ID: <174562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174561/commits/e5f47298b71cab6b9cdae49a562160d14432e67a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174562
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-keyring/-/compare/40.0...42.1
+###### Description of changes
 
-The systemd-activation support does not appear to me to be ready yet: https://gitlab.gnome.org/GNOME/gnome-keyring/-/merge_requests/35
+###### Things done
 
-(cherry picked from commit 2d6c4410424e75048144b147cb3e6ad51432fd82)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/desktops/gnome/core/gnome-keyring/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/core/gnome-keyring/default.nix b/pkgs/desktops/gnome/core/gnome-keyring/default.nix
-index afbec6f8c5d1..22a94de5e84d 100644
---- a/pkgs/desktops/gnome/core/gnome-keyring/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-keyring/default.nix
-@@ -10,6 +10,7 @@
- , libxslt
- , gettext
- , gcr
-+, autoreconfHook
- , libcap_ng
- , libselinux
- , p11-kit
-@@ -22,19 +23,21 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-keyring";
--  version = "40.0";
-+  version = "42.1";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-keyring/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "0cdrlcw814zayhvlaxqs1sm9bqlfijlp22dzzd0g5zg2isq4vlm3";
-+    sha256 = "x/TQQMx2prf+Z+CO+RBpEcPIDUD8iMv8jiaEpMlG4+Y=";
-   };
- 
-   nativeBuildInputs = [
-     pkg-config
-     gettext
-     libxslt
-+    # Upstream uses ancient autotools to pre-generate the scripts.
-+    autoreconfHook
-     docbook-xsl-nons
-     docbook_xml_dtd_43
-     wrapGAppsHook
+GitHub: https://github.com/NixOS/nixpkgs/pull/174562
+base-commit: 483969a519e58f5a694ccebc203e9c222e9afe94
