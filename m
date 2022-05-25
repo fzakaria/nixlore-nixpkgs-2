@@ -1,15 +1,27 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Need to resolve the issue of WordPress migration/backup/restore/caching plugins not working with services.wordpress nixos option?
-Date: Fri, 20 May 2022 09:21:33 +0000
-Message-ID: <150951.c1132677475@nixpkgs.nixlore.dev>
-In-Reply-To: <150951@nixpkgs.nixlore.dev>
-References: <150951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teleirc, nixos/teleirc: init
+Date: Wed, 25 May 2022 15:08:19 +0000
+Message-ID: <150771.rc881774528@nixpkgs.nixlore.dev>
+In-Reply-To: <150771.rc775032310@nixpkgs.nixlore.dev>
+References: <150771@nixpkgs.nixlore.dev> <150771.rc775032310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150951#issuecomment-1132677475
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150771#discussion_r881774528
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zeta-00 ping
+> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+> @@ -123,6 +123,55 @@ rec {
+> [...]
+> +        transformedValue =
+> +          if listToValue != null
+> +          then
+> +            lib.mapAttrs (key: val:
+> +              if lib.isList val then listToValue val else val
+> +            ) value
+> +          else value;
+> +      in pkgs.writeText name (lib.generators.toKeyValue (removeAttrs args ["listToValue"]) transformedValue);
+
+Added tests
