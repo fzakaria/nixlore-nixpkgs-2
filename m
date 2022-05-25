@@ -1,37 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkstyle: 10.1 -> 10.2
-Date: Wed, 25 May 2022 05:25:36 +0000
-Message-ID: <174415.patch.4b36519da08d@nixpkgs.nixlore.dev>
-In-Reply-To: <174415@nixpkgs.nixlore.dev>
-References: <174415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtbase: add patch: use qt.conf from NIXOS_QT_CONF
+Date: Wed, 25 May 2022 05:31:25 +0000
+Message-ID: <174306.c1136744662@nixpkgs.nixlore.dev>
+In-Reply-To: <174306@nixpkgs.nixlore.dev>
+References: <174306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174415/commits/4b36519da08dee48cc4a58225a4be2107f961728
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174306#issuecomment-1136744662
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/checkstyle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+i thought about `NIX_QT_CONF` but ...
 
-diff --git a/pkgs/development/tools/analysis/checkstyle/default.nix b/pkgs/development/tools/analysis/checkstyle/default.nix
-index 8d84eed32b10..78537a64d50f 100644
---- a/pkgs/development/tools/analysis/checkstyle/default.nix
-+++ b/pkgs/development/tools/analysis/checkstyle/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, makeWrapper, jre }:
- 
- stdenv.mkDerivation rec {
--  version = "10.1";
-+  version = "10.2";
-   pname = "checkstyle";
- 
-   src = fetchurl {
-     url = "https://github.com/checkstyle/checkstyle/releases/download/checkstyle-${version}/checkstyle-${version}-all.jar";
--    sha256 = "sha256-raVTkfJou6mLgjZd4vriPOAeM+mrlWf3lo9kFstMpT8=";
-+    sha256 = "sha256-jcu7KMeYbHZW4zswaV/cLkY4CLX9vJIcElXJq06EfRY=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+`QT_CONF` is not used by qt, and [may be implemented by qt](https://bugreports.qt.io/browse/QTBUG-58637) in the future (with the same/similar strategy)
+
+`QT_CONF` is used in only [a few other places](https://grep.app/search?q=QT_CONF&case=true&words=true), mostly with the same meaning: path to the `qt.conf` file
