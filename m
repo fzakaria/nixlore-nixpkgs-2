@@ -1,46 +1,81 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ungoogled-chromium: 101.0.4951.64 -> 102.0.5005.61
-Date: Wed, 25 May 2022 22:23:01 +0000
-Message-ID: <174623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ungoogled-chromium: 101.0.4951.64 -> 102.0.5005.61
+Date: Wed, 25 May 2022 22:23:02 +0000
+Message-ID: <174623.patch.6226fc5cf05b@nixpkgs.nixlore.dev>
+In-Reply-To: <174623@nixpkgs.nixlore.dev>
+References: <174623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174623/commits/6226fc5cf05b14c81517a1ea7119564efcdfb9b9
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-```
-INFO: Path has no substitutions: tools/md_browser/base.css
-patchPhase completed in 1 minutes 6 seconds
-configuring
-Done. Made 16970 targets from 2807 files in 6465ms
-building
-ninja: Entering directory `out/Release'
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174623
-base-commit: af02d617c737c385aad1789d0de1d9e6a4e608e7
+ .../networking/browsers/chromium/common.nix      |  5 ++---
+ .../browsers/chromium/upstream-info.json         | 16 ++++++++--------
+ 2 files changed, 10 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 993f95a6bfff..cfd6b122d6cc 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -166,7 +166,7 @@ let
+       ./patches/m102-fix-dawn_version_generator-failure.patch
+     ];
+ 
+-    postPatch = optionalString (chromiumVersionAtLeast "102") ''
++    postPatch = ''
+       # Workaround/fix for https://bugs.chromium.org/p/chromium/issues/detail?id=1313361:
+       substituteInPlace BUILD.gn \
+         --replace '"//infra/orchestrator:orchestrator_all",' ""
+@@ -174,7 +174,6 @@ let
+       substituteInPlace build/config/compiler/BUILD.gn \
+         --replace '"-Xclang",' "" \
+         --replace '"-no-opaque-pointers",' ""
+-    '' + ''
+       # remove unused third-party
+       for lib in ${toString gnSystemLibraries}; do
+         if [ -d "third_party/$lib" ]; then
+@@ -194,7 +193,7 @@ let
+           --replace "/usr/bin/env -S make -f" "/usr/bin/make -f"
+       fi
+       chmod -x third_party/webgpu-cts/src/tools/run_deno
+-      ${lib.optionalString (chromiumVersionAtLeast "102") "chmod -x third_party/dawn/third_party/webgpu-cts/tools/run_deno"}
++      chmod -x third_party/dawn/third_party/webgpu-cts/tools/run_deno
+ 
+       # We want to be able to specify where the sandbox is via CHROME_DEVEL_SANDBOX
+       substituteInPlace sandbox/linux/suid/client/setuid_sandbox_host.cc \
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index ba54f13ef133..dcca5395defe 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -45,19 +45,19 @@
+     }
+   },
+   "ungoogled-chromium": {
+-    "version": "101.0.4951.64",
+-    "sha256": "1xyqm32y9v1hn8ji6qfw6maynqgg3266j58dq4x4aqsm2gj9cn4w",
+-    "sha256bin64": "14ijrj7h2y72ppyysz6jv40c01lbnan7z69cl24asch2zjlgwv8v",
++    "version": "102.0.5005.61",
++    "sha256": "07vbi3gn9g4n04b2qi2hm34r122snrqaifa46yk3pyh1d79rfdqs",
++    "sha256bin64": "100n8k3d9k5bq58irc36ig6m5m0lxggffyk4crqqqcib2anqd0zv",
+     "deps": {
+       "gn": {
+-        "version": "2022-03-14",
++        "version": "2022-04-14",
+         "url": "https://gn.googlesource.com/gn",
+-        "rev": "bd99dbf98cbdefe18a4128189665c5761263bcfb",
+-        "sha256": "0nql15ckjqkm001xajq3qyn4h4q80i7x6dm9zinxxr1a8q5lppx3"
++        "rev": "fd9f2036f26d83f9fcfe93042fb952e5a7fe2167",
++        "sha256": "0b5xs0chcv3hfhy71rycsmgxnqbm375a333hwav8929k9cbi5p9h"
+       },
+       "ungoogled-patches": {
+-        "rev": "101.0.4951.64-1",
+-        "sha256": "0k7w6xvjf1yzyak9ywvcdw762d8zbx6d8haz35q87jz0mxfn2mr3"
++        "rev": "102.0.5005.61-1",
++        "sha256": "1hlyi6k894blkkqmqsizx72bag2vj6wlpza0fvi8db5wp6i5b58g"
+       }
+     }
+   }
