@@ -1,20 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] netatop: fix build with Linux 5.18
-Date: Wed, 25 May 2022 12:41:24 +0000
-Message-ID: <174505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.netatop: fix build with Linux 5.18
+Date: Wed, 25 May 2022 12:41:25 +0000
+Message-ID: <174505.patch.91cbf0f06f5c@nixpkgs.nixlore.dev>
+In-Reply-To: <174505@nixpkgs.nixlore.dev>
+References: <174505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174505/commits/91cbf0f06f5c9a165ec7c3c8571aedf23df68cd0
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #174124.
+With 5.18, implicit fallthrough is an error, and netatop hasn't caught
+up yet.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 197e9ba286917cf32ed85efa117a14285b21a998)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174505
-base-commit: 919f8a2d7d458f9cbf26b57e1fa7ade8e63482bd
+ pkgs/os-specific/linux/netatop/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/netatop/default.nix b/pkgs/os-specific/linux/netatop/default.nix
+index 28f989929a4c..fce58fe08d13 100644
+--- a/pkgs/os-specific/linux/netatop/default.nix
++++ b/pkgs/os-specific/linux/netatop/default.nix
+@@ -15,6 +15,7 @@ stdenv.mkDerivation {
+   buildInputs = [ kmod zlib ];
+ 
+   hardeningDisable = [ "pic" ];
++  NIX_CFLAGS_COMPILE = [ "-Wno-error=implicit-fallthrough" ];
+ 
+   patches = [
+     # fix paths in netatop.service
