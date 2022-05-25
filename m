@@ -1,13 +1,13 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "bb2020" <bb2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] teleirc, nixos/teleirc: init
-Date: Wed, 25 May 2022 19:19:12 +0000
-Message-ID: <150771.rc882031424@nixpkgs.nixlore.dev>
+Date: Wed, 25 May 2022 19:20:34 +0000
+Message-ID: <150771.rc882032379@nixpkgs.nixlore.dev>
 In-Reply-To: <150771.rc882006088@nixpkgs.nixlore.dev>
 References: <150771@nixpkgs.nixlore.dev> <150771.rc882006088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150771#discussion_r882031424
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150771#discussion_r882032379
+X-GitHub-Login: bb2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    expected = ''
 > +      bar=null
 
-What would that do? Would it not print the key/value if value == null?
+Yes
