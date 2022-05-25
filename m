@@ -1,39 +1,52 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_telescope:_0.7.1_=E2=86=92_0.8.1?=
-Date: Wed, 25 May 2022 21:07:02 +0000
-Message-ID: <174615@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_telescope:_0.7.1_=E2=86=92_0.8.1?=
+Date: Wed, 25 May 2022 21:07:03 +0000
+Message-ID: <174615.patch.0dae74a028cd@nixpkgs.nixlore.dev>
+In-Reply-To: <174615@nixpkgs.nixlore.dev>
+References: <174615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174615/commits/0dae74a028cd733b11f2d6f9848c1d673eda8bf7
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[Changelog](https://github.com/omar-polo/telescope/releases)
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross)
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174615
-base-commit: 9cb1a3fe7927f86392b70a26aae86a6639f40636
+ .../applications/networking/browsers/telescope/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/telescope/default.nix b/pkgs/applications/networking/browsers/telescope/default.nix
+index 552c05ac9cd4..92124531691d 100644
+--- a/pkgs/applications/networking/browsers/telescope/default.nix
++++ b/pkgs/applications/networking/browsers/telescope/default.nix
+@@ -8,17 +8,18 @@
+ , ncurses
+ , autoreconfHook
+ , buildPackages
++, memstreamHook
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "telescope";
+-  version = "0.7.1";
++  version = "0.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "omar-polo";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-W42e1p70dMhF9C7BBPp1Yhp2PrRb8/Lu07yOGiUSmNg=";
++    sha256 = "sha256-9gZeBAC7AGU5vb+692npjKbbqFEAr9iGLu1u68EJ0W8=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -31,7 +32,7 @@ stdenv.mkDerivation rec {
+     libevent
+     libressl
+     ncurses
+-  ];
++  ] ++ lib.optional stdenv.isDarwin memstreamHook;
+ 
+   configureFlags = [
+     "HOSTCC=${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc"
