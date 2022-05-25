@@ -1,15 +1,15 @@
-From: "x3rAx" <x3rAx@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oh-my-posh: init at 8.29.4
-Date: Wed, 25 May 2022 11:26:24 +0000
-Message-ID: <170641.c1137122992@nixpkgs.nixlore.dev>
-In-Reply-To: <170641@nixpkgs.nixlore.dev>
-References: <170641@nixpkgs.nixlore.dev>
+Subject: Re: Scala 3
+Date: Wed, 25 May 2022 12:11:58 +0000
+Message-ID: <170911.closed.1653480718@nixpkgs.nixlore.dev>
+In-Reply-To: <170911@nixpkgs.nixlore.dev>
+References: <170911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170641#issuecomment-1137122992
-X-GitHub-Login: x3rAx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170911
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ShrykeWindgrace No worries, my PR had merge errors and was outdated anyways. I was busy lately and didn't find the time to fix it. I'm happy when this PR gets merged :smile_cat:
+Closed.
