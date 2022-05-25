@@ -1,17 +1,19 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flint: 2.8.4 -> 2.8.5
-Date: Wed, 25 May 2022 22:50:10 +0000
-Message-ID: <174576.r985558542@nixpkgs.nixlore.dev>
-In-Reply-To: <174576@nixpkgs.nixlore.dev>
-References: <174576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elinks: disable perl support on darwin
+Date: Wed, 25 May 2022 22:50:32 +0000
+Message-ID: <174624.c1137922817@nixpkgs.nixlore.dev>
+In-Reply-To: <174624@nixpkgs.nixlore.dev>
+References: <174624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174576#pullrequestreview-985558542
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174624#issuecomment-1137922817
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 174624` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: collares <collares@users.noreply.github.com>
+  1 package built:
+
+- elinks
