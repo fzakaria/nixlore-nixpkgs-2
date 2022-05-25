@@ -1,24 +1,17 @@
 From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/stage-1: Fix library path in libraries, fix ZFS mount options
-Date: Wed, 25 May 2022 22:57:37 +0000
-Message-ID: <172707.rc882184624@nixpkgs.nixlore.dev>
-In-Reply-To: <172707.rc882128406@nixpkgs.nixlore.dev>
-References: <172707@nixpkgs.nixlore.dev> <172707.rc882128406@nixpkgs.nixlore.dev>
+Date: Wed, 25 May 2022 23:10:49 +0000
+Message-ID: <172707.c1137934559@nixpkgs.nixlore.dev>
+In-Reply-To: <172707@nixpkgs.nixlore.dev>
+References: <172707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172707#discussion_r882184624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172707#issuecomment-1137934559
 X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-> @@ -107,6 +110,22 @@ let
->          copy_bin_and_libs $BIN
->        done
->  
-> +
-> +      # Filesystems using the "zfsutil" option do mount regardless of the
-> +      # mount.zfs(8) helper, but it is required to ensure that ZFS properies are
-
-Fixed, thanks.
+Rebased again to squash the typofix and add missing findmnt(1) output
+(demonstrating unsafe default flags being used) to the
+"nixos/stage-1: Ensure correct ZFS mount options" commit message.
