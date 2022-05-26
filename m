@@ -1,19 +1,41 @@
-From: "renatoGarcia" <renatoGarcia@users.noreply.github.com>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snakemake: 7.7.0 -> 7.8.0
-Date: Thu, 26 May 2022 13:41:08 +0000
-Message-ID: <174592.c1138592708@nixpkgs.nixlore.dev>
-In-Reply-To: <174592@nixpkgs.nixlore.dev>
-References: <174592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sysstat: Do not compress manual pages with xz(1)
+Date: Thu, 26 May 2022 13:47:09 +0000
+Message-ID: <174733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174592#issuecomment-1138592708
-X-GitHub-Login: renatoGarcia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174733
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 174592` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+sysstat compresses manual pages using the `ZIP` environment variable
+unless `COMPRESS_MANPG` is set.
 
-  1 package built:
+`ZIP` seems to default to xz(1) and is for more than just compressing
+manuals.
 
-- snakemake
+At least with `documentation.man.mandoc.enable = true;` this renders
+them unreadable:
+```
+$ man -w mpstat
+man: outdated mandoc.db lacks mpstat(1) entry, run makewhatis /nix/store/lk0r6ibvkrvaq96gp8h4rqgrd2q0c8q5-system-path/share/man
+/nix/store/lk0r6ibvkrvaq96gp8h4rqgrd2q0c8q5-system-path/share/man/man1/mpstat.1.xz
+
+```
+(followed by `PAGER` showing compressed mpstat.1.xz content.)
+
+Disable manual page compression during build and thus defer it to Nix:
+```
+gzipping man pages under /nix/store/wl2dwl1lhs9g5w2d5dhr0pcskp78nz42-sysstat-12.4.5/share/man/
+```
+
+This also avoids potential runtime incompatibilites in sysstat
+(I am not a `services.systat` user).
+
+@eelco
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174733
+base-commit: 218688f9d48abf1e71b3e857907161729806252c
