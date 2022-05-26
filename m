@@ -1,31 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3: 3.9 -> 3.10
-Date: Thu, 26 May 2022 23:53:57 +0000
-Message-ID: <174629.rc883171322@nixpkgs.nixlore.dev>
-In-Reply-To: <174629.patch.6f63f9b92467@nixpkgs.nixlore.dev>
-References: <174629@nixpkgs.nixlore.dev> <174629.patch.6f63f9b92467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcsfuse: 0.40.0 -> 0.41.0
+Date: Thu, 26 May 2022 23:56:50 +0000
+Message-ID: <174674.merged.1653609410@nixpkgs.nixlore.dev>
+In-Reply-To: <174674@nixpkgs.nixlore.dev>
+References: <174674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174629#discussion_r883171322
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174674
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -70,19 +70,19 @@ temporary shell session with a Python and a *precise* list of packages (plus
-> [...]
->  interpreter's scope.
->  
-> -To create a Python 3.8 session with `numpy` and `toolz` available, run:
-> +To create a Python 3.9 session with `numpy` and `toolz` available, run:
->  
->  ```sh
-> -$ nix-shell -p 'python38.withPackages(ps: with ps; [ numpy toolz ])'
-> +$ nix-shell -p 'python39.withPackages(ps: with ps; [ numpy toolz ])'
-
-How about we save ourselves from updating this?
-
-```suggestion
-$ nix-shell -p 'python3.withPackages(ps: with ps; [ numpy toolz ])'
-```
+Merged into master as 48cc7ae655d466a2c3a7f05a16cb7e835da9aa85.
