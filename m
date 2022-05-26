@@ -1,56 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ansible: drop maintainership
-Date: Thu, 26 May 2022 23:16:15 +0000
-Message-ID: <174819.patch.2d0f97be2175@nixpkgs.nixlore.dev>
-In-Reply-To: <174819@nixpkgs.nixlore.dev>
-References: <174819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.nitime: disable test test_FilterAnalyzer
+Date: Thu, 26 May 2022 23:22:35 +0000
+Message-ID: <174820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174819/commits/2d0f97be21750797ff946c644202b12cd317397d
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174820
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have been using a pip/virtualenv based workflow with ansible for a
-long time, with colleagues that sadly wouldn't appreciate Nix. I haven't
-used this package for a long time and maybe there is someone out there
-who will fill this spot better than I could.
----
- pkgs/development/python-modules/ansible/core.nix    | 4 ++--
- pkgs/development/python-modules/ansible/default.nix | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
+ZHF: #172160
 
-diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
-index 32ceb955629f..d8111e13d6fa 100644
---- a/pkgs/development/python-modules/ansible/core.nix
-+++ b/pkgs/development/python-modules/ansible/core.nix
-@@ -51,7 +51,7 @@ buildPythonPackage rec {
-     jinja2
-     packaging
-     pyyaml
--    resolvelib
-+    resolvelib # This library is a PITA, since ansible requires a very old version of it
-     # optional dependencies
-     junit-xml
-     lxml
-@@ -77,6 +77,6 @@ buildPythonPackage rec {
-     description = "Radically simple IT automation";
-     homepage = "https://www.ansible.com";
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ hexa ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/development/python-modules/ansible/default.nix b/pkgs/development/python-modules/ansible/default.nix
-index 6ca283a6e40e..802e7ee72c7b 100644
---- a/pkgs/development/python-modules/ansible/default.nix
-+++ b/pkgs/development/python-modules/ansible/default.nix
-@@ -80,6 +80,6 @@ buildPythonPackage {
-     homepage = "https://www.ansible.com";
-     changelog = "https://github.com/ansible-community/ansible-build-data/blob/${version}/${lib.versions.major version}/CHANGELOG-v${lib.versions.major version}.rst";
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ hexa ];
-+    maintainers = with maintainers; [ ];
-   };
- }
+Test fails on all platforms after scipy 1.8.0 bump https://github.com/nipy/nitime/issues/197
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174820
+base-commit: b7c860d80b0b98084272a40ad12665370f5e8549
