@@ -1,12 +1,12 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] terraform-providers.opc: archived
-Date: Thu, 26 May 2022 10:49:54 +0000
-Message-ID: <174710.patch.70a4d2086b46@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] terraform-providers.oraclepass: archived
+Date: Thu, 26 May 2022 10:49:55 +0000
+Message-ID: <174710.patch.601a43af7c48@nixpkgs.nixlore.dev>
 In-Reply-To: <174710@nixpkgs.nixlore.dev>
 References: <174710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174710/commits/70a4d2086b46ab48da9cbddec7a79d1e6011d270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174710/commits/601a43af7c489577f6fb740f160728893880da23
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,34 +18,34 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 1 insertion(+), 9 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index 941bbcc8ae9f..1f97f3670cf7 100644
+index 1f97f3670cf7..754a962edab1 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
 +++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -70,6 +70,7 @@ let
-       removed = date: throw "removed from nixpkgs on ${date}";
+@@ -71,6 +71,7 @@ let
      in
      lib.optionalAttrs config.allowAliases {
-+      opc = archived "2022/05";
+       opc = archived "2022/05";
++      oraclepaas = archived "2022/05";
      };
  
    # excluding aliases, used by terraform-full
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index f955c555ea08..90c61dd4d033 100644
+index 90c61dd4d033..91d393932488 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -860,15 +860,6 @@
+@@ -896,15 +896,6 @@
      "vendorSha256": null,
-     "version": "1.0.1"
+     "version": "0.6.10"
    },
--  "opc": {
+-  "oraclepaas": {
 -    "owner": "terraform-providers",
--    "provider-source-address": "registry.terraform.io/hashicorp/opc",
--    "repo": "terraform-provider-opc",
--    "rev": "v1.4.1",
--    "sha256": "1kylnjy7s5bkx6zjksbz8sfx77pxcc9ycbi8kd8axnrcmj4q01xc",
+-    "provider-source-address": "registry.terraform.io/hashicorp/oraclepaas",
+-    "repo": "terraform-provider-oraclepaas",
+-    "rev": "v1.5.3",
+-    "sha256": "0xb03b5jgm06rgrllib6zj1nkh54zv2mqjnyfflgnazpf4c1ia15",
 -    "vendorSha256": null,
--    "version": "1.4.1"
+-    "version": "1.5.3"
 -  },
-   "opennebula": {
-     "owner": "OpenNebula",
-     "provider-source-address": "registry.terraform.io/OpenNebula/opennebula",
+   "ovh": {
+     "owner": "ovh",
+     "provider-source-address": "registry.terraform.io/ovh/ovh",
