@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nimPackages cross-compilation fix
-Date: Thu, 26 May 2022 20:17:50 +0000
-Message-ID: <174601.c1138980053@nixpkgs.nixlore.dev>
-In-Reply-To: <174601@nixpkgs.nixlore.dev>
-References: <174601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysstat: Do not compress manual pages with xz(1)
+Date: Thu, 26 May 2022 20:18:27 +0000
+Message-ID: <174733.r986744572@nixpkgs.nixlore.dev>
+In-Reply-To: <174733@nixpkgs.nixlore.dev>
+References: <174733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174601#issuecomment-1138980053
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174733#pullrequestreview-986744572
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am also not sure if this is how it works, but I've tested cross-compiling x86_64-linux -> aarch64-linux and x86_64-linux -> x86_64-genode.
+Approved.
 
-It would be nice if there was an automatic cross-compile test I could add something to.
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
