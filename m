@@ -1,45 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.elastic-apm: fix tests with sanic>=22.3.0
-Date: Thu, 26 May 2022 11:32:20 +0000
-Message-ID: <174716.patch.39e8b8b42fa3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.sanic-auth: disable failing test
+Date: Thu, 26 May 2022 11:32:21 +0000
+Message-ID: <174716.patch.664bd428bddb@nixpkgs.nixlore.dev>
 In-Reply-To: <174716@nixpkgs.nixlore.dev>
 References: <174716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174716/commits/39e8b8b42fa31ac4325311b265badf909856c220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174716/commits/664bd428bddba266190ada12a9f11f406f7df799
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/elastic-apm/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/python-modules/sanic-auth/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/elastic-apm/default.nix b/pkgs/development/python-modules/elastic-apm/default.nix
-index 98e2394d0bdb..0d016b92ec3a 100644
---- a/pkgs/development/python-modules/elastic-apm/default.nix
-+++ b/pkgs/development/python-modules/elastic-apm/default.nix
-@@ -6,6 +6,7 @@
- , certifi
- , ecs-logging
- , fetchFromGitHub
-+, fetchpatch
- , httpx
- , jinja2
- , jsonschema
-@@ -40,6 +41,14 @@ buildPythonPackage rec {
-     sha256 = "sha256-IaCl39rhsFLQwvQdPcqKruV/Mo3f7WH91UVgMG/cnOc=";
-   };
+diff --git a/pkgs/development/python-modules/sanic-auth/default.nix b/pkgs/development/python-modules/sanic-auth/default.nix
+index c854017ae782..9e915dd66ed1 100644
+--- a/pkgs/development/python-modules/sanic-auth/default.nix
++++ b/pkgs/development/python-modules/sanic-auth/default.nix
+@@ -25,6 +25,11 @@ buildPythonPackage rec {
+     sanic-testing
+   ];
  
-+  patches = [
-+    (fetchpatch {
-+      # fix tests with sanic>=22.3.0
-+      url = "https://github.com/elastic/apm-agent-python/commit/114ee6ca998b4d6a5cb075a289af39cb963cf08a.patch";
-+      hash = "sha256-M6yEHjThKDCRQOmR0L94KEt8tUun1tPRULI6PNIlE/8=";
-+    })
++  disabledTests = [
++    # incompatible with sanic>=22.3.0
++    "test_login_required"
 +  ];
 +
-   propagatedBuildInputs = [
-     aiohttp
-     blinker
+   postPatch = ''
+     # Support for httpx>=0.20.0
+     substituteInPlace tests/test_auth.py \
