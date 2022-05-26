@@ -1,41 +1,43 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "mtoohey31" <mtoohey31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.cppo: 1.6.8 -> 1.6.9
-Date: Thu, 26 May 2022 00:32:20 +0000
-Message-ID: <174638.patch.bc11ff0cbc4a@nixpkgs.nixlore.dev>
-In-Reply-To: <174638@nixpkgs.nixlore.dev>
-References: <174638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/version: add trailing newline to os-release
+Date: Thu, 26 May 2022 00:34:16 +0000
+Message-ID: <174639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174638/commits/bc11ff0cbc4ac9f4ae0d2ee535eaa0abc116fdc5
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174639
+X-GitHub-Login: mtoohey31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ocaml-community/cppo/releases/tag/v1.6.9
----
- pkgs/development/tools/ocaml/cppo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/ocaml/cppo/default.nix b/pkgs/development/tools/ocaml/cppo/default.nix
-index 3134c310c453..753ef0a836b9 100644
---- a/pkgs/development/tools/ocaml/cppo/default.nix
-+++ b/pkgs/development/tools/ocaml/cppo/default.nix
-@@ -21,7 +21,7 @@ if lib.versionAtLeast ocaml.version "4.02" then
- 
- buildDunePackage rec {
-   inherit pname;
--  version = "1.6.8";
-+  version = "1.6.9";
- 
-   useDune2 = true;
- 
-@@ -29,7 +29,7 @@ buildDunePackage rec {
-     owner = "ocaml-community";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256:0xjb1dnj8lvdcccskrhrakknd9q4vfy5330sjbqpf4h95dsz90k9";
-+    sha256 = "sha256-NdN2QnVRfRq9hEcSAnO2Wha7icDlf2Zg4JQqoEWmErE=";
-   };
- 
-   doCheck = true;
+Adds a trailing newline to `/etc/os-release` and similar files. While the current format does conform to the specification outlined in the `os-release` man page, leaving the trailing newline out can lead to incompatibilities such as the one in #174633. Other distributions (such as ubuntu, archlinux, and alpine) all include a trailing newline.
+
+Closes #174633.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174639
+base-commit: 6df916ac83eb937cf8fa770de649b86d523d5e0a
