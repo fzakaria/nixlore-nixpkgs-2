@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] *: riscv fixes/changes
-Date: Thu, 26 May 2022 07:37:47 +0000
-Message-ID: <168826.rc882400948@nixpkgs.nixlore.dev>
-In-Reply-To: <168826@nixpkgs.nixlore.dev>
-References: <168826@nixpkgs.nixlore.dev>
+Date: Thu, 26 May 2022 07:56:10 +0000
+Message-ID: <168826.rc882415300@nixpkgs.nixlore.dev>
+In-Reply-To: <168826.rc882400946@nixpkgs.nixlore.dev>
+References: <168826@nixpkgs.nixlore.dev> <168826.rc882400946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168826#discussion_r882400948
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168826#discussion_r882415300
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      cp ${pkgs.firmware-visionfive}/opensbi_u-boot_visionfive.bin firmware/opensbi_u-boot_visionfive.bin
 > +    '';
 
-how does one flash this custom firmware? Do I need to follow this [VisionFive Quick Start Guide - Appendix B Updating Firmware and U Boot](https://rvspace.org/en/Product/VisionFive/Technical_Documents/VisionFive_Single_Board_Computer_Quick_Start_Guide#appendix-b-updating-firmware-and-u-boot) or is there an easier way?
+Yep, that's it.
+I found it easier to update it via serial with xmodem with picocom.
