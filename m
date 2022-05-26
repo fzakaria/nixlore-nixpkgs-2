@@ -1,15 +1,15 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] curtail: init at 1.3.0
-Date: Thu, 26 May 2022 11:00:26 +0000
-Message-ID: <173520.c1138411481@nixpkgs.nixlore.dev>
-In-Reply-To: <173520@nixpkgs.nixlore.dev>
-References: <173520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mailspring 1.10.2 -> 1.10.3
+Date: Thu, 26 May 2022 14:03:16 +0000
+Message-ID: <173475.c1138612961@nixpkgs.nixlore.dev>
+In-Reply-To: <173475@nixpkgs.nixlore.dev>
+References: <173475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173520#issuecomment-1138411481
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173475#issuecomment-1138612961
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have reopened this at #174712
+Use https://github.com/Mic92/nix-update .
