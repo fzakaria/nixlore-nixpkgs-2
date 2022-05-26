@@ -1,36 +1,37 @@
 From: "Bryan A. S" <bryanasdev000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.boto3: 1.21.30 -> 1.21.30
-Date: Thu, 26 May 2022 21:00:05 +0000
-Message-ID: <174800.patch.aee8cc20c810@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.aiobotocore: 2.3.0 -> 2.3.2
+Date: Thu, 26 May 2022 21:00:06 +0000
+Message-ID: <174800.patch.be6214cd36d6@nixpkgs.nixlore.dev>
 In-Reply-To: <174800@nixpkgs.nixlore.dev>
 References: <174800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174800/commits/aee8cc20c810a59c5dab1224894eff091b1936db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174800/commits/be6214cd36d6456ed012c6eeb42abe0611daae9e
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/boto3/default.nix | 4 ++--
+ pkgs/development/python-modules/aiobotocore/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
-index d849d49b64f8..ef091aec6d60 100644
---- a/pkgs/development/python-modules/boto3/default.nix
-+++ b/pkgs/development/python-modules/boto3/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/development/python-modules/aiobotocore/default.nix b/pkgs/development/python-modules/aiobotocore/default.nix
+index 199495494ab4..550c613d9ffe 100644
+--- a/pkgs/development/python-modules/aiobotocore/default.nix
++++ b/pkgs/development/python-modules/aiobotocore/default.nix
+@@ -10,12 +10,12 @@
  
  buildPythonPackage rec {
-   pname = "boto3";
--  version = "1.21.30"; # N.B: if you change this, change botocore and awscli to a matching version
-+  version = "1.23.9"; # N.B: if you change this, change botocore and awscli to a matching version
+   pname = "aiobotocore";
+-  version = "2.3.0";
++  version = "2.3.2";
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-8K+PTvX+Y1PHlM08zmJ9Rpphi1is58p1pjz9cZ32Fc4=";
-+    sha256 = "sha256-WwXSGdsGzKfTcs7yzbvuWs/sI8sfjcu/qVxfoJgmnH8=";
+-    sha256 = "sha256-/D09YGFBC8GU0J7FReMLRGnV90dw+TespfaqReYqG/4=";
++    sha256 = "sha256-S26IMSFwpNJfb60AR+oFX9FfwZz/yRIK91z8ReHSvQc=";
    };
  
-   propagatedBuildInputs = [ botocore jmespath s3transfer ] ++ lib.optionals (!isPy3k) [ futures ];
+   # relax version constraints: aiobotocore works with newer botocore versions
