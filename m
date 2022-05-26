@@ -1,24 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] [Obsoleted] Pantheon: default to mutter 42
-Date: Thu, 26 May 2022 04:51:47 +0000
-Message-ID: <174279.rc882312753@nixpkgs.nixlore.dev>
-In-Reply-To: <174279.rc882027271@nixpkgs.nixlore.dev>
-References: <174279@nixpkgs.nixlore.dev> <174279.rc882027271@nixpkgs.nixlore.dev>
+Subject: Re: gnome-keyring: unable to create new keyring
+Date: Thu, 26 May 2022 05:21:56 +0000
+Message-ID: <174099.c1138165212@nixpkgs.nixlore.dev>
+In-Reply-To: <174099@nixpkgs.nixlore.dev>
+References: <174099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174279#discussion_r882312753
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174099#issuecomment-1138165212
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/pantheon/desktop/wingpanel/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel/default.nix
-> @@ -27,8 +27,8 @@ stdenv.mkDerivation rec {
->    src = fetchFromGitHub {
->      owner = "elementary";
->      repo = pname;
-> -    rev = version;
-> -    sha256 = "sha256-WvkQx+9YjKCINpyVg8KjCV0GAb0rJfblSFaO14/4oas=";
-> +    rev = "a3c67cfbd4d94f52118f52cbf4dc18802561f85b";
+> no process capabilities, insecure memory might get used
 
-https://github.com/NixOS/nixpkgs/pull/174279#discussion_r882311614
+Looks like gnome-keyring requires capabilities so it cannot be actually installed via home-manager:
+
+https://github.com/NixOS/nixpkgs/blob/41e3072c81afd17c7f932289048346a2ef1d2c61/nixos/modules/services/desktops/gnome/gnome-keyring.nix#L54-L59
