@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/85] delve: 1.8.3 -> 1.9.0
-Date: Thu, 26 May 2022 01:34:05 +0000
-Message-ID: <174648.patch.0ff495768ced@nixpkgs.nixlore.dev>
+Subject: [PATCH 66/85] git-annex: update sha256 for 10.20220624
+Date: Thu, 26 May 2022 01:34:06 +0000
+Message-ID: <174648.patch.2be2a78f422f@nixpkgs.nixlore.dev>
 In-Reply-To: <174648@nixpkgs.nixlore.dev>
 References: <174648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174648/commits/0ff495768ced9e8fb5e35aedccc1bf3d1a2c604c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174648/commits/2be2a78f422f4eda8edef93832416828ddb71c63
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/delve/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/delve/default.nix b/pkgs/development/tools/delve/default.nix
-index 101449cb8038..e7b7e709feca 100644
---- a/pkgs/development/tools/delve/default.nix
-+++ b/pkgs/development/tools/delve/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "delve";
--  version = "1.8.3";
-+  version = "1.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "go-delve";
-     repo = "delve";
-     rev = "v${version}";
--    sha256 = "sha256-6hiUQNUXpLgvYl/MH+AopIzwqvX+vtvp9GDEDmwlqek=";
-+    sha256 = "sha256-paNr9aiRG6NP6DIGUojl7VPPPMTeJRpDW8ThDNOQhWM=";
-   };
- 
-   vendorSha256 = null;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index ec0fbbd65e36..67f713782423 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -99,7 +99,7 @@ self: super: {
+       name = "git-annex-${super.git-annex.version}-src";
+       url = "git://git-annex.branchable.com/";
+       rev = "refs/tags/" + super.git-annex.version;
+-      sha256 = "0a0jnahljd46vzjgcwlzjhrrjgn40s0zfjklh63aa9w9x0zkvbin";
++      sha256 = "0pr2fnaq3fa6lcly39xssl89v65h0wa26ikv5g30fm8y6z5rkqqd";
+       # delete android and Android directories which cause issues on
+       # darwin (case insensitive directory). Since we don't need them
+       # during the build process, we can delete it to prevent a hash
