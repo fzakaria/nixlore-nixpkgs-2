@@ -1,79 +1,86 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/64] scantailor: remove
-Date: Thu, 26 May 2022 00:17:44 +0000
-Message-ID: <174634.patch.c189ea39cf9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/64] sqliteman: remove
+Date: Thu, 26 May 2022 00:17:45 +0000
+Message-ID: <174634.patch.4ec86689f777@nixpkgs.nixlore.dev>
 In-Reply-To: <174634@nixpkgs.nixlore.dev>
 References: <174634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/c189ea39cf9b6b609c1d241e7b2083e6d2d482a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/4ec86689f777024990a7f03aa0506552cd9f1619
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-alias to scantailor-advanced, which supports qt5 and is maintained
 ---
- .../graphics/scantailor/default.nix           | 26 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 1 insertion(+), 28 deletions(-)
- delete mode 100644 pkgs/applications/graphics/scantailor/default.nix
+ pkgs/applications/misc/sqliteman/default.nix | 34 --------------------
+ pkgs/top-level/aliases.nix                   |  1 +
+ pkgs/top-level/all-packages.nix              |  2 --
+ 3 files changed, 1 insertion(+), 36 deletions(-)
+ delete mode 100644 pkgs/applications/misc/sqliteman/default.nix
 
-diff --git a/pkgs/applications/graphics/scantailor/default.nix b/pkgs/applications/graphics/scantailor/default.nix
+diff --git a/pkgs/applications/misc/sqliteman/default.nix b/pkgs/applications/misc/sqliteman/default.nix
 deleted file mode 100644
-index 3e2037f6d45d..000000000000
---- a/pkgs/applications/graphics/scantailor/default.nix
+index 556c635e60b4..000000000000
+--- a/pkgs/applications/misc/sqliteman/default.nix
 +++ /dev/null
-@@ -1,26 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, qt4, cmake, libjpeg, libtiff, boost }:
+@@ -1,34 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, qt4, qscintilla-qt4 }:
 -
 -stdenv.mkDerivation rec {
--  pname = "scantailor";
--  version = "0.9.12.1";
+-  pname = "sqliteman";
+-  version = "1.2.0";
 -
 -  src = fetchFromGitHub {
--    owner = "scantailor";
--    repo = "scantailor";
--    rev = "RELEASE_${lib.replaceStrings ["."] ["_"] version}";
--    sha256 = "sha256-Jn8+X737vwaE0ZPYdQv/1SocmWFA74XL90IW8yNiafA=";
+-    repo = "sqliteman";
+-    owner = "pvanek";
+-    rev = version;
+-    sha256 = "1blzyh1646955d580f71slgdvz0nqx0qacryx0jc9w02yrag17cs";
 -  };
 -
 -  nativeBuildInputs = [ cmake ];
--  buildInputs = [ qt4 libjpeg libtiff boost ];
+-  buildInputs = [ qt4 qscintilla-qt4 ];
 -
--  meta = {
--    homepage = "https://scantailor.org/";
--    description = "Interactive post-processing tool for scanned pages";
+-  prePatch = ''
+-    sed -i 's,m_file(0),m_file(QString()),' Sqliteman/sqliteman/main.cpp
+-  '';
 -
--    license = lib.licenses.gpl3Plus;
+-  preConfigure = ''
+-    cd Sqliteman
+-    sed -i 's,/usr/include/Qsci,${qscintilla-qt4}/include/Qsci,' cmake/modules/FindQScintilla.cmake
+-    sed -i 's,PATHS ''${QT_LIBRARY_DIR},PATHS ${qscintilla-qt4}/libs,' cmake/modules/FindQScintilla.cmake
+-  '';
 -
--    maintainers = [ lib.maintainers.viric ];
--    platforms = lib.platforms.gnu ++ lib.platforms.linux;
+-  meta = with lib; {
+-    description = "A simple but powerful Sqlite3 GUI database manager";
+-    homepage = "http://sqliteman.yarpen.cz/";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
+-    maintainers = [ maintainers.eikek ];
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index b3abf143b6dd..fd2fb5038cb3 100644
+index fd2fb5038cb3..483ab9162175 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1582,6 +1582,7 @@ mapAliases ({
-   saneFrontends = throw "'saneFrontends' has been renamed to/replaced by 'sane-frontends'"; # Converted to throw 2022-02-22
-   scaff = throw "scaff is deprecated - replaced by https://gitlab.com/jD91mZM2/inc (not in nixpkgs yet)"; # Added 2020-03-01
-   scallion = throw "scallion has been removed, because it is currently unmaintained upstream"; # added 2021-12-15
-+  scantailor = scantailor-advanced; # Added 2022-05-26
-   scim = throw "'scim' has been renamed to/replaced by 'sc-im'"; # Converted to throw 2022-02-22
-   scollector = throw "'scollector' has been renamed to/replaced by 'bosun'"; # Converted to throw 2022-02-22
-   scribusUnstable = throw "'scribusUnstable' has been renamed to 'scribus'"; # Added 2022-05-13
+@@ -1673,6 +1673,7 @@ mapAliases ({
+   sqlite3_analyzer = throw "'sqlite3_analyzer' has been renamed to/replaced by 'sqlite-analyzer'"; # Converted to throw 2022-02-22
+   sqlite-replication = throw "'sqlite-replication' has been removed since it is no longer required by lxd and is not maintained."; # throw 2022-12-26
+   sqliteInteractive = throw "'sqliteInteractive' has been renamed to/replaced by 'sqlite-interactive'"; # Converted to throw 2022-02-22
++  sqliteman = throw "sqliteman has been removed, because it was unmaintained"; # Added 2022-05-26
+   squid4 = squid;  # added 2019-08-22
+   srcml = throw "'srcml' has been removed: abandoned by upstream"; # Added 2022-07-21
+   sshfsFuse = throw "'sshfsFuse' has been renamed to/replaced by 'sshfs-fuse'"; # Converted to throw 2022-02-22
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b6bcd3f2b7b2..84358488af89 100644
+index 84358488af89..8a4b4e02523d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -35415,8 +35415,6 @@ with pkgs;
+@@ -13372,8 +13372,6 @@ with pkgs;
  
-   sbagen = callPackage ../applications/misc/sbagen { };
+   spiped = callPackage ../tools/networking/spiped { };
  
--  scantailor = callPackage ../applications/graphics/scantailor { };
+-  sqliteman = callPackage ../applications/misc/sqliteman { };
 -
-   scantailor-advanced = libsForQt5.callPackage ../applications/graphics/scantailor/advanced.nix { };
+   sqlite3-to-mysql = callPackage ../tools/misc/sqlite3-to-mysql { };
  
-   sc-im = callPackage ../applications/misc/sc-im { };
+   sqls = callPackage ../applications/misc/sqls { };
