@@ -1,46 +1,33 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gajim: don't vendor old plugin_installer
-Date: Thu, 26 May 2022 18:16:25 +0000
-Message-ID: <174777.patch.f63c5a45c201@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gajim: add dependency on gssapi
+Date: Thu, 26 May 2022 18:16:26 +0000
+Message-ID: <174777.patch.65cc6305ee0e@nixpkgs.nixlore.dev>
 In-Reply-To: <174777@nixpkgs.nixlore.dev>
 References: <174777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174777/commits/f63c5a45c2010583c83d181bd8eba4b3745460e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174777/commits/65cc6305ee0ebb5ff7ce295c2075b659e3021bb9
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With 1.4.0 the plugin_installer was added to the main Gajim source tree,
-so we no longer need to fetch the plugins repository.
+Not sure what this is necessary for precisely, but Gajim would complain
+about missing it on startup.
 ---
- .../instant-messengers/gajim/default.nix          | 15 ---------------
- 1 file changed, 15 deletions(-)
+ .../networking/instant-messengers/gajim/default.nix             | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/gajim/default.nix b/pkgs/applications/networking/instant-messengers/gajim/default.nix
-index aad4b24d7404..8d5c881459d5 100644
+index 8d5c881459d5..da8880a4a974 100644
 --- a/pkgs/applications/networking/instant-messengers/gajim/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/gajim/default.nix
-@@ -43,21 +43,6 @@ python3.pkgs.buildPythonApplication rec {
-     gettext wrapGAppsHook
-   ];
+@@ -50,7 +50,7 @@ python3.pkgs.buildPythonApplication rec {
+   '';
  
--  # Workaround for https://dev.gajim.org/gajim/gajim/-/issues/10719.
--  # We don't use plugin release URL because it's updated in place.
--  plugins = fetchFromGitLab {
--    domain = "dev.gajim.org";
--    owner = "gajim";
--    repo = "gajim-plugins";
--    rev = "fea522e4360cec6ceacbf1df92644ab3343d4b99";
--    sha256 = "sha256-CmwEiLsdldoOfgHfWL/5hf/dp0HEDNAIlc5N0Np20KE=";
--  };
--
--  postPatch = ''
--    mkdir -p gajim/data/plugins
--    cp -r $plugins/plugin_installer gajim/data/plugins
--  '';
--
-   dontWrapGApps = true;
- 
-   preFixup = ''
+   propagatedBuildInputs = with python3.pkgs; [
+-    nbxmpp pygobject3 dbus-python pillow css-parser precis-i18n keyring setuptools packaging
++    nbxmpp pygobject3 dbus-python pillow css-parser precis-i18n keyring setuptools packaging gssapi
+   ] ++ lib.optionals enableE2E [ pycrypto python-gnupg ]
+     ++ lib.optional enableRST docutils
+     ++ lib.optionals enableOmemoPluginDependencies [ python-axolotl qrcode ]
