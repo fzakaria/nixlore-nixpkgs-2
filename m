@@ -1,22 +1,52 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] btcpayserver: 1.5.1 -> 1.5.3
-Date: Thu, 26 May 2022 21:22:56 +0000
-Message-ID: <174803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nbxplorer: 2.3.20 -> 2.3.26
+Date: Thu, 26 May 2022 21:22:57 +0000
+Message-ID: <174803.patch.1a9df1136a0c@nixpkgs.nixlore.dev>
+In-Reply-To: <174803@nixpkgs.nixlore.dev>
+References: <174803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174803/commits/1a9df1136a0cf0cbe011bc6839eaab7e3a846a78
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Tested with the [nix-bitcoin VM test](https://gist.github.com/60c8e9f94ece2e5432d9f7ccaf53cd6a).
-
-Notes for reviewers:
-You can verify GPG signatures with `refetch=1 pkgs/applications/blockchains/btcpayserver/update.sh`.
-
-cc @prusnak @nixbitcoin
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174803
-base-commit: f2366ef1e27526aeac0be529c214ca125f869059
+ pkgs/applications/blockchains/nbxplorer/default.nix           | 4 ++--
+ pkgs/applications/blockchains/nbxplorer/util/update-common.sh | 2 ++
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/nbxplorer/default.nix b/pkgs/applications/blockchains/nbxplorer/default.nix
+index b7a517c3dbef..4d684f6a9350 100644
+--- a/pkgs/applications/blockchains/nbxplorer/default.nix
++++ b/pkgs/applications/blockchains/nbxplorer/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildDotnetModule rec {
+   pname = "nbxplorer";
+-  version = "2.3.20";
++  version = "2.3.26";
+ 
+   src = fetchFromGitHub {
+     owner = "dgarage";
+     repo = "NBXplorer";
+     rev = "v${version}";
+-    sha256 = "sha256-cAko5s1bFSI7HOcXg/tZtdMMe0S9zkRBeZ6bispxgwc=";
++    sha256 = "sha256-PaunSwbIf9hGmZeS8ZI4M0C6T76bLCalnS4/x9TWrtY=";
+   };
+ 
+   projectFile = "NBXplorer/NBXplorer.csproj";
+diff --git a/pkgs/applications/blockchains/nbxplorer/util/update-common.sh b/pkgs/applications/blockchains/nbxplorer/util/update-common.sh
+index 1ca9ef3444b5..2a2e803ac1ea 100755
+--- a/pkgs/applications/blockchains/nbxplorer/util/update-common.sh
++++ b/pkgs/applications/blockchains/nbxplorer/util/update-common.sh
+@@ -6,6 +6,8 @@ set -euo pipefail
+ # getVersionFromTags
+ # refetch
+ 
++trap 'echo "Error at ${BASH_SOURCE[0]}:$LINENO"' ERR
++
+ pkgName=$1
+ depsFile=$2
+ customFlags=$3
