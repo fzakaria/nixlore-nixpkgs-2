@@ -1,88 +1,82 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/64] qscreenshot: 1.0 -> unstable-2021-10-18
-Date: Thu, 26 May 2022 00:17:23 +0000
-Message-ID: <174634.patch.d510730093d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/64] vite: 1.2pre1543 -> unstable-2022-05-17
+Date: Thu, 26 May 2022 00:17:24 +0000
+Message-ID: <174634.patch.de1d98cabef2@nixpkgs.nixlore.dev>
 In-Reply-To: <174634@nixpkgs.nixlore.dev>
 References: <174634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/d510730093d2977639beb5a87b85a7f76aeb48e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/de1d98cabef2f251a28241abf9432d8e1bb18b72
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qt4 -> qt5
 ---
- .../graphics/qscreenshot/default.nix          | 37 ++++++++++++-------
- pkgs/top-level/all-packages.nix               |  5 +--
- 2 files changed, 25 insertions(+), 17 deletions(-)
+ .../science/misc/vite/default.nix             | 38 ++++++-------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 13 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/applications/graphics/qscreenshot/default.nix b/pkgs/applications/graphics/qscreenshot/default.nix
-index 6a47760082e0..efbab2e04bbb 100644
---- a/pkgs/applications/graphics/qscreenshot/default.nix
-+++ b/pkgs/applications/graphics/qscreenshot/default.nix
-@@ -1,23 +1,34 @@
--{ lib, stdenv, fetchurl, dos2unix, which, qt, Carbon }:
-+{ stdenv
-+, lib
-+, fetchgit
-+, dos2unix
-+, qtbase
-+, qttools
-+, qtx11extras
-+, wrapQtAppsHook
-+, cmake }:
+diff --git a/pkgs/applications/science/misc/vite/default.nix b/pkgs/applications/science/misc/vite/default.nix
+index 7d284d5eebb7..c748b6d1bd3f 100644
+--- a/pkgs/applications/science/misc/vite/default.nix
++++ b/pkgs/applications/science/misc/vite/default.nix
+@@ -1,33 +1,19 @@
+-{ fetchsvn, lib, stdenv, cmake, qt4, libGLU, libGL }:
++{ stdenv, fetchFromGitLab, lib, cmake, qtbase, qttools, qtcharts, libGLU, libGL, glm, glew, wrapQtAppsHook }:
  
- stdenv.mkDerivation rec {
-   pname = "qscreenshot";
--  version = "1.0";
-+  version = "unstable-2021-10-18";
- 
--  src = fetchurl {
--    url = "mirror://sourceforge/qscreenshot/qscreenshot-${version}-src.tar.gz";
--    sha256 = "1spj5fg2l8p5bk81xsv6hqn1kcrdiy54w19jsfb7g5i94vcb1pcx";
-+  src = fetchgit {
-+    url = "https://git.code.sf.net/p/qscreenshot/code";
-+    rev = "e340f06ae2f1a92a353eaa68e103d1c840adc12d";
-+    sha256 = "0mdiwn74vngiyazr3lq72f3jnv5zw8wyd2dw6rik6dbrvfs69jig";
+-# ViTE 1.1 has several bugs, so use the SVN version.
+-let
+-  rev = "1543";
+-  externals = fetchsvn {
+-    url = "svn://scm.gforge.inria.fr/svn/vite/externals";
+-    sha256 = "1a422n3dp72v4visq5b1i21cf8sj12903sgg5v2hah3sgk02dnyz";
+-    inherit rev;
+-  };
+-in
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "vite";
+-  version = "1.2pre${rev}";
+-
+-  src = fetchsvn {
+-    url = "svn://scm.gforge.inria.fr/svn/vite/trunk";
+-    sha256 = "02479dv96h29d0w0svp42mjjrxhmv8lkkqp30w7mlx5gr2g0v7lf";
+-    inherit rev;
++  version = "unstable-2022-05-17";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.inria.fr";
++    owner = "solverstack";
++    repo = pname;
++    rev = "6d497cc519fac623e595bd174e392939c4de845c";
++    hash = "sha256-Yf2jYALZplIXzVtd/sg6gzEYrZ+oU0zLG1ETd/hiTi0=";
    };
  
--  buildInputs = [ dos2unix which qt ]
--    ++ lib.optional stdenv.isDarwin Carbon;
--
--  # Remove carriage returns that cause /bin/sh to abort
 -  preConfigure = ''
--    dos2unix configure
--    sed -i "s|lrelease-qt4|lrelease|" src/src.pro
+-    rm -rv externals
+-    ln -sv "${externals}" externals
 -  '';
-+  preConfigure = "cd qScreenshot";
+-
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = [ qt4 libGLU libGL ];
+-
+-  NIX_LDFLAGS = "-lGLU";
++  nativeBuildInputs = [ cmake qttools wrapQtAppsHook ];
++  buildInputs = [ qtbase qtcharts libGLU libGL glm glew ];
  
-+  nativeBuildInputs = [
-+    cmake
-+    qttools
-+    wrapQtAppsHook
-+  ];
-+  buildInputs = [
-+    qtbase
-+    qtx11extras
-+  ];
-   meta = with lib; {
-     description = "Simple creation and editing of screenshots";
-     homepage = "https://sourceforge.net/projects/qscreenshot/";
+   meta = {
+     description = "Visual Trace Explorer (ViTE), a tool to visualize execution traces";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9e9a86c76ec7..51e07a510367 100644
+index 51e07a510367..41cb855c79f8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -35159,10 +35159,7 @@ with pkgs;
+@@ -40241,7 +40241,7 @@ with pkgs;
  
-   qsampler = libsForQt5.callPackage ../applications/audio/qsampler { };
+   tulip = libsForQt5.callPackage ../applications/science/misc/tulip { };
  
--  qscreenshot = callPackage ../applications/graphics/qscreenshot {
--    inherit (darwin.apple_sdk.frameworks) Carbon;
--    qt = qt4;
--  };
-+  qscreenshot = libsForQt5.callPackage ../applications/graphics/qscreenshot { };
+-  vite = callPackage ../applications/science/misc/vite { };
++  vite = libsForQt5.callPackage ../applications/science/misc/vite { };
  
-   qsstv = qt5.callPackage ../applications/radio/qsstv { };
- 
+   xearth = callPackage ../applications/science/astronomy/xearth { };
+   xplanet = callPackage ../applications/science/astronomy/xplanet { };
