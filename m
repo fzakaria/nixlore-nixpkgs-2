@@ -1,45 +1,32 @@
-From: "ajs124" <git@ajs124.de>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nspr: 4.33 -> 4.34
-Date: Thu, 26 May 2022 16:03:15 +0000
-Message-ID: <174756.patch.a7be0f278d43@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nspr: add hexa to maintainers
+Date: Thu, 26 May 2022 16:03:16 +0000
+Message-ID: <174756.patch.e71288ffe589@nixpkgs.nixlore.dev>
 In-Reply-To: <174756@nixpkgs.nixlore.dev>
 References: <174756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174756/commits/a7be0f278d4379a30ae1d3be8578368274fae12d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174756/commits/e71288ffe58925c60dc13122c437b5739211eedc
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Martin Weinelt <mweinelt@users.noreply.github.com>
 ---
- pkgs/development/libraries/nspr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/nspr/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/nspr/default.nix b/pkgs/development/libraries/nspr/default.nix
-index 1a8eb93ce3d4..3e9d7bf45856 100644
+index 3e9d7bf45856..9fec80aa56ea 100644
 --- a/pkgs/development/libraries/nspr/default.nix
 +++ b/pkgs/development/libraries/nspr/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nspr";
--  version = "4.33";
-+  version = "4.34";
- 
-   src = fetchurl {
-     url = "mirror://mozilla/nspr/releases/v${version}/src/nspr-${version}.tar.gz";
--    sha256 = "1mwklrsx05ga30crr9xi6nl4d49d5mzx2x533bxw4l0fpqay6gmj";
-+    sha256 = "177rxcf3lglabs7sgwcvf72ww4v56qa71lc495wl13sxs4f03vxy";
-   };
- 
-   patches = [
 @@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
    meta = with lib; {
      homepage = "https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS/Reference/NSPR_functions";
      description = "Netscape Portable Runtime, a platform-neutral API for system-level and libc-like functions";
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ ajs124 ];
+-    maintainers = with maintainers; [ ajs124 ];
++    maintainers = with maintainers; [ ajs124 hexa ];
      platforms = platforms.all;
      license = licenses.mpl20;
    };
