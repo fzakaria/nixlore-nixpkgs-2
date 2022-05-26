@@ -1,82 +1,86 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/64] qmidiroute: remove
-Date: Thu, 26 May 2022 00:17:38 +0000
-Message-ID: <174634.patch.10e80ccb52ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/64] qtscrobbler: remove
+Date: Thu, 26 May 2022 00:17:39 +0000
+Message-ID: <174634.patch.e0a6d4627c5a@nixpkgs.nixlore.dev>
 In-Reply-To: <174634@nixpkgs.nixlore.dev>
 References: <174634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/10e80ccb52ac6c2ab36680328c9d54f79c1fb054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/e0a6d4627c5a9af0ad5fb8fffcc4cd5a9d707bca
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/audio/qmidiroute/default.nix | 30 -------------------
+ .../audio/qtscrobbler/default.nix             | 34 -------------------
  pkgs/top-level/aliases.nix                    |  1 +
  pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 1 insertion(+), 32 deletions(-)
- delete mode 100644 pkgs/applications/audio/qmidiroute/default.nix
+ 3 files changed, 1 insertion(+), 36 deletions(-)
+ delete mode 100644 pkgs/applications/audio/qtscrobbler/default.nix
 
-diff --git a/pkgs/applications/audio/qmidiroute/default.nix b/pkgs/applications/audio/qmidiroute/default.nix
+diff --git a/pkgs/applications/audio/qtscrobbler/default.nix b/pkgs/applications/audio/qtscrobbler/default.nix
 deleted file mode 100644
-index 35aea5bd086b..000000000000
---- a/pkgs/applications/audio/qmidiroute/default.nix
+index 081b0c928892..000000000000
+--- a/pkgs/applications/audio/qtscrobbler/default.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
--{ lib, stdenv, fetchurl, pkg-config, qt4, alsa-lib }:
+@@ -1,34 +0,0 @@
+-{ stdenv, lib, fetchurl, withMtp ? true, libmtp, pkg-config, which, qt4, qmake4Hook }:
 -
 -stdenv.mkDerivation rec {
--  version = "0.4.0";
--  pname = "qmidiroute";
+-  pname = "qtscrobbler";
+-  version = "0.11";
 -
 -  src = fetchurl {
--    url = "mirror://sourceforge/project/alsamodular/QMidiRoute/${version}/${pname}-${version}.tar.gz";
--    sha256 = "0vmjwarsxr5540rafhmdcc62yarf0w2l05bjjl9s28zzr5m39z3n";
+-    url = "mirror://sourceforge/qtscrob/qtscrob/${version}/qtscrob-${version}.tar.bz2";
+-    sha256 = "01c8e48f616ed09504833d27d92fd62f455bd645ea2d1cc2a5f4c287d641daba";
 -  };
 -
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ qt4 alsa-lib ];
+-  nativeBuildInputs = [ qmake4Hook ] ++ lib.optionals withMtp [ pkg-config which ];
+-  buildInputs = [ qt4 ] ++ lib.optional withMtp libmtp;
+-
+-  enableParallelBuilding = true;
+-
+-  postPatch = ''
+-    cd src
+-    sed -i -e "s,/usr/local,$out," -e "s,/usr,," common.pri
+-  '';
 -
 -  meta = with lib; {
--    description = "MIDI event processor and router";
+-    description = "Qt based last.fm scrobbler";
 -    longDescription = ''
--    qmidiroute is a versatile MIDI event processor and router for the ALSA
--    sequencer.  The graphical  interface  is  based  on  the  Qt4  toolkit.
--    qmidiroute permits setting up an unlimited number of MIDI maps in which
--    incoming events are selected, modified or even changed in  type  before
--    being  directed  to  a  dedicated  ALSA  output  port. The maps work in
--    parallel, and they are organized in tabs.
+-      QTScrobbler is a tool to upload information about the tracks you have played from your Digital Audio Player (DAP) to your last.fm account.
+-      It is able to gather this information from Apple iPods or DAPs running the Rockbox replacement firmware.
 -    '';
 -
+-    homepage = "https://qtscrob.sourceforge.net";
 -    license = licenses.gpl2;
--    maintainers = [ maintainers.lebastr ];
--    platforms = lib.platforms.linux;
+-    maintainers = [ maintainers.vanzef ];
+-    platforms = platforms.linux;
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index f8a8e67fec03..45cf89017eb4 100644
+index 45cf89017eb4..5b2a64218d89 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1482,6 +1482,7 @@ mapAliases ({
-   qcsxcad = libsForQt5.qcsxcad; # Added 2020-11-05
-   qtcreator-qt6 = throw "'qtcreator-qt6' has been renamed to/replaced by 'qtcreator', since qt5 version has been removed"; # Added 2023-07-25
-   qflipper = qFlipper; # Added 2022-02-11
-+  qmidiroute = throw "qmidiroute has been removed, because it was unmaintained upstream"; # Added 2022-05-26
-   qmk_firmware = throw "qmk_firmware has been removed because it was broken"; # Added 2021-04-02
+@@ -1487,6 +1487,7 @@ mapAliases ({
    qlandkartegt = throw "'qlandkartegt' has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2023-04-17
    qr-filetransfer = throw ''"qr-filetransfer" has been renamed to "qrcp"''; # Added 2020-12-02
+   qshowdiff = throw "'qshowdiff' (Qt4) is unmaintained and not been updated since its addition in 2010"; # Added 2022-06-14
++  qtscrobbler = throw "qtscrobbler has been removed, because it was unmaintained"; # Added 2022-05-26
+   qt-3 = throw "qt-3 has been removed from nixpkgs, as it's unmaintained and insecure"; # Added 2021-02-15
+   qt512 = throw "Qt 5 versions prior to 5.15 are no longer supported upstream and have been removed";  # Added 2022-11-24
+   qt514 = throw "Qt 5 versions prior to 5.15 are no longer supported upstream and have been removed";  # Added 2022-11-24
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ffb8748b4956..993a68c8efd4 100644
+index 993a68c8efd4..a05bb4c88974 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -35134,8 +35134,6 @@ with pkgs;
+@@ -35175,8 +35175,6 @@ with pkgs;
  
-   qmidinet = libsForQt5.callPackage ../applications/audio/qmidinet { };
+   qtractor = libsForQt5.callPackage ../applications/audio/qtractor { };
  
--  qmidiroute = callPackage ../applications/audio/qmidiroute { };
+-  qtscrobbler = callPackage ../applications/audio/qtscrobbler { };
 -
-   qmmp = qt6Packages.callPackage ../applications/audio/qmmp { };
+   quantomatic = callPackage ../applications/science/physics/quantomatic { };
  
-   qnotero = libsForQt5.callPackage ../applications/office/qnotero { };
+   quassel = libsForQt5.callPackage ../applications/networking/irc/quassel {
