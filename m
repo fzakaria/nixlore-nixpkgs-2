@@ -1,36 +1,16 @@
-From: "genofire" <genofire@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Meli with broken GPG support
-Date: Thu, 26 May 2022 17:20:16 +0000
-Message-ID: <174767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powershell: add maintainer script getHashes
+Date: Thu, 26 May 2022 17:21:40 +0000
+Message-ID: <174765.c1138820854@nixpkgs.nixlore.dev>
+In-Reply-To: <174765@nixpkgs.nixlore.dev>
+References: <174765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174767
-X-GitHub-Login: genofire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174765#issuecomment-1138820854
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-"libgpgme.so: cannot open shared object file: No such file or directory\nCaused by: libgpgme.so: cannot open shared object file: No such file or directory"
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. try send email
-
-### Expected behavior
-A clear and concise description of what you expected to happen.
-
-### Screenshots
-![20220526_19h19m03s_grim](https://user-images.githubusercontent.com/6905586/170541178-d7f4adbd-1fd6-44f8-aa54-17e485519e82.png)
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@0x4A6F
-@matthiasbeyer
-@erictapen
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/174767
+Here’s how it works
+![Screenshot from 2022-05-26 19-21-21](https://user-images.githubusercontent.com/48802534/170541522-8700f6d4-9f24-41d8-b34e-aaf864131438.png)
