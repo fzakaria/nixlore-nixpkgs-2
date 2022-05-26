@@ -1,20 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] elinks: disable perl support on darwin
-Date: Thu, 26 May 2022 09:59:16 +0000
-Message-ID: <174704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elinks: disable perl support on darwin
+Date: Thu, 26 May 2022 09:59:17 +0000
+Message-ID: <174704.patch.d96ad184854e@nixpkgs.nixlore.dev>
+In-Reply-To: <174704@nixpkgs.nixlore.dev>
+References: <174704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174704/commits/d96ad184854e4a52c73aca2d5930af95e9659434
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #174624.
+currently causes a header mixup with LIST_HEAD macros
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 9b103fac08e1cd89e5699bf9a2b4b137369ade9c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174704
-base-commit: 282ea22a18dfd96b58545db3e9641faf5b5dfbda
+ pkgs/applications/networking/browsers/elinks/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/elinks/default.nix b/pkgs/applications/networking/browsers/elinks/default.nix
+index 84f46f1b60d8..1daa5d351a8c 100644
+--- a/pkgs/applications/networking/browsers/elinks/default.nix
++++ b/pkgs/applications/networking/browsers/elinks/default.nix
+@@ -4,7 +4,7 @@
+ , # Incompatible licenses, LGPLv3 - GPLv2
+   enableGuile        ? false,                                         guile ? null
+ , enablePython       ? false,                                         python ? null
+-, enablePerl         ? (stdenv.hostPlatform == stdenv.buildPlatform), perl ? null
++, enablePerl         ? (!stdenv.isDarwin) && (stdenv.hostPlatform == stdenv.buildPlatform), perl ? null
+ # re-add javascript support when upstream supports modern spidermonkey
+ }:
+ 
