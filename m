@@ -1,38 +1,57 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] qjson: qt4 -> qt5, clementine: build without qt4 & remove libechonest
-Date: Thu, 26 May 2022 01:24:14 +0000
-Message-ID: <174646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] qjson: qt4 -> qt5
+Date: Thu, 26 May 2022 01:24:15 +0000
+Message-ID: <174646.patch.d60f81e8c101@nixpkgs.nixlore.dev>
+In-Reply-To: <174646@nixpkgs.nixlore.dev>
+References: <174646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174646/commits/d60f81e8c10144599d3691ec84f4d46c559dd214
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174646
-base-commit: 6df916ac83eb937cf8fa770de649b86d523d5e0a
+ pkgs/development/libraries/qjson/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix              | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/qjson/default.nix b/pkgs/development/libraries/qjson/default.nix
+index a6ee272a38b5..7ab0d8c1ae7e 100644
+--- a/pkgs/development/libraries/qjson/default.nix
++++ b/pkgs/development/libraries/qjson/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, qt4 }:
++{ lib, stdenv, fetchFromGitHub, cmake, qtbase }:
+ 
+ stdenv.mkDerivation rec {
+   version = "0.9.0";
+@@ -12,12 +12,12 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ qt4 ];
++  buildInputs = [ qtbase ];
++  dontWrapQtApps = true;
+ 
+   meta = with lib; {
+     description = "Lightweight data-interchange format";
+     homepage = "http://qjson.sourceforge.net/";
+     license = licenses.lgpl21;
+-    inherit (qt4.meta) platforms;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d9a20d8406cd..589567338bef 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20159,7 +20159,7 @@ with pkgs;
+ 
+   qimageblitz = callPackage ../development/libraries/qimageblitz {};
+ 
+-  qjson = callPackage ../development/libraries/qjson { };
++  qjson = libsForQt5.callPackage ../development/libraries/qjson { };
+ 
+   qolibri = libsForQt5.callPackage ../applications/misc/qolibri { };
+ 
