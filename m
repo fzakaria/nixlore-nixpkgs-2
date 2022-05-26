@@ -1,39 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.feedparser: 6.0.9 -> 6.0.10
-Date: Thu, 26 May 2022 21:59:29 +0000
-Message-ID: <174807.patch.fc5710fd6249@nixpkgs.nixlore.dev>
-In-Reply-To: <174807@nixpkgs.nixlore.dev>
-References: <174807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] btcpayserver: 1.5.1 -> 1.5.3
+Date: Thu, 26 May 2022 21:59:55 +0000
+Message-ID: <174803.rc883114950@nixpkgs.nixlore.dev>
+In-Reply-To: <174803.rc883113527@nixpkgs.nixlore.dev>
+References: <174803@nixpkgs.nixlore.dev> <174803.rc883113527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174807/commits/fc5710fd62490cf553d50534e5a4ef9ae8cc5185
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174803#discussion_r883114950
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/feedparser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/blockchains/nbxplorer/util/update-common.sh b/pkgs/applications/blockchains/nbxplorer/util/update-common.sh
+> @@ -1,11 +1,13 @@
+> [...]
+> +#!nix-shell -i bash -p coreutils curl jq common-updater-scripts dotnet-sdk_6 git gnupg nixFlakes
+>  set -euo pipefail
+>  
+>  # This script uses the following env vars:
+>  # getVersionFromTags
+>  # refetch
+>  
+> +trap 'echo "Error at ${BASH_SOURCE[0]}:$LINENO"' ERRd
 
-diff --git a/pkgs/development/python-modules/feedparser/default.nix b/pkgs/development/python-modules/feedparser/default.nix
-index d594f8c8ad5b..6fb99a918396 100644
---- a/pkgs/development/python-modules/feedparser/default.nix
-+++ b/pkgs/development/python-modules/feedparser/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "feedparser";
--  version = "6.0.9";
-+  version = "6.0.10";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-2tQue+rsVfmcCLKwz3KIvHz9JLb3LI74VHi8tVZIzUI=";
-+    sha256 = "sha256-J9pIX0Y3znFjzeqxOoAxK5O30MG3db70pHYpoxELylE=";
-   };
- 
-   propagatedBuildInputs = [
+Pheeew, thank you :smiley_cat:
