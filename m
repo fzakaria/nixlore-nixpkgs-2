@@ -1,39 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/85] chafa: 1.10.3 -> 1.12.3
-Date: Thu, 26 May 2022 01:34:03 +0000
-Message-ID: <174648.patch.1b967531ecf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 64/85] matterhorn: provide brick 0.70.*
+Date: Thu, 26 May 2022 01:34:04 +0000
+Message-ID: <174648.patch.632f30598552@nixpkgs.nixlore.dev>
 In-Reply-To: <174648@nixpkgs.nixlore.dev>
 References: <174648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174648/commits/1b967531ecf2e1021827dbc303ccd4a3d8fabe84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174648/commits/632f30598552878d00041eab62452c24d2802c80
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/chafa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix    | 5 ++++-
+ .../haskell-modules/configuration-hackage2nix/broken.yaml    | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix        | 2 --
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/misc/chafa/default.nix b/pkgs/tools/misc/chafa/default.nix
-index 85b52dd398c2..55b83f7de332 100644
---- a/pkgs/tools/misc/chafa/default.nix
-+++ b/pkgs/tools/misc/chafa/default.nix
-@@ -4,14 +4,14 @@
- }:
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 7d6e8c3d4231..ec0fbbd65e36 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -353,7 +353,10 @@ self: super: {
+   matplotlib = dontCheck super.matplotlib;
  
- stdenv.mkDerivation rec {
--  version = "1.10.3";
-+  version = "1.12.3";
-   pname = "chafa";
+   # https://github.com/matterhorn-chat/matterhorn/issues/679 they do not want to be on stackage
+-  matterhorn = doJailbreak super.matterhorn;
++  # Needs brick ^>= 0.70
++  matterhorn = doJailbreak (super.matterhorn.overrideScope (self: super: {
++    brick = self.brick_0_70_1;
++  }));
  
-   src = fetchFromGitHub {
-     owner = "hpjansson";
-     repo = "chafa";
-     rev = version;
--    sha256 = "sha256-GRPn0xPWtCayOdmA6M+KQrObAHtZIJLEydXaKhhO5IU=";
-+    sha256 = "sha256-Aejm3VR4f69jDdG16vud2sj/9jQ8n5f34oed1SGEcXo=";
-   };
+   memcache = dontCheck super.memcache;
+   metrics = dontCheck super.metrics;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 4424378cfba7..506783ad32bb 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -3181,7 +3181,6 @@ broken-packages:
+   - matrix-market
+   - matrix-sized
+   - matroid
+-  - matterhorn
+   - maude
+   - maxent-learner-hw
+   - maybench
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 84d1288e8fc6..51fa6a6c283a 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -183622,10 +183622,8 @@ self: {
+        ];
+        description = "Terminal client for the Mattermost chat system";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+        mainProgram = "matterhorn";
+        maintainers = [ lib.maintainers.kiwi ];
+-       broken = true;
+      }) {};
  
-   nativeBuildInputs = [ autoconf
+   "mattermost-api" = callPackage
