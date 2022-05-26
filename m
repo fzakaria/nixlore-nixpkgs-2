@@ -1,20 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.teslajsonpy: 2.2.0 -> 2.2.1
-Date: Thu, 26 May 2022 22:51:20 +0000
-Message-ID: <174810.c1139124251@nixpkgs.nixlore.dev>
-In-Reply-To: <174810@nixpkgs.nixlore.dev>
-References: <174810@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] [Backport release-21.11] Linux kernel updates 2022-05-25
+Date: Thu, 26 May 2022 22:52:32 +0000
+Message-ID: <174812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174810#issuecomment-1139124251
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174812
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 174810` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.11`, triggered by a label in #174773.
 
-  2 packages built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- python310Packages.teslajsonpy
-- python39Packages.teslajsonpy
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174812
+base-commit: 7c75ba3448235564c7a8911799543eb9d130d93a
