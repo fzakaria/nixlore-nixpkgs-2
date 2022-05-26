@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "JohnTitor" <JohnTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.sanic: 21.12.1 -> 22.3.2
-Date: Thu, 26 May 2022 16:55:50 +0000
-Message-ID: <174716.rc882881007@nixpkgs.nixlore.dev>
-In-Reply-To: <174716.rc882875857@nixpkgs.nixlore.dev>
-References: <174716@nixpkgs.nixlore.dev> <174716.rc882875857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.62.0 -> 0.63.0
+Date: Thu, 26 May 2022 16:55:52 +0000
+Message-ID: <174761.c1138789988@nixpkgs.nixlore.dev>
+In-Reply-To: <174761@nixpkgs.nixlore.dev>
+References: <174761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174716#discussion_r882881007
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174761#issuecomment-1138789988
+X-GitHub-Login: JohnTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
-> @@ -95,49 +84,27 @@ buildPythonPackage rec {
-> [...]
-> -  ] ++ lib.optionals (stdenv.hostPlatform.system == "aarch64-linux") [
-> -    # test fail on aarch64
-> -    "test_tls_wrong_options"
-> -    "test_cookie_expires"
-> -    "test_gunicorn_worker"
-> -    "test_gunicorn_worker_no_logs"
-> -    "test_gunicorn_worker_with_logs"
-> +    # OSError: foo
-
-That's what it says.
+Duplicate of #174751
