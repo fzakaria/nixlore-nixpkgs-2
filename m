@@ -1,83 +1,84 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/64] qmetro: remove
-Date: Thu, 26 May 2022 00:17:42 +0000
-Message-ID: <174634.patch.4ab15ddeda8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/64] navipowm: remove
+Date: Thu, 26 May 2022 00:17:43 +0000
+Message-ID: <174634.patch.bf64cf4ca3ca@nixpkgs.nixlore.dev>
 In-Reply-To: <174634@nixpkgs.nixlore.dev>
 References: <174634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/4ab15ddeda8bd5e8d3c07ee70b0b865cf723df42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/bf64cf4ca3cac9a590f5891aea8f647902af44bd
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/qmetro/default.nix | 31 -----------------------
- pkgs/top-level/aliases.nix                |  1 +
- pkgs/top-level/all-packages.nix           |  2 --
- 3 files changed, 1 insertion(+), 33 deletions(-)
- delete mode 100644 pkgs/applications/misc/qmetro/default.nix
+ pkgs/applications/misc/navipowm/default.nix | 32 ---------------------
+ pkgs/top-level/aliases.nix                  |  1 +
+ pkgs/top-level/all-packages.nix             |  2 --
+ 3 files changed, 1 insertion(+), 34 deletions(-)
+ delete mode 100644 pkgs/applications/misc/navipowm/default.nix
 
-diff --git a/pkgs/applications/misc/qmetro/default.nix b/pkgs/applications/misc/qmetro/default.nix
+diff --git a/pkgs/applications/misc/navipowm/default.nix b/pkgs/applications/misc/navipowm/default.nix
 deleted file mode 100644
-index 2678f744f8ed..000000000000
---- a/pkgs/applications/misc/qmetro/default.nix
+index 4ae3cdeebd06..000000000000
+--- a/pkgs/applications/misc/navipowm/default.nix
 +++ /dev/null
-@@ -1,31 +0,0 @@
--{ lib, stdenv, fetchurl, qmake4Hook, unzip, qt4 }:
--
+@@ -1,32 +0,0 @@
+-{ lib, stdenv, fetchurl, qt4, qmake4Hook }:
 -stdenv.mkDerivation rec {
--  pname = "qmetro";
--  version = "0.7.1";
+-  pname = "navipowm";
+-  version = "0.2.4";
 -
 -  src = fetchurl {
--    url = "mirror://sourceforge/qmetro/qmetro-${version}.zip";
--    sha256 = "1zdj87lzcr43gr2h05g17z31pd22n5kxdwbvx7rx656rmhv0sjq5";
+-    url = "mirror://sourceforge/navipowm/NaviPOWM-${version}.tar.gz";
+-    sha256 = "1kdih8kwpgcgfh6l6njkr9gq2j5hv39xvzmzgvhip553kn6bss7b";
 -  };
 -
--  nativeBuildInputs = [ qmake4Hook unzip ];
--
--  buildInputs = [ qt4 ];
--
--  postPatch = ''
--    sed -e 's#Exec=/usr/bin/qmetro#Exec=qmetro#' -i rc/qmetro.desktop
--    echo 'LIBS += -lz' >> qmetro.pro
+-  preConfigure = ''
+-    cd Qt/KDevelop
 -  '';
 -
--  enableParallelBuilding = true;
+-  installPhase = ''
+-    mkdir -p $out/bin $out/share/navipowm-${version}/Icons
+-    cp bin/NaviPOWM $out/bin
+-    cp ../../common/Config/navipowm.ini $out/share/navipowm-${version}
+-    cp ../../common/Images/* $out/share/navipowm-${version}
+-  '';
 -
--  meta = with lib; {
--    homepage = "https://sourceforge.net/projects/qmetro/";
--    description = "Worldwide transit maps viewer";
--    license = licenses.gpl3;
+-  buildInputs = [ qt4 ];
+-  nativeBuildInputs = [ qmake4Hook ];
 -
--    maintainers = with maintainers; [ orivej ];
--    platforms = platforms.unix;
+-  meta = {
+-    homepage = "https://navipowm.sourceforge.net/";
+-    description = "Car navigation system";
+-    license = lib.licenses.gpl2;
+-    maintainers = with lib.maintainers; [ ];
+-    platforms = with lib.platforms; linux;
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 455235af8723..d65e053a20c0 100644
+index d65e053a20c0..b3abf143b6dd 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1483,6 +1483,7 @@ mapAliases ({
-   qcsxcad = libsForQt5.qcsxcad; # Added 2020-11-05
-   qtcreator-qt6 = throw "'qtcreator-qt6' has been renamed to/replaced by 'qtcreator', since qt5 version has been removed"; # Added 2023-07-25
-   qflipper = qFlipper; # Added 2022-02-11
-+  qmetro = throw "qmetro has been removed, because it does not support qt5 (well)"; # Added 2022-05-26
-   qmidiroute = throw "qmidiroute has been removed, because it was unmaintained upstream"; # Added 2022-05-26
-   qmk_firmware = throw "qmk_firmware has been removed because it was broken"; # Added 2021-04-02
-   qlandkartegt = throw "'qlandkartegt' has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2023-04-17
+@@ -1156,6 +1156,7 @@ mapAliases ({
+   ### N ###
+ 
+   namecoin = throw "namecoin GUI has been removed, because it depended on qt4"; # Added 2022-05-26
++  navipowm = throw "navipowm has been removed, because it was unmaintained upstream"; # Added 2022-05-26
+   ncdu_2 = ncdu; # Added 2022-07-22
+   nccl = throw "nccl has been renamed to cudaPackages.nccl"; # Added 2022-04-04
+   nccl_cudatoolkit_10 = throw "nccl_cudatoolkit_10 has been renamed to cudaPackages_10.nccl"; # Added 2022-04-04
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 657bf473cb40..e65f30c0544b 100644
+index e65f30c0544b..b6bcd3f2b7b2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -35124,8 +35124,6 @@ with pkgs;
+@@ -34559,8 +34559,6 @@ with pkgs;
  
-   qmplay2 = libsForQt5.callPackage ../applications/video/qmplay2 { };
+   nanorc = callPackage ../applications/editors/nano/nanorc { };
  
--  qmetro = callPackage ../applications/misc/qmetro { };
+-  navipowm = callPackage ../applications/misc/navipowm { };
 -
-   qmidiarp = callPackage ../applications/audio/qmidiarp { };
+   nc4nix = callPackage ../development/tools/nc4nix { };
  
-   qmidinet = libsForQt5.callPackage ../applications/audio/qmidinet { };
+   netbeans = callPackage ../applications/editors/netbeans {
