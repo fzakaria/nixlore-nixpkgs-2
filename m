@@ -1,35 +1,20 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.sanic-auth: disable failing test
-Date: Thu, 26 May 2022 17:37:33 +0000
-Message-ID: <174768.patch.8f2211f0c6d5@nixpkgs.nixlore.dev>
-In-Reply-To: <174768@nixpkgs.nixlore.dev>
-References: <174768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-22.05] nspr: 4.33 -> 4.34
+Date: Thu, 26 May 2022 17:37:43 +0000
+Message-ID: <174769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174768/commits/8f2211f0c6d5fe5ea501c53b32e2835e81fb481e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174769
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 664bd428bddba266190ada12a9f11f406f7df799)
----
- pkgs/development/python-modules/sanic-auth/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Bot-based backport to `staging-22.05`, triggered by a label in #174756.
 
-diff --git a/pkgs/development/python-modules/sanic-auth/default.nix b/pkgs/development/python-modules/sanic-auth/default.nix
-index c854017ae782..9e915dd66ed1 100644
---- a/pkgs/development/python-modules/sanic-auth/default.nix
-+++ b/pkgs/development/python-modules/sanic-auth/default.nix
-@@ -25,6 +25,11 @@ buildPythonPackage rec {
-     sanic-testing
-   ];
- 
-+  disabledTests = [
-+    # incompatible with sanic>=22.3.0
-+    "test_login_required"
-+  ];
-+
-   postPatch = ''
-     # Support for httpx>=0.20.0
-     substituteInPlace tests/test_auth.py \
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174769
+base-commit: fe2a9a8801c9eb0c4f52662fd6cb73852382538c
