@@ -1,24 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-louvain: fix test karate
-Date: Thu, 26 May 2022 22:46:08 +0000
-Message-ID: <174784.rc883136398@nixpkgs.nixlore.dev>
-In-Reply-To: <174784.rc883114738@nixpkgs.nixlore.dev>
-References: <174784@nixpkgs.nixlore.dev> <174784.rc883114738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Linux kernel updates 2022-05-25
+Date: Thu, 26 May 2022 22:46:38 +0000
+Message-ID: <174773.merged.1653605198@nixpkgs.nixlore.dev>
+In-Reply-To: <174773@nixpkgs.nixlore.dev>
+References: <174773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174784#discussion_r883136398
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174773
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-louvain/default.nix b/pkgs/development/python-modules/python-louvain/default.nix
-> @@ -13,10 +16,19 @@ buildPythonPackage rec {
->      sha256 = "sha256-t7ot9QAv0o0+54mklTK6rRH+ZI5PIRfPB5jnUgodpWs=";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://github.com/taynaud/python-louvain/pull/95/commits/c95d767e72f580cb15319fe08d72d87c9976640b.patch";
-
-done!
+Merged into master as b7c860d80b0b98084272a40ad12665370f5e8549.
