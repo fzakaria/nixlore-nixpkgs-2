@@ -1,15 +1,24 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: add option to disable systemd support
-Date: Thu, 26 May 2022 21:53:50 +0000
-Message-ID: <174774.c1139093863@nixpkgs.nixlore.dev>
-In-Reply-To: <174774@nixpkgs.nixlore.dev>
-References: <174774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-louvain: fix test karate
+Date: Thu, 26 May 2022 21:59:28 +0000
+Message-ID: <174784.rc883114738@nixpkgs.nixlore.dev>
+In-Reply-To: <174784.patch.22f3d34c933c@nixpkgs.nixlore.dev>
+References: <174784@nixpkgs.nixlore.dev> <174784.patch.22f3d34c933c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174774#issuecomment-1139093863
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174784#discussion_r883114738
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that this also disables hw discovery/hotplug via udev. If udev without systemd is something that is wanted to with pipewire, a separate dependency for just udev should be added. (I don't know how feasible such a setup is nowadays)
+> diff --git a/pkgs/development/python-modules/python-louvain/default.nix b/pkgs/development/python-modules/python-louvain/default.nix
+> @@ -13,10 +16,19 @@ buildPythonPackage rec {
+>      sha256 = "sha256-t7ot9QAv0o0+54mklTK6rRH+ZI5PIRfPB5jnUgodpWs=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/taynaud/python-louvain/pull/95/commits/c95d767e72f580cb15319fe08d72d87c9976640b.patch";
+
+Suggest giving this patch a `name = `
