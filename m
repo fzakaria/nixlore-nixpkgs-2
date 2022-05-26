@@ -1,41 +1,83 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.lomond: disable tornado_4 tests on python3.10
-Date: Thu, 26 May 2022 11:32:58 +0000
-Message-ID: <174717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.lomond: disable tornado_4 tests on python3.10
+Date: Thu, 26 May 2022 11:32:59 +0000
+Message-ID: <174717.patch.9c295d34e17a@nixpkgs.nixlore.dev>
+In-Reply-To: <174717@nixpkgs.nixlore.dev>
+References: <174717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174717/commits/9c295d34e17acb4b43a9bff6f427b6347db8a418
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 And organize a makeover for the package.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174717
-base-commit: e1f7051794a71db9f3e03067cf345e68f01c48ba
+ .../python-modules/lomond/default.nix         | 49 ++++++++++++++++---
+ 1 file changed, 42 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/lomond/default.nix b/pkgs/development/python-modules/lomond/default.nix
+index 3efe41e00797..f5bfef6a0a27 100644
+--- a/pkgs/development/python-modules/lomond/default.nix
++++ b/pkgs/development/python-modules/lomond/default.nix
+@@ -1,5 +1,18 @@
+-{ buildPythonPackage, freezegun, fetchFromGitHub, lib, pytestCheckHook
+-, pytest-mock, pytest-runner, six, tornado_4 }:
++{ buildPythonPackage
++, fetchFromGitHub
++, lib
++, pythonAtLeast
++, pythonOlder
++
++# runtime
++, six
++
++# tests
++, freezegun
++, pytest-mock
++, pytestCheckHook
++, tornado_4
++}:
+ 
+ buildPythonPackage rec {
+   pname = "lomond";
+@@ -12,11 +25,33 @@ buildPythonPackage rec {
+     sha256 = "0lydq0imala08wxdyg2iwhqa6gcdrn24ah14h91h2zcxjhjk4gv8";
+   };
+ 
+-  nativeBuildInputs = [ pytest-runner ];
+-  propagatedBuildInputs = [ six ];
+-  checkInputs = [ pytestCheckHook freezegun pytest-mock tornado_4 ];
+-  # Makes HTTP requests
+-  disabledTests = [ "test_proxy" "test_live" ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "'pytest-runner'" ""
++  '';
++
++  propagatedBuildInputs = [
++    six
++  ];
++
++  checkInputs = [
++    freezegun
++    pytest-mock
++    pytestCheckHook
++  ] ++ lib.optionals (pythonOlder "3.10") [
++    tornado_4
++  ];
++
++  disabledTests = [
++    # Makes HTTP requests
++    "test_proxy"
++    "test_live"
++  ];
++
++  disabledTestPaths = lib.optionals (pythonAtLeast "3.10") [
++    # requires tornado_4, which is not compatible with python3.10
++    "tests/test_integration.py"
++  ];
+ 
+   meta = with lib; {
+     description = "Websocket Client Library";
