@@ -1,13 +1,13 @@
-From: "bb2020" <bb2020@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] teleirc, nixos/teleirc: init
-Date: Wed, 25 May 2022 20:19:45 +0000
-Message-ID: <150771.rc882082088@nixpkgs.nixlore.dev>
+Date: Thu, 26 May 2022 13:09:37 +0000
+Message-ID: <150771.rc882652024@nixpkgs.nixlore.dev>
 In-Reply-To: <150771.rc882006088@nixpkgs.nixlore.dev>
 References: <150771@nixpkgs.nixlore.dev> <150771.rc882006088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150771#discussion_r882082088
-X-GitHub-Login: bb2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150771#discussion_r882652024
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    expected = ''
 > +      bar=null
 
-It shouldn't be removed or it won't be possible to format `types.nullOr` keys.
+Modules that rely on that would not configure the format to disallow `null`.
+
+A dynamic set of keys can also be achieved with `optionalAttrs`, `filterAttrs` and as is the case with `attrsOf`, `mkIf`.
+
+It's ok to add features later, so I consider this thread resolved.
