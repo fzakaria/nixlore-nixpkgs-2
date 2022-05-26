@@ -1,69 +1,19 @@
-From: "ajs124" <git@ajs124.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bind: remove broken configure flags
-Date: Thu, 26 May 2022 15:50:40 +0000
-Message-ID: <174755.patch.6a803b01aedd@nixpkgs.nixlore.dev>
-In-Reply-To: <174755@nixpkgs.nixlore.dev>
-References: <174755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pybtex-docutils: 1.0.1 -> 1.0.2
+Date: Thu, 26 May 2022 15:50:48 +0000
+Message-ID: <174682.r986433334@nixpkgs.nixlore.dev>
+In-Reply-To: <174682@nixpkgs.nixlore.dev>
+References: <174682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174755/commits/6a803b01aedd366a6a46eea6351cc91afb95de33
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174682#pullrequestreview-986433334
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-configure: WARNING: unrecognized options: --without-atf, --without-docbook-xsl, --without-idn, --without-idnlib, --with-randomdev, --with-ecdsa, --with-gost, --without-eddsa, --with-aes, --with-libcap
----
- pkgs/servers/dns/bind/default.nix | 23 ++---------------------
- 1 file changed, 2 insertions(+), 21 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
-index 7b56061a4aa8..b078b1ae2a83 100644
---- a/pkgs/servers/dns/bind/default.nix
-+++ b/pkgs/servers/dns/bind/default.nix
-@@ -1,9 +1,8 @@
- { config, stdenv, lib, fetchurl, fetchpatch
- , perl, pkg-config
- , libcap, libtool, libxml2, openssl, libuv, nghttp2, jemalloc
--, enableGSSAPI ? true, libkrb5
- , enablePython ? false, python3
--, enableSeccomp ? false, libseccomp
-+, enableGSSAPI ? true, libkrb5
- , buildPackages, nixosTests
- }:
- 
-@@ -25,7 +24,6 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ perl pkg-config ];
-   buildInputs = [ libtool libxml2 openssl libuv nghttp2 jemalloc ]
-     ++ lib.optional stdenv.isLinux libcap
--    ++ lib.optional enableSeccomp libseccomp
-     ++ lib.optional enableGSSAPI libkrb5
-     ++ lib.optional enablePython (python3.withPackages (ps: with ps; [ ply ]));
- 
-@@ -33,25 +31,8 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [
-     "--localstatedir=/var"
--    "--with-libtool"
--    (if enablePython then "--with-python" else "--without-python")
--    "--without-atf"
--    "--without-dlopen"
--    "--without-docbook-xsl"
--    "--without-idn"
--    "--without-idnlib"
-     "--without-lmdb"
--    "--without-libjson"
--    "--without-pkcs11"
--    "--without-purify"
--    "--with-randomdev=/dev/random"
--    "--with-ecdsa"
--    "--with-gost"
--    "--without-eddsa"
--    "--with-aes"
--  ] ++ lib.optional stdenv.isLinux "--with-libcap=${libcap.dev}"
--    ++ lib.optional enableSeccomp "--enable-seccomp"
--    ++ lib.optional enableGSSAPI "--with-gssapi=${libkrb5.dev}/bin/krb5-config"
-+  ] ++ lib.optional enableGSSAPI "--with-gssapi=${libkrb5.dev}/bin/krb5-config"
-     ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "BUILD_CC=$(CC_FOR_BUILD)";
- 
-   postInstall = ''
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
