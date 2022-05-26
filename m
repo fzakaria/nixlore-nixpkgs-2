@@ -1,224 +1,148 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/64] flatcam: 8.5 -> unstable-2022-02-02
-Date: Thu, 26 May 2022 00:17:25 +0000
-Message-ID: <174634.patch.85d2adb0cda2@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/64] texmacs: remove darwin version, because it depends on qt4
+Date: Thu, 26 May 2022 00:17:26 +0000
+Message-ID: <174634.patch.173409fbc9fc@nixpkgs.nixlore.dev>
 In-Reply-To: <174634@nixpkgs.nixlore.dev>
 References: <174634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/85d2adb0cda26fb677f20573d56355b3b6aa7c04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/173409fbc9fc264d6f923798d99255e901e5c710
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qt4 -> qt5
+and hasn't been updated since it was added to nixpkgs
 ---
- .../science/electronics/flatcam/default.nix   | 141 +++++++++---------
- .../science/electronics/flatcam/release.patch |  13 --
- pkgs/top-level/all-packages.nix               |   2 +-
- 3 files changed, 75 insertions(+), 81 deletions(-)
- delete mode 100644 pkgs/applications/science/electronics/flatcam/release.patch
+ pkgs/applications/editors/texmacs/darwin.nix  | 60 -------------------
+ .../applications/editors/texmacs/darwin.patch | 29 ---------
+ pkgs/top-level/all-packages.nix               | 13 ++--
+ 3 files changed, 4 insertions(+), 98 deletions(-)
+ delete mode 100644 pkgs/applications/editors/texmacs/darwin.nix
+ delete mode 100644 pkgs/applications/editors/texmacs/darwin.patch
 
-diff --git a/pkgs/applications/science/electronics/flatcam/default.nix b/pkgs/applications/science/electronics/flatcam/default.nix
-index 169130b41010..5332eb291d6f 100644
---- a/pkgs/applications/science/electronics/flatcam/default.nix
-+++ b/pkgs/applications/science/electronics/flatcam/default.nix
-@@ -1,91 +1,98 @@
- { lib
--, stdenv
--, python3
--, fetchPypi
- , fetchFromBitbucket
--, fetchpatch
--, substituteAll
--, geos
-+, buildPythonApplication
-+, pyqt5
-+, matplotlib
-+, numpy
-+, cycler
-+, python-dateutil
-+, kiwisolver
-+, six
-+, setuptools
-+, dill
-+, Rtree
-+, pyopengl
-+, vispy
-+, ortools
-+, svg-path
-+, simplejson
-+, shapely
-+, freetype-py
-+, fonttools
-+, rasterio
-+, lxml
-+, ezdxf
-+, qrcode
-+, reportlab
-+, svglib
-+, gdal
-+, pyserial
-+, python3
- }:
- 
+diff --git a/pkgs/applications/editors/texmacs/darwin.nix b/pkgs/applications/editors/texmacs/darwin.nix
+deleted file mode 100644
+index 8c74d8c5c8f2..000000000000
+--- a/pkgs/applications/editors/texmacs/darwin.nix
++++ /dev/null
+@@ -1,60 +0,0 @@
+-{ lib, stdenv, callPackage, fetchurl,
+-  guile_1_8, qt4, zlib, freetype, CoreFoundation, Cocoa, gettext, libiconv, ghostscript,
+-  tex ? null,
+-  aspell ? null,
+-  netpbm ? null,
+-  imagemagick ? null,
+-  extraFonts ? false,
+-  chineseFonts ? false,
+-  japaneseFonts ? false,
+-  koreanFonts ? false }:
 -let
--  python = python3.override {
--    packageOverrides = self: super: {
--      shapely = super.shapely.overridePythonAttrs (old: rec {
--        version = "1.8.4";
--
--        src = fetchPypi {
--          pname = "Shapely";
--          inherit version;
--          hash = "sha256-oZXlHKr6IYKR8suqP+9p/TNTyT7EtlsqRyLEz0DDGYw=";
--        };
--
--        # Environment variable used in shapely/_buildcfg.py
--        GEOS_LIBRARY_PATH = "${geos}/lib/libgeos_c${stdenv.hostPlatform.extensions.sharedLibrary}";
--
--        patches = [
--          # Patch to search form GOES .so/.dylib files in a Nix-aware way
--          (substituteAll {
--            src = ./shapely-library-paths.patch;
--            libgeos_c = GEOS_LIBRARY_PATH;
--            libc = lib.optionalString (!stdenv.isDarwin) "${stdenv.cc.libc}/lib/libc${stdenv.hostPlatform.extensions.sharedLibrary}.6";
--          })
--        ];
--
--        postPatch = ''
--          substituteInPlace pyproject.toml \
--            --replace 'setuptools<64' 'setuptools'
--        '';
--      });
--    };
+-  version = "1.99.4";
+-  common = callPackage ./common.nix {
+-    inherit tex extraFonts chineseFonts japaneseFonts koreanFonts;
 -  };
 -in
--python.pkgs.buildPythonApplication rec {
-+buildPythonApplication rec {
-   pname = "flatcam";
--  version = "8.5";
-+  version = "unstable-2022-02-02";
- 
-   src = fetchFromBitbucket {
-     owner = "jpcgt";
-     repo = pname;
--    rev = "533afd6a1772857cb633c011b5e0a15b60b1e92e"; # 8.5 with Red Hat packaging.
--    sha256 = "199kiiml18k34z1zhk2hbhibphmnv0kb11kxiajq52alps0mjb3m";
-+    rev = "ebf5cb9e3094362c4b0774a54cf119559c02211d"; # beta branch as of 2022-02-02
-+    hash = "sha256-QKkBPEM+HVYmSZ83b4JRmOmCMp7C3EUqbJKPqUXMiKE=";
-   };
- 
--  propagatedBuildInputs = with python.pkgs; [
-+  format = "other";
-+
-+  dontBuild = true;
-+
-+  propagatedBuildInputs = [
-+    pyqt5
-     matplotlib
-     numpy
--    packaging
--    pyqt4
--    rtree
--    scipy
--    setuptools
--    shapely
--    simplejson
-+    cycler
-+    python-dateutil
-+    kiwisolver
-     six
-+    setuptools
-+    dill
-+    Rtree
-+    pyopengl
-+    vispy
-+    ortools
-     svg-path
-+    simplejson
-+    shapely
-+    freetype-py
-+    fonttools
-+    rasterio
-+    lxml
-+    ezdxf
-+    qrcode
-+    reportlab
-+    svglib
-+    gdal
-+    pyserial
-   ];
- 
--  packaging_fix_pull_request_patch = fetchpatch {
--    name = "packaging_fix_pull_request.patch";
--    url = "https://bitbucket.org/trepetti/flatcam/commits/5591ed889d1f48a5190fe237b562cb932cb5876c/raw";
--    sha256 = "19rhjdrf1n1q29cgpcry6pl2kl90zq0d613hhkwdir9bhq5bkknp";
+-stdenv.mkDerivation {
+-  pname = "TeXmacs";
+-  inherit version;
+-
+-  src= fetchurl {
+-    url = "http://www.texmacs.org/Download/ftp/tmftp/source/TeXmacs-${version}-src.tar.gz";
+-    sha256 = "1z8sj0xd1ncbl7ipzfsib6lmc7ahgvmiw61ln5zxm2l88jf7qc1a";
 -  };
-+  preInstall = ''
-+    patchShebangs .
- 
--  patches = [
--    packaging_fix_pull_request_patch
--    ./release.patch
--  ];
-+    sed -i "s|/usr/local/bin|$out/bin|" Makefile
- 
--  postPatch = ''
--    substituteInPlace setup.py --replace "'shapely>=1.3'" "'shapely>=1.3',"
-+    mkdir -p $out/share/{flatcam,applications}
-+    mkdir -p $out/bin
-   '';
- 
--  # Only non-GUI tests can be run deterministically in the Nix build environment.
--  checkPhase = ''
--    python -m unittest tests.test_excellon
--    python -m unittest tests.test_gerber_buffer
--    python -m unittest tests.test_paint
--    python -m unittest tests.test_pathconnect
-+  installFlags = [
-+    "USER_ID=0"
-+    "LOCAL_PATH=/build/source/."
-+    "INSTALL_PATH=${placeholder "out"}/share/flatcam"
-+    "APPS_PATH=${placeholder "out"}/share/applications"
-+  ];
-+
-+  postInstall = ''
-+    sed -i "s|python3|${python3.withPackages (_: propagatedBuildInputs)}/bin/python3|" $out/bin/flatcam-beta
-+    mv $out/bin/flatcam{-beta,}
-   '';
- 
-   meta = with lib; {
-diff --git a/pkgs/applications/science/electronics/flatcam/release.patch b/pkgs/applications/science/electronics/flatcam/release.patch
+-
+-  patches = [ ./darwin.patch ];
+-
+-  buildInputs = [ guile_1_8.dev qt4 freetype CoreFoundation Cocoa gettext libiconv ghostscript ];
+-
+-  GUILE_CPPFLAGS="-D_THREAD_SAFE -I${guile_1_8.dev}/include -I${guile_1_8.dev}/include/guile ";
+-
+-  NIX_LDFLAGS="${zlib}/lib/libz.dylib";
+-
+-  buildPhase = ''
+-    substituteInPlace Makefile \
+-      --replace 'find -d $(MACOS_PACKAGE_TEXMACS)' 'find $(MACOS_PACKAGE_TEXMACS) -depth' \
+-      --replace '$(MACOS_PACKAGE_SRC)/bundle-libs.sh' 'true'
+-    make MACOS_BUNDLE
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/Applications
+-    cp -R ../distr/TeXmacs-${version}.app $out/Applications
+-  '';
+-
+-  inherit (common) postPatch;
+-
+-  postInstall = "wrapProgram $out/Applications/TeXmacs-${version}/Contents/MacOS/TeXmacs --suffix PATH : " +
+-    "${ghostscript}/bin:" +
+-    (lib.optionalString (aspell != null) "${aspell}/bin:") +
+-    (lib.optionalString (tex != null) "${tex}/bin:") +
+-    (lib.optionalString (netpbm != null) "${lib.getBin netpbm}/bin:") +
+-    (lib.optionalString (imagemagick != null) "${imagemagick}/bin:");
+-
+-  enableParallelBuilding = true;
+-
+-  meta = common.meta // {
+-    platforms = lib.platforms.darwin;
+-  };
+-}
+diff --git a/pkgs/applications/editors/texmacs/darwin.patch b/pkgs/applications/editors/texmacs/darwin.patch
 deleted file mode 100644
-index 945228e35bab..000000000000
---- a/pkgs/applications/science/electronics/flatcam/release.patch
+index 2cb33fbbef30..000000000000
+--- a/pkgs/applications/editors/texmacs/darwin.patch
 +++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/FlatCAMVersion.py b/FlatCAMVersion.py
--index ba9e04a5..2c64d5a6 100644
----- a/FlatCAMVersion.py
--+++ b/FlatCAMVersion.py
--@@ -16,7 +16,7 @@ version = {
--     "number": 8.5,
--     "date": (2016, 7, 1),  # Year, Month, Day
--     "name": None,
---    "release": False,
--+    "release": True,
-- }
+@@ -1,29 +0,0 @@
+---- a/configure
+-+++ b/configure
+-@@ -7461,7 +7461,7 @@ $as_echo "final adjustments for cygwin host" >&6; }
+-     CONFIG_QTPIPES="yes"
+-     CONFIG_CXXFLAGS="-I${prefix}/include"
+-     CONFIG_BSHARED=""
+--    CONFIG_BFLAGS="-framework Cocoa -framework IOKit"
+-+    CONFIG_BFLAGS="-framework Cocoa -framework IOKit -framework CoreFoundation"
+-     CONFIG_BPATH=""
+-     CONFIG_SO="dylib"
+-     CONFIG_LIB_PATH="DYLD_LIBRARY_PATH"
+-@@ -8281,6 +8281,7 @@ _ASEOF
+-   if $QMAKE ${additional_qmake_flags} ; then :; else
+-     as_fn_error $? "Calling $QMAKE failed." "$LINENO" 5
+-   fi
+-+  echo "QMAKE_MACOSX_DEPLOYMENT_TARGET = 10.10" >> $pro_file
+-   # Try to compile a simple Qt app.
+-   { $as_echo "$as_me:${as_lineno-$LINENO}: checking whether we can build a simple Qt app" >&5
+- $as_echo_n "checking whether we can build a simple Qt app... " >&6; }
+---- a/src/Plugins/Unix/unix_sys_utils.cpp
+-+++ b/src/Plugins/Unix/unix_sys_utils.cpp
+-@@ -17,6 +17,7 @@
+- #include <spawn.h>
+- #include <unistd.h>
+- #include <sys/wait.h>
+-+#include <pthread.h>
 - 
-- 
+- // for thread safe strings
+- #include <string>
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 41cb855c79f8..6fb915896572 100644
+index 6fb915896572..6ef4e31f9826 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -39961,7 +39961,7 @@ with pkgs;
+@@ -13769,15 +13769,10 @@ with pkgs;
  
-   diylc = callPackage ../applications/science/electronics/diylc { };
+   tewisay = callPackage ../tools/misc/tewisay { };
  
--  flatcam = callPackage ../applications/science/electronics/flatcam { };
-+  flatcam = python3.pkgs.callPackage ../applications/science/electronics/flatcam { };
+-  texmacs = if stdenv.isDarwin
+-    then callPackage ../applications/editors/texmacs/darwin.nix {
+-      inherit (darwin.apple_sdk.frameworks) CoreFoundation Cocoa;
+-      tex = texlive.combined.scheme-small;
+-      extraFonts = true;
+-    } else libsForQt5.callPackage ../applications/editors/texmacs {
+-      tex = texlive.combined.scheme-small;
+-      extraFonts = true;
+-    };
++  texmacs = libsForQt5.callPackage ../applications/editors/texmacs {
++    tex = texlive.combined.scheme-small;
++    extraFonts = true;
++  };
  
-   flopoco = callPackage ../applications/science/electronics/flopoco { };
+   texmaker = libsForQt5.callPackage ../applications/editors/texmaker { };
  
