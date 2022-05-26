@@ -1,15 +1,15 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ZTS: init zfs test suite nixos tests (WIP)
-Date: Thu, 26 May 2022 17:32:36 +0000
-Message-ID: <110873.c1138831343@nixpkgs.nixlore.dev>
+Date: Thu, 26 May 2022 17:33:13 +0000
+Message-ID: <110873.c1138832803@nixpkgs.nixlore.dev>
 In-Reply-To: <110873@nixpkgs.nixlore.dev>
 References: <110873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110873#issuecomment-1138831343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110873#issuecomment-1138832803
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test zfs
+@ofborg build zfs
