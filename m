@@ -1,15 +1,16 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-table-extra: 5.0.9 -> 5.0.10
-Date: Thu, 26 May 2022 13:13:59 +0000
-Message-ID: <174635.merged.1653570839@nixpkgs.nixlore.dev>
-In-Reply-To: <174635@nixpkgs.nixlore.dev>
-References: <174635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zsh: 5.8.1 -> 5.9 && add artturin to maintainers
+Date: Thu, 26 May 2022 13:17:00 +0000
+Message-ID: <174721.c1138566566@nixpkgs.nixlore.dev>
+In-Reply-To: <174721@nixpkgs.nixlore.dev>
+References: <174721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174635
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174721#issuecomment-1138566566
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 218688f9d48abf1e71b3e857907161729806252c.
+Builds fine here, but then in the $out/bin there's two zsh executables `zsh-5.9` and `zsh`, both are identical.
+Do you think we could link one of them to the other?
