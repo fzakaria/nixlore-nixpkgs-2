@@ -1,132 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python310Packages.pymc3: 3.11.5 -> unstable-2022-05-23
-Date: Thu, 26 May 2022 12:03:24 +0000
-Message-ID: <174720.patch.e55dfef92059@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python39Packages.numpyro: remove whitespace
+Date: Thu, 26 May 2022 12:03:25 +0000
+Message-ID: <174720.patch.2675b0e23de1@nixpkgs.nixlore.dev>
 In-Reply-To: <174720@nixpkgs.nixlore.dev>
 References: <174720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174720/commits/e55dfef9205997a60d44487dd9ed14206011ab16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174720/commits/2675b0e23de175d523e94cfcb765d36e6dab2cdf
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pymc3/default.nix          | 82 +++++++++----------
- 1 file changed, 37 insertions(+), 45 deletions(-)
+ pkgs/development/python-modules/numpyro/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pymc3/default.nix b/pkgs/development/python-modules/pymc3/default.nix
-index 54a12481e116..1d31188c9c89 100644
---- a/pkgs/development/python-modules/pymc3/default.nix
-+++ b/pkgs/development/python-modules/pymc3/default.nix
-@@ -1,72 +1,64 @@
- { lib
--, fetchPypi
-+, aeppl
-+, aesara
-+, arviz
- , buildPythonPackage
--, pythonOlder
--, theano-pymc
--, pandas
--, patsy
--, joblib
- , cachetools
--, tqdm
--, six
--, h5py
--, arviz
--, packaging
--, pytest
--, nose
--, parameterized
-+, cloudpickle
- , fastprogress
-+, fetchFromGitHub
-+, numpy
-+, pythonOlder
-+, scipy
- , typing-extensions
--, dill
--, semver
- }:
- 
- buildPythonPackage rec {
-   pname = "pymc3";
--  version = "3.11.5";
--  disabled = pythonOlder "3.5";
-+  version = "unstable-2022-05-23";
-+  format = "setuptools";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "sha256-M0HLvZYpCROLfV6+TtfP7in0Cy/nyt64iLOda7wXE4w=";
--  };
-+  disabled = pythonOlder "3.7";
- 
--  # No need for coverage stats in Nix builds
--  postPatch = ''
--    substituteInPlace setup.py --replace ", 'pytest-cov'" ""
--  '';
-+  src = fetchFromGitHub {
-+    owner = "pymc-devs";
-+    repo = "pymc3";
-+    rev = "b5a5b569779673914c9420c1cc0135b118505ff5";
-+    hash = "sha256-vkIFwdjX2Rex8oqscVMP4xh0K4bjmN/RL7aQmOI//Dw=";
-+  };
- 
-   propagatedBuildInputs = [
--    pandas
--    patsy
--    joblib
--    tqdm
--    six
--    h5py
-+    aeppl
-+    aesara
-     arviz
--    packaging
-+    cachetools
-+    cloudpickle
-     fastprogress
-+    numpy
-+    scipy
-     typing-extensions
--    dill
--    theano-pymc
--    cachetools
--    semver
+diff --git a/pkgs/development/python-modules/numpyro/default.nix b/pkgs/development/python-modules/numpyro/default.nix
+index addaac34fd8c..d9a1273c33e9 100644
+--- a/pkgs/development/python-modules/numpyro/default.nix
++++ b/pkgs/development/python-modules/numpyro/default.nix
+@@ -48,7 +48,7 @@ buildPythonPackage rec {
+     "test_hpdi"
+     "test_kl_univariate"
+     "test_mean_var"
+-    # Tests want to download data 
++    # Tests want to download data
+     "data_load"
+     "test_jsb_chorales"
    ];
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace ', "pytest-cov"' ""
-+    substituteInPlace requirements.txt \
-+      --replace "aesara==2.6.2" "aesara" \
-+      --replace "aeppl==0.0.28" "aeppl"
-+  '';
-+
-   # The test suite is computationally intensive and test failures are not
-   # indicative for package usability hence tests are disabled by default.
-   doCheck = false;
--  pythonImportsCheck = [ "pymc3" ];
- 
--  # For some reason tests are run as a part of the *install* phase if enabled.
--  # Theano writes compiled code to ~/.theano hence we set $HOME.
--  preInstall = "export HOME=$(mktemp -d)";
--  postInstall = "rm -rf $HOME";
-+  pythonImportsCheck = [
-+    "pymc"
-+  ];
- 
--  meta = {
-+  meta = with lib; {
-     description = "Bayesian estimation, particularly using Markov chain Monte Carlo (MCMC)";
-     homepage = "https://github.com/pymc-devs/pymc3";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ nidabdella ];
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ nidabdella ];
-   };
- }
