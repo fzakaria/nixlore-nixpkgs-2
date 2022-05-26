@@ -1,15 +1,27 @@
 From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_magic-wormhole-rs:_0.3.0_=E2=86=92_0.5.0?=
-Date: Thu, 26 May 2022 01:59:47 +0000
-Message-ID: <174628.c1138062006@nixpkgs.nixlore.dev>
-In-Reply-To: <174628@nixpkgs.nixlore.dev>
-References: <174628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] packwiz: init
+Date: Thu, 26 May 2022 02:01:03 +0000
+Message-ID: <174591.rc882251594@nixpkgs.nixlore.dev>
+In-Reply-To: <174591.patch.9687b5e62e91@nixpkgs.nixlore.dev>
+References: <174591@nixpkgs.nixlore.dev> <174591.patch.9687b5e62e91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174628#issuecomment-1138062006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174591#discussion_r882251594
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/pull/174626
+> diff --git a/pkgs/tools/games/minecraft/packwiz/default.nix b/pkgs/tools/games/minecraft/packwiz/default.nix
+> @@ -0,0 +1,20 @@
+> +{ lib
+> +, buildGo118Module
+> +, fetchFromGitHub
+> +}:
+> +buildGo118Module rec {
+
+```suggestion
+}:
+
+buildGo118Module rec {
+```
