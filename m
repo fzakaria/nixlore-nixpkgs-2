@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "seb314" <seb314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] leocad: 21.03 -> 21.06 + library update + povray functionality
-Date: Wed, 25 May 2022 21:38:21 +0000
-Message-ID: <140814.rc882136487@nixpkgs.nixlore.dev>
-In-Reply-To: <140814.rc881051280@nixpkgs.nixlore.dev>
-References: <140814@nixpkgs.nixlore.dev> <140814.rc881051280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard: non-invasive fix for permanent disconnects on unstable network (e.g. laptops) from dyndns endpoints
+Date: Thu, 26 May 2022 15:40:33 +0000
+Message-ID: <140890.c1138714385@nixpkgs.nixlore.dev>
+In-Reply-To: <140890@nixpkgs.nixlore.dev>
+References: <140890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140814#discussion_r882136487
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140890#issuecomment-1138714385
+X-GitHub-Login: seb314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/leocad/default.nix b/pkgs/applications/graphics/leocad/default.nix
-> @@ -14,26 +15,34 @@ set the variable LEOCAD_LIB=/path/to/libs/ or use option -l /path/to/libs/
-> [...]
->  
-> +  propagatedBuildInputs = [ povray ];
-> +
-> +  patches = [ ./6e7dd2c7-povray.patch ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace qt/lc_renderdialog.cpp --replace "@@NIX_POVRAY_PATH@@" "${povray}/bin/povray"
-> +  '';
+@[zarelit](https://github.com/zarelit) thanks for the review!
 
-Please also remove the hash from the patch file
+Is there anything that can be done or improved about this PR that would improve the chances of it getting merged?
