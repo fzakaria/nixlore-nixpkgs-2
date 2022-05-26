@@ -1,10 +1,12 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mariadb/texlive: Lowercase nixos.org
-Date: Thu, 26 May 2022 10:28:33 +0000
-Message-ID: <174707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mariadb/texlive: Lowercase nixos.org
+Date: Thu, 26 May 2022 10:28:34 +0000
+Message-ID: <174707.patch.21de888352eb@nixpkgs.nixlore.dev>
+In-Reply-To: <174707@nixpkgs.nixlore.dev>
+References: <174707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174707/commits/21de888352eb79b819c701c051a20ceecf9adacb
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,31 +14,34 @@ Content-Transfer-Encoding: 8bit
 
 Capitalized URLs look weird and this makes the two URLs in line with the
 last remaining NixOS.org at https://github.com/NixOS/nixpkgs/pull/169046
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174707
-base-commit: e1f7051794a71db9f3e03067cf345e68f01c48ba
+ pkgs/servers/sql/mariadb/default.nix       | 2 +-
+ pkgs/tools/typesetting/tex/texlive/bin.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index 50989a42e3e3..71b638b9ab8c 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -60,7 +60,7 @@ commonOptions = packageSettings: rec { # attributes common to both builds
+ 
+   cmakeFlags = [
+     "-DBUILD_CONFIG=mysql_release"
+-    "-DMANUFACTURER=NixOS.org"
++    "-DMANUFACTURER=nixos.org"
+     "-DDEFAULT_CHARSET=utf8mb4"
+     "-DDEFAULT_COLLATION=utf8mb4_unicode_ci"
+     "-DSECURITY_HARDENED=ON"
+diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+index 2827f808678d..4b278c12a3f8 100644
+--- a/pkgs/tools/typesetting/tex/texlive/bin.nix
++++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
+@@ -33,7 +33,7 @@ let
+     '';
+ 
+     configureFlags = [
+-      "--with-banner-add=/NixOS.org"
++      "--with-banner-add=/nixos.org"
+       "--disable-missing" "--disable-native-texlive-build"
+       "--enable-shared" # "--enable-cxx-runtime-hack" # static runtime
+       "--enable-tex-synctex"
