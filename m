@@ -1,78 +1,49 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gecode_3: fix on darwin using same patch as gecode_6
-Date: Thu, 26 May 2022 23:07:50 +0000
-Message-ID: <174818.patch.dd41e3832af9@nixpkgs.nixlore.dev>
-In-Reply-To: <174818@nixpkgs.nixlore.dev>
-References: <174818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.webcolors: 1.11.1 -> 1.12
+Date: Thu, 26 May 2022 23:15:11 +0000
+Message-ID: <174814.c1139135183@nixpkgs.nixlore.dev>
+In-Reply-To: <174814@nixpkgs.nixlore.dev>
+References: <174814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174818/commits/dd41e3832af963dc7f6f2b579e8d64ed5f33990f
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174814#issuecomment-1139135183
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gecode/3.nix               | 11 ++++++++++-
- pkgs/development/libraries/gecode/default.nix         |  7 +------
- .../gecode/fix-const-weights-clang-patch.nix          |  7 +++++++
- 3 files changed, 18 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/development/libraries/gecode/fix-const-weights-clang-patch.nix
+Result of `nixpkgs-review pr 174814` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/gecode/3.nix b/pkgs/development/libraries/gecode/3.nix
-index 3cf5d590fa83..36c7120ac609 100644
---- a/pkgs/development/libraries/gecode/3.nix
-+++ b/pkgs/development/libraries/gecode/3.nix
-@@ -1,4 +1,9 @@
--{ lib, stdenv, fetchurl, perl }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, fetchpatch
-+, perl
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "gecode";
-@@ -9,6 +14,10 @@ stdenv.mkDerivation rec {
-     sha256 = "0k45jas6p3cyldgyir1314ja3174sayn2h2ly3z9b4dl3368pk77";
-   };
- 
-+  patches = [
-+    (import ./fix-const-weights-clang-patch.nix fetchpatch)
-+  ];
-+
-   nativeBuildInputs = [ perl ];
- 
-   preConfigure = "patchShebangs configure";
-diff --git a/pkgs/development/libraries/gecode/default.nix b/pkgs/development/libraries/gecode/default.nix
-index fe13c893480c..57bac2295139 100644
---- a/pkgs/development/libraries/gecode/default.nix
-+++ b/pkgs/development/libraries/gecode/default.nix
-@@ -23,12 +23,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   patches = [
--    # https://github.com/Gecode/gecode/pull/74
--    (fetchpatch {
--      name = "fix-const-weights-clang.patch";
--      url = "https://github.com/Gecode/gecode/commit/c810c96b1ce5d3692e93439f76c4fa7d3daf9fbb.patch";
--      sha256 = "0270msm22q5g5sqbdh8kmrihlxnnxqrxszk9a49hdxd72736p4fc";
--    })
-+    (import ./fix-const-weights-clang-patch.nix fetchpatch)
-   ];
- 
-   enableParallelBuilding = true;
-diff --git a/pkgs/development/libraries/gecode/fix-const-weights-clang-patch.nix b/pkgs/development/libraries/gecode/fix-const-weights-clang-patch.nix
-new file mode 100644
-index 000000000000..77160283afee
---- /dev/null
-+++ b/pkgs/development/libraries/gecode/fix-const-weights-clang-patch.nix
-@@ -0,0 +1,7 @@
-+fetchpatch:
-+# https://github.com/Gecode/gecode/pull/74
-+(fetchpatch {
-+  name = "fix-const-weights-clang.patch";
-+  url = "https://github.com/Gecode/gecode/commit/c810c96b1ce5d3692e93439f76c4fa7d3daf9fbb.patch";
-+  sha256 = "0270msm22q5g5sqbdh8kmrihlxnnxqrxszk9a49hdxd72736p4fc";
-+})
+  2 packages failed to build:
+
+- python310Packages.bravado-core
+- python39Packages.bravado-core
+
+  26 packages built:
+
+- actdiag (python39Packages.actdiag)
+- asciidoc-full-with-plugins
+- blockdiag (python39Packages.blockdiag)
+- home-assistant-component-tests.flux_led
+- nwdiag (python39Packages.nwdiag)
+- powerdns-admin
+- python310Packages.actdiag
+- python310Packages.blockdiag
+- python310Packages.flux-led
+- python310Packages.nwdiag
+- python310Packages.seqdiag
+- python310Packages.sphinxcontrib-actdiag
+- python310Packages.sphinxcontrib-blockdiag
+- python310Packages.sphinxcontrib-nwdiag
+- python310Packages.sphinxcontrib-seqdiag
+- python310Packages.tikzplotlib
+- python310Packages.webcolors
+- python39Packages.flux-led
+- seqdiag (python39Packages.seqdiag)
+- python39Packages.sphinxcontrib-actdiag
+- python39Packages.sphinxcontrib-blockdiag
+- python39Packages.sphinxcontrib-nwdiag
+- python39Packages.sphinxcontrib-seqdiag
+- python39Packages.tikzplotlib
+- python39Packages.webcolors
+- weechatScripts.weechat-matrix
