@@ -1,31 +1,15 @@
-From: "midchildan" <git@midchildan.org>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] xkcd-font: add comment
-Date: Thu, 26 May 2022 18:08:20 +0000
-Message-ID: <174776.patch.05e4997ae977@nixpkgs.nixlore.dev>
-In-Reply-To: <174776@nixpkgs.nixlore.dev>
-References: <174776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pot: fix build on darwin
+Date: Thu, 26 May 2022 18:14:31 +0000
+Message-ID: <174617.merged.1653588871@nixpkgs.nixlore.dev>
+In-Reply-To: <174617@nixpkgs.nixlore.dev>
+References: <174617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174776/commits/05e4997ae97743d7fa096134d620aff4290ab7c8
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174617
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/xkcd-font/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/data/fonts/xkcd-font/default.nix b/pkgs/data/fonts/xkcd-font/default.nix
-index 27566e123d33..af79e7f1d8f1 100644
---- a/pkgs/data/fonts/xkcd-font/default.nix
-+++ b/pkgs/data/fonts/xkcd-font/default.nix
-@@ -15,6 +15,8 @@ in fetchFromGitHub {
- 
-     install -Dm444 -t $out/share/fonts/opentype/ xkcd/build/xkcd.otf
-     install -Dm444 -t $out/share/fonts/truetype/ xkcd-script/font/xkcd-script.ttf
-+
-+    # remove unrelated files
-     for f in * .*; do
-       case "$f" in
-         share|.|..) ;;
+Merged into master as 94f5552fffaed07a94f192afef814095cb0474e1.
