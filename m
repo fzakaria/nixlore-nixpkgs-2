@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qjson: qt4 -> qt5, clementine: build without qt4 & remove libechonest
-Date: Thu, 26 May 2022 14:38:09 +0000
-Message-ID: <174646.r986321289@nixpkgs.nixlore.dev>
-In-Reply-To: <174646@nixpkgs.nixlore.dev>
-References: <174646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fselect: 0.8.0 -> 0.8.1
+Date: Thu, 26 May 2022 14:40:18 +0000
+Message-ID: <174681.merged.1653576018@nixpkgs.nixlore.dev>
+In-Reply-To: <174681@nixpkgs.nixlore.dev>
+References: <174681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174646#pullrequestreview-986321289
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174681
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as f92a357cb194a8692fca7185611f07dc41e11fbe.
