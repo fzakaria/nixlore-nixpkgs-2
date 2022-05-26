@@ -1,21 +1,41 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] libreoffice: add update script and 7.2.5 -> 7.3.3
+Subject: [PATCH 0/2] open-vm-tools: 12.0.0 -> 12.0.5
 Date: Thu, 26 May 2022 14:33:11 +0000
-Message-ID: <174578.c1138644273@nixpkgs.nixlore.dev>
-In-Reply-To: <174578@nixpkgs.nixlore.dev>
-References: <174578@nixpkgs.nixlore.dev>
+Message-ID: <174744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174578#issuecomment-1138644273
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174744
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up to the discussion here https://github.com/NixOS/nixos-search/issues/485:
+###### Description of changes
 
-Is there any downside if we rename this to libreoffice-darwin in all-packages.nix because this derivation is completely different from the linux one?
+https://github.com/vmware/open-vm-tools/blob/stable-12.0.5/ReleaseNotes.md
 
-The advantage would be a clear separation and visibility on https://search.nixos.org/packages.
+###### Things done
 
-Edit: I tried it out and decided against it because creating a separate darwin name for each derivation does not scale well. Besides, the visibility on https://search.nixos.org/packages can be achieved with a shared meta attribute while keeping the name libreoffice.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174744
+base-commit: 23684fc690d0c600a0fbcf2fc43a3ce4e77b808c
