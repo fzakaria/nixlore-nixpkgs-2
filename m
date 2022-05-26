@@ -1,101 +1,176 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python39Packages.numpyro: init at 0.9.2
-Date: Thu, 26 May 2022 12:03:22 +0000
-Message-ID: <174720.patch.68f5159e308d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python39Packages.arviz: refactor
+Date: Thu, 26 May 2022 12:03:23 +0000
+Message-ID: <174720.patch.97b7f3bc1ad1@nixpkgs.nixlore.dev>
 In-Reply-To: <174720@nixpkgs.nixlore.dev>
 References: <174720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174720/commits/68f5159e308deeea3da8ee060d8b1af7941ccf16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174720/commits/97b7f3bc1ad168e5a7bf36efd0e6a1c1e8ca05c4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/numpyro/default.nix        | 62 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/numpyro/default.nix
+ .../python-modules/arviz/default.nix          | 112 +++++++++---------
+ 1 file changed, 56 insertions(+), 56 deletions(-)
 
-diff --git a/pkgs/development/python-modules/numpyro/default.nix b/pkgs/development/python-modules/numpyro/default.nix
-new file mode 100644
-index 000000000000..addaac34fd8c
---- /dev/null
-+++ b/pkgs/development/python-modules/numpyro/default.nix
-@@ -0,0 +1,62 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, jax
-+, jaxlib
-+, multipledispatch
-+, numpy
+diff --git a/pkgs/development/python-modules/arviz/default.nix b/pkgs/development/python-modules/arviz/default.nix
+index 82fa11897b04..4b5ed5ca687b 100644
+--- a/pkgs/development/python-modules/arviz/default.nix
++++ b/pkgs/development/python-modules/arviz/default.nix
+@@ -9,97 +9,97 @@
+ , numpy
+ , pandas
+ , pytest
++, setuptools
+ , cloudpickle
 +, pytestCheckHook
+ , scipy
+-, setuptools
++, packaging
+ , typing-extensions
+-# , tensorflow-probability (incompatible version)
 +, pythonOlder
-+, tqdm
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "numpyro";
-+  version = "0.9.2";
+ , xarray
++, xarray-einstats
+ , zarr
+ , h5py
+-#, pymc3 (broken)
+-#, pyro-ppl (broken)
+-#, pystan (not packaged)
+-#, numpyro (not packaged)
++, jaxlib
++, torchvision
++, jax
++  # , pymc3 (circular dependency)
++, pyro-ppl
++  #, pystan (not packaged)
++, numpyro
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "arviz";
+   version = "0.12.0";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
-+
-+  src = fetchPypi {
-+    inherit version pname;
-+    hash = "sha256-TbzyIt17/z56juc8kH1L8rTkvSgcsT5ah6xmvWTo6tM=";
-+  };
-+
-+  propagatedBuildInputs = [
+ 
+   src = fetchFromGitHub {
+     owner = "arviz-devs";
+-    repo = "arviz";
++    repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-ClARxgfji/CavEy8g5oeYK7pwSZS1yUIZnBiyTbZ/zU=";
++    hash = "sha256-ClARxgfji/CavEy8g5oeYK7pwSZS1yUIZnBiyTbZ/zU=";
+   };
+ 
+   propagatedBuildInputs = [
+-    # needed to install
+     matplotlib
+     netcdf4
+-    pandas
+-    xarray
+-    # needed to import
+-    setuptools
+-    # not needed to import, but used by many functions
+-    # and is listed as a dependency in the documentation
+     numpy
++    packaging
++    pandas
+     scipy
++    setuptools
++    xarray
++    xarray-einstats
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace requirements.txt \
+-      --replace "typing_extensions>=3.7.4.3,<4" "typing_extensions>=3.7.4.3"
+-  '';
+-
+   checkInputs = [
+     bokeh
++    cloudpickle
+     emcee
++    h5py
 +    jax
 +    jaxlib
-+    numpy
-+    multipledispatch
-+    tqdm
-+  ];
-+
-+  checkInputs = [
+     numba
+-    pytest
+-    cloudpickle
++    numpyro
++    # pymc3 (circular dependency)
++    pyro-ppl
++    # pystan (not packaged)
 +    pytestCheckHook
++    torchvision
+     zarr
+-    #tensorflow-probability (used by disabled tests)
+-    h5py
+-    #pymc3 (broken, used by disabled tests)
+-    #pyro-ppl (broken, used by disabled tests)
+-    #pystan (not packaged)
+-    #numpyro (not packaged, used by disabled tests)
+   ];
+ 
+-  # check requires pymc3 and pyro-ppl, which are currently broken, and pystan
+-  # and numpyro, which are not yet packaged, and an incompatible (old) version
+-  # of tensorflow-probability. some checks also need to make
+-  # directories and do not have permission to do so. So we can only check part
+-  # of the package
+-  # Additionally, there are some failures with the plots test, which revolve
+-  # around attempting to output .mp4 files through an interface that only wants
+-  # to output .html files.
+-  # The following test have been disabled as a result: data_cmdstanpy,
+-  # data_numpyro, data_pyro, data_pystan, data_tfp, data_pymc3 and plots.
+-  checkPhase = ''
+-    cd arviz/tests/
+-    export HOME=$TMPDIR
+-    pytest \
+-      base_tests/test_data.py \
+-      base_tests/test_diagnostics.py \
+-      base_tests/test_plot_utils.py \
+-      base_tests/test_rcparams.py \
+-      base_tests/test_stats.py \
+-      base_tests/test_stats_numba.py \
+-      base_tests/test_stats_utils.py \
+-      base_tests/test_utils.py \
+-      base_tests/test_utils_numba.py \
+-      base_tests/test_data_zarr.py \
+-      external_tests/test_data_cmdstan.py \
+-      external_tests/test_data_emcee.py
++  preCheck = ''
++    export HOME=$(mktemp -d);
+   '';
+ 
++  pytestFlagsArray = [
++    "arviz/tests/base_tests/"
 +  ];
 +
-+  pythonImportsCheck = [
-+    "numpyro"
++  disabledTestPaths = [
++    # Remove tests as dependency creates a circular dependency
++    "arviz/tests/external_tests/test_data_pymc.py"
 +  ];
 +
 +  disabledTests = [
-+    # AssertionError due to tolerance issues
-+    "test_beta_binomial_log_prob"
-+    "test_collapse_beta"
-+    "test_cpu"
-+    "test_gamma_poisson"
-+    "test_gof"
-+    "test_hpdi"
-+    "test_kl_univariate"
-+    "test_mean_var"
-+    # Tests want to download data 
-+    "data_load"
-+    "test_jsb_chorales"
++    # Tests require network access
++    "test_plot_separation"
++    "test_plot_trace_legend"
++    "test_cov"
 +  ];
 +
-+  meta = with lib; {
-+    description = "Library for probabilistic programming with NumPy";
-+    homepage = "https://num.pyro.ai/";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5fe7dd4796dc..e92d4f58fc81 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5847,6 +5847,8 @@ in {
- 
-   numpy-stl = callPackage ../development/python-modules/numpy-stl { };
- 
-+  numpyro = callPackage ../development/python-modules/numpyro { };
++  pythonImportsCheck = [
++    "arviz"
++  ];
 +
-   nunavut = callPackage ../development/python-modules/nunavut { };
- 
-   nutils = callPackage ../development/python-modules/nutils { };
+   meta = with lib; {
+-    description = "ArviZ is a Python package for exploratory analysis of Bayesian models";
++    description = "Library for exploratory analysis of Bayesian models";
+     homepage = "https://arviz-devs.github.io/arviz/";
+     license = licenses.asl20;
+-    maintainers = [ maintainers.omnipotententity ];
++    maintainers = with maintainers; [ omnipotententity ];
+   };
+ }
