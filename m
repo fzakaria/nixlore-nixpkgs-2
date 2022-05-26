@@ -1,16 +1,15 @@
-From: "daedric" <daedric@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] paperless-ngx: 1.6.0 -> 1.7.1
-Date: Thu, 26 May 2022 14:57:35 +0000
-Message-ID: <170781.c1138669852@nixpkgs.nixlore.dev>
-In-Reply-To: <170781@nixpkgs.nixlore.dev>
-References: <170781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/stale bot: stop commenting
+Date: Thu, 26 May 2022 20:42:41 +0000
+Message-ID: <171041.merged.1653597761@nixpkgs.nixlore.dev>
+In-Reply-To: <171041@nixpkgs.nixlore.dev>
+References: <171041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170781#issuecomment-1138669852
-X-GitHub-Login: daedric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171041
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything I can do to help ?
-They released the 1.7.1 as well
+Merged into master as 7d498dea03c505ffc265ebfae64fd9af215955b7.
