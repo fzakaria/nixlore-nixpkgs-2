@@ -1,12 +1,12 @@
 From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] packwiz: init
-Date: Thu, 26 May 2022 03:11:11 +0000
-Message-ID: <174591.rc882277905@nixpkgs.nixlore.dev>
+Date: Thu, 26 May 2022 03:21:50 +0000
+Message-ID: <174591.rc882281566@nixpkgs.nixlore.dev>
 In-Reply-To: <174591.rc882274258@nixpkgs.nixlore.dev>
 References: <174591@nixpkgs.nixlore.dev> <174591.rc882274258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174591#discussion_r882277905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174591#discussion_r882281566
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.mit;
 > +    maintainers = with maintainers; [ infinidoge ];
 
-(Tested with `nix run github:Infinidoge/nixpkgs/new/packwiz#packwiz`, for what it's worth)
+Though I can't reproduce, added since it is of no cost.
