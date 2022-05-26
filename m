@@ -1,20 +1,48 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-22.05] gajim: fix plugin support
-Date: Thu, 26 May 2022 20:45:16 +0000
-Message-ID: <174798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gajim: don't vendor old plugin_installer
+Date: Thu, 26 May 2022 20:45:17 +0000
+Message-ID: <174798.patch.b904d062b2ab@nixpkgs.nixlore.dev>
+In-Reply-To: <174798@nixpkgs.nixlore.dev>
+References: <174798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174798/commits/b904d062b2ab0a0d37768a4a99f0ba4de937b31b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #174777.
+With 1.4.0 the plugin_installer was added to the main Gajim source tree,
+so we no longer need to fetch the plugins repository.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit f63c5a45c2010583c83d181bd8eba4b3745460e0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174798
-base-commit: 6848cb6bfc2b434c59c95ae09a5b3f9bba515ec1
+ .../instant-messengers/gajim/default.nix          | 15 ---------------
+ 1 file changed, 15 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/gajim/default.nix b/pkgs/applications/networking/instant-messengers/gajim/default.nix
+index aad4b24d7404..8d5c881459d5 100644
+--- a/pkgs/applications/networking/instant-messengers/gajim/default.nix
++++ b/pkgs/applications/networking/instant-messengers/gajim/default.nix
+@@ -43,21 +43,6 @@ python3.pkgs.buildPythonApplication rec {
+     gettext wrapGAppsHook
+   ];
+ 
+-  # Workaround for https://dev.gajim.org/gajim/gajim/-/issues/10719.
+-  # We don't use plugin release URL because it's updated in place.
+-  plugins = fetchFromGitLab {
+-    domain = "dev.gajim.org";
+-    owner = "gajim";
+-    repo = "gajim-plugins";
+-    rev = "fea522e4360cec6ceacbf1df92644ab3343d4b99";
+-    sha256 = "sha256-CmwEiLsdldoOfgHfWL/5hf/dp0HEDNAIlc5N0Np20KE=";
+-  };
+-
+-  postPatch = ''
+-    mkdir -p gajim/data/plugins
+-    cp -r $plugins/plugin_installer gajim/data/plugins
+-  '';
+-
+   dontWrapGApps = true;
+ 
+   preFixup = ''
