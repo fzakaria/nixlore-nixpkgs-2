@@ -1,15 +1,15 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "noto-fonts-cjk: switch back to variable font"
-Date: Thu, 26 May 2022 16:27:41 +0000
-Message-ID: <174753.r986482362@nixpkgs.nixlore.dev>
-In-Reply-To: <174753@nixpkgs.nixlore.dev>
-References: <174753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compressFirmwareXz: fix with empty lib/firmware
+Date: Thu, 26 May 2022 16:30:35 +0000
+Message-ID: <174689.r986485839@nixpkgs.nixlore.dev>
+In-Reply-To: <174689@nixpkgs.nixlore.dev>
+References: <174689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174753#pullrequestreview-986482362
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174689#pullrequestreview-986485839
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks reasonable, but I haven't built it.
+Fixes my issue, thanks!
