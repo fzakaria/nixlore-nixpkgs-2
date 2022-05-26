@@ -1,39 +1,42 @@
-From: "dxops" <dxops@users.noreply.github.com>
+From: "Serhii Zhuravel" <szhuravel@oroinc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] termius: 7.40.2 -> 7.41.2
-Date: Thu, 26 May 2022 10:19:32 +0000
-Message-ID: <174706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] termius: 7.40.2 -> 7.41.2
+Date: Thu, 26 May 2022 10:19:33 +0000
+Message-ID: <174706.patch.237f5820ac7f@nixpkgs.nixlore.dev>
+In-Reply-To: <174706@nixpkgs.nixlore.dev>
+References: <174706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174706/commits/237f5820ac7f33c011da7d9fffd78b2e2fceec5c
 X-GitHub-Login: dxops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174706
-base-commit: e1f7051794a71db9f3e03067cf345e68f01c48ba
+ pkgs/applications/networking/termius/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/termius/default.nix b/pkgs/applications/networking/termius/default.nix
+index 30a2570cada7..b3a267219632 100644
+--- a/pkgs/applications/networking/termius/default.nix
++++ b/pkgs/applications/networking/termius/default.nix
+@@ -13,7 +13,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "termius";
+-  version = "7.40.2";
++  version = "7.41.2";
+ 
+   src = fetchurl {
+     # find the latest version with
+@@ -22,8 +22,8 @@ stdenv.mkDerivation rec {
+     # curl -H 'X-Ubuntu-Series: 16' https://api.snapcraft.io/api/v1/snaps/details/termius-app | jq '.download_url' -r
+     # and the sha512 with
+     # curl -H 'X-Ubuntu-Series: 16' https://api.snapcraft.io/api/v1/snaps/details/termius-app | jq '.download_sha512' -r
+-    url = "https://api.snapcraft.io/api/v1/snaps/download/WkTBXwoX81rBe3s3OTt3EiiLKBx2QhuS_113.snap";
+-    sha512 = "33f8f367a9fe232cf359869dfa0aa55c9be6f6c0e1ebdf7d65ae4616afe0fe2b61c57697f6d67d5e71f5dffd163eb601d8f2d2757712b01d0d32eb027018c2d3";
++    url = "https://api.snapcraft.io/api/v1/snaps/download/WkTBXwoX81rBe3s3OTt3EiiLKBx2QhuS_114.snap";
++    sha512 = "298a72858c195fc1d7ac7388ab418876ade32204ce476685da07dee5fd6e19de5e537be45ec01f354e8029d7e5b873988712fa1d31f4d19362712151a7d10b95";
+   };
+ 
+   desktopItem = makeDesktopItem {
