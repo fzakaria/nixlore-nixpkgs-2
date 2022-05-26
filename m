@@ -1,28 +1,15 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "j-steinbach" <j-steinbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oh-my-posh: init at 8.29.4
-Date: Thu, 26 May 2022 03:13:37 +0000
-Message-ID: <170641.rc882278780@nixpkgs.nixlore.dev>
-In-Reply-To: <170641.rc882167290@nixpkgs.nixlore.dev>
-References: <170641@nixpkgs.nixlore.dev> <170641.rc882167290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tridactyl-native: init new Nim rewrite at 0.3.6
+Date: Thu, 26 May 2022 11:27:19 +0000
+Message-ID: <170619.c1138431795@nixpkgs.nixlore.dev>
+In-Reply-To: <170619@nixpkgs.nixlore.dev>
+References: <170619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170641#discussion_r882278780
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170619#issuecomment-1138431795
+X-GitHub-Login: j-steinbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/oh-my-posh/default.nix b/pkgs/tools/misc/oh-my-posh/default.nix
-> @@ -0,0 +1,40 @@
-> +{ lib
-> +, fetchFromGitHub
-> +, buildGoModule
-> +, getThemes ? false
-
-According to docs here: https://ohmyposh.dev/docs/installation/customize  
-oh-my-posh can generate specific shell scripts from json format theme,  
-source the generated scripts to get theme.
-
-That theme folder is collection listing here: https://ohmyposh.dev/docs/themes
-Access by using `${generated.oh-my-posh.src}/themes/kali.omp.json` is also same.  
-But expose to $out allow us access from `~/.nix-profile`. :smile:
+Sorry to annoy you busy people, but is there something happening with this? We (you) are waiting for the other three reviewers to review? _(Actually I don*t even know what the common courtesy here is -- am I allowed to ask you these question? Sorry..)_
