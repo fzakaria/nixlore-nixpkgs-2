@@ -1,15 +1,40 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] python3Packages.lomond: disable tornado_4 tests on python3.10
-Date: Thu, 26 May 2022 14:46:56 +0000
-Message-ID: <174743.merged.1653576416@nixpkgs.nixlore.dev>
-In-Reply-To: <174743@nixpkgs.nixlore.dev>
-References: <174743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.sanic: 21.12.1 -> 22.3.2
+Date: Thu, 26 May 2022 14:47:13 +0000
+Message-ID: <174716.c1138657978@nixpkgs.nixlore.dev>
+In-Reply-To: <174716@nixpkgs.nixlore.dev>
+References: <174716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174716#issuecomment-1138657978
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 67cdf5099ce95e208d1839bcd2eda33c72d14c6e.
+Result of `nixpkgs-review pr 174716` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python310Packages.pytest-sanic
+- python39Packages.pytest-sanic
+
+  17 packages built:
+
+- dyndnsc
+- python310Packages.elastic-apm
+- python310Packages.entrance
+- python310Packages.entrance-with-router-features
+- python310Packages.json-logging
+- python310Packages.sanic
+- python310Packages.sanic-auth
+- python310Packages.sanic-routing
+- python310Packages.sanic-testing
+- python39Packages.elastic-apm
+- python39Packages.entrance
+- python39Packages.entrance-with-router-features
+- python39Packages.json-logging
+- python39Packages.sanic
+- python39Packages.sanic-auth
+- python39Packages.sanic-routing
+- python39Packages.sanic-testing
