@@ -1,110 +1,82 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/64] ssr: remove
-Date: Thu, 26 May 2022 00:17:37 +0000
-Message-ID: <174634.patch.85f0112696f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/64] qmidiroute: remove
+Date: Thu, 26 May 2022 00:17:38 +0000
+Message-ID: <174634.patch.10e80ccb52ac@nixpkgs.nixlore.dev>
 In-Reply-To: <174634@nixpkgs.nixlore.dev>
 References: <174634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/85f0112696f56ab0b8ac34b2f3a76bb49c137526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/10e80ccb52ac6c2ab36680328c9d54f79c1fb054
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../audio/soundscape-renderer/default.nix     | 56 -------------------
+ .../applications/audio/qmidiroute/default.nix | 30 -------------------
  pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  4 --
- 3 files changed, 1 insertion(+), 60 deletions(-)
- delete mode 100644 pkgs/applications/audio/soundscape-renderer/default.nix
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 1 insertion(+), 32 deletions(-)
+ delete mode 100644 pkgs/applications/audio/qmidiroute/default.nix
 
-diff --git a/pkgs/applications/audio/soundscape-renderer/default.nix b/pkgs/applications/audio/soundscape-renderer/default.nix
+diff --git a/pkgs/applications/audio/qmidiroute/default.nix b/pkgs/applications/audio/qmidiroute/default.nix
 deleted file mode 100644
-index 7a6399ff3c66..000000000000
---- a/pkgs/applications/audio/soundscape-renderer/default.nix
+index 35aea5bd086b..000000000000
+--- a/pkgs/applications/audio/qmidiroute/default.nix
 +++ /dev/null
-@@ -1,56 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, autoreconfHook
--, help2man
--, pkg-config
--, libsndfile
--, fftwFloat
--, libjack2
--, libxml2
--, qt4
--, boost
--, ecasound
--, glibcLocales
--, libGLU
--, libGL # Needed because help2man basically does a ./ssr-binaural  --help and ssr-binaural needs libGL
--}:
+@@ -1,30 +0,0 @@
+-{ lib, stdenv, fetchurl, pkg-config, qt4, alsa-lib }:
 -
--stdenv.mkDerivation {
--  pname = "soundscape-renderer";
--  version = "unstable-2016-11-03";
+-stdenv.mkDerivation rec {
+-  version = "0.4.0";
+-  pname = "qmidiroute";
 -
--  src = fetchFromGitHub {
--    owner = "SoundScapeRenderer";
--    repo = "ssr";
--    rev = "0dd0136dd24e47b63d8a4e05de467f5c7b047ec9";
--    sha256 = "sha256-9s+Elaxz9kX+Nle1CqBU/9r0hdI4dhsJ6GrNqvP5HIs=";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/project/alsamodular/QMidiRoute/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "0vmjwarsxr5540rafhmdcc62yarf0w2l05bjjl9s28zzr5m39z3n";
 -  };
 -
--  # Without it doesn't find all of the boost libraries.
--  BOOST_LIB_DIR = "${boost}/lib";
--  # uses the deprecated get_generic_category() in boost_system
--  env.NIX_CFLAGS_COMPILE = "-DBOOST_SYSTEM_ENABLE_DEPRECATED=1";
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ qt4 alsa-lib ];
 -
--  LC_ALL = "en_US.UTF-8";
+-  meta = with lib; {
+-    description = "MIDI event processor and router";
+-    longDescription = ''
+-    qmidiroute is a versatile MIDI event processor and router for the ALSA
+-    sequencer.  The graphical  interface  is  based  on  the  Qt4  toolkit.
+-    qmidiroute permits setting up an unlimited number of MIDI maps in which
+-    incoming events are selected, modified or even changed in  type  before
+-    being  directed  to  a  dedicated  ALSA  output  port. The maps work in
+-    parallel, and they are organized in tabs.
+-    '';
 -
--  nativeBuildInputs = [ autoreconfHook pkg-config ];
--  buildInputs = [ boost boost.dev ecasound libGLU libGL help2man libsndfile fftwFloat libjack2 libxml2 qt4 glibcLocales ];
--
--  # 1) Fix detecting version. https://github.com/SoundScapeRenderer/ssr/pull/53
--  # 2) Make it find ecasound headers
--  # 3) Fix locale for help2man
--  prePatch = ''
--    substituteInPlace configure.ac --replace 'git describe ||' 'git describe 2> /dev/null ||';
--    substituteInPlace configure.ac --replace '/{usr,opt}/{,local/}' '${ecasound}/'
--    substituteInPlace man/Makefile.am --replace '--locale=en' '--locale=en_US.UTF-8'
--  '';
--
--  meta = {
--    homepage = "http://spatialaudio.net/ssr/";
--    description = "The SoundScape Renderer (SSR) is a tool for real-time spatial audio reproduction";
--    license = lib.licenses.gpl3;
--    maintainers = [ lib.maintainers.fridh ];
+-    license = licenses.gpl2;
+-    maintainers = [ maintainers.lebastr ];
+-    platforms = lib.platforms.linux;
 -  };
--
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index e8126ba27a51..f8a8e67fec03 100644
+index f8a8e67fec03..45cf89017eb4 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1670,6 +1670,7 @@ mapAliases ({
-   srcml = throw "'srcml' has been removed: abandoned by upstream"; # Added 2022-07-21
-   sshfsFuse = throw "'sshfsFuse' has been renamed to/replaced by 'sshfs-fuse'"; # Converted to throw 2022-02-22
-   ssmtp = throw "'ssmtp' has been removed due to the software being unmaintained. 'msmtp' can be used as a replacement"; # Added 2022-04-17
-+  ssr = throw "ssr has been removed, because it was unmaintained in nixpkgs and depended on qt4"; # Added 2022-05-26
-   stanchion = throw "Stanchion was part of riak-cs which is not maintained anymore"; # added 2020-10-14
-   steam-run-native = steam-run; # added 2022-02-21
-   stride = throw "'stride' aka. Atlassian Stride is dead since 2019 (bought by Slack)"; # added 2022-06-15
+@@ -1482,6 +1482,7 @@ mapAliases ({
+   qcsxcad = libsForQt5.qcsxcad; # Added 2020-11-05
+   qtcreator-qt6 = throw "'qtcreator-qt6' has been renamed to/replaced by 'qtcreator', since qt5 version has been removed"; # Added 2023-07-25
+   qflipper = qFlipper; # Added 2022-02-11
++  qmidiroute = throw "qmidiroute has been removed, because it was unmaintained upstream"; # Added 2022-05-26
+   qmk_firmware = throw "qmk_firmware has been removed because it was broken"; # Added 2021-04-02
+   qlandkartegt = throw "'qlandkartegt' has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2023-04-17
+   qr-filetransfer = throw ''"qr-filetransfer" has been renamed to "qrcp"''; # Added 2020-12-02
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2b2d2afaeab0..ffb8748b4956 100644
+index ffb8748b4956..993a68c8efd4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -35756,10 +35756,6 @@ with pkgs;
-     python = python3;
-   };
+@@ -35134,8 +35134,6 @@ with pkgs;
  
--  ssr = callPackage ../applications/audio/soundscape-renderer {
--    autoreconfHook = buildPackages.autoreconfHook269;
--  };
+   qmidinet = libsForQt5.callPackage ../applications/audio/qmidinet { };
+ 
+-  qmidiroute = callPackage ../applications/audio/qmidiroute { };
 -
-   ssrc = callPackage ../applications/audio/ssrc { };
+   qmmp = qt6Packages.callPackage ../applications/audio/qmmp { };
  
-   stalonetray = callPackage ../applications/window-managers/stalonetray { };
+   qnotero = libsForQt5.callPackage ../applications/office/qnotero { };
