@@ -1,12 +1,12 @@
 From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] packwiz: init
-Date: Thu, 26 May 2022 03:10:06 +0000
-Message-ID: <174591.rc882277517@nixpkgs.nixlore.dev>
+Date: Thu, 26 May 2022 03:11:11 +0000
+Message-ID: <174591.rc882277905@nixpkgs.nixlore.dev>
 In-Reply-To: <174591.rc882274258@nixpkgs.nixlore.dev>
 References: <174591@nixpkgs.nixlore.dev> <174591.rc882274258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174591#discussion_r882277517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174591#discussion_r882277905
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.mit;
 > +    maintainers = with maintainers; [ infinidoge ];
 
-Weird, it runs just fine with `nix run` from my testing. Isn't it supposed to grab from `pname`?
+(Tested with `nix run github:Infinidoge/nixpkgs/new/packwiz#packwiz`, for what it's worth)
