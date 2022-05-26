@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "chivay" <chivay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apostrophe: 2.6.2 -> 2.6.3
-Date: Thu, 26 May 2022 14:32:16 +0000
-Message-ID: <174383.merged.1653575536@nixpkgs.nixlore.dev>
-In-Reply-To: <174383@nixpkgs.nixlore.dev>
-References: <174383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] honggfuzz: Use LLVM 12
+Date: Thu, 26 May 2022 14:38:29 +0000
+Message-ID: <174149.c1138649374@nixpkgs.nixlore.dev>
+In-Reply-To: <174149@nixpkgs.nixlore.dev>
+References: <174149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174383
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174149#issuecomment-1138649374
+X-GitHub-Login: chivay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23684fc690d0c600a0fbcf2fc43a3ce4e77b808c.
+CC @cpu
