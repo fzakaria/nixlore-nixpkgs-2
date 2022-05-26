@@ -1,33 +1,32 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fixLibtool(): replace /usr/bin/file in ./configure, add file to common-path.nix
-Date: Thu, 26 May 2022 01:06:47 +0000
-Message-ID: <168413.rc882232346@nixpkgs.nixlore.dev>
-In-Reply-To: <168413.rc881473254@nixpkgs.nixlore.dev>
-References: <168413@nixpkgs.nixlore.dev> <168413.rc881473254@nixpkgs.nixlore.dev>
+Date: Thu, 26 May 2022 01:14:34 +0000
+Message-ID: <168413.c1138036564@nixpkgs.nixlore.dev>
+In-Reply-To: <168413@nixpkgs.nixlore.dev>
+References: <168413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168413#discussion_r882232346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168413#issuecomment-1138036564
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libidn2/default.nix b/pkgs/development/libraries/libidn2/default.nix
-> @@ -20,9 +22,19 @@ stdenv.mkDerivation rec {
-> [...]
-> +  # works around the fact that autoreconf'ing libidn2 causes it to insist on gtk-doc being present
-> +  GTKDOCIZE = "echo";
-> +
->    # The above patch causes the documentation to be regenerated, so the
->    # documentation tools are required.
-> -  nativeBuildInputs = optionals stdenv.isDarwin [ help2man texinfo ];
-> +  nativeBuildInputs = [
-> +    # libidn2's Makefile forces an autoreconf if it notices changes to the ./configure script
+It turns out that `libidn2` decides to "autoreconf itself" based on file modification times.  Therefore, simply ensuring that we do not change any file mtimes in `fixLibtool()` makes the changes to libidn2 unnecessary.
 
-It *is* the file mtimes.
+This is also a more general solution; if any other package does what `libidn2` does, then preserving mtimes will work there too without a package-specific fix.  This is certainly a possibility, since the culprit is [this line](https://github.com/autotools-mirror/automake/blob/f9fdcdfd0bab5964e1cf89e67e6483fb6db8c2b5/lib/am/configure.am#L34) in AutoMake's "MAINTAINER-MODE".
 
-This has led me to discover an even cleaner way to do this, which will be robust in the face of any other packages which do what `libidn2` does (although as I mentioned I have not found any).
+I also realized that `fixLibtool()` is called more than once -- it is invoked for every `ltmain.sh` file in the source tarball.  Therefore we should do the `configure`-patching before/after the loop which invokes `fixLibtool()`, rather than inside `fixLibtool()`.
 
-Since I will be adding another commit to this PR, I'm going to "resolve" this conversation and continue below at the bottom of the discussion-chain so the other reviewers see the changes.
+In the push following this comment, I will:
 
-Thank you for prompting me to dig further into this!
+1. Drop the commit which affected `libidn2/default.nix`.
+2. Add a commit which
+   - Preserves the mtimes of files upon which we invoke `sed -i`
+   - Moves the `find ... -execdir sed -i` out of `fixLibtool()` and into the `if !dontFixLibtool then .. fixLibtool() .. fi` block.
+
+If you have already reviewed this PR, you only need to re-review the [new commit](https://github.com/NixOS/nixpkgs/pull/168413/commits/e56e80622e897adcfc11aa129718d76db6c32509).
+
+@Mindavi and @sternenseemann had already approved this PR prior to this change.  I have re-requested reviews from them; once they acknowledge/reapprove I will squash the PR down to a single commit.
+
+Thanks again to @sternenseemann for [prompting me in his review](https://github.com/NixOS/nixpkgs/pull/168413#discussion_r881473254) to dig further into the libidn2 situation, which resulted in this PR becoming much cleaner and more robust.
