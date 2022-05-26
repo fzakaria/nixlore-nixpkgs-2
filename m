@@ -1,34 +1,36 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] chromiumDev: Fix the patch phase
-Date: Thu, 26 May 2022 09:57:54 +0000
-Message-ID: <174703.patch.f5d47e51a360@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] chromiumDev: 102.0.5005.12 -> 102.0.5005.22
+Date: Thu, 26 May 2022 09:57:55 +0000
+Message-ID: <174703.patch.3d2dfb21af8e@nixpkgs.nixlore.dev>
 In-Reply-To: <174703@nixpkgs.nixlore.dev>
 References: <174703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174703/commits/f5d47e51a36076193d0ef2c5b197502849167e68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174703/commits/3d2dfb21af8e84d90a37b52cd9111fb931844b22
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the following error during patchShebangs:
-./third_party/dawn/third_party/webgpu-cts/tools/run_deno: unsupported interpreter directive "#!/usr/bin/env -S deno run --unstable --allow-read --allow-write --allow-env --allow-net=deno.land --no-check" (set dontPatchShebangs=1 and handle shebang patching yourself)
-
-(cherry picked from commit 3e8d4d62374cd66b4e8dd000857c09cb830f227b)
+(cherry picked from commit 9cdfc7d6121711b5a56fc727963261eacb84d7c4)
 ---
- pkgs/applications/networking/browsers/chromium/common.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../networking/browsers/chromium/upstream-info.json         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 3a9e07187e2d..3904f66ad50e 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -182,6 +182,7 @@ let
-           --replace "/usr/bin/env -S make -f" "/usr/bin/make -f"
-       fi
-       chmod -x third_party/webgpu-cts/src/tools/run_deno
-+      ${lib.optionalString (chromiumVersionAtLeast "102") "chmod -x third_party/dawn/third_party/webgpu-cts/tools/run_deno"}
- 
-       # We want to be able to specify where the sandbox is via CHROME_DEVEL_SANDBOX
-       substituteInPlace sandbox/linux/suid/client/setuid_sandbox_host.cc \
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 1c059346aafe..0cabe271d498 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -32,9 +32,9 @@
+     }
+   },
+   "dev": {
+-    "version": "102.0.5005.12",
+-    "sha256": "11n03hz3g8h7srywxrjwrdrxybdjvmdjrnigjlrwjkydprg1l7ab",
+-    "sha256bin64": "0hc56a98ikkbgdw36dpz9k6r15jmjmnm7faml8z59vixxlvkrw7y",
++    "version": "102.0.5005.22",
++    "sha256": "12s4w8qs71a7r13mm28w6kld2q21srwalsy2yfcys4kjmfp4gqfa",
++    "sha256bin64": "07jj7nvgalzvxacx6srccc82ggckzj4x10w1k2zskcyxpblnd7fc",
+     "deps": {
+       "gn": {
+         "version": "2022-04-14",
