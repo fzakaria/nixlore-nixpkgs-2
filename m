@@ -1,20 +1,53 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] sage: fix passthru.kernelspec regression
-Date: Thu, 26 May 2022 19:11:10 +0000
-Message-ID: <174785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sage: fix passthru.kernelspec regression
+Date: Thu, 26 May 2022 19:11:11 +0000
+Message-ID: <174785.patch.325eb237223e@nixpkgs.nixlore.dev>
+In-Reply-To: <174785@nixpkgs.nixlore.dev>
+References: <174785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174785/commits/325eb237223e2abf873e88fde01416395869b2e1
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #174139.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 8711501e9612199d5a7014303813f8fae52ccb5e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174785
-base-commit: 7212933299bc6831a507edccc00bd2ba9e16d4e6
+ pkgs/applications/science/math/sage/default.nix | 2 +-
+ pkgs/applications/science/math/sage/sage.nix    | 3 ++-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/math/sage/default.nix b/pkgs/applications/science/math/sage/default.nix
+index 44ae40411213..f399099d4dac 100644
+--- a/pkgs/applications/science/math/sage/default.nix
++++ b/pkgs/applications/science/math/sage/default.nix
+@@ -172,6 +172,6 @@ let
+ in
+ # A wrapper around sage that makes sure sage finds its docs (if they were build).
+ callPackage ./sage.nix {
+-  inherit sage-tests sage-with-env sagedoc jupyter-kernel-specs;
++  inherit sage-tests sage-with-env sagedoc jupyter-kernel-definition jupyter-kernel-specs;
+   inherit withDoc requireSageTests;
+ }
+diff --git a/pkgs/applications/science/math/sage/sage.nix b/pkgs/applications/science/math/sage/sage.nix
+index 78fd8d598d0b..87f3e1137b19 100644
+--- a/pkgs/applications/science/math/sage/sage.nix
++++ b/pkgs/applications/science/math/sage/sage.nix
+@@ -2,6 +2,7 @@
+ , makeWrapper
+ , sage-tests
+ , sage-with-env
++, jupyter-kernel-definition
+ , jupyter-kernel-specs
+ , sagedoc
+ , withDoc
+@@ -49,7 +50,7 @@ stdenv.mkDerivation rec {
+     quicktest = sage-tests.override { longTests = false; timeLimit = 600; }; # as many tests as possible in ~10m
+     doc = sagedoc;
+     lib = sage-with-env.env.lib;
+-    kernelspec = jupyter-kernel-specs.definition.sagemath;
++    kernelspec = jupyter-kernel-definition;
+   };
+ 
+   meta = with lib; {
