@@ -1,19 +1,20 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: remove broken configure flags
-Date: Thu, 26 May 2022 17:17:03 +0000
-Message-ID: <174755.r986543207@nixpkgs.nixlore.dev>
-In-Reply-To: <174755@nixpkgs.nixlore.dev>
-References: <174755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] python3Packages.sentry-sdk: stop testing integrations
+Date: Thu, 26 May 2022 17:19:37 +0000
+Message-ID: <174766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174755#pullrequestreview-986543207
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174766
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.05`, triggered by a label in #174718.
 
-LGTM.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174766
+base-commit: 787b1647a91a1d14b749d8c904ebf629afe5548d
