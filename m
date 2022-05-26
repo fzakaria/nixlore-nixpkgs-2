@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apc-temp-fetch: init at 0.0.1
-Date: Wed, 25 May 2022 20:45:26 +0000
-Message-ID: <166409.r985450092@nixpkgs.nixlore.dev>
-In-Reply-To: <166409@nixpkgs.nixlore.dev>
-References: <166409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grml-zsh-config: 0.19.1 -> 0.19.2
+Date: Thu, 26 May 2022 00:23:40 +0000
+Message-ID: <166319.merged.1653524620@nixpkgs.nixlore.dev>
+In-Reply-To: <166319@nixpkgs.nixlore.dev>
+References: <166319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166409#pullrequestreview-985450092
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166319
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-.
+Merged into master as 6df916ac83eb937cf8fa770de649b86d523d5e0a.
