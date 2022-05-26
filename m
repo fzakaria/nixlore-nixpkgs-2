@@ -1,90 +1,74 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/64] acoustidFingerprinter: remove
-Date: Thu, 26 May 2022 00:17:33 +0000
-Message-ID: <174634.patch.2b77e759facf@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/64] windows.jom: remove
+Date: Thu, 26 May 2022 00:17:34 +0000
+Message-ID: <174634.patch.44c3cb965f58@nixpkgs.nixlore.dev>
 In-Reply-To: <174634@nixpkgs.nixlore.dev>
 References: <174634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/2b77e759facf3c621f5d45d20aaa607e3cc3da3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/44c3cb965f58883a6802c28b4aac29b880d86106
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+depends on qt4
+versions > 1.1 support qt5, but our qt5 packages do not
+and most likely will never support windows
 ---
- .../audio/acoustid-fingerprinter/default.nix  | 38 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 1 insertion(+), 40 deletions(-)
- delete mode 100644 pkgs/tools/audio/acoustid-fingerprinter/default.nix
+ pkgs/os-specific/windows/default.nix     |  2 --
+ pkgs/os-specific/windows/jom/default.nix | 32 ------------------------
+ 2 files changed, 34 deletions(-)
+ delete mode 100644 pkgs/os-specific/windows/jom/default.nix
 
-diff --git a/pkgs/tools/audio/acoustid-fingerprinter/default.nix b/pkgs/tools/audio/acoustid-fingerprinter/default.nix
+diff --git a/pkgs/os-specific/windows/default.nix b/pkgs/os-specific/windows/default.nix
+index 12859de8a20f..751ef24c6476 100644
+--- a/pkgs/os-specific/windows/default.nix
++++ b/pkgs/os-specific/windows/default.nix
+@@ -6,8 +6,6 @@ lib.makeScope newScope (self: with self; {
+ 
+   cygwinSetup = callPackage ./cygwin-setup { };
+ 
+-  jom = callPackage ./jom { };
+-
+   w32api = callPackage ./w32api { };
+ 
+   mingwrt = callPackage ./mingwrt { };
+diff --git a/pkgs/os-specific/windows/jom/default.nix b/pkgs/os-specific/windows/jom/default.nix
 deleted file mode 100644
-index 21dc009e33dd..000000000000
---- a/pkgs/tools/audio/acoustid-fingerprinter/default.nix
+index dfd3f3ff19c3..000000000000
+--- a/pkgs/os-specific/windows/jom/default.nix
 +++ /dev/null
-@@ -1,38 +0,0 @@
--{ lib, stdenv, fetchurl, fetchpatch, cmake, pkg-config, qt4, taglib, chromaprint, ffmpeg_4 }:
+@@ -1,32 +0,0 @@
+-{ lib, stdenv, fetchgit, qt48, qmake4Hook, flex }:
 -
--stdenv.mkDerivation rec {
--  pname = "acoustid-fingerprinter";
--  version = "0.6";
+-# At the time of committing this, the expression fails for me to cross-build in
+-# both mingw32 and mingw64.
 -
--  src = fetchurl {
--    url = "https://bitbucket.org/acoustid/acoustid-fingerprinter/downloads/"
--        + "${pname}-${version}.tar.gz";
--    sha256 = "0ckglwy95qgqvl2l6yd8ilwpd6qs7yzmj8g7lnxb50d12115s5n0";
+-stdenv.mkDerivation {
+-  pname = "jom";
+-  version = "1.0.11";
+-
+-  src = fetchgit {
+-    url = "git://gitorious.org/qt-labs/jom.git";
+-    rev = "c91a204b05f97eef3c73aaaba3036e20f79fd487";
+-    sha256 = "6d3ac84f83bb045213903d9d5340c0447c8fe41671d1dcdeae5c40b66d62ccbf";
 -  };
 -
--  nativeBuildInputs = [ cmake pkg-config ];
--  buildInputs = [ qt4 taglib chromaprint ffmpeg_4 ];
+-  buildInputs = [ qt48 ];
+-  nativeBuildInputs = [ flex qmake4Hook ];
 -
--  cmakeFlags = [ "-DTAGLIB_MIN_VERSION=${lib.getVersion taglib}" ];
+-  QTDIR = qt48;
 -
--  patches = [
--    (fetchpatch {
--      name = "fix-build-with-libav-10.patch";
--      url = "https://bitbucket.org/acoustid/acoustid-fingerprinter/commits/2c778334a9fc2f0ccf9b1d7635c116bce6509748/raw";
--      sha256 = "1smyp3x5n6jwxpgw60xsijq2fn6g1gl759h1lm5agaxhcyyqn0i0";
--    })
--    (fetchpatch {
--      name = "fix-build-failure-on-gcc-6.patch";
--      url = "https://bitbucket.org/acoustid/acoustid-fingerprinter/commits/632e87969c3a5562a5d4842b03613267ba6236b2/raw";
--      sha256 = "15hm9knrpqn3yqrwyjz4zh2aypwbcycd0c5svrsy1fb2h2rh05jk";
--    })
--  ];
+-  # cmakeFlags = [ "-DWIN32=1" "-DCMAKE_SYSTEM_NAME=Windows" "-DCMAKE_RC_COMPILER=${stdenv.cc.targetPrefix}windres" ];
 -
--  meta = with lib; {
--    homepage = "https://acoustid.org/fingerprinter";
--    description = "Audio fingerprinting tool using chromaprint";
--    license = lib.licenses.gpl2Plus;
--    maintainers = with maintainers; [ ehmry ];
--    platforms = with platforms; linux;
+-  preBuild = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
+-    export NIX_CROSS_CFLAGS_COMPILE=-fpermissive
+-  '';
+-
+-  meta = {
+-    homepage = "https://qt-project.org/wiki/jom";
+-    description = "Clone of nmake supporting multiple independent commands in parallel";
+-    license = lib.licenses.gpl2Plus; # Explicitly, GPLv2 or GPLv3, but not later.
 -  };
 -}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 0461b2c1c0c8..812478867368 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -58,6 +58,7 @@ mapAliases ({
-   ### A ###
- 
-   accounts-qt = throw "'accounts-qt' has been renamed to/replaced by 'libsForQt5.accounts-qt'"; # Converted to throw 2022-02-22
-+  acoustidFingerprinter = throw "acoustidFingerprinter has been removed from nixpkgs, as it was unmaintained"; # Added 2022-05-09
-   adobeReader = throw "'adobeReader' has been renamed to/replaced by 'adobe-reader'"; # Converted to throw 2022-02-22
-   adobe_flex_sdk = throw "'adobe_flex_sdk' has been renamed to/replaced by 'apache-flex-sdk'"; # Converted to throw 2022-02-22
-   adoptopenjdk-hotspot-bin-17 = throw "AdoptOpenJDK is now Temurin. Use temurin-bin-17"; # added 2022-07-02
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d6672937fc60..f98b3c14a35d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1483,8 +1483,6 @@ with pkgs;
- 
-   acousticbrainz-client = callPackage ../tools/audio/acousticbrainz-client { };
- 
--  acoustidFingerprinter = callPackage ../tools/audio/acoustid-fingerprinter { };
--
-   alsaequal = callPackage ../tools/audio/alsaequal { };
- 
-   acpica-tools = callPackage ../tools/system/acpica-tools { };
