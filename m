@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] packwiz: init
-Date: Thu, 26 May 2022 05:54:09 +0000
-Message-ID: <174591.c1138180930@nixpkgs.nixlore.dev>
-In-Reply-To: <174591@nixpkgs.nixlore.dev>
-References: <174591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] emacsPackages.melpaBuild: Update package-build, avoid monkey-patch
+Date: Thu, 26 May 2022 05:55:22 +0000
+Message-ID: <174661.merged.1653544522@nixpkgs.nixlore.dev>
+In-Reply-To: <174661@nixpkgs.nixlore.dev>
+References: <174661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174591#issuecomment-1138180930
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174661
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nix-minecraft-making-minecraft-more-declarative/19335/1
+Merged into release-22.05 as aebc7fd7e2a816801862b1892db35c4653a48225.
