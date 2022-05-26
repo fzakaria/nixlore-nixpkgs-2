@@ -1,15 +1,15 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] qjson: qt4 -> qt5, clementine: build without qt4 & remove libechonest
-Date: Thu, 26 May 2022 15:28:36 +0000
-Message-ID: <174646.merged.1653578916@nixpkgs.nixlore.dev>
+Date: Thu, 26 May 2022 15:28:38 +0000
+Message-ID: <174646.c1138701242@nixpkgs.nixlore.dev>
 In-Reply-To: <174646@nixpkgs.nixlore.dev>
 References: <174646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174646#issuecomment-1138701242
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e12e133539df48b832dd641e70fca9a7dd102f5f.
+Thanks!
