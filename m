@@ -1,15 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.05] Remove myself from maintainers
-Date: Thu, 26 May 2022 09:30:50 +0000
-Message-ID: <174698.merged.1653557450@nixpkgs.nixlore.dev>
-In-Reply-To: <174698@nixpkgs.nixlore.dev>
-References: <174698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] golangci-lint: 1.45.2 -> 1.46.2
+Date: Thu, 26 May 2022 09:30:52 +0000
+Message-ID: <174699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174698
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174699
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 84070c815465d2aad46637d3463452b9aac0c757.
+Bot-based backport to `release-22.05`, triggered by a label in #174064.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174699
+base-commit: 84070c815465d2aad46637d3463452b9aac0c757
