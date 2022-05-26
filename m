@@ -1,21 +1,21 @@
-From: "cpu" <cpu@users.noreply.github.com>
+From: "genofire" <genofire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] honggfuzz: Use LLVM 12
-Date: Thu, 26 May 2022 14:42:44 +0000
-Message-ID: <174149.r986333788@nixpkgs.nixlore.dev>
-In-Reply-To: <174149@nixpkgs.nixlore.dev>
-References: <174149@nixpkgs.nixlore.dev>
+Subject: Re: Super+/ is broken in pop-shell, because the pop-launcher is missing from our package
+Date: Thu, 26 May 2022 14:54:12 +0000
+Message-ID: <174353.c1138664844@nixpkgs.nixlore.dev>
+In-Reply-To: <174353@nixpkgs.nixlore.dev>
+References: <174353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174149#pullrequestreview-986333788
-X-GitHub-Login: cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174353#issuecomment-1138664844
+X-GitHub-Login: genofire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I am sorry, but the pop-launcher is not packaged (and will not by me - for me pop-shell is enougth).
+So i am just fixing pop-shell related issues.
 
-Thank you @chivay - I haven't been doing any fuzzing work for some time now and so this package has suffered some bitrot :-) Are you interested in becoming a co-maintainer (or taking the maintainer slot entirely)?
 
-This fix looks good to me in theory but I won't have a chance to test it locally in practice for a little while.
-
-Reviewed-by: cpu <cpu@users.noreply.github.com>
+But you could package pop-launcher for nixos.
+Here is an old PR as a good start point:
+https://github.com/NixOS/nixpkgs/pull/144411
