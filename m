@@ -1,38 +1,38 @@
 From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fcitx5: 5.0.15 -> 5.0.16
-Date: Thu, 26 May 2022 13:06:01 +0000
-Message-ID: <174727.patch.100cb5e47e56@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libsForQt5.fcitx5-qt: 5.0.11 -> 5.0.12
+Date: Thu, 26 May 2022 13:06:02 +0000
+Message-ID: <174727.patch.4476408d2416@nixpkgs.nixlore.dev>
 In-Reply-To: <174727@nixpkgs.nixlore.dev>
 References: <174727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174727/commits/100cb5e47e562217f8e7f4b29326c345f2d1d25b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174727/commits/4476408d2416c429cf7725a762e16b118d9eb90b
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/inputmethods/fcitx5/default.nix | 4 ++--
+ pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/default.nix b/pkgs/tools/inputmethods/fcitx5/default.nix
-index c235a4129482..a15f5df6ca32 100644
---- a/pkgs/tools/inputmethods/fcitx5/default.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/default.nix
-@@ -41,13 +41,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "fcitx5";
--  version = "5.0.15";
-+  version = "5.0.16";
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
+index a300892e5df4..2b0400d8db97 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
+@@ -12,13 +12,13 @@
+ 
+ mkDerivation rec {
+   pname = "fcitx5-qt";
+-  version = "5.0.11";
++  version = "5.0.12";
  
    src = fetchFromGitHub {
      owner = "fcitx";
      repo = pname;
      rev = version;
--    sha256 = "sha256-+9MmYyMP6oqtToTsvcCMlNnKU0ZZtHYtI4YFXb7DuXU=";
-+    sha256 = "sha256-aSuvYt9UjG6/uVpLRZueq+qFvMQHdIcnO3G/LIE+3pk=";
+-    sha256 = "sha256-T3gGErvB1DtEdHSC1oKzmttTLBBn3jXcvZFWnpoPz4E=";
++    sha256 = "sha256-tK/sZa8PX+W8rZd5VH0a9nlxQ619w48//jQMTPytb+0=";
    };
  
-   prePatch = ''
+   preConfigure = ''
