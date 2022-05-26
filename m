@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] arm-trusted-firmware: set unfreeIncludeHDCPBlob=false if not used
-Date: Thu, 26 May 2022 07:26:31 +0000
-Message-ID: <174690.c1138247782@nixpkgs.nixlore.dev>
-In-Reply-To: <174690@nixpkgs.nixlore.dev>
-References: <174690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] apko: init at 0.3.3
+Date: Thu, 26 May 2022 07:28:47 +0000
+Message-ID: <174588.r985831456@nixpkgs.nixlore.dev>
+In-Reply-To: <174588@nixpkgs.nixlore.dev>
+References: <174588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174690#issuecomment-1138247782
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174588#pullrequestreview-985831456
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build armTrustedFirmwareAllwinner armTrustedFirmwareAllwinnerH616 armTrustedFirmwareQemu  armTrustedFirmwareS905
+Approved.
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
