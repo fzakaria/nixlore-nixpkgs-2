@@ -1,13 +1,13 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.python-louvain: fix test karate
-Date: Thu, 26 May 2022 23:28:56 +0000
-Message-ID: <174784.rc883154663@nixpkgs.nixlore.dev>
+Date: Thu, 26 May 2022 23:30:50 +0000
+Message-ID: <174784.rc883155392@nixpkgs.nixlore.dev>
 In-Reply-To: <174784.rc883114738@nixpkgs.nixlore.dev>
 References: <174784@nixpkgs.nixlore.dev> <174784.rc883114738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174784#discussion_r883154663
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174784#discussion_r883155392
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://github.com/taynaud/python-louvain/pull/95/commits/c95d767e72f580cb15319fe08d72d87c9976640b.patch";
 
-What it does - `fix-karate-test-networkx-2.7.patch`
+Added that :+1:
