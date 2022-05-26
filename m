@@ -1,40 +1,60 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.docformatter: init at 1.4
-Date: Thu, 26 May 2022 21:25:18 +0000
-Message-ID: <174804.patch.746256345f12@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.more-properties: init at 1.1.1
+Date: Thu, 26 May 2022 21:25:19 +0000
+Message-ID: <174804.patch.d88f9f6a3be6@nixpkgs.nixlore.dev>
 In-Reply-To: <174804@nixpkgs.nixlore.dev>
 References: <174804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174804/commits/746256345f12f2278632217fa9ec13d6de8dd9b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174804/commits/d88f9f6a3be6833c0bf0925c6521f02ee64a7d20
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/docformatter/default.nix   | 38 +++++++++++++++++++
+ .../more-properties/default.nix               |  2 +-
+ .../python-modules/xsdata/default.nix         | 80 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/docformatter/default.nix
+ 3 files changed, 83 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/xsdata/default.nix
 
-diff --git a/pkgs/development/python-modules/docformatter/default.nix b/pkgs/development/python-modules/docformatter/default.nix
+diff --git a/pkgs/development/python-modules/more-properties/default.nix b/pkgs/development/python-modules/more-properties/default.nix
+index e48dc9dbf04c..e878c8e72254 100644
+--- a/pkgs/development/python-modules/more-properties/default.nix
++++ b/pkgs/development/python-modules/more-properties/default.nix
+@@ -40,7 +40,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "A collection of property variants";
+     homepage = "https://github.com/madman-bob/python-more-properties";
+-    licenses = lib.licenses.mit;
++    license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ dotlambda ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/xsdata/default.nix b/pkgs/development/python-modules/xsdata/default.nix
 new file mode 100644
-index 000000000000..7c659c4173f7
+index 000000000000..280cead6d2ee
 --- /dev/null
-+++ b/pkgs/development/python-modules/docformatter/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/xsdata/default.nix
+@@ -0,0 +1,80 @@
 +{ lib
 +, buildPythonPackage
 +, pythonOlder
 +, fetchPypi
-+, untokenize
++, click
++, click-default-group
++, docformatter
++, jinja2
++, toposort
++, lxml
++, requests
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "docformatter";
-+  version = "1.4";
++  pname = "xsdata";
++  version = "22.5";
 +
 +  disabled = pythonOlder "3.6";
 +
@@ -42,36 +62,72 @@ index 000000000000..7c659c4173f7
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "064e6d81f04ac96bc0d176cbaae953a0332482b22d3ad70d47c8a7f2732eef6f";
++    sha256 = "701dcda5a4a07df3a642f8fb6f73f0e2e18224d359bcb7f4212b3c29d7af72c2";
 +  };
 +
-+  propagatedBuildInputs = [
-+    untokenize
-+  ];
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace "--benchmark-skip" ""
++  '';
++
++  passthru.optional-dependencies = {
++    cli = [
++      click
++      click-default-group
++      docformatter
++      jinja2
++      toposort
++    ];
++    lxml = [
++      lxml
++    ];
++    soap = [
++      requests
++    ];
++  };
 +
 +  checkInputs = [
 +    pytestCheckHook
++  ] ++ passthru.optional-dependencies.cli
++    ++ passthru.optional-dependencies.lxml
++    ++ passthru.optional-dependencies.soap;
++
++  disabledTestPaths = [
++    "tests/integration/benchmarks"
 +  ];
 +
-+  pythonImportsCheck = [ "docformatter" ];
++  pythonImportsCheck = [
++    "xsdata.formats.dataclass.context"
++    "xsdata.formats.dataclass.models.elements"
++    "xsdata.formats.dataclass.models.generics"
++    "xsdata.formats.dataclass.parsers"
++    "xsdata.formats.dataclass.parsers.handlers"
++    "xsdata.formats.dataclass.parsers.nodes"
++    "xsdata.formats.dataclass.serializers"
++    "xsdata.formats.dataclass.serializers.config"
++    "xsdata.formats.dataclass.serializers.mixins"
++    "xsdata.formats.dataclass.serializers.writers"
++    "xsdata.models.config"
++    "xsdata.utils.text"
++  ];
 +
 +  meta = {
-+    description = "Formats docstrings to follow PEP 257";
-+    homepage = "https://github.com/myint/docformatter";
++    description = "Python XML Binding";
++    homepage = "https://github.com/tefra/xsdata";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 386f2e4baae1..788c296bac6f 100644
+index 788c296bac6f..8a2e0f338fc8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2478,6 +2478,8 @@ in {
+@@ -11241,6 +11241,8 @@ in {
  
-   doc8 = callPackage ../development/python-modules/doc8 { };
+   xpybutil = callPackage ../development/python-modules/xpybutil { };
  
-+  docformatter = callPackage ../development/python-modules/docformatter { };
++  xsdata = callPackage ../development/python-modules/xsdata { };
 +
-   docker = callPackage ../development/python-modules/docker { };
+   xstatic-bootbox = callPackage ../development/python-modules/xstatic-bootbox { };
  
-   dockerfile-parse = callPackage ../development/python-modules/dockerfile-parse { };
+   xstatic-bootstrap = callPackage ../development/python-modules/xstatic-bootstrap { };
