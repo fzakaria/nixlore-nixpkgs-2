@@ -1,31 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python39Packages.numpyro: remove whitespace
-Date: Thu, 26 May 2022 12:03:25 +0000
-Message-ID: <174720.patch.2675b0e23de1@nixpkgs.nixlore.dev>
-In-Reply-To: <174720@nixpkgs.nixlore.dev>
-References: <174720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lomond: disable tornado_4 tests on python3.10
+Date: Thu, 26 May 2022 12:04:08 +0000
+Message-ID: <174717.c1138483337@nixpkgs.nixlore.dev>
+In-Reply-To: <174717@nixpkgs.nixlore.dev>
+References: <174717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174720/commits/2675b0e23de175d523e94cfcb765d36e6dab2cdf
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174717#issuecomment-1138483337
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/numpyro/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 174717` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/numpyro/default.nix b/pkgs/development/python-modules/numpyro/default.nix
-index addaac34fd8c..d9a1273c33e9 100644
---- a/pkgs/development/python-modules/numpyro/default.nix
-+++ b/pkgs/development/python-modules/numpyro/default.nix
-@@ -48,7 +48,7 @@ buildPythonPackage rec {
-     "test_hpdi"
-     "test_kl_univariate"
-     "test_mean_var"
--    # Tests want to download data 
-+    # Tests want to download data
-     "data_load"
-     "test_jsb_chorales"
-   ];
+  5 packages built:
+
+- home-assistant-component-tests.abode
+- python310Packages.abodepy
+- python310Packages.lomond
+- python39Packages.abodepy
+- python39Packages.lomond
