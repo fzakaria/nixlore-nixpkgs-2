@@ -1,45 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyfronius: add patch for python310 compat
-Date: Thu, 26 May 2022 11:34:21 +0000
-Message-ID: <174719.patch.27d3429a3f7c@nixpkgs.nixlore.dev>
-In-Reply-To: <174719@nixpkgs.nixlore.dev>
-References: <174719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb/texlive: Lowercase nixos.org
+Date: Thu, 26 May 2022 11:41:52 +0000
+Message-ID: <174707.merged.1653565312@nixpkgs.nixlore.dev>
+In-Reply-To: <174707@nixpkgs.nixlore.dev>
+References: <174707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174719/commits/27d3429a3f7c272f8d784a52c66e46aa3dcc491d
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174707
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyfronius/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/development/python-modules/pyfronius/default.nix b/pkgs/development/python-modules/pyfronius/default.nix
-index b78aeb19545e..8a27fb0bae9c 100644
---- a/pkgs/development/python-modules/pyfronius/default.nix
-+++ b/pkgs/development/python-modules/pyfronius/default.nix
-@@ -2,6 +2,7 @@
- , aiohttp
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- , pythonOlder
- , pytestCheckHook
- }:
-@@ -19,6 +20,14 @@ buildPythonPackage rec {
-     sha256 = "1xwx0c1dp2374bwigzwhvcj4577vrxyhn6i5zv73k9ydc7w1xgyz";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      # Python3.10 compatibility; https://github.com/nielstron/pyfronius/pull/7
-+      url = "https://github.com/nielstron/pyfronius/commit/9deb209d4246ff575cd3c4c5373037bf11df6719.patch";
-+      hash = "sha256-srXYCvp86kGYUYZIXMcu68hEbkTspD945J+hc/AhqSw=";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [
-     aiohttp
-   ];
+Merged into master as d7f023fbdf4993c4f20d9d58acbdc3ec7e16d321.
