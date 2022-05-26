@@ -1,13 +1,13 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.python-louvain: fix test karate
-Date: Thu, 26 May 2022 21:59:28 +0000
-Message-ID: <174784.rc883114738@nixpkgs.nixlore.dev>
-In-Reply-To: <174784.patch.22f3d34c933c@nixpkgs.nixlore.dev>
-References: <174784@nixpkgs.nixlore.dev> <174784.patch.22f3d34c933c@nixpkgs.nixlore.dev>
+Date: Thu, 26 May 2022 22:00:33 +0000
+Message-ID: <174784.rc883115265@nixpkgs.nixlore.dev>
+In-Reply-To: <174784.rc883114738@nixpkgs.nixlore.dev>
+References: <174784@nixpkgs.nixlore.dev> <174784.rc883114738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174784#discussion_r883114738
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174784#discussion_r883115265
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://github.com/taynaud/python-louvain/pull/95/commits/c95d767e72f580cb15319fe08d72d87c9976640b.patch";
 
-Suggest giving this patch a `name = `
+How would you name that patch? `karate.patch`?
