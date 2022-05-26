@@ -1,86 +1,78 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/64] qtscrobbler: remove
-Date: Thu, 26 May 2022 00:17:39 +0000
-Message-ID: <174634.patch.e0a6d4627c5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/64] resim: remove
+Date: Thu, 26 May 2022 00:17:40 +0000
+Message-ID: <174634.patch.b4ad3f983c3b@nixpkgs.nixlore.dev>
 In-Reply-To: <174634@nixpkgs.nixlore.dev>
 References: <174634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/e0a6d4627c5a9af0ad5fb8fffcc4cd5a9d707bca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/b4ad3f983c3b85d99fdedf29aa7e57b49a842c6a
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../audio/qtscrobbler/default.nix             | 34 -------------------
+ pkgs/applications/emulators/resim/default.nix | 26 -------------------
  pkgs/top-level/aliases.nix                    |  1 +
  pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 1 insertion(+), 36 deletions(-)
- delete mode 100644 pkgs/applications/audio/qtscrobbler/default.nix
+ 3 files changed, 1 insertion(+), 28 deletions(-)
+ delete mode 100644 pkgs/applications/emulators/resim/default.nix
 
-diff --git a/pkgs/applications/audio/qtscrobbler/default.nix b/pkgs/applications/audio/qtscrobbler/default.nix
+diff --git a/pkgs/applications/emulators/resim/default.nix b/pkgs/applications/emulators/resim/default.nix
 deleted file mode 100644
-index 081b0c928892..000000000000
---- a/pkgs/applications/audio/qtscrobbler/default.nix
+index d69aafcec2bd..000000000000
+--- a/pkgs/applications/emulators/resim/default.nix
 +++ /dev/null
-@@ -1,34 +0,0 @@
--{ stdenv, lib, fetchurl, withMtp ? true, libmtp, pkg-config, which, qt4, qmake4Hook }:
+@@ -1,26 +0,0 @@
+-{ fetchFromGitHub, lib, stdenv, cmake, qt4 }:
 -
--stdenv.mkDerivation rec {
--  pname = "qtscrobbler";
--  version = "0.11";
--
--  src = fetchurl {
--    url = "mirror://sourceforge/qtscrob/qtscrob/${version}/qtscrob-${version}.tar.bz2";
--    sha256 = "01c8e48f616ed09504833d27d92fd62f455bd645ea2d1cc2a5f4c287d641daba";
+-stdenv.mkDerivation {
+-  pname = "resim";
+-  version = "unstable-2016-11-11";
+-  src = fetchFromGitHub {
+-    owner = "itszor";
+-    repo = "resim";
+-    rev = "cdc7808ceb7ba4ac00d0d08ca646b58615059150";
+-    sha256 = "1743lngqxd7ai4k6cd4d1cf9h60z2pnvr2iynfs1zlpcj3w1hx0c";
 -  };
--
--  nativeBuildInputs = [ qmake4Hook ] ++ lib.optionals withMtp [ pkg-config which ];
--  buildInputs = [ qt4 ] ++ lib.optional withMtp libmtp;
--
--  enableParallelBuilding = true;
--
--  postPatch = ''
--    cd src
--    sed -i -e "s,/usr/local,$out," -e "s,/usr,," common.pri
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = [ qt4 ];
+-  installPhase = ''
+-    mkdir -pv $out/{lib,bin}
+-    cp -v libresim/libarmsim.so $out/lib/libarmsim.so
+-    cp -v vc4emul/vc4emul $out/bin/vc4emul
 -  '';
 -
--  meta = with lib; {
--    description = "Qt based last.fm scrobbler";
--    longDescription = ''
--      QTScrobbler is a tool to upload information about the tracks you have played from your Digital Audio Player (DAP) to your last.fm account.
--      It is able to gather this information from Apple iPods or DAPs running the Rockbox replacement firmware.
--    '';
+-  cmakeFlags = [
+-    # RPATH of binary /nix/store/.../bin/... contains a forbidden reference to /build/
+-    "-DCMAKE_SKIP_BUILD_RPATH=ON"
+-  ];
 -
--    homepage = "https://qtscrob.sourceforge.net";
--    license = licenses.gpl2;
--    maintainers = [ maintainers.vanzef ];
--    platforms = platforms.linux;
--  };
+-  meta.license = lib.licenses.mit;
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 45cf89017eb4..5b2a64218d89 100644
+index 5b2a64218d89..8e1ba79452f1 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1487,6 +1487,7 @@ mapAliases ({
-   qlandkartegt = throw "'qlandkartegt' has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2023-04-17
-   qr-filetransfer = throw ''"qr-filetransfer" has been renamed to "qrcp"''; # Added 2020-12-02
-   qshowdiff = throw "'qshowdiff' (Qt4) is unmaintained and not been updated since its addition in 2010"; # Added 2022-06-14
-+  qtscrobbler = throw "qtscrobbler has been removed, because it was unmaintained"; # Added 2022-05-26
-   qt-3 = throw "qt-3 has been removed from nixpkgs, as it's unmaintained and insecure"; # Added 2021-02-15
-   qt512 = throw "Qt 5 versions prior to 5.15 are no longer supported upstream and have been removed";  # Added 2022-11-24
-   qt514 = throw "Qt 5 versions prior to 5.15 are no longer supported upstream and have been removed";  # Added 2022-11-24
+@@ -1523,6 +1523,7 @@ mapAliases ({
+   redkite = throw "redkite was archived by upstream"; # Added 2021-04-12
+   redis-desktop-manager = throw "'redis-desktop-manager' has been renamed to/replaced by 'resp-app'"; # Added 2022-11-10
+   redshift-wlr = throw "redshift-wlr has been replaced by gammastep"; # Added 2021-12-25
++  resim = throw "resim has been removed, because it depended on qt4"; # Added 2022-05-26
+   reicast = throw "reicast has been removed from nixpkgs as it is unmaintained, please use flycast instead"; # Added 2022-03-07
+   residualvm = throw "residualvm was merged to scummvm code in 2018-06-15; consider using scummvm"; # Added 2021-11-27
+   retroArchCores = throw "retroArchCores has been removed. Please use overrides instead, e.g.: `retroarch.override { cores = with libretro; [ ... ]; }`"; # Added 2021-11-19
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 993a68c8efd4..a05bb4c88974 100644
+index a05bb4c88974..0452705d8820 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -35175,8 +35175,6 @@ with pkgs;
+@@ -2726,8 +2726,6 @@ with pkgs;
  
-   qtractor = libsForQt5.callPackage ../applications/audio/qtractor { };
+   py65 = with python3.pkgs; toPythonApplication py65;
  
--  qtscrobbler = callPackage ../applications/audio/qtscrobbler { };
+-  resim = callPackage ../applications/emulators/resim { };
 -
-   quantomatic = callPackage ../applications/science/physics/quantomatic { };
+   retrofe = callPackage ../applications/emulators/retrofe { };
  
-   quassel = libsForQt5.callPackage ../applications/networking/irc/quassel {
+   ripes = libsForQt5.callPackage ../applications/emulators/ripes { };
