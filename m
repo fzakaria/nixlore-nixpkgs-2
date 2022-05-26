@@ -1,39 +1,95 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] syncthingtray: 1.1.3 -> 1.1.20
-Date: Thu, 26 May 2022 13:59:53 +0000
-Message-ID: <174737.patch.4929a116a487@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libsForQt5.qtforkawesome: init at 0.0.4
+Date: Thu, 26 May 2022 13:59:54 +0000
+Message-ID: <174737.patch.8292fa88bc8d@nixpkgs.nixlore.dev>
 In-Reply-To: <174737@nixpkgs.nixlore.dev>
 References: <174737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174737/commits/4929a116a4870eaaa119cfab37fa43d71be4f342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174737/commits/8292fa88bc8d1634210ddd7305802f30322a540a
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/syncthingtray/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/qtforkawesome/default.nix       | 56 +++++++++++++++++++
+ pkgs/top-level/qt5-packages.nix               |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/libraries/qtforkawesome/default.nix
 
-diff --git a/pkgs/applications/misc/syncthingtray/default.nix b/pkgs/applications/misc/syncthingtray/default.nix
-index dc4569c6fca3..1f9854393952 100644
---- a/pkgs/applications/misc/syncthingtray/default.nix
-+++ b/pkgs/applications/misc/syncthingtray/default.nix
-@@ -19,14 +19,14 @@
- }:
+diff --git a/pkgs/development/libraries/qtforkawesome/default.nix b/pkgs/development/libraries/qtforkawesome/default.nix
+new file mode 100644
+index 000000000000..3cc6e4f43653
+--- /dev/null
++++ b/pkgs/development/libraries/qtforkawesome/default.nix
+@@ -0,0 +1,56 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, cpp-utilities
++, qtutilities
++, qttools
++, qtbase
++, cmake
++, perl
++}:
++
++let
++  fork_awesome_release = fetchFromGitHub {
++    owner = "ForkAwesome";
++    repo = "Fork-Awesome";
++    rev = "1.2.0";
++    sha256 = "sha256-zG6/0dWjU7/y/oDZuSEv+54Mchng64LVyV8bluskYzc=";
++  };
++in stdenv.mkDerivation rec {
++  pname = "qtforkawesome";
++  version = "0.0.4";
++
++  src = fetchFromGitHub {
++    owner = "Martchus";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-J3F+ikz6gQqV+JsOX8EpMOWoTmI6UK5KndFALUo4oiU=";
++  };
++
++  buildInputs = [
++    qtbase
++    cpp-utilities
++    qtutilities
++  ];
++  nativeBuildInputs = [
++    cmake
++    qttools
++    perl
++    perl.pkgs.YAML
++  ];
++  cmakeFlags = [
++    "-DFORK_AWESOME_FONT_FILE=${fork_awesome_release}/fonts/forkawesome-webfont.woff2"
++    "-DFORK_AWESOME_FONT_DEFINITIONS=${fork_awesome_release}/src/icons/icons.yml"
++  ];
++
++  dontWrapQtApps = true;
++
++  meta = with lib; {
++    homepage = "https://github.com/Martchus/qtforkawesome";
++    description = "Library that bundles ForkAwesome for use within Qt applications";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ doronbehar ];
++    platforms   = platforms.linux;
++  };
++}
++
+diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+index 770cf9011200..fc5956645173 100644
+--- a/pkgs/top-level/qt5-packages.nix
++++ b/pkgs/top-level/qt5-packages.nix
+@@ -195,6 +195,8 @@ in (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdParty // kdeGea
  
- mkDerivation rec {
--  version = "1.1.3";
-+  version = "1.1.20";
-   pname = "syncthingtray";
+   qtfeedback = callPackage ../development/libraries/qtfeedback { };
  
-   src = fetchFromGitHub {
-     owner = "Martchus";
-     repo = "syncthingtray";
-     rev = "v${version}";
--    sha256 = "sha256-ovit2XSkxSjcbpqQUv8IzMqfsfItbtXLbx0/Vy0+J0Y=";
-+    sha256 = "sha256-T0ddAROwVSh+IKGZZNDMC7YB2IfQZal2pAQ5ArirtjI=";
-   };
++  qtforkawesome = callPackage ../development/libraries/qtforkawesome { };
++
+   qtutilities = callPackage ../development/libraries/qtutilities { };
  
-   buildInputs = [ qtbase cpp-utilities qtutilities ]
+   qtinstaller = callPackage ../development/libraries/qtinstaller { };
