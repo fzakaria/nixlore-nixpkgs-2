@@ -1,99 +1,107 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/64] hydrogen_0: remove
-Date: Thu, 26 May 2022 00:18:04 +0000
-Message-ID: <174634.patch.6d581655101e@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/64] fmbt: remove
+Date: Thu, 26 May 2022 00:18:05 +0000
+Message-ID: <174634.patch.045f8c5b66e8@nixpkgs.nixlore.dev>
 In-Reply-To: <174634@nixpkgs.nixlore.dev>
 References: <174634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/6d581655101e824e926040e59163855090b41b98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/045f8c5b66e81f6e7bb3561ad41aa4f24e41317f
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/hydrogen/0.nix | 48 --------------------------
- pkgs/top-level/aliases.nix             |  1 +
- pkgs/top-level/all-packages.nix        |  1 -
- 3 files changed, 1 insertion(+), 49 deletions(-)
- delete mode 100644 pkgs/applications/audio/hydrogen/0.nix
+ pkgs/development/tools/fmbt/default.nix | 53 -------------------------
+ pkgs/top-level/aliases.nix              |  1 +
+ pkgs/top-level/all-packages.nix         |  4 --
+ 3 files changed, 1 insertion(+), 57 deletions(-)
+ delete mode 100644 pkgs/development/tools/fmbt/default.nix
 
-diff --git a/pkgs/applications/audio/hydrogen/0.nix b/pkgs/applications/audio/hydrogen/0.nix
+diff --git a/pkgs/development/tools/fmbt/default.nix b/pkgs/development/tools/fmbt/default.nix
 deleted file mode 100644
-index aa1821657867..000000000000
---- a/pkgs/applications/audio/hydrogen/0.nix
+index 852f00bf69c1..000000000000
+--- a/pkgs/development/tools/fmbt/default.nix
 +++ /dev/null
-@@ -1,48 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, pkg-config
--, cmake
--, alsa-lib
--, boost
--, glib
--, lash
--, libjack2
--, libarchive
--, libsndfile
--, lrdf
--, qt4
+@@ -1,53 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, python, autoreconfHook, pkg-config, makeWrapper
+-, flex
+-, gettext, libedit, glib, imagemagick6, libxml2, boost, gnuplot, graphviz
+-, tesseract, gts, libXtst
 -}:
--
 -stdenv.mkDerivation rec {
--  version = "0.9.7";
--  pname = "hydrogen";
+-  version = "0.42";
+-  pname = "fMBT";
 -
 -  src = fetchFromGitHub {
--    owner = "hydrogen-music";
--    repo = "hydrogen";
--    rev = version;
--    sha256 = "sha256-6ycNUcumtAEl/6XbIpW6JglGv4nNOdMrOJ1nvJg3z/c=";
+-    owner = "intel";
+-    repo = "fMBT";
+-    rev = "v${version}";
+-    sha256 = "1jb9nb2mipc5cg99a80dny4m06vz2zral0q30fv75rz2cb6ja4zp";
 -  };
 -
--  nativeBuildInputs = [ pkg-config cmake ];
--  buildInputs = [
--    alsa-lib
--    boost
--    glib
--    lash
--    libjack2
--    libarchive
--    libsndfile
--    lrdf
--    qt4
+-  nativeBuildInputs = [ autoreconfHook pkg-config flex makeWrapper
+-    python.pkgs.wrapPython ];
+-
+-  buildInputs = [ python gettext libedit glib imagemagick6 libxml2 boost
+-    gnuplot graphviz tesseract gts
+-    ];
+-
+-  propagatedBuildInputs = with python.pkgs; [
+-    pyside pydbus pexpect pysideShiboken
 -  ];
 -
+-  preBuild = ''
+-    export PYTHONPATH="$PYTHONPATH:$out/lib/python${python.pythonVersion}/site-packages"
+-    export PATH="$PATH:$out/bin"
+-    export LD_LIBRARY_PATH="${lib.makeLibraryPath [libXtst]}"
+-  '';
+-
+-  postInstall = ''
+-    echo -e '#! ${stdenv.shell}\npython "$@"' > "$out/bin/fmbt-python"
+-    chmod a+x "$out/bin/fmbt-python"
+-    patchShebangs "$out/bin"
+-    for i in "$out"/bin/*; do
+-      wrapProgram "$i" --suffix "PATH" ":" "$PATH" \
+-        --suffix "PYTHONPATH" ":" "$PYTHONPATH" \
+-        --suffix "LD_LIBRARY_PATH" ":" "$LD_LIBRARY_PATH"
+-    done
+-  '';
+-
 -  meta = with lib; {
--    description = "Advanced drum machine";
--    homepage = "http://www.hydrogen-music.org";
--    license = licenses.gpl2;
+-    description = "Free Model-Based Testing tool";
+-    homepage = "https://github.com/intel/fMBT";
+-    license = licenses.lgpl21;
 -    platforms = platforms.linux;
--    maintainers = [ maintainers.goibhniu ];
+-    maintainers = with maintainers; [ raskin ];
 -  };
 -}
+-
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index af8e687ca82d..04df00a5232f 100644
+index 04df00a5232f..b95d47c749ff 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -739,6 +739,7 @@ mapAliases ({
-   ht-rust = xh; # Added 2021-02-13
-   hydra-flakes = throw "hydra-flakes: Flakes support has been merged into Hydra's master. Please use `hydra_unstable` now"; # Added 2020-04-06
-   hydra-unstable = hydra_unstable; # added 2022-05-10
-+  hydrogen_0 = throw "hydrogen_0 has been removed, because it depended on qt4"; # Added 2022-06-13
-   hyperspace-cli = throw "hyperspace-cli is out of date, and has been deprecated upstream in favour of using the individual repos instead"; # Added 2022-08-29
- 
-   ### I ###
+@@ -541,6 +541,7 @@ mapAliases ({
+   flutter2 = throw "flutter2 has been removed because it isn't updated anymore, and no packages in nixpkgs use it. If you still need it, use flutter.mkFlutter to get a custom version"; # Added 2023-07-03
+   flutter37 = throw "flutter37 has been removed because it isn't updated anymore, and no packages in nixpkgs use it. If you still need it, use flutter.mkFlutter to get a custom version"; # Added 2023-07-03
+   flvtool2 = throw "flvtool2 has been removed"; # Added 2020-11-03
++  fmbt = throw "fmbt was removed, because it depended on qt4 and python2 and was unmaintained upstream"; # Added 2022-06-13
+   fme = throw "fme was removed, because it is old and uses Glade, a discontinued library"; # Added 2022-01-26
+   foldingathome = fahclient; # Added 2020-09-03
+   font-awesome-ttf = throw "'font-awesome-ttf' has been renamed to/replaced by 'font-awesome'"; # Converted to throw 2022-02-22
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9f245650ee3b..f27068b5f11e 100644
+index f27068b5f11e..88e06267a13e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32651,7 +32651,6 @@ with pkgs;
-   husky = callPackage ../development/tools/misc/husky { };
+@@ -8249,10 +8249,6 @@ with pkgs;
  
-   hydrogen = qt5.callPackage ../applications/audio/hydrogen { };
--  hydrogen_0 = callPackage ../applications/audio/hydrogen/0.nix { }; # Old stable, has GMKit.
+   flowblade = callPackage ../applications/video/flowblade { };
  
-   hydroxide = callPackage ../applications/networking/hydroxide { };
+-  fmbt = callPackage ../development/tools/fmbt {
+-    python = python2;
+-  };
+-
+   fontfor = callPackage ../tools/misc/fontfor { };
  
+   fontforge = lowPrio (callPackage ../tools/misc/fontforge {
