@@ -1,15 +1,15 @@
-From: "JohnTitor" <JohnTitor@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: 0.62.0 -> 0.63.0
-Date: Thu, 26 May 2022 16:55:52 +0000
-Message-ID: <174761.c1138789988@nixpkgs.nixlore.dev>
-In-Reply-To: <174761@nixpkgs.nixlore.dev>
-References: <174761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sentry-sdk: stop testing integrations
+Date: Thu, 26 May 2022 16:56:04 +0000
+Message-ID: <174718.c1138790403@nixpkgs.nixlore.dev>
+In-Reply-To: <174718@nixpkgs.nixlore.dev>
+References: <174718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174761#issuecomment-1138789988
-X-GitHub-Login: JohnTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174718#issuecomment-1138790403
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #174751
+Feel free.
