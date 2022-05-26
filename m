@@ -1,61 +1,38 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/64] Revert "smokegen: init at v4.14.3"
-Date: Thu, 26 May 2022 00:18:18 +0000
-Message-ID: <174634.patch.2ab41bea0907@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/64] yate: drop gui support
+Date: Thu, 26 May 2022 00:18:19 +0000
+Message-ID: <174634.patch.5211e5be8c06@nixpkgs.nixlore.dev>
 In-Reply-To: <174634@nixpkgs.nixlore.dev>
 References: <174634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/2ab41bea09072e618e4bf0524c07dc1abc7b33ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/5211e5be8c067d6a6087cac4d304f8b3b08ab710
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit d7ea3d708bf0a430ac7e23b4f5cbff7160d4b8d0.
+depends on qt4
 ---
- .../libraries/smokegen/default.nix            | 21 -------------------
- pkgs/top-level/all-packages.nix               |  2 --
- 2 files changed, 23 deletions(-)
- delete mode 100644 pkgs/development/libraries/smokegen/default.nix
+ pkgs/applications/misc/yate/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/smokegen/default.nix b/pkgs/development/libraries/smokegen/default.nix
-deleted file mode 100644
-index 643ae1064db7..000000000000
---- a/pkgs/development/libraries/smokegen/default.nix
-+++ /dev/null
-@@ -1,21 +0,0 @@
--{ pkgs, lib, ... }:
--
--pkgs.stdenv.mkDerivation rec {
--  pname = "smokegen";
--  version = "v4.14.3";
--  src = pkgs.fetchzip {
--    url = "https://invent.kde.org/unmaintained/${pname}/-/archive/${version}/${pname}-${version}.tar.gz";
--    hash = "sha256-finsoruPeJZLawIjNUJ25Pq54eaCByfALVraNQJPk7c=";
--  };
--  buildInputs = [ pkgs.cmake pkgs.qt4 ];
--  buildPhase = ''
--      cmake .
--    '';
--  meta = with lib; {
--    description = "A general purpose C++ parser with a plugin infrastructure";
--    homepage = "https://invent.kde.org/unmaintained/smokegen";
--    license = licenses.gpl2Only;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ uthar ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d63681b736d9..566ee8540fe1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6342,8 +6342,6 @@ with pkgs;
+diff --git a/pkgs/applications/misc/yate/default.nix b/pkgs/applications/misc/yate/default.nix
+index 872592a0436e..07857fbf5e9c 100644
+--- a/pkgs/applications/misc/yate/default.nix
++++ b/pkgs/applications/misc/yate/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, lib, qt4, openssl, pkg-config }:
++{ stdenv, fetchurl, lib, openssl, pkg-config }:
  
-   simg2img = callPackage ../tools/filesystems/simg2img { };
+ stdenv.mkDerivation rec {
+   pname = "yate";
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
  
--  smokegen = callPackage ../development/libraries/smokegen { };
--
-   snazy = callPackage ../development/tools/snazy { };
+   # TODO zaptel ? postgres ?
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ qt4 openssl ];
++  buildInputs = [ openssl ];
  
-   snippetpixie = callPackage ../tools/text/snippetpixie { };
+   # /dev/null is used when linking which is a impure path for the wrapper
+   postPatch =
