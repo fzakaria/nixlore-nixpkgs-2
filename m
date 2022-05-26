@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] btcpayserver: 1.5.1 -> 1.5.3
-Date: Thu, 26 May 2022 22:29:52 +0000
-Message-ID: <174803.merged.1653604192@nixpkgs.nixlore.dev>
-In-Reply-To: <174803@nixpkgs.nixlore.dev>
-References: <174803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitleaks: 8.8.4 -> 8.8.5
+Date: Thu, 26 May 2022 22:31:39 +0000
+Message-ID: <174787.merged.1653604299@nixpkgs.nixlore.dev>
+In-Reply-To: <174787@nixpkgs.nixlore.dev>
+References: <174787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174803
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174787
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2295c58b7181c9ca2354ed5ea87cb4eda3f07aa9.
+Merged into master as f7bb6a21063c2e81ed7986661272c8713afe140c.
