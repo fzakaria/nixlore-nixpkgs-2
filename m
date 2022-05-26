@@ -1,43 +1,105 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: =?utf-8?q?Anselm_Sch=C3=BCler?= <mail@anselmschueler.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] curtail: init at 1.3.0
-Date: Thu, 26 May 2022 11:00:11 +0000
-Message-ID: <174712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] curtail: init at 1.3.0
+Date: Thu, 26 May 2022 11:00:12 +0000
+Message-ID: <174712.patch.ec4c76e0a8c6@nixpkgs.nixlore.dev>
+In-Reply-To: <174712@nixpkgs.nixlore.dev>
+References: <174712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174712/commits/ec4c76e0a8c66fbea095589f91640553c07eb86f
 X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds Curtail, a simple GTK image compressor
-
-This is a third pull request about this. Sorry, I mis-rebased before and the whole thing got bollocksed up. Please see #173520 for previous discussion.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174712
-base-commit: 2be2461a98380707dcd3858f927f4fa090b84682
+ .../applications/graphics/curtail/default.nix | 66 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/applications/graphics/curtail/default.nix
+
+diff --git a/pkgs/applications/graphics/curtail/default.nix b/pkgs/applications/graphics/curtail/default.nix
+new file mode 100644
+index 000000000000..925b1112b30b
+--- /dev/null
++++ b/pkgs/applications/graphics/curtail/default.nix
+@@ -0,0 +1,66 @@
++{ lib
++, python3
++, fetchFromGitHub
++, wrapGAppsHook
++, appstream-glib
++, desktop-file-utils
++, gettext
++, gtk3
++, meson
++, ninja
++, pkg-config
++, gobject-introspection
++, jpegoptim
++, libwebp
++, optipng
++, pngquant
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "curtail";
++  version = "1.3.0";
++  format = "other";
++
++  src = fetchFromGitHub {
++    owner = "Huluti";
++    repo = "Curtail";
++    rev = version;
++    sha256 = "sha256-tNk+KI+DEMR63zfcBpfPTxAFKzvGWvpa9erK9SAAtPc=";
++  };
++
++  nativeBuildInputs = [
++    wrapGAppsHook
++    appstream-glib
++    desktop-file-utils
++    gettext
++    gtk3
++    meson
++    ninja
++    pkg-config
++  ];
++
++  propagatedBuildInputs = [
++    appstream-glib
++    python3.pkgs.pygobject3
++    gobject-introspection
++    gettext
++  ];
++
++  # Currently still required for the gobject-introspection setup hook
++  strictDeps = false;
++
++  preInstall = ''
++    patchShebangs ../build-aux/meson/postinstall.py
++  '';
++
++  postInstall = ''
++    wrapProgram $out/bin/curtail --prefix PATH : ${lib.makeBinPath [ jpegoptim libwebp optipng pngquant ]}
++  '';
++
++  meta = with lib; {
++    description = "Simple & useful image compressor";
++    homepage = "https://github.com/Huluti/Curtail";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ anselmschueler ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d9a20d8406cd..97c0f3d81f84 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25712,6 +25712,8 @@ with pkgs;
+ 
+   curseradio = callPackage ../applications/audio/curseradio { };
+ 
++  curtail = callPackage ../applications/graphics/curtail { };
++
+   cutecom = libsForQt5.callPackage ../tools/misc/cutecom { };
+ 
+   cvs = callPackage ../applications/version-management/cvs { };
