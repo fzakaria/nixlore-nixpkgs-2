@@ -1,15 +1,200 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] ungoogled-chromium: 101.0.4951.64 -> 102.0.5005.61
-Date: Thu, 26 May 2022 20:08:43 +0000
-Message-ID: <174780.merged.1653595723@nixpkgs.nixlore.dev>
-In-Reply-To: <174780@nixpkgs.nixlore.dev>
-References: <174780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.uvicorn: 0.17.5 -> 0.17.6
+Date: Thu, 26 May 2022 20:15:43 +0000
+Message-ID: <174783.c1138974739@nixpkgs.nixlore.dev>
+In-Reply-To: <174783@nixpkgs.nixlore.dev>
+References: <174783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174780
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174783#issuecomment-1138974739
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 7c75ba3448235564c7a8911799543eb9d130d93a.
+Result of `nixpkgs-review pr 174783` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review) (everything but Home Assistant component tests):
+
+  8 packages marked as broken and skipped:
+
+- apache-airflow
+- lexicon
+- python310Packages.apache-airflow
+- python310Packages.hug
+- python310Packages.pytest-sanic
+- python39Packages.apache-airflow
+- python39Packages.hug
+- python39Packages.pytest-sanic
+
+  15 packages failed to build:
+
+- dyndnsc
+- python310Packages.elastic-apm
+- python310Packages.entrance
+- python310Packages.entrance-with-router-features
+- python310Packages.json-logging
+- python310Packages.sanic
+- python310Packages.sanic-auth
+- python310Packages.sanic-testing
+- python39Packages.elastic-apm
+- python39Packages.entrance
+- python39Packages.entrance-with-router-features
+- python39Packages.json-logging
+- python39Packages.sanic
+- python39Packages.sanic-auth
+- python39Packages.sanic-testing
+
+  153 packages built:
+
+- audible-cli
+- beets (beetsPackages.beets ,beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- cfripper
+- datasette (python39Packages.datasette)
+- esphome
+- etebase-server (python39Packages.etebase-server)
+- faraday-cli
+- home-assistant
+- lollypop
+- mailman
+- mailman-hyperkitty
+- mopidy-scrobbler
+- odoo
+- paperless-ngx
+- pithos
+- platformio
+- pylode
+- python310Packages.aiocurrencylayer
+- python310Packages.aiohttp-apispec
+- python310Packages.aiosenz
+- python310Packages.amcrest
+- python310Packages.asyncwhois
+- python310Packages.audible
+- python310Packages.authcaptureproxy
+- python310Packages.axis
+- python310Packages.bitcoinrpc
+- python310Packages.cirq
+- python310Packages.cirq-rigetti
+- python310Packages.datasette
+- python310Packages.datasette-template-sql
+- python310Packages.denonavr
+- python310Packages.dependency-injector
+- python310Packages.devolo-plc-api
+- python310Packages.elmax
+- python310Packages.elmax-api
+- python310Packages.envoy-reader
+- python310Packages.etebase-server
+- python310Packages.falcon
+- python310Packages.fastapi
+- python310Packages.gidgethub
+- python310Packages.glances-api
+- python310Packages.ha-philipsjs
+- python310Packages.httpcore
+- python310Packages.httpx
+- python310Packages.httpx-ntlm
+- python310Packages.httpx-socks
+- python310Packages.iotawattpy
+- python310Packages.ipfshttpclient
+- python310Packages.ismartgate
+- python310Packages.jupyterlab
+- python310Packages.jupyterlab-git
+- python310Packages.jupyterlab-lsp
+- python310Packages.jupyterlab_server
+- python310Packages.jupytext
+- python310Packages.luftdaten
+- python310Packages.netdata
+- python310Packages.onvif-zeep-async
+- python310Packages.openapi-core
+- python310Packages.ormar
+- python310Packages.pycfmodel
+- python310Packages.pylast
+- python310Packages.pylitterbot
+- python310Packages.pypoint
+- python310Packages.pyquil
+- python310Packages.pyrmvtransport
+- python310Packages.pytest-httpx
+- python310Packages.qcs-api-client
+- python310Packages.requests-aws4auth
+- python310Packages.respx
+- python310Packages.simple-rest-client
+- python310Packages.simple-salesforce
+- python310Packages.slowapi
+- python310Packages.sunpy
+- python310Packages.teslajsonpy
+- python310Packages.timetagger
+- python310Packages.total-connect-client
+- python310Packages.uvicorn
+- python310Packages.webargs
+- python310Packages.whodap
+- python310Packages.youtube-search-python
+- python310Packages.zeep
+- python310Packages.zeversolarlocal
+- python39Packages.aiocurrencylayer
+- python39Packages.aiohttp-apispec
+- python39Packages.aiosenz
+- python39Packages.amcrest
+- python39Packages.asyncwhois
+- python39Packages.audible
+- python39Packages.authcaptureproxy
+- python39Packages.axis
+- python39Packages.bitcoinrpc
+- python39Packages.cirq
+- python39Packages.cirq-rigetti
+- python39Packages.datasette-template-sql
+- python39Packages.denonavr
+- python39Packages.dependency-injector
+- python39Packages.devolo-plc-api
+- python39Packages.elmax
+- python39Packages.elmax-api
+- python39Packages.envoy-reader
+- python39Packages.falcon
+- python39Packages.fastapi
+- python39Packages.gidgethub
+- python39Packages.glances-api
+- python39Packages.ha-philipsjs
+- python39Packages.httpcore
+- python39Packages.httpx
+- python39Packages.httpx-ntlm
+- python39Packages.httpx-socks
+- python39Packages.iotawattpy
+- python39Packages.ipfshttpclient
+- python39Packages.ismartgate
+- python39Packages.jupyterlab
+- python39Packages.jupyterlab-git
+- python39Packages.jupyterlab-lsp
+- python39Packages.jupyterlab_server
+- python39Packages.jupytext
+- python39Packages.luftdaten
+- python39Packages.netdata
+- python39Packages.onvif-zeep-async
+- python39Packages.openapi-core
+- python39Packages.ormar
+- python39Packages.pycfmodel
+- python39Packages.pylast
+- python39Packages.pylitterbot
+- python39Packages.pypoint
+- python39Packages.pyquil
+- python39Packages.pyrmvtransport
+- python39Packages.pytest-httpx
+- python39Packages.qcs-api-client
+- python39Packages.requests-aws4auth
+- python39Packages.respx
+- python39Packages.simple-rest-client
+- python39Packages.simple-salesforce
+- python39Packages.slowapi
+- python39Packages.sunpy
+- python39Packages.teslajsonpy
+- python39Packages.timetagger
+- python39Packages.total-connect-client
+- python39Packages.uvicorn
+- python39Packages.webargs
+- python39Packages.whodap
+- python39Packages.youtube-search-python
+- python39Packages.zeep
+- python39Packages.zeversolarlocal
+- soco-cli
+- tauon
+- theharvester
+- timetagger
+- tribler
+- wapiti
+- ytmdl
