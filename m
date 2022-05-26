@@ -1,20 +1,46 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] python3Packages.pyfronius: add patch for python310 compat
-Date: Thu, 26 May 2022 14:04:47 +0000
-Message-ID: <174739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyfronius: add patch for python310 compat
+Date: Thu, 26 May 2022 14:04:48 +0000
+Message-ID: <174739.patch.88fc18d34acc@nixpkgs.nixlore.dev>
+In-Reply-To: <174739@nixpkgs.nixlore.dev>
+References: <174739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174739/commits/88fc18d34accd95922b76a6fd91284ffb7e87978
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #174719.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 27d3429a3f7c272f8d784a52c66e46aa3dcc491d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174739
-base-commit: 300811fa8fd27d731f870825dcf8d7c23c542bc1
+ pkgs/development/python-modules/pyfronius/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pyfronius/default.nix b/pkgs/development/python-modules/pyfronius/default.nix
+index b78aeb19545e..8a27fb0bae9c 100644
+--- a/pkgs/development/python-modules/pyfronius/default.nix
++++ b/pkgs/development/python-modules/pyfronius/default.nix
+@@ -2,6 +2,7 @@
+ , aiohttp
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , pythonOlder
+ , pytestCheckHook
+ }:
+@@ -19,6 +20,14 @@ buildPythonPackage rec {
+     sha256 = "1xwx0c1dp2374bwigzwhvcj4577vrxyhn6i5zv73k9ydc7w1xgyz";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # Python3.10 compatibility; https://github.com/nielstron/pyfronius/pull/7
++      url = "https://github.com/nielstron/pyfronius/commit/9deb209d4246ff575cd3c4c5373037bf11df6719.patch";
++      hash = "sha256-srXYCvp86kGYUYZIXMcu68hEbkTspD945J+hc/AhqSw=";
++    })
++  ];
++
+   propagatedBuildInputs = [
+     aiohttp
+   ];
