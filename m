@@ -1,16 +1,27 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powershell: add maintainer script getHashes
-Date: Thu, 26 May 2022 17:21:40 +0000
-Message-ID: <174765.c1138820854@nixpkgs.nixlore.dev>
-In-Reply-To: <174765@nixpkgs.nixlore.dev>
-References: <174765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] terraform-providers: cleanup
+Date: Thu, 26 May 2022 17:31:09 +0000
+Message-ID: <174710.rc882911539@nixpkgs.nixlore.dev>
+In-Reply-To: <174710.patch.e7d81f2239bc@nixpkgs.nixlore.dev>
+References: <174710@nixpkgs.nixlore.dev> <174710.patch.e7d81f2239bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174765#issuecomment-1138820854
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174710#discussion_r882911539
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here’s how it works
-![Screenshot from 2022-05-26 19-21-21](https://user-images.githubusercontent.com/48802534/170541522-8700f6d4-9f24-41d8-b34e-aaf864131438.png)
+> diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+> @@ -70,40 +70,9 @@ let
+> [...]
+> -      runscope = archived "2022/01";
+> -      segment = removed "2022/01";
+> -      softlayer = archived "2022/01";
+> -      telefonicaopencloud = archived "2022/01";
+> -      teleport = removed "2022/01";
+> -      terraform = archived "2022/01";
+> -      ultradns = archived "2022/01";
+> -      vthunder = throw "provider was renamed to thunder on 2022/01";
+
+Ok because 22.05 got forked off
