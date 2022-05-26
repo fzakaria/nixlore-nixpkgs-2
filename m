@@ -1,51 +1,21 @@
-From: "Bryan A. S" <bryanasdev000@gmail.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awscli2: 2.5.6 -> 2.7.3
-Date: Thu, 26 May 2022 17:45:11 +0000
-Message-ID: <174771.patch.43e661da405c@nixpkgs.nixlore.dev>
-In-Reply-To: <174771@nixpkgs.nixlore.dev>
-References: <174771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] u-boot: embiggen RPi kernel allocation again, again
+Date: Thu, 26 May 2022 17:49:16 +0000
+Message-ID: <174762.r986580611@nixpkgs.nixlore.dev>
+In-Reply-To: <174762@nixpkgs.nixlore.dev>
+References: <174762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174771/commits/43e661da405cb916977c4a91bd6567ba6f1bb641
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174762#pullrequestreview-986580611
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- upgrade package
+Approved.
 
-- test overrides
+***SIGHS***
 
-- add myself as maintainer
----
- pkgs/tools/admin/awscli2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+(Untested by me, but it's the same old story.)
 
-diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
-index 061981672d95..ca74704309d3 100644
---- a/pkgs/tools/admin/awscli2/default.nix
-+++ b/pkgs/tools/admin/awscli2/default.nix
-@@ -29,13 +29,13 @@ let
- in
- with py.pkgs; buildPythonApplication rec {
-   pname = "awscli2";
--  version = "2.5.6"; # N.B: if you change this, check if overrides are still up-to-date
-+  version = "2.7.3"; # N.B: if you change this, check if overrides are still up-to-date
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-cli";
-     rev = version;
--    sha256 = "sha256-NANdm2RK4U5sXPuGbC8KUGXsbYl/WwAoUep4JxJA5lI=";
-+    sha256 = "sha256-CM20zBuby1X+XOiphDDtWHUB08Mw7IYf0aZUWIvEAqI=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -100,6 +100,6 @@ with py.pkgs; buildPythonApplication rec {
-     changelog = "https://github.com/aws/aws-cli/blob/${version}/CHANGELOG.rst";
-     description = "Unified tool to manage your AWS services";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ bhipple davegallant ];
-+    maintainers = with maintainers; [ bhipple davegallant bryanasdev000 ];
-   };
- }
+Reviewed-by: samueldr <samueldr@users.noreply.github.com>
