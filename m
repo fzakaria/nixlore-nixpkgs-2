@@ -1,24 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] packwiz: init
-Date: Thu, 26 May 2022 03:01:19 +0000
-Message-ID: <174591.rc882274505@nixpkgs.nixlore.dev>
-In-Reply-To: <174591.rc882262970@nixpkgs.nixlore.dev>
-References: <174591@nixpkgs.nixlore.dev> <174591.rc882262970@nixpkgs.nixlore.dev>
+Date: Thu, 26 May 2022 03:04:00 +0000
+Message-ID: <174591.c1138098677@nixpkgs.nixlore.dev>
+In-Reply-To: <174591@nixpkgs.nixlore.dev>
+References: <174591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174591#discussion_r882274505
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174591#issuecomment-1138098677
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1356,6 +1356,8 @@ with pkgs;
->      python = python3;
->    };
->  
-> +  packwiz = callPackage ../tools/games/minecraft/packwiz { };
-
-So that when buildGoModule changes it's default to 18, it's easier to update
-
-Sorry, I only saw this change in another PR after the first batch of changes
+Ah, I was just sourcing the file manually with the command in a Nix shell, that makes sense. Anything else need to be done?
