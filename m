@@ -1,21 +1,24 @@
-From: "klemensn" <klemensn@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftrace: Avoid manual page conflicts with bcc
-Date: Thu, 26 May 2022 12:36:49 +0000
-Message-ID: <174654.c1138532287@nixpkgs.nixlore.dev>
-In-Reply-To: <174654@nixpkgs.nixlore.dev>
-References: <174654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl*Packages: Fix all packages
+Date: Thu, 26 May 2022 12:40:30 +0000
+Message-ID: <174722.c1138535030@nixpkgs.nixlore.dev>
+In-Reply-To: <174722@nixpkgs.nixlore.dev>
+References: <174722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174654#issuecomment-1138532287
-X-GitHub-Login: klemensn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174722#issuecomment-1138535030
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> hmm it's unfortunate that the files have the same name but it's different man pages.
+Result of `nixpkgs-review pr 174722` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for this hit with the clue stick, I should've checked more than just names.
+  6 packages built:
 
-> I'd rather rename bpftrace manpages to xxx.bt.8 in bpftrace (as bcc tools have no extension suffix) -- if that's good with you I can ping upstream to do that there as well.
-
-I did exactly that: https://github.com/iovisor/bpftrace/pull/2242
+- perl532Packages.CacheKyotoTycoon
+- perl532Packages.Furl
+- perl532Packages.HTTPCookieJar
+- perl534Packages.CacheKyotoTycoon
+- perl534Packages.Furl
+- perl534Packages.HTTPCookieJar
