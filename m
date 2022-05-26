@@ -1,115 +1,94 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/64] eql: remove
-Date: Thu, 26 May 2022 00:17:54 +0000
-Message-ID: <174634.patch.0141f9aca023@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/64] qimageblitz: remove
+Date: Thu, 26 May 2022 00:17:55 +0000
+Message-ID: <174634.patch.a7d78e6be3f6@nixpkgs.nixlore.dev>
 In-Reply-To: <174634@nixpkgs.nixlore.dev>
 References: <174634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/0141f9aca023444eabcf4669c94bb37036208765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/a7d78e6be3f6e3a4796ef8dc9982f10c2550ac68
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/eql/default.nix | 63 ----------------------
- pkgs/top-level/aliases.nix                 |  1 +
- pkgs/top-level/all-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 65 deletions(-)
- delete mode 100644 pkgs/development/compilers/eql/default.nix
+ .../libraries/qimageblitz/default.nix         | 23 -------------------
+ .../qimageblitz-9999-exec-stack.patch         | 11 ---------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 --
+ 4 files changed, 1 insertion(+), 36 deletions(-)
+ delete mode 100644 pkgs/development/libraries/qimageblitz/default.nix
+ delete mode 100644 pkgs/development/libraries/qimageblitz/qimageblitz-9999-exec-stack.patch
 
-diff --git a/pkgs/development/compilers/eql/default.nix b/pkgs/development/compilers/eql/default.nix
+diff --git a/pkgs/development/libraries/qimageblitz/default.nix b/pkgs/development/libraries/qimageblitz/default.nix
 deleted file mode 100644
-index 044ff1182f2b..000000000000
---- a/pkgs/development/compilers/eql/default.nix
+index e838eb07201f..000000000000
+--- a/pkgs/development/libraries/qimageblitz/default.nix
 +++ /dev/null
-@@ -1,63 +0,0 @@
--{ lib, stdenv, fetchgit, qt4, ecl, xorgserver, xkbcomp, xkeyboard_config }:
+@@ -1,23 +0,0 @@
+-{lib, stdenv, fetchurl, cmake, qt4}:
 -
 -stdenv.mkDerivation rec {
--  version = "unstable-2012-12-10";
--  pname = "eql";
--  src = fetchgit {
--    rev = "9097bf98446ee33c07bb155d800395775ce0d9b2";
--    url = "https://gitlab.com/eql/eql.git";
--    sha256 = "17h23qr7fyr9hvjgiq0yhacmjs43x06vh8978aq42ymcgipxdcww";
+-  pname = "qimageblitz";
+-  version = "0.0.4";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/qimageblitz/qimageblitz-${version}.tar.bz2";
+-    sha256 = "0pnaf3qi7rgkxzs2mssmslb3f9ya4cyx09wzwlis3ppyvf72j0p9";
 -  };
 -
--  buildInputs = [ ecl qt4 xorgserver xkbcomp xkeyboard_config ];
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = [ qt4 ];
 -
--  env.NIX_CFLAGS_COMPILE = "-fPIC";
+-  patches = [ ./qimageblitz-9999-exec-stack.patch ];
 -
--  postPatch = ''
--    sed -re 's@[(]in-home "gui/.command-history"[)]@(concatenate '"'"'string (ext:getenv "HOME") "/.eql-gui-command-history")@' -i gui/gui.lisp
--
--    # cl_def_c_function was renamed to ecl_def_c_function in ECL 20.4.24.
--    find . -type f -exec sed -e 's/\scl_def_c_function(/ ecl_def_c_function(/' -i {} \;
--  '';
--
--  buildPhase = ''
--    cd src
--    ecl -shell make-eql-lib.lisp
--    qmake eql_lib.pro
--    make
--    cd ..
--
--    cd src
--    qmake eql_exe.pro
--    make
--    cd ..
--    cd src
--  '';
--
--  installPhase = ''
--    cd ..
--    mkdir -p $out/bin $out/lib/eql/ $out/include $out/include/gen $out/lib
--    cp -r . $out/lib/eql/build-dir
--    ln -s $out/lib/eql/build-dir/eql $out/bin
--    ln -s $out/lib/eql/build-dir/src/*.h $out/include
--    ln -s $out/lib/eql/build-dir/src/gen/*.h $out/include/gen
--    ln -s $out/lib/eql/build-dir/libeql*.so* $out/lib
--  '';
--
--  meta = with lib; {
--    description = "Embedded Qt Lisp (ECL+Qt)";
--    maintainers = with maintainers; [ raskin ];
--    platforms = platforms.linux;
--    license = licenses.mit;
--  };
--
--  passthru = {
--    updateInfo = {
--      downloadPage = "http://password-taxi.at/EQL";
--      method = "fetchgit";
--      rev = src.rev;
--      url = src.url;
--      hash = src.sha256;
--    };
+-  meta = {
+-    description = "Graphical effect and filter library for KDE4";
+-    license = lib.licenses.bsd2;
+-    homepage = "http://qimageblitz.sourceforge.net";
+-    platforms = lib.platforms.linux;
 -  };
 -}
+diff --git a/pkgs/development/libraries/qimageblitz/qimageblitz-9999-exec-stack.patch b/pkgs/development/libraries/qimageblitz/qimageblitz-9999-exec-stack.patch
+deleted file mode 100644
+index 8692c240f7bb..000000000000
+--- a/pkgs/development/libraries/qimageblitz/qimageblitz-9999-exec-stack.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+-diff -uar qimageblitz/blitz/asm_scale.S qimageblitz~/blitz/asm_scale.S
+---- qimageblitz-orig/blitz/asm_scale.S	2007-10-17 01:17:57.000000000 +0200
+-+++ qimageblitz/blitz/asm_scale.S	2007-10-17 01:19:12.000000000 +0200
+-@@ -814,3 +814,7 @@
+- SIZE(qimageScale_mmx_AARGBA)
+- 
+- #endif
+-+#if defined(__linux__) && defined(__ELF__)
+-+.section .note.GNU-stack,"",%progbits
+-+#endif
+-+
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 15e5a985b081..282c02048025 100644
+index 282c02048025..beb3355bfe07 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -482,6 +482,7 @@ mapAliases ({
-   enyo-doom = enyo-launcher; # Added 2022-09-09
-   epoxy = libepoxy; # Added 2021-11-11
-   epsxe = throw "epsxe has been removed from nixpkgs, as it was unmaintained."; # added 2021-12-15
-+  eql = throw "eql has been removed from nixpkgs, because it depended on qt4. eql5 exists, but is not currently pacakged in nixpkgs."; # added 2022-05-09
-   inherit (beam.interpreters) erlangR26 erlangR25 erlangR24 erlangR23; # added 2023-03-21
-   erlang_21 = throw "erlangR21 has been removed in favor of newer versions."; # added 2023-03-21
-   erlangR21 = erlang_21;
+@@ -1487,6 +1487,7 @@ mapAliases ({
+   qcsxcad = libsForQt5.qcsxcad; # Added 2020-11-05
+   qtcreator-qt6 = throw "'qtcreator-qt6' has been renamed to/replaced by 'qtcreator', since qt5 version has been removed"; # Added 2023-07-25
+   qflipper = qFlipper; # Added 2022-02-11
++  qimageblitz = throw "qimageblitz has been removed from nixpkgs, because it depended on qt4 and was last updated upstream in 2007"; # Added 2022-06-12
+   qmetro = throw "qmetro has been removed, because it does not support qt5 (well)"; # Added 2022-05-26
+   qmidiroute = throw "qmidiroute has been removed, because it was unmaintained upstream"; # Added 2022-05-26
+   qmk_firmware = throw "qmk_firmware has been removed because it was broken"; # Added 2021-04-02
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c2aabc02d68d..7e64cf289ab1 100644
+index 7e64cf289ab1..7931adc14ff2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15729,8 +15729,6 @@ with pkgs;
+@@ -24771,8 +24771,6 @@ with pkgs;
  
-   eli = callPackage ../development/compilers/eli { };
+   qdjango = libsForQt5.callPackage ../development/libraries/qdjango { };
  
--  eql = callPackage ../development/compilers/eql { };
+-  qimageblitz = callPackage ../development/libraries/qimageblitz { };
 -
-   erg = callPackage ../development/compilers/erg { };
+   qoi = callPackage ../development/libraries/qoi { };
  
-   elm2nix = haskell.lib.compose.justStaticExecutables haskellPackages.elm2nix;
+   qolibri = libsForQt5.callPackage ../applications/misc/qolibri { };
