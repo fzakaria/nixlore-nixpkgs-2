@@ -1,27 +1,17 @@
-From: "klemensn" <klemensn@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/stage-1: Fix library path in libraries, fix ZFS mount options
-Date: Thu, 26 May 2022 21:00:24 +0000
-Message-ID: <172707.c1139046855@nixpkgs.nixlore.dev>
-In-Reply-To: <172707@nixpkgs.nixlore.dev>
-References: <172707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nvidia-open: init at 515.43.04
+Date: Thu, 26 May 2022 21:34:29 +0000
+Message-ID: <172660.c1139082287@nixpkgs.nixlore.dev>
+In-Reply-To: <172660@nixpkgs.nixlore.dev>
+References: <172660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172707#issuecomment-1139046855
-X-GitHub-Login: klemensn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172660#issuecomment-1139082287
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, can you measure how the size of initrd changes with the inclusion of util-linux's mount?
+> Is there anything else needed before this can be merged?
 
-`config.system.build.initialRamdisk ` sizes with `boot.initrd.compressor` `"zstd"` and `"cat"`
-as well as `zfsRequiresMountHelper` forced to `true` and `false`:
-```
-$ du -bL initrd-*/initrd.* 
-37990400        initrd-cat-zfs/initrd.cpio
-37908480        initrd-cat/initrd.cpio
-19839402        initrd-zstd-zfs/initrd.zst
-19813067        initrd-zstd/initrd.zst
-```
-
-So shell code, util-linux mount(8) and mount.zfs(8) amount to 81920 bytes in the uncompressed ramdisk.
+IIUC the issues brought up in https://github.com/NixOS/nixpkgs/pull/172660#issuecomment-1126695784 are not yet resolved.
