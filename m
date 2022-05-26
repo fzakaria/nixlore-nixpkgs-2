@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.sanic: 21.12.1 -> 22.3.2
-Date: Thu, 26 May 2022 17:32:38 +0000
-Message-ID: <174716.merged.1653586358@nixpkgs.nixlore.dev>
-In-Reply-To: <174716@nixpkgs.nixlore.dev>
-References: <174716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-22.05] python3Packages.sanic: 21.12.1 -> 22.3.2
+Date: Thu, 26 May 2022 17:37:28 +0000
+Message-ID: <174768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174716
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174768
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d40b80603601e4a35c2d73bed0e5a197258dd5a.
+Bot-based backport to `release-22.05`, triggered by a label in #174716.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174768
+base-commit: 787b1647a91a1d14b749d8c904ebf629afe5548d
