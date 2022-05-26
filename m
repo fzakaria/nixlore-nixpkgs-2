@@ -1,96 +1,46 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arm-trusted-firmware: set unfreeIncludeHDCPBlob=false if not used
-Date: Thu, 26 May 2022 07:18:23 +0000
-Message-ID: <174690.patch.07b8bcbb3b6f@nixpkgs.nixlore.dev>
-In-Reply-To: <174690@nixpkgs.nixlore.dev>
-References: <174690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arm-trusted-firmware: set unfree only if hdcp.bin is used; otherwise delete it before building
+Date: Thu, 26 May 2022 07:21:32 +0000
+Message-ID: <174691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174690/commits/07b8bcbb3b6fea01e22327d503c21b15ec9cec1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174691
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `unfreeIncludeHDCPBlob` parameter was introduced as a result of
-this reviewer request:
+This minimizes the scope of a user-visible behavior change relative to 21.11, so it is worth at least considering backporting it before the release deadline.  #172160
 
-  https://github.com/NixOS/nixpkgs/issues/148890#issuecomment-1032002903
+###### Description of changes
 
-The default value `unfreeIncludeHDCPBlob?true` causes a change in the
-`meta.license` field for all of the subpackages within
-`pkgs/misc/arm-trusted-firmware/`, and results in them needing
-`NIXPKGS_ALLOW_NONFREE=1`.
+The `unfreeIncludeHDCPBlob` parameter for `arm-trusted-firmware` was introduced as a result of [this reviewer request](https://github.com/NixOS/nixpkgs/issues/148890#issuecomment-1032002903) and ultimately merged as part of #158310.  This was part of correcting the fact that, previously, `arm-trusted-firmware` had the wrong `meta.license`.
 
-For Rockchip platforms this change is unavoidable; we are correcting
-an incorrect license declaration.  However for non-Rockchip platforms
-the file `hdcp.bin` does not get included in the output.  Therefore we
-can set `unfreeIncludeHDCPBlob=false` on these platforms and produce
-no user-visible change in the resulting output, while preserving the
-ability to build them without `NIXPKGS_ALLOW_NONFREE=1`.
+The default value `unfreeIncludeHDCPBlob?true` causes a change in the `meta.license` field for all of the subpackages within `pkgs/misc/arm-trusted-firmware/`, and results in them needing `NIXPKGS_ALLOW_NONFREE=1`.
+
+For Rockchip platforms this change is unavoidable; we are correcting an incorrect license declaration.
+
+For non-Rockchip platforms the file `hdcp.bin` does not get included in the output; the blob is for a Synopsys HDCP core that is currently used only by Rockchip (although other companies could license it from Synopsys in the future).  Therefore on non-Rockchip we can delete `hdcp.bin` before building instead of changing the license.  This preserves the ability to build them without `NIXPKGS_ALLOW_NONFREE=1`.
 
 Let's do that.
----
- pkgs/misc/arm-trusted-firmware/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/arm-trusted-firmware/default.nix b/pkgs/misc/arm-trusted-firmware/default.nix
-index 49fdc7a829c5..7fd7c8b16d8d 100644
---- a/pkgs/misc/arm-trusted-firmware/default.nix
-+++ b/pkgs/misc/arm-trusted-firmware/default.nix
-@@ -12,6 +12,7 @@ let
-             , extraMakeFlags ? []
-             , extraMeta ? {}
-             , version ? "2.6"
-+            , _unfreeIncludeHDCPBlob ? unfreeIncludeHDCPBlob
-             , ... } @ args:
-            stdenv.mkDerivation ({
- 
-@@ -25,7 +26,7 @@ let
-       sha256 = "sha256-qT9DdTvMcUrvRzgmVf2qmKB+Rb1WOB4p1rM+fsewGcg=";
-     };
- 
--    patches = lib.optionals (!unfreeIncludeHDCPBlob) [
-+    patches = lib.optionals (!_unfreeIncludeHDCPBlob) [
-       # this is a rebased version of https://gitlab.com/vicencb/kevinboot/-/blob/master/atf.patch
-       ./remove-hdcp-blob.patch
-     ];
-@@ -60,7 +61,7 @@ let
-     meta = with lib; {
-       homepage = "https://github.com/ARM-software/arm-trusted-firmware";
-       description = "A reference implementation of secure world software for ARMv8-A";
--      license = (if unfreeIncludeHDCPBlob then [ licenses.unfreeRedistributable ] else []) ++ [ licenses.bsd3 ];
-+      license = (if _unfreeIncludeHDCPBlob then [ licenses.unfreeRedistributable ] else []) ++ [ licenses.bsd3 ];
-       maintainers = with maintainers; [ lopsided98 ];
-     } // extraMeta;
-   } // builtins.removeAttrs args [ "extraMeta" ]);
-@@ -88,12 +89,14 @@ in {
-     platform = "sun50i_a64";
-     extraMeta.platforms = ["aarch64-linux"];
-     filesToInstall = ["build/${platform}/release/bl31.bin"];
-+    _unfreeIncludeHDCPBlob = false;
-   };
- 
-   armTrustedFirmwareAllwinnerH616 = buildArmTrustedFirmware rec {
-     platform = "sun50i_h616";
-     extraMeta.platforms = ["aarch64-linux"];
-     filesToInstall = ["build/${platform}/release/bl31.bin"];
-+    _unfreeIncludeHDCPBlob = false;
-   };
- 
-   armTrustedFirmwareQemu = buildArmTrustedFirmware rec {
-@@ -104,6 +107,7 @@ in {
-       "build/${platform}/release/bl2.bin"
-       "build/${platform}/release/bl31.bin"
-     ];
-+    _unfreeIncludeHDCPBlob = false;
-   };
- 
-   armTrustedFirmwareRK3328 = buildArmTrustedFirmware rec {
-@@ -125,5 +129,6 @@ in {
-     platform = "gxbb";
-     extraMeta.platforms = ["aarch64-linux"];
-     filesToInstall = [ "build/${platform}/release/bl31.bin"];
-+    _unfreeIncludeHDCPBlob = false;
-   };
- }
+Deleting `hdcp.bin` ensures that we won't be caught by surprise if some future non-Rockchip Arm CPU licenses the same Synopsys HDCP core that Rockchip is using.
+
+Thanks to @samueldr for [pointing out](https://github.com/NixOS/nixpkgs/pull/158310#issuecomment-1138072233) the overly-broad `NIXPKGS_ALLOW_NONFREE=1` requirement.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174691
+base-commit: f04d78fdd2401598425af08ab14eab22b74f0d8b
