@@ -1,41 +1,42 @@
-From: "msfjarvis" <msfjarvis@users.noreply.github.com>
+From: "Harsh Shandilya" <me@msfjarvis.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] topgrade: 8.3.1 -> 9.0.0
-Date: Thu, 26 May 2022 14:24:59 +0000
-Message-ID: <174742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] topgrade: 8.3.1 -> 9.0.0
+Date: Thu, 26 May 2022 14:25:00 +0000
+Message-ID: <174742.patch.b4bbec834a16@nixpkgs.nixlore.dev>
+In-Reply-To: <174742@nixpkgs.nixlore.dev>
+References: <174742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174742/commits/b4bbec834a16ba71ab0439e7ea962b607f3f00ee
 X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upgrade topgrade to 9.0.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174742
-base-commit: e5ed3e393c628aa448453253049a4b48d779962a
+ pkgs/tools/misc/topgrade/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/topgrade/default.nix b/pkgs/tools/misc/topgrade/default.nix
+index 78e2dc219b73..8cc15590391d 100644
+--- a/pkgs/tools/misc/topgrade/default.nix
++++ b/pkgs/tools/misc/topgrade/default.nix
+@@ -9,16 +9,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "topgrade";
+-  version = "8.3.1";
++  version = "9.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "r-darwish";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-EsC17VUQDgrhCU26fsqf2zXOTKa/WeKHiWG0Zn1Qao4=";
++    sha256 = "sha256-D3yd5Xc+7VNBrRkkKW7BGxEXcZHmmESy2YOEKBf/k9M=";
+   };
+ 
+-  cargoSha256 = "sha256-e5QJw5yY+ZkijqoqRauA5ncvLWiRlalYZCwSG5U7uDk=";
++  cargoSha256 = "sha256-g3Efw8HQ/fvrACyM0sW0bNAVQDdGPLnARe8Uug3szj0=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ Cocoa Foundation ];
+ 
