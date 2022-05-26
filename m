@@ -1,45 +1,99 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] chromiumDev: 103.0.5042.0 -> 103.0.5056.0
-Date: Thu, 26 May 2022 09:58:04 +0000
-Message-ID: <174703.patch.873fff2e1f5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] chromiumBeta: Fix the build
+Date: Thu, 26 May 2022 09:58:05 +0000
+Message-ID: <174703.patch.21a18c6b0443@nixpkgs.nixlore.dev>
 In-Reply-To: <174703@nixpkgs.nixlore.dev>
 References: <174703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174703/commits/873fff2e1f5cb1567dff451738eb1da1d1b4faf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174703/commits/21a18c6b0443ce0ba02860c5e31b807752bfa1f5
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e1fb27152d5d107f54dedc616ee4adbd6e7ae890)
----
- .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+The build was failing with:
+[4758/49762] ACTION //third_party/dawn/src/dawn/common:dawn_version_gen__json_tarball(//build/toolchain/linux/unbundle:default)Ke:default)ux/unbundle:default)[Kuide/optimization_guide_internals/resources/optimization_guide_internals.mojom-webui.js
+FAILED: gen/third_party/dawn/dawn_version_gen.json_tarball
+python3 ../../third_party/dawn/generator/dawn_version_generator.py --dawn-dir ../../third_party/dawn/ --template-dir /build/chromium-102.0.5005.49/third_party/dawn/generator/templates --jinja2-path /build/chromium-102.0.5005.49/third_party/jinja2 --output-json-tarball gen/third_party/dawn/dawn_version_gen.json_tarball --depfile gen/third_party/dawn/dawn_version_gen.json_tarball.d --expected-outputs-file gen/third_party/dawn/dawn_version_gen.expected_outputs --allowed-output-dirs-file gen/third_party/dawn/dawn_version_gen.allowed_output_dirs
+Traceback (most recent call last):
+[...]
+FileNotFoundError: [Errno 2] No such file or directory: 'git'
+[4761/49762] ACTION //third_party/blink/renderer/bindings:generate_bindings_all(//build/toolchain/linux/unbundle:default)fault)
+ninja: build stopped: subcommand failed.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index a5373b144b44..031439f75d23 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -32,15 +32,15 @@
-     }
-   },
-   "dev": {
--    "version": "103.0.5042.0",
--    "sha256": "0wm8m1mff8gb0x7whif16gvmhibgc8ndygnawkwq3g4fvninb65h",
--    "sha256bin64": "0vzmpi36a86kgxhdxvbqbn7i1wf2annar1mi15gra1cjpz3lf9kh",
-+    "version": "103.0.5056.0",
-+    "sha256": "1mvi7yc38cxn39wqm8ybrn862gaw293rb6lwcszc6rmzwd9jmd29",
-+    "sha256bin64": "06371adaz8llzfjykc72vjvpy3xrgvqzz9kdrr82jdx1pjdbv29d",
-     "deps": {
-       "gn": {
--        "version": "2022-05-02",
-+        "version": "2022-05-09",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "53ef169800760fdc09f0773bf380fe99eaeab339",
--        "sha256": "08i7qc4qvf8gb3vryajvww75wk653fybf1bb2k40r8i07znhy78r"
-+        "rev": "bf4e17dc67b2a2007475415e3f9e1d1cf32f6e35",
-+        "sha256": "0d2lb4alsx32zsdw3jxpxbzal350mim237p2y984h4r6fd1ddzyi"
-       }
-     }
-   },
+More details here: https://bugs.chromium.org/p/chromium/issues/detail?id=1321370
+
+The patch doesn't apply to M102 so I had to cherry-pick it manually.
+
+(cherry picked from commit 37a13a3d4d838de3faa2431aab52bf19b5ca4930)
+---
+ .../networking/browsers/chromium/common.nix   |  4 ++
+ ...2-fix-dawn_version_generator-failure.patch | 43 +++++++++++++++++++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/applications/networking/browsers/chromium/patches/m102-fix-dawn_version_generator-failure.patch
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 4ad145ee17ed..8d99fcc8abf6 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -160,6 +160,10 @@ let
+       ./patches/no-build-timestamps.patch
+       # For bundling Widevine (DRM), might be replaceable via bundle_widevine_cdm=true in gnFlags:
+       ./patches/widevine-79.patch
++    ] ++ optionals (versionRange "102" "103") [
++      # https://dawn-review.googlesource.com/c/dawn/+/88582
++      # Wrap get_gitHash in try-catch to prevent failures in tarball builds.
++      ./patches/m102-fix-dawn_version_generator-failure.patch
+     ];
+ 
+     postPatch = optionalString (chromiumVersionAtLeast "102") ''
+diff --git a/pkgs/applications/networking/browsers/chromium/patches/m102-fix-dawn_version_generator-failure.patch b/pkgs/applications/networking/browsers/chromium/patches/m102-fix-dawn_version_generator-failure.patch
+new file mode 100644
+index 000000000000..e9391541e435
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/chromium/patches/m102-fix-dawn_version_generator-failure.patch
+@@ -0,0 +1,43 @@
++From e9ffd084ec1ff9f7bfc86879732953dc58256958 Mon Sep 17 00:00:00 2001
++From: Loko Kung <lokokung@google.com>
++Date: Tue, 3 May 2022 00:28:53 +0000
++Subject: [PATCH] Wrap get_gitHash in try-catch to prevent failures in tarball
++ builds.
++
++Bug: chromium:1321370
++Change-Id: If39d2236d1b4d965f7bd189f6bd1cdc70436c41d
++Reviewed-on: https://dawn-review.googlesource.com/c/dawn/+/88582
++Commit-Queue: Loko Kung <lokokung@google.com>
++Reviewed-by: Austin Eng <enga@chromium.org>
++Kokoro: Kokoro <noreply+kokoro@google.com>
++(cherry picked from commit 03ddfbb81fb4127ca37ea53e70fcb34fe851e24e)
++---
++ third_party/dawn/generator/dawn_version_generator.py | 13 ++++++++-----
++ 1 file changed, 8 insertions(+), 5 deletions(-)
++
++diff --git a/third_party/dawn/generator/dawn_version_generator.py b/third_party/dawn/generator/dawn_version_generator.py
++index 1907e88da..3c1927bee 100644
++--- a/third_party/dawn/generator/dawn_version_generator.py
+++++ b/third_party/dawn/generator/dawn_version_generator.py
++@@ -23,11 +23,14 @@ def get_git():
++
++
++ def get_gitHash(dawnDir):
++-    result = subprocess.run([get_git(), 'rev-parse', 'HEAD'],
++-                            stdout=subprocess.PIPE,
++-                            cwd=dawnDir)
++-    if result.returncode == 0:
++-        return result.stdout.decode('utf-8').strip()
+++    try:
+++        result = subprocess.run([get_git(), "rev-parse", "HEAD"],
+++                                stdout=subprocess.PIPE,
+++                                cwd=dawnDir)
+++        if result.returncode == 0:
+++            return result.stdout.decode("utf-8").strip()
+++    except Exception:
+++        return ""
++     # No hash was available (possibly) because the directory was not a git checkout. Dawn should
++     # explicitly handle its absenece and disable features relying on the hash, i.e. caching.
++     return ''
++--
++2.36.0
