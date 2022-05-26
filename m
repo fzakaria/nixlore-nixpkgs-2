@@ -1,35 +1,38 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 60/85] chromiumBeta: 104.0.5112.20 -> 104.0.5112.29
-Date: Thu, 26 May 2022 01:34:00 +0000
-Message-ID: <174648.patch.b19cb885f364@nixpkgs.nixlore.dev>
+Subject: [PATCH 61/85] cilium-cli: 0.11.10 -> 0.11.11
+Date: Thu, 26 May 2022 01:34:01 +0000
+Message-ID: <174648.patch.465728b266f1@nixpkgs.nixlore.dev>
 In-Reply-To: <174648@nixpkgs.nixlore.dev>
 References: <174648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174648/commits/b19cb885f364d37461668e0e921579cd21cae7c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174648/commits/465728b266f1106373f5690a98b4c8e3821803f1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/cluster/cilium/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index db8c24ec5850..548910540fa5 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -19,9 +19,9 @@
-     }
-   },
-   "beta": {
--    "version": "104.0.5112.20",
--    "sha256": "0adzdk3m2l4pjlk82sqavwgxf6a5darbiwchmlrsxc58p9xxag4s",
--    "sha256bin64": "1cm5k4gpxc0dn0vdqf3qwwf36pc77va9pnci84zcpaxx0jih7l9b",
-+    "version": "104.0.5112.29",
-+    "sha256": "1cjqr1d2cgiwq7vlb26ilyw2r79wgyd7dkxaipmjiqyyrl4bfm6y",
-+    "sha256bin64": "1vbhm3pm1jgifmg6dc4aqi7xf12dx37spifjs3flq4v2lixg5r6f",
-     "deps": {
-       "gn": {
-         "version": "2022-06-08",
+diff --git a/pkgs/applications/networking/cluster/cilium/default.nix b/pkgs/applications/networking/cluster/cilium/default.nix
+index 74bba4b13c2f..f9b66041d40f 100644
+--- a/pkgs/applications/networking/cluster/cilium/default.nix
++++ b/pkgs/applications/networking/cluster/cilium/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "cilium-cli";
+-  version = "0.11.10";
++  version = "0.11.11";
+ 
+   src = fetchFromGitHub {
+     owner = "cilium";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-BkcnChxUceWGG5hBOHvzZokgcw8T/vvNwIEtHkLfUJA=";
++    sha256 = "sha256-IZMtkTKslFvbk/qwfZpFZAV6VUj66JKGFewXH1Ujxbw=";
+   };
+ 
+   vendorSha256 = null;
