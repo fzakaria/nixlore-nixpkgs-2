@@ -1,49 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.webcolors: 1.11.1 -> 1.12
-Date: Thu, 26 May 2022 23:15:11 +0000
-Message-ID: <174814.c1139135183@nixpkgs.nixlore.dev>
-In-Reply-To: <174814@nixpkgs.nixlore.dev>
-References: <174814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ansible_2_12: 2.12.5 -> 2.12.6; add meta.changelog; remove my maintainership
+Date: Thu, 26 May 2022 23:16:12 +0000
+Message-ID: <174819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174814#issuecomment-1139135183
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174819
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 174814` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+https://groups.google.com/g/ansible-announce/c/81wcXfiMyzA
+https://github.com/ansible/ansible/blob/v2.12.6/changelogs/CHANGELOG-v2.12.rst
 
-  2 packages failed to build:
+###### Description of changes
 
-- python310Packages.bravado-core
-- python39Packages.bravado-core
+###### Things done
 
-  26 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- actdiag (python39Packages.actdiag)
-- asciidoc-full-with-plugins
-- blockdiag (python39Packages.blockdiag)
-- home-assistant-component-tests.flux_led
-- nwdiag (python39Packages.nwdiag)
-- powerdns-admin
-- python310Packages.actdiag
-- python310Packages.blockdiag
-- python310Packages.flux-led
-- python310Packages.nwdiag
-- python310Packages.seqdiag
-- python310Packages.sphinxcontrib-actdiag
-- python310Packages.sphinxcontrib-blockdiag
-- python310Packages.sphinxcontrib-nwdiag
-- python310Packages.sphinxcontrib-seqdiag
-- python310Packages.tikzplotlib
-- python310Packages.webcolors
-- python39Packages.flux-led
-- seqdiag (python39Packages.seqdiag)
-- python39Packages.sphinxcontrib-actdiag
-- python39Packages.sphinxcontrib-blockdiag
-- python39Packages.sphinxcontrib-nwdiag
-- python39Packages.sphinxcontrib-seqdiag
-- python39Packages.tikzplotlib
-- python39Packages.webcolors
-- weechatScripts.weechat-matrix
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174819
+base-commit: b7c860d80b0b98084272a40ad12665370f5e8549
