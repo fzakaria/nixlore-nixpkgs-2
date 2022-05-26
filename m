@@ -1,41 +1,32 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] compressFirmwareXz: fix with empty lib/firmware
-Date: Thu, 26 May 2022 07:11:12 +0000
-Message-ID: <174689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] compressFirmwareXz: fix with empty lib/firmware
+Date: Thu, 26 May 2022 07:11:13 +0000
+Message-ID: <174689.patch.76405e3077ea@nixpkgs.nixlore.dev>
+In-Reply-To: <174689@nixpkgs.nixlore.dev>
+References: <174689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174689/commits/76405e3077eaf84e33fb61e11292d859fa1d0d9c
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Reported in https://github.com/NixOS/nixpkgs/pull/172820#issuecomment-1136684814.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes: 8aa8e0ce7f1 ("nixos/udev: compress all firmware if supported")
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174689
-base-commit: 4307907d725fce04207f7f092d43c7481e3f7ec0
+ pkgs/build-support/kernel/compress-firmware-xz.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/kernel/compress-firmware-xz.nix b/pkgs/build-support/kernel/compress-firmware-xz.nix
+index 56595131c891..6a797226aa67 100644
+--- a/pkgs/build-support/kernel/compress-firmware-xz.nix
++++ b/pkgs/build-support/kernel/compress-firmware-xz.nix
+@@ -7,7 +7,7 @@ runCommand "${firmware.name}-xz" {} ''
+   (cd ${firmware} && find lib/firmware -type d -print0) |
+       (cd $out && xargs -0 mkdir -v --)
+   (cd ${firmware} && find lib/firmware -type f -print0) |
+-      (cd $out && xargs -0tP "$NIX_BUILD_CORES" -n1 \
++      (cd $out && xargs -0rtP "$NIX_BUILD_CORES" -n1 \
+           sh -c 'xz -9c -T1 -C crc32 --lzma2=dict=2MiB "${firmware}/$1" > "$1.xz"' --)
+   (cd ${firmware} && find lib/firmware -type l) | while read link; do
+       target="$(readlink "${firmware}/$link")"
