@@ -1,37 +1,28 @@
-From: "ajs124" <git@ajs124.de>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 64/64] dssi: remove optional qt4 support
-Date: Thu, 26 May 2022 00:18:24 +0000
-Message-ID: <174634.patch.9afd83416855@nixpkgs.nixlore.dev>
-In-Reply-To: <174634@nixpkgs.nixlore.dev>
-References: <174634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] metamorphose2: 0.9.0 -> 0.10.0 & revert drop
+Date: Thu, 26 May 2022 00:20:32 +0000
+Message-ID: <174560.rc882216448@nixpkgs.nixlore.dev>
+In-Reply-To: <174560.rc882010034@nixpkgs.nixlore.dev>
+References: <174560@nixpkgs.nixlore.dev> <174560.rc882010034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/9afd83416855cf3afcc795ee0f48a130e4f8b1d6
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174560#discussion_r882216448
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/dssi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/metamorphose2/default.nix b/pkgs/applications/misc/metamorphose2/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +stdenv.mkDerivation {
+> +  pname = "metamorphose2";
+> +  version = "0.10.0beta";
+> +
+> +  # exif-py vendored via submodule
+> +  # mutagen vendored via copy
+> +  src = fetchgit {
 
-diff --git a/pkgs/development/libraries/dssi/default.nix b/pkgs/development/libraries/dssi/default.nix
-index 697ff1a857b3..322c689ba11a 100644
---- a/pkgs/development/libraries/dssi/default.nix
-+++ b/pkgs/development/libraries/dssi/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, ladspaH, libjack2, liblo, alsa-lib, qt4, libX11, libsndfile, libSM
-+{ lib, stdenv, fetchurl, ladspaH, libjack2, liblo, alsa-lib, libX11, libsndfile, libSM
- , libsamplerate, libtool, autoconf, automake, xorgproto, libICE, pkg-config
- }:
- 
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ autoconf automake pkg-config ];
-   buildInputs =
--    [ ladspaH libjack2 liblo alsa-lib qt4 libX11 libsndfile libSM
-+    [ ladspaH libjack2 liblo alsa-lib libX11 libsndfile libSM
-       libsamplerate libtool xorgproto libICE
-     ];
- 
+I didn't have much luck with exif-py (the exifread package). The code uses "from exif import EXIF" while the docs instruct to use "import exifread" so I'm guessing the api was changed which is why it's vendored to a two years old version. It comes with an cli EXIF.py so that probably was the old entry point for both the library functions and the command interface...
+Anyhow, I did manage to devendeor mutagen I think. well, it doesn't fail to import at least... Haven't tested if it works though since I have no idea what it supposed to do :D
