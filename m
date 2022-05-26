@@ -1,38 +1,54 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/85] hercules-ci-{agent,cnix-expr,cnix-store}: pin to nix_2_9
-Date: Thu, 26 May 2022 01:33:11 +0000
-Message-ID: <174648.patch.c15e73a012d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/85] surf: enable audio & video support
+Date: Thu, 26 May 2022 01:33:12 +0000
+Message-ID: <174648.patch.70daeea1c01e@nixpkgs.nixlore.dev>
 In-Reply-To: <174648@nixpkgs.nixlore.dev>
 References: <174648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174648/commits/c15e73a012d48fb4f1eee463b161a333add587b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174648/commits/70daeea1c01e1531135db8cab53dc2dbee376e8c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/browsers/surf/default.nix       | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 2727a67916d5..14c6dd666719 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -847,12 +847,12 @@ self: super: builtins.intersectAttrs super {
+diff --git a/pkgs/applications/networking/browsers/surf/default.nix b/pkgs/applications/networking/browsers/surf/default.nix
+index c79aa1d6f1d6..6573821d0598 100644
+--- a/pkgs/applications/networking/browsers/surf/default.nix
++++ b/pkgs/applications/networking/browsers/surf/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchgit
+ , pkg-config, wrapGAppsHook
+ , glib, gcr, glib-networking, gsettings-desktop-schemas, gtk, libsoup, webkitgtk
+-, xorg, dmenu, findutils, gnused, coreutils
++, xorg, dmenu, findutils, gnused, coreutils, gst_all_1
+ , patches ? null
+ }:
  
-   cachix = generateOptparseApplicativeCompletion "cachix" (super.cachix.override { nix = pkgs.nixVersions.nix_2_9; });
+@@ -17,7 +17,21 @@ stdenv.mkDerivation rec {
+   };
  
--  hercules-ci-agent = super.hercules-ci-agent.override { nix = pkgs.nixVersions.nix_2_7; };
-+  hercules-ci-agent = super.hercules-ci-agent.override { nix = pkgs.nixVersions.nix_2_9; };
-   hercules-ci-cnix-expr =
-     addTestToolDepend pkgs.git (
--      super.hercules-ci-cnix-expr.override { nix = pkgs.nixVersions.nix_2_7; }
-+      super.hercules-ci-cnix-expr.override { nix = pkgs.nixVersions.nix_2_9; }
-     );
--  hercules-ci-cnix-store = super.hercules-ci-cnix-store.override { nix = pkgs.nixVersions.nix_2_7; };
-+  hercules-ci-cnix-store = super.hercules-ci-cnix-store.override { nix = pkgs.nixVersions.nix_2_9; };
+   nativeBuildInputs = [ pkg-config wrapGAppsHook ];
+-  buildInputs = [ glib gcr glib-networking gsettings-desktop-schemas gtk libsoup webkitgtk ];
++  buildInputs = [
++    glib
++    gcr
++    glib-networking
++    gsettings-desktop-schemas
++    gtk
++    libsoup
++    webkitgtk
++  ] ++ (with gst_all_1; [
++    # Audio & video support for webkitgtk WebView
++    gstreamer
++    gst-plugins-base
++    gst-plugins-good
++    gst-plugins-bad
++  ]);
  
-   # Enable extra optimisations which increase build time, but also
-   # later compiler performance, so we should do this for user's benefit.
+   inherit patches;
+ 
