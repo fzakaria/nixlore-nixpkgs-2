@@ -1,53 +1,41 @@
-From: "K900" <me@0upti.me>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] u-boot: embiggen RPi kernel allocation again, again
-Date: Thu, 26 May 2022 16:38:58 +0000
-Message-ID: <174762.patch.ff391e0f0d2a@nixpkgs.nixlore.dev>
-In-Reply-To: <174762@nixpkgs.nixlore.dev>
-References: <174762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dex-oidc: 2.31.1 -> 2.31.2
+Date: Thu, 26 May 2022 16:39:02 +0000
+Message-ID: <174763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174762/commits/ff391e0f0d2a12bc8ee80b5d683cefe4b5f54736
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174763
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ...0001-configs-rpi-allow-for-bigger-kernels.patch | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/misc/uboot/0001-configs-rpi-allow-for-bigger-kernels.patch b/pkgs/misc/uboot/0001-configs-rpi-allow-for-bigger-kernels.patch
-index 2dbf11bdf2e3..3a6fbeaef411 100644
---- a/pkgs/misc/uboot/0001-configs-rpi-allow-for-bigger-kernels.patch
-+++ b/pkgs/misc/uboot/0001-configs-rpi-allow-for-bigger-kernels.patch
-@@ -17,12 +17,12 @@ index 834f1cd..10ab1e7 100644
-   * parameter given to the kernel. So reserving memory from low to high
- - * satisfies this constraint again. Reserving 1M at 0x02600000-0x02700000 for
- - * the DTB leaves rest of the free RAM to the initrd starting at 0x02700000.
--+ * satisfies this constraint again. Reserving 1M at 0x03700000-0x03800000 for
--+ * the DTB leaves rest of the free RAM to the initrd starting at 0x03800000.
-++ * satisfies this constraint again. Reserving 1M at 0x04700000-0x04800000 for
-++ * the DTB leaves rest of the free RAM to the initrd starting at 0x04800000.
-   * Even with the smallest possible CPU-GPU memory split of the CPU getting
- - * only 64M, the remaining 25M starting at 0x02700000 should allow quite
- - * large initrds before they start colliding with U-Boot.
--+ * only 64M, the remaining 9M starting at 0x03800000 should allow reasonably
-++ * only 64M, the remaining 8M starting at 0x04800000 should allow reasonably
- + * sized initrds before they start colliding with U-Boot.
-   */
-  #define ENV_MEM_LAYOUT_SETTINGS \
-@@ -33,10 +33,10 @@ index 834f1cd..10ab1e7 100644
- -	"pxefile_addr_r=0x02500000\0" \
- -	"fdt_addr_r=0x02600000\0" \
- -	"ramdisk_addr_r=0x02700000\0"
--+	"scriptaddr=0x03500000\0" \
--+	"pxefile_addr_r=0x03600000\0" \
--+	"fdt_addr_r=0x03700000\0" \
--+	"ramdisk_addr_r=0x03800000\0"
-++	"scriptaddr=0x04500000\0" \
-++	"pxefile_addr_r=0x04600000\0" \
-++	"fdt_addr_r=0x04700000\0" \
-++	"ramdisk_addr_r=0x04800000\0"
-  
-  #if CONFIG_IS_ENABLED(CMD_MMC)
-  	#define BOOT_TARGET_MMC(func) \
+https://github.com/dexidp/dex/releases/tag/v2.31.2
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174763
+base-commit: 83658b28fe638a170a19b8933aa008b30640fbd1
