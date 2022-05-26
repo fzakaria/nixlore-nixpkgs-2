@@ -1,102 +1,83 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/64] animbar: remove
-Date: Thu, 26 May 2022 00:17:41 +0000
-Message-ID: <174634.patch.32e055ac0d27@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/64] qmetro: remove
+Date: Thu, 26 May 2022 00:17:42 +0000
+Message-ID: <174634.patch.4ab15ddeda8b@nixpkgs.nixlore.dev>
 In-Reply-To: <174634@nixpkgs.nixlore.dev>
 References: <174634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/32e055ac0d2769f17e54e1f2100f48f17ada36cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/4ab15ddeda8bd5e8d3c07ee70b0b865cf723df42
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/graphics/animbar/default.nix | 39 -------------------
- pkgs/top-level/aliases.nix                    |  7 ++--
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 4 insertions(+), 44 deletions(-)
- delete mode 100644 pkgs/applications/graphics/animbar/default.nix
+ pkgs/applications/misc/qmetro/default.nix | 31 -----------------------
+ pkgs/top-level/aliases.nix                |  1 +
+ pkgs/top-level/all-packages.nix           |  2 --
+ 3 files changed, 1 insertion(+), 33 deletions(-)
+ delete mode 100644 pkgs/applications/misc/qmetro/default.nix
 
-diff --git a/pkgs/applications/graphics/animbar/default.nix b/pkgs/applications/graphics/animbar/default.nix
+diff --git a/pkgs/applications/misc/qmetro/default.nix b/pkgs/applications/misc/qmetro/default.nix
 deleted file mode 100644
-index dda734363ebc..000000000000
---- a/pkgs/applications/graphics/animbar/default.nix
+index 2678f744f8ed..000000000000
+--- a/pkgs/applications/misc/qmetro/default.nix
 +++ /dev/null
-@@ -1,39 +0,0 @@
--{ stdenv, lib, fetchurl, cmake, qt4, file }:
+@@ -1,31 +0,0 @@
+-{ lib, stdenv, fetchurl, qmake4Hook, unzip, qt4 }:
 -
 -stdenv.mkDerivation rec {
--  pname = "animbar";
--  version = "1.2";
+-  pname = "qmetro";
+-  version = "0.7.1";
 -
 -  src = fetchurl {
--    url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.bz2";
--    sha256 = "0836nwcpyfdrapyj3hbg3wh149ihc26pc78h01adpc7c0r7d9pr9";
+-    url = "mirror://sourceforge/qmetro/qmetro-${version}.zip";
+-    sha256 = "1zdj87lzcr43gr2h05g17z31pd22n5kxdwbvx7rx656rmhv0sjq5";
 -  };
 -
--  nativeBuildInputs = [ cmake  ];
+-  nativeBuildInputs = [ qmake4Hook unzip ];
 -
--  buildInputs = [ qt4 file ];
+-  buildInputs = [ qt4 ];
 -
--  installPhase = ''
--    mkdir -p $out/bin $out/share/pixmaps
--    cp src/animbar $out/bin
--    cp ../icon/* $out/share/pixmaps
+-  postPatch = ''
+-    sed -e 's#Exec=/usr/bin/qmetro#Exec=qmetro#' -i rc/qmetro.desktop
+-    echo 'LIBS += -lz' >> qmetro.pro
 -  '';
 -
+-  enableParallelBuilding = true;
+-
 -  meta = with lib; {
--    description = "Create your own animation on paper and transparancy";
--    longDescription = ''
--      Animbar lets you easily create your own animation on paper and
--      transparancy. From a set of input images two output images are
--      computed, that are printed one on paper and one on
--      transparency. By moving the transparency over the paper you
--      create a fascinating animation effect. This kind of animation
--      technique is hundreds of years old and known under several
--      names: picket fence animation, barrier grid animation, Moiré
--      animation, to name a few.
--    '';
--    homepage = "http://animbar.mnim.org";
--    maintainers = with maintainers; [ leenaars ];
--    platforms = platforms.linux;
+-    homepage = "https://sourceforge.net/projects/qmetro/";
+-    description = "Worldwide transit maps viewer";
 -    license = licenses.gpl3;
+-
+-    maintainers = with maintainers; [ orivej ];
+-    platforms = platforms.unix;
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 8e1ba79452f1..455235af8723 100644
+index 455235af8723..d65e053a20c0 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -79,14 +79,15 @@ mapAliases ({
-   aminal = throw "aminal was renamed to darktile"; # Added 2021-09-28
-   ammonite-repl = throw "'ammonite-repl' has been renamed to/replaced by 'ammonite'"; # Converted to throw 2022-02-22
-   amuleDaemon = throw "amuleDaemon was renamed to amule-daemon"; # Added 2022-02-11
--  amuleGui = throw "amuleGui was renamed to amule-gui"; # Added 2022-02-11
-   amsn = throw "amsn has been removed due to being unmaintained"; # Added 2020-12-09
-+  amuleGui = throw "amuleGui was renamed to amule-gui"; # Added 2022-02-11
-   angelfish = libsForQt5.kdeGear.angelfish; # Added 2021-10-06
-   angryipscanner = ipscan; # Added 2023-08-30
--  ansible_2_12 = throw "Ansible 2.12 goes end of life in 2023/05 and can't be supported throughout the 23.05 release cycle"; # Added 2023-05-16
--  ansible_2_11 = throw "Ansible 2.11 goes end of life in 2022/11 and can't be supported throughout the 22.05 release cycle"; # Added 2022-03-30
-   ansible_2_10 = throw "Ansible 2.10 went end of life in 2022/05 and has subsequently been dropped"; # Added 2022-03-30
-+  ansible_2_11 = throw "Ansible 2.11 goes end of life in 2022/11 and can't be supported throughout the 22.05 release cycle"; # Added 2022-03-30
-+  ansible_2_12 = throw "Ansible 2.12 goes end of life in 2023/05 and can't be supported throughout the 23.05 release cycle"; # Added 2023-05-16
-   ansible_2_9 = throw "Ansible 2.9 went end of life in 2022/05 and has subsequently been dropped"; # Added 2022-03-30
-+  animbar = throw "animbar has been removed, because it was unmaintained"; # Added 2022-05-26
-   antimicro = throw "antimicro has been removed as it was broken, see antimicrox instead"; # Added 2020-08-06
-   antimicroX = antimicrox; # Added 2021-10-31
-   apple-music-electron = throw "'apple-music-electron' is end of life and has been removed, you can use 'cider' instead"; # Added 2022-10-02
+@@ -1483,6 +1483,7 @@ mapAliases ({
+   qcsxcad = libsForQt5.qcsxcad; # Added 2020-11-05
+   qtcreator-qt6 = throw "'qtcreator-qt6' has been renamed to/replaced by 'qtcreator', since qt5 version has been removed"; # Added 2023-07-25
+   qflipper = qFlipper; # Added 2022-02-11
++  qmetro = throw "qmetro has been removed, because it does not support qt5 (well)"; # Added 2022-05-26
+   qmidiroute = throw "qmidiroute has been removed, because it was unmaintained upstream"; # Added 2022-05-26
+   qmk_firmware = throw "qmk_firmware has been removed because it was broken"; # Added 2021-04-02
+   qlandkartegt = throw "'qlandkartegt' has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2023-04-17
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0452705d8820..657bf473cb40 100644
+index 657bf473cb40..e65f30c0544b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -30593,8 +30593,6 @@ with pkgs;
-     (callPackage ../applications/editors/android-studio { });
-   android-studio = androidStudioPackages.stable;
+@@ -35124,8 +35124,6 @@ with pkgs;
  
--  animbar = callPackage ../applications/graphics/animbar { };
+   qmplay2 = libsForQt5.callPackage ../applications/video/qmplay2 { };
+ 
+-  qmetro = callPackage ../applications/misc/qmetro { };
 -
-   antfs-cli = callPackage ../applications/misc/antfs-cli { };
+   qmidiarp = callPackage ../applications/audio/qmidiarp { };
  
-   antimony = libsForQt5.callPackage ../applications/graphics/antimony { };
+   qmidinet = libsForQt5.callPackage ../applications/audio/qmidinet { };
