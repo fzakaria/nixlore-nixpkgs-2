@@ -1,17 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fixLibtool(): replace /usr/bin/file in ./configure, add file to common-path.nix
-Date: Thu, 26 May 2022 06:37:19 +0000
-Message-ID: <168413.c1138209967@nixpkgs.nixlore.dev>
-In-Reply-To: <168413@nixpkgs.nixlore.dev>
-References: <168413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/systems/inspect.nix: replace isPowerPC with isPower32BigEndian
+Date: Thu, 26 May 2022 09:44:39 +0000
+Message-ID: <168113.merged.1653558279@nixpkgs.nixlore.dev>
+In-Reply-To: <168113@nixpkgs.nixlore.dev>
+References: <168113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168413#issuecomment-1138209967
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168113
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm okay with the workaround for now, autoreconf-ing is probably a pain to do for all packages.
-
-In general it's good to have this to improve exotic platform support and to have better cross-compilation support from more rare platforms.
+Merged into master as 8b5e372c973ebb723986fd4d421d6fa324023b9e.
