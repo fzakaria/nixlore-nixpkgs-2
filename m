@@ -1,17 +1,133 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 3.5.2 -> 3.5.3
-Date: Thu, 26 May 2022 23:39:11 +0000
-Message-ID: <174808.r986895443@nixpkgs.nixlore.dev>
-In-Reply-To: <174808@nixpkgs.nixlore.dev>
-References: <174808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.prometheus-client: 0.13.1 -> 0.14.1
+Date: Thu, 26 May 2022 23:48:08 +0000
+Message-ID: <174809.c1139149459@nixpkgs.nixlore.dev>
+In-Reply-To: <174809@nixpkgs.nixlore.dev>
+References: <174809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174808#pullrequestreview-986895443
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174809#issuecomment-1139149459
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 174809` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+  9 packages failed to build:
+
+- python310Packages.augmax
+- python310Packages.einops
+- python39Packages.arviz
+- python39Packages.augmax
+- python39Packages.einops
+- python39Packages.elegy
+- python39Packages.treex
+- python39Packages.xarray-einstats
+- wolfram-notebook
+
+  103 packages built:
+
+- datadog-agent
+- datadog-process-agent
+- home-assistant-component-tests.prometheus
+- ihaskell
+- jupyter
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- mautrix-facebook
+- mautrix-signal
+- mautrix-telegram
+- mlflow-server
+- netbox
+- prometheus-bitcoin-exporter
+- prometheus-kea-exporter
+- prometheus-knot-exporter
+- prometheus-pve-exporter
+- prometheus-tor-exporter
+- prometheus-xmpp-alerts
+- python310Packages.Nikola
+- python310Packages.ansible-kernel
+- python310Packages.batchspawner
+- python310Packages.django-prometheus
+- python310Packages.dockerspawner
+- python310Packages.finitude
+- python310Packages.flower
+- python310Packages.gradient
+- python310Packages.gradient-utils
+- python310Packages.jupyter
+- python310Packages.jupyter-lsp
+- python310Packages.jupyter-server-mathjax
+- python310Packages.jupyter_server
+- python310Packages.jupyterhub
+- python310Packages.jupyterhub-ldapauthenticator
+- python310Packages.jupyterhub-systemdspawner
+- python310Packages.jupyterhub-tmpauthenticator
+- python310Packages.jupyterlab
+- python310Packages.jupyterlab-git
+- python310Packages.jupyterlab-lsp
+- python310Packages.jupyterlab_launcher
+- python310Packages.jupyterlab_server
+- python310Packages.jupytext
+- python310Packages.karton-dashboard
+- python310Packages.mlflow
+- python310Packages.nbclassic
+- python310Packages.nbdime
+- python310Packages.nix-kernel
+- python310Packages.notebook
+- python310Packages.notedown
+- python310Packages.oauthenticator
+- python310Packages.prometheus-client
+- python310Packages.prometheus-flask-exporter
+- python310Packages.py-air-control-exporter
+- python310Packages.uptime-kuma-monitor
+- python310Packages.vega
+- python39Packages.Nikola
+- python39Packages.ansible-kernel
+- python39Packages.batchspawner
+- python39Packages.django-prometheus
+- python39Packages.dockerspawner
+- python39Packages.finitude
+- python39Packages.flower
+- python39Packages.gradient
+- python39Packages.gradient-utils
+- python39Packages.jupyter
+- python39Packages.jupyter-lsp
+- python39Packages.jupyter-server-mathjax
+- python39Packages.jupyter_server
+- python39Packages.jupyterhub
+- python39Packages.jupyterhub-ldapauthenticator
+- python39Packages.jupyterhub-systemdspawner
+- python39Packages.jupyterhub-tmpauthenticator
+- python39Packages.jupyterlab
+- python39Packages.jupyterlab-git
+- python39Packages.jupyterlab-lsp
+- python39Packages.jupyterlab_launcher
+- python39Packages.jupyterlab_server
+- python39Packages.jupytext
+- python39Packages.karton-dashboard
+- python39Packages.mlflow
+- python39Packages.nbclassic
+- python39Packages.nbdime
+- python39Packages.nix-kernel
+- python39Packages.notebook
+- python39Packages.notedown
+- python39Packages.oauthenticator
+- python39Packages.prometheus-client
+- python39Packages.prometheus-flask-exporter
+- python39Packages.py-air-control-exporter
+- python39Packages.uptime-kuma-monitor
+- python39Packages.vega
+- sourcehut.buildsrht
+- sourcehut.coresrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
+- xandikos
