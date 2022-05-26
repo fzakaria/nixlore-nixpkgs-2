@@ -1,15 +1,17 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-task: 3.12.0 -> 3.12.1
-Date: Thu, 26 May 2022 07:11:55 +0000
-Message-ID: <174675.merged.1653549115@nixpkgs.nixlore.dev>
-In-Reply-To: <174675@nixpkgs.nixlore.dev>
-References: <174675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] arm-trusted-firmware: set unfreeIncludeHDCPBlob=false if not used
+Date: Thu, 26 May 2022 07:17:52 +0000
+Message-ID: <174686.c1138241411@nixpkgs.nixlore.dev>
+In-Reply-To: <174686@nixpkgs.nixlore.dev>
+References: <174686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174675
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174686#issuecomment-1138241411
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34986c137062a1dfedeb525d40bee03da07f5af5.
+Well, apparently I bungled the base-branch change and github mass-requested a review from all the CODEOWNERS.
+
+I will close this and reopen it because that is the only way I know of fixing it.
