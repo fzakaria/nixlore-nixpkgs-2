@@ -1,22 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.uvicorn: 0.17.5 -> 0.17.6
-Date: Thu, 26 May 2022 20:16:08 +0000
-Message-ID: <174783.rc883039671@nixpkgs.nixlore.dev>
-In-Reply-To: <174783.patch.58667dbd536b@nixpkgs.nixlore.dev>
-References: <174783@nixpkgs.nixlore.dev> <174783.patch.58667dbd536b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nimPackages cross-compilation fix
+Date: Thu, 26 May 2022 20:17:50 +0000
+Message-ID: <174601.c1138980053@nixpkgs.nixlore.dev>
+In-Reply-To: <174601@nixpkgs.nixlore.dev>
+References: <174601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174783#discussion_r883039671
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174601#issuecomment-1138980053
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/uvicorn/default.nix b/pkgs/development/python-modules/uvicorn/default.nix
-> @@ -68,6 +68,7 @@ buildPythonPackage rec {
->  
->    meta = with lib; {
->      homepage = "https://www.uvicorn.org/";
-> +    changelog = "https://github.com/encode/uvicorn/blob/${src.rev}/CHANGELOG.md";
+I am also not sure if this is how it works, but I've tested cross-compiling x86_64-linux -> aarch64-linux and x86_64-linux -> x86_64-genode.
 
-Why the indirection and not just `version`? Oh well, it might be more spot on if it's a hash. :shrug:
+It would be nice if there was an automatic cross-compile test I could add something to.
