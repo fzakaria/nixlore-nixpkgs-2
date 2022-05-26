@@ -1,15 +1,20 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flint: 2.8.4 -> 2.8.5
-Date: Thu, 26 May 2022 19:10:15 +0000
-Message-ID: <174576.merged.1653592215@nixpkgs.nixlore.dev>
-In-Reply-To: <174576@nixpkgs.nixlore.dev>
-References: <174576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] sage: fix passthru.kernelspec regression
+Date: Thu, 26 May 2022 19:11:10 +0000
+Message-ID: <174785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174576
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174785
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e356e2cdd950c729686054b43beddf2d5832094.
+Bot-based backport to `release-22.05`, triggered by a label in #174139.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174785
+base-commit: 7212933299bc6831a507edccc00bd2ba9e16d4e6
