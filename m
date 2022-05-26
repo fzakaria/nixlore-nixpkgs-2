@@ -1,118 +1,115 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/64] subdownloader: remove
-Date: Thu, 26 May 2022 00:17:53 +0000
-Message-ID: <174634.patch.5dbd4333f2a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/64] eql: remove
+Date: Thu, 26 May 2022 00:17:54 +0000
+Message-ID: <174634.patch.0141f9aca023@nixpkgs.nixlore.dev>
 In-Reply-To: <174634@nixpkgs.nixlore.dev>
 References: <174634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/5dbd4333f2a2586439736f25f6a46ea8cefe8cbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/0141f9aca023444eabcf4669c94bb37036208765
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/subdownloader/default.nix  | 66 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 68 deletions(-)
- delete mode 100644 pkgs/development/python-modules/subdownloader/default.nix
+ pkgs/development/compilers/eql/default.nix | 63 ----------------------
+ pkgs/top-level/aliases.nix                 |  1 +
+ pkgs/top-level/all-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 65 deletions(-)
+ delete mode 100644 pkgs/development/compilers/eql/default.nix
 
-diff --git a/pkgs/development/python-modules/subdownloader/default.nix b/pkgs/development/python-modules/subdownloader/default.nix
+diff --git a/pkgs/development/compilers/eql/default.nix b/pkgs/development/compilers/eql/default.nix
 deleted file mode 100644
-index 2b536fa0e628..000000000000
---- a/pkgs/development/python-modules/subdownloader/default.nix
+index 044ff1182f2b..000000000000
+--- a/pkgs/development/compilers/eql/default.nix
 +++ /dev/null
-@@ -1,66 +0,0 @@
--{ lib
--, buildPythonPackage
--, fetchurl
--, mmpython
--, pyqt4
--}:
+@@ -1,63 +0,0 @@
+-{ lib, stdenv, fetchgit, qt4, ecl, xorgserver, xkbcomp, xkeyboard_config }:
 -
--buildPythonPackage rec {
--  version = "2.0.18";
--  pname = "subdownloader";
--
--  src = fetchurl {
--    url = "https://launchpad.net/subdownloader/trunk/2.0.18/+download/subdownloader_2.0.18.orig.tar.gz";
--    sha256 = "0manlfdpb585niw23ibb8n21mindd1bazp0pnxvmdjrp2mnw97ig";
+-stdenv.mkDerivation rec {
+-  version = "unstable-2012-12-10";
+-  pname = "eql";
+-  src = fetchgit {
+-    rev = "9097bf98446ee33c07bb155d800395775ce0d9b2";
+-    url = "https://gitlab.com/eql/eql.git";
+-    sha256 = "17h23qr7fyr9hvjgiq0yhacmjs43x06vh8978aq42ymcgipxdcww";
 -  };
 -
--  propagatedBuildInputs = [ mmpython pyqt4 ];
+-  buildInputs = [ ecl qt4 xorgserver xkbcomp xkeyboard_config ];
 -
--  setup = ''
--    import os
--    import sys
+-  env.NIX_CFLAGS_COMPILE = "-fPIC";
 -
--    try:
--        if os.environ.get("NO_SETUPTOOLS"):
--            raise ImportError()
--        from setuptools import setup, Extension
--        SETUPTOOLS = True
--    except ImportError:
--        SETUPTOOLS = False
--        # Use distutils.core as a fallback.
--        # We won t be able to build the Wheel file on Windows.
--        from distutils.core import setup, Extension
+-  postPatch = ''
+-    sed -re 's@[(]in-home "gui/.command-history"[)]@(concatenate '"'"'string (ext:getenv "HOME") "/.eql-gui-command-history")@' -i gui/gui.lisp
 -
--    with open("README") as fp:
--        long_description = fp.read()
--
--    requirements = [ ]
--
--    install_options = {
--        "name": "subdownloader",
--        "version": "2.0.18",
--        "description": "Tool for automatic download/upload subtitles for videofiles using fast hashing",
--        "long_description": long_description,
--        "url": "http://www.subdownloader.net",
--
--        "scripts": ["run.py"],
--        "packages": ["cli", "FileManagement", "gui", "languages", "modules"],
--
--    }
--    if SETUPTOOLS:
--        install_options["install_requires"] = requirements
--
--    setup(**install_options)
+-    # cl_def_c_function was renamed to ecl_def_c_function in ECL 20.4.24.
+-    find . -type f -exec sed -e 's/\scl_def_c_function(/ ecl_def_c_function(/' -i {} \;
 -  '';
 -
--  postUnpack = ''
--    echo '${setup}' > $sourceRoot/setup.py
+-  buildPhase = ''
+-    cd src
+-    ecl -shell make-eql-lib.lisp
+-    qmake eql_lib.pro
+-    make
+-    cd ..
+-
+-    cd src
+-    qmake eql_exe.pro
+-    make
+-    cd ..
+-    cd src
+-  '';
+-
+-  installPhase = ''
+-    cd ..
+-    mkdir -p $out/bin $out/lib/eql/ $out/include $out/include/gen $out/lib
+-    cp -r . $out/lib/eql/build-dir
+-    ln -s $out/lib/eql/build-dir/eql $out/bin
+-    ln -s $out/lib/eql/build-dir/src/*.h $out/include
+-    ln -s $out/lib/eql/build-dir/src/gen/*.h $out/include/gen
+-    ln -s $out/lib/eql/build-dir/libeql*.so* $out/lib
 -  '';
 -
 -  meta = with lib; {
--    description = "Tool for automatic download/upload subtitles for videofiles using fast hashing";
--    homepage = "https://www.subdownloader.net";
--    license = licenses.gpl3;
+-    description = "Embedded Qt Lisp (ECL+Qt)";
+-    maintainers = with maintainers; [ raskin ];
+-    platforms = platforms.linux;
+-    license = licenses.mit;
 -  };
 -
+-  passthru = {
+-    updateInfo = {
+-      downloadPage = "http://password-taxi.at/EQL";
+-      method = "fetchgit";
+-      rev = src.rev;
+-      url = src.url;
+-      hash = src.sha256;
+-    };
+-  };
 -}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 9649d074e027..cbfa6e5d2091 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -363,6 +363,7 @@ mapAliases ({
-   sphinx-navtree = throw "sphinx-navtree has been removed since it is not compatible with sphinx 3.3 and unmaintained"; # added 2023-07-03
-   sqlalchemy_migrate = sqlalchemy-migrate; # added 2021-10-28
-   SQLAlchemy-ImageAttach = throw "sqlalchemy-imageattach has been removed as it is incompatible with sqlalchemy 1.4 and unmaintained"; # added 2022-04-23
-+  subdownloader = throw "subdownloader has been removed, because it depended on pyqt4"; # added 2022-06-09
-   suds-jurko = throw "suds-jurko has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; # added 2023-02-27
-   suseapi = throw "suseapi has been removed because it is no longer maintained"; # added 2023-02-27
-   tensorflow-bin_2 = tensorflow-bin; # added 2021-11-25
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f6c160f5663d..9beeb6a11a48 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12420,8 +12420,6 @@ self: super: with self; {
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 15e5a985b081..282c02048025 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -482,6 +482,7 @@ mapAliases ({
+   enyo-doom = enyo-launcher; # Added 2022-09-09
+   epoxy = libepoxy; # Added 2021-11-11
+   epsxe = throw "epsxe has been removed from nixpkgs, as it was unmaintained."; # added 2021-12-15
++  eql = throw "eql has been removed from nixpkgs, because it depended on qt4. eql5 exists, but is not currently pacakged in nixpkgs."; # added 2022-05-09
+   inherit (beam.interpreters) erlangR26 erlangR25 erlangR24 erlangR23; # added 2023-03-21
+   erlang_21 = throw "erlangR21 has been removed in favor of newer versions."; # added 2023-03-21
+   erlangR21 = erlang_21;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c2aabc02d68d..7e64cf289ab1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15729,8 +15729,6 @@ with pkgs;
  
-   subarulink = callPackage ../development/python-modules/subarulink { };
+   eli = callPackage ../development/compilers/eli { };
  
--  subdownloader = callPackage ../development/python-modules/subdownloader { };
+-  eql = callPackage ../development/compilers/eql { };
 -
-   subliminal = callPackage ../development/python-modules/subliminal { };
+   erg = callPackage ../development/compilers/erg { };
  
-   subprocess-tee = callPackage ../development/python-modules/subprocess-tee { };
+   elm2nix = haskell.lib.compose.justStaticExecutables haskellPackages.elm2nix;
