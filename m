@@ -1,15 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lomond: disable tornado_4 tests on python3.10
-Date: Thu, 26 May 2022 14:27:54 +0000
-Message-ID: <174717.c1138638832@nixpkgs.nixlore.dev>
-In-Reply-To: <174717@nixpkgs.nixlore.dev>
-References: <174717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] libreoffice: add update script and 7.2.5 -> 7.3.3
+Date: Thu, 26 May 2022 14:33:11 +0000
+Message-ID: <174578.c1138644273@nixpkgs.nixlore.dev>
+In-Reply-To: <174578@nixpkgs.nixlore.dev>
+References: <174578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174717#issuecomment-1138638832
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174578#issuecomment-1138644273
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #174743 for `release-22.05`.
+Follow-up to the discussion here https://github.com/NixOS/nixos-search/issues/485:
+
+Is there any downside if we rename this to libreoffice-darwin in all-packages.nix because this derivation is completely different from the linux one?
+
+The advantage would be a clear separation and visibility on https://search.nixos.org/packages.
+
+Edit: I tried it out and decided against it because creating a separate darwin name for each derivation does not scale well. Besides, the visibility on https://search.nixos.org/packages can be achieved with a shared meta attribute while keeping the name libreoffice.
