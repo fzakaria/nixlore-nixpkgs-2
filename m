@@ -1,138 +1,99 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/64] qfsm: remove
-Date: Thu, 26 May 2022 00:18:03 +0000
-Message-ID: <174634.patch.f72bd5065d73@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/64] hydrogen_0: remove
+Date: Thu, 26 May 2022 00:18:04 +0000
+Message-ID: <174634.patch.6d581655101e@nixpkgs.nixlore.dev>
 In-Reply-To: <174634@nixpkgs.nixlore.dev>
 References: <174634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/f72bd5065d73f69cd6858f96d2567ffa0246c03e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/6d581655101e824e926040e59163855090b41b98
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there seems to be an active fork. see https://github.com/AaronErhardt/qfsm/issues/1
-for their progress on qt5 support
 ---
- .../science/electronics/qfsm/default.nix      | 28 -------------------
- .../qfsm/drop-hardcoded-prefix.patch          | 20 -------------
- .../science/electronics/qfsm/gcc6-fixes.patch | 20 -------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 --
- 5 files changed, 1 insertion(+), 70 deletions(-)
- delete mode 100644 pkgs/applications/science/electronics/qfsm/default.nix
- delete mode 100644 pkgs/applications/science/electronics/qfsm/drop-hardcoded-prefix.patch
- delete mode 100644 pkgs/applications/science/electronics/qfsm/gcc6-fixes.patch
+ pkgs/applications/audio/hydrogen/0.nix | 48 --------------------------
+ pkgs/top-level/aliases.nix             |  1 +
+ pkgs/top-level/all-packages.nix        |  1 -
+ 3 files changed, 1 insertion(+), 49 deletions(-)
+ delete mode 100644 pkgs/applications/audio/hydrogen/0.nix
 
-diff --git a/pkgs/applications/science/electronics/qfsm/default.nix b/pkgs/applications/science/electronics/qfsm/default.nix
+diff --git a/pkgs/applications/audio/hydrogen/0.nix b/pkgs/applications/audio/hydrogen/0.nix
 deleted file mode 100644
-index e22138997bea..000000000000
---- a/pkgs/applications/science/electronics/qfsm/default.nix
+index aa1821657867..000000000000
+--- a/pkgs/applications/audio/hydrogen/0.nix
 +++ /dev/null
-@@ -1,28 +0,0 @@
--{ lib, stdenv, fetchurl, qt4, cmake, graphviz, pkg-config }:
+@@ -1,48 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, pkg-config
+-, cmake
+-, alsa-lib
+-, boost
+-, glib
+-, lash
+-, libjack2
+-, libarchive
+-, libsndfile
+-, lrdf
+-, qt4
+-}:
 -
 -stdenv.mkDerivation rec {
--  pname = "qfsm";
--  version = "0.54.0";
+-  version = "0.9.7";
+-  pname = "hydrogen";
 -
--  src = fetchurl {
--    url = "mirror://sourceforge/qfsm/qfsm-${version}-Source.tar.bz2";
--    sha256 = "0rl7bc5cr29ng67yij4akciyid9z7npal812ys4c3m229vjvflrb";
+-  src = fetchFromGitHub {
+-    owner = "hydrogen-music";
+-    repo = "hydrogen";
+-    rev = version;
+-    sha256 = "sha256-6ycNUcumtAEl/6XbIpW6JglGv4nNOdMrOJ1nvJg3z/c=";
 -  };
 -
--  nativeBuildInputs = [ cmake pkg-config ];
--  buildInputs = [ qt4 graphviz ];
--
--  patches = [
--    ./drop-hardcoded-prefix.patch
--    ./gcc6-fixes.patch
+-  nativeBuildInputs = [ pkg-config cmake ];
+-  buildInputs = [
+-    alsa-lib
+-    boost
+-    glib
+-    lash
+-    libjack2
+-    libarchive
+-    libsndfile
+-    lrdf
+-    qt4
 -  ];
 -
--  hardeningDisable = [ "format" ];
--
--  meta = {
--    description = "Graphical editor for finite state machines";
--    homepage = "https://qfsm.sourceforge.net/";
--    license = lib.licenses.gpl3Plus;
--    platforms = lib.platforms.unix;
+-  meta = with lib; {
+-    description = "Advanced drum machine";
+-    homepage = "http://www.hydrogen-music.org";
+-    license = licenses.gpl2;
+-    platforms = platforms.linux;
+-    maintainers = [ maintainers.goibhniu ];
 -  };
 -}
-diff --git a/pkgs/applications/science/electronics/qfsm/drop-hardcoded-prefix.patch b/pkgs/applications/science/electronics/qfsm/drop-hardcoded-prefix.patch
-deleted file mode 100644
-index 965d67ac5526..000000000000
---- a/pkgs/applications/science/electronics/qfsm/drop-hardcoded-prefix.patch
-+++ /dev/null
-@@ -1,20 +0,0 @@
--diff -ubrw qfsm-0.53.0-Source-orig/CMakeLists.txt qfsm-0.53.0-Source-new/CMakeLists.txt
----- qfsm-0.53.0-Source-orig/CMakeLists.txt	2012-11-11 20:13:01.935856229 +0100
--+++ qfsm-0.53.0-Source-new/CMakeLists.txt	2012-11-11 20:13:24.962930007 +0100
--@@ -406,10 +406,6 @@
-- 
-- 
-- IF(UNIX AND NOT WIN32)
---  SET(CMAKE_INSTALL_PREFIX "/usr")
---ENDIF(UNIX AND NOT WIN32)
---
---IF(UNIX AND NOT WIN32)
--   ADD_DEFINITIONS(-DQFSM_LANGUAGE_DIR="${CMAKE_INSTALL_PREFIX}/share/qfsm/")
--   ADD_DEFINITIONS(-DQFSM_HELP_DIR="${CMAKE_INSTALL_PREFIX}/share/doc/qfsm/")
-- ELSE(UNIX AND NOT WIN32)
--@@ -472,5 +468,3 @@
--     )
-- 
-- ENDIF(UNIX AND NOT WIN32)
---
---
-diff --git a/pkgs/applications/science/electronics/qfsm/gcc6-fixes.patch b/pkgs/applications/science/electronics/qfsm/gcc6-fixes.patch
-deleted file mode 100644
-index 5cedc6476397..000000000000
---- a/pkgs/applications/science/electronics/qfsm/gcc6-fixes.patch
-+++ /dev/null
-@@ -1,20 +0,0 @@
----- qfsm-0.54.0-Source-orig/src/FileIO.cpp	2015-01-02 19:01:46.000000000 +0100
--+++ qfsm-0.54.0-Source/src/FileIO.cpp	2017-09-11 19:53:30.579488402 +0200
--@@ -1617,7 +1617,7 @@
--   QString ext;
-- 
--   if (!imp)
---    return FALSE;
--+    return NULL;
-- 
--   Project* p=NULL;
--   importdlg->setAcceptMode(QFileDialog::AcceptOpen);
--@@ -1641,7 +1641,7 @@
--   ifstream fin(act_importfile);
-- 
--   if (!fin)
---    return FALSE;
--+    return NULL;
-- 
--   emit setWaitCursor();
-- 
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 2357cd0fe3fa..af8e687ca82d 100644
+index af8e687ca82d..04df00a5232f 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1491,6 +1491,7 @@ mapAliases ({
-   qcsxcad = libsForQt5.qcsxcad; # Added 2020-11-05
-   qtcreator-qt6 = throw "'qtcreator-qt6' has been renamed to/replaced by 'qtcreator', since qt5 version has been removed"; # Added 2023-07-25
-   qflipper = qFlipper; # Added 2022-02-11
-+  qfsm = throw "qfsm has been removed, because it depended on qt4"; # Added 2022-06-12
-   qimageblitz = throw "qimageblitz has been removed from nixpkgs, because it depended on qt4 and was last updated upstream in 2007"; # Added 2022-06-12
-   qmetro = throw "qmetro has been removed, because it does not support qt5 (well)"; # Added 2022-05-26
-   qmidiroute = throw "qmidiroute has been removed, because it was unmaintained upstream"; # Added 2022-05-26
+@@ -739,6 +739,7 @@ mapAliases ({
+   ht-rust = xh; # Added 2021-02-13
+   hydra-flakes = throw "hydra-flakes: Flakes support has been merged into Hydra's master. Please use `hydra_unstable` now"; # Added 2020-04-06
+   hydra-unstable = hydra_unstable; # added 2022-05-10
++  hydrogen_0 = throw "hydrogen_0 has been removed, because it depended on qt4"; # Added 2022-06-13
+   hyperspace-cli = throw "hyperspace-cli is out of date, and has been deprecated upstream in favour of using the individual repos instead"; # Added 2022-08-29
+ 
+   ### I ###
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 622cded6a878..9f245650ee3b 100644
+index 9f245650ee3b..f27068b5f11e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14626,8 +14626,6 @@ with pkgs;
+@@ -32651,7 +32651,6 @@ with pkgs;
+   husky = callPackage ../development/tools/misc/husky { };
  
-   tweeny = callPackage ../development/libraries/tweeny { };
+   hydrogen = qt5.callPackage ../applications/audio/hydrogen { };
+-  hydrogen_0 = callPackage ../applications/audio/hydrogen/0.nix { }; # Old stable, has GMKit.
  
--  qfsm = callPackage ../applications/science/electronics/qfsm { };
--
-   tkgate = callPackage ../applications/science/electronics/tkgate/1.x.nix { };
+   hydroxide = callPackage ../applications/networking/hydroxide { };
  
-   tm = callPackage ../tools/system/tm { };
