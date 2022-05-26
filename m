@@ -1,17 +1,44 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-wormhole-rs: 0.3.0 -> 0.5.0
-Date: Thu, 26 May 2022 06:51:43 +0000
-Message-ID: <174649.c1138220884@nixpkgs.nixlore.dev>
-In-Reply-To: <174649@nixpkgs.nixlore.dev>
-References: <174649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] arm-trusted-firmware: set unfreeIncludeHDCPBlob=false if not used
+Date: Thu, 26 May 2022 06:51:52 +0000
+Message-ID: <174686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174649#issuecomment-1138220884
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174686
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe we can incorporate the darwin changes in the PR that will be merged, as well as the changelog one... Though I'm not sure if that will be the first PR or the one from the listed maintainer shrug
+This minimizes the scope of a user-visible behavior change relative to 21.11, so it is worth at least considering backporting it before the release deadline.  #172160
 
-cc @piegamesde @dywedir
+###### Description of changes
+
+The `unfreeIncludeHDCPBlob` parameter for `arm-trusted-firmware` was introduced as a result of [this reviewer request](https://github.com/NixOS/nixpkgs/issues/148890#issuecomment-1032002903) and ultimately merged as part of #158310.  This was part of correcting the fact that, previously, `arm-trusted-firmware` had the wrong `meta.license`.
+
+The default value `unfreeIncludeHDCPBlob?true` causes a change in the `meta.license` field for all of the subpackages within `pkgs/misc/arm-trusted-firmware/`, and results in them needing `NIXPKGS_ALLOW_NONFREE=1`.
+
+For Rockchip platforms this change is unavoidable; we are correcting an incorrect license declaration.
+
+For non-Rockchip platforms the file `hdcp.bin` does not get included in the output; the blob is for a Synopsys HDCP core that is currently used only by Rockchip.  Therefore we can force `unfreeIncludeHDCPBlob=false` on all non-Rockchip platforms and produce no user-visible change in the resulting output.  This preserves the ability to build them without `NIXPKGS_ALLOW_NONFREE=1`.
+
+Let's do that.
+
+Thanks to @samueldr for [pointing out](https://github.com/NixOS/nixpkgs/pull/158310#issuecomment-1138072233) the overly-broad `NIXPKGS_ALLOW_NONFREE=1` requirement.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174686
+base-commit: 99acd989ad42e1491009e25ca3bade796c086787
