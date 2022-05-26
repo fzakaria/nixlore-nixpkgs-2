@@ -1,22 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.uvicorn: 0.17.5 -> 0.17.6
-Date: Thu, 26 May 2022 20:20:47 +0000
-Message-ID: <174783.rc883051018@nixpkgs.nixlore.dev>
-In-Reply-To: <174783.rc883039671@nixpkgs.nixlore.dev>
-References: <174783@nixpkgs.nixlore.dev> <174783.rc883039671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "noto-fonts-cjk: switch back to variable font"
+Date: Thu, 26 May 2022 20:26:40 +0000
+Message-ID: <174753.r986759348@nixpkgs.nixlore.dev>
+In-Reply-To: <174753@nixpkgs.nixlore.dev>
+References: <174753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174783#discussion_r883051018
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174753#pullrequestreview-986759348
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/uvicorn/default.nix b/pkgs/development/python-modules/uvicorn/default.nix
-> @@ -68,6 +68,7 @@ buildPythonPackage rec {
->  
->    meta = with lib; {
->      homepage = "https://www.uvicorn.org/";
-> +    changelog = "https://github.com/encode/uvicorn/blob/${src.rev}/CHANGELOG.md";
+Approved.
 
-I've seen packages change from `"${version}"` to `"v${version}"`.
+Yeah, I think a revert for the release is fine. "if it ain't broke, don't fix it"
+
+Long-term it would be nice to be able to switch to the VF though.
+
+Reviewed-by: Mathnerd314 <Mathnerd314@users.noreply.github.com>
