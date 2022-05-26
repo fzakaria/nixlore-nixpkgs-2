@@ -1,63 +1,51 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] terraform-providers: drop outdated aliases
-Date: Thu, 26 May 2022 10:49:53 +0000
-Message-ID: <174710.patch.c732ecc615b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] terraform-providers.opc: archived
+Date: Thu, 26 May 2022 10:49:54 +0000
+Message-ID: <174710.patch.70a4d2086b46@nixpkgs.nixlore.dev>
 In-Reply-To: <174710@nixpkgs.nixlore.dev>
 References: <174710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174710/commits/c732ecc615b6a2c41ce36e426b6d27e46d8e66a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174710/commits/70a4d2086b46ab48da9cbddec7a79d1e6011d270
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cluster/terraform-providers/default.nix   | 34 -------------------
- 1 file changed, 34 deletions(-)
+ .../networking/cluster/terraform-providers/default.nix   | 1 +
+ .../cluster/terraform-providers/providers.json           | 9 ---------
+ 2 files changed, 1 insertion(+), 9 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index 0be97ceb9b14..941bbcc8ae9f 100644
+index 941bbcc8ae9f..1f97f3670cf7 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
 +++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -70,40 +70,6 @@ let
+@@ -70,6 +70,7 @@ let
        removed = date: throw "removed from nixpkgs on ${date}";
      in
      lib.optionalAttrs config.allowAliases {
--      arukas = archived "2022/01";
--      chef = archived "2022/01";
--      cherryservers = archived "2022/01";
--      clc = archived "2022/01";
--      cloudstack = removed "2022/01";
--      cobbler = archived "2022/01";
--      cohesity = archived "2022/01";
--      dyn = archived "2022/01";
--      genymotion = archived "2022/01";
--      hedvig = archived "2022/01";
--      ignition = archived "2022/01";
--      incapsula = archived "2022/01";
--      influxdb = archived "2022/01";
--      jdcloud = archived "2022/01";
--      kubernetes-alpha = throw "This has been merged as beta into the kubernetes provider. See https://www.hashicorp.com/blog/beta-support-for-crds-in-the-terraform-provider-for-kubernetes for details";
--      librato = archived "2022/01";
--      logentries = archived "2022/01";
--      metalcloud = archived "2022/01";
--      mysql = archived "2022/01";
--      nixos = archived "2022/01";
--      oneandone = archived "2022/01";
--      packet = archived "2022/01";
--      profitbricks = archived "2022/01";
--      pureport = archived "2022/01";
--      rancher = archived "2022/01";
--      rightscale = archived "2022/01";
--      runscope = archived "2022/01";
--      segment = removed "2022/01";
--      softlayer = archived "2022/01";
--      telefonicaopencloud = archived "2022/01";
--      teleport = removed "2022/01";
--      terraform = archived "2022/01";
--      ultradns = archived "2022/01";
--      vthunder = throw "provider was renamed to thunder on 2022/01";
++      opc = archived "2022/05";
      };
  
    # excluding aliases, used by terraform-full
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index f955c555ea08..90c61dd4d033 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -860,15 +860,6 @@
+     "vendorSha256": null,
+     "version": "1.0.1"
+   },
+-  "opc": {
+-    "owner": "terraform-providers",
+-    "provider-source-address": "registry.terraform.io/hashicorp/opc",
+-    "repo": "terraform-provider-opc",
+-    "rev": "v1.4.1",
+-    "sha256": "1kylnjy7s5bkx6zjksbz8sfx77pxcc9ycbi8kd8axnrcmj4q01xc",
+-    "vendorSha256": null,
+-    "version": "1.4.1"
+-  },
+   "opennebula": {
+     "owner": "OpenNebula",
+     "provider-source-address": "registry.terraform.io/OpenNebula/opennebula",
