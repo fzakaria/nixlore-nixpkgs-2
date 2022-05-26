@@ -1,91 +1,70 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/85] haskellPackages.purescript: adjust for 0.15.4
-Date: Thu, 26 May 2022 01:33:32 +0000
-Message-ID: <174648.patch.e233468d9fa7@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/85] python3Packages.aioimaplib: 0.9.0 -> 1.0.0
+Date: Thu, 26 May 2022 01:33:33 +0000
+Message-ID: <174648.patch.eff6a8d480c6@nixpkgs.nixlore.dev>
 In-Reply-To: <174648@nixpkgs.nixlore.dev>
 References: <174648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174648/commits/e233468d9fa78b1f34e4da3447c5bb7d5d67e2ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174648/commits/eff6a8d480c60e3a238de038453228517bac8f4d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.15.4 supports GHC 9.0 and aeson 2.0, as well as the latest bower-json
-version, but the purescript-{a,c}st packages don't sadly.
 ---
- .../haskell-modules/configuration-common.nix  | 28 +++++++++++--------
- pkgs/top-level/release-haskell.nix            |  3 --
- 2 files changed, 16 insertions(+), 15 deletions(-)
+ .../python-modules/aioimaplib/default.nix      | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 27f354122b61..7d6e8c3d4231 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2556,9 +2556,6 @@ self: super: {
-   # dependencies to avoid version mismatches in their dependency closure.
-   # TODO(@cdepillabout): maybe unify with the spago overlay in configuration-nix.nix?
-   purescriptOverlay = self: super: {
--    # Purescript targets Stackage LTS 18, so we need to downgrade a few things
--    aeson = self.aeson_1_5_6_0;
--    bower-json = self.bower-json_1_0_0_1;
-     # As of 2021-11-08, the latest release of `language-javascript` is 0.7.1.0,
-     # but it has a problem with parsing the `async` keyword.  It doesn't allow
-     # `async` to be used as an object key:
-@@ -2566,11 +2563,20 @@ self: super: {
-     language-javascript = self.language-javascript_0_7_0_0;
+diff --git a/pkgs/development/python-modules/aioimaplib/default.nix b/pkgs/development/python-modules/aioimaplib/default.nix
+index 61bf1567b71b..97e21dc61522 100644
+--- a/pkgs/development/python-modules/aioimaplib/default.nix
++++ b/pkgs/development/python-modules/aioimaplib/default.nix
+@@ -5,7 +5,6 @@
+ , buildPythonPackage
+ , docutils
+ , fetchFromGitHub
+-, fetchpatch
+ , imaplib2
+ , mock
+ , nose
+@@ -17,7 +16,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioimaplib";
+-  version = "0.9.0";
++  version = "1.0.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.5";
+@@ -26,17 +25,9 @@ buildPythonPackage rec {
+     owner = "bamthomas";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-xxZAeJDuqrPv4kGgDr0ypFuZJk1zcs/bmgeEzI0jpqY=";
++    hash = "sha256-7Ta0BhtQSm228vvUa5z+pzM3UC7+BskgBNjxsbEb9P0=";
    };
  
--  # Doesn't support GHC >= 9.0 (something related to instance resolution and TH)
--  purescriptBrokenFlag = drv:
-+  # Don't support GHC >= 9.0 yet and need aeson 1.5.*
-+  purescriptStOverride = drv:
-+    let
-+      overlayed = drv.overrideScope (
-+        lib.composeExtensions
-+          purescriptOverlay
-+          (self: super: {
-+            aeson = self.aeson_1_5_6_0;
-+          })
-+      );
-+    in
-     if lib.versionAtLeast self.ghc.version "9.0"
--    then dontDistribute (markBroken drv)
--    else drv;
-+    then dontDistribute (markBroken overlayed)
-+    else overlayed;
- in {
-   purescript =
-     lib.pipe
-@@ -2586,13 +2592,11 @@ in {
-         doJailbreak
-         # Generate shell completions
-         (generateOptparseApplicativeCompletion "purs")
+-  patches = [
+-    # https://github.com/bamthomas/aioimaplib/pull/76
+-    (fetchpatch {
+-      url = "https://github.com/bamthomas/aioimaplib/commit/03f796f45b60a163ad0f3d52166d58f280de7065.patch";
+-      hash = "sha256-9staxkw/EfGoBz/uyrNKBvQ0KfN+za4rTGRyqrAJSd8=";
+-    })
+-  ];
 -
--        purescriptBrokenFlag
-       ];
+   checkInputs = [
+     asynctest
+     docutils
+@@ -49,6 +40,11 @@ buildPythonPackage rec {
+     tzlocal
+   ];
  
--  purescript-cst = purescriptBrokenFlag (super.purescript-cst.overrideScope purescriptOverlay);
-+  purescript-cst = purescriptStOverride super.purescript-cst;
++  disabledTests = [
++    # https://github.com/bamthomas/aioimaplib/issues/77
++    "test_get_quotaroot"
++  ];
++
+   pythonImportsCheck = [ "aioimaplib" ];
  
--  purescript-ast = purescriptBrokenFlag (super.purescript-ast.overrideScope purescriptOverlay);
-+  purescript-ast = purescriptStOverride super.purescript-ast;
- 
--  purenix = super.purenix.overrideScope purescriptOverlay;
-+  purenix = purescriptStOverride super.purenix;
- })
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 0777b448d5b4..0d4100c25c13 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -381,9 +381,6 @@ let
-         compilerNames.ghc902
-         compilerNames.ghc923
-       ];
--      purescript = [
--        compilerNames.ghc8107
--      ];
-       purescript-cst = [
-         compilerNames.ghc8107
-       ];
+   meta = with lib; {
