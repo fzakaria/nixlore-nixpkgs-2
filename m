@@ -1,70 +1,53 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pantheon.appcenter: 3.9.1 -> 3.10.0
-Date: Thu, 26 May 2022 11:15:30 +0000
-Message-ID: <174714.patch.e4cff3246433@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pantheon.elementary-dock: unstable-2021-12-08 -> unstable-2022-05-07
+Date: Thu, 26 May 2022 11:15:31 +0000
+Message-ID: <174714.patch.81de602ac58f@nixpkgs.nixlore.dev>
 In-Reply-To: <174714@nixpkgs.nixlore.dev>
 References: <174714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174714/commits/e4cff3246433e3a0608fd2acdb74cc52d44bb20e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174714/commits/81de602ac58f8280ac680accf28554b47678cc86
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pantheon/apps/appcenter/default.nix       | 22 ++-----------------
- 1 file changed, 2 insertions(+), 20 deletions(-)
+ pkgs/desktops/pantheon/apps/elementary-dock/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/appcenter/default.nix b/pkgs/desktops/pantheon/apps/appcenter/default.nix
-index bfbfb6d53d3d..e097249564df 100644
---- a/pkgs/desktops/pantheon/apps/appcenter/default.nix
-+++ b/pkgs/desktops/pantheon/apps/appcenter/default.nix
-@@ -2,13 +2,9 @@
- , stdenv
- , nix-update-script
- , appstream
--, appstream-glib
- , dbus
--, desktop-file-utils
- , fetchFromGitHub
--, fetchpatch
- , flatpak
+diff --git a/pkgs/desktops/pantheon/apps/elementary-dock/default.nix b/pkgs/desktops/pantheon/apps/elementary-dock/default.nix
+index d9cd7f184943..b564060d06bf 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-dock/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-dock/default.nix
+@@ -12,7 +12,6 @@
+ , libXfixes
+ , libXi
+ , pango
 -, gettext
- , glib
- , granite
- , gtk3
-@@ -29,31 +25,17 @@
+ , pkg-config
+ , libxml2
+ , bamf
+@@ -28,19 +27,18 @@
  
  stdenv.mkDerivation rec {
-   pname = "appcenter";
--  version = "3.9.1";
-+  version = "3.10.0";
+   pname = "elementary-dock";
+-  version = "unstable-2021-12-08";
++  version = "unstable-2021-05-07";
+ 
+   outputs = [ "out" "dev" ];
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-xktIHQHmz5gh72NEz9UQ9fMvBlj1BihWxHgxsHmTIB0=";
-+    sha256 = "sha256-Y3ueicw6Hn6lw24hdPeJohGol6l7UlQFIefYsBVY6Hg=";
+     repo = "dock";
+-    rev = "5e4b5ba2eec3b522e107ad834a59c0f1271d4699";
+-    sha256 = "sha256-/Ul21t9VFxhmlQbfx4eY86UKU33hiRfXF9OPHBzPe5o=";
++    rev = "113c3b0bc7744501d2101dd7afc1ef21ba66b326";
++    sha256 = "sha256-YlvdB02/hUGaDyHIHy21bgloHyVy3vHcanyNKnp3YbM=";
    };
  
--  patches = [
--    # Fix AppStream.PoolFlags being renamed
--    # Though the API break has been fixed in latest appstream,
--    # let's use the non-deprecated version anyway.
--    # https://github.com/elementary/appcenter/pull/1794
--    (fetchpatch {
--      url = "https://github.com/elementary/appcenter/commit/84bc6400713484aa9365f0ba73f59c495da3f08b.patch";
--      sha256 = "sha256-HNRCJ/5mRbEVjCq9nrXtdQOOk1Jj5jalApkghD8ecpk=";
--    })
--  ];
--
    nativeBuildInputs = [
--    appstream-glib
-     dbus # for pkg-config
--    desktop-file-utils
 -    gettext
      meson
      ninja
-     pkg-config
+     libxml2 # xmllint
