@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.sanic: 21.12.1 -> 22.3.2
-Date: Thu, 26 May 2022 16:49:25 +0000
-Message-ID: <174716.rc882875857@nixpkgs.nixlore.dev>
-In-Reply-To: <174716.patch.c95ab3cc25cb@nixpkgs.nixlore.dev>
-References: <174716@nixpkgs.nixlore.dev> <174716.patch.c95ab3cc25cb@nixpkgs.nixlore.dev>
+Date: Thu, 26 May 2022 16:55:50 +0000
+Message-ID: <174716.rc882881007@nixpkgs.nixlore.dev>
+In-Reply-To: <174716.rc882875857@nixpkgs.nixlore.dev>
+References: <174716@nixpkgs.nixlore.dev> <174716.rc882875857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174716#discussion_r882875857
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174716#discussion_r882881007
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    "test_gunicorn_worker_with_logs"
 > +    # OSError: foo
 
-foo?
+That's what it says.
