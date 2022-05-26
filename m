@@ -1,22 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jakuzure" <jakuzure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fcitx5-qt: add support for qt6 applications
-Date: Thu, 26 May 2022 13:21:50 +0000
-Message-ID: <174218.rc882664324@nixpkgs.nixlore.dev>
-In-Reply-To: <174218.rc882659737@nixpkgs.nixlore.dev>
-References: <174218@nixpkgs.nixlore.dev> <174218.rc882659737@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Package_=E2=80=98python3.9-pyopenssl-22.0.0=E2=80=99_is_mar?= =?utf-8?q?ked_as_broken,_refusing_to_evaluate?=
+Date: Thu, 26 May 2022 14:22:18 +0000
+Message-ID: <174457.c1138632949@nixpkgs.nixlore.dev>
+In-Reply-To: <174457@nixpkgs.nixlore.dev>
+References: <174457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174218#discussion_r882664324
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174457#issuecomment-1138632949
+X-GitHub-Login: jakuzure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
-> @@ -8,6 +8,7 @@
->  , libxcb
->  , libXdmcp
->  , qtbase
-> +, qt6
-
-We do have `qt6Packages`
+ah I only checked the open issues, then I'll close this one, thanks!
