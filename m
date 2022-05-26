@@ -1,83 +1,110 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/64] valkyrie: remove
-Date: Thu, 26 May 2022 00:17:36 +0000
-Message-ID: <174634.patch.0a293e705ee0@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/64] ssr: remove
+Date: Thu, 26 May 2022 00:17:37 +0000
+Message-ID: <174634.patch.85f0112696f5@nixpkgs.nixlore.dev>
 In-Reply-To: <174634@nixpkgs.nixlore.dev>
 References: <174634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/0a293e705ee08d7e99227579de090a8fd53afd06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634/commits/85f0112696f56ab0b8ac34b2f3a76bb49c137526
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/analysis/valkyrie/default.nix       | 31 -------------------
+ .../audio/soundscape-renderer/default.nix     | 56 -------------------
  pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 1 insertion(+), 33 deletions(-)
- delete mode 100644 pkgs/development/tools/analysis/valkyrie/default.nix
+ pkgs/top-level/all-packages.nix               |  4 --
+ 3 files changed, 1 insertion(+), 60 deletions(-)
+ delete mode 100644 pkgs/applications/audio/soundscape-renderer/default.nix
 
-diff --git a/pkgs/development/tools/analysis/valkyrie/default.nix b/pkgs/development/tools/analysis/valkyrie/default.nix
+diff --git a/pkgs/applications/audio/soundscape-renderer/default.nix b/pkgs/applications/audio/soundscape-renderer/default.nix
 deleted file mode 100644
-index fd24362bab17..000000000000
---- a/pkgs/development/tools/analysis/valkyrie/default.nix
+index 7a6399ff3c66..000000000000
+--- a/pkgs/applications/audio/soundscape-renderer/default.nix
 +++ /dev/null
-@@ -1,31 +0,0 @@
--{ lib, stdenv, fetchurl, qt4, qmake4Hook }:
+@@ -1,56 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, autoreconfHook
+-, help2man
+-, pkg-config
+-, libsndfile
+-, fftwFloat
+-, libjack2
+-, libxml2
+-, qt4
+-, boost
+-, ecasound
+-, glibcLocales
+-, libGLU
+-, libGL # Needed because help2man basically does a ./ssr-binaural  --help and ssr-binaural needs libGL
+-}:
 -
--stdenv.mkDerivation rec {
--  pname = "valkyrie";
--  version = "2.0.0";
+-stdenv.mkDerivation {
+-  pname = "soundscape-renderer";
+-  version = "unstable-2016-11-03";
 -
--  src = fetchurl {
--    url = "https://valgrind.org/downloads/${pname}-${version}.tar.bz2";
--    sha256 = "0hwvsncf62mdkahwj9c8hpmm94c1wr5jn89370k6rj894kxry2x7";
+-  src = fetchFromGitHub {
+-    owner = "SoundScapeRenderer";
+-    repo = "ssr";
+-    rev = "0dd0136dd24e47b63d8a4e05de467f5c7b047ec9";
+-    sha256 = "sha256-9s+Elaxz9kX+Nle1CqBU/9r0hdI4dhsJ6GrNqvP5HIs=";
 -  };
 -
--  patchPhase = ''
--    sed -i '1s;^;#include <unistd.h>\n;' src/objects/tool_object.cpp
--    sed -i '1s;^;#include <unistd.h>\n;' src/utils/vk_config.cpp
--    sed -i '1s;^;#include <sys/types.h>\n;' src/utils/vk_config.cpp
--    sed -i '1s;^;#include <unistd.h>\n;' src/utils/vk_utils.cpp
--    sed -i '1s;^;#include <sys/types.h>\n;' src/utils/vk_utils.cpp
+-  # Without it doesn't find all of the boost libraries.
+-  BOOST_LIB_DIR = "${boost}/lib";
+-  # uses the deprecated get_generic_category() in boost_system
+-  env.NIX_CFLAGS_COMPILE = "-DBOOST_SYSTEM_ENABLE_DEPRECATED=1";
+-
+-  LC_ALL = "en_US.UTF-8";
+-
+-  nativeBuildInputs = [ autoreconfHook pkg-config ];
+-  buildInputs = [ boost boost.dev ecasound libGLU libGL help2man libsndfile fftwFloat libjack2 libxml2 qt4 glibcLocales ];
+-
+-  # 1) Fix detecting version. https://github.com/SoundScapeRenderer/ssr/pull/53
+-  # 2) Make it find ecasound headers
+-  # 3) Fix locale for help2man
+-  prePatch = ''
+-    substituteInPlace configure.ac --replace 'git describe ||' 'git describe 2> /dev/null ||';
+-    substituteInPlace configure.ac --replace '/{usr,opt}/{,local/}' '${ecasound}/'
+-    substituteInPlace man/Makefile.am --replace '--locale=en' '--locale=en_US.UTF-8'
 -  '';
 -
--  buildInputs = [ qt4 ];
--
--  nativeBuildInputs = [ qmake4Hook ];
--
--  meta = with lib; {
--    homepage = "http://www.valgrind.org/";
--    description = "Qt4-based GUI for the Valgrind 3.6.x series";
--    license = licenses.gpl2;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ pSub ];
+-  meta = {
+-    homepage = "http://spatialaudio.net/ssr/";
+-    description = "The SoundScape Renderer (SSR) is a tool for real-time spatial audio reproduction";
+-    license = lib.licenses.gpl3;
+-    maintainers = [ lib.maintainers.fridh ];
 -  };
+-
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 81cc0d8c63f7..e8126ba27a51 100644
+index e8126ba27a51..f8a8e67fec03 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1803,6 +1803,7 @@ mapAliases ({
-   ### V ###
- 
-   v4l_utils = v4l-utils; # Added 2019-08-07
-+  valkyrie = throw "valkyrie was removed from nixpkgs, because it is unmaintained upstream"; # Added 2022-05-10
-   vamp = { vampSDK = vamp-plugin-sdk; }; # Added 2020-03-26
-   vaapiIntel = intel-vaapi-driver; # Added 2023-05-31
-   vapor = throw "vapor was removed because it was unmaintained and upstream service no longer exists";
+@@ -1670,6 +1670,7 @@ mapAliases ({
+   srcml = throw "'srcml' has been removed: abandoned by upstream"; # Added 2022-07-21
+   sshfsFuse = throw "'sshfsFuse' has been renamed to/replaced by 'sshfs-fuse'"; # Converted to throw 2022-02-22
+   ssmtp = throw "'ssmtp' has been removed due to the software being unmaintained. 'msmtp' can be used as a replacement"; # Added 2022-04-17
++  ssr = throw "ssr has been removed, because it was unmaintained in nixpkgs and depended on qt4"; # Added 2022-05-26
+   stanchion = throw "Stanchion was part of riak-cs which is not maintained anymore"; # added 2020-10-14
+   steam-run-native = steam-run; # added 2022-02-21
+   stride = throw "'stride' aka. Atlassian Stride is dead since 2019 (bought by Slack)"; # added 2022-06-15
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 050569cb5fe4..2b2d2afaeab0 100644
+index 2b2d2afaeab0..ffb8748b4956 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20512,8 +20512,6 @@ with pkgs;
+@@ -35756,10 +35756,6 @@ with pkgs;
+     python = python3;
    };
-   valgrind-light = res.valgrind.override { gdb = null; };
  
--  valkyrie = callPackage ../development/tools/analysis/valkyrie { };
+-  ssr = callPackage ../applications/audio/soundscape-renderer {
+-    autoreconfHook = buildPackages.autoreconfHook269;
+-  };
 -
-   qcachegrind = libsForQt5.callPackage ../development/tools/analysis/qcachegrind { };
+   ssrc = callPackage ../applications/audio/ssrc { };
  
-   visualvm = callPackage ../development/tools/java/visualvm { };
+   stalonetray = callPackage ../applications/window-managers/stalonetray { };
