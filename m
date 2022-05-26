@@ -1,32 +1,28 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fixLibtool(): replace /usr/bin/file in ./configure, add file to common-path.nix
-Date: Thu, 26 May 2022 01:14:34 +0000
-Message-ID: <168413.c1138036564@nixpkgs.nixlore.dev>
-In-Reply-To: <168413@nixpkgs.nixlore.dev>
-References: <168413@nixpkgs.nixlore.dev>
+Date: Thu, 26 May 2022 05:04:14 +0000
+Message-ID: <168413.rc882317746@nixpkgs.nixlore.dev>
+In-Reply-To: <168413.patch.97c43828fb7e@nixpkgs.nixlore.dev>
+References: <168413@nixpkgs.nixlore.dev> <168413.patch.97c43828fb7e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168413#issuecomment-1138036564
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168413#discussion_r882317746
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It turns out that `libidn2` decides to "autoreconf itself" based on file modification times.  Therefore, simply ensuring that we do not change any file mtimes in `fixLibtool()` makes the changes to libidn2 unnecessary.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -1021,6 +1021,21 @@ configurePhase() {
+>              echo "fixing libtool script $i"
+>              fixLibtool "$i"
+>          done
+> +
+> +        # replace `/usr/bin/file` with `file` in any `configure`
+> +        # scripts with vendored libtool code.  Preserve mtimes to
+> +        # prevent some packages (e.g. libidn2) from spontaneously
+> +        # autoreconf'ing themselves
 
-This is also a more general solution; if any other package does what `libidn2` does, then preserving mtimes will work there too without a package-specific fix.  This is certainly a possibility, since the culprit is [this line](https://github.com/autotools-mirror/automake/blob/f9fdcdfd0bab5964e1cf89e67e6483fb6db8c2b5/lib/am/configure.am#L34) in AutoMake's "MAINTAINER-MODE".
+The latest version of libtool already has this fixed by our very own @aakropotkin, and I would say that when a package has pre-generated build scripts using ancient version of `libtool`, it likely uses other old macros as well so this might not be the only issue. Did you consider just forcing building for all packages, e.g. by running `make distclean`?
 
-I also realized that `fixLibtool()` is called more than once -- it is invoked for every `ltmain.sh` file in the source tarball.  Therefore we should do the `configure`-patching before/after the loop which invokes `fixLibtool()`, rather than inside `fixLibtool()`.
-
-In the push following this comment, I will:
-
-1. Drop the commit which affected `libidn2/default.nix`.
-2. Add a commit which
-   - Preserves the mtimes of files upon which we invoke `sed -i`
-   - Moves the `find ... -execdir sed -i` out of `fixLibtool()` and into the `if !dontFixLibtool then .. fixLibtool() .. fi` block.
-
-If you have already reviewed this PR, you only need to re-review the [new commit](https://github.com/NixOS/nixpkgs/pull/168413/commits/e56e80622e897adcfc11aa129718d76db6c32509).
-
-@Mindavi and @sternenseemann had already approved this PR prior to this change.  I have re-requested reviews from them; once they acknowledge/reapprove I will squash the PR down to a single commit.
-
-Thanks again to @sternenseemann for [prompting me in his review](https://github.com/NixOS/nixpkgs/pull/168413#discussion_r881473254) to dig further into the libidn2 situation, which resulted in this PR becoming much cleaner and more robust.
+Though, I recognize that this might be hard due to bootstrapping, removing files that we are not able to generate from the tarball, different projects having [different `autogen.sh` styles](https://www.sourceware.org/autobook/autobook/autobook_43.html), not supporting autoreconf, so we might still want to go with this for the time being.
