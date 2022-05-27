@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fsverity-utils: init at 1.5
-Date: Fri, 27 May 2022 00:46:56 +0000
-Message-ID: <154572.rc883189470@nixpkgs.nixlore.dev>
+Date: Fri, 27 May 2022 09:40:56 +0000
+Message-ID: <154572.rc883450271@nixpkgs.nixlore.dev>
 In-Reply-To: <154572.rc880790442@nixpkgs.nixlore.dev>
 References: <154572@nixpkgs.nixlore.dev> <154572.rc880790442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154572#discussion_r883189470
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154572#discussion_r883450271
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,8 +21,17 @@ Content-Transfer-Encoding: 8bit
 > +, enableShared ? !stdenv.hostPlatform.isStatic
 > +, enableManpages ? false
 
-> That would be nice but this is a small override to maintain that makes it a lot easier to avoid it.
+so to override you could do
 
-I don't wanna see such overrides in more packages especially if people start to add them for more things they happen to find handy at some point :)
+```
+fsverity-utils.overrideAttrs(oa: {
+  nativeBuildInputs = [ ];
+  installTargets = [ "install" ];
+})
+```
 
-If they are not tested on updates such flags easily break over time and also increase the complexity. How about you do that locally in an overlay then we don't need to worry about it in nixpkgs?
+but if something then gets added to `nativeBuildInputs` or `installTargets` you'd have to copy it over by hand. Or maybe do some weird filter of the old attributes? :shrug:
+
+---
+
+worst case the non-default override doesn't work and people have to do the above themselves. and I don't mind maintaining it
