@@ -1,27 +1,15 @@
-From: "anticomputer" <anticomputer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] codeql: 2.8.2 -> 2.8.5
-Date: Fri, 27 May 2022 20:35:11 +0000
-Message-ID: <168571.rc883965225@nixpkgs.nixlore.dev>
-In-Reply-To: <168571.rc868080195@nixpkgs.nixlore.dev>
-References: <168571@nixpkgs.nixlore.dev> <168571.rc868080195@nixpkgs.nixlore.dev>
+Date: Fri, 27 May 2022 23:15:37 +0000
+Message-ID: <168571.c1140097583@nixpkgs.nixlore.dev>
+In-Reply-To: <168571@nixpkgs.nixlore.dev>
+References: <168571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168571#discussion_r883965225
-X-GitHub-Login: anticomputer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168571#issuecomment-1140097583
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/codeql/default.nix b/pkgs/development/tools/analysis/codeql/default.nix
-> @@ -34,7 +38,14 @@ stdenv.mkDerivation rec {
-> [...]
-> -    sed -i 's%\$CODEQL_DIST/tools/\$CODEQL_PLATFORM/java%\${jdk11}%g' $out/codeql/codeql
-> +    # many of the codeql extractors use CODEQL_DIST + CODEQL_PLATFORM to
-> +    # resolve java home, so to be able to create databases, we want to make
-> +    # sure that they point somewhere sane/usable since we can not autopatch
-> +    # the codeql packaged java dist, but we DO want to patch the extractors
-> +    # as well as the builders which are ELF binaries for the most part
-> +
-> +    rm -rf $out/codeql/tools/linux64/java
-
-@SuperSandro2000 it's a directory
+please rebase
