@@ -1,44 +1,32 @@
 From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] xkcd-font: remove dotfiles from output
-Date: Fri, 27 May 2022 23:30:17 +0000
-Message-ID: <175043.patch.72727d16fef9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] xkcd-font: add comment
+Date: Fri, 27 May 2022 23:30:18 +0000
+Message-ID: <175043.patch.01895ff5df3c@nixpkgs.nixlore.dev>
 In-Reply-To: <175043@nixpkgs.nixlore.dev>
 References: <175043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175043/commits/72727d16fef93f3c0a1bf6fbee068b7e1aa0ada2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175043/commits/01895ff5df3c75b99528012648c6e139db7cc664
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 736905b7e8f52c32683a17259e17a31bd5c8f285)
+(cherry picked from commit 05e4997ae97743d7fa096134d620aff4290ab7c8)
 ---
- pkgs/data/fonts/xkcd-font/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/data/fonts/xkcd-font/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/data/fonts/xkcd-font/default.nix b/pkgs/data/fonts/xkcd-font/default.nix
-index 2778c5f4472f..27566e123d33 100644
+index 27566e123d33..af79e7f1d8f1 100644
 --- a/pkgs/data/fonts/xkcd-font/default.nix
 +++ b/pkgs/data/fonts/xkcd-font/default.nix
-@@ -15,14 +15,16 @@ in fetchFromGitHub {
+@@ -15,6 +15,8 @@ in fetchFromGitHub {
  
      install -Dm444 -t $out/share/fonts/opentype/ xkcd/build/xkcd.otf
      install -Dm444 -t $out/share/fonts/truetype/ xkcd-script/font/xkcd-script.ttf
--    for f in *; do
--      [[ "$f" == share ]] && continue
--      rm -rf "$f"
-+    for f in * .*; do
-+      case "$f" in
-+        share|.|..) ;;
-+        *) rm -rf "$f" ;;
-+      esac
-     done
- 
-     popd
-   '';
--  sha256 = "sha256-oBDP4LG8csjvzSk1+EcPH6hcp44dWtPzVFSifzBq8lU=";
-+  sha256 = "sha256-ITsJPs+ZXwUWYe2AmwyVZib8RV7bpiWHOUD8qEZRHHY=";
- 
-   meta = with lib; {
-     description = "The xkcd font";
++
++    # remove unrelated files
+     for f in * .*; do
+       case "$f" in
+         share|.|..) ;;
