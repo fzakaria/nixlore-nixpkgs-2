@@ -1,15 +1,15 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: version file cleanup
-Date: Fri, 27 May 2022 09:03:56 +0000
-Message-ID: <173759.c1139426271@nixpkgs.nixlore.dev>
-In-Reply-To: <173759@nixpkgs.nixlore.dev>
-References: <173759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangohud: 0.6.5 -> 0.6.7-1
+Date: Fri, 27 May 2022 11:23:36 +0000
+Message-ID: <173795.c1139528322@nixpkgs.nixlore.dev>
+In-Reply-To: <173795@nixpkgs.nixlore.dev>
+References: <173795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173759#issuecomment-1139426271
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173795#issuecomment-1139528322
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @steinybot
+Are you able to reproduce https://github.com/flightlessmango/MangoHud/issues/772?
