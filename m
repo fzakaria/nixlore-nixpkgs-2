@@ -1,80 +1,39 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.djangorestframework-guardian: init at 0.3.0
-Date: Fri, 27 May 2022 21:54:00 +0000
-Message-ID: <175015.patch.89a3bd293cc0@nixpkgs.nixlore.dev>
-In-Reply-To: <175015@nixpkgs.nixlore.dev>
-References: <175015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.django-otp: init at 1.1.3
+Date: Fri, 27 May 2022 21:56:06 +0000
+Message-ID: <175016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175015/commits/89a3bd293cc07a1ed28f0819f13585cdb94e75d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175016
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../djangorestframework-guardian/default.nix  | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/djangorestframework-guardian/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/djangorestframework-guardian/default.nix b/pkgs/development/python-modules/djangorestframework-guardian/default.nix
-new file mode 100644
-index 000000000000..e822a26d0fca
---- /dev/null
-+++ b/pkgs/development/python-modules/djangorestframework-guardian/default.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, django-guardian
-+, djangorestframework
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "djangorestframework-guardian";
-+  version = "0.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "rpkilby";
-+    repo = "django-rest-framework-guardian";
-+    rev = version;
-+    sha256 = "sha256-jl/VEl1pUHU8J1d5ZQSGJweNJayIGw1iVAmwID85fqw=";
-+  };
-+
-+  postPatch = ''
-+    chmod +x manage.py
-+    patchShebangs manage.py
-+  '';
-+
-+  propagatedBuildInputs = [
-+    django-guardian
-+    djangorestframework
-+  ];
-+
-+  checkPhase = ''
-+    ./manage.py test
-+  '';
-+
-+  pythonImportsCheck = [ "rest_framework_guardian" ];
-+
-+  meta = with lib; {
-+    description = "Django-guardian support for Django REST Framework";
-+    homepage = "https://github.com/rpkilby/django-rest-framework-guardian";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ SuperSandro2000 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3d4ff7c5ebb8..714d90a3834a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2394,6 +2394,8 @@ in {
- 
-   djangorestframework-camel-case = callPackage ../development/python-modules/djangorestframework-camel-case { };
- 
-+  djangorestframework-guardian = callPackage ../development/python-modules/djangorestframework-guardian { };
-+
-   djangorestframework-recursive = callPackage ../development/python-modules/djangorestframework-recursive { };
- 
-   djangorestframework-simplejwt = callPackage ../development/python-modules/djangorestframework-simplejwt { };
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175016
+base-commit: 2992f686ea49cdf7b89a6092b08fa14e4d56efd3
