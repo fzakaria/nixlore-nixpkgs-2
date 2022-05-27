@@ -1,39 +1,159 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rsync: greatly simplify package
-Date: Fri, 27 May 2022 13:42:51 +0000
-Message-ID: <174941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rsync: adopt, greatly simplify package
+Date: Fri, 27 May 2022 13:42:52 +0000
+Message-ID: <174941.patch.be4960b16c4d@nixpkgs.nixlore.dev>
+In-Reply-To: <174941@nixpkgs.nixlore.dev>
+References: <174941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174941/commits/be4960b16c4db2cba83bfef0999dbce23f616332
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174941
-base-commit: a264f8a7046faf8d34047c53a37c0171ec360478
+ .../networking/sync/rsync/base.nix            | 22 -----------
+ .../networking/sync/rsync/default.nix         | 39 +++++++++++++------
+ .../networking/sync/rsync/rrsync.nix          | 12 ++----
+ 3 files changed, 31 insertions(+), 42 deletions(-)
+ delete mode 100644 pkgs/applications/networking/sync/rsync/base.nix
+
+diff --git a/pkgs/applications/networking/sync/rsync/base.nix b/pkgs/applications/networking/sync/rsync/base.nix
+deleted file mode 100644
+index 27358c3ef590..000000000000
+--- a/pkgs/applications/networking/sync/rsync/base.nix
++++ /dev/null
+@@ -1,22 +0,0 @@
+-{ lib, fetchurl, fetchpatch }:
+-
+-rec {
+-  version = "3.2.4";
+-  src = fetchurl {
+-    # signed with key 0048 C8B0 26D4 C96F 0E58  9C2F 6C85 9FB1 4B96 A8C5
+-    url = "mirror://samba/rsync/src/rsync-${version}.tar.gz";
+-    sha256 = "sha256-b3YYONCAUrC2V5z39nN9k+R/AfTaBMXSTTRHt/Kl+tE=";
+-  };
+-  upstreamPatchTarball = fetchurl {
+-    # signed with key 0048 C8B0 26D4 C96F 0E58  9C2F 6C85 9FB1 4B96 A8C5
+-    url = "mirror://samba/rsync/rsync-patches-${version}.tar.gz";
+-    sha256 = "sha256-cKWXWQr2xhzz0F1mNCn/n2D/4k5E+cc6TNxp69wTIqQ=";
+-  };
+-
+-  meta = with lib; {
+-    description = "Fast incremental file transfer utility";
+-    homepage = "https://rsync.samba.org/";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/applications/networking/sync/rsync/default.nix b/pkgs/applications/networking/sync/rsync/default.nix
+index 29016bc14af2..f47c9c75367d 100644
+--- a/pkgs/applications/networking/sync/rsync/default.nix
++++ b/pkgs/applications/networking/sync/rsync/default.nix
+@@ -20,27 +20,32 @@
+ , nixosTests
+ }:
+ 
+-let
+-  base = import ./base.nix { inherit lib fetchurl fetchpatch; };
+-in
+ stdenv.mkDerivation rec {
+   pname = "rsync";
+-  version = base.version;
++  version = "3.2.4";
+ 
+-  mainSrc = base.src;
++  srcs = [
++    (fetchurl {
++      # signed with key 0048 C8B0 26D4 C96F 0E58  9C2F 6C85 9FB1 4B96 A8C5
++      url = "mirror://samba/rsync/src/rsync-${version}.tar.gz";
++      sha256 = "sha256-b3YYONCAUrC2V5z39nN9k+R/AfTaBMXSTTRHt/Kl+tE=";
++    })
++  ] ++ lib.optional enableCopyDevicesPatch (fetchurl {
++    # signed with key 0048 C8B0 26D4 C96F 0E58  9C2F 6C85 9FB1 4B96 A8C5
++    url = "mirror://samba/rsync/rsync-patches-${version}.tar.gz";
++    sha256 = "1wj21v57v135n6fnm2m2dxmb9lhrrg62jgkggldp1gb7d6s4arny";
++  });
+ 
+-  patchesSrc = base.upstreamPatchTarball;
+-
+-  srcs = [ mainSrc ] ++ lib.optional enableCopyDevicesPatch patchesSrc;
+   patches = lib.optional enableCopyDevicesPatch "./patches/copy-devices.diff";
+ 
++  nativeBuildInputs = [ perl ];
++
+   buildInputs = [ libiconv zlib popt ]
+     ++ lib.optional enableACLs acl
+     ++ lib.optional enableZstd zstd
+     ++ lib.optional enableLZ4 lz4
+     ++ lib.optional enableOpenSSL openssl
+     ++ lib.optional enableXXHash xxHash;
+-  nativeBuildInputs = [ perl ];
+ 
+   configureFlags = [
+     "--with-nobody-group=nogroup"
+@@ -48,12 +53,22 @@ stdenv.mkDerivation rec {
+     # disable the included zlib explicitly as it otherwise still compiles and
+     # links them even.
+     "--with-included-zlib=no"
+-  ];
++  ]
++  # Work around issue with cross-compilation:
++  #     configure.sh: error: cannot run test program while cross compiling
++  # Remove once 3.2.4 or more recent is released.
++  # The following PR should fix the cross-compilation issue.
++  # Test using `nix-build -A pkgsCross.aarch64-multiplatform.rsync`.
++  # https://github.com/WayneD/rsync/commit/b7fab6f285ff0ff3816b109a8c3131b6ded0b484
++  ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "--enable-simd=no";
+ 
+   passthru.tests = { inherit (nixosTests) rsyncd; };
+ 
+-  meta = base.meta // {
+-    description = "A fast incremental file transfer utility";
++  meta = with lib; {
++    description = "Fast incremental file transfer utility";
++    homepage = "https://rsync.samba.org/";
++    license = licenses.gpl3Plus;
++    platforms = platforms.unix;
+     maintainers = with lib.maintainers; [ ehmry kampfschlaefer ];
+   };
+ }
+diff --git a/pkgs/applications/networking/sync/rsync/rrsync.nix b/pkgs/applications/networking/sync/rsync/rrsync.nix
+index bb83a9e3cd4e..d1e6b6ad96eb 100644
+--- a/pkgs/applications/networking/sync/rsync/rrsync.nix
++++ b/pkgs/applications/networking/sync/rsync/rrsync.nix
+@@ -1,13 +1,8 @@
+ { lib, stdenv, fetchurl, perl, rsync, fetchpatch }:
+ 
+-let
+-  base = import ./base.nix { inherit lib fetchurl fetchpatch; };
+-in
+ stdenv.mkDerivation {
+   pname = "rrsync";
+-  version = base.version;
+-
+-  src = base.src;
++  inherit (rsync) version srcs;
+ 
+   buildInputs = [ rsync perl ];
+ 
+@@ -16,6 +11,8 @@ stdenv.mkDerivation {
+   dontConfigure = true;
+   dontBuild = true;
+ 
++  inherit (rsync) patches;
++
+   postPatch = ''
+     substituteInPlace support/rrsync --replace /usr/bin/rsync ${rsync}/bin/rsync
+   '';
+@@ -26,8 +23,7 @@ stdenv.mkDerivation {
+     chmod a+x $out/bin/rrsync
+   '';
+ 
+-  meta = base.meta // {
++  meta = rsync.meta // {
+     description = "A helper to run rsync-only environments from ssh-logins";
+-    maintainers = [ lib.maintainers.kampfschlaefer ];
+   };
+ }
