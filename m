@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.5.6 -> 2.7.3
-Date: Fri, 27 May 2022 22:34:30 +0000
-Message-ID: <174771.merged.1653690870@nixpkgs.nixlore.dev>
-In-Reply-To: <174771@nixpkgs.nixlore.dev>
-References: <174771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] terraform-providers: cleanup
+Date: Fri, 27 May 2022 22:34:48 +0000
+Message-ID: <174710.merged.1653690888@nixpkgs.nixlore.dev>
+In-Reply-To: <174710@nixpkgs.nixlore.dev>
+References: <174710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174771
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174710
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77d390d8c2e5b30d698532702884aebbef9910b3.
+Merged into master as 870d43c5aaea49b33166bbc7c3a3b35ca469606d.
