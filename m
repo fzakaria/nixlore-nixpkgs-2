@@ -1,24 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.protonvpn-nm-lib: add dependencies
-Date: Fri, 27 May 2022 14:09:30 +0000
-Message-ID: <172939.rc883653277@nixpkgs.nixlore.dev>
-In-Reply-To: <172939.rc878748396@nixpkgs.nixlore.dev>
-References: <172939@nixpkgs.nixlore.dev> <172939.rc878748396@nixpkgs.nixlore.dev>
+Date: Fri, 27 May 2022 15:39:53 +0000
+Message-ID: <172939.merged.1653665993@nixpkgs.nixlore.dev>
+In-Reply-To: <172939@nixpkgs.nixlore.dev>
+References: <172939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172939#discussion_r883653277
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172939
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -6752,7 +6752,9 @@ in {
->  
->    protonup = callPackage ../development/python-modules/protonup { };
->  
-> -  protonvpn-nm-lib = callPackage ../development/python-modules/protonvpn-nm-lib { };
-> +  protonvpn-nm-lib = callPackage ../development/python-modules/protonvpn-nm-lib {
-> +    systemd-pkgs = pkgs.systemd;
-
-Done
+Merged into master as ae6a952cbddff52c909e822b41265638d260ca09.
