@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.gedit: 42.0 -> 42.1
-Date: Fri, 27 May 2022 07:54:57 +0000
-Message-ID: <174882.patch.a76201ad780e@nixpkgs.nixlore.dev>
-In-Reply-To: <174882@nixpkgs.nixlore.dev>
-References: <174882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.gedit: 42.0 -> 42.1
+Date: Fri, 27 May 2022 07:54:58 +0000
+Message-ID: <174848.c1139372826@nixpkgs.nixlore.dev>
+In-Reply-To: <174848@nixpkgs.nixlore.dev>
+References: <174848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174882/commits/a76201ad780e02148b70f6b78a310f276a053cd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174848#issuecomment-1139372826
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c7acf6a4ac8477b23f97bb51c57b57cc671d206d)
----
- pkgs/desktops/gnome/apps/gedit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/apps/gedit/default.nix b/pkgs/desktops/gnome/apps/gedit/default.nix
-index 3269739df9af..dc5059901bb8 100644
---- a/pkgs/desktops/gnome/apps/gedit/default.nix
-+++ b/pkgs/desktops/gnome/apps/gedit/default.nix
-@@ -25,11 +25,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gedit";
--  version = "42.0";
-+  version = "42.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gedit/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "qHmR9Clh609qvNuqu3hHYMI66u765jY9PiGmHpxFhDc=";
-+    sha256 = "fx/UPfURDUw33mVBmT9B8PvD78eQkA6SBTR5ugaZIOk=";
-   };
- 
-   patches = [
+Successfully created backport PR #174882 for `release-22.05`.
