@@ -1,31 +1,24 @@
-From: "Christian Kampka" <christian@kampka.net>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] util-linux: improve enableSystemd guard for musl builds
-Date: Fri, 27 May 2022 12:11:53 +0000
-Message-ID: <174921.patch.2033304a4867@nixpkgs.nixlore.dev>
-In-Reply-To: <174921@nixpkgs.nixlore.dev>
-References: <174921@nixpkgs.nixlore.dev>
+Subject: packaging request: GoReSym
+Date: Fri, 27 May 2022 12:12:43 +0000
+Message-ID: <174922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174921/commits/2033304a486717d4dcd6c91ebdcc5f944df5ae9f
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174922
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/util-linux/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Project description**
+GoReSym is a Go symbol parser that extracts program metadata (such as CPU architecture, OS, endianness, compiler version, etc), function metadata (start & end addresses, names, sources), filename and line number metadata, and embedded structures and types.
 
-diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
-index 51eb20ecacdf..ac122d036489 100644
---- a/pkgs/os-specific/linux/util-linux/default.nix
-+++ b/pkgs/os-specific/linux/util-linux/default.nix
-@@ -5,7 +5,7 @@
- , ncurses
- , pamSupport ? true
- , pam
--, systemdSupport ? stdenv.isLinux && !stdenv.hostPlatform.isStatic
-+, systemdSupport ? stdenv.isLinux && !stdenv.hostPlatform.isStatic && !stdenv.hostPlatform.isMusl
- , systemd
- , nlsSupport ? true
- }:
+**Metadata**
+
+* homepage URL: https://github.com/mandiant/GoReSym
+* source URL: https://github.com/mandiant/GoReSym
+* license: MIT
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/174922
