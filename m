@@ -1,42 +1,50 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gallery-dl: 1.21.2 -> 1.22.0
-Date: Fri, 27 May 2022 00:10:46 +0000
-Message-ID: <174821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gallery-dl: 1.21.2 -> 1.22.0
+Date: Fri, 27 May 2022 00:10:47 +0000
+Message-ID: <174821.patch.1eb6d6e5a251@nixpkgs.nixlore.dev>
+In-Reply-To: <174821@nixpkgs.nixlore.dev>
+References: <174821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174821/commits/1eb6d6e5a25136f356e8dcd63574b6429d7bdec6
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
 https://github.com/mikf/gallery-dl/releases/tag/v1.22.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174821
-base-commit: d9e295cdefe01ac9b447ac5b0b3c30978a2c972b
+ pkgs/applications/misc/gallery-dl/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/gallery-dl/default.nix b/pkgs/applications/misc/gallery-dl/default.nix
+index 0d563da0eddf..b97a78a682de 100644
+--- a/pkgs/applications/misc/gallery-dl/default.nix
++++ b/pkgs/applications/misc/gallery-dl/default.nix
+@@ -2,20 +2,24 @@
+ 
+ buildPythonApplication rec {
+   pname = "gallery_dl";
+-  version = "1.21.2";
++  version = "1.22.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-xn+Y8WOIH6zkExO3ZNya3ZBwh90oSjSk00xfO0c23To=";
++    sha256 = "sha256-7gslntYAjH2nSyVKjofC2utjpzQo3aNVD1w5StHk288=";
+   };
+ 
+   propagatedBuildInputs = [ requests yt-dlp ];
+ 
+   checkInputs = [ pytestCheckHook ];
++
+   pytestFlagsArray = [
+     # requires network access
+     "--ignore=test/test_results.py"
+     "--ignore=test/test_downloader.py"
++
++    # incompatible with pytestCheckHook
++    "--ignore=test/test_ytdl.py"
+   ];
+ 
+   meta = with lib; {
