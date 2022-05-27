@@ -1,15 +1,26 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] megatools: 1.10.3 -> 1.11.0
-Date: Fri, 27 May 2022 22:37:42 +0000
-Message-ID: <174213.merged.1653691062@nixpkgs.nixlore.dev>
-In-Reply-To: <174213@nixpkgs.nixlore.dev>
-References: <174213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] honggfuzz: Use LLVM 12
+Date: Fri, 27 May 2022 22:42:24 +0000
+Message-ID: <174149.rc884016674@nixpkgs.nixlore.dev>
+In-Reply-To: <174149.rc883800955@nixpkgs.nixlore.dev>
+References: <174149@nixpkgs.nixlore.dev> <174149.rc883800955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174213
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174149#discussion_r884016674
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ef1df63740abb68b834337a3ff8a545e7834112.
+> diff --git a/pkgs/tools/security/honggfuzz/default.nix b/pkgs/tools/security/honggfuzz/default.nix
+> @@ -45,7 +45,7 @@ let
+>        homepage = "https://honggfuzz.dev/";
+>        license = lib.licenses.asl20;
+>        platforms = [ "x86_64-linux" ];
+> -      maintainers = with lib.maintainers; [ cpu ];
+> +      maintainers = with lib.maintainers; [ cpu chivay ];
+>      };
+>    };
+>  in honggfuzz
+
+I'll just do it after the merge.
