@@ -1,29 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix regression in xfce alias
-Date: Fri, 27 May 2022 08:43:13 +0000
-Message-ID: <174886.rc883403830@nixpkgs.nixlore.dev>
-In-Reply-To: <174886.patch.4ac729d48fa8@nixpkgs.nixlore.dev>
-References: <174886@nixpkgs.nixlore.dev> <174886.patch.4ac729d48fa8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] gnome.gnome-initial-setup: 42.1.1 -> 42.2
+Date: Fri, 27 May 2022 08:44:29 +0000
+Message-ID: <174889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174886#discussion_r883403830
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174889
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
-> @@ -207,10 +207,11 @@ lib.makeScope pkgs.newScope (self: with self; {
-> [...]
-> -  vte = throw "xfce.vte has been removed, use vte instead"; # added 2022-05-24
->  
->    xinitrc = xfce4-session.xinitrc; # added 2019-11-04
->  
->    thunar-bare = thunar.override { thunarPlugins = []; };  # added 2019-11-04
-> +
-> +  # added 2019-11-30
-> +  inherit (pkgs) dconf vte;
+Bot-based backport to `release-22.05`, triggered by a label in #174851.
 
-Alternative might be moving aliases out of the scope like we do in GNOME:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-https://github.com/NixOS/nixpkgs/blob/c7d36ee350647de80e07f50477c21b67efb7203f/pkgs/desktops/gnome/default.nix#L266-L267
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174889
+base-commit: 41d80aaff9e9b427779e30b61d94fa5813f058d8
