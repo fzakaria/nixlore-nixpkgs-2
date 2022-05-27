@@ -1,66 +1,20 @@
-From: "Azat Bahawi" <azat@bahawi.net>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clingcon: fix build
-Date: Fri, 27 May 2022 23:23:46 +0000
-Message-ID: <175039.patch.aa8447dd0c36@nixpkgs.nixlore.dev>
-In-Reply-To: <175039@nixpkgs.nixlore.dev>
-References: <175039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] ostinato: fix desktop file
+Date: Fri, 27 May 2022 23:24:24 +0000
+Message-ID: <175040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175039/commits/aa8447dd0c3688a2d04dbd3bab324a4b0a5f8220
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175040
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix build https://hydra.nixos.org/build/178237905
----
- .../science/logic/potassco/clingcon.nix       |  4 ++++
- .../logic/potassco/clingcon_limits.patch      | 24 +++++++++++++++++++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/applications/science/logic/potassco/clingcon_limits.patch
+Bot-based backport to `release-22.05`, triggered by a label in #174610.
 
-diff --git a/pkgs/applications/science/logic/potassco/clingcon.nix b/pkgs/applications/science/logic/potassco/clingcon.nix
-index d7ec2e72433e..2238e490a603 100644
---- a/pkgs/applications/science/logic/potassco/clingcon.nix
-+++ b/pkgs/applications/science/logic/potassco/clingcon.nix
-@@ -16,6 +16,10 @@ stdenv.mkDerivation rec {
-     sha256 = "1g2xkz9nsgqnrw3fdf5jchl16f0skj5mm32va61scc2yrchll166";
-    };
- 
-+  patches = [
-+    ./clingcon_limits.patch
-+  ];
-+
-   postPatch = ''
-     cp ${catch2}/include/catch2/catch.hpp libclingcon/tests/catch.hpp
-   '';
-diff --git a/pkgs/applications/science/logic/potassco/clingcon_limits.patch b/pkgs/applications/science/logic/potassco/clingcon_limits.patch
-new file mode 100644
-index 000000000000..0343e10e2112
---- /dev/null
-+++ b/pkgs/applications/science/logic/potassco/clingcon_limits.patch
-@@ -0,0 +1,24 @@
-+diff --git i/libclingcon/clingcon/base.hh w/libclingcon/clingcon/base.hh
-+index 2d449fe..0b5fa17 100644
-+--- i/libclingcon/clingcon/base.hh
-++++ w/libclingcon/clingcon/base.hh
-+@@ -28,6 +28,7 @@
-+ #include <clingo.hh>
-+ #include <optional>
-+ #include <forward_list>
-++#include <limits>
-+ 
-+ //! @file clingcon/base.hh
-+ //! Basic data types.
-+diff --git i/libclingcon/clingcon/util.hh w/libclingcon/clingcon/util.hh
-+index df4cddd..308259e 100644
-+--- i/libclingcon/clingcon/util.hh
-++++ w/libclingcon/clingcon/util.hh
-+@@ -30,6 +30,7 @@
-+ #include <map>
-+ #include <cstdlib>
-+ #include <stdexcept>
-++#include <limits>
-+ 
-+ //! @file clingcon/util.hh
-+ //! Very general utility functions.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175040
+base-commit: 33f78039b41b60e8bca074debb00606be6ed2b9b
