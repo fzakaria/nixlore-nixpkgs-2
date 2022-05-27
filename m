@@ -1,43 +1,32 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libsForQt5.qtstyleplugin-kvantum: add update script
-Date: Fri, 27 May 2022 23:20:57 +0000
-Message-ID: <175038.patch.a85b8bde1cdb@nixpkgs.nixlore.dev>
-In-Reply-To: <175038@nixpkgs.nixlore.dev>
-References: <175038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmoji-black,openmoji-color: fix hanging builds
+Date: Fri, 27 May 2022 23:21:21 +0000
+Message-ID: <174795.rc884027534@nixpkgs.nixlore.dev>
+In-Reply-To: <174795.rc883770283@nixpkgs.nixlore.dev>
+References: <174795@nixpkgs.nixlore.dev> <174795.rc883770283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175038/commits/a85b8bde1cdb0e2d8e13a303e433686f357043c5
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174795#discussion_r884027534
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6238d2fe76bb2dcdc0af05ab6eacf9ac15d4a7ec)
----
- .../libraries/qtstyleplugin-kvantum/default.nix            | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/pkgs/data/fonts/openmoji/default.nix b/pkgs/data/fonts/openmoji/default.nix
+> @@ -14,6 +17,34 @@ let
+>      [ "OpenMoji-Color.ttf" "OpenMoji-Black.ttf" ]
+>      variant;
+>  
+> +  # With newer fontforge the build hangs, see
+> +  # https://github.com/NixOS/nixpkgs/issues/167869
+> +  # Patches etc taken from
+> +  # https://github.com/NixOS/nixpkgs/commit/69da642a5a9bb433138ba1b13c8d56fb5bb6ec05
+> +  fontforge-20201107 = fontforge.overrideAttrs (old: rec {
 
-diff --git a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
-index 3b76bf24a302..6468c8051966 100644
---- a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
-+++ b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv, fetchFromGitHub, qmake, qtbase, qtsvg, qtx11extras, kwindowsystem
- , libX11, libXext, qttools, wrapQtAppsHook
-+, gitUpdater
- }:
- 
- stdenv.mkDerivation rec {
-@@ -29,6 +30,12 @@ stdenv.mkDerivation rec {
-       --replace "\$\$[QT_INSTALL_PLUGINS]" "$out/$qtPluginPrefix"
-   '';
- 
-+  passthru.updateScript = gitUpdater {
-+    inherit pname version;
-+    attrPath = "libsForQt5.${pname}";
-+    rev-prefix = "V";
-+  };
-+
-   meta = with lib; {
-     description = "SVG-based Qt5 theme engine plus a config tool and extra themes";
-     homepage = "https://github.com/tsujan/Kvantum";
+🤔 could be. I am not sure right now.
+
+Then normally something like the following is used
+
+```suggestion
+  fontforge' = fontforge.overrideAttrs (old: rec {
+```
