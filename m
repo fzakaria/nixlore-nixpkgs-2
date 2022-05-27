@@ -1,118 +1,75 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "jmgilman" <jmgilman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] honggfuzz: remove unused let in
-Date: Fri, 27 May 2022 22:47:28 +0000
-Message-ID: <175031.patch.01e26ef209f1@nixpkgs.nixlore.dev>
-In-Reply-To: <175031@nixpkgs.nixlore.dev>
-References: <175031@nixpkgs.nixlore.dev>
+Subject: python3.10-watchdog-2.1.8 failing to build on aarch64-darwin
+Date: Fri, 27 May 2022 22:48:49 +0000
+Message-ID: <175032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175031/commits/01e26ef209f1dabca18efa8905936394171ccd22
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175032
+X-GitHub-Login: jmgilman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/honggfuzz/default.nix | 90 +++++++++++------------
- 1 file changed, 44 insertions(+), 46 deletions(-)
+### Describe the bug
+Both the 3.9 and 3.10 versions of [watchdog](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/python-modules/watchdog/default.nix) are currently failing to build on aarch64-darwin systems.
 
-diff --git a/pkgs/tools/security/honggfuzz/default.nix b/pkgs/tools/security/honggfuzz/default.nix
-index c6276eb56ca0..300e41750bab 100644
---- a/pkgs/tools/security/honggfuzz/default.nix
-+++ b/pkgs/tools/security/honggfuzz/default.nix
-@@ -1,51 +1,49 @@
- { lib, stdenv, fetchFromGitHub, callPackage, makeWrapper, clang, llvm, libbfd
- , libopcodes, libunwind, libblocksruntime }:
- 
--let
--  honggfuzz = stdenv.mkDerivation rec {
--    pname = "honggfuzz";
--    version = "2.5";
--
--    src = fetchFromGitHub {
--      owner = "google";
--      repo = pname;
--      rev = version;
--      sha256 = "sha256-TkyUKmiiSAfCnfQhSOUxuce6+dRyMmHy7vFK59jPIxM=";
--    };
--
--    postPatch = ''
--      substituteInPlace hfuzz_cc/hfuzz-cc.c \
--        --replace '"clang' '"${clang}/bin/clang'
--    '';
-+stdenv.mkDerivation rec {
-+  pname = "honggfuzz";
-+  version = "2.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "google";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-TkyUKmiiSAfCnfQhSOUxuce6+dRyMmHy7vFK59jPIxM=";
-+  };
- 
--    enableParallelBuilding = true;
--
--    nativeBuildInputs = [ makeWrapper ];
--    buildInputs = [ llvm ];
--    propagatedBuildInputs = [ libbfd libopcodes libunwind libblocksruntime ];
--
--    makeFlags = [ "PREFIX=$(out)" ];
--
--    meta = {
--      description =
--        "A security oriented, feedback-driven, evolutionary, easy-to-use fuzzer";
--      longDescription = ''
--        Honggfuzz is a security oriented, feedback-driven, evolutionary,
--        easy-to-use fuzzer with interesting analysis options. It is
--        multi-process and multi-threaded, blazingly fast when the persistent
--        fuzzing mode is used and has a solid track record of uncovered security
--        bugs.
--
--        Honggfuzz uses low-level interfaces to monitor processes and it will
--        discover and report hijacked/ignored signals from crashes. Feed it
--        a simple corpus directory (can even be empty for the feedback-driven
--        fuzzing), and it will work its way up, expanding it by utilizing
--        feedback-based coverage metrics.
--      '';
--      homepage = "https://honggfuzz.dev/";
--      license = lib.licenses.asl20;
--      platforms = [ "x86_64-linux" ];
--      maintainers = with lib.maintainers; [ cpu chivay ];
--    };
-+  postPatch = ''
-+    substituteInPlace hfuzz_cc/hfuzz-cc.c \
-+      --replace '"clang' '"${clang}/bin/clang'
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [ llvm ];
-+  propagatedBuildInputs = [ libbfd libopcodes libunwind libblocksruntime ];
-+
-+  makeFlags = [ "PREFIX=$(out)" ];
-+
-+  meta = {
-+    description =
-+      "A security oriented, feedback-driven, evolutionary, easy-to-use fuzzer";
-+    longDescription = ''
-+      Honggfuzz is a security oriented, feedback-driven, evolutionary,
-+      easy-to-use fuzzer with interesting analysis options. It is
-+      multi-process and multi-threaded, blazingly fast when the persistent
-+      fuzzing mode is used and has a solid track record of uncovered security
-+      bugs.
-+
-+      Honggfuzz uses low-level interfaces to monitor processes and it will
-+      discover and report hijacked/ignored signals from crashes. Feed it
-+      a simple corpus directory (can even be empty for the feedback-driven
-+      fuzzing), and it will work its way up, expanding it by utilizing
-+      feedback-based coverage metrics.
-+    '';
-+    homepage = "https://honggfuzz.dev/";
-+    license = lib.licenses.asl20;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with lib.maintainers; [ cpu chivay ];
-   };
--in honggfuzz
-+}
+### Steps To Reproduce
+1. Add `pkgs.python30Packages.watchdog` as a dependency:
+
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:nixos/nixpkgs";
+    flake-utils.url = "github:numtide/flake-utils";
+  };
+
+  outputs = { self, nixpkgs, flake-utils }:
+    flake-utils.lib.eachDefaultSystem (system:
+      let
+        pkgs = import nixpkgs { inherit system; };
+      in
+      {
+        devShells.default = pkgs.mkShell {
+          packages = [
+            pkgs.python310Packages.watchdog
+          ];
+        };
+      }
+    );
+```
+
+2. Attempt to build the package
+
+```bash
+$ nix develop
+```
+
+### Expected behavior
+Expected it to build on aarch64-darwin.
+
+### Screenshots
+N/A
+
+### Additional context
+[Here is the full error log](https://gist.github.com/jmgilman/acdb801299c879d43a633cc5436ab7aa).
+
+### Notify maintainers
+@cillianderoiste 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 21.2.0, macOS 12.1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0`
+ - channels(root): `"nixpkgs"`
+ - channels(josh): `"darwin"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/175032
