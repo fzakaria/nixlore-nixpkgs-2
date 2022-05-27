@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] each: 0.1.3 -> 0.2.0
-Date: Fri, 27 May 2022 09:46:57 +0000
-Message-ID: <174897.patch.635d185f91c3@nixpkgs.nixlore.dev>
-In-Reply-To: <174897@nixpkgs.nixlore.dev>
-References: <174897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rekor-cli, rekor-server: 0.6.0 -> 0.7.0
+Date: Fri, 27 May 2022 09:48:33 +0000
+Message-ID: <174895.c1139460918@nixpkgs.nixlore.dev>
+In-Reply-To: <174895@nixpkgs.nixlore.dev>
+References: <174895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174897/commits/635d185f91c3493a23606b249a7ab380523dd4ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174895#issuecomment-1139460918
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/each/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 174895` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/text/each/default.nix b/pkgs/tools/text/each/default.nix
-index 0218cf5dde27..02974030b269 100644
---- a/pkgs/tools/text/each/default.nix
-+++ b/pkgs/tools/text/each/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "each";
--  version = "0.1.3";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "arraypad";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "04rx8jf871l4darfx6029dhpnbpmzwjgzazayp1qcaadsk8207z5";
-+    sha256 = "sha256-5Aa/uHWrU4bpWd28Uddnuhmi6guHy09W9AU8sAfea6I=";
-   };
- 
--  cargoSha256 = "1r7nzfh7v2mlp0wdrcpqfj68h3zmip2m3d4z2nwxyikmw7c80car";
-+  cargoSha256 = "sha256-sH9rraPNAIlW2KQVaZfYa10c1HHQpDgedY1+9e94RLE=";
- 
-   meta = with lib; {
-     description = " A better way of working with structured data on the command line";
+  2 packages built:
+
+- rekor-cli
+- rekor-server
