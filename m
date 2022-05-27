@@ -1,39 +1,43 @@
-From: "Robert Scott" <github@humanleg.org.uk>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "cln: fix build on darwin"
-Date: Fri, 27 May 2022 22:41:51 +0000
-Message-ID: <175027.patch.bc0d3c4b470f@nixpkgs.nixlore.dev>
-In-Reply-To: <175027@nixpkgs.nixlore.dev>
-References: <175027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openldap: make extraContribModules actually overrideable
+Date: Fri, 27 May 2022 22:43:08 +0000
+Message-ID: <175028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175027/commits/bc0d3c4b470f0ec78898269a7172f9139afb4ac6
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175028
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cln/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+By using the build environment instead of relying on rec, using
+overrideAttrs to change the value of extraContribModules will actually
+have an effect.
 
-diff --git a/pkgs/development/libraries/cln/default.nix b/pkgs/development/libraries/cln/default.nix
-index e630cb4dda63..23bbd84a2096 100644
---- a/pkgs/development/libraries/cln/default.nix
-+++ b/pkgs/development/libraries/cln/default.nix
-@@ -1,14 +1,10 @@
--{ lib, stdenv, fetchurl, fetchgit, gmp }:
-+{ lib, stdenv, fetchurl, gmp }:
- 
- stdenv.mkDerivation rec {
-   pname = "cln";
-   version = "1.3.6";
- 
--  src = if stdenv.isDarwin then fetchgit {
--    url = "git://www.ginac.de/cln.git";
--    rev = "cln_${builtins.replaceStrings [ "." ] [ "-" ] version}";
--    sha256 = "sha256-P32F4TIDhE2Dwzydq8iFK6ch3kICJcXeeXHs5PBQG88=";
--  } else fetchurl {
-+  src = fetchurl {
-     url = "${meta.homepage}${pname}-${version}.tar.bz2";
-     sha256 = "0jlq9l4hphk7qqlgqj9ihjp4m3rwjbhk6q4v00lsbgbri07574pl";
-   };
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175028
+base-commit: ff43d848bf102ed8bb9ee9707e5dd2238b93a5f8
