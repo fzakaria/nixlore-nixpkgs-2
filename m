@@ -1,28 +1,30 @@
-From: "B Cohen" <brian.cohen.88@gmail.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] missed whitespace
-Date: Fri, 27 May 2022 00:48:47 +0000
-Message-ID: <174827.patch.d9cc2c8e73b2@nixpkgs.nixlore.dev>
-In-Reply-To: <174827@nixpkgs.nixlore.dev>
-References: <174827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wandb: 0.12.16 -> 0.12.17
+Date: Fri, 27 May 2022 00:51:24 +0000
+Message-ID: <174823.c1139181341@nixpkgs.nixlore.dev>
+In-Reply-To: <174823@nixpkgs.nixlore.dev>
+References: <174823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174827/commits/d9cc2c8e73b2e1afeeb7ff12843278442769ab3c
-X-GitHub-Login: NOTtheMessiah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174823#issuecomment-1139181341
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/gnote/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 174823` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/office/gnote/default.nix b/pkgs/applications/office/gnote/default.nix
-index 60775b3de2e4..b61b2c847558 100644
---- a/pkgs/applications/office/gnote/default.nix
-+++ b/pkgs/applications/office/gnote/default.nix
-@@ -1,4 +1,4 @@
--#{ stdenv, lib, meson }: 
-+#{ stdenv, lib, meson }:
- with import <nixpkgs> {};
- stdenv.mkDerivation rec {
-   pname = "gnote";
+  12 packages built:
+
+- openai (python39Packages.openai)
+- python310Packages.openai
+- python310Packages.spacy
+- python310Packages.spacy-loggers
+- python310Packages.spacy-transformers
+- python310Packages.textacy
+- python310Packages.wandb
+- python39Packages.spacy
+- python39Packages.spacy-loggers
+- python39Packages.spacy-transformers
+- python39Packages.textacy
+- python39Packages.wandb
