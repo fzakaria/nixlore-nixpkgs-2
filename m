@@ -1,42 +1,64 @@
-From: "sudosubin" <sudosubin@users.noreply.github.com>
+From: "sudosubin" <sudosubin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yabai: 3.3.10 -> 4.0.1
-Date: Fri, 27 May 2022 02:33:15 +0000
-Message-ID: <174842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yabai: 3.3.10 -> 4.0.1
+Date: Fri, 27 May 2022 02:33:16 +0000
+Message-ID: <174842.patch.1c01698dca8a@nixpkgs.nixlore.dev>
+In-Reply-To: <174842@nixpkgs.nixlore.dev>
+References: <174842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174842/commits/1c01698dca8ac56b4a24937799d1fea1999665e5
 X-GitHub-Login: sudosubin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bump yabai version (`3.3.10` -> `4.0.1`).
-Added `yabai-build-symlinks` runCommand as xcode dependency was added to yabai.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174842
-base-commit: c2efec21ca3c9ead79c9bd8d6d08ba5a957ba369
+ pkgs/os-specific/darwin/yabai/default.nix | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
+index 5a3daed9fff8..72cd47fd8a78 100644
+--- a/pkgs/os-specific/darwin/yabai/default.nix
++++ b/pkgs/os-specific/darwin/yabai/default.nix
+@@ -1,17 +1,24 @@
+-{ lib, stdenv, fetchFromGitHub, darwin, xxd }:
++{ lib, stdenv, fetchFromGitHub, runCommand, darwin, xxd }:
+ 
++let
++  buildSymlinks = runCommand "yabai-build-symlinks" { } ''
++    mkdir -p $out/bin
++    ln -s /usr/bin/xcrun /usr/bin/xcodebuild /usr/bin/tiffutil /usr/bin/qlmanage $out/bin
++  '';
++
++in
+ stdenv.mkDerivation rec {
+   pname = "yabai";
+-  version = "3.3.10";
++  version = "4.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "koekeishiya";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-8O6//T894C32Pba3F2Z84Z6VWeCXlwml3xsXoIZGqL0=";
++    sha256 = "sha256-H1zMg+/VYaijuSDUpO6RAs/KLAAZNxhkfIC6CHk/xoI=";
+   };
+ 
+-  nativeBuildInputs = [ xxd ];
++  nativeBuildInputs = [ buildSymlinks xxd ];
+ 
+   buildInputs = with darwin.apple_sdk.frameworks; [
+     Carbon
+@@ -27,6 +34,12 @@ stdenv.mkDerivation rec {
+     cp ./doc/yabai.1 $out/share/man/man1/yabai.1
+   '';
+ 
++  sandboxProfile = ''
++    (allow file-read* file-write* process-exec mach-lookup)
++    ; block homebrew dependencies
++    (deny file-read* file-write* process-exec mach-lookup (subpath "/usr/local") (with no-log))
++  '';
++
+   meta = with lib; {
+     description = ''
+       A tiling window manager for macOS based on binary space partitioning
