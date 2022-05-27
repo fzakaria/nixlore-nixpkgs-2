@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Matthew Toohey" <contact@mtoohey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] nixos/version: add trailing newline to os-release
-Date: Fri, 27 May 2022 17:34:51 +0000
-Message-ID: <174980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/version: add trailing newline to os-release
+Date: Fri, 27 May 2022 17:34:52 +0000
+Message-ID: <174980.patch.c3aa32bed05c@nixpkgs.nixlore.dev>
+In-Reply-To: <174980@nixpkgs.nixlore.dev>
+References: <174980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174980/commits/c3aa32bed05cb2161d9a8800ac1d21ab746e0041
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #174639.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit e41c423b01bb803c5745b8b296b2d898a3e5f798)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174980
-base-commit: 7ec4e5339010283440132e8dc010f49ae1f2e6c4
+ nixos/modules/misc/version.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+index 575df74452bd..32d631384c5a 100644
+--- a/nixos/modules/misc/version.nix
++++ b/nixos/modules/misc/version.nix
+@@ -13,7 +13,7 @@ let
+   attrsToText = attrs:
+     concatStringsSep "\n" (
+       mapAttrsToList (n: v: ''${n}=${escapeIfNeccessary (toString v)}'') attrs
+-    );
++    ) + "\n";
+ 
+   osReleaseContents = {
+     NAME = "NixOS";
