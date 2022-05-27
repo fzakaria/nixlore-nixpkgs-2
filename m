@@ -1,17 +1,17 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Coreboot Toolchain fails to Build (gnat broken?)
-Date: Fri, 27 May 2022 18:01:39 +0000
-Message-ID: <174982.c1139901036@nixpkgs.nixlore.dev>
-In-Reply-To: <174982@nixpkgs.nixlore.dev>
-References: <174982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fioctl: 0.24 -> 0.25
+Date: Fri, 27 May 2022 18:10:23 +0000
+Message-ID: <174911.r987916333@nixpkgs.nixlore.dev>
+In-Reply-To: <174911@nixpkgs.nixlore.dev>
+References: <174911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174982#issuecomment-1139901036
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174911#pullrequestreview-987916333
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might be fixed by https://github.com/NixOS/nixpkgs/pull/173893, which is in staging.
+Approved.
 
-This is handy to check whether the fix has made it into master: https://nixpk.gs/pr-tracker.html?pr=173893
+Reviewed-by: MatthewCroughan <MatthewCroughan@users.noreply.github.com>
