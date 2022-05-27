@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallery-dl: 1.21.2 -> 1.22.0
-Date: Fri, 27 May 2022 01:15:34 +0000
-Message-ID: <174821.merged.1653614134@nixpkgs.nixlore.dev>
-In-Reply-To: <174821@nixpkgs.nixlore.dev>
-References: <174821@nixpkgs.nixlore.dev>
+Subject: Re: qt6Packages.callPackage should not add qt6.qtdeclarative to dependencies
+Date: Fri, 27 May 2022 01:17:00 +0000
+Message-ID: <174828.c1139191430@nixpkgs.nixlore.dev>
+In-Reply-To: <174828@nixpkgs.nixlore.dev>
+References: <174828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174821
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174828#issuecomment-1139191430
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2abc6062e4d2c0a75c69a81152a92343e1ccf432.
+> it's not immediately clear that qtwayland should be added if the build log yields Qt6::Widgets is missing.
+
+we could patch the cmake message to "please add qtdeclarative to your propagatedBuildInputs"
+
+the alternative would be to add a `qtDisableGui` flag, but thats more obscure than buildInputs
