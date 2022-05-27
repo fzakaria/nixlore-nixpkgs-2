@@ -1,19 +1,23 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] terraform-providers: cleanup
-Date: Fri, 27 May 2022 14:40:34 +0000
-Message-ID: <174710.r986560861@nixpkgs.nixlore.dev>
-In-Reply-To: <174710@nixpkgs.nixlore.dev>
-References: <174710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] libreoffice: add update script and 7.2.5 -> 7.3.3
+Date: Fri, 27 May 2022 14:58:32 +0000
+Message-ID: <174578.rc883696769@nixpkgs.nixlore.dev>
+In-Reply-To: <174578.rc882012342@nixpkgs.nixlore.dev>
+References: <174578@nixpkgs.nixlore.dev> <174578.rc882012342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174710#pullrequestreview-986560861
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174578#discussion_r883696769
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27754,7 +27754,7 @@ with pkgs;
+>    };
+>  
+>    libreoffice = if stdenv.isDarwin
+> -    then callPackage ../applications/office/libreoffice/darwin.nix {}
+> +    then callPackage ../applications/office/libreoffice/darwin/darwin.nix {}
 
-sounds good!
-
-Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
+done
