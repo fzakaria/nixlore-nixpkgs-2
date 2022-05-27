@@ -1,17 +1,15 @@
-From: "jfroche" <jfroche@users.noreply.github.com>
+From: "jsimonetti" <jsimonetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dagger: 0.2.7 -> 0.2.11
-Date: Fri, 27 May 2022 07:36:06 +0000
-Message-ID: <174207.r987144869@nixpkgs.nixlore.dev>
-In-Reply-To: <174207@nixpkgs.nixlore.dev>
-References: <174207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] routedns: init at 0.1.5
+Date: Fri, 27 May 2022 07:40:34 +0000
+Message-ID: <174446.c1139362241@nixpkgs.nixlore.dev>
+In-Reply-To: <174446@nixpkgs.nixlore.dev>
+References: <174446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174207#pullrequestreview-987144869
-X-GitHub-Login: jfroche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174446#issuecomment-1139362241
+X-GitHub-Login: jsimonetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jfroche <jfroche@users.noreply.github.com>
+@SuperSandro2000 I did my best to address your comments. Please let me know if I need to make additional changes. Thank you!
