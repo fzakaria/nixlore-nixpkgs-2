@@ -1,43 +1,60 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nauty: 27r1 -> 2.7r3
-Date: Fri, 27 May 2022 23:24:28 +0000
-Message-ID: <175041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nauty: 27r1 -> 2.7r3
+Date: Fri, 27 May 2022 23:24:29 +0000
+Message-ID: <175041.patch.82d40a0695e5@nixpkgs.nixlore.dev>
+In-Reply-To: <175041@nixpkgs.nixlore.dev>
+References: <175041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175041/commits/82d40a0695e5143d2abed55d4c8499f5d9206063
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update and fix the version number: Even though the tarball is `nauty27r3.tar.gz`, the corresponding version is 2.7r3.
-
-Passes Sage tests: https://logs.nix.ci/?attempt_id=aad18e36-715c-468b-a194-ea77c0dfae53&key=nixos%2Fnixpkgs.175041
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175041
-base-commit: dbd004ea9bee830402aa410c6b8a0a493efa454b
+ pkgs/applications/science/math/nauty/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/math/nauty/default.nix b/pkgs/applications/science/math/nauty/default.nix
+index c435c63ab2ef..9fae8c31ea41 100644
+--- a/pkgs/applications/science/math/nauty/default.nix
++++ b/pkgs/applications/science/math/nauty/default.nix
+@@ -4,19 +4,24 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "nauty";
+-  version = "27r1";
++  version = "2.7r3";
++
+   src = fetchurl {
+-    url = "https://pallini.di.uniroma1.it/nauty${version}.tar.gz";
+-    sha256 = "0xsfqfcknbd6g6wzpa5l7crmmk3bf3zjh37rhylq6b20dqcmvjkn";
++    url = "https://pallini.di.uniroma1.it/nauty${builtins.replaceStrings ["."] [""] version}.tar.gz";
++    sha256 = "sha256-TwZltxalP3oU6irjAFnyPQZM4/5MEsATQE724e4LiMI=";
+   };
++
+   outputs = [ "out" "dev" ];
++
+   configureFlags = [
+     # Prevent nauty from sniffing some cpu features. While those are very
+     # widely available, it can lead to nasty bugs when they are not available:
+     # https://groups.google.com/forum/#!topic/sage-packaging/Pe4SRDNYlhA
++    "--enable-generic" # don't use -march=native
+     "--${if stdenv.hostPlatform.sse4_2Support then "enable" else "disable"}-popcnt"
+     "--${if stdenv.hostPlatform.sse4_aSupport then "enable" else "disable"}-clz"
+   ];
++
+   installPhase = ''
+     mkdir -p "$out"/{bin,share/doc/nauty} "$dev"/{lib,include/nauty}
+ 
+@@ -28,7 +33,9 @@ stdenv.mkDerivation rec {
+       cp "$i" "$dev/lib/lib$i";
+     done
+   '';
++
+   checkTarget = "checks";
++
+   meta = with lib; {
+     description = "Programs for computing automorphism groups of graphs and digraphs";
+     license = licenses.asl20;
