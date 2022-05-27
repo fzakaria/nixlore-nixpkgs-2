@@ -1,22 +1,26 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] MoniqueMonosynth: init at 2022-05-02
-Date: Fri, 27 May 2022 17:27:14 +0000
-Message-ID: <174801.rc883807890@nixpkgs.nixlore.dev>
-In-Reply-To: <174801.rc883790995@nixpkgs.nixlore.dev>
-References: <174801@nixpkgs.nixlore.dev> <174801.rc883790995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmoji-black,openmoji-color: fix hanging builds
+Date: Fri, 27 May 2022 17:28:46 +0000
+Message-ID: <174795.rc883808798@nixpkgs.nixlore.dev>
+In-Reply-To: <174795.rc883770283@nixpkgs.nixlore.dev>
+References: <174795@nixpkgs.nixlore.dev> <174795.rc883770283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174801#discussion_r883807890
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174795#discussion_r883808798
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -28266,6 +28266,8 @@ with pkgs;
+> diff --git a/pkgs/data/fonts/openmoji/default.nix b/pkgs/data/fonts/openmoji/default.nix
+> @@ -14,6 +17,34 @@ let
+>      [ "OpenMoji-Color.ttf" "OpenMoji-Black.ttf" ]
+>      variant;
 >  
->    mm-common = callPackage ../development/libraries/mm-common { };
->  
-> +  MoniqueMonosynth = callPackage ../applications/audio/MoniqueMonosynth { };
+> +  # With newer fontforge the build hangs, see
+> +  # https://github.com/NixOS/nixpkgs/issues/167869
+> +  # Patches etc taken from
+> +  # https://github.com/NixOS/nixpkgs/commit/69da642a5a9bb433138ba1b13c8d56fb5bb6ec05
+> +  fontforge-20201107 = fontforge.overrideAttrs (old: rec {
 
-Why not keep it `MoniqueMonosynth` this allows us to do `nix run 'nixpkgs#MoniqueMonosynth'`. Is there a guideline on which package name to choose?
+isn't that infinite recursion since in nix `let` is recursive?
