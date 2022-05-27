@@ -1,79 +1,103 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.dvclive: init at 0.8.2
-Date: Fri, 27 May 2022 19:31:00 +0000
-Message-ID: <174996.patch.e45d512ec56c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] dvc: 2.9.5 -> 2.10.2
+Date: Fri, 27 May 2022 19:31:01 +0000
+Message-ID: <174996.patch.958cf873dcfe@nixpkgs.nixlore.dev>
 In-Reply-To: <174996@nixpkgs.nixlore.dev>
 References: <174996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174996/commits/e45d512ec56c34ab4c61ce8928b6394202d8efd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174996/commits/958cf873dcfe6e6c9d57491dec732fd2906cdd84
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dvclive/default.nix        | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/dvclive/default.nix
+ .../version-management/dvc/default.nix        | 39 +++++++------------
+ 1 file changed, 14 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dvclive/default.nix b/pkgs/development/python-modules/dvclive/default.nix
-new file mode 100644
-index 000000000000..5c8aed38d9a7
---- /dev/null
-+++ b/pkgs/development/python-modules/dvclive/default.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, buildPythonPackage
-+, dvc-render
-+, fetchFromGitHub
-+, pytestCheckHook
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "dvclive";
-+  version = "0.8.2";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "iterative";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-ditc4WWTEuO4ACqL87BNgjm1B6Aj6PPWrFX+OoF5jOI=";
-+  };
-+
-+  propagatedBuildInputs = [
+diff --git a/pkgs/applications/version-management/dvc/default.nix b/pkgs/applications/version-management/dvc/default.nix
+index 936661e4e105..d28774b88b42 100644
+--- a/pkgs/applications/version-management/dvc/default.nix
++++ b/pkgs/applications/version-management/dvc/default.nix
+@@ -10,46 +10,24 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "dvc";
+-  version = "2.9.5";
++  version = "2.10.2";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "iterative";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-MviiA0ja1IaxMPlqu2dhIGBcdEXiEvBYnK9731dihMg=";
++    hash = "sha256-boaQSg0jajWQZKB5wvcP2musVR2/pifT4pU64Y5hiQ0=";
+   };
+ 
+-  # make the patch apply
+-  prePatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "scmrepo==0.0.7" "scmrepo==0.0.10"
+-  '';
+-
+-  patches = [
+-    ./dvc-daemon.patch
+-    (fetchpatch {
+-      url = "https://github.com/iterative/dvc/commit/ab54b5bdfcef3576b455a17670b8df27beb504ce.patch";
+-      sha256 = "sha256-wzMK6Br7/+d3EEGpfPuQ6Trj8IPfehdUvOvX3HZlS+o=";
+-    })
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "grandalf==0.6" "grandalf>=0.6" \
+-      --replace "scmrepo==0.0.13" "scmrepo"
+-    substituteInPlace dvc/daemon.py \
+-      --subst-var-by dvc "$out/bin/dcv"
+-  '';
+-
+   nativeBuildInputs = with python3.pkgs; [
+     setuptools-scm
+     setuptools-scm-git-archive
+   ];
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+-    appdirs
+     aiohttp-retry
++    appdirs
+     colorama
+     configobj
+     configobj
+@@ -57,12 +35,15 @@ python3.pkgs.buildPythonApplication rec {
+     diskcache
+     distro
+     dpath
++    dvclive
 +    dvc-render
-+  ];
-+
-+  # Circular dependency with dvc
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "dvclive"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Library for logging machine learning metrics and other metadata in simple file formats";
-+    homepage = "https://github.com/iterative/dvclive";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4804ef682300..da649ced2c6f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2594,6 +2594,8 @@ in {
+     flatten-dict
+     flufl_lock
+     funcy
+     grandalf
+     nanotime
+     networkx
++    packaging
+     pathspec
+     ply
+     psutil
+@@ -96,6 +77,14 @@ python3.pkgs.buildPythonApplication rec {
+     importlib-resources
+   ];
  
-   durus = callPackage ../development/python-modules/durus {  };
- 
-+  dvclive = callPackage ../development/python-modules/dvclive {  };
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace "grandalf==0.6" "grandalf>=0.6" \
++      --replace "scmrepo==0.0.19" "scmrepo"
++    substituteInPlace dvc/daemon.py \
++      --subst-var-by dvc "$out/bin/dcv"
++  '';
 +
-   dvc-render = callPackage ../development/python-modules/dvc-render {  };
+   # Tests require access to real cloud services
+   doCheck = false;
  
-   dwdwfsapi = callPackage ../development/python-modules/dwdwfsapi { };
