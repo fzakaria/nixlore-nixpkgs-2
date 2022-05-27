@@ -1,39 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emmabastas" <emmabastas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esptool: 3.3.1 -> 4.3
-Date: Fri, 27 May 2022 10:45:57 +0000
-Message-ID: <174903.patch.42536cb020af@nixpkgs.nixlore.dev>
-In-Reply-To: <174903@nixpkgs.nixlore.dev>
-References: <174903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spectre-cli: init at unstable-2022-02-05
+Date: Fri, 27 May 2022 10:51:21 +0000
+Message-ID: <174811.c1139507003@nixpkgs.nixlore.dev>
+In-Reply-To: <174811@nixpkgs.nixlore.dev>
+References: <174811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174903/commits/42536cb020af2777527211ae78bd0dcad8dc5e32
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174811#issuecomment-1139507003
+X-GitHub-Login: emmabastas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/esptool/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks for the welcome :-)
+And for the suggestions, I've incorporated them all now. I noticed that the test-suite [fails on ARM64](https://github.com/NixOS/nixpkgs/pull/174811/checks?check_run_id=6623982987) and have opened [this issue](https://gitlab.com/spectre.app/cli/-/issues/27) upstream.
 
-diff --git a/pkgs/tools/misc/esptool/default.nix b/pkgs/tools/misc/esptool/default.nix
-index e48e02694052..fa6997bce319 100644
---- a/pkgs/tools/misc/esptool/default.nix
-+++ b/pkgs/tools/misc/esptool/default.nix
-@@ -2,13 +2,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "esptool";
--  version = "3.3.1";
-+  version = "4.3";
- 
-   src = fetchFromGitHub {
-     owner = "espressif";
-     repo = "esptool";
--    rev = "v${version}";
--    hash = "sha256-9WmiLji7Zoad5WIzgkpvkI9t96sfdkCtFh6zqVxF7qo=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-mzBwBecOotcxZ1xtAewzP8UUjYCkbuX3rx3HHOs9hLM=";
-   };
- 
-   postPatch = ''
+Unsure what's a good course of action now.
