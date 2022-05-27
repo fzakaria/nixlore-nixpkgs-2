@@ -1,40 +1,112 @@
-From: "babbaj" <babbaj@users.noreply.github.com>
+From: "Babbaj" <babbaj45@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] looking-glass-client: get source from looking-glass.io
-Date: Fri, 27 May 2022 17:58:47 +0000
-Message-ID: <174984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] looking-glass-client: get source from looking-glass.io
+Date: Fri, 27 May 2022 17:58:48 +0000
+Message-ID: <174984.patch.5de73e45f96d@nixpkgs.nixlore.dev>
+In-Reply-To: <174984@nixpkgs.nixlore.dev>
+References: <174984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174984/commits/5de73e45f96d35905c409ee97711ad62e4b83e68
 X-GitHub-Login: babbaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Ensures that the version that's output is what the devs expect to make support easier.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174984
-base-commit: 331e26b6ec8c39ac1da3d90dd346819995162737
+ .../obs-studio/plugins/looking-glass-obs.nix  |  4 ++-
+ .../looking-glass-client/default.nix          | 31 ++++++++++++-------
+ pkgs/os-specific/linux/kvmfr/default.nix      |  6 +++-
+ 3 files changed, 27 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/applications/video/obs-studio/plugins/looking-glass-obs.nix b/pkgs/applications/video/obs-studio/plugins/looking-glass-obs.nix
+index 1dbfef2a8649..e15b270aca33 100644
+--- a/pkgs/applications/video/obs-studio/plugins/looking-glass-obs.nix
++++ b/pkgs/applications/video/obs-studio/plugins/looking-glass-obs.nix
+@@ -7,7 +7,9 @@ stdenv.mkDerivation {
+ 
+   src = looking-glass-client.src;
+ 
+-  sourceRoot = "source/obs";
++  setSourceRoot = ''
++    export sourceRoot=$(realpath */obs)
++  '';
+ 
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ obs-studio libbfd SDL2 ];
+diff --git a/pkgs/applications/virtualization/looking-glass-client/default.nix b/pkgs/applications/virtualization/looking-glass-client/default.nix
+index 60db5708922f..5038f9188604 100644
+--- a/pkgs/applications/virtualization/looking-glass-client/default.nix
++++ b/pkgs/applications/virtualization/looking-glass-client/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, makeDesktopItem, cmake, pkg-config
++{ stdenv, lib, fetchurl, makeDesktopItem, cmake, pkg-config
+ , freefont_ttf, spice-protocol, nettle, libbfd, fontconfig, libffi, expat
+ , libxkbcommon, libGL, libXext, libXrandr, libXi, libXScrnSaver, libXinerama
+ , libXcursor, libXpresent, wayland, wayland-protocols
+@@ -18,15 +18,16 @@ stdenv.mkDerivation rec {
+   pname = "looking-glass-client";
+   version = "B5.0.1";
+ 
+-  src = fetchFromGitHub {
+-    owner = "gnif";
+-    repo = "LookingGlass";
+-    rev = version;
+-    sha256 = "sha256-UzZQU5SzJ2mo9QBweQB0VJSnKfzgTG5QaKpIQN/6LCE=";
+-    fetchSubmodules = true;
++  src = fetchurl {
++    url = "https://looking-glass.io/artifact/${version}/source";
++    sha256 = "sha256-9gVoWkNV67zeBotC5q19QFISEOuPa5XMyioiS/qJNt0=";
++    name = "looking-glass-${version}-source.tar.gz";
+   };
+ 
+-  nativeBuildInputs = [ cmake pkg-config ];
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
+ 
+   buildInputs = [
+     libGL
+@@ -51,15 +52,21 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [ "-DOPTIMIZE_FOR_NATIVE=OFF" ];
+ 
+-  postUnpack = ''
+-    echo ${src.rev} > source/VERSION
+-    export sourceRoot="source/client"
++  setSourceRoot = ''
++    export sourceRoot=$(realpath */client)
++  '';
++
++  preConfigure = ''
++    if [[ ! -f ../VERSION ]]; then
++      echo 'Missing VERSION file'
++      exit 1
++    fi
+   '';
+ 
+   postInstall = ''
+     mkdir -p $out/share/pixmaps
+     ln -s ${desktopItem}/share/applications $out/share/
+-    cp $src/resources/lg-logo.png $out/share/pixmaps
++    cp ../../resources/lg-logo.png $out/share/pixmaps
+   '';
+ 
+   meta = with lib; {
+diff --git a/pkgs/os-specific/linux/kvmfr/default.nix b/pkgs/os-specific/linux/kvmfr/default.nix
+index 4bb20a9b62ae..f284f6b6ef4e 100644
+--- a/pkgs/os-specific/linux/kvmfr/default.nix
++++ b/pkgs/os-specific/linux/kvmfr/default.nix
+@@ -5,7 +5,11 @@ stdenv.mkDerivation rec {
+   version = looking-glass-client.version;
+ 
+   src = looking-glass-client.src;
+-  sourceRoot = "source/module";
++
++  setSourceRoot = ''
++    export sourceRoot=$(realpath */module)
++  '';
++
+   hardeningDisable = [ "pic" "format" ];
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+ 
