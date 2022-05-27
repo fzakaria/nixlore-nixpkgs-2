@@ -1,20 +1,61 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] release: Slightly adjust release-critical packages
-Date: Fri, 27 May 2022 16:29:18 +0000
-Message-ID: <174967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release: Slightly adjust release-critical packages
+Date: Fri, 27 May 2022 16:29:19 +0000
+Message-ID: <174967.patch.6e466b727d52@nixpkgs.nixlore.dev>
+In-Reply-To: <174967@nixpkgs.nixlore.dev>
+References: <174967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174967/commits/6e466b727d52d80086abb28b1b996eb8595317af
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #174734.
+Removing Python 2 because it's EOL and most packages don't use it
+anymore.
+Also replace thunderbird with firefox because more people use it and it
+feels better maintained in general
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 24bd72fd836b1a9475ca3931d3c04b884082d437)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174967
-base-commit: 7ec4e5339010283440132e8dc010f49ae1f2e6c4
+ pkgs/top-level/release.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index 0c759095f56d..bac3d1b1171d 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -57,7 +57,6 @@ let
+               jobs.openssl.x86_64-darwin
+               jobs.pandoc.x86_64-darwin
+               jobs.postgresql.x86_64-darwin
+-              jobs.python2.x86_64-darwin
+               jobs.python3.x86_64-darwin
+               jobs.ruby.x86_64-darwin
+               jobs.rustc.x86_64-darwin
+@@ -102,7 +101,6 @@ let
+               jobs.go.x86_64-linux
+               jobs.linux.x86_64-linux
+               jobs.pandoc.x86_64-linux
+-              jobs.python2.x86_64-linux
+               jobs.python3.x86_64-linux
+               # Needed by contributors to test PRs (by inclusion of the PR template)
+               jobs.nixpkgs-review.x86_64-linux
+@@ -110,7 +108,7 @@ let
+               jobs.nix-info.x86_64-linux
+               jobs.nix-info-tested.x86_64-linux
+               # Ensure that X11/GTK are in order.
+-              jobs.thunderbird-unwrapped.x86_64-linux
++              jobs.firefox-unwrapped.x86_64-linux
+               jobs.cachix.x86_64-linux
+ 
+               /*
+@@ -138,7 +136,6 @@ let
+               jobs.cargo.x86_64-darwin
+               jobs.cachix.x86_64-darwin
+               jobs.go.x86_64-darwin
+-              jobs.python2.x86_64-darwin
+               jobs.python3.x86_64-darwin
+               jobs.nixpkgs-review.x86_64-darwin
+               jobs.nix-info.x86_64-darwin
