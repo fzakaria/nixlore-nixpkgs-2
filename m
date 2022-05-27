@@ -1,15 +1,42 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "MatthiasBenaets" <MatthiasBenaets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: add withDefaultFonts argument
-Date: Fri, 27 May 2022 15:03:07 +0000
-Message-ID: <174950.c1139703069@nixpkgs.nixlore.dev>
-In-Reply-To: <174950@nixpkgs.nixlore.dev>
-References: <174950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] new-lg4ff: init at 0.3.3
+Date: Fri, 27 May 2022 15:04:27 +0000
+Message-ID: <174956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174950#issuecomment-1139703069
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174956
+X-GitHub-Login: MatthiasBenaets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais I'm not sure how to write such a function. I've been thinking for a while that we have `overrideAttrs`, `override` but why not `wrap`, as a method of all packages? The only way I've ever seen to make a wrapper has been `runCommand "foo" {buildInputs = [makeWrapper];} "wrapProgram foo --set PATH ..."`, which I'm getting tired of typing, as it also makes code less readable. Are there other ways of making a wrapper, than `makeWrapper` + `runCommand` right now in Nix?
+###### Description of changes
+
+Experimental Logitech force feedback module for Linux.
+Improved driver for Logitech driving wheels.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174956
+base-commit: 3b4bdfbe6f19ca497d999ad08aeb668839858a18
