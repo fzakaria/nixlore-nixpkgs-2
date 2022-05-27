@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fsverity-utils: init at 1.5
-Date: Thu, 26 May 2022 07:09:07 +0000
-Message-ID: <154572.rc882381770@nixpkgs.nixlore.dev>
+Date: Fri, 27 May 2022 00:46:56 +0000
+Message-ID: <154572.rc883189470@nixpkgs.nixlore.dev>
 In-Reply-To: <154572.rc880790442@nixpkgs.nixlore.dev>
 References: <154572@nixpkgs.nixlore.dev> <154572.rc880790442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154572#discussion_r882381770
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154572#discussion_r883189470
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,10 +21,8 @@ Content-Transfer-Encoding: 8bit
 > +, enableShared ? !stdenv.hostPlatform.isStatic
 > +, enableManpages ? false
 
-That would be nice but this is a small override to maintain that makes it a lot easier to avoid it.
+> That would be nice but this is a small override to maintain that makes it a lot easier to avoid it.
 
-I've been building packages from scratch quite a bit with some of my experiments & some cross compiling etc and I think if a program can be built in 2 seconds without a couple manpages or 3 minutes+ with I'm happy to offer that override.
+I don't wanna see such overrides in more packages especially if people start to add them for more things they happen to find handy at some point :)
 
-Again, the caching would be nice too.
-
-But again I'm happy to leave it default on
+If they are not tested on updates such flags easily break over time and also increase the complexity. How about you do that locally in an overlay then we don't need to worry about it in nixpkgs?
