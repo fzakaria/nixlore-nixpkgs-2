@@ -1,36 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.gedit: 42.0 -> 42.1
-Date: Fri, 27 May 2022 03:41:35 +0000
-Message-ID: <174848.patch.c7acf6a4ac84@nixpkgs.nixlore.dev>
-In-Reply-To: <174848@nixpkgs.nixlore.dev>
-References: <174848@nixpkgs.nixlore.dev>
+Subject: symbola fails to unpack
+Date: Fri, 27 May 2022 03:43:00 +0000
+Message-ID: <174849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174848/commits/c7acf6a4ac8477b23f97bb51c57b57cc671d206d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174849
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/apps/gedit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm not sure if the remote file or [fetchzip changed](https://github.com/NixOS/nixpkgs/pull/173430), but something seems to have broken recently...
 
-diff --git a/pkgs/desktops/gnome/apps/gedit/default.nix b/pkgs/desktops/gnome/apps/gedit/default.nix
-index 3269739df9af..dc5059901bb8 100644
---- a/pkgs/desktops/gnome/apps/gedit/default.nix
-+++ b/pkgs/desktops/gnome/apps/gedit/default.nix
-@@ -25,11 +25,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gedit";
--  version = "42.0";
-+  version = "42.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gedit/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "qHmR9Clh609qvNuqu3hHYMI66u765jY9PiGmHpxFhDc=";
-+    sha256 = "fx/UPfURDUw33mVBmT9B8PvD78eQkA6SBTR5ugaZIOk=";
-   };
- 
-   patches = [
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+1. build *symbola*
+
+### Build log
+```
+builder for '/nix/store/10cny769wbnnavab5hh11qllgq0bvk3y-symbola-13.00.drv' failed with exit code 1; last 8 log lines:
+  
+  trying https://dn-works.com/wp-content/uploads/2020/UFAS-Fonts/Symbola.zip
+    % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                   Dload  Upload   Total   Spent    Left  Speed
+  100 3581k  100 3581k    0     0   691k      0  0:00:05  0:00:05 --:--:--  812k
+  unpacking source archive /build/Symbola.zip
+  error: zip file must contain a single file or directory.
+  hint: Pass stripRoot=false; to fetchzip to assume flat list of files.
+```
+
+### Additional context
+
+This also seems to be out of date since there's a version 14, but it's [uploaded as a pdf attachment rather than a zip???](https://dn-works.com/wp-content/uploads/2021/UFAS121921/Symbola.pdf)
+
+### Notify maintainers
+cc @marsam 
+
+### Metadata
+
+22aa8e5c7a19a9e74af9f223b0e033341629d92d
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/174849
