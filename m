@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] breitbandmessung: fix build and OS detection workaround
-Date: Thu, 26 May 2022 12:27:22 +0000
-Message-ID: <169430.c1138525077@nixpkgs.nixlore.dev>
-In-Reply-To: <169430@nixpkgs.nixlore.dev>
-References: <169430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnet: package v7.0
+Date: Fri, 27 May 2022 11:23:39 +0000
+Message-ID: <169371.c1139528358@nixpkgs.nixlore.dev>
+In-Reply-To: <169371@nixpkgs.nixlore.dev>
+References: <169371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169430#issuecomment-1138525077
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169371#issuecomment-1139528358
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #174723 for `release-22.05`.
+This looks fine. Hovewer, what is nixpkgs policy for having pre-release packages? Shouldn't we wait until 7.0 is officially released before adding it? Or is there a way to mark the package as pre-release?
