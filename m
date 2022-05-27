@@ -1,15 +1,17 @@
-From: "Martchus" <Martchus@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpp-utilities: 5.14.0 -> 5.15.0
-Date: Fri, 27 May 2022 07:58:43 +0000
-Message-ID: <174877.c1139375291@nixpkgs.nixlore.dev>
-In-Reply-To: <174877@nixpkgs.nixlore.dev>
-References: <174877@nixpkgs.nixlore.dev>
+Subject: Re: Regression on xfce due to alias cleanup
+Date: Fri, 27 May 2022 08:00:01 +0000
+Message-ID: <174880.c1139376176@nixpkgs.nixlore.dev>
+In-Reply-To: <174880@nixpkgs.nixlore.dev>
+References: <174880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174877#issuecomment-1139375291
-X-GitHub-Login: Martchus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174880#issuecomment-1139376176
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see that you're often upgrading c++utilities and qtutilities and I'm wondering why you're not upgrading syncthingtray as well, it is already quite outdated: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/syncthingtray/default.nix
+I guess it is due to the removal of 
+`inherit (pkgs) dconf vte;`
+because on another machine I  have the same issue with `vte`
