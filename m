@@ -1,19 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "btrfs-progs: fix musl build"
-Date: Fri, 27 May 2022 13:58:19 +0000
-Message-ID: <174942.r987551933@nixpkgs.nixlore.dev>
-In-Reply-To: <174942@nixpkgs.nixlore.dev>
-References: <174942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.prometheus-client: 0.13.1 -> 0.14.1
+Date: Fri, 27 May 2022 13:58:48 +0000
+Message-ID: <174809.c1139646279@nixpkgs.nixlore.dev>
+In-Reply-To: <174809@nixpkgs.nixlore.dev>
+References: <174809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174942#pullrequestreview-987551933
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174809#issuecomment-1139646279
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`btrfs-progs` wise, this is a simplification, and I using `musl` for anything core enough is what you understand better than me…
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+@ofborg build python39Packages.xarray-einstats python39Packages.elegy python39Packages.treex python310Packages.einops
