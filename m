@@ -1,27 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] SDL_compat: init at 1.2.52
-Date: Fri, 27 May 2022 00:20:18 +0000
-Message-ID: <172299.rc883180247@nixpkgs.nixlore.dev>
-In-Reply-To: <172299.rc877024039@nixpkgs.nixlore.dev>
-References: <172299@nixpkgs.nixlore.dev> <172299.rc877024039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: warn about use of stdenv.glibc
+Date: Fri, 27 May 2022 00:28:14 +0000
+Message-ID: <172391.r986925511@nixpkgs.nixlore.dev>
+In-Reply-To: <172391@nixpkgs.nixlore.dev>
+References: <172391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172299#discussion_r883180247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172391#pullrequestreview-986925511
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/rott/default.nix b/pkgs/games/rott/default.nix
-> @@ -1,5 +1,26 @@
-> [...]
-> +}:
->  
-> +let
-> +  # Allow the game to be launched from a user's PATH and load the game data from the user's home directory.
-> +  launcher = writeShellScript "rott" ''
-> +    set -eEuo pipefail
-> +    dir=$HOME/.rott/data
-> +    test -e $dir || mkdir -p $dir
+Approved.
 
-Can it realistical be a symlink?
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
