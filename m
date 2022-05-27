@@ -1,15 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-gmmlib: 22.1.2 -> 22.1.3
-Date: Fri, 27 May 2022 00:02:03 +0000
-Message-ID: <174672.merged.1653609723@nixpkgs.nixlore.dev>
-In-Reply-To: <174672@nixpkgs.nixlore.dev>
-References: <174672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/64] qt4: remove
+Date: Fri, 27 May 2022 00:12:08 +0000
+Message-ID: <174634.rc883177714@nixpkgs.nixlore.dev>
+In-Reply-To: <174634@nixpkgs.nixlore.dev>
+References: <174634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634#discussion_r883177714
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e90841186a49c8ddb6702b29ab09acd84f76dd5c.
+> diff --git a/pkgs/applications/graphics/smartdeblur/default.nix b/pkgs/applications/graphics/smartdeblur/default.nix
+> @@ -1,24 +1,26 @@
+> [...]
+> -  buildInputs = [ qt4 fftw ];
+> +  nativeBuildInputs = [ qmake wrapQtAppsHook ];
+> +  buildInputs = [ qtbase fftw ];
+>  
+> -  cmakeFlags = [ "-DUSE_SYSTEM_FFTW=ON" ];
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp ./SmartDeblur $_
+
+```suggestion
+    cp ./SmartDeblur $out/bin/
+```
+or use install but I don't think that we should a special bash variable here.
