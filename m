@@ -1,66 +1,19 @@
-From: "anti-social" <anti-social@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Inconsistent Mosquitto ACL rules
-Date: Fri, 27 May 2022 16:43:27 +0000
-Message-ID: <174971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubescape: 2.0.155 -> 2.0.156
+Date: Fri, 27 May 2022 16:43:59 +0000
+Message-ID: <174969.c1139788684@nixpkgs.nixlore.dev>
+In-Reply-To: <174969@nixpkgs.nixlore.dev>
+References: <174969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174971
-X-GitHub-Login: anti-social
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174969#issuecomment-1139788684
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Result of `nixpkgs-review pr 174969` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Mosquitto's global listener ACL allows to describe patterns, but user's ACL does not. User's ACLs are always prepended with `topic` prefix.
+  1 package built:
 
-### Steps To Reproduce
-
-Following configuration:
-
-```nix
-services.mosquitto = {
-  enable = true;
-  listeners = [
-    {
-      acl = [ "topic readwrite #" ];
-      users = {
-        iot_device = {
-          password = "12345678";
-          acl = [
-            "topic write tasmota/discovery/#" 
-            "topic write homeassistant/#" 
-            "pattern read cmnd/tasmota/%c/#"
-            "pattern write stat/tasmota/%c/#"
-            "pattern write tele/tasmota/%c/#"
-          ];
-        };
-    }
-  ];
-};
-```
-
-produces an invalid ACL configuration:
-
-```
-topic readwrite #
-user iot_device
-topic topic write tasmota/discovery/#
-topic topic write homeassistant/#
-topic pattern read cmnd/tasmota/%c/#
-topic pattern write stat/tasmota/%c/#
-topic pattern write tele/tasmota/%c/#
-```
-
-### Expected behavior
-
-I would expect that user's ACL syntax is the same as listener's.
-
-For backward compatibility it's worth to add `topic` prefix if an ACL rule is not started with `topic` or `pattern`.
-
-### Additional context
-
-https://github.com/NixOS/nixpkgs/blob/023e25264cb8022f93ecdff5f28c4a8762cb34ec/nixos/modules/services/networking/mosquitto.nix#L150
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/174971
+- kubescape
