@@ -1,45 +1,81 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.systems: drop scaleway-c1
-Date: Fri, 27 May 2022 12:05:26 +0000
-Message-ID: <174917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.systems: drop scaleway-c1
+Date: Fri, 27 May 2022 12:05:27 +0000
+Message-ID: <174917.patch.089ff89f49e4@nixpkgs.nixlore.dev>
+In-Reply-To: <174917@nixpkgs.nixlore.dev>
+References: <174917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174917/commits/089ff89f49e4417cb42450d70704c7319e36091d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-These servers [apparently][1] no longer exist, since September 2, 2021.
-
-If somebody needs this for non-Scaleway machines, they should suggest its reintroduction with a different name.
+These servers apparently no longer exist, since September 2, 2021[1].
+If somebody needs this for non-Scaleway machines, they should suggest
+its reintroduction with a different name.
 
 [1]: https://news.ycombinator.com/item?id=27192757
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174917
-base-commit: 57a8966d03232ab959aaeafcc059d0238d0a239b
+ lib/systems/examples.nix                         | 2 --
+ lib/systems/platforms.nix                        | 7 -------
+ pkgs/stdenv/linux/make-bootstrap-tools-cross.nix | 1 -
+ pkgs/top-level/release-cross.nix                 | 1 -
+ 4 files changed, 11 deletions(-)
+
+diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+index 170db6fb9fa0..e41290864ed1 100644
+--- a/lib/systems/examples.nix
++++ b/lib/systems/examples.nix
+@@ -79,8 +79,6 @@ rec {
+     useLLVM = true;
+   };
+ 
+-  scaleway-c1 = armv7l-hf-multiplatform // platforms.scaleway-c1;
+-
+   pogoplug4 = {
+     config = "armv5tel-unknown-linux-gnueabi";
+   } // platforms.pogoplug4;
+diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
+index 72535372fc2b..d93d292a9fb5 100644
+--- a/lib/systems/platforms.nix
++++ b/lib/systems/platforms.nix
+@@ -242,13 +242,6 @@ rec {
+     };
+   };
+ 
+-  scaleway-c1 = armv7l-hf-multiplatform // {
+-    gcc = {
+-      cpu = "cortex-a9";
+-      fpu = "vfpv3";
+-    };
+-  };
+-
+   utilite = {
+     linux-kernel = {
+       name = "utilite";
+diff --git a/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix b/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
+index 9fc2300b6efa..02eb112451bd 100644
+--- a/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
++++ b/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
+@@ -8,7 +8,6 @@ let
+   lib = import ../../../lib;
+ in lib.mapAttrs (n: make) (with lib.systems.examples; {
+   armv5tel   = sheevaplug;
+-  scaleway   = scaleway-c1;
+   pogoplug4  = pogoplug4;
+   armv6l     = raspberryPi;
+   armv7l     = armv7l-hf-multiplatform;
+diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
+index 63a4a335dc9b..ba4f998296e2 100644
+--- a/pkgs/top-level/release-cross.nix
++++ b/pkgs/top-level/release-cross.nix
+@@ -153,7 +153,6 @@ in
+ 
+   /* Linux on armv7l-hf */
+   armv7l-hf = mapTestOnCross lib.systems.examples.armv7l-hf-multiplatform linuxCommon;
+-  scaleway-c1 = mapTestOnCross lib.systems.examples.scaleway-c1 linuxCommon;
+ 
+   pogoplug4 = mapTestOnCross lib.systems.examples.pogoplug4 linuxCommon;
+ 
