@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ftxui: 2.0.0 -> 3.0.0
-Date: Fri, 27 May 2022 13:55:22 +0000
-Message-ID: <174943.patch.b3921c9c1a25@nixpkgs.nixlore.dev>
-In-Reply-To: <174943@nixpkgs.nixlore.dev>
-References: <174943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] nix-ld: disable build on non-linux platforms
+Date: Fri, 27 May 2022 13:57:24 +0000
+Message-ID: <174944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174943/commits/b3921c9c1a257cf62a9926bcee1fae815c5d4732
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174944
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ftxui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #174680.
 
-diff --git a/pkgs/development/libraries/ftxui/default.nix b/pkgs/development/libraries/ftxui/default.nix
-index 27a21ceca665..412c65f4e248 100644
---- a/pkgs/development/libraries/ftxui/default.nix
-+++ b/pkgs/development/libraries/ftxui/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ftxui";
--  version = "2.0.0";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "ArthurSonzogni";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-BfNUk2DbBpKMBEu1tQWl85tgjB/4NAh86VVSS9zAjKo=";
-+    sha256 = "sha256-2pCk4drYIprUKcjnrlX6WzPted7MUAp973EmAQX3RIE=";
-   };
- 
-   nativeBuildInputs = [
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174944
+base-commit: 7bb3e009c1fcc02f0cf29b8cc7e8501f532ca94d
