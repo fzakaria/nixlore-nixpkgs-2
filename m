@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lxqt.libqtxdg: 3.9.0 -> 3.9.1
-Date: Fri, 27 May 2022 17:50:37 +0000
-Message-ID: <173031.c1139893020@nixpkgs.nixlore.dev>
-In-Reply-To: <173031@nixpkgs.nixlore.dev>
-References: <173031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vala: default to vala_0_56
+Date: Fri, 27 May 2022 17:56:35 +0000
+Message-ID: <172744.merged.1653674195@nixpkgs.nixlore.dev>
+In-Reply-To: <172744@nixpkgs.nixlore.dev>
+References: <172744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173031#issuecomment-1139893020
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172744
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/883
+Merged into staging as ec17070dc6d4b00484c1b1b243efcf4939ff7ecb.
