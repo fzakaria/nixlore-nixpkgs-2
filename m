@@ -1,35 +1,39 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gnome-keyring: also enable dconf if active
-Date: Fri, 27 May 2022 12:07:31 +0000
-Message-ID: <174918.patch.44d94ae84779@nixpkgs.nixlore.dev>
-In-Reply-To: <174918@nixpkgs.nixlore.dev>
-References: <174918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unconvert: unstable-2018-07-03 -> unstable-2020-02-28
+Date: Fri, 27 May 2022 12:08:22 +0000
+Message-ID: <174919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174918/commits/44d94ae84779dd70845a04497b069a1c9a7bd619
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174919
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gnome-keyring needs dconf at runtime and exits with relatively cryptic
-error messages if it's not available. Even worse, this adds a one minute
-timeout for gnome-keyring to every pam authentication due to the gnome
-keyring unlocking module we enable by default.
----
- nixos/modules/services/desktops/gnome/gnome-keyring.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Description of changes
 
-diff --git a/nixos/modules/services/desktops/gnome/gnome-keyring.nix b/nixos/modules/services/desktops/gnome/gnome-keyring.nix
-index d821da164beb..eb5cd27069da 100644
---- a/nixos/modules/services/desktops/gnome/gnome-keyring.nix
-+++ b/nixos/modules/services/desktops/gnome/gnome-keyring.nix
-@@ -43,6 +43,8 @@ with lib;
- 
-   config = mkIf config.services.gnome.gnome-keyring.enable {
- 
-+    programs.dconf.enable = true; # crashes without it
-+
-     environment.systemPackages = [ pkgs.gnome.gnome-keyring ];
- 
-     services.dbus.packages = [ pkgs.gnome.gnome-keyring pkgs.gcr ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174919
+base-commit: 57a8966d03232ab959aaeafcc059d0238d0a239b
