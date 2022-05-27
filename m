@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nmrpflash: init at 0.9.16
-Date: Fri, 27 May 2022 23:22:44 +0000
-Message-ID: <167028.rc884027827@nixpkgs.nixlore.dev>
+Date: Fri, 27 May 2022 23:23:17 +0000
+Message-ID: <167028.rc884027941@nixpkgs.nixlore.dev>
 In-Reply-To: <167028.patch.9d792ec3afb0@nixpkgs.nixlore.dev>
 References: <167028@nixpkgs.nixlore.dev> <167028.patch.9d792ec3afb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167028#discussion_r884027827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167028#discussion_r884027941
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,18 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/embedded/nmrpflash/default.nix b/pkgs/development/embedded/nmrpflash/default.nix
 > @@ -0,0 +1,37 @@
 > [...]
-> +  nativeBuildInputs = [ git pkg-config ];
-> +  buildInputs = [ libnl libpcap ];
-> +
-> +  PREFIX="$$out";
 > +  installPhase = ''
 > +    mkdir -p $out/bin
 > +    make install
 > +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Netgear Unbrick Utility";
+> +    homepage = src.meta.homepage;
 
 ```suggestion
-
-  preInstall = ''
-    mkdir -p $out/bin
-  '';
+    homepage = "https://github.com/jclehner/nmrpflash";
 ```
