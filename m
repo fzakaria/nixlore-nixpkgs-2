@@ -1,19 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtile: added dbus-next as a dependency
-Date: Fri, 27 May 2022 08:45:27 +0000
-Message-ID: <174887.c1139411472@nixpkgs.nixlore.dev>
-In-Reply-To: <174887@nixpkgs.nixlore.dev>
-References: <174887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] gnome.gvfs: 1.50.1 -> 1.50.2
+Date: Fri, 27 May 2022 08:47:19 +0000
+Message-ID: <174890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174887#issuecomment-1139411472
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174890
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 174887` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.05`, triggered by a label in #174855.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- qtile
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174890
+base-commit: 41d80aaff9e9b427779e30b61d94fa5813f058d8
