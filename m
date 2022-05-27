@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] airgeddon: init at 11.01
-Date: Fri, 27 May 2022 17:27:57 +0000
-Message-ID: <173885.rc883808342@nixpkgs.nixlore.dev>
-In-Reply-To: <173885.patch.1e5b8da09de9@nixpkgs.nixlore.dev>
-References: <173885@nixpkgs.nixlore.dev> <173885.patch.1e5b8da09de9@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gtk3:_3.24.33-2022-03-11_=E2=86=92_3.24.34?=
+Date: Fri, 27 May 2022 17:28:17 +0000
+Message-ID: <173902.merged.1653672497@nixpkgs.nixlore.dev>
+In-Reply-To: <173902@nixpkgs.nixlore.dev>
+References: <173902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173885#discussion_r883808342
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173902
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/airgeddon/default.nix b/pkgs/tools/networking/airgeddon/default.nix
-> @@ -0,0 +1,166 @@
-> [...]
-> +    ettercap
-> +    hostapd
-> +    lighttpd
-> +    openssl
-> +    mdk4
-> +    nftables
-> +    apparmor-bin-utils
-> +  ]) ++ (lib.optionals supportX11 [
-
-```suggestion
-  ] ++ lib.optionals supportX11 [
-```
+Merged into staging as 435c0b508eee99fcc8da20aa3fcf510f6072a770.
