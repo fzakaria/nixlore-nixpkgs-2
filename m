@@ -1,24 +1,19 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: packaging request: GoReSym
-Date: Fri, 27 May 2022 12:12:43 +0000
-Message-ID: <174922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems: drop scaleway-c1
+Date: Fri, 27 May 2022 12:13:41 +0000
+Message-ID: <174917.r987429236@nixpkgs.nixlore.dev>
+In-Reply-To: <174917@nixpkgs.nixlore.dev>
+References: <174917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174922
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174917#pullrequestreview-987429236
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-GoReSym is a Go symbol parser that extracts program metadata (such as CPU architecture, OS, endianness, compiler version, etc), function metadata (start & end addresses, names, sources), filename and line number metadata, and embedded structures and types.
+Approved.
 
-**Metadata**
+Not sure if it's worth a changelog entry.
 
-* homepage URL: https://github.com/mandiant/GoReSym
-* source URL: https://github.com/mandiant/GoReSym
-* license: MIT
-* platforms: Linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/174922
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
