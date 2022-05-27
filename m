@@ -1,17 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups: 2.4.1 -> 2.4.2
-Date: Fri, 27 May 2022 15:51:06 +0000
-Message-ID: <174898.r987691297@nixpkgs.nixlore.dev>
-In-Reply-To: <174898@nixpkgs.nixlore.dev>
-References: <174898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] plantuml: 1.2022.3 -> 1.2022.5
+Date: Fri, 27 May 2022 15:54:00 +0000
+Message-ID: <174963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174898#pullrequestreview-987691297
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174963
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.05`, triggered by a label in #174937.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174963
+base-commit: 7ec4e5339010283440132e8dc010f49ae1f2e6c4
