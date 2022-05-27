@@ -1,63 +1,41 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] release-notes: don't encourage people to copy secrets to the store
-Date: Fri, 27 May 2022 10:59:03 +0000
-Message-ID: <174906.patch.2fdd23c154e2@nixpkgs.nixlore.dev>
-In-Reply-To: <174906@nixpkgs.nixlore.dev>
-References: <174906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linux/hardened/patches/5.17: 5.17.11-hardened1 -> 5.17.14-hardened1
+Date: Fri, 27 May 2022 11:04:51 +0000
+Message-ID: <174907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174906/commits/2fdd23c154e28d3d735c84585914fb9f2277eac6
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174907
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/from_md/release-notes/rl-2205.section.xml | 6 ++++--
- nixos/doc/manual/release-notes/rl-2205.section.md          | 4 ++--
- 2 files changed, 6 insertions(+), 4 deletions(-)
+###### Description of changes
+Update linux herdened kernel 5.17 to 5.17.11-hardened2
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-index 5f4e9940d2f7..810b8e12ac66 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-@@ -1006,7 +1006,7 @@
-     };
- 
-     extraConfigFiles = [
--      /run/keys/matrix-synapse/secrets.yaml
-+      &quot;/run/keys/matrix-synapse/secrets.yaml&quot;
-     ];
-   };
- }
-@@ -1014,7 +1014,9 @@
-         <para>
-           The secrets in your original config should be migrated into a
-           YAML file that is included via
--          <literal>extraConfigFiles</literal>.
-+          <literal>extraConfigFiles</literal>. The filename must be
-+          quoted to prevent nix from copying it to the (world readable)
-+          store.
-         </para>
-         <para>
-           Additionally a few option defaults have been synced up with
-diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-index 1583140a6162..2ae454fe0133 100644
---- a/nixos/doc/manual/release-notes/rl-2205.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2205.section.md
-@@ -388,13 +388,13 @@ In addition to numerous new and upgraded packages, this release has the followin
-       };
- 
-       extraConfigFiles = [
--        /run/keys/matrix-synapse/secrets.yaml
-+        "/run/keys/matrix-synapse/secrets.yaml"
-       ];
-     };
-   }
-   ```
- 
--  The secrets in your original config should be migrated into a YAML file that is included via `extraConfigFiles`.
-+  The secrets in your original config should be migrated into a YAML file that is included via `extraConfigFiles`. The filename must be quoted to prevent nix from copying it to the (world readable) store.
- 
-   Additionally a few option defaults have been synced up with upstream default values, for example the `max_upload_size` grew from `10M` to `50M`. For the same reason, the default
-   `media_store_path` was changed from `${dataDir}/media` to `${dataDir}/media_store` if `system.stateVersion` is at least `22.05`. Files will need to be manually moved to the new
+cc @Ma27
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174907
+base-commit: 9bcc60b8b9da65c08f8b3e5930101a948755193c
