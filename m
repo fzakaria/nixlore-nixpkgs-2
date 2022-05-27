@@ -1,41 +1,127 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.einops: disable failing tests
-Date: Fri, 27 May 2022 06:44:08 +0000
-Message-ID: <174873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.einops: disable failing tests
+Date: Fri, 27 May 2022 06:44:09 +0000
+Message-ID: <174873.patch.f25d6a64ec27@nixpkgs.nixlore.dev>
+In-Reply-To: <174873@nixpkgs.nixlore.dev>
+References: <174873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174873/commits/f25d6a64ec275bcb8cc9b235de6d7c386cd74215
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-See https://github.com/NixOS/nixpkgs/issues/174872
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- add pythonImportsCheck
+- adjust inputs
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174873
-base-commit: 4b87c6e6057d89ec1c269dfbd39bb0fa15ab56a9
+ .../python-modules/einops/default.nix         | 71 +++++++++++--------
+ 1 file changed, 41 insertions(+), 30 deletions(-)
+
+diff --git a/pkgs/development/python-modules/einops/default.nix b/pkgs/development/python-modules/einops/default.nix
+index 6678ff63efc5..44b380e10328 100644
+--- a/pkgs/development/python-modules/einops/default.nix
++++ b/pkgs/development/python-modules/einops/default.nix
+@@ -1,22 +1,25 @@
+ { lib
+-, fetchFromGitHub
+ , buildPythonPackage
+-, numpy
+-, nose
+-, nbformat
+-, nbconvert
+-, jupyter
+ , chainer
+-, parameterized
+-, pytorch
+-, mxnet
+-, tensorflow
++, fetchFromGitHub
++, jupyter
+ , keras
++  #, mxnet
++, nbconvert
++, nbformat
++, nose
++, numpy
++, parameterized
++, pytestCheckHook
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "einops";
+   version = "0.4.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "arogozhnikov";
+@@ -26,38 +29,46 @@ buildPythonPackage rec {
+   };
+ 
+   checkInputs = [
++    chainer
++    jupyter
++    keras
++    # mxnet (has issues with some CPUs, segfault)
++    nbconvert
++    nbformat
+     nose
+     numpy
+-    # For notebook tests
+-    nbformat
+-    nbconvert
+-    jupyter
+-    # For backend tests
+-    chainer
+     parameterized
+-    pytorch
+-    mxnet
+-    tensorflow
+-    keras
++    pytestCheckHook
+   ];
+ 
+   # No CUDA in sandbox
+   EINOPS_SKIP_CUPY = 1;
+ 
+-  checkPhase = ''
+-    export HOME=$TMPDIR
++  preCheck = ''
++    export HOME=$(mktemp -d);
++  '';
+ 
+-    # Prevent hangs on PyTorch-related tests, see
+-    # https://discuss.pytorch.org/t/pytorch-cpu-hangs-on-nn-linear/17748/4
+-    export OMP_NUM_THREADS=1
++  pythonImportsCheck = [
++    "einops"
++  ];
+ 
+-    nosetests -v -w tests
+-  '';
++  disabledTests = [
++    # Tests are failing as mxnet is not pulled-in
++    # https://github.com/NixOS/nixpkgs/issues/174872
++    "test_all_notebooks"
++    "test_dl_notebook_with_all_backends"
++    "test_backends_installed"
++  ];
++
++  disabledTestPaths = [
++    "tests/test_layers.py"
++  ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Flexible and powerful tensor operations for readable and reliable code";
+     homepage = "https://github.com/arogozhnikov/einops";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ yl3dy ];
++    license = licenses.mit;
++    maintainers = with maintainers; [ yl3dy ];
+   };
+ }
++
