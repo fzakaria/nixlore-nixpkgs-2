@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.types-urllib3: 1.26.14 -> 1.26.15
-Date: Fri, 27 May 2022 13:41:25 +0000
-Message-ID: <174861.c1139631153@nixpkgs.nixlore.dev>
-In-Reply-To: <174861@nixpkgs.nixlore.dev>
-References: <174861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.snowflake-connector-python: 2.7.7 -> 2.7.8
+Date: Fri, 27 May 2022 13:41:43 +0000
+Message-ID: <174908.r987527802@nixpkgs.nixlore.dev>
+In-Reply-To: <174908@nixpkgs.nixlore.dev>
+References: <174908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174861#issuecomment-1139631153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174908#pullrequestreview-987527802
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
