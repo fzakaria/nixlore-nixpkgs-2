@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-touch-detector: add missing systemd units and docs
-Date: Fri, 27 May 2022 00:09:29 +0000
-Message-ID: <173696.merged.1653610169@nixpkgs.nixlore.dev>
-In-Reply-To: <173696@nixpkgs.nixlore.dev>
-References: <173696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangohud: 0.6.5 -> 0.6.7-1
+Date: Fri, 27 May 2022 00:13:41 +0000
+Message-ID: <173795.c1139165670@nixpkgs.nixlore.dev>
+In-Reply-To: <173795@nixpkgs.nixlore.dev>
+References: <173795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173696
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173795#issuecomment-1139165670
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d60882a1e836656541ac53ec9276fdc8715d71a.
+Successfully created backport PR #174822 for `release-22.05`.
