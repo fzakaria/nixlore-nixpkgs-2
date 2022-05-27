@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gvfs: 1.50.1 -> 1.50.2
-Date: Fri, 27 May 2022 08:41:04 +0000
-Message-ID: <174855.merged.1653640864@nixpkgs.nixlore.dev>
-In-Reply-To: <174855@nixpkgs.nixlore.dev>
-References: <174855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] certgraph: 20210224 -> 20220513
+Date: Fri, 27 May 2022 08:41:05 +0000
+Message-ID: <174865.r987214234@nixpkgs.nixlore.dev>
+In-Reply-To: <174865@nixpkgs.nixlore.dev>
+References: <174865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174855
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174865#pullrequestreview-987214234
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ce77e631fa8a05b4ac743f0ec6697648d030fdc.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
