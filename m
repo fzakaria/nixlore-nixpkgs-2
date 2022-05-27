@@ -1,26 +1,24 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "jmgilman" <jmgilman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmoji-black,openmoji-color: fix hanging builds
-Date: Fri, 27 May 2022 23:48:48 +0000
-Message-ID: <174795.rc884033186@nixpkgs.nixlore.dev>
-In-Reply-To: <174795.rc883770283@nixpkgs.nixlore.dev>
-References: <174795@nixpkgs.nixlore.dev> <174795.rc883770283@nixpkgs.nixlore.dev>
+Subject: Re: python3.10-watchdog-2.1.8 failing to build on aarch64-darwin
+Date: Fri, 27 May 2022 23:55:43 +0000
+Message-ID: <175032.c1140108789@nixpkgs.nixlore.dev>
+In-Reply-To: <175032@nixpkgs.nixlore.dev>
+References: <175032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174795#discussion_r884033186
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175032#issuecomment-1140108789
+X-GitHub-Login: jmgilman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/openmoji/default.nix b/pkgs/data/fonts/openmoji/default.nix
-> @@ -14,6 +17,34 @@ let
->      [ "OpenMoji-Color.ttf" "OpenMoji-Black.ttf" ]
->      variant;
->  
-> +  # With newer fontforge the build hangs, see
-> +  # https://github.com/NixOS/nixpkgs/issues/167869
-> +  # Patches etc taken from
-> +  # https://github.com/NixOS/nixpkgs/commit/69da642a5a9bb433138ba1b13c8d56fb5bb6ec05
-> +  fontforge-20201107 = fontforge.overrideAttrs (old: rec {
+The tests on this package are intense. The only way I was able to get it to build was by disabling several of them:
 
-If the shadowing doesn't work I would rather stick with meaningful names rather than `'`.
+```
+disabledTestPaths = [
+  "tests/test_inotify_buffer.py"
+  "tests/test_emitter.py"
+  "tests/test_0_watchmedo.py"
+  "tests/test_fsevents.py"
+];
+```
