@@ -1,248 +1,79 @@
 From: "Soner Sayakci" <s.sayakci@shopware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/opensearch: init module
-Date: Fri, 27 May 2022 20:07:06 +0000
-Message-ID: <175000.patch.d7eb44a4210e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/tests/opensearch: init
+Date: Fri, 27 May 2022 20:07:07 +0000
+Message-ID: <175000.patch.4561785dfc6f@nixpkgs.nixlore.dev>
 In-Reply-To: <175000@nixpkgs.nixlore.dev>
 References: <175000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175000/commits/d7eb44a4210e86e93002a5de90dd425ddef8e5d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175000/commits/4561785dfc6f454ce4df116a212f9282be76a164
 X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                |   1 +
- nixos/modules/services/search/opensearch.nix | 210 +++++++++++++++++++
- 2 files changed, 211 insertions(+)
- create mode 100644 nixos/modules/services/search/opensearch.nix
+ nixos/tests/all-tests.nix                  |  1 +
+ nixos/tests/opensearch.nix                 | 19 +++++++++++++++++++
+ pkgs/servers/search/opensearch/default.nix |  3 +++
+ 3 files changed, 23 insertions(+)
+ create mode 100644 nixos/tests/opensearch.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 74651efc0c5a..9ce78c9eb124 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1048,6 +1048,7 @@
-   ./services/search/hound.nix
-   ./services/search/kibana.nix
-   ./services/search/meilisearch.nix
-+  ./services/search/opensearch.nix
-   ./services/search/solr.nix
-   ./services/security/aesmd.nix
-   ./services/security/certmgr.nix
-diff --git a/nixos/modules/services/search/opensearch.nix b/nixos/modules/services/search/opensearch.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index ced2687ed9a4..4e8334622f83 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -490,6 +490,7 @@ in {
+   ombi = handleTest ./ombi.nix {};
+   openarena = handleTest ./openarena.nix {};
+   openldap = handleTest ./openldap.nix {};
++  opensearch = handleTest ./opensearch.nix {};
+   openresty-lua = handleTest ./openresty-lua.nix {};
+   opensmtpd = handleTest ./opensmtpd.nix {};
+   opensmtpd-rspamd = handleTest ./opensmtpd-rspamd.nix {};
+diff --git a/nixos/tests/opensearch.nix b/nixos/tests/opensearch.nix
 new file mode 100644
-index 000000000000..17b8697d149c
+index 000000000000..db63c2e053f5
 --- /dev/null
-+++ b/nixos/modules/services/search/opensearch.nix
-@@ -0,0 +1,210 @@
-+{ config, lib, pkgs, ... }:
++++ b/nixos/tests/opensearch.nix
+@@ -0,0 +1,19 @@
++import ./make-test-python.nix ({ pkgs, ... }: {
++  name = "opensearch";
++  meta.maintainers = with pkgs.lib.maintainers; [ shyim ];
 +
-+with lib;
-+
-+let
-+  cfg = config.services.opensearch;
-+
-+  settingsFormat = pkgs.formats.yaml {};
-+
-+  configDir = cfg.dataDir + "/config";
-+
-+  opensearchYml = settingsFormat.generate "opensearch.yml" cfg.settings;
-+
-+  loggingConfigFilename = "log4j2.properties";
-+  loggingConfigFile = pkgs.writeTextFile {
-+    name = loggingConfigFilename;
-+    text = cfg.logging;
-+  };
-+in
-+{
-+
-+  options.services.opensearch = {
-+    enable = mkEnableOption (lib.mdDoc "Whether to enable OpenSearch.");
-+
-+    package = lib.mkPackageOptionMD pkgs "OpenSearch package to use." {
-+      default = [ "opensearch" ];
-+    };
-+
-+    settings = lib.mkOption {
-+      type = lib.types.submodule {
-+        freeformType = settingsFormat.type;
-+
-+        options."network.host" = lib.mkOption {
-+          type = lib.types.str;
-+          default = "127.0.0.1";
-+          description = lib.mdDoc ''
-+            Which port this service should listen on.
-+          '';
-+        };
-+
-+        options."cluster.name" = lib.mkOption {
-+          type = lib.types.str;
-+          default = "opensearch";
-+          description = lib.mdDoc ''
-+            The name of the cluster.
-+          '';
-+        };
-+
-+        options."discovery.type" = lib.mkOption {
-+          type = lib.types.str;
-+          default = "single-node";
-+          description = lib.mdDoc ''
-+            The type of discovery to use.
-+          '';
-+        };
-+
-+        options."http.port" = lib.mkOption {
-+          type = lib.types.port;
-+          default = 9200;
-+          description = lib.mdDoc ''
-+            The port to listen on for HTTP traffic.
-+          '';
-+        };
-+
-+        options."transport.port" = lib.mkOption {
-+          type = lib.types.port;
-+          default = 9300;
-+          description = lib.mdDoc ''
-+            The port to listen on for transport traffic.
-+          '';
-+        };
-+      };
-+
-+      default = {};
-+
-+      description = lib.mdDoc ''
-+        OpenSearch configuration.
-+      '';
-+    };
-+
-+    logging = lib.mkOption {
-+      description = lib.mdDoc "opensearch logging configuration.";
-+
-+      default = ''
-+        logger.action.name = org.opensearch.action
-+        logger.action.level = info
-+
-+        appender.console.type = Console
-+        appender.console.name = console
-+        appender.console.layout.type = PatternLayout
-+        appender.console.layout.pattern = [%d{ISO8601}][%-5p][%-25c{1.}] %marker%m%n
-+
-+        rootLogger.level = info
-+        rootLogger.appenderRef.console.ref = console
-+      '';
-+      type = types.str;
-+    };
-+
-+    dataDir = lib.mkOption {
-+      type = lib.types.path;
-+      default = "/var/lib/opensearch";
-+      description = lib.mdDoc ''
-+        Data directory for opensearch.
-+      '';
-+    };
-+
-+    extraCmdLineOptions = lib.mkOption {
-+      description = lib.mdDoc "Extra command line options for the opensearch launcher.";
-+      default = [ ];
-+      type = lib.types.listOf lib.types.str;
-+    };
-+
-+    extraJavaOptions = lib.mkOption {
-+      description = lib.mdDoc "Extra command line options for Java.";
-+      default = [ ];
-+      type = lib.types.listOf lib.types.str;
-+      example = [ "-Djava.net.preferIPv4Stack=true" ];
-+    };
-+
-+    restartIfChanged = lib.mkOption {
-+      type = lib.types.bool;
-+      description = lib.mdDoc ''
-+        Automatically restart the service on config change.
-+        This can be set to false to defer restarts on a server or cluster.
-+        Please consider the security implications of inadvertently running an older version,
-+        and the possibility of unexpected behavior caused by inconsistent versions across a cluster when disabling this option.
-+      '';
-+      default = true;
-+    };
++  nodes.machine = {
++    virtualisation.memorySize = 2048;
++    services.opensearch.enable = true;
 +  };
 +
-+  config = mkIf cfg.enable {
-+    systemd.services.opensearch = {
-+      description = "OpenSearch Daemon";
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "network.target" ];
-+      path = [ pkgs.inetutils ];
-+      inherit (cfg) restartIfChanged;
-+      environment = {
-+        OPENSEARCH_HOME = cfg.dataDir;
-+        OPENSEARCH_JAVA_OPTS = toString cfg.extraJavaOptions;
-+        OPENSEARCH_PATH_CONF = configDir;
-+      };
-+      serviceConfig = {
-+        ExecStart = "${cfg.package}/bin/opensearch ${toString cfg.extraCmdLineOptions}";
-+        User = "opensearch";
-+        Group = "opensearch";
-+        StateDirectory = cfg.dataDir;
-+        StateDirectoryMode = "0700";
-+        PermissionsStartOnly = true;
-+        LimitNOFILE = "1024000";
-+        Restart = "always";
-+        TimeoutStartSec = "infinity";
-+      };
-+      preStart = optionalString (!config.boot.isContainer) ''
-+        # Only set vm.max_map_count if lower than ES required minimum
-+        # This avoids conflict if configured via boot.kernel.sysctl
-+        if [ $(${pkgs.procps}/bin/sysctl -n vm.max_map_count) -lt 262144 ]; then
-+          ${pkgs.procps}/bin/sysctl -w vm.max_map_count=262144
-+        fi
-+     '' + ''
-+        mkdir -m 0700 -p ${cfg.dataDir}
++  testScript = ''
++    machine.start()
++    machine.wait_for_unit("opensearch.service")
++    machine.wait_for_open_port(9200)
 +
-+        # Install plugins
-+        ln -sfT ${cfg.package}/lib ${cfg.dataDir}/lib
-+        ln -sfT ${cfg.package}/modules ${cfg.dataDir}/modules
++    machine.succeed(
++        "curl --fail localhost:9200"
++    )
++  '';
++})
+diff --git a/pkgs/servers/search/opensearch/default.nix b/pkgs/servers/search/opensearch/default.nix
+index da1e739b4a2a..cf03d1939d9f 100644
+--- a/pkgs/servers/search/opensearch/default.nix
++++ b/pkgs/servers/search/opensearch/default.nix
+@@ -8,6 +8,7 @@
+ , coreutils
+ , autoPatchelfHook
+ , zlib
++, nixosTests
+ }:
+ 
+ stdenvNoCC.mkDerivation rec {
+@@ -41,6 +42,8 @@ stdenvNoCC.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  passthru.tests = { inherit (nixosTests) opensearch; };
 +
-+        # opensearch needs to create the opensearch.keystore in the config directory
-+        # so this directory needs to be writable.
-+        mkdir -m 0700 -p ${configDir}
-+
-+        # Note that we copy config files from the nix store instead of symbolically linking them
-+        # because otherwise X-Pack Security will raise the following exception:
-+        # java.security.AccessControlException:
-+        # access denied ("java.io.FilePermission" "/var/lib/opensearch/config/opensearch.yml" "read")
-+
-+        cp ${opensearchYml} ${configDir}/opensearch.yml
-+        # Make sure the logging configuration for old opensearch versions is removed:
-+        rm -f "${configDir}/logging.yml"
-+        cp ${loggingConfigFile} ${configDir}/${loggingConfigFilename}
-+        mkdir -p ${configDir}/scripts
-+        cp ${cfg.package}/config/jvm.options ${configDir}/jvm.options
-+        # redirect jvm logs to the data directory
-+        mkdir -m 0700 -p ${cfg.dataDir}/logs
-+        sed -e '#logs/gc.log#${cfg.dataDir}/logs/gc.log#' -i ${configDir}/jvm.options \
-+
-+        if [ "$(id -u)" = 0 ]; then chown -R opensearch:opensearch ${cfg.dataDir}; fi
-+      '';
-+      postStart = ''
-+        # Make sure opensearch is up and running before dependents
-+        # are started
-+        while ! ${pkgs.curl}/bin/curl -sS -f http://${cfg.settings."network.host"}:${toString cfg.settings."http.port"} 2>/dev/null; do
-+          sleep 1
-+        done
-+      '';
-+    };
-+
-+    environment.systemPackages = [ cfg.package ];
-+
-+    users = {
-+      groups.opensearch = {};
-+      users.opensearch = {
-+        description = "OpenSearch daemon user";
-+        home = cfg.dataDir;
-+        group = "opensearch";
-+        isSystemUser = true;
-+      };
-+    };
-+  };
-+}
+   meta = {
+     description = "Open Source, Distributed, RESTful Search Engine";
+     homepage = "https://github.com/opensearch-project/OpenSearch";
