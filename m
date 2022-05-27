@@ -1,17 +1,26 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] environment: add qt6 plugin prefix to profileRelativeSessionVariables
-Date: Fri, 27 May 2022 13:33:35 +0000
-Message-ID: <174904.c1139624539@nixpkgs.nixlore.dev>
-In-Reply-To: <174904@nixpkgs.nixlore.dev>
-References: <174904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/tests: various fixes
+Date: Fri, 27 May 2022 13:39:17 +0000
+Message-ID: <174939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174904#issuecomment-1139624539
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174939
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However input methods is a thing crucial to those who need it, and without a unified API for them, Qt plugins is the only way to make them work.
+###### Things done
 
-Input methods won't even work as plugins: every time there is a new Qt release, this will break every installed program. As a temporary measure to get fcitx working, you could add that plugin _only_ to `QT_PLUGIN_PATH` when fcitx is enabled.
+Fixed some test failures.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174939
+base-commit: f16c8e58cafdc97f8bcc360681bdb761309d005f
