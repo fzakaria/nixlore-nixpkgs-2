@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Martchus" <Martchus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.einops: disable failing tests
-Date: Fri, 27 May 2022 07:56:03 +0000
-Message-ID: <174873.c1139373570@nixpkgs.nixlore.dev>
-In-Reply-To: <174873@nixpkgs.nixlore.dev>
-References: <174873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp-utilities: 5.14.0 -> 5.15.0
+Date: Fri, 27 May 2022 07:58:43 +0000
+Message-ID: <174877.c1139375291@nixpkgs.nixlore.dev>
+In-Reply-To: <174877@nixpkgs.nixlore.dev>
+References: <174877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174873#issuecomment-1139373570
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174877#issuecomment-1139375291
+X-GitHub-Login: Martchus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 174873` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages failed to build:
-
-- python310Packages.augmax
-- python39Packages.augmax
-- python39Packages.elegy
-- python39Packages.treex
-
-  4 packages built:
-
-- python310Packages.einops
-- python39Packages.arviz
-- python39Packages.einops
-- python39Packages.xarray-einstats
+I see that you're often upgrading c++utilities and qtutilities and I'm wondering why you're not upgrading syncthingtray as well, it is already quite outdated: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/syncthingtray/default.nix
