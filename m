@@ -1,30 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/64] qt4: remove
-Date: Fri, 27 May 2022 00:12:08 +0000
-Message-ID: <174634.rc883177714@nixpkgs.nixlore.dev>
+Date: Fri, 27 May 2022 00:13:36 +0000
+Message-ID: <174634.rc883178185@nixpkgs.nixlore.dev>
 In-Reply-To: <174634@nixpkgs.nixlore.dev>
 References: <174634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634#discussion_r883177714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634#discussion_r883178185
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/smartdeblur/default.nix b/pkgs/applications/graphics/smartdeblur/default.nix
-> @@ -1,24 +1,26 @@
+> diff --git a/pkgs/development/libraries/qjson/default.nix b/pkgs/development/libraries/qjson/default.nix
+> @@ -12,12 +12,12 @@ stdenv.mkDerivation rec {
 > [...]
-> -  buildInputs = [ qt4 fftw ];
-> +  nativeBuildInputs = [ qmake wrapQtAppsHook ];
-> +  buildInputs = [ qtbase fftw ];
+> +  buildInputs = [ qtbase ];
+> +  dontWrapQtApps = true;
 >  
-> -  cmakeFlags = [ "-DUSE_SYSTEM_FFTW=ON" ];
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp ./SmartDeblur $_
+>    meta = with lib; {
+>      description = "Lightweight data-interchange format";
+>      homepage = "http://qjson.sourceforge.net/";
+>      license = licenses.lgpl21;
+> -    inherit (qt4.meta) platforms;
 
-```suggestion
-    cp ./SmartDeblur $out/bin/
-```
-or use install but I don't think that we should a special bash variable here.
+Maybe platforms unix or linux instead?
