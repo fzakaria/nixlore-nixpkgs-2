@@ -1,40 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310Packages.pytest-test-utils: init at 0.0.6
-Date: Fri, 27 May 2022 19:30:58 +0000
-Message-ID: <174996.patch.6a99dc64983c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.dvc-render: init at 0.0.5
+Date: Fri, 27 May 2022 19:30:59 +0000
+Message-ID: <174996.patch.5ea241396e97@nixpkgs.nixlore.dev>
 In-Reply-To: <174996@nixpkgs.nixlore.dev>
 References: <174996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174996/commits/6a99dc64983c320fa2aff49cfddd6fce902198d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174996/commits/5ea241396e9703dff1d086368d79b40688b5f950
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-test-utils/default.nix             | 41 +++++++++++++++++++
+ .../python-modules/dvc-render/default.nix     | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-test-utils/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dvc-render/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-test-utils/default.nix b/pkgs/development/python-modules/pytest-test-utils/default.nix
+diff --git a/pkgs/development/python-modules/dvc-render/default.nix b/pkgs/development/python-modules/dvc-render/default.nix
 new file mode 100644
-index 000000000000..e1fa22f79d3f
+index 000000000000..461cab639279
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-test-utils/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/dvc-render/default.nix
+@@ -0,0 +1,47 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
++, funcy
 +, pytestCheckHook
-+, pytest
++, pytest-mock
++, pytest-test-utils
 +, pythonOlder
++, tabulate
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-test-utils";
-+  version = "0.0.6";
++  pname = "dvc-render";
++  version = "0.0.5";
 +  format = "pyproject";
 +
 +  disabled = pythonOlder "3.7";
@@ -42,39 +45,42 @@ index 000000000000..e1fa22f79d3f
 +  src = fetchFromGitHub {
 +    owner = "iterative";
 +    repo = pname;
-+    rev = version;
-+    hash = "sha256-0lShdMNP2suN+JO0uKWwjsGQxFCRnCZEQp2h9hQNrrA=";
++    rev = "v${version}";
++    hash = "sha256-dL+ampYgcC77G89rnh7t6lVp7WoIR85gjP0eg89ci3g=";
 +  };
 +
-+  buildInputs = [
-+    pytest
++  propagatedBuildInputs = [
++    funcy
++    tabulate
 +  ];
 +
 +  checkInputs = [
 +    pytestCheckHook
++    pytest-mock
++    pytest-test-utils
 +  ];
 +
 +  pythonImportsCheck = [
-+    "pytest_test_utils"
++    "dvc_render"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Pytest utilities for tests";
-+    homepage = "https://github.com/iterative/pytest-test-utils";
++    description = "Library for rendering DVC plots";
++    homepage = "https://github.com/iterative/dvclive";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6a814bf7f284..61736ee55a83 100644
+index 61736ee55a83..4804ef682300 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8289,6 +8289,8 @@ in {
+@@ -2594,6 +2594,8 @@ in {
  
-   pytest-sugar = callPackage ../development/python-modules/pytest-sugar { };
+   durus = callPackage ../development/python-modules/durus {  };
  
-+  pytest-test-utils = callPackage ../development/python-modules/pytest-test-utils { };
++  dvc-render = callPackage ../development/python-modules/dvc-render {  };
 +
-   pytest-testmon = callPackage ../development/python-modules/pytest-testmon { };
+   dwdwfsapi = callPackage ../development/python-modules/dwdwfsapi { };
  
-   pytest-timeout = callPackage ../development/python-modules/pytest-timeout { };
+   dyn = callPackage ../development/python-modules/dyn { };
