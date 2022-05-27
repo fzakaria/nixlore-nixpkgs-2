@@ -1,17 +1,15 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Stop using ineffective check flags
-Date: Thu, 26 May 2022 21:58:20 +0000
-Message-ID: <173835.r986837124@nixpkgs.nixlore.dev>
-In-Reply-To: <173835@nixpkgs.nixlore.dev>
-References: <173835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangohud: 0.6.5 -> 0.6.7-1
+Date: Fri, 27 May 2022 00:08:46 +0000
+Message-ID: <173795.merged.1653610126@nixpkgs.nixlore.dev>
+In-Reply-To: <173795@nixpkgs.nixlore.dev>
+References: <173795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173835#pullrequestreview-986837124
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173795
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nicknovitski <nicknovitski@users.noreply.github.com>
+Merged into master as ad5b9771dd4d7b420484ee721a484833a39559f5.
