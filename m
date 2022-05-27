@@ -1,39 +1,78 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binocle: init at 0.3.0
-Date: Fri, 27 May 2022 15:36:50 +0000
-Message-ID: <174960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binocle: init at 0.3.0
+Date: Fri, 27 May 2022 15:36:51 +0000
+Message-ID: <174960.patch.6ff6d35a6978@nixpkgs.nixlore.dev>
+In-Reply-To: <174960@nixpkgs.nixlore.dev>
+References: <174960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174960/commits/6ff6d35a6978d376483f4268ce6b0e01c514c4c6
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174960
-base-commit: 41098225dd67945ae907c726f6dd7fa0a35d0e67
+ pkgs/applications/misc/binocle/default.nix | 39 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/applications/misc/binocle/default.nix
+
+diff --git a/pkgs/applications/misc/binocle/default.nix b/pkgs/applications/misc/binocle/default.nix
+new file mode 100644
+index 000000000000..ccb748fe3a62
+--- /dev/null
++++ b/pkgs/applications/misc/binocle/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, stdenv
++, rustPlatform
++, fetchFromGitHub
++, makeWrapper
++, xorg
++, vulkan-loader
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "binocle";
++  version = "0.3.0";
++
++  src = fetchFromGitHub {
++    owner = "sharkdp";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0b0hf2aq34kxxj0la0yar5sp44k6mqcbyailp6j6q0mksf1l74bc";
++  };
++
++  cargoSha256 = "sha256-CZWAHWZYaL54Rl6Jrp8B6w6HK+2fIKQle2x4mGHv2/o=";
++
++  nativeBuildInputs = [
++    makeWrapper
++  ];
++
++  postInstall = ''
++    wrapProgram $out/bin/binocle \
++      --suffix LD_LIBRARY_PATH : ${lib.makeLibraryPath (with xorg; [ libX11 libXcursor libXi libXrandr ] ++ [ vulkan-loader ])}
++  '';
++
++  meta = with lib; {
++    description = "Graphical tool to visualize binary data";
++    homepage = "https://github.com/sharkdp/binocle";
++    license = with licenses; [ asl20 /* or */ mit ];
++    maintainers = with maintainers; [ SuperSandro2000 ];
++    broken = stdenv.isDarwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7f86640f9c6c..317892e26f0e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1897,6 +1897,8 @@ with pkgs;
+ 
+   betterdiscord-installer = callPackage ../tools/misc/betterdiscord-installer { };
+ 
++  binocle = callPackage ../applications/misc/binocle { };
++
+   bitwise = callPackage ../tools/misc/bitwise { };
+ 
+   blanket = callPackage ../applications/audio/blanket { };
