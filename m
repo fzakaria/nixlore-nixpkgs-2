@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.snowflake-connector-python: 2.7.7 -> 2.7.8
-Date: Fri, 27 May 2022 13:41:43 +0000
-Message-ID: <174908.r987527802@nixpkgs.nixlore.dev>
-In-Reply-To: <174908@nixpkgs.nixlore.dev>
-References: <174908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] environment: add qt6 plugin prefix to profileRelativeSessionVariables
+Date: Fri, 27 May 2022 13:42:50 +0000
+Message-ID: <174904.c1139632276@nixpkgs.nixlore.dev>
+In-Reply-To: <174904@nixpkgs.nixlore.dev>
+References: <174904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174908#pullrequestreview-987527802
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174904#issuecomment-1139632276
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/174218 as a temporary fix.
