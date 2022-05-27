@@ -1,34 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [staging] coreutils: 9.0 -> 9.1
-Date: Thu, 26 May 2022 11:17:06 +0000
-Message-ID: <169046.rc882566023@nixpkgs.nixlore.dev>
-In-Reply-To: <169046.patch.a9468b99ef2d@nixpkgs.nixlore.dev>
-References: <169046@nixpkgs.nixlore.dev> <169046.patch.a9468b99ef2d@nixpkgs.nixlore.dev>
+Date: Fri, 27 May 2022 17:43:34 +0000
+Message-ID: <169046.c1139887324@nixpkgs.nixlore.dev>
+In-Reply-To: <169046@nixpkgs.nixlore.dev>
+References: <169046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169046#discussion_r882566023
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169046#issuecomment-1139887324
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-> @@ -117,6 +117,10 @@ stdenv.mkDerivation (rec {
->  
->    NIX_LDFLAGS = optionalString selinuxSupport "-lsepol";
->    FORCE_UNSAFE_CONFIGURE = optionalString stdenv.hostPlatform.isSunOS "1";
-> +  NIX_CFLAGS_COMPILE =
-> +    # Work around a bogus warning in conjunction with musl.
-> +    (optionalString stdenv.hostPlatform.isMusl "-Wno-error")
-> +    + (optionalString stdenv.hostPlatform.isAndroid "-D__USE_FORTIFY_LEVEL=0");
+Lets see in what spectacular way darwin breaks this time. 🎉 
 
-Uh well, maybe musl on android doesn't make sense, but perhaps at least put an extra space in there?
 
-Generally I tend to use lists, as those behave nicer:
-```nix
-{
-  NIX_CFLAGS_COMPILE = optional stdenv.hostPlatform.isMusl "-Wno-error"
-    ++ optional stdenv.hostPlatform.isAndroid "-D__USE_FORTIFY_LEVEL=0";
-}
+---
+
+Is that preexisting on aarch64-darwin? ._.
+
+
 ```
-but I don't mind either way.  I should've written this example in the first place to make it clear what I suggest.
+gzipping man pages under /nix/store/hba69jz5b4hx6xwbc2l7d0ixkgb64c4p-pkg-config-0.29.2-man/share/man/
+strip is /nix/store/lcps6crrdrv99scbwf7yhpgp6fav8g0q-bootstrap-stage0-clang-wrapper-11.1.0/bin/strip
+strip is /nix/store/lcps6crrdrv99scbwf7yhpgp6fav8g0q-bootstrap-stage0-clang-wrapper-11.1.0/bin/strip
+error: derivation '/nix/store/06kgx54c6ip07js1kjyarm2piyjiwiaf-pkg-config-wrapper-0.29.2.drv' requires non-existent output 'doc' from input derivation '/nix/store/wznd9v3d5dszaivjj57y9bf1s8cfdrg1-pkg-config-0.29.2.drv'
+``` 
+
+---
+
+@ofborg build pkg-config
