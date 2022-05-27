@@ -1,39 +1,17 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plantuml: 1.2022.3 -> 1.2022.5
-Date: Fri, 27 May 2022 13:20:01 +0000
-Message-ID: <174937.patch.b6e359166917@nixpkgs.nixlore.dev>
-In-Reply-To: <174937@nixpkgs.nixlore.dev>
-References: <174937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rekor-cli, rekor-server: 0.6.0 -> 0.7.0
+Date: Fri, 27 May 2022 13:21:20 +0000
+Message-ID: <174895.r987502448@nixpkgs.nixlore.dev>
+In-Reply-To: <174895@nixpkgs.nixlore.dev>
+References: <174895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174937/commits/b6e359166917a7d400c9bb02714ad1d8500c58ae
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174895#pullrequestreview-987502448
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-1231.
-https://plantuml.com/en/changes
----
- pkgs/tools/misc/plantuml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/plantuml/default.nix b/pkgs/tools/misc/plantuml/default.nix
-index 3bfaf99d74e5..2cb6ef2f12cb 100644
---- a/pkgs/tools/misc/plantuml/default.nix
-+++ b/pkgs/tools/misc/plantuml/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, makeWrapper, jre, graphviz }:
- 
- stdenv.mkDerivation rec {
--  version = "1.2022.3";
-+  version = "1.2022.5";
-   pname = "plantuml";
- 
-   src = fetchurl {
-     url = "https://github.com/plantuml/plantuml/releases/download/v${version}/plantuml-pdf-${version}.jar";
--    sha256 = "sha256-6ad6CUz1UAvNkhdUJhOME7OsLpIXiBoERfTmowzTz64=";
-+    sha256 = "sha256-Mi5aH5tlbo8qDj91ZTglFCKETcbXPfTQsBnhYOHrXpQ=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
