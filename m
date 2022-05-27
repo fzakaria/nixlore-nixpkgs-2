@@ -1,15 +1,20 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lib.types: types like attrsOf and listOf doesn't check its elements
-Date: Fri, 27 May 2022 23:29:29 +0000
-Message-ID: <175042.closed.1653694169@nixpkgs.nixlore.dev>
-In-Reply-To: <175042@nixpkgs.nixlore.dev>
-References: <175042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-22.05] xkcd-font: fix build
+Date: Fri, 27 May 2022 23:30:15 +0000
+Message-ID: <175043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175042
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175043
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-22.05`, triggered by a label in #174776.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175043
+base-commit: 33f78039b41b60e8bca074debb00606be6ed2b9b
