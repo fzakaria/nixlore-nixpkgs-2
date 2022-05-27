@@ -1,125 +1,248 @@
 From: "Soner Sayakci" <s.sayakci@shopware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] opensearch: init at 2.5.0
-Date: Fri, 27 May 2022 20:07:05 +0000
-Message-ID: <175000.patch.14a114606a66@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixos/opensearch: init module
+Date: Fri, 27 May 2022 20:07:06 +0000
+Message-ID: <175000.patch.d7eb44a4210e@nixpkgs.nixlore.dev>
 In-Reply-To: <175000@nixpkgs.nixlore.dev>
 References: <175000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175000/commits/14a114606a660e99feec27de917eec7e061201d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175000/commits/d7eb44a4210e86e93002a5de90dd425ddef8e5d4
 X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/search/opensearch/default.nix    | 51 +++++++++++++++++++
- .../opensearch/opensearch-home-fix.patch      | 26 ++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 79 insertions(+)
- create mode 100644 pkgs/servers/search/opensearch/default.nix
- create mode 100644 pkgs/servers/search/opensearch/opensearch-home-fix.patch
+ nixos/modules/module-list.nix                |   1 +
+ nixos/modules/services/search/opensearch.nix | 210 +++++++++++++++++++
+ 2 files changed, 211 insertions(+)
+ create mode 100644 nixos/modules/services/search/opensearch.nix
 
-diff --git a/pkgs/servers/search/opensearch/default.nix b/pkgs/servers/search/opensearch/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 74651efc0c5a..9ce78c9eb124 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1048,6 +1048,7 @@
+   ./services/search/hound.nix
+   ./services/search/kibana.nix
+   ./services/search/meilisearch.nix
++  ./services/search/opensearch.nix
+   ./services/search/solr.nix
+   ./services/security/aesmd.nix
+   ./services/security/certmgr.nix
+diff --git a/nixos/modules/services/search/opensearch.nix b/nixos/modules/services/search/opensearch.nix
 new file mode 100644
-index 000000000000..da1e739b4a2a
+index 000000000000..17b8697d149c
 --- /dev/null
-+++ b/pkgs/servers/search/opensearch/default.nix
-@@ -0,0 +1,51 @@
-+{ lib
-+, stdenvNoCC
-+, fetchurl
-+, makeWrapper
-+, jre_headless
-+, util-linux
-+, gnugrep
-+, coreutils
-+, autoPatchelfHook
-+, zlib
-+}:
++++ b/nixos/modules/services/search/opensearch.nix
+@@ -0,0 +1,210 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenvNoCC.mkDerivation rec {
-+  pname = "opensearch";
-+  version = "2.5.0";
++with lib;
 +
-+  src = fetchurl {
-+    url = "https://artifacts.opensearch.org/releases/bundle/opensearch/${version}/opensearch-${version}-linux-x64.tar.gz";
-+    hash = "sha256-WPD5StVBb/hK+kP/1wkQQBKRQma/uaP+8ULeIFUBL1U=";
++let
++  cfg = config.services.opensearch;
++
++  settingsFormat = pkgs.formats.yaml {};
++
++  configDir = cfg.dataDir + "/config";
++
++  opensearchYml = settingsFormat.generate "opensearch.yml" cfg.settings;
++
++  loggingConfigFilename = "log4j2.properties";
++  loggingConfigFile = pkgs.writeTextFile {
++    name = loggingConfigFilename;
++    text = cfg.logging;
++  };
++in
++{
++
++  options.services.opensearch = {
++    enable = mkEnableOption (lib.mdDoc "Whether to enable OpenSearch.");
++
++    package = lib.mkPackageOptionMD pkgs "OpenSearch package to use." {
++      default = [ "opensearch" ];
++    };
++
++    settings = lib.mkOption {
++      type = lib.types.submodule {
++        freeformType = settingsFormat.type;
++
++        options."network.host" = lib.mkOption {
++          type = lib.types.str;
++          default = "127.0.0.1";
++          description = lib.mdDoc ''
++            Which port this service should listen on.
++          '';
++        };
++
++        options."cluster.name" = lib.mkOption {
++          type = lib.types.str;
++          default = "opensearch";
++          description = lib.mdDoc ''
++            The name of the cluster.
++          '';
++        };
++
++        options."discovery.type" = lib.mkOption {
++          type = lib.types.str;
++          default = "single-node";
++          description = lib.mdDoc ''
++            The type of discovery to use.
++          '';
++        };
++
++        options."http.port" = lib.mkOption {
++          type = lib.types.port;
++          default = 9200;
++          description = lib.mdDoc ''
++            The port to listen on for HTTP traffic.
++          '';
++        };
++
++        options."transport.port" = lib.mkOption {
++          type = lib.types.port;
++          default = 9300;
++          description = lib.mdDoc ''
++            The port to listen on for transport traffic.
++          '';
++        };
++      };
++
++      default = {};
++
++      description = lib.mdDoc ''
++        OpenSearch configuration.
++      '';
++    };
++
++    logging = lib.mkOption {
++      description = lib.mdDoc "opensearch logging configuration.";
++
++      default = ''
++        logger.action.name = org.opensearch.action
++        logger.action.level = info
++
++        appender.console.type = Console
++        appender.console.name = console
++        appender.console.layout.type = PatternLayout
++        appender.console.layout.pattern = [%d{ISO8601}][%-5p][%-25c{1.}] %marker%m%n
++
++        rootLogger.level = info
++        rootLogger.appenderRef.console.ref = console
++      '';
++      type = types.str;
++    };
++
++    dataDir = lib.mkOption {
++      type = lib.types.path;
++      default = "/var/lib/opensearch";
++      description = lib.mdDoc ''
++        Data directory for opensearch.
++      '';
++    };
++
++    extraCmdLineOptions = lib.mkOption {
++      description = lib.mdDoc "Extra command line options for the opensearch launcher.";
++      default = [ ];
++      type = lib.types.listOf lib.types.str;
++    };
++
++    extraJavaOptions = lib.mkOption {
++      description = lib.mdDoc "Extra command line options for Java.";
++      default = [ ];
++      type = lib.types.listOf lib.types.str;
++      example = [ "-Djava.net.preferIPv4Stack=true" ];
++    };
++
++    restartIfChanged = lib.mkOption {
++      type = lib.types.bool;
++      description = lib.mdDoc ''
++        Automatically restart the service on config change.
++        This can be set to false to defer restarts on a server or cluster.
++        Please consider the security implications of inadvertently running an older version,
++        and the possibility of unexpected behavior caused by inconsistent versions across a cluster when disabling this option.
++      '';
++      default = true;
++    };
 +  };
 +
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [ jre_headless util-linux ];
-+  patches = [./opensearch-home-fix.patch ];
++  config = mkIf cfg.enable {
++    systemd.services.opensearch = {
++      description = "OpenSearch Daemon";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
++      path = [ pkgs.inetutils ];
++      inherit (cfg) restartIfChanged;
++      environment = {
++        OPENSEARCH_HOME = cfg.dataDir;
++        OPENSEARCH_JAVA_OPTS = toString cfg.extraJavaOptions;
++        OPENSEARCH_PATH_CONF = configDir;
++      };
++      serviceConfig = {
++        ExecStart = "${cfg.package}/bin/opensearch ${toString cfg.extraCmdLineOptions}";
++        User = "opensearch";
++        Group = "opensearch";
++        StateDirectory = cfg.dataDir;
++        StateDirectoryMode = "0700";
++        PermissionsStartOnly = true;
++        LimitNOFILE = "1024000";
++        Restart = "always";
++        TimeoutStartSec = "infinity";
++      };
++      preStart = optionalString (!config.boot.isContainer) ''
++        # Only set vm.max_map_count if lower than ES required minimum
++        # This avoids conflict if configured via boot.kernel.sysctl
++        if [ $(${pkgs.procps}/bin/sysctl -n vm.max_map_count) -lt 262144 ]; then
++          ${pkgs.procps}/bin/sysctl -w vm.max_map_count=262144
++        fi
++     '' + ''
++        mkdir -m 0700 -p ${cfg.dataDir}
 +
-+  installPhase = ''
-+    runHook preInstall
++        # Install plugins
++        ln -sfT ${cfg.package}/lib ${cfg.dataDir}/lib
++        ln -sfT ${cfg.package}/modules ${cfg.dataDir}/modules
 +
-+    mkdir -p $out
-+    cp -R bin config lib modules plugins $out
++        # opensearch needs to create the opensearch.keystore in the config directory
++        # so this directory needs to be writable.
++        mkdir -m 0700 -p ${configDir}
 +
-+    substituteInPlace $out/bin/opensearch \
-+      --replace 'bin/opensearch-keystore' "$out/bin/opensearch-keystore"
++        # Note that we copy config files from the nix store instead of symbolically linking them
++        # because otherwise X-Pack Security will raise the following exception:
++        # java.security.AccessControlException:
++        # access denied ("java.io.FilePermission" "/var/lib/opensearch/config/opensearch.yml" "read")
 +
-+    wrapProgram $out/bin/opensearch \
-+      --prefix PATH : "${lib.makeBinPath [ util-linux gnugrep coreutils ]}" \
-+      --set JAVA_HOME "${jre_headless}"
++        cp ${opensearchYml} ${configDir}/opensearch.yml
++        # Make sure the logging configuration for old opensearch versions is removed:
++        rm -f "${configDir}/logging.yml"
++        cp ${loggingConfigFile} ${configDir}/${loggingConfigFilename}
++        mkdir -p ${configDir}/scripts
++        cp ${cfg.package}/config/jvm.options ${configDir}/jvm.options
++        # redirect jvm logs to the data directory
++        mkdir -m 0700 -p ${cfg.dataDir}/logs
++        sed -e '#logs/gc.log#${cfg.dataDir}/logs/gc.log#' -i ${configDir}/jvm.options \
 +
-+    wrapProgram $out/bin/opensearch-plugin --set JAVA_HOME "${jre_headless}"
++        if [ "$(id -u)" = 0 ]; then chown -R opensearch:opensearch ${cfg.dataDir}; fi
++      '';
++      postStart = ''
++        # Make sure opensearch is up and running before dependents
++        # are started
++        while ! ${pkgs.curl}/bin/curl -sS -f http://${cfg.settings."network.host"}:${toString cfg.settings."http.port"} 2>/dev/null; do
++          sleep 1
++        done
++      '';
++    };
 +
-+    runHook postInstall
-+  '';
++    environment.systemPackages = [ cfg.package ];
 +
-+  meta = {
-+    description = "Open Source, Distributed, RESTful Search Engine";
-+    homepage = "https://github.com/opensearch-project/OpenSearch";
-+    license = lib.licenses.asl20;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ shyim ];
++    users = {
++      groups.opensearch = {};
++      users.opensearch = {
++        description = "OpenSearch daemon user";
++        home = cfg.dataDir;
++        group = "opensearch";
++        isSystemUser = true;
++      };
++    };
 +  };
 +}
-diff --git a/pkgs/servers/search/opensearch/opensearch-home-fix.patch b/pkgs/servers/search/opensearch/opensearch-home-fix.patch
-new file mode 100644
-index 000000000000..25d0130d6d9b
---- /dev/null
-+++ b/pkgs/servers/search/opensearch/opensearch-home-fix.patch
-@@ -0,0 +1,26 @@
-+diff -Naur a/bin/opensearch-env b/bin/opensearch-env
-+--- a/bin/opensearch-env	2017-12-12 13:31:51.000000000 +0100
-++++ b/bin/opensearch-env	2017-12-18 19:51:12.282809695 +0100
-+@@ -19,18 +19,10 @@
-+   fi
-+ done
-+ 
-+-# determine OpenSearch home; to do this, we strip from the path until we find
-+-# bin, and then strip bin (there is an assumption here that there is no nested
-+-# directory under bin also named bin)
-+-OPENSEARCH_HOME=`dirname "$SCRIPT"`
-+-
-+-# now make OPENSEARCH_HOME absolute
-+-OPENSEARCH_HOME=`cd "$OPENSEARCH_HOME"; pwd`
-+-
-+-while [ "`basename "$OPENSEARCH_HOME"`" != "bin" ]; do
-+-  OPENSEARCH_HOME=`dirname "$OPENSEARCH_HOME"`
-+-done
-+-OPENSEARCH_HOME=`dirname "$OPENSEARCH_HOME"`
-++if [ -z "$OPENSEARCH_HOME" ]; then
-++    echo "You must set the OPENSEARCH_HOME var" >&2
-++    exit 1
-++fi
-+ 
-+ # now set the classpath
-+ OPENSEARCH_CLASSPATH="$OPENSEARCH_HOME/lib/*"
-\ No newline at end of file
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8c5cae91ff1c..62eb435f0272 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34812,6 +34812,8 @@ with pkgs;
- 
-   openrct2 = callPackage ../games/openrct2 { };
- 
-+  opensearch = callPackage ../servers/search/opensearch { };
-+
-   osu-lazer = callPackage ../games/osu-lazer { };
- 
-   osu-lazer-bin = callPackage ../games/osu-lazer/bin.nix { };
