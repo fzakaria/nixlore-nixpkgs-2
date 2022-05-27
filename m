@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dictu: 0.24.0 -> 0.25.0
-Date: Fri, 27 May 2022 08:50:35 +0000
-Message-ID: <174891.patch.2fa9280b1ea7@nixpkgs.nixlore.dev>
-In-Reply-To: <174891@nixpkgs.nixlore.dev>
-References: <174891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] syncthingtray: 1.1.3 -> 1.1.20
+Date: Fri, 27 May 2022 08:58:11 +0000
+Message-ID: <174875.merged.1653641891@nixpkgs.nixlore.dev>
+In-Reply-To: <174875@nixpkgs.nixlore.dev>
+References: <174875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174891/commits/2fa9280b1ea76d5c73763b21245e92a616b8f0fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174875
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/dictu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/dictu/default.nix b/pkgs/development/compilers/dictu/default.nix
-index 94871fd7d7ca..113f9291df2c 100644
---- a/pkgs/development/compilers/dictu/default.nix
-+++ b/pkgs/development/compilers/dictu/default.nix
-@@ -13,13 +13,13 @@ assert enableLTO -> stdenv.cc.isGNU;
- 
- stdenv.mkDerivation rec {
-   pname = "dictu";
--  version = "0.24.0";
-+  version = "0.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "dictu-lang";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-EYoLEyK8jh4z3/9aMuUBt0pCwks7NIevsK2mOh8x6bQ=";
-+    sha256 = "sha256-Tahi2K8Q/KPc9MN7yWhkqp/MzXfzJzrGSsvnTCyI03U=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Merged into master as abed44794de3660352c1c84728af7a2cbf64f3cc.
