@@ -1,41 +1,33 @@
-From: "Rouven Czerwinski" <rouven@czerwinskis.de>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xwayland: 22.1.1 -> 22.1.3
-Date: Fri, 27 May 2022 12:29:26 +0000
-Message-ID: <174926.patch.21a1bff4638b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Apply suggestions from code review
+Date: Fri, 27 May 2022 12:29:27 +0000
+Message-ID: <174926.patch.5061ccd1c2be@nixpkgs.nixlore.dev>
 In-Reply-To: <174926@nixpkgs.nixlore.dev>
 References: <174926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174926/commits/21a1bff4638b812d74c9bb125b57ed2b1d2f27c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174926/commits/5061ccd1c2bee119b6896e0ef2a59ddd498b6a61
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version bump:
-22.1.3:
-- fix two XKB security vulnerabilities
-22.1.2:
-- fix an invalid pointer access in drm_lease_handle_device
-- Add and set RANDR emulation
 ---
- pkgs/servers/x11/xorg/xwayland.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/x11/xorg/xwayland.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/x11/xorg/xwayland.nix b/pkgs/servers/x11/xorg/xwayland.nix
-index 97414481a915..50210a791029 100644
+index 50210a791029..134e992a56c8 100644
 --- a/pkgs/servers/x11/xorg/xwayland.nix
 +++ b/pkgs/servers/x11/xorg/xwayland.nix
-@@ -44,10 +44,10 @@
- stdenv.mkDerivation rec {
+@@ -42,9 +42,9 @@
+ , defaultFontPath ? "" }:
  
+ stdenv.mkDerivation rec {
+-
    pname = "xwayland";
--  version = "22.1.1";
-+  version = "22.1.3";
+   version = "22.1.3";
++
    src = fetchurl {
      url = "mirror://xorg/individual/xserver/${pname}-${version}.tar.xz";
--    sha256 = "sha256-9dDgujfhm7h8YvYdpZcL0gSTnyEgYglkvtTMhJW6plc=";
-+    sha256 = "sha256-pxLre84yzZNN82gUtd0EaqZwiZwW/pjyr7ADV4+GocU=";
-   };
- 
-   depsBuildBuild = [
+     sha256 = "sha256-pxLre84yzZNN82gUtd0EaqZwiZwW/pjyr7ADV4+GocU=";
