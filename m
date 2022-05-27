@@ -1,76 +1,41 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python310Packages.mxnet fails
-Date: Fri, 27 May 2022 06:43:33 +0000
-Message-ID: <174872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.einops: disable failing tests
+Date: Fri, 27 May 2022 06:44:08 +0000
+Message-ID: <174873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174873
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Rebuilding the Python bindings of `mxnet` fails.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
+See https://github.com/NixOS/nixpkgs/issues/174872
 
-```bash
-...nixpkgs:~/nixpkgs]$ nix-build -A python310Packages.mxnet --check
-copying path '/nix/store/alxz2yvl7yg4pqq1l0pzhshnxhfk7lbx-apache-mxnet-src-1.8.0-incubating.tar.gz' from 'https://cache.nixos.org'...
-checking outputs of '/nix/store/nd1rj4s9ad1ndj1cqycr6lrfmxbdrln4-python3.10-mxnet-1.8.0.drv'...
-Sourcing python-remove-tests-dir-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing python-remove-bin-bytecode-hook.sh
-Sourcing setuptools-build-hook
-Using setuptoolsBuildPhase
-Using setuptoolsShellHook
-Sourcing pip-install-hook
-Using pipInstallPhase
-Sourcing python-imports-check-hook.sh
-Using pythonImportsCheckPhase
-Sourcing python-namespaces-hook
-unpacking sources
-unpacking source archive /nix/store/alxz2yvl7yg4pqq1l0pzhshnxhfk7lbx-apache-mxnet-src-1.8.0-incubating.tar.gz
-source root is apache-mxnet-src-1.8.0-incubating
-setting SOURCE_DATE_EPOCH to timestamp 1611092364 of file apache-mxnet-src-1.8.0-incubating/3rdparty/tvm/3rdparty/rang/test_package/visualTest.cpp
-patching sources
-configuring
-no configure script, doing nothing
-building
-Executing setuptoolsBuildPhase
-/nix/store/h8l770plqx6aryc579yc8l55gs11csrc-setuptools-setup-hook/nix-support/setup-hook: line 20:    27 Illegal instruction     (core dumped) /nix/store/cc0wyzb5d4pxa80gm4bk8abkjr4i2kw5-python3-3.10.4/bin/python3.10 nix_run_setup bdist_wheel
-```
+###### Things done
 
-### Expected behavior
-
-Run passes
-
-### Additional context
-
-Perhaps a simple update to 1.9.1 solves the issue.
-
-### Notify maintainers
-
-@abbradar
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-...nixpkgs:~/nixpkgs]$ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.06 MiB download, 0.30 MiB unpacked):
-  /nix/store/gvvw3shxbymvwqqc8z2zb84bh5dbzn99-bash-interactive-5.1-p16-dev
-copying path '/nix/store/gvvw3shxbymvwqqc8z2zb84bh5dbzn99-bash-interactive-5.1-p16-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.115, NixOS, 22.05 (Quokka), 22.05pre378655.48037fd9042`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"nixos-22.05pre378655.48037fd9042"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/174872
+GitHub: https://github.com/NixOS/nixpkgs/pull/174873
+base-commit: 4b87c6e6057d89ec1c269dfbd39bb0fa15ab56a9
