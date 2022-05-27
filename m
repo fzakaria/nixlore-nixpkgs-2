@@ -1,41 +1,91 @@
-From: "AleXoundOS" <AleXoundOS@users.noreply.github.com>
+From: "Alexander Tomokhov" <alexoundos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lincity_ng: 2.9beta.20170715 -> 2.9beta.20211125
-Date: Fri, 27 May 2022 18:34:15 +0000
-Message-ID: <174989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lincity_ng: 2.9beta.20170715 -> 2.9beta.20211125
+Date: Fri, 27 May 2022 18:34:16 +0000
+Message-ID: <174989.patch.1601db5d02e3@nixpkgs.nixlore.dev>
+In-Reply-To: <174989@nixpkgs.nixlore.dev>
+References: <174989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174989/commits/1601db5d02e3af409881c62e7001c4ff4e271c1b
 X-GitHub-Login: AleXoundOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-#zhfff
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174989
-base-commit: f0f03b52fd8c570148dbb83bd99359d43567a071
+ pkgs/games/lincity/ng.nix | 51 ++++++++++++++++++++++++++++++---------
+ 1 file changed, 40 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/games/lincity/ng.nix b/pkgs/games/lincity/ng.nix
+index 1fe2223886a7..9901255be4dc 100644
+--- a/pkgs/games/lincity/ng.nix
++++ b/pkgs/games/lincity/ng.nix
+@@ -1,28 +1,57 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, jam, pkg-config
+-, zlib, libxml2, libxslt, xorgproto, libX11, libGLU, libGL, SDL
+-, SDL_mixer, SDL_image, SDL_ttf, SDL_gfx, physfs
++{ stdenv
++, SDL2
++, SDL2_gfx
++, SDL2_image
++, SDL2_mixer
++, SDL2_ttf
++, autoreconfHook
++, fetchFromGitHub
++, jam
++, lib
++, libGL
++, libGLU
++, libX11
++, libxml2
++, libxslt
++, physfs
++, pkg-config
++, xorgproto
++, zlib
+ }:
+ 
+ stdenv.mkDerivation {
+   pname = "lincity-ng";
+-  version = "2.9beta.20170715";
++  version = "2.9beta.20211125";
+ 
+   src = fetchFromGitHub {
+-    owner  = "lincity-ng";
+-    repo   = "lincity-ng";
+-    rev    = "0c19714b811225238f310633e59f428934185e6b";
+-    sha256 = "1gaj9fq97zmb0jsdw4rzrw34pimkmkwbfqps0glpqij4w3srz5f3";
++    owner = "lincity-ng";
++    repo = "lincity-ng";
++    rev = "b9062bec252632ca5d26b98d71453b8762c63173";
++    sha256 = "0l07cn8rmpmlqdppjc2ikh5c7xmwib27504zpmn3n9pryp394r46";
+   };
+ 
+   hardeningDisable = [ "format" ];
+ 
+   nativeBuildInputs = [
+-    autoreconfHook jam pkg-config
++    autoreconfHook
++    jam
++    pkg-config
+   ];
+ 
+   buildInputs = [
+-    zlib libxml2 libxslt xorgproto libX11 libGLU libGL SDL SDL_mixer SDL_image
+-    SDL_ttf SDL_gfx physfs
++    SDL2
++    SDL2_gfx
++    SDL2_image
++    SDL2_mixer
++    SDL2_ttf
++    libGL
++    libGLU
++    libX11
++    libxml2
++    libxslt
++    physfs
++    xorgproto
++    zlib
+   ];
+ 
+   autoreconfPhase = ''
