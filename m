@@ -1,15 +1,27 @@
-From: "ajkavanagh" <ajkavanagh@users.noreply.github.com>
+From: "anticomputer" <anticomputer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stage-1-systemd: Add keymap support
-Date: Fri, 27 May 2022 19:49:03 +0000
-Message-ID: <168600.c1139979987@nixpkgs.nixlore.dev>
-In-Reply-To: <168600@nixpkgs.nixlore.dev>
-References: <168600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] codeql: 2.8.2 -> 2.8.5
+Date: Fri, 27 May 2022 20:35:11 +0000
+Message-ID: <168571.rc883965225@nixpkgs.nixlore.dev>
+In-Reply-To: <168571.rc868080195@nixpkgs.nixlore.dev>
+References: <168571@nixpkgs.nixlore.dev> <168571.rc868080195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168600#issuecomment-1139979987
-X-GitHub-Login: ajkavanagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168571#discussion_r883965225
+X-GitHub-Login: anticomputer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dasJ sorry for the noise!  I'm still (very) new to NixOS/Nix and was trying to work out why I couldn't set `console.keyMap` in my `configuration.nix`.  It does appear that the code you posted is interacting with my issue.  I'm guessing that *if* I set `useXbkConfig` and `console.keyMap` in my `configuration.nix` then the error will occur?  Would that make sense?  I'm guessing that `mkIf` makes `console.keyMap` if the `if` condition is met, otherwise doesn't try to?  I will do some experimentation.
+> diff --git a/pkgs/development/tools/analysis/codeql/default.nix b/pkgs/development/tools/analysis/codeql/default.nix
+> @@ -34,7 +38,14 @@ stdenv.mkDerivation rec {
+> [...]
+> -    sed -i 's%\$CODEQL_DIST/tools/\$CODEQL_PLATFORM/java%\${jdk11}%g' $out/codeql/codeql
+> +    # many of the codeql extractors use CODEQL_DIST + CODEQL_PLATFORM to
+> +    # resolve java home, so to be able to create databases, we want to make
+> +    # sure that they point somewhere sane/usable since we can not autopatch
+> +    # the codeql packaged java dist, but we DO want to patch the extractors
+> +    # as well as the builders which are ELF binaries for the most part
+> +
+> +    rm -rf $out/codeql/tools/linux64/java
+
+@SuperSandro2000 it's a directory
