@@ -1,15 +1,21 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: add withDefaultFonts argument
-Date: Fri, 27 May 2022 14:54:16 +0000
-Message-ID: <174950.c1139695527@nixpkgs.nixlore.dev>
-In-Reply-To: <174950@nixpkgs.nixlore.dev>
-References: <174950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.bravado-core: disable failing tests
+Date: Fri, 27 May 2022 14:54:43 +0000
+Message-ID: <174952.c1139695861@nixpkgs.nixlore.dev>
+In-Reply-To: <174952@nixpkgs.nixlore.dev>
+References: <174952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174950#issuecomment-1139695527
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174952#issuecomment-1139695861
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wouldn't it make more sense to write a wrapper function that can do this for any package?  It's a problem also for running at least Electron applications in a sandbox (some of them [do have CLIs](https://github.com/NixOS/nixpkgs/pull/173589)!), so I don't think it makes sense to single out Chromium specifically here.
+Result of `nixpkgs-review pr 174952` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- powerdns-admin
+- python310Packages.bravado-core
+- python39Packages.bravado-core
