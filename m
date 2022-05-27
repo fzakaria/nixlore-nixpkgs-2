@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blueprint-compiler: init at 0.1.0
-Date: Fri, 27 May 2022 18:10:50 +0000
-Message-ID: <173782.rc883875766@nixpkgs.nixlore.dev>
-In-Reply-To: <173782.rc880279955@nixpkgs.nixlore.dev>
-References: <173782@nixpkgs.nixlore.dev> <173782.rc880279955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libsForQt5.qtstyleplugin-kvantum: 1.0.1 -> 1.0.2
+Date: Fri, 27 May 2022 18:26:13 +0000
+Message-ID: <173655.c1139918196@nixpkgs.nixlore.dev>
+In-Reply-To: <173655@nixpkgs.nixlore.dev>
+References: <173655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173782#discussion_r883875766
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173655#issuecomment-1139918196
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/blueprint/default.nix b/pkgs/development/compilers/blueprint/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  nativeBuildInputs = [
-> +    meson
-> +    ninja
-> +    python3.pkgs.wrapPython
-> +  ];
-> +  propagatedBuildInputs = [
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Well, then `gobject-introspection` itself is not actually needed, only the setup hook for setting `XDG_DATA_DIRS`.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/884
