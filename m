@@ -1,20 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] gnome.gnome-initial-setup: 42.1.1 -> 42.2
-Date: Fri, 27 May 2022 08:44:29 +0000
-Message-ID: <174889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome.gnome-initial-setup: 42.1.1 -> 42.2
+Date: Fri, 27 May 2022 08:44:30 +0000
+Message-ID: <174889.patch.27d041e61735@nixpkgs.nixlore.dev>
+In-Reply-To: <174889@nixpkgs.nixlore.dev>
+References: <174889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174889/commits/27d041e61735120e0421b2d214da8ed61d0eb3f2
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #174851.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit c49b38e057f2e5127011683e85f357e1034d1204)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174889
-base-commit: 41d80aaff9e9b427779e30b61d94fa5813f058d8
+ pkgs/desktops/gnome/core/gnome-initial-setup/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/core/gnome-initial-setup/default.nix b/pkgs/desktops/gnome/core/gnome-initial-setup/default.nix
+index 07f6274e01c7..21dda0e092fd 100644
+--- a/pkgs/desktops/gnome/core/gnome-initial-setup/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-initial-setup/default.nix
+@@ -36,11 +36,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-initial-setup";
+-  version = "42.1.1";
++  version = "42.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "kRfuQpH2/oX95/Fh4FBEA8PPquX3GxjwHjAmUZY2UtI=";
++    sha256 = "TYPZiySavhW7Kz5+eurZxH+Ei8p7agkavJCLdlQavns=";
+   };
+ 
+   patches = [
