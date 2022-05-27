@@ -1,19 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NOTtheMessiah" <NOTtheMessiah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] vorta: 0.8.4 -> 0.8.6
-Date: Fri, 27 May 2022 00:37:13 +0000
-Message-ID: <174826.c1139174673@nixpkgs.nixlore.dev>
-In-Reply-To: <174826@nixpkgs.nixlore.dev>
-References: <174826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gnote: new package
+Date: Fri, 27 May 2022 00:48:44 +0000
+Message-ID: <174827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174826#issuecomment-1139174673
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174827
+X-GitHub-Login: NOTtheMessiah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 174826` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  1 package built:
+> Gnote is a simple note-taking application for GNOME desktop environment. It allows you to capture your ideas, link them together using [WikiWiki](https://wiki.gnome.org/WikiWiki)-style links, group together in notebooks and some extra features for everyday use.
+> Notes can be printed or exported as HTML documents.
+> Gnote also supports synchronization, making it simple to use it on multiple devices.
 
-- vorta
+C++ fork of Tomboy and integrated with modern GNOME.
+
+homepage: https://wiki.gnome.org/Apps/Gnote
+
+###### Things done
+
+- Built and runs on x86_64-linux
+- Tested functionality and it appears to work
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174827
+base-commit: 26b3864c6b355131a015e8f7e06b122175d7c43d
