@@ -1,17 +1,19 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtile: added dbus-next as a dependency
-Date: Fri, 27 May 2022 09:04:02 +0000
-Message-ID: <174887.r987240343@nixpkgs.nixlore.dev>
-In-Reply-To: <174887@nixpkgs.nixlore.dev>
-References: <174887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dalfox: 2.7.4 -> 2.7.5
+Date: Fri, 27 May 2022 09:04:50 +0000
+Message-ID: <174884.r987241225@nixpkgs.nixlore.dev>
+In-Reply-To: <174884@nixpkgs.nixlore.dev>
+References: <174884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174887#pullrequestreview-987240343
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174884#pullrequestreview-987241225
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: kamilchm <kamilchm@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
