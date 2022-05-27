@@ -1,27 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/64] qt4: remove
-Date: Fri, 27 May 2022 00:13:36 +0000
-Message-ID: <174634.rc883178185@nixpkgs.nixlore.dev>
-In-Reply-To: <174634@nixpkgs.nixlore.dev>
-References: <174634@nixpkgs.nixlore.dev>
+Date: Fri, 27 May 2022 00:15:44 +0000
+Message-ID: <174634.rc883178620@nixpkgs.nixlore.dev>
+In-Reply-To: <174634.patch.1b4c4704ceeb@nixpkgs.nixlore.dev>
+References: <174634@nixpkgs.nixlore.dev> <174634.patch.1b4c4704ceeb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634#discussion_r883178185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634#discussion_r883178620
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qjson/default.nix b/pkgs/development/libraries/qjson/default.nix
-> @@ -12,12 +12,12 @@ stdenv.mkDerivation rec {
-> [...]
-> +  buildInputs = [ qtbase ];
-> +  dontWrapQtApps = true;
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -7756,8 +7756,6 @@ in {
 >  
->    meta = with lib; {
->      description = "Lightweight data-interchange format";
->      homepage = "http://qjson.sourceforge.net/";
->      license = licenses.lgpl21;
-> -    inherit (qt4.meta) platforms;
+>    pyqt-builder = callPackage ../development/python-modules/pyqt-builder { };
+>  
+> -  pyqt4 = callPackage ../development/python-modules/pyqt/4.x.nix { };
 
-Maybe platforms unix or linux instead?
+Please also add python aliases in python-aliases.nix.
