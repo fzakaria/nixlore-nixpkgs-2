@@ -1,17 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "jfroche" <jfroche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spectre-cli: init at unstable-2022-02-05
-Date: Fri, 27 May 2022 08:48:53 +0000
-Message-ID: <174811.r987201535@nixpkgs.nixlore.dev>
-In-Reply-To: <174811@nixpkgs.nixlore.dev>
-References: <174811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dagger: 0.2.7 -> 0.2.12
+Date: Fri, 27 May 2022 08:50:24 +0000
+Message-ID: <174883.c1139415283@nixpkgs.nixlore.dev>
+In-Reply-To: <174883@nixpkgs.nixlore.dev>
+References: <174883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174811#pullrequestreview-987201535
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174883#issuecomment-1139415283
+X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to nixpkgs :)
+Result of `nixpkgs-review pr 174883` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Your PR looks pretty good already. I left a few suggestions in my review. Please also change your second commit message to conform to https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes
+  1 package built:
+
+- dagger
