@@ -1,15 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-louvain: fix test karate
-Date: Fri, 27 May 2022 00:23:32 +0000
-Message-ID: <174784.c1139169311@nixpkgs.nixlore.dev>
-In-Reply-To: <174784@nixpkgs.nixlore.dev>
-References: <174784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: prefer verbose output when NIX_DEBUG set
+Date: Fri, 27 May 2022 00:24:22 +0000
+Message-ID: <174557.c1139169712@nixpkgs.nixlore.dev>
+In-Reply-To: <174557@nixpkgs.nixlore.dev>
+References: <174557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174784#issuecomment-1139169311
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174557#issuecomment-1139169712
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #174825 for `release-22.05`.
+> It's not spam when `go mod vendor` breaks imo man_shrugging
+
+The problem is that we add thousands of log lines which are 99.9% percent of the time not useful and significantly increase the log size. 
+
+> A arg called something like `goModFlags` would be better
+
+Having the option to set this when debugging is IMO a better and universal solution.
