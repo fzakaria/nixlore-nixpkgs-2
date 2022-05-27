@@ -1,47 +1,72 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: add withDefaultFonts argument
-Date: Fri, 27 May 2022 14:42:11 +0000
-Message-ID: <174950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: add withDefaultFonts argument
+Date: Fri, 27 May 2022 14:42:12 +0000
+Message-ID: <174950.patch.077503988450@nixpkgs.nixlore.dev>
+In-Reply-To: <174950@nixpkgs.nixlore.dev>
+References: <174950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174950/commits/07750398845047abce9e35b853fc380e7ad82123
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Without this, using Chromium within the Nix sandbox can crash due to a
 lack of fonts, since fonts are implicitly discovered from /etc/fonts,
-which does not exist inside of the Nix sandbox.
-
-This is particularly important when using Chromium for headless tests inside of the Nix sandbox. See the following commentary in a project doing exactly that.
-
-https://github.com/NorfairKing/sydtest/blob/7e30853ff89503968165d4ebb9c3d42f005a1975/nix/fonts-conf.nix#L10-L14
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+which does not exist inside of the Nix sandbox. This commit also adds an
+alias called chromiumWithFonts
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174950
-base-commit: eb41f632ff07d5f1ae0416cb768afbeca41ca54c
+ pkgs/applications/networking/browsers/chromium/default.nix | 5 +++++
+ pkgs/top-level/all-packages.nix                            | 2 ++
+ 2 files changed, 7 insertions(+)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index 5bd24faafe40..d0a657bd0e63 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -3,6 +3,7 @@
+ , glib, gtk3, gnome, gsettings-desktop-schemas, gn, fetchgit
+ , libva, pipewire, wayland
+ , gcc, nspr, nss, runCommand
++, fontconfig, roboto, twitter-color-emoji, makeFontsConf
+ , lib
+ 
+ # package customization
+@@ -13,6 +14,7 @@
+ , ungoogled ? false # Whether to build chromium or ungoogled-chromium
+ , cupsSupport ? true
+ , pulseSupport ? config.pulseaudio or stdenv.isLinux
++, withDefaultFonts ? false
+ , commandLineArgs ? ""
+ }:
+ 
+@@ -176,12 +178,15 @@ in stdenv.mkDerivation {
+   buildCommand = let
+     browserBinary = "${chromiumWV}/libexec/chromium/chromium";
+     libPath = lib.makeLibraryPath [ libva pipewire wayland gtk3 ];
++    defaultFonts = "${makeFontsConf { fontDirectories = [ twitter-color-emoji roboto ]; }}";
++    useDefaultFonts = (lib.optionalString withDefaultFonts "'FONTCONFIG_FILE' '${defaultFonts}'");
+ 
+   in with lib; ''
+     mkdir -p "$out/bin"
+ 
+     makeWrapper "${browserBinary}" "$out/bin/chromium" \
+       --add-flags ${escapeShellArg commandLineArgs} \
++      --set ${useDefaultFonts} \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland}}"
+ 
+     ed -v -s "$out/bin/chromium" << EOF
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9d16d3298d1f..14683e3e15a8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25589,6 +25589,8 @@ with pkgs;
+ 
+   chromiumDev = lowPrio (chromium.override { channel = "dev"; });
+ 
++  chromiumWithFonts = lowPrio (chromium.override { withDefaultFonts = true; });
++
+   chuck = callPackage ../applications/audio/chuck {
+     inherit (darwin.apple_sdk.frameworks) AppKit Carbon CoreAudio CoreMIDI CoreServices Kernel;
+   };
