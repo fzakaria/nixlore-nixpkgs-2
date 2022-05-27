@@ -1,84 +1,43 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ostinato: fix desktop file
-Date: Fri, 27 May 2022 23:24:25 +0000
-Message-ID: <175040.patch.22b540720aff@nixpkgs.nixlore.dev>
-In-Reply-To: <175040@nixpkgs.nixlore.dev>
-References: <175040@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nauty: 27r1 -> 2.7r3
+Date: Fri, 27 May 2022 23:24:28 +0000
+Message-ID: <175041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175040/commits/22b540720affb0204b85dd61bce7108017b19059
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175041
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dcd7915d177acd0ce63ef3b54fe61d23c6733e0f)
----
- .../networking/ostinato/default.nix           | 22 +++++++++++--------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/ostinato/default.nix b/pkgs/applications/networking/ostinato/default.nix
-index 45307504d731..b3ff51ab7c19 100644
---- a/pkgs/applications/networking/ostinato/default.nix
-+++ b/pkgs/applications/networking/ostinato/default.nix
-@@ -1,6 +1,7 @@
- { lib, mkDerivation, fetchFromGitHub, fetchurl, qmake, makeDesktopItem
- , qtbase, qtscript, protobuf, libpcap, wireshark, gzip, diffutils, gawk
- , libnl
-+, copyDesktopItems
- }:
- 
- mkDerivation rec {
-@@ -21,31 +22,34 @@ mkDerivation rec {
- 
-   buildInputs = [ qtbase protobuf libpcap qtscript libnl ];
- 
--  nativeBuildInputs = [ qmake ];
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    qmake
-+  ];
- 
-   patches = [ ./drone_ini.patch ];
-   prePatch = ''
-     sed -i 's|/usr/include/libnl3|${libnl.dev}/include/libnl3|' server/drone.pro
-   '';
- 
--  desktopItem = makeDesktopItem {
-+  desktopItems = lib.singleton (makeDesktopItem {
-     name          = "ostinato";
-     desktopName   = "Ostinato";
-     genericName   = "Packet/Traffic Generator and Analyzer";
-     comment       = "Network packet and traffic generator and analyzer with a friendly GUI";
-     categories    = [ "Network" ];
-     startupNotify = true;
--    exec          = "$out/bin/ostinato";
-+    exec          = "@out@/bin/ostinato";
-     icon          =  ostinatoIcon;
-     extraConfig   = {
-       "GenericName[it]" = "Generatore ed Analizzatore di pacchetti di rete";
-       "Comment[it]"     = "Generatore ed Analizzatore di pacchetti di rete con interfaccia amichevole";
-     };
--  };
-+  });
- 
--  postInstall = ''
--    mkdir -p $out/share/applications
--    ln -s ${desktopItem}/share/applications/* $out/share/applications/
-+  preFixup = ''
-+    substituteInPlace $out/share/applications/ostinato.desktop \
-+      --subst-var out
- 
-     cat > $out/bin/ostinato.ini <<EOF
-     WiresharkPath=${wireshark}/bin/wireshark
-@@ -62,8 +66,8 @@ mkDerivation rec {
- 
-   meta = with lib; {
-     description = "A packet traffic generator and analyzer";
--    homepage    = "https://ostinato.org";
--    license     = licenses.gpl3;
-+    homepage    = "https://ostinato.org/";
-+    license     = licenses.gpl3Plus;
-     maintainers = with maintainers; [ rick68 ];
-     platforms   = with platforms; linux ++ darwin ++ cygwin;
-   };
+Update and fix the version number: Even though the tarball is `nauty27r3.tar.gz`, the corresponding version is 2.7r3.
+
+Passes Sage tests: https://logs.nix.ci/?attempt_id=aad18e36-715c-468b-a194-ea77c0dfae53&key=nixos%2Fnixpkgs.175041
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175041
+base-commit: dbd004ea9bee830402aa410c6b8a0a493efa454b
