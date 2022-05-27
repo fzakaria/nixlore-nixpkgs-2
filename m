@@ -1,34 +1,26 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: makeBinaryWrapper produces binaries for build instead of host
-Date: Fri, 27 May 2022 23:43:07 +0000
-Message-ID: <175045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmoji-black,openmoji-color: fix hanging builds
+Date: Fri, 27 May 2022 23:48:48 +0000
+Message-ID: <174795.rc884033186@nixpkgs.nixlore.dev>
+In-Reply-To: <174795.rc883770283@nixpkgs.nixlore.dev>
+References: <174795@nixpkgs.nixlore.dev> <174795.rc883770283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175045
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174795#discussion_r884033186
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-making a pr fixing cross compilation for some things and found this
-```
-$ file .xdt-csource-wrapped
-.xdt-csource-wrapped: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /nix/store/5gg0aph41cj424z5glbibq5381943his-glibc-aarch64-unknown-linux-gnu-2.34-210/lib/ld-linux-aarch64.so.1, for GNU/Linux 2.6.32, not stripped
-$ file xdt-csource
-xdt-csource: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /nix/store/lyl6nysc3i3aqhj6shizjgj0ibnf1pvg-glibc-2.34-210/lib/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, with debug_info, not stripped
-```
+> diff --git a/pkgs/data/fonts/openmoji/default.nix b/pkgs/data/fonts/openmoji/default.nix
+> @@ -14,6 +17,34 @@ let
+>      [ "OpenMoji-Color.ttf" "OpenMoji-Black.ttf" ]
+>      variant;
+>  
+> +  # With newer fontforge the build hangs, see
+> +  # https://github.com/NixOS/nixpkgs/issues/167869
+> +  # Patches etc taken from
+> +  # https://github.com/NixOS/nixpkgs/commit/69da642a5a9bb433138ba1b13c8d56fb5bb6ec05
+> +  fontforge-20201107 = fontforge.overrideAttrs (old: rec {
 
-```
-nix-repl> pkgsCross.aarch64-multiplatform.stdenv.cc
-«derivation /nix/store/hdsxwz94k248f1wmc2npfz8s2qq6c65p-aarch64-unknown-linux-gnu-stage-final-gcc-debug-wrapper-9.3.0.drv»
-
-nix-repl> stdenv.cc
-«derivation /nix/store/bl5y9zix1vsdiq6q0lxypggsahb65np5-gcc-wrapper-11.3.0.drv»
-```
-
-https://github.com/NixOS/nixpkgs/blob/dbd004ea9bee830402aa410c6b8a0a493efa454b/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix#L17
-
-@ncfavier @bergkvist @milahu
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/175045
+If the shadowing doesn't work I would rather stick with meaningful names rather than `'`.
