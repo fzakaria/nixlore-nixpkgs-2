@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emmabastas" <emmabastas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dyff: 1.5.2 -> 1.5.3
-Date: Fri, 27 May 2022 09:39:30 +0000
-Message-ID: <174896.patch.bea44774e0ca@nixpkgs.nixlore.dev>
-In-Reply-To: <174896@nixpkgs.nixlore.dev>
-References: <174896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spectre-cli: init at unstable-2022-02-05
+Date: Fri, 27 May 2022 09:46:47 +0000
+Message-ID: <174811.rc883454747@nixpkgs.nixlore.dev>
+In-Reply-To: <174811.rc883394125@nixpkgs.nixlore.dev>
+References: <174811@nixpkgs.nixlore.dev> <174811.rc883394125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174896/commits/bea44774e0cace6f3fe124148436f1309417e64b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174811#discussion_r883454747
+X-GitHub-Login: emmabastas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/dyff/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/spectre-cli/default.nix b/pkgs/tools/security/spectre-cli/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  src = fetchFromGitLab {
+> +    owner = "spectre.app";
+> +    repo = "cli";
+> +    rev = "a5e7aab28f44b90e5bd1204126339a81f64942d2";
+> +    sha256 = "1kda4jj7sh940fpy9cqfgzmwjlwnkr75lqgm3addpzpblnw6vvwr";
+> +    fetchSubmodules = true;
+> +    deepClone = true;
+> +    leaveDotGit = true;
 
-diff --git a/pkgs/development/tools/dyff/default.nix b/pkgs/development/tools/dyff/default.nix
-index 306de76dd923..33590f4a4e10 100644
---- a/pkgs/development/tools/dyff/default.nix
-+++ b/pkgs/development/tools/dyff/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "dyff";
--  version = "1.5.2";
-+  version = "1.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "homeport";
-     repo = "dyff";
-     rev = "v${version}";
--    sha256 = "sha256-OjI1WpkRvDjghJqUlV9iP1qpzqZKRrVZJwAsK5rBy2Q=";
-+    sha256 = "sha256-On3n4qJUcGhJfh0B1ESE5zl1fb/RW12eFPxx5sTqfpw=";
-   };
- 
-   vendorSha256 = "sha256-eI3E83bYSMfi7fInBsPflE3zUGHF6diSkXDy04+CeqQ=";
+No reason, forgot to remove them. `fetchSubmodules` is still needed as you noticed :-)
