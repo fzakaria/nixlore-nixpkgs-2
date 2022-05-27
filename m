@@ -1,32 +1,24 @@
-From: "Matthew Toohey" <contact@mtoohey.com>
+From: "Atry" <Atry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/version: add trailing newline to os-release
-Date: Fri, 27 May 2022 17:34:52 +0000
-Message-ID: <174980.patch.c3aa32bed05c@nixpkgs.nixlore.dev>
-In-Reply-To: <174980@nixpkgs.nixlore.dev>
-References: <174980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libdwarf: 20181024 -> 20210528
+Date: Fri, 27 May 2022 17:36:16 +0000
+Message-ID: <174977.c1139863072@nixpkgs.nixlore.dev>
+In-Reply-To: <174977@nixpkgs.nixlore.dev>
+References: <174977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174980/commits/c3aa32bed05cb2161d9a8800ac1d21ab746e0041
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174977#issuecomment-1139863072
+X-GitHub-Login: Atry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e41c423b01bb803c5745b8b296b2d898a3e5f798)
----
- nixos/modules/misc/version.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
-index 575df74452bd..32d631384c5a 100644
---- a/nixos/modules/misc/version.nix
-+++ b/nixos/modules/misc/version.nix
-@@ -13,7 +13,7 @@ let
-   attrsToText = attrs:
-     concatStringsSep "\n" (
-       mapAttrsToList (n: v: ''${n}=${escapeIfNeccessary (toString v)}'') attrs
--    );
-+    ) + "\n";
- 
-   osReleaseContents = {
-     NAME = "NixOS";
+  6 packages built:
+
+- anbox
+- apitrace
+- ctypes_sh
+- libdwarf (dwarfdump)
+- elf-dissector
+- flatpak-builder
