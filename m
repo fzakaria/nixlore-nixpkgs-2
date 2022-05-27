@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jfroche" <jfroche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyradios: 1.0.1 -> 1.0.2
-Date: Fri, 27 May 2022 09:07:29 +0000
-Message-ID: <174853.merged.1653642449@nixpkgs.nixlore.dev>
-In-Reply-To: <174853@nixpkgs.nixlore.dev>
-References: <174853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dagger: 0.2.7 -> 0.2.12
+Date: Fri, 27 May 2022 09:13:10 +0000
+Message-ID: <174883.r987250353@nixpkgs.nixlore.dev>
+In-Reply-To: <174883@nixpkgs.nixlore.dev>
+References: <174883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174853
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174883#pullrequestreview-987250353
+X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60aed1ea595b240f1af3aec60b78e181a24d7342.
+Approved.
+
+Reviewed-by: jfroche <jfroche@users.noreply.github.com>
