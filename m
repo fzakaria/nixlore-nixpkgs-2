@@ -1,20 +1,50 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] consul: 1.12.0 -> 1.12.1
-Date: Fri, 27 May 2022 17:44:37 +0000
-Message-ID: <174983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] consul: 1.12.0 -> 1.12.1
+Date: Fri, 27 May 2022 17:44:38 +0000
+Message-ID: <174983.patch.201b09125f27@nixpkgs.nixlore.dev>
+In-Reply-To: <174983@nixpkgs.nixlore.dev>
+References: <174983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174983/commits/201b09125f27f80fef1abb10d2788b098cefdd9a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #174669.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 933a7b06bc514d507c579a2aad3bebd651aa10b0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/174983
-base-commit: 7ec4e5339010283440132e8dc010f49ae1f2e6c4
+ pkgs/servers/consul/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
+index 2c9382ddb9f7..9f385b4bf252 100644
+--- a/pkgs/servers/consul/default.nix
++++ b/pkgs/servers/consul/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoModule rec {
+   pname = "consul";
+-  version = "1.12.0";
++  version = "1.12.1";
+   rev = "v${version}";
+ 
+   # Note: Currently only release tags are supported, because they have the Consul UI
+@@ -17,7 +17,7 @@ buildGoModule rec {
+     owner = "hashicorp";
+     repo = pname;
+     inherit rev;
+-    sha256 = "sha256-O47s9eNZsqg0zpgoK2S4JvuOEqqVWvx8YmbQTvCw0Co=";
++    sha256 = "sha256-VSxgtsCPi3EdRWon3VBE9sC0lr5k5uDn/iMqrKAJeM0=";
+   };
+ 
+   passthru.tests.consul = nixosTests.consul;
+@@ -26,7 +26,7 @@ buildGoModule rec {
+   # has a split module structure in one repo
+   subPackages = ["." "connect/certgen"];
+ 
+-  vendorSha256 = "sha256-NRFGt8YA179C/OvyMGXYaZMUH685pJfdGB0AhMrCixs=";
++  vendorSha256 = "sha256-Qcm+uPlvzg0r+a/rYVCUaQ7iIgCpW7MyL7KrHkNm4XQ=";
+ 
+   doCheck = false;
+ 
