@@ -1,40 +1,39 @@
 From: "P. R. d. O" <d.ol.rod@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] protonvpn-cli: 3.11.1 -> 3.12.0
-Date: Fri, 27 May 2022 16:34:52 +0000
-Message-ID: <174968.patch.c6bc981598ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] protonvpn-gui: 1.8.0 -> 1.9.0
+Date: Fri, 27 May 2022 16:34:53 +0000
+Message-ID: <174968.patch.1402abc37bb3@nixpkgs.nixlore.dev>
 In-Reply-To: <174968@nixpkgs.nixlore.dev>
 References: <174968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174968/commits/c6bc981598ba543ddc9f6f70c9801f72233b5851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174968/commits/1402abc37bb364f4e3d17ae92824f2a22dcbd4fe
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/protonvpn-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/protonvpn-gui/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/protonvpn-cli/default.nix b/pkgs/applications/networking/protonvpn-cli/default.nix
-index 5182b5c256f3..f247b5d14824 100644
---- a/pkgs/applications/networking/protonvpn-cli/default.nix
-+++ b/pkgs/applications/networking/protonvpn-cli/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/applications/networking/protonvpn-gui/default.nix b/pkgs/applications/networking/protonvpn-gui/default.nix
+index 0a9dac31268b..e69fa4089930 100644
+--- a/pkgs/applications/networking/protonvpn-gui/default.nix
++++ b/pkgs/applications/networking/protonvpn-gui/default.nix
+@@ -17,13 +17,13 @@
  
  buildPythonApplication rec {
-   pname = "protonvpn-cli";
--  version = "3.11.1";
-+  version = "3.12.0";
-   format = "setuptools";
+   pname = "protonvpn-gui";
+-  version = "1.8.0";
++  version = "1.9.0";
  
-   disabled = pythonOlder "3.5";
-@@ -18,7 +18,7 @@ buildPythonApplication rec {
-     owner = "protonvpn";
-     repo = "linux-cli";
-     rev = version;
--    sha256 = "sha256-u+POtUz7NoGS23aOmvDCZPUp2HW1xXGtfbZR88cWCBc=";
-+    sha256 = "sha256-z0ewAqf8hjyExqBN8KBsDwJ+SA/pIBYZhKtXF9M65HE=";
+   src = fetchFromGitHub {
+     owner = "ProtonVPN";
+     repo = "linux-app";
+-    rev = "refs/tags/${version}";
+-    sha256 = "sha256-Od12qHiyXHu2JnjYV7amZz5xxL+eiWUVbcG5Tbcrr28=";
++    rev = version;
++    sha256 = "sha256-+YLrIhe7kzQHPRk/3D1r56ESS1BdDxP1PFeNIg/kGLw=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
