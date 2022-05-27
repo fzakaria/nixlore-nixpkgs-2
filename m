@@ -1,17 +1,20 @@
-From: "Hoverbear" <Hoverbear@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] convco: 0.3.9 -> 0.3.10
-Date: Fri, 27 May 2022 17:34:40 +0000
-Message-ID: <174876.r987842440@nixpkgs.nixlore.dev>
-In-Reply-To: <174876@nixpkgs.nixlore.dev>
-References: <174876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] nixos/version: add trailing newline to os-release
+Date: Fri, 27 May 2022 17:34:51 +0000
+Message-ID: <174980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174876#pullrequestreview-987842440
-X-GitHub-Login: Hoverbear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174980
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.05`, triggered by a label in #174639.
 
-Reviewed-by: Hoverbear <Hoverbear@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/174980
+base-commit: 7ec4e5339010283440132e8dc010f49ae1f2e6c4
