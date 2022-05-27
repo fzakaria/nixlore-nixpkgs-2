@@ -1,50 +1,19 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cups: fixes CVE-2022-26691
-Date: Fri, 27 May 2022 10:28:01 +0000
-Message-ID: <174901.patch.3ef64f557ad0@nixpkgs.nixlore.dev>
-In-Reply-To: <174901@nixpkgs.nixlore.dev>
-References: <174901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kind: 0.11.1 -> 0.14.0
+Date: Fri, 27 May 2022 10:29:21 +0000
+Message-ID: <174794.r987330694@nixpkgs.nixlore.dev>
+In-Reply-To: <174794@nixpkgs.nixlore.dev>
+References: <174794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174901/commits/3ef64f557ad009e02ed2e5fbf8c0f2c0884470fe
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174794#pullrequestreview-987330694
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/cups/default.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+Approved.
 
-diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
-index 1d467f0a5347..405c29cd9e2a 100644
---- a/pkgs/misc/cups/default.nix
-+++ b/pkgs/misc/cups/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv
- , fetchurl
-+, fetchpatch
- , pkg-config
- , removeReferencesTo
- , zlib
-@@ -40,6 +41,20 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "lib" "dev" "man" ];
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2022-26691.patch";
-+      url = "https://github.com/OpenPrinting/cups/commit/de4f8c196106033e4c372dce3e91b9d42b0b9444.patch";
-+      sha256 = "sha256-IKOtV7bCS6PstwK6YqnYRYTeH562jWwkley86p+6Of8=";
-+      excludes = [ "CHANGES.md" ];
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-26691-fix-comment.patch";
-+      url = "https://github.com/OpenPrinting/cups/commit/411b6136f450a583ee08c3880fa09dbe837eb3f1.patch";
-+      sha256 = "sha256-dVopmr34c9N5H2ZZz52rXVnHQBuDTNo8M40x9455+jQ=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace cups/testfile.c \
-       --replace 'cupsFileFind("cat", "/bin' 'cupsFileFind("cat", "${coreutils}/bin'
+:shipit:
+
+Reviewed-by: endocrimes <endocrimes@users.noreply.github.com>
