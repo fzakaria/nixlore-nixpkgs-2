@@ -1,15 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pysnmplib: 5.0.10 -> 5.0.15
-Date: Fri, 27 May 2022 21:11:53 +0000
-Message-ID: <175001.merged.1653685913@nixpkgs.nixlore.dev>
-In-Reply-To: <175001@nixpkgs.nixlore.dev>
-References: <175001@nixpkgs.nixlore.dev>
+Subject: Building the manual again needs internet connection
+Date: Fri, 27 May 2022 21:12:51 +0000
+Message-ID: <175008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175001
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175008
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 575942921d33d2587a4aaf5a44459ac4d01b6be4.
+## Issue description
+
+It does have all dependencies from the build few minutes ago, but still needs internet connection.
+
+```
+[davidak@gaming:~/code/nixpkgs]$ ./nixos/doc/manual/md-to-db.sh
+~/code/nixpkgs/nixos/doc/manual ~/code/nixpkgs
+~/code/nixpkgs
+
+[davidak@gaming:~/code/nixpkgs]$ nix-build nixos/release.nix -A manual.x86_64-linux
+warning: error: unable to download 'https://cache.nixos.org/cdanlhgwlw8sl4p8m82qvm141bsf0swm.narinfo': Couldn't resolve host name (6); retrying in 262 ms
+warning: error: unable to download 'https://cache.nixos.org/cdanlhgwlw8sl4p8m82qvm141bsf0swm.narinfo': Couldn't resolve host name (6); retrying in 700 ms
+warning: error: unable to download 'https://cache.nixos.org/cdanlhgwlw8sl4p8m82qvm141bsf0swm.narinfo': Couldn't resolve host name (6); retrying in 1055 ms
+warning: error: unable to download 'https://cache.nixos.org/cdanlhgwlw8sl4p8m82qvm141bsf0swm.narinfo': Couldn't resolve host name (6); retrying in 2210 ms
+error: unable to download 'https://cache.nixos.org/cdanlhgwlw8sl4p8m82qvm141bsf0swm.narinfo': Couldn't resolve host name (6)
+```
+
+That means i can't continue to work on the manual when i'm offn
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+nixpkgs @ 8592de40bd27d71ee6a30e70cfa31bc061e03e7e
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/175008
