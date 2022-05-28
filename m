@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.nautilus: 42.1.1 -> 42.2
-Date: Sat, 28 May 2022 04:37:05 +0000
-Message-ID: <175071.patch.4615c41a73f1@nixpkgs.nixlore.dev>
-In-Reply-To: <175071@nixpkgs.nixlore.dev>
-References: <175071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pantheon.elementary-feedback: 6.1.0 -> 6.1.1
+Date: Sat, 28 May 2022 04:46:04 +0000
+Message-ID: <175059.c1140172310@nixpkgs.nixlore.dev>
+In-Reply-To: <175059@nixpkgs.nixlore.dev>
+References: <175059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175071/commits/4615c41a73f1dbc867501a62c07e36e50b834942
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175059#issuecomment-1140172310
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/core/nautilus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Verified that this will not crash if
 
-diff --git a/pkgs/desktops/gnome/core/nautilus/default.nix b/pkgs/desktops/gnome/core/nautilus/default.nix
-index ccc19728b0b5..53d68c12080a 100644
---- a/pkgs/desktops/gnome/core/nautilus/default.nix
-+++ b/pkgs/desktops/gnome/core/nautilus/default.nix
-@@ -34,13 +34,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nautilus";
--  version = "42.1.1";
-+  version = "42.2";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "hRnUVl6EKqPTHQ/jmyHUisVO3A8GWP4djqLaTnBMG2Y=";
-+    sha256 = "mSEtLrdZlvGBcorQSi4thvJXewZOaKNMi4GnA330zLI=";
-   };
- 
-   patches = [
+```vala
+appstream_pool.add_extra_data_location ("/some/invalid/path/", AppStream.FormatStyle.METAINFO);
+```
+
+is added, so this shouldn't bring regression to non-nixos system.
+
+elementary-feedback is not part of the Pantheon installation (not presented in the module), for switchboard we open https://nixos.org/community.html (`SUPPORT_URL` specified in `/etc/os-release`) instead of this app.
