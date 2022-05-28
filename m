@@ -1,15 +1,22 @@
-From: "jali-clarke" <jali-clarke@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elmPackages.elm-pages: init at 2.1.11
-Date: Sat, 28 May 2022 13:07:50 +0000
-Message-ID: <174985.c1140258825@nixpkgs.nixlore.dev>
-In-Reply-To: <174985@nixpkgs.nixlore.dev>
-References: <174985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: add withDefaultFonts argument
+Date: Sat, 28 May 2022 13:31:44 +0000
+Message-ID: <174950.rc884135531@nixpkgs.nixlore.dev>
+In-Reply-To: <174950.rc883996431@nixpkgs.nixlore.dev>
+References: <174950@nixpkgs.nixlore.dev> <174950.rc883996431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174985#issuecomment-1140258825
-X-GitHub-Login: jali-clarke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174950#discussion_r884135531
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@turboMaCk we noticed that some of the files created by `elm-pages` are actually copied from the nix store and as a result are read-only.  I'll push a patch shortly to address this and then this will be ready to go.
+> diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+> @@ -3,6 +3,7 @@
+>  , glib, gtk3, gnome, gsettings-desktop-schemas, gn, fetchgit
+>  , libva, pipewire, wayland
+>  , gcc, nspr, nss, runCommand
+> +, fontconfig, roboto, twitter-color-emoji, makeFontsConf
+
+@NorfairKing But this is because Chromium crashes headlessly without emojis in your tests, right?
