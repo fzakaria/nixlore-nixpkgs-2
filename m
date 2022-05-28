@@ -1,29 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] prometheus-dmarc-exporter: don't use poetry2nix
-Date: Sat, 28 May 2022 00:30:19 +0000
-Message-ID: <174804.c1140118496@nixpkgs.nixlore.dev>
-In-Reply-To: <174804@nixpkgs.nixlore.dev>
-References: <174804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shopify-themekit: 1.0.3 -> 1.3.0
+Date: Sat, 28 May 2022 00:30:34 +0000
+Message-ID: <175050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174804#issuecomment-1140118496
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175050
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How does this delay security updates exactly?
+###### Description of changes
 
-Lets be realistic here: If upstream is not releasing as often as hypothesis is then a python lock file gets updated eventually and is released with the next update and that could be quite a while or in some cases never.
+###### Things done
 
-Also we do not want to land in the pitty Go and Rust are already in where you need to check every single package for security related updates which looks like https://github.com/NixOS/nixpkgs/issues/141368
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> With these types of overrides [#174804 (files)](https://github.com/NixOS/nixpkgs/pull/174804/files#diff-33ee5643df27fb56c964dcde0e3b5a50ce360c14eaae09efa1c9f62e9247a7fcR24-R28) you're sacrificing correctness in a very hacky and questionable manner.
-
-Widening version constraints is something that is constantly done and required in pythonPackages. Otherwise we couldn't deliver some software at all due to the state of the python ecosystem. Generally all core python maintainers treat version constraints a bit lightly. If there are tests for the package more often than not a version constraint is removed.
-
-Also that particular version constraint should be a noop and could probably be dropped.
-
-> Why else would you use a distro and not just pip install directly?
-
-Because pip is not very correct at all. It happily changes install order of packages which also can effect version constraints and up until recently pip sometimes choose the wrong wheels on alpine. It also can't track which packages you installed and which ones are dependencies, ignores version constraints on future operations and if you supply it with an impossible version constraint scenario you can end up downloading and trying to build every version of every dependency in your entire dependency chain.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175050
+base-commit: 94adfa23640628a16a6e7560b27023d265cc30ca
