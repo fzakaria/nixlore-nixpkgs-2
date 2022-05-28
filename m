@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "crims0nHD" <crims0nHD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xfce4-dev-tools: add hook properly
-Date: Sat, 28 May 2022 12:55:02 +0000
-Message-ID: <173065.c1140256167@nixpkgs.nixlore.dev>
-In-Reply-To: <173065@nixpkgs.nixlore.dev>
-References: <173065@nixpkgs.nixlore.dev>
+Subject: Re: Gnome Extension GSconnect does not show menu nor activates its daemon
+Date: Sat, 28 May 2022 14:18:32 +0000
+Message-ID: <173301.c1140273626@nixpkgs.nixlore.dev>
+In-Reply-To: <173301@nixpkgs.nixlore.dev>
+References: <173301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173065#issuecomment-1140256167
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173301#issuecomment-1140273626
+X-GitHub-Login: crims0nHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i'll have to investigate this some more
+My apologies. Deleting the manually installed version did resolve the issue.
