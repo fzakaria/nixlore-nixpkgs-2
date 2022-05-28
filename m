@@ -1,15 +1,18 @@
-From: "sandangel" <sandangel@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.24.4 -> 0.25.0
-Date: Sat, 28 May 2022 14:22:38 +0000
-Message-ID: <170545.c1140274137@nixpkgs.nixlore.dev>
-In-Reply-To: <170545@nixpkgs.nixlore.dev>
-References: <170545@nixpkgs.nixlore.dev>
+Subject: Re: nix run disabled by default on NixOS 22.05
+Date: Sat, 28 May 2022 14:37:22 +0000
+Message-ID: <170465.c1140276181@nixpkgs.nixlore.dev>
+In-Reply-To: <170465@nixpkgs.nixlore.dev>
+References: <170465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170545#issuecomment-1140274137
-X-GitHub-Login: sandangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170465#issuecomment-1140276181
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hi @Luflosi @Artturin , the new version 0.25.1 just came out. I wonder should we have that instead. 😅
+> The [Release Notes](https://nixos.org/manual/nix/stable/release-notes/release-notes.html) link points to an empty page. Can you point to a page where actually are instructions that are relevant for upgrade from 2.3 to 2.8?
+
+Because there were several version bumps, I was not so sure to which I should link. Maybe I just should link to all of them.
+https://github.com/NixOS/nixpkgs/pull/175138
