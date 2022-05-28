@@ -1,34 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gbl.aarch64-darwin:
-Date: Sat, 28 May 2022 08:58:40 +0000
-Message-ID: <175087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] _1password: fix hashes
+Date: Sat, 28 May 2022 09:05:22 +0000
+Message-ID: <175078.merged.1653728722@nixpkgs.nixlore.dev>
+In-Reply-To: <175078@nixpkgs.nixlore.dev>
+References: <175078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175087
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175078
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-
-https://hydra.nixos.org/build/174775275/nixlog/1
-
-
-### Build log
-
-```
-error: failed to run custom build command for `ring v0.14.6`
-(...)
-  --- stderr
-  /private/tmp/nix-build-gbl-0.3.1.drv-0/gbl-0.3.1-vendor.tar.gz/ring/pregenerated/aesv8-armx-linux64.S:17:17: error: unexpected token in '.section' directive
-  .section .rodata
-                  ^
-```
-
-### Additional context
-
-Issue in upstream 'ring' dependency, already fixed on ring 0.16.6 (https://github.com/briansmith/ring/issues/1063)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/175087
+Merged into release-22.05 as 1cf16ebae9b3a48346d8e61682b07970633a7ebc.
