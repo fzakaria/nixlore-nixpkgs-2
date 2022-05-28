@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protonvpn-cli: 3.11.1 -> 3.12.0
-Date: Sat, 28 May 2022 09:28:31 +0000
-Message-ID: <175091.patch.a9af3d20622d@nixpkgs.nixlore.dev>
-In-Reply-To: <175091@nixpkgs.nixlore.dev>
-References: <175091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.qiskit-machine-learning: 0.3.1 -> 0.4.0
+Date: Sat, 28 May 2022 09:29:04 +0000
+Message-ID: <175083.r988445165@nixpkgs.nixlore.dev>
+In-Reply-To: <175083@nixpkgs.nixlore.dev>
+References: <175083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175091/commits/a9af3d20622da1862dff76faf000646b163e8941
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175083#pullrequestreview-988445165
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/protonvpn-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/protonvpn-cli/default.nix b/pkgs/applications/networking/protonvpn-cli/default.nix
-index 5182b5c256f3..4fb8fd1d52bf 100644
---- a/pkgs/applications/networking/protonvpn-cli/default.nix
-+++ b/pkgs/applications/networking/protonvpn-cli/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonApplication rec {
-   pname = "protonvpn-cli";
--  version = "3.11.1";
-+  version = "3.12.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.5";
-@@ -17,8 +17,8 @@ buildPythonApplication rec {
-   src = fetchFromGitHub {
-     owner = "protonvpn";
-     repo = "linux-cli";
--    rev = version;
--    sha256 = "sha256-u+POtUz7NoGS23aOmvDCZPUp2HW1xXGtfbZR88cWCBc=";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-z0ewAqf8hjyExqBN8KBsDwJ+SA/pIBYZhKtXF9M65HE=";
-   };
- 
-   propagatedBuildInputs = [
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
