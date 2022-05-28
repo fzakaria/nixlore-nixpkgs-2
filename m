@@ -1,12 +1,12 @@
 From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/58] swfmill: stdenv -> gcc10Stdenv
-Date: Sat, 28 May 2022 19:06:35 +0000
-Message-ID: <175177.patch.8c379ef34fd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/58] swiftshader: stdenv -> gcc10Stdenv
+Date: Sat, 28 May 2022 19:06:36 +0000
+Message-ID: <175177.patch.fe9163bac70f@nixpkgs.nixlore.dev>
 In-Reply-To: <175177@nixpkgs.nixlore.dev>
 References: <175177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175177/commits/8c379ef34fd7e9cf64377f0b0a89ad2fee25dd6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175177/commits/fe9163bac70fced8dd9a8c94789229630e3b684c
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0f13d7c7f08f..214fa3eb780a 100644
+index 214fa3eb780a..43142e7ca0cc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16295,7 +16295,7 @@ with pkgs;
+@@ -16280,7 +16280,7 @@ with pkgs;
  
-   c3c = callPackage ../development/compilers/c3c { };
+   symfony-cli = callPackage ../development/tools/symfony-cli { };
  
--  swfmill = callPackage ../tools/video/swfmill { };
-+  swfmill = callPackage ../tools/video/swfmill { stdenv = gcc10StdenvCompat; };
+-  swiftshader = callPackage ../development/libraries/swiftshader { };
++  swiftshader = callPackage ../development/libraries/swiftshader { stdenv = gcc10StdenvCompat; };
  
-   swftools = callPackage ../tools/video/swftools {
-     stdenv = gccStdenv;
+   systemfd = callPackage ../development/tools/systemfd { };
+ 
