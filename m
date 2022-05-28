@@ -1,37 +1,31 @@
 From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/58] stuntrally: stdenv -> gcc10Stdenv
-Date: Sat, 28 May 2022 19:06:34 +0000
-Message-ID: <175177.patch.70e3e0d8392e@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/58] swfmill: stdenv -> gcc10Stdenv
+Date: Sat, 28 May 2022 19:06:35 +0000
+Message-ID: <175177.patch.8c379ef34fd7@nixpkgs.nixlore.dev>
 In-Reply-To: <175177@nixpkgs.nixlore.dev>
 References: <175177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175177/commits/70e3e0d8392e72d58418bbe987bc9797b2207bde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175177/commits/8c379ef34fd7e9cf64377f0b0a89ad2fee25dd6a
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d2c4c1116d76..0f13d7c7f08f 100644
+index 0f13d7c7f08f..214fa3eb780a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32272,12 +32272,8 @@ with pkgs;
+@@ -16295,7 +16295,7 @@ with pkgs;
  
-   stt = callPackage ../tools/audio/stt { };
+   c3c = callPackage ../development/compilers/c3c { };
  
--  stuntrally = callPackage ../games/stuntrally {
--    ogre = ogre1_9;
--    mygui = mygui.override {
--      withOgre = true;
--    };
--  };
-+  stuntrally = callPackage ../games/stuntrally
-+    { stdenv = gcc10StdenvCompat; ogre = ogre1_9; mygui = mygui.override { withOgre = true; }; };
+-  swfmill = callPackage ../tools/video/swfmill { };
++  swfmill = callPackage ../tools/video/swfmill { stdenv = gcc10StdenvCompat; };
  
-   superTux = callPackage ../games/supertux { };
- 
+   swftools = callPackage ../tools/video/swftools {
+     stdenv = gccStdenv;
