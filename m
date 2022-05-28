@@ -1,104 +1,44 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Doc: HTML <kbd> Tag not supported
-Date: Sat, 28 May 2022 13:11:16 +0000
-Message-ID: <175126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libnatspec: fix build on darwin
+Date: Sat, 28 May 2022 13:30:13 +0000
+Message-ID: <175127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175126
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175127
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
+Broken in 3c12e95ad18367c92865bd13aef68c402fa76036 when parentheses were removed, changing the semantics.
 
-When using the kbd tag, the build fails.
-```
-building '/nix/store/kxyar8dmgwklqwlsya4a9q3xh265zr5h-nixos-manual-combined.drv'...
+Use a simpler, more common construction to avoid such mixups.
 
-manual-combined.xml:133: element para: Relax-NG validity error : Did not expect element para there
-   129            pick a different drive in that menu.
-   130          </para>
-   131        </listitem>
-   132        <listitem>
-   133          <para>
-   134            Shortly after selecting the appropriate boot drive, you should
-   135            be presented with a menu with different Installer options.
+ZHF: #172160
 
-manual-combined.xml:133: element para: Relax-NG validity error : Expecting element example, got para
-   129            pick a different drive in that menu.
-   130          </para>
-   131        </listitem>
-   132        <listitem>
-   133          <para>
-   134            Shortly after selecting the appropriate boot drive, you should
-   135            be presented with a menu with different Installer options.
+###### Things done
 
-manual-combined.xml:133: element para: Relax-NG validity error : Expecting element bridgehead, got para
-   129            pick a different drive in that menu.
-   130          </para>
-   131        </listitem>
-   132        <listitem>
-   133          <para>
-   134            Shortly after selecting the appropriate boot drive, you should
-   135            be presented with a menu with different Installer options.
-
-manual-combined.xml:106: element orderedlist: Relax-NG validity error : Did not expect element orderedlist there
-   102      <para>
-   103        To begin the installation, you have to boot your computer from the
-   104        install drive.
-   105      </para>
-   106      <orderedlist numeration="arabic">
-   107        <listitem>
-   108          <para>
-
-manual-combined.xml:106: element orderedlist: Relax-NG validity error : Element section has extra content: orderedlist
-   102      <para>
-   103        To begin the installation, you have to boot your computer from the
-   104        install drive.
-   105      </para>
-   106      <orderedlist numeration="arabic">
-   107        <listitem>
-   108          <para>
-
-manual-combined.xml fails to validate
-error: builder for '/nix/store/kxyar8dmgwklqwlsya4a9q3xh265zr5h-nixos-manual-combined.drv' failed with exit code 3;
-       last 10 log lines:
-       > manual-combined.xml:106: element orderedlist: Relax-NG validity error : Element section has extra content: orderedlist
-       >    102       <para>
-       >    103            To begin the installation, you have to boot your computer from the
-       >    104              install drive.
-       >    105        </para>
-       >    106         <orderedlist numeration="arabic">
-       >    107         <listitem>
-       >    108                <para>
-       >
-       > manual-combined.xml fails to validate
-       For full logs, run 'nix log /nix/store/kxyar8dmgwklqwlsya4a9q3xh265zr5h-nixos-manual-combined.drv'.
-error: 1 dependencies of derivation '/nix/store/hqddghgvkndn4cr9ic1ks925cs0qyhw0-nixos-manual-html.drv' failed to build
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-
-`Press `F12``
-
-> Press `F12`
-
-### Expected behavior
-
-Support like on GitHub or StackOverflow.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/175126
+GitHub: https://github.com/NixOS/nixpkgs/pull/175127
+base-commit: c10e14acc786808d4bd07aabcbe0adc15af13ac0
