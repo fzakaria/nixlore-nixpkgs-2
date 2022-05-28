@@ -1,47 +1,40 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfce: move legacy aliases outside the scope of xfce
-Date: Sat, 28 May 2022 15:00:31 +0000
-Message-ID: <175141.patch.4e63ae1e0f5b@nixpkgs.nixlore.dev>
-In-Reply-To: <175141@nixpkgs.nixlore.dev>
-References: <175141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] acme-client: 1.2.0 -> 1.3.0
+Date: Sat, 28 May 2022 15:06:14 +0000
+Message-ID: <175142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175141/commits/4e63ae1e0f5b03a4913ca570dd8e95ad43e3201e
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175142
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 52beb63f4ea7297b5945337c0442a96c35abd86f)
----
- pkgs/desktops/xfce/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+###### Description of changes
+Update to latest upstream release 1.3.0
 
-diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
-index 8ab14656690e..294ecc6188c0 100644
---- a/pkgs/desktops/xfce/default.nix
-+++ b/pkgs/desktops/xfce/default.nix
-@@ -161,6 +161,13 @@ lib.makeScope pkgs.newScope (self: with self; {
- } // lib.optionalAttrs config.allowAliases {
-   #### ALIASES
- 
-+  xinitrc = xfce4-session.xinitrc; # added 2019-11-04
-+
-+  thunar-bare = thunar.override { thunarPlugins = []; };  # added 2019-11-04
-+
-+}) // lib.optionalAttrs config.allowAliases {
-+  #### Legacy aliases. They need to be outside the scope or they will shadow the attributes from parent scope.
-+
-   terminal = throw "xfce.terminal has been removed, use xfce.xfce4-terminal instead"; # added 2022-05-24
-   thunar-build = throw "xfce.thunar-build has been removed, use xfce.thunar-bare instead"; # added 2022-05-24
-   thunarx-2-dev = throw "xfce.thunarx-2-dev has been removed, use xfce.thunar-bare instead"; # added 2022-05-24
-@@ -209,8 +216,4 @@ lib.makeScope pkgs.newScope (self: with self; {
-   gtksourceview = throw "xfce.gtksourceview has been removed, use gtksourceview instead"; # added 2022-05-24
-   dconf = throw "xfce.dconf has been removed, use dconf instead"; # added 2022-05-24
-   vte = throw "xfce.vte has been removed, use vte instead"; # added 2022-05-24
--
--  xinitrc = xfce4-session.xinitrc; # added 2019-11-04
--
--  thunar-bare = thunar.override { thunarPlugins = []; };  # added 2019-11-04
--})
-+}
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175142
+base-commit: c017fda0a30b97dd5b794c3c2598184d7e222e68
