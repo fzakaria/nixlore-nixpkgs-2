@@ -1,40 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] checkov: 2.0.1161 -> 2.0.1162
-Date: Sat, 28 May 2022 22:52:00 +0000
-Message-ID: <175208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] checkov: 2.0.1161 -> 2.0.1162
+Date: Sat, 28 May 2022 22:52:01 +0000
+Message-ID: <175208.patch.a4de88225b20@nixpkgs.nixlore.dev>
+In-Reply-To: <175208@nixpkgs.nixlore.dev>
+References: <175208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175208/commits/a4de88225b203d0c78d7b837998eba4b627b5481
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/bridgecrewio/checkov/releases/tag/2.0.1162
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175208
-base-commit: 1b2e9ca249627314a8dac616d3bcce1b772818c5
+ pkgs/development/tools/analysis/checkov/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
+index 9bc5d11a46e7..4bf54e22aa63 100644
+--- a/pkgs/development/tools/analysis/checkov/default.nix
++++ b/pkgs/development/tools/analysis/checkov/default.nix
+@@ -32,13 +32,14 @@ with py.pkgs;
+ 
+ buildPythonApplication rec {
+   pname = "checkov";
+-  version = "2.0.1161";
++  version = "2.0.1162";
++  format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "bridgecrewio";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-EJpmJ6/Q5j8olY0hD2wX2zeF0cTwFQuaMsno2zXRfvI=";
++    hash = "sha256-WE0pND22DucKBSY4rtZfPH9AKgBslCoUOj45Rkd9qBc=";
+   };
+ 
+   nativeBuildInputs = with py.pkgs; [
+@@ -63,6 +64,7 @@ buildPythonApplication rec {
+     docker
+     dockerfile-parse
+     dpath
++    flake8
+     GitPython
+     jmespath
+     jsonpath-ng
+@@ -95,7 +97,6 @@ buildPythonApplication rec {
+   postPatch = ''
+     substituteInPlace setup.py \
+       --replace "bc-python-hcl2==" "bc-python-hcl2>=" \
+-      --replace "cyclonedx-python-lib>=0.11.0,<1.0.0" "cyclonedx-python-lib>=0.11.0" \
+       --replace "prettytable>=3.0.0" "prettytable" \
+       --replace "pycep-parser==0.3.6" "pycep-parser"
+   '';
