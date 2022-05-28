@@ -1,132 +1,60 @@
-From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
+From: "atopuzov" <atopuzov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] turbovnc: 2.2.7 -> 3.0, unvendor libs
-Date: Sat, 28 May 2022 17:58:56 +0000
-Message-ID: <175164.patch.d3c1f66ebb3d@nixpkgs.nixlore.dev>
-In-Reply-To: <175164@nixpkgs.nixlore.dev>
-References: <175164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nextcloud: Fix broken config file
+Date: Sat, 28 May 2022 18:20:04 +0000
+Message-ID: <175165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175164/commits/d3c1f66ebb3d838af702204aff7b78785a641bc0
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175165
+X-GitHub-Login: atopuzov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 891df4eec98d7330246c24d79d579113da964367)
----
- pkgs/tools/admin/turbovnc/default.nix | 40 ++++++++++++++++++++++-----
- 1 file changed, 33 insertions(+), 7 deletions(-)
+###### Description of changes
+In following commit https://github.com/NixOS/nixpkgs/commit/9931c4a4072215569a80a8e31316ab35bc65c8a5 last line does not end with `,` and therefore if object store config is used it generates a broken config file.
 
-diff --git a/pkgs/tools/admin/turbovnc/default.nix b/pkgs/tools/admin/turbovnc/default.nix
-index 26916cc5598c..c1e1bf441e57 100644
---- a/pkgs/tools/admin/turbovnc/default.nix
-+++ b/pkgs/tools/admin/turbovnc/default.nix
-@@ -4,7 +4,10 @@
- , nixosTests
- 
- # Dependencies
-+, bzip2
- , cmake
-+, freetype
-+, libGL
- , libjpeg_turbo
- , makeWrapper
- , mesa # for built-in 3D software rendering using swrast
-@@ -14,21 +17,24 @@
- , openssl
- , pam
- , perl
-+, python3
- , which
- , xkbcomp
- , xkeyboard_config
- , xorg
-+, xterm
-+, zlib
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "turbovnc";
--  version = "2.2.7";
-+  version = "3.0";
- 
-   src = fetchFromGitHub {
-     owner = "TurboVNC";
-     repo = "turbovnc";
-     rev = version;
--    sha256 = "sha256-mEdatfTBx4nNmMTgv1Z+xefPFEiE2rCrsxyB7Dd03rg=";
-+    sha256 = "sha256-4/pfKb89ld32LvqTXjVpIJUCCDA+D7CLYMNFYytKVIE=";
-   };
- 
-   # TODO:
-@@ -47,21 +53,40 @@ stdenv.mkDerivation rec {
-     cmake
-     makeWrapper
-     openjdk_headless
-+    python3
-   ];
- 
-   buildInputs = [
-+    bzip2
-+    freetype
-+    libGL # for -DTVNC_SYSTEMX11=1
-     libjpeg_turbo
-     openssl
-     pam
-     perl
-+    zlib
-   ] ++ (with xorg; [
-+    libfontenc # for -DTVNC_SYSTEMX11=1
-     libSM
-     libX11
-+    libXdamage # for -DTVNC_SYSTEMX11=1
-+    libXdmcp # for -DTVNC_SYSTEMX11=1
-     libXext
-+    libXfont2 # for -DTVNC_SYSTEMX11=1
-+    libxkbfile # for -DTVNC_SYSTEMX11=1
-     libXi
-+    mesa # for -DTVNC_SYSTEMX11=1
-+    pixman # for -DTVNC_SYSTEMX11=1
-     xorgproto
-+    xtrans # for -DTVNC_SYSTEMX11=1
-   ]);
- 
-+  postPatch = ''
-+    substituteInPlace unix/Xvnc/CMakeLists.txt --replace 'string(REGEX REPLACE "X11" "Xfont2" X11_Xfont2_LIB' 'set(X11_Xfont2_LIB ${xorg.libXfont2}/lib/libXfont2.so)  #'
-+    substituteInPlace unix/Xvnc/CMakeLists.txt --replace 'string(REGEX REPLACE "X11" "fontenc" X11_Fontenc_LIB' 'set(X11_Fontenc_LIB ${xorg.libfontenc}/lib/libfontenc.so)  #'
-+    substituteInPlace unix/Xvnc/CMakeLists.txt --replace 'string(REGEX REPLACE "X11" "pixman-1" X11_Pixman_LIB' 'set(X11_Pixman_LIB ${xorg.pixman}/lib/libpixman-1.so)  #'
-+  '';
-+
-   cmakeFlags = [
-     # For the 3D software rendering built into TurboVNC, pass the path
-     # to the swrast dri driver in Mesa.
-@@ -73,6 +98,10 @@ stdenv.mkDerivation rec {
-     "-DTJPEG_JNILIBRARY=${libjpeg_turbo.out}/lib/libturbojpeg.so"
-     "-DXKB_BASE_DIRECTORY=${xkeyboard_config}/share/X11/xkb"
-     "-DXKB_BIN_DIRECTORY=${xkbcomp}/bin"
-+    # use system libs
-+    "-DTVNC_SYSTEMLIBS=1"
-+    "-DTVNC_SYSTEMX11=1"
-+    "-DTVNC_DLOPENSSL=0"
-   ];
- 
-   postInstall = ''
-@@ -85,16 +114,13 @@ stdenv.mkDerivation rec {
-     # (This default is written by `vncserver` to `~/.vnc/xstartup.turbovnc`,
-     # see https://github.com/TurboVNC/turbovnc/blob/ffdb57d9/unix/vncserver.in#L201.)
-     # It checks for it using `which twm`.
-+    # vncserver needs also needs `xauth` and we add in `xterm` for convenience
-     wrapProgram $out/bin/vncserver \
--      --prefix PATH : ${lib.makeBinPath [ which xorg.twm ]}
-+      --prefix PATH : ${lib.makeBinPath [ which xorg.twm xorg.xauth xterm ]}
- 
-     # Patch /usr/bin/perl
-     patchShebangs $out/bin/vncserver
- 
--    # vncserver needs `xauth`
--    wrapProgram $out/bin/vncserver \
--      --prefix PATH : ${lib.makeBinPath (with xorg; [ xauth ])}
--
-     # The viewer is in Java and requires `JAVA_HOME` (which is a single
-     # path, cannot be multiple separated paths).
-     # For SSH support, `ssh` is required on `PATH`.
+Tested locally.
+```
+May 28 18:20:52 fravps01 nextcloud-setup-start[11518]: An unhandled exception has been thrown:
+May 28 18:20:52 fravps01 nextcloud-setup-start[11518]: ParseError: syntax error, unexpected single-quoted string "objectstore", expecting "]" in /nix/store/3q
+lk3c730dsf9gbp690h0nhxfy43jka1-nextcloud-config.php:39
+May 28 18:20:52 fravps01 nextcloud-setup-start[11518]: Stack trace:
+May 28 18:20:52 fravps01 nextcloud-setup-start[11518]: #0 /nix/store/jh50d9rx2p4b3qq752h0cxf2mp1ddvpd-nextcloud-24.0.1/lib/private/Config.php(71): OC\Config->
+readData()
+May 28 18:20:52 fravps01 nextcloud-setup-start[11518]: #1 /nix/store/jh50d9rx2p4b3qq752h0cxf2mp1ddvpd-nextcloud-24.0.1/lib/base.php(151): OC\Config->__constru
+ct('/var/lib/nextcl...')
+May 28 18:20:52 fravps01 nextcloud-setup-start[11518]: #2 /nix/store/jh50d9rx2p4b3qq752h0cxf2mp1ddvpd-nextcloud-24.0.1/lib/base.php(583): OC::initPaths()
+May 28 18:20:52 fravps01 nextcloud-setup-start[11518]: #3 /nix/store/jh50d9rx2p4b3qq752h0cxf2mp1ddvpd-nextcloud-24.0.1/lib/base.php(1104): OC::init()
+May 28 18:20:52 fravps01 nextcloud-setup-start[11518]: #4 /nix/store/jh50d9rx2p4b3qq752h0cxf2mp1ddvpd-nextcloud-24.0.1/console.php(48): require_once('/nix/sto
+re/jh50...')
+May 28 18:20:52 fravps01 nextcloud-setup-start[11518]: #5 /nix/store/jh50d9rx2p4b3qq752h0cxf2mp1ddvpd-nextcloud-24.0.1/occ(11): require_once('/nix/store/jh50.
+..')
+May 28 18:20:52 fravps01 nextcloud-setup-start[11518]: #6 {main}
+May 28 18:20:52 fravps01 systemd[1]: nextcloud-setup.service: Main process exited, code=exited, status=1/FAILURE
+May 28 18:20:52 fravps01 systemd[1]: nextcloud-setup.service: Failed with result 'exit-code'.
+```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175165
+base-commit: 6380e494b002b3e4eb881ad21ef087effae3e72b
