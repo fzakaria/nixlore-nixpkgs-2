@@ -1,35 +1,43 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "rski" <rski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] CONTRIBUTING.md: document using labels for backporting
-Date: Sat, 28 May 2022 11:00:17 +0000
-Message-ID: <175108.patch.d73290c6dd70@nixpkgs.nixlore.dev>
-In-Reply-To: <175108@nixpkgs.nixlore.dev>
-References: <175108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopls: 0.8.3 -> 0.8.4
+Date: Sat, 28 May 2022 11:01:47 +0000
+Message-ID: <175109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175108/commits/d73290c6dd70a0f84a8464dc2b8cc159abf1d0b4
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175109
+X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- CONTRIBUTING.md | 6 ++++++
- 1 file changed, 6 insertions(+)
+Also add myself to maintainers
 
-diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-index b90598e67911..46e3ea5b2240 100644
---- a/CONTRIBUTING.md
-+++ b/CONTRIBUTING.md
-@@ -97,6 +97,12 @@ git push origin $(git branch --show-current) --force-with-lease
- 
- Follow these steps to backport a change into a release branch in compliance with the [commit policy](https://nixos.org/nixpkgs/manual/#submitting-changes-stable-release-branches).
- 
-+You can add a label such as `backport release-22.05` to a PR, so that merging it will
-+automatically create a backport (via [a GitHub Action](.github/workflows/backport.yml)).
-+This also works for PR's that have already been merged, and might take a couple of minutes to trigger.
-+
-+You can also create the backport manually:
-+
- 1. Take note of the commits in which the change was introduced into `master` branch.
- 2. Check out the target _release branch_, e.g. `release-21.11`. Do not use a _channel branch_ like `nixos-21.11` or `nixpkgs-21.11-darwin`.
- 3. Create a branch for your change, e.g. `git checkout -b backport`.
+###### Description of changes
+
+https://github.com/golang/tools/releases/tag/gopls%2Fv0.8.4
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175109
+base-commit: 7bbd84e0be2075ac90cd94c06e83b215f87c04fa
