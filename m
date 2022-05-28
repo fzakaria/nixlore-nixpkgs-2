@@ -1,45 +1,15 @@
-From: "Andrei Lapshin" <alapshin@fastmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Android Studio: allow to pass shell arguments
-Date: Sat, 28 May 2022 12:16:21 +0000
-Message-ID: <175119.patch.0e3b22768dd8@nixpkgs.nixlore.dev>
-In-Reply-To: <175119@nixpkgs.nixlore.dev>
-References: <175119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] clingcon: fix build
+Date: Sat, 28 May 2022 12:20:53 +0000
+Message-ID: <175116.c1140250430@nixpkgs.nixlore.dev>
+In-Reply-To: <175116@nixpkgs.nixlore.dev>
+References: <175116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175119/commits/0e3b22768dd80530401af2757a1bd9e0b6a4612b
-X-GitHub-Login: alapshin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175116#issuecomment-1140250430
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pass parameters to Android Studio shell script.
-This way Android Studio can be used as git diff/merge tool.
-For example
-```
-[difftool "androidstudio"]
-        cmd = android-studio nosplash diff $LOCAL $REMOTE 2>/dev/null
-        trustExitCode = true
-
-[mergetool "androidstudio"]
-        cmd = android-studio nosplash merge $LOCAL $REMOTE $BASE $MERGED 2>/dev/null
-        trustExitCode = true
-```
-
-See https://www.jetbrains.com/help/idea/working-with-the-ide-features-from-command-line.html#arguments
----
- pkgs/applications/editors/android-studio/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/editors/android-studio/common.nix b/pkgs/applications/editors/android-studio/common.nix
-index 25dffad43bb9..bc74edf5261d 100644
---- a/pkgs/applications/editors/android-studio/common.nix
-+++ b/pkgs/applications/editors/android-studio/common.nix
-@@ -196,7 +196,7 @@ in runCommand
-   {
-     startScript = ''
-       #!${bash}/bin/bash
--      ${fhsEnv}/bin/${drvName}-fhs-env ${androidStudio}/bin/studio.sh
-+      ${fhsEnv}/bin/${drvName}-fhs-env ${androidStudio}/bin/studio.sh "$@"
-     '';
-     preferLocalBuild = true;
-     allowSubstitutes = false;
+Yup, just looks like a flaky test on darwin.
