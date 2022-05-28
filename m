@@ -1,34 +1,31 @@
 From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/58] dxx-rebirth: stdenv -> gcc10Stdenv
-Date: Sat, 28 May 2022 19:05:55 +0000
-Message-ID: <175177.patch.fd26c9493b7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/58] ericw-tools: stdenv -> gcc10Stdenv
+Date: Sat, 28 May 2022 19:05:56 +0000
+Message-ID: <175177.patch.5b12d3a80728@nixpkgs.nixlore.dev>
 In-Reply-To: <175177@nixpkgs.nixlore.dev>
 References: <175177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175177/commits/fd26c9493b7b5312ed2db0925d3750e3ec72b7ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175177/commits/5b12d3a80728c018fa4d1fa5b858be8979e244b4
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7e36e22c85ef..51b1c68810f5 100644
+index 51b1c68810f5..57eb77c84584 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -31644,9 +31644,8 @@ with pkgs;
+@@ -5619,7 +5619,7 @@ with pkgs;
  
-   dwarf-therapist = dwarf-fortress-packages.dwarf-therapist;
+   endlessh-go = callPackage ../servers/endlessh-go { };
  
--  dxx-rebirth = callPackage ../games/dxx-rebirth {
--    physfs = physfs_2;
--  };
-+  dxx-rebirth = callPackage ../games/dxx-rebirth
-+    { stdenv = gcc10StdenvCompat; physfs = physfs_2; };
+-  ericw-tools = callPackage ../applications/misc/ericw-tools { };
++  ericw-tools = callPackage ../applications/misc/ericw-tools { stdenv = gcc10StdenvCompat; };
  
-   inherit (callPackages ../games/dxx-rebirth/assets.nix { })
-     descent1-assets
+   cryfs = callPackage ../tools/filesystems/cryfs { };
+ 
