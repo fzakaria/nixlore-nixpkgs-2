@@ -1,15 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: add option to disable systemd support
-Date: Sat, 28 May 2022 15:11:35 +0000
-Message-ID: <174774.c1140281314@nixpkgs.nixlore.dev>
-In-Reply-To: <174774@nixpkgs.nixlore.dev>
-References: <174774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powershell: add maintainer script getHashes
+Date: Sat, 28 May 2022 15:14:21 +0000
+Message-ID: <174765.rc884146407@nixpkgs.nixlore.dev>
+In-Reply-To: <174765.patch.1461002cc8c0@nixpkgs.nixlore.dev>
+References: <174765@nixpkgs.nixlore.dev> <174765.patch.1461002cc8c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174774#issuecomment-1140281314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174765#discussion_r884146407
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also please target staging due to rebuild count
+> diff --git a/pkgs/shells/powershell/getHashes.sh b/pkgs/shells/powershell/getHashes.sh
+> @@ -0,0 +1,40 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell -i bash -p bash wget coreutils gnutar nix
+> +version=$1
+> +
+> +if [[ -z "$1" ]]
+
+```suggestion
+if [[ -z $version ]]
+```
