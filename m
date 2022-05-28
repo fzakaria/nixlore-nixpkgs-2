@@ -1,15 +1,15 @@
-From: "yrd" <yrd@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rnote seems broken
-Date: Sat, 28 May 2022 15:44:38 +0000
-Message-ID: <174935.c1140286336@nixpkgs.nixlore.dev>
-In-Reply-To: <174935@nixpkgs.nixlore.dev>
-References: <174935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] kitty: 0.24.4 -> 0.25.0
+Date: Sat, 28 May 2022 15:46:02 +0000
+Message-ID: <175054.merged.1653752762@nixpkgs.nixlore.dev>
+In-Reply-To: <175054@nixpkgs.nixlore.dev>
+References: <175054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174935#issuecomment-1140286336
-X-GitHub-Login: yrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175054
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm.... Can't seem to be able to reproduce this under mostly vanilla GNOME. What DE are you running?
+Merged into release-22.05 as 1328a1b0e8ed82dd76660102539ef3f655665be0.
