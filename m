@@ -1,15 +1,15 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Srb2 master
-Date: Sat, 28 May 2022 19:30:57 +0000
-Message-ID: <172761.c1140318536@nixpkgs.nixlore.dev>
-In-Reply-To: <172761@nixpkgs.nixlore.dev>
-References: <172761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openxray: 822-december-preview -> 1144-december-2021-rc1
+Date: Sat, 28 May 2022 19:34:13 +0000
+Message-ID: <172726.merged.1653766453@nixpkgs.nixlore.dev>
+In-Reply-To: <172726@nixpkgs.nixlore.dev>
+References: <172726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172761#issuecomment-1140318536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172726
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks ok, but not merging unless someone actually tries it out :)
+Merged into master as 89a3d054790bbcf6c9d73394cd1c541466c5a7c8.
