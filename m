@@ -1,44 +1,39 @@
-From: "Robert Scott" <robert.scott@digital.cabinet-office.gov.uk>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.uamqp: use openssl on darwin-aarch64
-Date: Sat, 28 May 2022 17:17:07 +0000
-Message-ID: <175161.patch.6f7557f8c6f2@nixpkgs.nixlore.dev>
-In-Reply-To: <175161@nixpkgs.nixlore.dev>
-References: <175161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bbswitch: unbreak on 5.18
+Date: Sat, 28 May 2022 17:21:24 +0000
+Message-ID: <175162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175161/commits/6f7557f8c6f2727a0398786c1100a9c232bf2f5d
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175162
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-azure's libraries aren't happy enough with our macos sdk on aarch64
-to let us use applessl
----
- pkgs/development/python-modules/uamqp/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/uamqp/default.nix b/pkgs/development/python-modules/uamqp/default.nix
-index 61979da58d4c..261e50b9afab 100644
---- a/pkgs/development/python-modules/uamqp/default.nix
-+++ b/pkgs/development/python-modules/uamqp/default.nix
-@@ -27,6 +27,19 @@ buildPythonPackage rec {
-     ./darwin-azure-c-shared-utility-corefoundation.patch
-   ];
- 
-+  postPatch = lib.optionalString (stdenv.isDarwin && !stdenv.isx86_64) ''
-+    # force darwin aarch64 to use openssl instead of applessl, removing
-+    # some quirks upstream thinks they need to use openssl on macos
-+    sed -i \
-+      -e '/^use_openssl =/cuse_openssl = True' \
-+      -e 's/\bazssl\b/ssl/' \
-+      -e 's/\bazcrypto\b/crypto/' \
-+      setup.py
-+    sed -i \
-+      -e '/#define EVP_PKEY_id/d' \
-+      src/vendor/azure-uamqp-c/deps/azure-c-shared-utility/adapters/x509_openssl.c
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-   ];
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175162
+base-commit: 077dd8fee66cc4d59117f7d1b3865e161ecbd2c6
