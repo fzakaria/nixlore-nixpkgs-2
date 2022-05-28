@@ -1,12 +1,12 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fixLibtool(): replace /usr/bin/file in ./configure, add file to common-path.nix
-Date: Sat, 28 May 2022 19:40:02 +0000
-Message-ID: <168413.rc884171035@nixpkgs.nixlore.dev>
-In-Reply-To: <168413.patch.97c43828fb7e@nixpkgs.nixlore.dev>
-References: <168413@nixpkgs.nixlore.dev> <168413.patch.97c43828fb7e@nixpkgs.nixlore.dev>
+Date: Sat, 28 May 2022 19:46:52 +0000
+Message-ID: <168413.rc884171644@nixpkgs.nixlore.dev>
+In-Reply-To: <168413.rc884171035@nixpkgs.nixlore.dev>
+References: <168413@nixpkgs.nixlore.dev> <168413.rc884171035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168413#discussion_r884171035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168413#discussion_r884171644
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # and tries to invoke `file` from its own ./configure script.
 > +  pkgs.file
 
-a comment like 
-https://github.com/NixOS/nixpkgs/blob/89a3d054790bbcf6c9d73394cd1c541466c5a7c8/pkgs/tools/compression/gzip/default.nix#L7-L10
-should be added to file.
+@matthewbauer can you confirm whether or not its necessary? https://github.com/NixOS/nixpkgs/pull/91636
