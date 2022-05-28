@@ -1,31 +1,34 @@
 From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/58] percona-server56: stdenv -> gcc10Stdenv
-Date: Sat, 28 May 2022 19:06:25 +0000
-Message-ID: <175177.patch.cbdb85b7431e@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/58] percona-xtrabackup_2_4: stdenv -> gcc10Stdenv
+Date: Sat, 28 May 2022 19:06:26 +0000
+Message-ID: <175177.patch.5785f8321c36@nixpkgs.nixlore.dev>
 In-Reply-To: <175177@nixpkgs.nixlore.dev>
 References: <175177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175177/commits/cbdb85b7431e42bd6cbbf7ade24595f586cb1354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175177/commits/5785f8321c360e2b287476a033950f3e758cfdc0
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7f4e4706c82a..2f828e793b62 100644
+index 2f828e793b62..3337d3ee3b06 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22261,7 +22261,7 @@ with pkgs;
+@@ -9218,9 +9218,8 @@ with pkgs;
+   perceptualdiff = callPackage ../tools/graphics/perceptualdiff { };
  
-   nginx-sso = callPackage ../servers/nginx-sso { };
- 
--  percona-server56 = callPackage ../servers/sql/percona/5.6.x.nix { };
-+  percona-server56 = callPackage ../servers/sql/percona/5.6.x.nix { stdenv = gcc10StdenvCompat; };
-   percona-server = percona-server56;
- 
-   riak = callPackage ../servers/nosql/riak/2.2.0.nix {
+   percona-xtrabackup = percona-xtrabackup_8_0;
+-  percona-xtrabackup_2_4 = callPackage ../tools/backup/percona-xtrabackup/2_4.nix {
+-    boost = boost159;
+-  };
++  percona-xtrabackup_2_4 = callPackage ../tools/backup/percona-xtrabackup/2_4.nix
++    { stdenv = gcc10StdenvCompat; boost = boost159; };
+   percona-xtrabackup_8_0 = callPackage ../tools/backup/percona-xtrabackup/8_0.nix {
+     boost = boost170;
+   };
