@@ -1,19 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssldump: 1.4 -> 1.5
-Date: Sat, 28 May 2022 09:50:08 +0000
-Message-ID: <175098.c1140224287@nixpkgs.nixlore.dev>
-In-Reply-To: <175098@nixpkgs.nixlore.dev>
-References: <175098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.watermark: 2.3.0 -> 2.3.1
+Date: Sat, 28 May 2022 09:58:16 +0000
+Message-ID: <175097.r988459759@nixpkgs.nixlore.dev>
+In-Reply-To: <175097@nixpkgs.nixlore.dev>
+References: <175097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175098#issuecomment-1140224287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175097#pullrequestreview-988459759
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 175098` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- ssldump
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
