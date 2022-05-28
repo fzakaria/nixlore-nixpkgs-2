@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.stumpy: 1.10.2 -> 1.11.1
-Date: Sat, 28 May 2022 07:57:42 +0000
-Message-ID: <175061.r988400357@nixpkgs.nixlore.dev>
-In-Reply-To: <175061@nixpkgs.nixlore.dev>
-References: <175061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] picoscope: fix sources
+Date: Sat, 28 May 2022 08:02:39 +0000
+Message-ID: <175081.merged.1653724959@nixpkgs.nixlore.dev>
+In-Reply-To: <175081@nixpkgs.nixlore.dev>
+References: <175081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175061#pullrequestreview-988400357
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175081
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into release-22.05 as 8160ad82473e25b5d0d4b50f43599fa58c4af88c.
