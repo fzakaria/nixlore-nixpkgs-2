@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monado: 21.0.0 -> unstable-2022-05-28
-Date: Sat, 28 May 2022 06:40:01 +0000
-Message-ID: <173907.c1140187593@nixpkgs.nixlore.dev>
-In-Reply-To: <173907@nixpkgs.nixlore.dev>
-References: <173907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] iana-etc: 20211124 -> 20220520
+Date: Sat, 28 May 2022 07:33:08 +0000
+Message-ID: <173990.merged.1653723188@nixpkgs.nixlore.dev>
+In-Reply-To: <173990@nixpkgs.nixlore.dev>
+References: <173990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173907#issuecomment-1140187593
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173990
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LunNova LGTM, happy for you (or anyone to merge), but could you please squash the commits, thanks :)
+Merged into staging as a981aa1ab576d7560a5f241104ca28bba67415ed.
