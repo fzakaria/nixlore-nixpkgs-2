@@ -1,20 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pypoolstation: 0.4.1 -> 0.4.2
-Date: Sat, 28 May 2022 09:29:32 +0000
-Message-ID: <175090.c1140221174@nixpkgs.nixlore.dev>
-In-Reply-To: <175090@nixpkgs.nixlore.dev>
-References: <175090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ttp-templates: 0.1.3 -> 0.1.4
+Date: Sat, 28 May 2022 09:30:05 +0000
+Message-ID: <175079.r988445239@nixpkgs.nixlore.dev>
+In-Reply-To: <175079@nixpkgs.nixlore.dev>
+References: <175079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175090#issuecomment-1140221174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175079#pullrequestreview-988445239
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 175090` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Change looks good to me.
 
-- python310Packages.pypoolstation
-- python39Packages.pypoolstation
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
