@@ -1,15 +1,20 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.tar*: 1.1.0 -> 2.0.1
-Date: Sat, 28 May 2022 13:57:37 +0000
-Message-ID: <175072.merged.1653746257@nixpkgs.nixlore.dev>
-In-Reply-To: <175072@nixpkgs.nixlore.dev>
-References: <175072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] xfce.xfce4-terminal: 1.0.3 -> 1.0.4
+Date: Sat, 28 May 2022 13:58:23 +0000
+Message-ID: <175131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175072
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175131
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08a7dbcf88689ddfb7bc3bc232cbe080e9ef696a.
+Bot-based backport to `release-22.05`, triggered by a label in #174197.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175131
+base-commit: 95d85ef63599fae636c7d6b99dc7eeb21a642eca
