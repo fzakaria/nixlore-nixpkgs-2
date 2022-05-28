@@ -1,56 +1,35 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] WIP: zxfer: init at 1.1.7
-Date: Sat, 28 May 2022 00:17:07 +0000
-Message-ID: <175047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add pbsds
+Date: Sat, 28 May 2022 00:17:08 +0000
+Message-ID: <175047.patch.7adf1db45066@nixpkgs.nixlore.dev>
+In-Reply-To: <175047@nixpkgs.nixlore.dev>
+References: <175047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175047/commits/7adf1db45066efa315c3488eeed92c53b778d2aa
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds the package zxfer.
-
-**Project description**
-A popular script in BSD-land for managing ZFS snapshot replication.
-It allows the easy and reliable backup, restore or transfer of ZFS filesystems, either locally or remotely.
-
-**Metadata**
-
-* homepage URL: https://github.com/allanjude/zxfer
-* source URL: https://github.com/allanjude/zxfer
-* license: bsd-2clause
-* platforms: unix
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Not yet tested, as I do not have a linux box with ZFS, hence the draft status.
-
-**Question:** should this depend on ZFS?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175047
-base-commit: e17f5dd411fb1390ece3ce3dc94d3944dc5bfae8
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6647f94f8f83..ef93fca44fbc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9848,6 +9848,12 @@
+     githubId = 6498458;
+     name = "pebble kite";
+   };
++  pbsds = {
++    name = "Peder Bergebakken Sundt";
++    email = "pbsds@hotmail.com";
++    github = "pbsds";
++    githubId = 140964;
++  };
+   pcarrier = {
+     email = "pc@rrier.ca";
+     github = "pcarrier";
