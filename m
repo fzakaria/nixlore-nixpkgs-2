@@ -1,27 +1,33 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aegisub: 3.2.2 -> 3.3.2
-Date: Sat, 28 May 2022 21:52:36 +0000
-Message-ID: <175080.rc884182309@nixpkgs.nixlore.dev>
-In-Reply-To: <175080.rc884182228@nixpkgs.nixlore.dev>
-References: <175080@nixpkgs.nixlore.dev> <175080.rc884182228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/doc: improve install instructions
+Date: Sat, 28 May 2022 22:20:30 +0000
+Message-ID: <175128.rc884184402@nixpkgs.nixlore.dev>
+In-Reply-To: <175128.patch.f701bd59860f@nixpkgs.nixlore.dev>
+References: <175128@nixpkgs.nixlore.dev> <175128.patch.f701bd59860f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175080#discussion_r884182309
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175128#discussion_r884184402
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/aegisub/default.nix b/pkgs/applications/video/aegisub/default.nix
-> @@ -37,64 +39,39 @@
+> diff --git a/nixos/doc/manual/installation/installing-usb.section.md b/nixos/doc/manual/installation/installing-usb.section.md
+> @@ -1,31 +1,49 @@
 > [...]
-> +  patches = [ ./no-git.patch ];
+>  :::
 >  
->    nativeBuildInputs = [
-> +    autoreconfHook
->      intltool
-> +    luajit52
->      pkg-config
-> +    which # required, because otherwise, "make: *** No rule to make target '/build/source/lua', needed by '/build/source/src/libresrc/bitmap.h'."
+> +An alternative is [USBImager](https://gitlab.com/bztsrc/usbimager/#usbimager),
+> +which is very simple and does not connect to the internet. Download the version
+> +with write-only (wo) interface for your system. Start the program,
+> +select the image, select the USB flash drive and click "Write".
+> +
+> +## Creating bootable USB flash drive from Terminal on Linux {#sec-booting-from-usb-linux}
 
-Also, remember to break long lines at the 80-char limit. Even in the github online it looks huge.
+```suggestion
+## Creating bootable USB flash drive from the Terminal on Linux {#sec-booting-from-usb-linux}
+```
+
+or *a* terminal.
+
+(See also the macOS section)
