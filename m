@@ -1,19 +1,15 @@
-From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zulu: build for aarch64-darwin
-Date: Sat, 28 May 2022 11:54:52 +0000
-Message-ID: <173427.r988507695@nixpkgs.nixlore.dev>
-In-Reply-To: <173427@nixpkgs.nixlore.dev>
-References: <173427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xfce4-dev-tools: add hook properly
+Date: Sat, 28 May 2022 12:55:02 +0000
+Message-ID: <173065.c1140256167@nixpkgs.nixlore.dev>
+In-Reply-To: <173065@nixpkgs.nixlore.dev>
+References: <173065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173427#pullrequestreview-988507695
-X-GitHub-Login: akshatagarwl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173065#issuecomment-1140256167
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-@0xquark Can you rename these variables as well:
-- sha256_linux -> sha256_x64_linux
-- sha256_darwin -> sha256_x64_darwin
+i'll have to investigate this some more
