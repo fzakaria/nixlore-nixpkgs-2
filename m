@@ -1,25 +1,27 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZERO Hydra Failures 22.05
-Date: Sat, 28 May 2022 01:12:36 +0000
-Message-ID: <172160.c1140127584@nixpkgs.nixlore.dev>
-In-Reply-To: <172160@nixpkgs.nixlore.dev>
-References: <172160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GNUcash: 4.9 -> 4.10
+Date: Sat, 28 May 2022 21:53:48 +0000
+Message-ID: <172445.rc884182375@nixpkgs.nixlore.dev>
+In-Reply-To: <172445.rc870849817@nixpkgs.nixlore.dev>
+References: <172445@nixpkgs.nixlore.dev> <172445.rc870849817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172160#issuecomment-1140127584
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172445#discussion_r884182375
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've kinda put down a list of packages broken with stdenv update #zhfff
-https://gist.github.com/cab404/96259f25450d778e744108c0ea9bfaa8
-it’s parsed from hydra outputs with smth like that
-```js
-[ ...(document.querySelector("#tabs-now-fail > table:nth-child(1) > tbody:nth-child(2)").children) ]
-.filter((e) => e.getElementsByClassName("build-status")[0].attributes["alt"].value === "Failed" )
-.filter((e) => e.children[5].textContent === "x86_64-linux")
-.map((r) => r.children[2].textContent)
-```
+> diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
+> @@ -26,12 +26,12 @@
+> [...]
+> -  version = "4.9";
+> +  version = "4.10";
+>  
+>    # raw source code doesn't work out of box; fetchFromGitHub not usable
+>    src = fetchurl {
+>      url = "https://github.com/Gnucash/gnucash/releases/download/${version}/${pname}-${version}.tar.bz2";
+> -    hash = "sha256-mlUcMMG3EhmfwiJ6EJr7mE177xjhOBcLvHIlxsH6ty0=";
+> +    hash = "sha256:0fy9p5fgi2i0x7acg5fnkfdrxxd3dypi3ykvnj53hfbfky8vpm3z";
 
-these only include ones broken in [this eval (1756238)](https://hydra.nixos.org/eval/1756238) and still broken in [this (1763443)](https://hydra.nixos.org/eval/1763443)
+@StephenWithPH ping
