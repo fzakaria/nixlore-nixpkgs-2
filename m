@@ -1,40 +1,56 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python310Packages.pyscss: drop ordereddict
-Date: Sat, 28 May 2022 18:24:10 +0000
-Message-ID: <175166.patch.858051e9ef26@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python310Packages.pyscss: switch to pytestCheckHook
+Date: Sat, 28 May 2022 18:24:11 +0000
+Message-ID: <175166.patch.f175b48437a8@nixpkgs.nixlore.dev>
 In-Reply-To: <175166@nixpkgs.nixlore.dev>
 References: <175166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175166/commits/858051e9ef26bd9806b39f6594af66e1a91ed53f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175166/commits/f175b48437a8d9b9f8fd14eae7e0dfdb8cadc8ae
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyscss/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/python-modules/pyscss/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyscss/default.nix b/pkgs/development/python-modules/pyscss/default.nix
-index 3b91236a6ccf..a66475d81699 100644
+index a66475d81699..5153663c6e88 100644
 --- a/pkgs/development/python-modules/pyscss/default.nix
 +++ b/pkgs/development/python-modules/pyscss/default.nix
-@@ -5,7 +5,6 @@
+@@ -1,7 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, pytest
++, pytestCheckHook
  , six
  , enum34
  , pathlib
--, ordereddict
- , pythonOlder
- }:
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     sha256 = "sha256-z0y4z+/JE6rZWHAvps/taDZvutyVhxxs2gMujV5rNu4=";
+   };
  
-@@ -23,8 +22,7 @@ buildPythonPackage rec {
-   checkInputs = [ pytest ];
+-  checkInputs = [ pytest ];
++  checkInputs = [ pytestCheckHook ];
  
    propagatedBuildInputs = [ six ]
--    ++ (lib.optionals (pythonOlder "3.4") [ enum34 pathlib ])
--    ++ (lib.optionals (pythonOlder "2.7") [ ordereddict ]);
-+    ++ lib.optionals (pythonOlder "3.4") [ enum34 pathlib ];
- 
+     ++ lib.optionals (pythonOlder "3.4") [ enum34 pathlib ];
+@@ -27,14 +27,11 @@ buildPythonPackage rec {
    # Test suite is broken.
    # See https://github.com/Kronuz/pyScss/issues/415
+   doCheck = false;
+-  checkPhase = ''
+-    py.test
+-  '';
+ 
+   meta = with lib; {
+     description = "A Scss compiler for Python";
+     homepage = "https://pyscss.readthedocs.org/en/latest/";
+     license = licenses.mit;
++    maintainers = with maintainers; [ ];
+   };
+-
+ }
