@@ -1,38 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] acme-sh: 3.0.2 -> 3.0.4
-Date: Sat, 28 May 2022 15:12:50 +0000
-Message-ID: <175145.patch.68927c1418a4@nixpkgs.nixlore.dev>
-In-Reply-To: <175145@nixpkgs.nixlore.dev>
-References: <175145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopls: 0.8.3 -> 0.8.4
+Date: Sat, 28 May 2022 15:12:59 +0000
+Message-ID: <175109.merged.1653750779@nixpkgs.nixlore.dev>
+In-Reply-To: <175109@nixpkgs.nixlore.dev>
+References: <175109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175145/commits/68927c1418a4b6408f2b62d8f7013665ae535ca4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175109
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/acme-sh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/admin/acme-sh/default.nix b/pkgs/tools/admin/acme-sh/default.nix
-index 5c78b0ee212b..4a2864f04d92 100644
---- a/pkgs/tools/admin/acme-sh/default.nix
-+++ b/pkgs/tools/admin/acme-sh/default.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "acme.sh";
--  version = "3.0.2";
-+  version = "3.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "acmesh-official";
-     repo = "acme.sh";
-     rev = version;
--    sha256 = "sha256-sv67XjNQ/+E7uF7IW+96BeOWm3uonMboehVtBh1l9/E=";
-+    sha256 = "sha256-PHxL48Gj6CJG4r3LXKQCU0KARmTu7DQrC29oLi7gvU8=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as fa66e6d444f37c80d973d75fd3e0d28e286d8ea4.
