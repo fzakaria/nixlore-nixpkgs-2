@@ -1,19 +1,15 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flask-silk: add 'unstable' prefix to version
-Date: Sat, 28 May 2022 04:48:55 +0000
-Message-ID: <175046.r988347044@nixpkgs.nixlore.dev>
-In-Reply-To: <175046@nixpkgs.nixlore.dev>
-References: <175046@nixpkgs.nixlore.dev>
+Subject: Re: 22.05: nixops fails with "waiting for exclusive access to the Nix store for ca drvs "
+Date: Sat, 28 May 2022 05:06:34 +0000
+Message-ID: <174900.c1140175333@nixpkgs.nixlore.dev>
+In-Reply-To: <174900@nixpkgs.nixlore.dev>
+References: <174900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175046#pullrequestreview-988347044
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174900#issuecomment-1140175333
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Yes, please.
-
-Reviewed-by: omasanori <omasanori@users.noreply.github.com>
+Looks like a nixops bug, https://github.com/NixOS/nixops/issues/1520
