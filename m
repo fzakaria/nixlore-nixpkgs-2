@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgpool: 4.0.6 -> 4.3.2
-Date: Sat, 28 May 2022 18:47:15 +0000
-Message-ID: <175174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgpool: 4.0.6 -> 4.3.2
+Date: Sat, 28 May 2022 18:47:16 +0000
+Message-ID: <175174.patch.2dfcfcc1a907@nixpkgs.nixlore.dev>
+In-Reply-To: <175174@nixpkgs.nixlore.dev>
+References: <175174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175174/commits/2dfcfcc1a9070c4c246b8a5047aada2a52599494
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,61 @@ Content-Transfer-Encoding: 8bit
 Among other things fixes build against -fno-common toolchains.
 
 Changes: https://www.pgpool.net/docs/latest/en/html/release-4-3-2.html
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175174
-base-commit: 331e26b6ec8c39ac1da3d90dd346819995162737
+ pkgs/servers/sql/pgpool/default.nix  |  6 ++----
+ pkgs/servers/sql/pgpool/pgpool.patch | 23 -----------------------
+ 2 files changed, 2 insertions(+), 27 deletions(-)
+ delete mode 100644 pkgs/servers/sql/pgpool/pgpool.patch
+
+diff --git a/pkgs/servers/sql/pgpool/default.nix b/pkgs/servers/sql/pgpool/default.nix
+index 101f8163659e..f144348744a9 100644
+--- a/pkgs/servers/sql/pgpool/default.nix
++++ b/pkgs/servers/sql/pgpool/default.nix
+@@ -2,16 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pgpool-II";
+-  version = "4.0.6";
++  version = "4.3.2";
+ 
+   src = fetchurl {
+     name = "${pname}-${version}.tar.gz";
+     url = "http://www.pgpool.net/download.php?f=${pname}-${version}.tar.gz";
+-    sha256 = "0blmbqczyrgzykby2z3xzmhzd8kgij9izxv50n5cjn5azf7dn8g5";
++    sha256 = "02jg0c6k259i0r927dng9h0y58q965swshg2c9mzqhazcdiga5ap";
+   };
+ 
+-  patches = [ ./pgpool.patch ];
+-
+   buildInputs = [ postgresql openssl pam libmemcached ];
+ 
+   configureFlags = [
+diff --git a/pkgs/servers/sql/pgpool/pgpool.patch b/pkgs/servers/sql/pgpool/pgpool.patch
+deleted file mode 100644
+index 7c9d92a88bf7..000000000000
+--- a/pkgs/servers/sql/pgpool/pgpool.patch
++++ /dev/null
+@@ -1,23 +0,0 @@
+-diff --git a/src/main/main.c b/src/main/main.c
+-index eec3c3e4..4169112b 100644
+---- a/src/main/main.c
+-+++ b/src/main/main.c
+-@@ -337,10 +337,14 @@ main(int argc, char **argv)
+- 		char		dirnamebuf[POOLMAXPATHLEN + 1];
+- 		char	   *dirp;
+- 
+--		strlcpy(dirnamebuf, conf_file, sizeof(dirnamebuf));
+--		dirp = dirname(dirnamebuf);
+--		snprintf(pool_passwd, sizeof(pool_passwd), "%s/%s",
+--				 dirp, pool_config->pool_passwd);
+-+		if (pool_config->pool_passwd[0] != '/') {
+-+			strlcpy(dirnamebuf, conf_file, sizeof(dirnamebuf));
+-+			dirp = dirname(dirnamebuf);
+-+			snprintf(pool_passwd, sizeof(pool_passwd), "%s/%s",
+-+					 dirp, pool_config->pool_passwd);
+-+		} else
+-+			strlcpy(pool_passwd, pool_config->pool_passwd,
+-+				 sizeof(pool_passwd));
+- 		pool_init_pool_passwd(pool_passwd, POOL_PASSWD_R);
+- 	}
+- 
