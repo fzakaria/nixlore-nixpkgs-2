@@ -1,16 +1,22 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-22.05] xkcd-font: fix build
-Date: Sat, 28 May 2022 14:00:49 +0000
-Message-ID: <175043.c1140270753@nixpkgs.nixlore.dev>
-In-Reply-To: <175043@nixpkgs.nixlore.dev>
-References: <175043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: add withDefaultFonts argument
+Date: Sat, 28 May 2022 14:26:01 +0000
+Message-ID: <174950.rc884141502@nixpkgs.nixlore.dev>
+In-Reply-To: <174950.rc883996431@nixpkgs.nixlore.dev>
+References: <174950@nixpkgs.nixlore.dev> <174950.rc883996431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175043#issuecomment-1140270753
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174950#discussion_r884141502
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/172160
-ping @NixOS/nixos-release-managers
+> diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+> @@ -3,6 +3,7 @@
+>  , glib, gtk3, gnome, gsettings-desktop-schemas, gn, fetchgit
+>  , libva, pipewire, wayland
+>  , gcc, nspr, nss, runCommand
+> +, fontconfig, roboto, twitter-color-emoji, makeFontsConf
+
+@MatthewCroughan because I was doing golden tests of screenshots that included emoji.
