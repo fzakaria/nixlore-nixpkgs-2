@@ -1,39 +1,139 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.spacy-transformers: relax transformers constraint
-Date: Sat, 28 May 2022 08:47:35 +0000
-Message-ID: <175086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.transformers: add optional-dependencies
+Date: Sat, 28 May 2022 08:47:36 +0000
+Message-ID: <175086.patch.b665beb911bf@nixpkgs.nixlore.dev>
+In-Reply-To: <175086@nixpkgs.nixlore.dev>
+References: <175086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175086/commits/b665beb911bf98993463013018d9a81ad5b728a5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175086
-base-commit: 958bf609b7e10129502c27b15d52f2cd96caeb31
+ .../python-modules/transformers/default.nix   | 73 +++++++++++++++----
+ 1 file changed, 58 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
+index 1716cd44f8df..adef7a19afcf 100644
+--- a/pkgs/development/python-modules/transformers/default.nix
++++ b/pkgs/development/python-modules/transformers/default.nix
+@@ -1,5 +1,5 @@
+-{ buildPythonPackage
+-, lib
++{ lib
++, buildPythonPackage
+ , fetchFromGitHub
+ , pythonOlder
+ , cookiecutter
+@@ -10,9 +10,14 @@
+ , requests
+ , numpy
+ , packaging
++, tensorflow
++, sagemaker
++, ftfy
+ , protobuf
++, scikit-learn
++, pillow
+ , pyyaml
+-, sacremoses
++, torch
+ , tokenizers
+ , tqdm
+ }:
+@@ -20,42 +25,80 @@
+ buildPythonPackage rec {
+   pname = "transformers";
+   version = "4.19.2";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "huggingface";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-9r/1vW7Rhv9+Swxdzu5PTnlQlT8ofJeZamHf5X4ql8w=";
++    hash = "sha256-9r/1vW7Rhv9+Swxdzu5PTnlQlT8ofJeZamHf5X4ql8w=";
+   };
+ 
+-  nativeBuildInputs = [ packaging ];
+-
+   propagatedBuildInputs = [
+-    cookiecutter
+     filelock
+     huggingface-hub
+     numpy
+     protobuf
++    packaging
+     pyyaml
+     regex
+     requests
+-    sacremoses
+     tokenizers
+     tqdm
+-  ] ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
++  ] ++ lib.optionals (pythonOlder "3.8") [
++    importlib-metadata
++  ];
++
++  passthru.optional-dependencies = {
++    ja = [
++      # fugashi
++      # ipadic
++      # unidic_lite
++      # unidic
++    ];
++    sklearn = [
++      scikit-learn
++    ];
++    tf = [
++      tensorflow
++      # onnxconverter-common
++      # tf2onnx
++    ];
++    torch = [
++      torch
++    ];
++    tokenizers = [
++      tokenizers
++    ];
++    modelcreation = [
++      cookiecutter
++    ];
++    sagemaker = [
++      sagemaker
++    ];
++    ftfy = [ ftfy ];
++    onnx = [
++      # onnxconverter-common
++      # tf2onnx
++    ];
++    vision = [
++      pillow
++    ];
++  };
++
+ 
+   # Many tests require internet access.
+   doCheck = false;
+ 
+-  postPatch = ''
+-    sed -ri 's/tokenizers[=>]=[^"]+/tokenizers/g' setup.py src/transformers/dependency_versions_table.py
+-  '';
+-
+-  pythonImportsCheck = [ "transformers" ];
++  pythonImportsCheck = [
++    "transformers"
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/huggingface/transformers";
+-    description = "State-of-the-art Natural Language Processing for TensorFlow 2.0 and PyTorch";
++    description = "Natural Language Processing for TensorFlow 2.0 and PyTorch";
+     changelog = "https://github.com/huggingface/transformers/releases/tag/v${version}";
+     license = licenses.asl20;
+     platforms = platforms.unix;
