@@ -1,34 +1,53 @@
-From: "Chuang Zhu" <git@chuang.cz>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] qtbase: use -pthread instead of -lpthread
-Date: Sat, 28 May 2022 15:31:01 +0000
-Message-ID: <175150.patch.235c1c17662b@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] ncurses: 6.3 -> 6.3-p20220507
+Date: Sat, 28 May 2022 15:31:02 +0000
+Message-ID: <175150.patch.be09e32117d5@nixpkgs.nixlore.dev>
 In-Reply-To: <175150@nixpkgs.nixlore.dev>
 References: <175150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175150/commits/235c1c17662bca229537a560b79bd33b5fd3131b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175150/commits/be09e32117d51bae9f05951fbd69c3c530aa03ad
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes "undefined reference to `__atomic_*'" errors when building
-qt5.qtdeclarative on riscv64-linux.
----
- pkgs/development/libraries/qt-5/modules/qtbase.nix | 3 +++
- 1 file changed, 3 insertions(+)
+The main reason to pick intermediate patchset is to pull upstream
+fix for CVE-2022-29458.
 
-diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-index c3da951ca523..ba5f959ea441 100644
---- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-@@ -116,6 +116,9 @@ stdenv.mkDerivation {
-     sed -i '/PATHS.*NO_DEFAULT_PATH/ d' src/corelib/Qt5CoreMacros.cmake
-     sed -i 's/NO_DEFAULT_PATH//' src/gui/Qt5GuiConfigExtras.cmake.in
-     sed -i '/PATHS.*NO_DEFAULT_PATH/ d' mkspecs/features/data/cmake/Qt5BasicConfig.cmake.in
-+
-+    # https://bugs.gentoo.org/803470
-+    sed -i 's/-lpthread/-pthread/' mkspecs/common/linux.conf src/corelib/configure.json
-   '' + lib.optionalString (compareVersion "5.15.0" >= 0) ''
-     patchShebangs ./bin
-   '' + (
+Changes: https://github.com/mirror/ncurses/blob/master/NEWS (since 6.3 release)
+---
+ pkgs/development/libraries/ncurses/default.nix | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+index 2740b95986c9..72d64854238f 100644
+--- a/pkgs/development/libraries/ncurses/default.nix
++++ b/pkgs/development/libraries/ncurses/default.nix
+@@ -11,18 +11,16 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  # Note the revision needs to be adjusted.
+-  version = "6.3";
++  ver = "6.3";
++  # We pick fresh intermediate release to get a fix for CVE-2022-29458
++  # which was fixed in 20220416 patchset.
++  patchver = "20220507";
++  version = "${ver}-p${patchver}";
+   pname = "ncurses" + lib.optionalString (abiVersion == "5") "-abi5-compat";
+ 
+-  # We cannot use fetchFromGitHub (which calls fetchzip)
+-  # because we need to be able to use fetchurlBoot.
+-  src = let
+-    # Note the version needs to be adjusted.
+-    rev = "v${version}";
+-  in fetchurl {
+-    url = "https://github.com/mirror/ncurses/archive/${rev}.tar.gz";
+-    sha256 = "1mawdjhzl2na2j0dylwc37f5w95rhgyvlwnfhww5rz2r7fgkvayv";
++  src = fetchurl {
++    url = "https://invisible-island.net/archives/ncurses/current/ncurses-${ver}-${patchver}.tgz";
++    sha256 = "02y4n4my5qqhw3fdhdjv1zc9xpyglzlzmzjwq2zcwbwv738255ja";
+   };
+ 
+   outputs = [ "out" "dev" "man" ];
