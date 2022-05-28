@@ -1,12 +1,12 @@
 From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/58] rss-glx: stdenv -> gcc10Stdenv
-Date: Sat, 28 May 2022 19:06:30 +0000
-Message-ID: <175177.patch.91ef8a2d4e98@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/58] sonic-lineup: stdenv -> gcc10Stdenv
+Date: Sat, 28 May 2022 19:06:31 +0000
+Message-ID: <175177.patch.b9af2b5afded@nixpkgs.nixlore.dev>
 In-Reply-To: <175177@nixpkgs.nixlore.dev>
 References: <175177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175177/commits/91ef8a2d4e980be9bb4b6d2598b985fadb951655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175177/commits/b9af2b5afded6f97f1c77e988fd759337e6935b0
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c9004a45a700..897afa6c5826 100644
+index 897afa6c5826..8ca162b866bd 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -34526,7 +34526,7 @@ with pkgs;
-     stdenv = gccStdenv;
-   };
+@@ -29686,7 +29686,7 @@ with pkgs;
  
--  rss-glx = callPackage ../misc/screensavers/rss-glx { };
-+  rss-glx = callPackage ../misc/screensavers/rss-glx { stdenv = gcc10StdenvCompat; };
+   socialscan = with python3.pkgs; toPythonApplication socialscan;
  
-   run-scaled = callPackage ../tools/X11/run-scaled { };
+-  sonic-lineup = libsForQt5.callPackage ../applications/audio/sonic-lineup { };
++  sonic-lineup = libsForQt5.callPackage ../applications/audio/sonic-lineup { stdenv = gcc10StdenvCompat; };
+ 
+   sonic-visualiser = libsForQt5.callPackage ../applications/audio/sonic-visualiser { };
  
