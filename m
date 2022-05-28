@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxctl: 1.25.0 -> 1.25.1
-Date: Sat, 28 May 2022 16:50:47 +0000
-Message-ID: <174659.merged.1653756647@nixpkgs.nixlore.dev>
-In-Reply-To: <174659@nixpkgs.nixlore.dev>
-References: <174659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] libreoffice: add update script and 7.2.5 -> 7.3.3
+Date: Sat, 28 May 2022 16:55:11 +0000
+Message-ID: <174578.c1140296690@nixpkgs.nixlore.dev>
+In-Reply-To: <174578@nixpkgs.nixlore.dev>
+References: <174578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174659
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174578#issuecomment-1140296690
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce961e6faf9ccd4952267d56ad29b738308182ab.
+@tricktron You just pinged over 150 people. Please don't do that. Since GitHub does not allow bulk-unsubscribing people from issue and in order to keep spamming them at a minimum, I am going to close this PR. Please open a new one.
