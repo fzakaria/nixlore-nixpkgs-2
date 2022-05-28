@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sigi: 3.3.0 -> 3.4.0
-Date: Sat, 28 May 2022 18:59:51 +0000
-Message-ID: <173132.c1140314506@nixpkgs.nixlore.dev>
-In-Reply-To: <173132@nixpkgs.nixlore.dev>
-References: <173132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-git: fix ingame editor missing perl
+Date: Sat, 28 May 2022 19:13:19 +0000
+Message-ID: <173245.r988548886@nixpkgs.nixlore.dev>
+In-Reply-To: <173245@nixpkgs.nixlore.dev>
+References: <173245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173132#issuecomment-1140314506
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173245#pullrequestreview-988548886
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #175176 for `release-22.05`.
+Approved.
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
