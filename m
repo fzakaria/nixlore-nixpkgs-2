@@ -1,43 +1,48 @@
-From: "bcc32" <bcc32@users.noreply.github.com>
+From: "Aaron L. Zeng" <me@bcc32.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] comby: 1.7.0 -> 1.7.1
-Date: Sat, 28 May 2022 23:14:07 +0000
-Message-ID: <175210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] comby: 1.7.0 -> 1.7.1
+Date: Sat, 28 May 2022 23:14:08 +0000
+Message-ID: <175210.patch.e9a407161256@nixpkgs.nixlore.dev>
+In-Reply-To: <175210@nixpkgs.nixlore.dev>
+References: <175210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175210/commits/e9a407161256e3a958ef78345bf749ed228b6d5d
 X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Release notes on GitHub](https://github.com/comby-tools/comby/releases/tag/1.7.1)
-
-> Fixes JSON output of -json-lines which previously emitted double-escaped values like \\n instead of \n
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175210
-base-commit: 7902057a527586005bc5ff56eb09dee787d9d87a
+ pkgs/development/tools/comby/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/comby/default.nix b/pkgs/development/tools/comby/default.nix
+index 9b77740979e5..cd3251841ad1 100644
+--- a/pkgs/development/tools/comby/default.nix
++++ b/pkgs/development/tools/comby/default.nix
+@@ -14,7 +14,7 @@ let
+   mkCombyPackage = { pname, extraBuildInputs ? [ ], extraNativeInputs ? [ ], preBuild ? "" }:
+     ocamlPackages.buildDunePackage rec {
+       inherit pname preBuild;
+-      version = "1.7.0";
++      version = "1.7.1";
+       useDune2 = true;
+       minimumOcamlVersion = "4.08.1";
+       doCheck = true;
+@@ -23,7 +23,7 @@ let
+         owner = "comby-tools";
+         repo = "comby";
+         rev = version;
+-        sha256 = "sha256-Y2RcYvJOSqppmxxG8IZ5GlFkXCOIQU+1jJZ6j+PBHC4";
++        sha256 = "0k60hj8wcrvrk0isr210vnalylkd63ria1kgz5n49inl7w1hfwpv";
+       };
+ 
+       nativeBuildInputs = [
+@@ -82,6 +82,7 @@ mkCombyPackage {
+     ocamlPackages.parany
+     ocamlPackages.conduit-lwt-unix
+     ocamlPackages.lwt_react
++    ocamlPackages.tar-unix
+     ocamlPackages.tls
+     combyKernel
+     combySemantic
