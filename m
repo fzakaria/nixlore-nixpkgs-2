@@ -1,18 +1,23 @@
 From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] magic-wormhole-rs: 0.3.0 -> 0.5.0
-Date: Sat, 28 May 2022 21:02:39 +0000
-Message-ID: <174626.c1140329242@nixpkgs.nixlore.dev>
-In-Reply-To: <174626@nixpkgs.nixlore.dev>
-References: <174626@nixpkgs.nixlore.dev>
+Date: Sat, 28 May 2022 21:03:08 +0000
+Message-ID: <174626.rc884178377@nixpkgs.nixlore.dev>
+In-Reply-To: <174626.rc883838480@nixpkgs.nixlore.dev>
+References: <174626@nixpkgs.nixlore.dev> <174626.rc883838480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174626#issuecomment-1140329242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174626#discussion_r884178377
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please also add the alias like in #174628. I think that the full name will making it easier to find the package via the search (especially since we don't really have a tagging system), but people that know the application are likely to just try `nix-shell -p wormhole-rs` given that this is the binary name.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27937,7 +27937,9 @@ with pkgs;
+>  
+>    magic-wormhole = with python3Packages; toPythonApplication magic-wormhole;
+>  
+> -  magic-wormhole-rs = callPackage ../tools/networking/magic-wormhole-rs/default.nix { };
+> +  magic-wormhole-rs = callPackage ../tools/networking/magic-wormhole-rs/default.nix {
 
-I think we should be looking at the name of the package in other repositories, but not at the name of the binary itself.
-For this package, we don't have enough statistics yet (https://repology.org/project/magic-wormhole-rs/versions). So I would suggest postponing this proposal, maybe?
+Done, thanks!
