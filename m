@@ -1,71 +1,84 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python310Packages.incremental: adopt, add tests, fix dependencies
-Date: Sat, 28 May 2022 15:31:05 +0000
-Message-ID: <175150.patch.304eb995a7a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python310Packages.automat: adopt, run tests
+Date: Sat, 28 May 2022 15:31:06 +0000
+Message-ID: <175150.patch.6596ccf4471a@nixpkgs.nixlore.dev>
 In-Reply-To: <175150@nixpkgs.nixlore.dev>
 References: <175150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175150/commits/304eb995a7a4936c113ccd5a2300c9db0bcf77ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175150/commits/6596ccf4471abc8c746190a34a2da6d6c0658c63
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/incremental/default.nix    | 36 ++++++++++++++++---
- 1 file changed, 31 insertions(+), 5 deletions(-)
+ .../python-modules/automat/default.nix        | 46 ++++++++++++++-----
+ 1 file changed, 35 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/incremental/default.nix b/pkgs/development/python-modules/incremental/default.nix
-index b79ba4b7db2e..55123163dbf5 100644
---- a/pkgs/development/python-modules/incremental/default.nix
-+++ b/pkgs/development/python-modules/incremental/default.nix
-@@ -1,6 +1,11 @@
--{ lib, buildPythonPackage, fetchPypi }:
+diff --git a/pkgs/development/python-modules/automat/default.nix b/pkgs/development/python-modules/automat/default.nix
+index ce7566deb30d..bb7525d8859a 100644
+--- a/pkgs/development/python-modules/automat/default.nix
++++ b/pkgs/development/python-modules/automat/default.nix
+@@ -1,26 +1,50 @@
+-{ lib, buildPythonPackage, fetchPypi,
+-  m2r, setuptools-scm, six, attrs }:
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, click
-+, twisted
++, attrs
++, m2r
++, pytest-benchmark
++, pytestCheckHook
++, setuptools-scm
++, six
 +}:
  
 -buildPythonPackage rec {
-+let incremental = buildPythonPackage rec {
-   pname = "incremental";
-   version = "21.3.0";
++let automat = buildPythonPackage rec {
+   version = "20.2.0";
+-  pname = "Automat";
++  pname = "automat";
  
-@@ -9,10 +14,31 @@ buildPythonPackage rec {
-     sha256 = "02f5de5aff48f6b9f665d99d48bfc7ec03b6e3943210de7cfc88856d755d6f57";
+   src = fetchPypi {
+-    inherit pname version;
++    pname = "Automat";
++    inherit version;
+     sha256 = "7979803c74610e11ef0c0d68a2942b152df52da55336e0c9d58daf1831cbdf33";
    };
  
+-  buildInputs = [ m2r setuptools-scm ];
+-  propagatedBuildInputs = [ six attrs ];
++  nativeBuildInputs = [
++    m2r
++    setuptools-scm
++  ];
+ 
+-  # Some tests require twisetd, but twisted requires Automat to build.
+-  # this creates a circular dependency.
 +  propagatedBuildInputs = [
-+    click
++    six
++    attrs
++  ];
++
++  checkInputs = [
++    pytest-benchmark
++    pytestCheckHook
 +  ];
 +
 +  # escape infinite recursion with twisted
-+  doCheck = false;
-+
-+  checkInputs = [
-+    twisted
-+  ];
-+
-+  checkPhase = ''
-+    trial incremental
-+  '';
-+
+   doCheck = false;
+ 
 +  passthru.tests = {
-+    check = incremental.overridePythonAttrs (_: { doCheck = true; });
++    check = automat.overridePythonAttrs (_: { doCheck = true; });
 +  };
 +
-+  pythonImportsCheck = [ "incremental" ];
-+
    meta = with lib; {
--    homepage = "https://github.com/twisted/treq";
-+    homepage = "https://github.com/twisted/incremental";
-     description = "Incremental is a small library that versions your Python projects";
+     homepage = "https://github.com/glyph/Automat";
+     description = "Self-service finite-state machines for the programmer on the go";
      license = licenses.mit;
--    maintainers = with maintainers; [ ];
+-    maintainers = [ ];
 +    maintainers = with maintainers; [ SuperSandro2000 ];
    };
 -}
-+}; in incremental
++}; in automat
