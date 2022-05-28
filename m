@@ -1,20 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 213 -> 214
-Date: Sat, 28 May 2022 17:52:16 +0000
-Message-ID: <175057.c1140304913@nixpkgs.nixlore.dev>
-In-Reply-To: <175057@nixpkgs.nixlore.dev>
-References: <175057@nixpkgs.nixlore.dev>
+Subject: Re: Doc: HTML <kbd> Tag not supported
+Date: Sat, 28 May 2022 17:53:23 +0000
+Message-ID: <175126.c1140305094@nixpkgs.nixlore.dev>
+In-Reply-To: <175126@nixpkgs.nixlore.dev>
+References: <175126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175057#issuecomment-1140304913
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175126#issuecomment-1140305094
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 175057` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+The error is resolved. Now only design is needed to apply.
 
-  2 packages marked as broken and skipped:
+It can be as simple as this: https://www.samanthaming.com/tidbits/77-html-kbd-tag/#styling
 
-- diffoscope
-- diffoscopeMinimal
+I like how Github and StackOverflow render it. But it should fit the doc style.
