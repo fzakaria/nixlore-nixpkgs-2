@@ -1,42 +1,20 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eksctl: 0.98.0 -> 0.99.0
-Date: Sat, 28 May 2022 05:41:21 +0000
-Message-ID: <175075.patch.d0635186fe05@nixpkgs.nixlore.dev>
-In-Reply-To: <175075@nixpkgs.nixlore.dev>
-References: <175075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] packer: 1.8.0 -> 1.8.1
+Date: Sat, 28 May 2022 06:52:54 +0000
+Message-ID: <175076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175075/commits/d0635186fe059a40d1155182bfd33ca0f265c40c
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175076
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/eksctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #175026.
 
-diff --git a/pkgs/tools/admin/eksctl/default.nix b/pkgs/tools/admin/eksctl/default.nix
-index cbc2f4c900f2..cc2cffa82b2a 100644
---- a/pkgs/tools/admin/eksctl/default.nix
-+++ b/pkgs/tools/admin/eksctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "eksctl";
--  version = "0.98.0";
-+  version = "0.99.0";
- 
-   src = fetchFromGitHub {
-     owner = "weaveworks";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-9X7rk8+OSBZME9MsKQiTUVws+QaNSXZrVsZSXTSh4+I=";
-+    sha256 = "sha256-J2d3Uyc/gYciQaZJnOw0piO90ixtqgdnC0gprIoWmvs=";
-   };
- 
--  vendorSha256 = "sha256-YdXgfwQaYu/0V/ZO9lfusDdZBh1h26+DsA1HUODsKzU=";
-+  vendorSha256 = "sha256-sRtFfJ7umVK8ruCpZ7TcTVcY9gr3Fldcf3KEdmbgkX4=";
- 
-   doCheck = false;
- 
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175076
+base-commit: 71be98ead1690ecd54c133b6e179bdf360db0cb1
