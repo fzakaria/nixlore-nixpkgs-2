@@ -1,15 +1,22 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elliptic_curves: 0.8 -> 0.8.1
-Date: Sat, 28 May 2022 23:09:03 +0000
-Message-ID: <175030.c1140341539@nixpkgs.nixlore.dev>
-In-Reply-To: <175030@nixpkgs.nixlore.dev>
-References: <175030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irpf: 2022-1.5 -> 2022-1.6
+Date: Sat, 28 May 2022 23:52:48 +0000
+Message-ID: <174993.c1140345206@nixpkgs.nixlore.dev>
+In-Reply-To: <174993@nixpkgs.nixlore.dev>
+References: <174993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175030#issuecomment-1140341539
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174993#issuecomment-1140345206
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, the failures are https://trac.sagemath.org/ticket/33230 and https://trac.sagemath.org/ticket/28296. Thanks for merging!
+> You're on fire! Thank you for the bump. I tested the basic functionality of the app and it works just fine.
+> 
+> Result of `nixpkgs-review pr 174993` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> 
+> 1 package built:
+> * irpf
+
+Thanks! I call this "leave IRPF for the last minute" :P
