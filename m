@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nmrpflash: init at 0.9.16
-Date: Fri, 27 May 2022 23:23:17 +0000
-Message-ID: <167028.rc884027941@nixpkgs.nixlore.dev>
-In-Reply-To: <167028.patch.9d792ec3afb0@nixpkgs.nixlore.dev>
-References: <167028@nixpkgs.nixlore.dev> <167028.patch.9d792ec3afb0@nixpkgs.nixlore.dev>
+Date: Sat, 28 May 2022 13:24:38 +0000
+Message-ID: <167028.rc884134890@nixpkgs.nixlore.dev>
+In-Reply-To: <167028.rc884027726@nixpkgs.nixlore.dev>
+References: <167028@nixpkgs.nixlore.dev> <167028.rc884027726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167028#discussion_r884027941
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167028#discussion_r884134890
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/embedded/nmrpflash/default.nix b/pkgs/development/embedded/nmrpflash/default.nix
 > @@ -0,0 +1,37 @@
 > [...]
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    make install
-> +  '';
+> +  src = fetchFromGitHub {
+> +    owner  = "jclehner";
+> +    repo   = "nmrpflash";
+> +    rev    = "v${version}";
+> +    sha256 = "sha256-0nqdbXf1syUe7o5hoNIKLruKxkNaUsGolfZzoQY15j4==";
+> +  };
 > +
-> +  meta = with lib; {
-> +    description = "Netgear Unbrick Utility";
-> +    homepage = src.meta.homepage;
+> +  nativeBuildInputs = [ git pkg-config ];
 
-```suggestion
-    homepage = "https://github.com/jclehner/nmrpflash";
-```
+The Makefile uses it to determine the version code.
