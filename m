@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/doc: improve install instructions
-Date: Sat, 28 May 2022 17:20:42 +0000
-Message-ID: <175128.rc884158648@nixpkgs.nixlore.dev>
-In-Reply-To: <175128.patch.f701bd59860f@nixpkgs.nixlore.dev>
-References: <175128@nixpkgs.nixlore.dev> <175128.patch.f701bd59860f@nixpkgs.nixlore.dev>
+Date: Sat, 28 May 2022 17:41:08 +0000
+Message-ID: <175128.rc884160574@nixpkgs.nixlore.dev>
+In-Reply-To: <175128.rc884158648@nixpkgs.nixlore.dev>
+References: <175128@nixpkgs.nixlore.dev> <175128.rc884158648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175128#discussion_r884158648
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175128#discussion_r884160574
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,9 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -### Networking in the installer {#sec-installation-booting-networking}
 > +### Networking in the installer {#sec-installation-manual-networking}
 
-Maybe also preserve the old anchor to keep external links working:
-```suggestion
-### Networking in the installer {#sec-installation-manual-networking}
-[]{#sec-installation-booting-networking} <!-- legacy anchor -->
-
-```
+I thought about that. Thanks for showing how to do it.
