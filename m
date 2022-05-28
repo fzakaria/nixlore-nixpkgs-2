@@ -1,26 +1,21 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.nautilus: 42.1.1 -> 42.2
-Date: Sat, 28 May 2022 09:11:20 +0000
-Message-ID: <175071.c1140218627@nixpkgs.nixlore.dev>
-In-Reply-To: <175071@nixpkgs.nixlore.dev>
-References: <175071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pysqueezebox: 0.5.5 -> 0.6.0
+Date: Sat, 28 May 2022 09:12:26 +0000
+Message-ID: <175064.c1140218817@nixpkgs.nixlore.dev>
+In-Reply-To: <175064@nixpkgs.nixlore.dev>
+References: <175064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175071#issuecomment-1140218627
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175064#issuecomment-1140218817
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/nautilus/-/compare/42.1.1...42.2
+Result of `nixpkgs-review pr 175064` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-Major changes in 42.2
-=====================
-* Close broken link message dialog on response (António Fernandes)
-* Fix crash when opening new window from pathbar (Corey Berla)
-* Fix remote filesystem check (Corey Berla)
-* Translation updates (GNOME Translation Project contributors)
-```
+  3 packages built:
 
-Changes look fine.
+- home-assistant-component-tests.squeezebox
+- python310Packages.pysqueezebox
+- python39Packages.pysqueezebox
