@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jhillyerd" <jhillyerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.xfce4-terminal: 1.0.3 -> 1.0.4
-Date: Sat, 28 May 2022 13:58:25 +0000
-Message-ID: <174197.c1140270251@nixpkgs.nixlore.dev>
-In-Reply-To: <174197@nixpkgs.nixlore.dev>
-References: <174197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chezmoi: 2.15.2 -> 2.16.0
+Date: Sat, 28 May 2022 15:30:14 +0000
+Message-ID: <174478.r988531990@nixpkgs.nixlore.dev>
+In-Reply-To: <174478@nixpkgs.nixlore.dev>
+References: <174478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174197#issuecomment-1140270251
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174478#pullrequestreview-988531990
+X-GitHub-Login: jhillyerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #175131 for `release-22.05`.
+Approved.
+
+Reviewed-by: jhillyerd <jhillyerd@users.noreply.github.com>
