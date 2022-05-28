@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monado: 21.0.0 -> unstable-2022-05-28
-Date: Sat, 28 May 2022 17:20:21 +0000
-Message-ID: <173907.c1140300610@nixpkgs.nixlore.dev>
-In-Reply-To: <173907@nixpkgs.nixlore.dev>
-References: <173907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/os-prober: fix
+Date: Sat, 28 May 2022 18:35:30 +0000
+Message-ID: <173919.r988546735@nixpkgs.nixlore.dev>
+In-Reply-To: <173919@nixpkgs.nixlore.dev>
+References: <173919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173907#issuecomment-1140300610
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173919#pullrequestreview-988546735
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/514
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
