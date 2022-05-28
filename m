@@ -1,17 +1,27 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: add option to disable systemd support
-Date: Sat, 28 May 2022 17:54:27 +0000
-Message-ID: <174774.c1140305221@nixpkgs.nixlore.dev>
-In-Reply-To: <174774@nixpkgs.nixlore.dev>
-References: <174774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powershell: add maintainer script getHashes
+Date: Sat, 28 May 2022 18:57:58 +0000
+Message-ID: <174765.rc884167422@nixpkgs.nixlore.dev>
+In-Reply-To: <174765.rc884146529@nixpkgs.nixlore.dev>
+References: <174765@nixpkgs.nixlore.dev> <174765.rc884146529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174774#issuecomment-1140305221
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174765#discussion_r884167422
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> also please target staging due to rebuild count
+> diff --git a/pkgs/shells/powershell/getHashes.sh b/pkgs/shells/powershell/getHashes.sh
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +        hash=$(nix hash path $exDest)
+> +
+> +        output=""
+> +        output+=$'\n'"$plat $arch"
+> +        output+=$'\n'"$hash"
+> +        output+=$'\n\n\n'
+> +        echo "$output" >&2
 
-Yeah, this is unfortunate. The rebuild is only because of the additional whitespace in the `postInstall` hook.
+I removed it
