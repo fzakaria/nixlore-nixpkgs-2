@@ -1,19 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] authy: 2.1.0 -> 2.2.0
-Date: Sat, 28 May 2022 22:17:33 +0000
-Message-ID: <175206.c1140336874@nixpkgs.nixlore.dev>
-In-Reply-To: <175206@nixpkgs.nixlore.dev>
-References: <175206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] each: 0.1.3 -> 0.2.0
+Date: Sat, 28 May 2022 22:18:50 +0000
+Message-ID: <175203.merged.1653776330@nixpkgs.nixlore.dev>
+In-Reply-To: <175203@nixpkgs.nixlore.dev>
+References: <175203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175206#issuecomment-1140336874
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175203
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 175206` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- authy
+Merged into release-22.05 as d4efa1d822231620388881fa256b63f8e617c3d4.
