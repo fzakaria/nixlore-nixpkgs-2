@@ -1,23 +1,20 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/doc: improve install instructions
-Date: Sat, 28 May 2022 17:41:08 +0000
-Message-ID: <175128.rc884160574@nixpkgs.nixlore.dev>
-In-Reply-To: <175128.rc884158648@nixpkgs.nixlore.dev>
-References: <175128@nixpkgs.nixlore.dev> <175128.rc884158648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 213 -> 214
+Date: Sat, 28 May 2022 17:52:16 +0000
+Message-ID: <175057.c1140304913@nixpkgs.nixlore.dev>
+In-Reply-To: <175057@nixpkgs.nixlore.dev>
+References: <175057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175128#discussion_r884160574
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175057#issuecomment-1140304913
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
-> @@ -33,7 +60,7 @@ To install over a serial port connect with `115200n8` (e.g.
->  `picocom -b 115200 /dev/ttyUSB0`). When the bootloader lists boot
->  entries, select the serial console boot entry.
->  
-> -### Networking in the installer {#sec-installation-booting-networking}
-> +### Networking in the installer {#sec-installation-manual-networking}
+Result of `nixpkgs-review pr 175057` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I thought about that. Thanks for showing how to do it.
+  2 packages marked as broken and skipped:
+
+- diffoscope
+- diffoscopeMinimal
