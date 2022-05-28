@@ -1,43 +1,41 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] purple-xmpp-http-upload: unstable-2017-12-31 -> unstable-2021-11-04
-Date: Sat, 28 May 2022 20:08:44 +0000
-Message-ID: <175188.patch.07c26c77dc7e@nixpkgs.nixlore.dev>
-In-Reply-To: <175188@nixpkgs.nixlore.dev>
-References: <175188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] grafana-mimir: 2.0.0 -> 2.1.0
+Date: Sat, 28 May 2022 20:09:37 +0000
+Message-ID: <175189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175188/commits/07c26c77dc7ea2b354b31ce2c01e4681dada9bbe
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175189
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Among other things fixes build failure on upstream gcc-10:
+###### Description of changes
 
-    ld: /build/ccm9ItEU.o:/build/source/src/jabber_http_file_upload.h:19: multiple definition of
-      `HFUJabberStreamDataTable'; /build/cck7RLu0.o:/build/source/src/jabber_http_file_upload.h:19: first defined here
++ add a test
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../pidgin-plugins/purple-xmpp-http-upload/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-xmpp-http-upload/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-xmpp-http-upload/default.nix
-index cb450aa1bc33..c52082e06c90 100644
---- a/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-xmpp-http-upload/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-xmpp-http-upload/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation {
-   pname = "purple-xmpp-upload";
--  version = "unstable-2017-12-31";
-+  version = "unstable-2021-11-04";
- 
-   src = fetchFromGitHub {
-     owner = "Junker";
-     repo = "purple-xmpp-http-upload";
--    rev = "178096cbfc9df165c2dc1677666439969d212b37";
--    sha256 = "12l9rqlgb4i50xxrfnvwz9sqfk0d3c0m6l09mnvfixqi8illyvlp";
-+    rev = "f370b4a2c474c6fe4098d929d8b7c18aeba87b6b";
-+    sha256 = "0n05jybmibn44xb660p08vrrbanfsyjn17w1xm9gwl75fxxq8cdc";
-   };
- 
-   buildInputs = [ pidgin glib libxml2 ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/175189
+base-commit: 88a83de686743daa5f551a9c1d5dbabc442f356a
