@@ -1,58 +1,35 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] systemd: fix build platform shebang reference
-Date: Sat, 28 May 2022 15:31:38 +0000
-Message-ID: <175150.patch.5e2009d8942c@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python3Packages.pandas: skip test_rolling_var_numerical_issues
+Date: Sat, 28 May 2022 15:31:39 +0000
+Message-ID: <175150.patch.98ce308ab5fb@nixpkgs.nixlore.dev>
 In-Reply-To: <175150@nixpkgs.nixlore.dev>
 References: <175150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175150/commits/5e2009d8942ca408016085cf2aceb9e6b0b24d05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175150/commits/98ce308ab5fbd33701490cc28a1331dfae1de2bc
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-patchShebangs was writing a build platform bash shebang to
-systemd-update-helper, which ends up in the output. To fix this, this patch
-restricts patchShebangs to only run on certain directories.
-
-Also, remove a comment stating that patchShebangs will no longer be necessary
-after the next systemd release. This is not the case because /usr/bin/env
-doesn't exist within the sandbox and will still need to be patched.
+On amd64, it does not fail on nixpkgs by default, but does fail if you
+build everything with e.g. -march=haswell -mtune=haswell
 ---
- pkgs/os-specific/linux/systemd/default.nix | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/pandas/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 14d5e29c372a..cff6668aeb55 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -340,11 +340,12 @@ stdenv.mkDerivation {
-       exit 1
-     fi
-   ''
--  # Finally patch shebangs that might need patching.
--  # Should no longer be necessary with v251.
--  # https://github.com/systemd/systemd/pull/21749
-+  # Finally, patch shebangs in scripts used at build time. This must not patch
-+  # scripts that will end up in the output, to avoid build platform references
-+  # when cross-compiling.
-   + ''
--    patchShebangs .
-+    shopt -s extglob
-+    patchShebangs tools test src/!(rpm)
-   '';
- 
-   outputs = [ "out" "man" "dev" ];
-@@ -603,11 +604,6 @@ stdenv.mkDerivation {
-       ${lib.concatStringsSep "\n" (lib.flatten (map mkSubstitute binaryReplacements))}
-       ${lib.concatMapStringsSep "\n" mkEnsureSubstituted binaryReplacements}
- 
--
--      for dir in tools src/resolve test src/test src/shared; do
--        patchShebangs $dir
--      done
--
-       substituteInPlace src/libsystemd/sd-journal/catalog.c \
-         --replace /usr/lib/systemd/catalog/ $out/lib/systemd/catalog/
-     '';
+diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
+index 54ad2eaf724f..dad1d4499ef7 100644
+--- a/pkgs/development/python-modules/pandas/default.nix
++++ b/pkgs/development/python-modules/pandas/default.nix
+@@ -90,6 +90,10 @@ buildPythonPackage rec {
+     "test_comparison_invalid"
+     # AssertionError: Regex pattern '"quotechar" must be string, not int'
+     "python-kwargs2"
++    # Tests for rounding errors and fails if we have better precision
++    # than expected, e.g. on amd64 with FMA or on arm64
++    # https://github.com/pandas-dev/pandas/issues/38921
++    "test_rolling_var_numerical_issues"
+   ] ++ lib.optionals stdenv.isDarwin [
+     "test_locale"
+     "test_clipboard"
