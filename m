@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cln: fix build on darwin
-Date: Fri, 27 May 2022 22:39:31 +0000
-Message-ID: <172921.c1140083987@nixpkgs.nixlore.dev>
-In-Reply-To: <172921@nixpkgs.nixlore.dev>
-References: <172921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nvidia-open: init at 515.43.04
+Date: Sat, 28 May 2022 02:37:06 +0000
+Message-ID: <172660.c1140147100@nixpkgs.nixlore.dev>
+In-Reply-To: <172660@nixpkgs.nixlore.dev>
+References: <172660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172921#issuecomment-1140083987
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172660#issuecomment-1140147100
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Propose we revert this because it doesn't _actually_ fix the problem and breaks darwin x86_64. This approach produces an empty output because it can't find any `Makefile` because autoconf/automake hasn't been run on the source. I'm also not sure what difference pulling the source from git would make.
-
-Interestingly, the author has made several commits to master in the last few days related to ARM assembly, so it's possible some combination of those applied as patches might help things. Could also look to see if there were a way to disable ARM assembly, because reading the commit messages it looks rather like a work in progress.
+Just noticed that with compressed firmware introduced in https://github.com/NixOS/nixpkgs/pull/172820, there's now an kernel null pointer dereference on boot from the nvidia kernel module. Full dmesg at https://pb.nichi.co/museum-true-area.
