@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] Revert "cln: fix build on darwin"
-Date: Sat, 28 May 2022 00:21:43 +0000
-Message-ID: <175049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "cln: fix build on darwin"
+Date: Sat, 28 May 2022 00:21:44 +0000
+Message-ID: <175027.c1140116200@nixpkgs.nixlore.dev>
+In-Reply-To: <175027@nixpkgs.nixlore.dev>
+References: <175027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175027#issuecomment-1140116200
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #175027.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/175049
-base-commit: 71be98ead1690ecd54c133b6e179bdf360db0cb1
+Successfully created backport PR #175049 for `release-22.05`.
