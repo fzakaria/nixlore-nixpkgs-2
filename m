@@ -1,75 +1,149 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "cab" <cab404@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/58] Fix packages broken by gcc 10->11 update
-Date: Sat, 28 May 2022 19:05:48 +0000
-Message-ID: <175177@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/58] pkgs: added gcc10StdenvCompat
+Date: Sat, 28 May 2022 19:05:49 +0000
+Message-ID: <175177.patch.8bdc1401a2a2@nixpkgs.nixlore.dev>
+In-Reply-To: <175177@nixpkgs.nixlore.dev>
+References: <175177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175177/commits/8bdc1401a2a22602c182f698ecf22a42a3c0fcbf
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Attempt to (automatically) fix all packages requiring gcc10Stdenv.
-
-Script:
-```
-#!/usr/bin/env nix-shell
-#!nix-shell -p jq moreutils -i bash
-
-export PATH=/home/balsoft/.local/share/cargo/bin:"$PATH"
-
-nixpkgs="${nixpkgs-/home/balsoft/projects/nixpkgs}"
-
-all_packages="$nixpkgs/pkgs/top-level/all-packages.nix"
-
-patchPackage() {
-    ( set -euo pipefail
-      initial="$(nix-editor $all_packages "$1")"
-      new="$(printf '%s' "$initial" | cut -d' ' -f1,2) { stdenv = gcc10StdenvCompat; $(printf '%s' "$initial" | tr '\n' ' ' | cut -d' ' -f4-)"
-      nix-editor "$all_packages" -v "$new" "$1" | sed '$ d' | sponge "$all_packages"
-    )
-}
-
-cd "$nixpkgs"
-
-for i in $(cat ~/oof.json | jq '.[]' -r | rev | cut -d. -f2- | rev | grep -v "\."); do
-    printf "%s" "$i"
-    patchPackage $i
-    if ! timeout --preserve-status 5 sh -c "nix-env --option system x86_64-linux -f $nixpkgs -qaP --xml --out-path --show-trace --meta || echo 1" > /dev/null; then
-        printf " : success!\n"
-        git add --all
-        git commit -m "$i: stdenv -> gcc10Stdenv" --no-gpg-sign
-    else
-        printf " : failure!\n"
-        git reset --hard HEAD
-    fi
-done
-```
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Many packages got broken by gcc10 -> 11 switch. This makes overriding
+broken libraries a bit easier.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175177
-base-commit: 956b1ccf51c255e30c35120aeaba379f1f7a6c7f
+ pkgs/top-level/all-packages.nix | 37 ++++++++++++++++-----------------
+ 1 file changed, 18 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cdfcf5ff5266..cb8874ba14ed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -992,7 +992,7 @@ with pkgs;
+ 
+   arc_unpacker = callPackage ../tools/archivers/arc_unpacker {
+     boost = boost16x; # checkPhase fails with Boost 1.77
+-    stdenv = if stdenv.cc.isGNU then gcc10Stdenv else stdenv;
++    stdenv = gcc10StdenvCompat;
+   };
+ 
+   adminer = callPackage ../servers/adminer { };
+@@ -2021,7 +2021,7 @@ with pkgs;
+   bonnmotion = callPackage ../development/tools/misc/bonnmotion { };
+ 
+   bonnie = callPackage ../tools/filesystems/bonnie {
+-    stdenv = if stdenv.cc.isGNU then gcc10Stdenv else stdenv;
++    stdenv = gcc10StdenvCompat;
+   };
+ 
+   botamusique = callPackage ../tools/audio/botamusique { };
+@@ -4967,7 +4967,7 @@ with pkgs;
+   createrepo_c = callPackage ../tools/package-management/createrepo_c { };
+ 
+   cromfs = callPackage ../tools/archivers/cromfs {
+-    stdenv = if stdenv.cc.isGNU then gcc10Stdenv else stdenv;
++    stdenv = gcc10StdenvCompat;
+   };
+ 
+   cron = callPackage ../tools/system/cron { };
+@@ -12568,6 +12568,8 @@ with pkgs;
+   gcc11Stdenv = overrideCC gccStdenv buildPackages.gcc11;
+   gcc12Stdenv = overrideCC gccStdenv buildPackages.gcc12;
+ 
++  gcc10StdenvCompat = if stdenv.cc.isGNU && lib.versions.major stdenv.cc.version == "11" then gcc10Stdenv else stdenv;
++
+   # This is not intended for use in nixpkgs but for providing a faster-running
+   # compiler to nixpkgs users by building gcc with reproducibility-breaking
+   # profile-guided optimizations
+@@ -14944,10 +14946,7 @@ with pkgs;
+     buildJdk = jdk11_headless;
+     buildJdkName = "java11";
+     runJdk = jdk11_headless;
+-    stdenv =
+-      if stdenv.cc.isClang then llvmPackages.stdenv
+-      else if stdenv.cc.isGNU then gcc10Stdenv
+-      else stdenv;
++    stdenv = if stdenv.cc.isClang then llvmPackages.stdenv else gcc10StdenvCompat;
+     bazel_self = bazel_4;
+   };
+ 
+@@ -16848,7 +16847,7 @@ with pkgs;
+   classads = callPackage ../development/libraries/classads { };
+ 
+   clfft = callPackage ../development/libraries/clfft {
+-    stdenv = if stdenv.cc.isGNU then gcc10Stdenv else stdenv;
++    stdenv = gcc10StdenvCompat;
+   };
+ 
+   clipp  = callPackage ../development/libraries/clipp { };
+@@ -25890,7 +25889,7 @@ with pkgs;
+   droopy = python3Packages.callPackage ../applications/networking/droopy { };
+ 
+   drumgizmo = callPackage ../applications/audio/drumgizmo {
+-    stdenv = if stdenv.cc.isGNU then gcc10Stdenv else stdenv;
++    stdenv = gcc10StdenvCompat;
+   };
+ 
+   dsf2flac = callPackage ../applications/audio/dsf2flac { };
+@@ -31613,16 +31612,16 @@ with pkgs;
+   cuyo = callPackage ../games/cuyo { };
+ 
+   deliantra-server = callPackage ../games/deliantra/server.nix {
+-    stdenv = if stdenv.cc.isGNU then gcc10Stdenv else stdenv;
++    stdenv = gcc10StdenvCompat;
+   };
+   deliantra-arch = callPackage ../games/deliantra/arch.nix {
+-    stdenv = if stdenv.cc.isGNU then gcc10Stdenv else stdenv;
++    stdenv = gcc10StdenvCompat;
+   };
+   deliantra-maps = callPackage ../games/deliantra/maps.nix {
+-    stdenv = if stdenv.cc.isGNU then gcc10Stdenv else stdenv;
++    stdenv = gcc10StdenvCompat;
+   };
+   deliantra-data = callPackage ../games/deliantra/data.nix {
+-    stdenv = if stdenv.cc.isGNU then gcc10Stdenv else stdenv;
++    stdenv = gcc10StdenvCompat;
+   };
+ 
+   ddnet = callPackage ../games/ddnet { };
+@@ -32739,23 +32738,23 @@ with pkgs;
+   };
+ 
+   bpp-core = callPackage ../development/libraries/science/biology/bpp-core {
+-    stdenv = if stdenv.cc.isGNU then gcc10Stdenv else stdenv;
++    stdenv = gcc10StdenvCompat;
+   };
+ 
+   bpp-phyl = callPackage ../development/libraries/science/biology/bpp-phyl {
+-    stdenv = if stdenv.cc.isGNU then gcc10Stdenv else stdenv;
++    stdenv = gcc10StdenvCompat;
+   };
+ 
+   bpp-popgen = callPackage ../development/libraries/science/biology/bpp-popgen {
+-    stdenv = if stdenv.cc.isGNU then gcc10Stdenv else stdenv;
++    stdenv = gcc10StdenvCompat;
+   };
+ 
+   bpp-seq = callPackage ../development/libraries/science/biology/bpp-seq {
+-    stdenv = if stdenv.cc.isGNU then gcc10Stdenv else stdenv;
++    stdenv = gcc10StdenvCompat;
+   };
+ 
+   bppsuite = callPackage ../applications/science/biology/bppsuite {
+-    stdenv = if stdenv.cc.isGNU then gcc10Stdenv else stdenv;
++    stdenv = gcc10StdenvCompat;
+   };
+ 
+   cd-hit = callPackage ../applications/science/biology/cd-hit {
+@@ -33232,7 +33231,7 @@ with pkgs;
+   alt-ergo = callPackage ../applications/science/logic/alt-ergo {};
+ 
+   aspino = callPackage ../applications/science/logic/aspino {
+-    stdenv = if stdenv.cc.isGNU then gcc10Stdenv else stdenv;
++    stdenv = gcc10StdenvCompat;
+   };
+ 
+   beluga = callPackage ../applications/science/logic/beluga {};
