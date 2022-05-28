@@ -1,29 +1,46 @@
-From: "ajs124" <git@ajs124.de>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] lvm2: 2.03.15 -> 2.03.16
-Date: Sat, 28 May 2022 15:32:13 +0000
-Message-ID: <175150.patch.f862ced024e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] libtermkey: fix cross-compilation
+Date: Sat, 28 May 2022 15:32:14 +0000
+Message-ID: <175150.patch.9608aebcca8f@nixpkgs.nixlore.dev>
 In-Reply-To: <175150@nixpkgs.nixlore.dev>
 References: <175150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175150/commits/f862ced024e8c033df755010b4cce3d718b99b79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175150/commits/9608aebcca8fa8f0424547f6e41c75fd9e0320fe
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/lvm2/2_03.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libtermkey/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/lvm2/2_03.nix b/pkgs/os-specific/linux/lvm2/2_03.nix
-index 73f1e9fbdeec..0cca51feab30 100644
---- a/pkgs/os-specific/linux/lvm2/2_03.nix
-+++ b/pkgs/os-specific/linux/lvm2/2_03.nix
-@@ -1,4 +1,4 @@
- import ./common.nix {
--  version = "2.03.15";
--  sha256 = "17n9xl01by7dcbjwjnr6b4rrkp2frz8hwnjl59svsyp13sjq6llk";
-+  version = "2.03.16";
-+  sha256 = "sha256-5mHs4VtdiNir45pMHh2y9D4YlvAZlIu5iw4V13doB4Y=";
- }
+diff --git a/pkgs/development/libraries/libtermkey/default.nix b/pkgs/development/libraries/libtermkey/default.nix
+index 9779ad6b9e5f..a96baf0d9f3e 100644
+--- a/pkgs/development/libraries/libtermkey/default.nix
++++ b/pkgs/development/libraries/libtermkey/default.nix
+@@ -2,7 +2,6 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libtermkey";
+-
+   version = "0.22";
+ 
+   src = fetchzip {
+@@ -10,12 +9,13 @@ stdenv.mkDerivation rec {
+     sha256 = "02dks6bj7n23lj005yq41azf95wh3hapmgc2lzyh12vigkjh67rg";
+   };
+ 
+-  makeFlags = [ "PREFIX=$(out)" ]
+-    ++ lib.optional stdenv.isDarwin "LIBTOOL=${libtool}/bin/libtool";
++  makeFlags = [ "PREFIX=$(out)" "LIBTOOL=${libtool}/bin/libtool" ];
+ 
+   nativeBuildInputs = [ libtool pkg-config ];
+   buildInputs = [ ncurses unibilium ];
+ 
++  strictDeps = true;
++
+   meta = with lib; {
+     description = "Terminal keypress reading library";
+     homepage = "http://www.leonerd.org.uk/code/libtermkey";
