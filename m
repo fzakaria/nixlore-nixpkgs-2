@@ -1,15 +1,26 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vial: 0.5.2 -> 0.6
-Date: Sat, 28 May 2022 11:07:25 +0000
-Message-ID: <175082.merged.1653736045@nixpkgs.nixlore.dev>
-In-Reply-To: <175082@nixpkgs.nixlore.dev>
-References: <175082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ookla-speedtest: support darwin
+Date: Sat, 28 May 2022 11:11:46 +0000
+Message-ID: <175106.rc884121236@nixpkgs.nixlore.dev>
+In-Reply-To: <175106.rc884119170@nixpkgs.nixlore.dev>
+References: <175106@nixpkgs.nixlore.dev> <175106.rc884119170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175082
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175106#discussion_r884121236
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 690dc4ed0b13c43a0a5e463e36199686f2797c8d.
+> diff --git a/pkgs/tools/networking/ookla-speedtest/default.nix b/pkgs/tools/networking/ookla-speedtest/default.nix
+> @@ -13,6 +13,11 @@ let
+>        url = "https://install.speedtest.net/app/cli/${pname}-${version}-linux-aarch64.tgz";
+>        sha256 = "sha256-J2pAhz/hw8okohWAwvxkqpLtNY/8bbYHGhPQOo1DH9k=";
+>      };
+> +    x86_64-darwin = fetchurl {
+> +      url = "https://install.speedtest.net/app/cli/${pname}-${version}.84-macosx-x86_64.tgz";
+> +      sha256 = "sha256-FT925OUCortHDH98O0uK+qUOuYuxHoYhb8sai5JnbpQ=";
+> +    };
+> +    aarch64-darwin = x86_64-darwin;
+
+That doesn't seem right. How is a single universal binary even possible?
