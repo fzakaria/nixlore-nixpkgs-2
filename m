@@ -1,40 +1,73 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] caf: 0.18.5 -> 0.18.6
-Date: Sat, 28 May 2022 15:35:21 +0000
-Message-ID: <175151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] caf: 0.18.5 -> 0.18.6
+Date: Sat, 28 May 2022 15:35:22 +0000
+Message-ID: <175151.patch.8c1d9e4a2c8c@nixpkgs.nixlore.dev>
+In-Reply-To: <175151@nixpkgs.nixlore.dev>
+References: <175151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175151/commits/8c1d9e4a2c8c1f90d867726b41c1708d82c2be1c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/actor-framework/actor-framework/releases/tag/0.18.6
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175151
-base-commit: c089d34c5700c5666d9644ae22c60af6b78a6cf2
+ pkgs/development/libraries/caf/default.nix | 23 ++++++++++++++++------
+ 1 file changed, 17 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/caf/default.nix b/pkgs/development/libraries/caf/default.nix
+index 045595a84fde..041761e3ae71 100644
+--- a/pkgs/development/libraries/caf/default.nix
++++ b/pkgs/development/libraries/caf/default.nix
+@@ -1,33 +1,44 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, openssl }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, openssl
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "actor-framework";
+-  version = "0.18.5";
++  version = "0.18.6";
+ 
+   src = fetchFromGitHub {
+     owner = "actor-framework";
+     repo = "actor-framework";
+     rev = version;
+-    sha256 = "04b4kjisb5wzq6pilh8xzbxn7qcjgppl8k65hfv0zi0ja8fyp1xk";
++    hash = "sha256-AW8AXX9t9vYv8tZvFJvrghmz6tZdfbX4hVc2QoBAvhQ=";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [
++    cmake
++  ];
+ 
+-  buildInputs = [ openssl ];
++  buildInputs = [
++    openssl
++  ];
+ 
+   cmakeFlags = [
+     "-DCAF_ENABLE_EXAMPLES:BOOL=OFF"
+   ];
+ 
+   doCheck = true;
++
+   checkTarget = "test";
++
+   preCheck = ''
+     export LD_LIBRARY_PATH=$PWD/libcaf_core:$PWD/libcaf_io
+     export DYLD_LIBRARY_PATH=$PWD/libcaf_core:$PWD/libcaf_io
+   '';
+ 
+   meta = with lib; {
+-    description = "An open source implementation of the actor model in C++";
++    description = "Implementation of the actor model";
+     homepage = "http://actor-framework.org/";
+     license = licenses.bsd3;
+     platforms = platforms.unix;
