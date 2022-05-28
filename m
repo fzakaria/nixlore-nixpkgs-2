@@ -1,31 +1,34 @@
 From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/58] dl-poly-classic-mpi: stdenv -> gcc10Stdenv
-Date: Sat, 28 May 2022 19:05:54 +0000
-Message-ID: <175177.patch.9882ffead490@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/58] dxx-rebirth: stdenv -> gcc10Stdenv
+Date: Sat, 28 May 2022 19:05:55 +0000
+Message-ID: <175177.patch.fd26c9493b7b@nixpkgs.nixlore.dev>
 In-Reply-To: <175177@nixpkgs.nixlore.dev>
 References: <175177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175177/commits/9882ffead490cfe93a6a41f22ebc01850b384073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175177/commits/fd26c9493b7b5312ed2db0925d3750e3ec72b7ed
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ba02feac2b75..7e36e22c85ef 100644
+index 7e36e22c85ef..51b1c68810f5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -33135,7 +33135,7 @@ with pkgs;
+@@ -31644,9 +31644,8 @@ with pkgs;
  
-   ### SCIENCE/MOLECULAR-DYNAMICS
+   dwarf-therapist = dwarf-fortress-packages.dwarf-therapist;
  
--  dl-poly-classic-mpi = callPackage ../applications/science/molecular-dynamics/dl-poly-classic { };
-+  dl-poly-classic-mpi = callPackage ../applications/science/molecular-dynamics/dl-poly-classic { stdenv = gcc10StdenvCompat; };
+-  dxx-rebirth = callPackage ../games/dxx-rebirth {
+-    physfs = physfs_2;
+-  };
++  dxx-rebirth = callPackage ../games/dxx-rebirth
++    { stdenv = gcc10StdenvCompat; physfs = physfs_2; };
  
-   lammps = callPackage ../applications/science/molecular-dynamics/lammps {
-     fftw = fftw;
+   inherit (callPackages ../games/dxx-rebirth/assets.nix { })
+     descent1-assets
