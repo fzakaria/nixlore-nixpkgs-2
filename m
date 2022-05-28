@@ -1,31 +1,34 @@
 From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/58] miniaudicle: stdenv -> gcc10Stdenv
-Date: Sat, 28 May 2022 19:06:12 +0000
-Message-ID: <175177.patch.43494af5eb40@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/58] mitscheme: stdenv -> gcc10Stdenv
+Date: Sat, 28 May 2022 19:06:13 +0000
+Message-ID: <175177.patch.7976cdf59e6a@nixpkgs.nixlore.dev>
 In-Reply-To: <175177@nixpkgs.nixlore.dev>
 References: <175177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175177/commits/43494af5eb40c7cde1e9aa99c0a74de05df0dcf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175177/commits/7976cdf59e6ab91cbab01c8c560847ff19e3772d
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 75bd44447af1..3978d2040cd8 100644
+index 3978d2040cd8..3b39514ecfce 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -28096,7 +28096,7 @@ with pkgs;
+@@ -13503,9 +13503,8 @@ with pkgs;
  
-   mikmod = callPackage ../applications/audio/mikmod { };
+   mint = callPackage ../development/compilers/mint { };
  
--  miniaudicle = callPackage ../applications/audio/miniaudicle { };
-+  miniaudicle = callPackage ../applications/audio/miniaudicle { stdenv = gcc10StdenvCompat; };
+-  mitscheme = callPackage ../development/compilers/mit-scheme {
+-    texLive = texlive.combine { inherit (texlive) scheme-small epsf texinfo; };
+-  };
++  mitscheme = callPackage ../development/compilers/mit-scheme
++    { stdenv = gcc10StdenvCompat; texLive = texlive.combine { inherit (texlive) scheme-small epsf texinfo; }; };
  
-   minicom = callPackage ../tools/misc/minicom { };
- 
+   mitschemeX11 = mitscheme.override {
+     enableX11 = true;
