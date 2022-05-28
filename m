@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyzmq: 22.3.0 -> 23.0.0
-Date: Sat, 28 May 2022 08:50:51 +0000
-Message-ID: <175003.c1140214844@nixpkgs.nixlore.dev>
-In-Reply-To: <175003@nixpkgs.nixlore.dev>
-References: <175003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: add withDefaultFonts argument
+Date: Sat, 28 May 2022 08:53:32 +0000
+Message-ID: <174950.rc884104402@nixpkgs.nixlore.dev>
+In-Reply-To: <174950.rc883996431@nixpkgs.nixlore.dev>
+References: <174950@nixpkgs.nixlore.dev> <174950.rc883996431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175003#issuecomment-1140214844
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174950#discussion_r884104402
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- `spacy-transformers` failure will be addressed with #175086
+> diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+> @@ -3,6 +3,7 @@
+>  , glib, gtk3, gnome, gsettings-desktop-schemas, gn, fetchgit
+>  , libva, pipewire, wayland
+>  , gcc, nspr, nss, runCommand
+> +, fontconfig, roboto, twitter-color-emoji, makeFontsConf
+
+I just chose some fonts that would make emoji show up :shrug:
