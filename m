@@ -1,44 +1,19 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] packer: 1.8.0 -> 1.8.1
-Date: Sat, 28 May 2022 06:52:55 +0000
-Message-ID: <175076.patch.b1426df89394@nixpkgs.nixlore.dev>
-In-Reply-To: <175076@nixpkgs.nixlore.dev>
-References: <175076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pantheon.elementary-feedback: 6.1.0 -> 6.1.1
+Date: Sat, 28 May 2022 06:54:59 +0000
+Message-ID: <175059.c1140189261@nixpkgs.nixlore.dev>
+In-Reply-To: <175059@nixpkgs.nixlore.dev>
+References: <175059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175076/commits/b1426df89394f2380f29be6ef936dd7faa1e9331
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175059#issuecomment-1140189261
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/hashicorp/packer/blob/v1.8.1/CHANGELOG.md#181-may-27-2022
-(cherry picked from commit 125e0b9f5cbc7a120911a1b6c155394e624ebb01)
----
- pkgs/development/tools/packer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 175059` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/packer/default.nix b/pkgs/development/tools/packer/default.nix
-index d42bb9e2860a..0d901f14863e 100644
---- a/pkgs/development/tools/packer/default.nix
-+++ b/pkgs/development/tools/packer/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "packer";
--  version = "1.8.0";
-+  version = "1.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "packer";
-     rev = "v${version}";
--    sha256 = "sha256-rvOfDMALzZx8LfChgB3nC4GCTlSET43SkhW1EkA59zo=";
-+    sha256 = "sha256-NqXmeBQrDnCGruJTZjAryxCmEdm1CZMPhW6JhZB0log=";
-   };
- 
--  vendorSha256 = "sha256-ZQ+7F49VnpPtxWlZVBez2mpVCx8gIPEDKBD5qM9NcMo=";
-+  vendorSha256 = "sha256-Wit5DWTjVrxLLWpfOo/6JrSxqeZvC4Vjv+cW19wNHyw=";
- 
-   subPackages = [ "." ];
- 
+  1 package built:
+
+- pantheon.elementary-feedback
