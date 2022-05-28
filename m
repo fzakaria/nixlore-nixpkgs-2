@@ -1,12 +1,12 @@
 From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/58] openclonk: stdenv -> gcc10Stdenv
-Date: Sat, 28 May 2022 19:06:21 +0000
-Message-ID: <175177.patch.e86878e1b1b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/58] opendbx: stdenv -> gcc10Stdenv
+Date: Sat, 28 May 2022 19:06:22 +0000
+Message-ID: <175177.patch.28bcbe1ac834@nixpkgs.nixlore.dev>
 In-Reply-To: <175177@nixpkgs.nixlore.dev>
 References: <175177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175177/commits/e86878e1b1b502e6ae73d91c615f5b87921edfa9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175177/commits/28bcbe1ac8341fec2f52e2d8e85b293af213bc33
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d0eb5dbceec7..913dee5cef65 100644
+index 913dee5cef65..ea4192b7b22a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32005,7 +32005,7 @@ with pkgs;
+@@ -8952,7 +8952,7 @@ with pkgs;
  
-   openlierox = callPackage ../games/openlierox { };
+   opencryptoki = callPackage ../tools/security/opencryptoki { };
  
--  openclonk = callPackage ../games/openclonk { };
-+  openclonk = callPackage ../games/openclonk { stdenv = gcc10StdenvCompat; };
+-  opendbx = callPackage ../development/libraries/opendbx { };
++  opendbx = callPackage ../development/libraries/opendbx { stdenv = gcc10StdenvCompat; };
  
-   openjk = callPackage ../games/openjk { };
- 
+   opendht = callPackage ../development/libraries/opendht  {
+     inherit (darwin.apple_sdk.frameworks) Security;
