@@ -1,34 +1,31 @@
 From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/58] gsmlib: stdenv -> gcc10Stdenv
-Date: Sat, 28 May 2022 19:06:03 +0000
-Message-ID: <175177.patch.8dc4d7347789@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/58] hobbes: stdenv -> gcc10Stdenv
+Date: Sat, 28 May 2022 19:06:04 +0000
+Message-ID: <175177.patch.591dc2fdd206@nixpkgs.nixlore.dev>
 In-Reply-To: <175177@nixpkgs.nixlore.dev>
 References: <175177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175177/commits/8dc4d7347789bf10e80ff200f898953b15554c50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175177/commits/591dc2fdd20604c260d4a83fdf46d238ff7c0e63
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c78de6f140b0..2c77b84a0db8 100644
+index 2c77b84a0db8..6cd79f42e094 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6732,9 +6732,8 @@ with pkgs;
+@@ -389,7 +389,7 @@ with pkgs;
  
-   gsmartcontrol = callPackage ../tools/misc/gsmartcontrol { };
+   gpick = callPackage ../tools/misc/gpick { };
  
--  gsmlib = callPackage ../development/libraries/gsmlib {
--    autoreconfHook = buildPackages.autoreconfHook269;
--  };
-+  gsmlib = callPackage ../development/libraries/gsmlib
-+    { stdenv = gcc10StdenvCompat; autoreconfHook = buildPackages.autoreconfHook269; };
+-  hobbes = callPackage ../development/tools/hobbes { };
++  hobbes = callPackage ../development/tools/hobbes { stdenv = gcc10StdenvCompat; };
  
-   gssdp = callPackage ../development/libraries/gssdp { };
+   html5validator = python3Packages.callPackage ../applications/misc/html5validator { };
  
