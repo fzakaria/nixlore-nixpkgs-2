@@ -1,21 +1,41 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-22.05] mesa: 22.0.2 -> 22.0.4
-Date: Sat, 28 May 2022 16:11:44 +0000
-Message-ID: <175156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mesa: 22.0.2 -> 22.0.3
+Date: Sat, 28 May 2022 16:11:45 +0000
+Message-ID: <175156.patch.63c1814f995b@nixpkgs.nixlore.dev>
+In-Reply-To: <175156@nixpkgs.nixlore.dev>
+References: <175156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175156/commits/63c1814f995be2ea3412c68fa3301533d107b1a8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] wait until this gets better tested on unstable/master
-
-/cc original PRs:
-  https://github.com/NixOS/nixpkgs/pull/173538
-  https://github.com/NixOS/nixpkgs/pull/174793
-
+(cherry picked from commit 44c5652c191901a25a63740c43a6ec0f45ec1959)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175156
-base-commit: 22600329b9eb8d0f65a9ad285e005b55cdc127d4
+ pkgs/development/libraries/mesa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 9b5a3e877f9a..e9dfac91f2ba 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -34,7 +34,7 @@ with lib;
+ let
+   # Release calendar: https://www.mesa3d.org/release-calendar.html
+   # Release frequency: https://www.mesa3d.org/releasing.html#schedule
+-  version = "22.0.2";
++  version = "22.0.3";
+   branch  = versions.major version;
+ 
+ self = stdenv.mkDerivation {
+@@ -48,7 +48,7 @@ self = stdenv.mkDerivation {
+       "ftp://ftp.freedesktop.org/pub/mesa/${version}/mesa-${version}.tar.xz"
+       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
+     ];
+-    sha256 = "11b8mcplvis7nadcwi1jf3529i2za2q1bkb7609q0rnfvihaakyz";
++    sha256 = "1fgbs2k495z6r6iax1qsvs4n2qz2hnb9gimg3bvvm6ka4zsk0awz";
+   };
+ 
+   # TODO:
