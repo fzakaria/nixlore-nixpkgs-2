@@ -1,15 +1,15 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flask-silk: add 'unstable' prefix to version
-Date: Sat, 28 May 2022 09:32:41 +0000
-Message-ID: <175046.merged.1653730361@nixpkgs.nixlore.dev>
-In-Reply-To: <175046@nixpkgs.nixlore.dev>
-References: <175046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] planarity: 3.0.0.5 -> 3.0.2.0
+Date: Sat, 28 May 2022 09:34:07 +0000
+Message-ID: <175029.c1140221754@nixpkgs.nixlore.dev>
+In-Reply-To: <175029@nixpkgs.nixlore.dev>
+References: <175029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175029#issuecomment-1140221754
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e92dc4b7d6e4ee658272e9990403b023628b1f64.
+Is the aarch64 failure related?
