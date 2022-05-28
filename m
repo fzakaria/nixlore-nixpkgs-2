@@ -1,37 +1,48 @@
-From: "techknowlogick" <techknowlogick@gitea.io>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] go_1_17: 1.17.7 -> 1.17.8
-Date: Sat, 28 May 2022 07:23:32 +0000
-Message-ID: <175077.patch.e90ccd0483e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] go: add mips64 support
+Date: Sat, 28 May 2022 07:23:33 +0000
+Message-ID: <175077.patch.c6ad18ec3725@nixpkgs.nixlore.dev>
 In-Reply-To: <175077@nixpkgs.nixlore.dev>
 References: <175077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175077/commits/e90ccd0483e5c760fc9eeedc9a5cc1a87b0ea972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175077/commits/c6ad18ec37259e8cadb115e15227ea6cf89c7e23
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7bd35b61fe880ae282b7a332431b740f20406c3c)
+(cherry picked from commit 55dae422e271c4583756913760f2e2d1a0f5557b)
 ---
- pkgs/development/compilers/go/1.17.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/go/1.16.nix | 3 ++-
+ pkgs/development/compilers/go/1.17.nix | 3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
+diff --git a/pkgs/development/compilers/go/1.16.nix b/pkgs/development/compilers/go/1.16.nix
+index 55ceb73264ec..c9f34a7f3b37 100644
+--- a/pkgs/development/compilers/go/1.16.nix
++++ b/pkgs/development/compilers/go/1.16.nix
+@@ -45,7 +45,8 @@ let
+     "riscv64" = "riscv64";
+     "s390x" = "s390x";
+     "powerpc64le" = "ppc64le";
+-  }.${platform.parsed.cpu.name} or (throw "Unsupported system");
++    "mips64el" = "mips64le";
++  }.${platform.parsed.cpu.name} or (throw "Unsupported system: ${platform.parsed.cpu.name}");
+ 
+   # We need a target compiler which is still runnable at build time,
+   # to handle the cross-building case where build != host == target
 diff --git a/pkgs/development/compilers/go/1.17.nix b/pkgs/development/compilers/go/1.17.nix
-index 9e0c793932c5..98ac7f04267b 100644
+index 98ac7f04267b..f3e739be6dfc 100644
 --- a/pkgs/development/compilers/go/1.17.nix
 +++ b/pkgs/development/compilers/go/1.17.nix
-@@ -54,11 +54,11 @@ in
+@@ -45,7 +45,8 @@ let
+     "riscv64" = "riscv64";
+     "s390x" = "s390x";
+     "powerpc64le" = "ppc64le";
+-  }.${platform.parsed.cpu.name} or (throw "Unsupported system");
++    "mips64el" = "mips64le";
++  }.${platform.parsed.cpu.name} or (throw "Unsupported system: ${platform.parsed.cpu.name}");
  
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.17.7";
-+  version = "1.17.8";
- 
-   src = fetchurl {
-     url = "https://dl.google.com/go/go${version}.src.tar.gz";
--    sha256 = "sha256-wQjNM7c7GRGgK2l3Qd896kPgGlxOCOQJ6LOg43RdK00=";
-+    sha256 = "sha256-Lv/NiYFA2nmgYfN4TKT42LE9gR+yq+na0kBEQtq733o=";
-   };
- 
-   # perl is used for testing go vet
+   # We need a target compiler which is still runnable at build time,
+   # to handle the cross-building case where build != host == target
