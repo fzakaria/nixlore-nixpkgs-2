@@ -1,15 +1,21 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] perl*Packages: Fix all packages
-Date: Sat, 28 May 2022 10:29:50 +0000
-Message-ID: <174961.merged.1653733790@nixpkgs.nixlore.dev>
-In-Reply-To: <174961@nixpkgs.nixlore.dev>
-References: <174961@nixpkgs.nixlore.dev>
+Subject: Re: makeBinaryWrapper produces binaries for build instead of host
+Date: Sat, 28 May 2022 10:41:26 +0000
+Message-ID: <175045.c1140234184@nixpkgs.nixlore.dev>
+In-Reply-To: <175045@nixpkgs.nixlore.dev>
+References: <175045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174961
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175045#issuecomment-1140234184
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as d1086907f56c5a6c33c0c2e8dc9f42ef6988294f.
+`stdenv` is special: All packages in a package set are host→target (e.g. the normal `gcc` attribute), `stdenv` however is derived from `buildPackages` and re-exposed as the thing that builds *this* package set. This gives rise to the inconsistency that `stdenv.cc` is one of the few attributes in the package set that's build→host.
+
+Putting `makeBinaryWrapper` into `nativeBuildInputs` (where it conceptually belongs) will of course pick `buildPackages.stdenv`, since it itself comes from `buildPackages`.
+
+To pick the default compiler we should use to build here, it should take `targetPackages.stdenv.cc` by default where `targetPackages` would then be the package set *produced by* `buildPackages` which is the actual cross compiled set: `pkgsCross.aarch64-multiplatform.buildPackages.targetPackages.stdenv == pkgsCross.aarch64-multiplatform.stdenv`.
+
+We need to jump through these hoops because, unfortunately the default compiler / libc etc. picking logic is only done as part of picking the `stdenv`'s from the *previous* package set.
