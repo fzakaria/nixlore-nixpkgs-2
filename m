@@ -1,17 +1,17 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.watchdog: fix darwin-x86_64 build
-Date: Sat, 28 May 2022 15:08:09 +0000
-Message-ID: <171388.c1140280727@nixpkgs.nixlore.dev>
-In-Reply-To: <171388@nixpkgs.nixlore.dev>
-References: <171388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix / update pulseview and libsigrok
+Date: Sat, 28 May 2022 15:40:20 +0000
+Message-ID: <171380.c1140285556@nixpkgs.nixlore.dev>
+In-Reply-To: <171380@nixpkgs.nixlore.dev>
+References: <171380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171388#issuecomment-1140280727
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171380#issuecomment-1140285556
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I won't have time to work on this for a week or two, and it sounds like there's some additional legwork to do, which in principle I agree should be done.
+@bendlas: Now that https://github.com/NixOS/nixpkgs/pull/174738 has been merged, would you like to split this PR up so that we can apply the package update (quickly) and later fix the stdenv issue properly? (I like the suggestion by @sternenseemann, to provide the correct boost in the libsForQt* scope.)
 
-@jonringer I believe this patch is related to nix. Nix doesn't support the late(r|st) macos sdk which this package requires to compile on macos machines with the later sdk. The package works fine on older sdks without the patch.
+Let me know if you don't have time, and I can make a PR for the package update.
