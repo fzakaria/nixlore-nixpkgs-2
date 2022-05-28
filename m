@@ -1,51 +1,71 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpg-tui: 0.8.3 -> 0.9.0
-Date: Sat, 28 May 2022 04:21:12 +0000
-Message-ID: <175068.patch.0f6a3991e57d@nixpkgs.nixlore.dev>
-In-Reply-To: <175068@nixpkgs.nixlore.dev>
-References: <175068@nixpkgs.nixlore.dev>
+Subject: mailspring 1.10.3 fails to launch with ozone-platform=Wayland
+Date: Sat, 28 May 2022 04:23:49 +0000
+Message-ID: <175069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175068/commits/0f6a3991e57d8e712daf922427308a7faf1ef60e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175069
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/orhun/gpg-tui/blob/v0.9.0/CHANGELOG.md
----
- pkgs/tools/security/gpg-tui/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/security/gpg-tui/default.nix b/pkgs/tools/security/gpg-tui/default.nix
-index 8e0fb95c7c43..7e4d6f672f7e 100644
---- a/pkgs/tools/security/gpg-tui/default.nix
-+++ b/pkgs/tools/security/gpg-tui/default.nix
-@@ -16,16 +16,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gpg-tui";
--  version = "0.8.3";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "orhun";
-     repo = "gpg-tui";
-     rev = "v${version}";
--    hash = "sha256-lqV09FEZAw1ir2cJr8ABhbgSoZoWnxhbxyA1HAufLQA=";
-+    hash = "sha256-iIMpAAIw6djLNP9lnrHV7D198VcHspQP4OHcr2LNKOA=";
-   };
- 
--  cargoHash = "sha256-RMF4/WJRcpHuXKMvDYAGaJxUazcpkQCpv//u5XOd9Dg=";
-+  cargoHash = "sha256-xrv1tFzPReHDA+gr/RPCvSM7Sa7v8OKAEY+fSUjPT50=";
- 
-   nativeBuildInputs = [
-     gpgme # for gpgme-config
-@@ -49,6 +49,7 @@ rustPlatform.buildRustPackage rec {
-   meta = with lib; {
-     description = "Terminal user interface for GnuPG";
-     homepage = "https://github.com/orhun/gpg-tui";
-+    changelog = "https://github.com/orhun/gpg-tui/blob/${src.rev}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ dotlambda ];
-   };
+Mailspring 1.10.3, which was merged in 32bcc243c45e3536714231a176d2d91583c3756c, updated to Electron 17.4, yet it cannot be started with the Wayland backend!
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+
+1. Run a Wayland session
+
+2. `nix-shell -I "nixpkgs=https://github.com/nixos/nixpkgs/archive/32bcc243c45e3536714231a176d2d91583c3756c.tar.gz" -p "mailspring.overrideAttrs(drv: { buildInputs = drv.buildInputs or [ ] ++ [ libglvnd ]; })"`
+
+3. `strace -f mailspring --ozone-platform=wayland`
+
+    A window appears after a few hundred milliseconds.
+
+    ```
+    Running database migrations
+    App load time: 594ms
+    ```
+4. `mailspring --ozone-platform=wayland`
+
+    No window appears and the following log is produced
+
+    ```
+    [147490:0528/000909.742204:ERROR:egl_util.cc(74)] Failed to load GLES library: libGLESv2.so.2: libGLESv2.so.2: cannot open shared object file: No such file or directory
+    [147490:0528/000909.743600:ERROR:viz_main_impl.cc(188)] Exiting GPU process due to errors during initialization
+    Running database migrations
+    App load time: 293ms
+    </snip>
+    ```
+### Expected behavior
+
+I'm not sure why mailspring only finds libGLESv2 when ran through strace (probably touches dll loading or uses ld-preload?).
+
+Mailspring should start correctly.
+
+### Screenshots
+N/A
+
+### Additional context
+N/A
+
+### Notify maintainers
+@primeos for all the Wayland knowledge you have :)
+@doronbehar
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.17.5-zen1, NixOS, 22.05 (Quokka), 22.05.20220514.38f7769`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.0`
+ - nixpkgs: `/run/current-system/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/175069
