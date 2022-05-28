@@ -1,21 +1,49 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pysqueezebox: 0.5.5 -> 0.6.0
-Date: Sat, 28 May 2022 09:12:26 +0000
-Message-ID: <175064.c1140218817@nixpkgs.nixlore.dev>
-In-Reply-To: <175064@nixpkgs.nixlore.dev>
-References: <175064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.gnome-control-center: 42.1 -> 42.2
+Date: Sat, 28 May 2022 09:13:28 +0000
+Message-ID: <175067.c1140218981@nixpkgs.nixlore.dev>
+In-Reply-To: <175067@nixpkgs.nixlore.dev>
+References: <175067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175064#issuecomment-1140218817
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175067#issuecomment-1140218981
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 175064` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/42.1...42.2
 
-  3 packages built:
+```
+================
+Version 42.2
+================
 
-- home-assistant-component-tests.squeezebox
-- python310Packages.pysqueezebox
-- python39Packages.pysqueezebox
+- Updated translations
+
+Applications
+- Fix Snap permissions support failing to compile
+- Fix CcInfoRow having the wrong parent
+- Fix crash crash when switching between two apps
+
+Background
+- Make sure the size of the light/dark previews are the same
+
+Keyboard
+- Fix crash resetting all keyboard shortcuts
+
+Network:
+- Stop freeze when closing wired connection properties with Escape
+
+Sharing
+- Fix close button on Verify Encryption dialog
+- Turn off RDP gsettings key when turning off RDP
+
+Shell
+- Initialise locale early
+
+Sound
+- Update theme correctly so other apps respond to change
+```
+
+Changes look fine, looks desirable to have in 22.05 asap to me.
