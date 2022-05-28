@@ -1,46 +1,80 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] go_1_17: 1.17.9 -> 1.17.10
-Date: Sat, 28 May 2022 07:23:36 +0000
-Message-ID: <175077.patch.922397074e19@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] go: Fix build when targetting MinGW
+Date: Sat, 28 May 2022 07:23:37 +0000
+Message-ID: <175077.patch.e3cf47980638@nixpkgs.nixlore.dev>
 In-Reply-To: <175077@nixpkgs.nixlore.dev>
 References: <175077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175077/commits/922397074e198323b22458bb38fb516259b385b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175077/commits/e3cf47980638d57b0fcca4513f7ef4d7a22006af
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
-(cherry picked from commit bee3e742effa0932bda95f2134c8846687318a3b)
+(cherry picked from commit f4033eeeafc0c180a45c9e17b9577e6ce2c93681)
 ---
- pkgs/development/compilers/go/1.17.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/go/1.17.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/compilers/go/1.17.nix b/pkgs/development/compilers/go/1.17.nix
-index e6d9031049b4..be7816807630 100644
+index be7816807630..e48a4f40ec18 100644
 --- a/pkgs/development/compilers/go/1.17.nix
 +++ b/pkgs/development/compilers/go/1.17.nix
-@@ -54,11 +54,11 @@ in
+@@ -18,8 +18,12 @@
+ , buildPackages
+ , pkgsBuildTarget
+ , callPackage
++, threadsCross ? null # for MinGW
+ }:
+ 
++# threadsCross is just for MinGW
++assert threadsCross != null -> stdenv.targetPlatform.isWindows;
++
+ let
+   go_bootstrap = buildPackages.callPackage ./bootstrap.nix { };
+ 
+@@ -50,6 +54,8 @@ let
+   # We need a target compiler which is still runnable at build time,
+   # to handle the cross-building case where build != host == target
+   targetCC = pkgsBuildTarget.targetPackages.stdenv.cc;
++
++  isCross = stdenv.buildPlatform != stdenv.targetPlatform;
+ in
  
  stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.17.9";
-+  version = "1.17.10";
+@@ -71,6 +77,10 @@ stdenv.mkDerivation rec {
  
-   src = fetchurl {
-     url = "https://dl.google.com/go/go${version}.src.tar.gz";
--    sha256 = "sha256-djrUuvuAqSBEWMX6K45zJ/qXGu5FQlLA42LBEjYVaBM=";
-+    sha256 = "sha256-KZ5VrzDxVpGwFdjc+OyuckEkElaeWy7OIDYXU6RW8vk=";
-   };
+   depsTargetTargetPropagated = lib.optionals stdenv.isDarwin [ Security Foundation ];
  
-   # perl is used for testing go vet
-@@ -167,7 +167,6 @@ stdenv.mkDerivation rec {
-     ./remove-test-pie-1.15.patch
-     ./creds-test.patch
-     ./go-1.9-skip-flaky-19608.patch
--    ./go-1.9-skip-flaky-20072.patch
-     ./skip-chown-tests-1.16.patch
-     ./skip-external-network-tests-1.16.patch
-     ./skip-nohup-tests.patch
++  depsBuildTarget = lib.optional isCross targetCC;
++
++  depsTargetTarget = lib.optional (threadsCross != null) threadsCross;
++
+   hardeningDisable = [ "all" ];
+ 
+   prePatch = ''
+@@ -194,12 +204,12 @@ stdenv.mkDerivation rec {
+   # {CC,CXX}_FOR_TARGET must be only set for cross compilation case as go expect those
+   # to be different from CC/CXX
+   CC_FOR_TARGET =
+-    if (stdenv.buildPlatform != stdenv.targetPlatform) then
++    if isCross then
+       "${targetCC}/bin/${targetCC.targetPrefix}cc"
+     else
+       null;
+   CXX_FOR_TARGET =
+-    if (stdenv.buildPlatform != stdenv.targetPlatform) then
++    if isCross then
+       "${targetCC}/bin/${targetCC.targetPrefix}c++"
+     else
+       null;
+@@ -223,7 +233,7 @@ stdenv.mkDerivation rec {
+ 
+     export PATH=$(pwd)/bin:$PATH
+ 
+-    ${lib.optionalString (stdenv.buildPlatform != stdenv.targetPlatform) ''
++    ${lib.optionalString isCross ''
+     # Independent from host/target, CC should produce code for the building system.
+     # We only set it when cross-compiling.
+     export CC=${buildPackages.stdenv.cc}/bin/cc
