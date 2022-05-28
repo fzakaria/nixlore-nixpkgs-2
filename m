@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nvidia-open: init at 515.43.04
-Date: Sat, 28 May 2022 02:37:06 +0000
-Message-ID: <172660.c1140147100@nixpkgs.nixlore.dev>
-In-Reply-To: <172660@nixpkgs.nixlore.dev>
-References: <172660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.psycopg2: build offline documentation
+Date: Sat, 28 May 2022 09:19:32 +0000
+Message-ID: <172722.c1140219852@nixpkgs.nixlore.dev>
+In-Reply-To: <172722@nixpkgs.nixlore.dev>
+References: <172722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172660#issuecomment-1140147100
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172722#issuecomment-1140219852
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just noticed that with compressed firmware introduced in https://github.com/NixOS/nixpkgs/pull/172820, there's now an kernel null pointer dereference on boot from the nvidia kernel module. Full dmesg at https://pb.nichi.co/museum-true-area.
+Thank you!
