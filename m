@@ -1,15 +1,32 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "ranfdev" <ranfdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nvidia=5Fx11:_390.147_=E2=86=92_390.151,_470.10?= =?utf-8?q?3.01_=E2=86=92_470.129.06,_510.68.02_=E2=86=92_515.48.07?=
-Date: Sat, 28 May 2022 14:10:51 +0000
-Message-ID: <173859.c1140272480@nixpkgs.nixlore.dev>
-In-Reply-To: <173859@nixpkgs.nixlore.dev>
-References: <173859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blueprint-compiler: init at 0.1.0
+Date: Sat, 28 May 2022 14:19:20 +0000
+Message-ID: <173782.rc884140772@nixpkgs.nixlore.dev>
+In-Reply-To: <173782.rc884120695@nixpkgs.nixlore.dev>
+References: <173782@nixpkgs.nixlore.dev> <173782.rc884120695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173859#issuecomment-1140272480
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173782#discussion_r884140772
+X-GitHub-Login: ranfdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removal of `pci_dma` compat and renaming of `acpi_bus_get_device` broke the driver on 5.18
+> diff --git a/pkgs/development/compilers/blueprint/default.nix b/pkgs/development/compilers/blueprint/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    meson
+> +    ninja
+> +    python3.pkgs.wrapPython
+> +  ];
+> +  propagatedBuildInputs = [
+> +    gobject-introspection
+> +    python3
+> +  ];
+
+Only adding `gobject-introspection.setupHook` to propagatedBuildInputs isn't enough.
+
+It can't find ui files:
+```
+../data/resources/resources.gresource.xml: Failed to locate ?ui/shortcuts.ui? in any source directory.
+```
