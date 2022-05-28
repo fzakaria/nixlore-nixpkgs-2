@@ -1,75 +1,54 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] kmod: build devdoc
-Date: Sat, 28 May 2022 15:31:57 +0000
-Message-ID: <175150.patch.b1737502131b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_059/100]_unibilium:_20190811_=E2=86=92_2.1.1,_fix_cross-?= =?utf-8?q?compilation?=
+Date: Sat, 28 May 2022 15:31:58 +0000
+Message-ID: <175150.patch.305b8d473edf@nixpkgs.nixlore.dev>
 In-Reply-To: <175150@nixpkgs.nixlore.dev>
 References: <175150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175150/commits/b1737502131b02a52b475a0ee084b758e2989388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175150/commits/305b8d473edfe2ba52bc2deddb89013d38609dc3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switch from autoreconfHook to running autogen.sh ourselves so that
-gtkdocize gets run.  The GTK_DOC_CHECK autoconf macro isn't
-cross-friendly, so we have to disable it when cross-compiling.
 ---
- pkgs/os-specific/linux/kmod/default.nix | 28 +++++++++++++++++++------
- 1 file changed, 22 insertions(+), 6 deletions(-)
+ .../libraries/unibilium/default.nix            | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kmod/default.nix b/pkgs/os-specific/linux/kmod/default.nix
-index 0411bae2060c..a0b390b756da 100644
---- a/pkgs/os-specific/linux/kmod/default.nix
-+++ b/pkgs/os-specific/linux/kmod/default.nix
-@@ -1,5 +1,7 @@
--{ stdenv, lib, fetchurl, autoreconfHook, pkg-config
-+{ stdenv, lib, fetchzip, autoconf, automake, docbook_xml_dtd_42
-+, docbook_xml_dtd_43, docbook_xsl, gtk-doc, libtool, pkg-config
- , libxslt, xz, zstd, elf-header
-+, withDevdoc ? stdenv.hostPlatform == stdenv.buildPlatform
- , withStatic ? stdenv.hostPlatform.isStatic
- }:
+diff --git a/pkgs/development/libraries/unibilium/default.nix b/pkgs/development/libraries/unibilium/default.nix
+index f5fd4f82bae2..332b2deddf78 100644
+--- a/pkgs/development/libraries/unibilium/default.nix
++++ b/pkgs/development/libraries/unibilium/default.nix
+@@ -1,22 +1,22 @@
+ { stdenv, lib, fetchFromGitHub, libtool, pkg-config, perl, ncurses }:
  
-@@ -11,21 +13,35 @@ in stdenv.mkDerivation rec {
-   pname = "kmod";
-   version = "29";
+ stdenv.mkDerivation rec {
+-  pname = "unibilium-unstable";
+-
+-  version = "20190811";
++  pname = "unibilium";
++  version = "2.1.1";
  
--  src = fetchurl {
--    url = "mirror://kernel/linux/utils/kernel/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "0am54mi5rk72g5q7k6l6f36gw3r9vwgjmyna43ywcjhqmakyx00b";
-+  # autogen.sh is missing from the release tarball,
-+  # and we need to run it to regenerate gtk_doc.make,
-+  # because the version in the release tarball is broken.
-+  # Possibly this will be fixed in kmod 30?
-+  # https://git.kernel.org/pub/scm/utils/kernel/kmod/kmod.git/commit/.gitignore?id=61a93a043aa52ad62a11ba940d4ba93cb3254e78
-+  src = fetchzip {
-+    url = "https://git.kernel.org/pub/scm/utils/kernel/kmod/kmod.git/snapshot/kmod-${version}.tar.gz";
-+    sha256 = "sha256-7O5VdBd8rBZdIERPE+2zkjj5POvSurwlV2EpWmkFUD0=";
+   src = fetchFromGitHub {
+     owner = "neovim";
+     repo = "unibilium";
+-    rev = "92d929fabaf94ea4feb48149bbc3bbea77c4fab0";
+-    sha256 = "1l8p3fpdymba62x1f5d990v72z3m5f5g2yf505g0rlf2ysc5r1di";
++    rev = "v${version}";
++    sha256 = "sha256-A/WECvma7u/Mmecvzi0cP168dt4v+zwC8CiFBkqWezA=";
    };
  
--  outputs = [ "out" "dev" "lib" ];
-+  outputs = [ "out" "dev" "lib" ] ++ lib.optional withDevdoc "devdoc";
- 
--  nativeBuildInputs = [ autoreconfHook pkg-config libxslt ];
-+  nativeBuildInputs = [
-+    autoconf automake docbook_xsl libtool libxslt pkg-config
+-  makeFlags = [ "PREFIX=$(out)" ]
+-    ++ lib.optional stdenv.isDarwin "LIBTOOL=${libtool}/bin/libtool";
++  makeFlags = [ "PREFIX=$(out)" "LIBTOOL=${libtool}/bin/libtool" ];
 +
-+    docbook_xml_dtd_42 # for the man pages
-+  ] ++ lib.optionals withDevdoc [ docbook_xml_dtd_43 gtk-doc ];
-   buildInputs = [ xz zstd ] ++ lib.optional stdenv.isDarwin elf-header;
++  strictDeps = true;
  
-+  preConfigure = ''
-+    ./autogen.sh
-+  '';
-+
-   configureFlags = [
-     "--sysconfdir=/etc"
-     "--with-xz"
-     "--with-zstd"
-     "--with-modulesdirs=${modulesDirs}"
-+    (lib.enableFeature withDevdoc "gtk-doc")
-   ] ++ lib.optional withStatic "--enable-static";
+-  nativeBuildInputs = [ pkg-config perl ];
+-  buildInputs = [ libtool ncurses ];
++  nativeBuildInputs = [ pkg-config perl libtool ];
++  buildInputs = [ ncurses ];
  
-   patches = [ ./module-dir.patch ]
+   meta = with lib; {
+     description = "A very basic terminfo library";
