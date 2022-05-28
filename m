@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.prometheus-client: 0.13.1 -> 0.14.1
-Date: Sat, 28 May 2022 20:35:02 +0000
-Message-ID: <174809.merged.1653770102@nixpkgs.nixlore.dev>
-In-Reply-To: <174809@nixpkgs.nixlore.dev>
-References: <174809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openldap: make extraContribModules actually overrideable
+Date: Sat, 28 May 2022 21:16:25 +0000
+Message-ID: <175028.merged.1653772585@nixpkgs.nixlore.dev>
+In-Reply-To: <175028@nixpkgs.nixlore.dev>
+References: <175028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174809
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175028
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b22c4ee98a61e6c216915ec4f99fbc6711a4be1.
+Merged into staging as ee598a46d9bb1e7811d1929d7cb7e40258933f8f.
