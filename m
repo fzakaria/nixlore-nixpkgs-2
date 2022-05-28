@@ -1,182 +1,64 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python310Packages.twisted: adopt, run tests
-Date: Sat, 28 May 2022 15:31:07 +0000
-Message-ID: <175150.patch.76291b332b2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] python3Packages.twisted: add some key reverse dependencies to passthru.tests
+Date: Sat, 28 May 2022 15:31:08 +0000
+Message-ID: <175150.patch.06737d2879bd@nixpkgs.nixlore.dev>
 In-Reply-To: <175150@nixpkgs.nixlore.dev>
 References: <175150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175150/commits/76291b332b2de570acad407c0e01babdabda0b00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175150/commits/06737d2879bd33a65540ebd69431e457e92fe075
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/twisted/default.nix        | 107 +++++++++++++-----
- 1 file changed, 80 insertions(+), 27 deletions(-)
+ .../python-modules/twisted/default.nix        | 28 +++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
 diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
-index 8bc03b1e5cf9..85b9aa5dc471 100644
+index 85b9aa5dc471..d657e37aeb4d 100644
 --- a/pkgs/development/python-modules/twisted/default.nix
 +++ b/pkgs/development/python-modules/twisted/default.nix
-@@ -1,32 +1,36 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , buildPythonPackage
- , pythonOlder
- , fetchPypi
- , python
--, zope_interface
--, incremental
-+, appdirs
-+, attrs
- , automat
-+, bcrypt
- , constantly
-+, contextvars
-+, cryptography
-+, git
-+, glibcLocales
-+, h2
- , hyperlink
-+, idna
-+, incremental
-+, priority
-+, pyasn1
- , pyhamcrest
--, attrs
-+, pynacl
- , pyopenssl
-+, pyserial
- , service-identity
+@@ -27,6 +27,19 @@
  , setuptools
--, idna
  , typing-extensions
--, pyasn1
--, cryptography
--, appdirs
--, bcrypt
--, pynacl
--, pyserial
--, h2
--, priority
--, contextvars
-+, zope_interface
+ , zope_interface
++
++# for passthru.tests
++, cassandra-driver
++, klein
++, magic-wormhole
++, scrapy
++, treq
++, txaio
++, txamqp
++, txrequests
++, txtorcon
++, thrift
++, nixosTests
  }:
-+
+ 
  buildPythonPackage rec {
--  pname = "Twisted";
-+  pname = "twisted";
-   version = "22.4.0";
- 
-   disabled = pythonOlder "3.6";
-@@ -34,12 +38,22 @@ buildPythonPackage rec {
-   format = "setuptools";
- 
-   src = fetchPypi {
--    inherit pname version;
-+    pname = "Twisted";
-+    inherit version;
-     extension = "tar.gz";
-     sha256 = "sha256-oEeZD1ffrh4L0rffJSbU8W3NyEN3TcEIt4xS8qXxNoA=";
-   };
- 
--  propagatedBuildInputs = [ zope_interface incremental automat constantly hyperlink pyhamcrest attrs setuptools typing-extensions ];
-+  propagatedBuildInputs = [
-+    attrs
-+    automat
-+    constantly
-+    hyperlink
-+    incremental
-+    setuptools
-+    typing-extensions
-+    zope_interface
-+  ];
- 
-   passthru.extras-require = rec {
-     tls = [ pyopenssl service-identity idna ];
-@@ -50,26 +64,65 @@ buildPythonPackage rec {
-     contextvars = lib.optionals (pythonOlder "3.7") [ contextvars ];
-   };
- 
--  # Patch t.p._inotify to point to libc. Without this,
--  # twisted.python.runtime.platform.supportsINotify() == False
--  postPatch = lib.optionalString stdenv.isLinux ''
-+  postPatch = ''
-+    echo 'ListingTests.test_localeIndependent.skip = "Timezone issue"'>> src/twisted/conch/test/test_cftp.py
-+    echo 'ListingTests.test_newFile.skip = "Timezone issue"'>> src/twisted/conch/test/test_cftp.py
-+    echo 'ListingTests.test_newSingleDigitDayOfMonth.skip = "Timezone issue"'>> src/twisted/conch/test/test_cftp.py
-+    echo 'ListingTests.test_oldFile.skip = "Timezone issue"'>> src/twisted/conch/test/test_cftp.py
-+    echo 'ListingTests.test_oldSingleDigitDayOfMonth.skip = "Timezone issue"'>> src/twisted/conch/test/test_cftp.py
-+
-+    echo 'PTYProcessTestsBuilder_AsyncioSelectorReactorTests.test_openFileDescriptors.skip = "invalid syntax"'>> src/twisted/internet/test/test_process.py
-+    echo 'PTYProcessTestsBuilder_SelectReactorTests.test_openFileDescriptors.skip = "invalid syntax"'>> src/twisted/internet/test/test_process.py
-+    echo 'PTYProcessTestsBuilder_PollReactorTests.test_openFileDescriptors.skip = "invalid syntax"'>> src/twisted/internet/test/test_process.py
-+
-+    echo 'UNIXTestsBuilder_AsyncioSelectorReactorTests.test_sendFileDescriptorTriggersPauseProducing.skip = "sendFileDescriptor producer was not paused"'>> src/twisted/internet/test/test_unix.py
-+    echo 'UNIXTestsBuilder_PollReactorTests.test_sendFileDescriptorTriggersPauseProducing.skip = "sendFileDescriptor producer was not paused"'>> src/twisted/internet/test/test_unix.py
-+    echo 'UNIXTestsBuilder_SelectReactorTests.test_sendFileDescriptorTriggersPauseProducing.skip = "sendFileDescriptor producer was not paused"'>> src/twisted/internet/test/test_unix.py
-+
-+    echo 'FileObserverTests.test_getTimezoneOffsetEastOfUTC.skip = "mktime argument out of range"'>> src/twisted/test/test_log.py
-+    echo 'FileObserverTests.test_getTimezoneOffsetWestOfUTC.skip = "mktime argument out of range"'>> src/twisted/test/test_log.py
-+    echo 'FileObserverTests.test_getTimezoneOffsetWithoutDaylightSavingTime.skip = "tuple differs, values not"'>> src/twisted/test/test_log.py
-+
-+    echo 'MulticastTests.test_joinLeave.skip = "No such device"'>> src/twisted/test/test_udp.py
-+    echo 'MulticastTests.test_loopback.skip = "No such device"'>> src/twisted/test/test_udp.py
-+    echo 'MulticastTests.test_multicast.skip = "Reactor was unclean"'>> src/twisted/test/test_udp.py
-+    echo 'MulticastTests.test_multiListen.skip = "No such device"'>> src/twisted/test/test_udp.py
-+
-+    echo 'DomishExpatStreamTests.test_namespaceWithWhitespace.skip = "syntax error: line 1, column 0"'>> src/twisted/words/test/test_domish.py
-+
-+    # not packaged
-+    substituteInPlace src/twisted/test/test_failure.py \
-+      --replace "from cython_test_exception_raiser import raiser  # type: ignore[import]" "raiser = None"
-+  '' + lib.optionalString stdenv.isLinux ''
-+    echo 'PTYProcessTestsBuilder_EPollReactorTests.test_openFileDescriptors.skip = "invalid syntax"'>> src/twisted/internet/test/test_process.py
-+    echo 'UNIXTestsBuilder_EPollReactorTests.test_sendFileDescriptorTriggersPauseProducing.skip = "sendFileDescriptor producer was not paused"'>> src/twisted/internet/test/test_unix.py
-+
-+    # Patch t.p._inotify to point to libc. Without this,
-+    # twisted.python.runtime.platform.supportsINotify() == False
-     substituteInPlace src/twisted/python/_inotify.py --replace \
-       "ctypes.util.find_library(\"c\")" "'${stdenv.glibc.out}/lib/libc.so.6'"
+@@ -124,6 +137,21 @@ buildPythonPackage rec {
+     ${python.interpreter} -m twisted.trial twisted
    '';
  
--  # Generate Twisted's plug-in cache.  Twisted users must do it as well.  See
-+  # Generate Twisted's plug-in cache. Twisted users must do it as well. See
-   # http://twistedmatrix.com/documents/current/core/howto/plugin.html#auto3
--  # and http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=477103 for
--  # details.
-+  # and http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=477103 for details.
-   postFixup = ''
-     $out/bin/twistd --help > /dev/null
-   '';
- 
-+  checkInputs = [
-+    git
-+    glibcLocales
-+    pyhamcrest
-+  ] ++ passthru.extras.conch
-+  ++ passthru.extras.tls;
++  passthru.tests = {
++    inherit
++      cassandra-driver
++      klein
++      magic-wormhole
++      scrapy
++      treq
++      txaio
++      txamqp
++      txrequests
++      txtorcon
++      thrift;
++    inherit (nixosTests) buildbot matrix-synapse;
++  };
 +
-   checkPhase = ''
--    ${python.interpreter} -m unittest discover -s src/twisted/test
-+    export SOURCE_DATE_EPOCH=315532800
-+    export PATH=$out/bin:$PATH
-+    # race conditions when running in paralell
-+    ${python.interpreter} -m twisted.trial twisted
-   '';
--  # Tests require network
--  doCheck = false;
- 
    meta = with lib; {
      homepage = "https://github.com/twisted/twisted";
-@@ -79,6 +132,6 @@ buildPythonPackage rec {
-       and licensed under the MIT license.
-     '';
-     license = licenses.mit;
--    maintainers = [ ];
-+    maintainers = with maintainers; [ SuperSandro2000 ];
-   };
- }
+     description = "Twisted, an event-driven networking engine written in Python";
