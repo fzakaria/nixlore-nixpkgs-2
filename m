@@ -1,86 +1,39 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] direvent, sbt-extras, uvcdynctrl: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 11:45:30 +0000
-Message-ID: <601507.c7671592897@nixpkgs.nixlore.dev>
-In-Reply-To: <601507@nixpkgs.nixlore.dev>
-References: <601507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doas: fix cross-compilation
+Date: Sat, 28 May 2022 02:12:12 +0000
+Message-ID: <175056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601507#issuecomment-7671592897
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175056
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+###### Description of changes
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+###### Things done
 
-Command: `nixpkgs-review pr 601507`
-Commit: [`b8d224257eca04c5a09b52f660f1ba7faf519ce1`](https://github.com/NixOS/nixpkgs/commit/b8d224257eca04c5a09b52f660f1ba7faf519ce1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b8d224257eca04c5a09b52f660f1ba7faf519ce1..pull/601507/head))
-Merge: [`bba04c9750067fc5e820fafff03fcf6e9633dff5`](https://github.com/NixOS/nixpkgs/commit/bba04c9750067fc5e820fafff03fcf6e9633dff5)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/49022967052/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/c47kyfj72gy1xdjwwysli14fmram5ky2-sbt-extras-2026-05-04 \
-  /nix/store/ppx887cp5wsw73glvr9vjwdfdd93waxb-direvent-5.5 \
-  /nix/store/9pw7fw2dxdixm2hvh44b6855dbj7zj0b-uvcdynctrl-0.3.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/4n6dh4vq4jvkrpy1hi74mrxmhrhjq4g3-uvcdynctrl-0.3.0 \
-  /nix/store/afkhwpwwx6blvyvbkgdjjjhc0rcw0c04-direvent-5.5 \
-  /nix/store/i0qinzpaak96qs7v3ga8v5a1s33yx75n-sbt-extras-2026-05-04
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/f24vykgs9bmglzl3g9jpignfif7lp9na-sbt-extras-2026-05-04 \
-  /nix/store/4cvll4hi0gnhnbl1qmss7hs8i8vhpk1h-direvent-5.5
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- direvent
-- uvcdynctrl
-- sbt-extras
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- direvent
-- uvcdynctrl
-- sbt-extras
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- direvent
-- sbt-extras
+GitHub: https://github.com/NixOS/nixpkgs/pull/175056
+base-commit: c1d9497b81ba7f2aab8a1b3a1343a67cae660915
