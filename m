@@ -1,20 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] xfce.xfce4-terminal: 1.0.3 -> 1.0.4
-Date: Sat, 28 May 2022 13:58:23 +0000
-Message-ID: <175131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.xfce4-terminal: 1.0.3 -> 1.0.4
+Date: Sat, 28 May 2022 13:58:24 +0000
+Message-ID: <175131.patch.730e258412a8@nixpkgs.nixlore.dev>
+In-Reply-To: <175131@nixpkgs.nixlore.dev>
+References: <175131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175131/commits/730e258412a85dc75eb87ccf9379ae0f5266afac
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #174197.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit e4dad6d60692955f6496ba37c90bbbb51023f40f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175131
-base-commit: 95d85ef63599fae636c7d6b99dc7eeb21a642eca
+ pkgs/desktops/xfce/applications/xfce4-terminal/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/applications/xfce4-terminal/default.nix b/pkgs/desktops/xfce/applications/xfce4-terminal/default.nix
+index 0eefbd442530..1a63a62510c9 100644
+--- a/pkgs/desktops/xfce/applications/xfce4-terminal/default.nix
++++ b/pkgs/desktops/xfce/applications/xfce4-terminal/default.nix
+@@ -3,9 +3,9 @@
+ mkXfceDerivation {
+   category = "apps";
+   pname = "xfce4-terminal";
+-  version = "1.0.3";
++  version = "1.0.4";
+ 
+-  sha256 = "sha256-oZOnPAfvSXCreFHTIZYpJhOdtlDOHrAUMvGIjYU+TRU=";
++  sha256 = "sha256-eCb6KB9fFPuYzNLUm/yYrh+0D60ISzasnv/myStImEI=";
+ 
+   nativeBuildInputs = [ libxslt docbook_xml_dtd_45 docbook_xsl ];
+ 
