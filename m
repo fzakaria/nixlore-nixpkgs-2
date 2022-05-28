@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghc: use CXX=c++, not CXX=cxx
-Date: Sat, 28 May 2022 15:40:25 +0000
-Message-ID: <175152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghc: use CXX=c++, not CXX=cxx
+Date: Sat, 28 May 2022 15:40:26 +0000
+Message-ID: <175152.patch.849d47a9280e@nixpkgs.nixlore.dev>
+In-Reply-To: <175152@nixpkgs.nixlore.dev>
+References: <175152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175152/commits/849d47a9280e059bf6a6f8762431f04d4c12f02b
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,31 +19,76 @@ Otherwise attempt to build ghcHEAD from local checkout fails as:
     ghc> checking C++ standard library flavour... ./configure: line 11487: /nix/store/r7r10qvsqlnvbzjkjinvscjlahqbxifl-gcc-wrapper-11.3.0/bin/cxx: No such file or directory
 
 I think 'cxx' is not provided by stdenv.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175152
-base-commit: 4cec59e09c19d8f449a6a2816fcefbb175e2fa19
+ pkgs/development/compilers/ghc/8.10.7.nix | 2 +-
+ pkgs/development/compilers/ghc/8.8.4.nix  | 2 +-
+ pkgs/development/compilers/ghc/9.0.2.nix  | 2 +-
+ pkgs/development/compilers/ghc/9.2.3.nix  | 2 +-
+ pkgs/development/compilers/ghc/head.nix   | 2 +-
+ 5 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+index 7a56d7c0e5c8..981dfee88b86 100644
+--- a/pkgs/development/compilers/ghc/8.10.7.nix
++++ b/pkgs/development/compilers/ghc/8.10.7.nix
+@@ -234,7 +234,7 @@ stdenv.mkDerivation (rec {
+     # GHC is a bit confused on its cross terminology, as these would normally be
+     # the *host* tools.
+     export CC="${targetCC}/bin/${targetCC.targetPrefix}cc"
+-    export CXX="${targetCC}/bin/${targetCC.targetPrefix}cxx"
++    export CXX="${targetCC}/bin/${targetCC.targetPrefix}c++"
+     # Use gold to work around https://sourceware.org/bugzilla/show_bug.cgi?id=16177
+     export LD="${targetCC.bintools}/bin/${targetCC.bintools.targetPrefix}ld${lib.optionalString useLdGold ".gold"}"
+     export AS="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}as"
+diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
+index 907d995a250a..40dabc6c9837 100644
+--- a/pkgs/development/compilers/ghc/8.8.4.nix
++++ b/pkgs/development/compilers/ghc/8.8.4.nix
+@@ -215,7 +215,7 @@ stdenv.mkDerivation (rec {
+     # GHC is a bit confused on its cross terminology, as these would normally be
+     # the *host* tools.
+     export CC="${targetCC}/bin/${targetCC.targetPrefix}cc"
+-    export CXX="${targetCC}/bin/${targetCC.targetPrefix}cxx"
++    export CXX="${targetCC}/bin/${targetCC.targetPrefix}c++"
+     # Use gold to work around https://sourceware.org/bugzilla/show_bug.cgi?id=16177
+     export LD="${targetCC.bintools}/bin/${targetCC.bintools.targetPrefix}ld${lib.optionalString useLdGold ".gold"}"
+     export AS="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}as"
+diff --git a/pkgs/development/compilers/ghc/9.0.2.nix b/pkgs/development/compilers/ghc/9.0.2.nix
+index 6de0f201599f..7b3f213ed333 100644
+--- a/pkgs/development/compilers/ghc/9.0.2.nix
++++ b/pkgs/development/compilers/ghc/9.0.2.nix
+@@ -217,7 +217,7 @@ stdenv.mkDerivation (rec {
+     # GHC is a bit confused on its cross terminology, as these would normally be
+     # the *host* tools.
+     export CC="${targetCC}/bin/${targetCC.targetPrefix}cc"
+-    export CXX="${targetCC}/bin/${targetCC.targetPrefix}cxx"
++    export CXX="${targetCC}/bin/${targetCC.targetPrefix}c++"
+     # Use gold to work around https://sourceware.org/bugzilla/show_bug.cgi?id=16177
+     export LD="${targetCC.bintools}/bin/${targetCC.bintools.targetPrefix}ld${lib.optionalString useLdGold ".gold"}"
+     export AS="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}as"
+diff --git a/pkgs/development/compilers/ghc/9.2.3.nix b/pkgs/development/compilers/ghc/9.2.3.nix
+index af641ae9c59a..016b7df90ce1 100644
+--- a/pkgs/development/compilers/ghc/9.2.3.nix
++++ b/pkgs/development/compilers/ghc/9.2.3.nix
+@@ -199,7 +199,7 @@ stdenv.mkDerivation (rec {
+     # GHC is a bit confused on its cross terminology, as these would normally be
+     # the *host* tools.
+     export CC="${targetCC}/bin/${targetCC.targetPrefix}cc"
+-    export CXX="${targetCC}/bin/${targetCC.targetPrefix}cxx"
++    export CXX="${targetCC}/bin/${targetCC.targetPrefix}c++"
+     # Use gold to work around https://sourceware.org/bugzilla/show_bug.cgi?id=16177
+     export LD="${targetCC.bintools}/bin/${targetCC.bintools.targetPrefix}ld${lib.optionalString useLdGold ".gold"}"
+     export AS="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}as"
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index 4f52ba0a6182..ea7c47959a19 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -205,7 +205,7 @@ stdenv.mkDerivation (rec {
+     # GHC is a bit confused on its cross terminology, as these would normally be
+     # the *host* tools.
+     export CC="${targetCC}/bin/${targetCC.targetPrefix}cc"
+-    export CXX="${targetCC}/bin/${targetCC.targetPrefix}cxx"
++    export CXX="${targetCC}/bin/${targetCC.targetPrefix}c++"
+     # Use gold to work around https://sourceware.org/bugzilla/show_bug.cgi?id=16177
+     # and more generally have a faster linker.
+     export LD="${targetCC.bintools}/bin/${targetCC.bintools.targetPrefix}ld${lib.optionalString useLdGold ".gold"}"
