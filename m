@@ -1,15 +1,29 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fixLibtool(): replace /usr/bin/file in ./configure, add file to common-path.nix
-Date: Sat, 28 May 2022 15:53:43 +0000
-Message-ID: <168413.merged.1653753223@nixpkgs.nixlore.dev>
-In-Reply-To: <168413@nixpkgs.nixlore.dev>
-References: <168413@nixpkgs.nixlore.dev>
+Date: Sat, 28 May 2022 19:40:02 +0000
+Message-ID: <168413.rc884171035@nixpkgs.nixlore.dev>
+In-Reply-To: <168413.patch.97c43828fb7e@nixpkgs.nixlore.dev>
+References: <168413@nixpkgs.nixlore.dev> <168413.patch.97c43828fb7e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168413
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168413#discussion_r884171035
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f174277eed83df78b86f94d52d3687ffb12d6e05.
+> diff --git a/pkgs/stdenv/common-path.nix b/pkgs/stdenv/common-path.nix
+> @@ -12,4 +12,12 @@
+> [...]
+> +
+> +  # The `file` command is added here because an enormous number of
+> +  # packages have a vendored dependency upon `file` in their
+> +  # `./configure` script, due to libtool<=2.4.6, or due to
+> +  # libtool>=2.4.7 in which the package author decided to set FILECMD
+> +  # when running libtoolize.  In fact, file-5.4.6 *depends on itself*
+> +  # and tries to invoke `file` from its own ./configure script.
+> +  pkgs.file
+
+a comment like 
+https://github.com/NixOS/nixpkgs/blob/89a3d054790bbcf6c9d73394cd1c541466c5a7c8/pkgs/tools/compression/gzip/default.nix#L7-L10
+should be added to file.
