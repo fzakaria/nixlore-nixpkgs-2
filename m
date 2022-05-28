@@ -1,15 +1,17 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkSSLCert: 2.25.0 -> 2.27.0
-Date: Sat, 28 May 2022 18:17:23 +0000
-Message-ID: <174443.merged.1653761843@nixpkgs.nixlore.dev>
-In-Reply-To: <174443@nixpkgs.nixlore.dev>
-References: <174443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pridefetch: init at 1.0.0
+Date: Sat, 28 May 2022 18:21:20 +0000
+Message-ID: <174095.r988545852@nixpkgs.nixlore.dev>
+In-Reply-To: <174095@nixpkgs.nixlore.dev>
+References: <174095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174095#pullrequestreview-988545852
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f1d113cc8b2d7c2b1185ef84d4e9b61703a33fb.
+Changes requested.
+
+I don't think we accept maintainer additions from people that aren't planning on being a nixpkgs maintainer.
