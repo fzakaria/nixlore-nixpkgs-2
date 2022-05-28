@@ -1,12 +1,12 @@
 From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/58] isrcsubmit: stdenv -> gcc10Stdenv
-Date: Sat, 28 May 2022 19:06:07 +0000
-Message-ID: <175177.patch.fcb1fbf5fcfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/58] jigdo: stdenv -> gcc10Stdenv
+Date: Sat, 28 May 2022 19:06:08 +0000
+Message-ID: <175177.patch.872f42247b16@nixpkgs.nixlore.dev>
 In-Reply-To: <175177@nixpkgs.nixlore.dev>
 References: <175177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175177/commits/fcb1fbf5fcfb9112f0d97e0522c7d7575c98a7d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175177/commits/872f42247b166b06bc163ab113fff475cf48e44a
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ed652e4624ee..13b9c4d15399 100644
+index 13b9c4d15399..de3e543a8d8a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7222,7 +7222,7 @@ with pkgs;
-     boost = boost16x;
-   };
+@@ -27482,7 +27482,7 @@ with pkgs;
  
--  isrcsubmit = callPackage ../tools/audio/isrcsubmit { };
-+  isrcsubmit = callPackage ../tools/audio/isrcsubmit { stdenv = gcc10StdenvCompat; };
+   jgmenu = callPackage ../applications/misc/jgmenu { };
  
-   isync = callPackage ../tools/networking/isync {
-     inherit (darwin.apple_sdk.frameworks) Security;
+-  jigdo = callPackage ../applications/misc/jigdo { };
++  jigdo = callPackage ../applications/misc/jigdo { stdenv = gcc10StdenvCompat; };
+ 
+   jitsi = callPackage ../applications/networking/instant-messengers/jitsi { };
+ 
