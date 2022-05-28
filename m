@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openxray: 822-december-preview -> 1144-december-2021-rc1
-Date: Sat, 28 May 2022 19:34:13 +0000
-Message-ID: <172726.merged.1653766453@nixpkgs.nixlore.dev>
-In-Reply-To: <172726@nixpkgs.nixlore.dev>
-References: <172726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passage: init at unstable-2022-05-01
+Date: Sat, 28 May 2022 21:44:14 +0000
+Message-ID: <172970.c1140333353@nixpkgs.nixlore.dev>
+In-Reply-To: <172970@nixpkgs.nixlore.dev>
+References: <172970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172726
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172970#issuecomment-1140333353
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89a3d054790bbcf6c9d73394cd1c541466c5a7c8.
+@happysalada Can you please review this one too?
