@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pflask: pull fix pending upstream inclusion for -fno-common support
-Date: Sat, 28 May 2022 16:24:13 +0000
-Message-ID: <175159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pflask: pull fix pending upstream inclusion for -fno-common support
+Date: Sat, 28 May 2022 16:24:14 +0000
+Message-ID: <175159.patch.7327069eccb4@nixpkgs.nixlore.dev>
+In-Reply-To: <175159@nixpkgs.nixlore.dev>
+References: <175159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175159/commits/7327069eccb47fb947e2a80d8b93ea8a8c8c0553
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +16,34 @@ Without the change build fails on upstream gcc-10 as:
 
     ld: src/util.c.1.o:/build/pflask/build/../src/printf.h:42: multiple definition of
       `use_syslog'; src/cgroup.c.1.o:/build/pflask/build/../src/printf.h:42: first defined here
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175159
-base-commit: 27369d103ccced7d53e468bebc2296bdcb00460a
+ pkgs/os-specific/linux/pflask/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/pflask/default.nix b/pkgs/os-specific/linux/pflask/default.nix
+index deb3e06ca49d..1270a9b9494f 100644
+--- a/pkgs/os-specific/linux/pflask/default.nix
++++ b/pkgs/os-specific/linux/pflask/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, python3, wafHook }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, python3, wafHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pflask";
+@@ -11,6 +11,16 @@ stdenv.mkDerivation rec {
+     hash = "sha256-bAKPUj/EipZ98kHbZiFZZI3hLVMoQpCrYKMmznpSDhg=";
+   };
+ 
++  patches = [
++    # Pull patch pending upstream inclusion for -fno-common toolchain support:
++    #  https://github.com/ghedo/pflask/pull/30
++    (fetchpatch {
++      name = "fno-common.patch";
++      url = "https://github.com/ghedo/pflask/commit/73ba32ec48e1e0e4a56b1bceed4635711526e079.patch";
++      hash = "sha256-KVuBS7LbYJQv6NXljpSiGGja7ar7W6A6SKzkEjB1B6U=";
++    })
++  ];
++
+   nativeBuildInputs = [ python3 wafHook ];
+ 
+   postInstall = ''
