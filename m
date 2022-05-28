@@ -1,40 +1,86 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atop: 2.6.0 -> 2.7.1
-Date: Sat, 28 May 2022 19:28:04 +0000
-Message-ID: <175180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atop: 2.6.0 -> 2.7.1
+Date: Sat, 28 May 2022 19:28:05 +0000
+Message-ID: <175180.patch.457d492c95ad@nixpkgs.nixlore.dev>
+In-Reply-To: <175180@nixpkgs.nixlore.dev>
+References: <175180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175180/commits/457d492c95ad64b14336f6cefea3f357ee6a34e8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://atoptool.nl/downloadatop.php
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175180
-base-commit: eb548a2c41821efec9bcbc62f26c21f6da0d0fb4
+ pkgs/os-specific/linux/atop/default.nix | 33 ++++++++++++++++++-------
+ 1 file changed, 24 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/atop/default.nix b/pkgs/os-specific/linux/atop/default.nix
+index b082c594acbf..47f76649dea9 100644
+--- a/pkgs/os-specific/linux/atop/default.nix
++++ b/pkgs/os-specific/linux/atop/default.nix
+@@ -12,16 +12,27 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "atop";
+-  version = "2.6.0";
++  version = "2.7.1";
+ 
+   src = fetchurl {
+     url = "https://www.atoptool.nl/download/atop-${version}.tar.gz";
+-    sha256 = "nsLKOlcWkvfvqglfmaUQZDK8txzCLNbElZfvBIEFj3I=";
++    sha256 = "sha256-ykjS8X4HHe6tXm6cyeOIv2oycNaV5hl2s3lNTZJ7XE4=";
+   };
+ 
+-  nativeBuildInputs = lib.optionals withAtopgpu [ python3.pkgs.wrapPython ];
+-  buildInputs = [ zlib ncurses ] ++ lib.optionals withAtopgpu [ python3 ];
+-  pythonPath = lib.optionals withAtopgpu [ python3.pkgs.pynvml ];
++  nativeBuildInputs = lib.optionals withAtopgpu [
++    python3.pkgs.wrapPython
++  ];
++
++  buildInputs = [
++    zlib
++    ncurses
++  ] ++ lib.optionals withAtopgpu [
++    python3
++  ];
++
++  pythonPath = lib.optionals withAtopgpu [
++    python3.pkgs.pynvml
++  ];
+ 
+   makeFlags = [
+     "DESTDIR=$(out)"
+@@ -53,12 +64,12 @@ stdenv.mkDerivation rec {
+     substituteInPlace Makefile --replace 'chmod 04711' 'chmod 0711'
+   '';
+ 
+-  installTargets = [ "systemdinstall" ];
+   preInstall = ''
+     mkdir -p $out/bin
+   '';
++
+   postInstall = ''
+-    # remove extra files we don't need
++    # Remove extra files we don't need
+     rm -r $out/{var,etc} $out/bin/atop{sar,}-${version}
+   '' + (if withAtopgpu then ''
+     wrapPythonPrograms
+@@ -70,9 +81,13 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ raskin ];
+     description = "Console system performance monitor";
+-
+     longDescription = ''
+-      Atop is an ASCII full-screen performance monitor that is capable of reporting the activity of all processes (even if processes have finished during the interval), daily logging of system and process activity for long-term analysis, highlighting overloaded system resources by using colors, etc. At regular intervals, it shows system-level activity related to the CPU, memory, swap, disks and network layers, and for every active process it shows the CPU utilization, memory growth, disk utilization, priority, username, state, and exit code.
++      Atop is an ASCII full-screen performance monitor that is capable of reporting the activity of
++      all processes (even if processes have finished during the interval), daily logging of system
++      and process activity for long-term analysis, highlighting overloaded system resources by using
++      colors, etc. At regular intervals, it shows system-level activity related to the CPU, memory,
++      swap, disks and network layers, and for every active process it shows the CPU utilization,
++      memory growth, disk utilization, priority, username, state, and exit code.
+     '';
+     license = licenses.gpl2Plus;
+     downloadPage = "http://atoptool.nl/downloadatop.php";
