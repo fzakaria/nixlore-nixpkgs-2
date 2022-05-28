@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Test errors when building git from source on armv7l-linux
-Date: Sat, 28 May 2022 15:29:32 +0000
-Message-ID: <174934.c1140283825@nixpkgs.nixlore.dev>
-In-Reply-To: <174934@nixpkgs.nixlore.dev>
-References: <174934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] pulseview: hotfix build
+Date: Sat, 28 May 2022 15:30:14 +0000
+Message-ID: <175023.merged.1653751814@nixpkgs.nixlore.dev>
+In-Reply-To: <175023@nixpkgs.nixlore.dev>
+References: <175023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174934#issuecomment-1140283825
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175023
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if it would make sense to only enable the tests on x86_64 and aarch64. Our main CI only runs on those platforms so we don't notice test failures on other platforms, we already had tests failing on aarch64, and usually we can just ignore such test failures as they don't seem to affect users. So IMO it would likely be best to simply disable all tests on other platforms to avoid such issues. However, I'm not sure how often this causes such problems. In this case it could also be related to the disabled build sandbox (or maybe https://nixos.org/manual/nix/stable/command-ref/conf-file.html#conf-filter-syscalls but according to the documentation it should default to `true`).
+Merged into release-22.05 as 61bd5ce6a8bd50f0900c430d03d5b38fae6b0e19.
