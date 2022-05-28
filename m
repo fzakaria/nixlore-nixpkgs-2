@@ -1,95 +1,44 @@
-From: "Thibault Gagnaux" <tgagnaux@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] libreoffice: run the update-script's side-effect at runtime instead of eval time
-Date: Sat, 28 May 2022 17:02:54 +0000
-Message-ID: <175160.patch.d7ccd36aa0a3@nixpkgs.nixlore.dev>
-In-Reply-To: <175160@nixpkgs.nixlore.dev>
-References: <175160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.uamqp: use openssl on darwin-aarch64
+Date: Sat, 28 May 2022 17:17:06 +0000
+Message-ID: <175161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175160/commits/d7ccd36aa0a38c9c6d8d30e3afd5fae7505e2cdd
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175161
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../office/libreoffice/darwin/default.nix     | 22 +++++++++----------
- .../libreoffice/darwin/update-utils.nix       |  1 -
- .../office/libreoffice/darwin/update.nix      | 18 +++++++++++++++
- 3 files changed, 28 insertions(+), 13 deletions(-)
- create mode 100644 pkgs/applications/office/libreoffice/darwin/update.nix
+###### Description of changes
+Azure's libraries aren't happy enough with our macos sdk on aarch64 to let us use applessl.
 
-diff --git a/pkgs/applications/office/libreoffice/darwin/default.nix b/pkgs/applications/office/libreoffice/darwin/default.nix
-index 5fdf2544ef46..ddfaf584021c 100644
---- a/pkgs/applications/office/libreoffice/darwin/default.nix
-+++ b/pkgs/applications/office/libreoffice/darwin/default.nix
-@@ -52,26 +52,24 @@ stdenvNoCC.mkDerivation {
- 
-   passthru.updateScript =
-     let
--      inherit (import ./update-utils.nix { inherit lib; })
--        getLatestStableVersion
--        getSha256;
--      newVersion = getLatestStableVersion;
--      newAarch64Sha256 = getSha256 dist."aarch64-darwin".url version newVersion;
--      newX86_64Sha256 = getSha256 dist."x86_64-darwin".url version newVersion;
--      currentFile = builtins.toString ./default.nix;
-+      defaultNixFile = builtins.toString ./default.nix;
-+      updateNix = builtins.toString ./update.nix;
-+      aarch64Url = dist."aarch64-darwin".url;
-+      x86_64Url = dist."x86_64-darwin".url;
-     in
-     writeScript "update-libreoffice.sh"
-       ''
-         #!/usr/bin/env nix-shell
--        #!nix-shell -i bash -p common-updater-scripts
-+        #!nix-shell -i bash --argstr aarch64Url ${aarch64Url} --argstr x86_64Url ${x86_64Url} --argstr version ${version} ${updateNix}
-         set -eou pipefail
- 
-         # reset version first so that both platforms are always updated and in sync
--        update-source-version libreoffice-bin 0 ${lib.fakeSha256} --file=${currentFile} --system=aarch64-darwin
--        update-source-version libreoffice-bin ${newVersion} ${newAarch64Sha256} --file=${currentFile} --system=aarch64-darwin
--        update-source-version libreoffice-bin 0 ${lib.fakeSha256} --file=${currentFile} --system=x86_64-darwin
--        update-source-version libreoffice-bin ${newVersion} ${newX86_64Sha256} --file=${currentFile} --system=x86_64-darwin
-+        update-source-version libreoffice-bin 0 ${lib.fakeSha256} --file=${defaultNixFile} --system=aarch64-darwin
-+        update-source-version libreoffice-bin $newVersion $newAarch64Sha256 --file=${defaultNixFile} --system=aarch64-darwin
-+        update-source-version libreoffice-bin 0 ${lib.fakeSha256} --file=${defaultNixFile} --system=x86_64-darwin
-+        update-source-version libreoffice-bin $newVersion $newX86_64Sha256 --file=${defaultNixFile} --system=x86_64-darwin
-       '';
-+
-   meta = with lib; {
-     description = "Comprehensive, professional-quality productivity suite, a variant of openoffice.org";
-     homepage = "https://libreoffice.org/";
-diff --git a/pkgs/applications/office/libreoffice/darwin/update-utils.nix b/pkgs/applications/office/libreoffice/darwin/update-utils.nix
-index ed8b24ac87de..766e858e33e2 100644
---- a/pkgs/applications/office/libreoffice/darwin/update-utils.nix
-+++ b/pkgs/applications/office/libreoffice/darwin/update-utils.nix
-@@ -1,4 +1,3 @@
--# Impure functions, for passthru.updateScript only
- { lib }:
- let
-   # extractLatestVersionFromHtml :: String -> String
-diff --git a/pkgs/applications/office/libreoffice/darwin/update.nix b/pkgs/applications/office/libreoffice/darwin/update.nix
-new file mode 100644
-index 000000000000..b74cca802fcb
---- /dev/null
-+++ b/pkgs/applications/office/libreoffice/darwin/update.nix
-@@ -0,0 +1,18 @@
-+# Impure functions, for passthru.updateScript runtime only
-+{ aarch64Url
-+, x86_64Url
-+, version
-+, pkgs ? import ../../../../../default.nix { }
-+,
-+}:
-+let
-+  inherit (import ./update-utils.nix { inherit (pkgs) lib; })
-+    getLatestStableVersion
-+    getSha256;
-+in
-+pkgs.mkShell rec {
-+  buildInputs = [ pkgs.common-updater-scripts ];
-+  newVersion = getLatestStableVersion;
-+  newAarch64Sha256 = getSha256 aarch64Url version newVersion;
-+  newX86_64Sha256 = getSha256 x86_64Url version newVersion;
-+}
+This is a bit of a hack, so I'd rather stick with applessl on x86_64, where we can get it to work. But I see this as a better situation for a platform where `uamqp` won't currently build at all.
+
+ZHF: #172160
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175161
+base-commit: c10e14acc786808d4bd07aabcbe0adc15af13ac0
