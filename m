@@ -1,30 +1,15 @@
-From: "ranfdev" <ranfdev@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blueprint-compiler: init at 0.1.0
-Date: Sat, 28 May 2022 18:59:53 +0000
-Message-ID: <173782.rc884167534@nixpkgs.nixlore.dev>
-In-Reply-To: <173782.rc884120695@nixpkgs.nixlore.dev>
-References: <173782@nixpkgs.nixlore.dev> <173782.rc884120695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/os-prober: fix
+Date: Sat, 28 May 2022 19:10:37 +0000
+Message-ID: <173919.merged.1653765037@nixpkgs.nixlore.dev>
+In-Reply-To: <173919@nixpkgs.nixlore.dev>
+References: <173919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173782#discussion_r884167534
-X-GitHub-Login: ranfdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173919
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/blueprint/default.nix b/pkgs/development/compilers/blueprint/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    meson
-> +    ninja
-> +    python3.pkgs.wrapPython
-> +  ];
-> +  propagatedBuildInputs = [
-> +    gobject-introspection
-> +    python3
-> +  ];
-
-I have a nixpkgs branch with my gtk app, which uses blueprint-compiler: https://github.com/ranfdev/nixpkgs/tree/geopard.
-
-You can run `nix shell .#geopard` to build it. 
-There's also a flake here: https://github.com/ranfdev/Geopard
+Merged into master as 9b73ceb7c2717e40b8cd0fc40322eef543bea105.
