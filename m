@@ -1,62 +1,41 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] release-notes: link to all nix versions
-Date: Sat, 28 May 2022 14:43:33 +0000
-Message-ID: <175138.patch.b8f31e9e3b96@nixpkgs.nixlore.dev>
-In-Reply-To: <175138@nixpkgs.nixlore.dev>
-References: <175138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.digimend: unstable-2019-06-18 -> 10
+Date: Sat, 28 May 2022 14:49:58 +0000
+Message-ID: <175139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175138/commits/b8f31e9e3b9611759495646a6f082d91bb136ae8
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175139
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/from_md/release-notes/rl-2205.section.xml  | 11 ++---------
- nixos/doc/manual/release-notes/rl-2205.section.md     | 10 ++++++++--
- 2 files changed, 10 insertions(+), 11 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-index 810b8e12ac66..c35267f1a770 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-@@ -16,15 +16,8 @@
-     </para>
-     <itemizedlist>
-       <listitem>
--        <para>
--          Nix has been updated from 2.3 to 2.8. This mainly brings
--          experimental support for Flakes, but also marks the
--          <literal>nix</literal> command as experimental which now has
--          to be enabled via the configuration explicitly. For more
--          information and instructions for upgrades, see the
--          <link xlink:href="https://nixos.org/manual/nix/stable/release-notes/release-notes.html">Release
--          Notes</link>.
--        </para>
-+<literallayout>Nix has been updated from 2.3 to 2.8. This mainly brings experimental support for Flakes, but also marks the <literal>nix</literal> command as experimental which now has to be enabled via the configuration explicitly. For more information and instructions for upgrades, see the relase notes for <link xlink:href="https://nixos.org/manual/nix/stable/release-notes/rl-2.4.html">nix-2.4</link>,
-+<link xlink:href="https://nixos.org/manual/nix/stable/release-notes/rl-2.5.html">nix-2.5</link>, <link xlink:href="https://nixos.org/manual/nix/stable/release-notes/rl-2.6.html">nix-2.6</link>, <link xlink:href="https://nixos.org/manual/nix/stable/release-notes/rl-2.7.html">nix-2.7</link> and <link xlink:href="https://nixos.org/manual/nix/stable/release-notes/rl-2.8.html">nix-2.8</link></literallayout>
-       </listitem>
-       <listitem>
-         <para>
-diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-index 2ae454fe0133..01a0d83c4761 100644
---- a/nixos/doc/manual/release-notes/rl-2205.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2205.section.md
-@@ -7,8 +7,14 @@
- In addition to numerous new and upgraded packages, this release has the following highlights:
- 
- - Nix has been updated from 2.3 to 2.8. This mainly brings experimental support
--  for Flakes, but also marks the `nix` command as experimental which now has to be enabled via the configuration explicitly. For more
--  information and instructions for upgrades, see the [Release Notes](https://nixos.org/manual/nix/stable/release-notes/release-notes.html).
-+  for Flakes, but also marks the `nix` command as experimental which now has to
-+  be enabled via the configuration explicitly. For more information and
-+  instructions for upgrades, see the 
-+  relase notes for [nix-2.4](https://nixos.org/manual/nix/stable/release-notes/rl-2.4.html),  
-+  [nix-2.5](https://nixos.org/manual/nix/stable/release-notes/rl-2.5.html),
-+  [nix-2.6](https://nixos.org/manual/nix/stable/release-notes/rl-2.6.html),
-+  [nix-2.7](https://nixos.org/manual/nix/stable/release-notes/rl-2.7.html) and
-+  [nix-2.8](https://nixos.org/manual/nix/stable/release-notes/rl-2.8.html)
- 
- - The `firefox` browser on `x86_64-linux` now makes use of profile-guided
-   optimisation, resulting in a much more responsive browsing experience.
+Fixes build on Linux 5.18 (see #174091).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175139
+base-commit: c017fda0a30b97dd5b794c3c2598184d7e222e68
