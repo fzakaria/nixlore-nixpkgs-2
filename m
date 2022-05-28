@@ -1,53 +1,29 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] ncurses: 6.3 -> 6.3-p20220507
-Date: Sat, 28 May 2022 15:31:02 +0000
-Message-ID: <175150.patch.be09e32117d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] vala: default to vala_0_56
+Date: Sat, 28 May 2022 15:31:03 +0000
+Message-ID: <175150.patch.73ec0bf71fc1@nixpkgs.nixlore.dev>
 In-Reply-To: <175150@nixpkgs.nixlore.dev>
 References: <175150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175150/commits/be09e32117d51bae9f05951fbd69c3c530aa03ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175150/commits/73ec0bf71fc15c01ae408e826e6c014ab2f0cf0e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main reason to pick intermediate patchset is to pull upstream
-fix for CVE-2022-29458.
-
-Changes: https://github.com/mirror/ncurses/blob/master/NEWS (since 6.3 release)
 ---
- pkgs/development/libraries/ncurses/default.nix | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ pkgs/development/compilers/vala/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-index 2740b95986c9..72d64854238f 100644
---- a/pkgs/development/libraries/ncurses/default.nix
-+++ b/pkgs/development/libraries/ncurses/default.nix
-@@ -11,18 +11,16 @@
- }:
- 
- stdenv.mkDerivation rec {
--  # Note the revision needs to be adjusted.
--  version = "6.3";
-+  ver = "6.3";
-+  # We pick fresh intermediate release to get a fix for CVE-2022-29458
-+  # which was fixed in 20220416 patchset.
-+  patchver = "20220507";
-+  version = "${ver}-p${patchver}";
-   pname = "ncurses" + lib.optionalString (abiVersion == "5") "-abi5-compat";
- 
--  # We cannot use fetchFromGitHub (which calls fetchzip)
--  # because we need to be able to use fetchurlBoot.
--  src = let
--    # Note the version needs to be adjusted.
--    rev = "v${version}";
--  in fetchurl {
--    url = "https://github.com/mirror/ncurses/archive/${rev}.tar.gz";
--    sha256 = "1mawdjhzl2na2j0dylwc37f5w95rhgyvlwnfhww5rz2r7fgkvayv";
-+  src = fetchurl {
-+    url = "https://invisible-island.net/archives/ncurses/current/ncurses-${ver}-${patchver}.tgz";
-+    sha256 = "02y4n4my5qqhw3fdhdjv1zc9xpyglzlzmzjwq2zcwbwv738255ja";
+diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
+index 8dc2b4c02bbf..546160ba5e37 100644
+--- a/pkgs/development/compilers/vala/default.nix
++++ b/pkgs/development/compilers/vala/default.nix
+@@ -104,5 +104,5 @@ in rec {
+     sha256 = "xRi4Hf3agtHN9Yaz+bIyMWLLlr08taLANlDOoCXZH7k=";
    };
  
-   outputs = [ "out" "dev" "man" ];
+-  vala = vala_0_54;
++  vala = vala_0_56;
+ }
