@@ -1,55 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eternal-terminal: 6.1.11 -> 6.2.1
-Date: Sat, 28 May 2022 11:17:33 +0000
-Message-ID: <175111.patch.6d3fd9cde495@nixpkgs.nixlore.dev>
-In-Reply-To: <175111@nixpkgs.nixlore.dev>
-References: <175111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snowflake: 2.0.1 -> 2.2.0
+Date: Sat, 28 May 2022 11:21:28 +0000
+Message-ID: <175112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175111/commits/6d3fd9cde495a1b297190acad6b6d619d8ed57be
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175112
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/eternal-terminal/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Description of changes
+[Changelog](https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake/-/raw/ae5a71e6e58e664311e3a12f9adb48ed439df4a5/ChangeLog)
 
-diff --git a/pkgs/tools/networking/eternal-terminal/default.nix b/pkgs/tools/networking/eternal-terminal/default.nix
-index 0fb559afc990..fe922a445097 100644
---- a/pkgs/tools/networking/eternal-terminal/default.nix
-+++ b/pkgs/tools/networking/eternal-terminal/default.nix
-@@ -12,19 +12,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "eternal-terminal";
--  version = "6.1.11";
-+  version = "6.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "MisterTea";
-     repo = "EternalTerminal";
-     rev = "et-v${version}";
--    hash = "sha256-cCZbG0CD5V/FTj1BuVr083EJ+BCgIcKHomNtpJb3lOo=";
-+    hash = "sha256-YQ8Qx6RTmDoNWY8AQlnBJJendQl+tF1QA+Z6h/ar9qs=";
-   };
- 
--  preBuild = ''
--    cp ${catch2}/include/catch2/catch.hpp ../external_imported/Catch2/single_include/catch2/catch.hpp
--  '';
--
-   nativeBuildInputs = [
-     cmake
-   ];
-@@ -37,6 +33,10 @@ stdenv.mkDerivation rec {
-     zlib
-   ];
- 
-+  preBuild = ''
-+    cp ${catch2}/include/catch2/catch.hpp ../external_imported/Catch2/single_include/catch2/catch.hpp
-+  '';
-+
-   cmakeFlags = [
-     "-DDISABLE_VCPKG=TRUE"
-     "-DDISABLE_SENTRY=TRUE"
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175112
+base-commit: a8ac96cd39fa6d7e6e868de4f82b25ee2fc99d0b
