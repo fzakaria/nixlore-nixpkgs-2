@@ -1,58 +1,98 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] authy: clean up output directory
-Date: Sat, 28 May 2022 22:12:31 +0000
-Message-ID: <175206.patch.0791b500edf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] authy: Remove redundant (build)Inputs
+Date: Sat, 28 May 2022 22:12:32 +0000
+Message-ID: <175206.patch.49691a3946ff@nixpkgs.nixlore.dev>
 In-Reply-To: <175206@nixpkgs.nixlore.dev>
 References: <175206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175206/commits/0791b500edf4d8f05b518b08ffea166354d26cae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175206/commits/49691a3946ff7f7fe46ec5c56659a2edbf4761d2
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The big 'authy' binary is copied to bin, but then overwritten
-by the wrapper. It seems we don't need it anyway.
-Same goes for a number of other large files.
 ---
- pkgs/applications/misc/authy/default.nix | 23 +++++++----------------
- 1 file changed, 7 insertions(+), 16 deletions(-)
+ pkgs/applications/misc/authy/default.nix | 59 +-----------------------
+ 1 file changed, 1 insertion(+), 58 deletions(-)
 
 diff --git a/pkgs/applications/misc/authy/default.nix b/pkgs/applications/misc/authy/default.nix
-index 6d99ada71c2e..08f8a10bbd91 100644
+index 08f8a10bbd91..c448b86d0c4d 100644
 --- a/pkgs/applications/misc/authy/default.nix
 +++ b/pkgs/applications/misc/authy/default.nix
-@@ -94,25 +94,16 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     runHook preInstall
+@@ -1,31 +1,10 @@
+-{ alsa-lib
+-, at-spi2-atk
+-, at-spi2-core
+-, atk
+-, autoPatchelfHook
+-, cairo
+-, cups
+-, dbus
++{ autoPatchelfHook
+ , electron
+-, expat
+ , fetchurl
+-, gdk-pixbuf
+-, glib
+-, gtk3
+ , lib
+-, libappindicator-gtk3
+-, libdbusmenu-gtk3
+-, libdrm
+-, libuuid
+ , makeWrapper
+-, mesa
+-, nspr
+-, nss
+-, pango
+ , squashfsTools
+ , stdenv
+-, systemd
+-, xorg
+ }:
  
--    mkdir -p $out/lib/
+ stdenv.mkDerivation rec {
+@@ -34,42 +13,6 @@ stdenv.mkDerivation rec {
+   version = "2.2.0";
+   rev = "10";
+ 
+-  buildInputs = [
+-    alsa-lib
+-    at-spi2-atk
+-    at-spi2-core
+-    atk
+-    cairo
+-    cups
+-    dbus
+-    expat
+-    gdk-pixbuf
+-    glib
+-    gtk3
+-    libappindicator-gtk3
+-    libdbusmenu-gtk3
+-    libdrm
+-    libuuid
+-    mesa # for libgbm
+-    nspr
+-    nss
+-    pango
+-    stdenv.cc.cc
+-    systemd
+-    xorg.libX11
+-    xorg.libXScrnSaver
+-    xorg.libXcomposite
+-    xorg.libXcursor
+-    xorg.libXdamage
+-    xorg.libXext
+-    xorg.libXfixes
+-    xorg.libXi
+-    xorg.libXrandr
+-    xorg.libXrender
+-    xorg.libXtst
+-    xorg.libxcb
+-  ];
 -
--    cp -r ./* $out/
--    rm -R ./*
-+    mkdir -p $out/bin $out/share/applications $out/share/pixmaps/apps
- 
--    # The snap package has the `ffmpeg.so` file which is copied over with other .so files
--    mv $out/*.so $out/lib/
-+    # Copy only what is needed
-+    cp -r resources* $out/
-+    cp -r locales* $out/
-+    cp meta/gui/authy.desktop $out/share/applications/
-+    cp meta/gui/icon.png $out/share/pixmaps/authy.png
- 
-     # Replace icon name in Desktop file
--    sed -i 's|''${SNAP}/meta/gui/icon.png|authy|g' "$out/meta/gui/authy.desktop"
--
--    # Move the desktop file, icon, binary to their appropriate locations
--    mkdir -p $out/bin $out/share/applications $out/share/pixmaps/apps
--    cp $out/meta/gui/authy.desktop $out/share/applications/
--    cp $out/meta/gui/icon.png $out/share/pixmaps/authy.png
--    cp $out/${pname} $out/bin/${pname}
--
--    # Cleanup
--    rm -r $out/{data-dir,gnome-platform,meta,scripts,usr,*.sh,*.so}
-+    sed -i 's|''${SNAP}/meta/gui/icon.png|authy|g' "$out/share/applications/authy.desktop"
- 
-     runHook postInstall
-   '';
+   src = fetchurl {
+     url = "https://api.snapcraft.io/api/v1/snaps/download/H8ZpNgIoPyvmkgxOWw5MSzsXK1wRZiHn_${rev}.snap";
+     sha256 = "sha256-sB9/fVV/qp+DfjxpvzIUHsLkeEu35i2rEv1/JYMytG8=";
