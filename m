@@ -1,31 +1,19 @@
-From: "pennae" <github@quasiparticle.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulseaudio: fix !bluetoothSupport build
-Date: Sun, 29 May 2022 20:55:37 +0000
-Message-ID: <175360.patch.e18ca9a9108d@nixpkgs.nixlore.dev>
-In-Reply-To: <175360@nixpkgs.nixlore.dev>
-References: <175360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.1.43 -> 6.2.0
+Date: Sun, 29 May 2022 21:00:10 +0000
+Message-ID: <175344.c1140523466@nixpkgs.nixlore.dev>
+In-Reply-To: <175344@nixpkgs.nixlore.dev>
+References: <175344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175360/commits/e18ca9a9108d1ab5a080139cd4657e29722a1299
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175344#issuecomment-1140523466
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/pulseaudio/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 175344` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
-index deca94fca822..95ee97ef6c87 100644
---- a/pkgs/servers/pulseaudio/default.nix
-+++ b/pkgs/servers/pulseaudio/default.nix
-@@ -91,7 +91,7 @@ stdenv.mkDerivation rec {
-     "-Dalsa=${if !libOnly then "enabled" else "disabled"}"
-     "-Dasyncns=${if !libOnly then "enabled" else "disabled"}"
-     "-Davahi=${if zeroconfSupport then "enabled" else "disabled"}"
--    "-Dbluez5=${if !libOnly then "enabled" else "disabled"}"
-+    "-Dbluez5=${if !libOnly && bluetoothSupport then "enabled" else "disabled"}"
-     # advanced bluetooth audio codecs are provided by gstreamer
-     "-Dbluez5-gstreamer=${if (!libOnly && bluetoothSupport && advancedBluetoothCodecs) then "enabled" else "disabled"}"
-     "-Ddatabase=simple"
+  1 package built:
+
+- metasploit
