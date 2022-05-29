@@ -1,39 +1,40 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tts: 0.6.1 -> 0.6.2
-Date: Sun, 29 May 2022 07:49:54 +0000
-Message-ID: <175264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3.pkgs.coqui-trainer: 0.0.5 -> 0.0.11
+Date: Sun, 29 May 2022 07:49:55 +0000
+Message-ID: <175264.patch.5f70accc9d9f@nixpkgs.nixlore.dev>
+In-Reply-To: <175264@nixpkgs.nixlore.dev>
+References: <175264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175264/commits/5f70accc9d9f9815e47ed823c0cbac766a3489a1
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175264
-base-commit: d32a2bf207f41506cbcc86f69e057a47b8a83456
+ pkgs/development/python-modules/coqui-trainer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/coqui-trainer/default.nix b/pkgs/development/python-modules/coqui-trainer/default.nix
+index 3c447db0a0e1..62d49d2aba0a 100644
+--- a/pkgs/development/python-modules/coqui-trainer/default.nix
++++ b/pkgs/development/python-modules/coqui-trainer/default.nix
+@@ -15,7 +15,7 @@
+ 
+ let
+   pname = "coqui-trainer";
+-  version = "0.0.5";
++  version = "0.0.11";
+ in
+ buildPythonPackage {
+   inherit pname version;
+@@ -27,7 +27,7 @@ buildPythonPackage {
+     owner = "coqui-ai";
+     repo = "Trainer";
+     rev = "v${version}";
+-    hash = "sha256-NsgCh+N2qWmRkTOjXqisVCP5aInH2zcNz6lsnIfVLiY=";
++    hash = "sha256-ujuQ9l6NOpDb2TdQbRcOM+j91RfbE8wCL9C0PID8g8Q=";
+   };
+ 
+   patches = [
