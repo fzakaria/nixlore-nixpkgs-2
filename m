@@ -1,15 +1,23 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "voidus" <voidus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python39Packages.functorch: init at 0.1.1
-Date: Sun, 29 May 2022 19:34:53 +0000
-Message-ID: <174248.merged.1653852893@nixpkgs.nixlore.dev>
-In-Reply-To: <174248@nixpkgs.nixlore.dev>
-References: <174248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watson: patch fixing shell completion
+Date: Sun, 29 May 2022 20:15:02 +0000
+Message-ID: <174315.rc884319269@nixpkgs.nixlore.dev>
+In-Reply-To: <174315.rc881012417@nixpkgs.nixlore.dev>
+References: <174315@nixpkgs.nixlore.dev> <174315.rc881012417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174248
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174315#discussion_r884319269
+X-GitHub-Login: voidus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8671f6a86559bd47501209e65fa893baf5db6039.
+> diff --git a/pkgs/applications/office/watson/default.nix b/pkgs/applications/office/watson/default.nix
+> @@ -13,6 +13,10 @@ buildPythonApplication rec {
+>      sha256 = "sha256-/AASYeMkt18KPJljAjNPRYOpg/T5xuM10LJq4LrFD0g=";
+>    };
+>  
+> +  patches = [
+> +    ./fix-completions.patch # https://github.com/TailorDev/Watson/pull/473
+
+I'll integrate this suggestion once I fixed the actual completion, thank you for spelling it out, that helps a lot :)
