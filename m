@@ -1,68 +1,39 @@
-From: "Andreas" <hamburger1984@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Oh-My-Posh: init at 7.93.1
-Date: Sun, 29 May 2022 14:03:09 +0000
-Message-ID: <175299.patch.17f5b2dcdf53@nixpkgs.nixlore.dev>
-In-Reply-To: <175299@nixpkgs.nixlore.dev>
-References: <175299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.wsgiproxy2: 0.4.2 -> 0.5.1
+Date: Sun, 29 May 2022 14:12:38 +0000
+Message-ID: <175281.c1140457773@nixpkgs.nixlore.dev>
+In-Reply-To: <175281@nixpkgs.nixlore.dev>
+References: <175281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175299/commits/17f5b2dcdf5326813aa26982c23d30bd3f79bbdd
-X-GitHub-Login: hamburger1984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175281#issuecomment-1140457773
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/oh-my-posh/default.nix | 29 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/tools/misc/oh-my-posh/default.nix
+Looks like that `ceph` is broken on `master`.
 
-diff --git a/pkgs/tools/misc/oh-my-posh/default.nix b/pkgs/tools/misc/oh-my-posh/default.nix
-new file mode 100644
-index 000000000000..1d4c41e8f86d
---- /dev/null
-+++ b/pkgs/tools/misc/oh-my-posh/default.nix
-@@ -0,0 +1,29 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "oh-my-posh";
-+  version = "7.93.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "JanDeDobbeleer";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-sldYhha1FD4IJnOE/4gjFW66zzC0NRUADjxg2otkJMg=";
-+  };
-+
-+  modRoot = "src/";
-+
-+  vendorSha256 = "sha256-trG+w+xUlfsBkMfkM7vRxO41vXdymPFp5IYILR7hlQc=";
-+
-+  meta = with lib; {
-+    description = "A prompt theme engine for any shell.";
-+    homepage = "https://ohmyposh.dev";
-+    changelog = "https://github.com/JanDeDobbeleer/oh-my-posh/releases/tag/v${version}";
-+    license = licenses.mit;
-+    platforms = platforms.unix;
-+    mainProgram = "oh-my-posh";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 14c0f8d777da..5e1992601104 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24662,6 +24662,8 @@ with pkgs;
- 
-   office-code-pro = callPackage ../data/fonts/office-code-pro { };
- 
-+  oh-my-posh = callPackage ../tools/misc/oh-my-posh { };
-+
-   oldstandard = callPackage ../data/fonts/oldstandard { };
- 
-   oldsindhi = callPackage ../data/fonts/oldsindhi { };
+```bash
+   46 |     IOOptions io_opts;
+      |               ^~~~~~~
+[100%] Linking CXX static library librocksdb.a
+[100%] Built target rocksdb
+[ 25%] Performing install step for 'rocksdb_ext'
+[ 25%] Completed 'rocksdb_ext'
+[ 25%] Built target rocksdb_ext
+make: *** [Makefile:146: all] Error 2
+error: builder for '/nix/store/3r9k3a8y1c03ylgy8a6fz9gw7hx00ylh-ceph-16.2.7.drv' failed with exit code 2;
+       last 10 log lines:
+       > /build/ceph-16.2.7/src/rocksdb/env/composite_env_wrapper.h:48:25: note: by argument 3 of type 'const rocksdb::IOOptions&' to 'rocksdb::IOStatus (rocksdb::FSSequentialFile::)(size_t, const rocksdb::IOOptions&, rocksdb::Slice*, char*, rocksdb::IODebugContext*)' {aka 'rocksdb::IOStatus (rocksdb::FSSequentialFile::)(long unsigned int, const rocksdb::IOOptions&, rocksdb::Slice*, char*, rocksdb::IODebugContext*)'}
+       > /build/ceph-16.2.7/src/rocksdb/env/composite_env_wrapper.h:46:15: note: 'io_opts' declared here
+       >    46 |     IOOptions io_opts;
+       >       |               ^~~~~~~
+       > [100%] Linking CXX static library librocksdb.a
+       > [100%] Built target rocksdb
+       > [ 25%] Performing install step for 'rocksdb_ext'
+       > [ 25%] Completed 'rocksdb_ext'
+       > [ 25%] Built target rocksdb_ext
+       > make: *** [Makefile:146: all] Error 2
+       For full logs, run 'nix log /nix/store/3r9k3a8y1c03ylgy8a6fz9gw7hx00ylh-ceph-16.2.7.drv'.
+```
