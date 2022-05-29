@@ -1,41 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/17] python310Packages.arviz: 0.12.0 -> 0.12.1
-Date: Sun, 29 May 2022 12:10:35 +0000
-Message-ID: <175286.patch.e78bf71ff662@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/17] python310Packages.numba: 0.55.1 -> 0.55.2
+Date: Sun, 29 May 2022 12:10:36 +0000
+Message-ID: <175286.patch.45e24683bd3c@nixpkgs.nixlore.dev>
 In-Reply-To: <175286@nixpkgs.nixlore.dev>
 References: <175286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175286/commits/e78bf71ff66289d205525ee67f1f3e789fbfd80a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175286/commits/45e24683bd3c86280a910242a4601f354129061c
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cd22937423fc5c97f45677dc8af0895096a3df72)
+(cherry picked from commit 9b3553d1c4f685c0654a3b8043814eb458f2faa1)
 ---
- pkgs/development/python-modules/arviz/default.nix | 4 ++--
+ pkgs/development/python-modules/numba/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/arviz/default.nix b/pkgs/development/python-modules/arviz/default.nix
-index 4b5ed5ca687b..8cd1ae1b83da 100644
---- a/pkgs/development/python-modules/arviz/default.nix
-+++ b/pkgs/development/python-modules/arviz/default.nix
-@@ -31,7 +31,7 @@
+diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
+index 23921959f596..a9c152f412f8 100644
+--- a/pkgs/development/python-modules/numba/default.nix
++++ b/pkgs/development/python-modules/numba/default.nix
+@@ -22,13 +22,13 @@
+ let
+   inherit (cudaPackages) cudatoolkit;
+ in buildPythonPackage rec {
+-  version = "0.55.1";
++  version = "0.55.2";
+   pname = "numba";
+   disabled = pythonOlder "3.6" || pythonAtLeast "3.11";
  
- buildPythonPackage rec {
-   pname = "arviz";
--  version = "0.12.0";
-+  version = "0.12.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-     owner = "arviz-devs";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-ClARxgfji/CavEy8g5oeYK7pwSZS1yUIZnBiyTbZ/zU=";
-+    hash = "sha256-5P6EXXAAS1Q2eNQuj/5JrDg0lPHfA5K4WaYfKaaXm9s=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-A+kGmiZm0chPk7ANvXFvuP7d6Lssbvr6LwSEKkZELqM=";
++    hash = "sha256-5CjZ4R2bpZKEnMyfegCQA+t9MGEgB+Nlr+dDznEYxvQ=";
    };
  
-   propagatedBuildInputs = [
+   postPatch = ''
