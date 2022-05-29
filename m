@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/doc: improve install instructions
-Date: Sun, 29 May 2022 19:48:08 +0000
-Message-ID: <175128.rc884316418@nixpkgs.nixlore.dev>
-In-Reply-To: <175128.patch.f701bd59860f@nixpkgs.nixlore.dev>
-References: <175128@nixpkgs.nixlore.dev> <175128.patch.f701bd59860f@nixpkgs.nixlore.dev>
+Date: Sun, 29 May 2022 19:54:58 +0000
+Message-ID: <175128.rc884317155@nixpkgs.nixlore.dev>
+In-Reply-To: <175128.rc884316418@nixpkgs.nixlore.dev>
+References: <175128@nixpkgs.nixlore.dev> <175128.rc884316418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175128#discussion_r884316418
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175128#discussion_r884317155
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +sudo umount /dev/sdX*
 > +sudo dd if=&lt;path-to-image&gt; of=/dev/sdX bs=4M
 
-It would be good to add the progress `status=progress`
+We  discussed the command before: https://github.com/NixOS/nixpkgs/pull/175128#discussion_r884184464
 
-https://wiki.archlinux.org/title/USB_flash_installation_medium#In_GNU/Linux
-
-A lot of guides just suggest to use `cat` these days but there's some nuance to using `sudo` + `>` so I think `dd` is more straightforward
+@samueldr what do you think about `progress`? would it be safe to add
