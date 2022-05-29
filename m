@@ -1,27 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "0xnook" <0xnook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fixLibtool(): replace /usr/bin/file in ./configure, add file to common-path.nix
-Date: Sat, 28 May 2022 19:46:52 +0000
-Message-ID: <168413.rc884171644@nixpkgs.nixlore.dev>
-In-Reply-To: <168413.rc884171035@nixpkgs.nixlore.dev>
-References: <168413@nixpkgs.nixlore.dev> <168413.rc884171035@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Frame
+Date: Sun, 29 May 2022 11:42:13 +0000
+Message-ID: <168384.c1140430968@nixpkgs.nixlore.dev>
+In-Reply-To: <168384@nixpkgs.nixlore.dev>
+References: <168384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168413#discussion_r884171644
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168384#issuecomment-1140430968
+X-GitHub-Login: 0xnook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/common-path.nix b/pkgs/stdenv/common-path.nix
-> @@ -12,4 +12,12 @@
-> [...]
-> +
-> +  # The `file` command is added here because an enormous number of
-> +  # packages have a vendored dependency upon `file` in their
-> +  # `./configure` script, due to libtool<=2.4.6, or due to
-> +  # libtool>=2.4.7 in which the package author decided to set FILECMD
-> +  # when running libtoolize.  In fact, file-5.4.6 *depends on itself*
-> +  # and tries to invoke `file` from its own ./configure script.
-> +  pkgs.file
-
-@matthewbauer can you confirm whether or not its necessary? https://github.com/NixOS/nixpkgs/pull/91636
+I made a simple derivation for their appimage and it works well for me, your can find it [here](https://github.com/0xnook/nookpkgs/blob/master/packages/frame.nix), can open a PR later after reviewing the contribution guidelines
