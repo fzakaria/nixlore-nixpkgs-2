@@ -1,177 +1,133 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] python39Packages.arviz: refactor
-Date: Sun, 29 May 2022 12:10:23 +0000
-Message-ID: <175286.patch.e1a31e88935b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] python310Packages.pymc3: 3.11.5 -> unstable-2022-05-23
+Date: Sun, 29 May 2022 12:10:24 +0000
+Message-ID: <175286.patch.1d14a5934cf5@nixpkgs.nixlore.dev>
 In-Reply-To: <175286@nixpkgs.nixlore.dev>
 References: <175286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175286/commits/e1a31e88935b9f18e83a95b740926ba05f56b4a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175286/commits/1d14a5934cf5e3b2dc53b5b552fd1017bb719306
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 97b7f3bc1ad168e5a7bf36efd0e6a1c1e8ca05c4)
+(cherry picked from commit e55dfef9205997a60d44487dd9ed14206011ab16)
 ---
- .../python-modules/arviz/default.nix          | 112 +++++++++---------
- 1 file changed, 56 insertions(+), 56 deletions(-)
+ .../python-modules/pymc3/default.nix          | 82 +++++++++----------
+ 1 file changed, 37 insertions(+), 45 deletions(-)
 
-diff --git a/pkgs/development/python-modules/arviz/default.nix b/pkgs/development/python-modules/arviz/default.nix
-index 82fa11897b04..4b5ed5ca687b 100644
---- a/pkgs/development/python-modules/arviz/default.nix
-+++ b/pkgs/development/python-modules/arviz/default.nix
-@@ -9,97 +9,97 @@
- , numpy
- , pandas
- , pytest
-+, setuptools
- , cloudpickle
-+, pytestCheckHook
- , scipy
--, setuptools
-+, packaging
- , typing-extensions
--# , tensorflow-probability (incompatible version)
+diff --git a/pkgs/development/python-modules/pymc3/default.nix b/pkgs/development/python-modules/pymc3/default.nix
+index 54a12481e116..1d31188c9c89 100644
+--- a/pkgs/development/python-modules/pymc3/default.nix
++++ b/pkgs/development/python-modules/pymc3/default.nix
+@@ -1,72 +1,64 @@
+ { lib
+-, fetchPypi
++, aeppl
++, aesara
++, arviz
+ , buildPythonPackage
+-, pythonOlder
+-, theano-pymc
+-, pandas
+-, patsy
+-, joblib
+ , cachetools
+-, tqdm
+-, six
+-, h5py
+-, arviz
+-, packaging
+-, pytest
+-, nose
+-, parameterized
++, cloudpickle
+ , fastprogress
++, fetchFromGitHub
++, numpy
 +, pythonOlder
- , xarray
-+, xarray-einstats
- , zarr
- , h5py
--#, pymc3 (broken)
--#, pyro-ppl (broken)
--#, pystan (not packaged)
--#, numpyro (not packaged)
-+, jaxlib
-+, torchvision
-+, jax
-+  # , pymc3 (circular dependency)
-+, pyro-ppl
-+  #, pystan (not packaged)
-+, numpyro
++, scipy
+ , typing-extensions
+-, dill
+-, semver
  }:
  
  buildPythonPackage rec {
-   pname = "arviz";
-   version = "0.12.0";
+   pname = "pymc3";
+-  version = "3.11.5";
+-  disabled = pythonOlder "3.5";
++  version = "unstable-2022-05-23";
 +  format = "setuptools";
-+
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-M0HLvZYpCROLfV6+TtfP7in0Cy/nyt64iLOda7wXE4w=";
+-  };
 +  disabled = pythonOlder "3.7";
  
-   src = fetchFromGitHub {
-     owner = "arviz-devs";
--    repo = "arviz";
-+    repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ClARxgfji/CavEy8g5oeYK7pwSZS1yUIZnBiyTbZ/zU=";
-+    hash = "sha256-ClARxgfji/CavEy8g5oeYK7pwSZS1yUIZnBiyTbZ/zU=";
-   };
+-  # No need for coverage stats in Nix builds
+-  postPatch = ''
+-    substituteInPlace setup.py --replace ", 'pytest-cov'" ""
+-  '';
++  src = fetchFromGitHub {
++    owner = "pymc-devs";
++    repo = "pymc3";
++    rev = "b5a5b569779673914c9420c1cc0135b118505ff5";
++    hash = "sha256-vkIFwdjX2Rex8oqscVMP4xh0K4bjmN/RL7aQmOI//Dw=";
++  };
  
    propagatedBuildInputs = [
--    # needed to install
-     matplotlib
-     netcdf4
 -    pandas
--    xarray
--    # needed to import
--    setuptools
--    # not needed to import, but used by many functions
--    # and is listed as a dependency in the documentation
-     numpy
-+    packaging
-+    pandas
-     scipy
-+    setuptools
-+    xarray
-+    xarray-einstats
-   ];
- 
--  postPatch = ''
--    substituteInPlace requirements.txt \
--      --replace "typing_extensions>=3.7.4.3,<4" "typing_extensions>=3.7.4.3"
--  '';
--
-   checkInputs = [
-     bokeh
-+    cloudpickle
-     emcee
-+    h5py
-+    jax
-+    jaxlib
-     numba
--    pytest
--    cloudpickle
-+    numpyro
-+    # pymc3 (circular dependency)
-+    pyro-ppl
-+    # pystan (not packaged)
-+    pytestCheckHook
-+    torchvision
-     zarr
--    #tensorflow-probability (used by disabled tests)
+-    patsy
+-    joblib
+-    tqdm
+-    six
 -    h5py
--    #pymc3 (broken, used by disabled tests)
--    #pyro-ppl (broken, used by disabled tests)
--    #pystan (not packaged)
--    #numpyro (not packaged, used by disabled tests)
++    aeppl
++    aesara
+     arviz
+-    packaging
++    cachetools
++    cloudpickle
+     fastprogress
++    numpy
++    scipy
+     typing-extensions
+-    dill
+-    theano-pymc
+-    cachetools
+-    semver
    ];
  
--  # check requires pymc3 and pyro-ppl, which are currently broken, and pystan
--  # and numpyro, which are not yet packaged, and an incompatible (old) version
--  # of tensorflow-probability. some checks also need to make
--  # directories and do not have permission to do so. So we can only check part
--  # of the package
--  # Additionally, there are some failures with the plots test, which revolve
--  # around attempting to output .mp4 files through an interface that only wants
--  # to output .html files.
--  # The following test have been disabled as a result: data_cmdstanpy,
--  # data_numpyro, data_pyro, data_pystan, data_tfp, data_pymc3 and plots.
--  checkPhase = ''
--    cd arviz/tests/
--    export HOME=$TMPDIR
--    pytest \
--      base_tests/test_data.py \
--      base_tests/test_diagnostics.py \
--      base_tests/test_plot_utils.py \
--      base_tests/test_rcparams.py \
--      base_tests/test_stats.py \
--      base_tests/test_stats_numba.py \
--      base_tests/test_stats_utils.py \
--      base_tests/test_utils.py \
--      base_tests/test_utils_numba.py \
--      base_tests/test_data_zarr.py \
--      external_tests/test_data_cmdstan.py \
--      external_tests/test_data_emcee.py
-+  preCheck = ''
-+    export HOME=$(mktemp -d);
-   '';
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace ', "pytest-cov"' ""
++    substituteInPlace requirements.txt \
++      --replace "aesara==2.6.2" "aesara" \
++      --replace "aeppl==0.0.28" "aeppl"
++  '';
++
+   # The test suite is computationally intensive and test failures are not
+   # indicative for package usability hence tests are disabled by default.
+   doCheck = false;
+-  pythonImportsCheck = [ "pymc3" ];
  
-+  pytestFlagsArray = [
-+    "arviz/tests/base_tests/"
-+  ];
-+
-+  disabledTestPaths = [
-+    # Remove tests as dependency creates a circular dependency
-+    "arviz/tests/external_tests/test_data_pymc.py"
-+  ];
-+
-+  disabledTests = [
-+    # Tests require network access
-+    "test_plot_separation"
-+    "test_plot_trace_legend"
-+    "test_cov"
-+  ];
-+
+-  # For some reason tests are run as a part of the *install* phase if enabled.
+-  # Theano writes compiled code to ~/.theano hence we set $HOME.
+-  preInstall = "export HOME=$(mktemp -d)";
+-  postInstall = "rm -rf $HOME";
 +  pythonImportsCheck = [
-+    "arviz"
++    "pymc"
 +  ];
-+
-   meta = with lib; {
--    description = "ArviZ is a Python package for exploratory analysis of Bayesian models";
-+    description = "Library for exploratory analysis of Bayesian models";
-     homepage = "https://arviz-devs.github.io/arviz/";
-     license = licenses.asl20;
--    maintainers = [ maintainers.omnipotententity ];
-+    maintainers = with maintainers; [ omnipotententity ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Bayesian estimation, particularly using Markov chain Monte Carlo (MCMC)";
+     homepage = "https://github.com/pymc-devs/pymc3";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ nidabdella ];
++    license = licenses.asl20;
++    maintainers = with maintainers; [ nidabdella ];
    };
  }
