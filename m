@@ -1,22 +1,17 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.miniaudio: fix build on Darwin
-Date: Sun, 29 May 2022 00:11:31 +0000
-Message-ID: <175205.c1140347251@nixpkgs.nixlore.dev>
-In-Reply-To: <175205@nixpkgs.nixlore.dev>
-References: <175205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pikepdf: fix build on aarch64-darwin
+Date: Sun, 29 May 2022 00:12:15 +0000
+Message-ID: <175207.c1140347349@nixpkgs.nixlore.dev>
+In-Reply-To: <175207@nixpkgs.nixlore.dev>
+References: <175207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175205#issuecomment-1140347251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175207#issuecomment-1140347349
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 175205` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> Does macOS simply refuse to run any shell command containing `/etc/passwd`?
 
-  4 packages built:
-
-- python310Packages.miniaudio
-- python310Packages.pyatv
-- python39Packages.miniaudio
-- python39Packages.pyatv
+Might be because I have `sandbox = relaxed` in `/etc/nix/nix.conf`.
