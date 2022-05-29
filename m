@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.laundrify-aio: 1.1.1 -> 1.1.2
-Date: Sun, 29 May 2022 23:09:48 +0000
-Message-ID: <175367.merged.1653865788@nixpkgs.nixlore.dev>
-In-Reply-To: <175367@nixpkgs.nixlore.dev>
-References: <175367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] python3Packages.cnvkit: 0.9.7 -> 0.9.9, skip broken test
+Date: Sun, 29 May 2022 23:11:59 +0000
+Message-ID: <175373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175367
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175373
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40de52b334e07fb972f8c6389d05f8cbfa2c4c17.
+Bot-based backport to `release-22.05`, triggered by a label in #175357.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175373
+base-commit: 10c86be5af389ec73b8010515fb5b99445235cad
