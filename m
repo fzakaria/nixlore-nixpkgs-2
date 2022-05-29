@@ -1,26 +1,19 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passage: init at unstable-2022-05-01
-Date: Sun, 29 May 2022 17:23:31 +0000
-Message-ID: <172970.c1140491288@nixpkgs.nixlore.dev>
-In-Reply-To: <172970@nixpkgs.nixlore.dev>
-References: <172970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/stage-1: Fix library path in libraries, fix ZFS mount options
+Date: Sun, 29 May 2022 19:10:09 +0000
+Message-ID: <172707.c1140507231@nixpkgs.nixlore.dev>
+In-Reply-To: <172707@nixpkgs.nixlore.dev>
+References: <172707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172970#issuecomment-1140491288
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172707#issuecomment-1140507231
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is forked from pass=1.7.4, and unfortunately, it does not have releases on its own.
+> This seems good to me. But I'd like to see some of the NixOS tests run to make sure this doesn't break anything. I'm not sure which ones would be the right ones to test though.
 
-*UPD*: I stand corrected. It has tag 1.7.4a0 (https://github.com/FiloSottile/passage/releases/tag/1.7.4a0), but it seems to have issues with Makefile, fixed in HEAD:
+@flokli was so kind to run installer as well as ZFS tests against master and this PR, thanks!
 
-```
-$ git log --oneline 1.7.4a0..HEAD
-1262d30 (HEAD -> main, origin/main, origin/HEAD) passage: add fish completion (#14)
-a7dd7a9 README: update fzf script (#9)
-aa9e158 passage: fix bash completion (#8)
-9dae955 passage: remove extraneous endif in Makefile (#12)
-cd6cd6c passage: remove fish completions from Makefile (#11)
-```
+No new regressions are being introduced with this PR.
