@@ -1,48 +1,82 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/38] haskellPackages.reflex: drop witherable bounds patch
-Date: Sun, 29 May 2022 17:14:45 +0000
-Message-ID: <175328.patch.ed7715885e74@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/38] haskellPackages.Chart-diagrams: build with up to date SVGFonts
+Date: Sun, 29 May 2022 17:14:46 +0000
+Message-ID: <175328.patch.37c1c54c3efa@nixpkgs.nixlore.dev>
 In-Reply-To: <175328@nixpkgs.nixlore.dev>
 References: <175328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175328/commits/ed7715885e740c71d21a5e38c31ed6b8fa6190b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175328/commits/37c1c54c3efa6cabec16503ec4ed5e978570d491
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-witherable bounds have been relaxed by upstream via a Hackage revision,
-so we no longer need to apply that part of the patch.
 ---
- .../haskell-modules/configuration-common.nix    | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ .../haskell-modules/configuration-common.nix  |  5 ----
+ .../configuration-hackage2nix/main.yaml       |  1 -
+ .../haskell-modules/hackage-packages.nix      | 23 -------------------
+ 3 files changed, 29 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index df2574f0395c..30f17594a158 100644
+index 30f17594a158..820602415ff6 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1685,10 +1685,19 @@ self: super: {
-   reflex-dom-pandoc = super.reflex-dom-pandoc.override { clay = dontCheck self.clay_0_13_3; };
+@@ -765,11 +765,6 @@ self: super: {
+   # https://github.com/diagrams/diagrams-braille/issues/1
+   diagrams-braille = doJailbreak super.diagrams-braille;
  
-   # 2022-03-16: Pull request for ghc 9 compat: https://github.com/reflex-frp/reflex/pull/467
--  reflex = appendPatch (fetchpatch {
--    url = "https://github.com/reflex-frp/reflex/compare/823afd9424234cbe0134051f09a6710e54509cec...469b4ab4a755cad76b8d4d6c9ad482d02686b4ae.patch";
--    sha256 = "sha256-EwW7QBXHGlcJkKiLDmsXCZPwQz24+mg2Vuiu0Vb/T6w=";
--  }) (dontCheck super.reflex);
-+  reflex = overrideCabal (drv: {
-+    patches = drv.patches or [] ++ [
-+      (fetchpatch {
-+        url = "https://github.com/reflex-frp/reflex/compare/469b4ab4a755cad76b8d4d6c9ad482d02686b4ae.patch";
-+        sha256 = "04sxzxpx7xhr6p4n76rg1ci8zjfzs19lr21ziwsfig8zmdg22i7q";
-+      })
-+    ];
-+    doCheck = false;
-+    # hackage revision seems to have DOS newlines
-+    prePatch = drv.prePatch or "" + ''
-+      ${pkgs.buildPackages.dos2unix}/bin/dos2unix reflex.cabal
-+    '';
-+  }) super.reflex;
+-  # https://github.com/timbod7/haskell-chart/pull/231#issuecomment-953745932
+-  Chart-diagrams = doJailbreak (super.Chart-diagrams.override {
+-    SVGFonts = super.SVGFonts_1_7_0_1;
+-  });
+-
+   # https://github.com/xu-hao/namespace/issues/1
+   namespace = doJailbreak super.namespace;
  
-   # 2020-11-19: jailbreaking because of pretty-simple bound out of date
-   # https://github.com/kowainik/stan/issues/408
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 84d308d40bef..9d4451fef68c 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -131,7 +131,6 @@ extra-packages:
+   - weeder == 2.3.*                     # 2022-05-31: preserve for GHC 9.0.2
+   - attoparsec == 0.13.*                # 2022-02-23: Needed to compile elm for now
+   - relude == 0.7.0.0                   # 2022-02-25: Needed for ema 0.6
+-  - SVGFonts < 1.8                      # 2022-03-19: Needed for Chart-diagrams 1.9.3
+   - clay < 0.14                         # 2022-03-20: Needed for neuron 1.0.0.0
+   - hspec-golden == 0.1.*               # 2022-04-07: Needed for elm-format
+   - tasty-hspec == 1.1.6                # 2022-04-07: Needed for elm-format
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 0ac574f11052..4cd168ced43f 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -18012,29 +18012,6 @@ self: {
+        hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+-  "SVGFonts_1_7_0_1" = callPackage
+-    ({ mkDerivation, attoparsec, base, blaze-markup, blaze-svg
+-     , bytestring, cereal, cereal-vector, containers, data-default-class
+-     , diagrams-core, diagrams-lib, directory, parsec, split, text
+-     , vector, xml
+-     }:
+-     mkDerivation {
+-       pname = "SVGFonts";
+-       version = "1.7.0.1";
+-       sha256 = "06vnpkkr19s9b1wjp7l2w29vr7fsghcrffd2knlxvdhjacrfpc9h";
+-       revision = "2";
+-       editedCabalFile = "0q731cyrqq1csbid9nxh2bj6rf8yss017lz9j9zk22bw3bymzb0s";
+-       enableSeparateDataOutput = true;
+-       libraryHaskellDepends = [
+-         attoparsec base blaze-markup blaze-svg bytestring cereal
+-         cereal-vector containers data-default-class diagrams-core
+-         diagrams-lib directory parsec split text vector xml
+-       ];
+-       description = "Fonts from the SVG-Font format";
+-       license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+-     }) {};
+-
+   "SVGFonts" = callPackage
+     ({ mkDerivation, attoparsec, base, blaze-markup, blaze-svg
+      , bytestring, cereal, cereal-vector, containers, data-default-class
