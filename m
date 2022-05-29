@@ -1,15 +1,23 @@
-From: "Dettorer" <Dettorer@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Vimplugin update to fix coc
-Date: Sun, 29 May 2022 18:34:22 +0000
-Message-ID: <175324.c1140502346@nixpkgs.nixlore.dev>
-In-Reply-To: <175324@nixpkgs.nixlore.dev>
-References: <175324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] automoc4: remove
+Date: Sun, 29 May 2022 18:46:22 +0000
+Message-ID: <175214.rc884310092@nixpkgs.nixlore.dev>
+In-Reply-To: <175214.rc884197193@nixpkgs.nixlore.dev>
+References: <175214@nixpkgs.nixlore.dev> <175214.rc884197193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175324#issuecomment-1140502346
-X-GitHub-Login: Dettorer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175214#discussion_r884310092
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As to the coc-nvim problem with home manager, I just confirmed that building my nixos configuration against this PR works, while building it against nixpkg's master fails on home-manager's neovim with `E117: Unknown function: coc#float#create_notification`. So this indeed fixes my particular problem.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14916,8 +14916,6 @@ with pkgs;
+>  
+>    automake116x = callPackage ../development/tools/misc/automake/automake-1.16.x.nix { };
+>  
+> -  automoc4 = callPackage ../development/tools/misc/automoc4 { };
+> -
+
+why? honest question. do you think anyone would benefit from that?
