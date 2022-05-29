@@ -1,27 +1,29 @@
 From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/doc: improve install instructions
-Date: Sun, 29 May 2022 15:54:14 +0000
-Message-ID: <175128.rc884291561@nixpkgs.nixlore.dev>
-In-Reply-To: <175128.rc884189180@nixpkgs.nixlore.dev>
-References: <175128@nixpkgs.nixlore.dev> <175128.rc884189180@nixpkgs.nixlore.dev>
+Date: Sun, 29 May 2022 16:08:09 +0000
+Message-ID: <175128.rc884293298@nixpkgs.nixlore.dev>
+In-Reply-To: <175128.rc884184474@nixpkgs.nixlore.dev>
+References: <175128@nixpkgs.nixlore.dev> <175128.rc884184474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175128#discussion_r884291561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175128#discussion_r884293298
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
-> @@ -1,30 +1,127 @@
+> diff --git a/nixos/doc/manual/installation/installing-usb.section.md b/nixos/doc/manual/installation/installing-usb.section.md
+> @@ -1,31 +1,49 @@
 > [...]
 > +
-> +4.   Shortly after selecting the appropriate boot drive, you should be presented
-> +with a menu with different Installer options. Leave the default and wait
-> +(or press `Enter` to speed up).
+> +## Creating bootable USB flash drive from Terminal on macOS {#sec-booting-from-usb-macos}
 > +
-> +5.   The graphical images will start the desktop environment and the graphical
-> +installer, which can take some time. The minimal images will just have
-> +a command line.
+> +Use the `dd` utility to write the image to the USB flash drive. Unmount the disk before.
+> +
+> +```ShellSession
+> +diskutil unmountDisk diskX
+> +sudo dd if=<path-to-image> of=/dev/rdiskX bs=1m
 
-good suggestion!
+Thanks for the explanation! Then we should use 4m for both.
+
+We have different commands for GNU and BSD, so we can use the short version, they only have to be correct.
