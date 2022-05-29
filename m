@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3: 3.9 -> 3.10
-Date: Sun, 29 May 2022 18:17:17 +0000
-Message-ID: <174629.c1140499727@nixpkgs.nixlore.dev>
-In-Reply-To: <174629@nixpkgs.nixlore.dev>
-References: <174629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glusterfs: 10.1 -> 10.2
+Date: Sun, 29 May 2022 18:52:23 +0000
+Message-ID: <174688.c1140504764@nixpkgs.nixlore.dev>
+In-Reply-To: <174688@nixpkgs.nixlore.dev>
+References: <174688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174629#issuecomment-1140499727
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174688#issuecomment-1140504764
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the pointer, it is now.
+Hm, apparently this is not a new failure
