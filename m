@@ -1,48 +1,38 @@
-From: "Vanilla" <osu_Vanilla@126.com>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flat-remix-gnome: update 20220510 -> 20220524
-Date: Sun, 29 May 2022 05:24:46 +0000
-Message-ID: <175242.patch.0287ef1019a1@nixpkgs.nixlore.dev>
-In-Reply-To: <175242@nixpkgs.nixlore.dev>
-References: <175242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kitty: 0.25.0 -> 0.25.1
+Date: Sun, 29 May 2022 05:31:58 +0000
+Message-ID: <175243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175242/commits/0287ef1019a15356ad2a6d20fe1e566d2c9a3795
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175243
+X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/flat-remix-gnome/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+-------
+###### Things done
 
-diff --git a/pkgs/data/themes/flat-remix-gnome/default.nix b/pkgs/data/themes/flat-remix-gnome/default.nix
-index c418d10eb66b..c4e133668b13 100644
---- a/pkgs/data/themes/flat-remix-gnome/default.nix
-+++ b/pkgs/data/themes/flat-remix-gnome/default.nix
-@@ -12,20 +12,21 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "flat-remix-gnome";
--  version = "20220510";
-+  version = "20220524";
- 
-   src = fetchFromGitHub {
-     owner = "daniruiz";
-     repo = pname;
-     rev = version;
--    hash = "sha256-sqHX3APeblZai6NBgY+bnRnkzn6CGXwppiQ4pb8HTTw=";
-+    hash = "sha256-m7Er6F0VWcdV3+oUPfhJJq80oaht15hBFtg7JQgZJI8=";
-   };
- 
-   nativeBuildInputs = [ glib fake-dconf ];
-   makeFlags = [ "PREFIX=$(out)" ];
-+
-+  # make install will back up this file, it will fail if the file doesn't exist.
-+  # https://github.com/daniruiz/flat-remix-gnome/blob/20220510/Makefile#L56
-   preInstall = ''
--    # make install will back up this file, it will fail if the file doesn't exist.
--    # https://github.com/daniruiz/flat-remix-gnome/blob/20220510/Makefile#L56
-     mkdir -p $out/share/gnome-shell/
-     touch $out/share/gnome-shell/gnome-shell-theme.gresource
-   '';
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux (via Docker)
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175243
+base-commit: 18a07645e5428709a48e617fd52dc8aedcc85e4e
