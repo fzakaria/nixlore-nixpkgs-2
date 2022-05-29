@@ -1,46 +1,726 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib/systems: rename examples.nix to all.nix, include alias
-Date: Sun, 29 May 2022 19:28:52 +0000
-Message-ID: <175341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib/systems: rename examples.nix to all.nix, include alias
+Date: Sun, 29 May 2022 19:28:53 +0000
+Message-ID: <175341.patch.79694913446a@nixpkgs.nixlore.dev>
+In-Reply-To: <175341@nixpkgs.nixlore.dev>
+References: <175341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175341/commits/79694913446a44c039def3b9763f9b1684c26c13
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Background
+When I had to figure out how `lib/systems` worked in order to enable
+bootstrapping on mips64el and powerpc64el, by far the most confusing
+thing was that nixpkgs' official list of platforms (i.e. those
+identifiers which can be used in `pkgsCross.<platform>`) is kept in a
+file called `examples.nix`.  When most people, including myself, see a
+codebase with files or directories named `examples/` they assume it
+contains *examples* which are for tutorial purposes only, and are not
+used by the deployed codebase.
 
-When I had to figure out how `lib/systems` worked in order to enable bootstrapping on mips64el and powerpc64le, by far the most confusing thing was that nixpkgs' official list of platforms (i.e. those identifiers which can be used in `pkgsCross.<platform>`) is kept in a file called `examples.nix`.  When most people, including myself, see a codebase with files or directories named `examples/` they assume it contains *examples* which are for tutorial purposes only, and are not used by the deployed codebase.
-
-This commit attempts to save future nixpkgs contributors the confusion I encountered.
-
-###### Description of changes
-
-This commit renames `lib/systems/examples.nix` to `lib/systems/all.nix`, since what it contains is *a list of all systems (or platforms) that nixpkgs currently knows about*.  This commit also includes an alias in `lib/systems/examples.nix`, so it is not a breaking change.
-
-###### Future Changes
-
-If this commit is merged I will submit separate PRs to update all the references to `lib.systems.examples` in nixpkgs so they point to `lib.systems.all` instead.
-
-At some point in the future I would like to gradually migrate towards removing the alias, in steps:
-
-1. merge this commit
-2. replace the examples.nix alias with a trace
-3. replace the trace with a throw
-4. drop examples.nix entirely
-
-...with no more than one step taken in each twice-per-year release.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This commit attempts to save future nixpkgs contributors the confusion
+I encountered.  It renames `lib/systems/examples.nix` to
+`lib/systems/all.nix`, since what it contains is *a list of all
+systems (or platforms) that nixpkgs currently knows about*.  This
+commit also includes an alias in `lib/systems/examples.nix`, so it is
+not a breaking change.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175341
-base-commit: 757046a257a8569de866aaf39a7e615551c7cfab
+ lib/systems/all.nix      | 336 ++++++++++++++++++++++++++++++++++++++
+ lib/systems/examples.nix | 344 +--------------------------------------
+ 2 files changed, 344 insertions(+), 336 deletions(-)
+ create mode 100644 lib/systems/all.nix
+
+diff --git a/lib/systems/all.nix b/lib/systems/all.nix
+new file mode 100644
+index 000000000000..e41290864ed1
+--- /dev/null
++++ b/lib/systems/all.nix
+@@ -0,0 +1,336 @@
++# These can be passed to nixpkgs as either the `localSystem` or
++# `crossSystem`. They are put here for user convenience, but also used by cross
++# tests and linux cross stdenv building, so handle with care!
++{ lib }:
++let
++  platforms = import ./platforms.nix { inherit lib; };
++
++  riscv = bits: {
++    config = "riscv${bits}-unknown-linux-gnu";
++  };
++in
++
++rec {
++  #
++  # Linux
++  #
++  powernv = {
++    config = "powerpc64le-unknown-linux-gnu";
++  };
++  musl-power = {
++    config = "powerpc64le-unknown-linux-musl";
++  };
++
++  ppc64 = {
++    config = "powerpc64-unknown-linux-gnu";
++    gcc = { abi = "elfv2"; }; # for gcc configuration
++  };
++  ppc64-musl = {
++    config = "powerpc64-unknown-linux-musl";
++    gcc = { abi = "elfv2"; }; # for gcc configuration
++  };
++
++  sheevaplug = {
++    config = "armv5tel-unknown-linux-gnueabi";
++  } // platforms.sheevaplug;
++
++  raspberryPi = {
++    config = "armv6l-unknown-linux-gnueabihf";
++  } // platforms.raspberrypi;
++
++  remarkable1 = {
++    config = "armv7l-unknown-linux-gnueabihf";
++  } // platforms.zero-gravitas;
++
++  remarkable2 = {
++    config = "armv7l-unknown-linux-gnueabihf";
++  } // platforms.zero-sugar;
++
++  armv7l-hf-multiplatform = {
++    config = "armv7l-unknown-linux-gnueabihf";
++  };
++
++  aarch64-multiplatform = {
++    config = "aarch64-unknown-linux-gnu";
++  };
++
++  armv7a-android-prebuilt = {
++    config = "armv7a-unknown-linux-androideabi";
++    rustc.config = "armv7-linux-androideabi";
++    sdkVer = "29";
++    ndkVer = "21";
++    useAndroidPrebuilt = true;
++  } // platforms.armv7a-android;
++
++  aarch64-android-prebuilt = {
++    config = "aarch64-unknown-linux-android";
++    rustc.config = "aarch64-linux-android";
++    sdkVer = "29";
++    ndkVer = "21";
++    useAndroidPrebuilt = true;
++  };
++
++  aarch64-android = {
++    config = "aarch64-unknown-linux-android";
++    sdkVer = "30";
++    ndkVer = "21";
++    libc = "bionic";
++    useAndroidPrebuilt = false;
++    useLLVM = true;
++  };
++
++  pogoplug4 = {
++    config = "armv5tel-unknown-linux-gnueabi";
++  } // platforms.pogoplug4;
++
++  ben-nanonote = {
++    config = "mipsel-unknown-linux-uclibc";
++  } // platforms.ben_nanonote;
++
++  fuloongminipc = {
++    config = "mipsel-unknown-linux-gnu";
++  } // platforms.fuloong2f_n32;
++
++  # MIPS ABI table transcribed from here: https://wiki.debian.org/Multiarch/Tuples
++
++  # can execute on 32bit chip
++  mips-linux-gnu                = { config = "mips-linux-gnu";                } // platforms.gcc_mips32r2_o32;
++  mipsel-linux-gnu              = { config = "mipsel-linux-gnu";              } // platforms.gcc_mips32r2_o32;
++  mipsisa32r6-linux-gnu         = { config = "mipsisa32r6-linux-gnu";         } // platforms.gcc_mips32r6_o32;
++  mipsisa32r6el-linux-gnu       = { config = "mipsisa32r6el-linux-gnu";       } // platforms.gcc_mips32r6_o32;
++
++  # require 64bit chip (for more registers, 64-bit floating point, 64-bit "long long") but use 32bit pointers
++  mips64-linux-gnuabin32        = { config = "mips64-linux-gnuabin32";        } // platforms.gcc_mips64r2_n32;
++  mips64el-linux-gnuabin32      = { config = "mips64el-linux-gnuabin32";      } // platforms.gcc_mips64r2_n32;
++  mipsisa64r6-linux-gnuabin32   = { config = "mipsisa64r6-linux-gnuabin32";   } // platforms.gcc_mips64r6_n32;
++  mipsisa64r6el-linux-gnuabin32 = { config = "mipsisa64r6el-linux-gnuabin32"; } // platforms.gcc_mips64r6_n32;
++
++  # 64bit pointers
++  mips64-linux-gnuabi64         = { config = "mips64-linux-gnuabi64";         } // platforms.gcc_mips64r2_64;
++  mips64el-linux-gnuabi64       = { config = "mips64el-linux-gnuabi64";       } // platforms.gcc_mips64r2_64;
++  mipsisa64r6-linux-gnuabi64    = { config = "mipsisa64r6-linux-gnuabi64";    } // platforms.gcc_mips64r6_64;
++  mipsisa64r6el-linux-gnuabi64  = { config = "mipsisa64r6el-linux-gnuabi64";  } // platforms.gcc_mips64r6_64;
++
++  muslpi = raspberryPi // {
++    config = "armv6l-unknown-linux-musleabihf";
++  };
++
++  aarch64-multiplatform-musl = {
++    config = "aarch64-unknown-linux-musl";
++  };
++
++  gnu64 = { config = "x86_64-unknown-linux-gnu"; };
++  gnu32  = { config = "i686-unknown-linux-gnu"; };
++
++  musl64 = { config = "x86_64-unknown-linux-musl"; };
++  musl32  = { config = "i686-unknown-linux-musl"; };
++
++  riscv64 = riscv "64";
++  riscv32 = riscv "32";
++
++  riscv64-embedded = {
++    config = "riscv64-none-elf";
++    libc = "newlib";
++  };
++
++  riscv32-embedded = {
++    config = "riscv32-none-elf";
++    libc = "newlib";
++  };
++
++  mmix = {
++    config = "mmix-unknown-mmixware";
++    libc = "newlib";
++  };
++
++  rx-embedded = {
++    config = "rx-none-elf";
++    libc = "newlib";
++  };
++
++  msp430 = {
++    config = "msp430-elf";
++    libc = "newlib";
++  };
++
++  avr = {
++    config = "avr";
++  };
++
++  vc4 = {
++    config = "vc4-elf";
++    libc = "newlib";
++  };
++
++  or1k = {
++    config = "or1k-elf";
++    libc = "newlib";
++  };
++
++  m68k = {
++    config = "m68k-unknown-linux-gnu";
++  };
++
++  s390 = {
++    config = "s390-unknown-linux-gnu";
++  };
++
++  s390x = {
++    config = "s390x-unknown-linux-gnu";
++  };
++
++  arm-embedded = {
++    config = "arm-none-eabi";
++    libc = "newlib";
++  };
++  armhf-embedded = {
++    config = "arm-none-eabihf";
++    libc = "newlib";
++    # GCC8+ does not build without this
++    # (https://www.mail-archive.com/gcc-bugs@gcc.gnu.org/msg552339.html):
++    gcc = {
++      arch = "armv5t";
++      fpu = "vfp";
++    };
++  };
++
++  aarch64-embedded = {
++    config = "aarch64-none-elf";
++    libc = "newlib";
++  };
++
++  aarch64be-embedded = {
++    config = "aarch64_be-none-elf";
++    libc = "newlib";
++  };
++
++  ppc-embedded = {
++    config = "powerpc-none-eabi";
++    libc = "newlib";
++  };
++
++  ppcle-embedded = {
++    config = "powerpcle-none-eabi";
++    libc = "newlib";
++  };
++
++  i686-embedded = {
++    config = "i686-elf";
++    libc = "newlib";
++  };
++
++  x86_64-embedded = {
++    config = "x86_64-elf";
++    libc = "newlib";
++  };
++
++  #
++  # Redox
++  #
++
++  x86_64-unknown-redox = {
++    config = "x86_64-unknown-redox";
++    libc = "relibc";
++  };
++
++  #
++  # Darwin
++  #
++
++  iphone64 = {
++    config = "aarch64-apple-ios";
++    # config = "aarch64-apple-darwin14";
++    sdkVer = "14.3";
++    xcodeVer = "12.3";
++    xcodePlatform = "iPhoneOS";
++    useiOSPrebuilt = true;
++  };
++
++  iphone32 = {
++    config = "armv7a-apple-ios";
++    # config = "arm-apple-darwin10";
++    sdkVer = "14.3";
++    xcodeVer = "12.3";
++    xcodePlatform = "iPhoneOS";
++    useiOSPrebuilt = true;
++  };
++
++  iphone64-simulator = {
++    config = "x86_64-apple-ios";
++    # config = "x86_64-apple-darwin14";
++    sdkVer = "14.3";
++    xcodeVer = "12.3";
++    xcodePlatform = "iPhoneSimulator";
++    darwinPlatform = "ios-simulator";
++    useiOSPrebuilt = true;
++  };
++
++  iphone32-simulator = {
++    config = "i686-apple-ios";
++    # config = "i386-apple-darwin11";
++    sdkVer = "14.3";
++    xcodeVer = "12.3";
++    xcodePlatform = "iPhoneSimulator";
++    darwinPlatform = "ios-simulator";
++    useiOSPrebuilt = true;
++  };
++
++  aarch64-darwin = {
++    config = "aarch64-apple-darwin";
++    xcodePlatform = "MacOSX";
++    platform = {};
++  };
++
++  x86_64-darwin = {
++    config = "x86_64-apple-darwin";
++    xcodePlatform = "MacOSX";
++    platform = {};
++  };
++
++  #
++  # Windows
++  #
++
++  # 32 bit mingw-w64
++  mingw32 = {
++    config = "i686-w64-mingw32";
++    libc = "msvcrt"; # This distinguishes the mingw (non posix) toolchain
++  };
++
++  # 64 bit mingw-w64
++  mingwW64 = {
++    # That's the triplet they use in the mingw-w64 docs.
++    config = "x86_64-w64-mingw32";
++    libc = "msvcrt"; # This distinguishes the mingw (non posix) toolchain
++  };
++
++  # BSDs
++
++  amd64-netbsd = lib.warn "The amd64-netbsd system example is deprecated. Use x86_64-netbsd instead." x86_64-netbsd;
++
++  x86_64-netbsd = {
++    config = "x86_64-unknown-netbsd";
++    libc = "nblibc";
++  };
++
++  # this is broken and never worked fully
++  x86_64-netbsd-llvm = {
++    config = "x86_64-unknown-netbsd";
++    libc = "nblibc";
++    useLLVM = true;
++  };
++
++  #
++  # WASM
++  #
++
++  wasi32 = {
++    config = "wasm32-unknown-wasi";
++    useLLVM = true;
++  };
++
++  # Ghcjs
++  ghcjs = {
++    config = "js-unknown-ghcjs";
++  };
++}
+diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+index e41290864ed1..8ed38597fca2 100644
+--- a/lib/systems/examples.nix
++++ b/lib/systems/examples.nix
+@@ -1,336 +1,8 @@
+-# These can be passed to nixpkgs as either the `localSystem` or
+-# `crossSystem`. They are put here for user convenience, but also used by cross
+-# tests and linux cross stdenv building, so handle with care!
+-{ lib }:
+-let
+-  platforms = import ./platforms.nix { inherit lib; };
+-
+-  riscv = bits: {
+-    config = "riscv${bits}-unknown-linux-gnu";
+-  };
+-in
+-
+-rec {
+-  #
+-  # Linux
+-  #
+-  powernv = {
+-    config = "powerpc64le-unknown-linux-gnu";
+-  };
+-  musl-power = {
+-    config = "powerpc64le-unknown-linux-musl";
+-  };
+-
+-  ppc64 = {
+-    config = "powerpc64-unknown-linux-gnu";
+-    gcc = { abi = "elfv2"; }; # for gcc configuration
+-  };
+-  ppc64-musl = {
+-    config = "powerpc64-unknown-linux-musl";
+-    gcc = { abi = "elfv2"; }; # for gcc configuration
+-  };
+-
+-  sheevaplug = {
+-    config = "armv5tel-unknown-linux-gnueabi";
+-  } // platforms.sheevaplug;
+-
+-  raspberryPi = {
+-    config = "armv6l-unknown-linux-gnueabihf";
+-  } // platforms.raspberrypi;
+-
+-  remarkable1 = {
+-    config = "armv7l-unknown-linux-gnueabihf";
+-  } // platforms.zero-gravitas;
+-
+-  remarkable2 = {
+-    config = "armv7l-unknown-linux-gnueabihf";
+-  } // platforms.zero-sugar;
+-
+-  armv7l-hf-multiplatform = {
+-    config = "armv7l-unknown-linux-gnueabihf";
+-  };
+-
+-  aarch64-multiplatform = {
+-    config = "aarch64-unknown-linux-gnu";
+-  };
+-
+-  armv7a-android-prebuilt = {
+-    config = "armv7a-unknown-linux-androideabi";
+-    rustc.config = "armv7-linux-androideabi";
+-    sdkVer = "29";
+-    ndkVer = "21";
+-    useAndroidPrebuilt = true;
+-  } // platforms.armv7a-android;
+-
+-  aarch64-android-prebuilt = {
+-    config = "aarch64-unknown-linux-android";
+-    rustc.config = "aarch64-linux-android";
+-    sdkVer = "29";
+-    ndkVer = "21";
+-    useAndroidPrebuilt = true;
+-  };
+-
+-  aarch64-android = {
+-    config = "aarch64-unknown-linux-android";
+-    sdkVer = "30";
+-    ndkVer = "21";
+-    libc = "bionic";
+-    useAndroidPrebuilt = false;
+-    useLLVM = true;
+-  };
+-
+-  pogoplug4 = {
+-    config = "armv5tel-unknown-linux-gnueabi";
+-  } // platforms.pogoplug4;
+-
+-  ben-nanonote = {
+-    config = "mipsel-unknown-linux-uclibc";
+-  } // platforms.ben_nanonote;
+-
+-  fuloongminipc = {
+-    config = "mipsel-unknown-linux-gnu";
+-  } // platforms.fuloong2f_n32;
+-
+-  # MIPS ABI table transcribed from here: https://wiki.debian.org/Multiarch/Tuples
+-
+-  # can execute on 32bit chip
+-  mips-linux-gnu                = { config = "mips-linux-gnu";                } // platforms.gcc_mips32r2_o32;
+-  mipsel-linux-gnu              = { config = "mipsel-linux-gnu";              } // platforms.gcc_mips32r2_o32;
+-  mipsisa32r6-linux-gnu         = { config = "mipsisa32r6-linux-gnu";         } // platforms.gcc_mips32r6_o32;
+-  mipsisa32r6el-linux-gnu       = { config = "mipsisa32r6el-linux-gnu";       } // platforms.gcc_mips32r6_o32;
+-
+-  # require 64bit chip (for more registers, 64-bit floating point, 64-bit "long long") but use 32bit pointers
+-  mips64-linux-gnuabin32        = { config = "mips64-linux-gnuabin32";        } // platforms.gcc_mips64r2_n32;
+-  mips64el-linux-gnuabin32      = { config = "mips64el-linux-gnuabin32";      } // platforms.gcc_mips64r2_n32;
+-  mipsisa64r6-linux-gnuabin32   = { config = "mipsisa64r6-linux-gnuabin32";   } // platforms.gcc_mips64r6_n32;
+-  mipsisa64r6el-linux-gnuabin32 = { config = "mipsisa64r6el-linux-gnuabin32"; } // platforms.gcc_mips64r6_n32;
+-
+-  # 64bit pointers
+-  mips64-linux-gnuabi64         = { config = "mips64-linux-gnuabi64";         } // platforms.gcc_mips64r2_64;
+-  mips64el-linux-gnuabi64       = { config = "mips64el-linux-gnuabi64";       } // platforms.gcc_mips64r2_64;
+-  mipsisa64r6-linux-gnuabi64    = { config = "mipsisa64r6-linux-gnuabi64";    } // platforms.gcc_mips64r6_64;
+-  mipsisa64r6el-linux-gnuabi64  = { config = "mipsisa64r6el-linux-gnuabi64";  } // platforms.gcc_mips64r6_64;
+-
+-  muslpi = raspberryPi // {
+-    config = "armv6l-unknown-linux-musleabihf";
+-  };
+-
+-  aarch64-multiplatform-musl = {
+-    config = "aarch64-unknown-linux-musl";
+-  };
+-
+-  gnu64 = { config = "x86_64-unknown-linux-gnu"; };
+-  gnu32  = { config = "i686-unknown-linux-gnu"; };
+-
+-  musl64 = { config = "x86_64-unknown-linux-musl"; };
+-  musl32  = { config = "i686-unknown-linux-musl"; };
+-
+-  riscv64 = riscv "64";
+-  riscv32 = riscv "32";
+-
+-  riscv64-embedded = {
+-    config = "riscv64-none-elf";
+-    libc = "newlib";
+-  };
+-
+-  riscv32-embedded = {
+-    config = "riscv32-none-elf";
+-    libc = "newlib";
+-  };
+-
+-  mmix = {
+-    config = "mmix-unknown-mmixware";
+-    libc = "newlib";
+-  };
+-
+-  rx-embedded = {
+-    config = "rx-none-elf";
+-    libc = "newlib";
+-  };
+-
+-  msp430 = {
+-    config = "msp430-elf";
+-    libc = "newlib";
+-  };
+-
+-  avr = {
+-    config = "avr";
+-  };
+-
+-  vc4 = {
+-    config = "vc4-elf";
+-    libc = "newlib";
+-  };
+-
+-  or1k = {
+-    config = "or1k-elf";
+-    libc = "newlib";
+-  };
+-
+-  m68k = {
+-    config = "m68k-unknown-linux-gnu";
+-  };
+-
+-  s390 = {
+-    config = "s390-unknown-linux-gnu";
+-  };
+-
+-  s390x = {
+-    config = "s390x-unknown-linux-gnu";
+-  };
+-
+-  arm-embedded = {
+-    config = "arm-none-eabi";
+-    libc = "newlib";
+-  };
+-  armhf-embedded = {
+-    config = "arm-none-eabihf";
+-    libc = "newlib";
+-    # GCC8+ does not build without this
+-    # (https://www.mail-archive.com/gcc-bugs@gcc.gnu.org/msg552339.html):
+-    gcc = {
+-      arch = "armv5t";
+-      fpu = "vfp";
+-    };
+-  };
+-
+-  aarch64-embedded = {
+-    config = "aarch64-none-elf";
+-    libc = "newlib";
+-  };
+-
+-  aarch64be-embedded = {
+-    config = "aarch64_be-none-elf";
+-    libc = "newlib";
+-  };
+-
+-  ppc-embedded = {
+-    config = "powerpc-none-eabi";
+-    libc = "newlib";
+-  };
+-
+-  ppcle-embedded = {
+-    config = "powerpcle-none-eabi";
+-    libc = "newlib";
+-  };
+-
+-  i686-embedded = {
+-    config = "i686-elf";
+-    libc = "newlib";
+-  };
+-
+-  x86_64-embedded = {
+-    config = "x86_64-elf";
+-    libc = "newlib";
+-  };
+-
+-  #
+-  # Redox
+-  #
+-
+-  x86_64-unknown-redox = {
+-    config = "x86_64-unknown-redox";
+-    libc = "relibc";
+-  };
+-
+-  #
+-  # Darwin
+-  #
+-
+-  iphone64 = {
+-    config = "aarch64-apple-ios";
+-    # config = "aarch64-apple-darwin14";
+-    sdkVer = "14.3";
+-    xcodeVer = "12.3";
+-    xcodePlatform = "iPhoneOS";
+-    useiOSPrebuilt = true;
+-  };
+-
+-  iphone32 = {
+-    config = "armv7a-apple-ios";
+-    # config = "arm-apple-darwin10";
+-    sdkVer = "14.3";
+-    xcodeVer = "12.3";
+-    xcodePlatform = "iPhoneOS";
+-    useiOSPrebuilt = true;
+-  };
+-
+-  iphone64-simulator = {
+-    config = "x86_64-apple-ios";
+-    # config = "x86_64-apple-darwin14";
+-    sdkVer = "14.3";
+-    xcodeVer = "12.3";
+-    xcodePlatform = "iPhoneSimulator";
+-    darwinPlatform = "ios-simulator";
+-    useiOSPrebuilt = true;
+-  };
+-
+-  iphone32-simulator = {
+-    config = "i686-apple-ios";
+-    # config = "i386-apple-darwin11";
+-    sdkVer = "14.3";
+-    xcodeVer = "12.3";
+-    xcodePlatform = "iPhoneSimulator";
+-    darwinPlatform = "ios-simulator";
+-    useiOSPrebuilt = true;
+-  };
+-
+-  aarch64-darwin = {
+-    config = "aarch64-apple-darwin";
+-    xcodePlatform = "MacOSX";
+-    platform = {};
+-  };
+-
+-  x86_64-darwin = {
+-    config = "x86_64-apple-darwin";
+-    xcodePlatform = "MacOSX";
+-    platform = {};
+-  };
+-
+-  #
+-  # Windows
+-  #
+-
+-  # 32 bit mingw-w64
+-  mingw32 = {
+-    config = "i686-w64-mingw32";
+-    libc = "msvcrt"; # This distinguishes the mingw (non posix) toolchain
+-  };
+-
+-  # 64 bit mingw-w64
+-  mingwW64 = {
+-    # That's the triplet they use in the mingw-w64 docs.
+-    config = "x86_64-w64-mingw32";
+-    libc = "msvcrt"; # This distinguishes the mingw (non posix) toolchain
+-  };
+-
+-  # BSDs
+-
+-  amd64-netbsd = lib.warn "The amd64-netbsd system example is deprecated. Use x86_64-netbsd instead." x86_64-netbsd;
+-
+-  x86_64-netbsd = {
+-    config = "x86_64-unknown-netbsd";
+-    libc = "nblibc";
+-  };
+-
+-  # this is broken and never worked fully
+-  x86_64-netbsd-llvm = {
+-    config = "x86_64-unknown-netbsd";
+-    libc = "nblibc";
+-    useLLVM = true;
+-  };
+-
+-  #
+-  # WASM
+-  #
+-
+-  wasi32 = {
+-    config = "wasm32-unknown-wasi";
+-    useLLVM = true;
+-  };
+-
+-  # Ghcjs
+-  ghcjs = {
+-    config = "js-unknown-ghcjs";
+-  };
+-}
++#
++# The content previously in lib/systems/examples.nix has been moved to
++# lib/systems/all.nix.  This alias is included for backwards
++# compatibility; please update your code to use lib.systems.all
++# instead of lib.systems.examples.
++#
++
++import ./all.nix
