@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Minion3665" <Minion3665@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcft: 3.1.1 -> 3.1.2
-Date: Sun, 29 May 2022 20:35:00 +0000
-Message-ID: <174117.c1140520441@nixpkgs.nixlore.dev>
-In-Reply-To: <174117@nixpkgs.nixlore.dev>
-References: <174117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pridefetch: init at 1.0.0
+Date: Sun, 29 May 2022 20:56:19 +0000
+Message-ID: <174095.c1140522972@nixpkgs.nixlore.dev>
+In-Reply-To: <174095@nixpkgs.nixlore.dev>
+References: <174095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174117#issuecomment-1140520441
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174095#issuecomment-1140522972
+X-GitHub-Login: Minion3665
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+> A few remarks. [jtojnar/nixpkgs-hammering](https://github.com/jtojnar/nixpkgs-hammering) can help find some of them.
+
+Thank you very much for your help and suggesting use of nixpkgs-hammering! I decided to keep the build step and install step separate, as I think that the build step here creates the executable and the install step installs it
