@@ -1,27 +1,27 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "tljuniper" <tljuniper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pridefetch: init at 1.0.0
-Date: Sun, 29 May 2022 09:19:21 +0000
-Message-ID: <174095.rc884239346@nixpkgs.nixlore.dev>
-In-Reply-To: <174095.patch.f598554c7344@nixpkgs.nixlore.dev>
-References: <174095@nixpkgs.nixlore.dev> <174095.patch.f598554c7344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/test-driver: additional Python packages in test driver
+Date: Sun, 29 May 2022 09:24:06 +0000
+Message-ID: <174441.rc884239924@nixpkgs.nixlore.dev>
+In-Reply-To: <174441.rc881923419@nixpkgs.nixlore.dev>
+References: <174441@nixpkgs.nixlore.dev> <174441.rc881923419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174095#discussion_r884239346
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174441#discussion_r884239924
+X-GitHub-Login: tljuniper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/pridefetch/default.nix b/pkgs/tools/misc/pridefetch/default.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
+> @@ -380,3 +380,24 @@ with foo_running:
 > [...]
-> +  '';
-> +  meta = with lib; {
-> +    description = "Print out system statistics with pride flags";
-> +    longDescription = ''
-> +      Pridefetch prints your system statistics (similarly to neofetch, screenfetch or pfetch) along with a pride flag.
-> +      The flag which is printed is configurable, as well as the width of the output.
-> +    '';
-> +    homepage = https://github.com/SpyHoodle/pridefetch;
+> +
+> +When additional Python libraries are required in the test script, they can be
+> +added using the parameter `withAdditionalPythonPackages`. For example, you could add
+> +`numpy` like this:
+> +
+> +```py
+> +import ./make-test-python.nix {
+> +  withAdditionalPythonPackages = p: [p.numpy];
 
-Unquoted URL syntax is [deprecated](https://github.com/NixOS/rfcs/pull/45), please use double quotes.
+`extra` sounds much nicer, thanks for the suggestion. I've renamed the tests as well to match the new name and updated the docs.
