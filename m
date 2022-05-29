@@ -1,41 +1,52 @@
-From: "Jegp" <Jegp@users.noreply.github.com>
+From: "Jens Egholm" <jensegholm@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Chrysalis: 0.9.4 -> 0.9.5
-Date: Sun, 29 May 2022 14:14:48 +0000
-Message-ID: <175300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Bumped chrysalis to 0.9.5
+Date: Sun, 29 May 2022 14:14:49 +0000
+Message-ID: <175300.patch.49a2f1cef3fd@nixpkgs.nixlore.dev>
+In-Reply-To: <175300@nixpkgs.nixlore.dev>
+References: <175300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175300/commits/49a2f1cef3fdd20126b814b0027a6113ea78b283
 X-GitHub-Login: Jegp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bumped Chrysalis for better Wayland support and a number of [smaller fixes](https://github.com/keyboardio/Chrysalis/compare/v0.9.4...v0.9.5)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175300
-base-commit: 2eaab1b63601f76876927a90a405979042b973c1
+ pkgs/applications/misc/chrysalis/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/misc/chrysalis/default.nix b/pkgs/applications/misc/chrysalis/default.nix
+index 8c455a725cc1..2738bc65a696 100644
+--- a/pkgs/applications/misc/chrysalis/default.nix
++++ b/pkgs/applications/misc/chrysalis/default.nix
+@@ -2,16 +2,14 @@
+ 
+ let
+   pname = "chrysalis";
+-  version = "0.9.4";
+-in appimageTools.wrapAppImage rec {
++  version = "0.9.5";
++in
++appimageTools.wrapAppImage rec {
+   name = "${pname}-${version}-binary";
+ 
+-  src = appimageTools.extract {
+-    inherit name;
+-    src = fetchurl {
+-      url = "https://github.com/keyboardio/${pname}/releases/download/v${version}/${pname}-${version}.AppImage";
+-      sha256 = "sha256-DAJGS1vKOOLMRgMczAiEfrT9awRNjz9r/MEr4ZFc3Bo=";
+-    };
++  src = fetchurl {
++    url = "https://github.com/keyboardio/${pname}/releases/download/v${version}/${pname}-${version}.AppImage";
++    sha256 = "35d3a740a5fb4583156d13117416329b68b8465142d11e432edd31073de34d0b";
+   };
+ 
+   multiPkgs = null;
+@@ -39,4 +37,6 @@ in appimageTools.wrapAppImage rec {
+     maintainers = with maintainers; [ aw ];
+     platforms = [ "x86_64-linux" ];
+   };
++
++
+ }
