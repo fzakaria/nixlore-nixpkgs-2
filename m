@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mlflow: 1.26.0 -> 1.26.1
-Date: Sun, 29 May 2022 10:07:33 +0000
-Message-ID: <175270.merged.1653818853@nixpkgs.nixlore.dev>
-In-Reply-To: <175270@nixpkgs.nixlore.dev>
-References: <175270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-gitlab: 3.4.0 -> 3.5.0
+Date: Sun, 29 May 2022 10:07:55 +0000
+Message-ID: <175267.r988600704@nixpkgs.nixlore.dev>
+In-Reply-To: <175267@nixpkgs.nixlore.dev>
+References: <175267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175267#pullrequestreview-988600704
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 445b9749cfe43b917043729a503e351cb90f8081.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
