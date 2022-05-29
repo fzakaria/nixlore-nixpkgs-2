@@ -1,45 +1,41 @@
-From: "Rouven Czerwinski" <rouven@czerwinskis.de>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seatd: 0.6.4 -> 0.7.0
-Date: Sun, 29 May 2022 09:35:33 +0000
-Message-ID: <175271.patch.eb03e084e370@nixpkgs.nixlore.dev>
-In-Reply-To: <175271@nixpkgs.nixlore.dev>
-References: <175271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fd: 8.3.2 -> 8.4.0
+Date: Sun, 29 May 2022 09:38:36 +0000
+Message-ID: <175272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175271/commits/eb03e084e3706ba344bfa99b42bcd10c932d903c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175272
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package bump to 0.7.0. The most important change for NixOS is a polling
-bug fix for the logind backend. Previously sway would receive the DRM FD
-pause event only after the DRM FD was unpaused, this is fixed in this
-release.
+https://github.com/sharkdp/fd/releases/tag/v8.4.0
 
-Signed-off-by: Rouven Czerwinski <rouven@czerwinskis.de>
-(cherry picked from commit a16d56e7b4067315a65cc5f7a5e9886fc21e4e6e)
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/misc/seatd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/seatd/default.nix b/pkgs/applications/misc/seatd/default.nix
-index 177476900aa9..22a1b9e74b78 100644
---- a/pkgs/applications/misc/seatd/default.nix
-+++ b/pkgs/applications/misc/seatd/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "seatd";
--  version = "0.6.4";
-+  version = "0.7.0";
- 
-   src = fetchFromSourcehut {
-     owner = "~kennylevinsen";
-     repo = "seatd";
-     rev = version;
--    sha256 = "1k0wz68aqr9xgpyrfrsmrjn5b634qmm7fwv2d73w112hjmgvjxk5";
-+    sha256 = "sha256-m8xoL90GI822FTgCXuVr3EejLAMUStkPKVoV7w8ayIE=";
-   };
- 
-   outputs = [ "bin" "out" "dev" "man" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/175272
+base-commit: e8e9cebbda8fa71089a4d707605aafa3591236e6
