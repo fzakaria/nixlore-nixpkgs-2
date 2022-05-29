@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3: 3.9 -> 3.10
-Date: Sun, 29 May 2022 15:08:25 +0000
-Message-ID: <174629.c1140468283@nixpkgs.nixlore.dev>
-In-Reply-To: <174629@nixpkgs.nixlore.dev>
-References: <174629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glusterfs: 10.1 -> 10.2
+Date: Sun, 29 May 2022 16:48:41 +0000
+Message-ID: <174688.c1140485551@nixpkgs.nixlore.dev>
+In-Reply-To: <174688@nixpkgs.nixlore.dev>
+References: <174688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174629#issuecomment-1140468283
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174688#issuecomment-1140485551
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is the bootstrap or minimal Python 3 updated as well?
+@ofborg test glusterfs
