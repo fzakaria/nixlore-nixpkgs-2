@@ -1,17 +1,15 @@
-From: "brian-dawn" <brian-dawn@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librealsense: add enableGUI switch
-Date: Sun, 29 May 2022 18:51:31 +0000
-Message-ID: <175048.r988652993@nixpkgs.nixlore.dev>
-In-Reply-To: <175048@nixpkgs.nixlore.dev>
-References: <175048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] nixos/version: add trailing newline to os-release
+Date: Sun, 29 May 2022 19:33:21 +0000
+Message-ID: <174980.merged.1653852801@nixpkgs.nixlore.dev>
+In-Reply-To: <174980@nixpkgs.nixlore.dev>
+References: <174980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175048#pullrequestreview-988652993
-X-GitHub-Login: brian-dawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174980
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: brian-dawn <brian-dawn@users.noreply.github.com>
+Merged into release-22.05 as 6ffcbe6bc8105b805eb01162eec86fa2cdde1e49.
