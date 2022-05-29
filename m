@@ -1,90 +1,97 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] mopidy-spotify: remove
-Date: Sun, 29 May 2022 22:37:53 +0000
-Message-ID: <175369.patch.eaf436cc2592@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.pyspotify: remove
+Date: Sun, 29 May 2022 22:37:54 +0000
+Message-ID: <175369.patch.645f612c4077@nixpkgs.nixlore.dev>
 In-Reply-To: <175369@nixpkgs.nixlore.dev>
 References: <175369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175369/commits/eaf436cc25922ac7dac74d2e93dd190ce9dc4313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175369/commits/645f612c40776d895048a9575792fe456a22bb42
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/mopidy/default.nix |  2 --
- pkgs/applications/audio/mopidy/spotify.nix | 25 ----------------------
- pkgs/top-level/aliases.nix                 |  1 +
- pkgs/top-level/all-packages.nix            |  1 -
- 4 files changed, 1 insertion(+), 28 deletions(-)
- delete mode 100644 pkgs/applications/audio/mopidy/spotify.nix
+ .../python-modules/pyspotify/default.nix      | 45 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 47 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pyspotify/default.nix
 
-diff --git a/pkgs/applications/audio/mopidy/default.nix b/pkgs/applications/audio/mopidy/default.nix
-index 0b01f8a779a3..facad8879623 100644
---- a/pkgs/applications/audio/mopidy/default.nix
-+++ b/pkgs/applications/audio/mopidy/default.nix
-@@ -33,8 +33,6 @@ lib.makeScope newScope (self: with self; {
- 
-   mopidy-soundcloud = callPackage ./soundcloud.nix { };
- 
--  mopidy-spotify = callPackage ./spotify.nix { };
--
-   mopidy-tunein = callPackage ./tunein.nix { };
- 
-   mopidy-youtube = callPackage ./youtube.nix { };
-diff --git a/pkgs/applications/audio/mopidy/spotify.nix b/pkgs/applications/audio/mopidy/spotify.nix
+diff --git a/pkgs/development/python-modules/pyspotify/default.nix b/pkgs/development/python-modules/pyspotify/default.nix
 deleted file mode 100644
-index ed68769f6650..000000000000
---- a/pkgs/applications/audio/mopidy/spotify.nix
+index ae7e7468db95..000000000000
+--- a/pkgs/development/python-modules/pyspotify/default.nix
 +++ /dev/null
-@@ -1,25 +0,0 @@
--{ lib, fetchFromGitHub, pythonPackages, mopidy }:
+@@ -1,45 +0,0 @@
+-{ lib
+-, stdenv
+-, buildPythonPackage
+-, fetchFromGitHub
+-, cffi
+-, libspotify
+-}:
 -
--pythonPackages.buildPythonApplication rec {
--  pname = "mopidy-spotify";
--  version = "4.1.1";
+-buildPythonPackage rec {
+-  pname = "pyspotify";
+-  version = "2.1.3";
 -
 -  src = fetchFromGitHub {
 -    owner = "mopidy";
--    repo = "mopidy-spotify";
+-    repo = "pyspotify";
 -    rev = "v${version}";
--    sha256 = "1qsac2yy26cdlsmxd523v8ayacs0s6jj9x79sngwap781i63zqrm";
+-    sha256 = "sha256-CjIRwSlR5HPOJ9tp7lrdcDPiKH3p/PxvEJ8sqVD5s3Q=";
 -  };
 -
--  propagatedBuildInputs = [ mopidy pythonPackages.pyspotify ];
+-  propagatedBuildInputs = [ cffi ];
+-  buildInputs = [ libspotify ];
 -
+-  # python zip complains about old timestamps
+-  preConfigure = ''
+-    find -print0 | xargs -0 touch
+-  '';
+-
+-  postInstall = lib.optionalString stdenv.isDarwin ''
+-    find "$out" -name _spotify.so -exec \
+-        install_name_tool -change \
+-        @loader_path/../Frameworks/libspotify.framework/libspotify \
+-        ${libspotify}/lib/libspotify.dylib \
+-        {} \;
+-  '';
+-
+-  # There are no tests
 -  doCheck = false;
 -
 -  meta = with lib; {
--    homepage = "https://www.mopidy.com/";
--    description = "Mopidy extension for playing music from Spotify";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ rski ];
--    hydraPlatforms = [ ];
+-    homepage = "http://pyspotify.mopidy.com";
+-    description = "A Python interface to Spotify’s online music streaming service";
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ lovek323 ];
 -  };
 -}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index aa56ae872a52..7fdd85e8f5c8 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -842,6 +842,7 @@ mapAliases ({
-   mopidy-gmusic = throw "mopidy-gmusic has been removed because Google Play Music was discontinued"; # Added 2021-03-07
-   mopidy-local-images = throw "mopidy-local-images has been removed as it's unmaintained. Its functionality has been merged into the mopidy-local extension"; # Added 2020-10-18
-   mopidy-local-sqlite = throw "mopidy-local-sqlite has been removed as it's unmaintained. Its functionality has been merged into the mopidy-local extension"; # Added 2020-10-18
-+  mopidy-spotify = throw "mopidy-spotify has been removed because Spotify stopped supporting libspotify"; # added 2022-05-29
-   mopidy-spotify-tunigo = throw "mopidy-spotify-tunigo has been removed because Spotify stopped supporting libspotify"; # added 2022-05-29
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 2018b1b8b994..d2cb8187afa6 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -112,6 +112,7 @@ mapAliases ({
+   pymssql = throw "pymssql has been abandoned upstream."; # added 2020-05-04
+   pyreadability = readability-lxml; # added 2022-05-24
+   pysmart-smartx = pysmart; # added 2021-10-22
++  pyspotify = throw "pyspotify has been removed because Spotify stopped supporting libspotify"; # added 2022-05-29
+   pytest_6 = pytest; # added 2022-02-10
+   pytestcov = pytest-cov; # added 2021-01-04
+   pytest-pep8 = pytestpep8; # added 2021-01-04
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cc133d1be498..a7a93c0af071 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8079,8 +8079,6 @@ in {
  
-   morituri = throw "'morituri' has been renamed to/replaced by 'whipper'"; # Converted to throw 2022-02-22
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a3cf75f9bccb..8fa84fd12472 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28216,7 +28216,6 @@ with pkgs;
-     mopidy-scrobbler
-     mopidy-somafm
-     mopidy-soundcloud
--    mopidy-spotify
-     mopidy-subidy
-     mopidy-tunein
-     mopidy-youtube
+   pyspnego = callPackage ../development/python-modules/pyspnego { };
+ 
+-  pyspotify = callPackage ../development/python-modules/pyspotify { };
+-
+   pysptk = callPackage ../development/python-modules/pysptk { };
+ 
+   pysqlcipher3 = callPackage ../development/python-modules/pysqlcipher3 {
