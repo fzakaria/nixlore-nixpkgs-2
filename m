@@ -1,55 +1,41 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "muscaln" <muscaln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pomegranate: 0.13.5 -> 0.14.8
-Date: Sun, 29 May 2022 18:17:41 +0000
-Message-ID: <175336.patch.17003648fec3@nixpkgs.nixlore.dev>
-In-Reply-To: <175336@nixpkgs.nixlore.dev>
-References: <175336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pico-sdk: 1.3.0 -> 1.3.1
+Date: Sun, 29 May 2022 18:26:18 +0000
+Message-ID: <175337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175336/commits/17003648fec3f0723844df68900b38670f835248
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175337
+X-GitHub-Login: muscaln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pomegranate/default.nix    | 20 ++++---------------
- 1 file changed, 4 insertions(+), 16 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/pomegranate/default.nix b/pkgs/development/python-modules/pomegranate/default.nix
-index cb87f352154c..02b0a340c9ee 100644
---- a/pkgs/development/python-modules/pomegranate/default.nix
-+++ b/pkgs/development/python-modules/pomegranate/default.nix
-@@ -15,28 +15,16 @@
- 
- buildPythonPackage rec {
-   pname = "pomegranate";
--  version = "0.13.5";
-+  version = "0.14.8";
- 
-   src = fetchFromGitHub {
-     repo = pname;
-     owner = "jmschrei";
--    rev = "v${version}";
--    sha256 = "1hbxchp3daykkf1fa79a9mh34p78bygqcf1nv4qwkql3gw0pd6l7";
-+    # no tags for recent versions: https://github.com/jmschrei/pomegranate/issues/974
-+    rev = "0652e955c400bc56df5661db3298a06854c7cce8";
-+    sha256 = "16g49nl2bgnh6nh7bd21s393zbksdvgp9l13ww2diwhplj6hlly3";
-   };
- 
--  patches = lib.optionals (lib.versionOlder version "13.6") [
--    # Fix compatibility with recent joblib release, will be part of the next
--    # pomegranate release after 0.13.5
--    (fetchpatch {
--      url = "https://github.com/jmschrei/pomegranate/commit/42d14bebc44ffd4a778b2a6430aa845591b7c3b7.patch";
--      sha256 = "0f9cx0fj9xkr3hch7jyrn76zjypilh5bqw734caaw6g2m49lvbff";
--    })
--  ] ++ [
--    # Likely an upstream test bug and not a real problem:
--    #   https://github.com/jmschrei/pomegranate/issues/939
--    ./disable-failed-on-nextworkx-2.6.patch
--  ] ;
--
-   propagatedBuildInputs = [ numpy scipy cython networkx joblib pyyaml ];
- 
-   checkInputs = [ pandas nose ];  # as of 0.13.5, it depends explicitly on nose, rather than pytest.
+https://github.com/raspberrypi/pico-sdk/releases/tag/1.3.1
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175337
+base-commit: 58fa3c321f4d0815fed5caf1abf63305d4091e6b
