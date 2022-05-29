@@ -1,82 +1,85 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/38] haskellPackages.Chart-diagrams: build with up to date SVGFonts
-Date: Sun, 29 May 2022 17:14:46 +0000
-Message-ID: <175328.patch.37c1c54c3efa@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/38] haskell.packages.ghc8107.purescript: clean up patch, unbreak
+Date: Sun, 29 May 2022 17:14:47 +0000
+Message-ID: <175328.patch.adb86aa95d6a@nixpkgs.nixlore.dev>
 In-Reply-To: <175328@nixpkgs.nixlore.dev>
 References: <175328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175328/commits/37c1c54c3efa6cabec16503ec4ed5e978570d491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175328/commits/adb86aa95d6a9cc9141f582f711f83f68b770cca
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+After a dependency got unbroken recently, only a patch for LTS 18 which
+is now part of the release needed cleaning up and aeson 1.5.* and
+corresponding bower-json version to be provided.
 ---
- .../haskell-modules/configuration-common.nix  |  5 ----
- .../configuration-hackage2nix/main.yaml       |  1 -
- .../haskell-modules/hackage-packages.nix      | 23 -------------------
- 3 files changed, 29 deletions(-)
+ .../haskell-modules/configuration-common.nix  | 29 +++++++------------
+ pkgs/top-level/release-haskell.nix            |  3 ++
+ 2 files changed, 14 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 30f17594a158..820602415ff6 100644
+index 820602415ff6..33326af949a0 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -765,11 +765,6 @@ self: super: {
-   # https://github.com/diagrams/diagrams-braille/issues/1
-   diagrams-braille = doJailbreak super.diagrams-braille;
+@@ -1078,26 +1078,17 @@ self: super: {
  
--  # https://github.com/timbod7/haskell-chart/pull/231#issuecomment-953745932
--  Chart-diagrams = doJailbreak (super.Chart-diagrams.override {
--    SVGFonts = super.SVGFonts_1_7_0_1;
--  });
--
-   # https://github.com/xu-hao/namespace/issues/1
-   namespace = doJailbreak super.namespace;
+   purescript =
+     lib.pipe
+-      (super.purescript.override {
+-        # The latest version of language-javascript is 0.7.1.0,
+-        # but it seems to have a bug with async support:
++      (super.purescript.overrideScope (self: super: {
++        # Purescript targets Stackage LTS 18, so we need to downgrade a few things
++        aeson = self.aeson_1_5_6_0;
++        bower-json = self.bower-json_1_0_0_1;
++        # As of 2021-11-08, the latest release of `language-javascript` is 0.7.1.0,
++        # but it has a problem with parsing the `async` keyword.  It doesn't allow
++        # `async` to be used as an object key:
+         # https://github.com/erikd/language-javascript/issues/131
+         language-javascript = self.language-javascript_0_7_0_0;
+-      })
+-      [ # This PR upgrades purescript from building with LTS-17 to building
+-        # with LTS-18.  Aside from bumping dependency bounds, there is one
+-        # minor change that needs to be made in app/Main.hs.
+-        #
+-        # This patch can likely be removed when purescript-0.14.6 is released.
+-        (appendPatch
+-          (fetchpatch {
+-            url = "https://patch-diff.githubusercontent.com/raw/purescript/purescript/pull/4199.patch";
+-            sha256 = "sha256-OeG30EfCHs7gttLME909WfKxkEZr7Ch3leYiw4lElGg=";
+-            includes = [
+-              "app/Main.hs"
+-            ];
+-          })
+-        )
++      }))
++      [
+         # PureScript uses nodejs to run tests, so the tests have been disabled
+         # for now.  If someone is interested in figuring out how to get this
+         # working, it seems like it might be possible.
+@@ -1108,6 +1099,8 @@ self: super: {
+         doJailbreak
+         # Generate shell completions
+         (generateOptparseApplicativeCompletion "purs")
++        # Doesn't support GHC >= 9.0 (something related to instance resolution and TH)
++        (if lib.versionAtLeast self.ghc.version "9.0" then markBroken else lib.id)
+       ];
  
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 84d308d40bef..9d4451fef68c 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -131,7 +131,6 @@ extra-packages:
-   - weeder == 2.3.*                     # 2022-05-31: preserve for GHC 9.0.2
-   - attoparsec == 0.13.*                # 2022-02-23: Needed to compile elm for now
-   - relude == 0.7.0.0                   # 2022-02-25: Needed for ema 0.6
--  - SVGFonts < 1.8                      # 2022-03-19: Needed for Chart-diagrams 1.9.3
-   - clay < 0.14                         # 2022-03-20: Needed for neuron 1.0.0.0
-   - hspec-golden == 0.1.*               # 2022-04-07: Needed for elm-format
-   - tasty-hspec == 1.1.6                # 2022-04-07: Needed for elm-format
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 0ac574f11052..4cd168ced43f 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -18012,29 +18012,6 @@ self: {
-        hydraPlatforms = lib.platforms.none;
-      }) {};
- 
--  "SVGFonts_1_7_0_1" = callPackage
--    ({ mkDerivation, attoparsec, base, blaze-markup, blaze-svg
--     , bytestring, cereal, cereal-vector, containers, data-default-class
--     , diagrams-core, diagrams-lib, directory, parsec, split, text
--     , vector, xml
--     }:
--     mkDerivation {
--       pname = "SVGFonts";
--       version = "1.7.0.1";
--       sha256 = "06vnpkkr19s9b1wjp7l2w29vr7fsghcrffd2knlxvdhjacrfpc9h";
--       revision = "2";
--       editedCabalFile = "0q731cyrqq1csbid9nxh2bj6rf8yss017lz9j9zk22bw3bymzb0s";
--       enableSeparateDataOutput = true;
--       libraryHaskellDepends = [
--         attoparsec base blaze-markup blaze-svg bytestring cereal
--         cereal-vector containers data-default-class diagrams-core
--         diagrams-lib directory parsec split text vector xml
--       ];
--       description = "Fonts from the SVG-Font format";
--       license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
--     }) {};
--
-   "SVGFonts" = callPackage
-     ({ mkDerivation, attoparsec, base, blaze-markup, blaze-svg
-      , bytestring, cereal, cereal-vector, containers, data-default-class
+   # purenix-1.0 has a strict version bound requiring purescript-0.14.4, but it
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 8de8d2fb3f4a..83b154a191ae 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -381,6 +381,9 @@ let
+         compilerNames.ghc902
+         compilerNames.ghc923
+       ];
++      purescript = [
++        compilerNames.ghc8107
++      ];
+     })
+     {
+       mergeable = pkgs.releaseTools.aggregate {
