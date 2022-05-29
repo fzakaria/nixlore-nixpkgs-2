@@ -1,45 +1,69 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.cnvkit: 0.9.7 -> 0.9.9, skip broken test
-Date: Sun, 29 May 2022 20:42:45 +0000
-Message-ID: <175357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.cnvkit: 0.9.7 -> 0.9.9, skip broken test
+Date: Sun, 29 May 2022 20:42:46 +0000
+Message-ID: <175357.patch.798d9f9f3bc5@nixpkgs.nixlore.dev>
+In-Reply-To: <175357@nixpkgs.nixlore.dev>
+References: <175357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175357/commits/798d9f9f3bc5dcbcb75d2ebff35c2e0e580d61d1
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bring this one back from the brink.
-
-Skipped test looks like it's broken upstream with pysam 0.18.0 and joblib restriction looks like it's outdated.
-
-ZHF: #172160
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175357
-base-commit: 37792e5766ced355c8c93140a108950300b67fe1
+ .../python-modules/cnvkit/default.nix         | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cnvkit/default.nix b/pkgs/development/python-modules/cnvkit/default.nix
+index 6347c8552bf6..36e4bcf2760d 100644
+--- a/pkgs/development/python-modules/cnvkit/default.nix
++++ b/pkgs/development/python-modules/cnvkit/default.nix
+@@ -21,22 +21,23 @@
+ 
+ buildPythonPackage rec {
+   pname = "CNVkit";
+-  version = "0.9.7";
++  version = "0.9.9";
+ 
+   src = fetchFromGitHub {
+     owner = "etal";
+     repo = "cnvkit";
+     rev = "v${version}";
+-    sha256 = "022zplgqil5l76vri647cyjx427vnbg5r2gw6lw712d2janvdjm7";
++    sha256 = "1q4l7jhr1k135an3n9aa9wsid5lk6fwxb0hcldrr6v6y76zi4gj1";
+   };
+ 
+-  patches = [
+-    # Fix: AttributeError: module 'pandas.io.common' has no attribute 'EmptyDataError'
+-    (fetchpatch {
+-      url = "https://github.com/etal/cnvkit/commit/392adfffedfa0415e635b72c5027835b0a8d7ab5.patch";
+-      sha256 = "0s0gwyy0hybmhc3jij2v9l44b6lkcmclii8bkwsazzj2kc24m2rh";
+-    })
+-  ];
++  postPatch = ''
++    # see https://github.com/etal/cnvkit/issues/589
++    substituteInPlace setup.py \
++      --replace 'joblib < 1.0' 'joblib'
++    # see https://github.com/etal/cnvkit/issues/680
++    substituteInPlace test/test_io.py \
++      --replace 'test_read_vcf' 'dont_test_read_vcf'
++  '';
+ 
+   propagatedBuildInputs = [
+     biopython
+@@ -63,8 +64,13 @@ buildPythonPackage rec {
+     ${python.interpreter} test_cnvlib.py
+     ${python.interpreter} test_commands.py
+     ${python.interpreter} test_r.py
++    popd # test/
+   '';
+ 
++  pythonImportsCheck = [
++    "cnvlib"
++  ];
++
+   meta = with lib; {
+     homepage = "https://cnvkit.readthedocs.io";
+     description = "A Python library and command-line software toolkit to infer and visualize copy number from high-throughput DNA sequencing data";
