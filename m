@@ -1,15 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-5: mark as deprecated
-Date: Sun, 29 May 2022 20:48:28 +0000
-Message-ID: <175354.c1140521987@nixpkgs.nixlore.dev>
-In-Reply-To: <175354@nixpkgs.nixlore.dev>
-References: <175354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] gnome.aisleriot: 3.22.22 -> 3.22.23
+Date: Sun, 29 May 2022 20:49:41 +0000
+Message-ID: <175276.merged.1653857381@nixpkgs.nixlore.dev>
+In-Reply-To: <175276@nixpkgs.nixlore.dev>
+References: <175276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175354#issuecomment-1140521987
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175276
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, it looks like ofborg is failing because of the `lib.warn`. Does anyone have a suggestion as to how to do this instead?
+Merged into release-22.05 as 23d2d93e197f52f84b00677072787b67aa1f48f1.
