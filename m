@@ -1,82 +1,146 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "Alexander Foremny" <aforemny@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/38] haskell.packages.ghc902.weeder: pin to < 2.4
-Date: Sun, 29 May 2022 17:14:42 +0000
-Message-ID: <175328.patch.5944112af71a@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/38] glirc: unbreak via downgrade to 2.38
+Date: Sun, 29 May 2022 17:14:43 +0000
+Message-ID: <175328.patch.2d0b56360fc7@nixpkgs.nixlore.dev>
 In-Reply-To: <175328@nixpkgs.nixlore.dev>
 References: <175328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175328/commits/5944112af71a2bb444e7f66d44ecb9c7ccd99e83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175328/commits/2d0b56360fc7a702f0c4fac5f202389a569f58c5
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-weeder 2.4.0 /requires/ GHC 9.2.
+glirc 2.39 does not compile against any set of released packages and is
+unlikely to be fixed without a subsequent release
+(https://github.com/glguy/irc-core/issues/99).
 ---
- .../configuration-ghc-9.0.x.nix               |  3 +++
- .../configuration-hackage2nix/main.yaml       |  1 +
- .../haskell-modules/hackage-packages.nix      | 26 +++++++++++++++++++
- 3 files changed, 30 insertions(+)
+ .../haskell-modules/configuration-common.nix  |  1 -
+ .../configuration-hackage2nix/broken.yaml     |  1 -
+ .../configuration-hackage2nix/main.yaml       |  4 ++
+ .../haskell-modules/hackage-packages.nix      | 51 ++++++++++++++++++-
+ 4 files changed, 54 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-index db38ebd8b708..127f3225c297 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-@@ -130,4 +130,7 @@ self: super: {
-   inline-c-cpp =
-     (if isDarwin then appendConfigureFlags ["--ghc-option=-fcompact-unwind"] else x: x)
-     super.inline-c-cpp;
-+
-+  # 2022-05-31: weeder 2.3.0 requires GHC 9.2
-+  weeder = doDistribute self.weeder_2_3_1;
- }
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 8adc4a39eea3..df2574f0395c 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2513,7 +2513,6 @@ self: super: {
+   # attoparsec bump is on v2 branch, but not released yet
+   irc-core = assert super.irc-core.version == "2.10"; doJailbreak super.irc-core;
+   glirc = assert super.irc-core.version == "2.10"; doJailbreak super.glirc;
+-  hookup = assert super.irc-core.version == "2.10"; doJailbreak super.hookup;
+ 
+   # 2022-02-25: Unmaintained and to strict upper bounds
+   paths = doJailbreak super.paths;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 833ae06e2505..fb99b68d2cda 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1744,7 +1744,6 @@ broken-packages:
+   - gli
+   - glicko
+   - glider-nlp
+-  - glirc
+   - GLMatrix
+   - global-variables
+   - glob-posix
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index d295ad3d63df..15d16ff2307d 100644
+index 15d16ff2307d..84d308d40bef 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -124,6 +124,7 @@ extra-packages:
-   - ormolu == 0.2.*                     # 2022-02-21: For ghc 8.8 and 8.10
-   - ShellCheck == 0.7.2                 # 2022-02-20: haskell-ci 0.14 needs this
-   - weeder == 2.2.*                     # 2022-02-21: preserve for GHC 8.10.7
-+  - weeder == 2.3.*                     # 2022-05-31: preserve for GHC 9.0.2
-   - attoparsec == 0.13.*                # 2022-02-23: Needed to compile elm for now
-   - relude == 0.7.0.0                   # 2022-02-25: Needed for ema 0.6
-   - SVGFonts < 1.8                      # 2022-03-19: Needed for Chart-diagrams 1.9.3
+@@ -87,6 +87,10 @@ default-package-overrides:
+   - dhall-nix < 1.1.24
+   # Temporarily forbid distribution-nixpkgs updates until cabal2nix supports the new version
+   - distribution-nixpkgs < 1.7.0
++  # glirc 2.39 is broken: https://github.com/glguy/irc-core/issues/99
++  - glirc == 2.38
++  # glirc 2.38 requires hookup 0.6
++  - hookup == 0.6
+ 
+ extra-packages:
+   - aeson < 2                           # required by pantry-0.5.2
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index e77a614b27bf..61a3763d6b1b 100644
+index 61a3763d6b1b..0ac574f11052 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -295834,6 +295834,32 @@ self: {
-        maintainers = with lib.maintainers; [ maralorn ];
+@@ -111055,6 +111055,37 @@ self: {
       }) {};
  
-+  "weeder_2_3_1" = callPackage
-+    ({ mkDerivation, algebraic-graphs, base, bytestring, containers
-+     , dhall, directory, filepath, generic-lens, ghc, lens, mtl
-+     , optparse-applicative, regex-tdfa, text, transformers
+   "glirc" = callPackage
++    ({ mkDerivation, async, attoparsec, base, base64-bytestring
++     , bytestring, Cabal, config-schema, config-value, containers
++     , directory, filepath, free, gitrev, hashable, hookup, HsOpenSSL
++     , HUnit, irc-core, kan-extensions, lens, network, process, psqueues
++     , random, regex-tdfa, split, stm, template-haskell, text, time
++     , transformers, unix, unordered-containers, vector, vty
 +     }:
 +     mkDerivation {
-+       pname = "weeder";
-+       version = "2.3.1";
-+       sha256 = "16hgfhchmnp32wvcx9r464azycvdq1gsjmnjmnw995y9cp27ayy1";
++       pname = "glirc";
++       version = "2.38";
++       sha256 = "1azykkb9rc4q97v9xiqfjv0iys0wswa3nsy10smdkpp7yvv4mca7";
++       revision = "2";
++       editedCabalFile = "082ndcgp9z1w5pa3s5ss7kqhg66y01lbj57k14zq6zs6c54s4b5i";
 +       isLibrary = true;
 +       isExecutable = true;
++       setupHaskellDepends = [ base Cabal filepath ];
 +       libraryHaskellDepends = [
-+         algebraic-graphs base bytestring containers dhall directory
-+         filepath generic-lens ghc lens mtl optparse-applicative regex-tdfa
-+         text transformers
++         async attoparsec base base64-bytestring bytestring config-schema
++         config-value containers directory filepath free gitrev hashable
++         hookup HsOpenSSL irc-core kan-extensions lens network process
++         psqueues random regex-tdfa split stm template-haskell text time
++         transformers unix unordered-containers vector vty
 +       ];
-+       executableHaskellDepends = [
-+         base bytestring containers directory filepath ghc
-+         optparse-applicative transformers
-+       ];
-+       description = "Detect dead code";
-+       license = lib.licenses.bsd3;
-+       hydraPlatforms = lib.platforms.none;
-+       maintainers = with lib.maintainers; [ maralorn ];
++       executableHaskellDepends = [ base lens text vty ];
++       testHaskellDepends = [ base HUnit ];
++       description = "Console IRC client";
++       license = lib.licenses.isc;
++       maintainers = with lib.maintainers; [ kiwi ];
 +     }) {};
 +
-   "weeder" = callPackage
-     ({ mkDerivation, algebraic-graphs, base, bytestring, containers
-      , dhall, directory, filepath, generic-lens, ghc, lens, mtl
++  "glirc_2_39" = callPackage
+     ({ mkDerivation, async, attoparsec, base, base64-bytestring
+      , bytestring, Cabal, config-schema, config-value, containers
+      , curve25519, directory, filepath, free, githash, hashable, hookup
+@@ -111083,7 +111114,6 @@ self: {
+        license = lib.licenses.isc;
+        hydraPlatforms = lib.platforms.none;
+        maintainers = with lib.maintainers; [ kiwi ];
+-       broken = true;
+      }) {};
+ 
+   "gll" = callPackage
+@@ -138799,6 +138829,24 @@ self: {
+      }) {};
+ 
+   "hookup" = callPackage
++    ({ mkDerivation, async, attoparsec, base, bytestring, HsOpenSSL
++     , HsOpenSSL-x509-system, network, stm
++     }:
++     mkDerivation {
++       pname = "hookup";
++       version = "0.6";
++       sha256 = "09rhsq0j2m1j87qsbsd3l1q3dv2zs4wrhcz2jhn4a6dx273w5528";
++       revision = "1";
++       editedCabalFile = "0dm7i3g8hlrg0rzfhfcryypgqlil2p8ny12bn49yir2b1qfd47dc";
++       libraryHaskellDepends = [
++         async attoparsec base bytestring HsOpenSSL HsOpenSSL-x509-system
++         network stm
++       ];
++       description = "Abstraction over creating network connections with SOCKS5 and TLS";
++       license = lib.licenses.isc;
++     }) {};
++
++  "hookup_0_7" = callPackage
+     ({ mkDerivation, async, attoparsec, base, bytestring, HsOpenSSL
+      , HsOpenSSL-x509-system, network, stm
+      }:
+@@ -138812,6 +138860,7 @@ self: {
+        ];
+        description = "Abstraction over creating network connections with SOCKS5 and TLS";
+        license = lib.licenses.isc;
++       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "hoop" = callPackage
