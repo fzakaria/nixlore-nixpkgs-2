@@ -1,39 +1,165 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] authentik: init at 2022.5.2
-Date: Sun, 29 May 2022 22:46:16 +0000
-Message-ID: <175370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] authentik: init at 2022.5.3
+Date: Sun, 29 May 2022 22:46:17 +0000
+Message-ID: <175370.patch.728530acef75@nixpkgs.nixlore.dev>
+In-Reply-To: <175370@nixpkgs.nixlore.dev>
+References: <175370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175370/commits/728530acef754e990da04ffb863db1ee09f47c4f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175370
-base-commit: ff3e07ffc5041b1da81523a1ee5b191092c52496
+ pkgs/servers/authentik/default.nix | 110 +++++++++++++++++++++++++++++
+ pkgs/servers/authentik/proxy.nix   |   8 +++
+ pkgs/top-level/all-packages.nix    |   2 +
+ 3 files changed, 120 insertions(+)
+ create mode 100644 pkgs/servers/authentik/default.nix
+ create mode 100644 pkgs/servers/authentik/proxy.nix
+
+diff --git a/pkgs/servers/authentik/default.nix b/pkgs/servers/authentik/default.nix
+new file mode 100644
+index 000000000000..9aac6985997a
+--- /dev/null
++++ b/pkgs/servers/authentik/default.nix
+@@ -0,0 +1,110 @@
++{ lib
++, callPackage
++, fetchFromGitHub
++, python310
++}:
++
++let
++  py = python310.override {
++    packageOverrides = self: super: {
++      # Incompatible with aioredis 2
++      aioredis = super.aioredis.overridePythonAttrs (oldAttrs: rec {
++        version = "1.3.1";
++        src = oldAttrs.src.override {
++          inherit version;
++          sha256 = "0fi7jd5hlx8cnv1m97kv9hc4ih4l8v15wzkqwsp73is4n0qazy0m";
++        };
++      });
++    };
++  };
++in
++
++py.pkgs.buildPythonPackage rec {
++  pname = "authentik";
++  version = "2022.5.3";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "goauthentik";
++    repo = "authentik";
++    rev = "version/${version}";
++    sha256 = "sha256-tdsWybTpDmAC2tJ2hmYCJ0auHsLpfZZ5lVoGeuGGfGg=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace "psycopg2-binary" "psycopg2"
++
++    substituteInPlace lifecycle/ak \
++      --replace "python -m manage" "${placeholder "out"}/bin/manage.py"
++    patchShebangs lifecycle/ak
++  '';
++
++  nativeBuildInputs = with py.pkgs; [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = with py.pkgs; [
++    celery
++    channels
++    channels-redis
++    codespell
++    colorama
++    dacite
++    deepmerge
++    defusedxml
++    django
++    django-filter
++    django-guardian
++    django-model-utils
++    django-otp
++    django-prometheus
++    django-redis
++    djangorestframework
++    djangorestframework-guardian
++    docker
++    drf-spectacular
++    duo-client
++    facebook-sdk
++    flower
++    geoip2
++    gunicorn
++    kubernetes
++    ldap3
++    lxml
++    packaging
++    paramiko
++    psycopg2
++    pycryptodome
++    pyjwt
++    pyyaml
++    requests-oauthlib
++    sentry-sdk
++    service-identity
++    structlog
++    swagger-spec-validator
++    twisted
++    ua-parser
++    urllib3
++    uvicorn
++    webauthn
++    wsproto
++    xmlsec
++  ] /*++ urllib3.optional-dependencies.secure*/; # FIXME
++
++  postInstall = ''
++    cp -r lifecycle $out/${py.sitePackages}
++    cp manage.py $out/bin/
++  '';
++
++  pythonImportsCheck = [ "authentik" ];
++
++  passthru.proxy = callPackage ./proxy.nix { };
++
++  meta = with lib; {
++    description = "The authentication glue you need";
++    homepage = "https://github.com/goauthentik/authentik";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ SuperSandro2000 ];
++  };
++}
+diff --git a/pkgs/servers/authentik/proxy.nix b/pkgs/servers/authentik/proxy.nix
+new file mode 100644
+index 000000000000..e4907852cfee
+--- /dev/null
++++ b/pkgs/servers/authentik/proxy.nix
+@@ -0,0 +1,8 @@
++{ buildGo118Module, authentik }:
++
++buildGo118Module {
++  pname = "authentik-proxy";
++  inherit (authentik) version src meta;
++
++  vendorSha256 = "sha256-iCl+grE+utsjh98z22d4u/jIhSLJKVWI5BLGsRmWWxw=";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 899a1823ed86..2acf0cd1b908 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21598,6 +21598,8 @@ with pkgs;
+   atlassian-crowd = callPackage ../servers/atlassian/crowd.nix { };
+   atlassian-jira = callPackage ../servers/atlassian/jira.nix { };
+ 
++  authentik = callPackage ../servers/authentik { };
++
+   cadvisor = callPackage ../servers/monitoring/cadvisor { };
+ 
+   cassandra_2_1 = callPackage ../servers/nosql/cassandra/2.1.nix {
