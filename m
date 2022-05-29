@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "jali-clarke" <jali-clarke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] vkdisplayinfo: init at 0.1
-Date: Sun, 29 May 2022 03:27:19 +0000
-Message-ID: <175036.merged.1653794839@nixpkgs.nixlore.dev>
-In-Reply-To: <175036@nixpkgs.nixlore.dev>
-References: <175036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elmPackages.elm-pages: init at 2.1.11
+Date: Sun, 29 May 2022 05:25:46 +0000
+Message-ID: <174985.c1140380343@nixpkgs.nixlore.dev>
+In-Reply-To: <174985@nixpkgs.nixlore.dev>
+References: <174985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175036
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174985#issuecomment-1140380343
+X-GitHub-Login: jali-clarke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as fc206e3522e7a737e3c24acc8cf18e6792fb1e52.
+Will attempt to do so; lemme get back to you on that.
