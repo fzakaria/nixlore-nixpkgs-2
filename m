@@ -1,13 +1,13 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/doc: improve install instructions
-Date: Sun, 29 May 2022 19:54:58 +0000
-Message-ID: <175128.rc884317155@nixpkgs.nixlore.dev>
+Date: Sun, 29 May 2022 21:12:41 +0000
+Message-ID: <175128.rc884324956@nixpkgs.nixlore.dev>
 In-Reply-To: <175128.rc884316418@nixpkgs.nixlore.dev>
 References: <175128@nixpkgs.nixlore.dev> <175128.rc884316418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175128#discussion_r884317155
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175128#discussion_r884324956
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +sudo umount /dev/sdX*
 > +sudo dd if=&lt;path-to-image&gt; of=/dev/sdX bs=4M
 
-We  discussed the command before: https://github.com/NixOS/nixpkgs/pull/175128#discussion_r884184464
-
-@samueldr what do you think about `progress`? would it be safe to add
+```suggestion
+sudo dd if=&lt;path-to-image&gt; of=/dev/sdX bs=4M status=progress
+```
