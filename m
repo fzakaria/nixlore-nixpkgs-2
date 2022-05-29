@@ -1,55 +1,54 @@
-From: "Klemens Nanni" <klemens@posteo.de>
+From: "est31" <est31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs/shells/fish: Fix completion file generator
-Date: Sun, 29 May 2022 05:43:28 +0000
-Message-ID: <175244.patch.7b93de0bd747@nixpkgs.nixlore.dev>
-In-Reply-To: <175244@nixpkgs.nixlore.dev>
-References: <175244@nixpkgs.nixlore.dev>
+Subject: Update to 22.05 beta errors on configuration.nix
+Date: Sun, 29 May 2022 05:54:15 +0000
+Message-ID: <175245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175244/commits/7b93de0bd747b6be4fba0435b2ed629ad8db3af0
-X-GitHub-Login: klemensn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175245
+X-GitHub-Login: est31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-pick upstream commit to ensure that completions for commands
-like mkfs.xfs(8) end up in mkfs.xfs.fish by fixing over-eager stripping
-of file extensions.
+## Issue description
 
-All mkfs.*(8) (and fsck.*(8), etc.) programs would yield mkfs.fish files
-with unique `complete -c mkfs ...` lines using the same command.
+I have the following overlay in my configuration.nix:
 
-Thus completing `mkfs` in fish would for example yield XFS specific
-suggestions, given "xfsprogs" was installed **and** won over other
-packages.
-
-Noticed through build logs:
+```nix
+vim = super.vim_configurable.override {
+  name = "vim";
+  vimrcConfig.customRC = ''
+    set mouse-=a
+  ''; guiSupport = false; };
 ```
-building '/nix/store/5fz5jgkd2ycx5fk3lb30my2hr2br639f-system_fish-completions.drv'...
-warning: collision between `/nix/store/1z01j2pma0l005w3qg6slndn0rp136s8-dosfstools-4.2_fish-completions/mkfs.fish' and `/nix/store/jxxgrng41l6qakg45fksk1qpil976vgi-xfsprogs-5.16.0_fish-completions/mkfs.fish'
+
+It worked fine on Nix OS 21.11, and before. When trying to update to the 22.05 beta, I am getting an error though:
+
 ```
+error: anonymous function at /nix/store/r57zz35hfd9ag8jxcywxvhdyj8kgc7is-nixos-22.05beta67.6efc186e607/nixos/pkgs/applications/editors/vim/configurable.nix:1:1 called with unexpected argument 'name'
+```
+
+The changelog suggests I should use `customize` now, but if I replace it with customize:
+
+```nix
+vim = super.vim_configurable.customize {
+  name = "vim";
+  vimrcConfig.customRC = ''
+    set mouse-=a
+  ''; guiSupport = false; };
+```
+
+I get:
+
+```
+error: 'customize' at /nix/store/r57zz35hfd9ag8jxcywxvhdyj8kgc7is-nixos-22.05beta67.6efc186e607/nixos/pkgs/applications/editors/vim/plugins/vim-utils.nix:413:7 called with unexpected argument 'guiSupport'
+```
+
+I also tried going with `override` and removing `name`, but I get a similar error for `customRC` too, so it only works if I remove both. Is there a way I can both disable `guiSupport` and set `customRC`?
+
+I'm filing this as a bug as this was suggested in IRC.
+
+cc vim maintainers @lovek323 @equirosa
+
 ---
- pkgs/shells/fish/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
-index 3969fdace8ba..7207d9b947c0 100644
---- a/pkgs/shells/fish/default.nix
-+++ b/pkgs/shells/fish/default.nix
-@@ -147,6 +147,16 @@ let
-       sha256 = "sha256-tvI7OEOwTbawqQ/qH28NDkDMAntKcyCYIAhj8oZKlOo=";
-     };
- 
-+    patches = [
-+      # merged https://github.com/fish-shell/fish-shell/pull/8978
-+      # "create_manpage_completions.py: Do not overstrip commands with dots"
-+      (fetchpatch {
-+        name = "fix-cmdname-completeion-generator.patch";
-+        url = "https://github.com/fish-shell/fish-shell/commit/32d646a5483844e9b1fae4b73f252a34ec0d4c76.patch";
-+        sha256 = "sha256-51hqgPHQ7oQbl1i3SfqvGsbkYMe2Jh+sEwCRu2kiv1U=";
-+      })
-+    ];
-+
-     # Fix FHS paths in tests
-     postPatch = ''
-       # src/fish_tests.cpp
+GitHub: https://github.com/NixOS/nixpkgs/issues/175245
