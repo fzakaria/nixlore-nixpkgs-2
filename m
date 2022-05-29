@@ -1,38 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.notify-py: fix tests on Darwin
-Date: Sun, 29 May 2022 04:22:31 +0000
-Message-ID: <175238.patch.62433b7f7d51@nixpkgs.nixlore.dev>
-In-Reply-To: <175238@nixpkgs.nixlore.dev>
-References: <175238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] grafana-mimir: 2.0.0 -> 2.1.0
+Date: Sun, 29 May 2022 04:22:58 +0000
+Message-ID: <175189.rc884208273@nixpkgs.nixlore.dev>
+In-Reply-To: <175189.rc884208229@nixpkgs.nixlore.dev>
+References: <175189@nixpkgs.nixlore.dev> <175189.rc884208229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175238/commits/62433b7f7d5128369f2982efe63bf907e928fcef
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175189#discussion_r884208273
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/notify-py/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/servers/monitoring/mimir/default.nix b/pkgs/servers/monitoring/mimir/default.nix
+> @@ -1,18 +1,25 @@
+> [...]
+>    };
+>  
+>    vendorSha256 = null;
+>  
+> -  subPackages = [ "cmd/mimir" ];
+> +  subPackages = [
+> +    "cmd/mimir"
+> +    "cmd/mimirtool"
 
-diff --git a/pkgs/development/python-modules/notify-py/default.nix b/pkgs/development/python-modules/notify-py/default.nix
-index 6d255424812e..4d615f405d68 100644
---- a/pkgs/development/python-modules/notify-py/default.nix
-+++ b/pkgs/development/python-modules/notify-py/default.nix
-@@ -54,11 +54,14 @@ buildPythonPackage rec {
-     dbus
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   checkPhase = if stdenv.isDarwin then ''
-     # Tests search for "afplay" binary which is built in to macOS and not available in nixpkgs
-     mkdir $TMP/bin
-     ln -s ${coreutils}/bin/true $TMP/bin/afplay
--    PATH="$TMP/bin:$PATH" pytest
-+    ln -s ${coreutils}/bin/true $TMP/bin/osascript
-+    PATH="$TMP/bin:$PATH" pytest -vvv -k "not test_non_blocking_notification"
-   '' else if stdenv.isLinux then ''
-     dbus-run-session \
-       --config-file=${dbus.daemon}/share/dbus-1/session.conf \
+Should we add environment.systemPackages in the module to make sure the user has access to the mimirtool ?
