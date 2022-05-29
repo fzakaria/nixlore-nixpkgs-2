@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pykka: 3.0.2 -> 3.1.1
-Date: Sun, 29 May 2022 21:23:02 +0000
-Message-ID: <175359.merged.1653859382@nixpkgs.nixlore.dev>
-In-Reply-To: <175359@nixpkgs.nixlore.dev>
-References: <175359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottles: 2022.5.28-trento-2 -> 2022.5.28-trento-3
+Date: Sun, 29 May 2022 21:24:14 +0000
+Message-ID: <175351.merged.1653859454@nixpkgs.nixlore.dev>
+In-Reply-To: <175351@nixpkgs.nixlore.dev>
+References: <175351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175359
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175351
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d515e1bfc18487f295d6bd3b3056c4946714e47a.
+Merged into master as 7ef236bea93fc6770001fa9e35ce2bc4e1ad9354.
