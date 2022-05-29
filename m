@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "AtilaSaraiva" <atilasaraiva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] distrobox: 1.2.15 -> 1.3.0
-Date: Sun, 29 May 2022 17:38:05 +0000
-Message-ID: <175329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] distrobox: 1.2.15 -> 1.3.0
+Date: Sun, 29 May 2022 17:38:06 +0000
+Message-ID: <175329.patch.ee30f081ef24@nixpkgs.nixlore.dev>
+In-Reply-To: <175329@nixpkgs.nixlore.dev>
+References: <175329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175329/commits/ee30f081ef242b023d010c9792415fd8f98f3421
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #175302.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 4330af7dd81e73cd9cbcf4578f979df4e336f87e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175329
-base-commit: 489b52c6b7e3aebe6cb0c355886babc9cc9dffcd
+ pkgs/applications/virtualization/distrobox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/distrobox/default.nix b/pkgs/applications/virtualization/distrobox/default.nix
+index e29de7a52fdd..d8b106c75764 100644
+--- a/pkgs/applications/virtualization/distrobox/default.nix
++++ b/pkgs/applications/virtualization/distrobox/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "distrobox";
+-  version = "1.2.15";
++  version = "1.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "89luca89";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-9rivXnHyEE1MoGY+CwUeDStLGPVq+4FvwPjV7Nblk60=";
++    sha256 = "sha256-31SDi9B6Ug6lRDMgaMp6lwdSsmQ7ywEwjG1Ez/jXjBc=";
+   };
+ 
+   dontConfigure = true;
