@@ -1,15 +1,19 @@
-From: "0xnook" <0xnook@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Frame
-Date: Sun, 29 May 2022 11:42:13 +0000
-Message-ID: <168384.c1140430968@nixpkgs.nixlore.dev>
-In-Reply-To: <168384@nixpkgs.nixlore.dev>
-References: <168384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fixLibtool(): replace /usr/bin/file in ./configure, add file to common-path.nix
+Date: Sun, 29 May 2022 19:32:32 +0000
+Message-ID: <168413.c1140510540@nixpkgs.nixlore.dev>
+In-Reply-To: <168413@nixpkgs.nixlore.dev>
+References: <168413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168384#issuecomment-1140430968
-X-GitHub-Login: 0xnook
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168413#issuecomment-1140510540
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made a simple derivation for their appimage and it works well for me, your can find it [here](https://github.com/0xnook/nookpkgs/blob/master/packages/frame.nix), can open a PR later after reviewing the contribution guidelines
+> Mindavi merged commit f174277 into NixOS:staging yesterday
+
+Thank you thank you thank you!!!!
+
+We should have a bootstrap for mips64el very soon now.  Thank you again!
