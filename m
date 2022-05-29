@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] distrobox: 1.2.15 -> 1.3.0
-Date: Sun, 29 May 2022 17:58:00 +0000
-Message-ID: <175329.merged.1653847080@nixpkgs.nixlore.dev>
-In-Reply-To: <175329@nixpkgs.nixlore.dev>
-References: <175329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler: ghc922 -> ghc923
+Date: Sun, 29 May 2022 17:58:40 +0000
+Message-ID: <175170.c1140496565@nixpkgs.nixlore.dev>
+In-Reply-To: <175170@nixpkgs.nixlore.dev>
+References: <175170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175329
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175170#issuecomment-1140496565
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 388410bd283bd05a0f0b6edaabeb0a00db016103.
+Checked on x86_64-linux and x86_64-darwin.
