@@ -1,188 +1,153 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] clementineUnfree: remove
-Date: Sun, 29 May 2022 22:37:55 +0000
-Message-ID: <175369.patch.70c42db535fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] libspotify: remove
+Date: Sun, 29 May 2022 22:37:56 +0000
+Message-ID: <175369.patch.1f402eec780b@nixpkgs.nixlore.dev>
 In-Reply-To: <175369@nixpkgs.nixlore.dev>
 References: <175369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175369/commits/70c42db535fea306ff1586d29b840857b7fc7fd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175369/commits/1f402eec780bbbbe720cc46de98f02adc5770d92
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+As of May 16, 2022, Spotify no longer supports libspotify.
+https://developer.spotify.com/community/news/2022/04/12/libspotify-sunset/
 ---
- .../clementine/clementine-spotify-blob.patch  | 13 ---
- .../applications/audio/clementine/default.nix | 95 +++++--------------
+ .../libraries/libspotify/default.nix          | 91 -------------------
+ pkgs/top-level/aliases.nix                    |  2 +
  pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 22 insertions(+), 88 deletions(-)
- delete mode 100644 pkgs/applications/audio/clementine/clementine-spotify-blob.patch
+ 3 files changed, 2 insertions(+), 93 deletions(-)
+ delete mode 100644 pkgs/development/libraries/libspotify/default.nix
 
-diff --git a/pkgs/applications/audio/clementine/clementine-spotify-blob.patch b/pkgs/applications/audio/clementine/clementine-spotify-blob.patch
+diff --git a/pkgs/development/libraries/libspotify/default.nix b/pkgs/development/libraries/libspotify/default.nix
 deleted file mode 100644
-index 344fc31d70dc..000000000000
---- a/pkgs/applications/audio/clementine/clementine-spotify-blob.patch
+index d9be4a2964f4..000000000000
+--- a/pkgs/development/libraries/libspotify/default.nix
 +++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/src/internet/spotify/spotifyservice.cpp b/src/internet/spotify/spotifyservice.cpp
--index 88c7383..6e0893c 100644
----- a/src/internet/spotify/spotifyservice.cpp
--+++ b/src/internet/spotify/spotifyservice.cpp
--@@ -94,7 +94,7 @@ SpotifyService::SpotifyService(Application* app, InternetModel* parent)
--   system_blob_path_ = QCoreApplication::applicationDirPath() +
--                       "/../PlugIns/clementine-spotifyblob";
-- #else
---  system_blob_path_ = QCoreApplication::applicationDirPath() +
--+  system_blob_path_ = qgetenv("CLEMENTINE_SPOTIFYBLOB") +
--                       "/clementine-spotifyblob" CMAKE_EXECUTABLE_SUFFIX;
-- #endif
-- 
-diff --git a/pkgs/applications/audio/clementine/default.nix b/pkgs/applications/audio/clementine/default.nix
-index aa6c862641a4..e3558127a61d 100644
---- a/pkgs/applications/audio/clementine/default.nix
-+++ b/pkgs/applications/audio/clementine/default.nix
-@@ -23,7 +23,6 @@
- , libpulseaudio
- , gvfs
- , libcdio
--, libspotify
- , pcre
- , projectm
- , protobuf
-@@ -49,7 +48,8 @@ let
-   withMTP = config.clementine.mtp or true;
-   withCD = config.clementine.cd or true;
-   withCloud = config.clementine.cloud or true;
+@@ -1,91 +0,0 @@
+-{ lib, stdenv, fetchurl, libspotify, alsa-lib, readline, pkg-config, apiKey ? null, unzip, gnused }:
 -
-+in mkDerivation {
-+  pname = "clementine";
-   version = "unstable-2022-04-11";
- 
-   src = fetchFromGitHub {
-@@ -59,10 +59,6 @@ let
-     sha256 = "06fcbs3wig3mh711iypyj49qm5246f7qhvgvv8brqfrd8cqyh6qf";
-   };
- 
--  patches = [
--    ./clementine-spotify-blob.patch
--  ];
+-let
+-  version = "12.1.51";
+-  isLinux = (stdenv.hostPlatform.system == "x86_64-linux" || stdenv.hostPlatform.system == "i686-linux");
+-in
 -
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-@@ -101,6 +97,8 @@ let
- 
-     alsa-lib
-   ]
-+  # gst_plugins needed for setup-hooks
-+  ++ gst_plugins
-   ++ lib.optionals (withIpod) [ libgpod libplist usbmuxd ]
-   ++ lib.optionals (withMTP) [ libmtp ]
-   ++ lib.optionals (withCD) [ libcdio ]
-@@ -115,74 +113,25 @@ let
-       -e 's,libprotobuf.a,protobuf,g'
-   '';
- 
--  free = mkDerivation {
--    pname = "clementine-free";
--    inherit version;
--    inherit src patches nativeBuildInputs postPatch;
+-if (stdenv.hostPlatform.system != "x86_64-linux" && stdenv.hostPlatform.system != "x86_64-darwin" && stdenv.hostPlatform.system != "i686-linux")
+-then throw "Check https://developer.spotify.com/technologies/libspotify/ for a tarball for your system and add it here"
+-else stdenv.mkDerivation {
+-  pname = "libspotify";
+-  inherit version;
 -
--    # gst_plugins needed for setup-hooks
--    buildInputs = buildInputs ++ gst_plugins;
+-  src =
+-    if stdenv.hostPlatform.system == "x86_64-linux" then
+-      fetchurl {
+-        url    = "https://developer.spotify.com/download/libspotify/libspotify-${version}-Linux-x86_64-release.tar.gz";
+-        sha256 = "0n0h94i4xg46hfba95n3ypah93crwb80bhgsg00f6sms683lx8a3";
+-      }
+-    else if stdenv.hostPlatform.system == "x86_64-darwin" then
+-      fetchurl {
+-        url    = "https://developer.spotify.com/download/libspotify/libspotify-${version}-Darwin-universal.zip";
+-        sha256 = "1gcgrc8arim3hnszcc886lmcdb4iigc08abkaa02l6gng43ky1c0";
+-      }
+-    else if stdenv.hostPlatform.system == "i686-linux" then
+-      fetchurl {
+-        url    = "https://developer.spotify.com/download/libspotify/libspotify-${version}-Linux-i686-release.tar.gz";
+-        sha256 = "1bjmn64gbr4p9irq426yap4ipq9rb84zsyhjjr7frmmw22xb86ll";
+-      }
+-    else
+-      null;
 -
--    preConfigure = ''
--      rm -rf ext/{,lib}clementine-spotifyblob
+-  dontBuild = true;
+-
+-  installPhase = if (isLinux)
+-    then "installPhase"
+-    else ''
+-      mkdir -p "$out"/include/libspotify
+-      mv -v libspotify.framework/Versions/Current/Headers/api.h \
+-        "$out"/include/libspotify
+-      mkdir -p "$out"/lib
+-      mv -v libspotify.framework/Versions/Current/libspotify \
+-        "$out"/lib/libspotify.dylib
+-      mkdir -p "$out"/share/man
+-      mv -v man3 "$out"/share/man
 -    '';
 -
--    cmakeFlags = [
--      "-DUSE_SYSTEM_PROJECTM=ON"
--      "-DSPOTIFY_BLOB=OFF"
--    ];
 -
--    passthru.unfree = unfree;
+-  # darwin-specific
+-  nativeBuildInputs = lib.optional (stdenv.hostPlatform.system == "x86_64-darwin") unzip;
 -
--    postInstall = ''
--      wrapProgram $out/bin/clementine \
--        --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0"
--    '';
+-  # linux-specific
+-  installFlags = lib.optional isLinux
+-    "prefix=$(out)";
+-  patchPhase = lib.optionalString isLinux
+-    "${gnused}/bin/sed -i 's/ldconfig//' Makefile";
+-  postInstall = lib.optionalString isLinux
+-    "mv -v share $out";
 -
--    meta = with lib; {
--      homepage = "https://www.clementine-player.org";
--      description = "A multiplatform music player";
--      license = licenses.gpl3Plus;
--      platforms = platforms.linux;
--      maintainers = [ maintainers.ttuegel ];
--    };
+-  passthru = {
+-    samples = if apiKey == null
+-      then throw ''
+-        Please visit ${libspotify.meta.homepage} to get an api key then set config.libspotify.apiKey accordingly
+-      '' else stdenv.mkDerivation {
+-        pname = "libspotify-samples";
+-        inherit version;
+-        src = libspotify.src;
+-  nativeBuildInputs = [ pkg-config ];
+-        buildInputs = [ libspotify readline ]
+-          ++ lib.optional (!stdenv.isDarwin) alsa-lib;
+-        postUnpack = "sourceRoot=$sourceRoot/share/doc/libspotify/examples";
+-        patchPhase = "cp ${apiKey} appkey.c";
+-        installPhase = ''
+-          mkdir -p $out/bin
+-          install -m 755 jukebox/jukebox $out/bin
+-          install -m 755 spshell/spshell $out/bin
+-          install -m 755 localfiles/posix_stu $out/bin
+-        '';
+-        meta = libspotify.meta // { description = "Spotify API library samples"; };
+-      };
+-
+-    inherit apiKey;
 -  };
 -
--  # Unfree Spotify blob for Clementine
--  unfree = mkDerivation {
--    pname = "clementine-blob";
--    inherit version;
--    # Use the same patches and sources as Clementine
--    inherit src nativeBuildInputs patches postPatch;
--
--    buildInputs = buildInputs ++ [ libspotify ];
--    # Only build and install the Spotify blob
--    preBuild = ''
--      cd ext/clementine-spotifyblob
--    '';
--    postInstall = ''
--      mkdir -p $out/libexec/clementine
--      mv $out/bin/clementine-spotifyblob $out/libexec/clementine
--      rmdir $out/bin
-+  preConfigure = ''
-+    rm -rf ext/{,lib}clementine-spotifyblob
-+  '';
- 
--      makeWrapper ${free}/bin/clementine $out/bin/clementine \
--        --set CLEMENTINE_SPOTIFYBLOB $out/libexec/clementine
-+  cmakeFlags = [
-+    "-DUSE_SYSTEM_PROJECTM=ON"
-+    "-DSPOTIFY_BLOB=OFF"
-+  ];
- 
--      mkdir -p $out/share
--      for dir in applications icons kde4; do
--        ln -s "${free}/share/$dir" "$out/share/$dir"
--      done
--    '';
-+  postInstall = ''
-+    wrapProgram $out/bin/clementine \
-+      --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0"
-+  '';
- 
--    meta = with lib; {
--      homepage = "https://www.clementine-player.org";
--      description = "Spotify integration for Clementine";
--      # The blob itself is Apache-licensed, although libspotify is unfree.
--      license = licenses.asl20;
--      platforms = platforms.linux;
--      maintainers = [ maintainers.ttuegel ];
--    };
-+  meta = with lib; {
-+    homepage = "https://www.clementine-player.org";
-+    description = "A multiplatform music player";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.ttuegel ];
-   };
--
--in
--free
-+}
+-  meta = with lib; {
+-    description = "Spotify API library";
+-    homepage    = "https://developer.spotify.com/technologies/libspotify";
+-    maintainers = with maintainers; [ lovek323 ];
+-    license     = licenses.unfree;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 7fdd85e8f5c8..2ef27b25740a 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -193,6 +193,7 @@ mapAliases ({
+   clawsMail = throw "'clawsMail' has been renamed to/replaced by 'claws-mail'"; # Converted to throw 2022-02-22
+   cldr-emoji-annotation = throw "'cldr-emoji-annotation' has been removed, as it was unmaintained; use 'cldr-annotations' instead"; # Added 2022-04-03
+   clearsilver = throw "clearsilver has been removed: abandoned by upstream"; # Added 2022-03-15
++  clementineUnfree = throw "clementineUnfree has been removed because Spotify stopped supporting libspotify"; # added 2022-05-29
+   clutter_gtk = throw "'clutter_gtk' has been renamed to/replaced by 'clutter-gtk'"; # Converted to throw 2022-02-22
+   cmakeWithQt4Gui = throw "cmakeWithQt4Gui has been removed in favor of cmakeWithGui (Qt 5)"; # Added 2021-05
+   codimd = hedgedoc; # Added 2020-11-29
+@@ -698,6 +699,7 @@ mapAliases ({
+   libressl_3_2 = throw "'libressl_3_2' has reached end-of-life "; # Added 2022-03-19
+   librsync_0_9 = throw "librsync_0_9 has been removed"; # Added 2021-07-24
+   libseat = seatd; # Added 2021-06-24
++  libspotify = throw "libspotify has been removed because Spotify stopped supporting it"; # added 2022-05-29
+   libstdcxxHook = throw "libstdcxx hook has been removed because cc-wrapper is now directly aware of the c++ standard library intended to be used"; # Added 2020-06-22
+   libsysfs = throw "'libsysfs' has been renamed to/replaced by 'sysfsutils'"; # Converted to throw 2022-02-22
+   libtidy = throw "'libtidy' has been renamed to/replaced by 'html-tidy'"; # Converted to throw 2022-02-22
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8fa84fd12472..f9297d92f0cf 100644
+index f9297d92f0cf..3be31b9ea9c8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4623,8 +4623,6 @@ with pkgs;
-     protobuf = protobuf3_19;
-   };
+@@ -29714,8 +29714,6 @@ with pkgs;
  
--  clementineUnfree = clementine.unfree;
+   spotify = callPackage ../applications/audio/spotify/wrapper.nix { };
+ 
+-  libspotify = callPackage ../development/libraries/libspotify (config.libspotify or {});
 -
-   mellowplayer = libsForQt5.callPackage ../applications/audio/mellowplayer { };
- 
-   ciopfs = callPackage ../tools/filesystems/ciopfs { };
+   sourcetrail = let
+     llvmPackages = llvmPackages_10;
+   in libsForQt5.callPackage ../development/tools/sourcetrail {
