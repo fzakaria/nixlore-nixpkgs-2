@@ -1,50 +1,44 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] siproxd: 0.8.2 -> 0.8.3
-Date: Sun, 29 May 2022 06:49:18 +0000
-Message-ID: <175254.patch.62a65320aeda@nixpkgs.nixlore.dev>
-In-Reply-To: <175254@nixpkgs.nixlore.dev>
-References: <175254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sniproxy: pull upstream fix for -fno-common toolchain support
+Date: Sun, 29 May 2022 06:53:07 +0000
+Message-ID: <175255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175254/commits/62a65320aedaa9327c261bca6676ba3eb7fcf254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175255
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Among other things fixes build failure against upstream gcc-10:
+Without the change build fails against upstream gcc-10 as:
 
-    ld: accessctl.o:/build/siproxd-0.8.2/src/accessctl.c:37: multiple definition of
-      `configuration'; siproxd.o:/build/siproxd-0.8.2/src/siproxd.c:46: first defined here
+   ld: tls.o:/build/source/src/tls.h:31: multiple definition of
+     `tls_protocol'; listener.o:/build/source/src/tls.h:31: first defined here
 
-Changelog: https://github.com/hb9xar/siproxd/blob/master/ChangeLog
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/siproxd/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/siproxd/default.nix b/pkgs/applications/networking/siproxd/default.nix
-index 742e6eab8580..1b2d3053d9be 100644
---- a/pkgs/applications/networking/siproxd/default.nix
-+++ b/pkgs/applications/networking/siproxd/default.nix
-@@ -1,17 +1,17 @@
--{ lib, stdenv, fetchurl, libosip }:
-+{ lib, stdenv, fetchurl, libosip, sqlite }:
- 
- stdenv.mkDerivation rec {
-   pname = "siproxd";
--  version = "0.8.2";
-+  version = "0.8.3";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/siproxd/siproxd-${version}.tar.gz";
--    sha256 = "1l6cyxxhra825jiiw9npa7jrbfgbyfpk4966cqkrw66cn28y8v2j";
-+    sha256 = "0dkpl3myxz3gvj2n2qpqrd19dip9il0vf7qybdvn5wgznrmplvcs";
-   };
- 
-   patches = [ ./cheaders.patch ];
- 
--  buildInputs = [ libosip ];
-+  buildInputs = [ libosip sqlite ];
- 
-   meta = {
-     homepage = "http://siproxd.sourceforge.net/";
+GitHub: https://github.com/NixOS/nixpkgs/pull/175255
+base-commit: b8186ef950ef3360f9306a6c88f3cb218ecb926f
