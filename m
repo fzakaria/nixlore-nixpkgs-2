@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] paperless-ngx: 1.6.0 -> 1.7.1
-Date: Sun, 29 May 2022 23:07:40 +0000
-Message-ID: <170781.rc884336243@nixpkgs.nixlore.dev>
-In-Reply-To: <170781.patch.fb57eed4b5fe@nixpkgs.nixlore.dev>
-References: <170781@nixpkgs.nixlore.dev> <170781.patch.fb57eed4b5fe@nixpkgs.nixlore.dev>
+Date: Sun, 29 May 2022 23:09:12 +0000
+Message-ID: <170781.rc884336396@nixpkgs.nixlore.dev>
+In-Reply-To: <170781.rc884336243@nixpkgs.nixlore.dev>
+References: <170781@nixpkgs.nixlore.dev> <170781.rc884336243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170781#discussion_r884336243
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170781#discussion_r884336396
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  patchPhase = ''
 
-```suggestion
-  postPatch = ''
-```
+Thanks, done.
