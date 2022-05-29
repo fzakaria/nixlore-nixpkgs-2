@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "FPtje" <FPtje@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.cooltt:_unstable-2021-05-25_?= =?utf-8?q?=E2=86=92_unstable-2022-04-28?=
-Date: Sun, 29 May 2022 12:57:08 +0000
-Message-ID: <174245.merged.1653829028@nixpkgs.nixlore.dev>
-In-Reply-To: <174245@nixpkgs.nixlore.dev>
-References: <174245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "xorg.xorgserver: 1.20.13 -> 21.1.3"
+Date: Sun, 29 May 2022 13:38:14 +0000
+Message-ID: <174140.c1140451565@nixpkgs.nixlore.dev>
+In-Reply-To: <174140@nixpkgs.nixlore.dev>
+References: <174140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174245
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174140#issuecomment-1140451565
+X-GitHub-Login: FPtje
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff74ad6db307c1045c98eb5b183e9348c68cd42a.
+I just switched to this branch, and I can confirm that this still works, whereas the latest `nixos-unstable` still triggers the issue for me. Thanks!
