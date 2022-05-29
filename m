@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/doc: improve install instructions
-Date: Sun, 29 May 2022 21:13:28 +0000
-Message-ID: <175128.rc884325010@nixpkgs.nixlore.dev>
+Date: Sun, 29 May 2022 21:15:14 +0000
+Message-ID: <175128.rc884325126@nixpkgs.nixlore.dev>
 In-Reply-To: <175128.patch.f701bd59860f@nixpkgs.nixlore.dev>
 References: <175128@nixpkgs.nixlore.dev> <175128.patch.f701bd59860f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175128#discussion_r884325010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175128#discussion_r884325126
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/obtaining.chapter.md b/nixos/doc/manual/installation/obtaining.chapter.md
-> @@ -1,24 +1,21 @@
+> diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
+> @@ -1,30 +1,147 @@
 > [...]
-> -from. [](#sec-booting-from-usb) describes the preferred method to
-> -prepare a USB stick. A number of alternative methods are presented in
-> -the [NixOS Wiki](https://nixos.wiki/wiki/NixOS_Installation_Guide#Making_the_installation_media).
-> +page](https://nixos.org/download.html#nixos-iso). Follow the instructions in
-> +[](#sec-booting-from-usb) to create a bootable USB flash drive.
-> +
-> +If you have a very old system that can't boot from USB, you can burn the image
-> +to an empty CD. NixOS might not work very well on such old systems.
+>  $ sudo -i
+>  ```
+> -If you downloaded the graphical ISO image, you can run `systemctl
+> -start display-manager` to start the desktop environment. If you want
+> -to continue on the terminal, you can use `loadkeys` to switch to your
+> -preferred keyboard layout. (We even provide neo2 via `loadkeys de
+> -neo`!)
+> +You can use `loadkeys` to switch to your preferred keyboard layout.
 
-```suggestion
-to an empty CD. NixOS might not work very well on such systems.
-```
+Is there a difference to setxkbmap?
