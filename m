@@ -1,101 +1,20 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] jwm: reformat
-Date: Sun, 29 May 2022 15:02:01 +0000
-Message-ID: <175309.patch.02aa3bff8c65@nixpkgs.nixlore.dev>
-In-Reply-To: <175309@nixpkgs.nixlore.dev>
-References: <175309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.wordcloud: switch to pytestCheckHook
+Date: Sun, 29 May 2022 15:03:40 +0000
+Message-ID: <175308.c1140467375@nixpkgs.nixlore.dev>
+In-Reply-To: <175308@nixpkgs.nixlore.dev>
+References: <175308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175309/commits/02aa3bff8c65e7f42326c4a7977708764208c5f1
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175308#issuecomment-1140467375
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../window-managers/jwm/default.nix           | 59 ++++++++++++++-----
- 1 file changed, 44 insertions(+), 15 deletions(-)
+Result of `nixpkgs-review pr 175308` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/window-managers/jwm/default.nix b/pkgs/applications/window-managers/jwm/default.nix
-index 3f3cfd045bb6..49894bd0daa2 100644
---- a/pkgs/applications/window-managers/jwm/default.nix
-+++ b/pkgs/applications/window-managers/jwm/default.nix
-@@ -1,7 +1,30 @@
--{ lib, stdenv, fetchFromGitHub, pkg-config, automake, autoconf, gettext
--, which, xorg, libX11, libXext, libXinerama, libXpm, libXft, libXau, libXdmcp
--, libXmu, libpng, libjpeg, expat, xorgproto, librsvg, freetype, fontconfig, pango
--, gitUpdater }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, autoconf
-+, automake
-+, expat
-+, fontconfig
-+, freetype
-+, gettext
-+, libX11
-+, libXau
-+, libXdmcp
-+, libXext
-+, libXft
-+, libXinerama
-+, libXmu
-+, libXpm
-+, libjpeg
-+, libpng
-+, librsvg
-+, pango
-+, pkg-config
-+, which
-+, xorg
-+, xorgproto
-+, gitUpdater
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "jwm";
-@@ -14,26 +37,32 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-rvuz2Pmon3XBqRMgDwZNrQlWDyLNSK30JPmmQTlN+Rs=";
-   };
- 
--  nativeBuildInputs = [ pkg-config gettext which automake autoconf ];
-+  nativeBuildInputs = [
-+    autoconf
-+    automake
-+    gettext
-+    pkg-config
-+    which
-+  ];
- 
-   buildInputs = [
-+    expat
-+    fontconfig
-+    freetype
-     libX11
--    libXext
--    libXinerama
--    libXpm
--    libXft
--    xorg.libXrender
-     libXau
-     libXdmcp
-+    libXext
-+    libXft
-+    libXinerama
-     libXmu
--    libpng
-+    libXpm
-     libjpeg
--    expat
--    xorgproto
-+    libpng
-     librsvg
--    freetype
--    fontconfig
-     pango
-+    xorg.libXrender
-+    xorgproto
-   ];
- 
-   preConfigure = "NOCONFIGURE=1 ./autogen.sh";
+  2 packages built:
+
+- python310Packages.wordcloud
+- python39Packages.wordcloud
