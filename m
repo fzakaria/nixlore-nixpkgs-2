@@ -1,117 +1,73 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/17] python39Packages.aesara: 2.5.3 -> 2.6.6
-Date: Sun, 29 May 2022 12:10:28 +0000
-Message-ID: <175286.patch.2be4ab1b3b0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/17] python310Packages.persim: disable failing tests on Python 3.10
+Date: Sun, 29 May 2022 12:10:29 +0000
+Message-ID: <175286.patch.4d805f77c3b7@nixpkgs.nixlore.dev>
 In-Reply-To: <175286@nixpkgs.nixlore.dev>
 References: <175286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175286/commits/2be4ab1b3b0a166dd7138018777913816970f3e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175286/commits/4d805f77c3b7311a83a23555157975e6088f4461
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b7874eee051c6a194935e8b18745a7b9455df419)
+(cherry picked from commit d69a2ffcea2fec72eb24c8ce202151cb3adfc992)
 ---
- .../python-modules/aesara/default.nix         | 52 ++++++++++++-------
- 1 file changed, 34 insertions(+), 18 deletions(-)
+ .../python-modules/persim/default.nix         | 25 +++++++++++++++++--
+ 1 file changed, 23 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aesara/default.nix b/pkgs/development/python-modules/aesara/default.nix
-index 58a39422a3a3..d34a0fb0770f 100644
---- a/pkgs/development/python-modules/aesara/default.nix
-+++ b/pkgs/development/python-modules/aesara/default.nix
-@@ -1,30 +1,33 @@
- { lib
- , buildPythonPackage
-+, cons
-+, cython
-+, etuples
- , fetchFromGitHub
--, numpy
--, scipy
- , filelock
--, etuples
- , logical-unification
- , minikanren
--, cons
- , numba
- , numba-scipy
--, libgpuarray
--, sympy
--, cython
-+, numpy
+diff --git a/pkgs/development/python-modules/persim/default.nix b/pkgs/development/python-modules/persim/default.nix
+index 4ac21159d956..4e3717dec07e 100644
+--- a/pkgs/development/python-modules/persim/default.nix
++++ b/pkgs/development/python-modules/persim/default.nix
+@@ -9,15 +9,20 @@
+ , scikit-learn
+ , scipy
  , pytestCheckHook
++, pythonAtLeast
 +, pythonOlder
-+, scipy
-+, typing-extensions
  }:
  
  buildPythonPackage rec {
-   pname = "aesara";
--  version = "2.5.3";
-+  version = "2.6.6";
+   pname = "persim";
+   version = "0.3.1";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
  
-   src = fetchFromGitHub {
-     owner = "aesara-devs";
-     repo = "aesara";
-     rev = "refs/tags/rel-${version}";
--    sha256 = "sha256-20nc70gNdcGjtGxv2WxmYxmswNH8v7yGLkToP2iazjc=";
-+    hash = "sha256-ChLMQCXw9EBR0hnNYGdkUbiLF+4oCqOxzsKsnsf22Jk=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "ef0f0a247adcf6104ecac14117db0b24581710ea8a8d964816805395700b4975";
++    sha256 = "sha256-7w8KJHrc9hBOysFBF9sLJFgXEOqKjZZIFoBTlXALSXU=";
    };
  
-   nativeBuildInputs = [
-@@ -32,28 +35,41 @@ buildPythonPackage rec {
-   ];
- 
    propagatedBuildInputs = [
--    numpy
--    scipy
--    filelock
-+    cons
-     etuples
-+    filelock
-     logical-unification
-     minikanren
--    cons
--    numba
--    numba-scipy
--    libgpuarray
--    sympy
-+    numpy
-+    scipy
-+    typing-extensions
-   ];
- 
-   checkInputs = [
-+    numba
-+    numba-scipy
-     pytestCheckHook
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace "--durations=50" ""
-+  '';
-+
-   preBuild = ''
-     export HOME=$(mktemp -d)
+@@ -41,10 +46,26 @@ buildPythonPackage rec {
+     echo "backend: ps" > $HOME/.matplotlib/matplotlibrc
    '';
  
--  pythonImportsCheck = [ "aesara" ];
 +  pythonImportsCheck = [
-+    "aesara"
++    "persim"
 +  ];
 +
-+  disabledTestPaths = [
-+    # Don't run the most compute-intense tests
-+    "tests/scan/"
-+    "tests/tensor/"
-+    "tests/sandbox/"
++  disabledTests = lib.optionals (pythonAtLeast "3.10") [
++    # AttributeError: module 'collections' has no attribute 'Iterable'
++    "test_empyt_diagram_list"
++    "test_empty_diagram_list"
++    "test_fit_diagram"
++    "test_integer_diagrams"
++    "test_lists_of_lists"
++    "test_mixed_pairs"
++    "test_multiple_diagrams"
++    "test_n_pixels"
 +  ];
- 
++
    meta = with lib; {
-     description = "Python library to define, optimize, and efficiently evaluate mathematical expressions involving multi-dimensional arrays";
+     description = "Distances and representations of persistence diagrams";
+     homepage = "https://persim.scikit-tda.org";
+     license = licenses.mit;
+-    maintainers = [ maintainers.costrouc ];
++    maintainers = with maintainers; [ costrouc ];
+   };
+ }
