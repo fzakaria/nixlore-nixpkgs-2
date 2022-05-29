@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/dendrite: add an option loadCredential
-Date: Sun, 29 May 2022 20:34:14 +0000
-Message-ID: <164135.merged.1653856454@nixpkgs.nixlore.dev>
+Date: Sun, 29 May 2022 20:39:04 +0000
+Message-ID: <164135.c1140520921@nixpkgs.nixlore.dev>
 In-Reply-To: <164135@nixpkgs.nixlore.dev>
 References: <164135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164135
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164135#issuecomment-1140520921
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37792e5766ced355c8c93140a108950300b67fe1.
+Successfully created backport PR #175356 for `release-22.05`.
