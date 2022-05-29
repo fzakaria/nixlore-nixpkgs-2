@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pridefetch: init at 1.0.0
-Date: Sun, 29 May 2022 09:34:32 +0000
-Message-ID: <174095.r988595262@nixpkgs.nixlore.dev>
-In-Reply-To: <174095@nixpkgs.nixlore.dev>
-References: <174095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seatd: 0.6.4 -> 0.7.0
+Date: Sun, 29 May 2022 09:35:33 +0000
+Message-ID: <174409.c1140412161@nixpkgs.nixlore.dev>
+In-Reply-To: <174409@nixpkgs.nixlore.dev>
+References: <174409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174095#pullrequestreview-988595262
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174409#issuecomment-1140412161
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A few remarks. https://github.com/jtojnar/nixpkgs-hammering can help find some of them.
+Successfully created backport PR #175271 for `release-22.05`.
