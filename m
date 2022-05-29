@@ -1,15 +1,18 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix run disabled by default on NixOS 22.05
-Date: Sat, 28 May 2022 16:42:17 +0000
-Message-ID: <170465.c1140294849@nixpkgs.nixlore.dev>
-In-Reply-To: <170465@nixpkgs.nixlore.dev>
-References: <170465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meilisearch: 0.23.1 -> 0.28.1
+Date: Sun, 29 May 2022 04:15:34 +0000
+Message-ID: <170534.c1140374130@nixpkgs.nixlore.dev>
+In-Reply-To: <170534@nixpkgs.nixlore.dev>
+References: <170534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170465#issuecomment-1140294849
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170534#issuecomment-1140374130
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we could have a section in NixOS release notes with the highlights from all  these Nix versions, like a release also lists every important commit made in that time period. A user might want to know in 5 seconds, what are the important changes and we can prepare that. Things to be careful with (breaking changes), but also things to try out (new features).
+it's one of the dependencies that fails to compile.
+When I posted something about it, it seemed it might have been related to the fact that we vendor dependencies. I tested compilation without vendoring and it was fine.
+The dependency in question is quite old and hasn't received updates in a while, so it makes me think that this won't be solved anytime soon. However, I'll be re-trying with every new version that comes out to see if the problem is solved.
+When I get something working, I'll take this MR out of draft.
