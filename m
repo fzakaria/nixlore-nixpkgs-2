@@ -1,25 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] grafana-mimir: 2.0.0 -> 2.1.0
-Date: Sun, 29 May 2022 07:46:13 +0000
-Message-ID: <175189.rc884227304@nixpkgs.nixlore.dev>
-In-Reply-To: <175189.rc884208157@nixpkgs.nixlore.dev>
-References: <175189@nixpkgs.nixlore.dev> <175189.rc884208157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] u-boot: embiggen RPi kernel allocation again, again
+Date: Sun, 29 May 2022 07:47:36 +0000
+Message-ID: <175262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175189#discussion_r884227304
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175262
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/mimir.nix b/nixos/modules/services/monitoring/mimir.nix
-> @@ -56,6 +56,7 @@ in {
->          ProtectSystem = "full";
->          DevicePolicy = "closed";
->          NoNewPrivileges = true;
-> +        WorkingDirectory = "/var/lib/mimir";
+Bot-based backport to `release-21.11`, triggered by a label in #174762.
 
-From the commit message:
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-> Mimir writes files relative to its working directory.
-> With this option less paths have to be configured.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175262
+base-commit: d98f1aa5df8fe5db3f91922248e5b90671853051
