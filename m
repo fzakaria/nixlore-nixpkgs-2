@@ -1,39 +1,44 @@
-From: "poelzi" <poelzi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: platformio impure, causes glibc errors
-Date: Sun, 29 May 2022 13:08:54 +0000
-Message-ID: <175290.c1140445912@nixpkgs.nixlore.dev>
-In-Reply-To: <175290@nixpkgs.nixlore.dev>
-References: <175290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.laundrify-aio: init at 1.1.1
+Date: Sun, 29 May 2022 13:13:05 +0000
+Message-ID: <175291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175290#issuecomment-1140445912
-X-GitHub-Login: poelzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175291
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the problem is actually in platformio:
+###### Description of changes
+Module to communicate with the laundrify API
 
-```
-DEBUG Running add_pin_initial_states_array in esphome.components.esp8266.gpio (num 31)
-DEBUG Adding global: const uint8_t ESPHOME_ESP8266_GPIO_INITIAL_MODE[16] = {OUTPUT, 255, 255, INPUT_PULLUP, INPUT_PULLUP, INPUT_PULLUP, 255, 255, 255, 255, 255, 255, OUTPUT, OUTPUT, OUTPUT, 255};
-DEBUG Adding global: const uint8_t ESPHOME_ESP8266_GPIO_INITIAL_LEVEL[16] = {1, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 1, 0, 0, 255};
-DEBUG  -> finished
-DEBUG Running add_arduino_global_workaround in esphome.core.config (num 33)
-DEBUG Adding global: #define yield() esphome::yield()
-DEBUG Adding global: #define millis() esphome::millis()
-DEBUG Adding global: #define micros() esphome::micros()
-DEBUG Adding global: #define delay(x) esphome::delay(x)
-DEBUG Adding global: #define delayMicroseconds(x) esphome::delayMicroseconds(x)
-DEBUG  -> finished
-INFO Compiling app...
-DEBUG Running:  platformio run -d .esphome/build/flipperswitch -v
-/nix/store/bcwyhqvik6jhcklib33v6kykdl4zp9d4-bash-5.1-p8/bin/sh: symbol lookup error: /usr/lib/libc.so.6: undefined symbol: _dl_audit_symbind_alt, version GLIBC_PRIVATE
-Traceback (most recent call last):
-  File "/nix/store/5jngq8dlfvnh75ydhsx1pdz0yr28zw94-platformio-6.0.1/lib/python3.9/site-packages/platformio/project/helpers.py", line 71, in get_default_projects_dir
-    assert IS_WINDOWS
-AssertionError
+https://github.com/laundrify/laundrify-pypi
 
-During handling of the above exception, another exception occurred:
+This will become a Home Assistant dependency.
 
-```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175291
+base-commit: ff74ad6db307c1045c98eb5b183e9348c68cd42a
