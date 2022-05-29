@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signald: 0.18.5 -> 0.20.0
-Date: Sun, 29 May 2022 19:31:08 +0000
-Message-ID: <174256.c1140510320@nixpkgs.nixlore.dev>
-In-Reply-To: <174256@nixpkgs.nixlore.dev>
-References: <174256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python39Packages.functorch: init at 0.1.1
+Date: Sun, 29 May 2022 19:34:53 +0000
+Message-ID: <174248.merged.1653852893@nixpkgs.nixlore.dev>
+In-Reply-To: <174248@nixpkgs.nixlore.dev>
+References: <174248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174256#issuecomment-1140510320
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174248
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't :eyes:
+Merged into master as 8671f6a86559bd47501209e65fa893baf5db6039.
