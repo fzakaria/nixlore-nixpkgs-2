@@ -1,34 +1,20 @@
-From: "ic4-y" <ic4-y@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pico-sdk is missing tinyusb submodule
-Date: Sun, 29 May 2022 13:53:42 +0000
-Message-ID: <175297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.laundrify-aio: init at 1.1.1
+Date: Sun, 29 May 2022 13:56:09 +0000
+Message-ID: <175291.c1140454814@nixpkgs.nixlore.dev>
+In-Reply-To: <175291@nixpkgs.nixlore.dev>
+References: <175291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175297
-X-GitHub-Login: ic4-y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175291#issuecomment-1140454814
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`pico-sdk` as provided by nixpkgs is missing the `tinyusb` submodule needed for usb functionality and serial console via `pico_enable_stdio_usb()`.
+Result of `nixpkgs-review pr 175291` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Create nix-shell with pico-sdk available in shell via shellHook `export PICO_SDK_PATH="${pkgs.pico-sdk}/lib/pico-sdk"`
-2. Create a pi pico project with cmake using the PICO_SDK_PATH in the nix store
-3. Cmake will issue the following warning:
+  2 packages built:
 
-`[cmake]   TinyUSB submodule has not been initialized; USB support will be unavailable`
-`[cmake]   hint: try 'git submodule update --init' from your SDK directory`
-
-### Expected behavior
-
-TinyUSB submodule should be available to cmake via pico-sdk.
-
-### Notify maintainers
-@muscaln
-@musfay
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/175297
+- python310Packages.laundrify-aio
+- python39Packages.laundrify-aio
