@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "benpye" <benpye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] vscode-extensions: update extensions maintained by me
-Date: Sun, 29 May 2022 21:38:06 +0000
-Message-ID: <175345.merged.1653860286@nixpkgs.nixlore.dev>
-In-Reply-To: <175345@nixpkgs.nixlore.dev>
-References: <175345@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_miniflux:_2.0.36_=E2=86=92_2.0.37?=
+Date: Sun, 29 May 2022 21:38:18 +0000
+Message-ID: <175303.r988665153@nixpkgs.nixlore.dev>
+In-Reply-To: <175303@nixpkgs.nixlore.dev>
+References: <175303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175345
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175303#pullrequestreview-988665153
+X-GitHub-Login: benpye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d15f5ad068b8e643a79ef74daccbb6c5fa3ffa25.
+Approved.
+
+Reviewed-by: benpye <benpye@users.noreply.github.com>
