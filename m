@@ -1,17 +1,15 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/58] Fix packages broken by gcc 10->11 update
-Date: Sun, 29 May 2022 11:42:11 +0000
-Message-ID: <175177.c1140430962@nixpkgs.nixlore.dev>
-In-Reply-To: <175177@nixpkgs.nixlore.dev>
-References: <175177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostwriter: 2.1.2 -> 2.1.3
+Date: Sun, 29 May 2022 11:46:55 +0000
+Message-ID: <175247.merged.1653824815@nixpkgs.nixlore.dev>
+In-Reply-To: <175247@nixpkgs.nixlore.dev>
+References: <175247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175177#issuecomment-1140430962
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175247
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What does this do when stdenv is still at gcc9, like for aarch64-linux?
-
-Good question. This indeed should be handled!
+Merged into master as 7b0d8aba7eaf23698616942200868a4765b3e35d.
