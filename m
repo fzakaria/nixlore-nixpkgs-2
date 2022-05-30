@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "moritzschaefer" <moritzschaefer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Fix libnvidia-container when running x-server on intel
-Date: Mon, 30 May 2022 16:06:48 +0000
-Message-ID: <132655.rc884963569@nixpkgs.nixlore.dev>
-In-Reply-To: <132655.patch.903591e10e23@nixpkgs.nixlore.dev>
-References: <132655@nixpkgs.nixlore.dev> <132655.patch.903591e10e23@nixpkgs.nixlore.dev>
+Date: Mon, 30 May 2022 17:10:30 +0000
+Message-ID: <132655.rc884995520@nixpkgs.nixlore.dev>
+In-Reply-To: <132655.rc884963569@nixpkgs.nixlore.dev>
+References: <132655@nixpkgs.nixlore.dev> <132655.rc884963569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132655#discussion_r884963569
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132655#discussion_r884995520
+X-GitHub-Login: moritzschaefer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,5 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      popd
 > +<<<<<<< HEAD
 
-```suggestion
-```
+fixed
