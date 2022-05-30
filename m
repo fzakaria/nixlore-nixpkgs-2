@@ -1,27 +1,30 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] emscripten: 3.0.0 -> 3.1.12
-Date: Mon, 30 May 2022 09:49:54 +0000
-Message-ID: <175358.rc884642330@nixpkgs.nixlore.dev>
-In-Reply-To: <175358.rc884361996@nixpkgs.nixlore.dev>
-References: <175358@nixpkgs.nixlore.dev> <175358.rc884361996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] partitionmanager: Wrap once
+Date: Mon, 30 May 2022 09:50:58 +0000
+Message-ID: <175380.rc884643414@nixpkgs.nixlore.dev>
+In-Reply-To: <175380.rc884534346@nixpkgs.nixlore.dev>
+References: <175380@nixpkgs.nixlore.dev> <175380.rc884534346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175358#discussion_r884642330
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175380#discussion_r884643414
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/binaryen/default.nix b/pkgs/development/compilers/binaryen/default.nix
-> @@ -2,13 +2,14 @@
+> diff --git a/pkgs/tools/misc/partition-manager/default.nix b/pkgs/tools/misc/partition-manager/default.nix
+> @@ -48,13 +48,16 @@ in mkDerivation rec {
 > [...]
 >  
->    src = fetchFromGitHub {
->      owner = "WebAssembly";
->      repo = "binaryen";
->      rev = "version_${version}";
-> -    sha256 = "sha256-UlktpY9tyjYNkmiBZM42QGg67kcPo7VDy2B4Ty1YIew=";
-> +    sha256 = "sha256-CcGxPBdUiNLfMjjJKFMdDvaIrHvf2M/gCub4JBw4+8c=";
-> +    fetchSubmodules = true;
+> -  nativeBuildInputs = [ extra-cmake-modules kdoctools wrapGAppsHook wrapQtAppsHook makeWrapper ];
+> +  nativeBuildInputs = [ extra-cmake-modules kdoctools wrapGAppsHook ];
+>  
+>    propagatedBuildInputs = [ kconfig kcrash kinit kpmcore polkit-qt ];
+>  
+> +  dontWrapGApps = true;
+>    postFixup = ''
 
-Update: we have a gtest, but the package will require some patching to use this
+Ouch, `postFixup` is obviously too late and I only verified that the `XDG_*` variables are still in the wrapper.
+the `GIO_*` ones indeed got lost, meaning `XDG_*` also come from Qt and not just GNOME.
+
+Thanks, I'll amend this.
