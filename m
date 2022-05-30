@@ -1,30 +1,20 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-sct: 20180605-eb1e851 -> unstable-2022-01-32
-Date: Mon, 30 May 2022 15:28:07 +0000
-Message-ID: <175451.rc884937079@nixpkgs.nixlore.dev>
-In-Reply-To: <175451.patch.7844de536be8@nixpkgs.nixlore.dev>
-References: <175451@nixpkgs.nixlore.dev> <175451.patch.7844de536be8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] openmpi: 4.1.3 -> 4.1.4
+Date: Mon, 30 May 2022 15:30:09 +0000
+Message-ID: <175490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175451#discussion_r884937079
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175490
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/go-sct/default.nix b/pkgs/tools/X11/go-sct/default.nix
-> @@ -1,25 +1,30 @@
-> [...]
-> +  buildInputs = [ xorg.libX11 xorg.libXrandr wayland.dev ];
->  
-> -  buildInputs = [ xorg.libX11 xorg.libXrandr ];
-> +  ldflags = [ "-s" "-w" ];
->  
->    meta = with lib; {
->      description = "Color temperature setting library and CLI that operates in a similar way to f.lux and Redshift";
-> +    homepage = "https://github.com/d4l3k/go-sct";
+Bot-based backport to `release-22.05`, triggered by a label in #175283.
 
-```suggestion
-    homepage = "https://github.com/d4l3k/go-sct";
-    mainProgram = "sct";
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175490
+base-commit: a634c8f6c1fbf9b9730e01764999666f3436f10a
