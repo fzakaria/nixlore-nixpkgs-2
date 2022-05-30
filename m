@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Plasma 5.25
-Date: Mon, 30 May 2022 21:44:35 +0000
-Message-ID: <173794.rc885087886@nixpkgs.nixlore.dev>
-In-Reply-To: <173794.rc883753000@nixpkgs.nixlore.dev>
-References: <173794@nixpkgs.nixlore.dev> <173794.rc883753000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mmh: unstable-2019-09-08 -> unstable-2020-08-21
+Date: Mon, 30 May 2022 21:54:19 +0000
+Message-ID: <173988.merged.1653947659@nixpkgs.nixlore.dev>
+In-Reply-To: <173988@nixpkgs.nixlore.dev>
+References: <173988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173794#discussion_r885087886
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173988
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/plasma-5/kwin/default.nix b/pkgs/desktops/plasma-5/kwin/default.nix
-> @@ -23,18 +25,24 @@ mkDerivation {
-> [...]
->      plasma-framework libqaccessibilityclient
->  
->    ];
->    outputs = [ "out" "dev" ];
-> +
-> +  postPatch = ''
-> +    patchShebangs src/effects/strip-effect-metadata.py
-> +  '';
-
-👍🏼
+Merged into master as d244b4a9a2dcd2002f9a7fb29f5c6c558a321016.
