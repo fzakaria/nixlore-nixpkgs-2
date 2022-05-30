@@ -1,39 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 2.0.1174 -> 2.0.1175
-Date: Mon, 30 May 2022 21:19:39 +0000
-Message-ID: <175523.patch.62089e3ecaa3@nixpkgs.nixlore.dev>
-In-Reply-To: <175523@nixpkgs.nixlore.dev>
-References: <175523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scala-cli: 0.1.5 -> 0.1.6, add updater script
+Date: Mon, 30 May 2022 21:23:15 +0000
+Message-ID: <175496.rc885082413@nixpkgs.nixlore.dev>
+In-Reply-To: <175496.rc885036384@nixpkgs.nixlore.dev>
+References: <175496@nixpkgs.nixlore.dev> <175496.rc885036384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175523/commits/62089e3ecaa332367dbb0e077533df83ffee719e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175496#discussion_r885082413
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/build-managers/scala-cli/update.nix b/pkgs/development/tools/build-managers/scala-cli/update.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    platform_assets+=($asset_object)
+> +  done
+> +
+> +  printf '%s\n' "''${platform_assets[@]}" | \
+> +    jq -s "map ( { (.platform): . | del(.platform) }) | add" | \
+> +    jq --arg version $latest_version \
+> +      '{ version: $version, assets: . }' > $sources_json
+> +''
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index 108faa5221a5..0235d35aab73 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -32,14 +32,14 @@ with py.pkgs;
- 
- buildPythonApplication rec {
-   pname = "checkov";
--  version = "2.0.1174";
-+  version = "2.0.1175";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = pname;
-     rev = version;
--    hash = "sha256-gQuMdI4KCLQp52T9z+zxnjmKFPh97NrKSY9dgNm+6/c=";
-+    hash = "sha256-nLh00DaSpKT6rngiXKa6z0+Ouu1/hMWzIYa54PHPD1k=";
-   };
- 
-   nativeBuildInputs = with py.pkgs; [
+I don't mind really, I saw e.g. Sublime's: https://github.com/NixOS/nixpkgs/blob/c10e14acc786808d4bd07aabcbe0adc15af13ac0/pkgs/applications/editors/sublime/4/common.nix#L122-L139
+
+Are there any downsides to this, aside from this being rebuilt after every update?
