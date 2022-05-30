@@ -1,27 +1,25 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] emscripten: 3.0.0 -> 3.1.12
-Date: Mon, 30 May 2022 09:42:32 +0000
-Message-ID: <175358.rc884635119@nixpkgs.nixlore.dev>
-In-Reply-To: <175358.rc884361996@nixpkgs.nixlore.dev>
-References: <175358@nixpkgs.nixlore.dev> <175358.rc884361996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] automoc4: remove
+Date: Mon, 30 May 2022 09:44:37 +0000
+Message-ID: <175214.rc884637147@nixpkgs.nixlore.dev>
+In-Reply-To: <175214.rc884197193@nixpkgs.nixlore.dev>
+References: <175214@nixpkgs.nixlore.dev> <175214.rc884197193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175358#discussion_r884635119
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175214#discussion_r884637147
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/binaryen/default.nix b/pkgs/development/compilers/binaryen/default.nix
-> @@ -2,13 +2,14 @@
-> [...]
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14916,8 +14916,6 @@ with pkgs;
 >  
->    src = fetchFromGitHub {
->      owner = "WebAssembly";
->      repo = "binaryen";
->      rev = "version_${version}";
-> -    sha256 = "sha256-UlktpY9tyjYNkmiBZM42QGg67kcPo7VDy2B4Ty1YIew=";
-> +    sha256 = "sha256-CcGxPBdUiNLfMjjJKFMdDvaIrHvf2M/gCub4JBw4+8c=";
-> +    fetchSubmodules = true;
+>    automake116x = callPackage ../development/tools/misc/automake/automake-1.16.x.nix { };
+>  
+> -  automoc4 = callPackage ../development/tools/misc/automoc4 { };
+> -
 
-I don't think we have a googletest?
+Aha. They'll get an exception either way. They'll know `automoc4` was removed, because what else should have happened to it?
+
+The only thing adding an alias does is making `aliases.nix` longer.
