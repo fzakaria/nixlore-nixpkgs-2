@@ -1,34 +1,31 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] copper: mark broken
-Date: Mon, 30 May 2022 20:42:09 +0000
-Message-ID: <175520.patch.2e41bdf423c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] piston-cli: mark broken
+Date: Mon, 30 May 2022 20:42:10 +0000
+Message-ID: <175520.patch.e139dea52bdf@nixpkgs.nixlore.dev>
 In-Reply-To: <175520@nixpkgs.nixlore.dev>
 References: <175520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175520/commits/2e41bdf423c75dc2e5b01a64db58bb188716a7f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175520/commits/e139dea52bdf1df6b6db6062787392aeab50bd51
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/copper/default.nix | 2 +-
+ pkgs/tools/misc/piston-cli/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/copper/default.nix b/pkgs/development/compilers/copper/default.nix
-index 67d31f6f5e10..a1e4b7929c2b 100644
---- a/pkgs/development/compilers/copper/default.nix
-+++ b/pkgs/development/compilers/copper/default.nix
-@@ -23,10 +23,10 @@ stdenv.mkDerivation rec {
-     make BACKEND=elf64 install prefix=$out
+diff --git a/pkgs/tools/misc/piston-cli/default.nix b/pkgs/tools/misc/piston-cli/default.nix
+index 8059038327bb..00c9007364d5 100644
+--- a/pkgs/tools/misc/piston-cli/default.nix
++++ b/pkgs/tools/misc/piston-cli/default.nix
+@@ -16,7 +16,7 @@ python3Packages.buildPythonApplication rec {
    '';
+ 
    meta = with lib; {
-+    broken = true;
-     description = "Simple imperative language, statically typed with type inference and genericity";
-     homepage = "https://tibleiz.net/copper/";
-     license = licenses.bsd2;
-     platforms = platforms.x86_64;
 -    broken = stdenv.isDarwin;
-   };
- }
++    broken = true;
+     description = "Piston api tool";
+     homepage = "https://github.com/Shivansh-007/piston-cli";
+     license = licenses.mit;
