@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arm-trusted-firmware: set unfree only if hdcp.bin is used; otherwise delete it before building
-Date: Mon, 30 May 2022 00:19:50 +0000
-Message-ID: <174691.c1140556186@nixpkgs.nixlore.dev>
-In-Reply-To: <174691@nixpkgs.nixlore.dev>
-References: <174691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftrace: Avoid manual page conflicts with bcc
+Date: Mon, 30 May 2022 02:07:04 +0000
+Message-ID: <174654.rc884369352@nixpkgs.nixlore.dev>
+In-Reply-To: <174654.patch.1a20dbc0861e@nixpkgs.nixlore.dev>
+References: <174654@nixpkgs.nixlore.dev> <174654.patch.1a20dbc0861e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174691#issuecomment-1140556186
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174654#discussion_r884369352
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're pinging people left and right, please be more mindful about what you force-push.
+> diff --git a/pkgs/os-specific/linux/bpftrace/default.nix b/pkgs/os-specific/linux/bpftrace/default.nix
+> @@ -4,12 +4,20 @@
+> [...]
+>    version = "0.14.1";
+>  
+> +  # Rename *.8 to *.bt.8 to avoid conflicts with original bcc programs
+> +  # Cherry-picked from merged PR, remove this hook on next update
+> +  # https://github.com/iovisor/bpftrace/pull/2242
+> +  postUnpack = ''
+> +    ${util-linux}/bin/rename .8 .bt.8 "$sourceRoot"/man/man8/*.8
+> +  '';
+
+We cannot fetchpatch the linked commit?
