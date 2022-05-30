@@ -1,30 +1,31 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] libportal-qt5: mark broken
-Date: Mon, 30 May 2022 20:41:35 +0000
-Message-ID: <175520.patch.dc3d4bc57b98@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] dmd: mark broken
+Date: Mon, 30 May 2022 20:41:36 +0000
+Message-ID: <175520.patch.420dff0747ae@nixpkgs.nixlore.dev>
 In-Reply-To: <175520@nixpkgs.nixlore.dev>
 References: <175520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175520/commits/dc3d4bc57b985481ce8cbbe38af2566422a9c605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175520/commits/420dff0747aeba019a1deb06b016e1a337c584f2
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libportal/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/compilers/dmd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libportal/default.nix b/pkgs/development/libraries/libportal/default.nix
-index ebc6b3fd846e..bc0ce2aef4e5 100644
---- a/pkgs/development/libraries/libportal/default.nix
-+++ b/pkgs/development/libraries/libportal/default.nix
-@@ -61,6 +61,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/compilers/dmd/default.nix b/pkgs/development/compilers/dmd/default.nix
+index 74bf64b2edbd..0885db8ffd63 100644
+--- a/pkgs/development/compilers/dmd/default.nix
++++ b/pkgs/development/compilers/dmd/default.nix
+@@ -173,7 +173,7 @@ stdenv.mkDerivation rec {
    '';
  
    meta = with lib; {
-+    broken = (variant == "qt5");
-     description = "Flatpak portal library";
-     homepage = "https://github.com/flatpak/libportal";
-     license = licenses.lgpl3Plus;
+-    broken = stdenv.isDarwin;
++    broken = true;
+     description = "Official reference compiler for the D language";
+     homepage = "https://dlang.org/";
+     # Everything is now Boost licensed, even the backend.
