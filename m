@@ -1,34 +1,30 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: disable WERROR by default
-Date: Mon, 30 May 2022 06:24:17 +0000
-Message-ID: <175433.patch.fea73bfd6366@nixpkgs.nixlore.dev>
-In-Reply-To: <175433@nixpkgs.nixlore.dev>
-References: <175433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.structlog: remove unused depedency, little cleanup
+Date: Mon, 30 May 2022 06:24:39 +0000
+Message-ID: <175389.r988835299@nixpkgs.nixlore.dev>
+In-Reply-To: <175389@nixpkgs.nixlore.dev>
+References: <175389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175433/commits/fea73bfd63669e0a22d240e89bb7b451f1888157
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175389#pullrequestreview-988835299
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gcc update frequently breaks most recent kernel releases due to blanket -Werror
-flag. Let's avoid -Werror in a default build to ease kernel and gcc maintenance.
----
- pkgs/os-specific/linux/kernel/common-config.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 20532d75e764..bc7f5cc25aa2 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -917,6 +917,9 @@ let
-       TASK_DELAY_ACCT = yes;
-       TASK_XACCT = yes;
-       TASK_IO_ACCOUNTING = yes;
-+
-+      # Fresh toolchains frequently break -Werror build for minor issues.
-+      WERROR = whenAtLeast "5.15" no;
-     } // optionalAttrs (stdenv.hostPlatform.system == "x86_64-linux" || stdenv.hostPlatform.system == "aarch64-linux") {
-       # Enable CPU/memory hotplug support
-       # Allows you to dynamically add & remove CPUs/memory to a VM client running NixOS without requiring a reboot
+LGTM
+
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/175389
+
+4 packages failed to build:
+python310Packages.graphite_api python310Packages.influxgraph python39Packages.graphite_api python39Packages.influxgraph
+
+8 packages built:
+haskellPackages.nvfetcher nvchecker nvfetcher python310Packages.elastic-apm python310Packages.nvchecker python310Packages.structlog python39Packages.elastic-apm python39Packages.structlog
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
