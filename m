@@ -1,29 +1,15 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elmPackages.elm-pages: init at 2.1.11
-Date: Mon, 30 May 2022 11:48:18 +0000
-Message-ID: <174985.rc884743140@nixpkgs.nixlore.dev>
-In-Reply-To: <174985.patch.d29cd82bfb40@nixpkgs.nixlore.dev>
-References: <174985@nixpkgs.nixlore.dev> <174985.patch.d29cd82bfb40@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lm4tools: init at 0.1.3
+Date: Mon, 30 May 2022 12:20:29 +0000
+Message-ID: <175052.c1141090317@nixpkgs.nixlore.dev>
+In-Reply-To: <175052@nixpkgs.nixlore.dev>
+References: <175052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174985#discussion_r884743140
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175052#issuecomment-1141090317
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
-> @@ -212,6 +212,32 @@ in lib.makeScope pkgs.newScope (self: with self; {
-> [...]
-> +          buildInputs = old.buildInputs ++ [ pkgs.makeWrapper ];
-> +
-> +          # can't use `patches = [ <patch_file> ]` with a nodePkgs derivation;
-> +          # need to patch in one of the build phases instead.
-> +          # see upstream issue https://github.com/dillonkearns/elm-pages/issues/305 for dealing with the read-only problem
-> +          preFixup = ''
-> +            patch $out/lib/node_modules/elm-pages/generator/src/codegen.js ${./packages/elm-pages-fix-read-only.patch}
-> +          '';
-
-```suggestion
-          patches = [ "./packages/elm-pages-fix-read-only.patch" ];
-```
+Please rebase your PR to target staging (see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging).
