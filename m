@@ -1,39 +1,77 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.paramiko: 2.10.4 -> 2.11.0
-Date: Mon, 30 May 2022 02:10:47 +0000
-Message-ID: <175383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.paramiko: 2.10.4 -> 2.11.0
+Date: Mon, 30 May 2022 02:10:48 +0000
+Message-ID: <175383.patch.14366425cdef@nixpkgs.nixlore.dev>
+In-Reply-To: <175383@nixpkgs.nixlore.dev>
+References: <175383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175383/commits/14366425cdeffb980738e18a33853873befb1ac2
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175383
-base-commit: 0f9fa350d7c616ca226ce6048e4418028b362d23
+ .../python-modules/paramiko/default.nix         | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/paramiko/default.nix b/pkgs/development/python-modules/paramiko/default.nix
+index 421d53b5a881..9a0046940035 100644
+--- a/pkgs/development/python-modules/paramiko/default.nix
++++ b/pkgs/development/python-modules/paramiko/default.nix
+@@ -2,24 +2,25 @@
+ , bcrypt
+ , buildPythonPackage
+ , cryptography
++, fetchpatch
+ , fetchPypi
++, gssapi
+ , invoke
+ , mock
+ , pyasn1
+ , pynacl
+ , pytest-relaxed
+ , pytestCheckHook
+-, fetchpatch
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "paramiko";
+-  version = "2.10.4";
++  version = "2.11.0";
+   format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-PS5lC2gSzm0WCr/3AdbvRDTsl5NLE+lc8a09pw/7XFg=";
++    sha256 = "sha256-AD5r7nwDTCH7sFG/g9wKnuQQYgTdPFMFTHFFLMTsOTg=";
+   };
+ 
+   patches = [
+@@ -32,11 +33,9 @@ buildPythonPackage rec {
+   ];
+ 
+   propagatedBuildInputs = [
+-    bcrypt
+     cryptography
+     pyasn1
+-    pynacl
+-  ];
++  ] ++ passthru.optional-dependencies.ed25519; # remove on 3.0 update
+ 
+   checkInputs = [
+     invoke
+@@ -62,6 +61,12 @@ buildPythonPackage rec {
+ 
+   __darwinAllowLocalNetworking = true;
+ 
++  passthru.optional-dependencies = {
++    gssapi = [ pyasn1 gssapi ];
++    ed25519 = [ pynacl bcrypt ];
++    invoke = [ invoke ];
++  };
++
+   meta = with lib; {
+     homepage = "https://github.com/paramiko/paramiko/";
+     description = "Native Python SSHv2 protocol library";
