@@ -1,29 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_virt-manager:_remove_with_over_entire_scope,_do?= =?utf-8?q?_manually_patching_in_=E2=80=A6?=
-Date: Mon, 30 May 2022 15:09:15 +0000
-Message-ID: <175412.r989480321@nixpkgs.nixlore.dev>
-In-Reply-To: <175412@nixpkgs.nixlore.dev>
-References: <175412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.caldav: 0.9.0 -> 0.9.1
+Date: Mon, 30 May 2022 15:09:37 +0000
+Message-ID: <175479.merged.1653923377@nixpkgs.nixlore.dev>
+In-Reply-To: <175479@nixpkgs.nixlore.dev>
+References: <175479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175412#pullrequestreview-989480321
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175479
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-nice cleanup
-
-Maybe the commit should have been
-
-```
-virt-manager: cleanup
-
-x
-y
-z
-```
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Merged into master as b5c0102678e1e23275b9149bed4ecd70a0f13d35.
