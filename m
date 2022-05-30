@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/doc: improve install instructions
-Date: Mon, 30 May 2022 02:54:08 +0000
-Message-ID: <175128.rc884383457@nixpkgs.nixlore.dev>
+Date: Mon, 30 May 2022 02:55:36 +0000
+Message-ID: <175128.rc884383847@nixpkgs.nixlore.dev>
 In-Reply-To: <175128.patch.f701bd59860f@nixpkgs.nixlore.dev>
 References: <175128@nixpkgs.nixlore.dev> <175128.patch.f701bd59860f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175128#discussion_r884383457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175128#discussion_r884383847
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
 > @@ -1,30 +1,142 @@
 > [...]
+> +8.   Check the choices you made in the "Summary" and click "Install".
 > +
-> +5.   Then you have the option to choose a desktop environment. If you want to
-> +     create a custom setup with a window manager, you can select "No desktop".
+> +     ::: {.note}
+> +     The installation takes about 15 minutes. The time varies based on the
+> +     selected desktop environment, internet connection speed and disk write speed.
+> +     :::
 > +
-> +     ::: {.tip}
-> +     If you don't have a favorite desktop and don't know which one to choose,
-> +     you can stick to either GNOME or Plasma. They have a quite different
-> +     design, so you should be able to choose which one you like better.
+> +9.  When the install is complete, reboot into your new system!
 
 ```suggestion
-     design, so you should choose whichever you like better.
+9.  When the install is complete, remove the USB flash drive and reboot into your new system!
 ```
