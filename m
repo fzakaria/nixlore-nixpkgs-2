@@ -1,19 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/systems: rename examples.nix to all.nix, include alias
-Date: Mon, 30 May 2022 17:56:12 +0000
-Message-ID: <175341.rc885014140@nixpkgs.nixlore.dev>
-In-Reply-To: <175341.rc884945029@nixpkgs.nixlore.dev>
-References: <175341@nixpkgs.nixlore.dev> <175341.rc884945029@nixpkgs.nixlore.dev>
+Subject: Re: platformio impure, causes glibc errors
+Date: Mon, 30 May 2022 17:56:20 +0000
+Message-ID: <175290.c1141382671@nixpkgs.nixlore.dev>
+In-Reply-To: <175290@nixpkgs.nixlore.dev>
+References: <175290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175341#discussion_r885014140
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175290#issuecomment-1141382671
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/all.nix b/lib/systems/all.nix
-> @@ -0,0 +1,336 @@
-> +# These can be passed to nixpkgs as either the `localSystem` or
+Im getting a similar glibc error when attempting to use Android Studio:
+```
+com.intellij.openapi.vcs.VcsException: /run/current-system/sw/bin/setsid: symbol lookup error: /usr/lib/libc.so.6: undefined symbol: _dl_audit_symbind_alt, version GLIBC_PRIVATE
+```
 
-[done](https://github.com/NixOS/nixpkgs/pull/175341/commits/a3a8eb0b7666f343e32db38123f9f8ac022c2016).
+After looking for a fix I found a few similar issues being reported: https://github.com/rust-lang/rust-analyzer/issues/12410 and https://github.com/haskell/haskell-language-server/issues/2928.
+
+~~The last latter mentions a channel mismatch, although rebuilding my system (without any channels, just a flake) with my local nixpkgs checkout from which I build Android Studio didn't seem to change anything.~~
+
+Edit: After rebooting my system with a matching glibc version the error disappeared, that might help with this issue as well.
