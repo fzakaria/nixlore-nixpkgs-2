@@ -1,27 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Build offline documentation of python3.pkgs.pydantic
-Date: Mon, 30 May 2022 16:14:08 +0000
-Message-ID: <175349.rc884968056@nixpkgs.nixlore.dev>
-In-Reply-To: <175349.rc884366295@nixpkgs.nixlore.dev>
-References: <175349@nixpkgs.nixlore.dev> <175349.rc884366295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.flask-restful: remove condition from patch
+Date: Mon, 30 May 2022 16:16:20 +0000
+Message-ID: <175416.rc884969269@nixpkgs.nixlore.dev>
+In-Reply-To: <175416.rc884512168@nixpkgs.nixlore.dev>
+References: <175416@nixpkgs.nixlore.dev> <175416.rc884512168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175349#discussion_r884968056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175416#discussion_r884969269
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
-> @@ -43,6 +69,18 @@ buildPythonPackage rec {
-> [...]
+> diff --git a/pkgs/development/python-modules/flask-restful/default.nix b/pkgs/development/python-modules/flask-restful/default.nix
+> @@ -26,7 +26,7 @@ buildPythonPackage rec {
+>      hash = "sha256-zOxlC4NdSBkhOMhTKa4Dc15s7VjpstnCFG1shMBvpT4=";
+>    };
 >  
-> +  # Must include current directory into PYTHONPATH, since documentation
-> +  # building process expects "import pydantic" to work.
-> +  preBuild = ''
-> +    PYTHONPATH=$PWD:$PYTHONPATH make docs
-> +  '';
-> +
-> +  # Layout documentation in same way as "sphinxHook" does.
+> -  patches = lib.optionals (lib.versionAtLeast werkzeug.version "2.1.0") [
 
-Hmmm. Maybe we should add a short sentence about that to the python documentation in a next step and decide how we want to do that. Since I am normally not building documentation except man pages I usually don't add it to my packages.
+Normally we don't consider such cases at all in ``pkgs/development/python-modules`` and remove workarounds as soon as an update lands. I also don't think we should do that because it increases maintenance.
