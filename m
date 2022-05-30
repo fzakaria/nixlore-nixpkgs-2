@@ -1,39 +1,78 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.psutil: 5.9.0 -> 5.9.1
-Date: Mon, 30 May 2022 02:20:38 +0000
-Message-ID: <175387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.psutil: 5.9.0 -> 5.9.1
+Date: Mon, 30 May 2022 02:20:39 +0000
+Message-ID: <175387.patch.f8b7b90a57fd@nixpkgs.nixlore.dev>
+In-Reply-To: <175387@nixpkgs.nixlore.dev>
+References: <175387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175387/commits/f8b7b90a57fd287537413b7fbbbdbb164c69e5df
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175387
-base-commit: 0f9fa350d7c616ca226ce6048e4418028b362d23
+ pkgs/development/python-modules/psutil/default.nix | 11 +++++------
+ pkgs/top-level/python-packages.nix                 |  4 +++-
+ 2 files changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
+index 581e83ddf1a2..197da3c76ce6 100644
+--- a/pkgs/development/python-modules/psutil/default.nix
++++ b/pkgs/development/python-modules/psutil/default.nix
+@@ -1,18 +1,17 @@
+ { lib, stdenv, buildPythonPackage, fetchPypi, isPy27, python
+-, darwin
++, IOKit
+ , pytestCheckHook
+ , mock
+-, ipaddress
+ , unittest2
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "psutil";
+-  version = "5.9.0";
++  version = "5.9.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "869842dbd66bb80c3217158e629d6fceaecc3a3166d3d1faee515b05dd26ca25";
++    sha256 = "sha256-V/GBm12elc37DIgailt9VC7Qt8Ui1XVwaoC+3ISMiVQ=";
+   };
+ 
+   # We have many test failures on various parts of the package:
+@@ -24,7 +23,7 @@ buildPythonPackage rec {
+   #    https://github.com/giampaolo/psutil/issues/1912
+   doCheck = false;
+   checkInputs = [ pytestCheckHook ]
+-  ++ lib.optionals isPy27 [ mock ipaddress unittest2 ];
++  ++ lib.optionals isPy27 [ mock unittest2 ];
+   # In addition to the issues listed above there are some that occure due to
+   # our sandboxing which we can work around by disabling some tests:
+   # - cpu_times was flaky on darwin
+@@ -42,7 +41,7 @@ buildPythonPackage rec {
+     "cpu_freq"
+   ];
+ 
+-  buildInputs = lib.optionals stdenv.isDarwin [ darwin.IOKit ];
++  buildInputs = lib.optionals stdenv.isDarwin [ IOKit ];
+ 
+   pythonImportsCheck = [ "psutil" ];
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 189207368ba3..afd24040a0b7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6847,7 +6847,9 @@ in {
+ 
+   psd-tools = callPackage ../development/python-modules/psd-tools { };
+ 
+-  psutil = callPackage ../development/python-modules/psutil { };
++  psutil = callPackage ../development/python-modules/psutil {
++    inherit (pkgs.darwin.apple_sdk.frameworks) IOKit;
++  };
+ 
+   psycopg2 = callPackage ../development/python-modules/psycopg2 { };
+ 
