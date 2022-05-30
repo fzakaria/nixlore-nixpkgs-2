@@ -1,39 +1,68 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.urllib3: add optional-dependencies
-Date: Mon, 30 May 2022 04:40:30 +0000
-Message-ID: <175422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.urllib3: add optional-dependencies
+Date: Mon, 30 May 2022 04:40:31 +0000
+Message-ID: <175422.patch.1704d3a97aa8@nixpkgs.nixlore.dev>
+In-Reply-To: <175422@nixpkgs.nixlore.dev>
+References: <175422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175422/commits/1704d3a97aa8189c9ffb9ac7432cf162bded0c55
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175422
-base-commit: 08dc10386bd3decb0bb2a0b82dc0d6bdb0574454
+ .../python-modules/urllib3/default.nix        | 21 +++++++++++--------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/urllib3/default.nix b/pkgs/development/python-modules/urllib3/default.nix
+index 6d29a107f004..8a79241eebca 100644
+--- a/pkgs/development/python-modules/urllib3/default.nix
++++ b/pkgs/development/python-modules/urllib3/default.nix
+@@ -1,11 +1,13 @@
+ { lib
+ , brotli
++, brotlicffi
+ , buildPythonPackage
++, certifi
+ , cryptography
+ , python-dateutil
+ , fetchPypi
++, isPyPy
+ , idna
+-, isPy27
+ , mock
+ , pyopenssl
+ , pysocks
+@@ -26,14 +28,9 @@ buildPythonPackage rec {
+     hash = "sha256-qrrxZHeAal4d0ZqkH4wreVDdPHRjYtfjIj2+beasRI4=";
+   };
+ 
+-  propagatedBuildInputs = [
+-    brotli
+-    pysocks
+-  ] ++ lib.optionals isPy27 [
+-    cryptography
+-    idna
+-    pyopenssl
+-  ];
++  # FIXME: remove backwards compatbility hack
++  propagatedBuildInputs = passthru.optional-dependencies.brotli
++    ++ passthru.optional-dependencies.secure;
+ 
+   checkInputs = [
+     python-dateutil
+@@ -66,6 +63,12 @@ buildPythonPackage rec {
+     "urllib3"
+   ];
+ 
++  passthru.optional-dependencies = {
++    brotli = if isPyPy then [ brotlicffi ] else [ brotli ];
++    secure = [ certifi cryptography idna pyopenssl ];
++    socks = [ pysocks ];
++  };
++
+   meta = with lib; {
+     description = "Powerful, sanity-friendly HTTP client for Python";
+     homepage = "https://github.com/shazow/urllib3";
