@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] panoply: init at 5.0.6
-Date: Mon, 30 May 2022 21:40:40 +0000
-Message-ID: <174758.rc885086904@nixpkgs.nixlore.dev>
-In-Reply-To: <174758.rc883801405@nixpkgs.nixlore.dev>
-References: <174758@nixpkgs.nixlore.dev> <174758.rc883801405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-wormhole-rs: 0.3.0 -> 0.5.0
+Date: Mon, 30 May 2022 21:41:37 +0000
+Message-ID: <174626.c1141492540@nixpkgs.nixlore.dev>
+In-Reply-To: <174626@nixpkgs.nixlore.dev>
+References: <174626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174758#discussion_r885086904
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174626#issuecomment-1141492540
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/panoply/default.nix b/pkgs/tools/misc/panoply/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin
-> +    cp panoply.sh $out/bin/panoply
-> +    cp -r jars $out/bin
-
-We are not going to put a jars directory into $out/bin for a tool. Please move this to share or similar and add a wrapper.
+Successfully created backport PR #175526 for `release-22.05`.
