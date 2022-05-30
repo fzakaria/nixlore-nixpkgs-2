@@ -1,17 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux/hardened/patches/5.17: 5.17.11-hardened1 -> 5.17.14-hardened1
-Date: Mon, 30 May 2022 18:58:43 +0000
-Message-ID: <174907.r989628558@nixpkgs.nixlore.dev>
-In-Reply-To: <174907@nixpkgs.nixlore.dev>
-References: <174907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fpylll: 0.5.6 -> 0.5.7
+Date: Mon, 30 May 2022 19:50:04 +0000
+Message-ID: <175020.r989650298@nixpkgs.nixlore.dev>
+In-Reply-To: <175020@nixpkgs.nixlore.dev>
+References: <175020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174907#pullrequestreview-989628558
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175020#pullrequestreview-989650298
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-The update.py also needs to be adjusted AFAICS.
+Thanks!
+
+Reviewed-by: timokau <timokau@users.noreply.github.com>
