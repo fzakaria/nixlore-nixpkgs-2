@@ -1,40 +1,194 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Dettorer" <Dettorer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ucarp: add -fcommon workaround
-Date: Mon, 30 May 2022 06:02:22 +0000
-Message-ID: <175432.patch.1322160a3521@nixpkgs.nixlore.dev>
-In-Reply-To: <175432@nixpkgs.nixlore.dev>
-References: <175432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Vimplugin update to fix coc
+Date: Mon, 30 May 2022 06:16:12 +0000
+Message-ID: <175324.c1140742780@nixpkgs.nixlore.dev>
+In-Reply-To: <175324@nixpkgs.nixlore.dev>
+References: <175324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175432/commits/1322160a35210abd9d6ec1d25cf6bca9e3c550f5
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175324#issuecomment-1140742780
+X-GitHub-Login: Dettorer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Workaround build failure on -fno-common toolchains like upstream
-gcc-10. Otherwise build fails as:
+Result of `nixpkgs-review pr 175324` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-    ld: daemonize.o:/build/ucarp-1.5.2/src/ip_carp.h:73: multiple definition of
-      `__packed'; ucarp.o:/build/ucarp-1.5.2/src/ip_carp.h:73: first defined here
----
- pkgs/servers/ucarp/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+  176 packages built:
 
-diff --git a/pkgs/servers/ucarp/default.nix b/pkgs/servers/ucarp/default.nix
-index 321a725cc89a..a3b02d493e2e 100644
---- a/pkgs/servers/ucarp/default.nix
-+++ b/pkgs/servers/ucarp/default.nix
-@@ -11,6 +11,12 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ libpcap ];
- 
-+  # Workaround build failure on -fno-common toolchains like upstream
-+  # gcc-10. Otherwise build fails as:
-+  #   ld: daemonize.o:/build/ucarp-1.5.2/src/ip_carp.h:73: multiple definition of
-+  #     `__packed'; ucarp.o:/build/ucarp-1.5.2/src/ip_carp.h:73: first defined here
-+  NIX_CFLAGS_COMPILE = "-fcommon";
-+
-   meta = with lib; {
-     description = "Userspace implementation of CARP";
-     longDescription = ''
+- spacevim
+- vimPlugins.Coqtail
+- vimPlugins.FTerm-nvim
+- vimPlugins.LeaderF
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.SpaceVim
+- vimPlugins.aerial-nvim
+- vimPlugins.ale
+- vimPlugins.aniseed
+- vimPlugins.barbar-nvim
+- vimPlugins.bufdelete-nvim
+- vimPlugins.bufferline-nvim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.chad
+- vimPlugins.circles-nvim
+- vimPlugins.cmp-nvim-lsp
+- vimPlugins.cmp-tabnine
+- vimPlugins.coc-lua
+- vimPlugins.coc-nvim
+- vimPlugins.codi-vim
+- vimPlugins.command-t
+- vimPlugins.comment-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.conjure
+- vimPlugins.copilot-vim
+- vimPlugins.coq_nvim
+- vimPlugins.crates-nvim
+- vimPlugins.dart-vim-plugin
+- vimPlugins.defx-nvim
+- vimPlugins.deoplete-fish
+- vimPlugins.deoplete-khard
+- vimPlugins.deoplete-nvim
+- vimPlugins.diffview-nvim
+- vimPlugins.dressing-nvim
+- vimPlugins.edge
+- vimPlugins.everforest
+- vimPlugins.feline-nvim
+- vimPlugins.fern-vim
+- vimPlugins.fidget-nvim
+- vimPlugins.formatter-nvim
+- vimPlugins.friendly-snippets
+- vimPlugins.fzf-lsp-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.git-blame-nvim
+- vimPlugins.gitlinker-nvim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.gruvbox-material
+- vimPlugins.gruvbox-nvim
+- vimPlugins.impatient-nvim
+- vimPlugins.indent-blankline-nvim
+- vimPlugins.julia-vim
+- vimPlugins.kanagawa-nvim
+- vimPlugins.kommentary
+- vimPlugins.lean-nvim
+- vimPlugins.lf-vim
+- vimPlugins.lir-nvim
+- vimPlugins.litee-calltree-nvim
+- vimPlugins.litee-filetree-nvim
+- vimPlugins.litee-nvim
+- vimPlugins.litee-symboltree-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.lspsaga-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.luasnip
+- vimPlugins.lush-nvim
+- vimPlugins.markdown-preview-nvim
+- vimPlugins.marks-nvim
+- vimPlugins.material-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.mru
+- vimPlugins.ncm2
+- vimPlugins.ncm2-jedi
+- vimPlugins.neco-vim
+- vimPlugins.neoformat
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neoterm
+- vimPlugins.nerdcommenter
+- vimPlugins.nightfox-nvim
+- vimPlugins.nord-nvim
+- vimPlugins.nord-vim
+- vimPlugins.null-ls-nvim
+- vimPlugins.nvim-autopairs
+- vimPlugins.nvim-base16
+- vimPlugins.nvim-biscuits
+- vimPlugins.nvim-bqf
+- vimPlugins.nvim-cmp
+- vimPlugins.nvim-code-action-menu
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-fzf
+- vimPlugins.nvim-gps
+- vimPlugins.nvim-lightbulb
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-metals
+- vimPlugins.nvim-notify
+- vimPlugins.nvim-scrollview
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-refactor
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.nvim-ts-rainbow
+- vimPlugins.nvim-web-devicons
+- vimPlugins.nvim-yarp
+- vimPlugins.octo-nvim
+- vimPlugins.onedark-nvim
+- vimPlugins.onedarkpro-nvim
+- vimPlugins.orgmode
+- vimPlugins.plenary-nvim
+- vimPlugins.project-nvim
+- vimPlugins.quick-scope
+- vimPlugins.refactoring-nvim
+- vimPlugins.registers-nvim
+- vimPlugins.renamer-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rnvimr
+- vimPlugins.rose-pine
+- vimPlugins.rust-tools-nvim
+- vimPlugins.seoul256-vim
+- vimPlugins.sonokai
+- vimPlugins.space-vim
+- vimPlugins.splitjoin-vim
+- vimPlugins.srcery-vim
+- vimPlugins.tagalong-vim
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-file-browser-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.toggleterm-nvim
+- vimPlugins.verilog_systemverilog-vim
+- vimPlugins.vifm-vim
+- vimPlugins.vim-airline
+- vimPlugins.vim-android
+- vimPlugins.vim-autoformat
+- vimPlugins.vim-clap
+- vimPlugins.vim-closetag
+- vimPlugins.vim-code-dark
+- vimPlugins.vim-endwise
+- vimPlugins.vim-floaterm
+- vimPlugins.vim-fugitive
+- vimPlugins.vim-git
+- vimPlugins.vim-gitgutter
+- vimPlugins.vim-gnupg
+- vimPlugins.vim-go
+- vimPlugins.vim-ledger
+- vimPlugins.vim-lsp
+- vimPlugins.vim-markbar
+- vimPlugins.vim-matchup
+- vimPlugins.vim-mucomplete
+- vimPlugins.vim-oscyank
+- vimPlugins.vim-pandoc
+- vimPlugins.vim-prosession
+- vimPlugins.vim-puppet
+- vimPlugins.vim-ruby
+- vimPlugins.vim-sandwich
+- vimPlugins.vim-scriptease
+- vimPlugins.vim-smoothie
+- vimPlugins.vim-snippets
+- vimPlugins.vim-table-mode
+- vimPlugins.vim-test
+- vimPlugins.vim-tpipeline
+- vimPlugins.vim-unimpaired
+- vimPlugins.vim-wakatime
+- vimPlugins.vimagit
+- vimPlugins.vimspector
+- vimPlugins.vimtex
+- vimPlugins.wilder-nvim
+- vimPlugins.yats-vim
+- vimPlugins.zephyr-nvim
