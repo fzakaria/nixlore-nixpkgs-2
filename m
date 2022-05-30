@@ -1,36 +1,37 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/43] tippecanoe: mark broken on darwin as well
-Date: Mon, 30 May 2022 12:21:22 +0000
-Message-ID: <175472.patch.5874279f95dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/43] speedcrunch: mark broken on darwin
+Date: Mon, 30 May 2022 12:21:23 +0000
+Message-ID: <175472.patch.d911a85d8497@nixpkgs.nixlore.dev>
 In-Reply-To: <175472@nixpkgs.nixlore.dev>
 References: <175472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175472/commits/5874279f95dced253f154d66bacdf27f3463c643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175472/commits/d911a85d84979b0195ac1ccc2993ea02ecdce83f
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c312ae98a15aef70ba7eedbbd66c31fb8d705759)
+(cherry picked from commit a0dd8198cd898a00f036e37b89be1843ab3a1943)
 ---
- pkgs/applications/misc/tippecanoe/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/science/math/speedcrunch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/tippecanoe/default.nix b/pkgs/applications/misc/tippecanoe/default.nix
-index 9aeb726e5c2c..e92636bad20f 100644
---- a/pkgs/applications/misc/tippecanoe/default.nix
-+++ b/pkgs/applications/misc/tippecanoe/default.nix
-@@ -20,11 +20,11 @@ stdenv.mkDerivation rec {
-   doCheck = true;
+diff --git a/pkgs/applications/science/math/speedcrunch/default.nix b/pkgs/applications/science/math/speedcrunch/default.nix
+index a4e15060fe3b..239b5fd6d367 100644
+--- a/pkgs/applications/science/math/speedcrunch/default.nix
++++ b/pkgs/applications/science/math/speedcrunch/default.nix
+@@ -1,4 +1,4 @@
+-{ mkDerivation, lib, fetchFromBitbucket, cmake, qtbase, qttools }:
++{ stdenv, mkDerivation, lib, fetchFromBitbucket, cmake, qtbase, qttools }:
  
-   meta = with lib; {
-+    broken = stdenv.isDarwin || stdenv.isAarch64;
-     description = "Build vector tilesets from large collections of GeoJSON features";
-     homepage = "https://github.com/mapbox/tippecanoe";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ sikmir ];
-     platforms = with platforms; linux ++ darwin;
--    broken = stdenv.hostPlatform.isAarch64;
+ mkDerivation rec {
+   pname = "speedcrunch";
+@@ -32,6 +32,6 @@ mkDerivation rec {
+     maintainers = with maintainers; [ gebner j0hax ];
+     inherit (qtbase.meta) platforms;
+     # works with qt 5.6 and qt 5.8
+-    broken = builtins.compareVersions qtbase.version "5.7.0" == 0;
++    broken = builtins.compareVersions qtbase.version "5.7.0" == 0 || stdenv.isDarwin;
    };
  }
