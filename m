@@ -1,30 +1,30 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] klee: mark broken
-Date: Mon, 30 May 2022 20:41:17 +0000
-Message-ID: <175520.patch.cb507982d8a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] xqilla: mark broken for x86_64
+Date: Mon, 30 May 2022 20:41:18 +0000
+Message-ID: <175520.patch.e9477fc1a44a@nixpkgs.nixlore.dev>
 In-Reply-To: <175520@nixpkgs.nixlore.dev>
 References: <175520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175520/commits/cb507982d8a3515b3bb99b55904cd346e3d35572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175520/commits/e9477fc1a44a226ef9db171af76b5288e3b76f27
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/logic/klee/default.nix | 1 +
+ pkgs/development/tools/xqilla/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/science/logic/klee/default.nix b/pkgs/applications/science/logic/klee/default.nix
-index 612d9fd57c7c..7e19685f63b1 100644
---- a/pkgs/applications/science/logic/klee/default.nix
-+++ b/pkgs/applications/science/logic/klee/default.nix
-@@ -129,6 +129,7 @@ clang_9.stdenv.mkDerivation rec {
-   };
+diff --git a/pkgs/development/tools/xqilla/default.nix b/pkgs/development/tools/xqilla/default.nix
+index 033d18608ac8..450437dca625 100644
+--- a/pkgs/development/tools/xqilla/default.nix
++++ b/pkgs/development/tools/xqilla/default.nix
+@@ -12,6 +12,7 @@ stdenv.mkDerivation rec {
+   configureFlags = [ "--with-xerces=${xercesc}" ];
  
    meta = with lib; {
-+    broken = true;
-     description = "A symbolic virtual machine built on top of LLVM";
-     longDescription = ''
-       KLEE is a symbolic virtual machine built on top of the LLVM compiler
++    broken = stdenv.isx86_64;
+     description = "An XQuery and XPath 2 library and command line utility written in C++, implemented on top of the Xerces-C library";
+     license     = licenses.asl20 ;
+     maintainers = with maintainers; [ obadz ];
