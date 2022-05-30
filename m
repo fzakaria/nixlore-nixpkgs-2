@@ -1,31 +1,21 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astral: init at 5.7.1
-Date: Mon, 30 May 2022 15:11:36 +0000
-Message-ID: <175477.rc884924110@nixpkgs.nixlore.dev>
-In-Reply-To: <175477.patch.376897ced34b@nixpkgs.nixlore.dev>
-References: <175477@nixpkgs.nixlore.dev> <175477.patch.376897ced34b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exiftool: fix mainProgram
+Date: Mon, 30 May 2022 15:14:47 +0000
+Message-ID: <175457.r989486143@nixpkgs.nixlore.dev>
+In-Reply-To: <175457@nixpkgs.nixlore.dev>
+References: <175457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175477#discussion_r884924110
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175457#pullrequestreview-989486143
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/astral/default.nix b/pkgs/applications/science/biology/astral/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +, jre8
-> +,zip
-> +}:
-> +let
-> +  jdk=jdk8;
-> +  jre=jre8;
-> +in
-> +stdenv.mkDerivation rec {
+Changes requested.
 
-If this is java does it need compilers?
-
-```suggestion
-stdenvNoCC.mkDerivation rec {
+Could you stick this in [here instead](https://github.com/nixos/nixpkgs/blob/d0c5f0c0b8063901b1067c7333ddf91280816cdf/pkgs/development/perl-modules/generic/default.nix#L32) so it works for all packages? `ham`, for example also has this problem:
+```
+ckie@cookiemonster ~/git/nixpkgs -> nix run .#ham
+error: unable to execute '/nix/store/fscisamlq29ai5f96vbqjz6vcvz3m83d-perl5.34.1-ham-unstable-2020-09-09/bin/perl5.34.1-ham-unstable': No such file or directory
 ```
