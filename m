@@ -1,15 +1,30 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lm4tools: init at 0.1.3
-Date: Mon, 30 May 2022 12:20:29 +0000
-Message-ID: <175052.c1141090317@nixpkgs.nixlore.dev>
-In-Reply-To: <175052@nixpkgs.nixlore.dev>
-References: <175052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elmPackages.elm-pages: init at 2.1.11
+Date: Mon, 30 May 2022 12:22:24 +0000
+Message-ID: <174985.rc884773775@nixpkgs.nixlore.dev>
+In-Reply-To: <174985.patch.631fb48f8154@nixpkgs.nixlore.dev>
+References: <174985@nixpkgs.nixlore.dev> <174985.patch.631fb48f8154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175052#issuecomment-1141090317
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174985#discussion_r884773775
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase your PR to target staging (see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging).
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -14671,4 +14671,10 @@
+> [...]
+>      githubId = 105843013;
+>    };
+> +  jali-clarke = {
+> +    email = "jinnah.ali-clarke@outlook.com";
+> +    name = "Jinnah Ali-Clarke";
+> +    github = "jali-clarke";
+> +    githubId = 17733984;
+> +  };
+
+Sorry for making this a bit more complicated but according to guidelines adding of new maintainer should be done in separate commit. This means that this PR should contain 2 commits.
+
+- add jali-clarke to maintainers list
+- elmPackages.elm-pages: init at 2.1.11
