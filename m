@@ -1,36 +1,43 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] hannom: fix build
-Date: Mon, 30 May 2022 01:42:25 +0000
-Message-ID: <175381.patch.1966820dcf1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] helvetica-neue-lt-std: fix build
+Date: Mon, 30 May 2022 01:42:26 +0000
+Message-ID: <175381.patch.7a35874fc751@nixpkgs.nixlore.dev>
 In-Reply-To: <175381@nixpkgs.nixlore.dev>
 References: <175381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175381/commits/1966820dcf1b5ec91078e51fb8cc336533b689ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175381/commits/7a35874fc7511472363b4517491a660224dc8c80
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+perms changed so the hash changed too
 ---
- pkgs/data/fonts/hannom/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/data/fonts/helvetica-neue-lt-std/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/fonts/hannom/default.nix b/pkgs/data/fonts/hannom/default.nix
-index 0ca15b1b0d2e..723d75f2cdff 100644
---- a/pkgs/data/fonts/hannom/default.nix
-+++ b/pkgs/data/fonts/hannom/default.nix
-@@ -7,9 +7,11 @@ in fetchzip {
+diff --git a/pkgs/data/fonts/helvetica-neue-lt-std/default.nix b/pkgs/data/fonts/helvetica-neue-lt-std/default.nix
+index 19092cb06a54..904b7216f7a6 100644
+--- a/pkgs/data/fonts/helvetica-neue-lt-std/default.nix
++++ b/pkgs/data/fonts/helvetica-neue-lt-std/default.nix
+@@ -7,12 +7,17 @@ in fetchzip {
  
-   url = "mirror://sourceforge/vietunicode/hannom/hannom%20v${version}/hannomH.zip";
+   url = "https://web.archive.org/web/20190823153624/http://ephifonts.com/downloads/helvetica-neue-lt-std.zip";
  
 +  stripRoot = false;
 +
    postFetch = ''
--    mkdir -p $out/share/fonts
--    unzip -j $downloadedFile \*.ttf -d $out/share/fonts/truetype
-+    mkdir -p $out/share/fonts/truetype
-+    mv $out/*.ttf -t $out/share/fonts/truetype
+     mkdir -p $out/share/fonts
+-    unzip -j $downloadedFile "Helvetica Neue LT Std/*.otf" -d $out/share/fonts/opentype
++    install -Dm644 $out/'Helvetica Neue LT Std'/*.otf -t $out/share/fonts/opentype
++    shopt -s extglob
++    rm -rf $out/!(share)
++    shopt -u extglob
    '';
  
-   sha256 = "sha256-zOYJxEHl4KM0ncVQDBs9+e3z8DxzF2ef3pRj0OVSuUo=";
+-  sha256 = "0ampp9vf9xw0sdppl4lb9i9h75ywljhdcqmzh45mx2x9m7h6xgg9";
++  sha256 = "sha256-gM/QXrKI2xrrCBYt4R+Fk5Tj0AIkrnCP/pwgh0A/MyI=";
+ 
+   meta = with lib; {
+     homepage = "https://web.archive.org/web/20190926040940/http://www.ephifonts.com/free-helvetica-font-helvetica-neue-lt-std.html";
