@@ -1,43 +1,45 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] helvetica-neue-lt-std: fix build
-Date: Mon, 30 May 2022 01:42:26 +0000
-Message-ID: <175381.patch.7a35874fc751@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] liberastika: fix build
+Date: Mon, 30 May 2022 01:42:27 +0000
+Message-ID: <175381.patch.23bf61ff69be@nixpkgs.nixlore.dev>
 In-Reply-To: <175381@nixpkgs.nixlore.dev>
 References: <175381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175381/commits/7a35874fc7511472363b4517491a660224dc8c80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175381/commits/23bf61ff69be5ec2c513c61fd5448efe72f0bce8
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-perms changed so the hash changed too
+hash changed due to no doc dir anymore
 ---
- pkgs/data/fonts/helvetica-neue-lt-std/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/data/fonts/liberastika/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/data/fonts/helvetica-neue-lt-std/default.nix b/pkgs/data/fonts/helvetica-neue-lt-std/default.nix
-index 19092cb06a54..904b7216f7a6 100644
---- a/pkgs/data/fonts/helvetica-neue-lt-std/default.nix
-+++ b/pkgs/data/fonts/helvetica-neue-lt-std/default.nix
-@@ -7,12 +7,17 @@ in fetchzip {
+diff --git a/pkgs/data/fonts/liberastika/default.nix b/pkgs/data/fonts/liberastika/default.nix
+index c42bc9f75632..4190bc30a90f 100644
+--- a/pkgs/data/fonts/liberastika/default.nix
++++ b/pkgs/data/fonts/liberastika/default.nix
+@@ -7,13 +7,17 @@ in fetchzip rec {
  
-   url = "https://web.archive.org/web/20190823153624/http://ephifonts.com/downloads/helvetica-neue-lt-std.zip";
+   url = "mirror://sourceforge/project/lib-ka/liberastika-ttf-${version}.zip";
  
 +  stripRoot = false;
 +
    postFetch = ''
-     mkdir -p $out/share/fonts
--    unzip -j $downloadedFile "Helvetica Neue LT Std/*.otf" -d $out/share/fonts/opentype
-+    install -Dm644 $out/'Helvetica Neue LT Std'/*.otf -t $out/share/fonts/opentype
+-    mkdir -p $out/share/{doc,fonts}
+-    unzip -j $downloadedFile \*.ttf                           -d $out/share/fonts/truetype
+-    unzip -j $downloadedFile AUTHORS ChangeLog COPYING README -d "$out/share/doc/${name}"
++    mkdir -p $out/share/fonts
++    install -Dm644 $out/*.ttf -t $out/share/fonts/truetype
 +    shopt -s extglob
 +    rm -rf $out/!(share)
 +    shopt -u extglob
    '';
  
--  sha256 = "0ampp9vf9xw0sdppl4lb9i9h75ywljhdcqmzh45mx2x9m7h6xgg9";
-+  sha256 = "sha256-gM/QXrKI2xrrCBYt4R+Fk5Tj0AIkrnCP/pwgh0A/MyI=";
+-  sha256 = "1a9dvl1pzch2vh8sqyyn1d1wz4n624ffazl6hzlc3s5k5lzrb6jp";
++  sha256 = "sha256-1hoETOjPRUIzzM+NUR+g/Ph16jXmH2ARSlZHjgEwoeM=";
  
    meta = with lib; {
-     homepage = "https://web.archive.org/web/20190926040940/http://www.ephifonts.com/free-helvetica-font-helvetica-neue-lt-std.html";
+     description = "Liberation Sans fork with improved cyrillic support";
