@@ -1,95 +1,81 @@
-From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] astral: init at 5.7.1
-Date: Mon, 30 May 2022 13:00:32 +0000
-Message-ID: <175477.patch.376897ced34b@nixpkgs.nixlore.dev>
-In-Reply-To: <175477@nixpkgs.nixlore.dev>
-References: <175477@nixpkgs.nixlore.dev>
+Subject: mpd: startWhenNeeded doesn't work in 22.05 release
+Date: Mon, 30 May 2022 13:26:31 +0000
+Message-ID: <175478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175477/commits/376897ced34becbfce58950225360c28e0a3ecf0
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175478
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/biology/astral/default.nix        | 56 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/applications/science/biology/astral/default.nix
+### Describe the bug
 
-diff --git a/pkgs/applications/science/biology/astral/default.nix b/pkgs/applications/science/biology/astral/default.nix
-new file mode 100644
-index 000000000000..b092edc0e602
---- /dev/null
-+++ b/pkgs/applications/science/biology/astral/default.nix
-@@ -0,0 +1,56 @@
-+{ lib
-+, stdenvNoCC
-+, fetchFromGitHub
-+, jdk8
-+, makeWrapper
-+, jre8
-+, zip
-+}:
-+let
-+  jdk = jdk8;
-+  jre = jre8;
-+in
-+stdenvNoCC.mkDerivation rec {
-+  pname = "astral";
-+  version = "5.7.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "smirarab";
-+    repo = "ASTRAL";
-+    rev = "v${version}";
-+    sha256 = "043w2z6gbrisqirdid022f4b8jps1pp5syi344krv2bis1gjq5sn";
-+  };
-+
-+  nativeBuildInputs = [ jdk makeWrapper jre zip ];
-+
-+  buildPhase = ''
-+    patchShebangs ./make.sh
-+    ./make.sh
-+  '';
-+
-+  doCheck = true;
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    java -jar astral.${version}.jar -i main/test_data/song_primates.424.gene.tre
-+    runHook postCheck
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/share/lib
-+    mkdir -p $out/bin
-+    mv astral.${version}.jar $out/share/
-+    mv lib/*.jar $out/share/lib
-+    mv Astral.${version}.zip $out/share/
-+    cp -a  main/test_data $out/share/
-+    makeWrapper ${jre}/bin/java $out/bin/astral \
-+        --add-flags "-jar $out/share/astral.${version}.jar"
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/smirarab/ASTRAL";
-+    description = "Tool for estimating an unrooted species tree given a set of unrooted gene trees";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ bzizou ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 97e824dbd049..56277e326a1a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32715,6 +32715,8 @@ with pkgs;
- 
-   aragorn = callPackage ../applications/science/biology/aragorn { };
- 
-+  astral = callPackage ../applications/science/biology/astral { };
-+
-   archimedes = callPackage ../applications/science/electronics/archimedes {
-     stdenv = gcc6Stdenv;
-   };
+startWhenNeeded doesn't seem to work anymore.
+
+### Steps To Reproduce
+
+Try to enable it via:
+```
+services.mpd = {
+  enable = true;
+  startWhenNeeded = true;
+};
+```
+
+### Expected behavior
+`mpd.socket` should load.
+
+### Additional context
+
+It says that port 6600 is used, but it's not on my system (maybe socket is started together with service?):
+
+```
+~ ➜ systemctl status mpd.socket
+× mpd.socket
+     Loaded: loaded (/etc/systemd/system/mpd.socket; enabled; vendor preset: enabled)
+    Drop-In: /nix/store/44vh91d64whpjdfz3ldfgf1c32jlzjz5-system-units/mpd.socket.d
+             └─overrides.conf
+     Active: failed (Result: resources)
+   Triggers: ● mpd.service
+     Listen: /run/mpd/socket (Stream)
+             [::]:6600 (Stream)
+             127.0.0.1:6600 (Stream)
+         IP: 0B in, 0B out
+        CPU: 822us
+
+May 30 16:08:34 evo systemd[36692]: mpd.socket: Failed to create listening socket (127.0.0.1:6600): Address already in use
+May 30 16:08:34 evo systemd[1]: mpd.socket: Failed to receive listening socket (127.0.0.1:6600): Input/output error
+May 30 16:08:34 evo systemd[1]: mpd.socket: Failed to listen on sockets: Input/output error
+May 30 16:08:34 evo systemd[1]: mpd.socket: Failed with result 'resources'.
+May 30 16:08:34 evo systemd[1]: Failed to listen on mpd.socket.
+May 30 16:08:45 evo systemd[36836]: mpd.socket: Failed to create listening socket (127.0.0.1:6600): Address already in use
+May 30 16:08:45 evo systemd[1]: mpd.socket: Failed to receive listening socket (127.0.0.1:6600): Input/output error
+May 30 16:08:45 evo systemd[1]: mpd.socket: Failed to listen on sockets: Input/output error
+May 30 16:08:45 evo systemd[1]: mpd.socket: Failed with result 'resources'.
+May 30 16:08:45 evo systemd[1]: Failed to listen on mpd.socket.
+```
+
+### Notify maintainers
+@astsmtl
+@ehmry
+@fpletz
+@tobim
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+~ ➜ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.18.0, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos-21.11.337754.cc257c49c49"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/175478
