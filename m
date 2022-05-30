@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmailctl: 0.10.2 -> 0.10.3
-Date: Mon, 30 May 2022 13:53:25 +0000
-Message-ID: <175022.merged.1653918805@nixpkgs.nixlore.dev>
-In-Reply-To: <175022@nixpkgs.nixlore.dev>
-References: <175022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elmPackages.elm-pages: init at 2.1.11
+Date: Mon, 30 May 2022 14:05:36 +0000
+Message-ID: <174985.r989403568@nixpkgs.nixlore.dev>
+In-Reply-To: <174985@nixpkgs.nixlore.dev>
+References: <174985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175022
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174985#pullrequestreview-989403568
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0a69be4b5ee63f1b5e75887a406e9194012b492.
+Approved.
+
+LGTM
+
+Reviewed-by: turboMaCk <turboMaCk@users.noreply.github.com>
