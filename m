@@ -1,43 +1,38 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sway-launcher-desktop: 1.5.4 -> 1.6.0
-Date: Mon, 30 May 2022 11:40:29 +0000
-Message-ID: <175466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sway-launcher-desktop: 1.5.4 -> 1.6.0
+Date: Mon, 30 May 2022 11:40:30 +0000
+Message-ID: <175466.patch.bd78e1ac1efd@nixpkgs.nixlore.dev>
+In-Reply-To: <175466@nixpkgs.nixlore.dev>
+References: <175466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175466/commits/bd78e1ac1efd7a68b969dc308ce22381bf7a9135
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Most importantly, add a purge function to remove unresolved desktop units from history.
-
-Full changelog: https://github.com/Biont/sway-launcher-desktop/compare/v1.5.4...v1.6.0
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175466
-base-commit: 872d0ba943783a310328cdbcf6f8181700c3a7d4
+ pkgs/applications/misc/sway-launcher-desktop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/sway-launcher-desktop/default.nix b/pkgs/applications/misc/sway-launcher-desktop/default.nix
+index fdae9753edbc..7955e5c8ce1d 100644
+--- a/pkgs/applications/misc/sway-launcher-desktop/default.nix
++++ b/pkgs/applications/misc/sway-launcher-desktop/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sway-launcher-desktop";
+-  version = "1.5.4";
++  version = "1.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Biont";
+     repo = "sway-launcher-desktop";
+     rev = "v${version}";
+-    sha256 = "0i19igj30jyszqb63ibq0b0zxzvjw3z1zikn9pbk44ig1c0v61aa";
++    sha256 = "HCGUFXrj6b9Pb6b5y9yupBumFLQyH1QVMrfoBM4HbMg=";
+   };
+ 
+   postPatch = ''
