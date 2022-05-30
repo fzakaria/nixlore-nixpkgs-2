@@ -1,21 +1,22 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elmPackages.elm-pages: init at 2.1.11
-Date: Mon, 30 May 2022 07:52:15 +0000
-Message-ID: <174985.r988928059@nixpkgs.nixlore.dev>
-In-Reply-To: <174985@nixpkgs.nixlore.dev>
-References: <174985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: add withDefaultFonts argument
+Date: Mon, 30 May 2022 09:30:17 +0000
+Message-ID: <174950.rc884623095@nixpkgs.nixlore.dev>
+In-Reply-To: <174950.rc883996431@nixpkgs.nixlore.dev>
+References: <174950@nixpkgs.nixlore.dev> <174950.rc883996431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174985#pullrequestreview-988928059
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174950#discussion_r884623095
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+> @@ -3,6 +3,7 @@
+>  , glib, gtk3, gnome, gsettings-desktop-schemas, gn, fetchgit
+>  , libva, pipewire, wayland
+>  , gcc, nspr, nss, runCommand
+> +, fontconfig, roboto, twitter-color-emoji, makeFontsConf
 
-Hmm I think there are few things we should do:
-
-- [x] open issue in elm-pages with the issue
-- [x] add link to the issue above `patches` in derivation so we can track progress upstream
-- [ ] commits should me squashed into single commit before merge
+That's what I thought :) So basically the above approach doesn't work in general because you can't possibly list *all* available fonts.
