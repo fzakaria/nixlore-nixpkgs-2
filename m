@@ -1,15 +1,15 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package new NVIDIA open-source GPU kernel modules
-Date: Mon, 30 May 2022 06:38:07 +0000
-Message-ID: <172603.c1140758438@nixpkgs.nixlore.dev>
-In-Reply-To: <172603@nixpkgs.nixlore.dev>
-References: <172603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] installation-cd: add more guest tools to NixOS graphical installation base
+Date: Mon, 30 May 2022 08:13:57 +0000
+Message-ID: <172668.c1140844046@nixpkgs.nixlore.dev>
+In-Reply-To: <172668@nixpkgs.nixlore.dev>
+References: <172668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172603#issuecomment-1140758438
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172668#issuecomment-1140844046
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samuela whoops somehow I totally overlooked the open PR. Anyway, I got mine building but I haven't had a chance to test it yet. I guess on first glance mine is different in that it prefers the open source build if it's available.
+fyi, this added a regression to the isos: https://github.com/NixOS/nixpkgs/pull/175445
