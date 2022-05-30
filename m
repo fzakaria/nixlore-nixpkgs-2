@@ -1,39 +1,31 @@
-From: "mikaelibrahim" <mikaelibrahim@users.noreply.github.com>
+From: "michaelmouf" <99981438+michaelmouf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix typo in compareLists docstring
-Date: Mon, 30 May 2022 10:17:34 +0000
-Message-ID: <175455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix typo in compareLists docstring
+Date: Mon, 30 May 2022 10:17:35 +0000
+Message-ID: <175455.patch.b1aa4a7f2564@nixpkgs.nixlore.dev>
+In-Reply-To: <175455@nixpkgs.nixlore.dev>
+References: <175455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175455/commits/b1aa4a7f2564156aaa256514f3498758bcbab7da
 X-GitHub-Login: mikaelibrahim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175455
-base-commit: c29b1d9aba8590f148544d8e268ddb962cbe204b
+ lib/lists.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/lists.nix b/lib/lists.nix
+index a030280c8dcc..36056e18065e 100644
+--- a/lib/lists.nix
++++ b/lib/lists.nix
+@@ -507,7 +507,7 @@ rec {
+        compareLists compare [ "a" ] []
+        => 1
+        compareLists compare [ "a" "b" ] [ "a" "c" ]
+-       => 1
++       => -1
+   */
+   compareLists = cmp: a: b:
+     if a == []
