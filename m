@@ -1,45 +1,51 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_soupault:_4.0.0_=E2=86=92_4.0.1?=
-Date: Mon, 30 May 2022 17:10:56 +0000
-Message-ID: <175494@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_soupault:_4.0.0_=E2=86=92_4.0.1?=
+Date: Mon, 30 May 2022 17:10:57 +0000
+Message-ID: <175494.patch.319fde0d4e68@nixpkgs.nixlore.dev>
+In-Reply-To: <175494@nixpkgs.nixlore.dev>
+References: <175494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175494/commits/319fde0d4e6855acb058b57094a330327bfa6f54
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 https://soupault.app/blog/soupault-4.0.1-release/
-
-https://codeberg.org/PataphysicalSociety/soupault/src/branch/main/CHANGELOG.md
-
-All minor bug fixes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175494
-base-commit: e1ea45bace484abde75f456fbe997df222a58e08
+ pkgs/tools/typesetting/soupault/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/soupault/default.nix b/pkgs/tools/typesetting/soupault/default.nix
+index d40eb4aac800..a4110d5187e0 100644
+--- a/pkgs/tools/typesetting/soupault/default.nix
++++ b/pkgs/tools/typesetting/soupault/default.nix
+@@ -5,9 +5,7 @@
+ 
+ ocamlPackages.buildDunePackage rec {
+   pname = "soupault";
+-  version = "4.0.0";
+-
+-  useDune2 = true;
++  version = "4.0.1";
+ 
+   minimalOCamlVersion = "4.08";
+ 
+@@ -16,7 +14,7 @@ ocamlPackages.buildDunePackage rec {
+     owner = "PataphysicalSociety";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-txNKAZMd3LReFoAtf6iaoDF+Ku3IUNDzBWUqGC2ePKw=";
++    sha256 = "sha256-Ojsup/BgXsqhRUsU6JevvuLnMtVs2Kd5kTeDvVO5BOk=";
+   };
+ 
+   buildInputs = with ocamlPackages; [
+@@ -42,6 +40,7 @@ ocamlPackages.buildDunePackage rec {
+   meta = {
+     description = "A tool that helps you create and manage static websites";
+     homepage = "https://soupault.app/";
++    changelog = "https://codeberg.org/PataphysicalSociety/soupault/src/branch/main/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ toastal ];
+   };
