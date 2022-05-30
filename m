@@ -1,32 +1,34 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/43] blender: mark broken on x86_64-darwin
-Date: Mon, 30 May 2022 12:21:00 +0000
-Message-ID: <175472.patch.528ab12cb744@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/43] boinc: mark broken for aarch64
+Date: Mon, 30 May 2022 12:21:01 +0000
+Message-ID: <175472.patch.41b16eb3b5e0@nixpkgs.nixlore.dev>
 In-Reply-To: <175472@nixpkgs.nixlore.dev>
 References: <175472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175472/commits/528ab12cb744b3213946352d0f5325906e59a3d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175472/commits/41b16eb3b5e0fb3908d9c6e6df4b109f17ce3dc4
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 53d8d816565a373f5f5e2173b299e0f370e91175)
+(cherry picked from commit 90869787c58d67703b8941ac397403874bc8a70c)
 ---
- pkgs/applications/misc/blender/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/science/misc/boinc/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-index 2e3ff53550a9..f6d8bf747ac5 100644
---- a/pkgs/applications/misc/blender/default.nix
-+++ b/pkgs/applications/misc/blender/default.nix
-@@ -166,6 +166,8 @@ stdenv.mkDerivation rec {
-     # OptiX, enabled with cudaSupport, is non-free.
-     license = with licenses; [ gpl2Plus ] ++ optional cudaSupport unfree;
-     platforms = [ "x86_64-linux" "x86_64-darwin" ];
-+    # darwin.patch doesn't apply anymore, might need update
-+    broken = (stdenv.isDarwin && stdenv.isx86_64);
-     maintainers = with maintainers; [ goibhniu veprbl ];
+diff --git a/pkgs/applications/science/misc/boinc/default.nix b/pkgs/applications/science/misc/boinc/default.nix
+index 05304ef6a9e2..d0955a4d70c4 100644
+--- a/pkgs/applications/science/misc/boinc/default.nix
++++ b/pkgs/applications/science/misc/boinc/default.nix
+@@ -46,6 +46,10 @@ stdenv.mkDerivation rec {
+     homepage = "https://boinc.berkeley.edu/";
+     license = licenses.lgpl2Plus;
+     platforms = platforms.linux;  # arbitrary choice
++    # checking for gcc options needed to detect all undeclared functions... cannot detect
++    # configure: error: in `/build/boinc-7.18.1-src':
++    # configure: error: cannot make gcc report undeclared builtins
++    broken = stdenv.isAarch64;
+     maintainers = with maintainers; [ Luflosi ];
    };
  }
