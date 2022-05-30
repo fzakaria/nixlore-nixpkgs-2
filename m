@@ -1,15 +1,22 @@
-From: "Sciencentistguy" <Sciencentistguy@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] procs: unbreak on darwin
-Date: Mon, 30 May 2022 15:57:09 +0000
-Message-ID: <175471.c1141304869@nixpkgs.nixlore.dev>
-In-Reply-To: <175471@nixpkgs.nixlore.dev>
-References: <175471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] framesh: init at 0.5.0-beta.20
+Date: Mon, 30 May 2022 15:58:10 +0000
+Message-ID: <175379.rc884958269@nixpkgs.nixlore.dev>
+In-Reply-To: <175379@nixpkgs.nixlore.dev>
+References: <175379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175471#issuecomment-1141304869
-X-GitHub-Login: Sciencentistguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175379#discussion_r884958269
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have access to an x86_64-darwin machine. Maybe another @NixOS/darwin-maintainers
+> diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+> @@ -941,6 +941,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+>  - The Nextcloud module now supports to create a Mysql database automatically
+>    with `services.nextcloud.database.createLocally` enabled.
+>  
+> +- The `framesh` new package has been added, which lets users interact with Web3 dapss.
+
+s/dapss/dapps/?
