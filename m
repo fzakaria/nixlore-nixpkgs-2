@@ -1,25 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yabai: 3.3.10 -> 4.0.1
-Date: Mon, 30 May 2022 21:09:00 +0000
-Message-ID: <174842.rc885078595@nixpkgs.nixlore.dev>
-In-Reply-To: <174842.rc883780167@nixpkgs.nixlore.dev>
-References: <174842@nixpkgs.nixlore.dev> <174842.rc883780167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "cln: fix build on darwin"
+Date: Mon, 30 May 2022 21:11:54 +0000
+Message-ID: <175027.c1141479227@nixpkgs.nixlore.dev>
+In-Reply-To: <175027@nixpkgs.nixlore.dev>
+References: <175027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174842#discussion_r885078595
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175027#issuecomment-1141479227
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
-> @@ -1,17 +1,24 @@
-> -{ lib, stdenv, fetchFromGitHub, darwin, xxd }:
-> +{ lib, stdenv, fetchFromGitHub, runCommand, darwin, xxd }:
->  
-> +let
-> +  buildSymlinks = runCommand "yabai-build-symlinks" { } ''
-> +    mkdir -p $out/bin
-> +    ln -s /usr/bin/xcrun /usr/bin/xcodebuild /usr/bin/tiffutil /usr/bin/qlmanage $out/bin
-
-@NixOS/darwin-maintainers
+But that can only be because with the previous situation those reverse-dependencies were clearly happy being fed an "empty" `cln`. This suggests that they're actually optional dependencies and perhaps the packages should be updated to not require `cln`.
