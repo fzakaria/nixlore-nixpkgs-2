@@ -1,41 +1,48 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] kochi-substitute-naga10: fix build
-Date: Mon, 30 May 2022 01:42:28 +0000
-Message-ID: <175381.patch.437c8b8ab405@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] xkcd-font: use a simpler method to remove unneeded files
+Date: Mon, 30 May 2022 01:42:29 +0000
+Message-ID: <175381.patch.134f0109742c@nixpkgs.nixlore.dev>
 In-Reply-To: <175381@nixpkgs.nixlore.dev>
 References: <175381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175381/commits/437c8b8ab4059f52d906323611c05d5f2ab9be4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175381/commits/134f0109742cf9ed541cefa9e58c69b9fd21925c
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/kochi-substitute-naga10/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/data/fonts/xkcd-font/default.nix | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/data/fonts/kochi-substitute-naga10/default.nix b/pkgs/data/fonts/kochi-substitute-naga10/default.nix
-index 1b63223f0bf6..fca60ec13909 100644
---- a/pkgs/data/fonts/kochi-substitute-naga10/default.nix
-+++ b/pkgs/data/fonts/kochi-substitute-naga10/default.nix
-@@ -7,11 +7,15 @@ fetchzip {
+diff --git a/pkgs/data/fonts/xkcd-font/default.nix b/pkgs/data/fonts/xkcd-font/default.nix
+index af79e7f1d8f1..cfdd3c0eae0b 100644
+--- a/pkgs/data/fonts/xkcd-font/default.nix
++++ b/pkgs/data/fonts/xkcd-font/default.nix
+@@ -11,20 +11,12 @@ in fetchFromGitHub {
+   rev = "5632fde618845dba5c22f14adc7b52bf6c52d46d";
  
-   url = "mirror://osdn/efont/5411/kochi-substitute-${version}.tar.bz2";
- 
-+  stripRoot = false;
-+
    postFetch = ''
--    tar -xjf $downloadedFile --strip-components=1
-     mkdir -p $out/share/fonts/truetype
--    cp ./kochi-gothic-subst.ttf $out/share/fonts/truetype/kochi-gothic-subst-naga10.ttf
--    cp ./kochi-mincho-subst.ttf $out/share/fonts/truetype/kochi-mincho-subst-naga10.ttf
-+    mv $out/*/kochi-gothic-subst.ttf $out/share/fonts/truetype/kochi-gothic-subst-naga10.ttf
-+    mv $out/*/kochi-mincho-subst.ttf $out/share/fonts/truetype/kochi-mincho-subst-naga10.ttf
-+    shopt -s extglob
-+    rm -rf $out/!(share)
-+    shopt -u extglob
-   '';
+-    pushd $out
++    install -Dm444 -t $out/share/fonts/opentype/ $out/xkcd/build/xkcd.otf
++    install -Dm444 -t $out/share/fonts/truetype/ $out/xkcd-script/font/xkcd-script.ttf
  
-   sha256 = "1bjb5cr3wf3d5y7xj1ly2mkv4ndwvg615rb1ql6lsqc2icjxk7j9";
+-    install -Dm444 -t $out/share/fonts/opentype/ xkcd/build/xkcd.otf
+-    install -Dm444 -t $out/share/fonts/truetype/ xkcd-script/font/xkcd-script.ttf
+-
+-    # remove unrelated files
+-    for f in * .*; do
+-      case "$f" in
+-        share|.|..) ;;
+-        *) rm -rf "$f" ;;
+-      esac
+-    done
+-
+-    popd
++    shopt -s extglob dotglob
++    rm -rf $out/!(share)
++    shopt -u extglob dotglob
+   '';
+   sha256 = "sha256-ITsJPs+ZXwUWYe2AmwyVZib8RV7bpiWHOUD8qEZRHHY=";
+ 
