@@ -1,15 +1,24 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-22.05]_gajim:_1.4.1_=E2=86=92?= =?utf-8?q?_1.4.2?=
-Date: Mon, 30 May 2022 07:48:35 +0000
-Message-ID: <175434.merged.1653896915@nixpkgs.nixlore.dev>
-In-Reply-To: <175434@nixpkgs.nixlore.dev>
-References: <175434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.wordcloud: switch to pytestCheckHook
+Date: Mon, 30 May 2022 07:49:11 +0000
+Message-ID: <175308.r988924201@nixpkgs.nixlore.dev>
+In-Reply-To: <175308@nixpkgs.nixlore.dev>
+References: <175308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175434
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175308#pullrequestreview-988924201
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as be5e3632be60356fabde8a25718018a50bb62d6f.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 175308 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python310Packages.wordcloud
+- python39Packages.wordcloud
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
