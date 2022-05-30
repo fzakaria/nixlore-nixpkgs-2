@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Build offline documentation of python3.pkgs.pydantic
-Date: Mon, 30 May 2022 01:59:18 +0000
-Message-ID: <175349.rc884367332@nixpkgs.nixlore.dev>
-In-Reply-To: <175349.patch.da814333e900@nixpkgs.nixlore.dev>
-References: <175349@nixpkgs.nixlore.dev> <175349.patch.da814333e900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pathvector: 5.11.1 -> 5.12.0
+Date: Mon, 30 May 2022 02:03:08 +0000
+Message-ID: <175348.merged.1653876188@nixpkgs.nixlore.dev>
+In-Reply-To: <175348@nixpkgs.nixlore.dev>
+References: <175348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175349#discussion_r884367332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175348
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mdx-truly-sane-lists/default.nix b/pkgs/development/python-modules/mdx-truly-sane-lists/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [ markdown ];
-> +
-> +  pythonImportsCheck = [ "mdx_truly_sane_lists" ];
-> +
-> +  checkPhase = ''
-> +    python mdx_truly_sane_lists/tests.py
-
-```suggestion
-    ${python.interpreter} mdx_truly_sane_lists/tests.py
-```
+Merged into master as 0cdef96e5c60a5a11294db24c912da7f02c8670e.
