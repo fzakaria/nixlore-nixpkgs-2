@@ -1,41 +1,71 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iqtree: init at 2.2.0.4
-Date: Mon, 30 May 2022 09:04:26 +0000
-Message-ID: <175449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iqtree: init at 2.2.0.4
+Date: Mon, 30 May 2022 09:04:27 +0000
+Message-ID: <175449.patch.c15d568d0bb6@nixpkgs.nixlore.dev>
+In-Reply-To: <175449@nixpkgs.nixlore.dev>
+References: <175449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175449/commits/c15d568d0bb61747ca038c2aee0ae829f31386cd
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-iqtree is a tool used by our biologists
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175449
-base-commit: f12a263b699248e1e746f4151aac83452c5b9e07
+ .../science/biology/iqtree/default.nix        | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/applications/science/biology/iqtree/default.nix
+
+diff --git a/pkgs/applications/science/biology/iqtree/default.nix b/pkgs/applications/science/biology/iqtree/default.nix
+new file mode 100644
+index 000000000000..0d567733f923
+--- /dev/null
++++ b/pkgs/applications/science/biology/iqtree/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, boost
++, eigen
++, zlib
++}:
++
++stdenv.mkDerivation rec {
++  pname = "iqtree";
++  version = "2.2.0.4";
++
++  src = fetchFromGitHub {
++    owner = "iqtree";
++    repo = "iqtree2";
++    rev = "v${version}";
++    sha256 = "sha256:0ickw1ldpvv2m66yzbvqfhn8k07qdkhbjrlqjs6vcf3s42j5c6pq";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [ boost eigen zlib ];
++
++  meta = with lib; {
++    homepage = "http://www.iqtree.org/";
++    description = "Efficient and versatile phylogenomic software by maximum likelihood";
++    license = licenses.lgpl2;
++    maintainers = with maintainers; [ bzizou ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 97e824dbd049..63b7f1a3f650 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32805,6 +32805,8 @@ with pkgs;
+ 
+   inormalize = callPackage ../applications/science/biology/inormalize { };
+ 
++  iqtree = callPackage ../applications/science/biology/iqtree { };
++
+   itsx = callPackage ../applications/science/biology/itsx { };
+ 
+   iv = callPackage ../applications/science/biology/iv {
