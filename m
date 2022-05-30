@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Wrap vi when using makeCustomizable
-Date: Sun, 29 May 2022 22:02:59 +0000
-Message-ID: <169109.merged.1653861779@nixpkgs.nixlore.dev>
-In-Reply-To: <169109@nixpkgs.nixlore.dev>
-References: <169109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] androidenv: regenerate repo.json
+Date: Mon, 30 May 2022 20:36:45 +0000
+Message-ID: <169468.c1141463788@nixpkgs.nixlore.dev>
+In-Reply-To: <169468@nixpkgs.nixlore.dev>
+References: <169468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169109
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169468#issuecomment-1141463788
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48254fc091913561a29965cf7c0f97e3b5b10463.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/515
