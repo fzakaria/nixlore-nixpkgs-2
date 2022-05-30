@@ -1,27 +1,27 @@
 From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Build offline documentation of python3.pkgs.pydantic
-Date: Mon, 30 May 2022 15:02:22 +0000
-Message-ID: <175349.rc884916610@nixpkgs.nixlore.dev>
-In-Reply-To: <175349.rc884366295@nixpkgs.nixlore.dev>
-References: <175349@nixpkgs.nixlore.dev> <175349.rc884366295@nixpkgs.nixlore.dev>
+Date: Mon, 30 May 2022 15:03:29 +0000
+Message-ID: <175349.rc884917499@nixpkgs.nixlore.dev>
+In-Reply-To: <175349.rc884366658@nixpkgs.nixlore.dev>
+References: <175349@nixpkgs.nixlore.dev> <175349.rc884366658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175349#discussion_r884916610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175349#discussion_r884917499
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
-> @@ -43,6 +69,18 @@ buildPythonPackage rec {
+> diff --git a/pkgs/development/python-modules/mkdocs-exclude/default.nix b/pkgs/development/python-modules/mkdocs-exclude/default.nix
+> @@ -0,0 +1,43 @@
 > [...]
->  
-> +  # Must include current directory into PYTHONPATH, since documentation
-> +  # building process expects "import pydantic" to work.
-> +  preBuild = ''
-> +    PYTHONPATH=$PWD:$PYTHONPATH make docs
-> +  '';
+> +}:
 > +
-> +  # Layout documentation in same way as "sphinxHook" does.
+> +buildPythonPackage rec {
+> +  pname = "mkdocs-exclude";
+> +  version = "1.0.2";
+> +
+> +  # Repository has only 3 commits and no tags. Each of these commits has
+> +  # version of 1.0.0, 1.0.1 and 1.0.2 in setup.py, though.
 
-Co-installability of multiple `doc` outputs. I know that is not something you care about, but it matters to me. Sure, I can work it around with dozen lines of code, but why create unneeded work?
+I trust git more. Reviewing pypi releases is more work for no win, given that `fetchFromGitHub` is downloading tarball too.
