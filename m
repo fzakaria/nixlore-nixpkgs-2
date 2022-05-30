@@ -1,30 +1,30 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] gcl_2_6_13_pre: mark broken for x86_64
-Date: Mon, 30 May 2022 20:42:20 +0000
-Message-ID: <175520.patch.45e5a43feeac@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] xc3sprog: mark broken for x86_64
+Date: Mon, 30 May 2022 20:42:21 +0000
+Message-ID: <175520.patch.80a36734df70@nixpkgs.nixlore.dev>
 In-Reply-To: <175520@nixpkgs.nixlore.dev>
 References: <175520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175520/commits/45e5a43feeacdbd080c1ab9ee867850a2eedbd59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175520/commits/80a36734df70c50be342141f05cd02450b23e497
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/gcl/2.6.13-pre.nix | 1 +
+ pkgs/development/embedded/xc3sprog/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/compilers/gcl/2.6.13-pre.nix b/pkgs/development/compilers/gcl/2.6.13-pre.nix
-index 50efbe5d3c54..844c7bc6706f 100644
---- a/pkgs/development/compilers/gcl/2.6.13-pre.nix
-+++ b/pkgs/development/compilers/gcl/2.6.13-pre.nix
-@@ -44,6 +44,7 @@ stdenv.mkDerivation {
-   hardeningDisable = [ "pic" "bindnow" ];
+diff --git a/pkgs/development/embedded/xc3sprog/default.nix b/pkgs/development/embedded/xc3sprog/default.nix
+index b9785bac7c5c..fcdf0842cd61 100644
+--- a/pkgs/development/embedded/xc3sprog/default.nix
++++ b/pkgs/development/embedded/xc3sprog/default.nix
+@@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ libusb-compat-0_1 libftdi ];
  
-   meta = {
+   meta = with lib; {
 +    broken = stdenv.isx86_64;
-     description = "GNU Common Lisp compiler working via GCC";
-     maintainers = [ lib.maintainers.raskin ];
-     platforms = lib.platforms.linux;
+     description = "Command-line tools for programming FPGAs, microcontrollers and PROMs via JTAG";
+     homepage = "http://xc3sprog.sourceforge.net/";
+     license = licenses.gpl2Plus;
