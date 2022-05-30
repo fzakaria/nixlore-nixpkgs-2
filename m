@@ -1,31 +1,31 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/43] swift: mark broken
-Date: Mon, 30 May 2022 12:21:31 +0000
-Message-ID: <175472.patch.cdea6a07de11@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/43] mps: mark broken
+Date: Mon, 30 May 2022 12:21:32 +0000
+Message-ID: <175472.patch.a8cd66256f33@nixpkgs.nixlore.dev>
 In-Reply-To: <175472@nixpkgs.nixlore.dev>
 References: <175472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175472/commits/cdea6a07de1159233502961bc58c0bab68852980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175472/commits/a8cd66256f33e18eb4c8bbb44f9d058f6db31249
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cd19a0e7b415de52e67b248fecf1ca566f16fa10)
+(cherry picked from commit 7da0ca2e252799366176081186935682e8b3603a)
 ---
- pkgs/development/compilers/swift/default.nix | 1 +
+ pkgs/development/libraries/mps/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/compilers/swift/default.nix b/pkgs/development/compilers/swift/default.nix
-index d09f7b77b721..5e78d606c730 100644
---- a/pkgs/development/compilers/swift/default.nix
-+++ b/pkgs/development/compilers/swift/default.nix
-@@ -392,6 +392,7 @@ stdenv.mkDerivation {
-   preFixup = "rm -rf $SWIFT_BUILD_ROOT $SWIFT_INSTALL_DIR";
+diff --git a/pkgs/development/libraries/mps/default.nix b/pkgs/development/libraries/mps/default.nix
+index 81b102d9bc36..f990d4de7d6b 100644
+--- a/pkgs/development/libraries/mps/default.nix
++++ b/pkgs/development/libraries/mps/default.nix
+@@ -21,6 +21,7 @@ stdenv.mkDerivation rec {
  
-   meta = with lib; {
-+    broken = true;
-     description = "The Swift Programming Language";
-     homepage = "https://github.com/apple/swift";
-     maintainers = with maintainers; [ dtzWill trepetti dduan ];
+ 
+   meta = {
++    broken      = true;
+     description = "A flexible memory management and garbage collection library";
+     homepage    = "https://www.ravenbrook.com/project/mps";
+     license     = lib.licenses.sleepycat;
