@@ -1,21 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deltachat-desktop: 1.28.2 -> 1.30.0
-Date: Mon, 30 May 2022 19:57:36 +0000
-Message-ID: <175488.c1141445954@nixpkgs.nixlore.dev>
-In-Reply-To: <175488@nixpkgs.nixlore.dev>
-References: <175488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fix font fallout from extraPostFetch -> postFetch
+Date: Mon, 30 May 2022 19:57:37 +0000
+Message-ID: <175381.merged.1653940657@nixpkgs.nixlore.dev>
+In-Reply-To: <175381@nixpkgs.nixlore.dev>
+References: <175381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175488#issuecomment-1141445954
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175381
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 1 package failed to build:
->
->
-- vimPlugins.markdown-preview-nvim
->
-
-cc @Dettorer
+Merged into master as 63cbdf67ae20521d26e34aae181bc1eea3ec8588.
