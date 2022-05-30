@@ -1,15 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "o8opi" <o8opi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: paperless-ng mail-fetching broken
-Date: Mon, 30 May 2022 07:31:01 +0000
-Message-ID: <160376.c1140802855@nixpkgs.nixlore.dev>
-In-Reply-To: <160376@nixpkgs.nixlore.dev>
-References: <160376@nixpkgs.nixlore.dev>
+Subject: Re: iotop: CONFIG_TASK_DELAY_ACCT not enabled in kernel
+Date: Mon, 30 May 2022 20:11:42 +0000
+Message-ID: <160361.c1141452415@nixpkgs.nixlore.dev>
+In-Reply-To: <160361@nixpkgs.nixlore.dev>
+References: <160361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160376#issuecomment-1140802855
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160361#issuecomment-1141452415
+X-GitHub-Login: o8opi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@a7p is this still an issue? Have you tried the paperless-ngx 1.6 version?
+This seems to be fixed by either using the recommended C version of iotop: `iotop-c`, or  by setting `kernel.task_delayacct` to 1
