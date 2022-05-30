@@ -1,19 +1,15 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ntfy-sh: 1.22.0 -> 1.24.0
-Date: Mon, 30 May 2022 08:20:00 +0000
-Message-ID: <174083.c1140850835@nixpkgs.nixlore.dev>
-In-Reply-To: <174083@nixpkgs.nixlore.dev>
-References: <174083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nginxStable: 1.20.2 -> 1.22.0
+Date: Mon, 30 May 2022 10:41:19 +0000
+Message-ID: <174448.c1140997853@nixpkgs.nixlore.dev>
+In-Reply-To: <174448@nixpkgs.nixlore.dev>
+References: <174448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174083#issuecomment-1140850835
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174448#issuecomment-1140997853
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 174083` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ntfy-sh
+@GrahamcOfBorg test nginx-http3
