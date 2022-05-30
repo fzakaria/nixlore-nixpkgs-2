@@ -1,30 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "o8opi" <o8opi@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.transformers: fix pytorch reference
+Subject: [PATCH 1/6] arcticicestudio/nord-vim does not have a master branch
 Date: Mon, 30 May 2022 07:13:03 +0000
-Message-ID: <175438.c1140785691@nixpkgs.nixlore.dev>
-In-Reply-To: <175438@nixpkgs.nixlore.dev>
-References: <175438@nixpkgs.nixlore.dev>
+Message-ID: <175440.patch.f3d2d8f13e15@nixpkgs.nixlore.dev>
+In-Reply-To: <175440@nixpkgs.nixlore.dev>
+References: <175440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175438#issuecomment-1140785691
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175440/commits/f3d2d8f13e15a7577018bef2f8cc12899616610f
+X-GitHub-Login: o8opi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/175438
+---
+ pkgs/applications/editors/vim/plugins/vim-plugin-names | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-$ /nix/store/q3zmh3is1hxpvnw0w8bm1wvis6q8aijv-nix-2.6.1/bin/nix-shell /home/jon/.cache/nixpkgs-review/pr-175438/shell.nix
-these 3 paths will be fetched (0.45 MiB download, 2.58 MiB unpacked):
-  /nix/store/d4dlj29hjpz8skfsvyyrrcrv0sw2l3wz-bash-interactive-5.1-p16-info
-  /nix/store/nq5ab1d4yf0njq9kz6dyybni4fd3b3jz-bash-interactive-5.1-p16-doc
-  /nix/store/yjgdgysbfm79s3a5xjawcvz2qyfgpiw6-bash-interactive-5.1-p16-dev
-copying path '/nix/store/nq5ab1d4yf0njq9kz6dyybni4fd3b3jz-bash-interactive-5.1-p16-doc' from 'https://cache.nixos.org'...
-copying path '/nix/store/d4dlj29hjpz8skfsvyyrrcrv0sw2l3wz-bash-interactive-5.1-p16-info' from 'https://cache.nixos.org'...
-copying path '/nix/store/yjgdgysbfm79s3a5xjawcvz2qyfgpiw6-bash-interactive-5.1-p16-dev' from 'https://cache.nixos.org'...
-gpg-connect-agent: connection to the agent is in restricted mode
-
-[nix-shell:~/.cache/nixpkgs-review/pr-175438]$
-```
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 1e2b24db37f5..1ce563d9d09f 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -381,7 +381,7 @@ https://github.com/EdenEast/nightfox.nvim/,,
+ https://github.com/zah/nim.vim/,,
+ https://github.com/tjdevries/nlua.nvim/,,
+ https://github.com/mcchrish/nnn.vim/,,
+-https://github.com/arcticicestudio/nord-vim/,master,
++https://github.com/arcticicestudio/nord-vim/,,
+ https://github.com/shaunsingh/nord.nvim/,,
+ https://github.com/andersevenrud/nordic.nvim/,,
+ https://github.com/jlesquembre/nterm.nvim/,,
