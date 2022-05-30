@@ -1,28 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pims: 0.6.0 -> 0.6.1
-Date: Mon, 30 May 2022 07:51:11 +0000
-Message-ID: <175298.r988926722@nixpkgs.nixlore.dev>
-In-Reply-To: <175298@nixpkgs.nixlore.dev>
-References: <175298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rich: 12.4.1 -> 12.4.4
+Date: Mon, 30 May 2022 07:53:16 +0000
+Message-ID: <175437.c1140823515@nixpkgs.nixlore.dev>
+In-Reply-To: <175437@nixpkgs.nixlore.dev>
+References: <175437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175298#pullrequestreview-988926722
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175437#issuecomment-1140823515
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 175298 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
-
-- python310Packages.dask-image
-- python310Packages.pims
-- python310Packages.stytra
-- python39Packages.dask-image
-- python39Packages.pims
-- python39Packages.stytra
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+This change is already in staging-next: https://github.com/NixOS/nixpkgs/pull/174350, so I'll just keep this PR closed.
