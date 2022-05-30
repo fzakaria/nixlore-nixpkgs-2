@@ -1,40 +1,42 @@
-From: "1sixth" <1sixth@users.noreply.github.com>
+From: "1sixth" <1sixth@shinta.ro>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] v2ray: 4.44.0 -> 4.45.0
-Date: Mon, 30 May 2022 11:57:23 +0000
-Message-ID: <175469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] v2ray: 4.44.0 -> 4.45.0
+Date: Mon, 30 May 2022 11:57:24 +0000
+Message-ID: <175469.patch.908245b5532e@nixpkgs.nixlore.dev>
+In-Reply-To: <175469@nixpkgs.nixlore.dev>
+References: <175469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175469/commits/908245b5532e4fcfedc8e6f15abc330ad5942506
 X-GitHub-Login: 1sixth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/v2fly/v2ray-core/releases/tag/v4.45.0
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175469
-base-commit: 90ce1f86b9bec2f468fd82316d12b1f9d24397d7
+ pkgs/tools/networking/v2ray/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/v2ray/default.nix b/pkgs/tools/networking/v2ray/default.nix
+index ba1fcb6d0362..630ea8ada8e6 100644
+--- a/pkgs/tools/networking/v2ray/default.nix
++++ b/pkgs/tools/networking/v2ray/default.nix
+@@ -3,16 +3,16 @@
+ }:
+ 
+ let
+-  version = "4.44.0";
++  version = "4.45.0";
+ 
+   src = fetchFromGitHub {
+     owner = "v2fly";
+     repo = "v2ray-core";
+     rev = "v${version}";
+-    sha256 = "1yk02n2lllbcwqkz4f3l3d2df1w3m768zxvdawgmafjgmbqf0gjf";
++    sha256 = "sha256-vVCWCppGeAc7dwY0fX+G0CU3Vy6OBPpDBUOBK3ykg60=";
+   };
+ 
+-  vendorSha256 = "sha256-kTwISKPIFpb/OPh9rIzLH8a6mqpyDBJo2stSu5bc02Q=";
++  vendorSha256 = "sha256-TbWMbIT578I8xbNsKgBeSP4MewuEKpfh62ZbJIeHgDs=";
+ 
+   assetsDrv = symlinkJoin {
+     name = "v2ray-assets";
