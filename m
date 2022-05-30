@@ -1,39 +1,41 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixVersions.unstable: pre20220512 -> pre20220530
-Date: Mon, 30 May 2022 16:28:53 +0000
-Message-ID: <175492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixVersions.unstable: pre20220512 -> pre20220530
+Date: Mon, 30 May 2022 16:28:54 +0000
+Message-ID: <175492.patch.963e1c79dcd3@nixpkgs.nixlore.dev>
+In-Reply-To: <175492@nixpkgs.nixlore.dev>
+References: <175492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175492/commits/963e1c79dcd3ada2ecb302edc6ea15634531881b
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175492
-base-commit: 75313a3efd261eac062154f4e0a82fdb9196eab0
+ pkgs/tools/package-management/nix/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 7b6d872860e3..44877c94c25b 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -87,14 +87,15 @@ in lib.makeExtensible (self: {
+ 
+   stable = self.nix_2_8;
+ 
++  # remember to backport updates to the stable branch!
+   unstable = lib.lowPrio (common rec {
+     version = "2.8";
+-    suffix = "pre20220512_${lib.substring 0 7 src.rev}";
++    suffix = "pre20220530_${lib.substring 0 7 src.rev}";
+     src = fetchFromGitHub {
+       owner = "NixOS";
+       repo = "nix";
+-      rev = "d354fc30b9768ea3dc737a88b57bf5e26d98135b";
+-      sha256 = "sha256-wwhezwy3HKeHKJX48ps2qD46f6bL9GDxsFE2QJ+qPHQ=";
++      rev = "af23d38019a47e5bb4cd6585a1678b37c957130c";
++      sha256 = "sha256-RH77Y4IhbTofNYlLQSGKLL0fJAG9iHSwRNvMEZ4M0VQ=";
+     };
+   });
+ })
