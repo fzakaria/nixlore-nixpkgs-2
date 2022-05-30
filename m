@@ -1,19 +1,24 @@
-From: "robockie" <robockie@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlopm: init at 0.1.0
-Date: Mon, 30 May 2022 15:22:22 +0000
-Message-ID: <175473.c1141275615@nixpkgs.nixlore.dev>
-In-Reply-To: <175473@nixpkgs.nixlore.dev>
-References: <175473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools: Add example of using NixOS' etc
+Date: Mon, 30 May 2022 15:22:34 +0000
+Message-ID: <175474.rc884932773@nixpkgs.nixlore.dev>
+In-Reply-To: <175474.rc884919538@nixpkgs.nixlore.dev>
+References: <175474@nixpkgs.nixlore.dev> <175474.rc884919538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175473#issuecomment-1141275615
-X-GitHub-Login: robockie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175474#discussion_r884932773
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 175473` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
+> @@ -419,5 +419,10 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+>              "docker rmi layered-image-with-path",
+>          )
+>  
+> +    with subtest("etc"):
+> +        docker.succeed("${examples.etc} | docker load")
 
-  1 package built:
-
-- wlopm
+It's actually a script, so the current thing works.
+It's more efficient to use `streamLayeredImage` than `buildLayeredImage` because we don't have to store and later GC the image.
