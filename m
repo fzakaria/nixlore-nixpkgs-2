@@ -1,41 +1,55 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ncdc: 1.22.1 -> 1.23
-Date: Mon, 30 May 2022 22:14:59 +0000
-Message-ID: <175534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ncdc: 1.22.1 -> 1.23
+Date: Mon, 30 May 2022 22:15:00 +0000
+Message-ID: <175534.patch.3bd7bf6b8915@nixpkgs.nixlore.dev>
+In-Reply-To: <175534@nixpkgs.nixlore.dev>
+References: <175534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175534/commits/3bd7bf6b8915748d5f0e583022470f1eec26a9e4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://dev.yorhel.nl/ncdc/changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175534
-base-commit: facee525a19ab06e5de171d8566baa1a7e3af6d8
+ .../networking/p2p/ncdc/default.nix           | 20 +++++++------------
+ 1 file changed, 7 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/networking/p2p/ncdc/default.nix b/pkgs/applications/networking/p2p/ncdc/default.nix
+index 053f1d67882b..bea7fad805e2 100644
+--- a/pkgs/applications/networking/p2p/ncdc/default.nix
++++ b/pkgs/applications/networking/p2p/ncdc/default.nix
+@@ -1,25 +1,19 @@
+-{ lib, stdenv, fetchurl, fetchpatch, ncurses, zlib, bzip2, sqlite, pkg-config, glib, gnutls }:
++{ lib, stdenv, fetchurl, fetchpatch, ncurses, zlib, bzip2, sqlite, pkg-config
++, glib, gnutls, perl, libmaxminddb }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ncdc";
+-  version = "1.22.1";
++  version = "1.23";
+ 
+   src = fetchurl {
+     url = "https://dev.yorhel.nl/download/ncdc-${version}.tar.gz";
+-    sha256 = "1bdgqd07f026qk6vpbxqsin536znd33931m3b4z44prlm9wd6pyi";
++    hash = "sha256-gEq65B/MqWnof2UEg65+OiN0Gdq70yCJfiX+iFHwoss=";
+   };
+ 
+-  patches = [
+-    # Upstream fix for ncurses-6.3 support:
+-    (fetchpatch {
+-      name = "ncurses-6.3.patch";
+-      url = "https://g.blicky.net/ncdc.git/patch/?id=4126dd51e90deb9e22dfd139cc4518a7812fcad6";
+-      sha256 = "13hqkmhmbazj6cllb5b2ccgf51vsn5lri7jqkqc5xwivgcisfrij";
+-    })
+-  ];
++  nativeBuildInputs = [ perl pkg-config ];
++  buildInputs = [ ncurses zlib bzip2 sqlite glib gnutls libmaxminddb ];
+ 
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ ncurses zlib bzip2 sqlite glib gnutls ];
++  configureFlags = [ "--with-geoip" ];
+ 
+   meta = with lib; {
+     description = "Modern and lightweight direct connect client with a friendly ncurses interface";
