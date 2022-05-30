@@ -1,27 +1,27 @@
-From: "klemensn" <klemensn@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftrace: Avoid manual page conflicts with bcc
-Date: Mon, 30 May 2022 02:22:03 +0000
-Message-ID: <174654.rc884373517@nixpkgs.nixlore.dev>
-In-Reply-To: <174654.rc884369352@nixpkgs.nixlore.dev>
-References: <174654@nixpkgs.nixlore.dev> <174654.rc884369352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xkcd-font: fix build
+Date: Mon, 30 May 2022 03:13:28 +0000
+Message-ID: <174776.rc884388927@nixpkgs.nixlore.dev>
+In-Reply-To: <174776.patch.05e4997ae977@nixpkgs.nixlore.dev>
+References: <174776@nixpkgs.nixlore.dev> <174776.patch.05e4997ae977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174654#discussion_r884373517
-X-GitHub-Login: klemensn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174776#discussion_r884388927
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/bpftrace/default.nix b/pkgs/os-specific/linux/bpftrace/default.nix
-> @@ -4,12 +4,20 @@
+> diff --git a/pkgs/data/fonts/xkcd-font/default.nix b/pkgs/data/fonts/xkcd-font/default.nix
+> @@ -11,11 +11,22 @@ in fetchFromGitHub {
 > [...]
->    version = "0.14.1";
->  
-> +  # Rename *.8 to *.bt.8 to avoid conflicts with original bcc programs
-> +  # Cherry-picked from merged PR, remove this hook on next update
-> +  # https://github.com/iovisor/bpftrace/pull/2242
-> +  postUnpack = ''
-> +    ${util-linux}/bin/rename .8 .bt.8 "$sourceRoot"/man/man8/*.8
-> +  '';
+>    postFetch = ''
+> -    tar xf $downloadedFile --strip=1
+> +    pushd $out
+> +
+>      install -Dm444 -t $out/share/fonts/opentype/ xkcd/build/xkcd.otf
+>      install -Dm444 -t $out/share/fonts/truetype/ xkcd-script/font/xkcd-script.ttf
+> +
+> +    # remove unrelated files
 
-I suppose we could, but this is shorter, simpler and clearer, imho.
+I came up with a shorter way of doing this https://github.com/NixOS/nixpkgs/pull/175381/files#diff-065071edaa386151863b7c71f585da7d8d1d15f9bd21a65a9f1cbb4ccdcde26aR13
