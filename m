@@ -1,31 +1,30 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] dmd: mark broken
-Date: Mon, 30 May 2022 20:41:36 +0000
-Message-ID: <175520.patch.420dff0747ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] libdynd: mark broken for x86_64
+Date: Mon, 30 May 2022 20:41:37 +0000
+Message-ID: <175520.patch.65c7b6b2f7ec@nixpkgs.nixlore.dev>
 In-Reply-To: <175520@nixpkgs.nixlore.dev>
 References: <175520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175520/commits/420dff0747aeba019a1deb06b016e1a337c584f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175520/commits/65c7b6b2f7ece802f916cd17421fd6d04da5a696
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/dmd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/libdynd/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/compilers/dmd/default.nix b/pkgs/development/compilers/dmd/default.nix
-index 74bf64b2edbd..0885db8ffd63 100644
---- a/pkgs/development/compilers/dmd/default.nix
-+++ b/pkgs/development/compilers/dmd/default.nix
-@@ -173,7 +173,7 @@ stdenv.mkDerivation rec {
-   '';
+diff --git a/pkgs/development/libraries/libdynd/default.nix b/pkgs/development/libraries/libdynd/default.nix
+index b418279e477b..a00db0a49812 100644
+--- a/pkgs/development/libraries/libdynd/default.nix
++++ b/pkgs/development/libraries/libdynd/default.nix
+@@ -31,6 +31,7 @@ stdenv.mkDerivation rec {
+   outputDoc = "dev";
  
    meta = with lib; {
--    broken = stdenv.isDarwin;
-+    broken = true;
-     description = "Official reference compiler for the D language";
-     homepage = "https://dlang.org/";
-     # Everything is now Boost licensed, even the backend.
++    broken = stdenv.isx86_64;
+     description = "C++ dynamic ndarray library, with Python exposure";
+     homepage = "http://libdynd.org";
+     license = licenses.bsd2;
