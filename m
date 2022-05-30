@@ -1,71 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "starcraft66" <starcraft66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.webtest-aiohttp: remove superflouses inputs
-Date: Mon, 30 May 2022 22:43:58 +0000
-Message-ID: <175538.patch.b787f238f4d0@nixpkgs.nixlore.dev>
-In-Reply-To: <175538@nixpkgs.nixlore.dev>
-References: <175538@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kustomize-sops: rename exec plugin to ksops
+Date: Mon, 30 May 2022 22:44:00 +0000
+Message-ID: <175539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175538/commits/b787f238f4d091a083cb3600db81f763fa27c8c5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175539
+X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../webtest-aiohttp/default.nix               | 30 ++++++++++++++-----
- 1 file changed, 23 insertions(+), 7 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/webtest-aiohttp/default.nix b/pkgs/development/python-modules/webtest-aiohttp/default.nix
-index 7c6e3589600d..c1ae249c87eb 100644
---- a/pkgs/development/python-modules/webtest-aiohttp/default.nix
-+++ b/pkgs/development/python-modules/webtest-aiohttp/default.nix
-@@ -1,25 +1,41 @@
--{ buildPythonPackage, fetchFromGitHub, lib, isPy27, webtest, invoke, flake8
--, aiohttp, pytest-aiohttp, pytestCheckHook }:
-+{ lib
-+, aiohttp
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytest-aiohttp
-+, pytestCheckHook
-+, pythonOlder
-+, webtest
-+}:
- 
- buildPythonPackage rec {
-   pname = "webtest-aiohttp";
-   version = "2.0.0";
--  disabled = isPy27;
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "sloria";
-     repo = pname;
-     rev = version;
--    sha256 = "1apr1x0wmnc6l8wv67z4dp00fiiygda6rwpxlspfk7nk9zz37q2j";
-+    sha256 = "sha256-UuAz/k/Tnumupv3ybFR7PkYHwG3kH7M5oobZykEP+ao=";
-   };
- 
-+  propagatedBuildInputs = [
-+    webtest
-+  ];
-+
-+  checkInputs = [
-+    aiohttp
-+    pytest-aiohttp
-+    pytestCheckHook
-+  ];
-+
-   pythonImportsCheck = [
-     "webtest_aiohttp"
-   ];
- 
--  propagatedBuildInputs = [ webtest ];
--  checkInputs = [ invoke flake8 aiohttp pytest-aiohttp pytestCheckHook ];
--
-   meta = with lib; {
-     description = "Provides integration of WebTest with aiohttp.web applications";
-     homepage = "https://github.com/sloria/webtest-aiohttp";
+Addresses https://github.com/NixOS/nixpkgs/issues/175515
+
+Renames exec plugin from `ksops-exec` to `ksops` like it was done upstream in v3.
+Creates a symlink from `ksops-exec` to `ksops` for the sake of backwards compatibility.
+```
+/nix/store/5kkrsfvl5pp1cgk0mw1mp7smq1pr011c-kustomize-sops-3.0.2/
+└── lib/
+   └── viaduct.ai/
+      └── v1/
+         ├── ksops/
+         │  └── ksops*
+         └── ksops-exec/
+            └── ksops-exec -> ../ksops/ksops*
+```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175539
+base-commit: facee525a19ab06e5de171d8566baa1a7e3af6d8
