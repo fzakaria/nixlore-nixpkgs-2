@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] airgeddon: init at 11.01
-Date: Mon, 30 May 2022 21:38:01 +0000
-Message-ID: <173885.r989690384@nixpkgs.nixlore.dev>
-In-Reply-To: <173885@nixpkgs.nixlore.dev>
-References: <173885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Plasma 5.25
+Date: Mon, 30 May 2022 21:44:35 +0000
+Message-ID: <173794.rc885087886@nixpkgs.nixlore.dev>
+In-Reply-To: <173794.rc883753000@nixpkgs.nixlore.dev>
+References: <173794@nixpkgs.nixlore.dev> <173794.rc883753000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173885#pullrequestreview-989690384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173794#discussion_r885087886
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/desktops/plasma-5/kwin/default.nix b/pkgs/desktops/plasma-5/kwin/default.nix
+> @@ -23,18 +25,24 @@ mkDerivation {
+> [...]
+>      plasma-framework libqaccessibilityclient
+>  
+>    ];
+>    outputs = [ "out" "dev" ];
+> +
+> +  postPatch = ''
+> +    patchShebangs src/effects/strip-effect-metadata.py
+> +  '';
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+👍🏼
