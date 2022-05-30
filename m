@@ -1,20 +1,25 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btcpayserver: 1.5.3 -> 1.5.4
-Date: Mon, 30 May 2022 22:44:28 +0000
-Message-ID: <175485.r989706655@nixpkgs.nixlore.dev>
-In-Reply-To: <175485@nixpkgs.nixlore.dev>
-References: <175485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.webtest-aiohttp: remove superflouses inputs
+Date: Mon, 30 May 2022 22:50:41 +0000
+Message-ID: <175538.c1141523961@nixpkgs.nixlore.dev>
+In-Reply-To: <175538@nixpkgs.nixlore.dev>
+References: <175538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175485#pullrequestreview-989706655
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175538#issuecomment-1141523961
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 175538` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] `refetch=1 pkgs/applications/blockchains/btcpayserver/update.sh` produces the same content as this PR.
-- [x] The package builds and the [nix-bitcoin VM test](https://gist.github.com/a8f948d940910e04e6458391b0f54c13) succeeds.
+  7 packages built:
 
-Reviewed-by: erikarvstedt <erikarvstedt@users.noreply.github.com>
+- python310Packages.aiohttp-apispec
+- python310Packages.webargs
+- python310Packages.webtest-aiohttp
+- python39Packages.aiohttp-apispec
+- python39Packages.webargs
+- python39Packages.webtest-aiohttp
+- tribler
