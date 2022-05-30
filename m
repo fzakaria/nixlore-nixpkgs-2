@@ -1,12 +1,10 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typespeed: add -fcommon workaround
-Date: Mon, 30 May 2022 05:57:48 +0000
-Message-ID: <175431.patch.a59257a77103@nixpkgs.nixlore.dev>
-In-Reply-To: <175431@nixpkgs.nixlore.dev>
-References: <175431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ucarp: add -fcommon workaround
+Date: Mon, 30 May 2022 06:02:21 +0000
+Message-ID: <175432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175431/commits/a59257a7710340d9e583ef484249e75098dbd489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175432
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,26 +13,33 @@ Content-Transfer-Encoding: 8bit
 Workaround build failure on -fno-common toolchains like upstream
 gcc-10. Otherwise build fails as:
 
-    ld: typespeed-typespeed.o:/build/typespeed-0.6.5/src/typespeed.h:69: multiple definition of
-      `opt'; typespeed-file.o:/build/typespeed-0.6.5/src/typespeed.h:69: first defined here
----
- pkgs/games/typespeed/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+    ld: daemonize.o:/build/ucarp-1.5.2/src/ip_carp.h:73: multiple definition of
+      `__packed'; ucarp.o:/build/ucarp-1.5.2/src/ip_carp.h:73: first defined here
 
-diff --git a/pkgs/games/typespeed/default.nix b/pkgs/games/typespeed/default.nix
-index 1581ab138945..0c2d928dd5ea 100644
---- a/pkgs/games/typespeed/default.nix
-+++ b/pkgs/games/typespeed/default.nix
-@@ -11,6 +11,12 @@ stdenv.mkDerivation rec {
- 
-   patches = [ ./typespeed-config-in-home.patch ];
- 
-+  # Workaround build failure on -fno-common toolchains like upstream
-+  # gcc-10. Otherwise build fails as:
-+  #   ld: typespeed-typespeed.o:/build/typespeed-0.6.5/src/typespeed.h:69: multiple definition of
-+  #     `opt'; typespeed-file.o:/build/typespeed-0.6.5/src/typespeed.h:69: first defined here
-+  NIX_CFLAGS_COMPILE = "-fcommon";
-+
-   configureFlags = [ "--datadir=\${out}/share/" ];
-   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
- 
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175432
+base-commit: a3e6348d2c68103b0c96e35b3d94c4ea0e6f9e50
