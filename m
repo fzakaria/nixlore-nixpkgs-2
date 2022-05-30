@@ -1,17 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] vimPlugins.cmp-*: Init
-Date: Mon, 30 May 2022 18:29:17 +0000
-Message-ID: <172862.c1141402074@nixpkgs.nixlore.dev>
-In-Reply-To: <172862@nixpkgs.nixlore.dev>
-References: <172862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeWrapper,makeBinaryWrapper: implement `--append-flags`
+Date: Mon, 30 May 2022 20:24:38 +0000
+Message-ID: <172769.c1141458252@nixpkgs.nixlore.dev>
+In-Reply-To: <172769@nixpkgs.nixlore.dev>
+References: <172769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172862#issuecomment-1141402074
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172769#issuecomment-1141458252
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> are the fuzzy-nvim/nvim-snippy necessary for the other plugins ?
-
-Yes. There is an fuzzy-nvim integration plugin as well as an nvim-snippy integration plugin for cmp.
+Looks the same as #131170.
