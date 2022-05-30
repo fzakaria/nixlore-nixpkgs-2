@@ -1,38 +1,31 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/43] pqrs: mark broken
-Date: Mon, 30 May 2022 12:21:19 +0000
-Message-ID: <175472.patch.da3b873b792e@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/43] libresprite: mark broken on darwin
+Date: Mon, 30 May 2022 12:21:20 +0000
+Message-ID: <175472.patch.8d86a47ea16d@nixpkgs.nixlore.dev>
 In-Reply-To: <175472@nixpkgs.nixlore.dev>
 References: <175472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175472/commits/da3b873b792e4461ebde85d88dae6e41a440fa66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175472/commits/8d86a47ea16decd09f54298ac38879e3dd4af8e9
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit edde4da42e7e00fd07dc84d7d6cc34d26ebbb1fd)
+(cherry picked from commit da846421fc1ee9257871f65998358e23b923113d)
 ---
- pkgs/development/tools/pqrs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/libresprite/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/pqrs/default.nix b/pkgs/development/tools/pqrs/default.nix
-index 8ae5fd6450f0..8740dc700421 100644
---- a/pkgs/development/tools/pqrs/default.nix
-+++ b/pkgs/development/tools/pqrs/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, rustPlatform, fetchFromGitHub }:
-+{ lib, rustPlatform, fetchFromGitHub }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "pqrs";
-@@ -14,7 +14,7 @@ rustPlatform.buildRustPackage rec {
-   cargoSha256 = "0mjwazsnryhlfyzcik8052q0imz5f104x86k6b5rncbbbjaj17q1";
- 
-   meta = with lib; {
--    broken = stdenv.isDarwin;
-+    broken = true; # since 2021-07-05 on hydra
-     description = "CLI tool to inspect Parquet files";
-     homepage = "https://github.com/manojkarthick/pqrs";
-     license = with licenses; [ mit /* or */ asl20 ];
+diff --git a/pkgs/applications/editors/libresprite/default.nix b/pkgs/applications/editors/libresprite/default.nix
+index 18fbf566876c..cc9da53f2b67 100644
+--- a/pkgs/applications/editors/libresprite/default.nix
++++ b/pkgs/applications/editors/libresprite/default.nix
+@@ -106,6 +106,6 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ fgaz ];
+     platforms = platforms.all;
+     # https://github.com/LibreSprite/LibreSprite/issues/308
+-    broken = stdenv.isDarwin && stdenv.isAarch64;
++    broken = stdenv.isDarwin;
+   };
+ }
