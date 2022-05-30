@@ -1,15 +1,17 @@
-From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] authy: 2.1.0 -> 2.2.0
-Date: Mon, 30 May 2022 08:48:57 +0000
-Message-ID: <175206.c1140881428@nixpkgs.nixlore.dev>
-In-Reply-To: <175206@nixpkgs.nixlore.dev>
-References: <175206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vmware-guest: Remove the video driver
+Date: Mon, 30 May 2022 08:55:50 +0000
+Message-ID: <175445.r989015795@nixpkgs.nixlore.dev>
+In-Reply-To: <175445@nixpkgs.nixlore.dev>
+References: <175445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175206#issuecomment-1140881428
-X-GitHub-Login: iAmMrinal0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175445#pullrequestreview-989015795
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package builds, works, and is the version it's updated to.
+Changes requested.
+
+Doesn't work, need more testing.
