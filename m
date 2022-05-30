@@ -1,31 +1,52 @@
 From: "fedx-sudo" <fedx-sudo@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pypsrp: init at 0.1.8
-Date: Mon, 30 May 2022 18:13:46 +0000
-Message-ID: <175505.patch.33917e55af3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] (WIP DO NOT MERGE) zrythm 1.0.0-alpha.28.1.3 -> 1.0.0.beta.2.0
+Date: Mon, 30 May 2022 18:13:47 +0000
+Message-ID: <175505.patch.b08596e859c6@nixpkgs.nixlore.dev>
 In-Reply-To: <175505@nixpkgs.nixlore.dev>
 References: <175505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175505/commits/33917e55af3ba58f0d109a3c8bcbaaf519d612b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175505/commits/b08596e859c67b7fb52f0a2f2f4f644e4427f014
 X-GitHub-Login: FedX-sudo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/audio/zrythm/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1132b6a8e6e6..fcaccdbb5421 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6392,6 +6392,8 @@ in {
+diff --git a/pkgs/applications/audio/zrythm/default.nix b/pkgs/applications/audio/zrythm/default.nix
+index 0609438b0534..f3a58bb8c9ab 100644
+--- a/pkgs/applications/audio/zrythm/default.nix
++++ b/pkgs/applications/audio/zrythm/default.nix
+@@ -58,17 +58,18 @@
+ , zstd
+ , libadwaita
+ , sassc
++, boost
+ }:
  
-   pyprecice = callPackage ../development/python-modules/pyprecice { };
+ stdenv.mkDerivation rec {
+   pname = "zrythm";
+-  version = "1.0.0-alpha.28.1.3";
++  version = "1.0.0-beta.2.0";
  
-+  pypsrp = callPackage ../development/python-modules/pypsrp { };
-+
-   phonopy = callPackage ../development/python-modules/phonopy { };
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-ERE7I6E3+RmmpnZEtcJL/1v9a37IwFauVsbJvI9gsRQ=";
++    sha256 = "sha256-wYT/3R7XRZYUpx+qNc0iWfBPISYLGiZ6GpqqvsiYP10=";
+   };
  
-   phpserialize = callPackage ../development/python-modules/phpserialize { };
+   nativeBuildInputs = [
+@@ -132,6 +133,8 @@ stdenv.mkDerivation rec {
+     zstd
+     libadwaita
+     sassc
++    libadwaita
++    boost
+   ];
+ 
+   mesonFlags = [
