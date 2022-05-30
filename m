@@ -1,17 +1,22 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] procs: unbreak on darwin
-Date: Mon, 30 May 2022 16:02:27 +0000
-Message-ID: <175471.c1141309152@nixpkgs.nixlore.dev>
-In-Reply-To: <175471@nixpkgs.nixlore.dev>
-References: <175471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] framesh: init at 0.5.0-beta.20
+Date: Mon, 30 May 2022 16:02:35 +0000
+Message-ID: <175379.rc884961056@nixpkgs.nixlore.dev>
+In-Reply-To: <175379@nixpkgs.nixlore.dev>
+References: <175379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175471#issuecomment-1141309152
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175379#discussion_r884961056
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't have access to an x86_64-darwin machine
+> diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+> @@ -2688,6 +2688,12 @@ cp /var/lib/redis/dump.rdb &quot;/var/lib/redis-mastodon/dump.rdb&quot;
+>            enabled.
+>          </para>
+>        </listitem>
+> +      <listitem>
 
-You don't need a x86_64-darwin machine, you can override system via `--option system x86_64-darwin` (works both for nix-shell and nix-build).
+Should probably go into the 22.11 release notes now, if at all.
