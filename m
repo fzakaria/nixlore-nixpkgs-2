@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] wiki-js: 2.5.282 -> 2.5.283
-Date: Mon, 30 May 2022 13:52:06 +0000
-Message-ID: <175167.merged.1653918726@nixpkgs.nixlore.dev>
-In-Reply-To: <175167@nixpkgs.nixlore.dev>
-References: <175167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libportal/libqalculate: Unbreak
+Date: Mon, 30 May 2022 13:53:07 +0000
+Message-ID: <175480.r989387463@nixpkgs.nixlore.dev>
+In-Reply-To: <175480@nixpkgs.nixlore.dev>
+References: <175480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175167
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175480#pullrequestreview-989387463
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 39945562539b572eb43915992ef82f46a7176364.
+Approved.
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
