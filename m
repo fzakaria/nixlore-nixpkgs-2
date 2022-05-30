@@ -1,31 +1,29 @@
 From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/doc: improve install instructions
-Date: Mon, 30 May 2022 01:07:09 +0000
-Message-ID: <175128.rc884354181@nixpkgs.nixlore.dev>
-In-Reply-To: <175128.rc884327144@nixpkgs.nixlore.dev>
-References: <175128@nixpkgs.nixlore.dev> <175128.rc884327144@nixpkgs.nixlore.dev>
+Date: Mon, 30 May 2022 01:08:49 +0000
+Message-ID: <175128.rc884354576@nixpkgs.nixlore.dev>
+In-Reply-To: <175128.rc884327182@nixpkgs.nixlore.dev>
+References: <175128@nixpkgs.nixlore.dev> <175128.rc884327182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175128#discussion_r884354181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175128#discussion_r884354576
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/installing-usb.section.md b/nixos/doc/manual/installation/installing-usb.section.md
-> @@ -1,31 +1,54 @@
+> diff --git a/doc/build-aux/pandoc-filters/docbook-writer/html-elements.lua b/doc/build-aux/pandoc-filters/docbook-writer/html-elements.lua
+> @@ -0,0 +1,11 @@
 > [...]
-> +Etcher is a popular and user-friendly tool. It works on Linux, Windows and macOS.
 > +
-> +Download it from [balena.io](https://www.balena.io/etcher/), start the program,
-> +select the downloaded NixOS ISO, then select the USB flash drive and flash it.
-> +
-> +::: {.warning}
-> +Etcher reports errors and usage statistics by default, which can be disabled in
-> +the settings. Some users might not like that.
+> +function RawInline(elem)
+> +  if elem.format == 'html' and elem.text == '`' then
+> +    return pandoc.RawInline('docbook', '<keycap>')
+> +  elseif elem.format == 'html' and elem.text == '`' then
+> +    return pandoc.RawInline('docbook', '</keycap>')
+> +  end
+> +end
 
-I thought it might be relevant to note that there are people criticizing Etcher because of that. Some call it "spyware", even tho it does not collect personal data.
+@jtojnar contributed it in https://github.com/davidak/nixpkgs/pull/1 :)
 
-That's why i also list an alternative, which is sadly less user-friendly, because it has many versions to choose from (4 per arch).
-
-i remove the sentence because it's quite opinionated
+i hope merging this PR does not take too long
