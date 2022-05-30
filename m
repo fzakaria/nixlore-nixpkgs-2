@@ -1,30 +1,30 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] nanodbc: mark broken
-Date: Mon, 30 May 2022 20:41:40 +0000
-Message-ID: <175520.patch.f349135b8324@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] flwrap: mark broken for x86_64
+Date: Mon, 30 May 2022 20:41:41 +0000
+Message-ID: <175520.patch.0e637e570377@nixpkgs.nixlore.dev>
 In-Reply-To: <175520@nixpkgs.nixlore.dev>
 References: <175520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175520/commits/f349135b83242a1f77628eacd15a003fb475d495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175520/commits/0e637e5703772596de3dc7a5ad2851b2e30ef54a
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/nanodbc/default.nix | 1 +
+ pkgs/applications/radio/flwrap/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/nanodbc/default.nix b/pkgs/development/libraries/nanodbc/default.nix
-index 64f362e35202..083e5a1fa005 100644
---- a/pkgs/development/libraries/nanodbc/default.nix
-+++ b/pkgs/development/libraries/nanodbc/default.nix
-@@ -30,6 +30,7 @@ stdenv.mkDerivation rec {
-   '' else "";
+diff --git a/pkgs/applications/radio/flwrap/default.nix b/pkgs/applications/radio/flwrap/default.nix
+index 7471d6676ed2..16c4307df947 100644
+--- a/pkgs/applications/radio/flwrap/default.nix
++++ b/pkgs/applications/radio/flwrap/default.nix
+@@ -25,6 +25,7 @@ stdenv.mkDerivation rec {
+   ];
  
-   meta = with lib; {
-+    broken = true;
-     homepage = "https://github.com/nanodbc/nanodbc";
-     changelog = "https://github.com/nanodbc/nanodbc/raw/v${version}/CHANGELOG.md";
-     description = "Small C++ wrapper for the native C ODBC API";
+   meta = {
++    broken = stdenv.isx86_64;
+     description = "Digital modem file transfer program";
+     homepage = "https://sourceforge.net/projects/fldigi/";
+     license = lib.licenses.gpl3Plus;
