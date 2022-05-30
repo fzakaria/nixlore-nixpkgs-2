@@ -1,30 +1,22 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] dd-agent: remove backport ipaddress
-Date: Mon, 30 May 2022 03:55:48 +0000
-Message-ID: <175407.patch.b134a28381d1@nixpkgs.nixlore.dev>
-In-Reply-To: <175407@nixpkgs.nixlore.dev>
-References: <175407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] terraform-providers: update 2022-05-30
+Date: Mon, 30 May 2022 03:55:54 +0000
+Message-ID: <175408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175407/commits/b134a28381d140eb2f43928cef2022199ae8c1d7
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175408
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dd-agent/5.nix | 1 -
- 1 file changed, 1 deletion(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/tools/networking/dd-agent/5.nix b/pkgs/tools/networking/dd-agent/5.nix
-index 744fd482ab18..57ab6ed97b90 100644
---- a/pkgs/tools/networking/dd-agent/5.nix
-+++ b/pkgs/tools/networking/dd-agent/5.nix
-@@ -18,7 +18,6 @@ let
-           six
-           requests
-           websocket-client
--          ipaddress
-           docker_pycreds
-           uptime
-         ] ++ lib.optionals (self.pythonOlder "3.7") [ backports_ssl_match_hostname ];
+Check that all providers build with:
+```
+@ofborg build terraform-full
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175408
+base-commit: eee2bff922477148607cb5861dee8ebae0ae778e
