@@ -1,13 +1,13 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/doc: improve install instructions
-Date: Mon, 30 May 2022 12:34:05 +0000
-Message-ID: <175128.rc884784036@nixpkgs.nixlore.dev>
+Date: Mon, 30 May 2022 14:32:08 +0000
+Message-ID: <175128.rc884890669@nixpkgs.nixlore.dev>
 In-Reply-To: <175128.rc884435778@nixpkgs.nixlore.dev>
 References: <175128@nixpkgs.nixlore.dev> <175128.rc884435778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175128#discussion_r884784036
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175128#discussion_r884890669
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +sudo umount /dev/sdX*
 > +sudo dd if=<path-to-image> of=/dev/sdX bs=4M
 
-the use of such parameters was criticized by @samueldr in https://github.com/NixOS/nixpkgs/pull/175128#discussion_r884184464
+FWIW Busybox's `dd` supports `conv=fsync` but not `oflag`.
 
-the function seem useful, but is it also supported by all linux distributions?
+Would a standalone `sync` command suffice?
