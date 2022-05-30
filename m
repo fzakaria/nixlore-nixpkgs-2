@@ -1,37 +1,39 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fancy-motd: unstable-2021-07-15 -> unstable-2022-06-06
-Date: Mon, 30 May 2022 17:32:04 +0000
-Message-ID: <175497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fancy-motd: unstable-2021-07-15 -> unstable-2022-06-06
+Date: Mon, 30 May 2022 17:32:05 +0000
+Message-ID: <175497.patch.43629f3d2e57@nixpkgs.nixlore.dev>
+In-Reply-To: <175497@nixpkgs.nixlore.dev>
+References: <175497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175497/commits/43629f3d2e57da46b403b681909c324a7614aa1d
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175497
-base-commit: 628a0c1e2412ec4218d058df4300d155b8105aae
+ pkgs/tools/system/fancy-motd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/system/fancy-motd/default.nix b/pkgs/tools/system/fancy-motd/default.nix
+index e8f21c6fbd31..f2ac62f2874a 100644
+--- a/pkgs/tools/system/fancy-motd/default.nix
++++ b/pkgs/tools/system/fancy-motd/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fancy-motd";
+-  version = "unstable-2021-07-15";
++  version = "unstable-2022-06-06";
+ 
+   src = fetchFromGitHub {
+     owner = "bcyran";
+     repo = pname;
+-    rev = "e8d2d2602d9b9fbc132ddc4f9fbf22428d715721";
+-    sha256 = "10fxr1grsiwvdc5m2wd4n51lvz0zd4sldg9rzviaim18nw68gdq3";
++    rev = "812c58f04f65053271f866f3797baa2eba7324f5";
++    sha256 = "sha256-O/euB63Dyj+NyfZK42egSEYwZhL8B0jCxSSDYoT4cpo=";
+   };
+ 
+   buildInputs = [ bc curl figlet fortune gawk iproute2 ];
