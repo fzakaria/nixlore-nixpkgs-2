@@ -1,27 +1,22 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scala-cli: 0.1.5 -> 0.1.6, add updater script
-Date: Mon, 30 May 2022 21:26:23 +0000
-Message-ID: <175496.rc885083179@nixpkgs.nixlore.dev>
-In-Reply-To: <175496.rc885036384@nixpkgs.nixlore.dev>
-References: <175496@nixpkgs.nixlore.dev> <175496.rc885036384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.unstable: pre20220512 -> pre20220530
+Date: Mon, 30 May 2022 21:28:36 +0000
+Message-ID: <175492.rc885083779@nixpkgs.nixlore.dev>
+In-Reply-To: <175492.rc885039979@nixpkgs.nixlore.dev>
+References: <175492@nixpkgs.nixlore.dev> <175492.rc885039979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175496#discussion_r885083179
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175492#discussion_r885083779
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/scala-cli/update.nix b/pkgs/development/tools/build-managers/scala-cli/update.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    platform_assets+=($asset_object)
-> +  done
-> +
-> +  printf '%s\n' "''${platform_assets[@]}" | \
-> +    jq -s "map ( { (.platform): . | del(.platform) }) | add" | \
-> +    jq --arg version $latest_version \
-> +      '{ version: $version, assets: . }' > $sources_json
-> +''
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -87,14 +87,15 @@ in lib.makeExtensible (self: {
+>  
+>    stable = self.nix_2_8;
+>  
+> +  # remember to backport updates to the stable branch!
 
-well I think running a plain shell script is a bit simpler. also I assume this script is not really useful outside of nixpkgs maintenance. But there are no rules for this as far as I know. You can keep this as is. I would personally create shell script that is using nix-shell myself but ultimately you'll be one working with this not me.
+For unstable it might make sense?
