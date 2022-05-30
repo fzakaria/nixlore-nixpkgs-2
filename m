@@ -1,51 +1,15 @@
-From: "Dominique Martinet" <asmadeus@codewreck.org>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libbpf: 0.7.0 -> 0.8.0
-Date: Mon, 30 May 2022 11:43:39 +0000
-Message-ID: <175467.patch.9f75123e0065@nixpkgs.nixlore.dev>
-In-Reply-To: <175467@nixpkgs.nixlore.dev>
-References: <175467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-tools: 1.24.1 -> 1.24.2
+Date: Mon, 30 May 2022 11:45:01 +0000
+Message-ID: <175459.merged.1653911101@nixpkgs.nixlore.dev>
+In-Reply-To: <175459@nixpkgs.nixlore.dev>
+References: <175459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175467/commits/9f75123e00657d28e617d41c17280740bf08877a
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175459
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/libbpf/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/libbpf/default.nix b/pkgs/os-specific/linux/libbpf/default.nix
-index cb2f4611fde0..e9b04ff64181 100644
---- a/pkgs/os-specific/linux/libbpf/default.nix
-+++ b/pkgs/os-specific/linux/libbpf/default.nix
-@@ -1,6 +1,5 @@
- { fetchFromGitHub
--, fetchpatch
--, libelf
-+, elfutils
- , pkg-config
- , stdenv
- , zlib
-@@ -10,17 +9,17 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libbpf";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "libbpf";
-     repo = "libbpf";
-     rev = "v${version}";
--    sha256 = "sha256-NFVJ8JquWVzu+QoaaOMzhnu6/IqdP1FPhtJFidXA4L4=";
-+    sha256 = "sha256-D2ASqSZFNShCdRCH8LDocLP/O4sME9nT73rk1KsJeJE=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ libelf zlib ];
-+  buildInputs = [ elfutils zlib ];
- 
-   enableParallelBuilding = true;
-   makeFlags = [ "PREFIX=$(out)" "-C src" ];
+Merged into master as 90ce1f86b9bec2f468fd82316d12b1f9d24397d7.
