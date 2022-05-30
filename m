@@ -1,29 +1,15 @@
 From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/doc: improve install instructions
-Date: Mon, 30 May 2022 04:25:16 +0000
-Message-ID: <175128.rc884408566@nixpkgs.nixlore.dev>
-In-Reply-To: <175128.rc884383847@nixpkgs.nixlore.dev>
-References: <175128@nixpkgs.nixlore.dev> <175128.rc884383847@nixpkgs.nixlore.dev>
+Date: Mon, 30 May 2022 05:00:14 +0000
+Message-ID: <175128.c1140698768@nixpkgs.nixlore.dev>
+In-Reply-To: <175128@nixpkgs.nixlore.dev>
+References: <175128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175128#discussion_r884408566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175128#issuecomment-1140698768
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
-> @@ -1,30 +1,142 @@
-> [...]
-> +8.   Check the choices you made in the "Summary" and click "Install".
-> +
-> +     ::: {.note}
-> +     The installation takes about 15 minutes. The time varies based on the
-> +     selected desktop environment, internet connection speed and disk write speed.
-> +     :::
-> +
-> +9.  When the install is complete, reboot into your new system!
-
-that works, thanks
-
-i left it out because it should not not boot from usb again, but it is more elegant to close with this
+@dotlambda thanks for your review!
