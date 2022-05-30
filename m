@@ -1,17 +1,15 @@
-From: "booklearner" <booklearner@users.noreply.github.com>
+From: "notfed" <notfed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.menhir:_20211128_=E2=86=92_202202?= =?utf-8?q?10?=
-Date: Mon, 30 May 2022 00:34:38 +0000
-Message-ID: <175292.r988685349@nixpkgs.nixlore.dev>
-In-Reply-To: <175292@nixpkgs.nixlore.dev>
-References: <175292@nixpkgs.nixlore.dev>
+Subject: Re: QEMU package is missing support for JACK
+Date: Mon, 30 May 2022 00:54:28 +0000
+Message-ID: <175378.c1140566993@nixpkgs.nixlore.dev>
+In-Reply-To: <175378@nixpkgs.nixlore.dev>
+References: <175378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175292#pullrequestreview-988685349
-X-GitHub-Login: booklearner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175378#issuecomment-1140566993
+X-GitHub-Login: notfed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: booklearner <booklearner@users.noreply.github.com>
+Ok, I just realized this is now supported in `master`. (I was only looking at `21.11`.) Awesome! Closing...
