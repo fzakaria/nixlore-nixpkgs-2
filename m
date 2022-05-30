@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.celery: unmark as broken
-Date: Mon, 30 May 2022 21:55:34 +0000
-Message-ID: <175528.c1141498614@nixpkgs.nixlore.dev>
-In-Reply-To: <175528@nixpkgs.nixlore.dev>
-References: <175528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyramid_jinja2: disable failing tests
+Date: Mon, 30 May 2022 21:55:39 +0000
+Message-ID: <175525.c1141498643@nixpkgs.nixlore.dev>
+In-Reply-To: <175525@nixpkgs.nixlore.dev>
+References: <175525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175528#issuecomment-1141498614
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175525#issuecomment-1141498643
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we make this more reliable on hydra?
+Result of `nixpkgs-review pr 175525` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.cypherpunkpay
+- python310Packages.pyramid_jinja2
+- python39Packages.cypherpunkpay
+- python39Packages.pyramid_jinja2
