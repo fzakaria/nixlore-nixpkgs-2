@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.ua-parser: fix dependencies
-Date: Mon, 30 May 2022 03:08:31 +0000
-Message-ID: <175391.rc884387613@nixpkgs.nixlore.dev>
+Date: Mon, 30 May 2022 03:08:49 +0000
+Message-ID: <175391.rc884387721@nixpkgs.nixlore.dev>
 In-Reply-To: <175391.rc884386219@nixpkgs.nixlore.dev>
 References: <175391@nixpkgs.nixlore.dev> <175391.rc884386219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175391#discussion_r884387613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175391#discussion_r884387721
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -  buildInputs = [ pyyaml ];
 > +  propagatedBuildInputs = [ pyyaml ];
 
-It's used in `setup.py`, that why it should be in `nativeBuildInputs`.
+> That was great timing joy
+
+Just wait a little longer next time
