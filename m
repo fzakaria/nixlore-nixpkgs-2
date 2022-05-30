@@ -1,30 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.structlog: remove unused depedency, little cleanup
-Date: Mon, 30 May 2022 06:24:39 +0000
-Message-ID: <175389.r988835299@nixpkgs.nixlore.dev>
-In-Reply-To: <175389@nixpkgs.nixlore.dev>
-References: <175389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.hahomematic: 1.5.4 -> 1.6.1
+Date: Mon, 30 May 2022 06:28:00 +0000
+Message-ID: <175429.r988838066@nixpkgs.nixlore.dev>
+In-Reply-To: <175429@nixpkgs.nixlore.dev>
+References: <175429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175389#pullrequestreview-988835299
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175429#pullrequestreview-988838066
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Change looks good to me.
 
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/175389
-
-4 packages failed to build:
-python310Packages.graphite_api python310Packages.influxgraph python39Packages.graphite_api python39Packages.influxgraph
-
-8 packages built:
-haskellPackages.nvfetcher nvchecker nvfetcher python310Packages.elastic-apm python310Packages.nvchecker python310Packages.structlog python39Packages.elastic-apm python39Packages.structlog
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
