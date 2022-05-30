@@ -1,27 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] framesh: init at 0.5.0-beta.20
-Date: Mon, 30 May 2022 15:58:31 +0000
-Message-ID: <175379.rc884958476@nixpkgs.nixlore.dev>
-In-Reply-To: <175379.patch.d4c74ccf4c45@nixpkgs.nixlore.dev>
-References: <175379@nixpkgs.nixlore.dev> <175379.patch.d4c74ccf4c45@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pysvn: 1.9.12 -> 1.9.18
+Date: Mon, 30 May 2022 15:58:49 +0000
+Message-ID: <175235.rc884958643@nixpkgs.nixlore.dev>
+In-Reply-To: <175235.patch.b1baff69c8e1@nixpkgs.nixlore.dev>
+References: <175235@nixpkgs.nixlore.dev> <175235.patch.b1baff69c8e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175379#discussion_r884958476
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175235#discussion_r884958643
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/framesh/default.nix b/pkgs/applications/blockchains/framesh/default.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/development/python-modules/pysvn/default.nix b/pkgs/development/python-modules/pysvn/default.nix
+> @@ -19,20 +19,20 @@
 > [...]
-> +    $out/share/icons/hicolor/512x512/apps/frame.png
-> +    substituteInPlace $out/share/applications/frame.desktop \
-> +    --replace 'Exec=AppRun' 'Exec=${pname}'
-> +  '';
-> +
-> +  meta = {
-> +    mainProgram = "framesh";
-> +    description = "A native web3 interface, that lets you interact with dapps";
+>  
+>    buildInputs = [ bash subversion apr aprutil expat neon openssl ]
+>      ++ lib.optionals stdenv.isLinux [ e2fsprogs ]
+>      ++ lib.optionals stdenv.isDarwin [ gcc ];
+>  
+>    postPatch = ''
+> -    sed -i "117s|append(|insert(0, |" Tests/benchmark_diff.py
+> +    sed -i "118s|append(|insert(0, |" Tests/benchmark_diff.py
 
-Extra comma.
+This looks a bit brittle to me. Maybe we should switch to a patch to prevent silent breakages.
