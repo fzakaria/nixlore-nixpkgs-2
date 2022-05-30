@@ -1,22 +1,17 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "milibopp" <milibopp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: add withDefaultFonts argument
-Date: Mon, 30 May 2022 09:30:17 +0000
-Message-ID: <174950.rc884623095@nixpkgs.nixlore.dev>
-In-Reply-To: <174950.rc883996431@nixpkgs.nixlore.dev>
-References: <174950@nixpkgs.nixlore.dev> <174950.rc883996431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.types-dateutil: 2.8.16 -> 2.8.17
+Date: Mon, 30 May 2022 11:41:01 +0000
+Message-ID: <175006.r989221938@nixpkgs.nixlore.dev>
+In-Reply-To: <175006@nixpkgs.nixlore.dev>
+References: <175006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174950#discussion_r884623095
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175006#pullrequestreview-989221938
+X-GitHub-Login: milibopp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-> @@ -3,6 +3,7 @@
->  , glib, gtk3, gnome, gsettings-desktop-schemas, gn, fetchgit
->  , libva, pipewire, wayland
->  , gcc, nspr, nss, runCommand
-> +, fontconfig, roboto, twitter-color-emoji, makeFontsConf
+Approved.
 
-That's what I thought :) So basically the above approach doesn't work in general because you can't possibly list *all* available fonts.
+Reviewed-by: milibopp <milibopp@users.noreply.github.com>
