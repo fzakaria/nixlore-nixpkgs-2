@@ -1,12 +1,12 @@
 From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bpftrace: Avoid manual page conflicts with bcc
-Date: Mon, 30 May 2022 09:11:00 +0000
-Message-ID: <174654.rc884603925@nixpkgs.nixlore.dev>
-In-Reply-To: <174654.rc884369391@nixpkgs.nixlore.dev>
-References: <174654@nixpkgs.nixlore.dev> <174654.rc884369391@nixpkgs.nixlore.dev>
+Date: Mon, 30 May 2022 09:12:02 +0000
+Message-ID: <174654.rc884604930@nixpkgs.nixlore.dev>
+In-Reply-To: <174654.rc884369352@nixpkgs.nixlore.dev>
+References: <174654@nixpkgs.nixlore.dev> <174654.rc884369352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174654#discussion_r884603925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174654#discussion_r884604930
 X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/os-specific/linux/bpftrace/default.nix b/pkgs/os-specific/linux/bpftrace/default.nix
 > @@ -4,12 +4,20 @@
 > [...]
->    pname = "bpftrace";
 >    version = "0.14.1";
 >  
 > +  # Rename *.8 to *.bt.8 to avoid conflicts with original bcc programs
@@ -23,5 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +  # https://github.com/iovisor/bpftrace/pull/2242
 > +  postUnpack = ''
 > +    ${util-linux}/bin/rename .8 .bt.8 "$sourceRoot"/man/man8/*.8
+> +  '';
 
-Oh I see, thank make sense, thanks.
+Alright, I'll switch to `fetchpatch`, thanks.
