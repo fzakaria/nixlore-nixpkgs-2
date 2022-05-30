@@ -1,22 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/jellyfin: better defaults for hardware acceleration
-Date: Mon, 30 May 2022 07:16:22 +0000
-Message-ID: <175439.rc884494362@nixpkgs.nixlore.dev>
-In-Reply-To: <175439.rc884493604@nixpkgs.nixlore.dev>
-References: <175439@nixpkgs.nixlore.dev> <175439.rc884493604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.transformers: fix pytorch reference
+Date: Mon, 30 May 2022 07:17:00 +0000
+Message-ID: <175438.c1140789526@nixpkgs.nixlore.dev>
+In-Reply-To: <175438@nixpkgs.nixlore.dev>
+References: <175438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175439#discussion_r884494362
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175438#issuecomment-1140789526
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
-> @@ -64,14 +64,16 @@ in
->          AmbientCapabilities = "";
->          CapabilityBoundingSet = "";
->  
-> -        # ProtectClock= adds DeviceAllow=char-rtc r
+Result of `nixpkgs-review pr 175438` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I guess its not relevant anymore because we are already dropped ProtectClock before that.
+  4 packages built:
+
+- python310Packages.spacy-transformers
+- python310Packages.transformers
+- python39Packages.spacy-transformers
+- python39Packages.transformers
