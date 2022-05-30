@@ -1,42 +1,35 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.celery: unmark as broken
-Date: Mon, 30 May 2022 21:45:50 +0000
-Message-ID: <175528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.celery: skip hydra-failing tests on darwin
+Date: Mon, 30 May 2022 21:45:51 +0000
+Message-ID: <175528.patch.71c7efa38772@nixpkgs.nixlore.dev>
+In-Reply-To: <175528@nixpkgs.nixlore.dev>
+References: <175528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175528/commits/71c7efa3877218ea3cd6ed07f95e804dd10d7daf
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Mistakenly marked broken due to a spurious hydra failure.
-
-darwin-aarch64 build fixed by #175161
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+these tests cause darwin hydra to hit open file limits
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175528
-base-commit: 867b76b10740bc9b7d1d48790dc0c83ad8b1e9d4
+ pkgs/development/python-modules/celery/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
+index 9ebe30e2875d..50a4e4661caa 100644
+--- a/pkgs/development/python-modules/celery/default.nix
++++ b/pkgs/development/python-modules/celery/default.nix
+@@ -69,6 +69,11 @@ buildPythonPackage rec {
+   disabledTests = [
+     "msgpack"
+     "test_check_privileges_no_fchown"
++  ] ++ lib.optionals stdenv.isDarwin [
++    # too many open files on hydra
++    "test_cleanup"
++    "test_with_autoscaler_file_descriptor_safety"
++    "test_with_file_descriptor_safety"
+   ];
+ 
+   pythonImportsCheck = [
