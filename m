@@ -1,15 +1,19 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] partitionmanager: Wrap once
-Date: Mon, 30 May 2022 08:03:06 +0000
-Message-ID: <175380.r988940662@nixpkgs.nixlore.dev>
-In-Reply-To: <175380@nixpkgs.nixlore.dev>
-References: <175380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geomyidae: init at 0.50.1
+Date: Mon, 30 May 2022 08:04:58 +0000
+Message-ID: <175163.c1140834478@nixpkgs.nixlore.dev>
+In-Reply-To: <175163@nixpkgs.nixlore.dev>
+References: <175163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175380#pullrequestreview-988940662
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175163#issuecomment-1140834478
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 175163` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- geomyidae
