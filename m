@@ -1,31 +1,49 @@
-From: "michaelmouf" <99981438+michaelmouf@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix typo in compareLists docstring
-Date: Mon, 30 May 2022 10:17:35 +0000
-Message-ID: <175455.patch.b1aa4a7f2564@nixpkgs.nixlore.dev>
-In-Reply-To: <175455@nixpkgs.nixlore.dev>
-References: <175455@nixpkgs.nixlore.dev>
+Subject: regression: makeCWrapper: unknown argument
+Date: Mon, 30 May 2022 10:22:59 +0000
+Message-ID: <175456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175455/commits/b1aa4a7f2564156aaa256514f3498758bcbab7da
-X-GitHub-Login: mikaelibrahim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175456
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/lists.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
 
-diff --git a/lib/lists.nix b/lib/lists.nix
-index a030280c8dcc..36056e18065e 100644
---- a/lib/lists.nix
-+++ b/lib/lists.nix
-@@ -507,7 +507,7 @@ rec {
-        compareLists compare [ "a" ] []
-        => 1
-        compareLists compare [ "a" "b" ] [ "a" "c" ]
--       => 1
-+       => -1
-   */
-   compareLists = cmp: a: b:
-     if a == []
+Recently something changed/broke in the master of nixpkgs that's now causing previously succeeding builds fail with the following errors:
+```
+<stdin>: In function 'main':
+<stdin>:9:6: error: #error makeCWrapper: Unknown argument --suffix-each
+<stdin>:10:6: error: #error makeCWrapper: Unknown argument PATH
+<stdin>:11:6: error: #error makeCWrapper: Unknown argument :
+<stdin>:12:6: error: #error makeCWrapper: Unknown argument
+```
+### Steps To Reproduce
+
+nix-shell this:
+```
+let
+  pkgs = (import (builtins.fetchTarball
+  "https://github.com/NixOS/nixpkgs/archive/60a08714866da907bc9e63e49a157c8d20893520.tar.gz") {}).pkgs;
+  mach-nix = import (builtins.fetchGit {
+    url = "https://github.com/DavHau/mach-nix";
+    ref = "refs/tags/3.3.0";
+  }) { pkgs = pkgs; };
+in with pkgs; mkShell {
+  buildInputs = [
+    (mach-nix.mkPython {
+      requirements = ''
+        semver
+      '';
+    })
+  ];
+}
+```
+### Expected behavior
+
+It should continue working as it did before
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/175456
