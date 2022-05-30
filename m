@@ -1,16 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lua5_{2,4}: add patch for CVE-2022-28805
-Date: Mon, 30 May 2022 19:05:39 +0000
-Message-ID: <174094.c1141420132@nixpkgs.nixlore.dev>
-In-Reply-To: <174094@nixpkgs.nixlore.dev>
-References: <174094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pls: 4.0.3 -> 5.0.0
+Date: Mon, 30 May 2022 20:14:25 +0000
+Message-ID: <174515.c1141453583@nixpkgs.nixlore.dev>
+In-Reply-To: <174515@nixpkgs.nixlore.dev>
+References: <174515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174094#issuecomment-1141420132
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174515#issuecomment-1141453583
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Retargeted against staging, resolved conflicts.
-cc @NixOS/security-notifications
+@jonringer It seems the darwin checks aren't successful, with one skipped and one errored out on building twisted. Is this something I can fix? I don't have darwin nor do I know what the error means...
