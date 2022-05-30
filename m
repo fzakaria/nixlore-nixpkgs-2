@@ -1,17 +1,23 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python310Packages.ua-parser:_remove_unused_pyya?= =?utf-8?q?ml,_add_pythonImportsC=E2=80=A6?=
-Date: Mon, 30 May 2022 04:36:38 +0000
-Message-ID: <175397.r988771300@nixpkgs.nixlore.dev>
-In-Reply-To: <175397@nixpkgs.nixlore.dev>
-References: <175397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ua-parser: fix dependencies
+Date: Mon, 30 May 2022 04:37:32 +0000
+Message-ID: <175391.rc884412396@nixpkgs.nixlore.dev>
+In-Reply-To: <175391.rc884386219@nixpkgs.nixlore.dev>
+References: <175391@nixpkgs.nixlore.dev> <175391.rc884386219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175397#pullrequestreview-988771300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175391#discussion_r884412396
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/ua-parser/default.nix b/pkgs/development/python-modules/ua-parser/default.nix
+> @@ -9,7 +9,7 @@ buildPythonPackage rec {
+>      sha256 = "0csh307zfz666kkk5idrw3crj1x8q8vsqgwqil0r1n1hs4p7ica7";
+>    };
+>  
+> -  buildInputs = [ pyyaml ];
+> +  propagatedBuildInputs = [ pyyaml ];
 
-rebase
+The only reason it works without PyYAML is that the sdist includes `_regexes.py`.
