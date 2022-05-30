@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.packaging: add disabled
-Date: Mon, 30 May 2022 03:21:19 +0000
-Message-ID: <175384.merged.1653880879@nixpkgs.nixlore.dev>
-In-Reply-To: <175384@nixpkgs.nixlore.dev>
-References: <175384@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python310Packages.swagger-spec-validator:_switc?= =?utf-8?q?h_to_pytestCheckHook,_=E2=80=A6?=
+Date: Mon, 30 May 2022 03:25:12 +0000
+Message-ID: <175394.merged.1653881112@nixpkgs.nixlore.dev>
+In-Reply-To: <175394@nixpkgs.nixlore.dev>
+References: <175394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175394
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d6c93dd79b6542cc3a565b37cd83e7ff318797e.
+Merged into master as a3e6348d2c68103b0c96e35b3d94c4ea0e6f9e50.
