@@ -1,67 +1,41 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.kubernetes: 20.13.0 -> 23.6.0
-Date: Mon, 30 May 2022 04:14:41 +0000
-Message-ID: <175413.patch.4f9a2308be12@nixpkgs.nixlore.dev>
-In-Reply-To: <175413@nixpkgs.nixlore.dev>
-References: <175413@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_python310Packages.ifaddr:_remove_backport_ipaddress?= =?utf-8?q?,_run_test_with_py=E2=80=A6?=
+Date: Mon, 30 May 2022 04:18:48 +0000
+Message-ID: <175414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175413/commits/4f9a2308be12224b24c1aa5ca41a04a5fc43f8c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175414
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/kubernetes/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+…testCheckHook
 
-diff --git a/pkgs/development/python-modules/kubernetes/default.nix b/pkgs/development/python-modules/kubernetes/default.nix
-index 61333cc52bd7..bba71224cfdb 100644
---- a/pkgs/development/python-modules/kubernetes/default.nix
-+++ b/pkgs/development/python-modules/kubernetes/default.nix
-@@ -12,6 +12,8 @@
- , pyyaml
- , requests
- , requests-oauthlib
-+, setuptools
-+, six
- , urllib3
- , websocket-client
- 
-@@ -22,7 +24,7 @@
- 
- buildPythonPackage rec {
-   pname = "kubernetes";
--  version = "20.13.0";
-+  version = "23.6.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -31,8 +33,7 @@ buildPythonPackage rec {
-     owner = "kubernetes-client";
-     repo = "python";
-     rev = "v${version}";
--    sha256 = "sha256-zZb5jEQEluY1dfa7UegW+P7MV86ESqOey7kkC74ETlM=";
--    fetchSubmodules = true;
-+    sha256 = "sha256-d6S7cMTiwIgqOcN9j3yeEXUNSro9I2b8HLJw1oGKjWI=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -43,6 +44,8 @@ buildPythonPackage rec {
-     pyyaml
-     requests
-     requests-oauthlib
-+    setuptools
-+    six
-     urllib3
-     websocket-client
-   ];
-@@ -65,6 +68,6 @@ buildPythonPackage rec {
-     description = "Kubernetes Python client";
-     homepage = "https://github.com/kubernetes-client/python";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ lsix ];
-+    maintainers = with maintainers; [ lsix SuperSandro2000 ];
-   };
- }
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175414
+base-commit: 2d502cf3a4b0f52ea86729302aaff3968ea78659
