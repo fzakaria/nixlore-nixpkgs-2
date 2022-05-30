@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "JamesGuthrie" <JamesGuthrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/stage-1: Fix library path in libraries, fix ZFS mount options
-Date: Mon, 30 May 2022 08:51:18 +0000
-Message-ID: <172707.merged.1653900678@nixpkgs.nixlore.dev>
-In-Reply-To: <172707@nixpkgs.nixlore.dev>
-References: <172707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update pglast 3.9 -> 3.10
+Date: Mon, 30 May 2022 09:15:31 +0000
+Message-ID: <172619.closed.1653902131@nixpkgs.nixlore.dev>
+In-Reply-To: <172619@nixpkgs.nixlore.dev>
+References: <172619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172707
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172619
+X-GitHub-Login: JamesGuthrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f12a263b699248e1e746f4151aac83452c5b9e07.
+Closed without merging.
