@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python310Packages.ua-parser:_remove_unused_pyya?= =?utf-8?q?ml,_add_pythonImportsC=E2=80=A6?=
-Date: Mon, 30 May 2022 16:44:46 +0000
-Message-ID: <175397.c1141341090@nixpkgs.nixlore.dev>
-In-Reply-To: <175397@nixpkgs.nixlore.dev>
-References: <175397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ucarp: add -fcommon workaround
+Date: Mon, 30 May 2022 16:46:09 +0000
+Message-ID: <175432.c1141341981@nixpkgs.nixlore.dev>
+In-Reply-To: <175432@nixpkgs.nixlore.dev>
+References: <175432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175397#issuecomment-1141341090
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175432#issuecomment-1141341981
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done
+Result of `nixpkgs-review pr 175432` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ucarp
