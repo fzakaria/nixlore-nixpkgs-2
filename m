@@ -1,34 +1,22 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astral: init at 5.7.1
-Date: Mon, 30 May 2022 15:06:59 +0000
-Message-ID: <175477.rc884920468@nixpkgs.nixlore.dev>
-In-Reply-To: <175477.patch.376897ced34b@nixpkgs.nixlore.dev>
-References: <175477@nixpkgs.nixlore.dev> <175477.patch.376897ced34b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.caldav: 0.9.0 -> 0.9.1
+Date: Mon, 30 May 2022 15:08:42 +0000
+Message-ID: <175479.c1141262307@nixpkgs.nixlore.dev>
+In-Reply-To: <175479@nixpkgs.nixlore.dev>
+References: <175479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175477#discussion_r884920468
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175479#issuecomment-1141262307
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/astral/default.nix b/pkgs/applications/science/biology/astral/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    patchShebangs ./make.sh
-> +    ./make.sh
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/share
-> +    mkdir -p $out/share/lib
-> +    mkdir -p $out/bin
+Result of `nixpkgs-review pr 175479` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    mkdir -p $out/share/lib
-    mkdir -p $out/bin
-```
-```
-       -p, --parents
-              no error if existing, make parent directories as needed, with their file modes unaffected by any -m option.
-```
+  4 packages built:
+
+- calendar-cli
+- home-assistant-component-tests.caldav
+- python310Packages.caldav
+- python39Packages.caldav
