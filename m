@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gtk3:_3.24.33-2022-03-11_=E2=86=92_3.24.34?=
-Date: Mon, 30 May 2022 16:18:17 +0000
-Message-ID: <173902.c1141322746@nixpkgs.nixlore.dev>
-In-Reply-To: <173902@nixpkgs.nixlore.dev>
-References: <173902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreddit: 0.22.7 -> 0.22.9
+Date: Mon, 30 May 2022 16:45:56 +0000
+Message-ID: <173843.merged.1653929156@nixpkgs.nixlore.dev>
+In-Reply-To: <173843@nixpkgs.nixlore.dev>
+References: <173843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173902#issuecomment-1141322746
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173843
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/darwin-maintainers
+Merged into master as a764068ae73fc4a086ef46e73861ba283524ebe5.
