@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.constantly: add pythonImportsCheck
-Date: Mon, 30 May 2022 19:47:07 +0000
-Message-ID: <175409.merged.1653940027@nixpkgs.nixlore.dev>
-In-Reply-To: <175409@nixpkgs.nixlore.dev>
-References: <175409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.colorama: add pythonImportsCheck, update meta
+Date: Mon, 30 May 2022 19:47:26 +0000
+Message-ID: <175404.merged.1653940046@nixpkgs.nixlore.dev>
+In-Reply-To: <175404@nixpkgs.nixlore.dev>
+References: <175404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175404
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as bf4bd44e82a8128cf910f58442d95c29a8bc18fb.
+Merged into staging as 529b0ba7f4af78d1503479c9b484d1e78bf64a07.
