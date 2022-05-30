@@ -1,41 +1,70 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixVersions.unstable: pre20220512 -> pre20220530
-Date: Mon, 30 May 2022 16:28:54 +0000
-Message-ID: <175492.patch.963e1c79dcd3@nixpkgs.nixlore.dev>
-In-Reply-To: <175492@nixpkgs.nixlore.dev>
-References: <175492@nixpkgs.nixlore.dev>
+Subject: vam seems to fail to recognize plugin overrides
+Date: Mon, 30 May 2022 16:29:47 +0000
+Message-ID: <175493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175492/commits/963e1c79dcd3ada2ecb302edc6ea15634531881b
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175493
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 7b6d872860e3..44877c94c25b 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -87,14 +87,15 @@ in lib.makeExtensible (self: {
- 
-   stable = self.nix_2_8;
- 
-+  # remember to backport updates to the stable branch!
-   unstable = lib.lowPrio (common rec {
-     version = "2.8";
--    suffix = "pre20220512_${lib.substring 0 7 src.rev}";
-+    suffix = "pre20220530_${lib.substring 0 7 src.rev}";
-     src = fetchFromGitHub {
-       owner = "NixOS";
-       repo = "nix";
--      rev = "d354fc30b9768ea3dc737a88b57bf5e26d98135b";
--      sha256 = "sha256-wwhezwy3HKeHKJX48ps2qD46f6bL9GDxsFE2QJ+qPHQ=";
-+      rev = "af23d38019a47e5bb4cd6585a1678b37c957130c";
-+      sha256 = "sha256-RH77Y4IhbTofNYlLQSGKLL0fJAG9iHSwRNvMEZ4M0VQ=";
-     };
-   });
- })
+Consider an overlay like this:
+```
+self: super: {
+  vimPlugins = super.vimPlugins // {
+    nvim-treesitter-full = self.vimPlugins.nvim-treesitter.withPlugins (_:
+      self.tree-sitter.allGrammars);
+  };
+
+  neovim = self.callPackage ({ vimPlugins }: super.neovim.override {
+      vimAlias = true;
+      # Python2 is no longer supported.
+      withPython = false;
+      configure = {
+        vam = {
+          knownPlugins = vimPlugins;
+          pluginDictionaries = [{ name = "nvim-treesitter-full"; }];
+        };
+        customRC = ''
+          lua <<LUA
+            require('nvim-treesitter.configs').setup {
+              highlight = {enable = true},
+              indent = {enable = true},
+            }
+          LUA
+        '';
+      };
+    }
+  ) {};
+}
+```
+It used to work just fine until quite recently, but today it will ignore the `override` and only use the original `nvim-treesitter` plugin, without any of the grammars. Any `overrideAttrs` will also be ignored, such as in this case:
+```
+    nvim-treesitter-full = ((self.vimPlugins.nvim-treesitter.withPlugins (plugins:
+      self.tree-sitter.allGrammars)
+    ).overrideAttrs (old: {
+      version = "2022-03-18";
+      src = self.fetchFromGitHub {
+        owner = "nvim-treesitter";
+        repo = "nvim-treesitter";
+        rev = "fd92e70c69330dd8f2f6753d3d987c34e7dacd24";
+        sha256 = "sha256-hTs9eH9DERlMnUK9dHlJPU6jNZWrmnGgR4l6rIkfW+E=";
+      };
+    }));
+```
+If you look at the generated vim config, you will find that a 2022-05-13 version is used anyway. Running `vimPlugins.nvim-treesitter.withPlugins (_: tree-sitter.allGrammars);` in a `nix repl` produces a package as expected.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Apply the overlay above
+
+### Expected behavior
+
+`parsers/` directory is populated properly and `overrideAttrs` is not ignored.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/175493
