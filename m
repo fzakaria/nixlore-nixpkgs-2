@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.celery: unmark as broken
-Date: Mon, 30 May 2022 23:02:44 +0000
-Message-ID: <175528.c1141527131@nixpkgs.nixlore.dev>
-In-Reply-To: <175528@nixpkgs.nixlore.dev>
-References: <175528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.huggingface-hub: 0.6.0 -> 0.7.0
+Date: Mon, 30 May 2022 23:06:07 +0000
+Message-ID: <175508.r989711098@nixpkgs.nixlore.dev>
+In-Reply-To: <175508@nixpkgs.nixlore.dev>
+References: <175508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175528#issuecomment-1141527131
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175508#pullrequestreview-989711098
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think.. unless we can bump the ulimit on the darwin hydras, the only way would be to skip those tests on darwin...
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
