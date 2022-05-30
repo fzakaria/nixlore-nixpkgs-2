@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/source-types.nix: remove redundant sourceType
-Date: Mon, 30 May 2022 18:14:25 +0000
-Message-ID: <175498.c1141393165@nixpkgs.nixlore.dev>
-In-Reply-To: <175498@nixpkgs.nixlore.dev>
-References: <175498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] check-meta.nix: make non-source consistent with documentation
+Date: Mon, 30 May 2022 18:14:30 +0000
+Message-ID: <175495.c1141393217@nixpkgs.nixlore.dev>
+In-Reply-To: <175495@nixpkgs.nixlore.dev>
+References: <175495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175498#issuecomment-1141393165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175495#issuecomment-1141393217
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
