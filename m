@@ -1,13 +1,13 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gh-cal: init at 0.1.3
-Date: Sun, 29 May 2022 21:42:38 +0000
-Message-ID: <172187.rc884327804@nixpkgs.nixlore.dev>
+Date: Mon, 30 May 2022 04:43:55 +0000
+Message-ID: <172187.rc884414648@nixpkgs.nixlore.dev>
 In-Reply-To: <172187.rc884317092@nixpkgs.nixlore.dev>
 References: <172187@nixpkgs.nixlore.dev> <172187.rc884317092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172187#discussion_r884327804
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172187#discussion_r884414648
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ pkgconfig ];
 
-Oops I totally missed this. Please use pkg-config.
+> I think `pkg-config` and `pkgconfig` are aliases to each other. Should I create a new PR to fix that?
+
+Yes but ofborg should forbid the alias. So please create a PR to fix that.
