@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "2gn" <2gn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] perlPackages: add meta.mainProgram to many packages
-Date: Mon, 30 May 2022 23:47:59 +0000
-Message-ID: <172413.c1141543781@nixpkgs.nixlore.dev>
-In-Reply-To: <172413@nixpkgs.nixlore.dev>
-References: <172413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add platformio extension for vscode
+Date: Tue, 31 May 2022 13:12:30 +0000
+Message-ID: <172321.closed.1654002750@nixpkgs.nixlore.dev>
+In-Reply-To: <172321@nixpkgs.nixlore.dev>
+References: <172321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172413#issuecomment-1141543781
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172321
+X-GitHub-Login: 2gn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure. I would appreciate @stigtsp 's feedback.
+Closed without merging.
