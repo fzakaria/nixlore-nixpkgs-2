@@ -1,15 +1,28 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "strikerlulu" <strikerlulu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ocrmypdf: 13.4.5 -> 13.4.6
-Date: Tue, 31 May 2022 17:51:51 +0000
-Message-ID: <175172.merged.1654019511@nixpkgs.nixlore.dev>
-In-Reply-To: <175172@nixpkgs.nixlore.dev>
-References: <175172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nanotts: init at 2021-2-22
+Date: Tue, 31 May 2022 18:13:41 +0000
+Message-ID: <175266.rc885954265@nixpkgs.nixlore.dev>
+In-Reply-To: <175266.rc885834978@nixpkgs.nixlore.dev>
+References: <175266@nixpkgs.nixlore.dev> <175266.rc885834978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175172
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175266#discussion_r885954265
+X-GitHub-Login: strikerlulu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 692517bf851f2d8d999f0ad50f53fa1d2dd5c8f9.
+> diff --git a/pkgs/tools/audio/nanotts/default.nix b/pkgs/tools/audio/nanotts/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  substituteInPlace "src/main.cpp" --replace "/usr/share/pico/lang" "$out/share/lang"
+> +  echo "" > update_build_version.sh
+> +  '';
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    install -m 0755 nanotts $out/bin/
+> +    mkdir $out/share
+> +    cp -r $src/lang $out/share/lang
+
+shouldn't binary have `755` permission mode ?
+or you were just suggesting to use the `install` command ?
