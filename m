@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python310Packages.lxml: 4.8.0 -> 4.9.0
-Date: Tue, 31 May 2022 20:19:41 +0000
-Message-ID: <175527.c1142602883@nixpkgs.nixlore.dev>
-In-Reply-To: <175527@nixpkgs.nixlore.dev>
-References: <175527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] libreoffice: add update script and 7.2.5 -> 7.3.3 take two
+Date: Tue, 31 May 2022 20:39:28 +0000
+Message-ID: <175160.c1142619399@nixpkgs.nixlore.dev>
+In-Reply-To: <175160@nixpkgs.nixlore.dev>
+References: <175160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175527#issuecomment-1142602883
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175160#issuecomment-1142619399
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.lxml
+@ofborg build libreoffice-bin libreoffice-bin.updateScript
