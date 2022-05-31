@@ -1,18 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `openldap-2.6.2` fails to build with `ld` input file not found
-Date: Tue, 31 May 2022 17:40:29 +0000
-Message-ID: <175626.c1142425807@nixpkgs.nixlore.dev>
-In-Reply-To: <175626@nixpkgs.nixlore.dev>
-References: <175626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libbpf: Use kernel sources instead of mirror
+Date: Tue, 31 May 2022 17:42:11 +0000
+Message-ID: <175622.rc885924940@nixpkgs.nixlore.dev>
+In-Reply-To: <175622.rc885880387@nixpkgs.nixlore.dev>
+References: <175622@nixpkgs.nixlore.dev> <175622.rc885880387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175626#issuecomment-1142425807
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175622#discussion_r885924940
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't reproduce on x86_64-linux on 185ee01e806b2986363d03982b57e9a9347a300c
+> diff --git a/pkgs/os-specific/linux/libbpf/default.nix b/pkgs/os-specific/linux/libbpf/default.nix
+> @@ -1,37 +1,28 @@
+> [...]
+>  
+> -  passthru.tests = {
+> -    bpf = nixosTests.bpf;
+> -  };
+> +  passthru.tests = { inherit (nixosTests) bpf; };
+>  
+> -  postInstall = ''
+> -    # install linux's libbpf-compatible linux/btf.h
 
-https://hydra.nixos.org/job/nixos/release-22.05/nixpkgs.openldap.x86_64-linux
-https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.openldap.x86_64-linux
+It would mean we'd have to rebuild every package that used the headers for every kernel version!  It's pretty much never a problem to use a newer version of the headers, so `linuxHeaders` is usually the latest version of Linux.
