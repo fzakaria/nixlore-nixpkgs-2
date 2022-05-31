@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] picoscope, openrazer, it87, esptool: move maintainership to new LumiGuide team
-Date: Tue, 31 May 2022 08:39:35 +0000
-Message-ID: <174261.c1141844948@nixpkgs.nixlore.dev>
-In-Reply-To: <174261@nixpkgs.nixlore.dev>
-References: <174261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lua5_{2,4}: add patch for CVE-2022-28805
+Date: Tue, 31 May 2022 09:03:34 +0000
+Message-ID: <174094.merged.1653987814@nixpkgs.nixlore.dev>
+In-Reply-To: <174094@nixpkgs.nixlore.dev>
+References: <174094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174261#issuecomment-1141844948
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174094
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/888
+Merged into staging as 98e833fe59b623231223defba2b367a520468e07.
