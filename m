@@ -1,15 +1,27 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scala-cli: 0.1.5 -> 0.1.6, add updater script
-Date: Tue, 31 May 2022 13:19:54 +0000
-Message-ID: <175496.merged.1654003194@nixpkgs.nixlore.dev>
-In-Reply-To: <175496@nixpkgs.nixlore.dev>
-References: <175496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-sct: 20180605-eb1e851 -> unstable-2022-01-32
+Date: Tue, 31 May 2022 13:32:44 +0000
+Message-ID: <175451.rc885644229@nixpkgs.nixlore.dev>
+In-Reply-To: <175451.rc885556561@nixpkgs.nixlore.dev>
+References: <175451@nixpkgs.nixlore.dev> <175451.rc885556561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175496
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175451#discussion_r885644229
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 346b98c22b6eafa236a47744a87bce1fb2ad5148.
+> diff --git a/pkgs/tools/X11/go-sct/default.nix b/pkgs/tools/X11/go-sct/default.nix
+> @@ -1,27 +1,33 @@
+> [...]
+> +  ldflags = [ "-s" "-w" ];
+>  
+>    meta = with lib; {
+>      description = "Color temperature setting library and CLI that operates in a similar way to f.lux and Redshift";
+> +    homepage = "https://github.com/d4l3k/go-sct";
+>      license = licenses.mit;
+>      maintainers = with maintainers; [ cstrahan ];
+>      platforms = platforms.linux ++ platforms.windows;
+
+Oh. Neat.
