@@ -1,15 +1,26 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeWrapper,makeBinaryWrapper: implement `--append-flags`
-Date: Mon, 30 May 2022 20:24:38 +0000
-Message-ID: <172769.c1141458252@nixpkgs.nixlore.dev>
-In-Reply-To: <172769@nixpkgs.nixlore.dev>
-References: <172769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/plasma5: reduce overlapping withs
+Date: Tue, 31 May 2022 02:03:39 +0000
+Message-ID: <172777.rc885147370@nixpkgs.nixlore.dev>
+In-Reply-To: <172777.patch.44a7bc0b06bb@nixpkgs.nixlore.dev>
+References: <172777@nixpkgs.nixlore.dev> <172777.patch.44a7bc0b06bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172769#issuecomment-1141458252
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172777#discussion_r885147370
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks the same as #131170.
+> diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+> @@ -261,8 +261,7 @@ in
+>        '';
+>  
+>        environment.systemPackages =
+> -        with libsForQt5;
+> -        with plasma5; with kdeGear; with kdeFrameworks;
+> +        with plasma5; with kdeFrameworks;
+
+```suggestion
+        with plasma5; with kdeGear; with kdeFrameworks;
+```
