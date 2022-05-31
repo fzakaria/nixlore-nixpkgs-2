@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/grafana: add new options to grafana module
-Date: Tue, 31 May 2022 17:24:33 +0000
-Message-ID: <173273.merged.1654017873@nixpkgs.nixlore.dev>
-In-Reply-To: <173273@nixpkgs.nixlore.dev>
-References: <173273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Revert "Add mingwW64-llvm cross-system.""
+Date: Tue, 31 May 2022 18:31:32 +0000
+Message-ID: <173498.c1142511799@nixpkgs.nixlore.dev>
+In-Reply-To: <173498@nixpkgs.nixlore.dev>
+References: <173498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173273
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173498#issuecomment-1142511799
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 185ee01e806b2986363d03982b57e9a9347a300c.
+Well, we definitely can't apply libtool patches that have been rejected upstream and cause incorrect behavior in some cases. If they are indeed required for mingw64-llvm cross, we should make them conditional to that platform. Unfortunately this means someone needs to keep an eye on cross-trunk whenever libtool is updated.
