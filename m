@@ -1,39 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.pyvex: 9.2.5 -> 9.2.6
-Date: Tue, 31 May 2022 22:34:41 +0000
-Message-ID: <175654.patch.9bb7b7f9e3a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.claripy: 9.2.5 -> 9.2.6
+Date: Tue, 31 May 2022 22:34:42 +0000
+Message-ID: <175654.patch.ed0de8992c68@nixpkgs.nixlore.dev>
 In-Reply-To: <175654@nixpkgs.nixlore.dev>
 References: <175654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175654/commits/9bb7b7f9e3a4ce26aa4bb649f19ecdc75b567db9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175654/commits/ed0de8992c68ff4f8086965ed5c7c9b007e88aaa
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyvex/default.nix | 4 ++--
+ pkgs/development/python-modules/claripy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
-index 629fa6c5025b..b7bff273b231 100644
---- a/pkgs/development/python-modules/pyvex/default.nix
-+++ b/pkgs/development/python-modules/pyvex/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/claripy/default.nix b/pkgs/development/python-modules/claripy/default.nix
+index 8f2944c2d369..7dccab0b7624 100644
+--- a/pkgs/development/python-modules/claripy/default.nix
++++ b/pkgs/development/python-modules/claripy/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "pyvex";
+   pname = "claripy";
 -  version = "9.2.5";
 +  version = "9.2.6";
    format = "pyproject";
  
    disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-zQbIhl5MW/RYXV5EgL2Q7eKEwHNXVe+p6LPmIDbokwc=";
-+    hash = "sha256-I2ZQJ/CDvNq5uJoLT9SHDGzeuI32YUy/6fMSNR9WM8I=";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "angr";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-o5aNHYysIpccWhf09xuJ1WT2Hac4OPyztnKqPne1Vng=";
++    hash = "sha256-mBpAwKUclwvgOeGD6BvPUKZHdjngfvuHdtKY3nx7jzM=";
    };
  
    propagatedBuildInputs = [
