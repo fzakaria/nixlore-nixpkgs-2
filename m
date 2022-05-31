@@ -1,43 +1,146 @@
-From: "aforemny" <aforemny@users.noreply.github.com>
+From: "Alexander Foremny" <aforemny@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glirc: unbreak via downgrade to 2.38
-Date: Tue, 31 May 2022 11:46:14 +0000
-Message-ID: <175598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glirc: unbreak via downgrade to 2.38
+Date: Tue, 31 May 2022 11:46:15 +0000
+Message-ID: <175598.patch.0bbe2a7fc9df@nixpkgs.nixlore.dev>
+In-Reply-To: <175598@nixpkgs.nixlore.dev>
+References: <175598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175598/commits/0bbe2a7fc9df0aaccb77c908bb5ae82b5c9adde2
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-glirc 2.39 does not compile against any set of released packages and is unlikely to be fixed without a subsequent release (https://github.com/glguy/irc-core/issues/99).
-
-**I've closed the identical https://github.com/NixOS/nixpkgs/pull/175582 and re-opened here, because, presumably through changing branches, a lot of people were subscribed on the old issue. My apologies for any inconvenience caused!**
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+glirc 2.39 does not compile against any set of released packages and is
+unlikely to be fixed without a subsequent release
+(https://github.com/glguy/irc-core/issues/99).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175598
-base-commit: 5944112af71a2bb444e7f66d44ecb9c7ccd99e83
+ .../haskell-modules/configuration-common.nix  |  1 -
+ .../configuration-hackage2nix/broken.yaml     |  1 -
+ .../configuration-hackage2nix/main.yaml       |  4 ++
+ .../haskell-modules/hackage-packages.nix      | 51 ++++++++++++++++++-
+ 4 files changed, 54 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index d24ae1dc49a8..dca82421e4bd 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2513,7 +2513,6 @@ self: super: {
+   # attoparsec bump is on v2 branch, but not released yet
+   irc-core = assert super.irc-core.version == "2.10"; doJailbreak super.irc-core;
+   glirc = assert super.irc-core.version == "2.10"; doJailbreak super.glirc;
+-  hookup = assert super.irc-core.version == "2.10"; doJailbreak super.hookup;
+ 
+   # 2022-02-25: Unmaintained and to strict upper bounds
+   paths = doJailbreak super.paths;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 833ae06e2505..fb99b68d2cda 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1744,7 +1744,6 @@ broken-packages:
+   - gli
+   - glicko
+   - glider-nlp
+-  - glirc
+   - GLMatrix
+   - global-variables
+   - glob-posix
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index d295ad3d63df..5a39beae0cd6 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -87,6 +87,10 @@ default-package-overrides:
+   - dhall-nix < 1.1.24
+   # Temporarily forbid distribution-nixpkgs updates until cabal2nix supports the new version
+   - distribution-nixpkgs < 1.7.0
++  # glirc 2.39 is broken: https://github.com/glguy/irc-core/issues/99
++  - glirc == 2.38
++  # glirc 2.38 requires hookup 0.6
++  - hookup == 0.6
+ 
+ extra-packages:
+   - aeson < 2                           # required by pantry-0.5.2
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index e77a614b27bf..3e8a59723438 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -111055,6 +111055,37 @@ self: {
+      }) {};
+ 
+   "glirc" = callPackage
++    ({ mkDerivation, async, attoparsec, base, base64-bytestring
++     , bytestring, Cabal, config-schema, config-value, containers
++     , directory, filepath, free, gitrev, hashable, hookup, HsOpenSSL
++     , HUnit, irc-core, kan-extensions, lens, network, process, psqueues
++     , random, regex-tdfa, split, stm, template-haskell, text, time
++     , transformers, unix, unordered-containers, vector, vty
++     }:
++     mkDerivation {
++       pname = "glirc";
++       version = "2.38";
++       sha256 = "1azykkb9rc4q97v9xiqfjv0iys0wswa3nsy10smdkpp7yvv4mca7";
++       revision = "2";
++       editedCabalFile = "082ndcgp9z1w5pa3s5ss7kqhg66y01lbj57k14zq6zs6c54s4b5i";
++       isLibrary = true;
++       isExecutable = true;
++       setupHaskellDepends = [ base Cabal filepath ];
++       libraryHaskellDepends = [
++         async attoparsec base base64-bytestring bytestring config-schema
++         config-value containers directory filepath free gitrev hashable
++         hookup HsOpenSSL irc-core kan-extensions lens network process
++         psqueues random regex-tdfa split stm template-haskell text time
++         transformers unix unordered-containers vector vty
++       ];
++       executableHaskellDepends = [ base lens text vty ];
++       testHaskellDepends = [ base HUnit ];
++       description = "Console IRC client";
++       license = lib.licenses.isc;
++       maintainers = with lib.maintainers; [ kiwi ];
++     }) {};
++
++  "glirc_2_39" = callPackage
+     ({ mkDerivation, async, attoparsec, base, base64-bytestring
+      , bytestring, Cabal, config-schema, config-value, containers
+      , curve25519, directory, filepath, free, githash, hashable, hookup
+@@ -111083,7 +111114,6 @@ self: {
+        license = lib.licenses.isc;
+        hydraPlatforms = lib.platforms.none;
+        maintainers = with lib.maintainers; [ kiwi ];
+-       broken = true;
+      }) {};
+ 
+   "gll" = callPackage
+@@ -138799,6 +138829,24 @@ self: {
+      }) {};
+ 
+   "hookup" = callPackage
++    ({ mkDerivation, async, attoparsec, base, bytestring, HsOpenSSL
++     , HsOpenSSL-x509-system, network, stm
++     }:
++     mkDerivation {
++       pname = "hookup";
++       version = "0.6";
++       sha256 = "09rhsq0j2m1j87qsbsd3l1q3dv2zs4wrhcz2jhn4a6dx273w5528";
++       revision = "1";
++       editedCabalFile = "0dm7i3g8hlrg0rzfhfcryypgqlil2p8ny12bn49yir2b1qfd47dc";
++       libraryHaskellDepends = [
++         async attoparsec base bytestring HsOpenSSL HsOpenSSL-x509-system
++         network stm
++       ];
++       description = "Abstraction over creating network connections with SOCKS5 and TLS";
++       license = lib.licenses.isc;
++     }) {};
++
++  "hookup_0_7" = callPackage
+     ({ mkDerivation, async, attoparsec, base, bytestring, HsOpenSSL
+      , HsOpenSSL-x509-system, network, stm
+      }:
+@@ -138812,6 +138860,7 @@ self: {
+        ];
+        description = "Abstraction over creating network connections with SOCKS5 and TLS";
+        license = lib.licenses.isc;
++       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "hoop" = callPackage
