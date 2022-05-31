@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-wormhole-rs: Add alias `wormhole-rs`
-Date: Tue, 31 May 2022 19:44:54 +0000
-Message-ID: <175535.c1142575194@nixpkgs.nixlore.dev>
-In-Reply-To: <175535@nixpkgs.nixlore.dev>
-References: <175535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.twisted: fix darwin
+Date: Tue, 31 May 2022 19:45:55 +0000
+Message-ID: <175519.c1142575965@nixpkgs.nixlore.dev>
+In-Reply-To: <175519@nixpkgs.nixlore.dev>
+References: <175519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175535#issuecomment-1142575194
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175519#issuecomment-1142575965
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We do have persistent aliases and it's fine to create one, when, like in this case, the package and the binary name differ and wormhole-rs is more the more likely name for someone to look for.
+> I believe the fix should be rebased directly at `staging-next` (needs removing commits).
+
+Done via ``git rebase --onto=$(git merge-base upstream/staging-next upstream/staging) HEAD~1``
