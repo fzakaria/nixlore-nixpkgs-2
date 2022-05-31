@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.05] python3Packages.celery: unmark as broken
-Date: Tue, 31 May 2022 19:18:36 +0000
-Message-ID: <175542.merged.1654024716@nixpkgs.nixlore.dev>
-In-Reply-To: <175542@nixpkgs.nixlore.dev>
-References: <175542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/systems: rename examples.nix to all.nix, include alias
+Date: Tue, 31 May 2022 19:18:54 +0000
+Message-ID: <175341.c1142550808@nixpkgs.nixlore.dev>
+In-Reply-To: <175341@nixpkgs.nixlore.dev>
+References: <175341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175542
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175341#issuecomment-1142550808
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 14c7ba01cf881d02279105f1d18af6abdf256cfd.
+Closing in favor of [this](https://github.com/NixOS/nixpkgs/pull/175341#issuecomment-1141715168) approach, which I much prefer.  It will be about two weeks before I can start drafting an early-revision proposal, though -- have a few other things ahead of it in the to-do queue.
