@@ -1,18 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nss_esr: 3.68.3 -> 3.68.4, nss_latest: 3.78 -> 3.79
-Date: Tue, 31 May 2022 23:20:06 +0000
-Message-ID: <175648.c1142727435@nixpkgs.nixlore.dev>
-In-Reply-To: <175648@nixpkgs.nixlore.dev>
-References: <175648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] linuxPackages.kvmfr: fix for linux 5.18
+Date: Tue, 31 May 2022 23:20:39 +0000
+Message-ID: <175661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175648#issuecomment-1142727435
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175661
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_68_4.rst](https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_68_4.rst?rgh-link-date=2022-05-31T21%3A46%3A30Z)
-> [https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_79.rst](https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_79.rst?rgh-link-date=2022-05-31T21%3A46%3A30Z)
+Bot-based backport to `release-22.05`, triggered by a label in #175651.
 
-Please into the commit messages as well.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175661
+base-commit: 3a5821bc4debf3509beca2fff9063c04fb94df1c
