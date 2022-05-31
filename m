@@ -1,61 +1,67 @@
-From: "Tyler Slabinski" <tslabinski@slabity.net>
+From: "Slabity" <Slabity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bcachefs-tools: fix PATH for mount script
-Date: Tue, 31 May 2022 02:07:40 +0000
-Message-ID: <175548.patch.5d6730b2e36c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: fix PATH for mount script
+Date: Tue, 31 May 2022 02:23:26 +0000
+Message-ID: <175548.c1141602300@nixpkgs.nixlore.dev>
 In-Reply-To: <175548@nixpkgs.nixlore.dev>
 References: <175548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175548/commits/5d6730b2e36ca1f99dfcf174dab872d2daa28fb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175548#issuecomment-1141602300
 X-GitHub-Login: Slabity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/bcachefs-tools/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+In case anyone's curious, the programs that this script needs are `getopt` and `mount` from `util-linux`, `tail` and `head` from `coreutils`, and `awk` from `gawk`. Also of course the `bcachefs` command from its own package. Here is the script in full:
+```bash
+#!/bin/bash
 
-diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-index 9abbe2e9a04a..b0bd6e132c59 100644
---- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
-+++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, makeWrapper
- , pkg-config
- , docutils
- , libuuid
-@@ -18,6 +19,9 @@
- , nixosTests
- , fuse3
- , fuseSupport ? false
-+, util-linux
-+, coreutils
-+, gawk
- }:
- 
- stdenv.mkDerivation {
-@@ -43,7 +47,7 @@ stdenv.mkDerivation {
- 
-   buildInputs = [
-     libuuid libscrypt libsodium keyutils liburcu zlib libaio
--    zstd lz4 python3Packages.pytest udev valgrind
-+    zstd lz4 python3Packages.pytest udev valgrind makeWrapper
-   ] ++ lib.optional fuseSupport fuse3;
- 
-   doCheck = false; # needs bcachefs module loaded on builder
-@@ -54,6 +58,11 @@ stdenv.mkDerivation {
-     rm tests/test_fuse.py
-   '';
- 
-+  postFixup = ''
-+    wrapProgram $out/bin/mount.bcachefs.sh \
-+      --prefix PATH : "$out/bin:${lib.makeBinPath [ util-linux coreutils gawk ]}"
-+  '';
-+
-   installFlags = [ "PREFIX=${placeholder "out"}" ];
- 
-   passthru.tests = {
+join_by()
+{
+    local IFS="$1"
+    shift
+    echo "$*"
+}
+
+args=$(getopt -u -o 'sfnvo:t:N:' -n 'mount.bcachefs' -- "$@")
+if [ $? -ne 0 ]; then
+    echo 'Terminating...' >&2
+    exit 1
+fi
+
+read -r -a argv <<< "$args"
+
+for i in ${!argv[@]}; do
+    [[ ${argv[$i]} == '--' ]] && break
+done
+
+i=$((i+1))
+
+if [[ $((i + 2)) < ${#argv[@]} ]]; then
+    echo "Insufficient arguments"
+    exit 1
+fi
+
+UUID=${argv[$i]}
+
+if [[ ${UUID//-/} =~ ^[[:xdigit:]]{32}$ ]]; then
+    PARTS=()
+
+    for part in $(tail -n +3 /proc/partitions|awk '{print $4}'); do
+	uuid_line=$(bcachefs show-super /dev/$part|& head -n1)
+
+	if [[ $uuid_line =~ $UUID ]]; then
+	    PARTS+=(/dev/$part)
+	fi
+    done
+
+    if [[ ${#PARTS[@]} == 0 ]]; then
+	echo "uuid $UUID not found"
+	exit 1
+    fi
+
+    argv[$i]=$(join_by : "${PARTS[@]}")
+fi
+
+exec mount -i -t bcachefs ${argv[@]}
+```
