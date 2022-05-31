@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pysnmplib: 5.0.15 -> 5.0.16
-Date: Tue, 31 May 2022 07:10:05 +0000
-Message-ID: <175531.merged.1653981005@nixpkgs.nixlore.dev>
-In-Reply-To: <175531@nixpkgs.nixlore.dev>
-References: <175531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyramid_jinja2: disable failing tests
+Date: Tue, 31 May 2022 07:10:58 +0000
+Message-ID: <175525.merged.1653981058@nixpkgs.nixlore.dev>
+In-Reply-To: <175525@nixpkgs.nixlore.dev>
+References: <175525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175525
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0fd8a46576bac15aa95492f85ff8b3f939affb5.
+Merged into master as 0c5135798904d6c08193142b14ea2364549a5a5b.
