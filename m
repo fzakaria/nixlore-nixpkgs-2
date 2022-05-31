@@ -1,27 +1,19 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astral: init at 5.7.1
-Date: Tue, 31 May 2022 07:04:39 +0000
-Message-ID: <175477.rc885272822@nixpkgs.nixlore.dev>
-In-Reply-To: <175477.rc884920468@nixpkgs.nixlore.dev>
-References: <175477@nixpkgs.nixlore.dev> <175477.rc884920468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/jellyfin: better defaults for hardware acceleration
+Date: Tue, 31 May 2022 07:04:49 +0000
+Message-ID: <175439.c1141743638@nixpkgs.nixlore.dev>
+In-Reply-To: <175439@nixpkgs.nixlore.dev>
+References: <175439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175477#discussion_r885272822
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175439#issuecomment-1141743638
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/astral/default.nix b/pkgs/applications/science/biology/astral/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    patchShebangs ./make.sh
-> +    ./make.sh
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/share
-> +    mkdir -p $out/share/lib
-> +    mkdir -p $out/bin
+I haven't tested this yet, but in principle I'm all for it. One thing to note is from the `systemd.resource-control(5)` man page, under the `DeviceAllow=` section:
 
-check!
+> The device group is matched according to filename globbing rules, you may hence use the "*" and "?"  wildcards. (Note that such globbing wildcards are not available for device node path specifications!)
+
+From what I understand, this would mean that `DeviceAllow = [ "/dev/dri/*" ];` isn't understood by systemd? We might need to put `DeviceAllow = [ "char-drm rw" ];` instead.
