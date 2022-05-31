@@ -1,38 +1,68 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/16] darwin: use // for binutils-unwrapped and cctools to preserve the other attributes
-Date: Tue, 31 May 2022 21:48:58 +0000
-Message-ID: <175649.patch.02e3f51d2741@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/16] treewide: move some perl vars to env attrset
+Date: Tue, 31 May 2022 21:48:59 +0000
+Message-ID: <175649.patch.c41cc9e762a9@nixpkgs.nixlore.dev>
 In-Reply-To: <175649@nixpkgs.nixlore.dev>
 References: <175649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649/commits/02e3f51d27417f2775982281fc39e31a4978ae39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649/commits/c41cc9e762a97c20ec3be01db254787c046510e2
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/darwin/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/xapian/default.nix | 2 +-
+ pkgs/servers/monitoring/munin/default.nix     | 2 +-
+ pkgs/top-level/perl-packages.nix              | 4 ++--
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index 9a7cd9aa9dee..76c44870f4ad 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -262,11 +262,12 @@ rec {
-           ln -s ${bootstrapTools}/bin/rewrite-tbd $out/bin
-         '';
+diff --git a/pkgs/development/libraries/xapian/default.nix b/pkgs/development/libraries/xapian/default.nix
+index 700fa1d13dd1..3c0a555dd978 100644
+--- a/pkgs/development/libraries/xapian/default.nix
++++ b/pkgs/development/libraries/xapian/default.nix
+@@ -26,7 +26,7 @@ let
+     nativeBuildInputs = [ autoreconfHook ];
  
--        binutils-unwrapped = { name = "bootstrap-stage0-binutils"; outPath = bootstrapTools; };
-+        binutils-unwrapped = bootstrapTools // {
-+          name = "bootstrap-stage0-binutils";
-+        };
+     doCheck = true;
+-    AUTOMATED_TESTING = true; # https://trac.xapian.org/changeset/8be35f5e1/git
++    env.AUTOMATED_TESTING = true; # https://trac.xapian.org/changeset/8be35f5e1/git
  
--        cctools = {
-+        cctools = bootstrapTools // {
-           name = "bootstrap-stage0-cctools";
--          outPath = bootstrapTools;
-           targetPrefix = "";
-         };
+     patches = lib.optionals stdenv.isDarwin [ ./skip-flaky-darwin-test.patch ];
  
+diff --git a/pkgs/servers/monitoring/munin/default.nix b/pkgs/servers/monitoring/munin/default.nix
+index 0bfc868167cb..2016bbe9ed3b 100644
+--- a/pkgs/servers/monitoring/munin/default.nix
++++ b/pkgs/servers/monitoring/munin/default.nix
+@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   # needs to find a local perl module during build
+-  PERL_USE_UNSAFE_INC = "1";
++  env.PERL_USE_UNSAFE_INC = "1";
+ 
+   # TODO: tests are failing https://munin-monitoring.org/ticket/1390#comment:1
+   # NOTE: important, test command always exits with 0, think of a way to abort the build once tests pass
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index e0cecf43d264..63d31a6cf57f 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -23029,7 +23029,7 @@ let
+ 
+     # For some crazy reason Makefile.PL doesn't generate a Makefile if
+     # AUTOMATED_TESTING is set.
+-    AUTOMATED_TESTING = false;
++    env.AUTOMATED_TESTING = false;
+ 
+     # Makefile.PL looks for ncurses in Glibc's prefix.
+     preConfigure =
+@@ -27058,7 +27058,7 @@ let
+         hash = "sha256-gxxY8549/ebS3QORjSs8IgdBs2aD05Tu+9Bn70gu7gQ=";
+       })
+     ];
+-    AUTOMATED_TESTING = false;
++    env.AUTOMATED_TESTING = false;
+     nativeBuildInputs = [ pkgs.pkg-config ];
+     buildInputs = [ pkgs.xorg.libxcb pkgs.xorg.xcbproto pkgs.xorg.xcbutil pkgs.xorg.xcbutilwm ExtUtilsDepends ExtUtilsPkgConfig TestDeep TestException XSObjectMagic ];
+     propagatedBuildInputs = [ DataDump MouseXNativeTraits XMLDescent XMLSimple ];
