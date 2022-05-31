@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyramid_chameleon: fix compatibility with pyramid 2
-Date: Tue, 31 May 2022 07:18:01 +0000
-Message-ID: <175499.c1141755778@nixpkgs.nixlore.dev>
-In-Reply-To: <175499@nixpkgs.nixlore.dev>
-References: <175499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btcpayserver: 1.5.3 -> 1.5.4
+Date: Tue, 31 May 2022 07:23:29 +0000
+Message-ID: <175485.merged.1653981809@nixpkgs.nixlore.dev>
+In-Reply-To: <175485@nixpkgs.nixlore.dev>
+References: <175485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175499#issuecomment-1141755778
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175485
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #175569 for `release-22.05`.
+Merged into master as 8090df13ea91c0bcb648ac589eaf481817546b67.
