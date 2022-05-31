@@ -1,17 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pborzenkov" <pborzenkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oh-my-posh: init at 8.29.4
-Date: Mon, 30 May 2022 21:54:31 +0000
-Message-ID: <170641.c1141498003@nixpkgs.nixlore.dev>
-In-Reply-To: <170641@nixpkgs.nixlore.dev>
-References: <170641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-config-local: init at 2022-03-26
+Date: Tue, 31 May 2022 14:30:36 +0000
+Message-ID: <170884.c1142213663@nixpkgs.nixlore.dev>
+In-Reply-To: <170884@nixpkgs.nixlore.dev>
+References: <170884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170641#issuecomment-1141498003
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170884#issuecomment-1142213663
+X-GitHub-Login: pborzenkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> current derivation does not build on x86_64-darwin, and I do not have the expertise to fix it.
+> > I advise to drop the general update to speed up merge.
+> 
+> Thats not a problem. The other plugins need upgrades once in a while, too.
+> 
+> If this gets rebased we can instantly merge it.
 
-You can mark it broken on that platform. Not a big problem.
+@SuperSandro2000 
+
+Looks like the plugins were just updated a couple of days ago, so I dropped the mass-update commit during rebase.
