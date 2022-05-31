@@ -1,27 +1,29 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/jellyfin: better defaults for hardware acceleration
-Date: Tue, 31 May 2022 14:31:02 +0000
-Message-ID: <175439.rc885716396@nixpkgs.nixlore.dev>
-In-Reply-To: <175439.rc885262472@nixpkgs.nixlore.dev>
-References: <175439@nixpkgs.nixlore.dev> <175439.rc885262472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lokinet: init at 0.9.9
+Date: Tue, 31 May 2022 14:31:15 +0000
+Message-ID: <175335.rc885716661@nixpkgs.nixlore.dev>
+In-Reply-To: <175335.patch.69e1e00ebbdf@nixpkgs.nixlore.dev>
+References: <175335@nixpkgs.nixlore.dev> <175335.patch.69e1e00ebbdf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175439#discussion_r885716396
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175335#discussion_r885716661
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
-> @@ -64,14 +64,16 @@ in
+> diff --git a/nixos/modules/services/networking/lokinet.nix b/nixos/modules/services/networking/lokinet.nix
+> @@ -0,0 +1,144 @@
 > [...]
-> -        # ProtectClock= adds DeviceAllow=char-rtc r
-> -        DeviceAllow = "";
-> +        # allow graphic cards
-> +        DeviceAllow = [
-> +          "/dev/dri/*"
-> +        ];
-> +        SupplementaryGroups = [ "video" ];
-> +        PrivateDevices = false;
+> +    networking.resolvconf.extraConfig = mkIf cfg.useLocally ''
+> +      name_servers="${cfg.settings.dns.bind}"
+> +    '';
+> +
+> +    systemd.services.lokinet = {
+> +      description = "Lokinet";
+> +      after = [ "network-online.target" ];
+> +      wants = [ "network-online.target" ];
 
-I think my wording was a bit ambiguous: I don't mind having PrivateDevices set to false, but since it should be the default behavior, why not remove this line entirely?
+FYI this does not guarantee network connectivity.
+
+Also we want to add network.target here.
