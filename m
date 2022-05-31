@@ -1,27 +1,30 @@
-From: "wyndon" <wyndon@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lokinet: init at 0.9.9
-Date: Tue, 31 May 2022 16:08:25 +0000
-Message-ID: <175335.rc885830074@nixpkgs.nixlore.dev>
-In-Reply-To: <175335.rc885716661@nixpkgs.nixlore.dev>
-References: <175335@nixpkgs.nixlore.dev> <175335.rc885716661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nanotts: init at 2021-2-22
+Date: Tue, 31 May 2022 16:13:33 +0000
+Message-ID: <175266.rc885834978@nixpkgs.nixlore.dev>
+In-Reply-To: <175266.patch.cfb09121486e@nixpkgs.nixlore.dev>
+References: <175266@nixpkgs.nixlore.dev> <175266.patch.cfb09121486e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175335#discussion_r885830074
-X-GitHub-Login: wyndon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175266#discussion_r885834978
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/lokinet.nix b/nixos/modules/services/networking/lokinet.nix
-> @@ -0,0 +1,144 @@
+> diff --git a/pkgs/tools/audio/nanotts/default.nix b/pkgs/tools/audio/nanotts/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +    networking.resolvconf.extraConfig = mkIf cfg.useLocally ''
-> +      name_servers="${cfg.settings.dns.bind}"
-> +    '';
-> +
-> +    systemd.services.lokinet = {
-> +      description = "Lokinet";
-> +      after = [ "network-online.target" ];
-> +      wants = [ "network-online.target" ];
+> +  substituteInPlace "src/main.cpp" --replace "/usr/share/pico/lang" "$out/share/lang"
+> +  echo "" > update_build_version.sh
+> +  '';
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    install -m 0755 nanotts $out/bin/
+> +    mkdir $out/share
+> +    cp -r $src/lang $out/share/lang
 
-Thought so. How would I go about ensuring that network connectivity is up then ?
+```suggestion
+    install -Dm755 -t $out/bin nanotts
+    install -Dm644 -t $out/share lang
+```
