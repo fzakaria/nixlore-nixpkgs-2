@@ -1,27 +1,15 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Build offline documentation of python3.pkgs.pydantic
-Date: Tue, 31 May 2022 22:02:31 +0000
-Message-ID: <175349.rc886164435@nixpkgs.nixlore.dev>
-In-Reply-To: <175349.rc884367332@nixpkgs.nixlore.dev>
-References: <175349@nixpkgs.nixlore.dev> <175349.rc884367332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] borgbackup: need either pyfuse3 or llfuse
+Date: Tue, 31 May 2022 22:28:57 +0000
+Message-ID: <175550.merged.1654036137@nixpkgs.nixlore.dev>
+In-Reply-To: <175550@nixpkgs.nixlore.dev>
+References: <175550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175349#discussion_r886164435
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175550
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mdx-truly-sane-lists/default.nix b/pkgs/development/python-modules/mdx-truly-sane-lists/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [ markdown ];
-> +
-> +  pythonImportsCheck = [ "mdx_truly_sane_lists" ];
-> +
-> +  checkPhase = ''
-> +    python mdx_truly_sane_lists/tests.py
-
-Ok
+Merged into master as 44aa79022d197f21d1b584a2b445065e5c08fecd.
