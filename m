@@ -1,41 +1,44 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nearcore: 1.26.0 -> 1.26.1 [security update]
-Date: Tue, 31 May 2022 07:28:33 +0000
-Message-ID: <175571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nearcore: 1.26.0 -> 1.26.1
+Date: Tue, 31 May 2022 07:28:34 +0000
+Message-ID: <175571.patch.97bdb3c6450c@nixpkgs.nixlore.dev>
+In-Reply-To: <175571@nixpkgs.nixlore.dev>
+References: <175571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175571/commits/97bdb3c6450c58d16eeb93f4cf24500ddbe2f75c
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-https://github.com/near/nearcore/releases/tag/1.26.1
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175571
-base-commit: 8090df13ea91c0bcb648ac589eaf481817546b67
+ pkgs/applications/blockchains/nearcore/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/nearcore/default.nix b/pkgs/applications/blockchains/nearcore/default.nix
+index 264d53fc56a5..515108ab90bd 100644
+--- a/pkgs/applications/blockchains/nearcore/default.nix
++++ b/pkgs/applications/blockchains/nearcore/default.nix
+@@ -4,7 +4,7 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "nearcore";
+-  version = "1.26.0";
++  version = "1.26.1";
+ 
+   # https://github.com/near/nearcore/tags
+   src = fetchFromGitHub {
+@@ -12,10 +12,10 @@ rustPlatform.buildRustPackage rec {
+     repo = "nearcore";
+     # there is also a branch for this version number, so we need to be explicit
+     rev = "refs/tags/${version}";
+-    sha256 = "sha256-N3A+hy5I1/yJ3IN9gDw3m1IZ9qK8LNhn3fuXLMn23bg=";
++    sha256 = "sha256-WoQtDdbFcvl6Wp5uv2tr/W/YYH8dyezF+LzSJ5oJcYY=";
+   };
+ 
+-  cargoSha256 = "sha256-g07liit048TSL73wFyDK+eKu33Z6fPJcJ+VeGgTtuS8=";
++  cargoSha256 = "sha256-7h14XzhhPmkPoTx0kkJl7I7CPqbRAtxa1zpplYxg4p4=";
+ 
+   postPatch = ''
+     substituteInPlace neard/build.rs \
