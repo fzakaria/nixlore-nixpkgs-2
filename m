@@ -1,50 +1,32 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ptman" <ptman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fix the problem of forgotten `runHook {pre,post}*` calls
-Date: Tue, 31 May 2022 13:28:05 +0000
-Message-ID: <175605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cloudflared: isn't broken after all
+Date: Tue, 31 May 2022 13:32:29 +0000
+Message-ID: <175606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175605
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175606
+X-GitHub-Login: ptman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+###### Description of changes
 
-We advise to do
+mark cloudflared not broken
+was marked in https://github.com/NixOS/nixpkgs/pull/173671
 
-```nix
-fooPhase = ''
-  runHook preFoo
+###### Things done
 
-  put your commands here
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  runHook postFoo
-```
-
-why not:
-
-```nix
-fooCommands = ''
-  put your commands here
-''
-```
-
-and have stdenv do the right thing?
-
-This will save _a lot_ of nagging and presumably a bunch of frustration.
-
-These identifiers have not yet been used in Nixpkgs.
-
-The only similarity is with `buildCommand`, singular, which is the variable backing the `runCommand` function. Its purpose is to avoid the phases and simply do a thing.
-
-**Metadata**
-
-* homepage URL:
-* source URL:
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
+https://hydra.nixos.org/build/177962726/ failed during tests. Rebuilt, tests ran fine on both arm64 and amd64 host.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/175605
+GitHub: https://github.com/NixOS/nixpkgs/pull/175606
+base-commit: 346b98c22b6eafa236a47744a87bce1fb2ad5148
