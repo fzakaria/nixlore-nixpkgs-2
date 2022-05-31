@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] nixVersions.unstable: pre20220512 -> pre20220530
-Date: Tue, 31 May 2022 00:34:22 +0000
-Message-ID: <175543.merged.1653957262@nixpkgs.nixlore.dev>
-In-Reply-To: <175543@nixpkgs.nixlore.dev>
-References: <175543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyqt6: init
+Date: Tue, 31 May 2022 00:35:50 +0000
+Message-ID: <175510.c1141559502@nixpkgs.nixlore.dev>
+In-Reply-To: <175510@nixpkgs.nixlore.dev>
+References: <175510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175543
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175510#issuecomment-1141559502
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 27ba51ca76dc4e01a48fda768c433344d7be7bed.
+That issue seems to be deeply tied with qmake, can we use cmake here as a workaround (it's recommended too)
