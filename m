@@ -1,15 +1,15 @@
-From: "FedX-sudo" <FedX-sudo@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot rebuild NixOS with system76 kernel modules
-Date: Tue, 31 May 2022 19:55:06 +0000
-Message-ID: <175592.c1142583131@nixpkgs.nixlore.dev>
-In-Reply-To: <175592@nixpkgs.nixlore.dev>
-References: <175592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/atop: Convert log format to fix service start
+Date: Tue, 31 May 2022 20:37:23 +0000
+Message-ID: <175558.merged.1654029443@nixpkgs.nixlore.dev>
+In-Reply-To: <175558@nixpkgs.nixlore.dev>
+References: <175558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175592#issuecomment-1142583131
-X-GitHub-Login: FedX-sudo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175558
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue on NixOS unstable rebuilding for Linux Latest and Linux Zen. However, I am not seeing this for the stock Linux 5.14.43. Presumably there is a breaking change in the Kernel for the System76 drivers. It appears that a simple version bump will fix the issue.
+Merged into master as 39e6b1a240bd3726dc1717c80dd7e07ddbd201a0.
