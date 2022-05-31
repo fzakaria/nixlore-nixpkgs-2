@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.verboselogs: switch to pytestCheckHook
-Date: Tue, 31 May 2022 11:05:21 +0000
-Message-ID: <175193.merged.1653995121@nixpkgs.nixlore.dev>
-In-Reply-To: <175193@nixpkgs.nixlore.dev>
-References: <175193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pico-sdk: 1.3.0 -> 1.3.1
+Date: Tue, 31 May 2022 11:07:22 +0000
+Message-ID: <175337.merged.1653995242@nixpkgs.nixlore.dev>
+In-Reply-To: <175337@nixpkgs.nixlore.dev>
+References: <175337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175193
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175337
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5702da24e5c273df0677b7d57606a59fd186ea8.
+Merged into master as 4d807ba63f55687ebb7b8520fecf6c9999b631ad.
