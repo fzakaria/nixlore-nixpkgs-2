@@ -1,29 +1,25 @@
-From: "shazow" <shazow@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nethermind: init at 1.13.1
-Date: Tue, 31 May 2022 19:09:12 +0000
-Message-ID: <175632.rc886035753@nixpkgs.nixlore.dev>
-In-Reply-To: <175632.patch.2cf332bdc6ac@nixpkgs.nixlore.dev>
-References: <175632@nixpkgs.nixlore.dev> <175632.patch.2cf332bdc6ac@nixpkgs.nixlore.dev>
+Subject: Re: php drops mysqli plugin after several httpd reloads
+Date: Tue, 31 May 2022 19:11:41 +0000
+Message-ID: <175630.c1142545015@nixpkgs.nixlore.dev>
+In-Reply-To: <175630@nixpkgs.nixlore.dev>
+References: <175630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175632#discussion_r886035753
-X-GitHub-Login: shazow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175630#issuecomment-1142545015
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/nethermind/remove-git-hash.patch b/pkgs/applications/blockchains/nethermind/remove-git-hash.patch
-> @@ -0,0 +1,23 @@
-> [...]
-> +-  </Target>
-> +-
-> +-  <Target Name="StoreGitHashBeforePublish" BeforeTargets="BeforePublish">
-> +-    <Message Text="---&gt; Generating Git Hash file Before Publish" Importance="High" />
-> +-    <Exec Command="git describe --tags --long --always &gt; git-hash" />
-> +-    <Copy SourceFiles="@(GitHash)" DestinationFiles="$(PublishDir)\git-hash" />
-> +-  </Target>
-> +-
+Hi,
 
-This breaks because during build time, there's no git and it's not necessarily a git repo either.
+Have you tried to use PHP NTS instead of ZTS ?
 
-Maybe there's a better way to work around this?
+```nix
+(php.override {apxs2support=false; ztsSupport=false;})buildEnv(...)
+```
+
+Maybe it is a bug in PHP8 that has been fixed in 8.1 ?
+
+https://php.watch/versions/8.1
