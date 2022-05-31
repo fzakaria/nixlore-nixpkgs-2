@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libnatspec: fix build on darwin
-Date: Mon, 30 May 2022 21:52:30 +0000
-Message-ID: <175127.c1141497032@nixpkgs.nixlore.dev>
-In-Reply-To: <175127@nixpkgs.nixlore.dev>
-References: <175127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koreader: 2022.03.01 -> 2022.05.01
+Date: Tue, 31 May 2022 00:17:28 +0000
+Message-ID: <175099.c1141552713@nixpkgs.nixlore.dev>
+In-Reply-To: <175099@nixpkgs.nixlore.dev>
+References: <175099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175127#issuecomment-1141497032
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175099#issuecomment-1141552713
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #175529 for `release-22.05`.
+> I agree builting from source would be great.
+
+Be careful what you wish for: :wink: https://github.com/koreader/koreader-base/issues/1486
