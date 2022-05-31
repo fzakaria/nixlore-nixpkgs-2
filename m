@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pex: 2.1.90 -> 2.1.91
-Date: Tue, 31 May 2022 04:31:57 +0000
-Message-ID: <175557.patch.6abc75c94002@nixpkgs.nixlore.dev>
-In-Reply-To: <175557@nixpkgs.nixlore.dev>
-References: <175557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/atop: Convert log format to fix service start
+Date: Tue, 31 May 2022 04:52:14 +0000
+Message-ID: <175558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175557/commits/6abc75c9400201c7b9eb14680d1eaf634f961434
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175558
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Raw logs are stored in a versioned binary format and must be update with
+atopconvert(1) upon atop version updates.
 
-diff --git a/pkgs/development/python-modules/pex/default.nix b/pkgs/development/python-modules/pex/default.nix
-index 3ccaef81fa4d..ac45f9eb07ed 100644
---- a/pkgs/development/python-modules/pex/default.nix
-+++ b/pkgs/development/python-modules/pex/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "pex";
--  version = "2.1.90";
-+  version = "2.1.91";
-   format = "flit";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-F9kpkp1Z70TWZjg97X0ZHMommswj07sJxQXiKVPMnRU=";
-+    hash = "sha256-nlEdCdFxF/maOZtpUwNVExnmqUhdAfzlbrEMxAHvUxE=";
-   };
- 
-   nativeBuildInputs = [
+Failure to do so results in atop.service startup failure as I found out
+the hard way after the "atop: 2.6.0 -> 2.7.1"[0] bump:
+```
+May 31 01:49:25 <hostname> sh[2269709]: existing file /var/log/atop/atop_20220531 has incompatible header
+May 31 01:49:25 <hostname> sh[2269709]: (created by version 2.6 - current version 2.7)
+May 31 01:49:25 <hostname> systemd[1]: atop.service: Main process exited, code=exited, status=7/NOTRUNNING
+```
+Convert logs in `ExecStartPre` and replace them iff updated.
+This is to avoid changing original modification times upon every service
+start and thus work against atop's log rotation (see existing
+`ExecStartPre`).
+
+0: https://github.com/NixOS/nixpkgs/pull/175180#issuecomment-1141546487
+
+@fabaff @7c6f434c
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175558
+base-commit: cac45c69ab463c73b012b7236d732e35a0dc3033
