@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] borgbackup: need either pyfuse3 or llfuse
-Date: Tue, 31 May 2022 22:28:57 +0000
-Message-ID: <175550.merged.1654036137@nixpkgs.nixlore.dev>
-In-Reply-To: <175550@nixpkgs.nixlore.dev>
-References: <175550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.57.2 -> 0.58.3
+Date: Tue, 31 May 2022 22:37:41 +0000
+Message-ID: <175511.merged.1654036661@nixpkgs.nixlore.dev>
+In-Reply-To: <175511@nixpkgs.nixlore.dev>
+References: <175511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175550
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175511
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44aa79022d197f21d1b584a2b445065e5c08fecd.
+Merged into master as d2e8e6991ae85dac67992c242195ea19bcd5a2e2.
