@@ -1,27 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nanotts: init at 2021-2-22
-Date: Tue, 31 May 2022 20:03:52 +0000
-Message-ID: <175266.rc886084432@nixpkgs.nixlore.dev>
-In-Reply-To: <175266.rc885834978@nixpkgs.nixlore.dev>
-References: <175266@nixpkgs.nixlore.dev> <175266.rc885834978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.25.0 -> 0.25.1
+Date: Tue, 31 May 2022 20:09:02 +0000
+Message-ID: <175243.rc886088024@nixpkgs.nixlore.dev>
+In-Reply-To: <175243@nixpkgs.nixlore.dev>
+References: <175243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175266#discussion_r886084432
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175243#discussion_r886088024
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/nanotts/default.nix b/pkgs/tools/audio/nanotts/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/applications/terminal-emulators/kitty/libfontconfig.patch b/pkgs/applications/terminal-emulators/kitty/libfontconfig.patch
+> @@ -0,0 +1,22 @@
 > [...]
-> +  substituteInPlace "src/main.cpp" --replace "/usr/share/pico/lang" "$out/share/lang"
-> +  echo "" > update_build_version.sh
-> +  '';
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    install -m 0755 nanotts $out/bin/
-> +    mkdir $out/share
-> +    cp -r $src/lang $out/share/lang
+> +index 9710f210..803ce242 100644
+> +--- a/kitty/fontconfig.c
+> ++++ b/kitty/fontconfig.c
+> +@@ -80,13 +80,7 @@ static struct {
+> + static void
+> + load_fontconfig_lib(void) {
+> +         const char* libnames[] = {
+> +-#if defined(_KITTY_FONTCONFIG_LIBRARY)
 
-i edited the suggestion
+Can't we define this compile option?
