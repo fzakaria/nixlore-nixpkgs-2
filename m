@@ -1,19 +1,15 @@
-From: "lambda-11235" <lambda-11235@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taisei: 1.3.1 -> 1.3.2
-Date: Tue, 31 May 2022 09:18:04 +0000
-Message-ID: <175223.r990116483@nixpkgs.nixlore.dev>
-In-Reply-To: <175223@nixpkgs.nixlore.dev>
-References: <175223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sil: add -fcommon workaround
+Date: Tue, 31 May 2022 09:22:11 +0000
+Message-ID: <175251.merged.1653988931@nixpkgs.nixlore.dev>
+In-Reply-To: <175251@nixpkgs.nixlore.dev>
+References: <175251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175223#pullrequestreview-990116483
-X-GitHub-Login: lambda-11235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175251
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and works correctly on NixOS 21.05.
-
-Reviewed-by: lambda-11235 <lambda-11235@users.noreply.github.com>
+Merged into master as 7209d1f19a8351766929015c5f44b4ff3cd39d91.
