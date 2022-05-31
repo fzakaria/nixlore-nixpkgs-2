@@ -1,15 +1,22 @@
 From: "lostnet" <lostnet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] spidermonkey_91: remove platform restriction
-Date: Tue, 31 May 2022 23:16:40 +0000
-Message-ID: <172376.c1142725338@nixpkgs.nixlore.dev>
-In-Reply-To: <172376@nixpkgs.nixlore.dev>
-References: <172376@nixpkgs.nixlore.dev>
+Date: Tue, 31 May 2022 23:38:27 +0000
+Message-ID: <172376.rc886211108@nixpkgs.nixlore.dev>
+In-Reply-To: <172376.rc886188811@nixpkgs.nixlore.dev>
+References: <172376@nixpkgs.nixlore.dev> <172376.rc886188811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172376#issuecomment-1142725338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172376#discussion_r886211108
 X-GitHub-Login: lostnet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @SuperSandro2000 this is just an experimental draft since I don't actually have a mac to test on. I was interested in seeing what could be done interactively since that worked remarkably well for the anaconda package manager [pr](https://github.com/conda-forge/staged-recipes/pull/18792), but I wasn't really sure if anyone cared about a dependent of spidermonkey on darwin in nixpkgs, so that's good to know @johnjameswhitman
+> diff --git a/pkgs/development/interpreters/spidermonkey/91.nix b/pkgs/development/interpreters/spidermonkey/91.nix
+> @@ -39,12 +41,11 @@ stdenv.mkDerivation rec {
+>      perl
+>      pkg-config
+>      python3
+> -    rust-cbindgen
+
+It's not supposed to be necessary according to the [configure](https://github.com/mozilla/gecko-dev/blob/cc03ccd836330833a8d20fa764f780bd5835477e/build/moz.configure/bindgen.configure#L9) and seems to be marked broken in darwin.
