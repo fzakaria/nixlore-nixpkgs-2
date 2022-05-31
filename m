@@ -1,36 +1,31 @@
 From: "John Soo" <john.soo@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] libbpf: Correct interpreter paths
-Date: Tue, 31 May 2022 16:41:01 +0000
-Message-ID: <175622.patch.387fdd19e04a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] libbpf: 0.7 -> 0.8
+Date: Tue, 31 May 2022 16:41:02 +0000
+Message-ID: <175622.patch.8671391788dc@nixpkgs.nixlore.dev>
 In-Reply-To: <175622@nixpkgs.nixlore.dev>
 References: <175622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175622/commits/387fdd19e04a42a4063efa062ddad01f6376c7d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175622/commits/8671391788dc4ac9023f8394cb998e3f8caed4a7
 X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build errors with sandboxing enabled.
 ---
- pkgs/os-specific/linux/libbpf/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/libbpf/default.nix b/pkgs/os-specific/linux/libbpf/default.nix
-index 23141090b709..912ed8a012cb 100644
---- a/pkgs/os-specific/linux/libbpf/default.nix
-+++ b/pkgs/os-specific/linux/libbpf/default.nix
-@@ -21,6 +21,12 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4adde66507b2..a6117677ed3d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15100,7 +15100,7 @@ with pkgs;
  
-   passthru.tests = { inherit (nixosTests) bpf; };
+   bump = callPackage ../development/tools/github/bump { };
  
-+  postPatch = ''
-+    substituteInPlace scripts/bpf_*.py \
-+        --replace "/usr/bin/python3" "${python3}/bin/python3" \
-+        --replace "/usr/bin/env python3" "${python3}/bin/python3"
-+  '';
-+
-   preConfigure = ''
-     cd tools/lib/bpf
-   '';
+-  libbpf = linuxPackages.libbpf;
++  libbpf = linuxPackages_latest.libbpf;
+ 
+   bpftools = callPackage ../os-specific/linux/bpftools { };
+ 
