@@ -1,41 +1,64 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-obfuscate: 0.0.4 -> 0.0.7
-Date: Tue, 31 May 2022 14:00:50 +0000
-Message-ID: <175609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-obfuscate: 0.0.4 -> 0.0.7
+Date: Tue, 31 May 2022 14:00:51 +0000
+Message-ID: <175609.patch.e0903ce6aaea@nixpkgs.nixlore.dev>
+In-Reply-To: <175609@nixpkgs.nixlore.dev>
+References: <175609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175609/commits/e0903ce6aaea2fa1f783ed658f37c2e106b47510
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://gitlab.gnome.org/World/obfuscate/-/releases/0.0.7
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175609
-base-commit: 7993bd248cc4e17bb75ef2bbb32a9a3a1385d46a
+ pkgs/applications/graphics/gnome-obfuscate/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/graphics/gnome-obfuscate/default.nix b/pkgs/applications/graphics/gnome-obfuscate/default.nix
+index 8cb4208e2672..1fca4d2004e2 100644
+--- a/pkgs/applications/graphics/gnome-obfuscate/default.nix
++++ b/pkgs/applications/graphics/gnome-obfuscate/default.nix
+@@ -8,7 +8,7 @@
+ , pkg-config
+ , python3
+ , rustPlatform
+-, wrapGAppsHook
++, wrapGAppsHook4
+ 
+ , appstream-glib
+ , desktop-file-utils
+@@ -19,20 +19,20 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-obfuscate";
+-  version = "0.0.4";
++  version = "0.0.7";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "World";
+     repo = "Obfuscate";
+     rev = version;
+-    sha256 = "sha256-P8Y2Eizn1BMZXuFjGMXF/3oAUzI8ZNTrnbLyU+V6uk4=";
++    sha256 = "sha256-jEMOg2yHi6K57XhA/7hkwwvedmikoB8pGV3ka+jixq8=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    sha256 = "sha256-5MzWz5NH2sViIfaP8xOQLreEal5TYkji11VaUgieT3U=";
++    sha256 = "sha256-P04BeidLXouPLzT/vsa4VC5AOENF0W4gqXqzdmRFhmE=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
+     rustPlatform.cargoSetupHook
+     rustPlatform.rust.cargo
+     rustPlatform.rust.rustc
+-    wrapGAppsHook
++    wrapGAppsHook4
+   ];
+ 
+   buildInputs = [
