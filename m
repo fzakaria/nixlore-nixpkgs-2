@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.twisted: fix darwin
+Subject: Re: [PATCH 0/1] magic-wormhole-rs: Add alias `wormhole-rs`
 Date: Tue, 31 May 2022 19:45:55 +0000
-Message-ID: <175519.c1142575965@nixpkgs.nixlore.dev>
-In-Reply-To: <175519@nixpkgs.nixlore.dev>
-References: <175519@nixpkgs.nixlore.dev>
+Message-ID: <175535.r991069556@nixpkgs.nixlore.dev>
+In-Reply-To: <175535@nixpkgs.nixlore.dev>
+References: <175535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175519#issuecomment-1142575965
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175535#pullrequestreview-991069556
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe the fix should be rebased directly at `staging-next` (needs removing commits).
+Approved.
 
-Done via ``git rebase --onto=$(git merge-base upstream/staging-next upstream/staging) HEAD~1``
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
