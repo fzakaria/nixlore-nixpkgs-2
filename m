@@ -1,41 +1,64 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beets: fix external plugins in pluginOverrides
-Date: Tue, 31 May 2022 23:01:06 +0000
-Message-ID: <175658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beets: fix external plugins in pluginOverrides
+Date: Tue, 31 May 2022 23:01:07 +0000
+Message-ID: <175658.patch.4845c9371397@nixpkgs.nixlore.dev>
+In-Reply-To: <175658@nixpkgs.nixlore.dev>
+References: <175658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175658/commits/4845c937139789c40f7da7ff539ccc40eb62e653
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This should fix using external plugins, I hope :)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175658
-base-commit: 28f5a2f2ebe38f3d8057456cbe55e7a175f24f30
+ pkgs/tools/audio/beets/common.nix  | 12 ++++++------
+ pkgs/tools/audio/beets/default.nix |  2 +-
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/audio/beets/common.nix b/pkgs/tools/audio/beets/common.nix
+index d5883f3cdbd1..7927c5859ff6 100644
+--- a/pkgs/tools/audio/beets/common.nix
++++ b/pkgs/tools/audio/beets/common.nix
+@@ -27,13 +27,13 @@
+ let
+   inherit (lib) attrNames attrValues concatMap;
+ 
+-  builtinPlugins = import ./builtin-plugins.nix inputs;
+-
+-  mkPlugin = { enable ? !disableAllPlugins, propagatedBuildInputs ? [ ], testPaths ? [ ], wrapperBins ? [ ] }: {
+-    inherit enable propagatedBuildInputs testPaths wrapperBins;
++  mkPlugin = { enable ? !disableAllPlugins, builtin ? false, propagatedBuildInputs ? [ ], testPaths ? [ ], wrapperBins ? [ ] }: {
++    inherit enable builtin propagatedBuildInputs testPaths wrapperBins;
+   };
+ 
+-  allPlugins = lib.mapAttrs (_: mkPlugin) (lib.recursiveUpdate builtinPlugins pluginOverrides);
++  basePlugins = lib.mapAttrs (_: a: { builtin = true; } // a) (import ./builtin-plugins.nix inputs);
++  allPlugins = lib.mapAttrs (_: mkPlugin) (lib.recursiveUpdate basePlugins pluginOverrides);
++  builtinPlugins = lib.filterAttrs (_: p: p.builtin) allPlugins;
+   enabledPlugins = lib.filterAttrs (_: p: p.enable) allPlugins;
+   disabledPlugins = lib.filterAttrs (_: p: !p.enable) allPlugins;
+ 
+@@ -117,7 +117,7 @@ python3Packages.buildPythonApplication rec {
+       \( -name '*.py' -o -path 'beetsplug/*/__init__.py' \) -print \
+       | sed -n -re 's|^beetsplug/([^/.]+).*|\1|p' \
+       | sort -u > plugins_available
+-    ${diffPlugins (attrNames allPlugins) "plugins_available"}
++    ${diffPlugins (attrNames builtinPlugins) "plugins_available"}
+ 
+     export BEETS_TEST_SHELL="${bashInteractive}/bin/bash --norc"
+     export HOME="$(mktemp -d)"
+diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
+index a66b018678c6..f68a0381e12a 100644
+--- a/pkgs/tools/audio/beets/default.nix
++++ b/pkgs/tools/audio/beets/default.nix
+@@ -40,7 +40,7 @@ lib.makeExtensible (self: {
+     };
+     pluginOverrides = {
+       # unstable has a new plugin, so we register it here.
+-      limit = { };
++      limit = { builtin = true; };
+     };
+   };
+ 
