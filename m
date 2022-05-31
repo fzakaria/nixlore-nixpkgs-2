@@ -1,17 +1,19 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sil: add -fcommon workaround
-Date: Tue, 31 May 2022 08:35:50 +0000
-Message-ID: <175251.r990054836@nixpkgs.nixlore.dev>
-In-Reply-To: <175251@nixpkgs.nixlore.dev>
-References: <175251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] partitionmanager: Wrap once
+Date: Tue, 31 May 2022 08:51:18 +0000
+Message-ID: <175380.r990076856@nixpkgs.nixlore.dev>
+In-Reply-To: <175380@nixpkgs.nixlore.dev>
+References: <175380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175251#pullrequestreview-990054836
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175380#pullrequestreview-990076856
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: michaelpj <michaelpj@users.noreply.github.com>
+Tested under KDE. Seems fine.
+
+Reviewed-by: oxalica <oxalica@users.noreply.github.com>
