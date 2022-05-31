@@ -1,12 +1,12 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glirc: unbreak via downgrade to 2.38
-Date: Tue, 31 May 2022 10:52:27 +0000
-Message-ID: <175582.rc885492655@nixpkgs.nixlore.dev>
-In-Reply-To: <175582.rc885470314@nixpkgs.nixlore.dev>
-References: <175582@nixpkgs.nixlore.dev> <175582.rc885470314@nixpkgs.nixlore.dev>
+Date: Tue, 31 May 2022 10:53:39 +0000
+Message-ID: <175582.rc885493578@nixpkgs.nixlore.dev>
+In-Reply-To: <175582.patch.0bbe2a7fc9df@nixpkgs.nixlore.dev>
+References: <175582@nixpkgs.nixlore.dev> <175582.patch.0bbe2a7fc9df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175582#discussion_r885492655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175582#discussion_r885493578
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  # glirc 2.39 is broken, downgraded to 2.38 to unbreak
 > +  glirc = assert super.irc-core.version == "2.10"; doJailbreak (markUnbroken super.glirc);
 
-~~Right, you need to add the default-package-overrides as well of course.~~
+`markUnbroken` can be dropped now. Not sure if the jailbreaks are still necessary (probably?).
