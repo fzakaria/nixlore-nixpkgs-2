@@ -1,30 +1,26 @@
-From: "Milan Hauth" <milahu@gmail.com>
+From: "waldheinz" <waldheinz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] file: add alias libmagic
-Date: Tue, 31 May 2022 14:48:52 +0000
-Message-ID: <175610.patch.51ba42c52191@nixpkgs.nixlore.dev>
-In-Reply-To: <175610@nixpkgs.nixlore.dev>
-References: <175610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd-boot: fix systemd-boot-builder refusing to update
+Date: Tue, 31 May 2022 14:50:25 +0000
+Message-ID: <175611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175610/commits/51ba42c52191a36efb8e72606bd36366239d5e2a
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175611
+X-GitHub-Login: waldheinz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+Handling of the string length condition in should_update
+was broken, as evident with the log message
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1df7461b98de..23ef7a3d1644 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5857,6 +5857,7 @@ with pkgs;
-   file = callPackage ../tools/misc/file {
-     inherit (windows) libgnurx;
-   };
-+  libmagic = builtins.trace "Using alias libmagic for file" file;
- 
-   filegive = callPackage ../tools/networking/filegive { };
- 
+> leaving systemd-boot 246 in place (250.4 is not newer)
+
+when updating an old NixOS system.
+
+Fixes a30de3b849bb29b4d2206e1a652707fba8ea18a4
+
+Sorry, I goofed up following the code in `bootctl.c`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175611
+base-commit: 0fce602773c28f5e9532c1dde588304fc630c0a9
