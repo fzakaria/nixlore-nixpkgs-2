@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netdata: 1.33.1 -> 1.34.1
-Date: Tue, 31 May 2022 08:27:22 +0000
-Message-ID: <174290.c1141831850@nixpkgs.nixlore.dev>
-In-Reply-To: <174290@nixpkgs.nixlore.dev>
-References: <174290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] picoscope, openrazer, it87, esptool: move maintainership to new LumiGuide team
+Date: Tue, 31 May 2022 08:39:35 +0000
+Message-ID: <174261.c1141844948@nixpkgs.nixlore.dev>
+In-Reply-To: <174261@nixpkgs.nixlore.dev>
+References: <174261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174290#issuecomment-1141831850
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174261#issuecomment-1141844948
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #175580 for `release-22.05`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/888
