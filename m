@@ -1,17 +1,27 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "jevy" <jevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sunpaper: init at unstable-2022-04-01
-Date: Tue, 31 May 2022 00:48:24 +0000
-Message-ID: <174156.r989735274@nixpkgs.nixlore.dev>
-In-Reply-To: <174156@nixpkgs.nixlore.dev>
-References: <174156@nixpkgs.nixlore.dev>
+Date: Tue, 31 May 2022 01:02:08 +0000
+Message-ID: <174156.rc885129323@nixpkgs.nixlore.dev>
+In-Reply-To: <174156.patch.5b898eb8dead@nixpkgs.nixlore.dev>
+References: <174156@nixpkgs.nixlore.dev> <174156.patch.5b898eb8dead@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174156#pullrequestreview-989735274
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174156#discussion_r885129323
+X-GitHub-Login: jevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/X11/sunpaper/default.nix b/pkgs/tools/X11/sunpaper/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +, wallutils
+> +, rPackages
+> +, pkgs
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "sunpaper";
+> +  version = "1.0";
 
-Very very nice for a first contribution
+use `unstable-2022-04-01` as per @ckiee
