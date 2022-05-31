@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyhiveapi: 0.5.3 -> 0.5.4
-Date: Tue, 31 May 2022 07:07:42 +0000
-Message-ID: <175545.merged.1653980862@nixpkgs.nixlore.dev>
-In-Reply-To: <175545@nixpkgs.nixlore.dev>
-References: <175545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.hatasmota: 0.5.0 -> 0.5.1
+Date: Tue, 31 May 2022 07:08:19 +0000
+Message-ID: <175554.r989937686@nixpkgs.nixlore.dev>
+In-Reply-To: <175554@nixpkgs.nixlore.dev>
+References: <175554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175554#pullrequestreview-989937686
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b01ed90c549d8db201e3e15215b1dd4bd94f134.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
