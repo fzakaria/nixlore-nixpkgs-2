@@ -1,31 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libbpf 0.7.0 -> 0.8.0, bpftrace: 0.14.1 -> 0.15.0
-Date: Tue, 31 May 2022 19:48:29 +0000
-Message-ID: <175467.c1142577999@nixpkgs.nixlore.dev>
-In-Reply-To: <175467@nixpkgs.nixlore.dev>
-References: <175467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lokinet: init at 0.9.9
+Date: Tue, 31 May 2022 19:49:00 +0000
+Message-ID: <175335.rc886073657@nixpkgs.nixlore.dev>
+In-Reply-To: <175335.rc885715335@nixpkgs.nixlore.dev>
+References: <175335@nixpkgs.nixlore.dev> <175335.rc885715335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175467#issuecomment-1142577999
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175335#discussion_r886073657
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@martinetd
-aarch64 has also BTF support: 
+> diff --git a/pkgs/applications/networking/p2p/lokinet/default.nix b/pkgs/applications/networking/p2p/lokinet/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  githash = "440b547d2c3e7384ec82ec21f0b1635e42bcda64";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "oxen-io";
+> +    repo = "lokinet";
+> +    rev = "v${version}";
+> +    sha256 = "AaGsRg9S9Cng9emI/mN09QSOIRbE+x3916clWAwLnRs=";
+> +    fetchSubmodules = true;
 
-```
-$ zgrep DEBUG_INFO_BTF /proc/config.gz
-CONFIG_DEBUG_INFO_BTF=y
-$ uname -a
-Linux yasmin 5.10.113 #1-NixOS SMP Wed Apr 27 11:53:58 UTC 2022 aarch64 GNU/Linux
-```
-
-And in 0.14.1 this also works:
-
-```
-$ sudo bpftrace -e 'kprobe:schedule { printf("tgid: %d", ((struct task_struct*) curtask)->tgid); exit() }'
-Attaching 1 probe...
-tgid: 1401669
-```
+Great, another project hard vendoring libraries. If you don't know cmake well enough than we probably need to live with this for now.
