@@ -1,55 +1,155 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/16] add docs for prependToVar and appendToVar
-Date: Tue, 31 May 2022 21:49:02 +0000
-Message-ID: <175649.patch.fda61e9066f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/16] tests.stdenv: deduplicate
+Date: Tue, 31 May 2022 21:49:03 +0000
+Message-ID: <175649.patch.68fb254bf221@nixpkgs.nixlore.dev>
 In-Reply-To: <175649@nixpkgs.nixlore.dev>
 References: <175649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649/commits/fda61e9066f545fca1eb440d249131edac040c30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649/commits/68fb254bf22178bee1c3009348bc7206bac59fa6
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/stdenv/stdenv.chapter.md | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ pkgs/test/stdenv/default.nix | 111 ++++++++++++-----------------------
+ 1 file changed, 36 insertions(+), 75 deletions(-)
 
-diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-index e3d874ef507e..78560a29a337 100644
---- a/doc/stdenv/stdenv.chapter.md
-+++ b/doc/stdenv/stdenv.chapter.md
-@@ -990,6 +990,32 @@ Convenience function for `makeWrapper` that replaces `<\executable\>` with a wra
+diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
+index 01f0e0fe8b83..2af4bcdfb731 100644
+--- a/pkgs/test/stdenv/default.nix
++++ b/pkgs/test/stdenv/default.nix
+@@ -12,63 +12,12 @@ let
+   bootStdenv = stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv;
+   pkgsStructured = import pkgs.path { config = { structuredAttrsByDefault = true; }; inherit (stdenv.hostPlatform) system; };
+   bootStdenvStructuredAttrsByDefault = pkgsStructured.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv;
+-in
+-
+-{
+-  test-env-attrset = bootStdenv.mkDerivation {
+-    name = "test-env-attrset";
+-    dontUnpack = true;
+-    dontConfigure = true;
+-    dontBuild = true;
+-    dontPatch = true;
+-    dontFixup = true;
+-    env = {
+-      string = "testing-string";
+-    };
+-
+-    installPhase = ''
+-      declare -p string
+-      echo "env.string = $string"
+-      [[ $string == "testing-string" ]] || (echo "string was not testing-string" && false)
+-      touch $out
+-    '';
+-  };
  
- If you will apply it multiple times, it will overwrite the wrapper file and you will end up with double wrapping, which should be avoided.
+-  test-structured-env-attrset = bootStdenv.mkDerivation {
+-    name = "test-structured-env-attrset";
+-    dontUnpack = true;
+-    dontConfigure = true;
+-    dontBuild = true;
+-    dontPatch = true;
+-    dontFixup = true;
+-    __structuredAttrs = true;
+-    env = {
+-      string = "testing-string";
+-    };
+-
+-    installPhase = ''
+-      declare -p string
+-      echo "env.string = $string"
+-      [[ $string == "testing-string" ]] || (echo "string was not testing-string" && false)
+-      touch $out
+-    '';
+-  };
  
-+### `prependToVar` \<variableName\> \<elements...\> {#fun-prependToVar}
-+
-+Prepend elements to a variable.
-+
-+Example:
-+
-+```shellSession
-+$ configureFlags="--disable-static"
-+$ prependToVar configureFlags --disable-dependency-tracking --enable-foo
-+$ echo $configureFlags
-+--disable-dependency-tracking --enable-foo --disable-static
-+```
-+
-+### `appendToVar` \<variableName\> \<elements...\> {#fun-appendToVar}
-+
-+Append elements to a variable.
-+
-+Example:
-+
-+```shellSession
-+$ configureFlags="--disable-static"
-+$ appendToVar configureFlags --disable-dependency-tracking --enable-foo
-+$ echo $configureFlags
-+--disable-static --disable-dependency-tracking --enable-foo
-+```
-+
- ## Package setup hooks {#ssec-setup-hooks}
+-  test-cc-wrapper-substitutions = bootStdenv.cc.overrideAttrs (previousAttrs: {
+-    name = "test-cc-wrapper-substitutions";
++  ccWrapperSubstitutionsTest = { name, stdenv', extraAttrs ? { } }:
  
- Nix itself considers a build-time dependency as merely something that should previously be built and accessible at build time—packages themselves are on their own to perform any additional setup. In most cases, that is fine, and the downstream derivation can deal with its own dependencies. But for a few common tasks, that would result in almost every package doing the same sort of setup work—depending not on the package itself, but entirely on which dependencies were used.
+-    postFixup = previousAttrs.postFixup + ''
+-      declare -p wrapperName
+-      echo "env.wrapperName = $wrapperName"
+-      [[ $wrapperName == "CC_WRAPPER" ]] || (echo "wrapperName was not CC_WRAPPER" && false)
+-      touch $out
+-    '';
+-  });
+-
+-  structuredAttrsByDefault = lib.recurseIntoAttrs {
+-
+-    test-cc-wrapper-substitutions = bootStdenvStructuredAttrsByDefault.cc.overrideAttrs (previousAttrs: {
+-      name = "test-cc-wrapper-substitutions-structuredAttrsByDefault";
++    stdenv'.cc.overrideAttrs (previousAttrs: ({
++      inherit name;
+ 
+       postFixup = previousAttrs.postFixup + ''
+         declare -p wrapperName
+@@ -76,32 +25,44 @@ in
+         [[ $wrapperName == "CC_WRAPPER" ]] || (echo "wrapperName was not CC_WRAPPER" && false)
+         declare -p suffixSalt
+         echo "env.suffixSalt = $suffixSalt"
+-        [[ $suffixSalt == "${bootStdenvStructuredAttrsByDefault.cc.suffixSalt}" ]] || (echo "wrapperName was not ${bootStdenvStructuredAttrsByDefault.cc.suffixSalt}" && false)
++        [[ $suffixSalt == "${stdenv'.cc.suffixSalt}" ]] || (echo "wrapperName was not ${stdenv'.cc.suffixSalt}" && false)
+ 
+         grep -q "@out@" $out/bin/cc || echo "@out@ in $out/bin/cc was substituted"
+         grep -q "@suffixSalt@" $out/bin/cc && (echo "$out/bin/cc contains unsubstituted variables" && false)
+ 
+         touch $out
+       '';
+-    });
+-
+-    test-structured-env-attrset = bootStdenvStructuredAttrsByDefault.mkDerivation {
+-      name = "test-structured-env-attrset-structuredAttrsByDefault";
+-      dontUnpack = true;
+-      dontConfigure = true;
+-      dontBuild = true;
+-      dontPatch = true;
+-      dontFixup = true;
+-      env = {
+-        string = "testing-string";
+-      };
+-
+-      installPhase = ''
+-        declare -p string
+-        echo "env.string = $string"
+-        [[ $string == "testing-string" ]] || (echo "string was not testing-string" && false)
+-        touch $out
+-      '';
+-    };
++    } // extraAttrs));
++
++  testEnvAttrset = { name, stdenv', extraAttrs ? { } }:
++    stdenv'.mkDerivation
++      ({
++        inherit name;
++        env = {
++          string = "testing-string";
++        };
++
++        passAsFile = [ "buildCommand" ];
++        buildCommand = ''
++          declare -p string
++          echo "env.string = $string"
++          [[ $string == "testing-string" ]] || (echo "string was not testing-string" && false)
++          touch $out
++        '';
++      } // extraAttrs);
++
++in
++
++{
++  test-env-attrset = testEnvAttrset { name = "test-env-attrset"; stdenv' = bootStdenv; };
++
++  test-structured-env-attrset = testEnvAttrset { name = "test-structured-env-attrset"; stdenv' = bootStdenv; extraAttrs = { __structuredAttrs = true; }; };
++
++  test-cc-wrapper-substitutions = ccWrapperSubstitutionsTest { name = "test-cc-wrapper-substitutions"; stdenv' = bootStdenv; };
++
++  structuredAttrsByDefault = lib.recurseIntoAttrs {
++    test-cc-wrapper-substitutions = ccWrapperSubstitutionsTest { name = "test-cc-wrapper-substitutions-structuredAttrsByDefault"; stdenv' = bootStdenvStructuredAttrsByDefault; };
++
++    test-structured-env-attrset = testEnvAttrset { name = "test-structured-env-attrset-structuredAttrsByDefault"; stdenv' = bootStdenvStructuredAttrsByDefault; };
+   };
+ }
