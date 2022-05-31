@@ -1,145 +1,34 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/16] tests.stdenv: add some env attrset tests
-Date: Tue, 31 May 2022 21:48:55 +0000
-Message-ID: <175649.patch.18d00c5814ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/16] stdenv: export system pname name version for substituteAll
+Date: Tue, 31 May 2022 21:48:56 +0000
+Message-ID: <175649.patch.bb914d8676e8@nixpkgs.nixlore.dev>
 In-Reply-To: <175649@nixpkgs.nixlore.dev>
 References: <175649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649/commits/18d00c5814ce49b64a228ab78b8e834900db0519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649/commits/bb914d8676e8e0261bcd4d604c653618f53ffbd8
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+so we don't have to add these to the env attrset
 ---
- pkgs/test/default.nix        |   1 +
- pkgs/test/stdenv/default.nix | 107 +++++++++++++++++++++++++++++++++++
- 2 files changed, 108 insertions(+)
- create mode 100644 pkgs/test/stdenv/default.nix
+ pkgs/stdenv/generic/setup.sh | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
-index 3a39d247c8fe..6c89ba5638e0 100644
---- a/pkgs/test/default.nix
-+++ b/pkgs/test/default.nix
-@@ -21,6 +21,7 @@ with pkgs;
-   cc-wrapper-clang-9 = callPackage ./cc-wrapper { stdenv = llvmPackages_9.stdenv; };
-   cc-wrapper-libcxx-9 = callPackage ./cc-wrapper { stdenv = llvmPackages_9.libcxxStdenv; };
-   stdenv-inputs = callPackage ./stdenv-inputs { };
-+  stdenv = callPackage ./stdenv { };
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 40905c8dfd07..182f849cf525 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -878,6 +878,10 @@ substituteInPlace() {
+ }
  
-   config = callPackage ./config.nix { };
- 
-diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
-new file mode 100644
-index 000000000000..01f0e0fe8b83
---- /dev/null
-+++ b/pkgs/test/stdenv/default.nix
-@@ -0,0 +1,107 @@
-+# To run these tests:
-+# nix-build -A tests.stdenv
-+
-+{ stdenv
-+, pkgs
-+, lib
-+,
-+}:
-+
-+let
-+  # use a early stdenv so when hacking on stdenv this test can be run quickly
-+  bootStdenv = stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv;
-+  pkgsStructured = import pkgs.path { config = { structuredAttrsByDefault = true; }; inherit (stdenv.hostPlatform) system; };
-+  bootStdenvStructuredAttrsByDefault = pkgsStructured.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv;
-+in
-+
-+{
-+  test-env-attrset = bootStdenv.mkDerivation {
-+    name = "test-env-attrset";
-+    dontUnpack = true;
-+    dontConfigure = true;
-+    dontBuild = true;
-+    dontPatch = true;
-+    dontFixup = true;
-+    env = {
-+      string = "testing-string";
-+    };
-+
-+    installPhase = ''
-+      declare -p string
-+      echo "env.string = $string"
-+      [[ $string == "testing-string" ]] || (echo "string was not testing-string" && false)
-+      touch $out
-+    '';
-+  };
-+
-+  test-structured-env-attrset = bootStdenv.mkDerivation {
-+    name = "test-structured-env-attrset";
-+    dontUnpack = true;
-+    dontConfigure = true;
-+    dontBuild = true;
-+    dontPatch = true;
-+    dontFixup = true;
-+    __structuredAttrs = true;
-+    env = {
-+      string = "testing-string";
-+    };
-+
-+    installPhase = ''
-+      declare -p string
-+      echo "env.string = $string"
-+      [[ $string == "testing-string" ]] || (echo "string was not testing-string" && false)
-+      touch $out
-+    '';
-+  };
-+
-+  test-cc-wrapper-substitutions = bootStdenv.cc.overrideAttrs (previousAttrs: {
-+    name = "test-cc-wrapper-substitutions";
-+
-+    postFixup = previousAttrs.postFixup + ''
-+      declare -p wrapperName
-+      echo "env.wrapperName = $wrapperName"
-+      [[ $wrapperName == "CC_WRAPPER" ]] || (echo "wrapperName was not CC_WRAPPER" && false)
-+      touch $out
-+    '';
-+  });
-+
-+  structuredAttrsByDefault = lib.recurseIntoAttrs {
-+
-+    test-cc-wrapper-substitutions = bootStdenvStructuredAttrsByDefault.cc.overrideAttrs (previousAttrs: {
-+      name = "test-cc-wrapper-substitutions-structuredAttrsByDefault";
-+
-+      postFixup = previousAttrs.postFixup + ''
-+        declare -p wrapperName
-+        echo "env.wrapperName = $wrapperName"
-+        [[ $wrapperName == "CC_WRAPPER" ]] || (echo "wrapperName was not CC_WRAPPER" && false)
-+        declare -p suffixSalt
-+        echo "env.suffixSalt = $suffixSalt"
-+        [[ $suffixSalt == "${bootStdenvStructuredAttrsByDefault.cc.suffixSalt}" ]] || (echo "wrapperName was not ${bootStdenvStructuredAttrsByDefault.cc.suffixSalt}" && false)
-+
-+        grep -q "@out@" $out/bin/cc || echo "@out@ in $out/bin/cc was substituted"
-+        grep -q "@suffixSalt@" $out/bin/cc && (echo "$out/bin/cc contains unsubstituted variables" && false)
-+
-+        touch $out
-+      '';
-+    });
-+
-+    test-structured-env-attrset = bootStdenvStructuredAttrsByDefault.mkDerivation {
-+      name = "test-structured-env-attrset-structuredAttrsByDefault";
-+      dontUnpack = true;
-+      dontConfigure = true;
-+      dontBuild = true;
-+      dontPatch = true;
-+      dontFixup = true;
-+      env = {
-+        string = "testing-string";
-+      };
-+
-+      installPhase = ''
-+        declare -p string
-+        echo "env.string = $string"
-+        [[ $string == "testing-string" ]] || (echo "string was not testing-string" && false)
-+        touch $out
-+      '';
-+    };
-+  };
-+}
+ _allFlags() {
++    # export some local variables for the awk below
++    # so some substitutions such as name don't have to be in the env attrset
++    # when __structuredAttrs is enabled
++    export system pname name version
+     for varName in $(awk 'BEGIN { for (v in ENVIRON) if (v ~ /^[a-z][a-zA-Z0-9_]*$/) print v }'); do
+         if (( "${NIX_DEBUG:-0}" >= 1 )); then
+             printf "@%s@ -> %q\n" "${varName}" "${!varName}"
