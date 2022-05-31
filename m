@@ -1,17 +1,37 @@
-From: "jtrees" <jtrees@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: picom fails to start
-Date: Wed, 25 May 2022 10:00:37 +0000
-Message-ID: <136969.c1137043541@nixpkgs.nixlore.dev>
-In-Reply-To: <136969@nixpkgs.nixlore.dev>
-References: <136969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jigasi: init at 1.1-311-g3de47d0 + module
+Date: Tue, 31 May 2022 02:01:44 +0000
+Message-ID: <137003.rc885146804@nixpkgs.nixlore.dev>
+In-Reply-To: <137003.patch.4af0df7bebd3@nixpkgs.nixlore.dev>
+References: <137003@nixpkgs.nixlore.dev> <137003.patch.4af0df7bebd3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136969#issuecomment-1137043541
-X-GitHub-Login: jtrees
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137003#discussion_r885146804
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good point. That's pretty much what was going on in my config. I had an overlay that replaced the 21.11 picom with unstable picom. Got rid of that (i.e. downgraded to 8.x) and it's all working again.
+> diff --git a/pkgs/servers/jigasi/default.nix b/pkgs/servers/jigasi/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  arch = "amd64";
+> +  src = fetchurl {
+> +    url = "https://download.jitsi.org/stable/${pname}_${version}-1_${arch}.deb";
+> +    sha256 = "0riij1i3k33rgzs4gqjffvcrx18a1dmz825nzk85xpsh972z0a4n";
+> +  };
+> +in
+> +stdenv.mkDerivation {
+> +  inherit pname version src;
 
-Not sure if 9.x is generally broken on NixOS or whether it was specific to my config. Guess I'll find out soon when 22.05 gets released.
+```suggestion
+stdenv.mkDerivation rec {
+  pname = "jigasi";
+  version = "1.1-231-gd792d0f";
+  
+  src = fetchurl {
+    url = "https://download.jitsi.org/stable/${pname}_${version}-1_amd64.deb";
+    sha256 = "0riij1i3k33rgzs4gqjffvcrx18a1dmz825nzk85xpsh972z0a4n";
+  };
+```
+or can we easily build from source?
