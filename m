@@ -1,27 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] panoply: init at 5.0.6
-Date: Tue, 31 May 2022 08:47:24 +0000
-Message-ID: <174758.rc885371625@nixpkgs.nixlore.dev>
-In-Reply-To: <174758.rc883801405@nixpkgs.nixlore.dev>
-References: <174758@nixpkgs.nixlore.dev> <174758.rc883801405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zsh: 5.8.1 -> 5.9 && add artturin to maintainers
+Date: Tue, 31 May 2022 16:54:57 +0000
+Message-ID: <174721.c1142384536@nixpkgs.nixlore.dev>
+In-Reply-To: <174721@nixpkgs.nixlore.dev>
+References: <174721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174758#discussion_r885371625
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174721#issuecomment-1142384536
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/panoply/default.nix b/pkgs/tools/misc/panoply/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin
-> +    cp panoply.sh $out/bin/panoply
-> +    cp -r jars $out/bin
+> Builds fine here, but then in the $out/bin there's two zsh executables `zsh-5.9` and `zsh`, both are identical. Do you think we could link one of them to the other?
 
-There you go.
+fedora, openSUSE, and debian delete it
+https://salsa.debian.org/debian/zsh/-/blob/debian/debian/rules#L142
+https://src.fedoraproject.org/rpms/zsh/blob/rawhide/f/zsh.spec#_108
