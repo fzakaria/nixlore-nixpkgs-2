@@ -1,17 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "majestrate" <majestrate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] libreoffice: add update script and 7.2.5 -> 7.3.3 take two
-Date: Tue, 31 May 2022 20:52:39 +0000
-Message-ID: <175160.c1142629531@nixpkgs.nixlore.dev>
-In-Reply-To: <175160@nixpkgs.nixlore.dev>
-References: <175160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lokinet: init at 0.9.9
+Date: Tue, 31 May 2022 20:53:12 +0000
+Message-ID: <175335.rc886121474@nixpkgs.nixlore.dev>
+In-Reply-To: <175335.rc885719028@nixpkgs.nixlore.dev>
+References: <175335@nixpkgs.nixlore.dev> <175335.rc885719028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175160#issuecomment-1142629531
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175335#discussion_r886121474
+X-GitHub-Login: majestrate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure it is optimal to separate update.nix and update-utils.nix but whatever, this construction has a clear maintainer…
+> diff --git a/nixos/modules/services/networking/lokinet.nix b/nixos/modules/services/networking/lokinet.nix
+> @@ -0,0 +1,144 @@
+> [...]
+> +                default = "127.3.2.1";
+> +                example = "127.3.2.1";
+> +                description = "Address to bind to for handling DNS requests.";
+> +              };
+> +
+> +              upstream = mkOption {
+> +                type = listOf str;
+> +                default = [ "1.1.1.1" ];
 
-As long as all the magic is in the runtime, any working update script beats no update script (and I am realistic enough to expect it will be mostly run by its author anyway, however it is written)
+additionally there are like 5 distinct slightly conflicting ways to set dns on linux, then network manager decides to mangle all the settings because it thinks it knows better.
