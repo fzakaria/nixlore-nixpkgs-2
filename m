@@ -1,20 +1,20 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger: fix Python 3.10 module build
-Date: Tue, 31 May 2022 23:37:16 +0000
-Message-ID: <175665.c1142742348@nixpkgs.nixlore.dev>
-In-Reply-To: <175665@nixpkgs.nixlore.dev>
-References: <175665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] openrazer-daemon,linuxPackages.openrazer,python3.pkgs.openrazer: 3.1.0 -> 3.3.0
+Date: Tue, 31 May 2022 23:40:59 +0000
+Message-ID: <175666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175665#issuecomment-1142742348
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175666
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 175665` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.05`, triggered by a label in #174104.
 
-  2 packages built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- python310Packages.ledger
-- python39Packages.ledger
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175666
+base-commit: 3a5821bc4debf3509beca2fff9063c04fb94df1c
