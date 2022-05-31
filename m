@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseaudio: fix !bluetoothSupport build
-Date: Tue, 31 May 2022 17:18:13 +0000
-Message-ID: <175360.merged.1654017493@nixpkgs.nixlore.dev>
-In-Reply-To: <175360@nixpkgs.nixlore.dev>
-References: <175360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [22.05] libspotify: remove
+Date: Tue, 31 May 2022 17:20:57 +0000
+Message-ID: <175553.c1142407816@nixpkgs.nixlore.dev>
+In-Reply-To: <175553@nixpkgs.nixlore.dev>
+References: <175553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175360
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175553#issuecomment-1142407816
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14dac5a319eafe6134e9d4bce8c94654e4596a39.
+oh, misread that. Guess the server part is also disabled. I'm okay with this then.
