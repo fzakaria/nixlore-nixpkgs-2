@@ -1,19 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "lunacd" <lunacd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] beets: major refactoring
-Date: Sun, 29 May 2022 23:41:45 +0000
-Message-ID: <172032.c1140547929@nixpkgs.nixlore.dev>
-In-Reply-To: <172032@nixpkgs.nixlore.dev>
-References: <172032@nixpkgs.nixlore.dev>
+Subject: Re: Package Request : version bump clang-tools from 13 to 14
+Date: Tue, 31 May 2022 19:53:41 +0000
+Message-ID: <171901.c1142582084@nixpkgs.nixlore.dev>
+In-Reply-To: <171901@nixpkgs.nixlore.dev>
+References: <171901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172032#issuecomment-1140547929
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171901#issuecomment-1142582084
+X-GitHub-Login: lunacd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry folks, I'm currently driving across the country because I'm moving and don't have time to look into it.
-
-My intuition: add a `builtin` field to the plug-in, then only use the `builtin = true` in the `installCheckPhase`.
-
-If I have some downtime tonight I'll make the patch.
+Waiting on the same. Looking at the expressions already in the repo tho, it's not obvious to me how to perform the bump (or where the current version is specified), or I could have helped. I guess I'll ping the maintainer here. cc @Patryk27.
