@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koreader: 2022.03.01 -> 2022.05.01
-Date: Tue, 31 May 2022 10:45:59 +0000
-Message-ID: <175099.merged.1653993959@nixpkgs.nixlore.dev>
-In-Reply-To: <175099@nixpkgs.nixlore.dev>
-References: <175099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/doc: improve install instructions
+Date: Tue, 31 May 2022 12:56:45 +0000
+Message-ID: <175128.rc885604078@nixpkgs.nixlore.dev>
+In-Reply-To: <175128.rc884326766@nixpkgs.nixlore.dev>
+References: <175128@nixpkgs.nixlore.dev> <175128.rc884326766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175099
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175128#discussion_r885604078
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d2d2e3efba92888c9ebfa051fe8264b9af20daa.
+> diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
+> @@ -1,30 +1,147 @@
+> [...]
+> +     There are special keyboard layouts that are optimized to be ergonomic like
+> +     [NEO](https://www.neo-layout.org/),
+> +     [Dvorak](https://en.wikipedia.org/wiki/Dvorak_keyboard_layout) and
+> +     [Colemak](https://colemak.com/), in opposition to the classic QWERTY layout
+> +     which comes from typewriters and has not changed much since 1873.
+> +     You might want to check them out.
+> +     :::
+> +
+
+I think all mainstream linux distros support it.
