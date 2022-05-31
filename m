@@ -1,52 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] firefox-unwrapped: migrate common to rust 1.60 and icu71
-Date: Tue, 31 May 2022 15:45:50 +0000
-Message-ID: <175618.patch.3e4303df3851@nixpkgs.nixlore.dev>
-In-Reply-To: <175618@nixpkgs.nixlore.dev>
-References: <175618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.awscrt: fix darwin build
+Date: Tue, 31 May 2022 15:48:50 +0000
+Message-ID: <175619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175618/commits/3e4303df385164dc15e20aff7d7020d467c083e8
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175619
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 101.0 build requires at least Rust 1.59 and icu 71.1.
----
- pkgs/applications/networking/browsers/firefox/common.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index c5c41e48a201..45cdaef60e97 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -9,8 +9,8 @@
- , yasm, libGLU, libGL, sqlite, unzip, makeWrapper
- , hunspell, libevent, libstartup_notification
- , libvpx
--, icu70, libpng, glib, pciutils
--, autoconf213, which, gnused, rustPackages_1_57
-+, icu71, libpng, glib, pciutils
-+, autoconf213, which, gnused, rustPackages_1_60
- , rust-cbindgen, nodejs, nasm, fetchpatch
- , gnum4
- , gtk3, wrapGAppsHook
-@@ -95,7 +95,7 @@ let
-             then "/Applications/${binaryNameCapitalized}.app/Contents/MacOS"
-             else "/bin";
- 
--  inherit (rustPackages_1_57) rustc cargo;
-+  inherit (rustPackages_1_60) rustc cargo;
- 
-   # Darwin's stdenv provides the default llvmPackages version, match that since
-   # clang LTO on Darwin is broken so the stdenv is not being changed.
-@@ -151,7 +151,7 @@ buildStdenv.mkDerivation ({
-     xorg.libXtst
-     libevent libstartup_notification /* cairo */
-     libpng glib
--    nasm icu70 libvpx
-+    nasm icu71 libvpx
-     # >= 66 requires nasm for the AV1 lib dav1d
-     # yasm can potentially be removed in future versions
-     # https://bugzilla.mozilla.org/show_bug.cgi?id=1501796
+https://github.com/awslabs/aws-crt-python/pull/356 added `fatal_warnings` compiler flag, that broke Darwin build  https://github.com/NixOS/nixpkgs/pull/170865
+The fix should be backported to 22.05.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175619
+base-commit: 704dd7ee3656131c032d7ca1806aefe412ceb749
