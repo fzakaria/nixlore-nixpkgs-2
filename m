@@ -1,15 +1,25 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "aforemny" <aforemny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glirc: unbreak via downgrade to 2.38
-Date: Tue, 31 May 2022 10:27:30 +0000
-Message-ID: <175582.r990208108@nixpkgs.nixlore.dev>
-In-Reply-To: <175582@nixpkgs.nixlore.dev>
-References: <175582@nixpkgs.nixlore.dev>
+Date: Tue, 31 May 2022 10:33:57 +0000
+Message-ID: <175582.rc885477195@nixpkgs.nixlore.dev>
+In-Reply-To: <175582.rc885470314@nixpkgs.nixlore.dev>
+References: <175582@nixpkgs.nixlore.dev> <175582.rc885470314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175582#pullrequestreview-990208108
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175582#discussion_r885477195
+X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you rebase on haskell-updates?
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2550,8 +2550,8 @@ self: super: {
+>  
+>    # attoparsec bump is on v2 branch, but not released yet
+>    irc-core = assert super.irc-core.version == "2.10"; doJailbreak super.irc-core;
+> -  glirc = assert super.irc-core.version == "2.10"; doJailbreak super.glirc;
+> -  hookup = assert super.irc-core.version == "2.10"; doJailbreak super.hookup;
+> +  # glirc 2.39 is broken, downgraded to 2.38 to unbreak
+> +  glirc = assert super.irc-core.version == "2.10"; doJailbreak (markUnbroken super.glirc);
+
+I tried that first, but that still pulled in glirc 2.39 and marked it as not broken. Is that still preferable?
