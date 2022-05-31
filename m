@@ -1,33 +1,26 @@
-From: "wyndon" <wyndon@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lokinet: init at 0.9.9
-Date: Tue, 31 May 2022 15:44:19 +0000
-Message-ID: <175335.rc885804327@nixpkgs.nixlore.dev>
-In-Reply-To: <175335.rc885714443@nixpkgs.nixlore.dev>
-References: <175335@nixpkgs.nixlore.dev> <175335.rc885714443@nixpkgs.nixlore.dev>
+Subject: Re: platformio impure, causes glibc errors
+Date: Tue, 31 May 2022 15:49:36 +0000
+Message-ID: <175290.c1142310417@nixpkgs.nixlore.dev>
+In-Reply-To: <175290@nixpkgs.nixlore.dev>
+References: <175290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175335#discussion_r885804327
-X-GitHub-Login: wyndon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175290#issuecomment-1142310417
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/lokinet/default.nix b/pkgs/applications/networking/p2p/lokinet/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    repo = "lokinet";
-> +    rev = "v${version}";
-> +    sha256 = "AaGsRg9S9Cng9emI/mN09QSOIRbE+x3916clWAwLnRs=";
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  fakegit = writeShellScriptBin "git" "echo ${githash}";
-> +
+> @IvarWithoutBones What glibc version did you use to fix this? Could you please provide instructions on how to fix this?
 
-After a little digging, it seems I can specify the git version by adding a cmake flag :
-```nix
-cmakeFlags = [
-  "-DGIT_VERSION=hash"
-];
+I made my system use glibc from my local nixpkgs checkout so its consistent with the one in the package as follows:
+
+```bash
+~/nix/nixpkgs > nixos-rebuild switch --override-input nixpkgs .
+~/nix/nixpkgs > reboot
+~/nix/nixpkgs > nix build -Lf . esphome
+~/nix/nixpkgs > ./result/bin/esphome
 ```
-Now, how would I go about specifying the version automatically ?
+
+If you update your system to use the same version of glibc as the `nixpkgs` flake registry entry it should work as well, so I expect this problem might go away with a regular system upgrade.
