@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "aforemny" <aforemny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glirc: unbreak via downgrade to 2.38
-Date: Tue, 31 May 2022 10:55:06 +0000
-Message-ID: <175582.rc885494770@nixpkgs.nixlore.dev>
-In-Reply-To: <175582.rc885470314@nixpkgs.nixlore.dev>
-References: <175582@nixpkgs.nixlore.dev> <175582.rc885470314@nixpkgs.nixlore.dev>
+Date: Tue, 31 May 2022 10:56:11 +0000
+Message-ID: <175582.rc885495609@nixpkgs.nixlore.dev>
+In-Reply-To: <175582.rc885493578@nixpkgs.nixlore.dev>
+References: <175582@nixpkgs.nixlore.dev> <175582.rc885493578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175582#discussion_r885494770
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175582#discussion_r885495609
+X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  # glirc 2.39 is broken, downgraded to 2.38 to unbreak
 > +  glirc = assert super.irc-core.version == "2.10"; doJailbreak (markUnbroken super.glirc);
 
-Oh that was what you meant! Don't bother, we don't give any guarantees over the versioned attributes (they are not built usually), so it's not required to mark them correctly!
+Right! Jailbreaking is still necessary for attoparsec bounds present in glirc 2.38 and irc-core.
