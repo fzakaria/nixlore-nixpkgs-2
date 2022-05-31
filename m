@@ -1,43 +1,71 @@
-From: "aforemny" <aforemny@users.noreply.github.com>
+From: "Alexander Foremny" <aforemny@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glirc: unbreak
-Date: Tue, 31 May 2022 08:17:50 +0000
-Message-ID: <175579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glirc: unbreak
+Date: Tue, 31 May 2022 08:17:51 +0000
+Message-ID: <175579.patch.3036f9380476@nixpkgs.nixlore.dev>
+In-Reply-To: <175579@nixpkgs.nixlore.dev>
+References: <175579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175579/commits/3036f93804761d50ccdd66a03a1289fe73d09ef8
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Unbreaks glirc
-
-Should this target haskell-updates instead? How would I backport this to release-22.05?
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175579
-base-commit: 826e642698c0a60a1f8d3097f16336c9e1877abe
+ .../haskell-modules/configuration-common.nix       | 14 +++++++++++++-
+ .../configuration-hackage2nix/broken.yaml          |  1 -
+ .../haskell-modules/hackage-packages.nix           |  2 --
+ 3 files changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index cc20e35b753c..a0230913764f 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2550,7 +2550,19 @@ self: super: {
+ 
+   # attoparsec bump is on v2 branch, but not released yet
+   irc-core = assert super.irc-core.version == "2.10"; doJailbreak super.irc-core;
+-  glirc = assert super.irc-core.version == "2.10"; doJailbreak super.glirc;
++  glirc = assert super.irc-core.version == "2.10"; (super.glirc.override {
++    # glirc 2.39 depends on a future release of irc-core
++    irc-core = super.irc-core.overrideAttrs (_: {
++      src = pkgs.fetchFromGitHub {
++        owner = "glguy";
++        repo = "irc-core";
++        rev = "v2.39";
++        sha256 = "sha256-3a47Ivy7QPzx6FjxO+lGHojHqTf0aDwrpl5khLyfeYE=";
++      };
++      sourceRoot = "source/lib";
++    });
++    vty = super.vty_5_35_1;
++  });
+   hookup = assert super.irc-core.version == "2.10"; doJailbreak super.hookup;
+ 
+   # 2022-02-25: Unmaintained and to strict upper bounds
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 2ecf14912009..12155d9e11da 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1745,7 +1745,6 @@ broken-packages:
+   - gli
+   - glicko
+   - glider-nlp
+-  - glirc
+   - GLMatrix
+   - global-variables
+   - glob-posix
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index cfccf3c8a4e4..a7e1ce4669ea 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -110949,9 +110949,7 @@ self: {
+        testHaskellDepends = [ base HUnit ];
+        description = "Console IRC client";
+        license = lib.licenses.isc;
+-       hydraPlatforms = lib.platforms.none;
+        maintainers = with lib.maintainers; [ kiwi ];
+-       broken = true;
+      }) {};
+ 
+   "gll" = callPackage
