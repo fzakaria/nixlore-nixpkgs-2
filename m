@@ -1,20 +1,38 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/24] staging-next-21.11: iteration 16 - 2022-05-31
-Date: Tue, 31 May 2022 17:44:36 +0000
-Message-ID: <175627@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/24] python39: 3.9.12 -> 3.9.13
+Date: Tue, 31 May 2022 17:44:37 +0000
+Message-ID: <175627.patch.749818e700f9@nixpkgs.nixlore.dev>
+In-Reply-To: <175627@nixpkgs.nixlore.dev>
+References: <175627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175627/commits/749818e700f9ba7e199dca7e567468514011355f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- documentation: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-staging-next-branch
-- jobset: https://hydra.nixos.org/jobset/nixpkgs/staging-next-21.11
-- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-21.11/unstable#tabs-constituents
-- previous staging-next-21.11 PR: https://github.com/NixOS/nixpkgs/pull/174077
-
+https://www.python.org/downloads/release/python-3913/
+https://blog.python.org/2022/05/python-3913-is-now-available.html
+(cherry picked from commit 761ecd1061f27c429bd06b11e16f85d2b0db8a6e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175627
-base-commit: 2de556c4cd46a59e8ce2f85ee4dd400983213d45
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index a718ed697ded..b2b86d966f06 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -123,10 +123,10 @@ with pkgs;
+       sourceVersion = {
+         major = "3";
+         minor = "9";
+-        patch = "12";
++        patch = "13";
+         suffix = "";
+       };
+-      sha256 = "sha256-LNlLIGcOQVnG2atX+R2/JVuX2MGhRR0cNfTsGWit+XE=";
++      sha256 = "sha256-ElsMWY8eFdKqZUBug/eS330XHN84wWgDsUmZQxajCA8=";
+     };
+     python310 = {
+       sourceVersion = {
