@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "firestack" <firestack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] libreoffice: add update script and 7.2.5 -> 7.3.3 take two
-Date: Tue, 31 May 2022 09:24:15 +0000
-Message-ID: <175160.c1141891527@nixpkgs.nixlore.dev>
-In-Reply-To: <175160@nixpkgs.nixlore.dev>
-References: <175160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: fix PATH for mount script
+Date: Tue, 31 May 2022 09:33:39 +0000
+Message-ID: <175548.r990138342@nixpkgs.nixlore.dev>
+In-Reply-To: <175548@nixpkgs.nixlore.dev>
+References: <175548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175160#issuecomment-1141891527
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175548#pullrequestreview-990138342
+X-GitHub-Login: firestack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/updatescript-written-in-nix-considered-bad-practice-vs-bash/19379/26
+LGTM.
+
+I think this is best until the upstream build process can change to merge the rust tool into the `-tools` binary
+
+Reviewed-by: firestack <firestack@users.noreply.github.com>
