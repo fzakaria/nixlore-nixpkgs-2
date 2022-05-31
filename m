@@ -1,35 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "wyndon" <wyndon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nanotts: init at 2021-2-22
-Date: Tue, 31 May 2022 16:01:09 +0000
-Message-ID: <175266.rc885822685@nixpkgs.nixlore.dev>
-In-Reply-To: <175266.patch.cfb09121486e@nixpkgs.nixlore.dev>
-References: <175266@nixpkgs.nixlore.dev> <175266.patch.cfb09121486e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lokinet: init at 0.9.9
+Date: Tue, 31 May 2022 16:08:25 +0000
+Message-ID: <175335.rc885830074@nixpkgs.nixlore.dev>
+In-Reply-To: <175335.rc885716661@nixpkgs.nixlore.dev>
+References: <175335@nixpkgs.nixlore.dev> <175335.rc885716661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175266#discussion_r885822685
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175335#discussion_r885830074
+X-GitHub-Login: wyndon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/nanotts/default.nix b/pkgs/tools/audio/nanotts/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/nixos/modules/services/networking/lokinet.nix b/nixos/modules/services/networking/lokinet.nix
+> @@ -0,0 +1,144 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    repo = "nanotts";
-> +    owner = "gmn";
-> +    rev = "d8b91f3d9d524c30f6fe8098ea7a0a638c889cf9";
-> +    sha256 = "sha256-bFu3U50zc90iQeWkqOsCipkueJUZI3cW5342jjYSnGI=";
-> +  };
-> +  nativeBuildInputs = [ autoconf automake ];
-> +  buildInputs = [ libtool popt alsaLib ];
+> +    networking.resolvconf.extraConfig = mkIf cfg.useLocally ''
+> +      name_servers="${cfg.settings.dns.bind}"
+> +    '';
+> +
+> +    systemd.services.lokinet = {
+> +      description = "Lokinet";
+> +      after = [ "network-online.target" ];
+> +      wants = [ "network-online.target" ];
 
-```suggestion
-  strictDeps = true;
-  nativeBuildInputs = [ autoconf automake libtool ];
-  buildInputs = [ popt alsaLib ];
-```
-
-libtool is run during the build so it should be in nativeBuildInputs
-
-strictDeps ensures that dependencies are correctly declared (its not the default yet sadly)
+Thought so. How would I go about ensuring that network connectivity is up then ?
