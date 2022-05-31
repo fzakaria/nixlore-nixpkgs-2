@@ -1,15 +1,17 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `openldap-2.6.2` fails to build with `ld` input file not found
-Date: Tue, 31 May 2022 19:26:31 +0000
-Message-ID: <175626.c1142558039@nixpkgs.nixlore.dev>
-In-Reply-To: <175626@nixpkgs.nixlore.dev>
-References: <175626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix: make pyarrow buildable on darwin
+Date: Tue, 31 May 2022 19:31:24 +0000
+Message-ID: <175628.c1142562490@nixpkgs.nixlore.dev>
+In-Reply-To: <175628@nixpkgs.nixlore.dev>
+References: <175628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175626#issuecomment-1142558039
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175628#issuecomment-1142562490
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-patch appears to work.
+This is one approach to the issue - I tend to find that that most test failures with loopback networking on darwin are due to port collisions, often arising from the builder trying to build the python 3.9 and 3.10 packages at the same time on the same machine. Retries tend to work.
+
+Another approach to the problem I proposed a while back: #147054
