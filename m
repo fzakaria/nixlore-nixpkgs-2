@@ -1,17 +1,16 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Migrate modules docs to markdown
-Date: Tue, 31 May 2022 14:18:08 +0000
-Message-ID: <175586.c1142198271@nixpkgs.nixlore.dev>
-In-Reply-To: <175586@nixpkgs.nixlore.dev>
-References: <175586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-obfuscate: 0.0.4 -> 0.0.7
+Date: Tue, 31 May 2022 14:34:33 +0000
+Message-ID: <175609.c1142218541@nixpkgs.nixlore.dev>
+In-Reply-To: <175609@nixpkgs.nixlore.dev>
+References: <175609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175586#issuecomment-1142198271
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175609#issuecomment-1142218541
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe XML + XSLT should be JSON + Python. @pennae has already converted some things to python as part of their eval performance work.
-
-probably, yeah. there's not that much literal docbook in nixos modules that's properly labelled as such, and among the great many docbook-using descriptions that are not properly labelled by far the most use for docbook uses only a few tags (literal, option, filename, programlisting, ...). parsing descriptions as xml fragments and running a custom transform over them actually looks quite feasible!
+https://gitlab.gnome.org/World/obfuscate/-/commit/828eacfaa18f9835bd60f0264992268908c4e1fd
+We can probably switch to `wrapGAppsHook4` with this change so we don't need to pull in gtk3 by `wrapGAppsHook`
