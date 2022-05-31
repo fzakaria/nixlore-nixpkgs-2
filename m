@@ -1,27 +1,27 @@
-From: "jevy" <jevy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sunpaper: init at unstable-2022-04-01
-Date: Tue, 31 May 2022 01:02:08 +0000
-Message-ID: <174156.rc885129323@nixpkgs.nixlore.dev>
-In-Reply-To: <174156.patch.5b898eb8dead@nixpkgs.nixlore.dev>
-References: <174156@nixpkgs.nixlore.dev> <174156.patch.5b898eb8dead@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hypnotix: init at 2.6
+Date: Tue, 31 May 2022 01:58:23 +0000
+Message-ID: <174080.rc885145821@nixpkgs.nixlore.dev>
+In-Reply-To: <174080.rc879074420@nixpkgs.nixlore.dev>
+References: <174080@nixpkgs.nixlore.dev> <174080.rc879074420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174156#discussion_r885129323
-X-GitHub-Login: jevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174080#discussion_r885145821
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/sunpaper/default.nix b/pkgs/tools/X11/sunpaper/default.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/applications/video/hypnotix/default.nix b/pkgs/applications/video/hypnotix/default.nix
+> @@ -0,0 +1,86 @@
 > [...]
-> +, wallutils
-> +, rPackages
-> +, pkgs
-> +}:
+> +  installPhase = ''
+> +    runHook preInstall
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "sunpaper";
-> +  version = "1.0";
+> +    mkdir -p $out
+> +    cp -r usr/lib $out
+> +    cp -r usr/share $out
+> +
+> +    glib-compile-schemas $out/share/glib-2.0/schemas
 
-use `unstable-2022-04-01` as per @ckiee
+ah, you're right.
