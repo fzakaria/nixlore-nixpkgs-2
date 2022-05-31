@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "juanibiapina" <juanibiapina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/33] nbb: init at 0.5.103
-Date: Mon, 30 May 2022 23:57:30 +0000
-Message-ID: <173452.c1141545999@nixpkgs.nixlore.dev>
-In-Reply-To: <173452@nixpkgs.nixlore.dev>
-References: <173452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: Expose generic builder
+Date: Tue, 31 May 2022 07:57:22 +0000
+Message-ID: <173390.c1141792202@nixpkgs.nixlore.dev>
+In-Reply-To: <173390@nixpkgs.nixlore.dev>
+References: <173390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173452#issuecomment-1141545999
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173390#issuecomment-1141792202
+X-GitHub-Login: juanibiapina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't know how to load the installed nodePackages if I use something in particular. If you install nix as a user (including node2nix), everything is gathered under ~/.nix-profile/lib/node_modules.
-
-WDYM? Does the program require some node packages to run on itself or do you want to load some node_modules for your workload?
+@marsam any thoughts?
