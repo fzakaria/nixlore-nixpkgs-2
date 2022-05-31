@@ -1,19 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "deinferno" <deinferno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glirc: unbreak
-Date: Tue, 31 May 2022 08:48:19 +0000
-Message-ID: <175579.c1141854293@nixpkgs.nixlore.dev>
-In-Reply-To: <175579@nixpkgs.nixlore.dev>
-References: <175579@nixpkgs.nixlore.dev>
+Subject: Re: vmware segmentation fault
+Date: Tue, 31 May 2022 08:58:51 +0000
+Message-ID: <175570.c1141864856@nixpkgs.nixlore.dev>
+In-Reply-To: <175570@nixpkgs.nixlore.dev>
+References: <175570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175579#issuecomment-1141854293
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175570#issuecomment-1141864856
+X-GitHub-Login: deinferno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> OK, so it seems to me as if glirc v2.39 depends on an update of irc-core. So I am guessing that we will unbreak glirc only with an upcoming v2.40 release.
+@halturin vmware-workstation can't be installed as separate package due to it's relience hardcoded paths, try [virtualisation.vmware.host.enable](https://search.nixos.org/options?channel=22.05&from=0&size=50&sort=relevance&type=packages&query=vmware) option
 
-We have the latest version of irc-core in `haskell-updates`, does that mean it is impossible to build glirc 2.39 with any set of released packages?
+@trofi lddtree displayed 5 missing libraries for me too, ldd worked fine and displayed all of them properly linked, something is probably wrong with lddtree
 
-Donwgrading is acceptable, I'd say, as the packages are not part of Stackage, getting them to work in some capacity is probably a win.
+P.S. `vmware-zenity` crashes due to check for `/etc/vmware` path, can be checked with `strace`
