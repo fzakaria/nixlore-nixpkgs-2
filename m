@@ -1,25 +1,20 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glirc: unbreak via downgrade to 2.38
-Date: Tue, 31 May 2022 10:46:21 +0000
-Message-ID: <175582.rc885487554@nixpkgs.nixlore.dev>
-In-Reply-To: <175582.rc885470314@nixpkgs.nixlore.dev>
-References: <175582@nixpkgs.nixlore.dev> <175582.rc885470314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] drawio: 18.0.6 -> 18.1.3
+Date: Tue, 31 May 2022 10:49:11 +0000
+Message-ID: <175587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175582#discussion_r885487554
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175587
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2550,8 +2550,8 @@ self: super: {
->  
->    # attoparsec bump is on v2 branch, but not released yet
->    irc-core = assert super.irc-core.version == "2.10"; doJailbreak super.irc-core;
-> -  glirc = assert super.irc-core.version == "2.10"; doJailbreak super.glirc;
-> -  hookup = assert super.irc-core.version == "2.10"; doJailbreak super.hookup;
-> +  # glirc 2.39 is broken, downgraded to 2.38 to unbreak
-> +  glirc = assert super.irc-core.version == "2.10"; doJailbreak (markUnbroken super.glirc);
+Bot-based backport to `release-21.11`, triggered by a label in #175273.
 
-I don't quite follow how that would happen, can you revert to that change, I'll have a look.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175587
+base-commit: 39945562539b572eb43915992ef82f46a7176364
