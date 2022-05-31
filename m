@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] prometheus-dmarc-exporter: don't use poetry2nix
-Date: Tue, 31 May 2022 23:46:30 +0000
-Message-ID: <174804.merged.1654040790@nixpkgs.nixlore.dev>
-In-Reply-To: <174804@nixpkgs.nixlore.dev>
-References: <174804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librealsense: add enableGUI switch
+Date: Tue, 31 May 2022 23:51:55 +0000
+Message-ID: <175048.c1142774615@nixpkgs.nixlore.dev>
+In-Reply-To: <175048@nixpkgs.nixlore.dev>
+References: <175048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174804
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175048#issuecomment-1142774615
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02e44ee3be1a8e73ab46bca3c2795beeac3de86b.
+Works.
+![Screenshot from 2022-06-01 00-37-42](https://user-images.githubusercontent.com/140964/171301970-c7c5b0a2-ee37-4b5b-8337-c1cb75247a29.png)
