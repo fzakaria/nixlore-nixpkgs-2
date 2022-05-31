@@ -1,36 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "aforemny" <aforemny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rmfuse: mark insecure
-Date: Tue, 31 May 2022 12:05:58 +0000
-Message-ID: <175600.patch.fe86bd41198e@nixpkgs.nixlore.dev>
-In-Reply-To: <175600@nixpkgs.nixlore.dev>
-References: <175600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glirc: unbreak via downgrade to 2.38
+Date: Tue, 31 May 2022 12:11:46 +0000
+Message-ID: <175598.c1142052377@nixpkgs.nixlore.dev>
+In-Reply-To: <175598@nixpkgs.nixlore.dev>
+References: <175598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175600/commits/fe86bd41198ea65ffc3a9e8918ccd602804e51cb
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175598#issuecomment-1142052377
+X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/rmfuse/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/tools/filesystems/rmfuse/default.nix b/pkgs/tools/filesystems/rmfuse/default.nix
-index 78bc6bd55c46..f176fb0d398e 100644
---- a/pkgs/tools/filesystems/rmfuse/default.nix
-+++ b/pkgs/tools/filesystems/rmfuse/default.nix
-@@ -38,6 +38,13 @@ let
-           ];
-         });
- 
-+        pillow = super.pillow.overridePythonAttrs (old: {
-+          meta = old.meta // {
-+            knownVulnerabilities = lib.optionals (lib.versionOlder old.version "9.1.1") [
-+              "CVE-2022-30595"
-+            ];
-+          };
-+        });
-       })
-     ];
-   }).python.pkgs;
+@sternenseemann Thanks! Do I have to backport this to release-22.05 or how would this be included?
