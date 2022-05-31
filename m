@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny: 2.0.3 -> 2.0.4
-Date: Tue, 31 May 2022 11:37:17 +0000
-Message-ID: <175253.merged.1653997037@nixpkgs.nixlore.dev>
-In-Reply-To: <175253@nixpkgs.nixlore.dev>
-References: <175253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astral: init at 5.7.1
+Date: Tue, 31 May 2022 11:55:37 +0000
+Message-ID: <175477.merged.1653998137@nixpkgs.nixlore.dev>
+In-Reply-To: <175477@nixpkgs.nixlore.dev>
+References: <175477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175253
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175477
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81c336e3a155f9c66b1e92e76cfd981d1f64c6af.
+Merged into master as 958fcfb4fafe81684ff756ae76e316797874ec68.
