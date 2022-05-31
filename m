@@ -1,31 +1,55 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/16] what to do about attrs.env or {} maybe have a empty env attrset always so no need to use `or`
-Date: Tue, 31 May 2022 21:49:01 +0000
-Message-ID: <175649.patch.89dc806f131a@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/16] add docs for prependToVar and appendToVar
+Date: Tue, 31 May 2022 21:49:02 +0000
+Message-ID: <175649.patch.fda61e9066f5@nixpkgs.nixlore.dev>
 In-Reply-To: <175649@nixpkgs.nixlore.dev>
 References: <175649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649/commits/89dc806f131ae9318d47d43befbe9a3ef7f7a765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649/commits/fda61e9066f545fca1eb440d249131edac040c30
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/linux/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ doc/stdenv/stdenv.chapter.md | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index dbaff342fb1a..6a1211f9cc48 100644
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -249,7 +249,7 @@ in
-         # Apparently iconv won't work with bootstrap glibc, but it will be used
-         # with glibc built later where we keep *this* build of libunistring,
-         # so we need to trick it into supporting libiconv.
--        am_cv_func_iconv_works = "yes";
-+        env = attrs.env or {} // { am_cv_func_iconv_works = "yes"; };
-       });
-       libidn2 = super.libidn2.overrideAttrs (attrs: {
-         postFixup = attrs.postFixup or "" + ''
+diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+index e3d874ef507e..78560a29a337 100644
+--- a/doc/stdenv/stdenv.chapter.md
++++ b/doc/stdenv/stdenv.chapter.md
+@@ -990,6 +990,32 @@ Convenience function for `makeWrapper` that replaces `<\executable\>` with a wra
+ 
+ If you will apply it multiple times, it will overwrite the wrapper file and you will end up with double wrapping, which should be avoided.
+ 
++### `prependToVar` \<variableName\> \<elements...\> {#fun-prependToVar}
++
++Prepend elements to a variable.
++
++Example:
++
++```shellSession
++$ configureFlags="--disable-static"
++$ prependToVar configureFlags --disable-dependency-tracking --enable-foo
++$ echo $configureFlags
++--disable-dependency-tracking --enable-foo --disable-static
++```
++
++### `appendToVar` \<variableName\> \<elements...\> {#fun-appendToVar}
++
++Append elements to a variable.
++
++Example:
++
++```shellSession
++$ configureFlags="--disable-static"
++$ appendToVar configureFlags --disable-dependency-tracking --enable-foo
++$ echo $configureFlags
++--disable-static --disable-dependency-tracking --enable-foo
++```
++
+ ## Package setup hooks {#ssec-setup-hooks}
+ 
+ Nix itself considers a build-time dependency as merely something that should previously be built and accessible at build time—packages themselves are on their own to perform any additional setup. In most cases, that is fine, and the downstream derivation can deal with its own dependencies. But for a few common tasks, that would result in almost every package doing the same sort of setup work—depending not on the package itself, but entirely on which dependencies were used.
