@@ -1,30 +1,31 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/jellyfin: better defaults for hardware acceleration
-Date: Tue, 31 May 2022 14:27:30 +0000
-Message-ID: <175439.c1142209891@nixpkgs.nixlore.dev>
-In-Reply-To: <175439@nixpkgs.nixlore.dev>
-References: <175439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lokinet: init at 0.9.9
+Date: Tue, 31 May 2022 14:28:06 +0000
+Message-ID: <175335.rc885712732@nixpkgs.nixlore.dev>
+In-Reply-To: <175335.patch.461bdf0a7abd@nixpkgs.nixlore.dev>
+References: <175335@nixpkgs.nixlore.dev> <175335.patch.461bdf0a7abd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175439#issuecomment-1142209891
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175335#discussion_r885712732
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I checked the different parameters, however i have not managed to get jellyfin to transcode without setting `privateDevices=false`
+> diff --git a/pkgs/applications/networking/p2p/lokinet/default.nix b/pkgs/applications/networking/p2p/lokinet/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  ];
+> +
+> +  # copy bootstrap files
+> +  # see https://github.com/oxen-io/lokinet/issues/1765#issuecomment-938208774
+> +  postInstall = ''
+> +    mkdir -p $out/share/testnet
+> +    cp $src/contrib/bootstrap/mainnet.signed $out/share/bootstrap.signed
+> +    cp $src/contrib/bootstrap/testnet.signed $out/share/testnet/bootstrap.signed
 
-Upstream also essentially gave up: https://github.com/jellyfin/jellyfin/commit/dd8b9e9d2367893f2865d07dbe3a11c1adf6c631#diff-3d806a09406ac27e205da315a5f9ad987eec663f657b3dda296b4712c8a73d73R27
-
-according to https://github.com/NixOS/nixpkgs/pull/163491#issuecomment-1064385734 adding nvidia-specific whitelisting works, however i cannot get it running for vaapi with my intel card.
-
-Error:
-
+```suggestion
+    cp contrib/bootstrap/mainnet.signed $out/share/bootstrap.signed
+    cp contrib/bootstrap/testnet.signed $out/share/testnet/bootstrap.signed
 ```
-[AVHWDeviceContext @ 0x1d119c0] No VA display found for device /dev/dri/renderD128.
-Device creation failed: -22.
-Failed to set value '/dev/dri/renderD128' for option 'vaapi_device': Invalid argument
-Error parsing global options: Invalid argument
-```
-
-adding "render" supplementaryGroup is mandatory for transcoding to work
+Since we should be still in that directory.
