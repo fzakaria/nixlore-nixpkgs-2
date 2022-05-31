@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Backport missing changelog updates from master
-Date: Tue, 31 May 2022 19:35:12 +0000
-Message-ID: <175629.merged.1654025712@nixpkgs.nixlore.dev>
-In-Reply-To: <175629@nixpkgs.nixlore.dev>
-References: <175629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.awscrt: fix darwin build
+Date: Tue, 31 May 2022 19:40:43 +0000
+Message-ID: <175619.c1142571966@nixpkgs.nixlore.dev>
+In-Reply-To: <175619@nixpkgs.nixlore.dev>
+References: <175619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175629
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175619#issuecomment-1142571966
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as a1685b2293924546038e7a46c5dbbb1a057b333a.
+@ofborg build python3Packages.awscrt
