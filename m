@@ -1,40 +1,31 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/16] wrapNonDeterministicGcc: fix
-Date: Tue, 31 May 2022 21:49:00 +0000
-Message-ID: <175649.patch.c577eb6892a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/16] what to do about attrs.env or {} maybe have a empty env attrset always so no need to use `or`
+Date: Tue, 31 May 2022 21:49:01 +0000
+Message-ID: <175649.patch.89dc806f131a@nixpkgs.nixlore.dev>
 In-Reply-To: <175649@nixpkgs.nixlore.dev>
 References: <175649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649/commits/c577eb6892a1128c1dd52846596217653ea87f14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649/commits/89dc806f131ae9318d47d43befbe9a3ef7f7a765
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-repl> legacyPackages.x86_64-linux.fastStdenv
-error: The ‘env’ attribute set cannot contain any attributes passed to derivation. The following attributes are overlapping: cc
-«derivation
 ---
- pkgs/top-level/all-packages.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/stdenv/linux/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 44de96911273..23db6e1f2f7a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13933,9 +13933,11 @@ with pkgs;
- 
-   wrapNonDeterministicGcc = stdenv: ccWrapper:
-     if ccWrapper.isGNU then ccWrapper.overrideAttrs(old: {
--      cc = old.cc.override {
--        reproducibleBuild = false;
--        profiledCompiler = with stdenv; (!isDarwin && hostPlatform.isx86);
-+      env = old.env // {
-+        cc = old.env.cc.override {
-+          reproducibleBuild = false;
-+          profiledCompiler = with stdenv; (!isDarwin && hostPlatform.isx86);
-+        };
-       };
-     }) else ccWrapper;
- 
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index dbaff342fb1a..6a1211f9cc48 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -249,7 +249,7 @@ in
+         # Apparently iconv won't work with bootstrap glibc, but it will be used
+         # with glibc built later where we keep *this* build of libunistring,
+         # so we need to trick it into supporting libiconv.
+-        am_cv_func_iconv_works = "yes";
++        env = attrs.env or {} // { am_cv_func_iconv_works = "yes"; };
+       });
+       libidn2 = super.libidn2.overrideAttrs (attrs: {
+         postFixup = attrs.postFixup or "" + ''
