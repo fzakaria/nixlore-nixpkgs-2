@@ -1,15 +1,20 @@
-From: "halturin" <halturin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vmware segmentation fault
-Date: Tue, 31 May 2022 09:01:07 +0000
-Message-ID: <175570.c1141867027@nixpkgs.nixlore.dev>
-In-Reply-To: <175570@nixpkgs.nixlore.dev>
-References: <175570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-22.05] lua5_{2,4}: add patch for CVE-2022-28805
+Date: Tue, 31 May 2022 09:08:59 +0000
+Message-ID: <175581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175570#issuecomment-1141867027
-X-GitHub-Login: halturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175581
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@deinferno thanks for the reply. Is it possible to enable this option without restarting?
+Bot-based backport to `staging-22.05`, triggered by a label in #174094.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175581
+base-commit: 479bb8876794d7654ac2af0d91e13c08375b6441
