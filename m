@@ -1,39 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk3: fixup build on *-darwin
-Date: Tue, 31 May 2022 05:29:49 +0000
-Message-ID: <175560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk3: fixup build on *-darwin
+Date: Tue, 31 May 2022 05:29:50 +0000
+Message-ID: <175560.patch.161315c4de69@nixpkgs.nixlore.dev>
+In-Reply-To: <175560@nixpkgs.nixlore.dev>
+References: <175560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175560/commits/161315c4de69fde33c330afcaa6ec69a965232df
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also around https://github.com/NixOS/nixpkgs/pull/173902#issuecomment-1141406474
-
-###### Things done
-
-- Built on platform(s)
-  - [x] no rebuild x86_64-linux
-  - [x] no rebuild aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175560
-base-commit: 881b2aa1811c665f488f30794e739f4fec42765b
+ pkgs/development/libraries/gtk/3.x.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
+index 3f78753346dd..f3f3f0c108a1 100644
+--- a/pkgs/development/libraries/gtk/3.x.nix
++++ b/pkgs/development/libraries/gtk/3.x.nix
+@@ -213,6 +213,9 @@ stdenv.mkDerivation rec {
+       wrapProgram $dev/bin/$program \
+         --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH:$out/share/gsettings-schemas/${pname}-${version}"
+     done
++  '' + lib.optionalString stdenv.isDarwin ''
++    # a comment created a cycle between outputs
++    sed '/^# ModulesPath =/d' -i "$out"/lib/gtk-*/*/immodules.cache
+   '';
+ 
+   passthru = {
