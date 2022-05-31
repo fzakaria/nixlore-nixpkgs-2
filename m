@@ -1,33 +1,31 @@
-From: "workflow" <4farlion@gmail.com>
+From: "Nick Hu" <me@nickhu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] rmview: fix missing wrapper
-Date: Tue, 31 May 2022 11:05:09 +0000
-Message-ID: <175589.patch.e2ee930f6450@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] rmview: avoid double wrapping by using makeWrapperArgs
+Date: Tue, 31 May 2022 11:05:10 +0000
+Message-ID: <175589.patch.d14ef43280c4@nixpkgs.nixlore.dev>
 In-Reply-To: <175589@nixpkgs.nixlore.dev>
 References: <175589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175589/commits/e2ee930f645036991c9ed47b5eb3296a595204f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175589/commits/d14ef43280c480da248e80a1a8dab79141e131c5
 X-GitHub-Login: workflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/remarkable/rmview/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/applications/misc/remarkable/rmview/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/remarkable/rmview/default.nix b/pkgs/applications/misc/remarkable/rmview/default.nix
-index 4147909892f7..c9945647c07b 100644
+index c9945647c07b..217386574e86 100644
 --- a/pkgs/applications/misc/remarkable/rmview/default.nix
 +++ b/pkgs/applications/misc/remarkable/rmview/default.nix
-@@ -18,6 +18,10 @@ python3Packages.buildPythonApplication rec {
-     pyrcc5 -o src/rmview/resources.py resources.qrc
+@@ -19,7 +19,7 @@ python3Packages.buildPythonApplication rec {
    '';
  
-+  preFixup = ''
-+    wrapQtApp "$out/bin/rmview"
-+  '';
-+
+   preFixup = ''
+-    wrapQtApp "$out/bin/rmview"
++    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+   '';
+ 
    meta = with lib; {
-     description = "Fast live viewer for reMarkable 1 and 2";
-     homepage = "https://github.com/bordaigorl/rmview";
