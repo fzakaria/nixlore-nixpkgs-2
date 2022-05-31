@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkgmap: 4902 -> 4904
-Date: Tue, 31 May 2022 11:36:44 +0000
-Message-ID: <175584.r990290235@nixpkgs.nixlore.dev>
-In-Reply-To: <175584@nixpkgs.nixlore.dev>
-References: <175584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: 2.72.1 -> 2.72.2
+Date: Tue, 31 May 2022 11:39:04 +0000
+Message-ID: <175561.merged.1653997144@nixpkgs.nixlore.dev>
+In-Reply-To: <175561@nixpkgs.nixlore.dev>
+References: <175561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175584#pullrequestreview-990290235
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175561
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Merged into staging as 002669d20a1ff982f4bf9278fd1deef56625a384.
