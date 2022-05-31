@@ -1,108 +1,73 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kibana6: remove
-Date: Tue, 31 May 2022 20:34:07 +0000
-Message-ID: <175637.patch.48dd2889c7f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nodejs-10_x: remove
+Date: Tue, 31 May 2022 20:34:08 +0000
+Message-ID: <175637.patch.0bb082468894@nixpkgs.nixlore.dev>
 In-Reply-To: <175637@nixpkgs.nixlore.dev>
 References: <175637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175637/commits/48dd2889c7f408a7602e9bfb56afe3c0932533a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175637/commits/0bb082468894c28356f60aa647536bc2d353af89
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+has been EOL for over one year
 ---
- pkgs/development/tools/misc/kibana/6.x.nix | 63 ----------------------
- pkgs/top-level/all-packages.nix            |  7 +--
- 2 files changed, 1 insertion(+), 69 deletions(-)
- delete mode 100644 pkgs/development/tools/misc/kibana/6.x.nix
+ pkgs/development/web/nodejs/v10.nix | 14 --------------
+ pkgs/top-level/aliases.nix          |  1 +
+ pkgs/top-level/all-packages.nix     |  8 --------
+ 3 files changed, 1 insertion(+), 22 deletions(-)
+ delete mode 100644 pkgs/development/web/nodejs/v10.nix
 
-diff --git a/pkgs/development/tools/misc/kibana/6.x.nix b/pkgs/development/tools/misc/kibana/6.x.nix
+diff --git a/pkgs/development/web/nodejs/v10.nix b/pkgs/development/web/nodejs/v10.nix
 deleted file mode 100644
-index cd81975ee445..000000000000
---- a/pkgs/development/tools/misc/kibana/6.x.nix
+index 5c107b20f4a4..000000000000
+--- a/pkgs/development/web/nodejs/v10.nix
 +++ /dev/null
-@@ -1,63 +0,0 @@
--{ elk6Version
--, enableUnfree ? true
--, lib, stdenv
--, makeWrapper
--, fetchurl
--, nodejs-10_x
--, coreutils
--, which
--}:
+@@ -1,14 +0,0 @@
+-{ callPackage, openssl, icu, python2, lib, stdenv, enableNpm ? true }:
 -
--with lib;
 -let
--  nodejs = nodejs-10_x;
--  inherit (builtins) elemAt;
--  info = splitString "-" stdenv.hostPlatform.system;
--  arch = elemAt info 0;
--  plat = elemAt info 1;
--  shas =
--    if enableUnfree
--    then {
--      x86_64-linux  = "1a501lavxhckb3l93sbrbqyshicwkk6p89frry4x8p037xcfpy0x";
--      x86_64-darwin = "0zm45af30shhcg3mdhcma6rms1hyrx62rm5jzwnz9kxv4d30skbw";
--    }
--    else {
--      x86_64-linux  = "0wfdipf21apyily7mvlqgyc7m5jpr96zgrryzwa854z3xb2vw8zg";
--      x86_64-darwin = "1nklfx4yz6hsxlljvnvwjy7pncv9mzngl84710xad5jlyras3sdj";
--    };
--
--in stdenv.mkDerivation rec {
--  pname = "kibana${optionalString (!enableUnfree) "-oss"}";
--  version = elk6Version;
--
--  src = fetchurl {
--    url = "https://artifacts.elastic.co/downloads/kibana/${pname}-${version}-${plat}-${arch}.tar.gz";
--    sha256 = shas.${stdenv.hostPlatform.system} or (throw "Unknown architecture");
+-  buildNodejs = callPackage ./nodejs.nix {
+-    inherit openssl icu;
+-    python = python2;
 -  };
--
--  patches = [
--    # Kibana specifies it specifically needs nodejs 10.15.2 but nodejs in nixpkgs is at 10.15.3.
--    # The <nixpkgs/nixos/tests/elk.nix> test succeeds with this newer version so lets just
--    # disable the version check.
--    ./disable-nodejs-version-check.patch
--  ];
--
--  nativeBuildInputs = [ makeWrapper ];
--
--  installPhase = ''
--    mkdir -p $out/libexec/kibana $out/bin
--    mv * $out/libexec/kibana/
--    rm -r $out/libexec/kibana/node
--    makeWrapper $out/libexec/kibana/bin/kibana $out/bin/kibana \
--      --prefix PATH : "${lib.makeBinPath [ nodejs coreutils which ]}"
--    sed -i 's@NODE=.*@NODE=${nodejs}/bin/node@' $out/libexec/kibana/bin/kibana
--  '';
--
--  meta = {
--    description = "Visualize logs and time-stamped data";
--    homepage = "http://www.elasticsearch.org/overview/kibana";
--    license = if enableUnfree then licenses.elastic else licenses.asl20;
--    maintainers = with maintainers; [ offline basvandijk ];
--    platforms = with platforms; unix;
--  };
--}
+-in
+-  buildNodejs {
+-    inherit enableNpm;
+-    version = "10.24.1";
+-    sha256 = "032801kg24j04xmf09m0vxzlcz86sv21s24lv9l4cfv08k1c4byp";
+-    patches = lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
+-  }
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 6278957813c8..a18af56e4572 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -913,6 +913,7 @@ mapAliases ({
+   nmap-unfree = nmap; # Added 2021-04-06
+   nmap-graphical = throw "nmap graphical support has been removed due to its python2 dependency"; # Added 2022-04-26
+   nmap_graphical = throw "nmap graphical support has been removed due to its python2 dependency"; # Modified 2022-04-26
++  nodejs-10_x = throw "nodejs-10_X has been removed. Use a newer version instead."; # Added 2022-05-31
+   nologin = throw "'nologin' has been renamed to/replaced by 'shadow'"; # Converted to throw 2022-02-22
+   nomad_1_1 = throw "nomad_1_1 has been removed because it's outdated. Use a a newer version instead"; # Added 2022-05-22
+   nordic-polar = throw "nordic-polar was removed on 2021-05-27, now integrated in nordic"; # Added 2021-05-27
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 81b2c330de40..fd8ead6ef03c 100644
+index fd8ead6ef03c..5f38e83e7077 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7467,13 +7467,8 @@ with pkgs;
+@@ -7848,14 +7848,6 @@ with pkgs;
  
-   kfctl = callPackage ../applications/networking/cluster/kfctl { };
+   nodejs-slim = nodejs-slim-16_x;
  
--  kibana6 = callPackage ../development/tools/misc/kibana/6.x.nix { };
--  kibana6-oss = callPackage ../development/tools/misc/kibana/6.x.nix {
--    enableUnfree = false;
+-
+-  nodejs-10_x = callPackage ../development/web/nodejs/v10.nix {
+-    icu = icu67;
 -  };
-   kibana7 = callPackage ../development/tools/misc/kibana/7.x.nix { };
--  kibana = kibana6;
--  kibana-oss = kibana6-oss;
-+  kibana = kibana7;
- 
-   kibi = callPackage ../applications/editors/kibi { };
- 
+-  nodejs-slim-10_x = callPackage ../development/web/nodejs/v10.nix {
+-    enableNpm = false;
+-    icu = icu67;
+-  };
+   nodejs-12_x = callPackage ../development/web/nodejs/v12.nix { };
+   nodejs-slim-12_x = callPackage ../development/web/nodejs/v12.nix {
+     enableNpm = false;
