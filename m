@@ -1,42 +1,42 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "Konstantin Alekseev" <mail@kalekseev.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.awscrt: fix darwin build
-Date: Tue, 31 May 2022 15:48:50 +0000
-Message-ID: <175619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.awscrt: fix darwin build
+Date: Tue, 31 May 2022 15:48:51 +0000
+Message-ID: <175619.patch.21dc93570f72@nixpkgs.nixlore.dev>
+In-Reply-To: <175619@nixpkgs.nixlore.dev>
+References: <175619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175619/commits/21dc93570f72f741ba6541837ac775441219e5c2
 X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/awslabs/aws-crt-python/pull/356 added `fatal_warnings` compiler flag, that broke Darwin build  https://github.com/NixOS/nixpkgs/pull/170865
-The fix should be backported to 22.05.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175619
-base-commit: 704dd7ee3656131c032d7ca1806aefe412ceb749
+ pkgs/development/python-modules/awscrt/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/awscrt/default.nix b/pkgs/development/python-modules/awscrt/default.nix
+index 1762fee0d7ba..2ffb2a9060b9 100644
+--- a/pkgs/development/python-modules/awscrt/default.nix
++++ b/pkgs/development/python-modules/awscrt/default.nix
+@@ -33,6 +33,11 @@ buildPythonPackage rec {
+     "strictoverflow"
+   ];
+ 
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "extra_link_args += ['-Wl,-fatal_warnings']" ""
++  '';
++
+   # gcc <10 is not supported, LLVM on darwin is just fine
+   nativeBuildInputs = [
+     cmake
+@@ -52,7 +57,6 @@ buildPythonPackage rec {
+   doCheck = false;
+ 
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
+     homepage = "https://github.com/awslabs/aws-crt-python";
+     description = "Python bindings for the AWS Common Runtime";
+     license = licenses.asl20;
