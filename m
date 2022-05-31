@@ -1,39 +1,23 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] stdenv: support opt-in __structuredAttrs
-Date: Tue, 31 May 2022 23:04:50 +0000
-Message-ID: <175649.rc886194333@nixpkgs.nixlore.dev>
-In-Reply-To: <175649.patch.11c3127e38da@nixpkgs.nixlore.dev>
-References: <175649@nixpkgs.nixlore.dev> <175649.patch.11c3127e38da@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qdigidoc: Drop unused darkhttpd dependency
+Date: Tue, 31 May 2022 23:08:13 +0000
+Message-ID: <175659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649#discussion_r886194333
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175659
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -174,6 +186,52 @@ addToSearchPath() {
-> [...]
-> +            case "$name" in
-> +                *Array)
-> +                    eval 'flagsArray+=( ${'$name'+"${'$name'[@]}"} )' ;;
-> +                *)
-> +                    eval 'flagsArray+=( ${'$name'-} )' ;;
-> +            esac
-> +        done
-> +    fi
+Introduced in 4b61b7814ee "qdigidoc: fetch TSL info" without further
+information or direct use in default.nix.
 
-Same.
+Neither DigiDoc4-Client sources nor other distribution packages contain
+any reference to darkhttpd whatsoever.
 
-```bash
-        for name in "$@"; do
-            local -n nameref="$name"
-            case "$name" in
-                *Array)
-                    flagsArray+=( ${nameref+"${nameref[@]}"} ) ;;
-                *)
-                    flagsArray+=( ${nameref-} ) ;;
-            esac
-        done
-```
+@mmahut @ryanartecona
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175659
+base-commit: 28f5a2f2ebe38f3d8057456cbe55e7a175f24f30
