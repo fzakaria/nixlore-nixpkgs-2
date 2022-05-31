@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hypnotix: init at 2.6
-Date: Mon, 30 May 2022 23:59:42 +0000
-Message-ID: <174080.rc885115234@nixpkgs.nixlore.dev>
+Date: Tue, 31 May 2022 00:42:05 +0000
+Message-ID: <174080.rc885124414@nixpkgs.nixlore.dev>
 In-Reply-To: <174080.rc879074420@nixpkgs.nixlore.dev>
 References: <174080@nixpkgs.nixlore.dev> <174080.rc879074420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174080#discussion_r885115234
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174080#discussion_r885124414
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    glib-compile-schemas $out/share/glib-2.0/schemas
 
-The gobject hook. Not sure if it is part of GApsHook.
+It's not part of `wrapGAppsHook` otherwise I wouldn't have to do it manually.
