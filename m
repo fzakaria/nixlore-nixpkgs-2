@@ -1,31 +1,27 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] stdenv: support opt-in __structuredAttrs
-Date: Tue, 31 May 2022 22:47:39 +0000
-Message-ID: <175649.rc886186005@nixpkgs.nixlore.dev>
-In-Reply-To: <175649.patch.11c3127e38da@nixpkgs.nixlore.dev>
-References: <175649@nixpkgs.nixlore.dev> <175649.patch.11c3127e38da@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gstreamer-good: support cross-compilation
+Date: Tue, 31 May 2022 22:49:10 +0000
+Message-ID: <175647.rc886186648@nixpkgs.nixlore.dev>
+In-Reply-To: <175647.patch.43edcbfc7393@nixpkgs.nixlore.dev>
+References: <175647@nixpkgs.nixlore.dev> <175647.patch.43edcbfc7393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649#discussion_r886186005
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175647#discussion_r886186648
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -14,8 +14,20 @@ if (( "${NIX_DEBUG:-0}" >= 6 )); then
+> diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
+> @@ -57,13 +58,20 @@ stdenv.mkDerivation rec {
 > [...]
-> +    __structuredAttrs=1
-> +else
-> +    __structuredAttrs=
-> +fi
->  
-> +if [ -n "$__structuredAttrs" ]; then
-> +    for outputName in "${!outputs[@]}"; do
-> +        eval export\ "$outputName"="${outputs[$outputName]}"
+>    nativeBuildInputs = [
+>      pkg-config
+>      python3
+>      meson
+>      ninja
+>      gettext
+>      nasm
+> +    orc
 
-This unnecessary `eval` would break on values with whitespace or metacharacters.
-
-```suggestion
-        export "$outputName=${outputs[$outputName]}"
-```
+Can this be removed from buildInputs?
