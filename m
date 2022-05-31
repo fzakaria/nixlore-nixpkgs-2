@@ -1,64 +1,17 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-obfuscate: 0.0.4 -> 0.0.7
-Date: Tue, 31 May 2022 14:00:51 +0000
-Message-ID: <175609.patch.e0903ce6aaea@nixpkgs.nixlore.dev>
-In-Reply-To: <175609@nixpkgs.nixlore.dev>
-References: <175609@nixpkgs.nixlore.dev>
+Subject: Re: Migrate modules docs to markdown
+Date: Tue, 31 May 2022 14:18:08 +0000
+Message-ID: <175586.c1142198271@nixpkgs.nixlore.dev>
+In-Reply-To: <175586@nixpkgs.nixlore.dev>
+References: <175586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175609/commits/e0903ce6aaea2fa1f783ed658f37c2e106b47510
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175586#issuecomment-1142198271
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/gnome-obfuscate/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> Maybe XML + XSLT should be JSON + Python. @pennae has already converted some things to python as part of their eval performance work.
 
-diff --git a/pkgs/applications/graphics/gnome-obfuscate/default.nix b/pkgs/applications/graphics/gnome-obfuscate/default.nix
-index 8cb4208e2672..1fca4d2004e2 100644
---- a/pkgs/applications/graphics/gnome-obfuscate/default.nix
-+++ b/pkgs/applications/graphics/gnome-obfuscate/default.nix
-@@ -8,7 +8,7 @@
- , pkg-config
- , python3
- , rustPlatform
--, wrapGAppsHook
-+, wrapGAppsHook4
- 
- , appstream-glib
- , desktop-file-utils
-@@ -19,20 +19,20 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-obfuscate";
--  version = "0.0.4";
-+  version = "0.0.7";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "Obfuscate";
-     rev = version;
--    sha256 = "sha256-P8Y2Eizn1BMZXuFjGMXF/3oAUzI8ZNTrnbLyU+V6uk4=";
-+    sha256 = "sha256-jEMOg2yHi6K57XhA/7hkwwvedmikoB8pGV3ka+jixq8=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    sha256 = "sha256-5MzWz5NH2sViIfaP8xOQLreEal5TYkji11VaUgieT3U=";
-+    sha256 = "sha256-P04BeidLXouPLzT/vsa4VC5AOENF0W4gqXqzdmRFhmE=";
-   };
- 
-   nativeBuildInputs = [
-@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
-     rustPlatform.cargoSetupHook
-     rustPlatform.rust.cargo
-     rustPlatform.rust.rustc
--    wrapGAppsHook
-+    wrapGAppsHook4
-   ];
- 
-   buildInputs = [
+probably, yeah. there's not that much literal docbook in nixos modules that's properly labelled as such, and among the great many docbook-using descriptions that are not properly labelled by far the most use for docbook uses only a few tags (literal, option, filename, programlisting, ...). parsing descriptions as xml fragments and running a custom transform over them actually looks quite feasible!
