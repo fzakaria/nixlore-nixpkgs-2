@@ -1,35 +1,45 @@
 From: "Klemens Nanni" <klemens@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] firefox: smartcardSupport: Use multi-slot module
-Date: Tue, 31 May 2022 23:26:36 +0000
-Message-ID: <175662.patch.34364c9f5f7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] doc: firefox: Show how to use PKCS#11 Proxy Module
+Date: Tue, 31 May 2022 23:26:37 +0000
+Message-ID: <175662.patch.787a44459643@nixpkgs.nixlore.dev>
 In-Reply-To: <175662@nixpkgs.nixlore.dev>
 References: <175662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175662/commits/34364c9f5f7de8091521c4bc88c53633b9bfd983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175662/commits/787a44459643229bad4f5f6d15ef320dab2edc7b
 X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`onepin-opensc-pkcs11.so` only enables PIN1, but PIN2 is also required.
-`opensc-pkcs11.so` enables all slots.
+`p11-kit-proxy.so` makes it able to use multiple PKCS#11 modules and
+manage them through p11-kit(8).
 
-I can successfully use PIN1 and PIN2 in Smart-ID cards with this.
+Fix indentation while here.
 ---
- pkgs/applications/networking/browsers/firefox/wrapper.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ doc/builders/packages/firefox.section.md | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 6d93629e7188..755336de9357 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -137,7 +137,7 @@ let
-             };
-           } // lib.optionalAttrs smartcardSupport {
-             SecurityDevices = {
--              "OpenSC PKCS#11 Module" = "onepin-opensc-pkcs11.so";
-+              "OpenSC PKCS#11 Module" = "opensc-pkcs11.so";
-             };
-           }
-         // extraPolicies;
+diff --git a/doc/builders/packages/firefox.section.md b/doc/builders/packages/firefox.section.md
+index 6f7d39c8b5e3..0dd786a599d0 100644
+--- a/doc/builders/packages/firefox.section.md
++++ b/doc/builders/packages/firefox.section.md
+@@ -26,10 +26,14 @@ The `wrapFirefox` function allows to pass policies, preferences and extensions t
+         Pocket = false;
+         Snippets = false;
+       };
+-       UserMessaging = {
+-         ExtensionRecommendations = false;
+-         SkipOnboarding = true;
+-       };
++      UserMessaging = {
++        ExtensionRecommendations = false;
++        SkipOnboarding = true;
++      };
++      SecurityDevices = {
++        # Use a proxy module rather than `nixpkgs.config.firefox.smartcardSupport = true`
++        "PKCS#11 Proxy Module" = "${pkgs.p11-kit}/lib/p11-kit-proxy.so";
++      };
+     };
+ 
+     extraPrefs = ''
