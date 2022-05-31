@@ -1,15 +1,20 @@
-From: "aforemny" <aforemny@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glirc: unbreak via downgrade to 2.38
-Date: Tue, 31 May 2022 11:44:10 +0000
-Message-ID: <175582.closed.1653997450@nixpkgs.nixlore.dev>
-In-Reply-To: <175582@nixpkgs.nixlore.dev>
-References: <175582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] gnome.gnome-boxes: 42.0.1 -> 42.1
+Date: Tue, 31 May 2022 11:45:06 +0000
+Message-ID: <175597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175582
-X-GitHub-Login: aforemny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175597
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `release-22.05`, triggered by a label in #175563.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175597
+base-commit: 23a5fe24539a4292e11fa8244a97eb8bc4a44e3b
