@@ -1,10 +1,10 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python310Packages.typed-ast: 1.5.2 -> 1.5.4, python310Packages.types-typed-ast: 1.5.4 -> 1.5.6
-Date: Wed, 01 Jun 2022 21:42:36 +0000
-Message-ID: <175849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.wsgi-intercept: 1.9.3 -> 1.10.0
+Date: Wed, 01 Jun 2022 21:46:08 +0000
+Message-ID: <175850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175850
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -35,5 +35,5 @@ Content-Transfer-Encoding: 8bit
 - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175849
-base-commit: 61fe0555bcd961a4922c01bf4a35e7dc0bb04ecc
+GitHub: https://github.com/NixOS/nixpkgs/pull/175850
+base-commit: f4d4b16d71760bc6ad682fa1d935a66ea3a9388f
