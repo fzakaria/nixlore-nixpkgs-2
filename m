@@ -1,59 +1,59 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python310Packages.routes: update meta, normalize pname, cleanup
-Date: Wed, 01 Jun 2022 19:10:15 +0000
-Message-ID: <175805.patch.a40d0cbc5bb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python310Packages.soupsieve: document circular dependency, cleanup
+Date: Wed, 01 Jun 2022 19:10:16 +0000
+Message-ID: <175805.patch.1d5ed925d529@nixpkgs.nixlore.dev>
 In-Reply-To: <175805@nixpkgs.nixlore.dev>
 References: <175805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/a40d0cbc5bb510e79cfeebf6d10a6382325aed37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/1d5ed925d529cbb37e8d666d968802c48fd6c602
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/routes/default.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ .../python-modules/soupsieve/default.nix      | 19 +++++++------------
+ 1 file changed, 7 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/routes/default.nix b/pkgs/development/python-modules/routes/default.nix
-index 1176fcb4eb09..ea548fcfe56f 100644
---- a/pkgs/development/python-modules/routes/default.nix
-+++ b/pkgs/development/python-modules/routes/default.nix
-@@ -5,30 +5,29 @@
- , six
- , soupsieve
- , webob
--, coverage
--, webtest
+diff --git a/pkgs/development/python-modules/soupsieve/default.nix b/pkgs/development/python-modules/soupsieve/default.nix
+index 6c50cc6e1150..8d92e49427af 100644
+--- a/pkgs/development/python-modules/soupsieve/default.nix
++++ b/pkgs/development/python-modules/soupsieve/default.nix
+@@ -1,8 +1,6 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, pytest
+-, beautifulsoup4
+ , isPy3k
+ , backports_functools_lru_cache
  }:
- 
- buildPythonPackage rec {
--  pname = "Routes";
-+  pname = "routes";
-   version = "2.5.1";
- 
-   src = fetchPypi {
--    inherit pname version;
-+    pname = "Routes";
-+    inherit version;
-     sha256 = "b6346459a15f0cbab01a45a90c3d25caf980d4733d628b4cc1952b865125d053";
+@@ -16,21 +14,18 @@ buildPythonPackage rec {
+     sha256 = "b8d49b1cd4f037c7082a9683dfa1801aa2597fb11c3a1155b7a5b94829b4f1f9";
    };
  
-   propagatedBuildInputs = [ repoze_lru six soupsieve webob ];
-+
-   # incompatible with latest soupsieve
+-  checkPhase = ''
+-    py.test
+-  '';
+-
+-  checkInputs = [ pytest beautifulsoup4 ];
+-
+   propagatedBuildInputs = lib.optional (!isPy3k) backports_functools_lru_cache;
+ 
+-  # Circular test dependency on beautifulsoup4
++  # Circular dependency on beautifulsoup4
    doCheck = false;
--  checkInputs = [ coverage soupsieve webtest ];
  
-   pythonImportsCheck = [ "routes" ];
- 
-   meta = with lib; {
--    description = "A Python re-implementation of the Rails routes system for mapping URLs to application actions";
--    homepage = "http://routes.groovie.org/";
-+    description = "Re-implementation of the Rails routes system for mapping URLs to application actions";
-+    homepage = "https://github.com/bbangert/routes";
-     license = licenses.mit;
+-  meta = {
++  # Circular dependency on beautifulsoup4
++  # pythonImportsCheck = [ "soupsieve" ];
++
++  meta = with lib; {
+     description = "A CSS4 selector implementation for Beautiful Soup";
+-    license = lib.licenses.mit;
++    license = licenses.mit;
+     homepage = "https://github.com/facelessuser/soupsieve";
 +    maintainers = with maintainers; [ ];
    };
 -
