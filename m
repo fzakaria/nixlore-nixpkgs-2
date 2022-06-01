@@ -1,15 +1,19 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] [Backport release-22.05] libreoffice: add update script and 7.2.5 -> 7.3.3 take two
-Date: Wed, 01 Jun 2022 08:46:07 +0000
-Message-ID: <175712.c1143311481@nixpkgs.nixlore.dev>
-In-Reply-To: <175712@nixpkgs.nixlore.dev>
-References: <175712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.plaid-python: 9.4.0 -> 9.5.0
+Date: Wed, 01 Jun 2022 08:47:22 +0000
+Message-ID: <175702.r991613697@nixpkgs.nixlore.dev>
+In-Reply-To: <175702@nixpkgs.nixlore.dev>
+References: <175702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175712#issuecomment-1143311481
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175702#pullrequestreview-991613697
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c Would be nice to remove the 404 ing from the release branch.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
