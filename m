@@ -1,96 +1,81 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python310Packages.pygal: update dependencies
-Date: Wed, 01 Jun 2022 19:10:49 +0000
-Message-ID: <175805.patch.d8c380026cf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python310Packages.trio-websocket: init at 0.9.2
+Date: Wed, 01 Jun 2022 19:10:50 +0000
+Message-ID: <175805.patch.2dce5a720428@nixpkgs.nixlore.dev>
 In-Reply-To: <175805@nixpkgs.nixlore.dev>
 References: <175805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/d8c380026cf41293e1bf0457c4c11dff2ba75dd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/2dce5a72042883ea153e02fdbd635904d569797c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pygal/default.nix          | 42 +++++++------------
- 1 file changed, 14 insertions(+), 28 deletions(-)
+ .../python-modules/trio-websocket/default.nix | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/trio-websocket/default.nix
 
-diff --git a/pkgs/development/python-modules/pygal/default.nix b/pkgs/development/python-modules/pygal/default.nix
-index ae7277202bbc..ae5274944afc 100644
---- a/pkgs/development/python-modules/pygal/default.nix
-+++ b/pkgs/development/python-modules/pygal/default.nix
-@@ -1,59 +1,45 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, fetchpatch
--, isPyPy
--, flask
--, pyquery
--, pytest
--, pytest-runner
--, cairosvg
--, tinycss
--, cssselect
- , lxml
-+, cairosvg
-+, pyquery
+diff --git a/pkgs/development/python-modules/trio-websocket/default.nix b/pkgs/development/python-modules/trio-websocket/default.nix
+new file mode 100644
+index 000000000000..3b33b80e921e
+--- /dev/null
++++ b/pkgs/development/python-modules/trio-websocket/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, async_generator
++, pytest-trio
 +, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "pygal";
-   version = "3.0.0";
- 
--  doCheck = !isPyPy; # one check fails with pypy
--
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "sha256-KSP5XS5RWTCqWplyGdzO+/PZK36vX8HJ/ruVsJk1/bI=";
-   };
- 
--  buildInputs = [
--    flask
--    pyquery
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace pytest-runner ""
-+  '';
- 
--    # Should be a check input, but upstream lists it under "setup_requires".
--    # https://github.com/Kozea/pygal/issues/430
--    pytest-runner
--  ];
-+  passthru.optional-dependencies = {
-+    lxml = [ lxml ];
-+    png = [ cairosvg ];
++, trio
++, trustme
++, wsproto
++}:
++
++buildPythonPackage rec {
++  pname = "trio-websocket";
++  version = "0.9.2";
++
++  src = fetchFromGitHub {
++    owner = "HyperionGray";
++    repo = "trio-websocket";
++    rev = version;
++    sha256 = "sha256-8VrpI/pk5IhEvqzo036cnIbJ1Hu3UfQ6GHTNkNJUYvo=";
 +  };
- 
-   checkInputs = [
--    pytest
--  ];
-+    pyquery
++
++  propagatedBuildInputs = [
++    async_generator
++    trio
++    wsproto
++  ];
++
++  checkInputs = [
++    pytest-trio
 +    pytestCheckHook
-+  ] ++ passthru.optional-dependencies.png;
++    trustme
++  ];
++
++  pythonImportsCheck = [ "trio_websocket" ];
++
++  meta = with lib; {
++    description = "WebSocket client and server implementation for Python Trio";
++    license = licenses.mit;
++    maintainers = with maintainers; [ SuperSandro2000 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f56a06427fb7..d53dfd7a12a5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10599,6 +10599,8 @@ in {
  
-   preCheck = ''
-     # necessary on darwin to pass the testsuite
-     export LANG=en_US.UTF-8
-   '';
+   trio-asyncio = callPackage ../development/python-modules/trio-asyncio { };
  
--  postPatch = ''
--    substituteInPlace setup.cfg --replace "[pytest]" "[tool:pytest]"
--  '';
--
--  propagatedBuildInputs = [ cairosvg tinycss cssselect ]
--    ++ lib.optionals (!isPyPy) [ lxml ];
--
-   meta = with lib; {
-     description = "Sexy and simple python charting";
-     homepage = "http://www.pygal.org";
-     license = licenses.lgpl3Plus;
-     maintainers = with maintainers; [ sjourdois ];
-   };
--
- }
++  trio-websocket = callPackage ../development/python-modules/trio-websocket { };
++
+   trueskill = callPackage ../development/python-modules/trueskill { };
+ 
+   trustme = callPackage ../development/python-modules/trustme { };
