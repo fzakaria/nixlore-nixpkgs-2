@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: moz-phab seems to miss `pip` dependency
-Date: Wed, 01 Jun 2022 17:49:03 +0000
-Message-ID: <174692.closed.1654105743@nixpkgs.nixlore.dev>
-In-Reply-To: <174692@nixpkgs.nixlore.dev>
-References: <174692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3: 3.9 -> 3.10
+Date: Wed, 01 Jun 2022 18:44:01 +0000
+Message-ID: <174629.closed.1654109041@nixpkgs.nixlore.dev>
+In-Reply-To: <174629@nixpkgs.nixlore.dev>
+References: <174629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174692
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174629
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
