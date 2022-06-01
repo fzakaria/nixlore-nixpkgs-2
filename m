@@ -1,10 +1,12 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jellyfin: fix permissions on state directory
-Date: Wed, 01 Jun 2022 10:29:01 +0000
-Message-ID: <175729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jellyfin: fix permissions on state directory
+Date: Wed, 01 Jun 2022 10:29:02 +0000
+Message-ID: <175729.patch.7eab23d517cf@nixpkgs.nixlore.dev>
+In-Reply-To: <175729@nixpkgs.nixlore.dev>
+References: <175729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175729/commits/7eab23d517cfd3a2e8d40e0d72cdb8fb0969bf9a
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +22,22 @@ Thanks to Sofie Finnes Øvrelid for reporting this issue.
 Fixes: CVE-2022-32198
 
 Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
-
-cc module maintainer @minijackson
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175729
-base-commit: 5b8a2ab169d2ba2c4590d6aacdde8b9d12a14ab1
+ nixos/modules/services/misc/jellyfin.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
+index 04cf82f8a46b..789b78702e9b 100644
+--- a/nixos/modules/services/misc/jellyfin.nix
++++ b/nixos/modules/services/misc/jellyfin.nix
+@@ -53,7 +53,10 @@ in
+         User = cfg.user;
+         Group = cfg.group;
+         StateDirectory = "jellyfin";
++        StateDirectoryMode = "0700";
+         CacheDirectory = "jellyfin";
++        CacheDirectoryMode = "0700";
++        UMask = "0077";
+         ExecStart = "${cfg.package}/bin/jellyfin --datadir '/var/lib/${StateDirectory}' --cachedir '/var/cache/${CacheDirectory}'";
+         Restart = "on-failure";
+ 
