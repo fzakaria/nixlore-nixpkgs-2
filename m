@@ -1,41 +1,108 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python310Packages.cssutils: 2.4.0 -> 2.4.1
-Date: Wed, 01 Jun 2022 19:10:46 +0000
-Message-ID: <175805.patch.962a3258619f@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] python310Packages.fonttools: specify passthru.optional-dependencies
+Date: Wed, 01 Jun 2022 19:10:47 +0000
+Message-ID: <175805.patch.d11da8c22656@nixpkgs.nixlore.dev>
 In-Reply-To: <175805@nixpkgs.nixlore.dev>
 References: <175805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/962a3258619f252e4f435def2c8e35111c92abc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/d11da8c226563d50fd2670f2bd5921705fd746b4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jaraco/cssutils/blob/v2.4.1/CHANGES.rst
 ---
- pkgs/development/python-modules/cssutils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/fonttools/default.nix      | 64 +++++++++++--------
+ 1 file changed, 37 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cssutils/default.nix b/pkgs/development/python-modules/cssutils/default.nix
-index 265504938df9..39cdd6fb9723 100644
---- a/pkgs/development/python-modules/cssutils/default.nix
-+++ b/pkgs/development/python-modules/cssutils/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/fonttools/default.nix b/pkgs/development/python-modules/fonttools/default.nix
+index a667f631eb18..ba9929caacce 100644
+--- a/pkgs/development/python-modules/fonttools/default.nix
++++ b/pkgs/development/python-modules/fonttools/default.nix
+@@ -1,19 +1,25 @@
+ { lib
++, stdenv
+ , buildPythonPackage
+-, fetchFromGitHub
+ , pythonOlder
+-, brotlipy
+-, zopfli
++, isPyPy
++, fetchFromGitHub
++, setuptools-scm
++, fs
+ , lxml
++, brotli
++, brotlicffi
++, zopfli
++, unicodedata2
++, lz4
+ , scipy
+ , munkres
+-, unicodedata2
++, matplotlib
+ , sympy
+-, reportlab
+-, sphinx
++, xattr
++, skia-pathops
++, uharfbuzz
+ , pytestCheckHook
+-, glibcLocales
+-, setuptools-scm
+ }:
  
  buildPythonPackage rec {
-   pname = "cssutils";
--  version = "2.4.0";
-+  version = "2.4.1";
+@@ -31,28 +37,32 @@ buildPythonPackage rec {
  
-   disabled = pythonOlder "3.7";
+   nativeBuildInputs = [ setuptools-scm ];
  
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
+-  # all dependencies are optional, but
+-  # we run the checks with them
++  passthru.optional-dependencies = let
++    extras = {
++      ufo = [ fs ];
++      lxml = [ lxml ];
++      woff = [ (if isPyPy then brotlicffi else brotli) zopfli ];
++      unicode = lib.optional (pythonOlder "3.11") unicodedata2;
++      graphite = [ lz4 ];
++      interpolatable = [ (if isPyPy then munkres else scipy) ];
++      plot = [ matplotlib ];
++      symfont = [ sympy ];
++      type1 = lib.optional stdenv.isDarwin xattr;
++      pathops = [ skia-pathops ];
++      repacker = [ uharfbuzz ];
++    };
++  in extras // {
++    all = lib.concatLists (lib.attrValues extras);
++  };
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-LZchCoOwo/4eRGn1/5pkILB4VyA1GIsbq3EDw6NtyJs=";
-+    hash = "sha256-+Gicb66TTLanB3xwZvLGAmwOkN560wqBaz9tWaE41jg=";
-   };
+   checkInputs = [
+     pytestCheckHook
+-    # etree extra
+-    lxml
+-    # woff extra
+-    brotlipy
+-    zopfli
+-    # interpolatable extra
+-    scipy
+-    munkres
+-    # symfont
+-    sympy
+-    # pens
+-    reportlab
+-    sphinx
+-  ] ++ lib.optionals (pythonOlder "3.9") [
+-    # unicode extra
+-    unicodedata2
+-  ];
++  ] ++ lib.concatLists (lib.attrVals [
++    "woff"
++    "interpolatable"
++    "pathops"
++    "repacker"
++  ] passthru.optional-dependencies);
  
-   nativeBuildInputs = [
+   pythonImportsCheck = [ "fontTools" ];
+ 
