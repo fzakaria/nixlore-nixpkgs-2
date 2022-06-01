@@ -1,37 +1,36 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.proto-plus: 1.20.3 -> 1.20.5
-Date: Wed, 01 Jun 2022 20:00:30 +0000
-Message-ID: <175812.patch.39eeecd6a48b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.google-cloud-firestore: 2.5.0 -> 2.5.2
+Date: Wed, 01 Jun 2022 20:00:31 +0000
+Message-ID: <175812.patch.d10cb7db4bfc@nixpkgs.nixlore.dev>
 In-Reply-To: <175812@nixpkgs.nixlore.dev>
 References: <175812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175812/commits/39eeecd6a48b28590c5a03aad69f91a9ace33290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175812/commits/d10cb7db4bfc53da75f2fe9e73cfaa0e85545f7d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/proto-plus/default.nix | 4 ++--
+ .../python-modules/google-cloud-firestore/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/proto-plus/default.nix b/pkgs/development/python-modules/proto-plus/default.nix
-index defc28d9429a..ace9537c1d04 100644
---- a/pkgs/development/python-modules/proto-plus/default.nix
-+++ b/pkgs/development/python-modules/proto-plus/default.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/development/python-modules/google-cloud-firestore/default.nix b/pkgs/development/python-modules/google-cloud-firestore/default.nix
+index a8ed0be5e0e2..24085cf5ff25 100644
+--- a/pkgs/development/python-modules/google-cloud-firestore/default.nix
++++ b/pkgs/development/python-modules/google-cloud-firestore/default.nix
+@@ -13,11 +13,11 @@
  
  buildPythonPackage rec {
-   pname = "proto-plus";
--  version = "1.20.3";
-+  version = "1.20.5";
-   disabled = !isPy3k;
+   pname = "google-cloud-firestore";
+-  version = "2.5.0";
++  version = "2.5.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-8osiW8nmwU4gb7f46Zakb7LM2QJkjlEtSWq7anFqSuU=";
-+    sha256 = "sha256-gXlOsb4zPGeYYzOUjfcOu4zfU44Dn4z6kv0qnXF21AU=";
+-    sha256 = "sha256-g/IgGlVWHjkqJKDFvkmp/TVNA0TgN+Xf65M10+x3f+o=";
++    sha256 = "sha256-ltFXT+cU/YGPqu28WcStV6bJarbiIGbjsHLI+9UZU80=";
    };
  
-   propagatedBuildInputs = [ protobuf ];
+   propagatedBuildInputs = [
