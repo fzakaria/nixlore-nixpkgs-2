@@ -1,12 +1,12 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] vscode-extensions.irongeek.vscode-env: init 0.1.0
-Date: Wed, 01 Jun 2022 13:55:40 +0000
-Message-ID: <175750.patch.e2485b007c85@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] vscode-extensions.gitlab.gitlab-workflow: init 3.44.2
+Date: Wed, 01 Jun 2022 13:55:41 +0000
+Message-ID: <175750.patch.dee1050f68d3@nixpkgs.nixlore.dev>
 In-Reply-To: <175750@nixpkgs.nixlore.dev>
 References: <175750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175750/commits/e2485b007c85bdfc034973d0bedb19ba62f9ca55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175750/commits/dee1050f68d313509d351584ff6b98297adb2e92
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,29 +17,29 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index f4fc12e6cb57..be6938cb8662 100644
+index be6938cb8662..64a9fa4abf05 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1184,6 +1184,22 @@ let
+@@ -976,6 +976,22 @@ let
          };
        };
  
-+      irongeek.vscode-env = buildVscodeMarketplaceExtension {
++      gitlab.gitlab-workflow = buildVscodeMarketplaceExtension {
 +        mktplcRef = {
-+          name = "vscode-env";
-+          publisher = "irongeek";
-+          version = "0.1.0";
-+          sha256 = "sha256-URq90lOFtPCNfSIl2NUwihwRQyqgDysGmBc3NG7o7vk=";
++          name = "gitlab-workflow";
++          publisher = "gitlab";
++          version = "3.44.2";
++          sha256 = "sha256-S2PI+r4LrHA7tW2EMfcAkP5jUnd0mCEV72oTXMa9Xkc=";
 +        };
 +        meta = with lib; {
-+          description = "Adds formatting and syntax highlighting support for env files (.env) to Visual Studio Code";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=IronGeek.vscode-env";
-+          homepage = "https://github.com/IronGeek/vscode-env.git";
++          description = "GitLab extension for Visual Studio Code";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=gitlab.gitlab-workflow";
++          homepage = "https://gitlab.com/gitlab-org/gitlab-vscode-extension#readme";
 +          license = licenses.mit;
 +          maintainers = with maintainers; [ superherointj ];
 +        };
 +      };
 +
-       jakebecker.elixir-ls = buildVscodeMarketplaceExtension {
+       humao.rest-client = buildVscodeMarketplaceExtension {
          mktplcRef = {
-           name = "elixir-ls";
+           publisher = "humao";
