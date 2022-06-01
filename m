@@ -1,41 +1,42 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_qarte:_4.15.1_=E2=86=92_4.17.1?=
-Date: Wed, 01 Jun 2022 04:57:40 +0000
-Message-ID: <175690@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_qarte:_4.15.1_=E2=86=92_4.17.1?=
+Date: Wed, 01 Jun 2022 04:57:41 +0000
+Message-ID: <175690.patch.a6494aad0bdd@nixpkgs.nixlore.dev>
+In-Reply-To: <175690@nixpkgs.nixlore.dev>
+References: <175690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175690/commits/a6494aad0bddfb46e3d5ac6be37408bdbdbea3e0
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Current version does not work any longer.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175690
-base-commit: c54145c7cfa7961995f389fd038db60cd6943e0a
+ pkgs/applications/video/qarte/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/video/qarte/default.nix b/pkgs/applications/video/qarte/default.nix
+index 5fc62912c24a..dd2a7dadc2f7 100644
+--- a/pkgs/applications/video/qarte/default.nix
++++ b/pkgs/applications/video/qarte/default.nix
+@@ -1,15 +1,15 @@
+ { mkDerivation, lib, fetchbzr, python3, rtmpdump }:
+ 
+ let
+-  pythonEnv = python3.withPackages (ps: with ps; [ pyqt5_with_qtmultimedia ]);
++  pythonEnv = python3.withPackages (ps: with ps; [ m3u8 pyqt5_with_qtmultimedia ]);
+ in mkDerivation {
+   pname = "qarte";
+-  version = "4.15.1";
++  version = "4.17.1";
+ 
+   src = fetchbzr {
+     url = "http://bazaar.launchpad.net/~vincent-vandevyvre/qarte/qarte-4";
+-    rev = "67";
+-    sha256 = "sha256:0ajvrvpyqyyxnq9nv69p3sr6c1kplphvrpph75k76yl0av94j2s3";
++    rev = "74";
++    sha256 = "sha256:18ky9qwfvbifd0xrbmnfm3cm2vyy5jgf9rrca2hby46sjf2745h4";
+   };
+ 
+   buildInputs = [ pythonEnv ];
