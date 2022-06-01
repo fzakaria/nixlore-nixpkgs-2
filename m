@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: fix enableOptimizations with clang
-Date: Tue, 31 May 2022 23:30:10 +0000
-Message-ID: <164174.c1142734021@nixpkgs.nixlore.dev>
-In-Reply-To: <164174@nixpkgs.nixlore.dev>
-References: <164174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.f90nml: init at 1.4.1
+Date: Wed, 01 Jun 2022 00:20:05 +0000
+Message-ID: <164272.rc886226187@nixpkgs.nixlore.dev>
+In-Reply-To: <164272.patch.5a17895aea13@nixpkgs.nixlore.dev>
+References: <164272@nixpkgs.nixlore.dev> <164272.patch.5a17895aea13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164174#issuecomment-1142734021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164272#discussion_r886226187
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a package I could easily build to test this?
+> diff --git a/pkgs/development/python-modules/f90nml/default.nix b/pkgs/development/python-modules/f90nml/default.nix
+> @@ -0,0 +1,24 @@
+> +{ lib, pythonPackages, setuptools-scm }:
+> +
+> +with pythonPackages;
+> +
+> +buildPythonPackage rec {
+
+```suggestion
+{ lib, buildPythonPackage, setuptools-scm }:
+
+buildPythonPackage rec {
+```
