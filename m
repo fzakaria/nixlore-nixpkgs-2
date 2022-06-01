@@ -1,43 +1,15 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin: fix permissions on state directory
-Date: Wed, 01 Jun 2022 10:29:02 +0000
-Message-ID: <175729.patch.7eab23d517cf@nixpkgs.nixlore.dev>
-In-Reply-To: <175729@nixpkgs.nixlore.dev>
-References: <175729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] nixos/systemd-boot: fix systemd-boot-builder refusing to update
+Date: Wed, 01 Jun 2022 10:34:09 +0000
+Message-ID: <175728.merged.1654079649@nixpkgs.nixlore.dev>
+In-Reply-To: <175728@nixpkgs.nixlore.dev>
+References: <175728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175729/commits/7eab23d517cfd3a2e8d40e0d72cdb8fb0969bf9a
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175728
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, all configuration and state data was accessible to all
-users on the system running jellyfin. This included user passwords in
-the Jellyfin database, as well as credentials for LDAP if configured.
-The exact set of accessible data depends on system configuration.
-
-Thanks to Sofie Finnes Øvrelid for reporting this issue.
-
-Fixes: CVE-2022-32198
-
-Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
----
- nixos/modules/services/misc/jellyfin.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
-index 04cf82f8a46b..789b78702e9b 100644
---- a/nixos/modules/services/misc/jellyfin.nix
-+++ b/nixos/modules/services/misc/jellyfin.nix
-@@ -53,7 +53,10 @@ in
-         User = cfg.user;
-         Group = cfg.group;
-         StateDirectory = "jellyfin";
-+        StateDirectoryMode = "0700";
-         CacheDirectory = "jellyfin";
-+        CacheDirectoryMode = "0700";
-+        UMask = "0077";
-         ExecStart = "${cfg.package}/bin/jellyfin --datadir '/var/lib/${StateDirectory}' --cachedir '/var/cache/${CacheDirectory}'";
-         Restart = "on-failure";
- 
+Merged into release-22.05 as 8fb5575e0033fdd141148013b7ddc89bb9230b4f.
