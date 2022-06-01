@@ -1,15 +1,16 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svd2rust: 0.21.0 -> 0.24.0
-Date: Wed, 01 Jun 2022 12:00:12 +0000
-Message-ID: <175388.merged.1654084812@nixpkgs.nixlore.dev>
-In-Reply-To: <175388@nixpkgs.nixlore.dev>
-References: <175388@nixpkgs.nixlore.dev>
+Subject: Re: spyder warning "IPython >=7.31.1;<8.0.0 : 8.2.0 (NOK)"
+Date: Wed, 01 Jun 2022 12:58:50 +0000
+Message-ID: <175249.c1143578377@nixpkgs.nixlore.dev>
+In-Reply-To: <175249@nixpkgs.nixlore.dev>
+References: <175249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175388
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175249#issuecomment-1143578377
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25fee8ca78a925ee52844943e29bf6f13664b71b.
+Updating spyder to the latest version with the patch below unfortunately does not solve this.
+[spyder-update.txt](https://github.com/NixOS/nixpkgs/files/8814245/spyder-update.txt)
