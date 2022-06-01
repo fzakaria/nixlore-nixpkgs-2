@@ -1,19 +1,19 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purple-xmpp-http-upload: unstable-2017-12-31 -> unstable-2021-11-04
-Date: Wed, 01 Jun 2022 19:31:44 +0000
-Message-ID: <175188.r992580486@nixpkgs.nixlore.dev>
-In-Reply-To: <175188@nixpkgs.nixlore.dev>
-References: <175188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgweb: 0.11.7 -> 0.11.11
+Date: Wed, 01 Jun 2022 19:37:47 +0000
+Message-ID: <175215.c1144056151@nixpkgs.nixlore.dev>
+In-Reply-To: <175215@nixpkgs.nixlore.dev>
+References: <175215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175188#pullrequestreview-992580486
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175215#issuecomment-1144056151
+X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+On my macOS 12 with nix-darwin I had to change `sha256-Svy0aZKOGL0vrT058szlpS5t7NvzcyRCHRksdmdkckI=` to `sha256-wCNa87fpFQx7z03IBZ/LBdX2jbSSlHxDb0iOXxDytWI=`.
 
-It looks good to me.
+I am unsure what the implication of this is, whether this is expected or it means this PR will not work with nix-darwin?
 
-Reviewed-by: emmanuelrosa <emmanuelrosa@users.noreply.github.com>
+After this change, pgweb built fine and I could run it.
