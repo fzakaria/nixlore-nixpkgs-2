@@ -1,53 +1,85 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.dsmr-parser: 0.32 -> 0.33
-Date: Wed, 01 Jun 2022 15:13:41 +0000
-Message-ID: <175759.patch.abf01e2a3ae6@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python3Packages.bond-async: init at 0.1.20
+Date: Wed, 01 Jun 2022 15:13:42 +0000
+Message-ID: <175759.patch.9a24d8ca63d7@nixpkgs.nixlore.dev>
 In-Reply-To: <175759@nixpkgs.nixlore.dev>
 References: <175759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175759/commits/abf01e2a3ae6161a8f6432a0d662030d0105ffe9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175759/commits/9a24d8ca63d75c3384d746014055b7c725fbab3e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dsmr-parser/default.nix | 4 ++--
- pkgs/servers/home-assistant/tests.nix                   | 1 +
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/bond-async/default.nix     | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bond-async/default.nix
 
-diff --git a/pkgs/development/python-modules/dsmr-parser/default.nix b/pkgs/development/python-modules/dsmr-parser/default.nix
-index e8a94fb5e859..c91677710817 100644
---- a/pkgs/development/python-modules/dsmr-parser/default.nix
-+++ b/pkgs/development/python-modules/dsmr-parser/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/bond-async/default.nix b/pkgs/development/python-modules/bond-async/default.nix
+new file mode 100644
+index 000000000000..25430498e2dd
+--- /dev/null
++++ b/pkgs/development/python-modules/bond-async/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, aiohttp
++, aioresponses
++, pytest-asyncio
++, pytestCheckHook
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "bond-async";
++  version = "0.1.20";
++
++  disabled = pythonOlder "3.7";
++
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "bondhome";
++    repo = "bond-async";
++    rev = "v${version}";
++    hash = "sha256-iBtbHS3VzSB6wfWDFq5UVd3++x3HtQbWQ6soPYfcHiM=";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++  ];
++
++  checkInputs = [
++    aioresponses
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "bond_async"
++  ];
++
++  meta = {
++    description = "Asynchronous Python wrapper library over Bond Local API";
++    homepage = "https://github.com/bondhome/bond-async";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1230ca3619ce..0351d6f1b6d4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1325,6 +1325,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "dsmr-parser";
--  version = "0.32";
-+  version = "0.33";
-   format = "setuptools";
+   bond-api = callPackage ../development/python-modules/bond-api { };
  
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "ndokter";
-     repo = "dsmr_parser";
-     rev = "v${version}";
--    sha256 = "0hi69gdcmsp5yaspsfbpc3x76iybg20cylxyaxm131fpd5wwan9l";
-+    sha256 = "sha256-Phx8Yqx6beTzkQv0fU8Pfs2btPgKVARdO+nMcne1S+w=";
-   };
++  bond-async = callPackage ../development/python-modules/bond-async { };
++
+   booleanoperations = callPackage ../development/python-modules/booleanoperations { };
  
-   propagatedBuildInputs = [
-diff --git a/pkgs/servers/home-assistant/tests.nix b/pkgs/servers/home-assistant/tests.nix
-index d8436bcc9402..488ce35a1645 100644
---- a/pkgs/servers/home-assistant/tests.nix
-+++ b/pkgs/servers/home-assistant/tests.nix
-@@ -14,6 +14,7 @@ let
-     lovelace = [ PyChromecast ];
-     nest = [ av ];
-     onboarding = [ pymetno radios rpi-bad-power ];
-+    raspberry_pi = [ rpi-bad-power ];
-     tomorrowio = [ pyclimacell ];
-     version = [ aioaseko ];
-     voicerss = [ mutagen ];
+   boolean-py = callPackage ../development/python-modules/boolean-py { };
