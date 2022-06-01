@@ -1,58 +1,60 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python310Packages.pefile: 2021.9.3 -> 2022.5.30
-Date: Wed, 01 Jun 2022 19:10:29 +0000
-Message-ID: <175805.patch.2370e4ec3afa@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] python310Packages.pyelftools: 0.27 -> 0.28
+Date: Wed, 01 Jun 2022 19:10:30 +0000
+Message-ID: <175805.patch.ca7834736495@nixpkgs.nixlore.dev>
 In-Reply-To: <175805@nixpkgs.nixlore.dev>
 References: <175805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/2370e4ec3afaeccb05ac0ede7f7affa0a293a6db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/ca7834736495c8d44c9784ee42bb38c8d52d37c1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pefile/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ .../python-modules/pyelftools/default.nix          | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pefile/default.nix b/pkgs/development/python-modules/pefile/default.nix
-index 1a793644fb29..b1707670e768 100644
---- a/pkgs/development/python-modules/pefile/default.nix
-+++ b/pkgs/development/python-modules/pefile/default.nix
-@@ -8,14 +8,16 @@
+diff --git a/pkgs/development/python-modules/pyelftools/default.nix b/pkgs/development/python-modules/pyelftools/default.nix
+index ef9a7f1368ee..cec999bf999a 100644
+--- a/pkgs/development/python-modules/pyelftools/default.nix
++++ b/pkgs/development/python-modules/pyelftools/default.nix
+@@ -1,19 +1,23 @@
+ { lib
++, stdenv
+ , buildPythonPackage
+ , fetchFromGitHub
+ , python
+-, stdenv
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
-   pname = "pefile";
--  version = "2021.9.3";
-+  version = "2022.5.30";
+   pname = "pyelftools";
+-  version = "0.27";
++  version = "0.28";
 +  format = "setuptools";
 +
-   disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
-     owner = "erocarrera";
+     owner = "eliben";
      repo = pname;
      rev = "v${version}";
--    sha256 = "0sr17rmqpr874m8rpkp8xdz8kjshhimbfgq13qy4lscaiznmlf0d";
-+    hash = "sha256-Cv20hJsErHFSuS5Q1kqLNp4DAsPXv/eFhaU9oYECSeI=";
+-    sha256 = "09igdym2qj2fvfcazbz25qybmgz7ccrn25xn3havfkdkka0z0i3p";
++    hash = "sha256-+T5C0ah2oj5E8fWaQbuzYRVgD5bSiUbaArrlxNLojvw=";
    };
  
-   nativeBuildInputs = [
-@@ -29,12 +31,14 @@ buildPythonPackage rec {
-   # Test data encrypted
-   doCheck = false;
+   doCheck = stdenv.hostPlatform.system == "x86_64-linux";
+@@ -23,7 +27,9 @@ buildPythonPackage rec {
+     ${python.interpreter} test/all_tests.py
+   '';
  
--  pythonImportsCheck = [ "pefile" ];
+-  pythonImportsCheck = [ "elftools" ];
 +  pythonImportsCheck = [
-+    "pefile"
++    "elftools"
 +  ];
  
    meta = with lib; {
-     description = "Multi-platform Python module to parse and work with Portable Executable (aka PE) files";
-     homepage = "https://github.com/erocarrera/pefile";
-     license = licenses.mit;
--    maintainers = [ maintainers.pamplemousse ];
-+    maintainers = with maintainers; [ pamplemousse ];
-   };
- }
+     description = "Python library for analyzing ELF files and DWARF debugging information";
