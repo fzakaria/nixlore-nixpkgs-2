@@ -1,44 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.adafruit-platformdetect: disable on older Python releases
-Date: Wed, 01 Jun 2022 10:24:47 +0000
-Message-ID: <175727.patch.c890f9ae89bd@nixpkgs.nixlore.dev>
-In-Reply-To: <175727@nixpkgs.nixlore.dev>
-References: <175727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] nixos/systemd-boot: fix systemd-boot-builder refusing to update
+Date: Wed, 01 Jun 2022 10:27:10 +0000
+Message-ID: <175728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175727/commits/c890f9ae89bd6a860ca2dbc68b016715f1ccf2eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175728
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/adafruit-platformdetect/default.nix       | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Bot-based backport to `release-22.05`, triggered by a label in #175611.
 
-diff --git a/pkgs/development/python-modules/adafruit-platformdetect/default.nix b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-index eba672033eec..a976c3de1b02 100644
---- a/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-+++ b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , fetchPypi
- , setuptools-scm
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-@@ -9,10 +10,12 @@ buildPythonPackage rec {
-   version = "3.23.0";
-   format = "setuptools";
- 
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchPypi {
-     pname = "Adafruit-PlatformDetect";
-     inherit version;
--    sha256 = "sha256-4OWDwvdQBtV+ZqpITr027z0jwfge5/yOof9Xm7QRtuM=";
-+    hash = "sha256-4OWDwvdQBtV+ZqpITr027z0jwfge5/yOof9Xm7QRtuM=";
-   };
- 
-   nativeBuildInputs = [
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175728
+base-commit: 03aeb6c8daceca6f35b693cc700a756a5bb97985
