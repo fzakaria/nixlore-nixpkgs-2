@@ -1,24 +1,20 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vapoursynth: Add to pythonPackages
-Date: Wed, 01 Jun 2022 16:20:31 +0000
-Message-ID: <175770.rc887000112@nixpkgs.nixlore.dev>
-In-Reply-To: <175770.patch.b42a145b748a@nixpkgs.nixlore.dev>
-References: <175770@nixpkgs.nixlore.dev> <175770.patch.b42a145b748a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.omnikinverter: 0.7.0 -> 0.8.1
+Date: Wed, 01 Jun 2022 16:20:32 +0000
+Message-ID: <175772.c1143821848@nixpkgs.nixlore.dev>
+In-Reply-To: <175772@nixpkgs.nixlore.dev>
+References: <175772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175770#discussion_r887000112
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175772#issuecomment-1143821848
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -10808,6 +10808,10 @@ in {
->  
->    vallox-websocket-api = callPackage ../development/python-modules/vallox-websocket-api { };
->  
-> +  vapoursynth = callPackage ../development/python-modules/vapoursynth {
-> +    inherit (pkgs) vapoursynth;
-> +  };
+Result of `nixpkgs-review pr 175772` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Can you try to rewrite this with `toPythonModule`?
+  2 packages built:
+
+- python310Packages.omnikinverter
+- python39Packages.omnikinverter
