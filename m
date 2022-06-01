@@ -1,26 +1,24 @@
-From: "cid-chan" <cid-chan@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vapoursynth: Add to pythonPackages
-Date: Wed, 01 Jun 2022 16:32:40 +0000
-Message-ID: <175770.rc887011014@nixpkgs.nixlore.dev>
-In-Reply-To: <175770.rc887000112@nixpkgs.nixlore.dev>
-References: <175770@nixpkgs.nixlore.dev> <175770.rc887000112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gh-eco: init 0.1.0
+Date: Wed, 01 Jun 2022 16:33:16 +0000
+Message-ID: <175699.r992272454@nixpkgs.nixlore.dev>
+In-Reply-To: <175699@nixpkgs.nixlore.dev>
+References: <175699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175770#discussion_r887011014
-X-GitHub-Login: cid-chan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175699#pullrequestreview-992272454
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -10808,6 +10808,10 @@ in {
->  
->    vallox-websocket-api = callPackage ../development/python-modules/vallox-websocket-api { };
->  
-> +  vapoursynth = callPackage ../development/python-modules/vapoursynth {
-> +    inherit (pkgs) vapoursynth;
-> +  };
+Approved.
 
-Improbable.
+Nice.
 
-VapourSynth is a compiled module. This means, the build output is bound to the python interpreter.
+My only remaining question is why add `doCheck = false;`
+
+1. there seems to be a test https://github.com/coloradocolby/gh-eco/blob/v0.1.0/utils/utils_test.go
+2. if there aren't tests then in the future they can run when the package is updated, I'd just leave it unset unless there's a specific reason not to run them
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
