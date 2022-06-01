@@ -1,27 +1,27 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] globalprotect-openconnect: 1.4.1 -> 1.4.5
-Date: Wed, 01 Jun 2022 01:31:29 +0000
-Message-ID: <175551.rc886249320@nixpkgs.nixlore.dev>
-In-Reply-To: <175551.rc886223355@nixpkgs.nixlore.dev>
-References: <175551@nixpkgs.nixlore.dev> <175551.rc886223355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.25.0 -> 0.25.1
+Date: Wed, 01 Jun 2022 03:11:03 +0000
+Message-ID: <175243.rc886282800@nixpkgs.nixlore.dev>
+In-Reply-To: <175243.rc886088024@nixpkgs.nixlore.dev>
+References: <175243@nixpkgs.nixlore.dev> <175243.rc886088024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175551#discussion_r886249320
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175243#discussion_r886282800
+X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/globalprotect-openconnect/default.nix b/pkgs/tools/networking/globalprotect-openconnect/default.nix
-> @@ -21,6 +21,12 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/terminal-emulators/kitty/libfontconfig.patch b/pkgs/applications/terminal-emulators/kitty/libfontconfig.patch
+> @@ -0,0 +1,22 @@
 > [...]
->      substituteInPlace GPService/gpservice.h \
->        --replace /usr/local/bin/openconnect ${openconnect}/bin/openconnect;
-> +    substituteInPlace GPClient/settingsdialog.ui \
-> +      --replace /etc/gpservice/gp.conf $out/etc/gpservice/gp.conf;
-> +    substituteInPlace GPService/gpservice.cpp \
-> +      --replace /etc/gpservice/gp.conf $out/etc/gpservice/gp.conf;
-> +    substituteInPlace GPService/CMakeLists.txt \
-> +      --replace /etc/gpservice $out/etc/gpservice;
+> +index 9710f210..803ce242 100644
+> +--- a/kitty/fontconfig.c
+> ++++ b/kitty/fontconfig.c
+> +@@ -80,13 +80,7 @@ static struct {
+> + static void
+> + load_fontconfig_lib(void) {
+> +         const char* libnames[] = {
+> +-#if defined(_KITTY_FONTCONFIG_LIBRARY)
 
-There is a file at `$out/etc/gpservice/gp.conf` with what appears to be sensible default (i.e. no-op) contents, though, FWIW.
+Yup, read the code a bit more carefully and determined it was an upstream bug. The relevant patches are now attached.
