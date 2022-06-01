@@ -1,39 +1,102 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grv: remove
-Date: Wed, 01 Jun 2022 10:06:11 +0000
-Message-ID: <175725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grv: remove
+Date: Wed, 01 Jun 2022 10:06:12 +0000
+Message-ID: <175725.patch.11dd9db95575@nixpkgs.nixlore.dev>
+In-Reply-To: <175725@nixpkgs.nixlore.dev>
+References: <175725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175725/commits/11dd9db95575f30e00e5f671e90d5ac8efbfdd2f
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175725
-base-commit: 6ce8b62cae261bf47a952d640ad2de9417180cd9
+ .../git-and-tools/grv/default.nix             | 50 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 1 insertion(+), 52 deletions(-)
+ delete mode 100644 pkgs/applications/version-management/git-and-tools/grv/default.nix
+
+diff --git a/pkgs/applications/version-management/git-and-tools/grv/default.nix b/pkgs/applications/version-management/git-and-tools/grv/default.nix
+deleted file mode 100644
+index 7cfa5765df4c..000000000000
+--- a/pkgs/applications/version-management/git-and-tools/grv/default.nix
++++ /dev/null
+@@ -1,50 +0,0 @@
+-{ lib, buildGoPackage, fetchFromGitHub, curl, ncurses, pkg-config, readline
+-, cmake }:
+-let
+-  version = "0.3.2";
+-in
+-buildGoPackage {
+-  pname = "grv";
+-  inherit version;
+-
+-  buildInputs = [ ncurses readline curl ];
+-  nativeBuildInputs = [ pkg-config cmake ];
+-
+-  goPackagePath = "github.com/rgburke/grv";
+-
+-  src = fetchFromGitHub {
+-    owner = "rgburke";
+-    repo = "grv";
+-    rev = "v${version}";
+-    sha256 = "0bpjsk35rlp56z8149z890adnhmxyh743vsls3q86j4682b83kyf";
+-    fetchSubmodules = true;
+-  };
+-
+-  postPatch = ''
+-    rm util/update_latest_release.go
+-  '';
+-
+-  postConfigure = ''
+-    cd $NIX_BUILD_TOP/go/src/$goPackagePath
+-  '';
+-
+-  buildPhase = ''
+-    runHook preBuild
+-    make build-only
+-    runHook postBuild
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-    install -D grv $out/bin/grv
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    description = "GRV is a terminal interface for viewing Git repositories";
+-    homepage = "https://github.com/rgburke/grv";
+-    license = licenses.gpl3;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 6c8fed798936..3f2d67df4eea 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -534,6 +534,7 @@ mapAliases ({
+   gr-nacl = gnuradio3_7.pkgs.nacl; # Added 2019-05-27, changed 2020-10-16
+   gr-osmosdr = gnuradio3_7.pkgs.osmosdr; # Added 2019-05-27, changed 2020-10-16
+   gr-rds = gnuradio3_7.pkgs.rds; # Added 2019-05-27, changed 2020-10-16
++  grv = "grv has been dropped due to the lack of maintanence from upstream since 2019"; # Added 2022-06-01
+   gsettings_desktop_schemas = throw "'gsettings_desktop_schemas' has been renamed to/replaced by 'gsettings-desktop-schemas'"; # Converted to throw 2022-02-22
+   gtk_doc = throw "'gtk_doc' has been renamed to/replaced by 'gtk-doc'"; # Converted to throw 2022-02-22
+   gtklick = throw "gtklick has been removed from nixpkgs as the project is stuck on python2"; # Added 2022-01-01
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9f8e42774535..667135c8a76f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6693,8 +6693,6 @@ with pkgs;
+     stdenv = overrideCC stdenv buildPackages.pkgsi686Linux.gcc6;
+   } // (config.grub or {}));
+ 
+-  grv = callPackage ../applications/version-management/git-and-tools/grv { };
+-
+   trustedGrub = pkgsi686Linux.callPackage ../tools/misc/grub/trusted.nix { };
+ 
+   trustedGrub-for-HP = pkgsi686Linux.callPackage ../tools/misc/grub/trusted.nix { for_HP_laptop = true; };
