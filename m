@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyoverkiz: 1.4.0 -> 1.4.1
-Date: Wed, 01 Jun 2022 08:49:04 +0000
-Message-ID: <175692.merged.1654073344@nixpkgs.nixlore.dev>
-In-Reply-To: <175692@nixpkgs.nixlore.dev>
-References: <175692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pycfmodel: 0.20.0 -> 0.20.1
+Date: Wed, 01 Jun 2022 08:49:21 +0000
+Message-ID: <175683.r991616274@nixpkgs.nixlore.dev>
+In-Reply-To: <175683@nixpkgs.nixlore.dev>
+References: <175683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175683#pullrequestreview-991616274
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0da93bc1a33ea5634ef61631fd301bcdf5d0db4e.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
