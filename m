@@ -1,21 +1,29 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nvidia=5Fx11:_390.147_=E2=86=92_390.151,_470.10?= =?utf-8?q?3.01_=E2=86=92_470.129.06,_510.68.02_=E2=86=92_515.48.07?=
-Date: Wed, 01 Jun 2022 14:33:32 +0000
-Message-ID: <173859.r992082881@nixpkgs.nixlore.dev>
-In-Reply-To: <173859@nixpkgs.nixlore.dev>
-References: <173859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tigervnc: add support for darwin
+Date: Wed, 01 Jun 2022 14:49:11 +0000
+Message-ID: <173797.rc886901353@nixpkgs.nixlore.dev>
+In-Reply-To: <173797.patch.1d75d656e002@nixpkgs.nixlore.dev>
+References: <173797@nixpkgs.nixlore.dev> <173797.patch.1d75d656e002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173859#pullrequestreview-992082881
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173797#discussion_r886901353
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/admin/tigervnc/default.nix b/pkgs/tools/admin/tigervnc/default.nix
+> @@ -76,31 +94,67 @@ stdenv.mkDerivation rec {
+> [...]
+> +    libtool
+> +    makeWrapper
+> +    utilmacros
+> +    zlib
+> +  ] ++ xorg.xorgserver.nativeBuildInputs);
+> +
+> +  propagatedBuildInputs = lib.optional stdenv.isLinux
+> +    xorg.xorgserver.propagatedBuildInputs;
 
-I'm running wayland + xwayland with this PR which I'd expect to be the most likely to fail. It runs as well as it did before, I haven't spotted any regressions
-
-might be worth someone trying it out with x11
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+```suggestion
+  propagatedBuildInputs = lib.optional stdenv.isLinux xorg.xorgserver.propagatedBuildInputs;
+```
