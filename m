@@ -1,39 +1,52 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cri-o: 1.23.2 -> 1.24.0
-Date: Wed, 01 Jun 2022 03:42:51 +0000
-Message-ID: <175681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cri-o: 1.23.2 -> 1.24.0
+Date: Wed, 01 Jun 2022 03:42:52 +0000
+Message-ID: <175681.patch.b35ad0da3697@nixpkgs.nixlore.dev>
+In-Reply-To: <175681@nixpkgs.nixlore.dev>
+References: <175681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175681/commits/b35ad0da36974e073e4c1c38bcf96a4f63b1f892
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175681
-base-commit: affd0fc3e4b3f37c389864d949f8a924f02ec495
+ pkgs/applications/virtualization/cri-o/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                    | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/cri-o/default.nix b/pkgs/applications/virtualization/cri-o/default.nix
+index b6d238d599ee..0267a52a61e5 100644
+--- a/pkgs/applications/virtualization/cri-o/default.nix
++++ b/pkgs/applications/virtualization/cri-o/default.nix
+@@ -15,13 +15,13 @@
+ 
+ buildGoModule rec {
+   pname = "cri-o";
+-  version = "1.23.2";
++  version = "1.24.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cri-o";
+     repo = "cri-o";
+     rev = "v${version}";
+-    sha256 = "sha256-sjeYWBcal6RtoUZd6orQ+237Fz80vQKx5vocFMq4l7U=";
++    sha256 = "sha256-LbLBG8nvEgSF5KAeAYnp7dM9cbqF078QpVai1iDx63U=";
+   };
+   vendorSha256 = null;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7345955e993d..99b7247f3fcd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31345,7 +31345,7 @@ with pkgs;
+   bench = haskell.lib.compose.justStaticExecutables haskellPackages.bench;
+ 
+   cri-o = callPackage ../applications/virtualization/cri-o/wrapper.nix { };
+-  cri-o-unwrapped = callPackage ../applications/virtualization/cri-o { };
++  cri-o-unwrapped = callPackage ../applications/virtualization/cri-o { buildGoModule = buildGo118Module; };
+ 
+   confd = callPackage ../tools/system/confd { };
+ 
