@@ -1,50 +1,50 @@
-From: "elliottslaughter" <elliottslaughter@users.noreply.github.com>
+From: "Elliott Slaughter" <elliottslaughter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] terra: 1.0.0-beta3 -> 1.0.0-beta5
-Date: Wed, 01 Jun 2022 17:18:19 +0000
-Message-ID: <175783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] terra: 1.0.0-beta3 -> 1.0.0-beta5
+Date: Wed, 01 Jun 2022 17:18:20 +0000
+Message-ID: <175783.patch.4d96447ebf3b@nixpkgs.nixlore.dev>
+In-Reply-To: <175783@nixpkgs.nixlore.dev>
+References: <175783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175783/commits/4d96447ebf3bf12ce18c9d1e6e0050cde080a0f8
 X-GitHub-Login: elliottslaughter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Releases since the last update:
-
-  * https://github.com/terralang/terra/releases/tag/release-1.0.0-beta5
-  * https://github.com/terralang/terra/releases/tag/release-1.0.0-beta4
-
-I don't anticipate any breaking changes.
-
-I also added myself as a maintainer.
-
-###### Things done
-
-I'm not sure what to add here, so I've left the default list below intact. So far I mainly just bumped the version.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/terralang/terra/releases/tag/release-1.0.0-beta5
+https://github.com/terralang/terra/releases/tag/release-1.0.0-beta4
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175783
-base-commit: e1c653af38db729645841de7fc5fd50445446bc2
+ pkgs/development/compilers/terra/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/terra/default.nix b/pkgs/development/compilers/terra/default.nix
+index c0b9d7f71447..56f5cea5f919 100644
+--- a/pkgs/development/compilers/terra/default.nix
++++ b/pkgs/development/compilers/terra/default.nix
+@@ -30,13 +30,13 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "terra";
+-  version = "1.0.0-beta3_${builtins.substring 0 7 src.rev}";
++  version = "1.0.0-beta5";
+ 
+   src = fetchFromGitHub {
+     owner = "terralang";
+     repo = "terra";
+-    rev = "99ff93f8c60c89bbe2dc7c63eab9bfe2f4c4833e";
+-    sha256 = "0ww54xjvv6p8jwsh6hml3v527zgnv2gj58gpb818bbg4k1jwa5fl";
++    rev = "bcc5a81649cb91aaaff33790b39c87feb5f7a4c2";
++    sha256 = "0jb147vbvix3zvrq6ln321jdxjgr6z68pdrirjp4zqmx78yqlcx3";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -84,7 +84,7 @@ in stdenv.mkDerivation rec {
+     description = "A low-level counterpart to Lua";
+     homepage = "https://terralang.org/";
+     platforms = platforms.x86_64;
+-    maintainers = with maintainers; [ jb55 seylerius thoughtpolice ];
++    maintainers = with maintainers; [ jb55 seylerius thoughtpolice elliottslaughter ];
+     license = licenses.mit;
+   };
+ }
