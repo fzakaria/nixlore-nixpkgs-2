@@ -1,10 +1,10 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python310Packages.asgiref: 3.5.0 -> 3.5.2
-Date: Wed, 01 Jun 2022 17:44:37 +0000
-Message-ID: <175787@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] python310Packages.autobahn: 22.3.2 -> 22.4.2
+Date: Wed, 01 Jun 2022 17:50:01 +0000
+Message-ID: <175788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175788
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -35,5 +35,5 @@ Content-Transfer-Encoding: 8bit
 - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175787
-base-commit: 61fe0555bcd961a4922c01bf4a35e7dc0bb04ecc
+GitHub: https://github.com/NixOS/nixpkgs/pull/175788
+base-commit: 2077b0d4e9c1e26fd500b28a6e5f748cda424ebf
