@@ -1,15 +1,27 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-zsh: 2022-05-25 -> 2022-06-01
-Date: Wed, 01 Jun 2022 13:27:37 +0000
-Message-ID: <175713.merged.1654090057@nixpkgs.nixlore.dev>
-In-Reply-To: <175713@nixpkgs.nixlore.dev>
-References: <175713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlformat: 0.21.0 -> 0.22.4
+Date: Wed, 01 Jun 2022 13:31:53 +0000
+Message-ID: <175670.rc886811300@nixpkgs.nixlore.dev>
+In-Reply-To: <175670.rc886420928@nixpkgs.nixlore.dev>
+References: <175670@nixpkgs.nixlore.dev> <175670.rc886420928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175713
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175670#discussion_r886811300
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64d7afee219fa3543261fb15d636444b4cff64c8.
+> diff --git a/pkgs/development/tools/ocaml/ocamlformat/default.nix b/pkgs/development/tools/ocaml/ocamlformat/default.nix
+> @@ -72,5 +72,9 @@ rec {
+> [...]
+>    };
+>  
+> -  ocamlformat = ocamlformat_0_21_0;
+> +  ocamlformat_0_22_4 = mkOCamlformat {
+> +    version = "0.22.4";
+> +  };
+> +
+> +  ocamlformat = ocamlformat_0_22_4;
+
+It seems like the minimum version in use is still 0.19.0. We'll remove all versions older than this.
