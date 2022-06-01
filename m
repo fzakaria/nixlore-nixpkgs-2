@@ -1,29 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlformat: 0.21.0 -> 0.22.4
-Date: Wed, 01 Jun 2022 14:37:22 +0000
-Message-ID: <175670.rc886887209@nixpkgs.nixlore.dev>
-In-Reply-To: <175670.rc886420928@nixpkgs.nixlore.dev>
-References: <175670@nixpkgs.nixlore.dev> <175670.rc886420928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ledger-live-desktop: 2.41.3 -> 2.42.0
+Date: Wed, 01 Jun 2022 14:40:23 +0000
+Message-ID: <175631.merged.1654094423@nixpkgs.nixlore.dev>
+In-Reply-To: <175631@nixpkgs.nixlore.dev>
+References: <175631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175670#discussion_r886887209
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175631
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/ocamlformat/default.nix b/pkgs/development/tools/ocaml/ocamlformat/default.nix
-> @@ -72,5 +72,9 @@ rec {
-> [...]
->    };
->  
-> -  ocamlformat = ocamlformat_0_21_0;
-> +  ocamlformat_0_22_4 = mkOCamlformat {
-> +    version = "0.22.4";
-> +  };
-> +
-> +  ocamlformat = ocamlformat_0_22_4;
-
-> @vbgl Is removing older versions of `ocamlformat` a good idea?
-
-If it is not, it would be a good idea to have at least a good justification to keep those old versions. Because maintaining all those versions is not really healthy.
+Merged into master as 150e4bb6f24b5bbd059897988950c76434f53b14.
