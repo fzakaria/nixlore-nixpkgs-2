@@ -1,56 +1,54 @@
 From: "Will Cohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] perlPackages.Tcl: init at 1.27
-Date: Wed, 01 Jun 2022 16:40:14 +0000
-Message-ID: <175775.patch.7b3ac6e3f97c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] perlPackages.TclpTk: init at 1.09
+Date: Wed, 01 Jun 2022 16:40:15 +0000
+Message-ID: <175775.patch.26b1b6a6c60f@nixpkgs.nixlore.dev>
 In-Reply-To: <175775@nixpkgs.nixlore.dev>
 References: <175775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175775/commits/7b3ac6e3f97cbff22387f0638d896ae7de6af73e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175775/commits/26b1b6a6c60f7d185b460c8643d9c7241c75de4d
 X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 24 +++++++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
+ pkgs/top-level/perl-packages.nix | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index e6598306cde4..d509e55608d6 100644
+index d509e55608d6..d0b5a863f17f 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6,7 +6,7 @@
-    be almost as much code as the function itself. */
- 
- { config
--, stdenv, lib, buildPackages, pkgs
-+, stdenv, lib, buildPackages, pkgs, darwin
- , fetchurl, fetchgit, fetchpatch, fetchFromGitHub, fetchFromGitLab
- , perl, overrides, buildPerl, shortenPerlShebang
- , nixosTests
-@@ -21009,6 +21009,28 @@ let
+@@ -21031,6 +21031,35 @@ let
      };
    };
  
-+  Tcl = buildPerlPackage {
-+    pname = "Tcl";
-+    version = "1.27";
++  TclpTk = buildPerlPackage {
++    pname = "Tcl-pTk";
++    version = "1.09";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/V/VK/VKON/Tcl-1.27.tar.gz";
-+      sha256 = "sha256-+DhYd6Sp7Z89OQPS0PfNcPrDzmgyxg9gCmghzuP7WHI=";
++      url = "mirror://cpan/authors/id/C/CA/CAC/Tcl-pTk-1.09.tar.gz";
++      sha256 = "sha256-LR+YBlKS9+W7mBBy9/EkAOjxGVVe4MC5zToPr/pXl24=";
 +    };
 +    propagatedBuildInputs = [
-+      pkgs.bwidget
-+      pkgs.tcl
-+      pkgs.tix
-+      pkgs.tk
-+    ] ++ lib.optionals stdenv.isDarwin [
-+      darwin.apple_sdk.frameworks.CoreServices ];
-+    makeMakerFlags = lib.optionalString stdenv.isLinux
-+      "--tclsh=${pkgs.tcl}/bin/tclsh --nousestubs";
++      ClassISA
++      SubName
++      Tcl
++      TestDeep
++    ];
++    buildPhase = ''
++      perl Makefile.PL --tclsh "${pkgs.tk.tcl}/bin/tclsh" INSTALL_BASE=$out --no-test-for-tk
++    '';
++    postInstall = ''
++      mkdir -p $out/lib/perl5/site_perl
++      mv $out/lib/perl5/Tcl $out/lib/perl5/site_perl/
++      mv $out/lib/perl5/auto $out/lib/perl5/site_perl/
++    '' + lib.optionalString stdenv.isDarwin ''
++      mv $out/lib/perl5/darwin-thread-multi-2level $out/lib/perl5/site_perl/
++    '';
 +    meta = {
-+      description = "Tcl extension module for perl";
++      description = "Interface to Tcl/Tk with Perl/Tk compatible syntax";
 +      license = with lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
