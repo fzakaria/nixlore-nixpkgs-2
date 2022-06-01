@@ -1,65 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.sdds: disable on older Python releases
-Date: Wed, 01 Jun 2022 08:30:59 +0000
-Message-ID: <175711.patch.3a15f0592787@nixpkgs.nixlore.dev>
-In-Reply-To: <175711@nixpkgs.nixlore.dev>
-References: <175711@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] [Backport release-22.05] libreoffice: add update script and 7.2.5 -> 7.3.3 take two
+Date: Wed, 01 Jun 2022 08:43:34 +0000
+Message-ID: <175712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175711/commits/3a15f059278768e6920a27d1fd85a80f4917c693
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175712
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sdds/default.nix           | 20 ++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #175160.
 
-diff --git a/pkgs/development/python-modules/sdds/default.nix b/pkgs/development/python-modules/sdds/default.nix
-index 6970bcad4096..fa4493916410 100644
---- a/pkgs/development/python-modules/sdds/default.nix
-+++ b/pkgs/development/python-modules/sdds/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , numpy
- , pytestCheckHook
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-@@ -10,20 +11,29 @@ buildPythonPackage rec {
-   version = "0.3.0";
-   format = "setuptools";
- 
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchFromGitHub {
-     owner = "pylhc";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-l9j+YJ5VNMzL6JW59kq0hQS7XIj53UxW5bNnfdURz/o=";
-+    hash = "sha256-l9j+YJ5VNMzL6JW59kq0hQS7XIj53UxW5bNnfdURz/o=";
-   };
- 
--  propagatedBuildInputs = [ numpy ];
-+  propagatedBuildInputs = [
-+    numpy
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
--  pythonImportsCheck = [ "sdds" ];
--  checkInputs = [ pytestCheckHook ];
-+  pythonImportsCheck = [
-+    "sdds"
-+  ];
- 
-   meta = with lib; {
--    description = "Python 3 package to handle SDDS files";
-+    description = "Module to handle SDDS files";
-     homepage = "https://pylhc.github.io/sdds/";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ veprbl ];
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175712
+base-commit: 03aeb6c8daceca6f35b693cc700a756a5bb97985
