@@ -1,39 +1,88 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "Dettorer" <Dettorer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-datacatalog: 3.7.1 -> 3.8.0
-Date: Wed, 01 Jun 2022 19:55:45 +0000
-Message-ID: <175811.patch.5ce8ac399ecc@nixpkgs.nixlore.dev>
-In-Reply-To: <175811@nixpkgs.nixlore.dev>
-References: <175811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix markdown-preview-nvim
+Date: Wed, 01 Jun 2022 19:56:24 +0000
+Message-ID: <175708.c1144072426@nixpkgs.nixlore.dev>
+In-Reply-To: <175708@nixpkgs.nixlore.dev>
+References: <175708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175811/commits/5ce8ac399eccca14a55cc2a9674ef044b0404f87
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175708#issuecomment-1144072426
+X-GitHub-Login: Dettorer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-datacatalog/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 175708` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-datacatalog/default.nix b/pkgs/development/python-modules/google-cloud-datacatalog/default.nix
-index c3e748810ee3..304899f0c8ae 100644
---- a/pkgs/development/python-modules/google-cloud-datacatalog/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-datacatalog/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-datacatalog";
--  version = "3.7.1";
-+  version = "3.8.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-99hJvY195iUjXOZEOwFQftDkfgtD5V8hSg5ZLWKyWZU=";
-+    hash = "sha256-kGYfdvAnvdFm/1u0CS+n6rGKhV5GtGhW1zF7SVUu8PY=";
-   };
- 
-   propagatedBuildInputs = [
+  70 packages built:
+
+- antennas
+- antora
+- balanceofsatoshis
+- bitwarden-cli
+- breitbandmessung
+- castnow
+- code-server
+- commitlint
+- create-cycle-app
+- deltachat-desktop
+- epgstation
+- fast-cli
+- flexoptix-app
+- flood
+- google-clasp
+- grafana-image-renderer
+- gtop
+- hueadm
+- hyperspace-cli
+- imapnotify
+- iosevka
+- joplin
+- mastodon-bot
+- morgen
+- mx-puppet-discord
+- n8n
+- node2nix
+- openmoji-black
+- openmoji-color
+- pm2
+- postcss-cli
+- pscid
+- pulp
+- pyright
+- redoc-cli
+- reveal-md
+- shepherd
+- shout
+- slack
+- sloc
+- spacevim
+- teams
+- theLoungePlugins.plugins.closepms
+- theLoungePlugins.plugins.giphy
+- theLoungePlugins.themes.flat-blue
+- theLoungePlugins.themes.flat-dark
+- thelounge
+- triton
+- uppy-companion
+- vimPlugins.coc-explorer
+- vimPlugins.coc-go
+- vimPlugins.coc-metals
+- vimPlugins.coc-pyright
+- vimPlugins.coc-r-lsp
+- vimPlugins.coc-stylelint
+- vimPlugins.coc-tslint
+- vimPlugins.coc-tslint-plugin
+- vimPlugins.coc-vetur
+- vimPlugins.markdown-preview-nvim
+- vscode
+- vscode-extensions.matklad.rust-analyzer
+- vscode-extensions.ms-python.vscode-pylance
+- vscode-extensions.vadimcn.vscode-lldb
+- vscode-fhs
+- vscode-with-extensions
+- vscodium
+- vscodium-fhs
+- whalebird
+- yaml-language-server
+- zx
