@@ -1,49 +1,53 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python3Packages.ansible-later: 2.0.13 -> 2.0.14
-Date: Wed, 01 Jun 2022 19:10:52 +0000
-Message-ID: <175805.patch.15f74ff79e5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python310Packages.splinter: disable by design not working test, remove six dependency
+Date: Wed, 01 Jun 2022 19:10:53 +0000
+Message-ID: <175805.patch.4104ea1e7a31@nixpkgs.nixlore.dev>
 In-Reply-To: <175805@nixpkgs.nixlore.dev>
 References: <175805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/15f74ff79e5b099bf6d1115b9e87c863e338b792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/4104ea1e7a3105cd207dc950a5c5679c1b391b31
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ansible-later/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/splinter/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansible-later/default.nix b/pkgs/development/python-modules/ansible-later/default.nix
-index c35cfcb6e458..5e7f717634a2 100644
---- a/pkgs/development/python-modules/ansible-later/default.nix
-+++ b/pkgs/development/python-modules/ansible-later/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/python-modules/splinter/default.nix b/pkgs/development/python-modules/splinter/default.nix
+index 9a80bb93621a..a368d1a81131 100644
+--- a/pkgs/development/python-modules/splinter/default.nix
++++ b/pkgs/development/python-modules/splinter/default.nix
+@@ -2,7 +2,6 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , selenium
+-, six
+ , flask
+ , pytestCheckHook
+ }:
+@@ -20,7 +19,6 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "ansible-later";
--  version = "2.0.13";
-+  version = "2.0.14";
-   format = "pyproject";
+   propagatedBuildInputs = [
+     selenium
+-    six
+   ];
  
-   disabled = pythonOlder "3.8";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "thegeeklab";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-9xVFvXCHjgF+7asO1ialGIofJwsRRRiydo/Ui2C+Wig=";
-+    hash = "sha256-iY+5p6LNrlCTGi61cm2DJdyt8SmAwYqKmXNXescjAVQ=";
-   };
+   checkInputs = [
+@@ -28,8 +26,14 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
  
-   nativeBuildInputs = [
-@@ -63,7 +63,7 @@ buildPythonPackage rec {
-       --replace " --cov=ansiblelater --cov-report=xml:coverage.xml --cov-report=term --cov-append --no-cov-on-fail" "" \
-       --replace 'PyYAML = "6.0"' 'PyYAML = "*"' \
-       --replace 'unidiff = "0.7.3"' 'unidiff = "*"' \
--      --replace 'jsonschema = "4.4.0"' 'jsonschema = "*"'
-+      --replace 'jsonschema = "' 'jsonschema = "^'
-   '';
- 
-   postInstall = ''
++  disabledTests = [
++    # driver is present and fails with a different error during loading
++    "test_local_driver_not_present"
++  ];
++
+   disabledTestPaths = [
+     "samples"
++    # TODO: requires optional dependencies which should be defined in passthru.optional-dependencies.$name
+     "tests/test_djangoclient.py"
+     "tests/test_flaskclient.py"
+     "tests/test_popups.py"
