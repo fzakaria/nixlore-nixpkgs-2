@@ -1,34 +1,34 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] python310Packages.billiard: disable flaky test
-Date: Wed, 01 Jun 2022 19:10:36 +0000
-Message-ID: <175805.patch.f3270c331160@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] python310Packages.pgpy: ignore broken test
+Date: Wed, 01 Jun 2022 19:10:37 +0000
+Message-ID: <175805.patch.270c6472ad26@nixpkgs.nixlore.dev>
 In-Reply-To: <175805@nixpkgs.nixlore.dev>
 References: <175805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/f3270c331160880ded29098a6088380e3fb980b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/270c6472ad26a00df238dcc73bed1b34a365dec0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/billiard/default.nix | 5 +++++
+ pkgs/development/python-modules/pgpy/default.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/billiard/default.nix b/pkgs/development/python-modules/billiard/default.nix
-index f02bef97ba34..a2aaa1027c5d 100644
---- a/pkgs/development/python-modules/billiard/default.nix
-+++ b/pkgs/development/python-modules/billiard/default.nix
+diff --git a/pkgs/development/python-modules/pgpy/default.nix b/pkgs/development/python-modules/pgpy/default.nix
+index 3c2e2c22a88b..a53711a4de62 100644
+--- a/pkgs/development/python-modules/pgpy/default.nix
++++ b/pkgs/development/python-modules/pgpy/default.nix
 @@ -25,6 +25,11 @@ buildPythonPackage rec {
      pytestCheckHook
    ];
  
 +  disabledTests = [
-+    # psutil.NoSuchProcess: process no longer exists (pid=168)
-+    "test_set_pdeathsig"
++    # assertions contains extra: IDEA has been deprecated
++    "test_encrypt_bad_cipher"
 +  ];
 +
-   pythonImportsCheck = [
-     "billiard"
-   ];
+   meta = with lib; {
+     homepage = "https://github.com/SecurityInnovation/PGPy";
+     description = "Pretty Good Privacy for Python 2 and 3";
