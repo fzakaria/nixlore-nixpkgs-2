@@ -1,57 +1,58 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] unicorn: 2.0.0-rc5 -> 2.0.0-rc7
-Date: Wed, 01 Jun 2022 19:10:28 +0000
-Message-ID: <175805.patch.d465833babb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python310Packages.pefile: 2021.9.3 -> 2022.5.30
+Date: Wed, 01 Jun 2022 19:10:29 +0000
+Message-ID: <175805.patch.2370e4ec3afa@nixpkgs.nixlore.dev>
 In-Reply-To: <175805@nixpkgs.nixlore.dev>
 References: <175805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/d465833babb27397a1d5bbbda96bd561904fde4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/2370e4ec3afaeccb05ac0ede7f7affa0a293a6db
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/unicorn/default.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pefile/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/unicorn/default.nix b/pkgs/development/libraries/unicorn/default.nix
-index 30ceba76163e..e558bbbbb542 100644
---- a/pkgs/development/libraries/unicorn/default.nix
-+++ b/pkgs/development/libraries/unicorn/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , fetchFromGitHub
- , pkg-config
- , cmake
-@@ -7,17 +8,23 @@
+diff --git a/pkgs/development/python-modules/pefile/default.nix b/pkgs/development/python-modules/pefile/default.nix
+index 1a793644fb29..b1707670e768 100644
+--- a/pkgs/development/python-modules/pefile/default.nix
++++ b/pkgs/development/python-modules/pefile/default.nix
+@@ -8,14 +8,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "unicorn";
--  version = "2.0.0-rc5";
-+  version = "2.0.0-rc7";
+ buildPythonPackage rec {
+   pname = "pefile";
+-  version = "2021.9.3";
++  version = "2022.5.30";
++  format = "setuptools";
++
+   disabled = pythonOlder "3.6";
  
    src = fetchFromGitHub {
-     owner = "unicorn-engine";
+     owner = "erocarrera";
      repo = pname;
-     rev = version;
--    sha256 = "1q9k8swnq4qsi54zdfaap69z56w3yj4n4ggm9pscmmmr69nply5f";
-+    hash = "sha256-qlxtFCJBmouPuUEu8RduZM+rbOr52sGjdb8ZRHWmJ/w=";
+     rev = "v${version}";
+-    sha256 = "0sr17rmqpr874m8rpkp8xdz8kjshhimbfgq13qy4lscaiznmlf0d";
++    hash = "sha256-Cv20hJsErHFSuS5Q1kqLNp4DAsPXv/eFhaU9oYECSeI=";
    };
  
--  nativeBuildInputs = [ pkg-config cmake ];
--  buildInputs = lib.optionals stdenv.isDarwin [ IOKit ];
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = lib.optionals stdenv.isDarwin [
-+    IOKit
+   nativeBuildInputs = [
+@@ -29,12 +31,14 @@ buildPythonPackage rec {
+   # Test data encrypted
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "pefile" ];
++  pythonImportsCheck = [
++    "pefile"
 +  ];
  
    meta = with lib; {
-     description = "Lightweight multi-platform CPU emulator library";
+     description = "Multi-platform Python module to parse and work with Portable Executable (aka PE) files";
+     homepage = "https://github.com/erocarrera/pefile";
+     license = licenses.mit;
+-    maintainers = [ maintainers.pamplemousse ];
++    maintainers = with maintainers; [ pamplemousse ];
+   };
+ }
