@@ -1,40 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python310Packages.pytest-httpx: 0.20.0 -> 0.21.0
-Date: Wed, 01 Jun 2022 19:10:25 +0000
-Message-ID: <175805.patch.a9221ef2bf5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] python310Packages.python-slugify: 6.1.1 -> 6.1.2
+Date: Wed, 01 Jun 2022 19:10:26 +0000
+Message-ID: <175805.patch.0af0534fc4e8@nixpkgs.nixlore.dev>
 In-Reply-To: <175805@nixpkgs.nixlore.dev>
 References: <175805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/a9221ef2bf5d2875531dfd4c03ffb1b132ce79f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/0af0534fc4e8533e4b11e63923a87e0496cac9ba
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-httpx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/python-slugify/default.nix        | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-httpx/default.nix b/pkgs/development/python-modules/pytest-httpx/default.nix
-index 1fb4023b2d9b..6a66727b1ebb 100644
---- a/pkgs/development/python-modules/pytest-httpx/default.nix
-+++ b/pkgs/development/python-modules/pytest-httpx/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/python-slugify/default.nix b/pkgs/development/python-modules/python-slugify/default.nix
+index 2f22a20afb35..5f985f0fafdd 100644
+--- a/pkgs/development/python-modules/python-slugify/default.nix
++++ b/pkgs/development/python-modules/python-slugify/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , pytestCheckHook
+ , pythonOlder
+ , text-unidecode
+@@ -9,14 +9,16 @@
  
  buildPythonPackage rec {
-   pname = "pytest-httpx";
--  version = "0.20.0";
-+  version = "0.21.0";
+   pname = "python-slugify";
+-  version = "6.1.1";
++  version = "6.1.2";
    format = "setuptools";
  
    disabled = pythonOlder "3.6";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "Colin-b";
-     repo = "pytest_httpx";
-     rev = "v${version}";
--    sha256 = "sha256-9LDbVZgTmfyYAWylUy6Q4KH2gKpAa/o4IhqQV31BVgY=";
-+    hash = "sha256-mUzmtZCguaab4fAE7VcUhv+NQVYiPpxxHpiVVlzwrIo=";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-AAAzl/TjFBTpIs5WezpNoozxQ2pT0zLJrutRx9jEaf0=";
++  src = fetchFromGitHub {
++    owner = "un33k";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-JGjUNBEMuICsaClQGDSGX4qFRjecVKzmpPNRUTvfwho=";
    };
  
-   buildInputs = [
+   propagatedBuildInputs = [
