@@ -1,12 +1,12 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] vscode-extensions.phoenixframework.phoenix: init 0.1.1
-Date: Wed, 01 Jun 2022 13:55:39 +0000
-Message-ID: <175750.patch.ff3f97268063@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] vscode-extensions.irongeek.vscode-env: init 0.1.0
+Date: Wed, 01 Jun 2022 13:55:40 +0000
+Message-ID: <175750.patch.e2485b007c85@nixpkgs.nixlore.dev>
 In-Reply-To: <175750@nixpkgs.nixlore.dev>
 References: <175750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175750/commits/ff3f972680630e2a6ea7b3abb18204af9a446080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175750/commits/e2485b007c85bdfc034973d0bedb19ba62f9ca55
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,29 +17,29 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 80d336fb394f..f4fc12e6cb57 100644
+index f4fc12e6cb57..be6938cb8662 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1650,6 +1650,22 @@ let
+@@ -1184,6 +1184,22 @@ let
          };
        };
  
-+      phoenixframework.phoenix = buildVscodeMarketplaceExtension {
++      irongeek.vscode-env = buildVscodeMarketplaceExtension {
 +        mktplcRef = {
-+          name = "phoenix";
-+          publisher = "phoenixframework";
-+          version = "0.1.1";
-+          sha256 = "sha256-AfCwU4FF8a8C9D6+lyUDbAOLlD5SpZZw8CZVGpzRoV0=";
++          name = "vscode-env";
++          publisher = "irongeek";
++          version = "0.1.0";
++          sha256 = "sha256-URq90lOFtPCNfSIl2NUwihwRQyqgDysGmBc3NG7o7vk=";
 +        };
 +        meta = with lib; {
-+          description = "Syntax highlighting support for HEEx / Phoenix templates";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=phoenixframework.phoenix";
-+          homepage = "https://github.com/phoenixframework/vscode-phoenix";
++          description = "Adds formatting and syntax highlighting support for env files (.env) to Visual Studio Code";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=IronGeek.vscode-env";
++          homepage = "https://github.com/IronGeek/vscode-env.git";
 +          license = licenses.mit;
 +          maintainers = with maintainers; [ superherointj ];
 +        };
 +      };
 +
-       redhat.java = buildVscodeMarketplaceExtension {
+       jakebecker.elixir-ls = buildVscodeMarketplaceExtension {
          mktplcRef = {
-           name = "java";
+           name = "elixir-ls";
