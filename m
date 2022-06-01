@@ -1,17 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bootstrap-tools in libidn2's closure
-Date: Wed, 01 Jun 2022 09:29:44 +0000
-Message-ID: <175693.c1143359580@nixpkgs.nixlore.dev>
-In-Reply-To: <175693@nixpkgs.nixlore.dev>
-References: <175693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.afdko: 3.8.1 -> 3.8.3; python3Packages.tqdm: 4.63 -> 4.64; antlr4_9: 4.9.2 -> 4.9.3
+Date: Wed, 01 Jun 2022 09:29:59 +0000
+Message-ID: <175715.c1143359852@nixpkgs.nixlore.dev>
+In-Reply-To: <175715@nixpkgs.nixlore.dev>
+References: <175715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175693#issuecomment-1143359580
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175715#issuecomment-1143359852
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed closure shrinking for `netdata` as https://github.com/NixOS/nixpkgs/pull/175719.
-
-It does not fix underlying `libidn2.bin` reference. But at least it does not pull in too much.
+@ofborg build python3Packages.afdko.tests python3Packages.nototools
