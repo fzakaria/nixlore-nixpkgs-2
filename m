@@ -1,36 +1,60 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python310Packages.repoze_lru: add pythonImportsCheck
-Date: Wed, 01 Jun 2022 19:10:14 +0000
-Message-ID: <175805.patch.84657298de0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] python310Packages.routes: update meta, normalize pname, cleanup
+Date: Wed, 01 Jun 2022 19:10:15 +0000
+Message-ID: <175805.patch.a40d0cbc5bb5@nixpkgs.nixlore.dev>
 In-Reply-To: <175805@nixpkgs.nixlore.dev>
 References: <175805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/84657298de0a8f93a11aec8e688e67efe14bd745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/a40d0cbc5bb510e79cfeebf6d10a6382325aed37
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/repoze_lru/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../development/python-modules/routes/default.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/repoze_lru/default.nix b/pkgs/development/python-modules/repoze_lru/default.nix
-index e986f47e6e0d..cfe19f6b6376 100644
---- a/pkgs/development/python-modules/repoze_lru/default.nix
-+++ b/pkgs/development/python-modules/repoze_lru/default.nix
-@@ -12,11 +12,12 @@ buildPythonPackage rec {
-     sha256 = "0429a75e19380e4ed50c0694e26ac8819b4ea7851ee1fc7583c8572db80aff77";
+diff --git a/pkgs/development/python-modules/routes/default.nix b/pkgs/development/python-modules/routes/default.nix
+index 1176fcb4eb09..ea548fcfe56f 100644
+--- a/pkgs/development/python-modules/routes/default.nix
++++ b/pkgs/development/python-modules/routes/default.nix
+@@ -5,30 +5,29 @@
+ , six
+ , soupsieve
+ , webob
+-, coverage
+-, webtest
+ }:
+ 
+ buildPythonPackage rec {
+-  pname = "Routes";
++  pname = "routes";
+   version = "2.5.1";
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    pname = "Routes";
++    inherit version;
+     sha256 = "b6346459a15f0cbab01a45a90c3d25caf980d4733d628b4cc1952b865125d053";
    };
  
-+  pythonImportsCheck = [ "repoze.lru" ];
+   propagatedBuildInputs = [ repoze_lru six soupsieve webob ];
 +
+   # incompatible with latest soupsieve
+   doCheck = false;
+-  checkInputs = [ coverage soupsieve webtest ];
+ 
+   pythonImportsCheck = [ "routes" ];
+ 
    meta = with lib; {
-     description = "A tiny LRU cache implementation and decorator";
-     homepage = "http://www.repoze.org/";
-     license = licenses.bsd0;
-     maintainers = with maintainers; [ domenkozar ];
+-    description = "A Python re-implementation of the Rails routes system for mapping URLs to application actions";
+-    homepage = "http://routes.groovie.org/";
++    description = "Re-implementation of the Rails routes system for mapping URLs to application actions";
++    homepage = "https://github.com/bbangert/routes";
+     license = licenses.mit;
++    maintainers = with maintainers; [ ];
    };
 -
  }
