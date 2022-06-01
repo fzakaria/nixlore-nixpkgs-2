@@ -1,92 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.dask-image: disable on older Python releases
-Date: Wed, 01 Jun 2022 16:39:54 +0000
-Message-ID: <175774.patch.b61a437d5ae1@nixpkgs.nixlore.dev>
-In-Reply-To: <175774@nixpkgs.nixlore.dev>
-References: <175774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] perlPackages.TclpTk: init at 1.09
+Date: Wed, 01 Jun 2022 16:40:11 +0000
+Message-ID: <175775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175774/commits/b61a437d5ae1935863780a011e27c24829635870
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175775
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dask-image/default.nix     | 43 ++++++++++++-------
- 1 file changed, 28 insertions(+), 15 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/dask-image/default.nix b/pkgs/development/python-modules/dask-image/default.nix
-index a81aee5d5986..1d2189f8a739 100644
---- a/pkgs/development/python-modules/dask-image/default.nix
-+++ b/pkgs/development/python-modules/dask-image/default.nix
-@@ -1,41 +1,54 @@
--{ stdenv
--, lib
-+{ lib
-+, stdenv
- , buildPythonPackage
--, fetchPypi
- , dask
--, scipy
-+, fetchPypi
-+, numpy
- , pims
--, scikitimage
- , pytestCheckHook
-+, pythonOlder
-+, scikitimage
-+, scipy
- }:
- 
- buildPythonPackage rec {
--  version = "2021.12.0";
-   pname = "dask-image";
-+  version = "2021.12.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "35be49626bd01c3e3892128126a27d5ee3266a198a8e3c7e30d59eaef712fcf9";
-+    hash = "sha256-Nb5JYmvQHD44khKBJqJ9XuMmahmKjjx+MNWervcS/Pk=";
-   };
- 
--  propagatedBuildInputs = [ dask scipy pims ];
--
--  prePatch = ''
--    substituteInPlace setup.cfg --replace "--flake8" ""
--  '';
-+  propagatedBuildInputs = [
-+    dask
-+    numpy
-+    scipy
-+    pims
-+  ];
- 
-   checkInputs = [
-     pytestCheckHook
-     scikitimage
-   ];
- 
--  pythonImportsCheck = [ "dask_image" ];
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace "--flake8" ""
-+  '';
-+
-+  pythonImportsCheck = [
-+    "dask_image"
-+  ];
- 
-   meta = with lib; {
-     broken = (stdenv.isLinux && stdenv.isAarch64);
--    homepage = "https://github.com/dask/dask-image";
-     description = "Distributed image processing";
-+    homepage = "https://github.com/dask/dask-image";
-     license = licenses.bsdOriginal;
--    maintainers = [ maintainers.costrouc ];
-+    maintainers = with maintainers; [ costrouc ];
-   };
- }
+Adds `Tcl::pTk` perl package, with necessary dependencies included as well. Builds on darwin and linux, though GUI functionality of `Tcl::pTk` only tested on darwin.
+
+Note to @agbrooks -- as you noted in #122472, my previous snippet for `perlPackages.Tcl` didn't work on linux. I had to update the `makeMakerFlags` to include tclsh and disable stubs. I still struggled with the tk issue noted there, and opted instead to add `Tcl::pTk` instead of `Tcl::Tk` for now.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175775
+base-commit: b981c4217f11f29a38ff3260f760c1e2a98195d2
