@@ -1,20 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.dask-image: disable on older Python releases
-Date: Wed, 01 Jun 2022 16:46:43 +0000
-Message-ID: <175774.c1143865093@nixpkgs.nixlore.dev>
-In-Reply-To: <175774@nixpkgs.nixlore.dev>
-References: <175774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conform: init at 0.1.0-alpha.25
+Date: Wed, 01 Jun 2022 16:46:54 +0000
+Message-ID: <175771.rc887023802@nixpkgs.nixlore.dev>
+In-Reply-To: <175771.patch.5c871cdf838a@nixpkgs.nixlore.dev>
+References: <175771@nixpkgs.nixlore.dev> <175771.patch.5c871cdf838a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175774#issuecomment-1143865093
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175771#discussion_r887023802
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 175774` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/version-management/git-and-tools/conform/default.nix b/pkgs/applications/version-management/git-and-tools/conform/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  };
+> +
+> +  vendorSha256 = "sha256-Oigt7tAK4jhBQtfG1wdLHqi11NWu6uJn5fmuqTmR76E=";
+> +
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "Policy enforcement for your pipelines.";
 
-  2 packages built:
+```suggestion
+    description = "Policy enforcement for your pipelines";
+```
 
-- python310Packages.dask-image
-- python39Packages.dask-image
+contributing mandates no period at the end of description
