@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mehmooda" <mehmooda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox: Use correct PKCS#11 module, document smartcard Support
-Date: Wed, 01 Jun 2022 21:00:51 +0000
-Message-ID: <175662.merged.1654117251@nixpkgs.nixlore.dev>
-In-Reply-To: <175662@nixpkgs.nixlore.dev>
-References: <175662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gstreamer-good: support cross-compilation
+Date: Wed, 01 Jun 2022 21:06:42 +0000
+Message-ID: <175647.c1144136315@nixpkgs.nixlore.dev>
+In-Reply-To: <175647@nixpkgs.nixlore.dev>
+References: <175647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175662
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175647#issuecomment-1144136315
+X-GitHub-Login: mehmooda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79119a149b7608977ba1513e18f83c2c2175b9f7.
+Anyway after a long detour trying to compile something that isn't this. I'm sure orc is meant to be both a buildInput and nativeBuildInput. orcc is native and liborc as a buildinput
