@@ -1,95 +1,80 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/19] python310Packages.eth-keys: init at 0.4.0
-Date: Wed, 01 Jun 2022 17:50:12 +0000
-Message-ID: <175788.patch.ded901634f89@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/19] python310Packages.asn1tools: init at 0.163.0
+Date: Wed, 01 Jun 2022 17:50:13 +0000
+Message-ID: <175788.patch.a5985571ca20@nixpkgs.nixlore.dev>
 In-Reply-To: <175788@nixpkgs.nixlore.dev>
 References: <175788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175788/commits/ded901634f89751c268413632323b309a1b71771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175788/commits/a5985571ca2026a509f1c31bcde36f35aeed907a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/eth-keys/default.nix       | 56 +++++++++++++++++++
+ .../python-modules/asn1tools/default.nix      | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/eth-keys/default.nix
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/asn1tools/default.nix
 
-diff --git a/pkgs/development/python-modules/eth-keys/default.nix b/pkgs/development/python-modules/eth-keys/default.nix
+diff --git a/pkgs/development/python-modules/asn1tools/default.nix b/pkgs/development/python-modules/asn1tools/default.nix
 new file mode 100644
-index 000000000000..efdde22b8b90
+index 000000000000..bba82425cc05
 --- /dev/null
-+++ b/pkgs/development/python-modules/eth-keys/default.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/development/python-modules/asn1tools/default.nix
+@@ -0,0 +1,41 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, asn1tools
-+, coincurve
-+, eth-hash
-+, eth-typing
-+, eth-utils
-+, factory_boy
-+, hypothesis
-+, isPyPy
-+, pyasn1
-+, pytestCheckHook
-+, pythonOlder
++, bitstruct
++, diskcache
++, prompt-toolkit
++, pyparsing
++, python
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "eth-keys";
-+  version = "0.4.0";
-+  disabled = pythonOlder "3.6";
++  pname = "asn1tools";
++  version = "0.163.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "ethereum";
-+    repo = "eth-keys";
++    owner = "eerimoq";
++    repo = "asn1tools";
 +    rev = "v${version}";
-+    sha256 = "sha256-jG/jJPM4t3z6UQIdc8L6y0DxZiGx5pVuGL8XwbIt60o=";
++    sha256 = "sha256-sbwwbwkhlZvCb2emuw1FTBj5pnv9SOtHpAcYPSQqIvM=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    eth-typing
-+    eth-utils
++    bitstruct
++    diskcache
++    prompt-toolkit
++    pyparsing
 +  ];
 +
-+  checkInputs = [
-+    asn1tools
-+    factory_boy
-+    hypothesis
-+    pyasn1
-+    pytestCheckHook
-+  ] ++ passthru.optional-dependencies.coincurve
-+  ++ lib.optional (!isPyPy) eth-hash.optional-dependencies.pysha3
-+  ++ lib.optional isPyPy eth-hash.optional-dependencies.pycryptodome;
++  checkPhase = ''
++    ${python.interpreter} setup.py test
++  '';
 +
-+  pythonImportsCheck = [ "eth_keys" ];
-+
-+  passthru.optional-dependencies = {
-+    coincurve = [ coincurve ];
-+  };
++  pythonImportsCheck = [ "asn1tools" ];
 +
 +  meta = with lib; {
-+    description = "Common API for Ethereum key operations";
-+    homepage = "https://github.com/ethereum/eth-keys";
++    description = "ASN.1 parsing, encoding and decoding";
++    homepage = "https://github.com/eerimoq/asn1tools";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d94f940335f4..b5103dbcc9c0 100644
+index b5103dbcc9c0..6f3e96d3519a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2811,6 +2811,8 @@ in {
+@@ -675,6 +675,8 @@ in {
  
-   eth-keyfile = callPackage ../development/python-modules/eth-keyfile { };
+   asn1crypto = callPackage ../development/python-modules/asn1crypto { };
  
-+  eth-keys = callPackage ../development/python-modules/eth-keys { };
++  asn1tools = callPackage ../development/python-modules/asn1tools { };
 +
-   eth-typing = callPackage ../development/python-modules/eth-typing { };
+   aspell-python = callPackage ../development/python-modules/aspell-python { };
  
-   eth-utils = callPackage ../development/python-modules/eth-utils { };
+   aspy-refactor-imports = callPackage ../development/python-modules/aspy-refactor-imports { };
