@@ -1,33 +1,47 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "pborzenkov" <pborzenkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] execline-man-pages: 2.8.1.0.4 -> 2.8.3.0.2
-Date: Wed, 01 Jun 2022 08:28:44 +0000
-Message-ID: <175710.patch.80714c753d63@nixpkgs.nixlore.dev>
-In-Reply-To: <175710@nixpkgs.nixlore.dev>
-References: <175710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.wand: run tests
+Date: Wed, 01 Jun 2022 08:28:54 +0000
+Message-ID: <175677.c1143282006@nixpkgs.nixlore.dev>
+In-Reply-To: <175677@nixpkgs.nixlore.dev>
+References: <175677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175710/commits/80714c753d631a144a0c1d2d652e72e086edcd5c
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175677#issuecomment-1143282006
+X-GitHub-Login: pborzenkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/documentation/execline-man-pages/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fails on `aarch64-darwin`:
+```
+=================================== FAILURES ===================================
+____________________________ test_encipher_decipher ____________________________
 
-diff --git a/pkgs/data/documentation/execline-man-pages/default.nix b/pkgs/data/documentation/execline-man-pages/default.nix
-index 1a9d9a87ab92..929ba80d4e89 100644
---- a/pkgs/data/documentation/execline-man-pages/default.nix
-+++ b/pkgs/data/documentation/execline-man-pages/default.nix
-@@ -2,8 +2,8 @@
- 
- buildManPages {
-   pname = "execline-man-pages";
--  version = "2.8.1.0.4";
--  sha256 = "1cxi09dlzvjbilmzgmr3xvwvx0l3s1874k3gr85kbjnvp1c1r6cd";
-+  version = "2.8.3.0.2";
-+  sha256 = "0fzv5as81aqgl8llbz8c5bk5n56iyh4g70r54wmj71rh2d1pihk5";
-   description = "Port of the documentation for the execline suite to mdoc";
-   maintainers = [ lib.maintainers.sternenseemann ];
- }
+    def test_encipher_decipher():
+        with Image(filename='rose:') as img:
+            img.depth = 8  # Safety
+            was = img.signature
+            img.encipher(passphrase='secret')
+            assert was != img.signature
+            img.decipher(passphrase='secret')
+>           assert was == img.signature
+E           AssertionError: assert 'fb6fc68beb3b...508f77723cc52' == '5e83d69b350a...e673ed074375e'
+E             - 5e83d69b350a3774ea853182093fbf80aa0f0b25613f919e85ee673ed074375e
+E             + fb6fc68beb3b1001c5ebaa671c8ac8fddea06995027127765ff508f77723cc52
+
+tests/image_methods_test.py:748: AssertionError
+________________________________ test_depth_set ________________________________
+
+fx_asset = local('/private/tmp/nix-build-python3.10-wand-0.6.7.drv-0/Wand-0.6.7/tests/assets')
+
+    def test_depth_set(fx_asset):
+        """Sets the image depth"""
+        with Image(filename=str(fx_asset.join('mona-lisa.jpg'))) as img:
+            img.depth = 16
+>           assert img.depth == 16
+E           AssertionError: assert 5082168976 == 16
+E            +  where 5082168976 = <wand.image.Image: af53380 'JPEG' (402x599)>.depth
+
+tests/image_properties_test.py:198: AssertionError
+```
+I might be able to investigate on the weekend.
