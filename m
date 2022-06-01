@@ -1,41 +1,45 @@
-From: "pborzenkov" <pborzenkov@users.noreply.github.com>
+From: "Pavel Borzenkov" <pavel@borzenkov.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.TestLWPUserAgent: not broken on Darwin
-Date: Wed, 01 Jun 2022 12:44:47 +0000
-Message-ID: <175739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.TestLWPUserAgent: 0.034 -> 0.036
+Date: Wed, 01 Jun 2022 12:44:48 +0000
+Message-ID: <175739.patch.cb104999e59b@nixpkgs.nixlore.dev>
+In-Reply-To: <175739@nixpkgs.nixlore.dev>
+References: <175739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175739/commits/cb104999e59b3c9b2eb31835cfcb209c39cb53cc
 X-GitHub-Login: pborzenkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-It builds and works just fine.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also do not mark it as broken on Darwin as it builds and works just fine.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175739
-base-commit: 6edccf1278365e146915c90fb77b2ca0dd36c8ba
+ pkgs/top-level/perl-packages.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 707dd648496e..366d12c315c5 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -22066,10 +22066,10 @@ let
+ 
+   TestLWPUserAgent = buildPerlPackage {
+     pname = "Test-LWP-UserAgent";
+-    version = "0.034";
++    version = "0.036";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/E/ET/ETHER/Test-LWP-UserAgent-0.034.tar.gz";
+-      sha256 = "1ybhl9zpxkz77d25h96kbgh16zy9f27n95p6j9jg52kvdg0r2lbp";
++      url = "mirror://cpan/authors/id/E/ET/ETHER/Test-LWP-UserAgent-0.036.tar.gz";
++      sha256 = "sha256-BTJ1MNNGuAphpulD+9dJmGvcqJIRpOswHAjC0XkxThE=";
+     };
+     propagatedBuildInputs = [ LWP SafeIsa namespaceclean ];
+     buildInputs = [ PathTiny Plack TestDeep TestFatal TestNeeds TestRequiresInternet TestWarnings ];
+@@ -22077,7 +22077,6 @@ let
+       description = "A LWP::UserAgent suitable for simulating and testing network calls";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+       homepage = "https://github.com/karenetheridge/Test-LWP-UserAgent";
+-      broken = stdenv.isDarwin; # never built on Hydra https://hydra.nixos.org/job/nixpkgs/staging-next/perl534Packages.TestLWPUserAgent.x86_64-darwin
+     };
+   };
+ 
