@@ -1,40 +1,19 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liberasurecode: 1.6.2 -> 1.6.3
-Date: Wed, 01 Jun 2022 15:59:50 +0000
-Message-ID: <175769.patch.7b3f02bd426f@nixpkgs.nixlore.dev>
-In-Reply-To: <175769@nixpkgs.nixlore.dev>
-References: <175769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/pantheon: make it possible to remove core packages
+Date: Wed, 01 Jun 2022 16:00:11 +0000
+Message-ID: <175620.rc886978461@nixpkgs.nixlore.dev>
+In-Reply-To: <175620.patch.2375fac93dfb@nixpkgs.nixlore.dev>
+References: <175620@nixpkgs.nixlore.dev> <175620.patch.2375fac93dfb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175769/commits/7b3f02bd426f0c80ee4831788da4a1ca5d2900a0
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175620#discussion_r886978461
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/liberasurecode/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+> @@ -214,7 +215,7 @@ in
+>          gnome-settings-daemon
 
-diff --git a/pkgs/applications/misc/liberasurecode/default.nix b/pkgs/applications/misc/liberasurecode/default.nix
-index 0546ec017dec..289423c61220 100644
---- a/pkgs/applications/misc/liberasurecode/default.nix
-+++ b/pkgs/applications/misc/liberasurecode/default.nix
-@@ -9,7 +9,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "liberasurecode";
--  version = "1.6.2";
-+  version = "1.6.3";
- 
-   outputs = [ "out" "dev" "doc" ];
- 
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-     owner = "openstack";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-qV7DL/7zrwrYOaPj6iHnChGA6KHFwYKjeaMnrGrTPrQ=";
-+    sha256 = "sha256-HCp+FQ9nq4twk6FtfKhzT80wXXJbvG+clrDO2/9ATpU=";
-   };
- 
-   postPatch = ''
+I am still a bit uncertain about what should be possible to disable. Maybe we should not allow disabling certain core packages such as elementary-settings-daemon and g-s-d, and maybe gala – I would expect the session to be horribly broken without them. And if someone wants to disable those, they are probably better off not using Pantheon or GNOME in the first place.
