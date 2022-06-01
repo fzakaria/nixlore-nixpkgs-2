@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python310Packages.wsgiproxy2: 0.4.2 -> 0.5.1
-Date: Wed, 01 Jun 2022 20:31:04 +0000
-Message-ID: <175281.merged.1654115464@nixpkgs.nixlore.dev>
-In-Reply-To: <175281@nixpkgs.nixlore.dev>
-References: <175281@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jun 2022 20:37:03 +0000
+Message-ID: <175281.rc887276837@nixpkgs.nixlore.dev>
+In-Reply-To: <175281.patch.f06f4663d207@nixpkgs.nixlore.dev>
+References: <175281@nixpkgs.nixlore.dev> <175281.patch.f06f4663d207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175281
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175281#discussion_r887276837
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 340512fb4f6364a018e310c29edeeb08c654cd43.
+> diff --git a/pkgs/development/python-modules/wsgiproxy2/default.nix b/pkgs/development/python-modules/wsgiproxy2/default.nix
+> @@ -1,30 +1,39 @@
+> [...]
+>  
+> -  propagatedBuildInputs = [ six webob ];
+> +  propagatedBuildInputs = [
+> +    webob
+> +  ];
+>  
+> -  # circular dep on webtest
+> +  # Circular dependency on webtest
+
+This can easily be circumvented
