@@ -1,37 +1,19 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform: 1.2.0 -> 1.2.1
-Date: Wed, 01 Jun 2022 06:47:29 +0000
-Message-ID: <175701.patch.b9b55b96ad36@nixpkgs.nixlore.dev>
-In-Reply-To: <175701@nixpkgs.nixlore.dev>
-References: <175701@nixpkgs.nixlore.dev>
+Subject: Re: RNDC does not work for bind+dhcpd setups on NixOS 22.05
+Date: Wed, 01 Jun 2022 06:48:02 +0000
+Message-ID: <175624.c1143182457@nixpkgs.nixlore.dev>
+In-Reply-To: <175624@nixpkgs.nixlore.dev>
+References: <175624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175701/commits/b9b55b96ad3648faeb46afab070e8f5e9706fee8
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175624#issuecomment-1143182457
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hashicorp/terraform/releases/tag/v1.2.1
-(cherry picked from commit 504b23488738ab2e0e74d9b8e449170b1d51bc8a)
----
- pkgs/applications/networking/cluster/terraform/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Makes sense. But it would be nice to fix at the module level. 
 
-diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index 399f20fd5c1b..59dfcb5eebdc 100644
---- a/pkgs/applications/networking/cluster/terraform/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -192,9 +192,9 @@ rec {
-   };
- 
-   terraform_1 = mkTerraform {
--    version = "1.2.0";
--    sha256 = "sha256-5um+zS7MVL59SlxchjXdlhBGNdacbQgvg7BRAWnW5XU=";
--    vendorSha256 = "sha256-6x1cv+DKXH2yyMjIA6JY5EkTmWbwH4LBammXKtw2EZo=";
-+    version = "1.2.1";
-+    sha256 = "sha256-zvpKL7SsUeDu7pHSJTYbbJcn7kDcGk5M2jBMkkBLMtE=";
-+    vendorSha256 = "sha256-2w0XAoja3DwztI3WxvLCUqrjW1PzSR6BU0T8TtM3TAw=";
-     patches = [ ./provider-path-0_15.patch ];
-     passthru = { inherit plugins; };
-   };
+Do you mean the bind module? If this is a standard setup, yes, we may add an option to configure named and setting that file permissions.
+
+If you mean reverting dhcpd to running as root, no. This is working an intended: I've enabled the systemd hardening options for dhcpd as part of the trend of reducing the amount of services running with elevated privileges.
