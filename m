@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Build offline documentation of python3.pkgs.pydantic
-Date: Wed, 01 Jun 2022 17:44:21 +0000
-Message-ID: <175349.merged.1654105461@nixpkgs.nixlore.dev>
-In-Reply-To: <175349@nixpkgs.nixlore.dev>
-References: <175349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: document pythonRelaxDepsHook
+Date: Wed, 01 Jun 2022 17:53:27 +0000
+Message-ID: <175288.rc887145331@nixpkgs.nixlore.dev>
+In-Reply-To: <175288.patch.2abfe3f700f4@nixpkgs.nixlore.dev>
+References: <175288@nixpkgs.nixlore.dev> <175288.patch.2abfe3f700f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175349
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175288#discussion_r887145331
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e62f2164db91a44c8bc4ff68aa6f90de1520d8bf.
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -663,6 +663,70 @@ However, this is done in it's own phase, and not dependent on whether `doCheck =
+>  This can also be useful in verifying that the package doesn't assume commonly
+>  present packages (e.g. `setuptools`)
+>  
+> +#### Using pythonRelaxDepsHook {#using-pythonrelaxdepshook}
+> +
+> +It is common for upstream to specifies a range of versions for its package
+
+```suggestion
+It is common for upstream to specify a range of versions for its package
+```
