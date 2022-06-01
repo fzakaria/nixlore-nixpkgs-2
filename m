@@ -1,68 +1,39 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python310Packages.urllib3: add optional-dependencies
-Date: Wed, 01 Jun 2022 19:10:00 +0000
-Message-ID: <175805.patch.292269900315@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python310Packages.pillow: 9.1.0 -> 9.1.1
+Date: Wed, 01 Jun 2022 19:10:01 +0000
+Message-ID: <175805.patch.7895b85444e3@nixpkgs.nixlore.dev>
 In-Reply-To: <175805@nixpkgs.nixlore.dev>
 References: <175805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/292269900315d5b952a99ec95aa4ccfc099952e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/7895b85444e3aef1de0b37afe9d4cf757d95d027
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/urllib3/default.nix        | 21 +++++++++++--------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/pillow/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/urllib3/default.nix b/pkgs/development/python-modules/urllib3/default.nix
-index 6d29a107f004..8a79241eebca 100644
---- a/pkgs/development/python-modules/urllib3/default.nix
-+++ b/pkgs/development/python-modules/urllib3/default.nix
-@@ -1,11 +1,13 @@
- { lib
- , brotli
-+, brotlicffi
- , buildPythonPackage
-+, certifi
- , cryptography
- , python-dateutil
- , fetchPypi
-+, isPyPy
- , idna
--, isPy27
- , mock
- , pyopenssl
- , pysocks
-@@ -26,14 +28,9 @@ buildPythonPackage rec {
-     hash = "sha256-qrrxZHeAal4d0ZqkH4wreVDdPHRjYtfjIj2+beasRI4=";
+diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
+index 47ed191c6d99..e482cd75e1a5 100644
+--- a/pkgs/development/python-modules/pillow/default.nix
++++ b/pkgs/development/python-modules/pillow/default.nix
+@@ -12,14 +12,14 @@
+ 
+ import ./generic.nix (rec {
+   pname = "pillow";
+-  version = "9.1.0";
++  version = "9.1.1";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     pname = "Pillow";
+     inherit version;
+-    sha256 = "f401ed2bbb155e1ade150ccc63db1a4f6c1909d3d378f7d1235a44e90d75fb97";
++    sha256 = "sha256-dQJTmTm1PXVl89Edh8eOfskA08cpRdTuDi8lDVmDCaA=";
    };
  
--  propagatedBuildInputs = [
--    brotli
--    pysocks
--  ] ++ lib.optionals isPy27 [
--    cryptography
--    idna
--    pyopenssl
--  ];
-+  # FIXME: remove backwards compatbility hack
-+  propagatedBuildInputs = passthru.optional-dependencies.brotli
-+    ++ passthru.optional-dependencies.secure;
- 
-   checkInputs = [
-     python-dateutil
-@@ -66,6 +63,12 @@ buildPythonPackage rec {
-     "urllib3"
-   ];
- 
-+  passthru.optional-dependencies = {
-+    brotli = if isPyPy then [ brotlicffi ] else [ brotli ];
-+    secure = [ certifi cryptography idna pyopenssl ];
-+    socks = [ pysocks ];
-+  };
-+
-   meta = with lib; {
-     description = "Powerful, sanity-friendly HTTP client for Python";
-     homepage = "https://github.com/shazow/urllib3";
+   passthru.tests = {
