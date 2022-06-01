@@ -1,80 +1,96 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/19] python310Packages.py-eth-sig-utils: init at 0.4.0
-Date: Wed, 01 Jun 2022 17:50:04 +0000
-Message-ID: <175788.patch.f5bedc25b2e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/19] python310Packages.eth-abi: init at 3.0.0
+Date: Wed, 01 Jun 2022 17:50:05 +0000
+Message-ID: <175788.patch.2de83832fbe2@nixpkgs.nixlore.dev>
 In-Reply-To: <175788@nixpkgs.nixlore.dev>
 References: <175788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175788/commits/f5bedc25b2e35911dfe6abd55f581e485493cfe6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175788/commits/2de83832fbe2b314d9c9019d46c4a5542e3f154c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../py-eth-sig-utils/default.nix              | 41 +++++++++++++++++++
+ .../python-modules/eth-abi/default.nix        | 57 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/py-eth-sig-utils/default.nix
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/eth-abi/default.nix
 
-diff --git a/pkgs/development/python-modules/py-eth-sig-utils/default.nix b/pkgs/development/python-modules/py-eth-sig-utils/default.nix
+diff --git a/pkgs/development/python-modules/eth-abi/default.nix b/pkgs/development/python-modules/eth-abi/default.nix
 new file mode 100644
-index 000000000000..1dfc8904fe00
+index 000000000000..1e81450764f0
 --- /dev/null
-+++ b/pkgs/development/python-modules/py-eth-sig-utils/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/eth-abi/default.nix
+@@ -0,0 +1,57 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, eth-abi
-+, py-ecc
-+, pycryptodome
-+, python
-+, rlp
++, eth-hash
++, eth-typing
++, eth-utils
++, hypothesis
++, parsimonious
++, pytestCheckHook
++, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "py-eth-sig-utils";
-+  version = "0.4.0";
++  pname = "eth-abi";
++  version = "3.0.0";
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "rmeissner";
-+    repo = "py-eth-sig-utils";
++    owner = "ethereum";
++    repo = "eth-abi";
 +    rev = "v${version}";
-+    sha256 = "sha256-PNvEHH5w2ptntRGzqWrqlbIzJJsT60OXg/Dh5f6Wq9k=";
++    sha256 = "sha256-qiuyGVOy+n8l3jSqwMGnBXcDrOxIiJ0lNP4lq/EQEhU=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    eth-abi
-+    py-ecc
-+    pycryptodome
-+    rlp
-+  ];
-+
-+  checkPhase = ''
-+    ${python.interpreter} -m unittest
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "parsimonious>=0.8.0,<0.9.0" "parsimonious"
 +  '';
 +
-+  pythonImportsCheck = [ "py_eth_sig_utils" ];
++  propagatedBuildInputs = [
++    eth-typing
++    eth-utils
++    parsimonious
++  ];
++
++  checkInputs = [
++    hypothesis
++    pytestCheckHook
++  ] ++ eth-hash.optional-dependencies.pycryptodome;
++
++  disabledTests = [
++    # boolean list representation changed
++    "test_get_abi_strategy_returns_certain_strategies_for_known_type_strings"
++    # hypothesis.errors.Flaky
++    "test_has_arrlist_has_expected_behavior_for_parsable_types"
++    "test_is_base_tuple_has_expected_behavior_for_parsable_types"
++  ];
++
++  pythonImportsCheck = [ "eth_abi" ];
 +
 +  meta = with lib; {
-+    description = "Collection of functions to generate hashes for signing on Ethereum";
-+    homepage = "https://github.com/rmeissner/py-eth-sig-utils";
++    description = "Ethereum ABI utilities";
++    homepage = "https://github.com/ethereum/eth-abi";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 924884839151..71c3b284e9ba 100644
+index 71c3b284e9ba..1e1cf19c8f56 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5931,6 +5931,8 @@ in {
+@@ -2803,6 +2803,8 @@ in {
  
-   py-deprecate = callPackage ../development/python-modules/py-deprecate { };
+   etesync = callPackage ../development/python-modules/etesync { };
  
-+  py-eth-sig-utils = callPackage ../development/python-modules/py-eth-sig-utils { };
++  eth-abi = callPackage ../development/python-modules/eth-abi { };
 +
-   nwdiag = callPackage ../development/python-modules/nwdiag { };
+   eth-hash = callPackage ../development/python-modules/eth-hash { };
  
-   oasatelematics = callPackage ../development/python-modules/oasatelematics { };
+   eth-typing = callPackage ../development/python-modules/eth-typing { };
