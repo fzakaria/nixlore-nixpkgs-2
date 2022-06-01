@@ -1,34 +1,30 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] compcert: add support for Coq 8.15.2
-Date: Wed, 01 Jun 2022 13:11:38 +0000
-Message-ID: <175742.patch.4831380bd3a5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_coq:_8.15.1_=E2=86=92_8.15.2?=
+Date: Wed, 01 Jun 2022 13:11:39 +0000
+Message-ID: <175742.patch.3e1ea09b7768@nixpkgs.nixlore.dev>
 In-Reply-To: <175742@nixpkgs.nixlore.dev>
 References: <175742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175742/commits/4831380bd3a513ccaffce433d7b39df9b030ba46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175742/commits/3e1ea09b77688b3739fb79391b05518e0b0097e8
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/compcert/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/applications/science/logic/coq/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/coq-modules/compcert/default.nix b/pkgs/development/coq-modules/compcert/default.nix
-index 847ef8af23fe..166dd037845c 100644
---- a/pkgs/development/coq-modules/compcert/default.nix
-+++ b/pkgs/development/coq-modules/compcert/default.nix
-@@ -129,6 +129,11 @@ compcert.overrideAttrs (o:
-             url = "https://github.com/AbsInt/CompCert/commit/10a976994d7fd30d143354c289ae735d210ccc09.patch";
-             sha256 = "sha256:0bg58gpkgxlmxzp6sg0dvybrfk0pxnm7qd6vxlrbsbm2w6wk03jv";
-           })
-+          # Support for Coq 8.15.2
-+          (fetchpatch {
-+            url = "https://github.com/AbsInt/CompCert/commit/283a5be7296c4c0a94d863b427c77007ab875733.patch";
-+            sha256 = "sha256:1s7hvb5ii3p8kkcjlzwldvk8xc3iiibxi9935qjbrh25xi6qs66k";
-+          })
-         ];
-       }
-     ] [];
+diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+index 768178e6e158..c85bcd21a0cc 100644
+--- a/pkgs/applications/science/logic/coq/default.nix
++++ b/pkgs/applications/science/logic/coq/default.nix
+@@ -48,6 +48,7 @@ let
+    "8.14.1".sha256     = "0sx78pgx0qw8v7v2r32zzy3l161zipzq95iacda628girim7psnl";
+    "8.15.0".sha256     = "sha256:1ma76wfrpfsl72yh10w1ys2a0vi0mdc2jc79kdc8nrmxkhpw1nxx";
+    "8.15.1".sha256     = "sha256:1dsa04jzkx5pw69pmxn0l55q4w88lg6fvz7clbga0bazzsfnsgd6";
++   "8.15.2".sha256     = "sha256:0gn8dz69scxnxaq6ycb3x34bjfk9wlp1y2xn8w69kg9fm4b6gkc7";
+   };
+   releaseRev = v: "V${v}";
+   fetched = import ../../../../build-support/coq/meta-fetch/default.nix
