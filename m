@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger: fix Python 3.10 module build
-Date: Wed, 01 Jun 2022 06:16:48 +0000
-Message-ID: <175665.merged.1654064208@nixpkgs.nixlore.dev>
-In-Reply-To: <175665@nixpkgs.nixlore.dev>
-References: <175665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] ledger: fix Python 3.10 module build
+Date: Wed, 01 Jun 2022 06:21:47 +0000
+Message-ID: <175697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175665
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175697
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b9c2fb5148ad22b5943edd0a53d8a0e6ed000a8.
+Bot-based backport to `release-22.05`, triggered by a label in #175665.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175697
+base-commit: aac61c6fdb3483c164ef9d41b87d9ba1b8a92485
