@@ -1,12 +1,12 @@
 From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] globalprotect-openconnect: 1.4.1 -> 1.4.5
-Date: Wed, 01 Jun 2022 01:30:02 +0000
-Message-ID: <175551.rc886248861@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jun 2022 01:31:29 +0000
+Message-ID: <175551.rc886249320@nixpkgs.nixlore.dev>
 In-Reply-To: <175551.rc886223355@nixpkgs.nixlore.dev>
 References: <175551@nixpkgs.nixlore.dev> <175551.rc886223355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175551#discussion_r886248861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175551#discussion_r886249320
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace GPService/CMakeLists.txt \
 > +      --replace /etc/gpservice $out/etc/gpservice;
 
-Good question.  It looks like https://github.com/yuezk/GlobalProtect-openconnect/wiki/Configuration was introduced in `1.4.3`.  Probably this is something we should add support for in `nixos/modules/services/networking/globalprotect-vpn.nix`.  But, I don't think I would hold up this version bump for it, esp. since there are security fixes in here.
+There is a file at `$out/etc/gpservice/gp.conf` with what appears to be sensible default (i.e. no-op) contents, though, FWIW.
