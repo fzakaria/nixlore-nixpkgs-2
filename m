@@ -1,50 +1,28 @@
-From: "ruby0b" <106119328+ruby0b@users.noreply.github.com>
+From: "ursi" <ursi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gmad: unstable-2015-04-16 -> unstable-2020-02-24
-Date: Wed, 01 Jun 2022 19:46:22 +0000
-Message-ID: <175808.patch.196a7afb203c@nixpkgs.nixlore.dev>
-In-Reply-To: <175808@nixpkgs.nixlore.dev>
-References: <175808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: 3.2a > 3.3, add me as maintainer
+Date: Wed, 01 Jun 2022 19:47:06 +0000
+Message-ID: <175745.c1144064183@nixpkgs.nixlore.dev>
+In-Reply-To: <175745@nixpkgs.nixlore.dev>
+References: <175745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175808/commits/196a7afb203cdd6ef8ef2c0b6e5428fe5857c7a5
-X-GitHub-Login: ruby0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175745#issuecomment-1144064183
+X-GitHub-Login: ursi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also updated the github owner to Facepunch
----
- pkgs/games/gmad/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/games/gmad/default.nix b/pkgs/games/gmad/default.nix
-index 8f43c75f06a8..97538679ee59 100644
---- a/pkgs/games/gmad/default.nix
-+++ b/pkgs/games/gmad/default.nix
-@@ -2,21 +2,21 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gmad";
--  version = "unstable-2015-04-16";
-+  version = "unstable-2020-02-24";
- 
-   meta = {
-     description = "Garry's Mod Addon Creator and Extractor";
--    homepage = "https://github.com/garrynewman/gmad";
-+    homepage = "https://github.com/Facepunch/gmad";
-     license = lib.licenses.unfree;
-     maintainers = [ lib.maintainers.abigailbuccaneer ];
-     platforms = lib.platforms.all;
-   };
- 
-   src = fetchFromGitHub {
--    owner = "garrynewman";
-+    owner = "Facepunch";
-     repo = "gmad";
--    rev = "377f3458bf1ecb8a1a2217c2194773e3c2a2dea0";
--    sha256="0myi9njr100gxhxk1vrzr2sbij5kxl959sq0riiqgg01div338g0";
-+    rev = "5236973a2fcbb3043bdd3d4529ce68b6d938ad93";
-+    sha256="04an17nvnj38mpi0w005v41ib8ynb5qhgrdkmsda4hq7l1gn276s";
-   };
- 
-   buildInputs = [ premake4 bootil ];
+Huh, well your fork did not build on my machine because the patch didn't apply correctly.
+```
+error: builder for '/nix/store/58cj2y2jsq4xdlghdl8aa1iwvz8wk3cl-tmux-3.3.drv' failed with exit code 1;
+       last 8 log lines:
+       > unpacking sources
+       > unpacking source archive /nix/store/gq4glddn1qq7va5plv6f72jfzpvlcsjh-source
+       > source root is source
+       > patching sources
+       > applying patch /nix/store/7ia8skws8wr1ckscapj8hqdna1wp4p7f-d0a2683120ec5a33163a14b0e1b39d208745968f.patch
+       > patching file configure.ac
+       > Hunk #1 FAILED at 160.
+       > 1 out of 1 hunk FAILED -- saving rejects to file configure.ac.rej
+```
+tmux also did [say they applied it](https://github.com/tmux/tmux/pull/2755) fwiw
