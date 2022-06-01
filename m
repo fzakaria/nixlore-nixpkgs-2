@@ -1,27 +1,23 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gstreamer-good: support cross-compilation
-Date: Wed, 01 Jun 2022 17:58:01 +0000
-Message-ID: <175647.rc887149049@nixpkgs.nixlore.dev>
-In-Reply-To: <175647.rc886186648@nixpkgs.nixlore.dev>
-References: <175647@nixpkgs.nixlore.dev> <175647.rc886186648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] home-assistant: 2022.5.5 -> 2022.6.0
+Date: Wed, 01 Jun 2022 17:59:59 +0000
+Message-ID: <175759.rc887150678@nixpkgs.nixlore.dev>
+In-Reply-To: <175759.rc887079194@nixpkgs.nixlore.dev>
+References: <175759@nixpkgs.nixlore.dev> <175759.rc887079194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175647#discussion_r887149049
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175759#discussion_r887150678
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
-> @@ -57,13 +58,20 @@ stdenv.mkDerivation rec {
-> [...]
->    nativeBuildInputs = [
->      pkg-config
->      python3
->      meson
->      ninja
->      gettext
->      nasm
-> +    orc
+> diff --git a/pkgs/development/python-modules/pybluez/default.nix b/pkgs/development/python-modules/pybluez/default.nix
+> @@ -8,7 +8,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "pybluez";
+> -  version = "unstable-2022-01-28";
+> +  version = "unstable-0.23";
 
-Dropped. Thanks!
+Nix-update gone wrong, dropped the commit.
