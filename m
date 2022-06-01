@@ -1,17 +1,27 @@
-From: "Lunarequest" <Lunarequest@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatbuffer: 2.0.0 -> 2.0.6
-Date: Wed, 01 Jun 2022 08:47:30 +0000
-Message-ID: <170185.c1143313155@nixpkgs.nixlore.dev>
-In-Reply-To: <170185@nixpkgs.nixlore.dev>
-References: <170185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] noto-fonts: 2020-01-23 -> unstable-2022-04-25 and other changes
+Date: Wed, 01 Jun 2022 08:58:48 +0000
+Message-ID: <170355.rc886562387@nixpkgs.nixlore.dev>
+In-Reply-To: <170355.rc873165626@nixpkgs.nixlore.dev>
+References: <170355@nixpkgs.nixlore.dev> <170355.rc873165626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170185#issuecomment-1143313155
-X-GitHub-Login: Lunarequest
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170355#discussion_r886562387
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it ok just to disable failing tests without investigations why do they fail?
+> diff --git a/pkgs/data/fonts/noto-fonts/default.nix b/pkgs/data/fonts/noto-fonts/default.nix
+> @@ -11,32 +11,48 @@
+> [...]
+> -        local out_ttf=$out/share/fonts/truetype/noto
+> -        install -m444 -Dt $out_ttf phaseIII_only/unhinted/ttf/*/*-${weights}.ttf
+> -        install -m444 -Dt $out_ttf phaseIII_only/hinted/ttf/*/*-${weights}.ttf
+> -        install -m444 -Dt $out_ttf unhinted/*/*-${weights}.ttf
+> -        install -m444 -Dt $out_ttf hinted/*/*-${weights}.ttf
+> +        fc-scan ./unhinted -f '"%{fullname[0]}","%{file}"\n' > scan.csv
+> +        python $analyzeScan
+> +        local out_ttf=$out/share/fonts/google-noto
 
-they fail in upstreams ci as well.
+@a-m-joseph Any chance you could look into this, seeing as you recently touched `koreader`?
