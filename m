@@ -1,40 +1,57 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python310Packages.simple-rest-client: 1.1.2 -> 1.1.3
-Date: Wed, 01 Jun 2022 19:10:27 +0000
-Message-ID: <175805.patch.c43e4f66293b@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] unicorn: 2.0.0-rc5 -> 2.0.0-rc7
+Date: Wed, 01 Jun 2022 19:10:28 +0000
+Message-ID: <175805.patch.d465833babb2@nixpkgs.nixlore.dev>
 In-Reply-To: <175805@nixpkgs.nixlore.dev>
 References: <175805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/c43e4f66293b0f8386983ea662e52c668820af23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/d465833babb27397a1d5bbbda96bd561904fde4e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/simple-rest-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/unicorn/default.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/simple-rest-client/default.nix b/pkgs/development/python-modules/simple-rest-client/default.nix
-index d4cbfdbfb94a..4b5b2ed06811 100644
---- a/pkgs/development/python-modules/simple-rest-client/default.nix
-+++ b/pkgs/development/python-modules/simple-rest-client/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/libraries/unicorn/default.nix b/pkgs/development/libraries/unicorn/default.nix
+index 30ceba76163e..e558bbbbb542 100644
+--- a/pkgs/development/libraries/unicorn/default.nix
++++ b/pkgs/development/libraries/unicorn/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , fetchFromGitHub
+ , pkg-config
+ , cmake
+@@ -7,17 +8,23 @@
  
- buildPythonPackage rec {
-   pname = "simple-rest-client";
--  version = "1.1.2";
-+  version = "1.1.3";
-   format = "setuptools";
+ stdenv.mkDerivation rec {
+   pname = "unicorn";
+-  version = "2.0.0-rc5";
++  version = "2.0.0-rc7";
  
-   disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "allisson";
-     repo = "python-simple-rest-client";
+   src = fetchFromGitHub {
+     owner = "unicorn-engine";
+     repo = pname;
      rev = version;
--    sha256 = "sha256-kyoFtPa94c5EAT7wBEXdkPEg8Bp3hJQQoFsutap1qvs=";
-+    sha256 = "sha256-HdGYLDrqQvd7hvjwhC5dY2amdHUZHTYJvD1QP89lcXU=";
+-    sha256 = "1q9k8swnq4qsi54zdfaap69z56w3yj4n4ggm9pscmmmr69nply5f";
++    hash = "sha256-qlxtFCJBmouPuUEu8RduZM+rbOr52sGjdb8ZRHWmJ/w=";
    };
  
-   propagatedBuildInputs = [
+-  nativeBuildInputs = [ pkg-config cmake ];
+-  buildInputs = lib.optionals stdenv.isDarwin [ IOKit ];
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = lib.optionals stdenv.isDarwin [
++    IOKit
++  ];
+ 
+   meta = with lib; {
+     description = "Lightweight multi-platform CPU emulator library";
