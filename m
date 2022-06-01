@@ -1,51 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python310Packages.python-slugify: 6.1.1 -> 6.1.2
-Date: Wed, 01 Jun 2022 19:10:26 +0000
-Message-ID: <175805.patch.0af0534fc4e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python310Packages.simple-rest-client: 1.1.2 -> 1.1.3
+Date: Wed, 01 Jun 2022 19:10:27 +0000
+Message-ID: <175805.patch.c43e4f66293b@nixpkgs.nixlore.dev>
 In-Reply-To: <175805@nixpkgs.nixlore.dev>
 References: <175805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/0af0534fc4e8533e4b11e63923a87e0496cac9ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/c43e4f66293b0f8386983ea662e52c668820af23
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-slugify/default.nix        | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ .../development/python-modules/simple-rest-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-slugify/default.nix b/pkgs/development/python-modules/python-slugify/default.nix
-index 2f22a20afb35..5f985f0fafdd 100644
---- a/pkgs/development/python-modules/python-slugify/default.nix
-+++ b/pkgs/development/python-modules/python-slugify/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , pytestCheckHook
- , pythonOlder
- , text-unidecode
-@@ -9,14 +9,16 @@
+diff --git a/pkgs/development/python-modules/simple-rest-client/default.nix b/pkgs/development/python-modules/simple-rest-client/default.nix
+index d4cbfdbfb94a..4b5b2ed06811 100644
+--- a/pkgs/development/python-modules/simple-rest-client/default.nix
++++ b/pkgs/development/python-modules/simple-rest-client/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "python-slugify";
--  version = "6.1.1";
-+  version = "6.1.2";
+   pname = "simple-rest-client";
+-  version = "1.1.2";
++  version = "1.1.3";
    format = "setuptools";
  
-   disabled = pythonOlder "3.6";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-AAAzl/TjFBTpIs5WezpNoozxQ2pT0zLJrutRx9jEaf0=";
-+  src = fetchFromGitHub {
-+    owner = "un33k";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-JGjUNBEMuICsaClQGDSGX4qFRjecVKzmpPNRUTvfwho=";
+   disabled = pythonOlder "3.8";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "allisson";
+     repo = "python-simple-rest-client";
+     rev = version;
+-    sha256 = "sha256-kyoFtPa94c5EAT7wBEXdkPEg8Bp3hJQQoFsutap1qvs=";
++    sha256 = "sha256-HdGYLDrqQvd7hvjwhC5dY2amdHUZHTYJvD1QP89lcXU=";
    };
  
    propagatedBuildInputs = [
