@@ -1,43 +1,61 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.afdko: 3.8.1 -> 3.8.3; python3Packages.tqdm: 4.63 -> 4.64; antlr4_9: 4.9.2 -> 4.9.3
-Date: Wed, 01 Jun 2022 09:07:58 +0000
-Message-ID: <175715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] antlr4_9: 4.9.2 -> 4.9.3
+Date: Wed, 01 Jun 2022 09:07:59 +0000
+Message-ID: <175715.patch.ddd16ea9f1d7@nixpkgs.nixlore.dev>
+In-Reply-To: <175715@nixpkgs.nixlore.dev>
+References: <175715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175715/commits/ddd16ea9f1d7d39436c33f37373c02292db39fc6
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-* antlr4 4.9.3 lets us drop a patch
-* tqdm only has additions, so should be safe
-* afdko >= 3.8.2 pins antlr4 4.9.3 and tqdm >= 4.64
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175715
-base-commit: a9377b6919edf7d2d284c39af12bb0e8d82c9e15
+ pkgs/development/tools/parsing/antlr/4.9.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/tools/parsing/antlr/4.9.nix b/pkgs/development/tools/parsing/antlr/4.9.nix
+index efc478ecd987..bdb373f243f8 100644
+--- a/pkgs/development/tools/parsing/antlr/4.9.nix
++++ b/pkgs/development/tools/parsing/antlr/4.9.nix
+@@ -2,12 +2,12 @@
+ , fetchpatch, fetchFromGitHub, cmake, ninja, pkg-config, libuuid, utf8cpp, darwin }:
+ 
+ let
+-  version = "4.9.2";
++  version = "4.9.3";
+   source = fetchFromGitHub {
+     owner = "antlr";
+     repo = "antlr4";
+     rev = version;
+-    sha256 = "0rpqgl2y22iiyg42y8jyiy2g7x421yf0q16cf17j76iai6y0bm5p";
++    sha256 = "1af3cfqwk7lq1b5qsh1am0922fyhy7wmlpnrqdnvch3zzza9n1qm";
+   };
+ 
+   runtime = {
+@@ -18,14 +18,6 @@ let
+ 
+       outputs = [ "out" "dev" "doc" ];
+ 
+-      patches = [
+-        (fetchpatch {
+-          name = "use-utfcpp-from-system.patch";
+-          url = "https://github.com/antlr/antlr4/commit/5a808b470e1314b63b0a921178040ccabb357945.patch";
+-          sha256 = "0nq7iajy9inllcspyqpxskfg3k5s1fwm7ph75i8lfc25rl35k1w7";
+-        })
+-      ];
+-
+       patchFlags = [ "-p3" ];
+ 
+       nativeBuildInputs = [ cmake ninja pkg-config ];
+@@ -52,7 +44,7 @@ let
+ 
+     src = fetchurl {
+       url = "https://www.antlr.org/download/antlr-${version}-complete.jar";
+-      sha256 = "1k9pw5gv2zhh06n1vys76kchlz4mz0vgv3iiba8w47b9fqa7n4dv";
++      sha256 = "0dnz2x54kigc58bxnynjhmr5iq49f938vj6p50gdir1xdna41kdg";
+     };
+ 
+     dontUnpack = true;
