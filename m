@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: fix systemd-boot-builder refusing to update
-Date: Wed, 01 Jun 2022 10:22:11 +0000
-Message-ID: <175611.merged.1654078931@nixpkgs.nixlore.dev>
-In-Reply-To: <175611@nixpkgs.nixlore.dev>
-References: <175611@nixpkgs.nixlore.dev>
+Subject: Re: Migrate modules docs to markdown
+Date: Wed, 01 Jun 2022 10:25:21 +0000
+Message-ID: <175586.c1143418932@nixpkgs.nixlore.dev>
+In-Reply-To: <175586@nixpkgs.nixlore.dev>
+References: <175586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175611
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175586#issuecomment-1143418932
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b8a2ab169d2ba2c4590d6aacdde8b9d12a14ab1.
+I would keep it simple and just automatically convert all `description` strings to Markdown in one commit, so without introducing `docMD`, and drop support for Docbook descriptions immediately. That way we don't need pandoc in the system closure.
+
+P.S. https://github.com/NixOS/nix/pull/6583 already assumes that option descriptions are in markdown. Supporting other markup languages would just make life more complicated.
