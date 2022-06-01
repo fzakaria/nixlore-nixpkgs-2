@@ -1,53 +1,65 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] spidermonkey_78: pin python39
-Date: Wed, 01 Jun 2022 19:09:31 +0000
-Message-ID: <175805.patch.a15f7ddc2847@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python3Packages.gyp: 2020-05-12 -> unstable-2022-04-01
+Date: Wed, 01 Jun 2022 19:09:32 +0000
+Message-ID: <175805.patch.7986ff22a0b5@nixpkgs.nixlore.dev>
 In-Reply-To: <175805@nixpkgs.nixlore.dev>
 References: <175805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/a15f7ddc2847f1c7c865288d9db32611b1d3297b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/7986ff22a0b5c2eed30066860d2516546ab4ff59
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because the configure script hasn't been update to work with Python 3.10
-and never will. Spidermonkey 78 is EOL.
-
-Traceback (most recent call last):
-  File "/build/firefox-78.15.0/obj/../js/src/../../configure.py", line 25, in <module>
-    from mozbuild.configure import (
-  File "/build/firefox-78.15.0/python/mozbuild/mozbuild/configure/__init__.py", line 33, in <module>
-    from mozbuild.util import (
-  File "/build/firefox-78.15.0/python/mozbuild/mozbuild/util.py", line 760, in <module>
-    class HierarchicalStringList(object):
-  File "/build/firefox-78.15.0/python/mozbuild/mozbuild/util.py", line 785, in HierarchicalStringList
-    class StringListAdaptor(collections.Sequence):
-AttributeError: module 'collections' has no attribute 'Sequence'
 ---
- pkgs/development/interpreters/spidermonkey/78.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/gyp/default.nix            | 20 +++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/interpreters/spidermonkey/78.nix b/pkgs/development/interpreters/spidermonkey/78.nix
-index f2a68158266b..0ce007057a23 100644
---- a/pkgs/development/interpreters/spidermonkey/78.nix
-+++ b/pkgs/development/interpreters/spidermonkey/78.nix
-@@ -4,7 +4,7 @@
- , autoconf213
- , pkg-config
- , perl
--, python3
-+, python39
- , zip
- , buildPackages
- , which
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
-     rustc.llvmPackages.llvm # for llvm-objdump
-     perl
-     pkg-config
--    python3
-+    python39
-     rust-cbindgen
-     rustc
-     which
+diff --git a/pkgs/development/python-modules/gyp/default.nix b/pkgs/development/python-modules/gyp/default.nix
+index e98d844a33e3..ca9a8dc5a2d7 100644
+--- a/pkgs/development/python-modules/gyp/default.nix
++++ b/pkgs/development/python-modules/gyp/default.nix
+@@ -1,16 +1,19 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , buildPythonPackage
+ , fetchFromGitiles
++, six
++, python
+ }:
+ 
+ buildPythonPackage {
+   pname = "gyp";
+-  version = "2020-05-12";
++  version = "unstable-2022-04-01";
+ 
+   src = fetchFromGitiles {
+     url = "https://chromium.googlesource.com/external/gyp";
+-    rev = "caa60026e223fc501e8b337fd5086ece4028b1c6";
+-    sha256 = "0r9phq5yrmj968vdvy9vivli35wn1j9a6iwshp69wl7q4p0x8q2b";
++    rev = "9ecf45e37677743503342ee4c6a76eaee80e4a7f";
++    hash = "sha256-LUlF2VhRnuDwJLdITgmXIQV/IuKdx1KXQkiPVHKrl4Q=";
+   };
+ 
+   patches = lib.optionals stdenv.isDarwin [
+@@ -18,11 +21,16 @@ buildPythonPackage {
+     ./no-xcode.patch
+   ];
+ 
++  propagatedBuildInputs = [
++    six
++  ];
++
++  pythonImportsCheck = [ "gyp" "gyp.generator" ];
++
+   meta = with lib; {
+     description = "A tool to generate native build files";
+-    homepage = "https://chromium.googlesource.com/external/gyp/+/master/README.md";
++    homepage = "https://gyp.gsrc.io";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ codyopel ];
+   };
+-
+ }
