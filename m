@@ -1,36 +1,54 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lucid-htmx: jailbreak to fix build
-Date: Wed, 01 Jun 2022 21:48:23 +0000
-Message-ID: <175853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lucid-htmx: jailbreak to fix build
+Date: Wed, 01 Jun 2022 21:48:24 +0000
+Message-ID: <175853.patch.3ec0d1c68d37@nixpkgs.nixlore.dev>
+In-Reply-To: <175853@nixpkgs.nixlore.dev>
+References: <175853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175853/commits/3ec0d1c68d37a5b7658f27c0da0dcbd46842e0ae
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fix build of lucid-htmx by relaxing upper bounds. Reported upstream in https://github.com/MonadicSystems/lucid-htmx/issues/6.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175853
-base-commit: 09c8e8a3f11dafd9c4cf7d1e3d77ab1d2421db99
+ .../haskell-modules/configuration-common.nix         | 12 ++++++++++++
+ .../configuration-hackage2nix/broken.yaml            |  1 -
+ 2 files changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index d852f058f233..e7dceb87370d 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2596,6 +2596,18 @@ self: super: {
+     })
+   ] super.fast-tags;
+ 
++  # lucid-htmx has restrictive upper bounds on lucid and servant:
++  #
++  #   Setup: Encountered missing or private dependencies:
++  #   lucid >=2.9.12.1 && <=2.11, servant >=0.18.3 && <0.19
++  #
++  # Can be removed once
++  #
++  # > https://github.com/MonadicSystems/lucid-htmx/issues/6
++  #
++  # has been resolved.
++  lucid-htmx = doJailbreak super.lucid-htmx;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super // (let
+   # We need to build purescript with these dependencies and thus also its reverse
+   # dependencies to avoid version mismatches in their dependency closure.
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 9683ddb22b90..062e1bf820af 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -3084,7 +3084,6 @@ broken-packages:
+   - lua-bc
+   - luautils
+   - lucid2
+-  - lucid-htmx
+   - lucid-hyperscript
+   - luis-client
+   - luka
