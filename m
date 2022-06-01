@@ -1,12 +1,12 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/18] vscode-extensions.donjayamanne.githistory: 0.6.14 -> 0.6.19
-Date: Wed, 01 Jun 2022 13:55:45 +0000
-Message-ID: <175750.patch.a2c854bcc77c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] vscode-extensions.file-icons.file-icons: 1.0.28 -> 1.0.29
+Date: Wed, 01 Jun 2022 13:55:46 +0000
+Message-ID: <175750.patch.d5303e2c22c7@nixpkgs.nixlore.dev>
 In-Reply-To: <175750@nixpkgs.nixlore.dev>
 References: <175750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175750/commits/a2c854bcc77c49b2e2b7eafe4e1e09e00bcb57e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175750/commits/d5303e2c22c77f477f5a0e13983b749362f69cbc
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index b392d8381bf4..5b9b96a5842b 100644
+index 5b9b96a5842b..276ee04921b1 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -716,8 +716,8 @@ let
+@@ -919,8 +919,8 @@ let
          mktplcRef = {
-           name = "githistory";
-           publisher = "donjayamanne";
--          version = "0.6.14";
--          sha256 = "11x116hzqnhgbryp2kqpki1z5mlnwxb0ly9r1513m5vgbisrsn0i";
-+          version = "0.6.19";
-+          sha256 = "15s2mva9hg2pw499g890v3jycncdps2dmmrmrkj3rns8fkhjn8b3";
+           name = "file-icons";
+           publisher = "file-icons";
+-          version = "1.0.28";
+-          sha256 = "1lyx0l42xhi2f3rdnjddc3mw7m913kjnchawi98i6vqsx3dv7091";
++          version = "1.0.29";
++          sha256 = "05x45f9yaivsz8a1ahlv5m8gy2kkz71850dhdvwmgii0vljc8jc6";
          };
        };
  
