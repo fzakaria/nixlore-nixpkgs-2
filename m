@@ -1,41 +1,63 @@
-From: "reedrw" <reedrw@users.noreply.github.com>
+From: "Reed" <mrnitsuj1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shairport-sync: add dbus, mpris, metadata flags
-Date: Wed, 01 Jun 2022 22:24:08 +0000
-Message-ID: <175860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shairport-sync: add dbus, mpris, and metadata flags
+Date: Wed, 01 Jun 2022 22:24:09 +0000
+Message-ID: <175860.patch.7a687b7dbe4c@nixpkgs.nixlore.dev>
+In-Reply-To: <175860@nixpkgs.nixlore.dev>
+References: <175860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175860/commits/7a687b7dbe4c09fc72e6f6e4beab2d0596e8bde7
 X-GitHub-Login: reedrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add support for dbus and mpris interfaces, introduce options for dbus, mpris, and metadata configure flags.
-
-###### Things done
-Added glib as a build input, added options to enable dbus and mpris interfaces, patch services to use session bus instead of system bus (makes life a lot easier on PipeWire).
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175860
-base-commit: e6123938cafa5f5a368090c68d9012adb980da5f
+ pkgs/servers/shairport-sync/default.nix | 22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/shairport-sync/default.nix b/pkgs/servers/shairport-sync/default.nix
+index ed3c0dcc7f9d..dbe478568ac6 100644
+--- a/pkgs/servers/shairport-sync/default.nix
++++ b/pkgs/servers/shairport-sync/default.nix
+@@ -1,6 +1,12 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, openssl, avahi, alsa-lib
+-, libdaemon, popt, pkg-config, libconfig, libpulseaudio, soxr }:
++{ lib, stdenv, fetchFromGitHub
++, autoreconfHook, pkg-config
++, openssl, avahi, alsa-lib, glib, libdaemon, popt, libconfig, libpulseaudio, soxr
++, enableDbus ? stdenv.isLinux
++, enableMetadata ? false
++, enableMpris ? stdenv.isLinux
++}:
+ 
++with lib;
+ stdenv.mkDerivation rec {
+   version = "3.3.9";
+   pname = "shairport-sync";
+@@ -23,7 +29,12 @@ stdenv.mkDerivation rec {
+     libconfig
+     libpulseaudio
+     soxr
+-  ];
++  ] ++ optional stdenv.isLinux glib;
++
++  prePatch = ''
++    sed -i -e 's/G_BUS_TYPE_SYSTEM/G_BUS_TYPE_SESSION/g' dbus-service.c
++    sed -i -e 's/G_BUS_TYPE_SYSTEM/G_BUS_TYPE_SESSION/g' mpris-service.c
++  '';
+ 
+   enableParallelBuilding = true;
+ 
+@@ -32,7 +43,10 @@ stdenv.mkDerivation rec {
+     "--with-avahi" "--with-ssl=openssl" "--with-soxr"
+     "--without-configfiles"
+     "--sysconfdir=/etc"
+-  ];
++  ]
++    ++ optional enableDbus "--with-dbus-interface"
++    ++ optional enableMetadata "--with-metadata"
++    ++ optional enableMpris "--with-mpris-interface";
+ 
+   meta = with lib; {
+     inherit (src.meta) homepage;
