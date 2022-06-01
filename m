@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openconnect: add autoStart option
-Date: Wed, 01 Jun 2022 03:05:32 +0000
-Message-ID: <174959.c1143067873@nixpkgs.nixlore.dev>
-In-Reply-To: <174959@nixpkgs.nixlore.dev>
-References: <174959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] Revert "cln: fix build on darwin"
+Date: Wed, 01 Jun 2022 06:40:42 +0000
+Message-ID: <175049.merged.1654065642@nixpkgs.nixlore.dev>
+In-Reply-To: <175049@nixpkgs.nixlore.dev>
+References: <175049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174959#issuecomment-1143067873
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175049
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into release-22.05 as d1b4563ec1dc89696c1bfac3fe34ef75652698f0.
