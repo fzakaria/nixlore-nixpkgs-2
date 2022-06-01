@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.sdds: 0.2.1 -> 0.3.0
-Date: Wed, 01 Jun 2022 14:31:03 +0000
-Message-ID: <175711.c1143687751@nixpkgs.nixlore.dev>
-In-Reply-To: <175711@nixpkgs.nixlore.dev>
-References: <175711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlformat: 0.21.0 -> 0.22.4
+Date: Wed, 01 Jun 2022 14:34:02 +0000
+Message-ID: <175670.rc886883422@nixpkgs.nixlore.dev>
+In-Reply-To: <175670.rc886420928@nixpkgs.nixlore.dev>
+References: <175670@nixpkgs.nixlore.dev> <175670.rc886420928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175711#issuecomment-1143687751
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175670#discussion_r886883422
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+> diff --git a/pkgs/development/tools/ocaml/ocamlformat/default.nix b/pkgs/development/tools/ocaml/ocamlformat/default.nix
+> @@ -72,5 +72,9 @@ rec {
+> [...]
+>    };
+>  
+> -  ocamlformat = ocamlformat_0_21_0;
+> +  ocamlformat_0_22_4 = mkOCamlformat {
+> +    version = "0.22.4";
+> +  };
+> +
+> +  ocamlformat = ocamlformat_0_22_4;
+
+Just asking, how much time does it take to be appropriate to remove both aliases and older versions? Is this something that happen or do we just accumulate aliases forever? :thinking:
