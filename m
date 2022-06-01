@@ -1,25 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_soupault:_4.0.0_=E2=86=92_4.0.1?=
-Date: Wed, 01 Jun 2022 07:01:10 +0000
-Message-ID: <175494.rc886381486@nixpkgs.nixlore.dev>
-In-Reply-To: <175494.rc886336913@nixpkgs.nixlore.dev>
-References: <175494@nixpkgs.nixlore.dev> <175494.rc886336913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtwebengine: fix LibraryExecutablesPath
+Date: Wed, 01 Jun 2022 07:23:43 +0000
+Message-ID: <175306.c1143211670@nixpkgs.nixlore.dev>
+In-Reply-To: <175306@nixpkgs.nixlore.dev>
+References: <175306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175494#discussion_r886381486
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175306#issuecomment-1143211670
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/soupault/default.nix b/pkgs/tools/typesetting/soupault/default.nix
-> @@ -5,7 +5,7 @@
->  
->  ocamlPackages.buildDunePackage rec {
->    pname = "soupault";
-> -  version = "4.0.0";
-> +  version = "4.0.1";
->  
->    useDune2 = true;
-
-Updated
+Tested with jami.
