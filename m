@@ -1,39 +1,104 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker-compose: 1.29.2 -> 2.6.0
-Date: Wed, 01 Jun 2022 21:25:08 +0000
-Message-ID: <175843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker-compose: 1.29.2 -> 2.6.0
+Date: Wed, 01 Jun 2022 21:25:09 +0000
+Message-ID: <175843.patch.7fbf75031327@nixpkgs.nixlore.dev>
+In-Reply-To: <175843@nixpkgs.nixlore.dev>
+References: <175843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175843/commits/7fbf75031327091524fc8145b3367171685d00ee
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175843
-base-commit: 9f4defb7fa4f68fca115cf8ed35d3f6fdc9bca20
+ .../virtualization/docker-compose/default.nix | 57 +++++++------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 21 insertions(+), 38 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/docker-compose/default.nix b/pkgs/applications/virtualization/docker-compose/default.nix
+index fd67aa554f04..d4164807be2e 100644
+--- a/pkgs/applications/virtualization/docker-compose/default.nix
++++ b/pkgs/applications/virtualization/docker-compose/default.nix
+@@ -1,47 +1,30 @@
+-{ lib, buildPythonApplication, fetchPypi, pythonOlder
+-, installShellFiles
+-, mock, pytest, nose
+-, pyyaml, backports_ssl_match_hostname, colorama, docopt
+-, dockerpty, docker, ipaddress, jsonschema, requests
+-, six, texttable, websocket-client, cached-property
+-, enum34, functools32, paramiko, distro, python-dotenv
++{
++  buildGoModule
++, fetchFromGitHub
++, lib
+ }:
+-
+-buildPythonApplication rec {
+-  version = "1.29.2";
++buildGoModule rec {
+   pname = "docker-compose";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-TIzZ0h0jdBJ5PRi9MxEASe6a+Nqz/iwhO70HM5WbCbc=";
++  version = "2.6.0";
++  src = fetchFromGitHub {
++    owner = "docker";
++    repo = "compose";
++    rev = "v${version}";
++    sha256 = "sha256-Fg99ugaqH/jL3KUZ5Vh/SJnqzEyOaR/KuPFwt2oqXxM=";
+   };
++  ldflags = [
++    "-X github.com/docker/compose/v2/internal.Version=${version}"
++  ];
+ 
+-  # lots of networking and other fails
+-  doCheck = false;
+-  nativeBuildInputs = [ installShellFiles ];
+-  checkInputs = [ mock pytest nose ];
+-  propagatedBuildInputs = [
+-    pyyaml colorama dockerpty docker
+-    ipaddress jsonschema requests six texttable websocket-client
+-    docopt cached-property paramiko distro python-dotenv
+-  ] ++ lib.optional (pythonOlder "3.7") backports_ssl_match_hostname
+-  ++ lib.optional (pythonOlder "3.4") enum34
+-  ++ lib.optional (pythonOlder "3.2") functools32;
+-
+-  postPatch = ''
+-    # Remove upper bound on requires, see also
+-    # https://github.com/docker/compose/issues/4431
+-    sed -i "s/, < .*',$/',/" setup.py
+-  '';
+-
+-  postInstall = ''
+-    installShellCompletion --bash contrib/completion/bash/docker-compose
+-    installShellCompletion --zsh contrib/completion/zsh/_docker-compose
++  postFixup = ''
++    mv $out/bin/{cmd,docker-compose}
++    rm $out/bin/main
+   '';
+-
++  doCheck = false; # requires docker
++  vendorSha256 = "sha256-7uNQNO+EI90J2Btz2tnumKqd+AtVWON+Csh6tkTNKNA=";
+   meta = with lib; {
+-    homepage = "https://docs.docker.com/compose/";
+     description = "Multi-container orchestration for Docker";
++    homepage = "https://docs.docker.com/compose/";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ Frostman ];
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 19165528cefc..21d5dcaa87b7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -494,7 +494,7 @@ with pkgs;
+ 
+   nix-prefetch-docker = callPackage ../build-support/docker/nix-prefetch-docker.nix { };
+ 
+-  docker-compose = python3Packages.callPackage ../applications/virtualization/docker-compose {};
++  docker-compose = pkgs.callPackage ../applications/virtualization/docker-compose {};
+ 
+   docker-ls = callPackage ../tools/misc/docker-ls { };
+ 
