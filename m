@@ -1,22 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python310Packages.zipp: 3.7.0 -> 3.8.0
-Date: Wed, 01 Jun 2022 21:53:35 +0000
-Message-ID: <175854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.django_4: 4.0.4 -> 4.0.5
+Date: Wed, 01 Jun 2022 21:53:58 +0000
+Message-ID: <175855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175854
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175855
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+https://docs.djangoproject.com/en/4.0/releases/4.0.5/
 
 ###### Description of changes
 
 ###### Things done
 
 - Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
+  - [x] x86_64-linux
+  - [x] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
 - [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
@@ -32,8 +34,8 @@ Content-Transfer-Encoding: 8bit
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
   - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175854
-base-commit: 61fe0555bcd961a4922c01bf4a35e7dc0bb04ecc
+GitHub: https://github.com/NixOS/nixpkgs/pull/175855
+base-commit: f4d4b16d71760bc6ad682fa1d935a66ea3a9388f
