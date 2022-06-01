@@ -1,39 +1,83 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python310Packages.pbr: 5.8.1 -> 5.9.0
-Date: Wed, 01 Jun 2022 19:10:10 +0000
-Message-ID: <175805.patch.a4a4d9b2c0f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python310Packages.libcst: 0.4.1 -> 0.4.3, drop inactive maintainer
+Date: Wed, 01 Jun 2022 19:10:11 +0000
+Message-ID: <175805.patch.92ea67132116@nixpkgs.nixlore.dev>
 In-Reply-To: <175805@nixpkgs.nixlore.dev>
 References: <175805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/a4a4d9b2c0f6707a2db26bb90f2bc7fac454f287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/92ea671321165b23fbb22a498e73e3fe73ba33b7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pbr/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../development/python-modules/libcst/default.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pbr/default.nix b/pkgs/development/python-modules/pbr/default.nix
-index 7a03226b4dde..7fb0574f75a0 100644
---- a/pkgs/development/python-modules/pbr/default.nix
-+++ b/pkgs/development/python-modules/pbr/default.nix
-@@ -7,13 +7,14 @@
+diff --git a/pkgs/development/python-modules/libcst/default.nix b/pkgs/development/python-modules/libcst/default.nix
+index ccd12e4aaae3..7d6c185d1cc2 100644
+--- a/pkgs/development/python-modules/libcst/default.nix
++++ b/pkgs/development/python-modules/libcst/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , buildPythonPackage
+-, dataclasses
+ , fetchFromGitHub
+ , hypothesis
+ , libiconv
+@@ -18,23 +17,23 @@
  
  buildPythonPackage rec {
-   pname = "pbr";
--  version = "5.8.1";
-+  version = "5.9.0";
+   pname = "libcst";
+-  version = "0.4.1";
++  version = "0.4.3";
+   format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-ZrxaNJEvQIuzklvyEjHLb1kgYme39j81A++GXBopLiU=";
-+    sha256 = "sha256-6Nyi9LQ1YO3vWIE5afUqVs7wIxRsu4kxYm24DmwcQwg=";
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "instagram";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-soAlt1KBpCn5JxM1b2LZ3vOpBn9HPGdbm+BBYbyEkfE=";
++    sha256 = "sha256-Lm62rVL5f+fu4KzOQMroM0Eu27l5v2dkGtRiIVPFNhg=";
    };
  
-+  # importlib-metadata could be added here if it wouldn't cause an infinite recursion
-   propagatedBuildInputs = [ setuptools ];
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     sourceRoot = "source/${cargoRoot}";
+     name = "${pname}-${version}";
+-    hash = "sha256:1rz1c0dv3f1h2m5hwdisl3rbqnmifbva4f0c4vygk7rh1q27l515";
++    hash = "sha256-i5BYYiILadKEPIJOaWdG1lZNSHfNQnwmc5j0D1jg/kc=";
+   };
  
-   # check in passthru.tests.pytest to escape infinite recursion with fixtures
+   cargoRoot = "native";
+@@ -56,15 +55,13 @@ buildPythonPackage rec {
+   buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
+ 
+   propagatedBuildInputs = [
+-    hypothesis
+     typing-extensions
+     typing-inspect
+     pyyaml
+-  ] ++ lib.optional (pythonOlder "3.7") [
+-    dataclasses
+   ];
+ 
+   checkInputs = [
++    hypothesis
+     pytestCheckHook
+   ];
+ 
+@@ -88,6 +85,6 @@ buildPythonPackage rec {
+     description = "Concrete Syntax Tree (CST) parser and serializer library for Python";
+     homepage = "https://github.com/Instagram/libcst";
+     license = with licenses; [ mit asl20 psfl ];
+-    maintainers = with maintainers; [ ruuda SuperSandro2000 ];
++    maintainers = with maintainers; [ SuperSandro2000 ];
+   };
+ }
