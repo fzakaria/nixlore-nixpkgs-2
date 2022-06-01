@@ -1,28 +1,45 @@
-From: "ursi" <ursi@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux: 3.2a > 3.3, add me as maintainer
-Date: Wed, 01 Jun 2022 19:47:06 +0000
-Message-ID: <175745.c1144064183@nixpkgs.nixlore.dev>
-In-Reply-To: <175745@nixpkgs.nixlore.dev>
-References: <175745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zfs-unstable: 2.1.4 -> unstable-2022-05-17
+Date: Wed, 01 Jun 2022 19:47:28 +0000
+Message-ID: <175809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175745#issuecomment-1144064183
-X-GitHub-Login: ursi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175809
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh, well your fork did not build on my machine because the patch didn't apply correctly.
-```
-error: builder for '/nix/store/58cj2y2jsq4xdlghdl8aa1iwvz8wk3cl-tmux-3.3.drv' failed with exit code 1;
-       last 8 log lines:
-       > unpacking sources
-       > unpacking source archive /nix/store/gq4glddn1qq7va5plv6f72jfzpvlcsjh-source
-       > source root is source
-       > patching sources
-       > applying patch /nix/store/7ia8skws8wr1ckscapj8hqdna1wp4p7f-d0a2683120ec5a33163a14b0e1b39d208745968f.patch
-       > patching file configure.ac
-       > Hunk #1 FAILED at 160.
-       > 1 out of 1 hunk FAILED -- saving rejects to file configure.ac.rej
-```
-tmux also did [say they applied it](https://github.com/tmux/tmux/pull/2755) fwiw
+###### Description of changes
+
+This specific ref has been tested by our fellow Arch users since 6 days ago: https://aur.archlinux.org/cgit/aur.git/commit/PKGBUILD?h=zfs-dkms&id=5795e0cebad4374cdcadf26355d62da80727c016
+
+I'm not sure if I'm allowed to do this, I only did it because I saw the comment over "rev".
+
+Of course, I'm still testing this, and it's probably better to wait for a stable version, but in nixpkgs-unstable time never stops.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175809
+base-commit: 5b906c698d1bebfddcfa7f77281695a1c99b85aa
