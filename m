@@ -1,17 +1,20 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gh-eco: init 0.1.0
-Date: Wed, 01 Jun 2022 09:39:05 +0000
-Message-ID: <175699.r991683220@nixpkgs.nixlore.dev>
-In-Reply-To: <175699@nixpkgs.nixlore.dev>
-References: <175699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] gnome.gnome-settings-daemon: 42.1 -> 42.2
+Date: Wed, 01 Jun 2022 09:41:38 +0000
+Message-ID: <175721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175699#pullrequestreview-991683220
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175721
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.05`, triggered by a label in #175686.
 
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175721
+base-commit: 03aeb6c8daceca6f35b693cc700a756a5bb97985
