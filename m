@@ -1,15 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sharno" <sharno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: needs networkmanager to avoid crash for some users
-Date: Mon, 02 May 2022 17:35:33 +0000
-Message-ID: <126381.c1115158994@nixpkgs.nixlore.dev>
-In-Reply-To: <126381@nixpkgs.nixlore.dev>
-References: <126381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.Gleam.gleam: init at 1.3.0
+Date: Wed, 01 Jun 2022 18:42:13 +0000
+Message-ID: <126329.c1144004613@nixpkgs.nixlore.dev>
+In-Reply-To: <126329@nixpkgs.nixlore.dev>
+References: <126329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126381#issuecomment-1115158994
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126329#issuecomment-1144004613
+X-GitHub-Login: sharno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assuming this is no longer an issue
+@OliverEvans96 
+Do you have time to address the reviews to finish this PR?
+Or shall I fork your repo and pick it up?
+
+The extension's latest version is now 2.0.0:
+https://marketplace.visualstudio.com/items?itemName=Gleam.gleam
