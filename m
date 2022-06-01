@@ -1,91 +1,214 @@
 From: "Thibault Gagnaux" <tgagnaux@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] libreoffice: add integration test and use `lib.fakeSha256`
-Date: Wed, 01 Jun 2022 08:43:40 +0000
-Message-ID: <175712.patch.6fa63ae9edbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] libreoffice: move darwin to separate libreoffice-darwin package
+Date: Wed, 01 Jun 2022 08:43:41 +0000
+Message-ID: <175712.patch.8db21d1368a4@nixpkgs.nixlore.dev>
 In-Reply-To: <175712@nixpkgs.nixlore.dev>
 References: <175712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175712/commits/6fa63ae9edbff637f9de099055674a60acd21b78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175712/commits/8db21d1368a48cf4779d7a56343187f7ec5c18af
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2fb0615a66d2d7bd4745aeec995645e7cb01411b)
+The linux and darwin derivations are completely different. Therefore, it
+makes more sense to treat them as two separate, independent derivations.
+
+(cherry picked from commit d4dd3f5f7e2f1df1e57f933504f942404e8eca9c)
 ---
- pkgs/applications/office/libreoffice/darwin/darwin.nix     | 7 +++----
- .../applications/office/libreoffice/darwin/update-test.nix | 5 ++++-
- .../office/libreoffice/darwin/update-utils.nix             | 5 +----
- 3 files changed, 8 insertions(+), 9 deletions(-)
+ .../office/libreoffice/darwin/darwin.nix      | 80 -------------------
+ .../office/libreoffice/darwin/default.nix     | 80 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  5 +-
+ 3 files changed, 82 insertions(+), 83 deletions(-)
+ delete mode 100644 pkgs/applications/office/libreoffice/darwin/darwin.nix
+ create mode 100644 pkgs/applications/office/libreoffice/darwin/default.nix
 
 diff --git a/pkgs/applications/office/libreoffice/darwin/darwin.nix b/pkgs/applications/office/libreoffice/darwin/darwin.nix
-index 1bb1b0fc5580..2228d6bbfe6f 100644
+deleted file mode 100644
+index 2228d6bbfe6f..000000000000
 --- a/pkgs/applications/office/libreoffice/darwin/darwin.nix
-+++ b/pkgs/applications/office/libreoffice/darwin/darwin.nix
-@@ -52,8 +52,7 @@ stdenvNoCC.mkDerivation {
-     let
-       inherit (import ./update-utils.nix { inherit lib; })
-         getLatestStableVersion
--        getSha256
--        nullHash;
-+        getSha256;
-       newVersion = getLatestStableVersion;
-       newAarch64Sha256 = getSha256 dist."aarch64-darwin".url version newVersion;
-       newX86_64Sha256 = getSha256 dist."x86_64-darwin".url version newVersion;
-@@ -65,9 +64,9 @@ stdenvNoCC.mkDerivation {
-         set -eou pipefail
- 
-         # reset version first so that both platforms are always updated and in sync
--        update-source-version libreoffice 0 ${nullHash} --system=aarch64-darwin
-+        update-source-version libreoffice 0 ${lib.fakeSha256} --system=aarch64-darwin
-         update-source-version libreoffice ${newVersion} ${newAarch64Sha256} --system=aarch64-darwin
--        update-source-version libreoffice 0 ${nullHash} --system=x86_64-darwin
-+        update-source-version libreoffice 0 ${lib.fakeSha256} --system=x86_64-darwin
-         update-source-version libreoffice ${newVersion} ${newX86_64Sha256} --system=x86_64-darwin
-       '';
- 
-diff --git a/pkgs/applications/office/libreoffice/darwin/update-test.nix b/pkgs/applications/office/libreoffice/darwin/update-test.nix
-index d77992263f3f..994a923c556d 100644
---- a/pkgs/applications/office/libreoffice/darwin/update-test.nix
-+++ b/pkgs/applications/office/libreoffice/darwin/update-test.nix
-@@ -4,7 +4,8 @@
- let
-   inherit (import ./update-utils.nix { inherit (pkgs) lib; })
-     extractLatestVersionFromHtml
--    extractSha256FromHtml;
-+    extractSha256FromHtml
-+    getLatestStableVersion;
- in
- nixt.mkSuite "LibreOffice Updater"
- {
-@@ -38,6 +39,8 @@ nixt.mkSuite "LibreOffice Updater"
-     in
-     "7.3.3" == actual;
- 
-+  "should extract latest stable version from website" = (builtins.compareVersions getLatestStableVersion "7.3.3") >= 0;
++++ /dev/null
+@@ -1,80 +0,0 @@
+-{ stdenvNoCC
+-, lib
+-, fetchurl
+-, undmg
+-, writeScript
+-}:
+-
+-let
+-  appName = "LibreOffice.app";
+-  scriptName = "soffice";
+-  version = "7.3.3";
+-  dist = {
+-    aarch64-darwin = rec {
+-      arch = "aarch64";
+-      archSuffix = arch;
+-      url = "https://download.documentfoundation.org/libreoffice/stable/${version}/mac/${arch}/LibreOffice_${version}_MacOS_${archSuffix}.dmg";
+-      sha256 = "50ed3deb8d9c987516e2687ebb865bca15486c69da79f1b6d74381e43f2ec863";
+-    };
+-
+-    x86_64-darwin = rec {
+-      arch = "x86_64";
+-      archSuffix = "x86-64";
+-      url = "https://download.documentfoundation.org/libreoffice/stable/${version}/mac/${arch}/LibreOffice_${version}_MacOS_${archSuffix}.dmg";
+-      sha256 = "fb2f9bb90eee34a22af3a2bf2854ef5b76098302b3c41d13d4f543f0d72b994f";
+-    };
+-  };
+-in
+-stdenvNoCC.mkDerivation {
+-  inherit version;
+-  pname = "libreoffice";
+-  src = fetchurl {
+-    inherit (dist.${stdenvNoCC.hostPlatform.system} or
+-      (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}")) url sha256;
+-  };
+-
+-  nativeBuildInputs = [ undmg ];
+-  sourceRoot = "${appName}";
+-
+-  installPhase = ''
+-    runHook preInstall
+-    mkdir -p $out/{Applications/${appName},bin}
+-    cp -R . $out/Applications/${appName}
+-    cat > $out/bin/${scriptName} << EOF
+-    #!${stdenvNoCC.shell}
+-    open -na $out/Applications/${appName} --args "$@"
+-    EOF
+-    chmod +x $out/bin/${scriptName}
+-    runHook postInstall
+-  '';
+-
+-  passthru.updateScript =
+-    let
+-      inherit (import ./update-utils.nix { inherit lib; })
+-        getLatestStableVersion
+-        getSha256;
+-      newVersion = getLatestStableVersion;
+-      newAarch64Sha256 = getSha256 dist."aarch64-darwin".url version newVersion;
+-      newX86_64Sha256 = getSha256 dist."x86_64-darwin".url version newVersion;
+-    in
+-    writeScript "update-libreoffice.sh"
+-      ''
+-        #!/usr/bin/env nix-shell
+-        #!nix-shell -i bash -p common-updater-scripts
+-        set -eou pipefail
+-
+-        # reset version first so that both platforms are always updated and in sync
+-        update-source-version libreoffice 0 ${lib.fakeSha256} --system=aarch64-darwin
+-        update-source-version libreoffice ${newVersion} ${newAarch64Sha256} --system=aarch64-darwin
+-        update-source-version libreoffice 0 ${lib.fakeSha256} --system=x86_64-darwin
+-        update-source-version libreoffice ${newVersion} ${newX86_64Sha256} --system=x86_64-darwin
+-      '';
+-
+-  meta = with lib; {
+-    description = "Comprehensive, professional-quality productivity suite, a variant of openoffice.org";
+-    homepage = "https://libreoffice.org/";
+-    license = licenses.lgpl3;
+-    maintainers = with maintainers; [ tricktron ];
+-    platforms = [ "aarch64-darwin" "x86_64-darwin" ];
+-  };
+-}
+diff --git a/pkgs/applications/office/libreoffice/darwin/default.nix b/pkgs/applications/office/libreoffice/darwin/default.nix
+new file mode 100644
+index 000000000000..2228d6bbfe6f
+--- /dev/null
++++ b/pkgs/applications/office/libreoffice/darwin/default.nix
+@@ -0,0 +1,80 @@
++{ stdenvNoCC
++, lib
++, fetchurl
++, undmg
++, writeScript
++}:
 +
-   "should extract sha256 from html" =
-     let
-       sha256Html = "50ed3deb8d9c987516e2687ebb865bca15486c69da79f1b6d74381e43f2ec863  LibreOffice_7.3.3_MacOS_aarch64.dmg\n";
-diff --git a/pkgs/applications/office/libreoffice/darwin/update-utils.nix b/pkgs/applications/office/libreoffice/darwin/update-utils.nix
-index 71d8417e6747..766e858e33e2 100644
---- a/pkgs/applications/office/libreoffice/darwin/update-utils.nix
-+++ b/pkgs/applications/office/libreoffice/darwin/update-utils.nix
-@@ -39,8 +39,6 @@ let
-   getSha256Url = dmgUrl: oldVersion: newVersion:
-     (builtins.replaceStrings [ oldVersion ] [ newVersion ] dmgUrl) + ".sha256";
++let
++  appName = "LibreOffice.app";
++  scriptName = "soffice";
++  version = "7.3.3";
++  dist = {
++    aarch64-darwin = rec {
++      arch = "aarch64";
++      archSuffix = arch;
++      url = "https://download.documentfoundation.org/libreoffice/stable/${version}/mac/${arch}/LibreOffice_${version}_MacOS_${archSuffix}.dmg";
++      sha256 = "50ed3deb8d9c987516e2687ebb865bca15486c69da79f1b6d74381e43f2ec863";
++    };
++
++    x86_64-darwin = rec {
++      arch = "x86_64";
++      archSuffix = "x86-64";
++      url = "https://download.documentfoundation.org/libreoffice/stable/${version}/mac/${arch}/LibreOffice_${version}_MacOS_${archSuffix}.dmg";
++      sha256 = "fb2f9bb90eee34a22af3a2bf2854ef5b76098302b3c41d13d4f543f0d72b994f";
++    };
++  };
++in
++stdenvNoCC.mkDerivation {
++  inherit version;
++  pname = "libreoffice";
++  src = fetchurl {
++    inherit (dist.${stdenvNoCC.hostPlatform.system} or
++      (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}")) url sha256;
++  };
++
++  nativeBuildInputs = [ undmg ];
++  sourceRoot = "${appName}";
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/{Applications/${appName},bin}
++    cp -R . $out/Applications/${appName}
++    cat > $out/bin/${scriptName} << EOF
++    #!${stdenvNoCC.shell}
++    open -na $out/Applications/${appName} --args "$@"
++    EOF
++    chmod +x $out/bin/${scriptName}
++    runHook postInstall
++  '';
++
++  passthru.updateScript =
++    let
++      inherit (import ./update-utils.nix { inherit lib; })
++        getLatestStableVersion
++        getSha256;
++      newVersion = getLatestStableVersion;
++      newAarch64Sha256 = getSha256 dist."aarch64-darwin".url version newVersion;
++      newX86_64Sha256 = getSha256 dist."x86_64-darwin".url version newVersion;
++    in
++    writeScript "update-libreoffice.sh"
++      ''
++        #!/usr/bin/env nix-shell
++        #!nix-shell -i bash -p common-updater-scripts
++        set -eou pipefail
++
++        # reset version first so that both platforms are always updated and in sync
++        update-source-version libreoffice 0 ${lib.fakeSha256} --system=aarch64-darwin
++        update-source-version libreoffice ${newVersion} ${newAarch64Sha256} --system=aarch64-darwin
++        update-source-version libreoffice 0 ${lib.fakeSha256} --system=x86_64-darwin
++        update-source-version libreoffice ${newVersion} ${newX86_64Sha256} --system=x86_64-darwin
++      '';
++
++  meta = with lib; {
++    description = "Comprehensive, professional-quality productivity suite, a variant of openoffice.org";
++    homepage = "https://libreoffice.org/";
++    license = licenses.lgpl3;
++    maintainers = with maintainers; [ tricktron ];
++    platforms = [ "aarch64-darwin" "x86_64-darwin" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bfb97a7db999..371af624a986 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27720,9 +27720,8 @@ with pkgs;
+     boost = boost175;
+   };
  
--  # nullHash :: String
--  nullHash = "0000000000000000000000000000000000000000000000000000000000000000";
- in
- {
-   inherit
-@@ -49,6 +47,5 @@ in
-     getLatestStableVersion
-     extractSha256FromHtml
-     getSha256
--    getSha256Url
--    nullHash;
-+    getSha256Url;
- }
+-  libreoffice = if stdenv.isDarwin
+-    then callPackage ../applications/office/libreoffice/darwin/darwin.nix {}
+-    else hiPrio libreoffice-still;
++  libreoffice-darwin = callPackage ../applications/office/libreoffice/darwin {};
++  libreoffice = hiPrio libreoffice-still;
+   libreoffice-unwrapped = (hiPrio libreoffice-still).libreoffice;
+ 
+   libreoffice-args = {
