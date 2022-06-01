@@ -1,83 +1,69 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python310Packages.libcst: 0.4.1 -> 0.4.3, drop inactive maintainer
-Date: Wed, 01 Jun 2022 19:10:11 +0000
-Message-ID: <175805.patch.92ea67132116@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python310Packages.cachecontrol: 0.12.10 -> 0.12.11
+Date: Wed, 01 Jun 2022 19:10:12 +0000
+Message-ID: <175805.patch.6944e6c445af@nixpkgs.nixlore.dev>
 In-Reply-To: <175805@nixpkgs.nixlore.dev>
 References: <175805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/92ea671321165b23fbb22a498e73e3fe73ba33b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/6944e6c445af28781abfe04016964998c6b4ea83
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/libcst/default.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ .../python-modules/cachecontrol/default.nix         | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libcst/default.nix b/pkgs/development/python-modules/libcst/default.nix
-index ccd12e4aaae3..7d6c185d1cc2 100644
---- a/pkgs/development/python-modules/libcst/default.nix
-+++ b/pkgs/development/python-modules/libcst/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , buildPythonPackage
--, dataclasses
- , fetchFromGitHub
- , hypothesis
- , libiconv
-@@ -18,23 +17,23 @@
+diff --git a/pkgs/development/python-modules/cachecontrol/default.nix b/pkgs/development/python-modules/cachecontrol/default.nix
+index bee126fbf167..529975f1080b 100644
+--- a/pkgs/development/python-modules/cachecontrol/default.nix
++++ b/pkgs/development/python-modules/cachecontrol/default.nix
+@@ -7,12 +7,13 @@
+ , msgpack
+ , pytestCheckHook
+ , pythonOlder
++, redis
+ , requests
+ }:
  
  buildPythonPackage rec {
-   pname = "libcst";
--  version = "0.4.1";
-+  version = "0.4.3";
-   format = "pyproject";
+   pname = "cachecontrol";
+-  version = "0.12.10";
++  version = "0.12.11";
+   format = "setuptools";
  
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "instagram";
+   disabled = pythonOlder "3.6";
+@@ -21,11 +22,10 @@ buildPythonPackage rec {
+     owner = "ionrock";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-soAlt1KBpCn5JxM1b2LZ3vOpBn9HPGdbm+BBYbyEkfE=";
-+    sha256 = "sha256-Lm62rVL5f+fu4KzOQMroM0Eu27l5v2dkGtRiIVPFNhg=";
+-    hash = "sha256-mgvL0q10UbPHY1H3tJprke5p8qNl3HNYoeLAERZTcTs=";
++    hash = "sha256-uUPIQz/n347Q9G7NDOGuB760B/KxOglUxiS/rYjt5Po=";
    };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     sourceRoot = "source/${cargoRoot}";
-     name = "${pname}-${version}";
--    hash = "sha256:1rz1c0dv3f1h2m5hwdisl3rbqnmifbva4f0c4vygk7rh1q27l515";
-+    hash = "sha256-i5BYYiILadKEPIJOaWdG1lZNSHfNQnwmc5j0D1jg/kc=";
-   };
- 
-   cargoRoot = "native";
-@@ -56,15 +55,13 @@ buildPythonPackage rec {
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
  
    propagatedBuildInputs = [
--    hypothesis
-     typing-extensions
-     typing-inspect
-     pyyaml
--  ] ++ lib.optional (pythonOlder "3.7") [
--    dataclasses
+-    lockfile
+     msgpack
+     requests
    ];
- 
-   checkInputs = [
-+    hypothesis
+@@ -34,12 +34,17 @@ buildPythonPackage rec {
+     cherrypy
+     mock
      pytestCheckHook
+-  ];
++  ] ++ passthru.optional-dependencies.filecache;
+ 
+   pythonImportsCheck = [
+     "cachecontrol"
    ];
  
-@@ -88,6 +85,6 @@ buildPythonPackage rec {
-     description = "Concrete Syntax Tree (CST) parser and serializer library for Python";
-     homepage = "https://github.com/Instagram/libcst";
-     license = with licenses; [ mit asl20 psfl ];
--    maintainers = with maintainers; [ ruuda SuperSandro2000 ];
-+    maintainers = with maintainers; [ SuperSandro2000 ];
-   };
- }
++  passthru.optional-dependencies = {
++    filecache = [ lockfile ];
++    redis = [ redis ];
++  };
++
+   meta = with lib; {
+     description = "Httplib2 caching for requests";
+     homepage = "https://github.com/ionrock/cachecontrol";
