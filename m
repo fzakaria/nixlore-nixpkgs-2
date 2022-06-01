@@ -1,50 +1,90 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python310Packages.pytest-localserver: 0.5.1.post0 -> 0.6.0
-Date: Wed, 01 Jun 2022 19:09:43 +0000
-Message-ID: <175805.patch.b19bb22dc700@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python310Packages.sopel: 7.1.8 -> 7.1.9
+Date: Wed, 01 Jun 2022 19:09:44 +0000
+Message-ID: <175805.patch.14f956459324@nixpkgs.nixlore.dev>
 In-Reply-To: <175805@nixpkgs.nixlore.dev>
 References: <175805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/b19bb22dc700b846255b3f26e18c3310ae0f8519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/14f956459324d7bd2c01dc506c26054ff4e2d5cf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-localserver/default.nix        | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../python-modules/sopel/default.nix          | 28 +++++++++++++------
+ 1 file changed, 19 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-localserver/default.nix b/pkgs/development/python-modules/pytest-localserver/default.nix
-index e3823c18d895..b64f3365dd6f 100644
---- a/pkgs/development/python-modules/pytest-localserver/default.nix
-+++ b/pkgs/development/python-modules/pytest-localserver/default.nix
-@@ -1,20 +1,25 @@
- { lib
-+, aiosmtpd
- , buildPythonPackage
- , fetchPypi
- , werkzeug
+diff --git a/pkgs/development/python-modules/sopel/default.nix b/pkgs/development/python-modules/sopel/default.nix
+index bbc3f8edbf2d..ac0a39363134 100644
+--- a/pkgs/development/python-modules/sopel/default.nix
++++ b/pkgs/development/python-modules/sopel/default.nix
+@@ -1,11 +1,15 @@
+-{ lib, buildPythonPackage, fetchPypi, isPyPy
++{ lib
++, buildPythonPackage
+ , dnspython
++, fetchPypi
+ , geoip2
+ , ipython
++, isPyPy
+ , praw
+ , pyenchant
+ , pygeoip
+ , pytestCheckHook
 +, pythonOlder
- }:
+ , pytz
+ , sqlalchemy
+ , xmltodict
+@@ -13,12 +17,14 @@
  
  buildPythonPackage rec {
-   pname = "pytest-localserver";
--  version = "0.5.1.post0";
-+  version = "0.6.0";
-   format = "setuptools";
- 
-+  disabled = pythonOlder "3.6";
+   pname = "sopel";
+-  version = "7.1.8";
+-  disabled = isPyPy;
++  version = "7.1.9";
++  format = "setuptools";
 +
++  disabled = isPyPy || pythonOlder "3.7";
+ 
    src = fetchPypi {
      inherit pname version;
--    sha256 = "5ec7f8e6534cf03887af2cb59e577f169ac0e8b2fd2c3e3409280035f386d407";
-+    sha256 = "sha256-3cR5q6lqfaDnocx9OjA+UFgtbVBYA+j2e4JyGPn+D2U=";
+-    sha256 = "sha256-zxb95GVcDrd3FG/k+0PLg+dVlMgQpf1ntG8jF/zpHH4=";
++    hash = "sha256-IJ+ovLQv6/UU1oepmUQjzaWBG3Rdd3xvui7FjK85Urs=";
    };
  
    propagatedBuildInputs = [
-+    aiosmtpd
-     werkzeug
+@@ -33,15 +39,17 @@ buildPythonPackage rec {
+     xmltodict
    ];
  
+-  # remove once https://github.com/sopel-irc/sopel/pull/1653 lands
++  checkInputs = [
++    pytestCheckHook
++  ];
++
+   postPatch = ''
+     substituteInPlace requirements.txt \
+       --replace "praw>=4.0.0,<6.0.0" "praw" \
+-      --replace "sqlalchemy<1.4" "sqlalchemy"
++      --replace "sqlalchemy<1.4" "sqlalchemy" \
++      --replace "xmltodict==0.12" "xmltodict>=0.12"
+   '';
+ 
+-  checkInputs = [ pytestCheckHook ];
+-
+   preCheck = ''
+     export TESTDIR=$(mktemp -d)
+     cp -R ./test $TESTDIR
+@@ -52,7 +60,9 @@ buildPythonPackage rec {
+     popd
+   '';
+ 
+-  pythonImportsCheck = [ "sopel" ];
++  pythonImportsCheck = [
++    "sopel"
++  ];
+ 
+   meta = with lib; {
+     description = "Simple and extensible IRC bot";
