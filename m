@@ -1,39 +1,61 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.dask-jobqueue: disable on older Python releases
-Date: Wed, 01 Jun 2022 11:24:54 +0000
-Message-ID: <175733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.dask-jobqueue: disable on older Python releases
+Date: Wed, 01 Jun 2022 11:24:55 +0000
+Message-ID: <175733.patch.213fce357f4a@nixpkgs.nixlore.dev>
+In-Reply-To: <175733@nixpkgs.nixlore.dev>
+References: <175733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175733/commits/213fce357f4a5fbd8b710d3ef9e8014e5ee71fe0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175733
-base-commit: 6ce8b62cae261bf47a952d640ad2de9417180cd9
+ .../python-modules/dask-jobqueue/default.nix       | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dask-jobqueue/default.nix b/pkgs/development/python-modules/dask-jobqueue/default.nix
+index 7b0dcaca25e3..430047cb790c 100644
+--- a/pkgs/development/python-modules/dask-jobqueue/default.nix
++++ b/pkgs/development/python-modules/dask-jobqueue/default.nix
+@@ -7,15 +7,19 @@
+ , fetchPypi
+ , pytest-asyncio
+ , pytestCheckHook
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "0.7.3";
+   pname = "dask-jobqueue";
++  version = "0.7.3";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "682d7cc0e6b319b6ab83a7a898680c12e9c77ddc77df380b40041290f55d4e79";
++    hash = "sha256-aC18wOazGbarg6eomGgMEunHfdx33zgLQAQSkPVdTnk=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -39,12 +43,14 @@ buildPythonPackage rec {
+     "test_security"
+   ];
+ 
+-  pythonImportsCheck = [ "dask_jobqueue" ];
++  pythonImportsCheck = [
++    "dask_jobqueue"
++  ];
+ 
+   meta = with lib; {
+     broken = stdenv.isDarwin;
+-    homepage = "https://github.com/dask/dask-jobqueue";
+     description = "Deploy Dask on job schedulers like PBS, SLURM, and SGE";
++    homepage = "https://github.com/dask/dask-jobqueue";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ costrouc ];
+   };
