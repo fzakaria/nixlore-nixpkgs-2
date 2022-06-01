@@ -1,69 +1,41 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdcat: 0.26.1 -> 0.27.1, remove inactive maintainer
-Date: Wed, 01 Jun 2022 17:51:41 +0000
-Message-ID: <175789.patch.f760cfb91c1d@nixpkgs.nixlore.dev>
-In-Reply-To: <175789@nixpkgs.nixlore.dev>
-References: <175789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libadwaita: 1.1.1 -> 1.1.2
+Date: Wed, 01 Jun 2022 17:52:10 +0000
+Message-ID: <175790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175789/commits/f760cfb91c1d134668899eb994eaaa049d8f8b4a
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175790
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/mdcat/default.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+###### Description of changes
+https://gitlab.gnome.org/GNOME/libadwaita/-/blob/1.1.2/NEWS
+https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.1.1...1.1.2
 
-diff --git a/pkgs/tools/text/mdcat/default.nix b/pkgs/tools/text/mdcat/default.nix
-index f6dcd72d7bf2..4fe156600c07 100644
---- a/pkgs/tools/text/mdcat/default.nix
-+++ b/pkgs/tools/text/mdcat/default.nix
-@@ -12,21 +12,21 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mdcat";
--  version = "0.26.1";
-+  version = "0.27.1";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "flausch";
-     repo = "mdcat";
-     rev = "mdcat-${version}";
--    sha256 = "sha256-vB49EwQltonR9Uw8RRMZTPR4WkcylnIqiE0/8+t2R1Q=";
-+    sha256 = "sha256-iWFWpUyg/VYI+AKFsJe/rOYco+680l/bIHX0qXfD3u0=";
-   };
- 
-   nativeBuildInputs = [ pkg-config asciidoctor installShellFiles ];
-   buildInputs = [ openssl ]
-     ++ lib.optional stdenv.isDarwin Security;
- 
--  cargoSha256 = "sha256-v52ob5l5HiiZZmo88D9/ldFi0170/BuPzgKIt9ctSgU=";
-+  cargoSha256 = "sha256-e/yupkCqWZZCfD8brVb2yD4pt3ExSfwCm2bmTyjRGpA=";
- 
-   checkInputs = [ ansi2html ];
-   # Skip tests that use the network and that include files.
-@@ -43,15 +43,16 @@ rustPlatform.buildRustPackage rec {
- 
-   postInstall = ''
-     installManPage $releaseDir/build/mdcat-*/out/mdcat.1
--    installShellCompletion --bash $releaseDir/build/mdcat-*/out/completions/mdcat.bash
--    installShellCompletion --fish $releaseDir/build/mdcat-*/out/completions/mdcat.fish
--    installShellCompletion --zsh $releaseDir/build/mdcat-*/out/completions/_mdcat
-+    installShellCompletion \
-+      --bash $releaseDir/build/mdcat-*/out/completions/mdcat.bash \
-+      --fish $releaseDir/build/mdcat-*/out/completions/mdcat.fish \
-+      --zsh $releaseDir/build/mdcat-*/out/completions/_mdcat
-   '';
- 
-   meta = with lib; {
-     description = "cat for markdown";
--    homepage = "https://github.com/lunaryorn/mdcat";
-+    homepage = "https://codeberg.org/flausch/mdcat";
-     license = with licenses; [ mpl20 ];
--    maintainers = with maintainers; [ davidtwco SuperSandro2000 ];
-+    maintainers = with maintainers; [ SuperSandro2000 ];
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175790
+base-commit: 12a7e46859964bf09f02f61ef3da8a1ccc50a00a
