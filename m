@@ -1,21 +1,27 @@
-From: "collinarnett" <collinarnett@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DNS does not work with Raspberri Pi as k3s agent
-Date: Wed, 01 Jun 2022 01:00:29 +0000
-Message-ID: <175513.c1142933774@nixpkgs.nixlore.dev>
-In-Reply-To: <175513@nixpkgs.nixlore.dev>
-References: <175513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] globalprotect-openconnect: 1.4.1 -> 1.4.5
+Date: Wed, 01 Jun 2022 01:30:02 +0000
+Message-ID: <175551.rc886248861@nixpkgs.nixlore.dev>
+In-Reply-To: <175551.rc886223355@nixpkgs.nixlore.dev>
+References: <175551@nixpkgs.nixlore.dev> <175551.rc886223355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175513#issuecomment-1142933774
-X-GitHub-Login: collinarnett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175551#discussion_r886248861
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you so much for getting back to me so quickly. 
+> diff --git a/pkgs/tools/networking/globalprotect-openconnect/default.nix b/pkgs/tools/networking/globalprotect-openconnect/default.nix
+> @@ -21,6 +21,12 @@ stdenv.mkDerivation rec {
+> [...]
+>      substituteInPlace GPService/gpservice.h \
+>        --replace /usr/local/bin/openconnect ${openconnect}/bin/openconnect;
+> +    substituteInPlace GPClient/settingsdialog.ui \
+> +      --replace /etc/gpservice/gp.conf $out/etc/gpservice/gp.conf;
+> +    substituteInPlace GPService/gpservice.cpp \
+> +      --replace /etc/gpservice/gp.conf $out/etc/gpservice/gp.conf;
+> +    substituteInPlace GPService/CMakeLists.txt \
+> +      --replace /etc/gpservice $out/etc/gpservice;
 
-I tried both of the suggestions you made and neither of them worked. Running without a firewall and running the busybox test with your configuration resulted in the same output, although I'm not sure If I should be running any additional commands other than `nixos-rebuild switch` in between changes.
-
-I had a look at:
-https://github.com/TUM-DSE/doctor-cluster-config/blob/master/modules/k3s/k3s-reset-node
-but I'm not sure if it's necessary to run that after any configuration change.
+Good question.  It looks like https://github.com/yuezk/GlobalProtect-openconnect/wiki/Configuration was introduced in `1.4.3`.  Probably this is something we should add support for in `nixos/modules/services/networking/globalprotect-vpn.nix`.  But, I don't think I would hold up this version bump for it, esp. since there are security fixes in here.
