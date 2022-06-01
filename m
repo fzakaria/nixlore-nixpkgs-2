@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.vulcan-api: 2.0.3 -> 2.1.1
-Date: Wed, 01 Jun 2022 14:03:29 +0000
-Message-ID: <171636.merged.1654092209@nixpkgs.nixlore.dev>
-In-Reply-To: <171636@nixpkgs.nixlore.dev>
-References: <171636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beancount-language-server: refactor -> 1.1.1
+Date: Wed, 01 Jun 2022 14:41:34 +0000
+Message-ID: <171766.merged.1654094494@nixpkgs.nixlore.dev>
+In-Reply-To: <171766@nixpkgs.nixlore.dev>
+References: <171766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171636
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171766
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87f1fc69189915ae694670c15dedc1f9999f5056.
+Merged into master as 5cd8add90d282c1048c2d0766902c7e27a64faf8.
