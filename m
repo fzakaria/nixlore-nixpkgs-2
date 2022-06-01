@@ -1,80 +1,64 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] python310Packages.cloudpickle: 2.0.0 -> 2.1.0
-Date: Wed, 01 Jun 2022 19:11:01 +0000
-Message-ID: <175805.patch.313d44af4357@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python310Packages.msgpack: 1.0.3 -> 1.0.4
+Date: Wed, 01 Jun 2022 19:11:02 +0000
+Message-ID: <175805.patch.5d96f579a500@nixpkgs.nixlore.dev>
 In-Reply-To: <175805@nixpkgs.nixlore.dev>
 References: <175805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/313d44af435714b147bbff9e23a2cc59c574d614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/5d96f579a5005f7dba08948ae0a7e99da1bdcd7a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cloudpickle/default.nix    | 40 ++++++++++++++-----
- 1 file changed, 29 insertions(+), 11 deletions(-)
+ .../python-modules/msgpack/default.nix         | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cloudpickle/default.nix b/pkgs/development/python-modules/cloudpickle/default.nix
-index 0e0debe93291..d33f4dbee358 100644
---- a/pkgs/development/python-modules/cloudpickle/default.nix
-+++ b/pkgs/development/python-modules/cloudpickle/default.nix
-@@ -1,28 +1,46 @@
--{ lib, buildPythonPackage, fetchPypi, isPy27, pytest, mock }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, psutil
-+, pytestCheckHook
+diff --git a/pkgs/development/python-modules/msgpack/default.nix b/pkgs/development/python-modules/msgpack/default.nix
+index 805d347389c0..aa413190d4da 100644
+--- a/pkgs/development/python-modules/msgpack/default.nix
++++ b/pkgs/development/python-modules/msgpack/default.nix
+@@ -2,27 +2,37 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pytestCheckHook
 +, pythonOlder
-+}:
+ , setuptools
+ }:
  
  buildPythonPackage rec {
-   pname = "cloudpickle";
--  version = "2.0.0";
--  disabled = isPy27; # abandoned upstream
-+  version = "2.1.0";
+   pname = "msgpack";
+-  version = "1.0.3";
++  version = "1.0.4";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "5cd02f3b417a783ba84a4ec3e290ff7929009fe51f6405423cfccfadd43ba4a4";
-+    hash = "sha256-uyM+h2pYSR2VkKZ2+Tx6VHOgj3R9Wrnff5zlZLPnk44=";
+-    sha256 = "51fdc7fb93615286428ee7758cecc2f374d5ff363bdd884c7ea622a7a327a81e";
++    hash = "sha256-9dhpwY8DAgLrQS8Iso0q/upVPWYTruieIA16yn7wH18=";
    };
  
--  buildInputs = [ pytest mock ];
+   nativeBuildInputs = [
+     setuptools
+   ];
+ 
+-  checkInputs = [ pytestCheckHook ];
 +  checkInputs = [
-+    psutil
 +    pytestCheckHook
 +  ];
 +
 +  pythonImportsCheck = [
-+    "cloudpickle"
++    "msgpack"
 +  ];
  
--  # See README for tests invocation
--  checkPhase = ''
--    PYTHONPATH=$PYTHONPATH:'.:tests' py.test
--  '';
-+  disabledTestPaths = [
-+    # ModuleNotFoundError: No module named '_cloudpickle_testpkg'
-+    "tests/cloudpickle_test.py"
-+  ];
- 
--  # TypeError: cannot serialize '_io.FileIO' object
--  doCheck = false;
-+  disabledTests = [
-+    # TypeError: cannot pickle 'EncodedFile' object
-+    "test_pickling_special_file_handles"
-+  ];
- 
-   meta = with lib; {
-     description = "Extended pickling support for Python objects";
-     homepage = "https://github.com/cloudpipe/cloudpickle";
-     license = with licenses; [ bsd3 ];
-+    maintainers = with maintainers; [ ];
-   };
- }
+   meta = with lib;  {
++    description = "MessagePack serializer implementation";
+     homepage = "https://github.com/msgpack/msgpack-python";
+-    description = "MessagePack serializer implementation for Python";
+     changelog = "https://github.com/msgpack/msgpack-python/blob/master/ChangeLog.rst";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ SuperSandro2000 ];
