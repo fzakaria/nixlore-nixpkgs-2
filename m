@@ -1,27 +1,19 @@
-From: "jmgilman" <jmgilman@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conform: init at 0.1.0-alpha.25
-Date: Wed, 01 Jun 2022 17:03:50 +0000
-Message-ID: <175771.rc887040487@nixpkgs.nixlore.dev>
-In-Reply-To: <175771.rc887024150@nixpkgs.nixlore.dev>
-References: <175771@nixpkgs.nixlore.dev> <175771.rc887024150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-nest-sdm: 1.9.0 -> 2.0.0
+Date: Wed, 01 Jun 2022 17:04:28 +0000
+Message-ID: <175636.r992317433@nixpkgs.nixlore.dev>
+In-Reply-To: <175636@nixpkgs.nixlore.dev>
+References: <175636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175771#discussion_r887040487
-X-GitHub-Login: jmgilman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175636#pullrequestreview-992317433
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/conform/default.nix b/pkgs/applications/version-management/git-and-tools/conform/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    owner = "siderolabs";
-> +    repo = "conform";
-> +    sha256 = "sha256-WgWgigpqPoEBY4tLjbzK02WFwrCWPGQWJ5eakLv5IWw=";
-> +  };
-> +
-> +  vendorSha256 = "sha256-Oigt7tAK4jhBQtfG1wdLHqi11NWu6uJn5fmuqTmR76E=";
-> +
-> +  doCheck = false;
+Approved.
 
-This was my fault. When I first looked I didn't see any tests.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
