@@ -1,43 +1,64 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] MACS2: mark broken
-Date: Wed, 01 Jun 2022 19:10:40 +0000
-Message-ID: <175805.patch.0f14467d4444@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python310Packages.jsonschema: 4.5.1 -> 4.6.0
+Date: Wed, 01 Jun 2022 19:10:41 +0000
+Message-ID: <175805.patch.e460b285e60c@nixpkgs.nixlore.dev>
 In-Reply-To: <175805@nixpkgs.nixlore.dev>
 References: <175805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/0f14467d4444db0fbf0de2dc0c1fdd4ee7aa64f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/e460b285e60c7884413c41ea483c5e466bf2f73a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/biology/MACS2/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../python-modules/jsonschema/default.nix            | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/science/biology/MACS2/default.nix b/pkgs/applications/science/biology/MACS2/default.nix
-index cc398608ce52..868479c48e55 100644
---- a/pkgs/applications/science/biology/MACS2/default.nix
-+++ b/pkgs/applications/science/biology/MACS2/default.nix
-@@ -9,6 +9,12 @@ python3.pkgs.buildPythonPackage rec {
-     sha256 = "1rcxj943kgzs746f5jrb72x1cp4v50rk3qmad0m99a02vndscb5d";
+diff --git a/pkgs/development/python-modules/jsonschema/default.nix b/pkgs/development/python-modules/jsonschema/default.nix
+index 202e047dd8ee..e90ea39132f6 100644
+--- a/pkgs/development/python-modules/jsonschema/default.nix
++++ b/pkgs/development/python-modules/jsonschema/default.nix
+@@ -2,35 +2,35 @@
+ , attrs
+ , buildPythonPackage
+ , fetchPypi
++, hatch-vcs
++, hatchling
+ , importlib-metadata
+ , importlib-resources
+ , pyrsistent
+ , pythonOlder
+-, setuptools-scm
+ , twisted
+ , typing-extensions
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "jsonschema";
+-  version = "4.5.1";
++  version = "4.6.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-fG2IJhk0DDNHob9zFeFH5tPa5DkDOuY4PWrLkIwQHfw=";
++    sha256 = "sha256-nWOXukpsC/AwBzYFf2SePhLsvAfT6BoNrLct5OmAGVc=";
    };
  
-+  postPatch = ''
-+    # remove version check which breaks on 3.10
-+    substituteInPlace setup.py \
-+      --replace 'if float(sys.version[:3])<3.6:' 'if False:'
-+  '';
-+
-   propagatedBuildInputs = with python3.pkgs; [ numpy ];
+   postPatch = ''
+     patchShebangs json/bin/jsonschema_suite
+   '';
  
-   # To prevent ERROR: diffpeak_cmd (unittest.loader._FailedTest) for obsolete
-@@ -21,5 +27,7 @@ python3.pkgs.buildPythonPackage rec {
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ gschwartz ];
-     platforms = platforms.linux;
-+    # error: ‘PyThreadState’ {aka ‘struct _ts’} has no member named ‘use_tracing’; did you mean ‘tracing’?
-+    broken = true;
-   };
- }
+-  SETUPTOOLS_SCM_PRETEND_VERSION = version;
+-
+   nativeBuildInputs = [
+-    setuptools-scm
++    hatch-vcs
++    hatchling
+   ];
+ 
+   propagatedBuildInputs = [
