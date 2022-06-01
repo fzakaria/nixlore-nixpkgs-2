@@ -1,15 +1,15 @@
-From: "MarekPasnikowski" <MarekPasnikowski@users.noreply.github.com>
+From: "m1-s" <m1-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bisected Regression: XWayland Broken
-Date: Tue, 31 May 2022 14:25:38 +0000
-Message-ID: <171320.c1142207554@nixpkgs.nixlore.dev>
-In-Reply-To: <171320@nixpkgs.nixlore.dev>
-References: <171320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-driver: Typecheck TestScript
+Date: Wed, 01 Jun 2022 11:08:49 +0000
+Message-ID: <171280.c1143463791@nixpkgs.nixlore.dev>
+In-Reply-To: <171280@nixpkgs.nixlore.dev>
+References: <171280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171320#issuecomment-1142207554
-X-GitHub-Login: MarekPasnikowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171280#issuecomment-1143463791
+X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`evdi` is not listed in my `/proc/modules` .
+@ofborg test nat.firewall networking.scripted.link installer.simpleProvided installer.separateBootFat networking.scripted.virtual printing keymap.azerty keymap.dvorak-programmer boot-stage1 installer.swraid keymap.neo nfs4.simple i3wm udisks2 networking.networkd.loopback containers-ip ecryptfs login installer.simpleLabels php.httpd zfs.installer predictable-interface-names.unpredictable predictable-interface-names.unpredictableNetworkd mutableUsers
