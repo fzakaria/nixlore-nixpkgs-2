@@ -1,61 +1,40 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bootstrap-tools in libidn2's closure
-Date: Wed, 01 Jun 2022 05:35:06 +0000
-Message-ID: <175693@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boost: 1.77.0 -> 1.79.0
+Date: Wed, 01 Jun 2022 05:50:04 +0000
+Message-ID: <175694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175693
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175694
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-libidn2 package has the bootstrap-tools package in it's closure for some reason.
-```bash
-$ nix why-depends /nix/store/c56lvnhbyb9pf5p7c7qfj7ki8b3r0dqv-netdata-1.32.1 /nix/store/p4s4jf7aq6v6z9iazll1aiqwb34aqxq9-bootstrap-tools
-/nix/store/c56lvnhbyb9pf5p7c7qfj7ki8b3r0dqv-netdata-1.32.1
-└───/nix/store/rdsmqcan6ws916mkqcqx92qdj0514680-libidn2-2.3.2-dev
-    └───/nix/store/82jnccxb8djlhgzwb87d3jk01awaw9kb-libidn2-2.3.2-bin
-        └───/nix/store/p4s4jf7aq6v6z9iazll1aiqwb34aqxq9-bootstrap-tools
-```
-```bash
-$ nix path-info -shr /nix/store/c56lvnhbyb9pf5p7c7qfj7ki8b3r0dqv-netdata-1.32.1 | LC_ALL=C sort -k2 -hr | head
-/nix/store/p4s4jf7aq6v6z9iazll1aiqwb34aqxq9-bootstrap-tools                      126.5M
-/nix/store/hpppiam2slc5x9jbf7g67051bygf0bzi-perl-5.34.1                           52.9M
-/nix/store/c56lvnhbyb9pf5p7c7qfj7ki8b3r0dqv-netdata-1.32.1                        31.1M
-/nix/store/lyl6nysc3i3aqhj6shizjgj0ibnf1pvg-glibc-2.34-210                        29.2M
-/nix/store/c2785a9h9138impj7wjk16g6md0wg2p1-netdata-go.d.plugin-0.31.0            27.6M
-/nix/store/j3jkxwyidvqyzm6pfsscgga9rzqqh9yk-freeipmi-1.6.9                        13.8M
-/nix/store/d86ic2p5ym09zrh8h06px677bifah21s-file-5.41                              7.2M
-/nix/store/g9x3cm8wdmpm86pyiff6arx8skmdwkn7-gcc-11.3.0-lib                         6.1M
-/nix/store/8jj82lv4a1wd2vlvf0ppk3vxnqg619j8-util-linux-minimal-2.37.4-bin          6.1M
-/nix/store/sysqj1krpfqw1mjph9x7i5sniw07rn24-shadow-4.11.1                          4.0M
-```
-### Expected behavior
-No bootstrap-tools in system closure unless really needed.
+###### Motivation for this change
+This helps with #175805 because 1.77.0 doesn't support Python 3.10.
 
-### Additional context
-Something happened with libidn2 between 437e1f69be786bfbd06a611530bbd2fac6af1d35 and 500a8ffd96962c672a08ba39e6a783234d907591.
+###### Things done
 
-https://hydra.nixos.org/build/111559400#tabs-details
-https://hydra.nixos.org/build/112044947#tabs-details
-
-### Notify maintainers
-
-@fpletz
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-> nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.41, NixOS, 22.11 (Raccoon), 22.11.20220526.83658b2`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - nixpkgs: `/nix/store/ny7x54058ki7k1d3ny0jx5h6kw926mxv-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/175693
+GitHub: https://github.com/NixOS/nixpkgs/pull/175694
+base-commit: 1af612e8559393f4564784d567f9743fdef15797
