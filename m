@@ -1,96 +1,82 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/19] python310Packages.eth-abi: init at 3.0.0
-Date: Wed, 01 Jun 2022 17:50:05 +0000
-Message-ID: <175788.patch.2de83832fbe2@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/19] python310Packages.py-ecc: init at 6.0.0
+Date: Wed, 01 Jun 2022 17:50:06 +0000
+Message-ID: <175788.patch.07a12b703f6f@nixpkgs.nixlore.dev>
 In-Reply-To: <175788@nixpkgs.nixlore.dev>
 References: <175788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175788/commits/2de83832fbe2b314d9c9019d46c4a5542e3f154c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175788/commits/07a12b703f6f1fed814ad48d4c3b890ef696673e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/eth-abi/default.nix        | 57 +++++++++++++++++++
+ .../python-modules/py-ecc/default.nix         | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/eth-abi/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/py-ecc/default.nix
 
-diff --git a/pkgs/development/python-modules/eth-abi/default.nix b/pkgs/development/python-modules/eth-abi/default.nix
+diff --git a/pkgs/development/python-modules/py-ecc/default.nix b/pkgs/development/python-modules/py-ecc/default.nix
 new file mode 100644
-index 000000000000..1e81450764f0
+index 000000000000..8060ab45cae1
 --- /dev/null
-+++ b/pkgs/development/python-modules/eth-abi/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/py-ecc/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, eth-hash
++, cached-property
 +, eth-typing
 +, eth-utils
-+, hypothesis
-+, parsimonious
++, mypy-extensions
 +, pytestCheckHook
 +, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "eth-abi";
-+  version = "3.0.0";
-+  disabled = pythonOlder "3.7";
++  pname = "py-ecc";
++  version = "6.0.0";
++  disabled = pythonOlder "3.6";
 +
 +  src = fetchFromGitHub {
 +    owner = "ethereum";
-+    repo = "eth-abi";
++    repo = "py_ecc";
 +    rev = "v${version}";
-+    sha256 = "sha256-qiuyGVOy+n8l3jSqwMGnBXcDrOxIiJ0lNP4lq/EQEhU=";
++    sha256 = "sha256-638otYA3e/Ld4mcM69yrqHQnGoK/Sfl/UA9FWnjgO/U=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "parsimonious>=0.8.0,<0.9.0" "parsimonious"
-+  '';
-+
 +  propagatedBuildInputs = [
++    cached-property
 +    eth-typing
 +    eth-utils
-+    parsimonious
++    mypy-extensions
 +  ];
 +
 +  checkInputs = [
-+    hypothesis
 +    pytestCheckHook
-+  ] ++ eth-hash.optional-dependencies.pycryptodome;
-+
-+  disabledTests = [
-+    # boolean list representation changed
-+    "test_get_abi_strategy_returns_certain_strategies_for_known_type_strings"
-+    # hypothesis.errors.Flaky
-+    "test_has_arrlist_has_expected_behavior_for_parsable_types"
-+    "test_is_base_tuple_has_expected_behavior_for_parsable_types"
 +  ];
 +
-+  pythonImportsCheck = [ "eth_abi" ];
++  pythonImportsCheck = [ "py_ecc" ];
 +
 +  meta = with lib; {
-+    description = "Ethereum ABI utilities";
-+    homepage = "https://github.com/ethereum/eth-abi";
++    description = "ECC pairing and bn_128 and bls12_381 curve operations";
++    homepage = "https://github.com/ethereum/py_ecc";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 71c3b284e9ba..1e1cf19c8f56 100644
+index 1e1cf19c8f56..6822d01d4f94 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2803,6 +2803,8 @@ in {
+@@ -5933,6 +5933,8 @@ in {
  
-   etesync = callPackage ../development/python-modules/etesync { };
+   py-deprecate = callPackage ../development/python-modules/py-deprecate { };
  
-+  eth-abi = callPackage ../development/python-modules/eth-abi { };
++  py-ecc = callPackage ../development/python-modules/py-ecc { };
 +
-   eth-hash = callPackage ../development/python-modules/eth-hash { };
+   py-eth-sig-utils = callPackage ../development/python-modules/py-eth-sig-utils { };
  
-   eth-typing = callPackage ../development/python-modules/eth-typing { };
+   nwdiag = callPackage ../development/python-modules/nwdiag { };
