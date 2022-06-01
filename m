@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: 2.36.2 -> 2.36.3
-Date: Wed, 01 Jun 2022 16:54:57 +0000
-Message-ID: <175722.c1143873998@nixpkgs.nixlore.dev>
-In-Reply-To: <175722@nixpkgs.nixlore.dev>
-References: <175722@nixpkgs.nixlore.dev>
+Subject: Re: kernel-modules: inconsistent kernel versions: 5.15.z for 5.18.z
+Date: Wed, 01 Jun 2022 16:55:47 +0000
+Message-ID: <175776.c1143874834@nixpkgs.nixlore.dev>
+In-Reply-To: <175776@nixpkgs.nixlore.dev>
+References: <175776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175722#issuecomment-1143873998
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175776#issuecomment-1143874834
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #175782 for `release-22.05`.
+Bisected to 8dcba104aa3, though content looks fine so the root cause might be from somewhere else. (Reverting that commit does allow me to do a nixos-rebuild)
