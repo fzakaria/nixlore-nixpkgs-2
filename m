@@ -1,26 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] home-assistant: 2022.5.5 -> 2022.6.0
-Date: Wed, 01 Jun 2022 20:30:01 +0000
-Message-ID: <175759.rc887271645@nixpkgs.nixlore.dev>
-In-Reply-To: <175759.patch.654ae85a585b@nixpkgs.nixlore.dev>
-References: <175759@nixpkgs.nixlore.dev> <175759.patch.654ae85a585b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.bite-parser: 0.1.1 -> 0.1.2
+Date: Wed, 01 Jun 2022 20:30:26 +0000
+Message-ID: <175726.c1144104513@nixpkgs.nixlore.dev>
+In-Reply-To: <175726@nixpkgs.nixlore.dev>
+References: <175726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175759#discussion_r887271645
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175726#issuecomment-1144104513
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-> @@ -3103,6 +3137,9 @@
->        aioftp
->        ha-ffmpeg
->      ];
-> +    "yolink" = ps: with ps; [
-> +      aiohttp-cors
-> +    ]; # missing inputs: yolink-api
-
-#175834
-
-Last one for today.
+waiting for https://github.com/jgosmann/dmarc-metrics-exporter/issues/24
