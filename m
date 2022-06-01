@@ -1,48 +1,39 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sile: Add passthru, and change some pre/post hooks.
-Date: Wed, 01 Jun 2022 13:54:07 +0000
-Message-ID: <175749.patch.af0278308ae5@nixpkgs.nixlore.dev>
-In-Reply-To: <175749@nixpkgs.nixlore.dev>
-References: <175749@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/18] vscode-extensions: add/update many extensions
+Date: Wed, 01 Jun 2022 13:55:38 +0000
+Message-ID: <175750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175749/commits/af0278308ae5ec73e17d4e7778f0af461f5b624a
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175750
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/sile/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Init:
 
-diff --git a/pkgs/tools/typesetting/sile/default.nix b/pkgs/tools/typesetting/sile/default.nix
-index 4ab4ae7c0f2e..565b0345e50a 100644
---- a/pkgs/tools/typesetting/sile/default.nix
-+++ b/pkgs/tools/typesetting/sile/default.nix
-@@ -59,19 +59,23 @@ stdenv.mkDerivation rec {
-     makeWrapper
-   ];
-   buildInputs = [
-+    luaEnv
-     harfbuzz
-     icu
-     fontconfig
-     libiconv
--    luaEnv
-   ]
-   ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.AppKit
-   ;
-   checkInputs = [
-     poppler_utils
-   ];
-+  passthru = {
-+    # So it will be easier to inspect this environment, in comparison to others
-+    inherit luaEnv;
-+  };
- 
--  preConfigure = ''
-+  postPatch = ''
-     patchShebangs build-aux/*.sh
-   '' + lib.optionalString stdenv.isDarwin ''
-     sed -i -e 's|@import AppKit;|#import <AppKit/AppKit.h>|' src/macfonts.m
+* vscode-extensions.attilabuti.brainfuck-syntax: init 0.0.1
+* vscode-extensions.badochov.ocaml-formatter: init 1.14.0
+* vscode-extensions.gencer.html-slim-scss-css-class-completion: init 1.7.8
+* vscode-extensions.gitlab.gitlab-workflow: init 3.44.2
+* vscode-extensions.irongeek.vscode-env: init 0.1.0
+* vscode-extensions.phoenixframework.phoenix: init 0.1.1
+* vscode-extensions.prisma.prisma: init 3.14.0
+* vscode-extensions.stefanjarina.vscode-eex-snippets: init 0.0.8
+* vscode-extensions.theangryepicbanana.language-pascal: init 0.1.6
+
+Update
+
+* vscode-extensions.christian-kohler.path-intellisense: 2.6.1 -> 2.8.0
+* vscode-extensions.donjayamanne.githistory: 0.6.14 -> 0.6.19
+* vscode-extensions.file-icons.file-icons: 1.0.28 -> 1.0.29
+* vscode-extensions.golang.go: 0.25.1 -> 0.31.1
+* vscode-extensions.jnoortheen.nix-ide: 0.1.19 -> 0.1.20
+* vscode-extensions.redhat.vscode-yaml: 1.5.1 -> 1.7.0
+* vscode-extensions.chenglou92.rescript-vscode: 1.1.3 -> 1.3.0
+* vscode-extensions.timonwong.shellcheck: 0.18.4 -> 0.19.3
+* vscode-extensions.usernamehw.errorlens: 3.4.1 -> 3.5.1
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175750
+base-commit: e4045585586320ba8e75246d9801e18c9295faee
