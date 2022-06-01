@@ -1,62 +1,36 @@
-From: "Sarah" <cid+git@cid-chan.moe>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vapoursynth: add to pythonPackages
-Date: Wed, 01 Jun 2022 16:04:14 +0000
-Message-ID: <175770.patch.b42a145b748a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update pkgs/development/python-modules/vapoursynth/default.nix
+Date: Wed, 01 Jun 2022 16:04:15 +0000
+Message-ID: <175770.patch.36431ec1c5df@nixpkgs.nixlore.dev>
 In-Reply-To: <175770@nixpkgs.nixlore.dev>
 References: <175770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175770/commits/b42a145b748a4a85cf7e52f78df0e9b609a77bdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175770/commits/36431ec1c5df6f201007ea070d38b3759a1a4763
 X-GitHub-Login: cid-chan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows it to be used in CI contexts.
 ---
- .../python-modules/vapoursynth/default.nix    | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/vapoursynth/default.nix
+ pkgs/development/python-modules/vapoursynth/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/vapoursynth/default.nix b/pkgs/development/python-modules/vapoursynth/default.nix
-new file mode 100644
-index 000000000000..30c85cdc9c51
---- /dev/null
+index 30c85cdc9c51..bfd5e1ca8b2b 100644
+--- a/pkgs/development/python-modules/vapoursynth/default.nix
 +++ b/pkgs/development/python-modules/vapoursynth/default.nix
-@@ -0,0 +1,20 @@
-+{ vapoursynth, cython, buildPythonPackage, python }:
-+
-+buildPythonPackage {
-+  pname = "vapoursynth";
-+
-+  inherit (vapoursynth) src version;
-+  nativeBuildInputs = [
-+    cython
-+  ];
-+  buildInputs = [
-+    vapoursynth
-+  ];
-+
-+  checkPhase = ''
-+    ${python.interpreter} -m unittest discover -s $src/test -p "*test.py"
-+  '';
-+
-+  inherit (vapoursynth) meta;
-+}
-+
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 924884839151..11a2b7f578e4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10882,6 +10882,10 @@ in {
+@@ -3,10 +3,12 @@
+ buildPythonPackage {
+   pname = "vapoursynth";
  
-   vallox-websocket-api = callPackage ../development/python-modules/vallox-websocket-api { };
- 
-+  vapoursynth = callPackage ../development/python-modules/vapoursynth {
-+    inherit (pkgs) vapoursynth;
-+  };
+-  inherit (vapoursynth) src version;
++  inherit (vapoursynth) version src;
 +
-   variants = callPackage ../development/python-modules/variants { };
- 
-   varint = callPackage ../development/python-modules/varint { };
+   nativeBuildInputs = [
+     cython
+   ];
++
+   buildInputs = [
+     vapoursynth
+   ];
