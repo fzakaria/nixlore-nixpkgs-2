@@ -1,40 +1,55 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_051/100]_python3Packages.osmnx:_1.1.2_=E2=86=92_1.2.0?=
-Date: Wed, 01 Jun 2022 19:10:18 +0000
-Message-ID: <175805.patch.00f527c9233c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_052/100]_python3Packages.networkx:_2.7.1_=E2=86=92_2.8.2?=
+Date: Wed, 01 Jun 2022 19:10:19 +0000
+Message-ID: <175805.patch.a972e002a8cb@nixpkgs.nixlore.dev>
 In-Reply-To: <175805@nixpkgs.nixlore.dev>
 References: <175805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/00f527c9233ca5e006bcc05274820cf69ccb6795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805/commits/a972e002a8cb43582756d246bc8268b84710ccee
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/osmnx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/python-modules/networkx/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/osmnx/default.nix b/pkgs/development/python-modules/osmnx/default.nix
-index 75a2ce44630b..4442d2ddee01 100755
---- a/pkgs/development/python-modules/osmnx/default.nix
-+++ b/pkgs/development/python-modules/osmnx/default.nix
-@@ -3,14 +3,14 @@
+diff --git a/pkgs/development/python-modules/networkx/default.nix b/pkgs/development/python-modules/networkx/default.nix
+index 140eb9bb24c9..3fb08348c7ff 100644
+--- a/pkgs/development/python-modules/networkx/default.nix
++++ b/pkgs/development/python-modules/networkx/default.nix
+@@ -2,26 +2,25 @@
+ , buildPythonPackage
+ , fetchPypi
+ , nose
+-, pytest
++, pytestCheckHook
+ , decorator
+ , setuptools
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
-   pname = "osmnx";
--  version = "1.1.2";
--  disabled = pythonOlder "3.6";
-+  version = "1.2.0";
+   pname = "networkx";
+   # upgrade may break sage, please test the sage build or ping @timokau on upgrade
+-  version = "2.7.1";
++  version = "2.8.2";
 +  disabled = pythonOlder "3.8";
  
-   src = fetchFromGitHub {
-     owner  = "gboeing";
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "sha256-qrTAXZFm88elMrVjvGwfdNwTA/PRdCOHFqpcgoKVGNk=";
-+    sha256 = "sha256-HfgMmPEiKstMXV0rtul8QLxB1FY32Ws7IEonBB+qZOc=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-0RlLp1Pl7tB83s0dI8XNejx3IJm9jb0v6jZniM9N57o=";
++    sha256 = "sha256-rpnJsNNeW0pizxz+oB5bNjPY0C9KDq1paFtufeW4Xqs=";
    };
  
-   propagatedBuildInputs = [ geopandas matplotlib networkx numpy pandas requests Rtree shapely folium scikit-learn scipy gdal rasterio ];
+   propagatedBuildInputs = [ decorator setuptools ];
+-  checkInputs = [ nose pytest];
+-  checkPhase = ''
+-    pytest
+-  '';
++  checkInputs = [ nose pytestCheckHook ];
+ 
+   meta = {
+     homepage = "https://networkx.github.io/";
