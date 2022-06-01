@@ -1,30 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: broken = stdenv.isDarwin -> stdenv.isDarwin && stdenv.isx86_64
-Date: Wed, 01 Jun 2022 04:33:27 +0000
-Message-ID: <175653.rc886309729@nixpkgs.nixlore.dev>
-In-Reply-To: <175653.patch.ab67a02a10df@nixpkgs.nixlore.dev>
-References: <175653@nixpkgs.nixlore.dev> <175653.patch.ab67a02a10df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger: fix Python 3.10 module build
+Date: Wed, 01 Jun 2022 04:36:36 +0000
+Message-ID: <175665.rc886310830@nixpkgs.nixlore.dev>
+In-Reply-To: <175665.rc886307946@nixpkgs.nixlore.dev>
+References: <175665@nixpkgs.nixlore.dev> <175665.rc886307946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175653#discussion_r886309729
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175665#discussion_r886310830
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-> @@ -33,7 +33,7 @@ buildGoModule rec {
+> diff --git a/pkgs/applications/office/ledger/default.nix b/pkgs/applications/office/ledger/default.nix
+> @@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
 >    '';
 >  
 >    meta = with lib; {
-> -    broken = stdenv.isDarwin;
-> +    broken = stdenv.isDarwin && stdenv.isx86_64;
+> -    broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
+> +    broken = stdenv.isLinux && stdenv.isAarch64;
 
-It will still be nice to document why this is broken :smile_cat: 
-
-```suggestion
-    # TODO: Remove once nixpkgs uses macOS SDK 10.14+ for x86_64-darwin
-    # Undefined symbols for architecture x86_64: "_SecTrustEvaluateWithError"
-    # https://github.com/NixOS/nixpkgs/issues/101229
-    broken = stdenv.isDarwin && stdenv.isx86_64;
-```
+Sure. I don’t currently have access to an aarch64-linux machine, so I had no way of testing. I pushed a change that removes `broken` altogether.
