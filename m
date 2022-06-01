@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] home-assistant: 2022.5.5 -> 2022.6.0
-Date: Wed, 01 Jun 2022 20:14:50 +0000
-Message-ID: <175759.rc887260274@nixpkgs.nixlore.dev>
-In-Reply-To: <175759.patch.654ae85a585b@nixpkgs.nixlore.dev>
-References: <175759@nixpkgs.nixlore.dev> <175759.patch.654ae85a585b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyialarmxr: init at 1.0.18
+Date: Wed, 01 Jun 2022 20:16:40 +0000
+Message-ID: <175816.merged.1654114600@nixpkgs.nixlore.dev>
+In-Reply-To: <175816@nixpkgs.nixlore.dev>
+References: <175816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175759#discussion_r887260274
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175816
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-> @@ -3035,6 +3064,8 @@
->      ];
->      "worxlandroid" = ps: with ps; [
->      ];
-> +    "ws66i" = ps: with ps; [
-> +    ]; # missing inputs: pyws66i
-
-#175826
+Merged into master as a964f64068bd711c5df030589083368ff7096e19.
