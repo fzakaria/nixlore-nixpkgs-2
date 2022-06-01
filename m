@@ -1,27 +1,22 @@
-From: "messemar" <messemar@users.noreply.github.com>
+From: "wd15" <wd15@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] incremental builds: add derivation override functions
-Date: Tue, 31 May 2022 13:55:43 +0000
-Message-ID: <167670.rc885672083@nixpkgs.nixlore.dev>
-In-Reply-To: <167670.rc885618352@nixpkgs.nixlore.dev>
-References: <167670@nixpkgs.nixlore.dev> <167670.rc885618352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sfepy: 2021.4 -> 2022.1
+Date: Wed, 01 Jun 2022 17:25:23 +0000
+Message-ID: <167582.c1143914311@nixpkgs.nixlore.dev>
+In-Reply-To: <167582@nixpkgs.nixlore.dev>
+References: <167582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#discussion_r885672083
-X-GitHub-Login: messemar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167582#issuecomment-1143914311
+X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-incremental.nix b/pkgs/build-support/build-incremental.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  prepareIncrementalBuild = drv: drv.overrideAttrs (old: {
-> +    outputs = (old.outputs or [ "out" ]) ++ [ "incrementalBuildArtifacts" ];
-> +    installPhase = pkgs.lib.optionalString (!(builtins.hasAttr "outputs" old)) ''
-> +      mkdir -p $out
-> +    '' + (old.installPhase or "") + ''
-> +      mkdir -p $incrementalBuildArtifacts
-> +      cp -r ./* $incrementalBuildArtifacts/
-> +    '';
+@jonringer @FRidh, commenting to get this noticed. It fixes a [current failure on master](https://hydra.nixos.org/eval/1764884?filter=sfepy&compare=1764793&full=#tabs-still-fail).
 
-But yes, as its for development use only we can have a cut off after the install phase too.
+Result of `nixpkgs-review pr 167582` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.sfepy
+- python39Packages.sfepy
