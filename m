@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] universal-ctags: 5.9.20220220.0 -> 5.9.20220529.0
-Date: Wed, 01 Jun 2022 04:09:09 +0000
-Message-ID: <175217.c1143095398@nixpkgs.nixlore.dev>
-In-Reply-To: <175217@nixpkgs.nixlore.dev>
-References: <175217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.twisted: fix darwin
+Date: Wed, 01 Jun 2022 05:00:20 +0000
+Message-ID: <175519.c1143119451@nixpkgs.nixlore.dev>
+In-Reply-To: <175519@nixpkgs.nixlore.dev>
+References: <175519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175217#issuecomment-1143095398
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175519#issuecomment-1143119451
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/890
+Hmm, it timed out, let's retry:
+@ofBorg build python310Packages.twisted python39Packages.twisted
