@@ -1,40 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.sdds: 0.2.1 -> 0.3.0
-Date: Wed, 01 Jun 2022 08:30:58 +0000
-Message-ID: <175711.patch.7b3aa7abd6c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.sdds: disable on older Python releases
+Date: Wed, 01 Jun 2022 08:30:59 +0000
+Message-ID: <175711.patch.3a15f0592787@nixpkgs.nixlore.dev>
 In-Reply-To: <175711@nixpkgs.nixlore.dev>
 References: <175711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175711/commits/7b3aa7abd6c648ee58bbac9ac955d4e8ebdf4ef5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175711/commits/3a15f059278768e6920a27d1fd85a80f4917c693
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sdds/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/sdds/default.nix           | 20 ++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/sdds/default.nix b/pkgs/development/python-modules/sdds/default.nix
-index 3003dddce6de..6970bcad4096 100644
+index 6970bcad4096..fa4493916410 100644
 --- a/pkgs/development/python-modules/sdds/default.nix
 +++ b/pkgs/development/python-modules/sdds/default.nix
-@@ -7,14 +7,14 @@
+@@ -3,6 +3,7 @@
+ , fetchFromGitHub
+ , numpy
+ , pytestCheckHook
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
-   pname = "sdds";
--  version = "0.2.1";
-+  version = "0.3.0";
+@@ -10,20 +11,29 @@ buildPythonPackage rec {
+   version = "0.3.0";
    format = "setuptools";
  
++  disabled = pythonOlder "3.7";
++
    src = fetchFromGitHub {
      owner = "pylhc";
      repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-JcxcF0tDigZz3upzE7rPDynCH45dnLk/zpS0a2dOwRU=";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-l9j+YJ5VNMzL6JW59kq0hQS7XIj53UxW5bNnfdURz/o=";
+     rev = "refs/tags/${version}";
+-    sha256 = "sha256-l9j+YJ5VNMzL6JW59kq0hQS7XIj53UxW5bNnfdURz/o=";
++    hash = "sha256-l9j+YJ5VNMzL6JW59kq0hQS7XIj53UxW5bNnfdURz/o=";
    };
  
-   propagatedBuildInputs = [ numpy ];
+-  propagatedBuildInputs = [ numpy ];
++  propagatedBuildInputs = [
++    numpy
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+-  pythonImportsCheck = [ "sdds" ];
+-  checkInputs = [ pytestCheckHook ];
++  pythonImportsCheck = [
++    "sdds"
++  ];
+ 
+   meta = with lib; {
+-    description = "Python 3 package to handle SDDS files";
++    description = "Module to handle SDDS files";
+     homepage = "https://pylhc.github.io/sdds/";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ veprbl ];
