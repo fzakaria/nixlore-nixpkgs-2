@@ -1,29 +1,35 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "arcuru" <arcuru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gh-eco: init 0.1.0
-Date: Wed, 01 Jun 2022 15:55:50 +0000
-Message-ID: <175699.c1143789913@nixpkgs.nixlore.dev>
-In-Reply-To: <175699@nixpkgs.nixlore.dev>
-References: <175699@nixpkgs.nixlore.dev>
+Subject: textadept: Merge packages?
+Date: Wed, 01 Jun 2022 15:56:02 +0000
+Message-ID: <175768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175699#issuecomment-1143789913
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175768
+X-GitHub-Login: arcuru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've incorporated all the suggestions. I'm pushing the changes (sry this is my first time and im a bit anxious sweat )
+### Describe the bug
+I stumbled across the [textadept](https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/editors/textadept) packages the other day, and after investigating a bit I think they should be merged.
 
-No pressure at all. We're almost there :)
+**Is there a procedure or set of best practices for merging two packages?**
+
+There are 2 separate packages:
+1. `textadept`, which is located in `pkgs/applications/editors/textadept/10`, and is on textadept v10.8.
+2. `textadept11`, which is located in `pkgs/applications/editors/textadept/11`, and is at the current release of textadept, v11.3.
+
+I was the one who recently pinned/updated these packages, but previous updates for version 11 have gone into `textadept11` with no backporting to `textadept`, which is why I kept `textadept` on v10.
+
+### History
+
+AFAICT, there is no reason these should be separate packages. They were split in #102488 because someone wanted access to the v11 beta, and the changes have carried forward since.
+
+There seems to be no breaking change or issue between v10 and v11.
+
+### Notify Maintainers
+
+@ioplker, @mirrexagon, @7c6f434c
 
 ---
-
-a couple notes:
-
-`maintainers: add helium18` should be `maintainers: add helium` if the attribute its named `helium`
-
-https://github.com/NixOS/nixpkgs/pull/175699/files#diff-c1fcec3afa1da96245de1d7954ca721c979a5f25aee0e8b59d59d3d21e31f8faR5077
-
-the deps file that's unused is still there and needs deleting
-
-`pkgs/tools/misc/gh-eco/default.nix` can still benefit from running `nixpkgs-fmt`
+GitHub: https://github.com/NixOS/nixpkgs/issues/175768
