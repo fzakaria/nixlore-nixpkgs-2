@@ -1,39 +1,52 @@
-From: "xabufr" <xabufr@users.noreply.github.com>
+From: "Thomas Loubiou" <thomas.loubiou@mirakl.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tfswitch: 0.13.1218 -> 0.13.1250
-Date: Wed, 01 Jun 2022 21:16:40 +0000
-Message-ID: <175838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tfswitch: 0.13.1218 -> 0.13.1250
+Date: Wed, 01 Jun 2022 21:16:41 +0000
+Message-ID: <175838.patch.bd6dd30d0a78@nixpkgs.nixlore.dev>
+In-Reply-To: <175838@nixpkgs.nixlore.dev>
+References: <175838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175838/commits/bd6dd30d0a78cb3f073c28c6a3d97357614d88c5
 X-GitHub-Login: xabufr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175838
-base-commit: 9f4defb7fa4f68fca115cf8ed35d3f6fdc9bca20
+ .../applications/networking/cluster/tfswitch/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/tfswitch/default.nix b/pkgs/applications/networking/cluster/tfswitch/default.nix
+index 3e872c27142d..d069367f7334 100644
+--- a/pkgs/applications/networking/cluster/tfswitch/default.nix
++++ b/pkgs/applications/networking/cluster/tfswitch/default.nix
+@@ -1,16 +1,16 @@
+ { buildGoModule, lib, fetchFromGitHub }:
+ buildGoModule rec {
+   pname = "tfswitch";
+-  version = "0.13.1218";
++  version = "0.13.1250";
+ 
+   src = fetchFromGitHub {
+     owner = "warrensbox";
+     repo = "terraform-switcher";
+     rev = version;
+-    sha256 = "sha256-RJdbNXO+6TqFLapWiZ1UeXGS5522ykQvhhNDEHPr8xE=";
++    sha256 = "sha256-OfQUwAv7PgjcDLE4Wm6I8pAHeLV9sHlLHRVqTB13B4c=";
+   };
+ 
+-  vendorSha256 = "sha256-Xqgki072Iy+snRriPVJ9oaDNJ/LiKL+AuU+eVw0zlDU=";
++  vendorSha256 = "sha256-jM9xYwBshBpaT4duBTvVwYUOapQfUbq9kL7EaRIGfQY=";
+ 
+   # Disable tests since it requires network access and relies on the
+   # presence of release.hashicorp.com
+@@ -22,7 +22,8 @@ buildGoModule rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "A command line tool to switch between different versions of terraform";
++    description =
++      "A command line tool to switch between different versions of terraform";
+     homepage = "https://github.com/warrensbox/terraform-switcher";
+     license = licenses.mit;
+     maintainers = with maintainers; [ psibi ];
