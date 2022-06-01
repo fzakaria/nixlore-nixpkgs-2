@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vimPlugins.markdown-preview-nvim doesn't build after an update because of a missing node dependency
-Date: Wed, 01 Jun 2022 20:27:42 +0000
-Message-ID: <175524.closed.1654115262@nixpkgs.nixlore.dev>
-In-Reply-To: <175524@nixpkgs.nixlore.dev>
-References: <175524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.paramiko: 2.10.4 -> 2.11.0
+Date: Wed, 01 Jun 2022 20:30:31 +0000
+Message-ID: <175383.merged.1654115431@nixpkgs.nixlore.dev>
+In-Reply-To: <175383@nixpkgs.nixlore.dev>
+References: <175383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175524
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175383
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as 5e310b0d385cf5e831ab33b51823dea61902edc1.
