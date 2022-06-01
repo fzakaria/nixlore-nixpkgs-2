@@ -1,27 +1,15 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlformat: 0.21.0 -> 0.22.4
-Date: Wed, 01 Jun 2022 13:31:53 +0000
-Message-ID: <175670.rc886811300@nixpkgs.nixlore.dev>
-In-Reply-To: <175670.rc886420928@nixpkgs.nixlore.dev>
-References: <175670@nixpkgs.nixlore.dev> <175670.rc886420928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dask-jobqueue: disable on older Python releases
+Date: Wed, 01 Jun 2022 13:34:20 +0000
+Message-ID: <175733.merged.1654090460@nixpkgs.nixlore.dev>
+In-Reply-To: <175733@nixpkgs.nixlore.dev>
+References: <175733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175670#discussion_r886811300
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175733
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/ocamlformat/default.nix b/pkgs/development/tools/ocaml/ocamlformat/default.nix
-> @@ -72,5 +72,9 @@ rec {
-> [...]
->    };
->  
-> -  ocamlformat = ocamlformat_0_21_0;
-> +  ocamlformat_0_22_4 = mkOCamlformat {
-> +    version = "0.22.4";
-> +  };
-> +
-> +  ocamlformat = ocamlformat_0_22_4;
-
-It seems like the minimum version in use is still 0.19.0. We'll remove all versions older than this.
+Merged into master as 806171d4653dc57ae7f6a9badf7fb40b5a7abf85.
