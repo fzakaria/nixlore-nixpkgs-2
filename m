@@ -1,56 +1,39 @@
-From: "Elinvention" <Elinvention@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dduper build of btrfs-progs-5.18 fails rejected patch
-Date: Wed, 01 Jun 2022 10:39:12 +0000
-Message-ID: <175730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] archi: remove myself from maintainers
+Date: Wed, 01 Jun 2022 10:45:57 +0000
+Message-ID: <175731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175730
-X-GitHub-Login: Elinvention
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175731
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-If I try to run dduper the build fails while patching the source code of btrfs-progs-5.18 (the patch is needed for dduper to work).
+###### Description of changes
 
-### Steps To Reproduce
-nix run nixpkgs#dduper
+###### Things done
 
-### Expected behavior
-dduper should build without errors.
-
-### Screenshots
-```
-error: builder for '/nix/store/xkqjjsx1bxgcbpxjgxva4vqjij40xfkl-btrfs-progs-5.18.drv' failed with exit code 1;
-       last 10 log lines:
-       > patching sources
-       > applying patch /nix/store/gjhhppksyzqmkdk3x2qc9ymrg6z50izs-0001-Print-csum-for-a-given-file-on-stdout.patch
-       > patching file Makefile
-       > Hunk #1 FAILED at 157.
-       > 1 out of 1 hunk FAILED -- saving rejects to file Makefile.rej
-       > patching file cmds/commands.h
-       > Hunk #1 succeeded at 139 with fuzz 2 (offset -1 lines).
-       > patching file cmds/inspect.c
-       > Hunk #1 succeeded at 695 (offset -1 lines).
-       > patching file cmds/inspect-dump-csum.c
-       For full logs, run 'nix log /nix/store/xkqjjsx1bxgcbpxjgxva4vqjij40xfkl-btrfs-progs-5.18.drv'.
-error: 1 dependencies of derivation '/nix/store/ka51yzppk64c5rh2wdl4dcc1wg56bsv8-dduper-0.04.drv' failed to build
-```
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.43, NixOS, 22.05 (Quokka), 22.05.342.a634c8f6c1f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"nixos-22.05"`
- - channels(elia): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/175730
+GitHub: https://github.com/NixOS/nixpkgs/pull/175731
+base-commit: 5b8a2ab169d2ba2c4590d6aacdde8b9d12a14ab1
