@@ -1,40 +1,65 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Mr Hedgehog" <hedgehog@mrhedgehog.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goresym: init at 1.2
-Date: Thu, 02 Jun 2022 16:02:52 +0000
-Message-ID: <175960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goresym: init at 1.2
+Date: Thu, 02 Jun 2022 16:02:53 +0000
+Message-ID: <175960.patch.62ed5fc1008d@nixpkgs.nixlore.dev>
+In-Reply-To: <175960@nixpkgs.nixlore.dev>
+References: <175960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175960/commits/62ed5fc1008ddf5c660db49490f5915bb4988370
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fixes #174922
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175960
-base-commit: aae94e56a7b905281f007a5b70aa7ffff89aee57
+ pkgs/development/tools/goresym/default.nix | 26 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/tools/goresym/default.nix
+
+diff --git a/pkgs/development/tools/goresym/default.nix b/pkgs/development/tools/goresym/default.nix
+new file mode 100644
+index 000000000000..b41811689675
+--- /dev/null
++++ b/pkgs/development/tools/goresym/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, lib, fetchFromGitHub, buildGoModule }:
++
++buildGoModule rec {
++  pname = "goresym";
++  version = "1.2";
++
++  src = fetchFromGitHub {
++    owner = "mandiant";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-XDy6qALE2xuOVQHuuvU/gOyTRZ/6CWpyjN3i7VmznoI=";
++  };
++
++  subPackages = [ "." ];
++
++  vendorSha256 = "sha256-dnQ/tP4RS6WkACobfW7jTTJSHbLrdlZDy1fmO65743Q=";
++
++  doCheck = true;
++
++  meta = with lib; {
++    description = "Go symbol recovery tool";
++    homepage = "https://github.com/mandiant/GoReSym";
++    license = licenses.mit;
++    maintainers = with maintainers; [ mrhedgehog ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index afcab99ca6a5..dc62c9f99ff4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23571,6 +23571,8 @@ with pkgs;
+ 
+   gore = callPackage ../development/tools/gore { };
+ 
++  goresym = callPackage ../development/tools/goresym { };
++
+   gotests = callPackage ../development/tools/gotests { };
+ 
+   gotestsum = callPackage ../development/tools/gotestsum { };
