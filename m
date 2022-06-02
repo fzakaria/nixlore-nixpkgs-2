@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.selenium: cleanup
-Date: Thu, 02 Jun 2022 16:53:45 +0000
-Message-ID: <175915.merged.1654188825@nixpkgs.nixlore.dev>
-In-Reply-To: <175915@nixpkgs.nixlore.dev>
-References: <175915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] perlPackages.TclpTk: init at 1.09
+Date: Thu, 02 Jun 2022 16:58:56 +0000
+Message-ID: <175775.c1145093863@nixpkgs.nixlore.dev>
+In-Reply-To: <175775@nixpkgs.nixlore.dev>
+References: <175775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175915
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175775#issuecomment-1145093863
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28a1821dab4cf2d65adf5f165538e7f898a76713.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/linking-a-compiled-library-for-perlpackages/19465/1
