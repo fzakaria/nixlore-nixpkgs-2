@@ -1,30 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swaynag-battery: init at version `0.2.0`
-Date: Thu, 02 Jun 2022 09:59:02 +0000
-Message-ID: <175905.rc887782592@nixpkgs.nixlore.dev>
-In-Reply-To: <175905.patch.29696267a9cc@nixpkgs.nixlore.dev>
-References: <175905@nixpkgs.nixlore.dev> <175905.patch.29696267a9cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conform: init at 0.1.0-alpha.25
+Date: Thu, 02 Jun 2022 09:59:34 +0000
+Message-ID: <175771.rc887783047@nixpkgs.nixlore.dev>
+In-Reply-To: <175771.patch.5c871cdf838a@nixpkgs.nixlore.dev>
+References: <175771@nixpkgs.nixlore.dev> <175771.patch.5c871cdf838a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175905#discussion_r887782592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175771#discussion_r887783047
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/swaynag-battery/default.nix b/pkgs/applications/misc/swaynag-battery/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +
-> +buildGoModule rec {
-> +  pname = "swaynag-battery";
-> +  version = "0.2.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "m00qek";
-> +    repo = "${pname}";
+> diff --git a/pkgs/applications/version-management/git-and-tools/conform/default.nix b/pkgs/applications/version-management/git-and-tools/conform/default.nix
+> @@ -0,0 +1,24 @@
+> +{ pkgs, lib, buildGoModule, fetchFromGitHub }:
 
 ```suggestion
-    repo = "swaynag-battery"";
+{ lib, buildGoModule, fetchFromGitHub, git }:
 ```
-substituting every occurrence of pname just makes the code hard to read.
+we don't need to use that here.
