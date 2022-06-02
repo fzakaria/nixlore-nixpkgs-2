@@ -1,15 +1,20 @@
-From: "lunacd" <lunacd@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iBus does not work in Firefox on 22.05
-Date: Thu, 02 Jun 2022 18:44:05 +0000
-Message-ID: <175802.c1145195585@nixpkgs.nixlore.dev>
-In-Reply-To: <175802@nixpkgs.nixlore.dev>
-References: <175802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] mono: fix build on Darwin
+Date: Thu, 02 Jun 2022 18:44:35 +0000
+Message-ID: <175977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175802#issuecomment-1145195585
-X-GitHub-Login: lunacd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175977
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works! Didn't know there's a `firefox-wayland` package. Is there a way for the `firefox` package to emit a warning if `XDG_SESSION_TYPE` says wayland?
+Bot-based backport to `release-22.05`, triggered by a label in #175865.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175977
+base-commit: 549a2d57ff715bfb40e2162a9e871da9a4df43db
