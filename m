@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] perlPackages.TclpTk: init at 1.09
-Date: Thu, 02 Jun 2022 16:58:56 +0000
-Message-ID: <175775.c1145093863@nixpkgs.nixlore.dev>
-In-Reply-To: <175775@nixpkgs.nixlore.dev>
-References: <175775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-secret-manager: 2.10.0 -> 2.11.0
+Date: Thu, 02 Jun 2022 17:00:14 +0000
+Message-ID: <175964.c1145094993@nixpkgs.nixlore.dev>
+In-Reply-To: <175964@nixpkgs.nixlore.dev>
+References: <175964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175775#issuecomment-1145093863
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175964#issuecomment-1145094993
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 175964` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/linking-a-compiled-library-for-perlpackages/19465/1
+  2 packages built:
+
+- python310Packages.google-cloud-secret-manager
+- python39Packages.google-cloud-secret-manager
