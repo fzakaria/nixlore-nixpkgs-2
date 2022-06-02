@@ -1,49 +1,42 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.selenium: cleanup
-Date: Thu, 02 Jun 2022 11:05:07 +0000
-Message-ID: <175915.patch.bb70f2587ba4@nixpkgs.nixlore.dev>
-In-Reply-To: <175915@nixpkgs.nixlore.dev>
-References: <175915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] _1password-gui: 8.7.0 -> 8.7.1
+Date: Thu, 02 Jun 2022 11:08:30 +0000
+Message-ID: <175916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175915/commits/bb70f2587ba4ea1d239aa1b22e12435037bcd6d0
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175916
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/selenium/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+###### Description of changes
+Latest release. Adds libappindicator-gtk3 to fix appindicator issues on X11 and Wayland, adds libGL to silence some errors on wayland.
 
-diff --git a/pkgs/development/python-modules/selenium/default.nix b/pkgs/development/python-modules/selenium/default.nix
-index 7a1d1439c1f7..e606819159c0 100644
---- a/pkgs/development/python-modules/selenium/default.nix
-+++ b/pkgs/development/python-modules/selenium/default.nix
-@@ -9,7 +9,6 @@
- , nixosTests
- }:
- 
--
- let
-   # Recompiling x_ignore_nofocus.so as the original one dlopen's libX11.so.6 by some
-   # absolute paths. Replaced by relative path so it is found when used in nix.
-@@ -31,15 +30,15 @@ buildPythonPackage rec {
-     sha256 = "039hf9knvl4s3hp21bzwsp1g5ri9gxsh504dp48lc6nr1av35byy";
-   };
- 
--  buildInputs = [xorg.libX11];
-+  buildInputs = [ xorg.libX11 ];
- 
-   propagatedBuildInputs = [
-     geckodriver urllib3
-   ];
- 
--  patchPhase = lib.optionalString stdenv.isLinux ''
-+  postPatch = lib.optionalString stdenv.isLinux ''
-     cp "${x_ignore_nofocus}/cpp/linux-specific/"* .
--    substituteInPlace x_ignore_nofocus.c --replace "/usr/lib/libX11.so.6" "${xorg.libX11.out}/lib/libX11.so.6"
-+    substituteInPlace x_ignore_nofocus.c --replace "/usr/lib/libX11.so.6" "${lib.getLib xorg.libX11}/lib/libX11.so.6"
-     cc -c -fPIC x_ignore_nofocus.c -o x_ignore_nofocus.o
-     cc -shared \
-       -Wl,${if stdenv.isDarwin then "-install_name" else "-soname"},x_ignore_nofocus.so \
+We should deduplicate the two derivations into one but I can't be bothered right now.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175916
+base-commit: a7c9f34b0b660b0950a23ff80c5d9f42cc5e8532
