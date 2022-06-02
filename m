@@ -1,45 +1,17 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.wasm:_1.1.1_=E2=86=92_2.0.0?=
-Date: Thu, 02 Jun 2022 07:46:18 +0000
-Message-ID: <175897.patch.6c36c16a81b0@nixpkgs.nixlore.dev>
-In-Reply-To: <175897@nixpkgs.nixlore.dev>
-References: <175897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlformat: 0.21.0 -> 0.22.4
+Date: Thu, 02 Jun 2022 07:46:59 +0000
+Message-ID: <175670.c1144555046@nixpkgs.nixlore.dev>
+In-Reply-To: <175670@nixpkgs.nixlore.dev>
+References: <175670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175897/commits/6c36c16a81b03f73a4ab91a83588a05b72341b54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175670#issuecomment-1144555046
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/wasm/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+> Will leave the last review/merge to vbgl.
 
-diff --git a/pkgs/development/ocaml-modules/wasm/default.nix b/pkgs/development/ocaml-modules/wasm/default.nix
-index 5d53d6db4186..3af1bd00a19b 100644
---- a/pkgs/development/ocaml-modules/wasm/default.nix
-+++ b/pkgs/development/ocaml-modules/wasm/default.nix
-@@ -1,19 +1,18 @@
- { stdenv, lib, fetchFromGitHub, ocaml, findlib, ocamlbuild }:
- 
--if lib.versionOlder ocaml.version "4.03"
--|| lib.versionOlder "4.13" ocaml.version
-+if lib.versionOlder ocaml.version "4.08"
- then throw "wasm is not available for OCaml ${ocaml.version}"
- else
- 
- stdenv.mkDerivation rec {
-   pname = "ocaml${ocaml.version}-wasm";
--  version = "1.1.1";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "WebAssembly";
-     repo = "spec";
-     rev = "opam-${version}";
--    sha256 = "1kp72yv4k176i94np0m09g10cviqp2pnpm7jmiq6ik7fmmbknk7c";
-+    sha256 = "sha256:09s0v79x0ymzcp2114zkm3phxavdfnkkq67qz1ndnknbkziwqf3v";
-   };
- 
-   nativeBuildInputs = [ ocaml findlib ocamlbuild ];
+I decline your invitation.
