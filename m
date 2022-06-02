@@ -1,23 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: broken = stdenv.isDarwin -> stdenv.isDarwin && stdenv.isx86_64
-Date: Thu, 02 Jun 2022 10:42:17 +0000
-Message-ID: <175653.rc887815086@nixpkgs.nixlore.dev>
-In-Reply-To: <175653.rc886309729@nixpkgs.nixlore.dev>
-References: <175653@nixpkgs.nixlore.dev> <175653.rc886309729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python Updates 2022-06-01 (was: python3: 3.9 -> 3.10)
+Date: Thu, 02 Jun 2022 10:53:26 +0000
+Message-ID: <175805.c1144723622@nixpkgs.nixlore.dev>
+In-Reply-To: <175805@nixpkgs.nixlore.dev>
+References: <175805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175653#discussion_r887815086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805#issuecomment-1144723622
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-> @@ -33,7 +33,7 @@ buildGoModule rec {
->    '';
->  
->    meta = with lib; {
-> -    broken = stdenv.isDarwin;
-> +    broken = stdenv.isDarwin && stdenv.isx86_64;
+dtc is failing to build: https://hydra.nixos.org/build/178939319
 
-Didn't read the checklist. My suggestion is to merge as is because we don't do it different for other packages.
+https://git.kernel.org/pub/scm/utils/dtc/dtc.git/log/
+
+One potential fix could be https://git.kernel.org/pub/scm/utils/dtc/dtc.git/commit/?id=383e148b70a47ab15f97a19bb999d54f9c3e810f
+
+---
+
+Also currently looking at why poetry fails.
+
+---
+
+Fixed dtc and poetry.
