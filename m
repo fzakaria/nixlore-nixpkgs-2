@@ -1,26 +1,44 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsCross.ppc64.libffi: pull patch to support gcc-12
-Date: Thu, 02 Jun 2022 20:11:02 +0000
-Message-ID: <175914.rc888374042@nixpkgs.nixlore.dev>
-In-Reply-To: <175914.patch.55886c3946b4@nixpkgs.nixlore.dev>
-References: <175914@nixpkgs.nixlore.dev> <175914.patch.55886c3946b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] portaudio: fix cross-compilation
+Date: Thu, 02 Jun 2022 20:11:37 +0000
+Message-ID: <175996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175914#discussion_r888374042
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175996
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libffi/default.nix b/pkgs/development/libraries/libffi/default.nix
-> @@ -21,7 +21,19 @@ stdenv.mkDerivation rec {
->      sha256 = "081nx7wpzds168jbr59m34n6s3lyiq6r8zggvqxvlslsc4hvf3sl";
->    };
->  
-> -  patches = [];
-> +  patches = []
-> +    ++ lib.optional stdenv.hostPlatform.isPower [
+This doesn't _feel_ right, but it *does* compile :).
 
-```suggestion
-  patches = [
-```
+I tried some other things like updating the configure.in file and running autoreconf, but that was causing issues with the cpp bindings and went down a rabbit hole. This seems to be good enough for now.
+
+Also (tried to) cross-compiled these derivations, which seem to have a dependency on portaudio (based on grepping):
+
+- [x] pcaudiolib
+- [x] libopenmpt
+- [x] dsd
+- [x] librespot
+- [ ] espeak (build failure, unrelated: > src/espeak-ng: line 117: /build/source/src/.libs/lt-espeak-ng: cannot execute binary file: Exec format error)
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux (cross-compiled)
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175996
+base-commit: 9d449f590af8741ea0662633e490954bb1fbddf7
