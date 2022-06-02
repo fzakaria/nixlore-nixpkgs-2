@@ -1,113 +1,39 @@
-From: "Justinas Stankevicius" <justinas@justinas.org>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.freon: fix patch for v48, simplify
-Date: Thu, 02 Jun 2022 19:32:09 +0000
-Message-ID: <175988.patch.c0e56baaba89@nixpkgs.nixlore.dev>
-In-Reply-To: <175988@nixpkgs.nixlore.dev>
-References: <175988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromiumBeta: 103.0.5060.24 -> 103.0.5060.33
+Date: Thu, 02 Jun 2022 19:34:23 +0000
+Message-ID: <175989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175988/commits/c0e56baaba89d9a62b51274432b16d37a178cd2a
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175989
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ...n_at_UshakovVasilii_Github.yahoo.com.patch | 26 +++++++++----------
- 1 file changed, 13 insertions(+), 13 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/freon_at_UshakovVasilii_Github.yahoo.com.patch b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/freon_at_UshakovVasilii_Github.yahoo.com.patch
-index da2e940ba017..f9c326e58396 100644
---- a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/freon_at_UshakovVasilii_Github.yahoo.com.patch
-+++ b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/freon_at_UshakovVasilii_Github.yahoo.com.patch
-@@ -1,5 +1,5 @@
- diff --git a/hddtempUtil.js b/hddtempUtil.js
--index e5d1d6d..856654b 100644
-+index e5d1d6d..23f6289 100644
- --- a/hddtempUtil.js
- +++ b/hddtempUtil.js
- @@ -7,7 +7,7 @@ var HddtempUtil = class extends CommandLineUtil.CommandLineUtil {
-@@ -7,7 +7,7 @@ index e5d1d6d..856654b 100644
-      constructor() {
-          super();
- -        let hddtempArgv = GLib.find_program_in_path('hddtemp');
--+        let hddtempArgv = GLib.find_program_in_path('@hddtemp@/bin/hddtemp');
-++        let hddtempArgv = '@hddtemp@/bin/hddtemp';
-          if(hddtempArgv) {
-              // check if this user can run hddtemp directly.
-              if(!GLib.spawn_command_line_sync(hddtempArgv)[3]){
-@@ -17,8 +17,8 @@ index e5d1d6d..856654b 100644
-          let systemctl = GLib.find_program_in_path('systemctl');
- -        let pidof = GLib.find_program_in_path('pidof');
- -        let nc = GLib.find_program_in_path('nc');
--+        let pidof = GLib.find_program_in_path('@procps@/bin/pidof');
--+        let nc = GLib.find_program_in_path('@netcat@/bin/nc');
-++        let pidof = '@procps@/bin/pidof';
-++        let nc = '@netcat@/bin/nc';
-          let pid = undefined;
-  
-          if(systemctl) {
-@@ -32,7 +32,7 @@ index e5d1d6d..856654b 100644
-                  pid = Number(output.trim());
-          }
- diff --git a/liquidctlUtil.js b/liquidctlUtil.js
--index 766bf62..7cd4e94 100644
-+index 766bf62..2a6faf8 100644
- --- a/liquidctlUtil.js
- +++ b/liquidctlUtil.js
- @@ -8,7 +8,7 @@ const commandLineUtil = Me.imports.commandLineUtil;
-@@ -40,12 +40,12 @@ index 766bf62..7cd4e94 100644
-      constructor() {
-          super();
- -        const path = GLib.find_program_in_path('liquidctl');
--+        const path = GLib.find_program_in_path('@liquidctl@/bin/liquidctl');
-++        const path = '@liquidctl@/bin/liquidctl';
-          this._argv = path ? [path, 'status', '--json'] : null;
-      }
-  
- diff --git a/nvmecliUtil.js b/nvmecliUtil.js
--index ae2ea93..2349b9e 100644
-+index 98a61df..8a40624 100644
- --- a/nvmecliUtil.js
- +++ b/nvmecliUtil.js
- @@ -3,7 +3,7 @@ const GLib = imports.gi.GLib;
-@@ -53,12 +53,12 @@ index ae2ea93..2349b9e 100644
-  
-  function getNvmeData (argv){
- -    const nvme = GLib.find_program_in_path('nvme')
--+    const nvme = GLib.find_program_in_path('@nvmecli@/bin/nvme')
-++    const nvme = '@nvmecli@/bin/nvme'
-      return JSON.parse(GLib.spawn_command_line_sync(`${nvme} ${argv} -o json`)[1].toString())
-  }
-  
- diff --git a/sensorsUtil.js b/sensorsUtil.js
--index 62fa580..c017748 100644
-+index bd6de61..5951b17 100644
- --- a/sensorsUtil.js
- +++ b/sensorsUtil.js
- @@ -7,7 +7,7 @@ var SensorsUtil = class extends CommandLineUtil.CommandLineUtil {
-@@ -66,12 +66,12 @@ index 62fa580..c017748 100644
-      constructor() {
-          super();
- -        let path = GLib.find_program_in_path('sensors');
--+        let path = GLib.find_program_in_path('@lm_sensors@/bin/sensors');
-++        let path = '@lm_sensors@/bin/sensors';
-          // -A: Do not show adapter -j: JSON output
-          this._argv = path ? [path, '-A', '-j'] : null;
-      }
- diff --git a/smartctlUtil.js b/smartctlUtil.js
--index 03d469b..6057a3b 100644
-+index 4888323..66b6c61 100644
- --- a/smartctlUtil.js
- +++ b/smartctlUtil.js
- @@ -3,7 +3,7 @@ const GLib = imports.gi.GLib;
-@@ -79,7 +79,7 @@ index 03d469b..6057a3b 100644
-  const ByteArray = imports.byteArray;
-  function getSmartData (argv){
- -    const smartctl = GLib.find_program_in_path('smartctl')
--+    const smartctl = GLib.find_program_in_path('@smartmontools@/bin/smartctl')
--     return JSON.parse(ByteArray.toString( GLib.spawn_command_line_sync(`${smartctl} ${argv} -j`)[1] ))
-++    const smartctl = '@smartmontools@/bin/smartctl'
-+     return JSON.parse(ByteArray.toString( GLib.spawn_command_line_sync(`'${smartctl}' ${argv} -j`)[1] ))
-  }
-  
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175989
+base-commit: 0919245b288b9f85ab15b2cd314d308e12a63784
