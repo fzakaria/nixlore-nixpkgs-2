@@ -1,45 +1,44 @@
-From: "Jeremy Kolb" <jkolb@ara.com>
+From: "kevinmehall" <kevinmehall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-vm-tools: fix shared folders
-Date: Thu, 02 Jun 2022 19:17:51 +0000
-Message-ID: <175985.patch.12d74e3abf83@nixpkgs.nixlore.dev>
-In-Reply-To: <175985@nixpkgs.nixlore.dev>
-References: <175985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] libtiff: 4.3.0 -> 4.4.0
+Date: Thu, 02 Jun 2022 19:21:48 +0000
+Message-ID: <175986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175985/commits/12d74e3abf8392898411d209096484516c2887ca
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175986
+X-GitHub-Login: kevinmehall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/open-vm-tools/default.nix             | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/virtualization/open-vm-tools/default.nix b/pkgs/applications/virtualization/open-vm-tools/default.nix
-index 79dad692e988..02c25dd86bd4 100644
---- a/pkgs/applications/virtualization/open-vm-tools/default.nix
-+++ b/pkgs/applications/virtualization/open-vm-tools/default.nix
-@@ -2,7 +2,7 @@
- , bash, fuse3, libmspack, openssl, pam, xercesc, icu, libdnet, procps, libtirpc, rpcsvc-proto
- , libX11, libXext, libXinerama, libXi, libXrender, libXrandr, libXtst
- , pkg-config, glib, gdk-pixbuf-xlib, gtk3, gtkmm3, iproute2, dbus, systemd, which
--, libdrm, udev
-+, libdrm, udev, util-linux
- , withX ? true
- }:
- 
-@@ -37,6 +37,13 @@ stdenv.mkDerivation rec {
- 
-      # Make reboot work, shutdown is not in /sbin on NixOS
-      sed -i 's,/sbin/shutdown,shutdown,' lib/system/systemLinux.c
-+
-+     # Fix paths to fuse3 (we do not use fuse2 so that is not modified)
-+     sed -i 's,/bin/fusermount3,${fuse3}/bin/fusermount3,' vmhgfs-fuse/config.c
-+
-+     substituteInPlace services/plugins/vix/foundryToolsDaemon.c \
-+      --replace "/usr/bin/vmhgfs-fuse" "${placeholder "out"}/bin/vmhgfs-fuse" \
-+      --replace "/bin/mount" "${util-linux}/bin/mount"
-   '';
- 
-   configureFlags = [
+New upstream release: http://www.simplesystems.org/libtiff/v4.4.0.html
+
+Removed all CVE patches, since they reference commits in the [history of the v4.4.0 tag](https://gitlab.com/libtiff/libtiff/-/commits/v4.4.0/).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+  - **PENDING: libtiff.passthru.tests**
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175986
+base-commit: 2e0eeecb7e9cca725f38c22d88efff6edc6838dc
