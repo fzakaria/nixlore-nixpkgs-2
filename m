@@ -1,41 +1,15 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.functorch: add pybind11 as dependency
-Date: Thu, 02 Jun 2022 16:14:15 +0000
-Message-ID: <175962.patch.b49632754b64@nixpkgs.nixlore.dev>
-In-Reply-To: <175962@nixpkgs.nixlore.dev>
-References: <175962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ical2org: remove
+Date: Thu, 02 Jun 2022 16:14:51 +0000
+Message-ID: <175927.merged.1654186491@nixpkgs.nixlore.dev>
+In-Reply-To: <175927@nixpkgs.nixlore.dev>
+References: <175927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175962/commits/b49632754b64890b41f547b97799d49646d2934a
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175927
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/functorch/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/python-modules/functorch/default.nix b/pkgs/development/python-modules/functorch/default.nix
-index 05b96077edc9..e7f4e29fe94a 100644
---- a/pkgs/development/python-modules/functorch/default.nix
-+++ b/pkgs/development/python-modules/functorch/default.nix
-@@ -6,6 +6,7 @@
- , pytestCheckHook
- , python
- , pytorch
-+, pybind11
- , which
- }:
- 
-@@ -29,6 +30,10 @@ buildPythonPackage rec {
-     which
-   ];
- 
-+  buildInputs = [
-+    pybind11
-+  ];
-+
-   preCheck = ''
-     rm -rf functorch/
-   '';
+Merged into master as 9b1a10af603213de0eb06884ff9ea7e8100c041b.
