@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] openvpn3: refactor the build
-Date: Thu, 02 Jun 2022 18:44:15 +0000
-Message-ID: <173937.rc888278396@nixpkgs.nixlore.dev>
-In-Reply-To: <173937@nixpkgs.nixlore.dev>
-References: <173937@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jun 2022 18:46:14 +0000
+Message-ID: <173937.rc888279822@nixpkgs.nixlore.dev>
+In-Reply-To: <173937.rc888157097@nixpkgs.nixlore.dev>
+References: <173937@nixpkgs.nixlore.dev> <173937.rc888157097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173937#discussion_r888278396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173937#discussion_r888279822
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/openvpn3.nix b/nixos/modules/services/networking/openvpn3.nix
 > @@ -0,0 +1,34 @@
 > [...]
-> +  ###### interface
+> +    ];
 > +
-> +  options.services.openvpn3.client = {
-> +    enable = mkEnableOption "openvpn3 client. It might override your DNS servers; if that causes you problems, look into \"--dns-setup-disabled true\" or \"--dns-fallback-google true\" options in \"openvpn3 config-manage\" command";
-> +  };
+> +    users.users.openvpn = {
+> +      isSystemUser = true;
+> +      group = "openvpn";
+> +    };
 > +
-> +  ###### implementation
-> +
+> +    users.groups.openvpn = {};
 
-```suggestion
-```
+They mention the hardcoded user multiple times so I don't think we can easily change it.
+
+I also don't think we need to hardcode the id if it is not hardcoded somewhere in code. If ``/var/lib/nixos`` gets deleted then it has a new id.
+
+Also since it uses DBus I don't think we can use DynamicUser.
