@@ -1,73 +1,75 @@
 From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.segno: init at 1.5.2
-Date: Thu, 02 Jun 2022 11:34:15 +0000
-Message-ID: <175919.patch.1646a144f4ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.cron-descriptor: init at 1.2.24
+Date: Thu, 02 Jun 2022 11:34:16 +0000
+Message-ID: <175919.patch.cccdb0558d69@nixpkgs.nixlore.dev>
 In-Reply-To: <175919@nixpkgs.nixlore.dev>
 References: <175919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175919/commits/1646a144f4ef429c009e540b472eb449c454d24f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175919/commits/cccdb0558d6929177c2fafd2f92ac2cc84e32011
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/segno/default.nix          | 34 +++++++++++++++++++
+ .../cron-descriptor/default.nix               | 36 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/segno/default.nix
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cron-descriptor/default.nix
 
-diff --git a/pkgs/development/python-modules/segno/default.nix b/pkgs/development/python-modules/segno/default.nix
+diff --git a/pkgs/development/python-modules/cron-descriptor/default.nix b/pkgs/development/python-modules/cron-descriptor/default.nix
 new file mode 100644
-index 000000000000..5db60d0d0bdb
+index 000000000000..582ef48199f9
 --- /dev/null
-+++ b/pkgs/development/python-modules/segno/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/cron-descriptor/default.nix
+@@ -0,0 +1,36 @@
 +{ lib
++, python
 +, buildPythonPackage
 +, fetchFromGitHub
 +, pytestCheckHook
-+, pypng
-+, pyzbar
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "segno";
-+  version = "1.5.2";
++  pname = "cron_descriptor";
++  version = "1.2.24";
 +
 +  src = fetchFromGitHub {
-+    owner = "heuer";
-+    repo = "segno";
++    owner = "Salamek";
++    repo = "cron-descriptor";
 +    rev = version;
-+    sha256 = "sha256-+OEXG5OvrZ5Ft7IO/7zodf+SgiRF+frwjltrBENNnHo=";
++    sha256 = "sha256-Gf7n8OiFuaN+8MqsXSg9RBPh2gXfPgjJ4xeuinGYKMw=";
 +  };
 +
-+  checkInputs = [
-+    pytestCheckHook
-+    pypng
-+    pyzbar
-+  ];
++  # remove tests_require, as we don't do linting anyways
++  postPatch = ''
++    sed -i "/'pep8\|flake8\|pep8-naming',/d" setup.py
++  '';
 +
-+  pythonImportsCheck = [ "segno" ];
++  checkPhase = ''
++    ${python.interpreter} setup.py test
++  '';
++
++  pythonImportsCheck = [ "cron_descriptor" ];
 +
 +  meta = with lib; {
-+    description = "QR Code and Micro QR Code encoder";
-+    homepage = "https://github.com/heuer/segno/";
-+    license = licenses.bsd3;
++    description = "Library that converts cron expressions into human readable strings";
++    homepage = "https://github.com/Salamek/cron-descriptor";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ phaer ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eb6fe06b5fde..89f6c8e548e9 100644
+index 89f6c8e548e9..3fd558e3f9bc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9570,6 +9570,8 @@ in {
+@@ -1974,6 +1974,8 @@ in {
  
-   segments = callPackage ../development/python-modules/segments { };
+   criticality-score = callPackage ../development/python-modules/criticality-score { };
  
-+  segno = callPackage ../development/python-modules/segno { };
++  cron-descriptor = callPackage ../development/python-modules/cron-descriptor { };
 +
-   segyio = toPythonModule (callPackage ../development/python-modules/segyio {
-     inherit (pkgs) cmake ninja;
-   });
+   croniter = callPackage ../development/python-modules/croniter { };
+ 
+   crossplane = callPackage ../development/python-modules/crossplane { };
