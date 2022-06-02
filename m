@@ -1,35 +1,17 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumBeta: 103.0.5060.24 -> 103.0.5060.33
-Date: Thu, 02 Jun 2022 19:34:24 +0000
-Message-ID: <175989.patch.2272153e49c5@nixpkgs.nixlore.dev>
-In-Reply-To: <175989@nixpkgs.nixlore.dev>
-References: <175989@nixpkgs.nixlore.dev>
+Subject: Re: X server segfaults on start after updating to 22.05
+Date: Thu, 02 Jun 2022 19:34:40 +0000
+Message-ID: <175982.c1145263521@nixpkgs.nixlore.dev>
+In-Reply-To: <175982@nixpkgs.nixlore.dev>
+References: <175982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175989/commits/2272153e49c52d67fe831b63a590f169928911bd
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175982#issuecomment-1145263521
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+That's almost surely https://github.com/NixOS/nixpkgs/issues/170856
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index e2c89ed9057e..81bc49e0d6a6 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -19,9 +19,9 @@
-     }
-   },
-   "beta": {
--    "version": "103.0.5060.24",
--    "sha256": "1vdnq7vd0jdxkpc00xwvvk1mmyq2hcydms64l16nv3v8jgvizrha",
--    "sha256bin64": "1rnjgb9v8dr74x0lj00xdkpvp2yx8d79h1kdzp7m7nvh4q34s32w",
-+    "version": "103.0.5060.33",
-+    "sha256": "00s9nwy5y2vik08snqxv1wbajllb7d81bryl5v4miyihjs511zjb",
-+    "sha256bin64": "1l1fmfsl6ms4ps6sixp6chq3p6spik2fsvz5njvj1zf84p90mx4l",
-     "deps": {
-       "gn": {
-         "version": "2022-05-11",
+On 22.05 that should be ~fixed~ worked around by PR #175320.
