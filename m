@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pytest-localserver: 0.5.1.post0 -> 0.6.0
-Date: Thu, 02 Jun 2022 07:22:16 +0000
-Message-ID: <173532.closed.1654154536@nixpkgs.nixlore.dev>
-In-Reply-To: <173532@nixpkgs.nixlore.dev>
-References: <173532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ispc: unstable-2021-04-02 -> 1.18.0, (co-)maintain
+Date: Thu, 02 Jun 2022 09:34:09 +0000
+Message-ID: <173136.c1144653405@nixpkgs.nixlore.dev>
+In-Reply-To: <173136@nixpkgs.nixlore.dev>
+References: <173136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173532
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173136#issuecomment-1144653405
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I have taken the liberty of adding myself as co-maintainer, as the current maintainers seem to be absent.
