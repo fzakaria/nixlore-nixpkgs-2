@@ -1,17 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mqtt-bench: remove
-Date: Thu, 02 Jun 2022 21:27:07 +0000
-Message-ID: <175931.r994211573@nixpkgs.nixlore.dev>
-In-Reply-To: <175931@nixpkgs.nixlore.dev>
-References: <175931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ua-parser: run tests
+Date: Thu, 02 Jun 2022 21:27:21 +0000
+Message-ID: <175876.r994211747@nixpkgs.nixlore.dev>
+In-Reply-To: <175876@nixpkgs.nixlore.dev>
+References: <175876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175931#pullrequestreview-994211573
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175876#pullrequestreview-994211747
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
