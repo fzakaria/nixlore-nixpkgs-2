@@ -1,17 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beancount-language-server: refactor -> 1.1.1
-Date: Wed, 01 Jun 2022 14:41:53 +0000
-Message-ID: <171766.c1143700632@nixpkgs.nixlore.dev>
-In-Reply-To: <171766@nixpkgs.nixlore.dev>
-References: <171766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {teamviewer, pygtk}: set outputs to reduce runtime closure
+Date: Thu, 02 Jun 2022 05:25:36 +0000
+Message-ID: <171640.rc887569046@nixpkgs.nixlore.dev>
+In-Reply-To: <171640.rc883190796@nixpkgs.nixlore.dev>
+References: <171640@nixpkgs.nixlore.dev> <171640.rc883190796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171766#issuecomment-1143700632
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171640#discussion_r887569046
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SuperSandro2000 what else do I need to do to get this merged?
+> diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
+> @@ -115,6 +115,7 @@ in stdenv.mkDerivation rec {
+>      libwebp
+>      libheif
+>      python
+> +    python2.pkgs.pygtk
 
-Wait for someone to take another look and if everything is looking good it will be merged
+Done
