@@ -1,27 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jfroche" <jfroche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python Updates 2022-06-01 (was: python3: 3.9 -> 3.10)
-Date: Thu, 02 Jun 2022 13:40:37 +0000
-Message-ID: <175805.rc887965609@nixpkgs.nixlore.dev>
-In-Reply-To: <175805.rc887931296@nixpkgs.nixlore.dev>
-References: <175805@nixpkgs.nixlore.dev> <175805.rc887931296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers: allow go version override in mkProvider
+Date: Thu, 02 Jun 2022 13:40:39 +0000
+Message-ID: <175943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805#discussion_r887965609
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175943
+X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/webob/default.nix b/pkgs/development/python-modules/webob/default.nix
-> @@ -1,25 +1,41 @@
-> [...]
-> +    pname = "WebOb";
-> +    inherit version;
-> +    hash = "sha256-tk71FBvlWc+t5EjwRPpFwiYDUe3Lao72t+AMfc7wwyM=";
->    };
->  
-> -  propagatedBuildInputs = [ nose pytest ];
-> +  propagatedBuildInputs = [
-> +    pytestCheckHook
+Providers sometimes require other go version than the default go version
+coming with `buildGoModule`.
 
-Was not done on purpose, more an oversight on my side.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175943
+base-commit: 9d449f590af8741ea0662633e490954bb1fbddf7
