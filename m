@@ -1,74 +1,66 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] iptraf: remove after being marked broken for over 18 months
-Date: Thu, 02 Jun 2022 16:05:33 +0000
-Message-ID: <175961.patch.e2e7c44a9e78@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] pepper: remove after being marked broken for over 18 months
+Date: Thu, 02 Jun 2022 16:05:34 +0000
+Message-ID: <175961.patch.50788a3831f1@nixpkgs.nixlore.dev>
 In-Reply-To: <175961@nixpkgs.nixlore.dev>
 References: <175961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175961/commits/e2e7c44a9e78067087e93c2fe5ddacbd98a78540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175961/commits/50788a3831f165fbbd7891bf3cc725d82556f038
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 5b65d3e7bc5024f85d479f0d8fe2c8cdbf6f0c88 by Enno Richter on 2020-09-29 (commited on 2020-09-29)
+It was marked in commit 58fd044ad05ca57df3e7cbd0708fb20d829bdb97 by Frederik Rietdijk on 2020-08-29 (commited on 2020-08-29)
 ---
- .../networking/iptraf/default.nix             | 34 -------------------
- pkgs/top-level/all-packages.nix               |  2 --
- 2 files changed, 36 deletions(-)
- delete mode 100644 pkgs/applications/networking/iptraf/default.nix
+ pkgs/tools/admin/salt/pepper/default.nix | 26 ------------------------
+ pkgs/top-level/all-packages.nix          |  2 --
+ 2 files changed, 28 deletions(-)
+ delete mode 100644 pkgs/tools/admin/salt/pepper/default.nix
 
-diff --git a/pkgs/applications/networking/iptraf/default.nix b/pkgs/applications/networking/iptraf/default.nix
+diff --git a/pkgs/tools/admin/salt/pepper/default.nix b/pkgs/tools/admin/salt/pepper/default.nix
 deleted file mode 100644
-index 2881991bf823..000000000000
---- a/pkgs/applications/networking/iptraf/default.nix
+index 31cb2861f39f..000000000000
+--- a/pkgs/tools/admin/salt/pepper/default.nix
 +++ /dev/null
-@@ -1,34 +0,0 @@
--{lib, stdenv, fetchurl, ncurses}:
+@@ -1,26 +0,0 @@
+-{ lib
+-, python3Packages
+-, salt
+-}:
 -
--stdenv.mkDerivation rec {
--  pname = "iptraf";
--  version = "3.0.1";
--
--  src = fetchurl {
--    url = "ftp://iptraf.seul.org/pub/iptraf/iptraf-${version}tar.gz";
--    sha256 = "12n059j9iihhpf6spmlaspqzxz3wqan6kkpnhmlj08jdijpnk84m";
+-python3Packages.buildPythonApplication rec {
+-  pname = "salt-pepper";
+-  version = "0.7.5";
+-  src = python3Packages.fetchPypi {
+-    inherit pname version;
+-    sha256 = "1wh6yidwdk8jvjpr5g3azhqgsk24c5rlzmw6l86dmi0mpvmxm94w";
 -  };
 -
--  hardeningDisable = [ "format" ];
+-  buildInputs = with python3Packages; [ setuptools setuptools-scm salt ];
+-  checkInputs = with python3Packages; [
+-    pytest mock pyzmq pytest-rerunfailures pytest-cov cherrypy tornado
+-  ];
 -
--  patchPhase = ''
--    sed -i -e 's,#include <linux/if_tr.h>,#include <netinet/if_tr.h>,' src/*
--  '';
--
--  preConfigure = "cd src";
--
--  installPhase = ''
--    mkdir -p $out/bin
--    cp iptraf $out/bin
--  '';
--
--  buildInputs = [ncurses];
--
--  meta = {
--    homepage = "http://iptraf.seul.org/";
--    license = lib.licenses.gpl2Plus;
--    description = "Console-based network statistics utility for Linux";
--    platforms = lib.platforms.linux;
--    broken = true; # required isdn headers have been removed from the linux kernel
+-  meta = with lib; {
+-    description = "A CLI front-end to a running salt-api system";
+-    homepage = "https://github.com/saltstack/pepper";
+-    maintainers = [ maintainers.pierrer ];
+-    license = licenses.asl20;
+-    broken = true; # ModuleNotFoundError: No module named 'pytestsalt'
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a587a3314ac9..f85008499da8 100644
+index f85008499da8..2ab675388dd8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -27428,8 +27428,6 @@ with pkgs;
-     lua5 = lua5_3;
-   };
+@@ -9215,8 +9215,6 @@ with pkgs;
  
--  iptraf = callPackage ../applications/networking/iptraf { };
+   pell = callPackage ../applications/misc/pell { };
+ 
+-  pepper = callPackage ../tools/admin/salt/pepper { };
 -
-   iptraf-ng = callPackage ../applications/networking/iptraf-ng { };
+   perceptualdiff = callPackage ../tools/graphics/perceptualdiff { };
  
-   irccloud = callPackage ../applications/networking/irc/irccloud { };
+   percona-xtrabackup = percona-xtrabackup_8_0;
