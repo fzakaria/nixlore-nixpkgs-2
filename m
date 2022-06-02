@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python310Packages.hypothesis: 6.40.0 -> 6.46.3
-Date: Thu, 02 Jun 2022 00:14:35 +0000
-Message-ID: <172634.merged.1654128875@nixpkgs.nixlore.dev>
-In-Reply-To: <172634@nixpkgs.nixlore.dev>
-References: <172634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aiomysql: 0.1.0 -> 0.1.1
+Date: Thu, 02 Jun 2022 07:20:18 +0000
+Message-ID: <173016.c1144532725@nixpkgs.nixlore.dev>
+In-Reply-To: <173016@nixpkgs.nixlore.dev>
+References: <173016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172634
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173016#issuecomment-1144532725
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-updates as .
+Moved to #175805
