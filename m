@@ -1,42 +1,55 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] _1password-gui: 8.7.0 -> 8.7.1
-Date: Thu, 02 Jun 2022 11:08:30 +0000
-Message-ID: <175916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] _1password-gui: 8.7.0 -> 8.7.1
+Date: Thu, 02 Jun 2022 11:08:31 +0000
+Message-ID: <175916.patch.e00c71926f79@nixpkgs.nixlore.dev>
+In-Reply-To: <175916@nixpkgs.nixlore.dev>
+References: <175916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175916/commits/e00c71926f797ce9139276942c819370a2bcdd45
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Latest release. Adds libappindicator-gtk3 to fix appindicator issues on X11 and Wayland, adds libGL to silence some errors on wayland.
-
-We should deduplicate the two derivations into one but I can't be bothered right now.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://releases.1password.com/linux/8.7/#1password-for-linux-8.7.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175916
-base-commit: a7c9f34b0b660b0950a23ff80c5d9f42cc5e8532
+ pkgs/applications/misc/1password-gui/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/1password-gui/default.nix b/pkgs/applications/misc/1password-gui/default.nix
+index 72b542e24fe4..7ffc4a5fc7fa 100644
+--- a/pkgs/applications/misc/1password-gui/default.nix
++++ b/pkgs/applications/misc/1password-gui/default.nix
+@@ -23,6 +23,8 @@
+ , libxcb
+ , libxkbcommon
+ , libxshmfence
++, libappindicator-gtk3
++, libGL
+ , mesa
+ , nspr
+ , nss
+@@ -42,11 +44,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "1password";
+-  version = "8.7.0";
++  version = "8.7.1";
+ 
+   src = fetchurl {
+     url = "https://downloads.1password.com/linux/tar/stable/x86_64/1password-${version}.x64.tar.gz";
+-    sha256 = "sha256-Ubn1KEjK8H8d8+4QNEpEOuclWyD8ujUbO5CpzWr+kSg=";
++    sha256 = "sha256-ykD2reAL5spSoCpfGTFOE/yERdooYUsWmo45rpRe/Fw=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -78,6 +80,8 @@ in stdenv.mkDerivation rec {
+       libxcb
+       libxkbcommon
+       libxshmfence
++      libGL
++      libappindicator-gtk3
+       mesa
+       nspr
+       nss
