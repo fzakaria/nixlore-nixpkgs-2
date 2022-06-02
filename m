@@ -1,20 +1,27 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.datadiff: 1.1.6 -> 2.0.0
-Date: Thu, 02 Jun 2022 12:09:06 +0000
-Message-ID: <174018.c1144788877@nixpkgs.nixlore.dev>
-In-Reply-To: <174018@nixpkgs.nixlore.dev>
-References: <174018@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jun 2022 12:09:19 +0000
+Message-ID: <174018.rc887878395@nixpkgs.nixlore.dev>
+In-Reply-To: <174018.rc878914524@nixpkgs.nixlore.dev>
+References: <174018@nixpkgs.nixlore.dev> <174018.rc878914524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174018#issuecomment-1144788877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174018#discussion_r887878395
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 174018` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/datadiff/default.nix b/pkgs/development/python-modules/datadiff/default.nix
+> @@ -2,24 +2,35 @@
+> [...]
+>  
+>  buildPythonPackage rec {
+>    pname = "datadiff";
+> -  version = "1.1.6";
+> +  version = "2.0.0";
+> +  format = "setuptools";
+> +
+> +  disabled = pythonOlder "3.7";
 
-  2 packages built:
-
-- python310Packages.datadiff
-- python39Packages.datadiff
+Because everything below 3.7 is EOL. We can adjust this anytime if one confirms that the module is working properly on obsolete Python releases.
