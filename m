@@ -1,12 +1,12 @@
 From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] itch: open binary directly
-Date: Thu, 02 Jun 2022 12:50:53 +0000
-Message-ID: <173613.rc887915399@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jun 2022 12:53:11 +0000
+Message-ID: <173613.rc887917505@nixpkgs.nixlore.dev>
 In-Reply-To: <173613.rc887895761@nixpkgs.nixlore.dev>
 References: <173613@nixpkgs.nixlore.dev> <173613.rc887895761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173613#discussion_r887915399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173613#discussion_r887917505
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +  itch-setup = fetchzip {
 
-You are right.
-I'm doing this because in opinion `itch-setup` isn't something that makes much sense to have in Nixpkgs and I was planning to remove it. (And I've done it with the last push.)
-Of course, if you are opposed to this decision, tell me and I'll revert it.
+I think that, for example, something like Butler makes more sense to be packaged.
