@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] Support external bootloader backends (RFC-0125)
-Date: Thu, 02 Jun 2022 22:10:45 +0000
-Message-ID: <172237.rc888451134@nixpkgs.nixlore.dev>
-In-Reply-To: <172237@nixpkgs.nixlore.dev>
-References: <172237@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jun 2022 22:16:22 +0000
+Message-ID: <172237.rc888453680@nixpkgs.nixlore.dev>
+In-Reply-To: <172237.rc888451134@nixpkgs.nixlore.dev>
+References: <172237@nixpkgs.nixlore.dev> <172237.rc888451134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237#discussion_r888451134
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237#discussion_r888453680
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "bootspec";
 > +  version = "2022-05-31-unstable";
 
-```suggestion
-  version = "unstable-2022-05-31";
-```
+Don't we do `[date]-unstable` so that it can be version-sorted with everything else? Or am I misremembering?
