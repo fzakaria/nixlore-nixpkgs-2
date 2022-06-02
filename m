@@ -1,37 +1,24 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "crazy-coding" <crazy-coding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] notmuch: 0.35 -> 0.36
-Date: Thu, 02 Jun 2022 13:32:59 +0000
-Message-ID: <175933.c1144871466@nixpkgs.nixlore.dev>
-In-Reply-To: <175933@nixpkgs.nixlore.dev>
-References: <175933@nixpkgs.nixlore.dev>
+Subject: fastapi-mail package is needed.
+Date: Thu, 02 Jun 2022 13:33:24 +0000
+Message-ID: <175938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175933#issuecomment-1144871466
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175938
+X-GitHub-Login: crazy-coding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 175933` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+Fastapi-email package is needed for fastapi projects.
 
-  19 packages built:
+**Metadata**
 
-- aerc
-- afew
-- alot
-- astroid
-- i3status-rust
-- lieer
-- meli
-- muchsync
-- mujmap
-- neomutt
-- notmuch
-- notmuch-addrlookup
-- notmuch-mutt
-- python310Packages.notifymuch
-- python310Packages.notmuch
-- python310Packages.notmuch2
-- python39Packages.notifymuch
-- python39Packages.notmuch
-- python39Packages.notmuch2
+* homepage URL: https://pypi.org/project/fastapi-mail/
+* source URL:https://pypi.org/project/fastapi-mail/
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/175938
