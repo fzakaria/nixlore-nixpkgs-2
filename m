@@ -1,15 +1,15 @@
-From: "dsg22" <dsg22@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbb: Update patch checksum
-Date: Thu, 02 Jun 2022 20:29:06 +0000
-Message-ID: <175992.closed.1654201746@nixpkgs.nixlore.dev>
-In-Reply-To: <175992@nixpkgs.nixlore.dev>
-References: <175992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add new restic options for NixOS module
+Date: Thu, 02 Jun 2022 20:36:43 +0000
+Message-ID: <175965.r994163139@nixpkgs.nixlore.dev>
+In-Reply-To: <175965@nixpkgs.nixlore.dev>
+References: <175965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175992
-X-GitHub-Login: dsg22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175965#pullrequestreview-994163139
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg test restic
