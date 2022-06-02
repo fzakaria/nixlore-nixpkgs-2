@@ -1,19 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/test-driver: Typecheck TestScript
-Date: Thu, 02 Jun 2022 10:05:31 +0000
-Message-ID: <171280.c1144681342@nixpkgs.nixlore.dev>
-In-Reply-To: <171280@nixpkgs.nixlore.dev>
-References: <171280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] meson: 0.61.2 -> 0.63.0
+Date: Thu, 02 Jun 2022 18:31:50 +0000
+Message-ID: <171069.c1145184983@nixpkgs.nixlore.dev>
+In-Reply-To: <171069@nixpkgs.nixlore.dev>
+References: <171069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171280#issuecomment-1144681342
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171069#issuecomment-1145184983
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok this looks good to me. I can imagine that as soon as we merge this, some people will jump at me for breaking their tests.
-For that reason, maybe we should have a discussion first regarding:
-
-- how to disable this if you don't want it
-- is it opt-in or opt-out?
+0.62.2 was just released, maybe that's better?
