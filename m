@@ -1,31 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conform: init at 0.1.0-alpha.25
-Date: Thu, 02 Jun 2022 09:59:47 +0000
-Message-ID: <175771.rc887783241@nixpkgs.nixlore.dev>
-In-Reply-To: <175771.patch.5c871cdf838a@nixpkgs.nixlore.dev>
-References: <175771@nixpkgs.nixlore.dev> <175771.patch.5c871cdf838a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.statmake: relax cattrs constaint
+Date: Thu, 02 Jun 2022 10:00:13 +0000
+Message-ID: <175899.merged.1654164013@nixpkgs.nixlore.dev>
+In-Reply-To: <175899@nixpkgs.nixlore.dev>
+References: <175899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175771#discussion_r887783241
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175899
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/conform/default.nix b/pkgs/applications/version-management/git-and-tools/conform/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +buildGoModule rec {
-> +  pname = "conform";
-> +  version = "0.1.0-alpha.25";
-> +
-> +  src = fetchFromGitHub {
-> +    rev = "v${version}";
-> +    owner = "siderolabs";
-> +    repo = "conform";
-
-```suggestion
-    owner = "siderolabs";
-    repo = "conform";
-    rev = "v${version}";
-```
+Merged into master as 4792388ec6a85373a63c319925e4ed43e59a3973.
