@@ -1,12 +1,12 @@
 From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] openvpn3: refactor the build
-Date: Thu, 02 Jun 2022 16:31:30 +0000
-Message-ID: <173937.rc888158869@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jun 2022 16:33:24 +0000
+Message-ID: <173937.rc888160821@nixpkgs.nixlore.dev>
 In-Reply-To: <173937.patch.445f0e645e3d@nixpkgs.nixlore.dev>
 References: <173937@nixpkgs.nixlore.dev> <173937.patch.445f0e645e3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173937#discussion_r888158869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173937#discussion_r888160821
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,21 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/networking/openvpn3/default.nix b/pkgs/tools/networking/openvpn3/default.nix
 > @@ -0,0 +1,115 @@
 > [...]
-> +, wrapPython
-> +}:
+> +    repo = "openvpn3-linux";
+> +    rev = "079e9da7f66f5cca59cf80ba8c548f0dedd433db";
+> +    sha256 = "sha256-ITSnC105YNYFW1M2bOASFemPZAh+HETIzX2ofABWTho=";
+> +  };
+> +  patches = [ ./dont-hardcode-gio.patch ]; # remove when v18_beta hits
 > +
-> +let
-> +  # Original repository has three submodules: openvpn3-core, asio and
-> +  # googletests.It's a huge pain, so we fetch openvpn3-core by hand
-> +  # and use the existing derivation for googletests. asio just works,
-> +  # apparently.
+> +  postPatch = ''
+> +    substituteInPlace ./update-version-m4.sh --replace 'VERSION="$(git describe --always --tags)"' "VERSION=v${version}"
 
-##### 1
-```suggestion
-  # Original repository has three submodules: openvpn3-core, asio and
-  # googletests. It's a huge pain, so we fetch openvpn3-core by hand
-  # and use the existing derivation for googletests. asio just works,
-  # apparently.
-```
-###### 2
-Depending on our own gtest is good. Maybe use `fetchSubmodules` in the `openvpn3-linux` `fetchFromGitHub` though?
+Please add a `leaveDotGit = true` to `fetchFromGitHub` if you're gonna do this.
