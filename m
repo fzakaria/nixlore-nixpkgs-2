@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: add $SUBSTITUTE_ERROR to error on missing substitute
-Date: Wed, 01 Jun 2022 23:20:28 +0000
-Message-ID: <127385.closed.1654125628@nixpkgs.nixlore.dev>
-In-Reply-To: <127385@nixpkgs.nixlore.dev>
-References: <127385@nixpkgs.nixlore.dev>
+Subject: Re: sway: regular segfaults
+Date: Thu, 02 Jun 2022 17:50:19 +0000
+Message-ID: <127413.c1145143168@nixpkgs.nixlore.dev>
+In-Reply-To: <127413@nixpkgs.nixlore.dev>
+References: <127413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127385
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127413#issuecomment-1145143168
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Not stale. I'm now seeing these aborts almost every day.
