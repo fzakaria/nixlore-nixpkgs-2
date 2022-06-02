@@ -1,28 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.graphene: 3.0.0 -> 3.1.0
-Date: Thu, 02 Jun 2022 10:16:09 +0000
-Message-ID: <175830.c1144691527@nixpkgs.nixlore.dev>
-In-Reply-To: <175830@nixpkgs.nixlore.dev>
-References: <175830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-datacatalog: 3.7.1 -> 3.8.0
+Date: Thu, 02 Jun 2022 10:17:26 +0000
+Message-ID: <175811.c1144692667@nixpkgs.nixlore.dev>
+In-Reply-To: <175811@nixpkgs.nixlore.dev>
+References: <175811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175830#issuecomment-1144691527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175811#issuecomment-1144692667
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 175830` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 175811` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  5 packages failed to build:
+  4 packages built:
 
-- netbox
-- python310Packages.django-graphiql-debug-toolbar
-- python310Packages.graphene-django
-- python39Packages.django-graphiql-debug-toolbar
-- python39Packages.graphene-django
-
-  2 packages built:
-
-- python310Packages.graphene
-- python39Packages.graphene
+- python310Packages.google-cloud-bigquery
+- python310Packages.google-cloud-datacatalog
+- python39Packages.google-cloud-bigquery
+- python39Packages.google-cloud-datacatalog
