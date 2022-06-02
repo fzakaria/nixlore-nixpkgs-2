@@ -1,40 +1,38 @@
-From: "phaer" <hello@phaer.org>
+From: "TeeraAskort" <TeeraAskort@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] maintainers: add phaer
-Date: Thu, 02 Jun 2022 11:34:19 +0000
-Message-ID: <175919.patch.76706f677617@nixpkgs.nixlore.dev>
-In-Reply-To: <175919@nixpkgs.nixlore.dev>
-References: <175919@nixpkgs.nixlore.dev>
+Subject: Update GDM 42.0 due to bug with multiple displays
+Date: Thu, 02 Jun 2022 11:37:28 +0000
+Message-ID: <175920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175919/commits/76706f677617fa63487d4c75e00f0b8576ba969c
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175920
+X-GitHub-Login: TeeraAskort
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+GDM 42.0 has a bug where with multiple displays, when you change a display it crashes to GDM and you have to log back in, this has been fixed on newer commits adopted by different distributions like Arch, Fedora and Ubuntu.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 88ad688b9def..58c128e08211 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9949,6 +9949,17 @@
-     githubId = 645664;
-     name = "Philippe Hürlimann";
-   };
-+  phaer = {
-+    name = "Paul Haerle";
-+    email = "nix@phaer.org";
-+
-+    matrix = "@phaer:matrix.org";
-+    github = "phaer";
-+    githubId = 101753;
-+    keys = [{
-+      fingerprint = "5D69 CF04 B7BC 2BC1 A567  9267 00BC F29B 3208 0700";
-+    }];
-+  };
-   philandstuff = {
-     email = "philip.g.potter@gmail.com";
-     github = "philandstuff";
+Thanks for the help.
+
+###### Checklist
+
+- [ x ] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [ x ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name:
+
+current version: 42.0
+desired version: 42.0+r11+g4a52f026
+
+###### Notify maintainers
+
+maintainers: Bobby Rong, Tor Hedin Brønner, Jan Tojnar, Daniel Șerbănescu, Maxine Aubrey
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/175920
