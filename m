@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/43] treewide: start marking packages broken
-Date: Thu, 02 Jun 2022 21:12:05 +0000
-Message-ID: <173671.c1145345804@nixpkgs.nixlore.dev>
-In-Reply-To: <173671@nixpkgs.nixlore.dev>
-References: <173671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnet ecosystem: fix cross compilation
+Date: Thu, 02 Jun 2022 21:13:03 +0000
+Message-ID: <173889.rc888418358@nixpkgs.nixlore.dev>
+In-Reply-To: <173889.patch.051f3f948f72@nixpkgs.nixlore.dev>
+References: <173889@nixpkgs.nixlore.dev> <173889.patch.051f3f948f72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173671#issuecomment-1145345804
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173889#discussion_r888418358
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
+> @@ -47,6 +48,10 @@ in stdenv.mkDerivation rec {
+>      lttng-ust_2_12
+>    ]);
+>  
+> +  # Fixes cross
 
-https://discourse.nixos.org/t/why-was-dotnet-marked-broken-on-darwin/19473/1
+```suggestion
+```
