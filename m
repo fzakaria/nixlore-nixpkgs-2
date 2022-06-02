@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/modules: Allow options in `_module.args`
-Date: Thu, 02 Jun 2022 21:02:24 +0000
-Message-ID: <175976.closed.1654203744@nixpkgs.nixlore.dev>
-In-Reply-To: <175976@nixpkgs.nixlore.dev>
-References: <175976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: mark dotnet unbroken on Darwin
+Date: Thu, 02 Jun 2022 21:12:12 +0000
+Message-ID: <176000.c1145345892@nixpkgs.nixlore.dev>
+In-Reply-To: <176000@nixpkgs.nixlore.dev>
+References: <176000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175976
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176000#issuecomment-1145345892
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/why-was-dotnet-marked-broken-on-darwin/19473/1
