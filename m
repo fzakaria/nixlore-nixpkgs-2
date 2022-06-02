@@ -1,19 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-22.05] Revert "xorg.xorgserver: 1.20.13 -> 21.1.3"
-Date: Thu, 02 Jun 2022 20:58:09 +0000
-Message-ID: <175320.r994185327@nixpkgs.nixlore.dev>
-In-Reply-To: <175320@nixpkgs.nixlore.dev>
-References: <175320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ipaddress: drop
+Date: Thu, 02 Jun 2022 21:33:06 +0000
+Message-ID: <175518.c1145363434@nixpkgs.nixlore.dev>
+In-Reply-To: <175518@nixpkgs.nixlore.dev>
+References: <175518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175320#pullrequestreview-994185327
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175518#issuecomment-1145363434
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+ofborg shows 0 rebuilds...
 
-Also 'fixes' cross-compilation for xorg.xorgserver.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+All those packages shouldn't require the package becausse since python 2.7 it is included in the standard library.
