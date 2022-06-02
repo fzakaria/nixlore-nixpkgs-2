@@ -1,106 +1,89 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/16] syncthing-gtk: remove after being marked broken for over 18 months
-Date: Thu, 02 Jun 2022 16:05:40 +0000
-Message-ID: <175961.patch.100b75a44b2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/16] syslogng_incubator: remove after being marked broken for over 18 months
+Date: Thu, 02 Jun 2022 16:05:41 +0000
+Message-ID: <175961.patch.5bb61d6a2520@nixpkgs.nixlore.dev>
 In-Reply-To: <175961@nixpkgs.nixlore.dev>
 References: <175961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175961/commits/100b75a44b2c30e1bfe9d034cf72c256b11a8a1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175961/commits/5bb61d6a2520f454c8e40e391955b7aad46e310c
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 330ac8b3dcf1fbd76c21e05d4d88826799327d9c by Jan Tojnar on 2020-10-18 (commited on 2020-10-24)
+It was marked in commit 6d797c846287358c33ec764dc0e7aa2ae8b9ebe6 by Jörg Thalheim on 2018-08-27 (commited on 2018-08-27)
 ---
- .../networking/syncthing-gtk/default.nix      | 66 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 2 files changed, 68 deletions(-)
- delete mode 100644 pkgs/applications/networking/syncthing-gtk/default.nix
+ nixos/modules/services/logging/syslog-ng.nix  |  3 --
+ .../system/syslog-ng-incubator/default.nix    | 34 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 39 deletions(-)
+ delete mode 100644 pkgs/tools/system/syslog-ng-incubator/default.nix
 
-diff --git a/pkgs/applications/networking/syncthing-gtk/default.nix b/pkgs/applications/networking/syncthing-gtk/default.nix
+diff --git a/nixos/modules/services/logging/syslog-ng.nix b/nixos/modules/services/logging/syslog-ng.nix
+index 0a57bf20bd07..1c11de51f2c7 100644
+--- a/nixos/modules/services/logging/syslog-ng.nix
++++ b/nixos/modules/services/logging/syslog-ng.nix
+@@ -51,9 +51,6 @@ in {
+       extraModulePaths = mkOption {
+         type = types.listOf types.str;
+         default = [];
+-        example = literalExpression ''
+-          [ "''${pkgs.syslogng_incubator}/lib/syslog-ng" ]
+-        '';
+         description = ''
+           A list of paths that should be included in syslog-ng's
+           <literal>--module-path</literal> option. They should usually
+diff --git a/pkgs/tools/system/syslog-ng-incubator/default.nix b/pkgs/tools/system/syslog-ng-incubator/default.nix
 deleted file mode 100644
-index caa46942ca92..000000000000
---- a/pkgs/applications/networking/syncthing-gtk/default.nix
+index affb4bca6cec..000000000000
+--- a/pkgs/tools/system/syslog-ng-incubator/default.nix
 +++ /dev/null
-@@ -1,66 +0,0 @@
--{ lib, fetchFromGitHub, fetchpatch, libnotify, librsvg, killall
--, gtk3, libappindicator-gtk3, substituteAll, syncthing, wrapGAppsHook
--, gnome, buildPythonApplication, python-dateutil, pyinotify, pygobject3
--, bcrypt, gobject-introspection, gsettings-desktop-schemas
--, pango, gdk-pixbuf, atk }:
+@@ -1,34 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, glib, syslogng
+-, eventlog, perl, python2, bison, protobufc, libivykis, libcap, czmq
+-}:
 -
--buildPythonApplication rec {
--  version = "0.9.4.4";
--  pname = "syncthing-gtk";
+-stdenv.mkDerivation rec {
+-  pname = "syslog-ng-incubator";
+-  version = "0.6.2";
 -
 -  src = fetchFromGitHub {
--    owner = "syncthing";
--    repo = "syncthing-gtk";
--    rev = "v${version}";
--    sha256 = "0nc0wd7qvyri7841c3dd9in5d7367hys0isyw8znv5fj4c0a6v1f";
+-    owner = "balabit";
+-    repo = "syslog-ng-incubator";
+-    rev = "${pname}-${version}";
+-    sha256 = "17y85cqcyfbp882gaii731cvz5bg1s8rgda271jh6kgnrz5rbd4s";
 -  };
 -
--  nativeBuildInputs = [
--    wrapGAppsHook
--    # For setup hook populating GI_TYPELIB_PATH
--    gobject-introspection
--    pango gdk-pixbuf atk libnotify
--  ];
+-  nativeBuildInputs = [ pkg-config autoreconfHook bison ];
 -
 -  buildInputs = [
--    gtk3 librsvg libappindicator-gtk3
--    libnotify gnome.adwaita-icon-theme
--    # Schemas with proxy configuration
--    gsettings-desktop-schemas
+-    glib syslogng eventlog perl python2 protobufc libivykis libcap czmq
 -  ];
 -
--  propagatedBuildInputs = [
--    python-dateutil pyinotify pygobject3 bcrypt
+-  configureFlags = [
+-    "--with-module-dir=$(out)/lib/syslog-ng"
 -  ];
--
--  patches = [
--    (substituteAll {
--      src = ./paths.patch;
--      killall = "${killall}/bin/killall";
--      syncthing = "${syncthing}/bin/syncthing";
--    })
--  ];
--
--  # repo doesn't have any tests
--  doCheck = false;
--
--  setupPyBuildFlags = [ "build_py" "--nofinddaemon" "--nostdownloader" ];
--
--  postPatch = ''
--    substituteInPlace setup.py --replace "version = get_version()" "version = '${version}'"
--    substituteInPlace scripts/syncthing-gtk --replace "/usr/share" "$out/share"
--    substituteInPlace syncthing_gtk/app.py --replace "/usr/share" "$out/share"
--    substituteInPlace syncthing_gtk/uisettingsdialog.py --replace "/usr/share" "$out/share"
--    substituteInPlace syncthing_gtk/wizard.py --replace "/usr/share" "$out/share"
--    substituteInPlace syncthing-gtk.desktop --replace "/usr/bin/syncthing-gtk" "$out/bin/syncthing-gtk"
--  '';
 -
 -  meta = with lib; {
--    description = "GTK3 & python based GUI for Syncthing";
--    homepage = "https://github.com/syncthing/syncthing-gtk";
+-    homepage = "https://github.com/balabit/syslog-ng-incubator";
+-    description = "A collection of tools and modules for syslog-ng";
 -    license = licenses.gpl2;
--    broken = true;
--    maintainers = with maintainers; [ ];
--    platforms = syncthing.meta.platforms;
+-    maintainers = [];
+-    platforms = platforms.linux;
+-    broken = true; # 2018-05-12
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b4dd76fe17a9..7b3a4c78a42f 100644
+index 7b3a4c78a42f..f4fd341c76d9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -29820,8 +29820,6 @@ with pkgs;
-     syncthing-discovery
-     syncthing-relay;
+@@ -4267,8 +4267,6 @@ with pkgs;
  
--  syncthing-gtk = python2Packages.callPackage ../applications/networking/syncthing-gtk { };
+   syslogng = callPackage ../tools/system/syslog-ng { };
+ 
+-  syslogng_incubator = callPackage ../tools/system/syslog-ng-incubator { };
 -
-   syncthing-tray = callPackage ../applications/misc/syncthing-tray { };
+   svt-av1 = callPackage ../tools/video/svt-av1 { };
  
-   syncthingtray = libsForQt5.callPackage ../applications/misc/syncthingtray { };
+   inherit (callPackages ../servers/rainloop { })
