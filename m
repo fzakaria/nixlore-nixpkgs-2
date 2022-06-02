@@ -1,112 +1,39 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gawp: remove
-Date: Thu, 02 Jun 2022 12:42:33 +0000
-Message-ID: <175930.patch.74414ea75952@nixpkgs.nixlore.dev>
-In-Reply-To: <175930@nixpkgs.nixlore.dev>
-References: <175930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mqtt-bench: remove
+Date: Thu, 02 Jun 2022 12:51:03 +0000
+Message-ID: <175931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175930/commits/74414ea759523ec85d18725fcd53ef82a845e338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175931
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/gawp/default.nix | 23 -----------------------
- pkgs/tools/misc/gawp/deps.nix    | 29 -----------------------------
- pkgs/top-level/aliases.nix       |  1 +
- pkgs/top-level/all-packages.nix  |  2 --
- 4 files changed, 1 insertion(+), 54 deletions(-)
- delete mode 100644 pkgs/tools/misc/gawp/default.nix
- delete mode 100644 pkgs/tools/misc/gawp/deps.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/gawp/default.nix b/pkgs/tools/misc/gawp/default.nix
-deleted file mode 100644
-index bd102e868aeb..000000000000
---- a/pkgs/tools/misc/gawp/default.nix
-+++ /dev/null
-@@ -1,23 +0,0 @@
--{ lib, buildGoPackage, fetchFromGitHub }:
--
--buildGoPackage rec {
--  pname = "gawp";
--  version = "unstable-2016-01-21";
--
--  goPackagePath = "github.com/martingallagher/gawp";
--
--  src = fetchFromGitHub {
--    owner = "martingallagher";
--    repo = "gawp";
--    rev = "5db2d8faa220e8d6eaf8677354bd197bf621ff7f";
--    sha256 = "sha256-DGTSz+4gaEd+FMSPvtY6kY4gJGnJah3exvu13sNadS0=";
--  };
--
--  goDeps = ./deps.nix;
--
--  meta = {
--    homepage = "https://github.com/martingallagher/gawp";
--    description = "A simple, configurable, file watching, job execution tool";
--    license = lib.licenses.asl20;
--  };
--}
-diff --git a/pkgs/tools/misc/gawp/deps.nix b/pkgs/tools/misc/gawp/deps.nix
-deleted file mode 100644
-index cf577a30354c..000000000000
---- a/pkgs/tools/misc/gawp/deps.nix
-+++ /dev/null
-@@ -1,29 +0,0 @@
--[
--  {
--    goPackagePath = "golang.org/x/sys";
--    fetch = {
--      type = "git";
--      url = "https://go.googlesource.com/sys";
--      rev = "d9157a9621b69ad1d8d77a1933590c416593f24f";
--      sha256 = "1asdbp7rj1j1m1aar1a022wpcwbml6zih6cpbxaw7b2m8v8is931";
--    };
--  }
--  {
--    goPackagePath = "gopkg.in/fsnotify.v1";
--    fetch = {
--      type = "git";
--      url = "https://gopkg.in/fsnotify.v1";
--      rev = "96c060f6a6b7e0d6f75fddd10efeaca3e5d1bcb0";
--      sha256 = "1308z1by82fbymcra26wjzw7lpjy91kbpp2skmwqcq4q1iwwzvk2";
--    };
--  }
--  {
--    goPackagePath = "gopkg.in/yaml.v2";
--    fetch = {
--      type = "git";
--      url = "https://gopkg.in/yaml.v2";
--      rev = "a83829b6f1293c91addabc89d0571c246397bbf4";
--      sha256 = "1m4dsmk90sbi17571h6pld44zxz7jc4lrnl4f27dpd1l8g5xvjhh";
--    };
--  }
--]
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 921827488255..aec2b39e5b70 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -449,6 +449,7 @@ mapAliases ({
- 
-   g4py = python3Packages.geant4; # Added 2020-06-06
-   gaia = throw "gaia has been removed because it seems abandoned upstream and uses no longer supported dependencies"; # Added 2020-06-06
-+  gawp = throw "gawp has been dropped due to the lack of maintanence from upstream since 2017"; # Added 2022-06-02
-   gdal_1_11 = throw "gdal_1_11 was removed. Use gdal instead"; # Added 2021-04-03
-   gdb-multitarget = throw "'gdb-multitarget' has been renamed to/replaced by 'gdb'"; # Converted to throw 2022-02-22
-   gdk_pixbuf = throw "'gdk_pixbuf' has been renamed to/replaced by 'gdk-pixbuf'"; # Converted to throw 2022-02-22
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 68c03ac3d468..1599a33618fc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6132,8 +6132,6 @@ with pkgs;
- 
-   gawkInteractive = gawk.override { interactive = true; };
- 
--  gawp = callPackage ../tools/misc/gawp { };
--
-   gbdfed = callPackage ../tools/misc/gbdfed {
-     gtk = gtk2-x11;
-   };
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175931
+base-commit: f3efa1d285f35d51cb31c4bf37d12e4a7b1ef965
