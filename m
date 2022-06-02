@@ -1,26 +1,21 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RNDC does not work for bind+dhcpd setups on NixOS 22.05
-Date: Thu, 02 Jun 2022 08:22:25 +0000
-Message-ID: <175624.c1144586654@nixpkgs.nixlore.dev>
-In-Reply-To: <175624@nixpkgs.nixlore.dev>
-References: <175624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aiopyarr: 22.2.2 -> 22.6.0
+Date: Thu, 02 Jun 2022 08:23:34 +0000
+Message-ID: <175901.c1144587692@nixpkgs.nixlore.dev>
+In-Reply-To: <175901@nixpkgs.nixlore.dev>
+References: <175901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175624#issuecomment-1144586654
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175901#issuecomment-1144587692
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was suggesting adding bindReadOnlyPaths/readOnlyPaths to the dhcpd module
+Result of `nixpkgs-review pr 175901` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Sorry, I'm still not sure what you're proposing. Do you mean adding a covenience option like `services.dhcpd6.readOnlyPaths` that maps to `systemd.services.dhcpd6.bindReadOnlyPaths` or something like
-```
-// optionalAttrs (config.services.bind.enable)
-  {
-    services.systemd.dhcpd6.bindReadOnlyPaths = [ "/etc/bind/rndc.key" ];
-  }
-```
-to the dhcpd module?
+  3 packages built:
 
-At any rate, it's probably easier to review a PR than discussing this here.
+- home-assistant-component-tests.sonarr
+- python310Packages.aiopyarr
+- python39Packages.aiopyarr
