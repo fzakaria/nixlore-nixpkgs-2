@@ -1,23 +1,25 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions: auto-update
-Date: Thu, 02 Jun 2022 21:13:17 +0000
-Message-ID: <176002.patch.2416fb6f6c85@nixpkgs.nixlore.dev>
-In-Reply-To: <176002@nixpkgs.nixlore.dev>
-References: <176002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv4: disable hdf5 for cross-compilation
+Date: Thu, 02 Jun 2022 21:14:04 +0000
+Message-ID: <175987.rc888418983@nixpkgs.nixlore.dev>
+In-Reply-To: <175987.rc888380446@nixpkgs.nixlore.dev>
+References: <175987@nixpkgs.nixlore.dev> <175987.rc888380446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176002/commits/2416fb6f6c85343e16e278f5cdfbd6c6202fe00c
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175987#discussion_r888418983
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../desktops/gnome/extensions/extensions.json | 73 +++++++++++--------
- 1 file changed, 43 insertions(+), 30 deletions(-)
+> diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+> @@ -245,8 +245,9 @@ stdenv.mkDerivation {
+>    '';
+>  
+>    buildInputs =
+> -    [ zlib pcre hdf5 boost gflags protobuf ]
+> +    [ zlib pcre boost gflags protobuf ]
+>      ++ lib.optional enablePython pythonPackages.python
+> +    ++ lib.optional (stdenv.buildPlatform == stdenv.hostPlatform) hdf5
 
-[nixlore: this patch is 643669 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/2416fb6f6c85343e16e278f5cdfbd6c6202fe00c.patch
+ah, didn't know that.
