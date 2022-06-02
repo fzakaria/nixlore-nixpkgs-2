@@ -1,15 +1,20 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdigidoc: Drop unused darkhttpd dependency
+Subject: [PATCH 0/1] [Backport release-22.05] nixos/peertube: use redis.servers
 Date: Thu, 02 Jun 2022 18:31:24 +0000
-Message-ID: <175659.merged.1654194684@nixpkgs.nixlore.dev>
-In-Reply-To: <175659@nixpkgs.nixlore.dev>
-References: <175659@nixpkgs.nixlore.dev>
+Message-ID: <175975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175659
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175975
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72eb4583aed2f4afa6252acb3ae1ef42623668ee.
+Bot-based backport to `release-22.05`, triggered by a label in #173664.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175975
+base-commit: 549a2d57ff715bfb40e2162a9e871da9a4df43db
