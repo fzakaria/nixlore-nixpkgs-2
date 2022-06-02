@@ -1,36 +1,33 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libqmi: disable introspection and gtk-doc when cross-compiling
-Date: Thu, 02 Jun 2022 19:14:48 +0000
-Message-ID: <175983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libqmi: disable introspection and gtk-doc when cross-compiling
+Date: Thu, 02 Jun 2022 19:14:49 +0000
+Message-ID: <175983.patch.4293c8d970cf@nixpkgs.nixlore.dev>
+In-Reply-To: <175983@nixpkgs.nixlore.dev>
+References: <175983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175983/commits/4293c8d970cf3df37be59ff99468bd2533c69625
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Support cross-compilation. Dependency of networkmanager, which also cross-compiles again with this.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross-compiled)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175983
-base-commit: df82849d12caaf59b744fe59a697a1f20ecdc24f
+ pkgs/development/libraries/libqmi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libqmi/default.nix b/pkgs/development/libraries/libqmi/default.nix
+index 0906d7b967c9..fb2d4aa69c9c 100644
+--- a/pkgs/development/libraries/libqmi/default.nix
++++ b/pkgs/development/libraries/libqmi/default.nix
+@@ -45,8 +45,8 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = [
+     "--with-udev-base-dir=${placeholder "out"}/lib/udev"
+-    "--enable-gtk-doc"
+-    "--enable-introspection"
++    "--enable-gtk-doc=${if (stdenv.buildPlatform == stdenv.hostPlatform) then "yes" else "no"}"
++    "--enable-introspection=${if (stdenv.buildPlatform == stdenv.hostPlatform) then "yes" else "no"}"
+   ];
+ 
+   enableParallelBuilding = true;
