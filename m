@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] matrix-synapse: 1.59.1 -> 1.60.0
-Date: Thu, 02 Jun 2022 18:36:51 +0000
-Message-ID: <175607.c1145189542@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jun 2022 18:42:29 +0000
+Message-ID: <175607.c1145194329@nixpkgs.nixlore.dev>
 In-Reply-To: <175607@nixpkgs.nixlore.dev>
 References: <175607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175607#issuecomment-1145189542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175607#issuecomment-1145194329
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
