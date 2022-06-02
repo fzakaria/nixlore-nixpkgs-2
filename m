@@ -1,27 +1,27 @@
 From: "KFearsoff" <KFearsoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] openvpn3: refactor the build
-Date: Thu, 02 Jun 2022 19:48:35 +0000
-Message-ID: <173937.rc888358100@nixpkgs.nixlore.dev>
-In-Reply-To: <173937.rc888279948@nixpkgs.nixlore.dev>
-References: <173937@nixpkgs.nixlore.dev> <173937.rc888279948@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jun 2022 20:17:24 +0000
+Message-ID: <173937.rc888378460@nixpkgs.nixlore.dev>
+In-Reply-To: <173937.rc888274465@nixpkgs.nixlore.dev>
+References: <173937@nixpkgs.nixlore.dev> <173937.rc888274465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173937#discussion_r888358100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173937#discussion_r888378460
 X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/openvpn3.nix b/nixos/modules/services/networking/openvpn3.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/tools/networking/openvpn3/default.nix b/pkgs/tools/networking/openvpn3/default.nix
+> @@ -0,0 +1,115 @@
 > [...]
-> +  config = mkIf cfg.client.enable {
-> +    services.dbus.packages = [
-> +      pkgs.openvpn3
-> +    ];
+> +  postPatch = ''
+> +    substituteInPlace ./update-version-m4.sh --replace 'VERSION="$(git describe --always --tags)"' "VERSION=v${version}"
+> +    ./update-version-m4.sh
 > +
-> +    users.users.openvpn = {
-> +      isSystemUser = true;
-> +      group = "openvpn";
+> +    rm -r ./vendor/googletest
+> +    cp -r ${gtest.src} ./vendor/googletest
+> +    rm -r ./openvpn3-core
+> +    cp -r ${openvpn3-core} ./openvpn3-core
 
-I don't understand this suggestion. Shouldn't `openvpn` user just be a homeless system user?
+Googletests want to leave a `.dirstamp` at `vendor/googletest/googletest/src/.dirstamp`. I think we'd have to do `cp -r` at least on the tests after all. Or not build with tests, but I'm not sure how good of an idea that is.
