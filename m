@@ -1,15 +1,21 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodejs: 16.15.0 -> 16.15.1, 18.2.0 -> 18.3.0
-Date: Thu, 02 Jun 2022 06:48:39 +0000
-Message-ID: <175874.merged.1654152519@nixpkgs.nixlore.dev>
-In-Reply-To: <175874@nixpkgs.nixlore.dev>
-References: <175874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/new-lg4ff: fix kernel selection
+Date: Thu, 02 Jun 2022 07:01:05 +0000
+Message-ID: <175895.r993085246@nixpkgs.nixlore.dev>
+In-Reply-To: <175895@nixpkgs.nixlore.dev>
+References: <175895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175874
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175895#pullrequestreview-993085246
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3dfa1a55b289fd2fc822fdcd8e1513a6445f1ff.
+Approved.
+
+Thank you! That was so quick!
+
+Module built successfully for me on `boot.kernelPackages = pkgs.linuxPackages_latest;` (5.18 kernel version).
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>
