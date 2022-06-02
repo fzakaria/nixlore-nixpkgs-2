@@ -1,15 +1,36 @@
-From: "michzappa" <michzappa@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iBus does not work in Firefox on 22.05
-Date: Thu, 02 Jun 2022 19:06:27 +0000
-Message-ID: <175802.c1145215374@nixpkgs.nixlore.dev>
-In-Reply-To: <175802@nixpkgs.nixlore.dev>
-References: <175802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libqmi: disable introspection and gtk-doc when cross-compiling
+Date: Thu, 02 Jun 2022 19:14:48 +0000
+Message-ID: <175983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175802#issuecomment-1145215374
-X-GitHub-Login: michzappa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175983
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using the firefox-wayland package my ibus imes (rime and anthy) work in Firefox on both Wayland and X11 (on a 21.11 base system, including gnome and ibus, with firefox-wayland from unstable).
+###### Description of changes
+
+Support cross-compilation. Dependency of networkmanager, which also cross-compiles again with this.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux (cross-compiled)
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175983
+base-commit: df82849d12caaf59b744fe59a697a1f20ecdc24f
