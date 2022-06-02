@@ -1,12 +1,12 @@
 From: "KFearsoff" <KFearsoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] openvpn3: refactor the build
-Date: Thu, 02 Jun 2022 18:51:52 +0000
-Message-ID: <173937.rc888284012@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jun 2022 19:01:31 +0000
+Message-ID: <173937.rc888291296@nixpkgs.nixlore.dev>
 In-Reply-To: <173937.rc888158869@nixpkgs.nixlore.dev>
 References: <173937@nixpkgs.nixlore.dev> <173937.rc888158869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173937#discussion_r888284012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173937#discussion_r888291296
 X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +  # and use the existing derivation for googletests. asio just works,
 > +  # apparently.
 
-What would we gain from it?
+ > Whats with https://gitlab.com/openvpn/ovpn-dco.git ?
 
-As I understand it, `fetchSubmodules` would force `fetchFromGitHub` use a `fetchGit` backend, which is slower; furthermore, all fetching submodules really does is force us into vendored dependencies and lower the amount of lines of code. I don't see a good reason to do this.
+It's a kernel module that increases performance. At least, it appears so.
+`openvpn3-linux` seems to be compiled with `ovpn-dco` support by default. I don't think it's good to enable the kernel module by default though, seeing as it's pretty experimental.
