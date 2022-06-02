@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-22.05] ghc: use CXX=c++, not CXX=cxx
-Date: Thu, 02 Jun 2022 09:23:57 +0000
-Message-ID: <175840.merged.1654161837@nixpkgs.nixlore.dev>
-In-Reply-To: <175840@nixpkgs.nixlore.dev>
-References: <175840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.twilio: 7.9.1 -> 7.9.2
+Date: Thu, 02 Jun 2022 09:24:09 +0000
+Message-ID: <175903.merged.1654161849@nixpkgs.nixlore.dev>
+In-Reply-To: <175903@nixpkgs.nixlore.dev>
+References: <175903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175840
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175903
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-22.05 as 7ce62f25fbb85e03710283baad974fe3d213f582.
+Merged into master as a1815a48e04849085cb2f781a4a5b8851084ee5b.
