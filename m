@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libtiff: 4.3.0 -> 4.4.0
-Date: Thu, 02 Jun 2022 22:03:42 +0000
-Message-ID: <175986.c1145388506@nixpkgs.nixlore.dev>
-In-Reply-To: <175986@nixpkgs.nixlore.dev>
-References: <175986@nixpkgs.nixlore.dev>
+Subject: Re: pocket-casts fails to build due to out of date electron
+Date: Thu, 02 Jun 2022 22:04:50 +0000
+Message-ID: <175999.c1145389471@nixpkgs.nixlore.dev>
+In-Reply-To: <175999@nixpkgs.nixlore.dev>
+References: <175999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175986#issuecomment-1145388506
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175999#issuecomment-1145389471
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am the pillow maintainer. Would be great if you could include that patch.
+The problem is that we are picking the AppImages, and the latest release is 0.5.0. The best thing to do would be asking the devs to publish a new release.
