@@ -1,29 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.datadiff: 1.1.6 -> 2.0.0
-Date: Thu, 02 Jun 2022 12:10:46 +0000
-Message-ID: <174018.rc887879604@nixpkgs.nixlore.dev>
-In-Reply-To: <174018.rc878914572@nixpkgs.nixlore.dev>
-References: <174018@nixpkgs.nixlore.dev> <174018.rc878914572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] itch: open binary directly
+Date: Thu, 02 Jun 2022 12:29:21 +0000
+Message-ID: <173613.rc887895761@nixpkgs.nixlore.dev>
+In-Reply-To: <173613.patch.deabb657a28f@nixpkgs.nixlore.dev>
+References: <173613@nixpkgs.nixlore.dev> <173613.patch.deabb657a28f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174018#discussion_r887879604
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173613#discussion_r887895761
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/datadiff/default.nix b/pkgs/development/python-modules/datadiff/default.nix
-> @@ -2,24 +2,35 @@
+> diff --git a/pkgs/games/itch/default.nix b/pkgs/games/itch/default.nix
+> @@ -1,30 +1,53 @@
 > [...]
-> +    hash = "sha256-VASUQKiW3lJH7i57eqVCX5OayDLDftshAfjTA26Jyqg=";
->    };
->  
-> -  buildInputs = [ nose ];
-> +  checkInputs = [
-> +    nose
-> +    six
-> +  ];
+> +  };
+> +  patches = [ ./itch.patch ];
+> +  butler = fetchzip {
+> +    stripRoot = false;
+> +    url = "https://broth.itch.ovh/butler/linux-amd64/15.21.0/butler.zip";
+> +    sha256 = "sha256-jHni/5qf7xST6RRonP2EW8fJ6647jobzrnHe8VMx4IA=";
+> +  };
+> +  itch-setup = fetchzip {
 
-Good to know. Thanks for the hint.
-
-Actually the tests are no part of the releases available on PyPI and upstream pretty much abandoned it.
+We already have packaged itch-setup in nixpkgs
