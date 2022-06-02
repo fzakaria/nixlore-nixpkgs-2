@@ -1,40 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.setupmeta: 3.3.1 -> 3.3.2
-Date: Thu, 02 Jun 2022 22:54:10 +0000
-Message-ID: <176015.patch.db1bad625cb0@nixpkgs.nixlore.dev>
-In-Reply-To: <176015@nixpkgs.nixlore.dev>
-References: <176015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victor-mono: 1.5.2 -> 1.5.3
+Date: Thu, 02 Jun 2022 22:56:59 +0000
+Message-ID: <176006.c1145419566@nixpkgs.nixlore.dev>
+In-Reply-To: <176006@nixpkgs.nixlore.dev>
+References: <176006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176015/commits/db1bad625cb0949d29a9ee891992c6612d707fc4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176006#issuecomment-1145419566
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/setupmeta/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+You not only got the wrong branch (it's the right one now), while rebasing you also accidentally made GitHub ping a lot of people. See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging= for instructions on how to rebase safely.
 
-diff --git a/pkgs/development/python-modules/setupmeta/default.nix b/pkgs/development/python-modules/setupmeta/default.nix
-index 298a2a8915d6..f58515679e1f 100644
---- a/pkgs/development/python-modules/setupmeta/default.nix
-+++ b/pkgs/development/python-modules/setupmeta/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "setupmeta";
--  version = "3.3.1";
-+  version = "3.3.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "codrsquad";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-3QUI3AjouuGa9sWXH97GSvpimVsws3q5Xgq6lls/wBU=";
-+    sha256 = "sha256-kX7S5NSqO1LDRkfBHaNfTjzW+l0Pd+5KvQHiNF3eH/M=";
-   };
- 
-   preBuild = ''
+Since people cannot easily be un-pinged on GitHub, I'm going to close this. Please re-open a new PR with your changes.
