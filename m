@@ -1,92 +1,98 @@
 From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.transip: remove
-Date: Thu, 02 Jun 2022 13:33:52 +0000
-Message-ID: <175939.patch.94699db5fe77@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pythonPackages.softlayer: remove
+Date: Thu, 02 Jun 2022 13:33:53 +0000
+Message-ID: <175939.patch.fb4e12caf197@nixpkgs.nixlore.dev>
 In-Reply-To: <175939@nixpkgs.nixlore.dev>
 References: <175939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175939/commits/94699db5fe7723646a00745a8334f10ddebbb910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175939/commits/fb4e12caf197bbe27e3295a43dabaa94a8fbb840
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was only imported for pkgs.lexicon and this uses poetry2nix for
+This was only imported for pkgs.lexicon and lexicon uses poetry2nix
 now.
 ---
- .../python-modules/transip/default.nix        | 51 -------------------
+ .../python-modules/softlayer/default.nix      | 57 -------------------
  pkgs/top-level/python-packages.nix            |  2 -
- 2 files changed, 53 deletions(-)
- delete mode 100644 pkgs/development/python-modules/transip/default.nix
+ 2 files changed, 59 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/softlayer/default.nix
 
-diff --git a/pkgs/development/python-modules/transip/default.nix b/pkgs/development/python-modules/transip/default.nix
+diff --git a/pkgs/development/python-modules/softlayer/default.nix b/pkgs/development/python-modules/softlayer/default.nix
 deleted file mode 100644
-index ff37464a0f34..000000000000
---- a/pkgs/development/python-modules/transip/default.nix
+index b66009639773..000000000000
+--- a/pkgs/development/python-modules/softlayer/default.nix
 +++ /dev/null
-@@ -1,51 +0,0 @@
--{ lib
+@@ -1,57 +0,0 @@
+-{ stdenv
+-, lib
 -, buildPythonPackage
+-, click
 -, fetchFromGitHub
--, requests
--, cryptography
--, suds-jurko
+-, mock
+-, prompt-toolkit
+-, ptable
+-, pygments
 -, pytestCheckHook
 -, pythonOlder
+-, requests
+-, sphinx
+-, testtools
+-, tkinter
+-, urllib3
 -}:
 -
 -buildPythonPackage rec {
--  pname = "transip";
--  version = "2.0.0";
--  format = "setuptools";
--
+-  pname = "softlayer";
+-  version = "5.9.9";
 -  disabled = pythonOlder "3.5";
 -
 -  src = fetchFromGitHub {
--    owner = "benkonrath";
--    repo = "transip-api";
+-    owner = pname;
+-    repo = "softlayer-python";
 -    rev = "v${version}";
--    hash = "sha256-J/zcDapry8pm1zozzCDzrQED7vvCR6yoE4NcduBFfZQ=";
+-    sha256 = "sha256-LskPz5KXOi7olb3+DUP9uEFESQeo6ec/ZLx9B/w6Ni0=";
 -  };
 -
 -  propagatedBuildInputs = [
+-    click
+-    prompt-toolkit
+-    ptable
+-    pygments
 -    requests
--    cryptography
--    suds-jurko
+-    urllib3
 -  ];
 -
 -  checkInputs = [
+-    mock
 -    pytestCheckHook
+-    sphinx
+-    testtools
+-    tkinter
 -  ];
 -
--  disabledTests = [
--    # Constructor tests require network access
--    "test_constructor"
--    "testConstructor"
--  ];
--
--  pythonImportsCheck = [
--    "transip"
--  ];
+-  pythonImportsCheck = [ "SoftLayer" ];
 -
 -  meta = with lib; {
--    description = "TransIP API Connector";
--    homepage = "https://github.com/benkonrath/transip-api";
+-    broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
+-    description = "Python libraries that assist in calling the SoftLayer API";
+-    homepage = "https://github.com/softlayer/softlayer-python";
 -    license = licenses.mit;
--    maintainers = with maintainers; [ flyfloh ];
+-    maintainers = with maintainers; [ ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c2dfd23222dd..6982c2687fe3 100644
+index 6982c2687fe3..0759d3d5838c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10526,8 +10526,6 @@ in {
+@@ -9773,8 +9773,6 @@ in {
  
-   transforms3d = callPackage ../development/python-modules/transforms3d { };
+   soco = callPackage ../development/python-modules/soco { };
  
--  transip = callPackage ../development/python-modules/transip { };
+-  softlayer = callPackage ../development/python-modules/softlayer { };
 -
-   transitions = callPackage ../development/python-modules/transitions { };
+   solaredge = callPackage ../development/python-modules/solaredge { };
  
-   translatepy = callPackage ../development/python-modules/translatepy { };
+   solax = callPackage ../development/python-modules/solax { };
