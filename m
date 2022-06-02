@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.types-requests: 2.27.29 -> 2.27.30
-Date: Thu, 02 Jun 2022 04:26:22 +0000
-Message-ID: <175887.patch.dbe7754e30c7@nixpkgs.nixlore.dev>
-In-Reply-To: <175887@nixpkgs.nixlore.dev>
-References: <175887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libadwaita: 1.1.1 -> 1.1.2
+Date: Thu, 02 Jun 2022 04:45:33 +0000
+Message-ID: <175790.c1144431252@nixpkgs.nixlore.dev>
+In-Reply-To: <175790@nixpkgs.nixlore.dev>
+References: <175790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175887/commits/dbe7754e30c7deb5d6618e1d5bf6fdd9fa25cb9e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175790#issuecomment-1144431252
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-requests/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Backport this update sounds okay to me, did you see anything that sounds breaking or may cause a regression among the [changes](https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.1.1...1.1.2)?
 
-diff --git a/pkgs/development/python-modules/types-requests/default.nix b/pkgs/development/python-modules/types-requests/default.nix
-index c908eade2059..4af9b4a42ab3 100644
---- a/pkgs/development/python-modules/types-requests/default.nix
-+++ b/pkgs/development/python-modules/types-requests/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "types-requests";
--  version = "2.27.29";
-+  version = "2.27.30";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-+0U7OnakjspmOBzqgAT+quoSg16DgZb1x6yHx1xcGe8=";
-+    sha256 = "sha256-yo18xUnD0Q28s8acG1Pj/9EnAInBABplwenhAX615wQ=";
-   };
- 
-   propagatedBuildInputs = [
+No but I thought we usually backport stuff only if someone requests it because it fixes a bug for them.
