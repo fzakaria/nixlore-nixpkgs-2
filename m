@@ -1,30 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "KFearsoff" <KFearsoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] openvpn3: refactor the build
-Date: Thu, 02 Jun 2022 18:48:57 +0000
-Message-ID: <173937.rc888281844@nixpkgs.nixlore.dev>
-In-Reply-To: <173937@nixpkgs.nixlore.dev>
-References: <173937@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jun 2022 18:51:52 +0000
+Message-ID: <173937.rc888284012@nixpkgs.nixlore.dev>
+In-Reply-To: <173937.rc888158869@nixpkgs.nixlore.dev>
+References: <173937@nixpkgs.nixlore.dev> <173937.rc888158869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173937#discussion_r888281844
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173937#discussion_r888284012
+X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/openvpn3.nix b/nixos/modules/services/networking/openvpn3.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/tools/networking/openvpn3/default.nix b/pkgs/tools/networking/openvpn3/default.nix
+> @@ -0,0 +1,115 @@
 > [...]
-> +let
-> +  cfg = config.services.openvpn3;
-> +in
-> +{
-> +  ###### interface
+> +, wrapPython
+> +}:
 > +
-> +  options.services.openvpn3.client = {
-> +    enable = mkEnableOption "openvpn3 client. It might override your DNS servers; if that causes you problems, look into \"--dns-setup-disabled true\" or \"--dns-fallback-google true\" options in \"openvpn3 config-manage\" command";
+> +let
+> +  # Original repository has three submodules: openvpn3-core, asio and
+> +  # googletests.It's a huge pain, so we fetch openvpn3-core by hand
+> +  # and use the existing derivation for googletests. asio just works,
+> +  # apparently.
 
-```suggestion
-    enable = mkEnableOption "Enable openvpn3 server.";
-```
-The other stuff belongs into the longDescription.
+What would we gain from it?
+
+As I understand it, `fetchSubmodules` would force `fetchFromGitHub` use a `fetchGit` backend, which is slower; furthermore, all fetching submodules really does is force us into vendored dependencies and lower the amount of lines of code. I don't see a good reason to do this.
