@@ -1,41 +1,34 @@
-From: "Patrick Jackson" <patrick@jackson.dev>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vaapi-intel-hybrid: add -fcommon workaround
-Date: Thu, 02 Jun 2022 20:14:02 +0000
-Message-ID: <175997.patch.e9774b7d828a@nixpkgs.nixlore.dev>
-In-Reply-To: <175997@nixpkgs.nixlore.dev>
-References: <175997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] feedbackd: support cross-compilation
+Date: Thu, 02 Jun 2022 20:14:47 +0000
+Message-ID: <175998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175997/commits/e9774b7d828ada3aed178c29a0cd97d7004908db
-X-GitHub-Login: arcuru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175998
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/vaapi-intel-hybrid/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Disables introspection for now.
 
-diff --git a/pkgs/development/libraries/vaapi-intel-hybrid/default.nix b/pkgs/development/libraries/vaapi-intel-hybrid/default.nix
-index e137f97698eb..ca40d4260945 100644
---- a/pkgs/development/libraries/vaapi-intel-hybrid/default.nix
-+++ b/pkgs/development/libraries/vaapi-intel-hybrid/default.nix
-@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
-   version = "1.0.2";
- 
-   src = fetchFromGitHub {
--    owner = "01org";
-+    owner = "intel";
-     repo = "intel-hybrid-driver";
-     rev = version;
-     sha256 = "sha256-uYX7RoU1XVzcC2ea3z/VBjmT47xmzK67Y4LaiFXyJZ8=";
-@@ -25,6 +25,9 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  # Workaround build failure on -fno-common toolchains like upstream gcc-10.
-+  NIX_CFLAGS_COMPILE = "-fcommon";
-+
-   configureFlags = [
-     "--enable-drm"
-     "--enable-x11"
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux (cross-compiled)
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175998
+base-commit: 9d449f590af8741ea0662633e490954bb1fbddf7
