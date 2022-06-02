@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TLATER" <TLATER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/*: add some restart fields
-Date: Wed, 01 Jun 2022 23:19:56 +0000
-Message-ID: <145246.closed.1654125596@nixpkgs.nixlore.dev>
-In-Reply-To: <145246@nixpkgs.nixlore.dev>
-References: <145246@nixpkgs.nixlore.dev>
+Subject: Re: jdk17_headless still installs Zulu v16 jdk on aarch64-darwin
+Date: Thu, 02 Jun 2022 22:13:33 +0000
+Message-ID: <145522.c1145396140@nixpkgs.nixlore.dev>
+In-Reply-To: <145522@nixpkgs.nixlore.dev>
+References: <145522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145246
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145522#issuecomment-1145396140
+X-GitHub-Login: TLATER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think this was fixed with #143836?
