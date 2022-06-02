@@ -1,42 +1,69 @@
-From: "MatthiasBenaets" <MatthiasBenaets@users.noreply.github.com>
+From: "MatthiasBenaets" <matthias.benaets@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/new-lg4ff: fix kernel selection
-Date: Thu, 02 Jun 2022 06:42:50 +0000
-Message-ID: <175895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/new-lg4ff: fix kernel selection
+Date: Thu, 02 Jun 2022 06:42:51 +0000
+Message-ID: <175895.patch.9a5c77c581c5@nixpkgs.nixlore.dev>
+In-Reply-To: <175895@nixpkgs.nixlore.dev>
+References: <175895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175895/commits/9a5c77c581c5f680852e40501ae4685eea0b26e8
 X-GitHub-Login: MatthiasBenaets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-In response to @trofi comment in  #175776 .
-This should now build on the correct kernel version.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175895
-base-commit: de7510053c905d54ce1c574695995ad3ff7c505f
+ nixos/modules/hardware/new-lg4ff.nix | 3 ++-
+ pkgs/top-level/all-packages.nix      | 4 ----
+ pkgs/top-level/linux-kernels.nix     | 2 ++
+ 3 files changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/hardware/new-lg4ff.nix b/nixos/modules/hardware/new-lg4ff.nix
+index d1cdf0540fc6..3c7f66f8d89b 100644
+--- a/nixos/modules/hardware/new-lg4ff.nix
++++ b/nixos/modules/hardware/new-lg4ff.nix
+@@ -4,6 +4,7 @@ with lib;
+ 
+ let
+   cfg = config.hardware.new-lg4ff;
++  kernelPackages = config.boot.kernelPackages;
+ in {
+   options.hardware.new-lg4ff = {
+     enable = mkOption {
+@@ -19,7 +20,7 @@ in {
+ 
+   config = lib.mkIf cfg.enable {
+     boot = {
+-      extraModulePackages = [ pkgs.new-lg4ff ];
++      extraModulePackages = [ kernelPackages.new-lg4ff ];
+       kernelModules = [ "hid-logitech-new" ];
+     };
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 68c03ac3d468..00ee40250e2c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23097,10 +23097,6 @@ with pkgs;
+     stdenv = gcc11Stdenv;
+   };
+ 
+-  new-lg4ff = callPackage ../os-specific/linux/new-lg4ff {
+-    inherit (linuxPackages) kernel;
+-  };
+-
+   nmon = callPackage ../os-specific/linux/nmon { };
+ 
+   hwdata = callPackage ../os-specific/linux/hwdata { };
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index a55ecc2b51ee..2f53fc73874e 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -343,6 +343,8 @@ in {
+ 
+     mbp2018-bridge-drv = callPackage ../os-specific/linux/mbp-modules/mbp2018-bridge-drv { };
+ 
++    new-lg4ff = callPackage ../os-specific/linux/new-lg4ff { };
++
+     nvidiabl = callPackage ../os-specific/linux/nvidiabl { };
+ 
+     nvidiaPackages = dontRecurseIntoAttrs (lib.makeExtensible (_: callPackage ../os-specific/linux/nvidia-x11 { }));
