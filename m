@@ -1,12 +1,12 @@
 From: "KFearsoff" <KFearsoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] openvpn3: refactor the build
-Date: Thu, 02 Jun 2022 19:01:31 +0000
-Message-ID: <173937.rc888291296@nixpkgs.nixlore.dev>
-In-Reply-To: <173937.rc888158869@nixpkgs.nixlore.dev>
-References: <173937@nixpkgs.nixlore.dev> <173937.rc888158869@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jun 2022 19:14:19 +0000
+Message-ID: <173937.rc888300587@nixpkgs.nixlore.dev>
+In-Reply-To: <173937.rc888272076@nixpkgs.nixlore.dev>
+References: <173937@nixpkgs.nixlore.dev> <173937.rc888272076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173937#discussion_r888291296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173937#discussion_r888300587
 X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/networking/openvpn3/default.nix b/pkgs/tools/networking/openvpn3/default.nix
 > @@ -0,0 +1,115 @@
 > [...]
-> +, wrapPython
-> +}:
 > +
-> +let
-> +  # Original repository has three submodules: openvpn3-core, asio and
-> +  # googletests.It's a huge pain, so we fetch openvpn3-core by hand
-> +  # and use the existing derivation for googletests. asio just works,
-> +  # apparently.
+> +  src = fetchFromGitHub {
+> +    owner = "OpenVPN";
+> +    repo = "openvpn3-linux";
+> +    rev = "079e9da7f66f5cca59cf80ba8c548f0dedd433db";
+> +    sha256 = "sha256-ITSnC105YNYFW1M2bOASFemPZAh+HETIzX2ofABWTho=";
+> +  };
+> +  patches = [ ./dont-hardcode-gio.patch ]; # remove when v18_beta hits
 
- > Whats with https://gitlab.com/openvpn/ovpn-dco.git ?
-
-It's a kernel module that increases performance. At least, it appears so.
-`openvpn3-linux` seems to be compiled with `ovpn-dco` support by default. I don't think it's good to enable the kernel module by default though, seeing as it's pretty experimental.
+Think we can't. `fetchpatch` expects a patch file, according to the Nixpkgs manual. But in this case, we just have a regular commit applied on top of what we already have. Correct me if I'm wrong.
