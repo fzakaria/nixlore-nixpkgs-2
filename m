@@ -1,41 +1,30 @@
-From: "Smaug123" <Smaug123@users.noreply.github.com>
+From: "Smaug123" <patrick+github@patrickstevens.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dotnet: mark dotnet unbroken on Darwin
-Date: Thu, 02 Jun 2022 20:53:05 +0000
-Message-ID: <176000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Mark dotnet unbroken
+Date: Thu, 02 Jun 2022 20:53:06 +0000
+Message-ID: <176000.patch.699fe4c86989@nixpkgs.nixlore.dev>
+In-Reply-To: <176000@nixpkgs.nixlore.dev>
+References: <176000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176000/commits/699fe4c869890707ba7fb881a15e99555d9c4e79
 X-GitHub-Login: Smaug123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I've tested that the resulting SDK is able to build a project when used in Rider on darwin-aarch64. Asked at https://discourse.nixos.org/t/why-was-dotnet-marked-broken-on-darwin/19473 why this was marked broken at all, because I can't find any evidence that it was in fact broken.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176000
-base-commit: 6042a2221e782a51ce2d4b38106e99cbf3b6c937
+ pkgs/development/compilers/dotnet/build-dotnet.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
+index 7f93a0562a4e..e16049e8594b 100644
+--- a/pkgs/development/compilers/dotnet/build-dotnet.nix
++++ b/pkgs/development/compilers/dotnet/build-dotnet.nix
+@@ -86,7 +86,6 @@ in stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
+     description = builtins.getAttr type descriptions;
+     homepage = "https://dotnet.github.io/";
+     license = licenses.mit;
