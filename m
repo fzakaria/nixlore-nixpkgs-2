@@ -1,99 +1,46 @@
-From: "ajs124" <git@ajs124.de>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/16] zangband: remove after being marked broken for over 18 months
-Date: Thu, 02 Jun 2022 16:05:47 +0000
-Message-ID: <175961.patch.7b3ca2f395ff@nixpkgs.nixlore.dev>
-In-Reply-To: <175961@nixpkgs.nixlore.dev>
-References: <175961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pytorch: add pybind11 to buildInputs
+Date: Thu, 02 Jun 2022 16:14:13 +0000
+Message-ID: <175962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175961/commits/7b3ca2f395ffac488a44c5c56fe3e8299cc5785c
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175962
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 3ba7d2ae018988212a780dc935ebfc482312dab8 by Edward Tjörnhammar on 2018-11-11 (commited on 2018-11-11)
----
- pkgs/games/zangband/default.nix | 59 ---------------------------------
- pkgs/top-level/all-packages.nix |  2 --
- 2 files changed, 61 deletions(-)
- delete mode 100644 pkgs/games/zangband/default.nix
 
-diff --git a/pkgs/games/zangband/default.nix b/pkgs/games/zangband/default.nix
-deleted file mode 100644
-index 7548b082a13b..000000000000
---- a/pkgs/games/zangband/default.nix
-+++ /dev/null
-@@ -1,59 +0,0 @@
--{ lib, stdenv, fetchurl, ncurses, flex, bison, autoconf, automake, m4, coreutils }:
--
--stdenv.mkDerivation rec {
--  pname = "zangband";
--  version = "2.7.4b";
--
--  src = fetchurl {
--    url = "mirror://sourceforge/project/${pname}/${pname}-src/${version}/${pname}-${version}.tar.gz";
--    sha256 = "0kkz6f9myhjnr3308sdab8q186rd55lapvcp38w8qmakdbhc828j";
--  };
--
--  nativeBuildInputs = [ autoconf automake ];
--  buildInputs = [
--    ncurses flex bison m4
--  ];
--
--  preConfigure = ''
--    sed -re 's/ch(own|grp|mod)/true/' -i lib/*/makefile.zb makefile.in
--    sed -e '/FIXED_PATHS/d' -i src/z-config.h
--    autoconf
--  '';
--
--  preInstall = ''
--    mkdir -p $out/share/games/zangband
--    mkdir -p $out/share/man
--    mkdir -p $out/bin
--  '';
--
--  postInstall = ''
--    mv $out/bin/zangband $out/bin/.zangband.real
--    echo '#! ${stdenv.shell}
--      PATH="$PATH:${coreutils}/bin"
--
--      ZANGBAND_PATH="$HOME/.zangband"
--      ORIG_PATH="'$out'"/share/games/zangband
--      mkdir -p "$ZANGBAND_PATH"
--      cd "$ZANGBAND_PATH"
--      for i in $(find "$ORIG_PATH" -type f); do
--        REL_PATH="''${i#$ORIG_PATH/}"
--        mkdir -p "$(dirname "$REL_PATH")"
--        ln -s "$i" "$REL_PATH" &>/dev/null
--      done
--      mkdir -p lib/user lib/save
--      for i in lib/*/*.raw; do
--        test -L "$i" && rm "$i";
--      done
--      for i in $(find lib -type l); do if ! test -e $(readlink "$i"); then rm "$i"; fi; done;
--      export ANGBAND_PATH="$PWD"
--      "'$out'/bin/.zangband.real" "$@"
--    ' > $out/bin/zangband
--    chmod +x $out/bin/zangband
--  '';
--
--  meta = {
--    description = "Rogue-like game";
--    license = lib.licenses.unfree;
--    broken = true; # broken in runtime, will not get pass character generation
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a5f917966d81..c2ea0d28df06 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32472,8 +32472,6 @@ with pkgs;
-     serverOnly = true;
-   };
- 
--  zangband = callPackage ../games/zangband { };
--
-   zaz = callPackage ../games/zaz { };
- 
-   zdbsp = callPackage ../games/zdoom/zdbsp.nix { };
+###### Description of changes
+
+This allows for the headers to be available, so that
+pytorch doesn't try and install pybind11 into its own
+includes directory.
+
+ https://www.reddit.com/r/NixOS/comments/v3655n/collision_trying_to_write_my_first_flake/
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175962
+base-commit: 3b4f1bdf78fd40e976aeddf581542da6277bc009
