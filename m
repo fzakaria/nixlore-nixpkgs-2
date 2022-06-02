@@ -1,19 +1,15 @@
-From: "yuri-potatoq" <yuri-potatoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlformat: 0.21.0 -> 0.22.4
-Date: Thu, 02 Jun 2022 12:29:45 +0000
-Message-ID: <175670.rc887896109@nixpkgs.nixlore.dev>
-In-Reply-To: <175670.rc887355317@nixpkgs.nixlore.dev>
-References: <175670@nixpkgs.nixlore.dev> <175670.rc887355317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.types-requests: 2.27.29 -> 2.27.30
+Date: Thu, 02 Jun 2022 12:33:58 +0000
+Message-ID: <175909.merged.1654173238@nixpkgs.nixlore.dev>
+In-Reply-To: <175909@nixpkgs.nixlore.dev>
+References: <175909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175670#discussion_r887896109
-X-GitHub-Login: yuri-potatoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175909
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/ocamlformat/generic.nix b/pkgs/development/tools/ocaml/ocamlformat/generic.nix
-> @@ -11,43 +11,23 @@ let src =
->    } else fetchurl {
-
-thanks for solving it
+Merged into master as 445a59fe0e1ede775aeea8087986918187516b3d.
