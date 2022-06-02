@@ -1,20 +1,20 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/network-interfaces: add networking.interfaces.<name>.ipv[46].routes.type
-Date: Thu, 02 Jun 2022 18:22:47 +0000
-Message-ID: <175743.c1145176721@nixpkgs.nixlore.dev>
-In-Reply-To: <175743@nixpkgs.nixlore.dev>
-References: <175743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] airgeddon: init at 11.01
+Date: Thu, 02 Jun 2022 18:26:10 +0000
+Message-ID: <175974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175743#issuecomment-1145176721
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175974
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm running the tests with these commands, which I thought is what ofborg uses, but I might be wrong:
+Bot-based backport to `release-22.05`, triggered by a label in #173885.
 
-```
-nix-build -A nixosTests.networking.scripted
-nix-build -A nixosTests.networking.networkd
-```
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175974
+base-commit: 549a2d57ff715bfb40e2162a9e871da9a4df43db
