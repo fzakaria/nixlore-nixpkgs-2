@@ -1,77 +1,67 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/16] sit: remove after being marked broken for over 18 months
-Date: Thu, 02 Jun 2022 16:05:38 +0000
-Message-ID: <175961.patch.8d567a8863a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/16] stlport: remove after being marked broken for over 18 months
+Date: Thu, 02 Jun 2022 16:05:39 +0000
+Message-ID: <175961.patch.bc8f6085c3a3@nixpkgs.nixlore.dev>
 In-Reply-To: <175961@nixpkgs.nixlore.dev>
 References: <175961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175961/commits/8d567a8863a098dce273de7ecf4ddd7c97086db3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175961/commits/bc8f6085c3a3cff3851b7e994b12a148f3029c2a
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit a2514c22a8054b85b5123bf5a35891e7c2177ca4 by Benjamin Hipple on 2020-03-07 (commited on 2020-03-07)
+It was marked in commit 75d7b9c0c34b5266a9d6a76d42abb4acc5e0e94a by Vladimír Čunát on 2014-11-26 (commited on 2014-11-27)
 ---
- .../version-management/sit/default.nix        | 35 -------------------
- pkgs/top-level/all-packages.nix               |  4 ---
- 2 files changed, 39 deletions(-)
- delete mode 100644 pkgs/applications/version-management/sit/default.nix
+ .../development/libraries/stlport/default.nix | 27 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 29 deletions(-)
+ delete mode 100644 pkgs/development/libraries/stlport/default.nix
 
-diff --git a/pkgs/applications/version-management/sit/default.nix b/pkgs/applications/version-management/sit/default.nix
+diff --git a/pkgs/development/libraries/stlport/default.nix b/pkgs/development/libraries/stlport/default.nix
 deleted file mode 100644
-index edb2825d49c3..000000000000
---- a/pkgs/applications/version-management/sit/default.nix
+index 75004b87ee72..000000000000
+--- a/pkgs/development/libraries/stlport/default.nix
 +++ /dev/null
-@@ -1,35 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, rustPlatform, cmake, libzip, gnupg,
--  # Darwin
--  libiconv, CoreFoundation, Security }:
+@@ -1,27 +0,0 @@
+-{lib, stdenv, fetchurl}:
 -
--rustPlatform.buildRustPackage rec {
--  pname = "sit";
--  version = "0.4.1";
+-stdenv.mkDerivation rec {
+-  pname = "STLport";
+-  version = "5.2.1";
 -
--  src = fetchFromGitHub {
--    owner = "sit-fyi";
--    repo = "sit";
--    rev = "v${version}";
--    sha256 = "06xkhlfix0h6di6cnvc4blbj3mjy90scbh89dvywbx16wjlc79pf";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/stlport/${pname}-${version}.tar.bz2";
+-    sha256 = "1jbgak1m1qk7d4gyn1p2grbws2icsf7grbs3dh44ai9ck1xh0nvm";
 -  };
 -
--  nativeBuildInputs = [ cmake ];
--  buildInputs = [ libzip gnupg ]
--    ++ (lib.optionals stdenv.isDarwin [ libiconv CoreFoundation Security ]);
--
--  preCheck = ''
--    export HOME=$(mktemp -d)
+-  # fix hardcoded /usr/bin; not recognizing the standard --disable-static flag
+-  configurePhase = ''
+-    echo Preconf: build/Makefiles/gmake/*/sys.mak
+-    for f in build/Makefiles/gmake/*/sys.mak; do
+-      substituteInPlace "$f" --replace /usr/bin/ ""
+-    done
+-    ./configure --prefix=$out
 -  '';
 -
--  cargoSha256 = "1ghr01jcq12ddna5qadvjy6zbgqgma5nf0qv06ayxnra37d2l92l";
--
--  meta = with lib; {
--    description = "Serverless Information Tracker";
--    homepage = "https://sit.fyi/";
--    license = with licenses; [ asl20 /* or */ mit ];
--    maintainers = with maintainers; [ dywedir yrashk ];
--    # Upstream has not had a release in several years, and dependencies no
--    # longer compile with the latest Rust compiler.
--    broken = true;
+-  meta = {
+-    description = "An implementation of the C++ Standard Library";
+-    homepage = "https://sourceforge.net/projects/stlport/";
+-    license = lib.licenses.free; # seems BSD-like
+-    broken = true; # probably glibc-2.20 -related issue
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ccefb9e93920..fdbb8335e45b 100644
+index fdbb8335e45b..b4dd76fe17a9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10302,10 +10302,6 @@ with pkgs;
+@@ -20771,8 +20771,6 @@ with pkgs;
  
-   sisco.lv2 = callPackage ../applications/audio/sisco.lv2 { };
+   stegseek = callPackage ../tools/security/stegseek {};
  
--  sit = callPackage ../applications/version-management/sit {
--    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
--  };
+-  stlport = callPackage ../development/libraries/stlport { };
 -
-   sixpair = callPackage ../tools/misc/sixpair {};
+   streamlink = callPackage ../applications/video/streamlink { };
+   streamlink-twitch-gui-bin = callPackage ../applications/video/streamlink-twitch-gui/bin.nix {};
  
-   sketchybar = callPackage ../os-specific/darwin/sketchybar {
