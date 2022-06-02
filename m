@@ -1,15 +1,15 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-unwrapped: 100.0.2 -> 101.0
-Date: Thu, 02 Jun 2022 12:03:31 +0000
-Message-ID: <175559.closed.1654171411@nixpkgs.nixlore.dev>
-In-Reply-To: <175559@nixpkgs.nixlore.dev>
-References: <175559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-synapse: 1.59.1 -> 1.60.0
+Date: Thu, 02 Jun 2022 18:32:04 +0000
+Message-ID: <175607.merged.1654194724@nixpkgs.nixlore.dev>
+In-Reply-To: <175607@nixpkgs.nixlore.dev>
+References: <175607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175559
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175607
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as b450c76786ade693ca3e6b59e7a0f7a66443abb9.
