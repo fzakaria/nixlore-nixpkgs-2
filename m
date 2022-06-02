@@ -1,34 +1,46 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] feedbackd: support cross-compilation
-Date: Thu, 02 Jun 2022 20:14:47 +0000
-Message-ID: <175998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] feedbackd: support cross-compilation
+Date: Thu, 02 Jun 2022 20:14:48 +0000
+Message-ID: <175998.patch.e1f72ee81b48@nixpkgs.nixlore.dev>
+In-Reply-To: <175998@nixpkgs.nixlore.dev>
+References: <175998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175998/commits/e1f72ee81b48a1da518a5c3093905ac62fee8872
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Disables introspection for now.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux (cross-compiled)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175998
-base-commit: 9d449f590af8741ea0662633e490954bb1fbddf7
+ pkgs/applications/misc/feedbackd/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/feedbackd/default.nix b/pkgs/applications/misc/feedbackd/default.nix
+index 0892f2e2d02c..3692273fdf3b 100644
+--- a/pkgs/applications/misc/feedbackd/default.nix
++++ b/pkgs/applications/misc/feedbackd/default.nix
+@@ -32,7 +32,8 @@ stdenv.mkDerivation rec {
+   # only a Debian package release that is tagged in the upstream repo
+   version = "0.0.0+git20220520";
+ 
+-  outputs = [ "out" "dev" "devdoc" ];
++  outputs = [ "out" "dev" ]
++    ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [ "devdoc" ];
+ 
+   src = fetchFromGitLab {
+     domain = "source.puri.sm";
+@@ -61,7 +62,11 @@ stdenv.mkDerivation rec {
+     libgudev
+   ];
+ 
+-  mesonFlags = [ "-Dgtk_doc=true" "-Dman=true" ];
++  mesonFlags = [
++    "-Dgtk_doc=${lib.boolToString (stdenv.buildPlatform == stdenv.hostPlatform)}"
++    "-Dman=true"
++    "-Dintrospection=${if (stdenv.buildPlatform == stdenv.hostPlatform) then "enabled" else "disabled"}"
++  ];
+ 
+   checkInputs = [
+     dbus
