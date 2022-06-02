@@ -1,64 +1,39 @@
-From: "hazel-ocean" <hazel-ocean@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pyopenssl fails to build on aarch64-darwin
-Date: Thu, 02 Jun 2022 01:37:08 +0000
-Message-ID: <175875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.ua-parser: run tests
+Date: Thu, 02 Jun 2022 01:46:00 +0000
+Message-ID: <175876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175875
-X-GitHub-Login: hazel-ocean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175876
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. build `python3Packages.pyopenssl` on aarch64-darwin
+###### Description of changes
 
-### Build log
-```
-error: Package ‘python3.9-pyopenssl-22.0.0’ in /nix/store/x1w5yls3p126bk9bj4j8lb6mf9qzm9qn-nixpkgs/nixpkgs/pkgs/development/python-modules/pyopenssl/default.nix:73 is marked as broken, refusing to evaluate.
+###### Things done
 
-       a) To temporarily allow broken packages, you can use an environment variable
-          for a single invocation of the nix tools.
-
-            $ export NIXPKGS_ALLOW_BROKEN=1
-
-        Note: For `nix shell`, `nix build`, `nix develop` or any other Nix 2.4+
-        (Flake) command, `--impure` must be passed in order to read this
-        environment variable.
-
-       b) For `nixos-rebuild` you can set
-         { nixpkgs.config.allowBroken = true; }
-       in configuration.nix to override this.
-
-       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-         { allowBroken = true; }
-       to ~/.config/nixpkgs/config.nix.
-```
-
-### Additional context
-This is a known issue that's being tracked in https://github.com/pyca/pyopenssl/issues/873
-
-I didn't see an open issue here to help with tracking this issue, so I'm creating this one.
-
-Not sure if this issue impacts other systems, but feel free to tag this as `Darwin` and (if there is a tag) `aarch64`.
-
-### Notify maintainers
-Not sure who to tag here.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 21.5.0, macOS 12.4`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/175875
+GitHub: https://github.com/NixOS/nixpkgs/pull/175876
+base-commit: e6123938cafa5f5a368090c68d9012adb980da5f
