@@ -1,46 +1,48 @@
-From: "dsg22" <dsg22@users.noreply.github.com>
+From: =?utf-8?q?Dav=C3=AD=C3=B0_Steinn_Geirsson?= <david@dsg.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openldap: Fix parallel build error
-Date: Thu, 02 Jun 2022 19:51:42 +0000
-Message-ID: <175994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openldap: Fix parallel build error
+Date: Thu, 02 Jun 2022 19:51:43 +0000
+Message-ID: <175994.patch.7580c6652724@nixpkgs.nixlore.dev>
+In-Reply-To: <175994@nixpkgs.nixlore.dev>
+References: <175994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175994/commits/7580c66527247cdca8d7cab4e6c8119ee8aa74ff
 X-GitHub-Login: dsg22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+openldap build failed due to missing object files. Apply the upstream
+patch to fix dependencies in Makefile.
 
 Fixes https://github.com/NixOS/nixpkgs/issues/175626
-
-###### Description of changes
-
-openldap build failed due to missing object files. Apply the upstream patch to fix dependencies in Makefile.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/175626
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/175994
-base-commit: 5934fd9ec8e6c6d062d4c00e3330ad9ee4bcc27d
+ pkgs/development/libraries/openldap/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
+index 1f7bbb41c36e..52460c343897 100644
+--- a/pkgs/development/libraries/openldap/default.nix
++++ b/pkgs/development/libraries/openldap/default.nix
+@@ -10,6 +10,7 @@
+ , libtool
+ , openssl
+ , systemdMinimal
++, fetchpatch
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -31,6 +32,13 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/openldap/openldap/commit/d7c0417bcfba5400c0be2ce83eaf43ec97c97edd.patch";
++      sha256 = "sha256-l7b17j8Cm7zMotq7wBoNRNCaQgdoNAvf4h7XJ+Q1Le4=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     groff
+   ];
