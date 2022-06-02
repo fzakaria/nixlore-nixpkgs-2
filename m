@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.05] gstreamer-good: support cross-compilation
-Date: Thu, 02 Jun 2022 18:20:05 +0000
-Message-ID: <175890.merged.1654194005@nixpkgs.nixlore.dev>
-In-Reply-To: <175890@nixpkgs.nixlore.dev>
-References: <175890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/network-interfaces: add networking.interfaces.<name>.ipv[46].routes.type
+Date: Thu, 02 Jun 2022 18:21:46 +0000
+Message-ID: <175743.c1145175812@nixpkgs.nixlore.dev>
+In-Reply-To: <175743@nixpkgs.nixlore.dev>
+References: <175743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175890
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175743#issuecomment-1145175812
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 549a2d57ff715bfb40e2162a9e871da9a4df43db.
+This turned out to be an easy fix.  There's a `Type=` field in the `systemd.network` config with the same semantics.
+
+Ready for review again.
