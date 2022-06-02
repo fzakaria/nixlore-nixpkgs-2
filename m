@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_python3Packages.osmnx:_1.1.2_=E2=86=92_1.2.0?=
-Date: Thu, 02 Jun 2022 23:16:40 +0000
-Message-ID: <175966.closed.1654211800@nixpkgs.nixlore.dev>
-In-Reply-To: <175966@nixpkgs.nixlore.dev>
-References: <175966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.faraday-plugins: 1.6.6 -> 1.6.7
+Date: Thu, 02 Jun 2022 23:21:19 +0000
+Message-ID: <176011.c1145431750@nixpkgs.nixlore.dev>
+In-Reply-To: <176011@nixpkgs.nixlore.dev>
+References: <176011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175966
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176011#issuecomment-1145431750
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 176011` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- faraday-agent-dispatcher
+- faraday-cli
+- python310Packages.faraday-plugins
+- python39Packages.faraday-plugins
