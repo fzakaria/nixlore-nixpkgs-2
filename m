@@ -1,22 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_soupault:_4.0.0_=E2=86=92_4.0.1?=
-Date: Thu, 02 Jun 2022 11:07:53 +0000
-Message-ID: <175494.rc887832970@nixpkgs.nixlore.dev>
-In-Reply-To: <175494.rc887786613@nixpkgs.nixlore.dev>
-References: <175494@nixpkgs.nixlore.dev> <175494.rc887786613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-esr-91-unwrapped: 91.9.1esr -> 91.10.0esr
+Date: Thu, 02 Jun 2022 12:08:09 +0000
+Message-ID: <175555.c1144788011@nixpkgs.nixlore.dev>
+In-Reply-To: <175555@nixpkgs.nixlore.dev>
+References: <175555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175494#discussion_r887832970
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175555#issuecomment-1144788011
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/soupault/default.nix b/pkgs/tools/typesetting/soupault/default.nix
-> @@ -44,5 +42,6 @@ ocamlPackages.buildDunePackage rec {
->      homepage = "https://soupault.app/";
->      license = lib.licenses.mit;
->      maintainers = with lib.maintainers; [ toastal ];
-> +    changelog = "https://codeberg.org/PataphysicalSociety/soupault/src/branch/main/CHANGELOG.md";
-
-Rebased ordering
+Made obsolete by [#175514](https://github.com/NixOS/nixpkgs/pull/175514/files#diff-f0e99003f2f71ec5bb3c33a5f2a367f6a83887bb22c95c79a79d028d109746b1R35). Closing.
