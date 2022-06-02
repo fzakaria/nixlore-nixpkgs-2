@@ -1,22 +1,24 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ical2org: remove
-Date: Thu, 02 Jun 2022 12:24:07 +0000
-Message-ID: <175927.rc887891101@nixpkgs.nixlore.dev>
-In-Reply-To: <175927.patch.44891c51c621@nixpkgs.nixlore.dev>
-References: <175927@nixpkgs.nixlore.dev> <175927.patch.44891c51c621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildRubyGem: fix bundix cross
+Date: Thu, 02 Jun 2022 12:25:05 +0000
+Message-ID: <175871.rc887892024@nixpkgs.nixlore.dev>
+In-Reply-To: <175871.rc887789721@nixpkgs.nixlore.dev>
+References: <175871@nixpkgs.nixlore.dev> <175871.rc887789721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175927#discussion_r887891101
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175871#discussion_r887892024
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -573,6 +573,7 @@ mapAliases ({
+> diff --git a/pkgs/applications/version-management/git-lfs/default.nix b/pkgs/applications/version-management/git-lfs/default.nix
+> @@ -19,7 +19,8 @@ buildGoPackage rec {
 >  
->    iana_etc = throw "'iana_etc' has been renamed to/replaced by 'iana-etc'"; # Converted to throw 2022-02-22
->    iasl = throw "iasl has been removed, use acpica-tools instead"; # Added 2021-08-08
-> +  ical2org = throw "tewisay has been dropped due to the lack of maintanence from upstream since 2018"; # Added 2022-06-02
+>    subPackages = [ "." ];
+>  
+> -  preBuild = ''
+> +  # fork/exec /build/go-build2056524003/b001/exe/mangen: exec format error
+> +  preBuild = lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform)''
 
-Drive-by comment: `tewisay` -> `ical2org` in the message.
+made postBuild and postInstall conditional
