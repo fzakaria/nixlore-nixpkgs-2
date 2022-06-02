@@ -1,15 +1,37 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlformat: 0.21.0 -> 0.22.4
-Date: Thu, 02 Jun 2022 09:41:38 +0000
-Message-ID: <175670.merged.1654162898@nixpkgs.nixlore.dev>
-In-Reply-To: <175670@nixpkgs.nixlore.dev>
-References: <175670@nixpkgs.nixlore.dev>
+Subject: qiling 1.4.3
+Date: Thu, 02 Jun 2022 09:43:40 +0000
+Message-ID: <175911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175670
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175911
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2795cbc4a60d4a23c95a83db2469057430d4f0c4.
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: python3.9-qiling-1.4.2
+
+current version: 1.4.2
+desired version: 1.4.3
+
+###### Notify maintainers
+
+maintainers:
+
+@cole-h
+@grahamc
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/175911
