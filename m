@@ -1,15 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiimms-iso-tools: add -fcommon workaround
-Date: Thu, 02 Jun 2022 21:26:22 +0000
-Message-ID: <175990.c1145357708@nixpkgs.nixlore.dev>
-In-Reply-To: <175990@nixpkgs.nixlore.dev>
-References: <175990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsCross.ppc64.libffi: pull patch to support gcc-12
+Date: Thu, 02 Jun 2022 21:26:29 +0000
+Message-ID: <175914.r994211016@nixpkgs.nixlore.dev>
+In-Reply-To: <175914@nixpkgs.nixlore.dev>
+References: <175914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175990#issuecomment-1145357708
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175914#pullrequestreview-994211016
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
