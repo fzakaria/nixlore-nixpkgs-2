@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_python3Packages.osmnx:_1.1.2_=E2=86=92_1.2.0?=
-Date: Thu, 02 Jun 2022 21:15:06 +0000
-Message-ID: <175966.c1145347998@nixpkgs.nixlore.dev>
-In-Reply-To: <175966@nixpkgs.nixlore.dev>
-References: <175966@nixpkgs.nixlore.dev>
+Subject: Re: stuntrally: Compilation fails with "reference to 'optional' is ambiguous"
+Date: Thu, 02 Jun 2022 21:15:30 +0000
+Message-ID: <175646.c1145348279@nixpkgs.nixlore.dev>
+In-Reply-To: <175646@nixpkgs.nixlore.dev>
+References: <175646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175966#issuecomment-1145347998
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175646#issuecomment-1145348279
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can edit the PR and change the target branch.
-
-I see. Changed target branch to `python-updates`.
+Thank you for reporting this issue @ThibaultLemaire. I have updated stuntrally to 2.6.2 and switched to gcc11 in #176001. This builds fine for me. Unfortunately I couldn't test if the game runs due to graphic driver issues on my side. Cloud you give it a try?
