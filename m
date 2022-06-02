@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.setupmeta: 3.3.1 -> 3.3.2
-Date: Thu, 02 Jun 2022 23:09:35 +0000
-Message-ID: <176015.c1145426118@nixpkgs.nixlore.dev>
-In-Reply-To: <176015@nixpkgs.nixlore.dev>
-References: <176015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openldap: Fix parallel build error
+Date: Thu, 02 Jun 2022 23:09:44 +0000
+Message-ID: <175994.c1145426196@nixpkgs.nixlore.dev>
+In-Reply-To: <175994@nixpkgs.nixlore.dev>
+References: <175994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176015#issuecomment-1145426118
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175994#issuecomment-1145426196
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 176015` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- python310Packages.setupmeta
-- python39Packages.setupmeta
-- stacs
+This is too big to go into master. Please rebase onto staging, see CONTRIBUTING.md on how to rebase properly if in doubt.
