@@ -1,31 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] famistudio: init at 3.3.0
-Date: Thu, 02 Jun 2022 19:54:42 +0000
-Message-ID: <147489.rc888362535@nixpkgs.nixlore.dev>
-In-Reply-To: <147489.rc775960404@nixpkgs.nixlore.dev>
-References: <147489@nixpkgs.nixlore.dev> <147489.rc775960404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libvgm & co: init
+Date: Thu, 02 Jun 2022 20:43:16 +0000
+Message-ID: <147503.rc888397363@nixpkgs.nixlore.dev>
+In-Reply-To: <147503.rc888295458@nixpkgs.nixlore.dev>
+References: <147503@nixpkgs.nixlore.dev> <147503.rc888295458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147489#discussion_r888362535
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147503#discussion_r888397363
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/famistudio/bin.nix b/pkgs/applications/audio/famistudio/bin.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +, glib
-> +, gtk2
-> +, mono
-> +, openal
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "famistudio-bin";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -28694,6 +28705,12 @@ with pkgs;
+>  
+>    owamp = callPackage ../applications/networking/owamp { };
+>  
+> +  vgmplay-libvgm = callPackage ../applications/audio/vgmplay-libvgm {
+> +    inherit (darwin) libiconv;
 
-```suggestion
-  pname = "famistudio";
-```
+~Done.~
 
-We now have https://github.com/NixOS/nixpkgs/blob/master/doc/stdenv/meta.chapter.md#source-provenance-sec-meta-sourceprovenance to properly do this.
+Edit: Sent this on the wrong `*libvgm`, oops. Actually unnecessary on `vgmplay-libvgm` so I just removed it.
