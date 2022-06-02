@@ -1,20 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.hahomematic: 1.7.3 -> 1.8.0
-Date: Thu, 02 Jun 2022 12:59:39 +0000
-Message-ID: <175932.c1144835022@nixpkgs.nixlore.dev>
-In-Reply-To: <175932@nixpkgs.nixlore.dev>
-References: <175932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildRubyGem: fix bundix cross
+Date: Thu, 02 Jun 2022 13:04:49 +0000
+Message-ID: <175871.rc887928708@nixpkgs.nixlore.dev>
+In-Reply-To: <175871.rc887791417@nixpkgs.nixlore.dev>
+References: <175871@nixpkgs.nixlore.dev> <175871.rc887791417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175932#issuecomment-1144835022
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175871#discussion_r887928708
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 175932` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/ruby-modules/gem/default.nix b/pkgs/development/ruby-modules/gem/default.nix
+> @@ -87,11 +88,15 @@ stdenv.mkDerivation ((builtins.removeAttrs attrs ["source"]) // {
+> [...]
+>    ] ++ lib.optionals (type == "git") [ gitMinimal ]
+>      ++ lib.optionals (type != "gem") [ bundler ]
+> -    ++ lib.optional stdenv.isDarwin darwin.libobjc
+> +    ++ nativeBuildInputs;
+> +
+> +  buildInputs = [
+> +    ruby
+> +  ] ++ lib.optionals stdenv.isDarwin [ darwin.libobjc ]
 
-  2 packages built:
-
-- python310Packages.hahomematic
-- python39Packages.hahomematic
+done
