@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libspnav: fix cross-compilation
-Date: Thu, 02 Jun 2022 18:42:08 +0000
-Message-ID: <175668.merged.1654195328@nixpkgs.nixlore.dev>
-In-Reply-To: <175668@nixpkgs.nixlore.dev>
-References: <175668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs-unstable: 2.1.4 -> unstable-2022-05-17
+Date: Thu, 02 Jun 2022 18:43:06 +0000
+Message-ID: <175809.c1145194802@nixpkgs.nixlore.dev>
+In-Reply-To: <175809@nixpkgs.nixlore.dev>
+References: <175809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175668
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175809#issuecomment-1145194802
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d26f29bc7329088558f0c9f8c258dc4f05ce82b.
+Couldn't test it yet as I'm facing https://github.com/NixOS/nixpkgs/issues/175879 -- will try with upstream kernel soon...
