@@ -1,15 +1,19 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lexicon: 3.9.4 -> 3.11.2
-Date: Thu, 02 Jun 2022 22:07:20 +0000
-Message-ID: <175939.c1145391441@nixpkgs.nixlore.dev>
-In-Reply-To: <175939@nixpkgs.nixlore.dev>
-References: <175939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlab: 3.3.2 -> 4.0.0
+Date: Thu, 02 Jun 2022 22:09:25 +0000
+Message-ID: <175752.c1145393099@nixpkgs.nixlore.dev>
+In-Reply-To: <175752@nixpkgs.nixlore.dev>
+References: <175752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175939#issuecomment-1145391441
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175752#issuecomment-1145393099
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Thanks for the input. I'll discuss this with @flyfloh and retry. :)
+Result of `nixpkgs-review pr 175752` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- texlab
