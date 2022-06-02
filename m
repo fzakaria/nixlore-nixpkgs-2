@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pytest-subtests: 0.7.0 -> 0.8.0
-Date: Thu, 02 Jun 2022 07:25:17 +0000
-Message-ID: <174791.closed.1654154717@nixpkgs.nixlore.dev>
-In-Reply-To: <174791@nixpkgs.nixlore.dev>
-References: <174791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyzmq: 22.3.0 -> 23.0.0
+Date: Thu, 02 Jun 2022 07:33:11 +0000
+Message-ID: <175003.c1144542941@nixpkgs.nixlore.dev>
+In-Reply-To: <175003@nixpkgs.nixlore.dev>
+References: <175003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175003#issuecomment-1144542941
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Moved to #175805
