@@ -1,20 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pyqt6: init
-Date: Thu, 02 Jun 2022 01:57:56 +0000
-Message-ID: <175510.c1144336261@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jun 2022 04:05:11 +0000
+Message-ID: <175510.c1144412031@nixpkgs.nixlore.dev>
 In-Reply-To: <175510@nixpkgs.nixlore.dev>
 References: <175510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175510#issuecomment-1144336261
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175510#issuecomment-1144412031
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Qt-6 does not support installing everything into different prefixes, or multi output derivations as we call them. Even with the configure script (a cmake wrapper actually), this restriction still cannot be lifted, if I understood correctly.
-```
-qtbase> Fine tuning of installation directory layout. Note that all directories
-qtbase> except -sysconfdir should be located under -prefix:
-```
-(excerpted from `./configure --help`)
+Ah okay, that makes sense then. So then maybe the only sane fix is simply not to package the components into different outputs at all? The downside is that this would probably have tree-wide reprocussions. I'm not sure how deep the problem reaches in other parts of nixpkgs, but if they reach far enough, perhaps it would simplify maintenance of all the qt infrastructure.
+
+In any case, I think I can at least make the current hack more acceptable for the purposes of this package.
