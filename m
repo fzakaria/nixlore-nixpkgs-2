@@ -1,15 +1,23 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "jfroche" <jfroche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tewisay: remove
-Date: Thu, 02 Jun 2022 21:29:11 +0000
-Message-ID: <175926.closed.1654205351@nixpkgs.nixlore.dev>
-In-Reply-To: <175926@nixpkgs.nixlore.dev>
-References: <175926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/installer: add kexec-tarball
+Date: Thu, 02 Jun 2022 21:29:40 +0000
+Message-ID: <176004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175926
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176004
+X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Create a tarball including kexec and all the required nix dependencies.
+Enable to use kexec on system where kexec is not available and/or where you don't want to depend on existing kexec.
+
+This code is a copy code from nix-community/nixos-generators and cleverca22/nix-tests 
+
+cc @cleverca22 
+cc @Mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176004
+base-commit: 6435617524425184cbac33b65560953b589cc816
