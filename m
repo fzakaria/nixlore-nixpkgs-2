@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "KFearsoff" <KFearsoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] openvpn3: refactor the build
-Date: Thu, 02 Jun 2022 20:45:43 +0000
-Message-ID: <173937.rc888399070@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jun 2022 21:08:06 +0000
+Message-ID: <173937.rc888414633@nixpkgs.nixlore.dev>
 In-Reply-To: <173937.rc888279948@nixpkgs.nixlore.dev>
 References: <173937@nixpkgs.nixlore.dev> <173937.rc888279948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173937#discussion_r888399070
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173937#discussion_r888414633
+X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      isSystemUser = true;
 > +      group = "openvpn";
 
-depends where it is writing that. It could be.
+It appears that the resulting derivation has `var` directory, which it uses instead of the system's `var` directory. That's probably why configurations don't get saved: you can't really write to a Nix store. How would I go about solving that issue?
