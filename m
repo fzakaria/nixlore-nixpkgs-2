@@ -1,15 +1,15 @@
-From: "lunacd" <lunacd@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iBus does not work in Firefox on 22.05
-Date: Thu, 02 Jun 2022 00:00:16 +0000
-Message-ID: <175802.c1144262667@nixpkgs.nixlore.dev>
-In-Reply-To: <175802@nixpkgs.nixlore.dev>
-References: <175802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-tasks: 2.8.1 -> 2.9.0
+Date: Thu, 02 Jun 2022 00:01:08 +0000
+Message-ID: <175824.merged.1654128068@nixpkgs.nixlore.dev>
+In-Reply-To: <175824@nixpkgs.nixlore.dev>
+References: <175824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175802#issuecomment-1144262667
-X-GitHub-Login: lunacd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175824
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same experience. Native GNOME/Gtk entries are fully and always functional. And for me, it never works on firefox since the upgrade, regardless of reboot and things.
+Merged into master as 3597a6740e4fd4fdca17b7260c727c3fd51481e7.
