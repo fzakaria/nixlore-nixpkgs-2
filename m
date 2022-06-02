@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] airgeddon: init at 11.01
-Date: Thu, 02 Jun 2022 18:26:12 +0000
-Message-ID: <173885.c1145179827@nixpkgs.nixlore.dev>
-In-Reply-To: <173885@nixpkgs.nixlore.dev>
-References: <173885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/peertube: use redis.servers
+Date: Thu, 02 Jun 2022 18:26:29 +0000
+Message-ID: <173664.merged.1654194389@nixpkgs.nixlore.dev>
+In-Reply-To: <173664@nixpkgs.nixlore.dev>
+References: <173664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173885#issuecomment-1145179827
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173664
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #175974 for `release-22.05`.
+Merged into master as 8cea5e2fa1ae346e2bd629331798a6722d50c188.
