@@ -1,22 +1,17 @@
-From: "MatthiasBenaets" <MatthiasBenaets@users.noreply.github.com>
+From: "psibi" <psibi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kernel-modules: inconsistent kernel versions: 5.15.z for 5.18.z
-Date: Thu, 02 Jun 2022 05:59:13 +0000
-Message-ID: <175776.c1144468078@nixpkgs.nixlore.dev>
-In-Reply-To: <175776@nixpkgs.nixlore.dev>
-References: <175776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfswitch: 0.13.1218 -> 0.13.1250
+Date: Thu, 02 Jun 2022 06:09:02 +0000
+Message-ID: <175838.r993035875@nixpkgs.nixlore.dev>
+In-Reply-To: <175838@nixpkgs.nixlore.dev>
+References: <175838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175776#issuecomment-1144468078
-X-GitHub-Login: MatthiasBenaets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175838#pullrequestreview-993035875
+X-GitHub-Login: psibi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
-
-
-> #175837 fixes unconditional part. Kernel selection would probably need to be addrssed as well.
-> 
-> /cc @legendofmiracles @MatthiasBenaets
-
-I will address the kernel selection issue.
+Reviewed-by: psibi <psibi@users.noreply.github.com>
