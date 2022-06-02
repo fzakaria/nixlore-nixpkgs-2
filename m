@@ -1,25 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Support external bootloader backends (RFC-0125)
-Date: Thu, 02 Jun 2022 22:16:22 +0000
-Message-ID: <172237.rc888453680@nixpkgs.nixlore.dev>
-In-Reply-To: <172237.rc888451134@nixpkgs.nixlore.dev>
-References: <172237@nixpkgs.nixlore.dev> <172237.rc888451134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/99] Fix broken CMake-generated pkg-config files
+Date: Thu, 02 Jun 2022 23:20:13 +0000
+Message-ID: <172150.rc888481864@nixpkgs.nixlore.dev>
+In-Reply-To: <172150.rc877017292@nixpkgs.nixlore.dev>
+References: <172150@nixpkgs.nixlore.dev> <172150.rc877017292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237#discussion_r888453680
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150#discussion_r888481864
+X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/bootspec/default.nix b/pkgs/tools/nix/bootspec/default.nix
-> @@ -0,0 +1,24 @@
-> +{ lib
-> +, fetchFromGitHub
-> +, rustPlatform
-> +}:
-> +rustPlatform.buildRustPackage {
-> +  pname = "bootspec";
-> +  version = "2022-05-31-unstable";
+> diff --git a/pkgs/applications/misc/maliit-framework/default.nix b/pkgs/applications/misc/maliit-framework/default.nix
+> @@ -55,6 +55,24 @@ mkDerivation rec {
+> [...]
+> +    substituteInPlace src/maliit-plugins.pc.in \
+> +      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
+> +      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@ \
+> +      --replace '$'{prefix}/@CMAKE_INSTALL_DATADIR@ @CMAKE_INSTALL_FULL_DATADIR@
+> +    substituteInPlace src/maliit-server.pc.in \
+> +      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
+> +      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@ \
+> +      --replace '$'{prefix}/@CMAKE_INSTALL_DATADIR@ @CMAKE_INSTALL_FULL_DATADIR@
 
-Don't we do `[date]-unstable` so that it can be version-sorted with everything else? Or am I misremembering?
+Switched to upstream fix in https://github.com/NixOS/nixpkgs/pull/172150/commits/133a1ac6e19fa7c445e53083d6b1ad8376dfee87, so should be fine now.
