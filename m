@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libvgm & co: init
-Date: Thu, 02 Jun 2022 23:18:58 +0000
-Message-ID: <147503.merged.1654211938@nixpkgs.nixlore.dev>
-In-Reply-To: <147503@nixpkgs.nixlore.dev>
-References: <147503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] famistudio: init at 3.3.0
+Date: Thu, 02 Jun 2022 23:20:06 +0000
+Message-ID: <147489.merged.1654212006@nixpkgs.nixlore.dev>
+In-Reply-To: <147489@nixpkgs.nixlore.dev>
+References: <147489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147489
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c4797f0120f5a0f824a105393446e46eaa7da6d.
+Merged into master as c5516d1d0045d0bc777dc01aa314fbe163eb2680.
