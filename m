@@ -1,15 +1,15 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ispc: unstable-2021-04-02 -> 1.18.0, (co-)maintain
-Date: Thu, 02 Jun 2022 13:02:38 +0000
-Message-ID: <173136.c1144837914@nixpkgs.nixlore.dev>
-In-Reply-To: <173136@nixpkgs.nixlore.dev>
-References: <173136@nixpkgs.nixlore.dev>
+Subject: Re: rPackages.later: False positive atomic detection
+Date: Thu, 02 Jun 2022 13:59:34 +0000
+Message-ID: <173497.c1144901227@nixpkgs.nixlore.dev>
+In-Reply-To: <173497@nixpkgs.nixlore.dev>
+References: <173497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173136#issuecomment-1144837914
-X-GitHub-Login: athas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173497#issuecomment-1144901227
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ISPC binary release uses LLVM 13.  I don't know if ISPC has a build-from-source LLVM support policy; it's certainly not written down.  Building ISPC with the default LLVM in Nixpkgs produces an operational ISPC.
+I think it might be a bug for `r-lib/later` at first.
