@@ -1,30 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nanotts: init at 2021-2-22
-Date: Thu, 02 Jun 2022 18:58:45 +0000
-Message-ID: <175266.rc888289333@nixpkgs.nixlore.dev>
-In-Reply-To: <175266.patch.cfb09121486e@nixpkgs.nixlore.dev>
-References: <175266@nixpkgs.nixlore.dev> <175266.patch.cfb09121486e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeBinaryWrapper: fix cross-compilation and add test
+Date: Thu, 02 Jun 2022 20:25:54 +0000
+Message-ID: <175317.c1145308344@nixpkgs.nixlore.dev>
+In-Reply-To: <175317@nixpkgs.nixlore.dev>
+References: <175317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175266#discussion_r888289333
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175317#issuecomment-1145308344
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/nanotts/default.nix b/pkgs/tools/audio/nanotts/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  };
-> +  strictDeps = true;
-> +  nativeBuildInputs = [ autoconf automake libtool ];
-> +  buildInputs = [ popt alsaLib ];
-> +  patchPhase = ''
-> +    substituteInPlace "src/main.cpp" --replace "/usr/share/pico/lang" "$out/share/lang"
-> +    echo "" > update_build_version.sh
-> +  '';
-
-```suggestion
-  '';
-
-```
+I verified that this works by applying it to the tip of this PR: https://github.com/NixOS/nixpkgs/pull/175998 and checking if the generated binary now is aarch64 again. All good!
