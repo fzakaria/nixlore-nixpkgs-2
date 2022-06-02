@@ -1,67 +1,106 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/16] stlport: remove after being marked broken for over 18 months
-Date: Thu, 02 Jun 2022 16:05:39 +0000
-Message-ID: <175961.patch.bc8f6085c3a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/16] syncthing-gtk: remove after being marked broken for over 18 months
+Date: Thu, 02 Jun 2022 16:05:40 +0000
+Message-ID: <175961.patch.100b75a44b2c@nixpkgs.nixlore.dev>
 In-Reply-To: <175961@nixpkgs.nixlore.dev>
 References: <175961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175961/commits/bc8f6085c3a3cff3851b7e994b12a148f3029c2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175961/commits/100b75a44b2c30e1bfe9d034cf72c256b11a8a1c
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 75d7b9c0c34b5266a9d6a76d42abb4acc5e0e94a by Vladimír Čunát on 2014-11-26 (commited on 2014-11-27)
+It was marked in commit 330ac8b3dcf1fbd76c21e05d4d88826799327d9c by Jan Tojnar on 2020-10-18 (commited on 2020-10-24)
 ---
- .../development/libraries/stlport/default.nix | 27 -------------------
- pkgs/top-level/all-packages.nix               |  2 --
- 2 files changed, 29 deletions(-)
- delete mode 100644 pkgs/development/libraries/stlport/default.nix
+ .../networking/syncthing-gtk/default.nix      | 66 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 2 files changed, 68 deletions(-)
+ delete mode 100644 pkgs/applications/networking/syncthing-gtk/default.nix
 
-diff --git a/pkgs/development/libraries/stlport/default.nix b/pkgs/development/libraries/stlport/default.nix
+diff --git a/pkgs/applications/networking/syncthing-gtk/default.nix b/pkgs/applications/networking/syncthing-gtk/default.nix
 deleted file mode 100644
-index 75004b87ee72..000000000000
---- a/pkgs/development/libraries/stlport/default.nix
+index caa46942ca92..000000000000
+--- a/pkgs/applications/networking/syncthing-gtk/default.nix
 +++ /dev/null
-@@ -1,27 +0,0 @@
--{lib, stdenv, fetchurl}:
+@@ -1,66 +0,0 @@
+-{ lib, fetchFromGitHub, fetchpatch, libnotify, librsvg, killall
+-, gtk3, libappindicator-gtk3, substituteAll, syncthing, wrapGAppsHook
+-, gnome, buildPythonApplication, python-dateutil, pyinotify, pygobject3
+-, bcrypt, gobject-introspection, gsettings-desktop-schemas
+-, pango, gdk-pixbuf, atk }:
 -
--stdenv.mkDerivation rec {
--  pname = "STLport";
--  version = "5.2.1";
+-buildPythonApplication rec {
+-  version = "0.9.4.4";
+-  pname = "syncthing-gtk";
 -
--  src = fetchurl {
--    url = "mirror://sourceforge/stlport/${pname}-${version}.tar.bz2";
--    sha256 = "1jbgak1m1qk7d4gyn1p2grbws2icsf7grbs3dh44ai9ck1xh0nvm";
+-  src = fetchFromGitHub {
+-    owner = "syncthing";
+-    repo = "syncthing-gtk";
+-    rev = "v${version}";
+-    sha256 = "0nc0wd7qvyri7841c3dd9in5d7367hys0isyw8znv5fj4c0a6v1f";
 -  };
 -
--  # fix hardcoded /usr/bin; not recognizing the standard --disable-static flag
--  configurePhase = ''
--    echo Preconf: build/Makefiles/gmake/*/sys.mak
--    for f in build/Makefiles/gmake/*/sys.mak; do
--      substituteInPlace "$f" --replace /usr/bin/ ""
--    done
--    ./configure --prefix=$out
+-  nativeBuildInputs = [
+-    wrapGAppsHook
+-    # For setup hook populating GI_TYPELIB_PATH
+-    gobject-introspection
+-    pango gdk-pixbuf atk libnotify
+-  ];
+-
+-  buildInputs = [
+-    gtk3 librsvg libappindicator-gtk3
+-    libnotify gnome.adwaita-icon-theme
+-    # Schemas with proxy configuration
+-    gsettings-desktop-schemas
+-  ];
+-
+-  propagatedBuildInputs = [
+-    python-dateutil pyinotify pygobject3 bcrypt
+-  ];
+-
+-  patches = [
+-    (substituteAll {
+-      src = ./paths.patch;
+-      killall = "${killall}/bin/killall";
+-      syncthing = "${syncthing}/bin/syncthing";
+-    })
+-  ];
+-
+-  # repo doesn't have any tests
+-  doCheck = false;
+-
+-  setupPyBuildFlags = [ "build_py" "--nofinddaemon" "--nostdownloader" ];
+-
+-  postPatch = ''
+-    substituteInPlace setup.py --replace "version = get_version()" "version = '${version}'"
+-    substituteInPlace scripts/syncthing-gtk --replace "/usr/share" "$out/share"
+-    substituteInPlace syncthing_gtk/app.py --replace "/usr/share" "$out/share"
+-    substituteInPlace syncthing_gtk/uisettingsdialog.py --replace "/usr/share" "$out/share"
+-    substituteInPlace syncthing_gtk/wizard.py --replace "/usr/share" "$out/share"
+-    substituteInPlace syncthing-gtk.desktop --replace "/usr/bin/syncthing-gtk" "$out/bin/syncthing-gtk"
 -  '';
 -
--  meta = {
--    description = "An implementation of the C++ Standard Library";
--    homepage = "https://sourceforge.net/projects/stlport/";
--    license = lib.licenses.free; # seems BSD-like
--    broken = true; # probably glibc-2.20 -related issue
+-  meta = with lib; {
+-    description = "GTK3 & python based GUI for Syncthing";
+-    homepage = "https://github.com/syncthing/syncthing-gtk";
+-    license = licenses.gpl2;
+-    broken = true;
+-    maintainers = with maintainers; [ ];
+-    platforms = syncthing.meta.platforms;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fdbb8335e45b..b4dd76fe17a9 100644
+index b4dd76fe17a9..7b3a4c78a42f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20771,8 +20771,6 @@ with pkgs;
+@@ -29820,8 +29820,6 @@ with pkgs;
+     syncthing-discovery
+     syncthing-relay;
  
-   stegseek = callPackage ../tools/security/stegseek {};
- 
--  stlport = callPackage ../development/libraries/stlport { };
+-  syncthing-gtk = python2Packages.callPackage ../applications/networking/syncthing-gtk { };
 -
-   streamlink = callPackage ../applications/video/streamlink { };
-   streamlink-twitch-gui-bin = callPackage ../applications/video/streamlink-twitch-gui/bin.nix {};
+   syncthing-tray = callPackage ../applications/misc/syncthing-tray { };
  
+   syncthingtray = libsForQt5.callPackage ../applications/misc/syncthingtray { };
