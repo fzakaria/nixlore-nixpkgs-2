@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/35] sourcehut : fixes and updates
-Date: Thu, 02 Jun 2022 10:40:00 +0000
-Message-ID: <173678.rc887813479@nixpkgs.nixlore.dev>
-In-Reply-To: <173678.patch.2402f7b0ae7c@nixpkgs.nixlore.dev>
-References: <173678@nixpkgs.nixlore.dev> <173678.patch.2402f7b0ae7c@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jun 2022 10:40:04 +0000
+Message-ID: <173678.r993338206@nixpkgs.nixlore.dev>
+In-Reply-To: <173678@nixpkgs.nixlore.dev>
+References: <173678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173678#discussion_r887813479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173678#pullrequestreview-993338206
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/sourcehut/todo.nix b/pkgs/applications/version-management/sourcehut/todo.nix
-> @@ -8,23 +9,31 @@
-> [...]
-> +  '';
-> +
-> +  todosrht-api = buildGoModule ({
-> +    inherit src version;
-> +    pname = "todosrht-api";
-> +    modRoot = "api";
-> +    vendorSha256 = "sha256-ttGT7lUh8O+9KvbaEGWUsthefXQ2ATeli0tnlXCjZFk=";
-> +  } // import ./fix-gqlgen-trimpath.nix {inherit unzip;});
-
-```suggestion
-  } // import ./fix-gqlgen-trimpath.nix { inherit unzip; });
-```
+systemd by default only restarts 5 times and then marks the service as degraded. We should wait a few more seconds to more likely restart the service in a working state.
