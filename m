@@ -1,19 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.asyncstdlib: 3.10.4 -> 3.10.5
-Date: Thu, 02 Jun 2022 13:46:14 +0000
-Message-ID: <175942.r993568708@nixpkgs.nixlore.dev>
-In-Reply-To: <175942@nixpkgs.nixlore.dev>
-References: <175942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dvc: add overrides for scmrepo and grandalf
+Date: Thu, 02 Jun 2022 13:48:04 +0000
+Message-ID: <175945.c1144888071@nixpkgs.nixlore.dev>
+In-Reply-To: <175945@nixpkgs.nixlore.dev>
+References: <175945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175942#pullrequestreview-993568708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175945#issuecomment-1144888071
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 175945` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  2 packages built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- dvc
+- dvc-with-remotes
