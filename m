@@ -1,28 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/asf: add ipcPasswordFile option, only delete bot configs when managed by nixos, make preStart clearer
-Date: Fri, 03 Jun 2022 09:34:59 +0000
-Message-ID: <176030.rc888787370@nixpkgs.nixlore.dev>
-In-Reply-To: <176030.rc888549577@nixpkgs.nixlore.dev>
-References: <176030@nixpkgs.nixlore.dev> <176030.rc888549577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libidn2: hack to avoid referencing bootstrap tools
+Date: Fri, 03 Jun 2022 09:44:01 +0000
+Message-ID: <175785.rc888793998@nixpkgs.nixlore.dev>
+In-Reply-To: <175785.rc888764085@nixpkgs.nixlore.dev>
+References: <175785@nixpkgs.nixlore.dev> <175785.rc888764085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176030#discussion_r888787370
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175785#discussion_r888793998
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/asf.nix b/nixos/modules/services/games/asf.nix
-> @@ -202,26 +206,33 @@ respectively `0` because NixOS takes care of updating everything.
+> diff --git a/pkgs/development/libraries/libidn2/hack.nix b/pkgs/development/libraries/libidn2/hack.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> +        preStart = let
-> +          createBotsScript = pkgs.runCommandLocal "ASF-bots" {} ''
-> +            mkdir -p $out/lib/asf/bots
-> +            # clean potential removed bots
-> +            rm -rf $out/lib/asf/bots/*.json
-> +            for i in ${strings.concatStringsSep " " (lists.map (x: "${getName x},${x}") (attrsets.mapAttrsToList mkBot cfg.bots))}; do IFS=",";
-> +              set -- $i
-> +              ln -fs $2 $out/lib/asf/bots/$1
+> +runCommandLocal
+> +  "${libidn2.pname}-${libidn2.version}"
+> +  {
+> +    outputs = [ "bin" "dev" "out" ];
+> +    buildInputs = [ patchelf ];
+> +
+> +    passthru = {
+> +      inherit (libidn2) out info devdoc; # no need to touch these store paths
 
-Changing in a minute. Always a good idea to keep things simple.
-I am still in the middle of the migration and I will probably convert to the bots option in a bit so I will catch any regressions.
+Right, it's more of a problem with the new CLI's output selector syntax, which operates at the store level (via `drvPath`) rather than the expression level.
