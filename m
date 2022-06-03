@@ -1,41 +1,64 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ocamlPackages.alsa, ocamlPackages.gstreamer, ocamlPackages.portaudio, ocamlPackages.pulseaudio: init
-Date: Fri, 03 Jun 2022 18:46:36 +0000
-Message-ID: <176142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ocamlPackages.alsa: init at 3.0.0
+Date: Fri, 03 Jun 2022 18:46:37 +0000
+Message-ID: <176142.patch.41765607dd84@nixpkgs.nixlore.dev>
+In-Reply-To: <176142@nixpkgs.nixlore.dev>
+References: <176142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176142/commits/41765607dd84d6d7a3a78a527a6db02d9a3d0a23
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Part of splitting out https://github.com/NixOS/nixpkgs/pull/140777 for easier review
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176142
-base-commit: 4a9708930d1311f55aae7b40f9e22e5d61a55281
+ .../ocaml-modules/alsa/default.nix            | 25 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/alsa/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/alsa/default.nix b/pkgs/development/ocaml-modules/alsa/default.nix
+new file mode 100644
+index 000000000000..988ca8280dcc
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/alsa/default.nix
+@@ -0,0 +1,25 @@
++{ lib, buildDunePackage, fetchFromGitHub, dune-configurator, alsa-lib }:
++
++buildDunePackage rec {
++  pname = "alsa";
++  version = "0.3.0";
++
++  minimalOCamlVersion = "4.02";
++
++  src = fetchFromGitHub {
++    owner = "savonet";
++    repo = "ocaml-alsa";
++    rev = version;
++    sha256 = "1qy22g73qc311rmv41w005rdlj5mfnn4yj1dx1jhqzr31zixl8hj";
++  };
++
++  buildInputs = [ dune-configurator ];
++  propagatedBuildInputs = [ alsa-lib ];
++
++  meta = with lib; {
++    homepage = "https://github.com/savonet/ocaml-alsa";
++    description = "OCaml interface for libasound2";
++    license = licenses.gpl2Only;
++    maintainers = with maintainers; [ dandellion ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 3119d138dfd1..ba4529909e59 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -24,6 +24,8 @@ let
+ 
+     alcotest-mirage = callPackage ../development/ocaml-modules/alcotest/mirage.nix {};
+ 
++    alsa = callPackage ../development/ocaml-modules/alsa { };
++
+     angstrom = callPackage ../development/ocaml-modules/angstrom { };
+ 
+     angstrom-async = callPackage ../development/ocaml-modules/angstrom-async { };
