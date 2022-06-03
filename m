@@ -1,15 +1,20 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome-firmware: 42.1 -> 42.2
-Date: Fri, 03 Jun 2022 21:39:12 +0000
-Message-ID: <176106.merged.1654292352@nixpkgs.nixlore.dev>
-In-Reply-To: <176106@nixpkgs.nixlore.dev>
-References: <176106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] gnome-firmware: 42.1 -> 42.2
+Date: Fri, 03 Jun 2022 21:44:16 +0000
+Message-ID: <176155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176106
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176155
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1a8cac88cb5f5000ef4d8e7454edda1b55dfdf9.
+Bot-based backport to `release-22.05`, triggered by a label in #176106.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176155
+base-commit: 7a20c208aacf4964c19186dcad51f89165dc7ed0
