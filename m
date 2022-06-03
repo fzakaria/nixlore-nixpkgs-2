@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] gnome.gvfs: 1.50.1 -> 1.50.2
-Date: Fri, 03 Jun 2022 15:30:37 +0000
-Message-ID: <174890.merged.1654270237@nixpkgs.nixlore.dev>
-In-Reply-To: <174890@nixpkgs.nixlore.dev>
-References: <174890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylint: don't run benchmarks
+Date: Fri, 03 Jun 2022 18:19:16 +0000
+Message-ID: <174970.c1146240121@nixpkgs.nixlore.dev>
+In-Reply-To: <174970@nixpkgs.nixlore.dev>
+References: <174970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174890
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174970#issuecomment-1146240121
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 81c8e47da276a0d7ec59b16af85cd6e67ee623a1.
+@ofborg build python3.pkgs.pylint
