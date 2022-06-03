@@ -1,46 +1,57 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_xannotate:_pull_patch_pending_upstream_inclusion_fo?= =?utf-8?q?r_-fno-common_tool=E2=80=A6?=
-Date: Fri, 03 Jun 2022 07:21:02 +0000
-Message-ID: <176067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xannotate: pull patch pending upstream inclusion for -fno-common toolchain support
+Date: Fri, 03 Jun 2022 07:21:03 +0000
+Message-ID: <176067.patch.add1b2e9afb4@nixpkgs.nixlore.dev>
+In-Reply-To: <176067@nixpkgs.nixlore.dev>
+References: <176067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176067/commits/add1b2e9afb47d32497f5d07db96e8d3c7ca3cc0
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…chain support
-
 Without the change build fails against upstream gcc-10 as:
 
     ld: process.o:/build/source/src/process.h:26: multiple definition of
       `child'; backend.o:/build/source/src/process.h:26: first defined here
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176067
-base-commit: e6776218b674f80e05bec30d4f7667ed5b77cf7f
+ pkgs/tools/X11/xannotate/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/X11/xannotate/default.nix b/pkgs/tools/X11/xannotate/default.nix
+index 9eafb5e6b497..fe6d5cae6ee1 100644
+--- a/pkgs/tools/X11/xannotate/default.nix
++++ b/pkgs/tools/X11/xannotate/default.nix
+@@ -1,4 +1,4 @@
+-{lib, stdenv, fetchFromBitbucket, libX11}:
++{lib, stdenv, fetchFromBitbucket, fetchpatch, libX11}:
+ stdenv.mkDerivation rec {
+   pname = "xannotate";
+   version = "20150301";
+@@ -10,6 +10,16 @@ stdenv.mkDerivation rec {
+     sha256 = "02jy19if0rnbxvs6b0l5mi9ifvdj2qmv0pv278v9kfs0kvir68ik";
+   };
+ 
++  patches = [
++    # Pull patch pending upstream inclusion for -gno-common tollchains:
++    #   https://github.com/blais/xannotate/pull/1
++    (fetchpatch {
++      name = "fno-common.patch";
++      url = "https://github.com/blais/xannotate/commit/ee637e2dee103d0e654865c2202ea1b3af2a20d6.patch";
++      sha256 = "1lw22d5qs1bwp53l332yl3yypfvwrbi750wp7yv90nfn3ia0xhni";
++    })
++  ];
++
+   buildInputs = [ libX11 ];
+ 
+   meta = {
+@@ -17,6 +27,6 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.gpl2Plus ;
+     maintainers = [lib.maintainers.raskin];
+     platforms = lib.platforms.linux;
+-    homepage = "https://bitbucket.org/blais/xannotate";
++    homepage = "https://github.com/blais/xannotate";
+   };
+ }
