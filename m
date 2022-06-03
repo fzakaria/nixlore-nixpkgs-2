@@ -1,26 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libidn2: hack to avoid referencing bootstrap tools
-Date: Fri, 03 Jun 2022 15:20:44 +0000
-Message-ID: <175785.rc889045577@nixpkgs.nixlore.dev>
-In-Reply-To: <175785.rc888764275@nixpkgs.nixlore.dev>
-References: <175785@nixpkgs.nixlore.dev> <175785.rc888764275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xbindkeys-config: add -fcommon workaround
+Date: Fri, 03 Jun 2022 15:20:58 +0000
+Message-ID: <175779.merged.1654269658@nixpkgs.nixlore.dev>
+In-Reply-To: <175779@nixpkgs.nixlore.dev>
+References: <175779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175785#discussion_r889045577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175779
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libidn2/hack.nix b/pkgs/development/libraries/libidn2/hack.nix
-> @@ -0,0 +1,32 @@
-> +{ stdenv, lib, libidn2, libunistring, runCommandLocal, patchelf }:
-> +# Construct a copy of libidn2.* where all (transitive) libc references (in .bin)
-> +# get replaced by a new one, so that there's no reference to bootstrap tools.
-> +runCommandLocal
-> +  "${libidn2.pname}-${libidn2.version}"
-> +  {
-> +    outputs = [ "bin" "dev" "out" ];
-> +    buildInputs = [ patchelf ];
-
-Isn't patchelf even part of the stdenv or are we still before that?
+Merged into master as 66def2957e4e0d26e7f691bef0945c9f3b73c313.
