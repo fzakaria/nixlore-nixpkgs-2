@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nanotts: init at 2021-2-22
-Date: Fri, 03 Jun 2022 21:20:14 +0000
-Message-ID: <175266.merged.1654291214@nixpkgs.nixlore.dev>
-In-Reply-To: <175266@nixpkgs.nixlore.dev>
-References: <175266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deadbeef-statusnotifier-plugin: fix libdbusmenu dependency
+Date: Fri, 03 Jun 2022 22:51:19 +0000
+Message-ID: <175460.c1146433301@nixpkgs.nixlore.dev>
+In-Reply-To: <175460@nixpkgs.nixlore.dev>
+References: <175460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175266
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175460#issuecomment-1146433301
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c2de44d1e76cf29b4db1e383a33688c8954d419.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/896
