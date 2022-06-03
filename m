@@ -1,19 +1,27 @@
-From: "cwyc" <cwyc@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] gdk-pixbuf: multiple module files
-Date: Fri, 03 Jun 2022 22:25:14 +0000
-Message-ID: <153275.rc889394138@nixpkgs.nixlore.dev>
-In-Reply-To: <153275.rc882109983@nixpkgs.nixlore.dev>
-References: <153275@nixpkgs.nixlore.dev> <153275.rc882109983@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jun 2022 23:22:01 +0000
+Message-ID: <153275.rc889409661@nixpkgs.nixlore.dev>
+In-Reply-To: <153275.rc882037898@nixpkgs.nixlore.dev>
+References: <153275@nixpkgs.nixlore.dev> <153275.rc882037898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153275#discussion_r889394138
-X-GitHub-Login: cwyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153275#discussion_r889409661
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gdk-pixbuf/setup-hook.sh b/pkgs/development/libraries/gdk-pixbuf/setup-hook.sh
-> @@ -1,17 +0,0 @@
-> -findGdkPixbufLoaders() {
+> diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
+> @@ -64,6 +68,33 @@ makeSetupHook {
+> [...]
+> +      mock-pixbuf-module = stdenv.mkDerivation {
+> +        name = "mock-gdk-pixbuf-module";
+> +        outputs = ["out" "lib"];
+> +        dontUnpack = true;
+> +        buildPhase = ''
+> +          mkdir -p $out
+> +          mkdir -p $lib/$(dirname ${gdk-pixbuf.cacheFile})
+> +          touch $lib/${gdk-pixbuf.cacheFile}
 
-Also, would not being able to control order be an issue?
+Sorry, I meant move it to the `Makefile` in `sample-project`, then you will be able to use `src` & `installFlags`.
