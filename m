@@ -1,27 +1,27 @@
-From: "jsoo1" <jsoo1@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] limitcpu: init at 2.7
-Date: Fri, 03 Jun 2022 22:26:33 +0000
-Message-ID: <176139.rc889394529@nixpkgs.nixlore.dev>
-In-Reply-To: <176139.rc889248335@nixpkgs.nixlore.dev>
-References: <176139@nixpkgs.nixlore.dev> <176139.rc889248335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftrace: Pull tools into PATH
+Date: Fri, 03 Jun 2022 22:39:11 +0000
+Message-ID: <176158.rc889398507@nixpkgs.nixlore.dev>
+In-Reply-To: <176158.patch.c1eaa298c7ca@nixpkgs.nixlore.dev>
+References: <176158@nixpkgs.nixlore.dev> <176158.patch.c1eaa298c7ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176139#discussion_r889394529
-X-GitHub-Login: jsoo1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176158#discussion_r889398507
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/cpulimit/default.nix b/pkgs/tools/misc/cpulimit/default.nix
-> @@ -1,26 +1,27 @@
+> diff --git a/pkgs/os-specific/linux/bpftrace/default.nix b/pkgs/os-specific/linux/bpftrace/default.nix
+> @@ -36,10 +36,25 @@ stdenv.mkDerivation rec {
 > [...]
->  
->    meta = with lib; {
->      homepage = "http://limitcpu.sourceforge.net/";
->      description = "A tool to throttle the CPU usage of programs";
-> -    platforms = with platforms; linux ++ freebsd;
-> +    platforms = with platforms; linux ++ freebsd ++ darwin;
->      license = licenses.gpl2;
->      maintainers = [maintainers.rycee];
+> +    (fetchpatch {
+> +      url = "https://github.com/iovisor/bpftrace/commit/77e524e6d276216ed6a6e1984cf204418db07c78.patch";
+> +      sha256 = "sha256-p0+GaJvZb0aHzd/Q+xRnwO3i43gTAs1IzDbea3ZuAAk=";
+> +    })
+> +
+> +    # "tools: Allow skipping examples"
+> +    (fetchpatch {
+> +      url = "https://github.com/iovisor/bpftrace/pull/2256.patch";
 
-Should I add myself to the maintainers-list?
+upstream has been reactive with your previous PRs, let's wait until this gets merged imo
