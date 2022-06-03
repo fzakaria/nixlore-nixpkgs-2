@@ -1,19 +1,23 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pls: 5.0.0 -> 5.1.2
-Date: Fri, 03 Jun 2022 13:21:58 +0000
-Message-ID: <176102.c1145959706@nixpkgs.nixlore.dev>
-In-Reply-To: <176102@nixpkgs.nixlore.dev>
-References: <176102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgithub: type leaveDotGit properly
+Date: Fri, 03 Jun 2022 13:32:46 +0000
+Message-ID: <176096.rc888948917@nixpkgs.nixlore.dev>
+In-Reply-To: <176096.patch.ccb13dc3fa2b@nixpkgs.nixlore.dev>
+References: <176096@nixpkgs.nixlore.dev> <176096.patch.ccb13dc3fa2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176102#issuecomment-1145959706
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176096#discussion_r888948917
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 176102` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
+> @@ -1,7 +1,7 @@
+>  { lib, fetchgit, fetchzip }:
+>  
+>  { owner, repo, rev, name ? "source"
+> -, fetchSubmodules ? false, leaveDotGit ? null
+> +, fetchSubmodules ? false, leaveDotGit ? false
 
-  1 package built:
-
-- pls
+Looking at `fetchgit`, I think this is needed to allow `leaveDotGit` to be implied by `deepClone`. See also line 51, where we filter it out when `null`.
