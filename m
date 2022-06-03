@@ -1,15 +1,15 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang won't build for bpf target
-Date: Fri, 03 Jun 2022 18:05:17 +0000
-Message-ID: <176128.c1146228975@nixpkgs.nixlore.dev>
-In-Reply-To: <176128@nixpkgs.nixlore.dev>
-References: <176128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdigidocpp: Fix crashes due to newer OpenSSL
+Date: Fri, 03 Jun 2022 18:07:38 +0000
+Message-ID: <176071.merged.1654279658@nixpkgs.nixlore.dev>
+In-Reply-To: <176071@nixpkgs.nixlore.dev>
+References: <176071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176128#issuecomment-1146228975
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176071
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-would something as simple as ensuring `-target ...` goes into `extraBefore` be ok?
+Merged into master as 06db264780d182bc1dd86212a240a7104af6cd3c.
