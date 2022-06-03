@@ -1,15 +1,15 @@
-From: "kephas" <kephas@users.noreply.github.com>
+From: "shpinog" <shpinog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: factor is not runnable
-Date: Mon, 23 May 2022 23:26:48 +0000
-Message-ID: <136400.c1135234001@nixpkgs.nixlore.dev>
-In-Reply-To: <136400@nixpkgs.nixlore.dev>
-References: <136400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: restore OpenCL support.
+Date: Fri, 03 Jun 2022 10:58:59 +0000
+Message-ID: <136402.c1145846746@nixpkgs.nixlore.dev>
+In-Reply-To: <136402@nixpkgs.nixlore.dev>
+References: <136402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136400#issuecomment-1135234001
-X-GitHub-Login: kephas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136402#issuecomment-1145846746
+X-GitHub-Login: shpinog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I'm reading [the code](https://github.com/guibou/nixGL/blob/main/nixGL.nix#L138-L141) right, it's basically putting the DRI libraries in `$LD_LIBRARY_PATH`.
+Are there any plans to add this in the stable branch?
