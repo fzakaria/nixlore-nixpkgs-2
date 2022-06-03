@@ -1,101 +1,117 @@
 From: "Manuel Mendez" <github@i.m.mmlb.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cc-wrapper: Allow for override of -target for clang/clang++
-Date: Fri, 03 Jun 2022 21:07:30 +0000
-Message-ID: <176152.patch.19b6ccd9acb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] cc-wrapper: Add clang specific options to clang specific file
+Date: Fri, 03 Jun 2022 21:07:31 +0000
+Message-ID: <176152.patch.0fdc72b7e94f@nixpkgs.nixlore.dev>
 In-Reply-To: <176152@nixpkgs.nixlore.dev>
 References: <176152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176152/commits/19b6ccd9acb89585cb9df7fae22e68baacda3534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176152/commits/0fdc72b7e94f121943b4c03bc97c6b7bdabc28d9
 X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This enables users to make use of clang's multi-platform/target support
-without having to go through full cross system setup. This is especially useful
-for generating bpf object files, I'm not even usre what would a no-userland
-cross compile system tuple even look like to even try going that route.
-
-Fixes #176128
+This way gcc doesn't need to be rebuilt because of clang. This also avoids
+rebuilding clang when only the wrapper needs to be tweaked.
 ---
- pkgs/build-support/cc-wrapper/cc-wrapper.sh |  6 ++++++
- pkgs/build-support/cc-wrapper/default.nix   | 13 +++++--------
- 2 files changed, 11 insertions(+), 8 deletions(-)
+ .../cc-wrapper/add-clang-cc-cflags-before.sh       | 11 +++++++++++
+ pkgs/build-support/cc-wrapper/cc-wrapper.sh        |  6 ++----
+ pkgs/build-support/cc-wrapper/default.nix          | 14 +++++++++-----
+ 3 files changed, 22 insertions(+), 9 deletions(-)
+ create mode 100644 pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh
 
+diff --git a/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh b/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh
+new file mode 100644
+index 000000000000..f943b8504683
+--- /dev/null
++++ b/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh
+@@ -0,0 +1,11 @@
++needsTarget=true
++
++for p in "${params[@]}"; do
++    case "$p" in
++    -target | --target=*) needsTarget=false ;;
++    esac
++done
++
++if $needsTarget; then
++    extraBefore+=(-target @defaultTarget@)
++fi
 diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-index 334bd72e4d4d..b8049dafb983 100644
+index b8049dafb983..651519490aa4 100644
 --- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
 +++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-@@ -29,6 +29,7 @@ cc1=0
+@@ -29,7 +29,6 @@ cc1=0
  cxxInclude=1
  cxxLibrary=1
  cInclude=1
-+needsTarget=@needsTarget@
+-needsTarget=@needsTarget@
  
  expandResponseParams "$@"
  linkType=$(checkLinkType "${params[@]}")
-@@ -46,6 +47,7 @@ while (( "$n" < "$nParams" )); do
+@@ -47,7 +46,6 @@ while (( "$n" < "$nParams" )); do
          -nostdinc) cInclude=0 cxxInclude=0 ;;
          -nostdinc++) cxxInclude=0 ;;
          -nostdlib) cxxLibrary=0 ;;
-+        -target|--target=*) needsTarget=0;;
+-        -target|--target=*) needsTarget=0;;
          -x)
              case "$p2" in
                  *-header) dontLink=1 ;;
-@@ -159,6 +161,10 @@ if [ "$dontLink" != 1 ]; then
+@@ -161,8 +159,8 @@ if [ "$dontLink" != 1 ]; then
      export NIX_LINK_TYPE_@suffixSalt@=$linkType
  fi
  
-+if [ $needsTarget == 1 ]; then
-+    extraAfter+=(-target @defaultTarget@)
-+fi
-+
+-if [ $needsTarget == 1 ]; then
+-    extraAfter+=(-target @defaultTarget@)
++if [[ -e @out@/nix-support/add-local-cc-cflags-before.sh ]]; then
++    source @out@/nix-support/add-local-cflags-before.sh
+ fi
+ 
  # As a very special hack, if the arguments are just `-v', then don't
- # add anything.  This is to prevent `gcc -v' (which normally prints
- # out the version number and returns exit code 0) from printing out
 diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 35d714f9b41e..1fc0491cbec7 100644
+index 1fc0491cbec7..5be2589088ba 100644
 --- a/pkgs/build-support/cc-wrapper/default.nix
 +++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -208,6 +208,7 @@ stdenv.mkDerivation {
+@@ -208,7 +208,6 @@ stdenv.mkDerivation {
      + ''
        export named_cc=${targetPrefix}cc
        export named_cxx=${targetPrefix}c++
-+      export needsTarget=0
+-      export needsTarget=0
  
        if [ -e $ccPath/${targetPrefix}gcc ]; then
          wrap ${targetPrefix}gcc $wrapper $ccPath/${targetPrefix}gcc
-@@ -215,6 +216,8 @@ stdenv.mkDerivation {
+@@ -216,8 +215,6 @@ stdenv.mkDerivation {
          export named_cc=${targetPrefix}gcc
          export named_cxx=${targetPrefix}g++
        elif [ -e $ccPath/clang ]; then
-+        needsTarget=1
-+        export defaultTarget=${targetPlatform.config}
+-        needsTarget=1
+-        export defaultTarget=${targetPlatform.config}
          wrap ${targetPrefix}clang $wrapper $ccPath/clang
          ln -s ${targetPrefix}clang $out/bin/${targetPrefix}cc
          export named_cc=${targetPrefix}clang
-@@ -225,6 +228,8 @@ stdenv.mkDerivation {
+@@ -228,8 +225,6 @@ stdenv.mkDerivation {
          wrap ${targetPrefix}g++ $wrapper $ccPath/${targetPrefix}g++
          ln -s ${targetPrefix}g++ $out/bin/${targetPrefix}c++
        elif [ -e $ccPath/clang++ ]; then
-+        needsTarget=1
-+        export defaultTarget=${targetPlatform.config}
+-        needsTarget=1
+-        export defaultTarget=${targetPlatform.config}
          wrap ${targetPrefix}clang++ $wrapper $ccPath/clang++
          ln -s ${targetPrefix}clang++ $out/bin/${targetPrefix}c++
        fi
-@@ -297,14 +302,6 @@ stdenv.mkDerivation {
-       fi
+@@ -519,6 +514,15 @@ stdenv.mkDerivation {
+       substituteAll ${../wrapper-common/utils.bash} $out/nix-support/utils.bash
      ''
  
--    ##
--    ## General Clang support
--    ##
--    + optionalString isClang ''
--
--      echo "-target ${targetPlatform.config}" >> $out/nix-support/cc-cflags
--    ''
--
++    ##
++    ## General Clang support
++    ## Needs to go after ^ because the for loop eats \n and makes this file an invalid script
++    ##
++    + optionalString isClang ''
++      export defaultTarget=${targetPlatform.config}
++      substituteAll ${./add-clang-cc-cflags-before.sh} $out/nix-support/add-local-cc-cflags-before.sh
++    ''
++
      ##
-     ## GCC libs for non-GCC support
+     ## Extra custom steps
      ##
