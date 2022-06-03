@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/99] Fix broken CMake-generated pkg-config files
-Date: Fri, 03 Jun 2022 17:56:06 +0000
-Message-ID: <172150.rc889205178@nixpkgs.nixlore.dev>
-In-Reply-To: <172150.patch.61b4600bd750@nixpkgs.nixlore.dev>
-References: <172150@nixpkgs.nixlore.dev> <172150.patch.61b4600bd750@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jun 2022 18:14:46 +0000
+Message-ID: <172150.rc889217742@nixpkgs.nixlore.dev>
+In-Reply-To: <172150.rc877014100@nixpkgs.nixlore.dev>
+References: <172150@nixpkgs.nixlore.dev> <172150.rc877014100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150#discussion_r889205178
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150#discussion_r889217742
+X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mysocketw/default.nix b/pkgs/development/libraries/mysocketw/default.nix
-> @@ -1,10 +1,20 @@
+> diff --git a/pkgs/development/libraries/prometheus-cpp/default.nix b/pkgs/development/libraries/prometheus-cpp/default.nix
+> @@ -32,6 +32,19 @@ stdenv.mkDerivation rec {
 > [...]
->  , openssl
->  , cmake
->  }:
->  
-> +let
-> +
-> +  joinpaths-src = fetchurl {
-> +    url = "https://AnotherFoxGuy.com/CMakeCM/modules/JoinPaths.cmake";
+> +      --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
+> +      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
+> +    substituteInPlace cmake/prometheus-cpp-pull.pc.in \
+> +      --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
+> +      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
+> +    substituteInPlace cmake/prometheus-cpp-push.pc.in \
+> +      --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
+> +      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
 
-Might be better to fetch it from a stable URL: https://github.com/AnotherFoxGuy/CMakeCM/raw/afe41f4536ae21f6f11f83e8c0b8b8c450ef1332/modules/JoinPaths.cmake
+Switched to upstream fix in https://github.com/NixOS/nixpkgs/pull/172150/commits/248292d15172034ab28b03b0d2e685848960323c + https://github.com/NixOS/nixpkgs/pull/172150/commits/3688d1b4397e1b25c26bae4368810d533a779d6c, so should be fine now.
