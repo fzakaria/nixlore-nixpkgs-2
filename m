@@ -1,27 +1,36 @@
-From: "i077" <i077@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add new restic options for NixOS module
-Date: Fri, 03 Jun 2022 00:10:08 +0000
-Message-ID: <175965.rc888507786@nixpkgs.nixlore.dev>
-In-Reply-To: <175965.patch.d9e3b1fafe3c@nixpkgs.nixlore.dev>
-References: <175965@nixpkgs.nixlore.dev> <175965.patch.d9e3b1fafe3c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coloredlogs: update hash
+Date: Fri, 03 Jun 2022 00:14:01 +0000
+Message-ID: <176021.c1145463256@nixpkgs.nixlore.dev>
+In-Reply-To: <176021@nixpkgs.nixlore.dev>
+References: <176021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175965#discussion_r888507786
-X-GitHub-Login: i077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176021#issuecomment-1145463256
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/restic.nix b/nixos/tests/restic.nix
-> @@ -1,96 +1,104 @@
-> [...]
-> +      echo "backupPrepareCommand"
-> +    '';
->  
-> -        meta = with pkgs.lib.maintainers; {
-> -          maintainers = [ bbigras i077 ];
-> -        };
-> +    backupCleanupCommand = ''
-> +      echo "backupCleanupCommand"
+Result of `nixpkgs-review pr 176021` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Do we have a way of verifying these commands actually get run? For example, maybe these commands could write to (or just `touch`) a file and we later check that the file exists in the `server.succeed()` part of the test script. Otherwise, there's not much of a point to adding these to the test.
+  18 packages built:
+
+- coloredlogs (python39Packages.coloredlogs)
+- cwltool
+- executor (python39Packages.executor)
+- home-assistant-component-tests.zha
+- ocrmypdf (python39Packages.ocrmypdf)
+- paperless-ngx
+- python310Packages.coloredlogs
+- python310Packages.executor
+- python310Packages.locationsharinglib
+- python310Packages.ocrmypdf
+- python310Packages.property-manager
+- python310Packages.update-dotdee
+- python310Packages.zigpy-znp
+- python39Packages.locationsharinglib
+- python39Packages.property-manager
+- update-dotdee (python39Packages.update-dotdee)
+- python39Packages.zigpy-znp
+- rotate-backups
