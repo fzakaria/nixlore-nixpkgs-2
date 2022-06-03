@@ -1,67 +1,44 @@
-From: "John Soo" <john.soo@arista.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] limitcpu: init at 2.7
-Date: Fri, 03 Jun 2022 18:19:20 +0000
-Message-ID: <176139.patch.44a2177997c0@nixpkgs.nixlore.dev>
-In-Reply-To: <176139@nixpkgs.nixlore.dev>
-References: <176139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vvvvvv: init at 2.3.6
+Date: Fri, 03 Jun 2022 18:23:18 +0000
+Message-ID: <176140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176139/commits/44a2177997c0f3a641956e169dc0628f3b6746ba
-X-GitHub-Login: jsoo1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176140
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Renamed from cpulimit.
----
- pkgs/tools/misc/limitcpu/default.nix | 27 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/tools/misc/limitcpu/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/limitcpu/default.nix b/pkgs/tools/misc/limitcpu/default.nix
-new file mode 100644
-index 000000000000..2d7fb55dcd9c
---- /dev/null
-+++ b/pkgs/tools/misc/limitcpu/default.nix
-@@ -0,0 +1,27 @@
-+{lib, stdenv, fetchurl}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "limitcpu";
-+  version = "2.7";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/limitcpu/cpulimit-${version}.tar.gz";
-+    sha256 = "sha256-HeBApPikDf6MegJf6YB1ZzRo+8P8zMvCMbx0AvYuxKA=";
-+  };
-+
-+  buildFlags = with stdenv; [ (
-+    if isDarwin then "osx"
-+    else if isFreeBSD then "freebsd"
-+    else "cpulimit"
-+  ) ];
-+
-+  installFlags = [ "PREFIX=$(out)" ];
-+
-+  meta = with lib; {
-+    homepage = "http://limitcpu.sourceforge.net/";
-+    description = "A tool to throttle the CPU usage of programs";
-+    platforms = with platforms; linux ++ freebsd;
-+    license = licenses.gpl2;
-+    maintainers = [maintainers.rycee];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index da373b207d7a..3f0928daa52c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3941,6 +3941,8 @@ with pkgs;
- 
-   lifeograph = callPackage ../applications/editors/lifeograph { };
- 
-+  limitcpu = callPackage ../tools/misc/limitcpu { };
-+
-   link-grammar = callPackage ../tools/text/link-grammar { };
- 
-   linuxptp = callPackage ../os-specific/linux/linuxptp { };
+Adds VVVVVV, closing #77519 and superseding #79068.
+
+###### Things done
+
+Also updated tinyxml-2.
+Didn't test Darwin at all. If no one can test it, I'll remove it.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176140
+base-commit: a0d4f92b4205ea2ee0e5d12846abb5a3b42422a6
