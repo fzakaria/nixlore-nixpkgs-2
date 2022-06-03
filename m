@@ -1,24 +1,19 @@
-From: "guy-who-googles" <guy-who-googles@users.noreply.github.com>
+From: "jfroche" <jfroche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nerd Dictation
-Date: Fri, 03 Jun 2022 14:19:08 +0000
-Message-ID: <176121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkite-test-collector-rust: init at version `0.1.0`
+Date: Fri, 03 Jun 2022 14:20:08 +0000
+Message-ID: <176118.c1146013705@nixpkgs.nixlore.dev>
+In-Reply-To: <176118@nixpkgs.nixlore.dev>
+References: <176118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176121
-X-GitHub-Login: guy-who-googles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176118#issuecomment-1146013705
+X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
- Simple, hackable offline speech to text - using the VOSK-API. 
+Result of `nixpkgs-review pr 176118` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  1 package built:
 
-* homepage URL: 
-* source URL: https://github.com/ideasman42/nerd-dictation
-* license: GPLv3
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/176121
+- buildkite-test-collector
