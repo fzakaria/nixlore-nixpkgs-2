@@ -1,27 +1,27 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] emscripten: 3.0.0 -> 3.1.12
-Date: Fri, 03 Jun 2022 16:05:04 +0000
-Message-ID: <175358.rc889098150@nixpkgs.nixlore.dev>
-In-Reply-To: <175358.rc885071956@nixpkgs.nixlore.dev>
-References: <175358@nixpkgs.nixlore.dev> <175358.rc885071956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: simplify rebasing instructions
+Date: Fri, 03 Jun 2022 16:27:09 +0000
+Message-ID: <175352.rc889130477@nixpkgs.nixlore.dev>
+In-Reply-To: <175352.rc884517682@nixpkgs.nixlore.dev>
+References: <175352@nixpkgs.nixlore.dev> <175352.rc884517682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175358#discussion_r889098150
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175352#discussion_r889130477
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/filecheck/default.nix b/pkgs/development/python-modules/filecheck/default.nix
-> @@ -0,0 +1,22 @@
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -62,25 +62,26 @@ many CODEOWNERS will be inadvertently requested for review.  To achieve this,
 > [...]
-> +  pname = "filecheck";
-> +  version = "0.0.22";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "sha256-Ae4ye2t0LO0v2eRDGdLXBqRXPl4O5yYZONDeFqd+XAY=";
-> +  };
-> +
+> -# Find the common base between two branches
+> -common=$(git merge-base upstream/master upstream/staging)
+> -# Find the common base between your feature branch and master
+> -commits=$(git merge-base $(git branch --show-current) upstream/master)
+> -# Rebase all commits onto the common base
+> -git rebase --onto=$common $commits
+> +# Rebase your commits onto the common merge base
+> +git rebase --onto upstream/staging... upstream/master
 
-The pypi source does not package the tests.
+was just making sure :)
