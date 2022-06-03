@@ -1,102 +1,43 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Chromium in container `Fontconfig error: Cannot load default config file: No such file: (null)`
-Date: Fri, 03 Jun 2022 09:23:36 +0000
-Message-ID: <176081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/doc: move fetchpatch documentation to fetcher documentation
+Date: Fri, 03 Jun 2022 09:29:28 +0000
+Message-ID: <176082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176081
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176082
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-It seems to be a resurrection of https://github.com/NixOS/nixpkgs/issues/101211, or at least I found proper STR.
+… and link from the coding-conventions chapter to it.
 
-When Chromium is executed inside a container, it cannot find fontconfig and it fails.
+Closes #48569.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add this `flake.nix`:
-    ```nix
-    {
-      inputs.nixpkgs.url = "nixpkgs/f1c9c23aad972787f00f175651e4cb0d7c7fd5ea";
-      outputs = {
-        self,
-        nixpkgs,
-      }: let
-        pkgs = nixpkgs.legacyPackages.x86_64-linux;
-      in {
-        packages.x86_64-linux.default = pkgs.dockerTools.streamLayeredImage {
-          name = "chromium";
-          tag = "latest";
-          config = {
-            Cmd = [
-              "${pkgs.chromium}/bin/chromium"
-              "--headless"
-              "--no-default-browser-check"
-              "--no-first-run"
-              "--disable-extensions"
-              "--disable-background-networking"
-              "--disable-background-timer-throttling"
-              "--disable-backgrounding-occluded-windows"
-              "--disable-renderer-backgrounding"
-              "--disable-breakpad"
-              "--disable-client-side-phishing-detection"
-              "--disable-crash-reporter"
-              "--disable-default-apps"
-              "--disable-dev-shm-usage"
-              "--disable-device-discovery-notifications"
-              "--disable-namespace-sandbox"
-              "--user-data-dir=/tmp/chrome-data-dir"
-              "--disable-translate"
-              "--autoplay-policy=no-user-gesture-required"
-              "--window-size=1366x768"
-              "--remote-debugging-address=127.0.0.1"
-              "--remote-debugging-port=0"
-              "--no-sandbox"
-              "--disable-gpu"
-            ];
-          };
-        };
-        devShells.x86_64-linux.default = pkgs.mkShell {
-          buildInputs = [pkgs.podman];
-        };
-      };
-    }
-    ```
-3. Run these commands:
-    ```sh
-    nix develop # to enter the shell with podman
-    nix build
-    ./result | podman load
-    podman run --rm -it --mount type=tmpfs,tmpfs-size=512M,destination=/tmp localhost/chromium:latest
-    ```
-### Expected behavior
-Chromium shouldn't fail with the fontconfig error.
+###### Things done
 
-### Screenshots
-N/A
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Additional context
-I'm packaging [Odoo](https://www.odoo.com) in a container. It uses Chromium behind the scenes to run unit tests. I included [all the flags it uses](https://github.com/odoo/odoo/blob/5020f6eb91f2c84eaaa4ba65f5a25ae8f04820a0/odoo/tests/common.py#L913-L936) (resolved) to run Chromium in a container-friendly fashion.
-
-Tests fail with `Inspector.targetCrashed` error.
-
-[A similar container-based approach based on debian](https://github.com/Tecnativa/doodba) doesn't crash like this. I inspected the same command in both containers and found that this issue's error is the main difference.
-
-When I run the same command outside the container, Chromium works happily. My guess is that it's getting the font config from my host OS (Fedora Silverblue 36). I'm not using NixOS FWIW.
-
-### Notify maintainers
-
-@primeos @thefloweringash
-
-### Metadata
-I gave a nix flake to get it more reproducible, so I guess this is the required metadata:
-```console
-[user@system:~]$ nix --version
-nix (Nix) 2.8.0
-```
+cc @klemensn
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/176081
+GitHub: https://github.com/NixOS/nixpkgs/pull/176082
+base-commit: 968964fa8a5a2d36b3c28230555fd382e9ba01e8
