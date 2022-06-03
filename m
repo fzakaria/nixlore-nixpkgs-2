@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ipaddress: drop
-Date: Thu, 02 Jun 2022 23:33:31 +0000
-Message-ID: <175518.c1145437284@nixpkgs.nixlore.dev>
-In-Reply-To: <175518@nixpkgs.nixlore.dev>
-References: <175518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyqt6: init
+Date: Fri, 03 Jun 2022 00:01:19 +0000
+Message-ID: <175510.c1145456741@nixpkgs.nixlore.dev>
+In-Reply-To: <175510@nixpkgs.nixlore.dev>
+References: <175510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175518#issuecomment-1145437284
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175510#issuecomment-1145456741
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed those already. python-updates does not contain those commits, yet.
+So I gave #174306 a shot as it seems like a much cleaner solution, but even by explicitly setting the `Data` and `ArchData` paths to the `dev` output, it still fails to find the spec files, which _doesn't_ happen with my copy hack, so something must be missing :thinking: 
 
-eg https://github.com/NixOS/nixpkgs/commit/a2c2795e1c4d13f56457e40ced52561f07b6e29f
+I confirmed that the paths were changed by setting the `NIXOS_QT_CONF_DEBUG=1`
