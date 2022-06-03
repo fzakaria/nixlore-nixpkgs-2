@@ -1,19 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/asf: add ipcPasswordFile option, only delete bot configs when managed by nixos, make preStart clearer
-Date: Fri, 03 Jun 2022 02:00:16 +0000
-Message-ID: <176030.r994366278@nixpkgs.nixlore.dev>
-In-Reply-To: <176030@nixpkgs.nixlore.dev>
-References: <176030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.freon: fix patch for v48, simplify
+Date: Fri, 03 Jun 2022 02:07:36 +0000
+Message-ID: <175988.merged.1654222056@nixpkgs.nixlore.dev>
+In-Reply-To: <175988@nixpkgs.nixlore.dev>
+References: <175988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176030#pullrequestreview-994366278
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175988
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks great, thanks!
-
-Reviewed-by: legendofmiracles <legendofmiracles@users.noreply.github.com>
+Merged into master as 8d154ac14c6746ed6c58caa2685d6e6959e82038.
