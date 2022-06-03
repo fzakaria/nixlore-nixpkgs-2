@@ -1,124 +1,96 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python310Packages.pyunifiprotect: init at 3.7.0
-Date: Fri, 03 Jun 2022 19:24:35 +0000
-Message-ID: <176143.patch.12930206aba9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python310Packages.unifi-discovery: init at 1.1.3
+Date: Fri, 03 Jun 2022 19:24:36 +0000
+Message-ID: <176143.patch.9f5c12212de9@nixpkgs.nixlore.dev>
 In-Reply-To: <176143@nixpkgs.nixlore.dev>
 References: <176143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176143/commits/12930206aba954b614ca995613a83226a150df06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176143/commits/9f5c12212de93154a45ad5adf4665dbbf63e9076
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyunifiprotect/default.nix | 85 +++++++++++++++++++
+ .../unifi-discovery/default.nix               | 57 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 87 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyunifiprotect/default.nix
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/unifi-discovery/default.nix
 
-diff --git a/pkgs/development/python-modules/pyunifiprotect/default.nix b/pkgs/development/python-modules/pyunifiprotect/default.nix
+diff --git a/pkgs/development/python-modules/unifi-discovery/default.nix b/pkgs/development/python-modules/unifi-discovery/default.nix
 new file mode 100644
-index 000000000000..be333ee9d045
+index 000000000000..511fd26132b7
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyunifiprotect/default.nix
-@@ -0,0 +1,85 @@
++++ b/pkgs/development/python-modules/unifi-discovery/default.nix
+@@ -0,0 +1,57 @@
 +{ lib
 +, aiohttp
-+, aioshutil
++, aioresponses
 +, buildPythonPackage
 +, fetchFromGitHub
-+, packaging
-+, pillow
 +, poetry-core
-+, pydantic
-+, pyjwt
-+, pytest-aiohttp
++, pyroute2
 +, pytest-asyncio
-+, pytest-benchmark
-+, pytest-timeout
-+, pytest-xdist
 +, pytestCheckHook
-+, python-dotenv
 +, pythonOlder
-+, pytz
-+, typer
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyunifiprotect";
-+  version = "3.7.0";
++  pname = "unifi-discovery";
++  version = "1.1.3";
 +  format = "pyproject";
 +
 +  disabled = pythonOlder "3.9";
 +
 +  src = fetchFromGitHub {
-+    owner = "briis";
++    owner = "bdraco";
 +    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-0adbUKTkbgA4pKrIVFGowD4Wf8brjfkLpfCT/+Mw6vs=";
++    hash = "sha256-++5Rg3cCyH4h6zzEXbsQM5tRnUsnV3RCzuOctcjA/x4=";
 +  };
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
 +
 +  propagatedBuildInputs = [
 +    aiohttp
-+    aioshutil
-+    packaging
-+    pillow
-+    pydantic
-+    pyjwt
-+    python-dotenv
-+    pytz
-+    typer
++    pyroute2
 +  ];
 +
 +  checkInputs = [
-+    pytest-aiohttp
++    aioresponses
 +    pytest-asyncio
-+    pytest-benchmark
-+    pytest-timeout
-+    pytest-xdist
 +    pytestCheckHook
 +  ];
 +
 +  postPatch = ''
-+    # https://github.com/briis/pyunifiprotect/pull/176
-+    substituteInPlace setup.cfg \
-+      --replace "asyncio" "aiohttp"
 +    substituteInPlace pyproject.toml \
-+      --replace "--cov=pyunifiprotect --cov-append" ""
++      --replace "--cov=unifi_discovery --cov-report=term-missing:skip-covered" ""
 +  '';
 +
 +  pythonImportsCheck = [
-+    "pyunifiprotect"
-+  ];
-+
-+  pytestFlagsArray = [
-+    "--benchmark-disable"
-+  ];
-+
-+  disabledTests = [
-+    # Tests require ffprobe
-+    "test_get_camera_video"
++    "unifi_discovery"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Library for interacting with the Unifi Protect API";
-+    homepage = "https://github.com/briis/pyunifiprotect";
-+    license = with licenses; [ mit ];
++    description = "Module to discover Unifi devices";
++    homepage = "https://github.com/bdraco/unifi-discovery";
++    license = with licenses; [ asl20 ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3f2c31e327e2..beb68e431127 100644
+index beb68e431127..d82231d9c380 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8761,6 +8761,8 @@ in {
+@@ -10780,6 +10780,8 @@ in {
  
-   pyunifi = callPackage ../development/python-modules/pyunifi { };
+   unifi = callPackage ../development/python-modules/unifi { };
  
-+  pyunifiprotect = callPackage ../development/python-modules/pyunifiprotect { };
++  unifi-discovery = callPackage ../development/python-modules/unifi-discovery { };
 +
-   pyupdate = callPackage ../development/python-modules/pyupdate { };
+   unify = callPackage ../development/python-modules/unify { };
  
-   pyupgrade = callPackage ../development/python-modules/pyupgrade { };
+   unifiled = callPackage ../development/python-modules/unifiled { };
