@@ -1,30 +1,19 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium in container `Fontconfig error: Cannot load default config file: No such file: (null)`
-Date: Fri, 03 Jun 2022 10:29:22 +0000
-Message-ID: <176081.c1145825623@nixpkgs.nixlore.dev>
-In-Reply-To: <176081@nixpkgs.nixlore.dev>
-References: <176081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libdigidoc: remove
+Date: Fri, 03 Jun 2022 10:29:58 +0000
+Message-ID: <176087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176081#issuecomment-1145825623
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176087
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem goes away with this patch:
+Last upstream commit is from 11. Oct 2019, nothing uses it anymore.
 
-```diff
-           "--no-sandbox"
-           "--disable-gpu"
-         ];
-+        Env = [
-+          "FONTCONFIG_FILE=${pkgs.fontconfig.out}/etc/fonts/fonts.conf"
-+          "FONTCONFIG_PATH=${pkgs.fontconfig.out}/etc/fonts/"
-+        ];
-       };
-     };
-     devShells.x86_64-linux.default = pkgs.mkShell {
-```
+@jagajaga @flokli
 
-I'm not sure if this is expected behaviour. It was surprising to me TBH.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176087
+base-commit: c09782950f6d9a9eab45a59578f659a6280ef310
