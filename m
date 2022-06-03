@@ -1,126 +1,67 @@
 From: "John Soo" <john.soo@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cpulimit: use github sources at 0.2
-Date: Fri, 03 Jun 2022 18:19:19 +0000
-Message-ID: <176139.patch.d0cdd897c347@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] limitcpu: init at 2.7
+Date: Fri, 03 Jun 2022 18:19:20 +0000
+Message-ID: <176139.patch.44a2177997c0@nixpkgs.nixlore.dev>
 In-Reply-To: <176139@nixpkgs.nixlore.dev>
 References: <176139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176139/commits/d0cdd897c347d73f98031f5143b0cd872e57874f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176139/commits/44a2177997c0f3a641956e169dc0628f3b6746ba
 X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The sourceforge page of limitCPU says the following:
-
-> Update: Mr Marletta has re-launched his CPUlimit project, adding new
-> features and improving OS X support. The new project is a re-write
-> and should not be considered drop-in compatible with this
-> project. The source code of the new CPUlimit project can be found on
-> github. We here at the LimitCPU project will continue to work with
-> downstream projects and with the resurrected CPUlimit project so
-> that both projects may grow and improve.
+Renamed from cpulimit.
 ---
- pkgs/tools/misc/cpulimit/default.nix          | 32 ++++++++++---------
- .../misc/cpulimit/get-missing-basename.patch  | 12 +++++++
- .../misc/cpulimit/remove-sys-sysctl.h.patch   | 21 ++++++++++++
- 3 files changed, 50 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/tools/misc/cpulimit/get-missing-basename.patch
- create mode 100644 pkgs/tools/misc/cpulimit/remove-sys-sysctl.h.patch
+ pkgs/tools/misc/limitcpu/default.nix | 27 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/tools/misc/limitcpu/default.nix
 
-diff --git a/pkgs/tools/misc/cpulimit/default.nix b/pkgs/tools/misc/cpulimit/default.nix
-index 7fdaa319619d..a0ee76ec46fa 100644
---- a/pkgs/tools/misc/cpulimit/default.nix
-+++ b/pkgs/tools/misc/cpulimit/default.nix
-@@ -1,27 +1,29 @@
--{lib, stdenv, fetchurl}:
-+{ lib, stdenv, fetchFromGitHub }:
- 
- stdenv.mkDerivation rec {
-   pname = "cpulimit";
--  version = "2.7";
-+  version = "0.2";
- 
--  src = fetchurl {
--    url = "mirror://sourceforge/limitcpu/${pname}-${version}.tar.gz";
--    sha256 = "sha256-HeBApPikDf6MegJf6YB1ZzRo+8P8zMvCMbx0AvYuxKA=";
-+  src = fetchFromGitHub {
-+    owner = "opsengine";
-+    repo = "cpulimit";
-+    rev = "v${version}";
-+    sha256 = "1dz045yhcsw1rdamzpz4bk8mw888in7fyqk1q1b3m1yk4pd1ahkh";
-   };
- 
--  buildFlags = with stdenv; [ (
--    if isDarwin then "osx"
--    else if isFreeBSD then "freebsd"
--    else "cpulimit"
--  ) ];
-+  patches = [ ./remove-sys-sysctl.h.patch ./get-missing-basename.patch ];
- 
--  installFlags = [ "PREFIX=$(out)" ];
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp src/cpulimit $out/bin
-+  '';
- 
-   meta = with lib; {
--    homepage = "http://limitcpu.sourceforge.net/";
--    description = "A tool to throttle the CPU usage of programs";
--    platforms = with platforms; linux ++ freebsd;
-+    homepage = "https://github.com/opsengine/cpulimit";
-+    description = "CPU usage limiter";
-+    platforms = platforms.unix;
-     license = licenses.gpl2;
--    maintainers = [maintainers.rycee];
-+    maintainers = [ maintainers.jsoo1 ];
-   };
- }
-diff --git a/pkgs/tools/misc/cpulimit/get-missing-basename.patch b/pkgs/tools/misc/cpulimit/get-missing-basename.patch
+diff --git a/pkgs/tools/misc/limitcpu/default.nix b/pkgs/tools/misc/limitcpu/default.nix
 new file mode 100644
-index 000000000000..d27eda0b6fa9
+index 000000000000..2d7fb55dcd9c
 --- /dev/null
-+++ b/pkgs/tools/misc/cpulimit/get-missing-basename.patch
-@@ -0,0 +1,12 @@
-+diff --git a/src/process_group.c b/src/process_group.c
-+index 06d73a6..3ca66b0 100644
-+--- a/src/process_group.c
-++++ b/src/process_group.c
-+@@ -20,6 +20,7 @@
-+  */
-+ 
-+ #include <string.h>
-++#include <libgen.h>
-+ #include <stdlib.h>
-+ #include <limits.h>
-+ #include <sys/time.h>
-diff --git a/pkgs/tools/misc/cpulimit/remove-sys-sysctl.h.patch b/pkgs/tools/misc/cpulimit/remove-sys-sysctl.h.patch
-new file mode 100644
-index 000000000000..a152cab3acc7
---- /dev/null
-+++ b/pkgs/tools/misc/cpulimit/remove-sys-sysctl.h.patch
-@@ -0,0 +1,21 @@
-+Remove references to sys/sysctl.h which were deprecated long ago.
++++ b/pkgs/tools/misc/limitcpu/default.nix
+@@ -0,0 +1,27 @@
++{lib, stdenv, fetchurl}:
 +
-+diff --git a/src/cpulimit.c b/src/cpulimit.c
-+index 50eabea..eba4615 100644
-+--- a/src/cpulimit.c
-++++ b/src/cpulimit.c
-+@@ -38,7 +38,9 @@
-+ #include <string.h>
-+ #include <sys/stat.h>
-+ #include <sys/time.h>
-++#ifdef __APPLE__
-+ #include <sys/sysctl.h>
-++#endif
-+ #include <sys/resource.h>
-+ #include <sys/types.h>
-+ #include <sys/wait.h>
++stdenv.mkDerivation rec {
++  pname = "limitcpu";
++  version = "2.7";
 +
-+-#ifdef __APPLE__ || __FREEBSD__
-++#if defined(__APPLE__) || defined(__FREEBSD__)
-+ #include <libgen.h>
-+ #endif
-\ No newline at end of file
++  src = fetchurl {
++    url = "mirror://sourceforge/limitcpu/cpulimit-${version}.tar.gz";
++    sha256 = "sha256-HeBApPikDf6MegJf6YB1ZzRo+8P8zMvCMbx0AvYuxKA=";
++  };
++
++  buildFlags = with stdenv; [ (
++    if isDarwin then "osx"
++    else if isFreeBSD then "freebsd"
++    else "cpulimit"
++  ) ];
++
++  installFlags = [ "PREFIX=$(out)" ];
++
++  meta = with lib; {
++    homepage = "http://limitcpu.sourceforge.net/";
++    description = "A tool to throttle the CPU usage of programs";
++    platforms = with platforms; linux ++ freebsd;
++    license = licenses.gpl2;
++    maintainers = [maintainers.rycee];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index da373b207d7a..3f0928daa52c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3941,6 +3941,8 @@ with pkgs;
+ 
+   lifeograph = callPackage ../applications/editors/lifeograph { };
+ 
++  limitcpu = callPackage ../tools/misc/limitcpu { };
++
+   link-grammar = callPackage ../tools/text/link-grammar { };
+ 
+   linuxptp = callPackage ../os-specific/linux/linuxptp { };
