@@ -1,17 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: simplify rebasing instructions
-Date: Fri, 03 Jun 2022 16:27:28 +0000
-Message-ID: <175352.r995175909@nixpkgs.nixlore.dev>
-In-Reply-To: <175352@nixpkgs.nixlore.dev>
-References: <175352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] emscripten: 3.0.0 -> 3.1.12
+Date: Fri, 03 Jun 2022 16:28:09 +0000
+Message-ID: <175358.rc889131182@nixpkgs.nixlore.dev>
+In-Reply-To: <175358.rc885071956@nixpkgs.nixlore.dev>
+References: <175358@nixpkgs.nixlore.dev> <175358.rc885071956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175352#pullrequestreview-995175909
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175358#discussion_r889131182
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/filecheck/default.nix b/pkgs/development/python-modules/filecheck/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  pname = "filecheck";
+> +  version = "0.0.22";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-Ae4ye2t0LO0v2eRDGdLXBqRXPl4O5yYZONDeFqd+XAY=";
+> +  };
+> +
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+If that's the case, please use fetchFromGitHub instead of fetchPypi.
