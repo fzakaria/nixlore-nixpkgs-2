@@ -1,21 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/46] ocamlPackages.*: huge update because everything is linked, send help
-Date: Wed, 01 Jun 2022 10:55:45 +0000
-Message-ID: <165661.c1143449851@nixpkgs.nixlore.dev>
-In-Reply-To: <165661@nixpkgs.nixlore.dev>
-References: <165661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_latest: 13 -> 14
+Date: Fri, 03 Jun 2022 13:07:22 +0000
+Message-ID: <165701.c1145945765@nixpkgs.nixlore.dev>
+In-Reply-To: <165701@nixpkgs.nixlore.dev>
+References: <165701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165661#issuecomment-1143449851
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165701#issuecomment-1145945765
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR got a bit out of hand, I started updating ringo and then had to fix some packages which lead me to have to fix more packages.
-
-I'm not sure how to handle such a large PR as this honestly and I'm not sure each commit builds on it's own or if that is even possible.
-
-We *might* be able to slice it for updates related to `cstruct` and updates related to `cmdliner` but some of the packages most likely needs both changes.
-
-cc @vbgl and @sternenseemann since you're the maintainers of most of the updated packages.
+I don't know... perhaps packages that can't use `llvmPackages_latest` shouldn't be pinned to it anymore?  I find it weird that `_latest` doesn't point to the latest llvm*.
