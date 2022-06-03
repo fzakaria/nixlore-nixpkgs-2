@@ -1,45 +1,108 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] memtest86+: 5.01-coreboot-002 -> 6.00-beta2
-Date: Fri, 03 Jun 2022 03:50:03 +0000
-Message-ID: <176049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] memtest86+: 5.01-coreboot-002 -> 6.00-beta2
+Date: Fri, 03 Jun 2022 03:50:04 +0000
+Message-ID: <176049.patch.8487b21ffbfa@nixpkgs.nixlore.dev>
+In-Reply-To: <176049@nixpkgs.nixlore.dev>
+References: <176049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176049/commits/8487b21ffbfaad8462dc1b37981d84cdc313a0de
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bumps memtest86plus to 6.00-beta2, and reverts to using the upstream repo instead of coreboot's.
-
-The previous version from review.coreboot.org is no longer available. This reverts to using the upstream version.
-
-v6 is currently a beta, it's expected to be production ready by "this summer". I intend to bump the version again before 22.11 is out.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The previous version from review.coreboot.org is no longer available at
+that address. This reverts to using the upstream, which is also a
+rewrite and currently in beta. The full release is expected before
+22.11.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176049
-base-commit: d8bbeaa5c86c3f296275d154b4d0952a4cfbda54
+ .../from_md/release-notes/rl-2211.section.xml |  7 ++++
+ .../manual/release-notes/rl-2211.section.md   |  2 ++
+ pkgs/tools/misc/memtest86+/default.nix        | 33 +++++++++++--------
+ 3 files changed, 28 insertions(+), 14 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index 6181d2c3eeb7..b0a98b116766 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -109,6 +109,13 @@
+           and require manual remediation.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          memtest86+ was updated from 5.00-coreboot-002 to 6.00-beta2.
++          It is now the upstream version from https://www.memtest.org/,
++          as coreboot’s fork is no longer available.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+ </section>
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index 145393d0debb..d6b9a892e573 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -48,4 +48,6 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - Matrix Synapse now requires entries in the `state_group_edges` table to be unique, in order to prevent accidentally introducing duplicate information (for example, because a database backup was restored multiple times). If your Synapse database already has duplicate rows in this table, this could fail with an error and require manual remediation.
+ 
++- memtest86+ was updated from 5.00-coreboot-002 to 6.00-beta2. It is now the upstream version from https://www.memtest.org/, as coreboot's fork is no longer available.
++
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/pkgs/tools/misc/memtest86+/default.nix b/pkgs/tools/misc/memtest86+/default.nix
+index 0db6f9f72872..95985eb29956 100644
+--- a/pkgs/tools/misc/memtest86+/default.nix
++++ b/pkgs/tools/misc/memtest86+/default.nix
+@@ -1,25 +1,29 @@
+-{ lib, stdenv, fetchgit }:
++{ lib, stdenv, fetchFromGitHub }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "memtest86+";
+-  version = "5.01-coreboot-002";
++  version = "6.00-beta2";
+ 
+-  src = fetchgit {
+-    url = "https://review.coreboot.org/memtest86plus.git";
+-    rev = "v002";
+-    sha256 = "0cwx20yja24bfknqh1rjb5rl2c0kwnppzsisg1dibbak0l8mxchk";
++  src = fetchFromGitHub {
++    owner = "memtest86plus";
++    repo = "memtest86plus";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-U3++iJa0Zj3g2SZTJ0jom7raAu+LGqiOKZEputs/YfM=";
+   };
+ 
+-  NIX_CFLAGS_COMPILE = "-I. -std=gnu90";
++  # Binaries are booted directly by BIOS/UEFI or bootloader
++  # and should not be patched/stripped
++  dontPatchELF = true;
++  dontStrip = true;
+ 
+-  hardeningDisable = [ "all" ];
++  passthru.efi = "${finalAttrs.finalPackage}/memtest.efi";
+ 
+-  buildFlags = [ "memtest.bin" ];
+-
+-  doCheck = false; # fails
++  preBuild = ''
++    cd ${if stdenv.isi686 then "build32" else "build64"}
++  '';
+ 
+   installPhase = ''
+-    install -Dm0444 -t $out/ memtest.bin
++    install -Dm0444 -t $out/ memtest.bin memtest.efi
+   '';
+ 
+   meta = {
+@@ -27,5 +31,6 @@ stdenv.mkDerivation {
+     description = "A tool to detect memory errors";
+     license = lib.licenses.gpl2;
+     platforms = [ "x86_64-linux" "i686-linux" ];
++    maintainers = [ lib.maintainers.LunNova ];
+   };
+-}
++})
