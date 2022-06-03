@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_coq:_8.15.1_=E2=86=92_8.15.2?=
-Date: Fri, 03 Jun 2022 08:51:05 +0000
-Message-ID: <175742.c1145745273@nixpkgs.nixlore.dev>
-In-Reply-To: <175742@nixpkgs.nixlore.dev>
-References: <175742@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages_zen.kernel: fails to build since update to 5.18.0-zen1
+Date: Fri, 03 Jun 2022 08:57:22 +0000
+Message-ID: <175879.c1145750786@nixpkgs.nixlore.dev>
+In-Reply-To: <175879@nixpkgs.nixlore.dev>
+References: <175879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175742#issuecomment-1145745273
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175879#issuecomment-1145750786
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #176077 for `release-22.05`.
+https://github.com/NixOS/nixpkgs/pull/175433 should've gone to master and/or be merged with the next kernel bump or something if the rebuilds were *that* critical which I don't think they are. We could cherry-pick it if we need it now.
