@@ -1,15 +1,24 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "guy-who-googles" <guy-who-googles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: move fetchpatch documentation to fetcher documentation
-Date: Fri, 03 Jun 2022 14:18:55 +0000
-Message-ID: <176082.merged.1654265935@nixpkgs.nixlore.dev>
-In-Reply-To: <176082@nixpkgs.nixlore.dev>
-References: <176082@nixpkgs.nixlore.dev>
+Subject: Nerd Dictation
+Date: Fri, 03 Jun 2022 14:19:08 +0000
+Message-ID: <176121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176082
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176121
+X-GitHub-Login: guy-who-googles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 276b4cc6a31c4f3a9c8242bdaf466d4489b41ff6.
+**Project description**
+ Simple, hackable offline speech to text - using the VOSK-API. 
+
+**Metadata**
+
+* homepage URL: 
+* source URL: https://github.com/ideasman42/nerd-dictation
+* license: GPLv3
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/176121
