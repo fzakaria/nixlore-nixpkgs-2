@@ -1,27 +1,18 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "aacebedo" <aacebedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyqt6: init
-Date: Fri, 03 Jun 2022 07:18:07 +0000
-Message-ID: <175510.c1145664948@nixpkgs.nixlore.dev>
-In-Reply-To: <175510@nixpkgs.nixlore.dev>
-References: <175510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaysettings: init at 2022-05-25
+Date: Fri, 03 Jun 2022 08:00:43 +0000
+Message-ID: <175218.c1145700947@nixpkgs.nixlore.dev>
+In-Reply-To: <175218@nixpkgs.nixlore.dev>
+References: <175218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175510#issuecomment-1145664948
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175218#issuecomment-1145700947
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for qmake see https://github.com/NixOS/nixpkgs/pull/169296#issuecomment-1107636469
+I think I miss something in the PR process here. I made a PR here (https://github.com/NixOS/nixpkgs/pull/175197) for this app and I was of course expecting comments on it because it was my first PR.
+Then this PR was opened (seemingly based on my original commit) and mine was closed.
 
-i guess #169296 does not work here,
-as qmake can use different settings for itself (`dirname("qmake")+"/qt.conf"`)
-versus for the project to build (`qmake -qtconf /path/to/qt.conf`)
-
-... or `QMAKESPEC=/path/to/qmake.conf qmake`?
-
-edit:
-
-> it still fails to find the spec files, which _doesn't_ happen with my copy hack
-
-wdym?
+Is this the normal process for PR in nixpkgs ?
