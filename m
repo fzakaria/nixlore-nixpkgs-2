@@ -1,26 +1,30 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x11vnc: pull upstream fix for -fno-common toolchains
-Date: Fri, 03 Jun 2022 10:25:52 +0000
-Message-ID: <176065.r994735653@nixpkgs.nixlore.dev>
-In-Reply-To: <176065@nixpkgs.nixlore.dev>
-References: <176065@nixpkgs.nixlore.dev>
+Subject: Re: Chromium in container `Fontconfig error: Cannot load default config file: No such file: (null)`
+Date: Fri, 03 Jun 2022 10:29:22 +0000
+Message-ID: <176081.c1145825623@nixpkgs.nixlore.dev>
+In-Reply-To: <176081@nixpkgs.nixlore.dev>
+References: <176081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176065#pullrequestreview-994735653
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176081#issuecomment-1145825623
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The problem goes away with this patch:
 
-Result of `nixpkgs-review pr 176065` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+```diff
+           "--no-sandbox"
+           "--disable-gpu"
+         ];
++        Env = [
++          "FONTCONFIG_FILE=${pkgs.fontconfig.out}/etc/fonts/fonts.conf"
++          "FONTCONFIG_PATH=${pkgs.fontconfig.out}/etc/fonts/"
++        ];
+       };
+     };
+     devShells.x86_64-linux.default = pkgs.mkShell {
+```
 
-  2 packages built:
-
-- virtscreen
-- x11vnc
-
-LGTM.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+I'm not sure if this is expected behaviour. It was surprising to me TBH.
