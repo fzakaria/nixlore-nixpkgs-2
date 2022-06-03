@@ -1,31 +1,40 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] coq2html: use new SRI hash format
-Date: Fri, 03 Jun 2022 01:03:24 +0000
-Message-ID: <176029.patch.e7ef797f044a@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] yash: use new SRI hash format
+Date: Fri, 03 Jun 2022 01:03:25 +0000
+Message-ID: <176029.patch.5842fde37aa3@nixpkgs.nixlore.dev>
 In-Reply-To: <176029@nixpkgs.nixlore.dev>
 References: <176029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176029/commits/e7ef797f044aebed4d54bce15e2cc55a9de5686a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176029/commits/5842fde37aa31df8aa713b2016dc8a1ac8cb8972
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/coq2html/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/shells/yash/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/coq2html/default.nix b/pkgs/tools/typesetting/coq2html/default.nix
-index 924eea3c0a86..267309e2e35b 100644
---- a/pkgs/tools/typesetting/coq2html/default.nix
-+++ b/pkgs/tools/typesetting/coq2html/default.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation  rec {
-     owner = "xavierleroy";
-     repo = "coq2html";
-     rev = "v${version}";
--    sha256 = "sha256:1ad825yifn518wk1c2y2ji10q3m468r8ajjgw2nzzy7d608nx7yq";
-+    hash = "sha256-2J9uETDt+P+t4E9KhTIypA4MQpTCCxYmR6FYF30RqKk=";
+diff --git a/pkgs/shells/yash/default.nix b/pkgs/shells/yash/default.nix
+index 01340df5e9a1..773801eca17e 100644
+--- a/pkgs/shells/yash/default.nix
++++ b/pkgs/shells/yash/default.nix
+@@ -6,15 +6,15 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://osdn.net/dl/yash/yash-${version}.tar.xz";
+-    sha256 = "sha256:1jdmj4cyzwxxyyqf20y1zi578h7md860ryffp02qi143zpppn4sm";
++    hash = "sha256-VRN77/2DhIgFuM75DAxq9UB0SvzBA+Gw973z7xmRtck=";
    };
  
-   nativeBuildInputs = [ ocaml ];
+   strictDeps = true;
+   buildInputs = [ gettext ncurses ];
+ 
+   meta = with lib; {
+-    description = "Yet another POSIX-compliant shell";
+     homepage = "https://yash.osdn.jp/index.html.en";
++    description = "Yet another POSIX-compliant shell";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ qbit ];
+     platforms = platforms.all;
