@@ -1,41 +1,29 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_gnome-firmware:_42.1_=E2=86=92_42.2?=
-Date: Fri, 03 Jun 2022 21:44:18 +0000
-Message-ID: <176155.patch.90c12d4986e8@nixpkgs.nixlore.dev>
-In-Reply-To: <176155@nixpkgs.nixlore.dev>
-References: <176155@nixpkgs.nixlore.dev>
+Subject: How to deal with ATK & AT-SPI merger?
+Date: Fri, 03 Jun 2022 21:52:54 +0000
+Message-ID: <176156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176155/commits/90c12d4986e8956515e33ad6ddd706c0f89e1082
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176156
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/World/gnome-firmware/-/compare/42.1...42.2
-(cherry picked from commit d1f54d60aacab4b8fa1f6559eb1186bf9410dff7)
----
- pkgs/applications/misc/gnome-firmware/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Several accessibility-related projects have been merged into a single repository.
 
-diff --git a/pkgs/applications/misc/gnome-firmware/default.nix b/pkgs/applications/misc/gnome-firmware/default.nix
-index 4e29df753102..8b06988a20b2 100644
---- a/pkgs/applications/misc/gnome-firmware/default.nix
-+++ b/pkgs/applications/misc/gnome-firmware/default.nix
-@@ -20,14 +20,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-firmware";
--  version = "42.1";
-+  version = "42.2";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "gnome-firmware";
-     rev = version;
--    sha256 = "9QZ98EElENWsME/jXoj9YJl2e+ipyLm0g4grQUwmnuE=";
-+    sha256 = "L0R2lXU69I6NI7Srq5s+8N9261Ic8B7FVaaXNjz2Ll0=";
-   };
- 
-   nativeBuildInputs = [
+- https://gitlab.gnome.org/GNOME/at-spi2-core/-/merge_requests/78
+- https://viruta.org/accessibility-repos-are-now-merged.html
+- https://discourse.gnome.org/t/atk-and-at-spi2-atk-merged-into-at-spi2-core/10032
+- https://gitlab.gnome.org/GNOME/gnome-build-meta/-/merge_requests/1617
+
+We need to decide how to deal with that before GNOME 43 is released in autumn:
+
+- Create a single package for all the projects and make the old ones aliases.
+- Work with upstream to make the projects individually buildable and installable.
+- Patch stuff locally.
+
+cc @NixOS/gnome @NixOS/freedesktop
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/176156
