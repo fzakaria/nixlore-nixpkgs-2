@@ -1,22 +1,15 @@
-From: "klemensn" <klemensn@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdigidocpp: Fix crashes due to newer OpenSSL
-Date: Fri, 03 Jun 2022 17:58:03 +0000
-Message-ID: <176071.rc889206599@nixpkgs.nixlore.dev>
-In-Reply-To: <176071.rc888785649@nixpkgs.nixlore.dev>
-References: <176071@nixpkgs.nixlore.dev> <176071.rc888785649@nixpkgs.nixlore.dev>
+Subject: Re: clang won't build for bpf target
+Date: Fri, 03 Jun 2022 18:05:17 +0000
+Message-ID: <176128.c1146228975@nixpkgs.nixlore.dev>
+In-Reply-To: <176128@nixpkgs.nixlore.dev>
+References: <176128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176071#discussion_r889206599
-X-GitHub-Login: klemensn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176128#issuecomment-1146228975
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libdigidocpp/default.nix b/pkgs/development/libraries/libdigidocpp/default.nix
-> @@ -10,6 +10,17 @@ stdenv.mkDerivation rec {
->       sha256 = "sha256-U5i5IAyJF4359q6M6mQemEuG7+inPYIXqLy8GHv4dkg=";
->    };
->  
-> +  patches = [
-
-Link added.
+would something as simple as ensuring `-target ...` goes into `extraBefore` be ok?
