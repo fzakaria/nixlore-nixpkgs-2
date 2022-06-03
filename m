@@ -1,12 +1,12 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] feedbackd: support cross-compilation
-Date: Fri, 03 Jun 2022 16:49:00 +0000
-Message-ID: <175998.rc889151313@nixpkgs.nixlore.dev>
-In-Reply-To: <175998.rc888572966@nixpkgs.nixlore.dev>
-References: <175998@nixpkgs.nixlore.dev> <175998.rc888572966@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jun 2022 16:51:11 +0000
+Message-ID: <175998.rc889154073@nixpkgs.nixlore.dev>
+In-Reply-To: <175998.rc888573074@nixpkgs.nixlore.dev>
+References: <175998@nixpkgs.nixlore.dev> <175998.rc888573074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175998#discussion_r889151313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175998#discussion_r889154073
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    "-Dman=true"
 > +    "-Dintrospection=${if (stdenv.buildPlatform == stdenv.hostPlatform) then "enabled" else "disabled"}"
 
-I'll add a link here: https://github.com/NixOS/nixpkgs/issues/72868
+I am honestly not completely sure.
