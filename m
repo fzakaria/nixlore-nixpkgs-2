@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydrus: 484 -> 487
-Date: Fri, 03 Jun 2022 11:02:08 +0000
-Message-ID: <175891.merged.1654254128@nixpkgs.nixlore.dev>
-In-Reply-To: <175891@nixpkgs.nixlore.dev>
-References: <175891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] healthchecks: init at 2.2.1
+Date: Fri, 03 Jun 2022 11:02:23 +0000
+Message-ID: <175919.rc888843486@nixpkgs.nixlore.dev>
+In-Reply-To: <175919.patch.12d45dc3131d@nixpkgs.nixlore.dev>
+References: <175919@nixpkgs.nixlore.dev> <175919.patch.12d45dc3131d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175891
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175919#discussion_r888843486
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 446c101b0302c7559fcba4cc13e4a795ec226f17.
+> diff --git a/nixos/modules/services/web-apps/healthchecks.nix b/nixos/modules/services/web-apps/healthchecks.nix
+> @@ -0,0 +1,216 @@
+> [...]
+> +      healthchecks-sendreports = {
+> +        description = "Healthchecks Reporting Service";
+> +        wantedBy = [ "healthchecks.target" ];
+> +        after = [ "healthchecks.service" ];
+> +
+> +        environment = {
+> +          PYTHONPATH = pkg.pythonPath;
+> +        };
+
+This shouldn't be required. Are we missing the wrapping for the binary maybe?
