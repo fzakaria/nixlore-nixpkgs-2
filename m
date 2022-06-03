@@ -1,24 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pycoin: 0.92.20220213 -> 0.92.20220529
-Date: Fri, 03 Jun 2022 16:32:28 +0000
-Message-ID: <175382.r995181361@nixpkgs.nixlore.dev>
-In-Reply-To: <175382@nixpkgs.nixlore.dev>
-References: <175382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] emscripten: 3.0.0 -> 3.1.12
+Date: Fri, 03 Jun 2022 17:32:21 +0000
+Message-ID: <175358.rc889188489@nixpkgs.nixlore.dev>
+In-Reply-To: <175358.rc885071956@nixpkgs.nixlore.dev>
+References: <175358@nixpkgs.nixlore.dev> <175358.rc885071956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175382#pullrequestreview-995181361
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175358#discussion_r889188489
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/filecheck/default.nix b/pkgs/development/python-modules/filecheck/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  pname = "filecheck";
+> +  version = "0.0.22";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-Ae4ye2t0LO0v2eRDGdLXBqRXPl4O5yYZONDeFqd+XAY=";
+> +  };
+> +
 
-LGTM
-
-Result of nixpkgs-review pr 175382 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- pycoin (python39Packages.pycoin)
-- python310Packages.pycoin
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I would strongly prefer not to, the github repo also uses poetry instead of setuptools.
