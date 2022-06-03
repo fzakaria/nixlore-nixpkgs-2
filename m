@@ -1,41 +1,61 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.ocrmypdf: 13.4.6 -> 13.4.7
-Date: Fri, 03 Jun 2022 17:53:56 +0000
-Message-ID: <176138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.ocrmypdf: 13.4.6 -> 13.4.7
+Date: Fri, 03 Jun 2022 17:53:57 +0000
+Message-ID: <176138.patch.1922caf3f499@nixpkgs.nixlore.dev>
+In-Reply-To: <176138@nixpkgs.nixlore.dev>
+References: <176138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176138/commits/1922caf3f499e65f216a52d4b1a8e02bbc1368b8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
 https://github.com/ocrmypdf/OCRmyPDF/blob/v13.4.7/docs/release_notes.rst
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176138
-base-commit: 0e6a4538412758c2fb3ea7b119b978ead3c51056
+ pkgs/development/python-modules/ocrmypdf/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ocrmypdf/default.nix b/pkgs/development/python-modules/ocrmypdf/default.nix
+index c2f7f1c9df13..89faff436664 100644
+--- a/pkgs/development/python-modules/ocrmypdf/default.nix
++++ b/pkgs/development/python-modules/ocrmypdf/default.nix
+@@ -2,7 +2,6 @@
+ , buildPythonPackage
+ , coloredlogs
+ , fetchFromGitHub
+-, fetchpatch
+ , ghostscript
+ , img2pdf
+ , importlib-metadata
+@@ -28,7 +27,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "ocrmypdf";
+-  version = "13.4.6";
++  version = "13.4.7";
+ 
+   src = fetchFromGitHub {
+     owner = "ocrmypdf";
+@@ -40,7 +39,7 @@ buildPythonPackage rec {
+     postFetch = ''
+       rm "$out/.git_archival.txt"
+     '';
+-    hash = "sha256-Hd9vsw+UEpE7juYSCiHhXtxaC58OtS/Uy20Jdp6QXPA=";
++    hash = "sha256-jCfMCjh8MdH5K76iyJCgtkgPtpxnCxlXlzttTIzINPk=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+@@ -54,11 +53,6 @@ buildPythonPackage rec {
+       tesseract = "${lib.getBin tesseract4}/bin/tesseract";
+       unpaper = "${lib.getBin unpaper}/bin/unpaper";
+     })
+-    # https://github.com/ocrmypdf/OCRmyPDF/pull/973
+-    (fetchpatch {
+-      url = "https://github.com/ocrmypdf/OCRmyPDF/commit/808b24d59f5b541a335006aa6ea7cdc3c991adc0.patch";
+-      hash = "sha256-khsH70fWk5fStf94wcRKKX7cCbgD69LtKkngJIqA3+w=";
+-    })
+   ];
+ 
+   nativeBuildInputs = [
