@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfswitch: 0.13.1218 -> 0.13.1250
-Date: Fri, 03 Jun 2022 10:56:25 +0000
-Message-ID: <175838.merged.1654253785@nixpkgs.nixlore.dev>
-In-Reply-To: <175838@nixpkgs.nixlore.dev>
-References: <175838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] healthchecks: init at 2.2.1
+Date: Fri, 03 Jun 2022 10:56:51 +0000
+Message-ID: <175919.c1145845069@nixpkgs.nixlore.dev>
+In-Reply-To: <175919@nixpkgs.nixlore.dev>
+References: <175919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175838
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175919#issuecomment-1145845069
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d7474d4d80ae243cfb13e5302ca39f4f5dbbf33.
+> Most real-world setups will still need to use extraConfig to configure their actual notification services like mail, pushover, slack or whatever. As there are [quite a few options here](https://healthchecks.io/docs/self_hosted_configuration/) I personally don't think it makes sense add NixOS options for each and every one. What do you think?
+
+That should be a generic settings style configuration option.
