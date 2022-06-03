@@ -1,57 +1,31 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] json-c: 0.15 -> 0.16
-Date: Fri, 03 Jun 2022 20:03:25 +0000
-Message-ID: <176147.patch.06dd4caa34dd@nixpkgs.nixlore.dev>
-In-Reply-To: <176147@nixpkgs.nixlore.dev>
-References: <176147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages.alsa, ocamlPackages.gstreamer, ocamlPackages.portaudio, ocamlPackages.pulseaudio: init
+Date: Fri, 03 Jun 2022 20:13:20 +0000
+Message-ID: <176142.rc889312894@nixpkgs.nixlore.dev>
+In-Reply-To: <176142.patch.41765607dd84@nixpkgs.nixlore.dev>
+References: <176142@nixpkgs.nixlore.dev> <176142.patch.41765607dd84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176147/commits/06dd4caa34dd9c33d6c9cfed98a07971562272ca
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176142#discussion_r889312894
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/json-c/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/alsa/default.nix b/pkgs/development/ocaml-modules/alsa/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +buildDunePackage rec {
+> +  pname = "alsa";
+> +  version = "0.3.0";
+> +
+> +  useDune2 = true;
+> +
+> +  minimumOCamlVersion = "4.02";
 
-diff --git a/pkgs/development/libraries/json-c/default.nix b/pkgs/development/libraries/json-c/default.nix
-index 5a77ea789afe..d6aac7161d4f 100644
---- a/pkgs/development/libraries/json-c/default.nix
-+++ b/pkgs/development/libraries/json-c/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "json-c";
--  version = "0.15";
-+  version = "0.16";
- 
-   src = fetchurl {
-     url    = "https://s3.amazonaws.com/json-c_releases/releases/${pname}-${version}.tar.gz";
--    sha256 = "1im484iz08j3gmzpw07v16brwq46pxxj65i996kkp2vivcfhmn5q";
-+    sha256 = "sha256-jkWsj5bsd5Hq87t+5Q6cIQC7vIe40PHQMMW6igKI2Ws=";
-   };
- 
-   outputs = [ "out" "dev" ];
-@@ -15,16 +15,15 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "A JSON implementation in C";
--    homepage    = "https://github.com/json-c/json-c/wiki";
--    maintainers = with maintainers; [ lovek323 ];
--    platforms   = platforms.unix;
--    license = licenses.mit;
--
-     longDescription = ''
-       JSON-C implements a reference counting object model that allows you to
-       easily construct JSON objects in C, output them as JSON formatted strings
-       and parse JSON formatted strings back into the C representation of JSON
-       objects.
-     '';
-+    homepage    = "https://github.com/json-c/json-c/wiki";
-+    maintainers = with maintainers; [ lovek323 ];
-+    platforms   = platforms.unix;
-+    license = licenses.mit;
-   };
- }
+```suggestion
+  minimalOCamlVersion = "4.02";
+```
+
+The `useDune2` attribute is no longer necessary.
