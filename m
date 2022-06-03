@@ -1,87 +1,49 @@
-From: "hqurve" <hqurve@outlook.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cubiomes-viewer: 2.1.1 -> 2.2.2
-Date: Fri, 03 Jun 2022 19:46:08 +0000
-Message-ID: <176145.patch.dae2fec8a756@nixpkgs.nixlore.dev>
-In-Reply-To: <176145@nixpkgs.nixlore.dev>
-References: <176145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: markdown option docs
+Date: Fri, 03 Jun 2022 19:51:49 +0000
+Message-ID: <176146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176145/commits/dae2fec8a756f659e8f4affe42fb1de818e0ff1a
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176146
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/cubiomes-viewer/default.nix          | 29 +++++++++----------
- 1 file changed, 13 insertions(+), 16 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/cubiomes-viewer/default.nix b/pkgs/applications/misc/cubiomes-viewer/default.nix
-index 762b0e09725f..48d1d4a4f99f 100644
---- a/pkgs/applications/misc/cubiomes-viewer/default.nix
-+++ b/pkgs/applications/misc/cubiomes-viewer/default.nix
-@@ -3,42 +3,38 @@
- , fetchFromGitHub
- , qtbase
- , qmake
-+, qttools
- , wrapQtAppsHook
--, copyDesktopItems
--, makeDesktopItem
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "cubiomes-viewer";
--  version = "2.1.1";
-+  version = "2.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "Cubitect";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-cIA6W82XEeW0k9WNygZ/KVFZE31QThpkV4OazVEvmtw=";
-+    sha256 = "sha256-jwYmgA2JtWpEbuuFPwGdKKaSZ2uAs3t7CCCeu6eD9nI=";
-     fetchSubmodules = true;
-   };
- 
-+  postPatch = ''
-+    substituteInPlace cubiomes-viewer.pro \
-+      --replace '$$[QT_INSTALL_BINS]/lupdate' lupdate \
-+      --replace '$$[QT_INSTALL_BINS]/lrelease' lrelease
-+  '';
-+
-   buildInputs = [
-     qtbase
-   ];
- 
-   nativeBuildInputs = [
-     qmake
-+    qttools
-     wrapQtAppsHook
--    copyDesktopItems
-   ];
- 
--  desktopItems = [ (makeDesktopItem {
--    name = pname;
--    desktopName = "Cubiomes Viewer";
--    exec = pname;
--    icon = pname;
--    categories = [ "Game" ];
--    comment = meta.description;
--  }) ];
--
-   preBuild = ''
-     # QMAKE_PRE_LINK is not executed (I dont know why)
-     make -C ./cubiomes libcubiomes CFLAGS="-DSTRUCT_CONFIG_OVERRIDE=1" all
-@@ -50,8 +46,9 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/bin
-     cp cubiomes-viewer $out/bin
- 
--    mkdir -p $out/share/pixmaps
--    cp rc/icons/map.png $out/share/pixmaps/cubiomes-viewer.png
-+    mkdir -p $out/share/{pixmaps,applications}
-+    cp rc/icons/map.png $out/share/pixmaps/com.github.cubitect.cubiomes-viewer.png
-+    cp etc/com.github.cubitect.cubiomes-viewer.desktop $out/share/applications
- 
-     runHook postInstall
-   '';
+just an attempt at getting option descriptions to markdown (cf #175586).
+
+the conversion is obviously not completely faithful (since representing the difference between `<filename>` and `<literal>` isn't easy to represent in markdown, let alone very useful?), but minimizing the diff between the current options.xml and the one after md conversions is an explicit goal. once all descriptions have been converted we can drop `mdDoc` again in a mechanical patch.
+
+on top of the syntax extensions the manual already uses this introduces two new ones: `` {command}`foo` `` and `` {option}`foo` ``. both render to their docbook `<tag>foo</tag>` equivalent to keep the conversion between docbook descriptions and md as faithful as possible. in the future we may want to use `{option}` to auto-link option uses to their descriptions, but right now `{command}` and `{option}` have no such special functions.
+
+one problem we see with these extensions is that the processor used for the options manual would have to support them, which at least for mddoc seems very hard to achieve at first glance. keeping `{option}` doesn't seem that important, but `{command}` is rendered differently from regular literals in the manpage build (so we should probably keep that, somehow). keeping the admonitions also seems very useful, not least because they stand out nicely even in the manpage build.
+
+cc @roberth
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176146
+base-commit: d9065632716ae90db984dfbe133ee01b5495209d
