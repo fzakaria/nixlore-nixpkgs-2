@@ -1,20 +1,25 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: snapper is failing to build on hydra
-Date: Fri, 03 Jun 2022 05:11:55 +0000
-Message-ID: <176055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kops: use buildGoModule
+Date: Fri, 03 Jun 2022 05:15:02 +0000
+Message-ID: <176050.r994446295@nixpkgs.nixlore.dev>
+In-Reply-To: <176050@nixpkgs.nixlore.dev>
+References: <176050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176055
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176050#pullrequestreview-994446295
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build failure: https://hydra.nixos.org/build/178980804
+Approved.
 
-Caused by recent upgrade to btrfs-progs 5.18: https://github.com/NixOS/nixpkgs/pull/174650
+Result of `nixpkgs-review pr 176050` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Tracked upstream at https://github.com/openSUSE/snapper/issues/725.
+  3 packages built:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/176055
+- kops (kops_1_23)
+- kops_1_21
+- kops_1_22
+
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
