@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.adafruit-platformdetect: 3.24.0 -> 3.24.1
-Date: Fri, 03 Jun 2022 07:13:41 +0000
-Message-ID: <176008.merged.1654240421@nixpkgs.nixlore.dev>
-In-Reply-To: <176008@nixpkgs.nixlore.dev>
-References: <176008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.hijri-converter: 2.2.3 -> 2.2.4
+Date: Fri, 03 Jun 2022 07:14:07 +0000
+Message-ID: <175958.merged.1654240447@nixpkgs.nixlore.dev>
+In-Reply-To: <175958@nixpkgs.nixlore.dev>
+References: <175958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175958
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df47d8eaea05c1682916bd62c9b56a93487d0272.
+Merged into master as e6776218b674f80e05bec30d4f7667ed5b77cf7f.
