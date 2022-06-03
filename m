@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: makeBinaryWrapper produces binaries for build instead of host
-Date: Thu, 02 Jun 2022 20:27:51 +0000
-Message-ID: <175045.c1145309997@nixpkgs.nixlore.dev>
-In-Reply-To: <175045@nixpkgs.nixlore.dev>
-References: <175045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] afterburn: 5.2.0 -> 5.3.0
+Date: Fri, 03 Jun 2022 04:10:55 +0000
+Message-ID: <174830.merged.1654229455@nixpkgs.nixlore.dev>
+In-Reply-To: <174830@nixpkgs.nixlore.dev>
+References: <174830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175045#issuecomment-1145309997
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174830
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reporting this Artturin! Verified the PR that was made and merged :)
+Merged into master as 2701e6f31210c967a9b429259ba9ddebd394d913.
