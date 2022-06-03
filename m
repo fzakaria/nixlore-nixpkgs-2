@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wiredhikari" <wiredhikari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F00=5F1.ocaml,_ocam?= =?utf-8?q?l-ng.ocamlPackages=5F4=5F08.ocam=E2=80=A6?=
-Date: Fri, 03 Jun 2022 18:41:35 +0000
-Message-ID: <175121.merged.1654281695@nixpkgs.nixlore.dev>
-In-Reply-To: <175121@nixpkgs.nixlore.dev>
-References: <175121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expressvpn: init at 3.25.0.13
+Date: Fri, 03 Jun 2022 20:11:55 +0000
+Message-ID: <175140.r995462522@nixpkgs.nixlore.dev>
+In-Reply-To: <175140@nixpkgs.nixlore.dev>
+References: <175140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175121
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175140#pullrequestreview-995462522
+X-GitHub-Login: wiredhikari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b36dfc0b3e9bb76edaf5cceba2f7317aeb9b2a2.
+Approved.
+
+Reviewed-by: wiredhikari <wiredhikari@users.noreply.github.com>
