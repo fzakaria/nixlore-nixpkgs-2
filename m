@@ -1,27 +1,23 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] emscripten: 3.0.0 -> 3.1.12
-Date: Fri, 03 Jun 2022 16:28:09 +0000
-Message-ID: <175358.rc889131182@nixpkgs.nixlore.dev>
-In-Reply-To: <175358.rc885071956@nixpkgs.nixlore.dev>
-References: <175358@nixpkgs.nixlore.dev> <175358.rc885071956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: 2.9.4 -> 2.10.1
+Date: Fri, 03 Jun 2022 16:29:25 +0000
+Message-ID: <175506.r995177938@nixpkgs.nixlore.dev>
+In-Reply-To: <175506@nixpkgs.nixlore.dev>
+References: <175506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175358#discussion_r889131182
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175506#pullrequestreview-995177938
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/filecheck/default.nix b/pkgs/development/python-modules/filecheck/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  pname = "filecheck";
-> +  version = "0.0.22";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "sha256-Ae4ye2t0LO0v2eRDGdLXBqRXPl4O5yYZONDeFqd+XAY=";
-> +  };
-> +
+Approved.
 
-If that's the case, please use fetchFromGitHub instead of fetchPypi.
+LGTM
+
+Result of nixpkgs-review pr 175506 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- spicetify-cli
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
