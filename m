@@ -1,27 +1,25 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages.alsa, ocamlPackages.gstreamer, ocamlPackages.portaudio, ocamlPackages.pulseaudio: init
-Date: Fri, 03 Jun 2022 20:20:04 +0000
-Message-ID: <176142.rc889318348@nixpkgs.nixlore.dev>
-In-Reply-To: <176142.rc889312894@nixpkgs.nixlore.dev>
-References: <176142@nixpkgs.nixlore.dev> <176142.rc889312894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.pyunifiprotect: init at 3.7.0, python310Packages.unifi-discovery: init at 1.1.3
+Date: Fri, 03 Jun 2022 20:25:21 +0000
+Message-ID: <176143.c1146334300@nixpkgs.nixlore.dev>
+In-Reply-To: <176143@nixpkgs.nixlore.dev>
+References: <176143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176142#discussion_r889318348
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176143#issuecomment-1146334300
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/alsa/default.nix b/pkgs/development/ocaml-modules/alsa/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +buildDunePackage rec {
-> +  pname = "alsa";
-> +  version = "0.3.0";
-> +
-> +  useDune2 = true;
-> +
-> +  minimumOCamlVersion = "4.02";
+Result of `nixpkgs-review pr 176143` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks!
+  7 packages built:
+
+- home-assistant-component-tests.unifiprotect
+- python310Packages.aioshutil
+- python310Packages.pyunifiprotect
+- python310Packages.unifi-discovery
+- python39Packages.aioshutil
+- python39Packages.pyunifiprotect
+- python39Packages.unifi-discovery
