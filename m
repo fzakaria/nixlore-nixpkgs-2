@@ -1,58 +1,44 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] retry: use new SRI hash format
-Date: Fri, 03 Jun 2022 01:03:22 +0000
-Message-ID: <176029.patch.1d75611d1cae@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] cidrgrep: use new SRI hash format
+Date: Fri, 03 Jun 2022 01:03:23 +0000
+Message-ID: <176029.patch.34b9e86a1087@nixpkgs.nixlore.dev>
 In-Reply-To: <176029@nixpkgs.nixlore.dev>
 References: <176029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176029/commits/1d75611d1caea3ba08baf73632030ed8a7029f19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176029/commits/34b9e86a1087a7380d1e759863fa0fa7bd75a54d
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/retry/default.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ pkgs/tools/text/cidrgrep/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/system/retry/default.nix b/pkgs/tools/system/retry/default.nix
-index 48125d2df37e..2dcd1aa37660 100644
---- a/pkgs/tools/system/retry/default.nix
-+++ b/pkgs/tools/system/retry/default.nix
-@@ -1,23 +1,30 @@
--{ lib, stdenv, fetchFromGitHub, autoreconfHook, which, txt2man }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, autoreconfHook
-+, txt2man
-+, which
-+}:
-+
- stdenv.mkDerivation rec {
-   pname = "retry";
-   version = "1.0.4";
- 
--  nativeBuildInputs = [ autoreconfHook which txt2man ];
--
-   src = fetchFromGitHub {
-     owner = "minfrin";
-     repo = "retry";
-     rev = "${pname}-${version}";
--    sha256 = "sha256:0jrx4yrwlf4fn3309kxraj7zgwk7gq6rz5ibswq3w3b3jfvxi8qb";
-+    hash = "sha256-C6PYt5NjDT4w1yuWnw1+Z/L3j1S5zwTGsI44yrMnPUs=";
+diff --git a/pkgs/tools/text/cidrgrep/default.nix b/pkgs/tools/text/cidrgrep/default.nix
+index cfbfee48938a..c636eef3c46e 100644
+--- a/pkgs/tools/text/cidrgrep/default.nix
++++ b/pkgs/tools/text/cidrgrep/default.nix
+@@ -8,10 +8,10 @@ buildGoModule {
+     owner = "tomdoherty";
+     repo = "cidrgrep";
+     rev = "8ad5af533e8dc33ea18ff19b7c6a41550748fe0e";
+-    sha256 = "sha256:0jvwm9jq5jd270b6l9nkvc5pr3rgf158sw83lrprmwmz7r4mr786";
++    hash = "sha256-Bp1cST6/8ppvpgNxjUpwL498C9vTJmoWOKLJgmWqfEs=";
    };
  
-+  nativeBuildInputs = [ autoreconfHook txt2man which ];
-+
-   meta = with lib; {
-     homepage = "https://github.com/minfrin/retry";
-     description = "Retry a command until the command succeeds";
--    platforms = platforms.all;
-     license = licenses.asl20;
-     maintainers = with maintainers; [ gfrascadorio ];
-+    platforms = platforms.all;
+-  vendorSha256 = "sha256:0sjjj9z1dhilhpc8pq4154czrb79z9cm044jvn75kxcjv6v5l2m5";
++  vendorSha256 = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
+ 
+   postInstall = ''
+     mv $out/bin/cmd $out/bin/cidrgrep
+@@ -19,7 +19,7 @@ buildGoModule {
+ 
+   meta = {
+     description = "Like grep but for IPv4 CIDRs";
+-    maintainers = with lib.maintainers; [ das_j ];
+     license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ das_j ];
    };
  }
- 
