@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dpausp" <dpausp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylint: don't run benchmarks
-Date: Fri, 03 Jun 2022 18:59:21 +0000
-Message-ID: <174970.merged.1654282761@nixpkgs.nixlore.dev>
-In-Reply-To: <174970@nixpkgs.nixlore.dev>
-References: <174970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: fix pam_tty_audit config
+Date: Fri, 03 Jun 2022 23:27:46 +0000
+Message-ID: <174951.c1146449476@nixpkgs.nixlore.dev>
+In-Reply-To: <174951@nixpkgs.nixlore.dev>
+References: <174951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174970
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174951#issuecomment-1146449476
+X-GitHub-Login: dpausp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e6a4538412758c2fb3ea7b119b978ead3c51056.
+> > or line endings have to be escaped with a backslash.
+> 
+> Please do that instead. It makes diffs easier.
+
+Done.
