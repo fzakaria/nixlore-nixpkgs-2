@@ -1,25 +1,17 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] healthchecks: init at 2.2.1
-Date: Fri, 03 Jun 2022 11:46:55 +0000
-Message-ID: <175919.c1145881703@nixpkgs.nixlore.dev>
-In-Reply-To: <175919@nixpkgs.nixlore.dev>
-References: <175919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uget: pull upstream fix for -fno-common toolchains
+Date: Fri, 03 Jun 2022 11:57:22 +0000
+Message-ID: <176012.r994812574@nixpkgs.nixlore.dev>
+In-Reply-To: <176012@nixpkgs.nixlore.dev>
+References: <176012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175919#issuecomment-1145881703
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176012#pullrequestreview-994812574
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We are using 2 spaces to indent nix files, this can easily be fixed with nixpkgs-fmt.
+Approved.
 
-Thanks, I adapted my files, but it seems like it's not yet consistent across nixpkgs? 
-
-> Please add pythonImportsChecks to everything.
-
-I think that's a default? `pythonImportsCheckPhase` seems to be run for all packages in my builds.
-
-> That should be a generic settings style configuration option.
-
-I think that would be easy with JSON, TOML, etc, but as the config is full python code in this case, I don't really think it's worth the effort to try writing that from nix? :)
+Reviewed-by: romildo <romildo@users.noreply.github.com>
