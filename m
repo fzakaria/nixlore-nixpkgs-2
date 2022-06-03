@@ -1,19 +1,32 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "i077" <i077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: when updating to 22.05 from 21.11: The option `services.miniflux.adminCredentialsFile' is used but not defined.
-Date: Fri, 03 Jun 2022 00:02:56 +0000
-Message-ID: <175921.c1145457587@nixpkgs.nixlore.dev>
-In-Reply-To: <175921@nixpkgs.nixlore.dev>
-References: <175921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add new restic options for NixOS module
+Date: Fri, 03 Jun 2022 00:03:16 +0000
+Message-ID: <175965.rc888505372@nixpkgs.nixlore.dev>
+In-Reply-To: <175965.patch.d9e3b1fafe3c@nixpkgs.nixlore.dev>
+References: <175965@nixpkgs.nixlore.dev> <175965.patch.d9e3b1fafe3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175921#issuecomment-1145457587
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175965#discussion_r888505372
+X-GitHub-Login: i077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you don't define an `adminCredentialsFile`, which is now mandatory as noted in the release notes:
+> diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
+> @@ -96,13 +96,22 @@ in
+> [...]
+>            example = "sftp:backup@192.168.1.100:/backups/${name}";
+>          };
+>  
+> +        repositoryFile = mkOption {
+> +          type = with types; nullOr path;
+> +          default = null;
+> +          description = ''
+> +            Path to the file the repository location to backup to.
 
-> `services.miniflux.adminCredentialFiles` is now required, instead of defaulting to admin and password. 
+This sounds unclear to me. Is the file content supposed to contain the repository location?
 
-the default up til then stored the (weak) admin password in the (world-readable) store, which is not ideal. create a file with the credentials in the format of the old `miniflux-admin-credentials` and point the option there, then things should work.
+If so, just to make it clear:
+```suggestion
+            Path to the file containing the repository location to backup to.
+```
