@@ -1,43 +1,242 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "Manuel Mendez" <github@i.m.mmlb.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cc-wrapper: Allow user to override -target for clang
-Date: Fri, 03 Jun 2022 21:07:28 +0000
-Message-ID: <176152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cc-wrapper: Use case statements instead of bunch of if/elif checks
+Date: Fri, 03 Jun 2022 21:07:29 +0000
+Message-ID: <176152.patch.e91b5670e3fc@nixpkgs.nixlore.dev>
+In-Reply-To: <176152@nixpkgs.nixlore.dev>
+References: <176152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176152/commits/e91b5670e3fc0a7e39b9f3e469bedfe742d42eda
 X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Makes for easier to read code imo, case-in-point there was a duplicate test for
+`$p = -E` before. While doing this little bit of refactor I changed rest ->
+kept because that makes more sense, rest sounds like its the rest of params
+while kept says these are the params that we've kept.
 
-Only sets -target in wrapped compiler if none is provided by the user. This is especially helpful for generating bpf objects.
+I tested for no change in behavior using the following bash script:
 
-Fixes #176128
+```
+reset() {
+	cInclude=1
+	cxxInclude=1
+	cxxLibrary=1
+	dontLink=0
+	isCxx=0
+	nonFlagArgs=0
+	params=()
+}
 
-###### Things done
+parseParams() {
+	declare -i n=0
+	nParams=${#params[@]}
+	while (("$n" < "$nParams")); do
+		p=${params[n]}
+		p2=${params[n + 1]:-} # handle `p` being last one
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+		case "$p" in
+		-[cSEM] | -MM) dontLink=1 ;;
+		-cc1) cc1=1 ;;
+		-nostdinc) cInclude=0 cxxInclude=0 ;;
+		-nostdinc++) cxxInclude=0 ;;
+		-nostdlib) cxxLibrary=0 ;;
+		-x)
+			case "$p2" in
+			*-header) dontLink=1 ;;
+			c++*) isCxx=1 ;;
+			esac
+			;;
+		-?*) ;;
+		*) nonFlagArgs=1 ;; # Includes a solitary dash (`-`) which signifies standard input; it is not a flag
+		esac
+		n+=1
+	done
+}
 
+for p in c S E M MM; do
+	reset
+	params=-$p
+	parseParams
+	[[ $dontLink != 1 ]] && echo "expected dontLink=1 for params:${params[@]}" >&2 && exit 1
+done
+
+reset
+params=(-x foo-header)
+parseParams
+[[ $dontLink != 1 ]] && echo "expected dontLink=1 for params:${params[@]}" >&2 && exit 1
+
+reset
+params=(-x c++-foo)
+parseParams
+[[ $isCxx != 1 ]] && echo "expected isCxx=1 for params:${params[@]}" >&2 && exit 1
+
+reset
+params=-nostdlib
+parseParams
+[[ $cxxLibrary != 0 ]] && echo "expected cxxLibrary=0 for params:${params[@]}" >&2 && exit 1
+
+reset
+params=-nostdinc
+parseParams
+[[ $cInclude != 0 ]] && echo "expected cInclude=0 for params:${params[@]}" >&2 && exit 1
+[[ $cxxInclude != 0 ]] && echo "expected cxxInclude=0 for params:${params[@]}" >&2 && exit 1
+
+reset
+params=-nostdinc++
+parseParams
+[[ $cxxInclude != 0 ]] && echo "expected cxxInclude=0 for params:${params[@]}" >&2 && exit 1
+
+reset
+params=-cc1
+parseParams
+[[ $cc1 != 1 ]] && echo "expected cc1=1 for params:${params[@]}" >&2 && exit 1
+
+reset
+params=-
+parseParams
+[[ $nonFlagArgs != 1 ]] && echo "expected nonFlagArgs=1 for params:${params[@]}" >&2 && exit 1
+
+reset
+params=bleh
+parseParams
+[[ $nonFlagArgs != 1 ]] && echo "expected nonFlagArgs=1 for params:${params[@]}" >&2 && exit 1
+
+reset
+params=-?
+parseParams
+[[ $nonFlagArgs != 0 ]] && echo "expected nonFlagArgs=0 for params:${params[@]}" >&2 && exit 1
+
+exit 0
+```
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176152
-base-commit: 7d845ac90c6401fa9c44e742f557d60c8b4a66e9
+ pkgs/build-support/cc-wrapper/cc-wrapper.sh | 83 +++++++++------------
+ 1 file changed, 36 insertions(+), 47 deletions(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+index 1220841162c3..334bd72e4d4d 100644
+--- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+@@ -38,36 +38,23 @@ nParams=${#params[@]}
+ while (( "$n" < "$nParams" )); do
+     p=${params[n]}
+     p2=${params[n+1]:-} # handle `p` being last one
+-    if [ "$p" = -c ]; then
+-        dontLink=1
+-    elif [ "$p" = -S ]; then
+-        dontLink=1
+-    elif [ "$p" = -E ]; then
+-        dontLink=1
+-    elif [ "$p" = -E ]; then
+-        dontLink=1
+-    elif [ "$p" = -M ]; then
+-        dontLink=1
+-    elif [ "$p" = -MM ]; then
+-        dontLink=1
+-    elif [[ "$p" = -x && "$p2" = *-header ]]; then
+-        dontLink=1
+-    elif [[ "$p" = -x && "$p2" = c++* && "$isCxx" = 0 ]]; then
+-        isCxx=1
+-    elif [ "$p" = -nostdlib ]; then
+-        cxxLibrary=0
+-    elif [ "$p" = -nostdinc ]; then
+-        cInclude=0
+-        cxxInclude=0
+-    elif [ "$p" = -nostdinc++ ]; then
+-        cxxInclude=0
+-    elif [[ "$p" != -?* ]]; then
+-        # A dash alone signifies standard input; it is not a flag
+-        nonFlagArgs=1
+-    elif [ "$p" = -cc1 ]; then
+-        cc1=1
+-    fi
+     n+=1
++
++    case "$p" in
++        -[cSEM] | -MM) dontLink=1 ;;
++        -cc1) cc1=1 ;;
++        -nostdinc) cInclude=0 cxxInclude=0 ;;
++        -nostdinc++) cxxInclude=0 ;;
++        -nostdlib) cxxLibrary=0 ;;
++        -x)
++            case "$p2" in
++                *-header) dontLink=1 ;;
++                c++*) isCxx=1 ;;
++            esac
++            ;;
++        -?*) ;;
++        *) nonFlagArgs=1 ;; # Includes a solitary dash (`-`) which signifies standard input; it is not a flag
++    esac
+ done
+ 
+ # If we pass a flag like -Wl, then gcc will call the linker unless it
+@@ -81,29 +68,31 @@ fi
+ 
+ # Optionally filter out paths not refering to the store.
+ if [[ "${NIX_ENFORCE_PURITY:-}" = 1 && -n "$NIX_STORE" ]]; then
+-    rest=()
++    kept=()
+     nParams=${#params[@]}
+     declare -i n=0
+     while (( "$n" < "$nParams" )); do
+         p=${params[n]}
+         p2=${params[n+1]:-} # handle `p` being last one
+-        if [ "${p:0:3}" = -L/ ] && badPath "${p:2}"; then
+-            skip "${p:2}"
+-        elif [ "$p" = -L ] && badPath "$p2"; then
+-            n+=1; skip "$p2"
+-        elif [ "${p:0:3}" = -I/ ] && badPath "${p:2}"; then
+-            skip "${p:2}"
+-        elif [ "$p" = -I ] && badPath "$p2"; then
+-            n+=1; skip "$p2"
+-        elif [ "$p" = -isystem ] && badPath "$p2"; then
+-            n+=1; skip "$p2"
+-        else
+-            rest+=("$p")
+-        fi
+         n+=1
++
++        skipNext=false
++        path=""
++        case "$p" in
++            -[IL]/*) path=${p:2} ;;
++            -[IL] | -isystem) path=$p2 skipNext=true ;;
++        esac
++
++        if [[ -n $path ]] && badPath "$path"; then
++            skip "$path"
++            $skipNext && n+=1
++            continue
++        fi
++
++        kept+=("$p")
+     done
+     # Old bash empty array hack
+-    params=(${rest+"${rest[@]}"})
++    params=(${kept+"${kept[@]}"})
+ fi
+ 
+ # Flirting with a layer violation here.
+@@ -118,17 +107,17 @@ fi
+ 
+ # Clear march/mtune=native -- they bring impurity.
+ if [ "$NIX_ENFORCE_NO_NATIVE_@suffixSalt@" = 1 ]; then
+-    rest=()
++    kept=()
+     # Old bash empty array hack
+     for p in ${params+"${params[@]}"}; do
+         if [[ "$p" = -m*=native ]]; then
+             skip "$p"
+         else
+-            rest+=("$p")
++            kept+=("$p")
+         fi
+     done
+     # Old bash empty array hack
+-    params=(${rest+"${rest[@]}"})
++    params=(${kept+"${kept[@]}"})
+ fi
+ 
+ if [[ "$isCxx" = 1 ]]; then
