@@ -1,21 +1,22 @@
-From: "kevinmehall" <kevinmehall@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libtiff: 4.3.0 -> 4.4.0
-Date: Fri, 03 Jun 2022 20:40:30 +0000
-Message-ID: <175986.rc889332715@nixpkgs.nixlore.dev>
-In-Reply-To: <175986.rc888443633@nixpkgs.nixlore.dev>
-References: <175986@nixpkgs.nixlore.dev> <175986.rc888443633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/multiple-output: codify convention co-installable doc outputs
+Date: Fri, 03 Jun 2022 21:32:28 +0000
+Message-ID: <175650.rc889366268@nixpkgs.nixlore.dev>
+In-Reply-To: <175650.rc887366933@nixpkgs.nixlore.dev>
+References: <175650@nixpkgs.nixlore.dev> <175650.rc887366933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175986#discussion_r889332715
-X-GitHub-Login: kevinmehall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175650#discussion_r889366268
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/freeimage/default.nix b/pkgs/development/libraries/freeimage/default.nix
-> @@ -16,7 +16,7 @@ stdenv.mkDerivation {
+> diff --git a/doc/stdenv/multiple-output.chapter.md b/doc/stdenv/multiple-output.chapter.md
+> @@ -101,6 +101,8 @@ is meant for libraries, typically residing in `lib/` and `libexec/`. They go to
 >  
->    # Ensure that the bundled libraries are not used at all
->    prePatch = "rm -rf Source/Lib* Source/OpenEXR Source/ZLib";
+>  is for user documentation, typically residing in `share/doc/`. It goes to `doc` or `out` by default.
+>  
+> +Packages SHOULD build offline html documentation if possible (e.g from Sphinx or TexInfo sources). Packages MAY also build and install documentation in different formats (text, pdf, eput). Documentation outputs of different versions of same application SHOULD be co-installable; installing documentation into `share/doc/$name` (not `share/doc/$pname`) is easy way to achieve it.
 
-I changed this back to `prePatch` because this failed since there's already a `postPatch`. I don't know enough about what these were intended to do to know if they should be merged into one postPatch.
+Done it.
