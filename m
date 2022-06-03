@@ -1,15 +1,87 @@
-From: "PlumpMath" <PlumpMath@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/33] nbb: init at 0.5.103
-Date: Fri, 03 Jun 2022 20:31:54 +0000
-Message-ID: <173452.c1146338874@nixpkgs.nixlore.dev>
-In-Reply-To: <173452@nixpkgs.nixlore.dev>
-References: <173452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xfce4-dev-tools: add hook properly
+Date: Fri, 03 Jun 2022 21:21:24 +0000
+Message-ID: <173065.c1146371599@nixpkgs.nixlore.dev>
+In-Reply-To: <173065@nixpkgs.nixlore.dev>
+References: <173065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173452#issuecomment-1146338874
-X-GitHub-Login: PlumpMath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173065#issuecomment-1146371599
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kubukoz  I want to force push my branch because I want to put some extra gift-like code next time.  I'm sorry I don't know too much about collaboration.  Because I also want to start contributing, if not as much as the long-standing contributions of others I have received.  What should I do next?  How to push upstream(nixpkgs/master) I want to know the standard method after squash. Etc I'd appreciate it if you could let me know. Sorry to bother us. Thanks.
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages marked as broken and skipped:
+
+- catfish
+- xfce.thunar-bare
+- xfce.xfce4-embed-plugin
+- xfce.xfce4-hardware-monitor-plugin
+- xfce.xfce4-namebar-plugin
+- xmonad_log_applet_xfce
+
+  60 packages built:
+
+- lightdm_gtk_greeter
+- pragha
+- xfce.catfish
+- xfce.exo
+- xfce.garcon
+- xfce.gigolo
+- xfce.libxfce4ui
+- xfce.libxfce4util
+- xfce.mousepad
+- xfce.orage
+- xfce.parole
+- xfce.ristretto
+- xfce.thunar
+- xfce.thunar-archive-plugin
+- xfce.thunar-dropbox-plugin
+- xfce.thunar-media-tags-plugin
+- xfce.thunar-volman
+- xfce.tumbler
+- xfce.xfburn
+- xfce.xfce4-appfinder
+- xfce.xfce4-battery-plugin
+- xfce.xfce4-clipman-plugin
+- xfce.xfce4-cpufreq-plugin
+- xfce.xfce4-cpugraph-plugin
+- xfce.xfce4-datetime-plugin
+- xfce.xfce4-dev-tools
+- xfce.xfce4-dict
+- xfce.xfce4-dockbarx-plugin
+- xfce.xfce4-eyes-plugin
+- xfce.xfce4-fsguard-plugin
+- xfce.xfce4-genmon-plugin
+- xfce.xfce4-i3-workspaces-plugin
+- xfce.xfce4-mailwatch-plugin
+- xfce.xfce4-mpc-plugin
+- xfce.xfce4-netload-plugin
+- xfce.xfce4-notes-plugin
+- xfce.xfce4-notifyd
+- xfce.xfce4-panel
+- xfce.xfce4-panel-profiles
+- xfce.xfce4-power-manager
+- xfce.xfce4-pulseaudio-plugin
+- xfce.xfce4-screensaver
+- xfce.xfce4-screenshooter
+- xfce.xfce4-sensors-plugin
+- xfce.xfce4-session
+- xfce.xfce4-settings
+- xfce.xfce4-systemload-plugin
+- xfce.xfce4-taskmanager
+- xfce.xfce4-terminal
+- xfce.xfce4-timer-plugin
+- xfce.xfce4-verve-plugin
+- xfce.xfce4-volumed-pulse
+- xfce.xfce4-weather-plugin
+- xfce.xfce4-whiskermenu-plugin
+- xfce.xfce4-windowck-plugin
+- xfce.xfce4-xkb-plugin
+- xfce.xfconf
+- xfce.xfdashboard
+- xfce.xfdesktop
+- xfce.xfwm4
