@@ -1,55 +1,46 @@
-From: "Alex Gherghisan" <alexghr@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victor-mono: 1.5.2 -> 1.5.3
-Date: Fri, 03 Jun 2022 07:17:28 +0000
-Message-ID: <176066.patch.a86c78d0616a@nixpkgs.nixlore.dev>
-In-Reply-To: <176066@nixpkgs.nixlore.dev>
-References: <176066@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_xannotate:_pull_patch_pending_upstream_inclusion_fo?= =?utf-8?q?r_-fno-common_tool=E2=80=A6?=
+Date: Fri, 03 Jun 2022 07:21:02 +0000
+Message-ID: <176067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176066/commits/a86c78d0616a253d0b447a823d0fb00ccfa602a1
-X-GitHub-Login: alexghr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176067
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/victor-mono/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+…chain support
 
-diff --git a/pkgs/data/fonts/victor-mono/default.nix b/pkgs/data/fonts/victor-mono/default.nix
-index 45873e1b7f96..11d3f1d25bae 100644
---- a/pkgs/data/fonts/victor-mono/default.nix
-+++ b/pkgs/data/fonts/victor-mono/default.nix
-@@ -1,10 +1,11 @@
- { lib, fetchzip }:
- 
- let
--  version = "1.5.2";
-+  version = "1.5.3";
- in
- fetchzip {
-   name = "victor-mono-${version}";
-+  stripRoot = false;
- 
-   # Upstream prefers we download from the website,
-   # but we really insist on a more versioned resource.
-@@ -16,12 +17,15 @@ fetchzip {
-   url = "https://github.com/rubjo/victor-mono/raw/v${version}/public/VictorMonoAll.zip";
- 
-   postFetch = ''
--    mkdir -p $out/share/fonts/
--    unzip -j $downloadedFile \*.otf -d $out/share/fonts/opentype
--    unzip -j $downloadedFile \*.ttf -d $out/share/fonts/truetype
-+    mkdir -p "$out/share/fonts/"
-+
-+    mv $out/OTF $out/share/fonts/opentype
-+    mv $out/TTF $out/share/fonts/truetype
-+
-+    rm -r $out/{EOT,WOFF,WOFF2}
-   '';
- 
--  sha256 = "sha256-cNDZh0P/enmoKL/6eHzkgl5ghtai2K9cTgWMVmm8GIA=";
-+  sha256 = "sha256-3TGpUDBJ24NEJb00oaJAHEbjC58bSthohzqM1klVDGA=";
- 
-   meta = with lib; {
-     description = "Free programming font with cursive italics and ligatures";
+Without the change build fails against upstream gcc-10 as:
+
+    ld: process.o:/build/source/src/process.h:26: multiple definition of
+      `child'; backend.o:/build/source/src/process.h:26: first defined here
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176067
+base-commit: e6776218b674f80e05bec30d4f7667ed5b77cf7f
