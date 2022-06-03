@@ -1,31 +1,18 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] deltachat-desktop: use build4production
-Date: Fri, 03 Jun 2022 18:38:20 +0000
-Message-ID: <176141.patch.2e0c733dbff3@nixpkgs.nixlore.dev>
-In-Reply-To: <176141@nixpkgs.nixlore.dev>
-References: <176141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vvvvvv: init at 2.3.6
+Date: Fri, 03 Jun 2022 18:39:24 +0000
+Message-ID: <176140.c1146255822@nixpkgs.nixlore.dev>
+In-Reply-To: <176140@nixpkgs.nixlore.dev>
+References: <176140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176141/commits/2e0c733dbff32912e35cf10436264bbb4f966ac4
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176140#issuecomment-1146255822
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/deltachat-desktop/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> How does this address the problems discussed in #79068 ?
 
-diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-index a8842b14a6de..94ffd40364c0 100644
---- a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-@@ -81,7 +81,7 @@ in nodePackages.deltachat-desktop.override rec {
-   postInstall = ''
-     rm -r node_modules/deltachat-node/node/prebuilds
- 
--    npm run build
-+    npm run build4production
- 
-     npm prune --production
- 
+To be fair, I looked at it less than I should.
+As not a lawyer, and if I go by semantics, the thing that cannot be done is to distribute data.zip. Technically, what's being done is using a script to download data.zip from the official source, so it should be as ok as downloading it manually. (I may be wrong, though.)
