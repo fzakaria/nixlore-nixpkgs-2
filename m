@@ -1,19 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DVC 2.10.2 unpinned dependencies causes issues with file imports
-Date: Fri, 03 Jun 2022 09:05:42 +0000
-Message-ID: <175885.c1145758368@nixpkgs.nixlore.dev>
-In-Reply-To: <175885@nixpkgs.nixlore.dev>
-References: <175885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libidn2: hack to avoid referencing bootstrap tools
+Date: Fri, 03 Jun 2022 09:06:28 +0000
+Message-ID: <175785.rc888766417@nixpkgs.nixlore.dev>
+In-Reply-To: <175785.rc888764085@nixpkgs.nixlore.dev>
+References: <175785@nixpkgs.nixlore.dev> <175785.rc888764085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175885#issuecomment-1145758368
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175785#discussion_r888766417
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> shall I make an issue for that as well?
+> diff --git a/pkgs/development/libraries/libidn2/hack.nix b/pkgs/development/libraries/libidn2/hack.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +runCommandLocal
+> +  "${libidn2.pname}-${libidn2.version}"
+> +  {
+> +    outputs = [ "bin" "dev" "out" ];
+> +    buildInputs = [ patchelf ];
+> +
+> +    passthru = {
+> +      inherit (libidn2) out info devdoc; # no need to touch these store paths
 
-No need. I adjusted the dependencies in https://github.com/NixOS/nixpkgs/pull/175945/commits/f169b0ed7891fd64510e5aab448c4029fa3f7443
+Presumably it works fine when used in expressions though.
 
-Thanks for your feedback.
+It is only a bit of a problem when doing `nix-build -A libidn2`.
