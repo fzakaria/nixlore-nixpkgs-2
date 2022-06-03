@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jsimonetti" <jsimonetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apksigner: build from source
-Date: Fri, 03 Jun 2022 04:12:45 +0000
-Message-ID: <174082.c1145567623@nixpkgs.nixlore.dev>
-In-Reply-To: <174082@nixpkgs.nixlore.dev>
-References: <174082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] routedns: init at 0.1.5
+Date: Fri, 03 Jun 2022 08:22:54 +0000
+Message-ID: <174446.c1145720911@nixpkgs.nixlore.dev>
+In-Reply-To: <174446@nixpkgs.nixlore.dev>
+References: <174446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174082#issuecomment-1145567623
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174446#issuecomment-1145720911
+X-GitHub-Login: jsimonetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/894
+If we could backport this to 22.05 that would be great.
