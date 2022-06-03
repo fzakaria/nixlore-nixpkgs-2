@@ -1,12 +1,12 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libidn2: hack to avoid referencing bootstrap tools
-Date: Fri, 03 Jun 2022 09:23:18 +0000
-Message-ID: <175785.rc888778706@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jun 2022 09:28:47 +0000
+Message-ID: <175785.rc888782784@nixpkgs.nixlore.dev>
 In-Reply-To: <175785.rc888764085@nixpkgs.nixlore.dev>
 References: <175785@nixpkgs.nixlore.dev> <175785.rc888764085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175785#discussion_r888778706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175785#discussion_r888782784
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    passthru = {
 > +      inherit (libidn2) out info devdoc; # no need to touch these store paths
 
-What are you getting from that command?  I'm getting the right -bin output, i.e. the one without boostrap tools in closure.  (also with `nix build`)
+`libidn2.all` is a bit confusing, though I don't think it has so much usage.  I also tried to make that not too bad... so you're missing `info` and `devdoc`, and `out` only differs by adding a symlink layer.
