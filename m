@@ -1,25 +1,41 @@
-From: "klemensn" <klemensn@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftrace: Pull tools into PATH
-Date: Fri, 03 Jun 2022 23:16:19 +0000
-Message-ID: <176158.c1146444224@nixpkgs.nixlore.dev>
-In-Reply-To: <176158@nixpkgs.nixlore.dev>
-References: <176158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] containerd: 1.6.4 -> 1.6.5
+Date: Fri, 03 Jun 2022 23:16:31 +0000
+Message-ID: <176160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176158#issuecomment-1146444224
-X-GitHub-Login: klemensn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176160
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> debian already installs tools in /usr/sbin so I think it's a good move (ironically now I'm looking they were doing the same rename of man pages to `x.bt.8`...)
+https://github.com/containerd/containerd/releases/tag/v1.6.5
 
-Good (I didn't look at Debian).
+###### Description of changes
 
-> btw I also had opened #175467 for 0.15.0 update; the commits conflict a bit as I had removed the dump-new patch but new patches should apply fine... Please rebase if mine gets merged first.
+###### Things done
 
-Sure.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> I'm also annoyed I didn't noticed ofborg failure in your first PR but now I'm checking it did fail alright :/ this neutral box is misleading...
-
-That failure was not due to my PR, though, was it?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176160
+base-commit: 4c7a9aae7b0ef3d2d35e95ec17538a773550f618
