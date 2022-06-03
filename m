@@ -1,29 +1,22 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] healthchecks: init at 2.2.1
-Date: Fri, 03 Jun 2022 12:33:33 +0000
-Message-ID: <175919.rc888900944@nixpkgs.nixlore.dev>
-In-Reply-To: <175919.rc888845119@nixpkgs.nixlore.dev>
-References: <175919@nixpkgs.nixlore.dev> <175919.rc888845119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdigidocpp: enable multiple outputs
+Date: Fri, 03 Jun 2022 12:34:24 +0000
+Message-ID: <175991.rc888901638@nixpkgs.nixlore.dev>
+In-Reply-To: <175991.rc888544746@nixpkgs.nixlore.dev>
+References: <175991@nixpkgs.nixlore.dev> <175991.rc888544746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175919#discussion_r888900944
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175991#discussion_r888901638
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/healthchecks.nix b/nixos/modules/services/web-apps/healthchecks.nix
-> @@ -0,0 +1,216 @@
-> [...]
-> +        description = "Healthchecks WSGI Service";
-> +        wantedBy = [ "healthchecks.target" ];
-> +        after = [ "healthchecks-migration.service" ];
-> +
-> +        preStart = ''
-> +          ${pkg}/bin/healthchecks collectstatic --no-input
-> +          ${pkg}/bin/healthchecks remove_stale_contenttypes --no-input
-> +          ${pkg}/bin/healthchecks compress
+> diff --git a/pkgs/development/libraries/libdigidocpp/default.nix b/pkgs/development/libraries/libdigidocpp/default.nix
+> @@ -17,10 +17,12 @@ stdenv.mkDerivation rec {
+>      xml-security-c xsd zlib xalanc
+>    ];
+>  
+> +  outputs = [ "out" "lib" "dev" "bin" ];
 
-But its behavior depends on settings which could be modified via `extraConfig`, so i think packages build-time is the wrong place to run it?
-
-It writes files to STATIC_ROOT which is set to /var/lib/healthchecks/static by default, so should be persistent on most systems.
+Yeah, but the manpages are rather small, compared to the binary.
