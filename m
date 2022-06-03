@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/plasma5: add a few extra things by default
-Date: Fri, 03 Jun 2022 15:14:46 +0000
-Message-ID: <175738.rc889040370@nixpkgs.nixlore.dev>
-In-Reply-To: <175738.patch.5e84f7899e53@nixpkgs.nixlore.dev>
-References: <175738@nixpkgs.nixlore.dev> <175738.patch.5e84f7899e53@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jun 2022 15:15:36 +0000
+Message-ID: <175738.rc889041027@nixpkgs.nixlore.dev>
+In-Reply-To: <175738.rc889040370@nixpkgs.nixlore.dev>
+References: <175738@nixpkgs.nixlore.dev> <175738.rc889040370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175738#discussion_r889040370
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175738#discussion_r889041027
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +          ark
 
-👎🏼 ark is an incapable archive manager.
+I'll remove it.
