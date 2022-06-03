@@ -1,15 +1,23 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "alerque" <alerque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_coq:_8.15.1_=E2=86=92_8.15.2?=
-Date: Fri, 03 Jun 2022 08:45:46 +0000
-Message-ID: <175742.merged.1654245946@nixpkgs.nixlore.dev>
-In-Reply-To: <175742@nixpkgs.nixlore.dev>
-References: <175742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sile: Add passthru, and change some pre/post hooks
+Date: Fri, 03 Jun 2022 08:47:33 +0000
+Message-ID: <175749.rc888751859@nixpkgs.nixlore.dev>
+In-Reply-To: <175749.rc886910864@nixpkgs.nixlore.dev>
+References: <175749@nixpkgs.nixlore.dev> <175749.rc886910864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175742
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175749#discussion_r888751859
+X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 442db9429b9fbdb6352cfb937afc8ecccfe2633f.
+> diff --git a/pkgs/tools/typesetting/sile/default.nix b/pkgs/tools/typesetting/sile/default.nix
+> @@ -9,13 +9,15 @@
+>  , icu
+>  , fontconfig
+>  , lua
+> +# Use this to override the lua environment used by sile
+> +, luaEnv ? null
+
+What we need downstream is some way to add dependencies (and occasionally remove dependencies) in the downstream flake.nix while still importing most of the dependency and build configuration from this package.
