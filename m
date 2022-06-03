@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers: allow go version override in mkProvider
-Date: Fri, 03 Jun 2022 10:55:53 +0000
-Message-ID: <175943.c1145844335@nixpkgs.nixlore.dev>
-In-Reply-To: <175943@nixpkgs.nixlore.dev>
-References: <175943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfswitch: 0.13.1218 -> 0.13.1250
+Date: Fri, 03 Jun 2022 10:56:25 +0000
+Message-ID: <175838.merged.1654253785@nixpkgs.nixlore.dev>
+In-Reply-To: <175838@nixpkgs.nixlore.dev>
+References: <175838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175943#issuecomment-1145844335
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175838
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-good idea
+Merged into master as 9d7474d4d80ae243cfb13e5302ca39f4f5dbbf33.
