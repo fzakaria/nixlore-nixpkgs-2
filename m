@@ -1,10 +1,12 @@
-From: "klemensn" <klemensn@users.noreply.github.com>
+From: "Klemens Nanni" <klemens@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qdigidoc: Update to 4.2.11
-Date: Fri, 03 Jun 2022 02:41:58 +0000
-Message-ID: <176040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qdigidoc: Update to 4.2.11
+Date: Fri, 03 Jun 2022 02:41:59 +0000
+Message-ID: <176040.patch.3e5b838713c6@nixpkgs.nixlore.dev>
+In-Reply-To: <176040@nixpkgs.nixlore.dev>
+References: <176040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176040/commits/3e5b838713c6f769378a524c9e1b668c159472ef
 X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -40,6 +42,7 @@ Only in qdigidoc4_r.2.11.110.orig/extensions/cmake: .git
 Only in qdigidoc4_r.2.11.110.orig/extensions: .git
 Only in qdigidoc4_r.2.11.110.orig/extensions: .gitmodules
 ```
+
 ```
 $ git log --oneline v4.2.9..v4.2.11
 2631e24 (tag: v4.2.11) Update translation (#1025)
@@ -81,8 +84,27 @@ e4aac44 Shorten notifications display time (#948)
 b8716e7 Resolve a yellow background, when PIN is locked (#947)
 0319c6b Don't allow searching for spaces during encryption (#929)
 ```
-@flokli @mmahut @sowelisuwi
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176040
-base-commit: 8d154ac14c6746ed6c58caa2685d6e6959e82038
+ pkgs/tools/security/qdigidoc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/qdigidoc/default.nix b/pkgs/tools/security/qdigidoc/default.nix
+index 183acbcfe463..f76349c3dcf2 100644
+--- a/pkgs/tools/security/qdigidoc/default.nix
++++ b/pkgs/tools/security/qdigidoc/default.nix
+@@ -4,12 +4,12 @@
+ 
+ mkDerivation rec {
+   pname = "qdigidoc";
+-  version = "4.2.9";
++  version = "4.2.11";
+ 
+   src = fetchurl {
+     url =
+-      "https://github.com/open-eid/DigiDoc4-Client/releases/download/v${version}/qdigidoc4-${version}.tar.gz";
+-    sha256 = "1rhd3mvj6ld16zgfscj81f1vhs2nvifsizky509l1av7dsjfbbzr";
++      "https://github.com/open-eid/DigiDoc4-Client/releases/download/v${version}/qdigidoc4_${version}.110-1804.tar.xz";
++    sha256 = "sha256-Sg6lFZeIJn3T/suDc5Z/kNqBf/sIV9c6EJJ0Nr0dwTM=";
+   };
+ 
+   tsl = fetchurl {
