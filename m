@@ -1,19 +1,19 @@
-From: "mehmooda" <mehmooda@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portaudio: fix cross-compilation
-Date: Thu, 02 Jun 2022 23:57:54 +0000
-Message-ID: <175996.c1145455058@nixpkgs.nixlore.dev>
-In-Reply-To: <175996@nixpkgs.nixlore.dev>
-References: <175996@nixpkgs.nixlore.dev>
+Subject: Re: when updating to 22.05 from 21.11: The option `services.miniflux.adminCredentialsFile' is used but not defined.
+Date: Fri, 03 Jun 2022 00:02:56 +0000
+Message-ID: <175921.c1145457587@nixpkgs.nixlore.dev>
+In-Reply-To: <175921@nixpkgs.nixlore.dev>
+References: <175921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175996#issuecomment-1145455058
-X-GitHub-Login: mehmooda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175921#issuecomment-1145457587
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've got a pending patch already which might fix this. Also makes it ready for mingwW64 in the future.
+you don't define an `adminCredentialsFile`, which is now mandatory as noted in the release notes:
 
-https://github.com/mehmooda/nixpkgs/commit/611b7e3e9255be07e9cb420617eee43ae87c1bbc#diff-45918b8b6963af0b994edf0adc60abbf9a964e2bbb6b33033c21d4949b66055a
+> `services.miniflux.adminCredentialFiles` is now required, instead of defaulting to admin and password. 
 
-Feel free to take it / clean it up if you want.
+the default up til then stored the (weak) admin password in the (world-readable) store, which is not ideal. create a file with the credentials in the format of the old `miniflux-admin-credentials` and point the option there, then things should work.
