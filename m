@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openjfx11, openjfx15: add -fcommon workaround
-Date: Fri, 03 Jun 2022 12:46:08 +0000
-Message-ID: <176100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openjfx11, openjfx15: add -fcommon workaround
+Date: Fri, 03 Jun 2022 12:46:09 +0000
+Message-ID: <176100.patch.e9e734bf1710@nixpkgs.nixlore.dev>
+In-Reply-To: <176100@nixpkgs.nixlore.dev>
+References: <176100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176100/commits/e9e734bf1710f2bd38e7a63b0f098873139a11b4
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,31 +19,58 @@ gcc-10. Otherwise build fails as:
       `_gst_disable_registry_cache'; gst.o:(.bss._gst_disable_registry_cache+0x0): first defined here
 
 openjfx17 is not affected.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176100
-base-commit: 1b443926ad2fdc6d630c83a6fa0b0f8bd67880ea
+ .../development/compilers/openjdk/openjfx/11.nix |  5 ++++-
+ .../development/compilers/openjdk/openjfx/15.nix | 16 +++++++++++++---
+ 2 files changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
+index ff243372b4a5..7a01486e2dd9 100644
+--- a/pkgs/development/compilers/openjdk/openjfx/11.nix
++++ b/pkgs/development/compilers/openjdk/openjfx/11.nix
+@@ -92,7 +92,10 @@ in makePackage {
+   '';
+ 
+   # glib-2.62 deprecations
+-  NIX_CFLAGS_COMPILE = "-DGLIB_DISABLE_DEPRECATION_WARNINGS";
++  # -fcommon: gstreamer workaround for -fno-common toolchains:
++  #   ld: gsttypefindelement.o:(.bss._gst_disable_registry_cache+0x0): multiple definition of
++  #     `_gst_disable_registry_cache'; gst.o:(.bss._gst_disable_registry_cache+0x0): first defined here
++  NIX_CFLAGS_COMPILE = "-DGLIB_DISABLE_DEPRECATION_WARNINGS -fcommon";
+ 
+   stripDebugList = [ "." ];
+ 
+diff --git a/pkgs/development/compilers/openjdk/openjfx/15.nix b/pkgs/development/compilers/openjdk/openjfx/15.nix
+index 3feda519b084..74f83fdabf1a 100644
+--- a/pkgs/development/compilers/openjdk/openjfx/15.nix
++++ b/pkgs/development/compilers/openjdk/openjfx/15.nix
+@@ -31,8 +31,15 @@ let
+       JDK_HOME = ${openjdk11_headless.home}
+     '' + args.gradleProperties or "");
+ 
+-    #avoids errors about deprecation of GTypeDebugFlags, GTimeVal, etc.
+-    NIX_CFLAGS_COMPILE = [ "-DGLIB_DISABLE_DEPRECATION_WARNINGS" ];
++    NIX_CFLAGS_COMPILE = [
++      #avoids errors about deprecation of GTypeDebugFlags, GTimeVal, etc.
++      "-DGLIB_DISABLE_DEPRECATION_WARNINGS"
++
++      # gstreamer workaround for -fno-common toolchains:
++      #   ld: gsttypefindelement.o:(.bss._gst_disable_registry_cache+0x0): multiple definition of
++      #     `_gst_disable_registry_cache'; gst.o:(.bss._gst_disable_registry_cache+0x0): first defined here
++      "-fcommon"
++    ];
+ 
+     buildPhase = ''
+       runHook preBuild
+@@ -89,7 +96,10 @@ in makePackage {
+   '';
+ 
+   # glib-2.62 deprecations
+-  NIX_CFLAGS_COMPILE = "-DGLIB_DISABLE_DEPRECATION_WARNINGS";
++  # -fcommon: gstreamer workaround for -fno-common toolchains:
++  #   ld: gsttypefindelement.o:(.bss._gst_disable_registry_cache+0x0): multiple definition of
++  #     `_gst_disable_registry_cache'; gst.o:(.bss._gst_disable_registry_cache+0x0): first defined here
++  NIX_CFLAGS_COMPILE = "-DGLIB_DISABLE_DEPRECATION_WARNINGS -fcommon";
+ 
+   stripDebugList = [ "." ];
+ 
