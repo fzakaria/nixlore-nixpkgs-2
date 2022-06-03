@@ -1,24 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "ryanswrt" <ryanswrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memtest86+: 5.01-coreboot-002 -> 6.00-beta2
-Date: Fri, 03 Jun 2022 03:56:11 +0000
-Message-ID: <176049.rc888589295@nixpkgs.nixlore.dev>
-In-Reply-To: <176049.patch.8487b21ffbfa@nixpkgs.nixlore.dev>
-References: <176049@nixpkgs.nixlore.dev> <176049.patch.8487b21ffbfa@nixpkgs.nixlore.dev>
+Subject: Re: DVC 2.10.2 unpinned dependencies causes issues with file imports
+Date: Fri, 03 Jun 2022 04:12:38 +0000
+Message-ID: <175885.c1145567570@nixpkgs.nixlore.dev>
+In-Reply-To: <175885@nixpkgs.nixlore.dev>
+References: <175885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176049#discussion_r888589295
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175885#issuecomment-1145567570
+X-GitHub-Login: ryanswrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-> @@ -47,4 +47,7 @@ In addition to numerous new and upgraded packages, this release has the followin
->  * A new module was added for the Saleae Logic device family, providing the options `hardware.saleae-logic.enable` and `hardware.saleae-logic.package`.
->  * Matrix Synapse now requires entries in the `state_group_edges` table to be unique, in order to prevent accidentally introducing duplicate information (for example, because a database backup was restored multiple times). If your Synapse database already has duplicate rows in this table, this could fail with an error and require manual remediation.
->  
-> +- memtest86+ was updated from 5.00-coreboot-002 to 6.00-beta2, and is now from upstream instead of coreboot as coreboot's
-
-Added at the bottom instead of the middle as the other lines need changed anyway due to wrong style.
-
-Opened #176052
+Looks like it works; thanks - btw there's another issue - for the google cloud storage to work gcfs is needed as a dep like I have here https://github.com/TheAncientGoat/nixpkgs/commit/1f035bf9afd55493a2c4e46caab78131ccbfb7b2 ; shall I make an issue for that as well?
