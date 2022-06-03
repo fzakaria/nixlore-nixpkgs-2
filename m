@@ -1,15 +1,19 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swaysettings: init at 0.3.0
-Date: Fri, 03 Jun 2022 04:54:06 +0000
-Message-ID: <175197.c1145583252@nixpkgs.nixlore.dev>
-In-Reply-To: <175197@nixpkgs.nixlore.dev>
-References: <175197@nixpkgs.nixlore.dev>
+Subject: Re: `pythonImportsCheck` doesn't work with nonstandard `installPhase`
+Date: Fri, 03 Jun 2022 05:32:23 +0000
+Message-ID: <175227.c1145599860@nixpkgs.nixlore.dev>
+In-Reply-To: <175227@nixpkgs.nixlore.dev>
+References: <175227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175197#issuecomment-1145583252
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175227#issuecomment-1145599860
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice comment. Very helpful
+Ugh, we need a way to let phases depend on other phases. Basically we want 
+```
+export PYTHONPATH="$out/@pythonSitePackages@:$PYTHONPATH"
+```
+to be split out.
