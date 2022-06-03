@@ -1,16 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] haskell-language-server: make linking configureable in wrapper
-Date: Thu, 02 Jun 2022 21:21:22 +0000
-Message-ID: <158669.c1145353258@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jun 2022 10:24:52 +0000
+Message-ID: <158669.c1145822082@nixpkgs.nixlore.dev>
 In-Reply-To: <158669@nixpkgs.nixlore.dev>
 References: <158669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158669#issuecomment-1145353258
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158669#issuecomment-1145822082
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well then we should disable pulling in 4 GHCs by default?
-I’d rather users notice, that they don‘t have the right hls and go to the docs and find out how to install the correct one, than having a weird cornercase failure.
+HLS actually displays a message about it on startup, in theory we could patch that to link to instructions for NixOS or check if they link anywhere and try getting upstream to amend the instructions.
