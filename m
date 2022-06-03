@@ -1,24 +1,26 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aws-adfs: 2.0.3 -> 2.0.5
-Date: Fri, 03 Jun 2022 16:27:29 +0000
-Message-ID: <175736.r995175938@nixpkgs.nixlore.dev>
-In-Reply-To: <175736@nixpkgs.nixlore.dev>
-References: <175736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] feedbackd: support cross-compilation
+Date: Fri, 03 Jun 2022 16:49:00 +0000
+Message-ID: <175998.rc889151313@nixpkgs.nixlore.dev>
+In-Reply-To: <175998.rc888572966@nixpkgs.nixlore.dev>
+References: <175998@nixpkgs.nixlore.dev> <175998.rc888572966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175736#pullrequestreview-995175938
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175998#discussion_r889151313
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/feedbackd/default.nix b/pkgs/applications/misc/feedbackd/default.nix
+> @@ -61,7 +62,11 @@ stdenv.mkDerivation rec {
+>      libgudev
+>    ];
+>  
+> -  mesonFlags = [ "-Dgtk_doc=true" "-Dman=true" ];
+> +  mesonFlags = [
+> +    "-Dgtk_doc=${lib.boolToString (stdenv.buildPlatform == stdenv.hostPlatform)}"
+> +    "-Dman=true"
+> +    "-Dintrospection=${if (stdenv.buildPlatform == stdenv.hostPlatform) then "enabled" else "disabled"}"
 
-LGTM
-
-Result of nixpkgs-review pr 175736 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- aws-adfs (python39Packages.aws-adfs)
-- python310Packages.aws-adfs
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I'll add a link here: https://github.com/NixOS/nixpkgs/issues/72868
