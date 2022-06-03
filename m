@@ -1,27 +1,16 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: filebeat: missing modules
-Date: Fri, 03 Jun 2022 16:44:25 +0000
-Message-ID: <168067.c1146167040@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jun 2022 22:13:08 +0000
+Message-ID: <168067.c1146404561@nixpkgs.nixlore.dev>
 In-Reply-To: <168067@nixpkgs.nixlore.dev>
 References: <168067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168067#issuecomment-1146167040
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168067#issuecomment-1146404561
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Took me a while but I finally understood what was happening here:
-
-The original project uses a Makefile to build all the beats, with it you must first run `make update` in libbeat, then build the beats, then run `mage update` on each. On the "update" they prepare a python-env and then run other three jobs: `mage fields`, `mage collect`, and `mage config`. With that, a `build/package` directory is created in each beat's directory, and within filebeat's one is the modules directory as we want it.
-
-I'll try opening a PR fixing this at least implementing the mage calls (their Makefile is very impure), otherwise, I think adding this to filebeat7 can do the job too:
-```nix
-{
-    postInstall = ''
-      find filebeat/module -name "*.yml" -printf "%P\n" |\
-        xargs -I '?' -- install -DT "filebeat/module/?" "$out/bin/module/?"
-    '';
-}
-```
+Just want to say I didn't close this. If you put fix issue_number in the body of a PR, it will automatically close the related issue when the PR is merged. Just to let you know for next time.
+Thank you for investigating this!
