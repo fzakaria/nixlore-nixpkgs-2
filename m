@@ -1,13 +1,13 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/cloudflare-warp: init
-Date: Fri, 03 Jun 2022 00:00:29 +0000
-Message-ID: <168092.rc888504448@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jun 2022 00:01:52 +0000
+Message-ID: <168092.rc888504908@nixpkgs.nixlore.dev>
 In-Reply-To: <168092.rc888358974@nixpkgs.nixlore.dev>
 References: <168092@nixpkgs.nixlore.dev> <168092.rc888358974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168092#discussion_r888504448
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168092#discussion_r888504908
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        serviceConfig = {
 > +          StateDirectory = "cloudflare-warp";
 
-> What do you mean? I didn't get it.
-
-Giving just enough permission for it to do its work so no compromise if it misbehaves
+Now I get it, I just checked some examples of modules and now it's clear of what is expected.
