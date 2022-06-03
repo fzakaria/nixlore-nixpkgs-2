@@ -1,12 +1,12 @@
 From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] healthchecks: init at 2.2.1
-Date: Fri, 03 Jun 2022 12:36:12 +0000
-Message-ID: <175919.rc888902944@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jun 2022 13:07:11 +0000
+Message-ID: <175919.rc888927075@nixpkgs.nixlore.dev>
 In-Reply-To: <175919.rc888847257@nixpkgs.nixlore.dev>
 References: <175919@nixpkgs.nixlore.dev> <175919.rc888847257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175919#discussion_r888902944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175919#discussion_r888927075
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,13 @@ Content-Transfer-Encoding: 8bit
 > +      ln -s ${localSettingsFile} $out/opt/healthchecks/hc/local_settings.py
 > +    '';
 
-Hm.. this is how it's done in netbox atm, but that's a very valid concern. An alternative would be to patch settings.py to load local_settings from somewhere else, but for that we would need a path which is known at build time. Not sure what's the best way forward here, will investigate how other django apps in nixpkgs approach this problem.
+Another approach would be to create an extra directory in the nix store, containing both the default config and our changes, and put that in PYTHON_PATH before the default one, so effectively shadowing the one in the package. 
+that would be similar to how nixos/modules/services/monitoring/graphite.nix does it. 
+
+The thing is, we would need to patch BASE_DIR then in order to keep it working. Just patching settings.py to replace 
+```
+# Read additional configuration from hc/local_settings.py if it exists
+if os.path.exists(os.path.join(BASE_DIR, "hc/local_settings.py")):
+    from .local_settings import *
+```
+with a fixed but might be better, but again, we would need a pre-defined path for that. We could use something like /etc/healthchecks/settings.py for that. What do you think?
