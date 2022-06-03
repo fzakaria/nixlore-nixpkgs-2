@@ -1,39 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pep8-naming: 0.12.1 -> 0.13.0
-Date: Fri, 03 Jun 2022 16:44:30 +0000
-Message-ID: <176124.r995200183@nixpkgs.nixlore.dev>
-In-Reply-To: <176124@nixpkgs.nixlore.dev>
-References: <176124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/asf: fix home directory permissions, for real
+Date: Fri, 03 Jun 2022 16:53:06 +0000
+Message-ID: <176133.rc889155682@nixpkgs.nixlore.dev>
+In-Reply-To: <176133.rc889133219@nixpkgs.nixlore.dev>
+References: <176133@nixpkgs.nixlore.dev> <176133.rc889133219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176124#pullrequestreview-995200183
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176133#discussion_r889155682
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/games/asf.nix b/nixos/modules/services/games/asf.nix
+> @@ -158,6 +158,7 @@ in
+>  
+>      users = {
+>        users.asf = {
+> +        createHome = true;
 
-LGTM
-
-Result of nixpkgs-review pr 176124 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package marked as broken and skipped:
-
-- python310Packages.gruut    15 packages built:
-
-- certbot-full
-- cloudflare-dyndns (python39Packages.cloudflare-dyndns)
-- gruut (python39Packages.gruut)
-- prospector
-- python310Packages.certbot-dns-cloudflare
-- python310Packages.cloudflare
-- python310Packages.cloudflare-dyndns
-- python310Packages.jsonlines
-- python310Packages.pep8-naming
-- python39Packages.certbot-dns-cloudflare
-- python39Packages.cloudflare
-- python39Packages.jsonlines
-- python39Packages.pep8-naming
-- qmk
-- tts
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Oh, yeah that makes a lot of sense. I also reverted one commit from yesterday.
+Now the config is never world readable and should be fixed by system on the next restart.
