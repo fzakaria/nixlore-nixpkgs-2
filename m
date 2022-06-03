@@ -1,215 +1,88 @@
-From: "Victor Freire" <victor@freire.dev.br>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlformat: remove package declarations
-Date: Fri, 03 Jun 2022 02:41:13 +0000
-Message-ID: <176039.patch.cd3d6f21b44b@nixpkgs.nixlore.dev>
-In-Reply-To: <176039@nixpkgs.nixlore.dev>
-References: <176039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qdigidoc: Update to 4.2.11
+Date: Fri, 03 Jun 2022 02:41:58 +0000
+Message-ID: <176040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176039/commits/cd3d6f21b44b106921aa4e3a41595a44702487c6
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176040
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/ocaml/ocamlformat/default.nix       | 77 +++++++++++++------
- .../tools/ocaml/ocamlformat/generic.nix       | 64 ---------------
- pkgs/top-level/aliases.nix                    |  5 ++
- pkgs/top-level/all-packages.nix               |  5 +-
- 4 files changed, 61 insertions(+), 90 deletions(-)
- delete mode 100644 pkgs/development/tools/ocaml/ocamlformat/generic.nix
+This release is still subject to double-free crashes in at least the
+signature verification functionality, but debugging that requires an up
+to date version (released two months ago), so here we go.
 
-diff --git a/pkgs/development/tools/ocaml/ocamlformat/default.nix b/pkgs/development/tools/ocaml/ocamlformat/default.nix
-index 84d3b850a5ff..82e49c7d2371 100644
---- a/pkgs/development/tools/ocaml/ocamlformat/default.nix
-+++ b/pkgs/development/tools/ocaml/ocamlformat/default.nix
-@@ -1,31 +1,64 @@
--{ lib, fetchurl, fetchzip, callPackage }:
-+{ lib, fetchurl, fetchzip, ocaml-ng
-+, version ? "0.22.4"
-+, tarballName ? "ocamlformat-${version}.tbz",
-+}:
- 
--let mkOCamlformat = callPackage ./generic.nix; in
-+let src =
-+  fetchurl {
-+    url = "https://github.com/ocaml-ppx/ocamlformat/releases/download/${version}/${tarballName}";
-+    sha256 = {
-+      "0.19.0" = "0ihgwl7d489g938m1jvgx8azdgq9f5np5mzqwwya797hx2m4dz32";
-+      "0.20.0" = "sha256-JtmNCgwjbCyUE4bWqdH5Nc2YSit+rekwS43DcviIfgk=";
-+      "0.20.1" = "sha256-fTpRZFQW+ngoc0T6A69reEUAZ6GmHkeQvxspd5zRAjU=";
-+      "0.21.0" = "sha256-KhgX9rxYH/DM6fCqloe4l7AnJuKrdXSe6Y1XY3BXMy0=";
-+      "0.22.4" = "sha256-61TeK4GsfMLmjYGn3ICzkagbc3/Po++Wnqkb2tbJwGA=";
-+    }."${version}";
-+  };
-+  ocamlPackages = ocaml-ng.ocamlPackages;
-+in
- 
--# Older versions should be removed when their usage decrease
--# This script scraps Github looking for OCamlformat's options and versions usage:
--#  https://gist.github.com/Julow/110dc94308d6078225e0665e3eccd433
-+with ocamlPackages;
- 
--rec {
--  ocamlformat_0_19_0 = mkOCamlformat {
--    version = "0.19.0";
--  };
-+buildDunePackage {
-+  pname = "ocamlformat";
-+  inherit src version;
- 
--  ocamlformat_0_20_0 = mkOCamlformat {
--    version = "0.20.0";
--  };
-+  minimumOCamlVersion = "4.08";
- 
--  ocamlformat_0_20_1 = mkOCamlformat {
--    version = "0.20.1";
--  };
-+  useDune2 = true;
- 
--  ocamlformat_0_21_0 = mkOCamlformat {
--    version = "0.21.0";
--  };
-+  strictDeps = true;
- 
--  ocamlformat_0_22_4 = mkOCamlformat {
--    version = "0.22.4";
--  };
-+  nativeBuildInputs = [
-+    menhir
-+  ];
- 
--  ocamlformat = ocamlformat_0_22_4;
-+  buildInputs = [
-+    base
-+    dune-build-info
-+    fix
-+    fpath
-+    menhirLib
-+    menhirSdk
-+    ocp-indent
-+    re
-+    stdio
-+    uuseg
-+    uutf
-+  ]
-+  ++ lib.optionals (lib.versionAtLeast version "0.20.0") [ ocaml-version either ]
-+  ++ (if lib.versionAtLeast version "0.20.1"
-+      then [ odoc-parser ]
-+      else [ (odoc-parser.override { version = "0.9.0"; }) ])
-+  ++ (if lib.versionAtLeast version "0.21.0"
-+      then [ cmdliner_1_1 ]
-+      else [ cmdliner_1_0 ])
-+  ++ lib.optionals (lib.versionAtLeast version "0.22.4") [ csexp ];
+NB: Upstream released two source tarballs without further information,
+qdigidoc4_r.2.11.110.orig.tar.xz contains sources without subdirectory,
+qdigidoc4_r.2.11.110-1804.tar.xz contains a subdirectory with sources;
+their difference is irrelevant for our build, so pick the one 1804 one:
+```
+$ diff -u -r qdigidoc4_r.2.11.110.orig/ qdigidoc4_r.2.11.110-1804/qdigidoc4/
+Only in qdigidoc4_r.2.11.110.orig/cmake: .git
+Only in qdigidoc4_r.2.11.110.orig/common: .git
+Only in qdigidoc4_r.2.11.110.orig/common: .gitmodules
+diff '--color=auto' -u -r qdigidoc4_r.2.11.110.orig/debian/changelog qdigidoc4_r.2.11.110-1804/qdigidoc4/debian/changelog
+--- qdigidoc4_r.2.11.110.orig/debian/changelog	2022-01-28 13:44:35.000000000 +0200
++++ qdigidoc4_r.2.11.110-1804/qdigidoc4/debian/changelog	2022-01-28 13:44:38.000000000 +0200
+@@ -1,3 +1,9 @@
++qdigidoc4 (4.2.11.110-1804) unstable; urgency=medium
 +
-+  meta = {
-+    homepage = "https://github.com/ocaml-ppx/ocamlformat";
-+    description = "Auto-formatter for OCaml code";
-+    maintainers = [ lib.maintainers.Zimmi48 lib.maintainers.marsam ];
-+    license = lib.licenses.mit;
-+  };
- }
-diff --git a/pkgs/development/tools/ocaml/ocamlformat/generic.nix b/pkgs/development/tools/ocaml/ocamlformat/generic.nix
-deleted file mode 100644
-index 97cc9699920b..000000000000
---- a/pkgs/development/tools/ocaml/ocamlformat/generic.nix
-+++ /dev/null
-@@ -1,64 +0,0 @@
--{ lib, fetchurl, fetchzip, ocaml-ng
--, version
--, tarballName ? "ocamlformat-${version}.tbz",
--}:
--
--let src =
--  fetchurl {
--    url = "https://github.com/ocaml-ppx/ocamlformat/releases/download/${version}/${tarballName}";
--    sha256 = {
--      "0.19.0" = "0ihgwl7d489g938m1jvgx8azdgq9f5np5mzqwwya797hx2m4dz32";
--      "0.20.0" = "sha256-JtmNCgwjbCyUE4bWqdH5Nc2YSit+rekwS43DcviIfgk=";
--      "0.20.1" = "sha256-fTpRZFQW+ngoc0T6A69reEUAZ6GmHkeQvxspd5zRAjU=";
--      "0.21.0" = "sha256-KhgX9rxYH/DM6fCqloe4l7AnJuKrdXSe6Y1XY3BXMy0=";
--      "0.22.4" = "sha256-61TeK4GsfMLmjYGn3ICzkagbc3/Po++Wnqkb2tbJwGA=";
--    }."${version}";
--  };
--  ocamlPackages = ocaml-ng.ocamlPackages;
--in
--
--with ocamlPackages;
--
--buildDunePackage {
--  pname = "ocamlformat";
--  inherit src version;
--
--  minimumOCamlVersion = "4.08";
--
--  useDune2 = true;
--
--  strictDeps = true;
--
--  nativeBuildInputs = [
--    menhir
--  ];
--
--  buildInputs = [
--    base
--    dune-build-info
--    fix
--    fpath
--    menhirLib
--    menhirSdk
--    ocp-indent
--    re
--    stdio
--    uuseg
--    uutf
--  ]
--  ++ lib.optionals (lib.versionAtLeast version "0.20.0") [ ocaml-version either ]
--  ++ (if lib.versionAtLeast version "0.20.1"
--      then [ odoc-parser ]
--      else [ (odoc-parser.override { version = "0.9.0"; }) ])
--  ++ (if lib.versionAtLeast version "0.21.0"
--      then [ cmdliner_1_1 ]
--      else [ cmdliner_1_0 ])
--  ++ lib.optionals (lib.versionAtLeast version "0.22.4") [ csexp ];
--
--  meta = {
--    homepage = "https://github.com/ocaml-ppx/ocamlformat";
--    description = "Auto-formatter for OCaml code";
--    maintainers = [ lib.maintainers.Zimmi48 lib.maintainers.marsam ];
--    license = lib.licenses.mit;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 7bfc9bfdc649..5dae266589e1 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1515,6 +1515,11 @@ mapAliases ({
-   ocamlformat_0_16_0 = throw "ocamlformat_0_16_0 has been removed in favor of newer versions"; # Added 2022-06-01
-   ocamlformat_0_17_0 = throw "ocamlformat_0_17_0 has been removed in favor of newer versions"; # Added 2022-06-01
-   ocamlformat_0_18_0 = throw "ocamlformat_0_18_0 has been removed in favor of newer versions"; # Added 2022-06-01
-+  ocamlformat_0_19_0 = ocamlformat.override { version = "0.19.0"; }; # Added 2022-06-02
-+  ocamlformat_0_20_0 = ocamlformat.override { version = "0.20.0"; }; # Added 2022-06-02
-+  ocamlformat_0_20_1 = ocamlformat.override { version = "0.20.1"; }; # Added 2022-06-02
-+  ocamlformat_0_21_0 = ocamlformat.override { version = "0.21.0"; }; # Added 2022-06-02
-+  ocamlformat_0_22_4 = ocamlformat.override { version = "0.22.4"; }; # Added 2022-06-02
- 
-   zabbix44 = throw ''
-     Zabbix 4.4 is end of life. For details on upgrading to Zabbix 5.0 look at
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 24744e9eefd4..41411c41090e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13584,10 +13584,7 @@ with pkgs;
- 
-   ocaml-crunch = ocamlPackages.crunch.bin;
- 
--  inherit (callPackage ../development/tools/ocaml/ocamlformat { })
--    ocamlformat # latest version
--    ocamlformat_0_19_0 ocamlformat_0_20_0 ocamlformat_0_20_1 ocamlformat_0_21_0
--    ocamlformat_0_22_4;
-+  ocamlformat =  callPackage ../development/tools/ocaml/ocamlformat { };
- 
-   orc = callPackage ../development/compilers/orc { };
- 
++  * Release: 4.2.11.110.
++
++ -- RIA <info@ria.ee>  Fri, 28 Jan 2022 13:44:38 +0200
++
+ qdigidoc4 (0.2.0.3) stable; urgency=low
+
+   * Initial release
+Only in qdigidoc4_r.2.11.110.orig/extensions/cmake: .git
+Only in qdigidoc4_r.2.11.110.orig/extensions: .git
+Only in qdigidoc4_r.2.11.110.orig/extensions: .gitmodules
+```
+```
+$ git log --oneline v4.2.9..v4.2.11
+2631e24 (tag: v4.2.11) Update translation (#1025)
+76c671a Support Fedora (#997)
+639cebe Update Qt to 5.12.2 (#1019)
+cde7fb8 Add web-eid to diagnostics (#989)
+faa8276 Add default option to sign button (#1001)
+cb8262a Update OpenLDAP 2.6.0 (#996)
+132de43 Workaround for Yaru theme on ubuntu 21.10 (#994)
+58e4278 Improve safeFilename (#986)
+1710f47 Fix coverity and cppcheck warnings (#992)
+60af0bb Remove autofocus (#981)
+5a9ff0a Use thread monitor event state (#845)
+cdd95a5 Fix LDAP certificate validation (#980)
+92f81ec Workaround SID/MID proxy unicode issues (#982)
+92a5aaa Update version number and OpenSSL, OpenLDAP versions (#977)
+5971e54 Update Xalan-C 1.12 (#976)
+1f848cf Add more specific info for OpenSSLExceptions (#970)
+0497b7f Set Select folder dialog button label and fix some translation warnings (#974)
+e56e814 Workaround recent Qt changes to pass mousePressEvent (#978)
+44f4a7e Update translations in russian for settings (#973)
+25756eb Wait for upper level operations to avoid locked screen (#979)
+232784e Don't set focus to fonds image (#967)
+5cf2157 Change the view of expired and expiring certificates (#965)
+b001274 Resolve a yellow background, when PIN is locked (#971)
+4b20375 Fix the boolean value (#975)
+1a41817 Resolve Ubuntu 21.04 warnings (#946)
+301178b Set read-only permission for files in signed container (#962)
+e028a30 Update OpenLDAP 2.5.5 (#963)
+1fb5f6a Set accessible name to pin (#966)
+18e6112 Handle libdigidocpp exception (#943)
+a9efe0f Update translations (#961)
+06e44a0 Fix Linux dark theme (#950)
+a6ff428 Fix missed border of Accordion (#960)
+a14476c Update list of components in Info view (#958)
+8980270 Fix normalization of filenames (#952)
+e4aac44 Shorten notifications display time (#948)
+14606dc Use QSysInfo for OS version (#931)
+b8716e7 Resolve a yellow background, when PIN is locked (#947)
+0319c6b Don't allow searching for spaces during encryption (#929)
+```
+@flokli @mmahut @sowelisuwi
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176040
+base-commit: 8d154ac14c6746ed6c58caa2685d6e6959e82038
