@@ -1,15 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nvidia=5Fx11:_390.147_=E2=86=92_390.151,_470.10?= =?utf-8?q?3.01_=E2=86=92_470.129.06,_510.68.02_=E2=86=92_515.48.07?=
-Date: Fri, 03 Jun 2022 09:40:54 +0000
-Message-ID: <173859.c1145787710@nixpkgs.nixlore.dev>
-In-Reply-To: <173859@nixpkgs.nixlore.dev>
-References: <173859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] itch: open binary directly
+Date: Fri, 03 Jun 2022 11:46:29 +0000
+Message-ID: <173613.rc888869114@nixpkgs.nixlore.dev>
+In-Reply-To: <173613.rc887895761@nixpkgs.nixlore.dev>
+References: <173613@nixpkgs.nixlore.dev> <173613.rc887895761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173859#issuecomment-1145787710
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173613#discussion_r888869114
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #176083 for `release-22.05`.
+> diff --git a/pkgs/games/itch/default.nix b/pkgs/games/itch/default.nix
+> @@ -1,30 +1,53 @@
+> [...]
+> +  };
+> +  patches = [ ./itch.patch ];
+> +  butler = fetchzip {
+> +    stripRoot = false;
+> +    url = "https://broth.itch.ovh/butler/linux-amd64/15.21.0/butler.zip";
+> +    sha256 = "sha256-jHni/5qf7xST6RRonP2EW8fJ6647jobzrnHe8VMx4IA=";
+> +  };
+> +  itch-setup = fetchzip {
+
+https://github.com/NixOS/nixpkgs/blob/nixos-21.11/pkgs/applications/networking/browsers/vieb/default.nix is a electron app compiled from source.
+
+Also it may be semantics but I do consider bundling a compilation step.
