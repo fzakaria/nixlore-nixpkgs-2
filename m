@@ -1,51 +1,39 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] stdenv: support opt-in __structuredAttrs
-Date: Fri, 03 Jun 2022 02:32:06 +0000
-Message-ID: <175649.c1145526747@nixpkgs.nixlore.dev>
-In-Reply-To: <175649@nixpkgs.nixlore.dev>
-References: <175649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ws: remove
+Date: Fri, 03 Jun 2022 02:37:26 +0000
+Message-ID: <176037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649#issuecomment-1145526747
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176037
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there's a issue with `nix develop` due to us converting the structured outputs to old outputs
+###### Description of changes
 
-https://github.com/NixOS/nix/blob/1892355766af57868f74a9efd75aa279b29a04f6/src/nix/get-env.sh#L114-L121
-```ShellSession
-$ $NIXGITS/nix/outputs/out/bin/nix develop --extra-experimental-features 'flakes nix-command' ".#stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.xz"
-error: builder for '/nix/store/8lx3d0d59vss0hczpd08y882688hirid-xz-5.2.5-env.drv' failed with exit code 1;
-       last 2 log lines:
-       > structuredAttrs is enabled
-       > /nix/store/ml6njbj66c2r6h6wvn7id2kvx9gnrnxc-get-env.sh: line 129: /nix/store/ml6njbj66c2r6h6wvn7id2kvx9gnrnxc-get-env.sh: Permission denied
-       For full logs, run 'nix log /nix/store/8lx3d0d59vss0hczpd08y882688hirid-xz-5.2.5-env.drv'.
-```
-if i apply this path(a simplified version of what i tried)
-```diff
-diff --git a/src/nix/get-env.sh b/src/nix/get-env.sh
-index 42c806450..f554fd3fd 100644
---- a/src/nix/get-env.sh
-+++ b/src/nix/get-env.sh
-@@ -114,11 +114,7 @@ __escapeString() {
- # In case of `__structuredAttrs = true;` the list of outputs is an associative
- # array with a format like `outname => /nix/store/hash-drvname-outname`, so `__olist`
- # must contain the array's keys (hence `${!...[@]}`) in this case.
--if [ -e .attrs.sh ]; then
--    __olist="${!outputs[@]}"
--else
--    __olist=$outputs
--fi
-+__olist=$outputs
- 
- for __output in $__olist; do
-     if [[ -z $__done ]]; then
-```
-then i get
-```
-[1/0/1 built, 0.0 MiB DL] building xz-5.2.5-env: structuredAttrs is enabled
-nix: src/nix/develop.cc:299: std::string Common::makeRcScript(nix::ref<nix::Store>, const BuildEnvironment&, const Path&): Assertion `outputs != buildEnvironment.vars.end()' failed.
-[1]    1523221 IOT instruction (core dumped)  $NIXGITS/nix/outputs/out/bin/nix develop --extra-experimental-features
-```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176037
+base-commit: cf3cb3c272d32eab56bcf7a7bca416c9cbbe578f
