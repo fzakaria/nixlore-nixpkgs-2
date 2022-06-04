@@ -1,86 +1,34 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] fetchzip: force UTF-8 compatibel locale to unpack non-ASCII symbols
-Date: Sat, 04 Jun 2022 14:48:01 +0000
-Message-ID: <176253.patch.ffb456ae61d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] eduli.src: update hash change with fetchzip update
+Date: Sat, 04 Jun 2022 14:48:02 +0000
+Message-ID: <176253.patch.b543ad569161@nixpkgs.nixlore.dev>
 In-Reply-To: <176253@nixpkgs.nixlore.dev>
 References: <176253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176253/commits/ffb456ae61d1740b5b254f6d431801782d7ab0d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176253/commits/b543ad569161f123b4652a5b88476f7105887451
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-musl and darwin support UTF-8 locales without any extras. As a result
-unzip can unpack UTF-8 filenames there as is. But on glibc without
-locale archive presence files get mangled as:
-
-    deps/αβ -> deps/#U03b1#U03b2
-
-This makes `fetchzip` fixed-output derivations unstable.
-
-Tested this change to fail in `coq.src` which was generated in system
-that mangles UTF-8 symbols:
-
-    $ nix build -f. coq.src --rebuild -L
-    source> trying https://github.com/coq/coq/archive/V8.15.2.zip
-    source>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-    source>                                  Dload  Upload   Total   Spent    Left  Speed
-    source>   0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
-    source> 100 8945k  100 8945k    0     0  1513k      0  0:00:05  0:00:05 --:--:-- 1989k
-    source> unpacking source archive /build/V8.15.2.zip
-    error: hash mismatch in fixed-output derivation '/nix/store/hrnyykm7wgw8vxisgq7hc2bg5gr0y6s8-source.drv':
-             specified: sha256-h81nFqkuvZkMR7YLHy7laTq5yOhjMW+w6rYzncxvyD4=
-                got:    sha256-DTspmwyD3Evl1CUmvUy2MonbLGUezvsHN3prmP9eK2I=
-
-Note: it means that some of existing caches for fixed output
-derivations become incorrect. It should not break already cached
-tarballs on cache.nixos.org thus the impact should not be widespread.
+fetchzip changed unpacking of UTF-8 files on glibc systems:
+    https://github.com/NixOS/nixpkgs/pull/176253
+As a result unpacked contents changed it's filenames.
 ---
- pkgs/build-support/fetchzip/default.nix  | 7 +++++--
- pkgs/tools/archivers/unzip/setup-hook.sh | 8 +++++++-
- 2 files changed, 12 insertions(+), 3 deletions(-)
+ pkgs/data/fonts/eduli/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
-index 98c410370746..10142134792f 100644
---- a/pkgs/build-support/fetchzip/default.nix
-+++ b/pkgs/build-support/fetchzip/default.nix
-@@ -5,7 +5,7 @@
- # (e.g. due to minor changes in the compression algorithm, or changes
- # in timestamps).
+diff --git a/pkgs/data/fonts/eduli/default.nix b/pkgs/data/fonts/eduli/default.nix
+index 7ff2ad4446c5..beb89d49fc36 100644
+--- a/pkgs/data/fonts/eduli/default.nix
++++ b/pkgs/data/fonts/eduli/default.nix
+@@ -8,7 +8,7 @@ stdenvNoCC.mkDerivation rec {
+     name = "${pname}-${version}";
+     url =
+       "http://language.moe.gov.tw/001/Upload/Files/site_content/M0001/MoeLI-3.0.zip";
+-    sha256 = "0vpmm2qb429npng0aqkafwgs7cjibq8a3f7bbn9hysbm2lndwxwd";
++    sha256 = "0b4kjdk0h0hx446swi0wzawia0mf16qh9b6v4h4nqg8qx0p2sd3c";
+   };
  
--{ lib, fetchurl, unzip }:
-+{ lib, fetchurl, unzip, glibcLocalesUtf8 }:
- 
- { # Optionally move the contents of the unpacked tree up one level.
-   stripRoot ? true
-@@ -35,7 +35,10 @@ in {
- 
-   downloadToTemp = true;
- 
--  nativeBuildInputs = [ unzip ] ++ nativeBuildInputs;
-+  # Have to pull in glibcLocalesUtf8 for unzip in setup-hook.sh to handle
-+  # UTF-8 aware locale:
-+  #   https://github.com/NixOS/nixpkgs/issues/176225#issuecomment-1146617263
-+  nativeBuildInputs = [ unzip glibcLocalesUtf8 ] ++ nativeBuildInputs;
- 
-   postFetch =
-     ''
-diff --git a/pkgs/tools/archivers/unzip/setup-hook.sh b/pkgs/tools/archivers/unzip/setup-hook.sh
-index 4055d2fab512..99c63f68e940 100644
---- a/pkgs/tools/archivers/unzip/setup-hook.sh
-+++ b/pkgs/tools/archivers/unzip/setup-hook.sh
-@@ -1,5 +1,11 @@
- unpackCmdHooks+=(_tryUnzip)
- _tryUnzip() {
-     if ! [[ "$curSrc" =~ \.zip$ ]]; then return 1; fi
--    unzip -qq "$curSrc"
-+
-+    # UTF-8 locale is needed for unzip on glibc to handle UTF-8 symbols:
-+    #   https://github.com/NixOS/nixpkgs/issues/176225#issuecomment-1146617263
-+    # Otherwise unzip unpacks escaped file names as if '-U' options was in effect.
-+    #
-+    # Pick en_US.UTF-8 as most possible to be present on glibc, musl and darwin.
-+    LANG=en_US.UTF-8 unzip -qq "$curSrc"
- }
+   installPhase = ''
