@@ -1,43 +1,27 @@
-From: "illustris" <rharikrishnan95@gmail.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] WIP
-Date: Sat, 04 Jun 2022 17:47:47 +0000
-Message-ID: <176274.patch.891c7dc41d4d@nixpkgs.nixlore.dev>
-In-Reply-To: <176274@nixpkgs.nixlore.dev>
-References: <176274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bookletimposer: add new package
+Date: Sat, 04 Jun 2022 17:50:36 +0000
+Message-ID: <176272.rc889599128@nixpkgs.nixlore.dev>
+In-Reply-To: <176272.patch.4950cb01e533@nixpkgs.nixlore.dev>
+References: <176272@nixpkgs.nixlore.dev> <176272.patch.4950cb01e533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176274/commits/891c7dc41d4d6c18325be79784479000d8114d0d
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176272#discussion_r889599128
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/dhcpd.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/office/bookletimposer/i18n.patch b/pkgs/applications/office/bookletimposer/i18n.patch
+> @@ -0,0 +1,19 @@
+> [...]
+> +-domain=bookletimposer
+> +--- a/setup.py	2022-06-04 17:25:18.020872735 +0200
+> ++++ b/setup.py	2022-06-04 17:25:23.075884898 +0200
+> +@@ -115,7 +115,6 @@ It allows:
+> +       requires = ['gtk', 'PyPDF2'],
+> +       cmdclass = { "build" :            build_extra.build_extra,
+> +                    "build_uiheaders" :  build_uiheaders,
+> +-                   "build_i18n" :       build_i18n.build_i18n,
 
-diff --git a/nixos/modules/services/networking/dhcpd.nix b/nixos/modules/services/networking/dhcpd.nix
-index 49950efc0a1b..9df0424e4c61 100644
---- a/nixos/modules/services/networking/dhcpd.nix
-+++ b/nixos/modules/services/networking/dhcpd.nix
-@@ -49,7 +49,8 @@ let
-         "dhcpd${postfix}" = {
-           description = "DHCPv${postfix} server";
-           wantedBy = [ "multi-user.target" ];
--          after = [ "network.target" ];
-+          after = [ "network.target" (mkIf config.services.bind.enable "bind.service") ];
-+
- 
-           preStart = "touch ${leaseFile}";
-           serviceConfig = {
-@@ -63,6 +64,10 @@ let
-               "CAP_NET_RAW"          # to send ICMP messages
-               "CAP_NET_BIND_SERVICE" # to bind on DHCP port (67)
-             ];
-+
-+            # allow dhcpd to update records on bind
-+            BindReadOnlyPaths = mkIf config.services.bind.enable [ "/etc/bind/rndc.key" ];
-+
-             StateDirectory   = "dhcpd${postfix}";
-             RuntimeDirectory = "dhcpd${postfix}";
-             PIDFile = "/run/dhcpd${postfix}/dhcpd.pid";
+What's the reason behind removing these i18n options?
