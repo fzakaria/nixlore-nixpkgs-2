@@ -1,19 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_zen: 5.18.0-zen1 -> 5.18.1-zen1, disable WERROR
-Date: Sat, 04 Jun 2022 12:42:46 +0000
-Message-ID: <176194.r995801855@nixpkgs.nixlore.dev>
-In-Reply-To: <176194@nixpkgs.nixlore.dev>
-References: <176194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] atlassian-confluence: 7.17.1 -> 7.18.1
+Date: Sat, 04 Jun 2022 12:44:49 +0000
+Message-ID: <176237.merged.1654346689@nixpkgs.nixlore.dev>
+In-Reply-To: <176237@nixpkgs.nixlore.dev>
+References: <176237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176194#pullrequestreview-995801855
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176237
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Can't test right now but diff LGTM.
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Merged into release-21.11 as 2de556c4cd46a59e8ce2f85ee4dd400983213d45.
