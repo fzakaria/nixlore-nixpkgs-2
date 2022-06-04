@@ -1,39 +1,63 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-absorb: 0.6.6 -> 0.6.7
-Date: Sat, 04 Jun 2022 11:06:31 +0000
-Message-ID: <176227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-absorb: 0.6.6 -> 0.6.7
+Date: Sat, 04 Jun 2022 11:06:32 +0000
+Message-ID: <176227.patch.c3321ad06305@nixpkgs.nixlore.dev>
+In-Reply-To: <176227@nixpkgs.nixlore.dev>
+References: <176227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176227/commits/c3321ad06305a10e12e371643e9d980eae0beb65
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176227
-base-commit: 6dd158e30716da3aba205ed4a5bb12158b2e5cc3
+ .../git-and-tools/git-absorb/default.nix      | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-absorb/default.nix b/pkgs/applications/version-management/git-and-tools/git-absorb/default.nix
+index 5115f37891ab..ca312188987e 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-absorb/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-absorb/default.nix
+@@ -1,28 +1,28 @@
+-{ lib, stdenv, fetchFromGitHub, rustPlatform, installShellFiles, libiconv, Security }:
++{ lib, stdenv, fetchFromGitHub, rustPlatform, installShellFiles, Security }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "git-absorb";
+-  version = "0.6.6";
++  version = "0.6.7";
+ 
+   src = fetchFromGitHub {
+-    owner  = "tummychow";
+-    repo   = pname;
+-    rev    = "refs/tags/${version}";
+-    sha256 = "04v10bn24acify34vh5ayymsr1flcyb05f3az9k1s2m6nlxy5gb9";
++    owner = "tummychow";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    sha256 = "sha256-qhUw1wjXn1tyiH175+BadcoKoZ0wHxpMTKDIKOcJjQ0=";
+   };
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+-  buildInputs = lib.optionals stdenv.isDarwin [ libiconv Security ];
++  buildInputs = lib.optionals stdenv.isDarwin [ Security ];
+ 
+-  cargoSha256 = "0dax6wkbyk5p8p0mm406vfgmqfmfxzyzqps6yk8fachi61x12ja6";
++  cargoSha256 = "sha256-Wh2kA12CggbgdofWJwPAy+587qfMUPSy9nQmO11+keY=";
+ 
+   postInstall = ''
+     installManPage Documentation/git-absorb.1
+-    for shell in bash zsh fish; do
+-      $out/bin/git-absorb --gen-completions $shell > git-absorb.$shell
+-      installShellCompletion git-absorb.$shell
+-    done
++    installShellCompletion --cmd git-absorb \
++      --bash <($out/bin/git-absorb --gen-completions bash) \
++      --fish <($out/bin/git-absorb --gen-completions fish) \
++      --zsh <($out/bin/git-absorb --gen-completions zsh)
+   '';
+ 
+   meta = with lib; {
