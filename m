@@ -1,15 +1,15 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git 2.35.2 breaks nixos-rebuild with flake repo owned by non-root user
-Date: Fri, 03 Jun 2022 14:33:02 +0000
-Message-ID: <169193.c1146026061@nixpkgs.nixlore.dev>
-In-Reply-To: <169193@nixpkgs.nixlore.dev>
-References: <169193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlassian-confluence: 7.14.1 -> 7.17.1
+Date: Sat, 04 Jun 2022 10:30:16 +0000
+Message-ID: <169518.c1146584761@nixpkgs.nixlore.dev>
+In-Reply-To: <169518@nixpkgs.nixlore.dev>
+References: <169518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169193#issuecomment-1146026061
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169518#issuecomment-1146584761
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found that this also works fine `nix-shell -p git --run "sudo nixos-rebuild switch"`.
+Backporting to release-21.11 so we can later apply #176220
