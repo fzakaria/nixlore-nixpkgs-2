@@ -1,64 +1,31 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-slim: use buildGoModule
-Date: Sat, 04 Jun 2022 14:19:47 +0000
-Message-ID: <176250.patch.9d80c2f6821d@nixpkgs.nixlore.dev>
-In-Reply-To: <176250@nixpkgs.nixlore.dev>
-References: <176250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bluewalker: init at 0.3.0
+Date: Sat, 04 Jun 2022 14:21:12 +0000
+Message-ID: <176242.rc889548659@nixpkgs.nixlore.dev>
+In-Reply-To: <176242.patch.60e0a52f11fa@nixpkgs.nixlore.dev>
+References: <176242@nixpkgs.nixlore.dev> <176242.patch.60e0a52f11fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176250/commits/9d80c2f6821d2bacbe127b7a9cbe18a26426cf3d
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176242#discussion_r889548659
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/docker-slim/default.nix    | 23 ++++++++-----------
- 1 file changed, 9 insertions(+), 14 deletions(-)
+> diff --git a/pkgs/tools/bluetooth/bluewalker/default.nix b/pkgs/tools/bluetooth/bluewalker/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  ldflags = [ # omit some things for a smaller binary
+> +    "-w" # omit the DWARF symbol table
+> +    "-s" # omit symbol table and debug info
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Simple command line Bluetooth LE scanner";
+> +    homepage = src.meta.homepage;
 
-diff --git a/pkgs/applications/virtualization/docker-slim/default.nix b/pkgs/applications/virtualization/docker-slim/default.nix
-index dbf4bb734d84..09c8de64f280 100644
---- a/pkgs/applications/virtualization/docker-slim/default.nix
-+++ b/pkgs/applications/virtualization/docker-slim/default.nix
-@@ -1,15 +1,9 @@
--{ lib
--, buildGoPackage
--, fetchFromGitHub
--, makeWrapper
--}:
-+{ lib, buildGoModule, fetchFromGitHub, makeWrapper }:
- 
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "docker-slim";
-   version = "1.37.6";
- 
--  goPackagePath = "github.com/docker-slim/docker-slim";
--
-   src = fetchFromGitHub {
-     owner = "docker-slim";
-     repo = "docker-slim";
-@@ -17,16 +11,17 @@ buildGoPackage rec {
-     sha256 = "sha256-Jzi6JC6DRklZhNqmFx6eHx6qR8/fb/JuSpgwtPThcc4=";
-   };
- 
-+  vendorSha256 = null;
-+
-   subPackages = [ "cmd/docker-slim" "cmd/docker-slim-sensor" ];
- 
--  nativeBuildInputs = [
--    makeWrapper
--  ];
-+  nativeBuildInputs = [ makeWrapper ];
- 
-   ldflags = [
--    "-s" "-w"
--    "-X ${goPackagePath}/pkg/version.appVersionTag=${version}"
--    "-X ${goPackagePath}/pkg/version.appVersionRev=${src.rev}"
-+    "-s"
-+    "-w"
-+    "-X github.com/docker-slim/docker-slim/pkg/version.appVersionTag=${version}"
-+    "-X github.com/docker-slim/docker-slim/pkg/version.appVersionRev=${src.rev}"
-   ];
- 
-   # docker-slim tries to create its state dir next to the binary (inside the nix
+Much easier for the reviews who are processing update and alike if it's possible to go to upstream's website which additional effort.
+
+```suggestion
+    homepage = "https://gitlab.com/jtaimisto/bluewalker";
+```
