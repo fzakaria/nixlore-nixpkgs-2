@@ -1,33 +1,25 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RNDC does not work for bind+dhcpd setups on NixOS 22.05
-Date: Sat, 04 Jun 2022 17:52:30 +0000
-Message-ID: <175624.c1146658968@nixpkgs.nixlore.dev>
-In-Reply-To: <175624@nixpkgs.nixlore.dev>
-References: <175624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/plasma5: add a few extra things by default
+Date: Sat, 04 Jun 2022 17:54:37 +0000
+Message-ID: <175738.rc889599479@nixpkgs.nixlore.dev>
+In-Reply-To: <175738.rc889041312@nixpkgs.nixlore.dev>
+References: <175738@nixpkgs.nixlore.dev> <175738.rc889041312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175624#issuecomment-1146658968
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175738#discussion_r889599479
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `services.systemd.dhcpd6.bindReadOnlyPaths = [ "/etc/bind/rndc.key" ];`
+> diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+> @@ -344,6 +344,7 @@ in
+>  
+>            qtvirtualkeyboard
+>  
+> +          qt5.qttools
 
-Yes. I was hoping this would be enough, but it looks like BindReadOnlyPaths preserves the file permissions of the source file.
+The problem of wrapping it is that, in the case of `joystickwake`, that `qdbus` is needed only on Plasma Wayland. It's not necessary on Gnome, for instance, so the combo Gnome+joystickwake will install an unneeded dependency, and it's impossible to install this dependency only if the user is using Plasma (unless `joystickwake` is turned into an option). There are probably other script that assume "The user is using Plasma => `qdbus` is in PATH". For example... [the tips page](https://userbase.kde.org/Plasma/Tips) (8 matches) or [the "useful commands" collection](https://userbase.kde.org/KDE_Connect/Tutorials/Useful_commands) (9 matches) from the official KDE userbase wiki.
+Finally, `qttols` is already installed with Plasma (it's for example a dependency of `spectacle`). With this, it's just exposed in the PATH (maybe I should add a comment for that).
 
-https://github.com/NixOS/nixpkgs/pull/176274
-
-All this does is expose rndc.key as a read-only bind mount with the same file permissions as before. the bind user will not have access to it.
-
-```
-[root@router:~]# nsenter --target $(pidof dhcpd4) --mount /bin/sh
-sh-5.1# echo "" >> /etc/bind/rndc.key
-sh: /etc/bind/rndc.key: Read-only file system
-sh-5.1# ls -l /etc/bind/rndc.key
--rw------- 1 named root 100 Jun 4 17:29 /etc/bind/rndc.key
-```
-
-We'll need to find another way to make this work. Ideally, something that doesn't involve changing the permissions of the file itself.
-
-EDIT: adding "CAP_DAC_READ_SEARCH" as you suggested will work, but this will also give bind unrestricted read access to everything.
+Still, you have the final say.
