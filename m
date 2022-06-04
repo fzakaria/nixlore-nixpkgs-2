@@ -1,15 +1,15 @@
 From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.docopt-ng: 0.7.2 -> 0.8.1
-Date: Sat, 04 Jun 2022 08:57:02 +0000
-Message-ID: <176189.c1146571516@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jun 2022 08:57:03 +0000
+Message-ID: <176189.closed.1654333023@nixpkgs.nixlore.dev>
 In-Reply-To: <176189@nixpkgs.nixlore.dev>
 References: <176189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176189#issuecomment-1146571516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176189
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#176209
+Closed without merging.
