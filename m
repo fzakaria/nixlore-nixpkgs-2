@@ -1,50 +1,39 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mimic: pull upstream fix for -fno-common toolchains
-Date: Sat, 04 Jun 2022 06:38:41 +0000
-Message-ID: <176197.patch.2c90bada3dc7@nixpkgs.nixlore.dev>
-In-Reply-To: <176197@nixpkgs.nixlore.dev>
-References: <176197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.skytemple-dtef: 1.1.4 -> 1.1.5
+Date: Sat, 04 Jun 2022 06:41:25 +0000
+Message-ID: <176198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176197/commits/2c90bada3dc7b56f317dc6f5112f7542c98b8beb
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176198
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change build fails on upstream gcc-10 as:
+###### Description of changes
 
-    ld: cmu_indic_lang.o:cmu_indic_lang.h:54:  multiple definition of `cst_rx_not_indic';
-      cmu_indic_lang.h:54: first defined here
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/audio/mimic/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/audio/mimic/default.nix b/pkgs/applications/audio/mimic/default.nix
-index 870584d357eb..7e11c0a8d75f 100644
---- a/pkgs/applications/audio/mimic/default.nix
-+++ b/pkgs/applications/audio/mimic/default.nix
-@@ -1,4 +1,5 @@
--{ config, lib, stdenv, autoreconfHook, fetchFromGitHub, pkg-config, makeWrapper
-+{ config, lib, stdenv, autoreconfHook, fetchFromGitHub, fetchpatch
-+, pkg-config, makeWrapper
- , alsa-lib, alsa-plugins, libtool, icu, pcre2
- , pulseaudioSupport ? config.pulseaudio or false, libpulseaudio }:
- 
-@@ -13,6 +14,16 @@ stdenv.mkDerivation rec {
-     sha256 = "1agwgby9ql8r3x5rd1rgx3xp9y4cdg4pi3kqlz3vanv9na8nf3id";
-   };
- 
-+  patches = [
-+    # Pull upstream fix for -fno-common toolchains:
-+    #   https://github.com/MycroftAI/mimic1/pull/216
-+    (fetchpatch {
-+      name = "fno-common";
-+      url = "https://github.com/MycroftAI/mimic1/commit/77b36eaeb2c38eba571b8db7e9bb0fd507774e6d.patch";
-+      sha256 = "0n3hqrfpbdp44y0c8bq55ay9m4c96r09k18hjxka4x54j5c7lw1m";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
+GitHub: https://github.com/NixOS/nixpkgs/pull/176198
+base-commit: 2077b0d4e9c1e26fd500b28a6e5f748cda424ebf
