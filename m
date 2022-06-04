@@ -1,18 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kodi's urllib3 might be vulnerable to CVE-2021-33503
-Date: Sat, 04 Jun 2022 16:57:32 +0000
-Message-ID: <176270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marp: drop
+Date: Sat, 04 Jun 2022 16:58:36 +0000
+Message-ID: <176224.merged.1654361916@nixpkgs.nixlore.dev>
+In-Reply-To: <176224@nixpkgs.nixlore.dev>
+References: <176224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176270
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176224
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The version is called `1.26.4+matrix.1`. That seems to be older than `1.26.5` which is the first version with a fix for https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-33503.
-Can't we use `python3Packages.urllib3`?
-cc @aanderse @cpages @edwtjo @minijackson @peterhoeg @sephalon
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/176270
+Merged into master as eb9dbece5a294c1968930d6a108bace3372f6ed2.
