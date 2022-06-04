@@ -1,19 +1,27 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] junkie: pull upstream fix for -fno-common toolchains
-Date: Sat, 04 Jun 2022 06:42:02 +0000
-Message-ID: <176195.c1146550720@nixpkgs.nixlore.dev>
-In-Reply-To: <176195@nixpkgs.nixlore.dev>
-References: <176195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages.alsa, ocamlPackages.gstreamer, ocamlPackages.portaudio, ocamlPackages.pulseaudio: init
+Date: Sat, 04 Jun 2022 06:47:03 +0000
+Message-ID: <176142.rc889495297@nixpkgs.nixlore.dev>
+In-Reply-To: <176142.patch.41765607dd84@nixpkgs.nixlore.dev>
+References: <176142@nixpkgs.nixlore.dev> <176142.patch.41765607dd84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176195#issuecomment-1146550720
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176142#discussion_r889495297
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 176195` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/ocaml-modules/alsa/default.nix b/pkgs/development/ocaml-modules/alsa/default.nix
+> @@ -0,0 +1,25 @@
+> +{ lib, buildDunePackage, fetchFromGitHub, dune-configurator, alsa-lib }:
+> +
+> +buildDunePackage rec {
+> +  pname = "alsa";
+> +  version = "0.3.0";
+> +
+> +  minimumOCamlVersion = "4.02";
 
-  1 package built:
-
-- junkie
+```suggestion
+  minimalOCamlVersion = "4.02";
+```
