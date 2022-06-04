@@ -1,40 +1,116 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.staticjinja: 4.1.2 -> 4.1.3
-Date: Sat, 04 Jun 2022 08:54:56 +0000
-Message-ID: <176209.patch.cd8f876c6188@nixpkgs.nixlore.dev>
-In-Reply-To: <176209@nixpkgs.nixlore.dev>
-References: <176209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: update and add new
+Date: Sat, 04 Jun 2022 08:55:53 +0000
+Message-ID: <176207.c1146571344@nixpkgs.nixlore.dev>
+In-Reply-To: <176207@nixpkgs.nixlore.dev>
+References: <176207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176209/commits/cd8f876c6188097b20cba9aaf219792d198f1c75
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176207#issuecomment-1146571344
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/staticjinja/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 176207` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/staticjinja/default.nix b/pkgs/development/python-modules/staticjinja/default.nix
-index 0c1a698aa63c..e8621d8e954d 100644
---- a/pkgs/development/python-modules/staticjinja/default.nix
-+++ b/pkgs/development/python-modules/staticjinja/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "staticjinja";
--  version = "4.1.2";
-+  version = "4.1.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "staticjinja";
-     repo = pname;
-     rev = version;
--    sha256 = "0qqyadhqsn66b7qrpfj08qc899pjwfa2byqqzh73xq1n22i4cy30";
-+    sha256 = "sha256-w6ge5MQXNRHCM43jKnagTlbquJJys7mprgBOS2uuwHQ=";
-   };
- 
-   nativeBuildInputs = [
+  98 packages built:
+
+- spacevim
+- vimPlugins.Ionide-vim
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.SpaceVim
+- vimPlugins.aerial-nvim
+- vimPlugins.ale
+- vimPlugins.barbar-nvim
+- vimPlugins.bufferline-nvim
+- vimPlugins.bullets-vim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.chad
+- vimPlugins.circles-nvim
+- vimPlugins.clangd_extensions-nvim
+- vimPlugins.coc-nvim
+- vimPlugins.com-cloudedmountain-ide-neovim
+- vimPlugins.completion-treesitter
+- vimPlugins.copilot-vim
+- vimPlugins.coq-artifacts
+- vimPlugins.coq-thirdparty
+- vimPlugins.coq_nvim
+- vimPlugins.crates-nvim
+- vimPlugins.csharpls-extended-lsp-nvim
+- vimPlugins.dashboard-nvim
+- vimPlugins.diffview-nvim
+- vimPlugins.dressing-nvim
+- vimPlugins.echodoc-vim
+- vimPlugins.edge
+- vimPlugins.everforest
+- vimPlugins.feline-nvim
+- vimPlugins.flutter-tools-nvim
+- vimPlugins.gitlinker-nvim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.goto-preview
+- vimPlugins.grammar-guard-nvim
+- vimPlugins.gruvbox-material
+- vimPlugins.hotpot-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.lf-vim
+- vimPlugins.lir-nvim
+- vimPlugins.litee-nvim
+- vimPlugins.lspsaga-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.neoformat
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neoterm
+- vimPlugins.neuron-vim
+- vimPlugins.nightfox-nvim
+- vimPlugins.nord-vim
+- vimPlugins.null-ls-nvim
+- vimPlugins.nvim-biscuits
+- vimPlugins.nvim-bqf
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-gdb
+- vimPlugins.nvim-jdtls
+- vimPlugins.nvim-lightline-lsp
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-metals
+- vimPlugins.nvim-notify
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-web-devicons
+- vimPlugins.octo-nvim
+- vimPlugins.omnisharp-extended-lsp-nvim
+- vimPlugins.orgmode
+- vimPlugins.packer-nvim
+- vimPlugins.papercolor-theme
+- vimPlugins.plenary-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rose-pine
+- vimPlugins.sonokai
+- vimPlugins.spellsitter-nvim
+- vimPlugins.tagalong-vim
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-file-browser-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.vim-clap
+- vimPlugins.vim-codefmt
+- vimPlugins.vim-dadbod
+- vimPlugins.vim-floaterm
+- vimPlugins.vim-fugitive
+- vimPlugins.vim-markbar
+- vimPlugins.vim-pandoc-syntax
+- vimPlugins.vim-scriptease
+- vimPlugins.vim-startuptime
+- vimPlugins.vim-test
+- vimPlugins.vimspector
+- vimPlugins.zephyr-nvim
