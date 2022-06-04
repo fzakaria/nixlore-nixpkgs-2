@@ -1,44 +1,99 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pinentry-mac: 0.9.4 -> 1.1.1.1
-Date: Sat, 04 Jun 2022 07:16:22 +0000
-Message-ID: <176203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pinentry-mac: 0.9.4 -> 1.1.1.1
+Date: Sat, 04 Jun 2022 07:16:23 +0000
+Message-ID: <176203.patch.9cad3c278999@nixpkgs.nixlore.dev>
+In-Reply-To: <176203@nixpkgs.nixlore.dev>
+References: <176203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176203/commits/9cad3c278999b073098e140cfe983eaf8be7659b
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upgrades pinentry-mac. The upstream repository moved from https://github.com/GPGTools/pinentry-mac to https://github.com/GPGTools/pinentry back in [2018](https://github.com/GPGTools/pinentry/commit/d35b8c73e55a5f4151e008c2d6ceb04051d8e155), but seemingly went unnoticed.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-The result of running `echo GETPIN | result/Applications/pinentry-mac.app/Contents/MacOS/pinentry-mac`:
-https://user-images.githubusercontent.com/7343721/171988986-0c720014-4c32-4211-b1cd-1f49a8239076.png
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176203
-base-commit: f54555cecf98c851bb3f71080b33b35c383bf033
+ pkgs/tools/security/pinentry/mac.nix | 49 ++++++++++++++++++++--------
+ pkgs/top-level/all-packages.nix      |  1 -
+ 2 files changed, 35 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/tools/security/pinentry/mac.nix b/pkgs/tools/security/pinentry/mac.nix
+index 27917ffbbf17..fbd5a3a31f95 100644
+--- a/pkgs/tools/security/pinentry/mac.nix
++++ b/pkgs/tools/security/pinentry/mac.nix
+@@ -1,28 +1,49 @@
+-{ lib, stdenv, fetchFromGitHub, xcbuildHook, libiconv, ncurses, Cocoa }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, libassuan
++, libgpg-error
++, libiconv
++, texinfo
++, Cocoa
++}:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "pinentry-mac";
+-  version = "0.9.4";
++  version = "1.1.1.1";
+ 
+   src = fetchFromGitHub {
+-    owner = "matthewbauer";
+-    repo = "pinentry-mac";
+-    rev = "6dfef256c8ea32d642fea847f27d800f024cf51e";
+-    sha256 = "0g75302697gqcxyf2hyqzvcbd5pyss1bl2xvfd40wqav7dlyvj83";
++    owner = "GPGTools";
++    repo = "pinentry";
++    rev = "v${version}";
++    sha256 = "sha256-QnDuqFrI/U7aZ5WcOCp5vLE+w59LVvDGOFNQy9fSy70=";
+   };
+ 
+-  nativeBuildInputs = [ xcbuildHook ];
+-  buildInputs = [ libiconv ncurses Cocoa ];
++  postPatch = ''
++    substituteInPlace macosx/Makefile.am --replace ibtool /usr/bin/ibtool
++  '';
++
++  nativeBuildInputs = [ autoreconfHook texinfo ];
++  buildInputs = [ libassuan libgpg-error libiconv Cocoa ];
++
++  configureFlags = [ "--enable-maintainer-mode" "--disable-ncurses" ];
+ 
+-  preBuild = ''
+-    # Only build for what we care about (also allows arm64)
+-    substituteInPlace pinentry-mac.xcodeproj/project.pbxproj \
+-      --replace "i386 x86_64 ppc" "${stdenv.targetPlatform.darwinArch}"
++  # This is required to let ibtool run.
++  sandboxProfile = ''
++    (allow process-exec
++      (literal "/usr/bin/ibtool")
++      (regex "/Xcode.app/Contents/Developer/usr/bin/ibtool")
++      (regex "/Xcode.app/Contents/Developer/usr/bin/xcodebuild")
++      (literal "/usr/libexec/PlistBuddy"))
++    (allow file-read*)
++    (deny file-read* (subpath "/usr/local") (with no-log))
++    (allow file-write* (subpath "/private/var/folders"))
+   '';
+ 
+   installPhase = ''
+     mkdir -p $out/Applications
+-    mv Products/Release/pinentry-mac.app $out/Applications
++    mv macosx/pinentry-mac.app $out/Applications
+   '';
+ 
+   passthru = {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9ff8d0d543c9..9df6e23e7c58 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9741,7 +9741,6 @@ with pkgs;
+ 
+   pinentry_mac = callPackage ../tools/security/pinentry/mac.nix {
+     inherit (darwin.apple_sdk.frameworks) Cocoa;
+-    xcbuildHook = if stdenv.targetPlatform.isAarch64 then xcbuildHook else xcbuild6Hook;
+   };
+ 
+   pinentry-bemenu = callPackage ../tools/security/pinentry-bemenu { };
