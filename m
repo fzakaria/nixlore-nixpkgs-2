@@ -1,27 +1,18 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "TeeraAskort" <TeeraAskort@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] healthchecks: init at 2.2.1
-Date: Sat, 04 Jun 2022 17:27:34 +0000
-Message-ID: <175919.rc889597087@nixpkgs.nixlore.dev>
-In-Reply-To: <175919.rc888845333@nixpkgs.nixlore.dev>
-References: <175919@nixpkgs.nixlore.dev> <175919.rc888845333@nixpkgs.nixlore.dev>
+Subject: Re: Update GDM 42.0 due to bug with multiple displays
+Date: Sat, 04 Jun 2022 17:32:34 +0000
+Message-ID: <175920.c1146656049@nixpkgs.nixlore.dev>
+In-Reply-To: <175920@nixpkgs.nixlore.dev>
+References: <175920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175919#discussion_r889597087
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175920#issuecomment-1146656049
+X-GitHub-Login: TeeraAskort
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/healthchecks.nix b/nixos/modules/services/web-apps/healthchecks.nix
-> @@ -0,0 +1,216 @@
-> [...]
-> +    systemd.services = let
-> +      defaultServiceConfig = {
-> +        WorkingDirectory = "${cfg.dataDir}";
-> +        User = "healthchecks";
-> +        Group = "healthchecks";
-> +        StateDirectory = "healthchecks";
-> +        StateDirectoryMode = "0750";
-> +        Restart = "on-failure";
-
-Right, thanks for looking it up!
+I couldn't find an specific issue, but the problem was solved upon adopting the new commit, so maybe the issue was solved when solving the nvidia problems.
+To reproduce the issue it's as simple as connecting a new display to a laptop or changing the input on the display to the computer, then it will instantly go to the login page and extensions will stop working.
+On 42 release I was monitoring every single change on other distros and when they adopted this new commits the problem stopped altogether [Commit 1](https://gitlab.gnome.org/GNOME/gdm/-/commit/dba05ca9da4200eb789a87a4493a090d2ce5d224) [Commit 2](https://gitlab.gnome.org/GNOME/gdm/-/commit/c1e1abf312cde2ffb77d0242b161c57d962b8e3f).
+Maybe I'm just wrong in identifying the issue as a GDM bug, but it pretty sure has happened to me on the latest 22.05 nixos release.
