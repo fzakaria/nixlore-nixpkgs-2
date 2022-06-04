@@ -1,15 +1,17 @@
-From: "lodi" <lodi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] persistent-evdev: init at unstable-2022-01-14
-Date: Mon, 30 May 2022 21:50:28 +0000
-Message-ID: <163226.c1141496139@nixpkgs.nixlore.dev>
-In-Reply-To: <163226@nixpkgs.nixlore.dev>
-References: <163226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xxHash: Build with cmake and allow all platforms
+Date: Sat, 04 Jun 2022 12:18:16 +0000
+Message-ID: <163279.c1146598619@nixpkgs.nixlore.dev>
+In-Reply-To: <163279@nixpkgs.nixlore.dev>
+References: <163279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163226#issuecomment-1141496139
-X-GitHub-Login: lodi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163279#issuecomment-1146598619
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @aszlig, I made your recommended changes.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/897
