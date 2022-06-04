@@ -1,98 +1,41 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/version: Require a stateVersion
-Date: Sat, 04 Jun 2022 21:38:29 +0000
-Message-ID: <176295.patch.691842f52749@nixpkgs.nixlore.dev>
-In-Reply-To: <176295@nixpkgs.nixlore.dev>
-References: <176295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] solvespace: 3.0 -> 3.1
+Date: Sat, 04 Jun 2022 21:43:44 +0000
+Message-ID: <176296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176295/commits/691842f527493a8a3440e5b29ba46a5e446a53b9
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176296
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-22.05 shows a warning for this, so we can safely remove it now. Users
-were warned.
----
- nixos/modules/misc/documentation.nix           |  4 +++-
- nixos/modules/misc/version.nix                 | 11 -----------
- nixos/modules/testing/test-instrumentation.nix |  1 -
- nixos/release.nix                              |  1 +
- 4 files changed, 4 insertions(+), 13 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
-index 251a361a580c..9ca9f5bfe137 100644
---- a/nixos/modules/misc/documentation.nix
-+++ b/nixos/modules/misc/documentation.nix
-@@ -37,6 +37,8 @@ let
-         scrubbedEval = evalModules {
-           modules = [ {
-             _module.check = false;
-+          } {
-+            config.system.stateVersion = config.system.stateVersion;
-           } ] ++ docModules.eager;
-           specialArgs = specialArgs // {
-             pkgs = scrubDerivations "pkgs" pkgs;
-@@ -81,7 +83,7 @@ let
-             --argstr pkgsLibPath "$pkgsLibPath" \
-             --argstr nixosPath "$nixosPath" \
-             --arg modules "[ $modules ]" \
--            --argstr stateVersion "${options.system.stateVersion.default}" \
-+            --argstr stateVersion "${options.system.nixos.release.default}" \
-             --argstr release "${config.system.nixos.release}" \
-             $nixosPath/lib/eval-cacheable-options.nix > $out \
-             || {
-diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
-index b3cdaf5568d4..662e86ff37a4 100644
---- a/nixos/modules/misc/version.nix
-+++ b/nixos/modules/misc/version.nix
-@@ -89,8 +89,6 @@ in
- 
-     stateVersion = mkOption {
-       type = types.str;
--      default = cfg.release;
--      defaultText = literalExpression "config.${opt.release}";
-       description = lib.mdDoc ''
-         Every once in a while, a new NixOS release may change
-         configuration defaults in a way incompatible with stateful
-@@ -148,15 +146,6 @@ in
- 
-       "os-release".text = attrsToText osReleaseContents;
-     };
--
--    # We have to use `warnings` because when warning in the default of the option
--    # the warning would also be shown when building the manual since the manual
--    # has to evaluate the default.
--    #
--    # TODO Remove this and drop the default of the option so people are forced to set it.
--    # Doing this also means fixing the comment in nixos/modules/testing/test-instrumentation.nix
--    warnings = lib.optional (options.system.stateVersion.highestPrio == (lib.mkOptionDefault { }).priority)
--      "system.stateVersion is not set, defaulting to ${config.system.stateVersion}. Read why this matters on https://nixos.org/manual/nixos/stable/options.html#opt-system.stateVersion.";
-   };
- 
-   # uses version info nixpkgs, which requires a full nixpkgs path
-diff --git a/nixos/modules/testing/test-instrumentation.nix b/nixos/modules/testing/test-instrumentation.nix
-index 4ab2578eb81e..ea42c5d569d1 100644
---- a/nixos/modules/testing/test-instrumentation.nix
-+++ b/nixos/modules/testing/test-instrumentation.nix
-@@ -130,7 +130,6 @@ in
-     # to reduce the closure size required for the tests.
-     services.qemuGuest.package = pkgs.qemu_test.ga;
- 
--    # Squelch warning about unset system.stateVersion
-     system.stateVersion = lib.mkDefault lib.trivial.release;
-   };
- 
-diff --git a/nixos/release.nix b/nixos/release.nix
-index f70b02c4292b..207f40796b31 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -47,6 +47,7 @@ let
-   versionModule =
-     { system.nixos.versionSuffix = versionSuffix;
-       system.nixos.revision = nixpkgs.rev or nixpkgs.shortRev;
-+      system.stateVersion = version;
-     };
- 
-   makeModules = module: rest: [ configuration versionModule module rest ];
+https://github.com/solvespace/solvespace/blob/master/CHANGELOG.md#31
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176296
+base-commit: c089d34c5700c5666d9644ae22c60af6b78a6cf2
