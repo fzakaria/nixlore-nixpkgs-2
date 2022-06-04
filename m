@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] gitlab: 15.0.0 -> 15.0.1
-Date: Sat, 04 Jun 2022 11:02:37 +0000
-Message-ID: <176223.merged.1654340557@nixpkgs.nixlore.dev>
-In-Reply-To: <176223@nixpkgs.nixlore.dev>
-References: <176223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pykwb: init at 0.0.10
+Date: Sat, 04 Jun 2022 11:03:12 +0000
+Message-ID: <176210.c1146588650@nixpkgs.nixlore.dev>
+In-Reply-To: <176210@nixpkgs.nixlore.dev>
+References: <176210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176223
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176210#issuecomment-1146588650
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 122449b028050c2ed00a6e5089c9d855fa9d6ccd.
+Result of `nixpkgs-review pr 176210` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.pykwb
+- python39Packages.pykwb
