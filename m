@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] swaysettings: init at 0.3.0
-Date: Sat, 04 Jun 2022 16:19:09 +0000
-Message-ID: <175197.rc889586966@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jun 2022 16:20:44 +0000
+Message-ID: <175197.rc889588649@nixpkgs.nixlore.dev>
 In-Reply-To: <175197.r995929295@nixpkgs.nixlore.dev>
 References: <175197@nixpkgs.nixlore.dev> <175197.r995929295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175197#discussion_r889586966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175197#discussion_r889588649
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,10 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,75 @@
 > +{
 > +  pkgs,
+> +  meson,
+
+Commas come before the arguments, nor after them.
 
 ```suggestion
-{ lib
-, stdenv
+  , meson
 ```
-
-No one puts the whole `pkgs` on the scope. Instead, the packages eventually needed are listed on the input set.
