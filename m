@@ -1,21 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] healthchecks: init at 2.2.1
-Date: Sat, 04 Jun 2022 17:39:31 +0000
-Message-ID: <175919.c1146657050@nixpkgs.nixlore.dev>
-In-Reply-To: <175919@nixpkgs.nixlore.dev>
-References: <175919@nixpkgs.nixlore.dev>
+Subject: Re: RNDC does not work for bind+dhcpd setups on NixOS 22.05
+Date: Sat, 04 Jun 2022 17:52:30 +0000
+Message-ID: <175624.c1146658968@nixpkgs.nixlore.dev>
+In-Reply-To: <175624@nixpkgs.nixlore.dev>
+References: <175624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175919#issuecomment-1146657050
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175624#issuecomment-1146658968
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks, I adapted my files, but it seems like it's not yet consistent across nixpkgs?
+> `services.systemd.dhcpd6.bindReadOnlyPaths = [ "/etc/bind/rndc.key" ];`
 
-In theory it should be. Scripts use 4 spaces, though.
+Yes. I was hoping this would be enough, but it looks like BindReadOnlyPaths preserves the file permissions of the source file.
 
-> I think that's a default? pythonImportsCheckPhase seems to be run for all packages in my builds.
+https://github.com/NixOS/nixpkgs/pull/176274
 
-It is run but you need to supply it with the module name to import. We couldn't automate that since it often differs from pname.
+All this does is expose rndc.key as a read-only bind mount with the same file permissions as before. the bind user will not have access to it.
+
+```
+[root@router:~]# nsenter --target $(pidof dhcpd4) --mount /bin/sh
+sh-5.1# echo "" >> /etc/bind/rndc.key
+sh: /etc/bind/rndc.key: Read-only file system
+sh-5.1# ls -l /etc/bind/rndc.key
+-rw------- 1 named root 100 Jun 4 17:29 /etc/bind/rndc.key
+```
+
+We'll need to find another way to make this work. Ideally, something that doesn't involve changing the permissions of the file itself.
+
+EDIT: adding "CAP_DAC_READ_SEARCH" as you suggested will work, but this will also give bind unrestricted read access to everything.
