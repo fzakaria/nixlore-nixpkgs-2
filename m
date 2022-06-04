@@ -1,15 +1,29 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: add bullets-vim
-Date: Wed, 01 Jun 2022 19:32:26 +0000
-Message-ID: <157433.merged.1654111946@nixpkgs.nixlore.dev>
-In-Reply-To: <157433@nixpkgs.nixlore.dev>
-References: <157433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.asf_search: init at 3.0.6
+Date: Sat, 04 Jun 2022 17:42:00 +0000
+Message-ID: <157504.rc889598292@nixpkgs.nixlore.dev>
+In-Reply-To: <157504.patch.d44e826f05a6@nixpkgs.nixlore.dev>
+References: <157504@nixpkgs.nixlore.dev> <157504.patch.d44e826f05a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157433
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157504#discussion_r889598292
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f95ef7bdf768800b4ddea60be2f31381f707e33.
+> diff --git a/pkgs/development/python-modules/asf-search/default.nix b/pkgs/development/python-modules/asf-search/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +
+> +buildPythonPackage rec {
+> +  pname = "asf_search";
+> +  version = "3.0.6";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "asfadmin";
+> +    repo = "Discovery-${pname}";
+
+```suggestion
+    repo = "Discovery-asf_search";
+```
