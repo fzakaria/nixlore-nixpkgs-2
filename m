@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-22.05] Revert "xorg.xorgserver: 1.20.13 -> 21.1.3"
-Date: Sat, 04 Jun 2022 11:42:09 +0000
-Message-ID: <175320.merged.1654342929@nixpkgs.nixlore.dev>
-In-Reply-To: <175320@nixpkgs.nixlore.dev>
-References: <175320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] partitionmanager: Wrap once
+Date: Sat, 04 Jun 2022 11:54:02 +0000
+Message-ID: <175380.c1146594861@nixpkgs.nixlore.dev>
+In-Reply-To: <175380@nixpkgs.nixlore.dev>
+References: <175380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175320
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175380#issuecomment-1146594861
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-22.05 as a18fa2eb5ac99a691619fe60db41e339634c464c.
+Anyone happy to merge this?
