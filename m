@@ -1,28 +1,30 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/plasma5: add a few extra things by default
-Date: Sat, 04 Jun 2022 17:55:18 +0000
-Message-ID: <175738.rc889599548@nixpkgs.nixlore.dev>
-In-Reply-To: <175738.rc889271042@nixpkgs.nixlore.dev>
-References: <175738@nixpkgs.nixlore.dev> <175738.rc889271042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] healthchecks: init at 2.2.1
+Date: Sat, 04 Jun 2022 17:59:15 +0000
+Message-ID: <175919.rc889599924@nixpkgs.nixlore.dev>
+In-Reply-To: <175919.patch.12d45dc3131d@nixpkgs.nixlore.dev>
+References: <175919@nixpkgs.nixlore.dev> <175919.patch.12d45dc3131d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175738#discussion_r889599548
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175919#discussion_r889599924
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-> @@ -476,6 +477,12 @@ in
+> diff --git a/pkgs/servers/web-apps/healthchecks/default.nix b/pkgs/servers/web-apps/healthchecks/default.nix
+> @@ -0,0 +1,75 @@
 > [...]
->            gwenview
->            okular
+> +  '';
 > +
-> +          # For kinfocenter
-> +          pkgs.glxinfo
-> +          pkgs.pciutils
-> +          pkgs.vulkan-tools
-> +          pkgs.xorg.xdpyinfo
+> +  installPhase = ''
+> +    mkdir -p $out/opt/healthchecks
+> +    cp -r . $out/opt/healthchecks
+> +    chmod +x $out/opt/healthchecks/manage.py
+> +    cp ${localSettings} $out/opt/healthchecks/hc/local_settings.py
+> +    makeWrapper $out/opt/healthchecks/manage.py $out/bin/healthchecks \
 
-Do I do it in this PR or in another PR?
-EDIT: I chose another PR, #178883.
+```suggestion
+    makeWrapper $out/opt/healthchecks/manage.py $out/bin/healthchecks-manage \
+```
+nextcloud does something similar. or healthchecks-manage.py
