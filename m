@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "PAI5REECHO" <PAI5REECHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poetry: don't use poetry2nix
-Date: Sat, 04 Jun 2022 23:31:31 +0000
-Message-ID: <176310.c1146702535@nixpkgs.nixlore.dev>
-In-Reply-To: <176310@nixpkgs.nixlore.dev>
-References: <176310@nixpkgs.nixlore.dev>
+Subject: expose services.restic.package option for restic backup module
+Date: Sat, 04 Jun 2022 23:33:32 +0000
+Message-ID: <176314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176310#issuecomment-1146702535
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176314
+X-GitHub-Login: PAI5REECHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adisbladis I only opened this because I got no reaction in #176268 and this would solve the problem.
+### Describe the bug
+I'd like to be able to customize the package in the `restic` backup service with some shell script wrappers. Can we get a `services.restic.package` option to compliment the current `services.restic.server.package`?
+
+### Notify maintainers
+@mbrgm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/176314
