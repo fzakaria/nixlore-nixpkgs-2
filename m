@@ -1,51 +1,38 @@
-From: "pgarrison" <pgarrison@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zoom-us does not scale window properly (sway)
-Date: Sat, 04 Jun 2022 10:11:37 +0000
-Message-ID: <176218@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/15] haskellPackages: update stackage and hackage
+Date: Sat, 04 Jun 2022 10:14:09 +0000
+Message-ID: <176219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176218
-X-GitHub-Login: pgarrison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176219
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-On sway, Zoom windows are scaled so that the controls are offscreen, making the application unusable. See screenshots below.
+### This Merge
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `$ NIXPKGS_ALLOW_UNFREE=1 nix-shell -p zoom-us pulseaudio-ctl --run zoom-us`
+This PR is the regular merge of the `haskell-updates` branch into `master`.
 
-### Expected behavior
-The application should fit inside its window
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
 
-### Screenshots
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
 
-![06-04-2022_02-34-40](https://user-images.githubusercontent.com/5379348/171994718-bce5ddab-cd52-4279-a467-e0f81182a087.jpg)
-![06-04-2022_02-34-26](https://user-images.githubusercontent.com/5379348/171994720-69d6da84-0193-43db-93d0-ddc0ff39661b.jpg)
+### haskellPackages Workflow Summary
 
-### Additional context
-[Full log here](https://gist.github.com/pgarrison/5fd7831fd14e4c38afd53d2419448e31)
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
 
-For my hidpi screen I usually run at 1.5x scale, but the problem persists even at 1x scale (`wlr-randr --output eDP-1 --scale 1`). 
-
-Enabling `xwayland` does not change the behavior
-
-### Notify maintainers
-@danbst @tadfisher @doronbehar 
-
-### Metadata
-
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.43, NixOS, 22.11 (Raccoon), 22.11.20220603.236cc29`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/176218
+
+This is the follow-up to #173800. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176219
+base-commit: 55cadbcfa313f4e160fbcf0fa751a6dc4e95e205
