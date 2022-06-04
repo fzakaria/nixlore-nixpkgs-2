@@ -1,15 +1,17 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discordchatexporter-cli: 2.34 -> 2.34.1
-Date: Sat, 04 Jun 2022 13:09:15 +0000
-Message-ID: <175882.merged.1654348155@nixpkgs.nixlore.dev>
-In-Reply-To: <175882@nixpkgs.nixlore.dev>
-References: <175882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatterino2: add missing icon
+Date: Sat, 04 Jun 2022 14:52:46 +0000
+Message-ID: <176005.c1146627739@nixpkgs.nixlore.dev>
+In-Reply-To: <176005@nixpkgs.nixlore.dev>
+References: <176005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175882
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176005#issuecomment-1146627739
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 179039488e2c8c31b7c6567c57bc78e0fea39777.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/898
