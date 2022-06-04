@@ -1,22 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: set `sourceProvenance` for packages containing downloaded jars
-Date: Sat, 04 Jun 2022 20:40:41 +0000
-Message-ID: <176278.rc889613436@nixpkgs.nixlore.dev>
-In-Reply-To: <176278.rc889606680@nixpkgs.nixlore.dev>
-References: <176278@nixpkgs.nixlore.dev> <176278.rc889606680@nixpkgs.nixlore.dev>
+Subject: Re: Kodi's urllib3 might be vulnerable to CVE-2021-33503
+Date: Sat, 04 Jun 2022 20:45:50 +0000
+Message-ID: <176270.c1146683395@nixpkgs.nixlore.dev>
+In-Reply-To: <176270@nixpkgs.nixlore.dev>
+References: <176270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176278#discussion_r889613436
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176270#issuecomment-1146683395
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
-> @@ -108,6 +108,7 @@ rec {
->      meta = with lib; {
->        homepage = "https://github.com/tobiasmelcher/EclipseAceJump";
->        description = "Provides fast jumps to text based on initial letter";
-> +      sourceProvenance = with sourceTypes; [ binaryBytecode ];
+> That's the problem with such tooling. You only get security updates after upstream notices them, if ever.
 
-I think some people might find that to be surprising behaviour.
+I guess I'm just spoiled by our (nixpkgs) tooling because all this comment made me think is that upstream could really benefit from using this type of tooling too 😉
