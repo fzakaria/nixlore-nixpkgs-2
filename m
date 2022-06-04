@@ -1,15 +1,19 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlab: 3.3.2 -> 4.0.0
-Date: Sat, 04 Jun 2022 12:53:47 +0000
-Message-ID: <175752.c1146603775@nixpkgs.nixlore.dev>
-In-Reply-To: <175752@nixpkgs.nixlore.dev>
-References: <175752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discordchatexporter-cli: 2.34 -> 2.34.1
+Date: Sat, 04 Jun 2022 13:09:10 +0000
+Message-ID: <175882.c1146606778@nixpkgs.nixlore.dev>
+In-Reply-To: <175882@nixpkgs.nixlore.dev>
+References: <175882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175752#issuecomment-1146603775
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175882#issuecomment-1146606778
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I pushed a fix here! https://github.com/NixOS/nixpkgs/pull/176240
+Result of `nixpkgs-review pr 175882` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- discordchatexporter-cli
