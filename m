@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.tmb: 0.1.3 -> 0.1.5
-Date: Sat, 04 Jun 2022 15:32:11 +0000
-Message-ID: <176256.c1146635635@nixpkgs.nixlore.dev>
-In-Reply-To: <176256@nixpkgs.nixlore.dev>
-References: <176256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docker-compose: default to v2
+Date: Sat, 04 Jun 2022 15:45:13 +0000
+Message-ID: <176217.r995906143@nixpkgs.nixlore.dev>
+In-Reply-To: <176217@nixpkgs.nixlore.dev>
+References: <176217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176256#issuecomment-1146635635
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176217#pullrequestreview-995906143
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 176256` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.tmb
-- python39Packages.tmb
+LGTM only an alias for docker-compose_2 is missing
