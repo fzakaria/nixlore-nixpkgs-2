@@ -1,21 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.skytemple-dtef: 1.1.4 -> 1.1.5
-Date: Sat, 04 Jun 2022 08:35:20 +0000
-Message-ID: <176198.c1146568631@nixpkgs.nixlore.dev>
-In-Reply-To: <176198@nixpkgs.nixlore.dev>
-References: <176198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.sagemaker: 2.91.1 -> 2.93.0
+Date: Sat, 04 Jun 2022 08:35:23 +0000
+Message-ID: <176148.r995785917@nixpkgs.nixlore.dev>
+In-Reply-To: <176148@nixpkgs.nixlore.dev>
+References: <176148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176198#issuecomment-1146568631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176148#pullrequestreview-995785917
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 176198` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+Change looks good to me.
 
-- python310Packages.skytemple-dtef
-- python39Packages.skytemple-dtef
-- skytemple
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
