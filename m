@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjfx11, openjfx15: add -fcommon workaround
-Date: Sat, 04 Jun 2022 13:31:57 +0000
-Message-ID: <176100.merged.1654349517@nixpkgs.nixlore.dev>
-In-Reply-To: <176100@nixpkgs.nixlore.dev>
-References: <176100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.elementary-camera: 6.0.3 -> 6.1.0
+Date: Sat, 04 Jun 2022 13:32:49 +0000
+Message-ID: <176179.c1146612669@nixpkgs.nixlore.dev>
+In-Reply-To: <176179@nixpkgs.nixlore.dev>
+References: <176179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176100
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176179#issuecomment-1146612669
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9efa2f4e8b0d825b8f5478692ef15a1d6e0bf1ad.
+I am not sure about [this issue (maybe regression)](https://github.com/elementary/camera/issues?q=Webcams+with+high+resolution+but+low+framerate+modes+choose+too-high+default+resolution+with+no+way+to+change+it) so I decided not to backport this too fast.
