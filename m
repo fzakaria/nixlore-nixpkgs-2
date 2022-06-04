@@ -1,20 +1,31 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Smaug123" <patrick+github@patrickstevens.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] dotnet: mark dotnet unbroken on Darwin
-Date: Sat, 04 Jun 2022 18:50:18 +0000
-Message-ID: <176277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Mark dotnet unbroken
+Date: Sat, 04 Jun 2022 18:50:19 +0000
+Message-ID: <176277.patch.e0b17fd48c44@nixpkgs.nixlore.dev>
+In-Reply-To: <176277@nixpkgs.nixlore.dev>
+References: <176277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176277/commits/e0b17fd48c44aa89f5e874389fe602d95cff2cc7
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #176000.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 699fe4c869890707ba7fb881a15e99555d9c4e79)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176277
-base-commit: d9794b04bffb468b886c553557489977ae5f4c65
+ pkgs/development/compilers/dotnet/build-dotnet.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
+index 7f93a0562a4e..e16049e8594b 100644
+--- a/pkgs/development/compilers/dotnet/build-dotnet.nix
++++ b/pkgs/development/compilers/dotnet/build-dotnet.nix
+@@ -86,7 +86,6 @@ in stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
+     description = builtins.getAttr type descriptions;
+     homepage = "https://dotnet.github.io/";
+     license = licenses.mit;
