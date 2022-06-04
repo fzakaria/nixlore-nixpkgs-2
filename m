@@ -1,67 +1,15 @@
-From: "lunacd" <lunacd@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: iBus does not work in Discord on 22.05
-Date: Sat, 04 Jun 2022 05:24:45 +0000
-Message-ID: <176188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haste-server: 68f6fe2b96ad02e21645480448113954bc87e1f5 -> 9e921d59098c1093050201942f71d357fa89ffee
+Date: Sat, 04 Jun 2022 05:31:34 +0000
+Message-ID: <176187.merged.1654320694@nixpkgs.nixlore.dev>
+In-Reply-To: <176187@nixpkgs.nixlore.dev>
+References: <176187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176188
-X-GitHub-Login: lunacd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176187
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-iBus does not work in Discord on 22.05. Works fine for GNOME native text entries.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-Install Discord and iBus. Try to use iBus in Discord and nautilus (and everything else).
-
-### Expected behavior
-iBus works in everything.
-
-### Additional context
-Relevant parts of `configuration.nix`.
-```
-{
-  i18n.defaultLocale = "en_US.UTF-8";
-  i18n.inputMethod = {
-    enabled = "ibus";
-    ibus.engines = with pkgs.ibus-engines; [ libpinyin ];
-  };
-
-  fonts.fonts = with pkgs; [
-    noto-fonts
-    noto-fonts-cjk-sans
-    noto-fonts-cjk-serif
-  ];
-
-  environment.systemPackages = with pkgs; [
-    discord
-  ];
-
-  system.stateVersion = "22.05";
-}
-```
-Might be related: https://github.com/NixOS/nixpkgs/issues/37853 and https://github.com/NixOS/nixpkgs/issues/175802.
-
-### Notify maintainers
-@ldesgoui @MP2E @devins2518 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.43, NixOS, 22.05 (Quokka), 22.05.379.08950a6e29c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(haowenl): `""`
- - channels(root): `"nixos-22.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/176188
+Merged into master as 2077b0d4e9c1e26fd500b28a6e5f748cda424ebf.
