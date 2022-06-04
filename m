@@ -1,15 +1,20 @@
-From: "wh0" <wh0@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mailcap hash change infinite recursion
-Date: Sat, 04 Jun 2022 21:17:58 +0000
-Message-ID: <176286.c1146686865@nixpkgs.nixlore.dev>
-In-Reply-To: <176286@nixpkgs.nixlore.dev>
-References: <176286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.secp256k1: cleanup
+Date: Sat, 04 Jun 2022 21:22:20 +0000
+Message-ID: <176269.c1146687295@nixpkgs.nixlore.dev>
+In-Reply-To: <176269@nixpkgs.nixlore.dev>
+References: <176269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176286#issuecomment-1146686865
-X-GitHub-Login: wh0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176269#issuecomment-1146687295
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs unstable and nixos 22.05
+Result of `nixpkgs-review pr 176269` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.secp256k1
+- python39Packages.secp256k1
