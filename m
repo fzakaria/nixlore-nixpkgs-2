@@ -1,40 +1,15 @@
-From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 5.44.1 -> 5.45.0
-Date: Sat, 04 Jun 2022 00:10:56 +0000
-Message-ID: <176165.patch.1a931f6eca15@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 5.44.1 -> 5.45.0
+Date: Sat, 04 Jun 2022 00:13:34 +0000
+Message-ID: <176165.c1146472357@nixpkgs.nixlore.dev>
 In-Reply-To: <176165@nixpkgs.nixlore.dev>
 References: <176165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176165/commits/1a931f6eca1503bcd5ce8340850a7879f9155abd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176165#issuecomment-1146472357
 X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 972a427c1753..3133ec9dde1d 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -24,7 +24,7 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "5.44.1"; # Please backport all updates to the stable channel.
-+  version = "5.45.0"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -34,7 +34,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "sha256-r9jCN8amX4ipv8V+i2j1CkZRJXun17EFi3wr8yMfXgQ=";
-+    sha256 = "sha256-RqzFUE43wbz8Hw7hXxqqX9iEatjIHe0SbHD1+ieIR34=";
-   };
- 
-   nativeBuildInputs = [
+quick question: we only support one release at a time, right? or should I also backport these to 21.11?
