@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.r2pipe: 1.6.5 -> 1.7.0
-Date: Sat, 04 Jun 2022 08:59:22 +0000
-Message-ID: <176205.merged.1654333162@nixpkgs.nixlore.dev>
-In-Reply-To: <176205@nixpkgs.nixlore.dev>
-References: <176205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nbb
+Date: Sat, 04 Jun 2022 09:04:54 +0000
+Message-ID: <176135.c1146572579@nixpkgs.nixlore.dev>
+In-Reply-To: <176135@nixpkgs.nixlore.dev>
+References: <176135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176205
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176135#issuecomment-1146572579
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 347bc72f80507d54c6c70fe370a9b3d98b36538b.
+Why was this closed?
