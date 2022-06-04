@@ -1,25 +1,30 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages.alsa, ocamlPackages.gstreamer, ocamlPackages.portaudio, ocamlPackages.pulseaudio: init
-Date: Sat, 04 Jun 2022 21:27:21 +0000
-Message-ID: <176142.rc889617388@nixpkgs.nixlore.dev>
-In-Reply-To: <176142.rc889495297@nixpkgs.nixlore.dev>
-References: <176142@nixpkgs.nixlore.dev> <176142.rc889495297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages.dtools, ocamlPackages.duppy, ocamlPackages.lo, ocamlPackages.magic: init
+Date: Sat, 04 Jun 2022 21:30:58 +0000
+Message-ID: <176149.rc889617652@nixpkgs.nixlore.dev>
+In-Reply-To: <176149.patch.8c632e4223f8@nixpkgs.nixlore.dev>
+References: <176149@nixpkgs.nixlore.dev> <176149.patch.8c632e4223f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176142#discussion_r889617388
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176149#discussion_r889617652
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/alsa/default.nix b/pkgs/development/ocaml-modules/alsa/default.nix
-> @@ -0,0 +1,25 @@
-> +{ lib, buildDunePackage, fetchFromGitHub, dune-configurator, alsa-lib }:
+> diff --git a/pkgs/development/ocaml-modules/magic/default.nix b/pkgs/development/ocaml-modules/magic/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
 > +
-> +buildDunePackage rec {
-> +  pname = "alsa";
-> +  version = "0.3.0";
+> +  nativeBuildInputs = [ which ];
+> +  buildInputs = [ ocaml findlib ];
+> +  propagatedBuildInputs = [ file ];
 > +
-> +  minimumOCamlVersion = "4.02";
+> +  meta = with lib; {
+> +    homepage = "https://github.com/savonet/ocaml-magic";
+> +    description = "https://github.com/Chris00/ocaml-magic";
 
-Done
+```suggestion
+    homepage = "https://github.com/Chris00/ocaml-magic";
+    description = "Bindings for libmagic";
+```
