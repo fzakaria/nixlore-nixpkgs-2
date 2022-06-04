@@ -1,41 +1,66 @@
-From: "jmgilman" <jmgilman@users.noreply.github.com>
+From: "Joshua Gilman" <joshuagilman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mdbook-admonish: init at 1.6.0
-Date: Sat, 04 Jun 2022 00:13:51 +0000
-Message-ID: <176166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mdbook-admonish: init at 1.6.0
+Date: Sat, 04 Jun 2022 00:13:52 +0000
+Message-ID: <176166.patch.23be58ef4c77@nixpkgs.nixlore.dev>
+In-Reply-To: <176166@nixpkgs.nixlore.dev>
+References: <176166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176166/commits/23be58ef4c77cf4ff567de3fcd0361930610630f
 X-GitHub-Login: jmgilman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+fix: removes trailing period in package description
 
-Adds the [mdbook-admonish](https://github.com/tommilligan/mdbook-admonish) plugin for [mdbook](https://github.com/rust-lang/mdBook). This plugin adds material styled admonitions to documentation generated with mdbook.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+mdbook-admonish: init at 1.6.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176166
-base-commit: f5bd5bb0c95dda2f9e7e6d325705da1748bf65df
+ pkgs/tools/text/mdbook-admonish/default.nix | 22 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  4 ++++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/tools/text/mdbook-admonish/default.nix
+
+diff --git a/pkgs/tools/text/mdbook-admonish/default.nix b/pkgs/tools/text/mdbook-admonish/default.nix
+new file mode 100644
+index 000000000000..c72f7454b2bf
+--- /dev/null
++++ b/pkgs/tools/text/mdbook-admonish/default.nix
+@@ -0,0 +1,22 @@
++{ lib, stdenv, fetchCrate, rustPlatform, CoreServices }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "mdbook-admonish";
++  version = "1.6.0";
++
++  src = fetchCrate {
++    inherit pname version;
++    sha256 = "sha256-GH4T7arBabm+DXIJa3seP6L13DBleoNqYwzxhoCZJgI=";
++  };
++
++  cargoSha256 = "sha256-v0usxkGWs/qzUPU6ZwtTpUD7hXdSBZGYQifMZnr7sfI=";
++
++  buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
++
++  meta = with lib; {
++    description = "A preprocessor for mdbook to add Material Design admonishments";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jmgilman ];
++    homepage = "https://github.com/tommilligan/mdbook-admonish";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d4017a751e04..868775e5a194 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7733,6 +7733,10 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+   };
+ 
++  mdbook-admonish = callPackage ../tools/text/mdbook-admonish {
++    inherit (darwin.apple_sdk.frameworks) CoreServices;
++  };
++
+   mdcat = callPackage ../tools/text/mdcat {
+     inherit (darwin.apple_sdk.frameworks) Security;
+     inherit (python3Packages) ansi2html;
