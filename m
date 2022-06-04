@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.messagebird: init at 2.1.0
-Date: Sat, 04 Jun 2022 10:55:03 +0000
-Message-ID: <176214.merged.1654340103@nixpkgs.nixlore.dev>
-In-Reply-To: <176214@nixpkgs.nixlore.dev>
-References: <176214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pymailgunner: init at 1.5
+Date: Sat, 04 Jun 2022 10:55:06 +0000
+Message-ID: <176211.c1146587668@nixpkgs.nixlore.dev>
+In-Reply-To: <176211@nixpkgs.nixlore.dev>
+References: <176211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176214
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176211#issuecomment-1146587668
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db26cd5e07add5486aa47b9aa98807fdbb3ac76d.
+Result of `nixpkgs-review pr 176211` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant-component-tests.mailgun
+- python310Packages.pymailgunner
+- python39Packages.pymailgunner
