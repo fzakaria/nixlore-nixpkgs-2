@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] panoply: init at 5.0.6
-Date: Fri, 03 Jun 2022 12:10:28 +0000
-Message-ID: <174758.merged.1654258228@nixpkgs.nixlore.dev>
-In-Reply-To: <174758@nixpkgs.nixlore.dev>
-References: <174758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arm-trusted-firmware: set unfree only if hdcp.bin is used; otherwise delete it before building
+Date: Sat, 04 Jun 2022 07:34:58 +0000
+Message-ID: <174691.r995781938@nixpkgs.nixlore.dev>
+In-Reply-To: <174691@nixpkgs.nixlore.dev>
+References: <174691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174758
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174691#pullrequestreview-995781938
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6b16431e14b6b9ab909eea254066f63711d6777.
+Approved.
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
