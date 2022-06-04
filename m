@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet: mark dotnet unbroken on Darwin
-Date: Sat, 04 Jun 2022 11:40:59 +0000
-Message-ID: <176000.c1146593279@nixpkgs.nixlore.dev>
-In-Reply-To: <176000@nixpkgs.nixlore.dev>
-References: <176000@nixpkgs.nixlore.dev>
+Subject: Re: Update GDM 42.0 due to bug with multiple displays
+Date: Sat, 04 Jun 2022 11:42:33 +0000
+Message-ID: <175920.c1146593486@nixpkgs.nixlore.dev>
+In-Reply-To: <175920@nixpkgs.nixlore.dev>
+References: <175920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176000#issuecomment-1146593279
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175920#issuecomment-1146593486
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I looked into that approach briefly, but I couldn’t find that table already packaged and available in nixpkgs. However, I didn’t try downloading or building it. I try that. I assume it should be a separate PR since sandboxing isn’t the default for Darwin, and it could involve other changes.
+I cannot reproduce this myself or find a relevant upstream issue. Could you link to something that details the problems? I only see commits mentioning disabling wayland under some specific circumstances.
