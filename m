@@ -1,16 +1,24 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: filebeat: missing modules
-Date: Fri, 03 Jun 2022 22:13:08 +0000
-Message-ID: <168067.c1146404561@nixpkgs.nixlore.dev>
-In-Reply-To: <168067@nixpkgs.nixlore.dev>
-References: <168067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] go1.16: remove
+Date: Sat, 04 Jun 2022 14:44:20 +0000
+Message-ID: <168480.rc889553139@nixpkgs.nixlore.dev>
+In-Reply-To: <168480.patch.caa2b2ee685f@nixpkgs.nixlore.dev>
+References: <168480@nixpkgs.nixlore.dev> <168480.patch.caa2b2ee685f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168067#issuecomment-1146404561
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168480#discussion_r889553139
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just want to say I didn't close this. If you put fix issue_number in the body of a PR, it will automatically close the related issue when the PR is merged. Just to let you know for next time.
-Thank you for investigating this!
+> diff --git a/pkgs/tools/filesystems/goofys/default.nix b/pkgs/tools/filesystems/goofys/default.nix
+> @@ -30,7 +30,8 @@ buildGoModule {
+>      description = "A high-performance, POSIX-ish Amazon S3 file system written in Go.";
+>      license = [ lib.licenses.mit ];
+>      maintainers = [ lib.maintainers.adisbladis ];
+> -    broken = stdenv.isDarwin; # needs to update gopsutil to at least v3.21.3 to include https://github.com/shirou/gopsutil/pull/1042
+> +    # does not build with go 1.17
+> +    broken = true;
+
+ping @adisbladis , I don't think you've been notified?
