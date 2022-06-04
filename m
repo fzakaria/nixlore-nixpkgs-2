@@ -1,52 +1,29 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jansson: 2.13.1 -> 2.14
-Date: Sat, 04 Jun 2022 22:11:26 +0000
-Message-ID: <176302.patch.9ac2a6f06470@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] jansson: add marsam to maintainers
+Date: Sat, 04 Jun 2022 22:11:27 +0000
+Message-ID: <176302.patch.2b6596c426cf@nixpkgs.nixlore.dev>
 In-Reply-To: <176302@nixpkgs.nixlore.dev>
 References: <176302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176302/commits/9ac2a6f064700a75dbd674b2706a22fe00f95c78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176302/commits/2b6596c426cf3c3e0bf4b588571bfc8b74c93f33
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/akheron/jansson/raw/v2.14/CHANGES
 ---
- pkgs/development/libraries/jansson/default.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/jansson/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/libraries/jansson/default.nix b/pkgs/development/libraries/jansson/default.nix
-index 21a697f1e3ab..04921e5d0a50 100644
+index 04921e5d0a50..44d48329fad0 100644
 --- a/pkgs/development/libraries/jansson/default.nix
 +++ b/pkgs/development/libraries/jansson/default.nix
-@@ -1,17 +1,22 @@
--{lib, stdenv, fetchurl}:
-+{ lib, stdenv, fetchFromGitHub, cmake }:
- 
- stdenv.mkDerivation rec {
-   pname = "jansson";
--  version = "2.13.1";
-+  version = "2.14";
- 
--  src = fetchurl {
--    url = "https://digip.org/jansson/releases/${pname}-${version}.tar.gz";
--    sha256 = "0ks7gbs0j8p4dmmi2sq129mxy5gfg0z6220i1jk020mi2zd7gwzl";
-+  src = fetchFromGitHub {
-+    owner = "akheron";
-+    repo = "jansson";
-+    rev = "v${version}";
-+    sha256 = "sha256-FQgy2+g3AyRVJeniqPQj0KNeHgPdza2pmEIXqSyYry4=";
-   };
- 
-+  nativeBuildInputs = [ cmake ];
-+
-   meta = with lib; {
--    homepage = "http://www.digip.org/jansson/";
-+    homepage = "https://github.com/akheron/jansson";
-     description = "C library for encoding, decoding and manipulating JSON data";
-+    changelog = "https://github.com/akheron/jansson/raw/v${version}/CHANGES";
+@@ -19,5 +19,6 @@ stdenv.mkDerivation rec {
+     changelog = "https://github.com/akheron/jansson/raw/v${version}/CHANGES";
      license = licenses.mit;
      platforms = platforms.all;
++    maintainers = [ maintainers.marsam ];
    };
+ }
