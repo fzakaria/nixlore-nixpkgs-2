@@ -1,15 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poetry2nix: 1.29.1 -> 1.30.0
-Date: Sat, 04 Jun 2022 23:38:21 +0000
-Message-ID: <176313.c1146703337@nixpkgs.nixlore.dev>
-In-Reply-To: <176313@nixpkgs.nixlore.dev>
-References: <176313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tgswitch: use buildGoModule
+Date: Sat, 04 Jun 2022 23:40:09 +0000
+Message-ID: <176244.rc889626618@nixpkgs.nixlore.dev>
+In-Reply-To: <176244.rc889565773@nixpkgs.nixlore.dev>
+References: <176244@nixpkgs.nixlore.dev> <176244.rc889565773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176313#issuecomment-1146703337
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176244#discussion_r889626618
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How does this solve the problem of having to manually scout for vulnerable packages in all `poetry.lock` files included in Nixpkgs?
+> diff --git a/pkgs/applications/networking/cluster/tgswitch/default.nix b/pkgs/applications/networking/cluster/tgswitch/default.nix
+> @@ -10,7 +10,11 @@ buildGoPackage rec {
+>      sha256 = "sha256-6hErfI7LEJFgOoJR8IF9jTSBwqbQYeGiwdeJShqxVQ0=";
+>    };
+>  
+> -  goPackagePath = "github.com/warrensbox/tgswitch";
+> +  vendorSha256 = null;
+> +
+> +  ldflags = [ "-s" "-w" ];
+
+These are common flags used in nixpkgs for smaller binary size. See https://pkg.go.dev/cmd/link.
