@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vbrandl" <vbrandl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.messagebird: init at 2.1.0
-Date: Sat, 04 Jun 2022 09:51:22 +0000
-Message-ID: <176214.c1146580048@nixpkgs.nixlore.dev>
-In-Reply-To: <176214@nixpkgs.nixlore.dev>
-References: <176214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psst: 2022-01-25 -> 2022-05-19 and fix build
+Date: Sat, 04 Jun 2022 09:56:59 +0000
+Message-ID: <176213.r995790897@nixpkgs.nixlore.dev>
+In-Reply-To: <176213@nixpkgs.nixlore.dev>
+References: <176213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176214#issuecomment-1146580048
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176213#pullrequestreview-995790897
+X-GitHub-Login: vbrandl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 176214` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Lgtm
 
-- python310Packages.messagebird
-- python39Packages.messagebird
+Reviewed-by: vbrandl <vbrandl@users.noreply.github.com>
