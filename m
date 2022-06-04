@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatterino2: add missing icon
-Date: Sat, 04 Jun 2022 14:52:46 +0000
-Message-ID: <176005.c1146627739@nixpkgs.nixlore.dev>
-In-Reply-To: <176005@nixpkgs.nixlore.dev>
-References: <176005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sile: Add passthru, and change some pre/post hooks
+Date: Sat, 04 Jun 2022 14:53:21 +0000
+Message-ID: <175749.r995870802@nixpkgs.nixlore.dev>
+In-Reply-To: <175749@nixpkgs.nixlore.dev>
+References: <175749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176005#issuecomment-1146627739
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175749#pullrequestreview-995870802
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/898
+Reviewed-by: teto <teto@users.noreply.github.com>
