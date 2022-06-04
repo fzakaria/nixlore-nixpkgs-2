@@ -1,49 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metadata-cleaner: 2.2.2 -> 2.2.3
-Date: Sat, 04 Jun 2022 00:20:28 +0000
-Message-ID: <176167.patch.4ce3677e1a5d@nixpkgs.nixlore.dev>
-In-Reply-To: <176167@nixpkgs.nixlore.dev>
-References: <176167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] consul: 1.12.1 -> 1.12.2
+Date: Sat, 04 Jun 2022 00:25:40 +0000
+Message-ID: <176168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176167/commits/4ce3677e1a5de907786e1f4dfc8e4a54e6409953
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176168
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/rmnvgr/metadata-cleaner/-/blob/v2.2.3/CHANGELOG.md
----
- pkgs/applications/misc/metadata-cleaner/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/metadata-cleaner/default.nix b/pkgs/applications/misc/metadata-cleaner/default.nix
-index 637c4add65d6..08f91765de0e 100644
---- a/pkgs/applications/misc/metadata-cleaner/default.nix
-+++ b/pkgs/applications/misc/metadata-cleaner/default.nix
-@@ -18,7 +18,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "metadata-cleaner";
--  version = "2.2.2";
-+  version = "2.2.3";
- 
-   format = "other";
- 
-@@ -26,7 +26,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "rmnvgr";
-     repo = "metadata-cleaner";
-     rev = "v${version}";
--    hash = "sha256-V3qcQQwc2ykVTVgUJuNnVQ9iSPD0tv4C2hSILLxuE70=";
-+    hash = "sha256-ykJd1ZjAqT8OtJsZiSjbDdkN5fFlQcWtTO88x3zAfU8=";
-   };
- 
-   nativeBuildInputs = [
-@@ -57,6 +57,7 @@ python3.pkgs.buildPythonApplication rec {
-   meta = with lib; {
-     description = "Python GTK application to view and clean metadata in files, using mat2";
-     homepage = "https://gitlab.com/rmnvgr/metadata-cleaner";
-+    changelog = "https://gitlab.com/rmnvgr/metadata-cleaner/-/blob/${src.rev}/CHANGELOG.md";
-     license = with licenses; [ gpl3Plus cc-by-sa-40 ];
-     maintainers = with maintainers; [ dotlambda ];
-   };
+https://github.com/hashicorp/consul/releases/tag/v1.12.2
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176168
+base-commit: 628d7a800c19958a9919d1aea4bc498559ee65bc
