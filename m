@@ -1,44 +1,91 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.messagebird: init at 2.1.0
-Date: Sat, 04 Jun 2022 09:30:17 +0000
-Message-ID: <176214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.messagebird: init at 2.1.0
+Date: Sat, 04 Jun 2022 09:30:18 +0000
+Message-ID: <176214.patch.59ff2493f786@nixpkgs.nixlore.dev>
+In-Reply-To: <176214@nixpkgs.nixlore.dev>
+References: <176214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176214/commits/59ff2493f78646dcbf7a0e718ee9806513823750
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Client for MessageBird's REST API
-
-https://github.com/messagebird/python-rest-api
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176214
-base-commit: a9a1d1f82c97cd5d1877fdcfd81a6d02b0afdeb5
+ .../python-modules/messagebird/default.nix    | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/messagebird/default.nix
+
+diff --git a/pkgs/development/python-modules/messagebird/default.nix b/pkgs/development/python-modules/messagebird/default.nix
+new file mode 100644
+index 000000000000..2b428964655f
+--- /dev/null
++++ b/pkgs/development/python-modules/messagebird/default.nix
+@@ -0,0 +1,52 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, requests
++, pyjwt
++, mock
++, python-dateutil
++, pytestCheckHook
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "messagebird";
++  version = "2.1.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "messagebird";
++    repo = "python-rest-api";
++    rev = version;
++    hash = "sha256-2KVAxdHT5+Ie3ZRxXZhU0hLOtHWjIiJi+ferkYTlSn0=";
++  };
++
++  propagatedBuildInputs = [
++    pyjwt
++    python-dateutil
++    requests
++  ];
++
++  checkInputs = [
++    mock
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "messagebird"
++  ];
++
++  disabledTestPaths = [
++    # ValueError: not enough values to unpack (expected 6, got 0)
++    "tests/test_request_validator.py"
++  ];
++
++  meta = with lib; {
++    description = "Client for MessageBird's REST API";
++    homepage = "https://github.com/messagebird/python-rest-api";
++    license = with licenses; [ bsd2 ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 307c54fbec31..82e219a9a647 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5327,6 +5327,8 @@ in {
+ 
+   mesonpep517 = callPackage ../development/python-modules/mesonpep517 { };
+ 
++  messagebird = callPackage ../development/python-modules/messagebird { };
++
+   metakernel = callPackage ../development/python-modules/metakernel { };
+ 
+   metar = callPackage ../development/python-modules/metar { };
