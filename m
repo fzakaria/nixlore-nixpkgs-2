@@ -1,27 +1,15 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bookletimposer: add new package
-Date: Sat, 04 Jun 2022 17:50:36 +0000
-Message-ID: <176272.rc889599128@nixpkgs.nixlore.dev>
-In-Reply-To: <176272.patch.4950cb01e533@nixpkgs.nixlore.dev>
-References: <176272@nixpkgs.nixlore.dev> <176272.patch.4950cb01e533@nixpkgs.nixlore.dev>
+Subject: Re: Kodi's urllib3 might be vulnerable to CVE-2021-33503
+Date: Sat, 04 Jun 2022 17:51:09 +0000
+Message-ID: <176270.c1146658793@nixpkgs.nixlore.dev>
+In-Reply-To: <176270@nixpkgs.nixlore.dev>
+References: <176270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176272#discussion_r889599128
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176270#issuecomment-1146658793
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/bookletimposer/i18n.patch b/pkgs/applications/office/bookletimposer/i18n.patch
-> @@ -0,0 +1,19 @@
-> [...]
-> +-domain=bookletimposer
-> +--- a/setup.py	2022-06-04 17:25:18.020872735 +0200
-> ++++ b/setup.py	2022-06-04 17:25:23.075884898 +0200
-> +@@ -115,7 +115,6 @@ It allows:
-> +       requires = ['gtk', 'PyPDF2'],
-> +       cmdclass = { "build" :            build_extra.build_extra,
-> +                    "build_uiheaders" :  build_uiheaders,
-> +-                   "build_i18n" :       build_i18n.build_i18n,
-
-What's the reason behind removing these i18n options?
+That's the problem with such tooling. You only get security updates after upstream notices them, if ever. Thus at least one more indirection.
