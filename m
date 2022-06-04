@@ -1,39 +1,46 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "Konrad Borowski" <konrad@borowski.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.skytemple-dtef: 1.1.4 -> 1.1.5
-Date: Sat, 04 Jun 2022 06:41:25 +0000
-Message-ID: <176198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.skytemple-dtef: 1.1.4 -> 1.1.5
+Date: Sat, 04 Jun 2022 06:41:26 +0000
+Message-ID: <176198.patch.25f248766048@nixpkgs.nixlore.dev>
+In-Reply-To: <176198@nixpkgs.nixlore.dev>
+References: <176198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176198/commits/25f248766048d2e6378bd093923493ac5eee1ca6
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176198
-base-commit: 2077b0d4e9c1e26fd500b28a6e5f748cda424ebf
+ pkgs/development/python-modules/skytemple-dtef/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/skytemple-dtef/default.nix b/pkgs/development/python-modules/skytemple-dtef/default.nix
+index 24812deb1f9e..3f4bb0d6006e 100644
+--- a/pkgs/development/python-modules/skytemple-dtef/default.nix
++++ b/pkgs/development/python-modules/skytemple-dtef/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "skytemple-dtef";
+-  version = "1.1.4";
++  version = "1.1.5";
+ 
+   src = fetchFromGitHub {
+     owner = "SkyTemple";
+     repo = pname;
+     rev = version;
+-    sha256 = "0l2b66z5ngyas3ijbzwz2wizw46kz47f8jr729pzbg4wbqbqjihr";
++    sha256 = "QL+nLmjz0wCED2RjidIDK0tB6mAPnoaSJWpyLFu0pP4=";
+   };
+ 
+   propagatedBuildInputs = [ skytemple-files ];
+@@ -20,6 +20,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/SkyTemple/skytemple-dtef";
+     description = "A format for standardized rule-based tilesets with 256 adjacency combinations";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ xfix ];
++    maintainers = with maintainers; [ xfix marius851000 ];
+   };
+ }
