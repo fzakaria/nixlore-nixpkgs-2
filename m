@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.types-setuptools: 57.4.15 -> 57.4.16
-Date: Sat, 04 Jun 2022 08:37:21 +0000
-Message-ID: <174732.closed.1654331841@nixpkgs.nixlore.dev>
-In-Reply-To: <174732@nixpkgs.nixlore.dev>
-References: <174732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-22.05] librsvg: 2.54.1 -> 2.54.3
+Date: Sat, 04 Jun 2022 11:40:46 +0000
+Message-ID: <174700.merged.1654342846@nixpkgs.nixlore.dev>
+In-Reply-To: <174700@nixpkgs.nixlore.dev>
+References: <174700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174732
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174700
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging-22.05 as 027d7a8b8ceadf7aff96cd3d5739f89d3a673af5.
