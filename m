@@ -1,25 +1,48 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] feedbackd: support cross-compilation
-Date: Sat, 04 Jun 2022 01:16:33 +0000
-Message-ID: <175998.c1146487413@nixpkgs.nixlore.dev>
-In-Reply-To: <175998@nixpkgs.nixlore.dev>
-References: <175998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: mark dotnet unbroken on Darwin
+Date: Sat, 04 Jun 2022 01:22:57 +0000
+Message-ID: <176000.c1146488579@nixpkgs.nixlore.dev>
+In-Reply-To: <176000@nixpkgs.nixlore.dev>
+References: <176000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175998#issuecomment-1146487413
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176000#issuecomment-1146488579
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So it looks like cross-compilation and gobject introspection are mutually exclusive, until https://github.com/NixOS/nixpkgs/issues/72868 is fixed.
+Ran into this while experimenting with getting local workloads working. Building .NET 6 is failing for me on aarch64-darwin.
 
-The pro case for the status quo of keeping introspection:
-* keeps this package simple
-* keeps this package aligned with upstream
-* allows any clients that rely on introspection to keep working
-* puts more emphasis on fixing the root cause: https://github.com/NixOS/nixpkgs/issues/72868
-
-Cross-compilation is important to have, but is it worth losing the pros of keeping introspection?
-
-FWIW, I think it's common for mobile NixOS users to compile natively (either on an existing aarch64 device, or via binfmt emulation).
+```
+$ NIXPKGS_ALLOW_BROKEN=1 nix build --impure nixpkgs#dotnetCorePackages.sdk_6_0 --rebuild
+$ nix log /nix/store/3whrngvqxi4cm7wwdvpd171lxrga8z5b-dotnet-sdk-6.0.300.drv
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking sources
+unpacking source archive /nix/store/pmpb4prmzas1d93fzbs0vv134jngbl9y-dotnet-sdk-6.0.300-osx-arm64.tar.gz
+source root is .
+setting SOURCE_DATE_EPOCH to timestamp 1654305489 of file ./.sandbox.sb
+warning: file ./.sandbox.sb may be generated; SOURCE_DATE_EPOCH may be non-deterministic
+@nix { "action": "setPhase", "phase": "patchPhase" }
+patching sources
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+configuring
+no configure script, doing nothing
+@nix { "action": "setPhase", "phase": "buildPhase" }
+building
+no Makefile, doing nothing
+@nix { "action": "setPhase", "phase": "installPhase" }
+installing
+@nix { "action": "setPhase", "phase": "fixupPhase" }
+post-installation fixup
+rewriting symlink /nix/store/viqfgfxwdgcd4mlm9w7faj97bca1mapw-dotnet-sdk-6.0.300/bin/dotnet to be relative to /nix/store/viqfgfxwdgcd4mlm9w7faj97bca1mapw-dotnet-sdk-6.0.300
+strip is /nix/store/630b4hj9z3gj62c4fw3q7sxy1akql5l4-clang-wrapper-11.1.0/bin/strip
+stripping (with command strip and flags -S) in /nix/store/viqfgfxwdgcd4mlm9w7faj97bca1mapw-dotnet-sdk-6.0.300/bin 
+patching script interpreter paths in /nix/store/viqfgfxwdgcd4mlm9w7faj97bca1mapw-dotnet-sdk-6.0.300
+@nix { "action": "setPhase", "phase": "installCheckPhase" }
+running install tests
+Could not load ICU data. UErrorCode: 2
+/nix/store/3zqj93rzxlff2945pn58wwdd6g5v655q-stdenv-darwin/setup: line 1381:  3737 Abort trap: 6           $out/bin/dotnet --info
+```
