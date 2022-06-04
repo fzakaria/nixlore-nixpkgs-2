@@ -1,23 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jami: 20211223.2.37be4c3 -> 20220503.1550.0f35faa
-Date: Sat, 04 Jun 2022 13:15:33 +0000
-Message-ID: <174275.rc889529858@nixpkgs.nixlore.dev>
-In-Reply-To: <174275.patch.1711b3068717@nixpkgs.nixlore.dev>
-References: <174275@nixpkgs.nixlore.dev> <174275.patch.1711b3068717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sticky: init at 1.8
+Date: Sat, 04 Jun 2022 13:17:05 +0000
+Message-ID: <174119.rc889530014@nixpkgs.nixlore.dev>
+In-Reply-To: <174119.patch.2b71239bb273@nixpkgs.nixlore.dev>
+References: <174119@nixpkgs.nixlore.dev> <174119.patch.2b71239bb273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174275#discussion_r889529858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174119#discussion_r889530014
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -35380,12 +35380,12 @@ with pkgs;
->  
->    btcdeb = callPackage ../applications/blockchains/btcdeb { };
->  
-> -  inherit (callPackage ../applications/networking/instant-messengers/jami {
-> +  jami = callPackage ../applications/networking/instant-messengers/jami {
+> diff --git a/pkgs/applications/misc/sticky/default.nix b/pkgs/applications/misc/sticky/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/bin
+> +    mv usr/lib $out
+> +    mv usr/share $out
+> +    patchShebangs $out/lib/sticky
+> +    sed -i -e "s|/usr/share|$out/share|" $out/lib/sticky/*.py
 
-Looks to me like we want to use callPackages
+Can we do this in postPatch already?
