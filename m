@@ -1,39 +1,40 @@
-From: "booklearner" <booklearner@users.noreply.github.com>
+From: "booklearner" <hey@booklearner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] alps: 2022-03-01 -> 2022-06-03
-Date: Sat, 04 Jun 2022 19:33:05 +0000
-Message-ID: <176282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add `booklearner`
+Date: Sat, 04 Jun 2022 19:33:06 +0000
+Message-ID: <176282.patch.44dcb2dfb7dc@nixpkgs.nixlore.dev>
+In-Reply-To: <176282@nixpkgs.nixlore.dev>
+References: <176282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176282/commits/44dcb2dfb7dc7d73684654ff065f15a478bb6dc2
 X-GitHub-Login: booklearner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updates the `alps` package to latest version. Also adding myself as a maintainer for this package.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176282
-base-commit: 231efecec538f85fcf00a5c42f3a2f7cef1394ee
+ maintainers/maintainer-list.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a28165c3e298..34300227f125 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1718,6 +1718,17 @@
+     githubId = 50839;
+     name = "Brian Jones";
+   };
++  booklearner = {
++    name = "booklearner";
++    email = "hey@booklearner.org";
++    matrix = "@booklearner:matrix.org";
++    github = "booklearner";
++    githubId = 103979114;
++    keys = [{
++      longkeyid = "ed25519/0x0C61C4E5907F76C8";
++      fingerprint = "17C7 95D4 871C 2F87 83C8  053D 0C61 C4E5 907F 76C8";
++    }];
++  };
+   bootstrap-prime = {
+     email = "bootstrap.prime@gmail.com";
+     github = "bootstrap-prime";
