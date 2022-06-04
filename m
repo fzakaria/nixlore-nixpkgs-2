@@ -1,13 +1,13 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] go1.16: remove
-Date: Sat, 04 Jun 2022 14:44:20 +0000
-Message-ID: <168480.rc889553139@nixpkgs.nixlore.dev>
-In-Reply-To: <168480.patch.caa2b2ee685f@nixpkgs.nixlore.dev>
-References: <168480@nixpkgs.nixlore.dev> <168480.patch.caa2b2ee685f@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jun 2022 14:56:15 +0000
+Message-ID: <168480.rc889563835@nixpkgs.nixlore.dev>
+In-Reply-To: <168480.rc889553139@nixpkgs.nixlore.dev>
+References: <168480@nixpkgs.nixlore.dev> <168480.rc889553139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168480#discussion_r889553139
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168480#discussion_r889563835
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    # does not build with go 1.17
 > +    broken = true;
 
-ping @adisbladis , I don't think you've been notified?
+Thanks for the ping. Fixed in https://github.com/NixOS/nixpkgs/pull/176255.
