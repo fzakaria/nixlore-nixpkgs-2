@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.graphene: 3.0.0 -> 3.1.0
-Date: Sat, 04 Jun 2022 00:25:47 +0000
-Message-ID: <175830.merged.1654302347@nixpkgs.nixlore.dev>
-In-Reply-To: <175830@nixpkgs.nixlore.dev>
-References: <175830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elk7: 7.16.1 -> 7.17.4
+Date: Sat, 04 Jun 2022 01:01:08 +0000
+Message-ID: <175859.c1146484153@nixpkgs.nixlore.dev>
+In-Reply-To: <175859@nixpkgs.nixlore.dev>
+References: <175859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175830
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175859#issuecomment-1146484153
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8109bda325b17bc908c257319cdd8ebe0aa7eeb4.
+There's a collection of plugins for elasticsearch in `pkgs/servers/search/elasticsearch/plugins.nix`, which refer to the exact version of elasticsearch. These should also be updated when updating elasticsearch itself https://github.com/NixOS/nixpkgs/blob/403db8d41c795d5db1bdb7ffe709897114a4907e/pkgs/servers/search/elasticsearch/plugins.nix#L41
