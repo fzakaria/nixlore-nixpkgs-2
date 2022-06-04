@@ -1,30 +1,19 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-admonish: init at 1.6.0
-Date: Sat, 04 Jun 2022 06:18:02 +0000
-Message-ID: <176166.rc889492809@nixpkgs.nixlore.dev>
-In-Reply-To: <176166.patch.23be58ef4c77@nixpkgs.nixlore.dev>
-References: <176166@nixpkgs.nixlore.dev> <176166.patch.23be58ef4c77@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_crackxls:_pull_patch_pending_upstream_inclusion?= =?utf-8?q?_for_-fno-common_toolc=E2=80=A6?=
+Date: Sat, 04 Jun 2022 06:22:28 +0000
+Message-ID: <176186.c1146548170@nixpkgs.nixlore.dev>
+In-Reply-To: <176186@nixpkgs.nixlore.dev>
+References: <176186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176166#discussion_r889492809
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176186#issuecomment-1146548170
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/mdbook-admonish/default.nix b/pkgs/tools/text/mdbook-admonish/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  };
-> +
-> +  cargoSha256 = "sha256-v0usxkGWs/qzUPU6ZwtTpUD7hXdSBZGYQifMZnr7sfI=";
-> +
-> +  buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
-> +
-> +  meta = with lib; {
-> +    description = "A preprocessor for mdbook to add Material Design admonishments.";
+Result of `nixpkgs-review pr 176186` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    description = "A preprocessor for mdbook to add Material Design admonishments";
-```
-As per contributing.md descriptions shouldn't end with full-stops
+  1 package built:
+
+- crackxls
