@@ -1,15 +1,19 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Migrate modules docs to markdown
-Date: Sat, 04 Jun 2022 21:47:41 +0000
-Message-ID: <175586.c1146690320@nixpkgs.nixlore.dev>
-In-Reply-To: <175586@nixpkgs.nixlore.dev>
-References: <175586@nixpkgs.nixlore.dev>
+Subject: Re: haskell-language-server missing wrapping scripts checking ABI compatibility
+Date: Sat, 04 Jun 2022 22:24:01 +0000
+Message-ID: <175565.c1146694437@nixpkgs.nixlore.dev>
+In-Reply-To: <175565@nixpkgs.nixlore.dev>
+References: <175565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175586#issuecomment-1146690320
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175565#issuecomment-1146694437
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-while trying some things out we've noticed we can't change some docbook tags without changing eg the manpages. one we noticed in particular was `<command>`, which gets rendered specially both in manpages and in the html manual. not quite sure what to do about that. presumably we'll need a new filter like already exists for manpages, eg ``{command}`stuff`‍``?
+@cdepillabout Thank you for the explanation.
+
+This seems like an improvement either way. I just feel like it would take (at least me) a while to figure out how to do it.
+
+The ABI_HASHES seem to get generated somewhere in here: https://github.com/haskell/haskell-language-server/blob/b5a37f7fc360596899cb2945f363030f44156415/GNUmakefile
