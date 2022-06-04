@@ -1,8 +1,8 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: texlab references rustc
-Date: Sat, 04 Jun 2022 12:39:29 +0000
-Message-ID: <95568.reopened.1654346369@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jun 2022 13:49:20 +0000
+Message-ID: <95568.closed.1654350560@nixpkgs.nixlore.dev>
 In-Reply-To: <95568@nixpkgs.nixlore.dev>
 References: <95568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.
