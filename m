@@ -1,87 +1,134 @@
 From: "Patryk Wychowaniec" <pwychowaniec@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] clang-tools: don't hardcode list of tools
-Date: Sat, 04 Jun 2022 14:53:46 +0000
-Message-ID: <176254.patch.706be2b27290@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] clang-tools: provide many versions
+Date: Sat, 04 Jun 2022 14:53:47 +0000
+Message-ID: <176254.patch.7d817da12142@nixpkgs.nixlore.dev>
 In-Reply-To: <176254@nixpkgs.nixlore.dev>
 References: <176254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176254/commits/706be2b272906963ec8fc75d717c11e220f1ba74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176254/commits/7d817da1214236142c2ef505dfe3ac54bb128496
 X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently clang-tools' derivation uses a hardcoded list of names to
-distinguish between what's a compiler-like binary and what's a tool-like
-binary (so that e.g. clang-tidy is included in the derivation, but
-clang-13 - not).
-
-Because Clang's tools follow a common naming convention
-(clang-somethingsomething), I think it's easier if we just used a simple
-regular expression in place of the hardcoded list.
 ---
- .../development/tools/clang-tools/default.nix | 37 +++++++++++++------
- 1 file changed, 25 insertions(+), 12 deletions(-)
+ pkgs/top-level/all-packages.nix | 82 ++++++++++++++++++++++++---------
+ 1 file changed, 61 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/tools/clang-tools/default.nix b/pkgs/development/tools/clang-tools/default.nix
-index bfc00fb6e3d3..b259b683dde7 100644
---- a/pkgs/development/tools/clang-tools/default.nix
-+++ b/pkgs/development/tools/clang-tools/default.nix
-@@ -4,31 +4,44 @@ let
-   unwrapped = llvmPackages.clang-unwrapped;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8ac0b34ce0ea..cb094f1dfc55 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12376,7 +12376,6 @@ with pkgs;
  
- in stdenv.mkDerivation {
-+  inherit unwrapped;
+   chez-matchable = callPackage ../development/chez-modules/chez-matchable { };
+ 
+-  clang = llvmPackages.clang;
+   libclang = llvmPackages.libclang;
+   clang-manpages = llvmPackages.clang-manpages;
+ 
+@@ -12387,21 +12386,62 @@ with pkgs;
+     };
+   };
+ 
+-  clang_14 = llvmPackages_14.clang;
+-  clang_13 = llvmPackages_13.clang;
+-  clang_12 = llvmPackages_12.clang;
+-  clang_11 = llvmPackages_11.clang;
+-  clang_10 = llvmPackages_10.clang;
+-  clang_9  = llvmPackages_9.clang;
+-  clang_8  = llvmPackages_8.clang;
+-  clang_7  = llvmPackages_7.clang;
+-  clang_6  = llvmPackages_6.clang;
++  clang = llvmPackages.clang;
+   clang_5  = llvmPackages_5.clang;
++  clang_6  = llvmPackages_6.clang;
++  clang_7  = llvmPackages_7.clang;
++  clang_8  = llvmPackages_8.clang;
++  clang_9  = llvmPackages_9.clang;
++  clang_10 = llvmPackages_10.clang;
++  clang_11 = llvmPackages_11.clang;
++  clang_12 = llvmPackages_12.clang;
++  clang_13 = llvmPackages_13.clang;
++  clang_14 = llvmPackages_14.clang;
+ 
+   clang-tools = callPackage ../development/tools/clang-tools {
+     llvmPackages = llvmPackages_latest;
+   };
+ 
++  clang-tools_5 = callPackage ../development/tools/clang-tools {
++    llvmPackages = llvmPackages_5;
++  };
 +
-   pname = "clang-tools";
-   version = lib.getVersion unwrapped;
++  clang-tools_6 = callPackage ../development/tools/clang-tools {
++    llvmPackages = llvmPackages_6;
++  };
++
++  clang-tools_7 = callPackage ../development/tools/clang-tools {
++    llvmPackages = llvmPackages_7;
++  };
++
++  clang-tools_8 = callPackage ../development/tools/clang-tools {
++    llvmPackages = llvmPackages_8;
++  };
++
++  clang-tools_9 = callPackage ../development/tools/clang-tools {
++    llvmPackages = llvmPackages_9;
++  };
++
++  clang-tools_10 = callPackage ../development/tools/clang-tools {
++    llvmPackages = llvmPackages_10;
++  };
++
++  clang-tools_11 = callPackage ../development/tools/clang-tools {
++    llvmPackages = llvmPackages_11;
++  };
++
++  clang-tools_12 = callPackage ../development/tools/clang-tools {
++    llvmPackages = llvmPackages_12;
++  };
++
++  clang-tools_13 = callPackage ../development/tools/clang-tools {
++    llvmPackages = llvmPackages_13;
++  };
++
++  clang-tools_14 = callPackage ../development/tools/clang-tools {
++    llvmPackages = llvmPackages_14;
++  };
++
+   clang-analyzer = callPackage ../development/tools/analysis/clang-analyzer {
+     llvmPackages = llvmPackages_latest;
+     inherit (llvmPackages_latest) clang;
+@@ -13381,20 +13421,20 @@ with pkgs;
+   lldb_14 = llvmPackages_14.lldb;
+ 
+   llvm = llvmPackages.llvm;
++  llvm_5  = llvmPackages_5.llvm;
++  llvm_6  = llvmPackages_6.llvm;
++  llvm_7  = llvmPackages_7.llvm;
++  llvm_8  = llvmPackages_8.llvm;
++  llvm_9  = llvmPackages_9.llvm;
++  llvm_10 = llvmPackages_10.llvm;
++  llvm_11 = llvmPackages_11.llvm;
++  llvm_12 = llvmPackages_12.llvm;
++  llvm_13 = llvmPackages_13.llvm;
++  llvm_14 = llvmPackages_14.llvm;
++
+   libllvm = llvmPackages.libllvm;
+   llvm-manpages = llvmPackages.llvm-manpages;
+ 
+-  llvm_14 = llvmPackages_14.llvm;
+-  llvm_13 = llvmPackages_13.llvm;
+-  llvm_12 = llvmPackages_12.llvm;
+-  llvm_11 = llvmPackages_11.llvm;
+-  llvm_10 = llvmPackages_10.llvm;
+-  llvm_9  = llvmPackages_9.llvm;
+-  llvm_8  = llvmPackages_8.llvm;
+-  llvm_7  = llvmPackages_7.llvm;
+-  llvm_6  = llvmPackages_6.llvm;
+-  llvm_5  = llvmPackages_5.llvm;
 -
-   dontUnpack = true;
--
-   clang = llvmPackages.clang;
--  inherit unwrapped;
- 
-   installPhase = ''
-     runHook preInstall
- 
-     mkdir -p $out/bin
- 
--    substituteAll ${./wrapper} $out/bin/clangd
--    chmod +x $out/bin/clangd
--    for tool in \
--      clang-apply-replacements \
--      clang-check \
--      clang-format \
--      clang-rename \
--      clang-tidy
--    do
-+    for tool in $unwrapped/bin/clang-*; do
-+      tool=$(basename "$tool")
-+
-+      # Compilers have their own derivation, no need to include them here:
-+      if [[ $tool == "clang-cl" || $tool == "clang-cpp" ]]; then
-+        continue
-+      fi
-+
-+      # Clang's derivation produces a lot of binaries, but the tools we are
-+      # interested in follow the `clang-something` naming convention - except
-+      # for clang-$version (e.g. clang-13), which is the compiler again:
-+      if [[ ! $tool =~ ^clang\-[a-zA-Z_\-]+$ ]]; then
-+        continue
-+      fi
-+
-       ln -s $out/bin/clangd $out/bin/$tool
-     done
- 
-+    if [[ -z "$(ls -A $out/bin)" ]]; then
-+      echo "Found no binaries - maybe their location or naming convention changed?"
-+      exit 1
-+    fi
-+
-+    substituteAll ${./wrapper} $out/bin/clangd
-+    chmod +x $out/bin/clangd
-+
-     runHook postInstall
-   '';
- 
+   llvmPackages = let
+     latest_version = lib.toInt
+       (lib.versions.major llvmPackages_latest.llvm.version);
