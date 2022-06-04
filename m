@@ -1,41 +1,93 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] font-awesome,mplus-fonts: fix build
-Date: Sat, 04 Jun 2022 02:51:09 +0000
-Message-ID: <176177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] font-awesome,mplus-fonts: fix build
+Date: Sat, 04 Jun 2022 02:51:10 +0000
+Message-ID: <176177.patch.c5b06df6a47a@nixpkgs.nixlore.dev>
+In-Reply-To: <176177@nixpkgs.nixlore.dev>
+References: <176177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176177/commits/c5b06df6a47ab7ba5b7df8af2472dc08e2336adc
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hashes didn't change
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176177
-base-commit: 7f5523d1333ca8ec626612e17cb8f63c9a621450
+ pkgs/data/fonts/font-awesome/default.nix      | 10 ++++++----
+ .../fonts/mplus-outline-fonts/default.nix     | 19 +++++++++++--------
+ 2 files changed, 17 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/data/fonts/font-awesome/default.nix b/pkgs/data/fonts/font-awesome/default.nix
+index 3403660b1e8f..973df59e408b 100644
+--- a/pkgs/data/fonts/font-awesome/default.nix
++++ b/pkgs/data/fonts/font-awesome/default.nix
+@@ -9,8 +9,10 @@ let
+     inherit rev;
+ 
+     postFetch = ''
+-      tar xf $downloadedFile --strip=1
+-      install -m444 -Dt $out/share/fonts/opentype {fonts,otfs}/*.otf
++      install -m444 -Dt $out/share/fonts/opentype $out/{fonts,otfs}/*.otf
++      shopt -s extglob dotglob
++      rm -rf $out/!(share)
++      shopt -u extglob dotglob
+     '';
+ 
+     inherit sha256;
+@@ -38,7 +40,7 @@ in
+   v4 = font-awesome {
+     version = "4.7.0";
+     rev = "v4.7.0";
+-    sha256 = "1j8i32dq6rrlv3kf2hnq81iqks06kczaxjks7nw3zyq1231winm9";
++    sha256 = "sha256-qdrIwxAB+z+4PXrKrj6bBuiJY0DYQuHm2DRng5sYEck=";
+   };
+   v5 = font-awesome {
+     version = "5.15.3";
+@@ -46,6 +48,6 @@ in
+   };
+   v6 = font-awesome {
+     version = "6.1.1";
+-    sha256 = "sha256-BjK1PJQFWtKDvfQ2Vh7BoOPqYucyvOG+2Pu/Kh+JpAA";
++    sha256 = "sha256-BjK1PJQFWtKDvfQ2Vh7BoOPqYucyvOG+2Pu/Kh+JpAA=";
+   };
+ }
+diff --git a/pkgs/data/fonts/mplus-outline-fonts/default.nix b/pkgs/data/fonts/mplus-outline-fonts/default.nix
+index d9cfadd5f088..c3def549aa43 100644
+--- a/pkgs/data/fonts/mplus-outline-fonts/default.nix
++++ b/pkgs/data/fonts/mplus-outline-fonts/default.nix
+@@ -5,11 +5,12 @@ in {
+   osdnRelease = fetchzip {
+     name = "${pname}-osdn";
+     url = "mirror://osdn/mplus-fonts/62344/mplus-TESTFLIGHT-063a.tar.xz";
+-    sha256 = "16jirhkjs46ac8cdk2w4xkpv989gmz7i8gnrq9bck13rbil7wlzr";
++    sha256 = "sha256-+VN+aFx5hMlWwtk+FM+vL6G07+yEi9kYYsoQLSfMUZo=";
+     postFetch = ''
+-      mkdir -p $out/share/fonts/truetype/${pname}
+-      tar xvJf $downloadedFile
+-      mv */*.ttf $out/share/fonts/truetype/${pname}
++      install -m444 -Dt $out/share/fonts/truetype/${pname} $out/*.ttf
++      shopt -s extglob dotglob
++      rm -rf $out/!(share)
++      shopt -u extglob dotglob
+     '';
+ 
+     meta = with lib; {
+@@ -26,12 +27,14 @@ in {
+     owner = "coz-m";
+     repo = "MPLUS_FONTS";
+     rev = "336fec4e9e7c1e61bd22b82e6364686121cf3932";
+-    sha256 = "1ha92hyzcfbbq682c50k8clbhigc09rcb9mxjzjwqfj9rfp348id";
++    sha256 = "sha256-LSIyrstJOszll72mxXIC7EW4KEMTFCaQwWs59j0UScE=";
+     postFetch = ''
+       mkdir -p $out/share/fonts/{truetype,opentype}/${pname}
+-      tar xvzf $downloadedFile
+-      mv */fonts/ttf/* $out/share/fonts/truetype/${pname}
+-      mv */fonts/otf/* $out/share/fonts/opentype/${pname}
++      mv $out/fonts/ttf/* $out/share/fonts/truetype/${pname}
++      mv $out/fonts/otf/* $out/share/fonts/opentype/${pname}
++      shopt -s extglob dotglob
++      rm -rf $out/!(share)
++      shopt -u extglob dotglob
+     '';
+ 
+     meta = with lib; {
