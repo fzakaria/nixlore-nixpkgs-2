@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.skodaconnect: 1.1.19 -> 1.1.20
-Date: Sat, 04 Jun 2022 11:18:05 +0000
-Message-ID: <176221.r995796262@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jun 2022 11:18:15 +0000
+Message-ID: <176221.merged.1654341495@nixpkgs.nixlore.dev>
 In-Reply-To: <176221@nixpkgs.nixlore.dev>
 References: <176221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176221#pullrequestreview-995796262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176221
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 0885c4eff43a61249c206c794a9dc9f5c7e4433d.
