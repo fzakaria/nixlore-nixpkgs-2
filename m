@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: use 22.05 as target branch for backports
-Date: Sat, 04 Jun 2022 20:04:42 +0000
-Message-ID: <175578.r995951298@nixpkgs.nixlore.dev>
-In-Reply-To: <175578@nixpkgs.nixlore.dev>
-References: <175578@nixpkgs.nixlore.dev>
+Subject: Re: Migrate modules docs to markdown
+Date: Sat, 04 Jun 2022 21:47:41 +0000
+Message-ID: <175586.c1146690320@nixpkgs.nixlore.dev>
+In-Reply-To: <175586@nixpkgs.nixlore.dev>
+References: <175586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175578#pullrequestreview-995951298
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175586#issuecomment-1146690320
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+while trying some things out we've noticed we can't change some docbook tags without changing eg the manpages. one we noticed in particular was `<command>`, which gets rendered specially both in manpages and in the html manual. not quite sure what to do about that. presumably we'll need a new filter like already exists for manpages, eg ``{command}`stuff`‍``?
