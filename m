@@ -1,25 +1,17 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tgswitch: use buildGoModule
-Date: Sat, 04 Jun 2022 23:40:09 +0000
-Message-ID: <176244.rc889626618@nixpkgs.nixlore.dev>
-In-Reply-To: <176244.rc889565773@nixpkgs.nixlore.dev>
-References: <176244@nixpkgs.nixlore.dev> <176244.rc889565773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poetry: don't use poetry2nix
+Date: Sat, 04 Jun 2022 23:44:53 +0000
+Message-ID: <176310.c1146704084@nixpkgs.nixlore.dev>
+In-Reply-To: <176310@nixpkgs.nixlore.dev>
+References: <176310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176244#discussion_r889626618
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176310#issuecomment-1146704084
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/tgswitch/default.nix b/pkgs/applications/networking/cluster/tgswitch/default.nix
-> @@ -10,7 +10,11 @@ buildGoPackage rec {
->      sha256 = "sha256-6hErfI7LEJFgOoJR8IF9jTSBwqbQYeGiwdeJShqxVQ0=";
->    };
->  
-> -  goPackagePath = "github.com/warrensbox/tgswitch";
-> +  vendorSha256 = null;
-> +
-> +  ldflags = [ "-s" "-w" ];
+> It will leak dependencies via `$PYTHONPATH` resulting in incorrect environments.
 
-These are common flags used in nixpkgs for smaller binary size. See https://pkg.go.dev/cmd/link.
+I'm sure that problem can be solved.
