@@ -1,41 +1,39 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-camera: 6.0.3 -> 6.1.0
-Date: Sat, 04 Jun 2022 03:12:08 +0000
-Message-ID: <176179.c1146512398@nixpkgs.nixlore.dev>
-In-Reply-To: <176179@nixpkgs.nixlore.dev>
-References: <176179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-lfs: use buildGoModule
+Date: Sat, 04 Jun 2022 03:15:28 +0000
+Message-ID: <176180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176179#issuecomment-1146512398
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176180
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://logs.nix.ci/?key=nixos/nixpkgs.176179&attempt_id=00a78ef3-4363-4a82-b561-39ee507a3e4a
+###### Description of changes
 
-```
-Found 1 error in 1 file (checked 1 source file)
-error: builder for '/nix/store/y91a8cclnhi8bq0g2nv8ql19vm7k6hak-nixos-test-driver-pantheon.drv' failed with exit code 1;
-       last 5 log lines:
-       > testScriptWithTypes:54: error: Argument 1 to "send_chars" of "Machine" has
-       > incompatible type "str"; expected "List[str]"
-       >         machine.send_chars("foobar\n")
-       >                            ^
-       > Found 1 error in 1 file (checked 1 source file)
-       For full logs, run 'nix log /nix/store/y91a8cclnhi8bq0g2nv8ql19vm7k6hak-nixos-test-driver-pantheon.drv'.
-error: 1 dependencies of derivation '/nix/store/1g138615wikzvy7n2yp8lmc955k6pffy-vm-test-run-pantheon.drv' failed to build
-```
+###### Things done
 
-*Let me see which PR breaks the Pantheon test* :see_no_evil: 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-- Update: it should be something betweeen https://github.com/NixOS/nixpkgs/compare/63c45ddaf871f30a48009244346be64c10445938...7f5523d1333ca8ec626612e17cb8f63c9a621450
-- Update: likely #171280, I believe this should affect some other tests as well
-- Update: Maybe we need to update `nixos/lib/test-driver/test_driver/machine.py`:
-
-```diff
--    def send_chars(self, chars: List[str]) -> None:
-+    def send_chars(self, chars: str) -> None:
-```
+GitHub: https://github.com/NixOS/nixpkgs/pull/176180
+base-commit: 8a970d86eec048945c22b94ee0ce1fb6b0717dd6
