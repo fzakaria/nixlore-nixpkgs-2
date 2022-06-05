@@ -1,143 +1,42 @@
-From: "notfed" <notfed@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wireplumber service fails to start (nixos-22.05)
-Date: Sun, 05 Jun 2022 23:25:48 +0000
-Message-ID: <176484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] afsctool: init at 1.7.0
+Date: Sun, 05 Jun 2022 23:34:39 +0000
+Message-ID: <176485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176484
-X-GitHub-Login: notfed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176485
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-I've been using PipeWire+JACK with `media-session-manager` until now. I'd like to switch to `wireplumber`, but the service crashes at startup. The key error in the logs seems to be: `Jun 05 16:07:41 nixos wireplumber[2109]: failed to create directory /var/empty/.local/state/wireplumber: Operation not permitted`.
+Add a tool for enabling filesystem-level compression of HFS/APFS files and folders.
+This is a macos specific tool.
 
-The result is that : (1) I have no sound, (2) I see no volume control knob in GNOME, (3) I see no devices appear in `helvum` or any other JACK patchbay tools.
+###### Things done
 
-Here's (hopefully) all relevant build configuration:
-
-```
-environment.systemPackages = with pkgs; [
-    helvum pipewire bluez bluez-tools
-];
-sound.enable = true;
-security.rtkit.enable = true;
-services.pipewire = {
-  enable = true;
-  alsa.enable = true;
-  alsa.support32Bit = true;
-  jack.enable = true;
-  pulse.enable = true;
-  socketActivation = true;
-  wireplumber.enable = true;
-  media-session.enable = false;
-  systemWide = true;
-};
-hardware.pulseaudio.enable = false;
-```
-
-Here are some logs:
-
-```
-$ sudo systemctl status wireplumber
-× wireplumber.service - Multimedia Service Session Manager
-     Loaded: loaded (/etc/systemd/system/wireplumber.service; enabled; vendor preset: enabled)
-    Drop-In: /nix/store/0kcg3vfpd955clxp4rkrwxf5prn7nbg9-system-units/wireplumber.service.d
-             └─overrides.conf
-     Active: failed (Result: core-dump) since Sun 2022-06-05 16:07:43 PDT; 3min 4s ago
-    Process: 2262 ExecStart=/nix/store/krpg7g2jp38py3g8ihyi1cpgps0c2mz8-wireplumber-0.4.10/bin/wireplumber (code=dumped, signal=SEGV)
-   Main PID: 2262 (code=dumped, signal=SEGV)
-         IP: 0B in, 0B out
-        CPU: 24ms
-
-Jun 05 16:07:43 nixos systemd[1]: wireplumber.service: Main process exited, code=dumped, status=11/SEGV
-Jun 05 16:07:43 nixos systemd[1]: wireplumber.service: Failed with result 'core-dump'.
-Jun 05 16:07:43 nixos systemd[1]: wireplumber.service: Scheduled restart job, restart counter is at 5.
-Jun 05 16:07:43 nixos systemd[1]: Stopped Multimedia Service Session Manager.
-Jun 05 16:07:43 nixos systemd[1]: wireplumber.service: Start request repeated too quickly.
-Jun 05 16:07:43 nixos systemd[1]: wireplumber.service: Failed with result 'core-dump'.
-Jun 05 16:07:43 nixos systemd[1]: Failed to start Multimedia Service Session Manager.
-```
-
-```
-$ sudo journalctl -u wireplumber
-Jun 05 16:07:41 nixos systemd[1]: Started Multimedia Service Session Manager.
-Jun 05 16:07:41 nixos wireplumber[2109]: failed to create directory /var/empty/.local/state/wireplumber: Operation not permitted
-Jun 05 16:07:41 nixos wireplumber[2109]: Error acquiring session bus address: Cannot autolaunch D-Bus without X11 $DISPLAY
-Jun 05 16:07:41 nixos wireplumber[2109]: failed to create directory /var/empty/.local/state/wireplumber: Operation not permitted
-Jun 05 16:07:41 nixos systemd[1]: wireplumber.service: Main process exited, code=dumped, status=11/SEGV
-Jun 05 16:07:41 nixos systemd[1]: wireplumber.service: Failed with result 'core-dump'.
-Jun 05 16:07:41 nixos systemd[1]: wireplumber.service: Scheduled restart job, restart counter is at 1.
-Jun 05 16:07:41 nixos systemd[1]: Stopped Multimedia Service Session Manager.
-Jun 05 16:07:41 nixos systemd[1]: Started Multimedia Service Session Manager.
-Jun 05 16:07:41 nixos wireplumber[2207]: failed to create directory /var/empty/.local/state/wireplumber: Operation not permitted
-Jun 05 16:07:41 nixos wireplumber[2207]: Error acquiring session bus address: Cannot autolaunch D-Bus without X11 $DISPLAY
-Jun 05 16:07:41 nixos wireplumber[2207]: failed to create directory /var/empty/.local/state/wireplumber: Operation not permitted
-Jun 05 16:07:41 nixos systemd[1]: wireplumber.service: Main process exited, code=dumped, status=11/SEGV
-Jun 05 16:07:41 nixos systemd[1]: wireplumber.service: Failed with result 'core-dump'.
-Jun 05 16:07:42 nixos systemd[1]: wireplumber.service: Scheduled restart job, restart counter is at 2.
-Jun 05 16:07:42 nixos systemd[1]: Stopped Multimedia Service Session Manager.
-Jun 05 16:07:42 nixos systemd[1]: Started Multimedia Service Session Manager.
-Jun 05 16:07:42 nixos wireplumber[2223]: failed to create directory /var/empty/.local/state/wireplumber: Operation not permitted
-Jun 05 16:07:42 nixos wireplumber[2223]: Error acquiring session bus address: Cannot autolaunch D-Bus without X11 $DISPLAY
-Jun 05 16:07:42 nixos wireplumber[2223]: failed to create directory /var/empty/.local/state/wireplumber: Operation not permitted
-Jun 05 16:07:42 nixos systemd[1]: wireplumber.service: Main process exited, code=dumped, status=11/SEGV
-Jun 05 16:07:42 nixos systemd[1]: wireplumber.service: Failed with result 'core-dump'.
-Jun 05 16:07:42 nixos systemd[1]: wireplumber.service: Scheduled restart job, restart counter is at 3.
-Jun 05 16:07:42 nixos systemd[1]: Stopped Multimedia Service Session Manager.
-Jun 05 16:07:42 nixos systemd[1]: Started Multimedia Service Session Manager.
-Jun 05 16:07:42 nixos wireplumber[2234]: failed to create directory /var/empty/.local/state/wireplumber: Operation not permitted
-Jun 05 16:07:42 nixos wireplumber[2234]: Error acquiring session bus address: Cannot autolaunch D-Bus without X11 $DISPLAY
-Jun 05 16:07:42 nixos wireplumber[2234]: failed to create directory /var/empty/.local/state/wireplumber: Operation not permitted
-Jun 05 16:07:42 nixos systemd[1]: wireplumber.service: Main process exited, code=dumped, status=11/SEGV
-Jun 05 16:07:42 nixos systemd[1]: wireplumber.service: Failed with result 'core-dump'.
-Jun 05 16:07:42 nixos systemd[1]: wireplumber.service: Scheduled restart job, restart counter is at 4.
-Jun 05 16:07:42 nixos systemd[1]: Stopped Multimedia Service Session Manager.
-Jun 05 16:07:42 nixos systemd[1]: Started Multimedia Service Session Manager.
-Jun 05 16:07:42 nixos wireplumber[2262]: failed to create directory /var/empty/.local/state/wireplumber: Operation not permitted
-Jun 05 16:07:42 nixos wireplumber[2262]: failed to create directory /var/empty/.local/state/wireplumber: Operation not permitted
-Jun 05 16:07:42 nixos wireplumber[2262]: Error acquiring session bus address: Cannot autolaunch D-Bus without X11 $DISPLAY
-Jun 05 16:07:43 nixos systemd[1]: wireplumber.service: Main process exited, code=dumped, status=11/SEGV
-Jun 05 16:07:43 nixos systemd[1]: wireplumber.service: Failed with result 'core-dump'.
-Jun 05 16:07:43 nixos systemd[1]: wireplumber.service: Scheduled restart job, restart counter is at 5.
-Jun 05 16:07:43 nixos systemd[1]: Stopped Multimedia Service Session Manager.
-Jun 05 16:07:43 nixos systemd[1]: wireplumber.service: Start request repeated too quickly.
-Jun 05 16:07:43 nixos systemd[1]: wireplumber.service: Failed with result 'core-dump'.
-Jun 05 16:07:43 nixos systemd[1]: Failed to start Multimedia Service Session Manager.
-lines 120-167/167 (END)
-```
-
-It seems others haven't run into this. What could I be doing wrong?
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Place the above build configuration in `/etc/configuration.nix`
-2. Run `sudo nixos-rebuild switch`
-3. Reboot the computer
-4. Run the above-written commands to view relevant logs
-
-### Expected behavior
-I expect to the `wireplumber` service to start, and to have sound.
-
-### Notify maintainers
-@K900 
-@Kranzes 
-
-### Metadata
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.17.7-zen1, NixOS, 22.05 (Quokka), 22.05.538.d9794b04bff`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(jay): `"home-manager-22.05.tar.gz, nixos-22.05, nixos-21.05-21.05, nixos-22.05-22.05"`
- - channels(root): `"nixos-22.05, nixos-22.05-22.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/176484
+GitHub: https://github.com/NixOS/nixpkgs/pull/176485
+base-commit: c8a42929b2a152f9a0420eacfe1ce90b9b37c66c
