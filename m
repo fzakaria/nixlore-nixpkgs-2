@@ -1,18 +1,15 @@
-From: "firestack" <firestack@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcachefs-tools: fix PATH for mount script
-Date: Sun, 05 Jun 2022 13:36:28 +0000
-Message-ID: <175548.c1146806040@nixpkgs.nixlore.dev>
-In-Reply-To: <175548@nixpkgs.nixlore.dev>
-References: <175548@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.menhir:_20211128_=E2=86=92_202202?= =?utf-8?q?10?=
+Date: Sun, 05 Jun 2022 13:44:28 +0000
+Message-ID: <175292.merged.1654436668@nixpkgs.nixlore.dev>
+In-Reply-To: <175292@nixpkgs.nixlore.dev>
+References: <175292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175548#issuecomment-1146806040
-X-GitHub-Login: firestack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175292
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Slabity Have you tested if this works with the [nixpkgs bcachefs NixOS module](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/tasks/filesystems/bcachefs.nix#L55-L57) / `initrd` as is?
-
-essentially, is there anything that needs to be added `boot.initrd.extraUtilsCommands` to make sure booting from `bcachefs` works?
-https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/tasks/filesystems/bcachefs.nix#L55-L57
+Merged into master as 81008f02c420a34097f2c612edf08cf298c695c5.
