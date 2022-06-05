@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python Updates 2022-06-01 (was: python3: 3.9 -> 3.10)
-Date: Sun, 05 Jun 2022 18:29:19 +0000
-Message-ID: <175805.c1146861680@nixpkgs.nixlore.dev>
-In-Reply-To: <175805@nixpkgs.nixlore.dev>
-References: <175805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installer: add kexec-tarball
+Date: Sun, 05 Jun 2022 18:53:47 +0000
+Message-ID: <176004.c1146865192@nixpkgs.nixlore.dev>
+In-Reply-To: <176004@nixpkgs.nixlore.dev>
+References: <176004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805#issuecomment-1146861680
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176004#issuecomment-1146865192
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I already fixed sanic-testing. Triggered a new eval just now.
+This is very similar to https://github.com/NixOS/nixpkgs/pull/161253
+Does the existing module need to be improved? (It certainly needs docs, and I should have asked for those; sorry)
