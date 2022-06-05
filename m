@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libspng: enable on darwin
-Date: Sat, 04 Jun 2022 23:58:21 +0000
-Message-ID: <176307.merged.1654387101@nixpkgs.nixlore.dev>
-In-Reply-To: <176307@nixpkgs.nixlore.dev>
-References: <176307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hecate: 0.0.1 -> unstable-2022-05-23
+Date: Sun, 05 Jun 2022 00:00:00 +0000
+Message-ID: <176241.c1146705984@nixpkgs.nixlore.dev>
+In-Reply-To: <176241@nixpkgs.nixlore.dev>
+References: <176241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176307
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176241#issuecomment-1146705984
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88d245bca0bdc65e7b6589a0b34fe618ed025cd9.
+Could you please replace `buildGoPackage ` with `buildGoModule ` like I do?
