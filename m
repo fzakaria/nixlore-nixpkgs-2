@@ -1,22 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anime-downloader: init at 5.0.14
-Date: Sun, 05 Jun 2022 22:34:39 +0000
-Message-ID: <176331.rc889744855@nixpkgs.nixlore.dev>
-In-Reply-To: <176331.rc889693126@nixpkgs.nixlore.dev>
-References: <176331@nixpkgs.nixlore.dev> <176331.rc889693126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nimPackages.markdown: abdbe5e -> a661c26
+Date: Sun, 05 Jun 2022 22:37:38 +0000
+Message-ID: <176343.merged.1654468658@nixpkgs.nixlore.dev>
+In-Reply-To: <176343@nixpkgs.nixlore.dev>
+References: <176343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176331#discussion_r889744855
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176343
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/anime-downloader/default.nix b/pkgs/applications/video/anime-downloader/default.nix
-> @@ -0,0 +1,60 @@
-> +{ lib, python3Packages, aria2, mpv, nodejs }:
-> +with python3Packages;
-> +let
-> +  pySmartDL = buildPythonPackage rec {
-
-PRs: #176421 and #176416.
+Merged into master as b495f0736fe88aa65a277e9b357963c6efd48017.
