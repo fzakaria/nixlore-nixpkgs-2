@@ -1,15 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cernlib: add -fcommon workaround
-Date: Sun, 05 Jun 2022 17:43:07 +0000
-Message-ID: <176427.c1146855104@nixpkgs.nixlore.dev>
-In-Reply-To: <176427@nixpkgs.nixlore.dev>
-References: <176427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alps: 2022-03-01 -> 2022-06-03
+Date: Sun, 05 Jun 2022 17:43:39 +0000
+Message-ID: <176282.r996026219@nixpkgs.nixlore.dev>
+In-Reply-To: <176282@nixpkgs.nixlore.dev>
+References: <176282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176427#issuecomment-1146855104
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176282#pullrequestreview-996026219
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`NIX_CFLAGS_COMPILE` works as is.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
