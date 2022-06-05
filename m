@@ -1,127 +1,50 @@
-From: "colin" <colin@uninsane.org>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] whalebird: 4.5.4 -> 4.6.0; add aarch64 support
-Date: Sun, 05 Jun 2022 21:54:31 +0000
-Message-ID: <176476.patch.b5ad148a637e@nixpkgs.nixlore.dev>
-In-Reply-To: <176476@nixpkgs.nixlore.dev>
-References: <176476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs/config.nix: Fix missing attribute when no config keys are undeclared
+Date: Sun, 05 Jun 2022 21:56:33 +0000
+Message-ID: <176477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176476/commits/b5ad148a637e03e02bec67208766d75f55d31707
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176477
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whalebird distributes debs only for x86_64. but it distributes compiled .tar.bz2's
-for x86_64 and aarch64. aarch64 support requires us to change the
-build script to use these tarballs instead of the debs.
----
- pkgs/applications/misc/whalebird/default.nix | 60 ++++++++++++++------
- 1 file changed, 44 insertions(+), 16 deletions(-)
+###### Description of changes
+```
+$ nix-instantiate --eval -E 'with import ./. { config.warnUndeclaredOptions = true; }; config.warnings'
+error: attribute '_undeclared' missing
 
-diff --git a/pkgs/applications/misc/whalebird/default.nix b/pkgs/applications/misc/whalebird/default.nix
-index 9b8a7f0a348a..f49b14e8fc48 100644
---- a/pkgs/applications/misc/whalebird/default.nix
-+++ b/pkgs/applications/misc/whalebird/default.nix
-@@ -1,28 +1,51 @@
--{ lib, stdenv, fetchurl, dpkg, autoPatchelfHook, makeWrapper, electron
-+{ lib, stdenv, fetchurl, autoPatchelfHook, makeDesktopItem, copyDesktopItems, makeWrapper, electron
- , nodePackages, alsa-lib, gtk3, libdbusmenu, libxshmfence, mesa, nss }:
- 
- stdenv.mkDerivation rec {
-   pname = "whalebird";
--  version = "4.5.4";
-+  version = "4.6.0";
- 
--  src = fetchurl {
--    url = "https://github.com/h3poteto/whalebird-desktop/releases/download/${version}/Whalebird-${version}-linux-x64.deb";
--    sha256 = "048c2hpnlzjli8r1lcm7hd32qfsq4p9vkimrgc049yw9f15ndjpr";
--  };
-+  src = let
-+    downloads = "https://github.com/h3poteto/whalebird-desktop/releases/download/${version}";
-+  in
-+    if stdenv.system == "x86_64-linux" then
-+      fetchurl {
-+        url = downloads + "/Whalebird-${version}-linux-x64.tar.bz2";
-+        sha256 = "02f2f4b7184494926ef58523174acfa23738d5f27b4956d094836a485047c2f8";
-+      }
-+    else if stdenv.system == "aarch64-linux" then
-+      fetchurl {
-+        url = downloads + "/Whalebird-${version}-linux-arm64.tar.bz2";
-+        sha256 = "de0cdf7cbd6f0305100a2440e2559ddce0a5e4ad73a341874d6774e23dc76974";
-+      }
-+    else
-+      throw "Whalebird is not supported for ${stdenv.system}";
- 
-   nativeBuildInputs = [
--    dpkg
-     autoPatchelfHook
-     makeWrapper
-+    copyDesktopItems
-     nodePackages.asar
-   ];
- 
-   buildInputs = [ alsa-lib gtk3 libdbusmenu libxshmfence mesa nss ];
- 
--  dontConfigure = true;
-+  desktopItems = [
-+    (makeDesktopItem {
-+      desktopName = "Whalebird";
-+      comment = meta.description;
-+      categories = [ "Network" ];
-+      exec = "whalebird";
-+      icon = "whalebird";
-+      name = "whalebird";
-+    })
-+  ];
- 
-   unpackPhase = ''
--    dpkg-deb -x ${src} ./
-+    mkdir -p opt
-+    tar -xf ${src} -C opt
-+    # remove the version/target suffix from the untar'd directory
-+    mv opt/Whalebird-* opt/Whalebird
-   '';
- 
-   buildPhase = ''
-@@ -31,7 +54,7 @@ stdenv.mkDerivation rec {
-     # Necessary steps to find the tray icon
-     asar extract opt/Whalebird/resources/app.asar "$TMP/work"
-     substituteInPlace $TMP/work/dist/electron/main.js \
--      --replace "jo,\"tray_icon.png\"" "\"$out/opt/Whalebird/resources/build/icons/tray_icon.png\""
-+      --replace "Do,\"tray_icon.png\"" "\"$out/opt/Whalebird/resources/build/icons/tray_icon.png\""
-     asar pack --unpack='{*.node,*.ftz,rect-overlay}' "$TMP/work" opt/Whalebird/resources/app.asar
- 
-     runHook postBuild
-@@ -41,12 +64,17 @@ stdenv.mkDerivation rec {
-     runHook preInstall
- 
-     mkdir $out
--    mv usr/share opt $out
-+    mv opt $out
-+
-+    # install icons
-+    for icon in $out/opt/Whalebird/resources/build/icons/*.png; do
-+      mkdir -p "$out/share/icons/hicolor/$(basename $icon .png)/apps"
-+      ln -s "$icon" "$out/share/icons/hicolor/$(basename $icon .png)/apps/whalebird.png"
-+    done
- 
--    substituteInPlace $out/share/applications/whalebird.desktop \
--      --replace '/opt/Whalebird' $out/bin
-     makeWrapper ${electron}/bin/electron $out/bin/whalebird \
--      --add-flags $out/opt/Whalebird/resources/app.asar
-+      --add-flags $out/opt/Whalebird/resources/app.asar \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland}}"
- 
-     runHook postInstall
-   '';
-@@ -55,7 +83,7 @@ stdenv.mkDerivation rec {
-     description = "Electron based Mastodon, Pleroma and Misskey client for Windows, Mac and Linux";
-     homepage = "https://whalebird.social";
-     license = licenses.mit;
--    maintainers = with maintainers; [ wolfangaukang ];
--    platforms = [ "x86_64-linux" ];
-+    maintainers = with maintainers; [ wolfangaukang colinsane ];
-+    platforms = [ "x86_64-linux" "aarch64-linux" ];
-   };
- }
+       at /home/zhaofeng/Git/nixpkgs/pkgs/top-level/config.nix:142:79:
+
+          141|     warnings = lib.optionals config.warnUndeclaredOptions (
+          142|       lib.mapAttrsToList (k: v: "undeclared Nixpkgs option set: config.${k}") config._undeclared
+             |                                                                               ^
+          143|     );
+(use '--show-trace' to show detailed location information)
+```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176477
+base-commit: e2de23b6db6c1f36bbf52e953929bb9283c549bf
