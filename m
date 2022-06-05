@@ -1,15 +1,15 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snipe-it: 5.4.3 -> 6.0.2
-Date: Sun, 05 Jun 2022 17:14:33 +0000
-Message-ID: <173272.c1146851025@nixpkgs.nixlore.dev>
-In-Reply-To: <173272@nixpkgs.nixlore.dev>
-References: <173272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ispc: unstable-2021-04-02 -> 1.18.0, (co-)maintain
+Date: Sun, 05 Jun 2022 18:03:34 +0000
+Message-ID: <173136.merged.1654452214@nixpkgs.nixlore.dev>
+In-Reply-To: <173136@nixpkgs.nixlore.dev>
+References: <173136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173272#issuecomment-1146851025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173136
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is this upgrade breaking enough that it deserves a mention in the release notes ?
+Merged into master as 2c93e9de7c6ad03e6f715a2641c819468cbd79d2.
