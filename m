@@ -1,15 +1,15 @@
 From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hecate: 0.0.1 -> unstable-2022-05-23
-Date: Sun, 05 Jun 2022 07:03:39 +0000
-Message-ID: <176241.c1146753735@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jun 2022 07:03:40 +0000
+Message-ID: <176241.closed.1654412620@nixpkgs.nixlore.dev>
 In-Reply-To: <176241@nixpkgs.nixlore.dev>
 References: <176241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176241#issuecomment-1146753735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176241
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice
+Closed without merging.
