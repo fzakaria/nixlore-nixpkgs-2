@@ -1,41 +1,64 @@
-From: "neilmayhew" <neilmayhew@users.noreply.github.com>
+From: "Neil Mayhew" <nix@neil.mayhew.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jl: Use derivation from haskellPackages
-Date: Sun, 05 Jun 2022 16:44:44 +0000
-Message-ID: <176419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jl: Use derivation from haskellPackages
+Date: Sun, 05 Jun 2022 16:44:45 +0000
+Message-ID: <176419.patch.ec952cb4ba22@nixpkgs.nixlore.dev>
+In-Reply-To: <176419@nixpkgs.nixlore.dev>
+References: <176419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176419/commits/ec952cb4ba22e9d85543d7c1a3c7c9a73d08de32
 X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-`jl` was recently added to Hackage and has now appeared in `haskellPackages` so we no longer need a standalone derivation.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+jl was recently added to Hackage
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176419
-base-commit: a84bcf38c814c518680695aeabb36eefd6398232
+ pkgs/development/tools/jl/default.nix | 24 ------------------------
+ pkgs/top-level/all-packages.nix       |  2 +-
+ 2 files changed, 1 insertion(+), 25 deletions(-)
+ delete mode 100644 pkgs/development/tools/jl/default.nix
+
+diff --git a/pkgs/development/tools/jl/default.nix b/pkgs/development/tools/jl/default.nix
+deleted file mode 100644
+index 18bb6964adab..000000000000
+--- a/pkgs/development/tools/jl/default.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{ mkDerivation, fetchFromGitHub, fetchpatch
+-, aeson, aeson-pretty, attoparsec, base, bytestring, conduit, conduit-extra
+-, containers, exceptions, mtl, optparse-simple, parsec, scientific, lib
+-, text, unordered-containers, vector
+-}:
+-mkDerivation rec {
+-  pname = "jl";
+-  version = "0.1.0";
+-  sha256 = "15vvn3swjpc5qmdng1fcd8m9nif4qnjmpmxc9hdw5cswzl055lkj";
+-  isLibrary = true;
+-  isExecutable = true;
+-  libraryHaskellDepends = [
+-    aeson attoparsec base bytestring containers exceptions mtl parsec
+-    scientific text unordered-containers vector
+-  ];
+-  executableHaskellDepends = [
+-    aeson aeson-pretty base bytestring conduit conduit-extra containers
+-    mtl optparse-simple text vector
+-  ];
+-  license = lib.licenses.bsd3;
+-  description = "Functional sed for JSON";
+-  maintainers = with lib.maintainers; [ fgaz ];
+-  homepage = "https://github.com/chrisdone/jl";
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 98f94a756695..123eb4ce01fa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7291,7 +7291,7 @@ with pkgs;
+ 
+   jitterentropy = callPackage ../development/libraries/jitterentropy { };
+ 
+-  jl = haskellPackages.callPackage ../development/tools/jl { };
++  jl = haskellPackages.jl;
+ 
+   jless = callPackage ../development/tools/jless {
+     inherit (darwin.apple_sdk.frameworks) AppKit;
