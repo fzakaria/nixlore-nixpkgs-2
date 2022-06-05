@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [DO NOT MERGE] memtest86+: update to 6.0, build EFI executable
-Date: Sun, 05 Jun 2022 10:15:06 +0000
-Message-ID: <167680.c1146778343@nixpkgs.nixlore.dev>
-In-Reply-To: <167680@nixpkgs.nixlore.dev>
-References: <167680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sfepy: 2021.4 -> 2022.1
+Date: Sun, 05 Jun 2022 17:53:02 +0000
+Message-ID: <167582.merged.1654451582@nixpkgs.nixlore.dev>
+In-Reply-To: <167582@nixpkgs.nixlore.dev>
+References: <167582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167680#issuecomment-1146778343
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167582
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream tagged 6.00-beta2, updated.
+Merged into master as cc41e5a6e947f33378aad455f28a0a64b943d1bc.
