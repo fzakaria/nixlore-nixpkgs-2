@@ -1,20 +1,22 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pySmartDL: init at 1.3.4
-Date: Sun, 05 Jun 2022 22:33:46 +0000
-Message-ID: <176421.c1146895382@nixpkgs.nixlore.dev>
-In-Reply-To: <176421@nixpkgs.nixlore.dev>
-References: <176421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anime-downloader: init at 5.0.14
+Date: Sun, 05 Jun 2022 22:34:39 +0000
+Message-ID: <176331.rc889744855@nixpkgs.nixlore.dev>
+In-Reply-To: <176331.rc889693126@nixpkgs.nixlore.dev>
+References: <176331@nixpkgs.nixlore.dev> <176331.rc889693126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176421#issuecomment-1146895382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176331#discussion_r889744855
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 176421` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/video/anime-downloader/default.nix b/pkgs/applications/video/anime-downloader/default.nix
+> @@ -0,0 +1,60 @@
+> +{ lib, python3Packages, aria2, mpv, nodejs }:
+> +with python3Packages;
+> +let
+> +  pySmartDL = buildPythonPackage rec {
 
-  2 packages built:
-
-- python310Packages.pySmartDL
-- python39Packages.pySmartDL
+PRs: #176421 and #176416.
