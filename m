@@ -1,15 +1,15 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] sdrangel: 6.18.1 -> 6.20.3
-Date: Sun, 05 Jun 2022 07:10:31 +0000
-Message-ID: <169078.c1146754489@nixpkgs.nixlore.dev>
-In-Reply-To: <169078@nixpkgs.nixlore.dev>
-References: <169078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vulkan-tools: enable support for Darwin
+Date: Sun, 05 Jun 2022 08:26:50 +0000
+Message-ID: <169379.c1146764096@nixpkgs.nixlore.dev>
+In-Reply-To: <169379@nixpkgs.nixlore.dev>
+References: <169379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169078#issuecomment-1146754489
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169379#issuecomment-1146764096
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lxwntr Could you update this to 7.3.1? Also, I get a merge conflict with "maintainers/maintainer-list.nix".
+OfBorg was failing the build, and Hydra is failing the same way: https://hydra.nixos.org/job/nixpkgs/trunk/vulkan-tools.x86_64-darwin
