@@ -1,27 +1,30 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cvehound: 1.0.9 -> 1.1.0
-Date: Sun, 05 Jun 2022 10:14:49 +0000
-Message-ID: <176322.rc889675358@nixpkgs.nixlore.dev>
-In-Reply-To: <176322.patch.e9af7d155129@nixpkgs.nixlore.dev>
-References: <176322@nixpkgs.nixlore.dev> <176322.patch.e9af7d155129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anime-downloader: init at 5.0.14
+Date: Sun, 05 Jun 2022 10:15:40 +0000
+Message-ID: <176331.c1146778453@nixpkgs.nixlore.dev>
+In-Reply-To: <176331@nixpkgs.nixlore.dev>
+References: <176331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176322#discussion_r889675358
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176331#issuecomment-1146778453
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/cvehound/default.nix b/pkgs/development/tools/analysis/cvehound/default.nix
-> @@ -7,13 +7,13 @@
-> [...]
-> +  version = "1.1.0";
->  
->    src = fetchFromGitHub {
->      owner = "evdenis";
->      repo = "cvehound";
-> -    rev = version;
-> -    hash = "sha256-qwQfpelY1Air3wVQ3RziM/+MNOR3jiKmLpO2w6kXZwM=";
-> +    rev = "refs/tags/${version}";
+` results/anime-downloader/bin/anime  gui` doesn't start but taht wouldnt be blocking.
 
-Is there a reason behind this change? It's technically correct but unnecessary.
+I've first tried
+```
+results/anime-downloader/bin/anime watch -n
+anime: anime-downloader 5.0.9
+Enter a anime name or url: spy family
+```
+which blocked
+then I've tried the example from the tutorial https://anime-downlader.readthedocs.io/en/latest/usage/watch.html#anime-watch-new
+but for me it looks stuck again
+```
+results/anime-downloader/bin/anime watch 'code geass' -n
+anime: anime-downloader 5.0.9
+```
+I wonder if it's due to packaging or a bug in the program ?
