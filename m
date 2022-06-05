@@ -1,42 +1,39 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] industrializer: 0.2.6 -> 0.2.7
-Date: Sun, 05 Jun 2022 18:56:23 +0000
-Message-ID: <176442.patch.9440e44a33cc@nixpkgs.nixlore.dev>
-In-Reply-To: <176442@nixpkgs.nixlore.dev>
-References: <176442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asmfmt: use buildGoModule
+Date: Sun, 05 Jun 2022 19:02:06 +0000
+Message-ID: <176443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176442/commits/9440e44a33cc06a4fa33392a56f86c7f7ea1f077
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176443
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Main change is the fix for -fno-common toolchains.
+###### Description of changes
 
-Without the update build fails on upstream gcc-10 as:
+###### Things done
 
-    ld: jack.o:src/jack.h:26: multiple definition of `driver_jack';
-        main.o:src/jack.h:26: first defined here
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/audio/industrializer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/audio/industrializer/default.nix b/pkgs/applications/audio/industrializer/default.nix
-index f894c856c751..97862104a057 100644
---- a/pkgs/applications/audio/industrializer/default.nix
-+++ b/pkgs/applications/audio/industrializer/default.nix
-@@ -14,10 +14,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "industrializer";
--  version = "0.2.6";
-+  version = "0.2.7";
-   src = fetchurl {
--    url = "mirror://sourceforge/project/${pname}/ps${pname}-${version}.tar.bz2";
--    sha256 = "0vls94hqpkk8h17da6fddgqbl5dgm6250av3raimhhzwvm5r1gfi";
-+    url = "mirror://sourceforge/project/${pname}/ps${pname}-${version}.tar.xz";
-+    sha256 = "0k688k2wppam351by7cp9m7an09yligzd89padr8viqy63gkdk6v";
-   };
- 
-   nativeBuildInputs = [ pkg-config autoconf automake ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/176443
+base-commit: d160efc709563ed24d43e6103c56c3858f6c8cc6
