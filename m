@@ -1,45 +1,126 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] matrix-commander: unstable-2021-08-05 -> 2.37.3
-Date: Sun, 05 Jun 2022 21:02:28 +0000
-Message-ID: <176473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] matrix-commander: unstable-2021-08-05 -> 2.30.0
+Date: Sun, 05 Jun 2022 21:02:29 +0000
+Message-ID: <176473.patch.ce4fc55f31f0@nixpkgs.nixlore.dev>
+In-Reply-To: <176473@nixpkgs.nixlore.dev>
+References: <176473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176473/commits/ce4fc55f31f04e90e56eff4cc95cf38e4f3f8c21
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 The project switched to pyproject, allowing the use of
 `buildPythonApplication` instead of `mkDerivation`.
 
 Some of the modules listed as dependencies but shipping with Python
 itself had to be patched out.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176473
-base-commit: d8bbeaa5c86c3f296275d154b4d0952a4cfbda54
+ .../matrix-commander/default.nix              | 69 ++++++++++++-------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 47 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix b/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
+index ad3248fabba9..576ebf1075b5 100644
+--- a/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
++++ b/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
+@@ -1,38 +1,61 @@
+-{ stdenv, lib, fetchFromGitHub, cacert, python3 }:
++{ lib
++, fetchFromGitHub
++, buildPythonApplication
++, cacert
++, setuptools
++, matrix-nio
++, python-magic
++, markdown
++, pillow
++, urllib3
++, aiofiles
++, notify2
++, dbus-python
++, python-olm
++}:
+ 
+-stdenv.mkDerivation {
++buildPythonApplication {
+   pname = "matrix-commander";
+-  version = "unstable-2021-08-05";
++  version = "2.30.0";
+ 
+   src = fetchFromGitHub {
+     owner = "8go";
+     repo = "matrix-commander";
+-    rev = "7ab3fd9a0ef4eb19d882cb3701d2025b4d41b63a";
+-    sha256 = "sha256-WWf7GbJxGlqIdsS1d0T1DO0WN2RBepHGgJrl/nt7UIg=";
++    rev = "77cf433af0d2e63a88b8914026795a0da5486b77";
++    sha256 = "sha256-qUyaN0syP2lLRJLCAD5nCWfwR/CW4t/g40a8xDYseIg=";
+   };
+ 
+-  buildInputs = [
+-    cacert
+-    (python3.withPackages(ps: with ps; [
+-      matrix-nio
+-      magic
+-      markdown
+-      pillow
+-      urllib3
+-      aiofiles
+-      notify2
+-    ]))];
+-
+-  installPhase = ''
+-    runHook preInstall
++  format = "pyproject";
+ 
+-    mkdir -p $out/bin
+-    cp $src/matrix-commander.py $out/bin/matrix-commander
+-    chmod +x $out/bin/matrix-commander
++  postPatch = ''
++    # Dependencies already bundled with Python
++    sed -i \
++      -e '/uuid/d' \
++      -e '/argparse/d' \
++      -e '/asyncio/d' \
++      -e '/datetime/d' \
++      setup.cfg requirements.txt
+ 
+-    runHook postInstall
++    # Dependencies not correctly detected
++    sed -i \
++      -e '/dbus-python/d' \
++      setup.cfg requirements.txt
+   '';
+ 
++  propagatedBuildInputs = [
++    cacert
++    setuptools
++    matrix-nio
++    python-magic
++    markdown
++    pillow
++    urllib3
++    aiofiles
++    notify2
++    dbus-python
++    python-olm
++  ];
++
+   meta = with lib; {
+     description = "Simple but convenient CLI-based Matrix client app for sending and receiving";
+     homepage = "https://github.com/8go/matrix-commander";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index daa30701e59c..4cdff0b1a0af 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28029,7 +28029,7 @@ with pkgs;
+       canonicaljson;
+   };
+ 
+-  matrix-commander = callPackage ../applications/networking/instant-messengers/matrix-commander { };
++  matrix-commander = python3Packages.callPackage ../applications/networking/instant-messengers/matrix-commander { };
+ 
+   matrix-dl = callPackage ../applications/networking/instant-messengers/matrix-dl { };
+ 
