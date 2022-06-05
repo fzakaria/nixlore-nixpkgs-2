@@ -1,29 +1,35 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "necessarily-equal" <necessarily-equal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-lfs: use buildGoModule
-Date: Sun, 05 Jun 2022 00:17:57 +0000
-Message-ID: <176180.rc889629078@nixpkgs.nixlore.dev>
-In-Reply-To: <176180.rc889599257@nixpkgs.nixlore.dev>
-References: <176180@nixpkgs.nixlore.dev> <176180.rc889599257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unvanquished: fix sdl event overflow
+Date: Sun, 05 Jun 2022 00:17:58 +0000
+Message-ID: <176319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176180#discussion_r889629078
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176319
+X-GitHub-Login: necessarily-equal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-lfs/default.nix b/pkgs/applications/version-management/git-lfs/default.nix
-> @@ -1,43 +1,56 @@
-> [...]
->    subPackages = [ "." ];
->  
->    preBuild = ''
-> -    pushd go/src/github.com/git-lfs/git-lfs
-> -      go generate ./commands
-> -    popd
-> +    go generate ./commands
->    '';
+###### Description of changes
 
-I'm so sorry, my bad.
- This command is necessary for injecting help information into the commands. The same it's applied in ArchLinux https://github.com/archlinux/svntogit-community/commit/476c403f4cbfcb29e84a47130cef1d4797a09057. 
-I'm reverting it to your original implementation. Thanks!
+This backports https://github.com/DaemonEngine/Daemon/pull/624
+
+See https://github.com/DaemonEngine/Daemon/issues/600 for the corresponding issue
+
+**This is a PR for 22.05 only, and not nixos-unstable**. This is because no fix is known for the SDL version nixos-unstable ships, SDL2.0.22. This patch actually worsen the situation with SDL2.0.22.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux (the only supported platform)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176319
+base-commit: d6cb04299ce8964290ae7fdcb87aa50da0500b5c
