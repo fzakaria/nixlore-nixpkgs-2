@@ -1,40 +1,47 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "shawnhwei" <shawnhwei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libagar_test: add -fcommon workaround
-Date: Sun, 05 Jun 2022 19:05:15 +0000
-Message-ID: <176444.patch.c7104a2e5d63@nixpkgs.nixlore.dev>
-In-Reply-To: <176444@nixpkgs.nixlore.dev>
-References: <176444@nixpkgs.nixlore.dev>
+Subject: K3s service does not include ipset in path
+Date: Sun, 05 Jun 2022 19:06:14 +0000
+Message-ID: <176445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176444/commits/c7104a2e5d6334f76a54a20beaae14e68cd09bc1
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176445
+X-GitHub-Login: shawnhwei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Workaround build failure on -fno-common toolchains like upstream
-gcc-10. Otherwise build fails as:
+### Describe the bug
+`services.k3s` does not include `ipset` command in the systemd path (even if the pkg is installed) which prevents the k3s network policy controller from starting.
 
-    ld: textdlg.o:(.bss+0x0): multiple definition of `someString';
-      configsettings.o:(.bss+0x0): first defined here
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable k3s service
+2. Check the k3s journalctl logs
+3. Observe a warning like: `k3s[612]: time="2022-06-06T02:56:24+08:00" level=warning msg="Skipping network policy controller start, ipset unavailable: ipset utility not found"`
+
+### Expected behavior
+`ipset` should be in the path of the k3s systemd service to take advantage of network policies.
+
+### Additional context
+You can check this by copying the PATH from the systemd service (/etc/systemd/system/k3s.service), export it into your current shell, and try to run `ipset`.
+
+I am using this quick fix in my configuration: `systemd.services.k3s.path = [ pkgs.ipset ];`
+
+### Notify maintainers
+@euank 
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.118, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos-21.11.337763.ec6eaba9dfc"`
+ - channels(shawn): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/development/libraries/libagar/libagar_test.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/libraries/libagar/libagar_test.nix b/pkgs/development/libraries/libagar/libagar_test.nix
-index d4712efd6f1e..19efea263c07 100644
---- a/pkgs/development/libraries/libagar/libagar_test.nix
-+++ b/pkgs/development/libraries/libagar/libagar_test.nix
-@@ -7,6 +7,12 @@ stdenv.mkDerivation {
- 
-   sourceRoot = "agar-1.5.0/tests";
- 
-+  # Workaround build failure on -fno-common toolchains:
-+  #   ld: textdlg.o:(.bss+0x0): multiple definition of `someString';
-+  #     configsettings.o:(.bss+0x0): first defined here
-+  # TODO: the workaround can be removed once nixpkgs updates to 1.6.0.
-+  NIX_CFLAGS_COMPILE = "-fcommon";
-+
-   preConfigure = ''
-     substituteInPlace configure.in \
-       --replace '_BSD_SOURCE' '_DEFAULT_SOURCE'
+GitHub: https://github.com/NixOS/nixpkgs/issues/176445
