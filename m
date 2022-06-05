@@ -1,27 +1,21 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: package https://github.com/dlvhdr/gh-dash
-Date: Sun, 05 Jun 2022 11:39:42 +0000
-Message-ID: <176381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: make toPythonApplication pure
+Date: Sun, 05 Jun 2022 11:40:06 +0000
+Message-ID: <176323.c1146788939@nixpkgs.nixlore.dev>
+In-Reply-To: <176323@nixpkgs.nixlore.dev>
+References: <176323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176381
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176323#issuecomment-1146788939
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-It's an extension for the `gh` github binary:
-https://github.com/dlvhdr/gh-dash
+> My understanding is you want to get rid of `PYTHONPATH`
 
-I managed to install it via the gh extrension mechanism but it wouldn't start without a patchelf. I've patched the imperatively installed once and now it is not in sync and fails to start.
+Yes.
 
-**Metadata**
+This would mean we would need to remove it from https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/python/mk-python-derivation.nix#L151= and move it to buildInputs?
 
-* homepage URL: https://github.com/dlvhdr/gh-dash
-* source URL: https://github.com/dlvhdr/gh-dash
-* license: mit,
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/176381
+Edit: I just tried that and it also does not work. I think this is a nix-shell issue which we cannot easily fix.
