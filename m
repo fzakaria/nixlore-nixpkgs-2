@@ -1,39 +1,76 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/72] python3Packages.tqdm: 4.63.1 -> 4.64.0
-Date: Sun, 05 Jun 2022 14:46:50 +0000
-Message-ID: <176402.patch.e97790e39ea2@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/72] python3Packages.afdko: 3.8.1 -> 3.8.3
+Date: Sun, 05 Jun 2022 14:46:51 +0000
+Message-ID: <176402.patch.f3d3ec4f3595@nixpkgs.nixlore.dev>
 In-Reply-To: <176402@nixpkgs.nixlore.dev>
 References: <176402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176402/commits/e97790e39ea2931d858394f80af2434679beaf8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176402/commits/f3d3ec4f35952752acfafc41725bae4a612ffc66
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only additions, no changes: https://github.com/tqdm/tqdm/releases/tag/v4.64.0
-
-(cherry picked from commit fd30fff77376c3bb252d1e356e3d44d5fd2138b7)
+https://github.com/adobe-type-tools/afdko/blob/3.8.3/NEWS.md#383-released-2022-05-09
+(cherry picked from commit 2cdbcc203a16a245cc12ed24719650ffebcb1f9c)
 ---
- pkgs/development/python-modules/tqdm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/afdko/default.nix  |  4 ++--
+ .../afdko/use-dynamic-system-antlr4-runtime.patch  | 14 ++++++--------
+ 2 files changed, 8 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tqdm/default.nix b/pkgs/development/python-modules/tqdm/default.nix
-index 40b6b47a946d..81e447457c5a 100644
---- a/pkgs/development/python-modules/tqdm/default.nix
-+++ b/pkgs/development/python-modules/tqdm/default.nix
-@@ -14,11 +14,11 @@
+diff --git a/pkgs/development/python-modules/afdko/default.nix b/pkgs/development/python-modules/afdko/default.nix
+index bbf8d555b5ef..c9cbd16fc0a6 100644
+--- a/pkgs/development/python-modules/afdko/default.nix
++++ b/pkgs/development/python-modules/afdko/default.nix
+@@ -13,13 +13,13 @@
  
  buildPythonPackage rec {
-   pname = "tqdm";
--  version = "4.63.1";
-+  version = "4.64.0";
+   pname = "afdko";
+-  version = "3.8.1";
++  version = "3.8.3";
+ 
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-QjCkkRmkFsiMxH0NLTLV2Q8aKC1eSX1JgBlQcE5Jhj0=";
-+    sha256 = "13a0spki37rdbx54nspcni3bpsp4d7p5ln570yipf1r01v9mbgj0";
+-    sha256 = "sha256-BaSpw7TiBymCvoP0/z1zynWKQJH/PjbbGf85ZI9LOZw=";
++    sha256 = "0mplyla4zcai3qld7is7bl5wn2kzhp87w87yi13wpqnw06i6ij4b";
    };
  
-   nativeBuildInputs = [
+   format = "pyproject";
+diff --git a/pkgs/development/python-modules/afdko/use-dynamic-system-antlr4-runtime.patch b/pkgs/development/python-modules/afdko/use-dynamic-system-antlr4-runtime.patch
+index 25e399e78d9b..8198751a1606 100644
+--- a/pkgs/development/python-modules/afdko/use-dynamic-system-antlr4-runtime.patch
++++ b/pkgs/development/python-modules/afdko/use-dynamic-system-antlr4-runtime.patch
+@@ -1,4 +1,4 @@
+-commit 105daa26f09034af58eb13ac7c5c4ff5420c1724
++commit 1ccbf21a67da0fdbaad881a1f5c2a4df915e8c57
+ Author: sternenseemann <sternenseemann@systemli.org>
+ Date:   Tue Oct 5 18:16:10 2021 +0200
+ 
+@@ -9,19 +9,17 @@ Date:   Tue Oct 5 18:16:10 2021 +0200
+     called antlr4-runtime, not antlr4_static).
+ 
+ diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index d7f86fb6..c43c4456 100644
++index e9c8c08e..dc3a46da 100644
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+-@@ -36,13 +36,13 @@ list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
+- # https://www.antlr.org/download/antlr4-cpp-runtime-4.9.2-source.zip
++@@ -36,11 +36,11 @@ list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
++ # https://www.antlr.org/download/antlr4-cpp-runtime-4.9.3-source.zip
+  # set(ANTLR4_ZIP_REPOSITORY "/path_to_antlr4_archive/a4.zip")
+  
+ -add_definitions(-DANTLR4CPP_STATIC)
+  set(ANTLR4_WITH_STATIC_CRT OFF)
+- # Use slightly more recent commit than 4.9.2 to deal with utfcpp test
+- # compilation problems
+- # set(ANTLR4_TAG tags/4.9.2)
+- set(ANTLR4_TAG 916f03366edf15bf8b50010b11d479c189bf9f96)
++ # 4.9.3 is the latest ANTLR4 version
++ set(ANTLR4_TAG tags/4.9.3)
+ -include(ExternalAntlr4Cpp)
+ +find_path(ANTLR4_HEADER antlr4-runtime.h PATH_SUFFIXES antlr4-runtime)
+ +set(ANTLR4_INCLUDE_DIRS ${ANTLR4_HEADER})
