@@ -1,27 +1,27 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] healthchecks: init at 2.2.1
-Date: Sun, 05 Jun 2022 09:26:49 +0000
-Message-ID: <175919.rc889671056@nixpkgs.nixlore.dev>
-In-Reply-To: <175919.rc889600124@nixpkgs.nixlore.dev>
-References: <175919@nixpkgs.nixlore.dev> <175919.rc889600124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] infra: init at 0.13.3
+Date: Sun, 05 Jun 2022 09:35:50 +0000
+Message-ID: <176009.rc889671799@nixpkgs.nixlore.dev>
+In-Reply-To: <176009.patch.73bd0e02cb2e@nixpkgs.nixlore.dev>
+References: <176009@nixpkgs.nixlore.dev> <176009.patch.73bd0e02cb2e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175919#discussion_r889671056
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176009#discussion_r889671799
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/segno/default.nix b/pkgs/development/python-modules/segno/default.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/applications/networking/cluster/infra/default.nix b/pkgs/applications/networking/cluster/infra/default.nix
+> @@ -0,0 +1,45 @@
 > [...]
-> +    rev = version;
-> +    sha256 = "sha256-+OEXG5OvrZ5Ft7IO/7zodf+SgiRF+frwjltrBENNnHo=";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    sphinx
-> +    sphinx-paramlinks
-> +    sphinx_rtd_theme
+> +  # panic: mkdir /homeless-shelter: permission denied
+> +  #
+> +  # goroutine 1 [running]:
+> +  # github.com/infrahq/infra/internal/cmd.init.0()
+> +  #         github.com/infrahq/infra/internal/cmd/agent.go:27 +0xa5
+> +  # FAIL    github.com/infrahq/infra/internal/cmd   0.017s
+> +  # FAIL
+> +  doCheck = false;
 
-Ah good catch, yes! I've removed them - and sphix-paramlinks as it isn't used anymore.
+Could you test with `preCheck = "export HOME=$(mktemp -d)";`?
