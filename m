@@ -1,15 +1,15 @@
-From: "matklad" <matklad@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Updating Pharo to the latest version
-Date: Mon, 23 May 2022 11:22:05 +0000
-Message-ID: <97138.c1134548021@nixpkgs.nixlore.dev>
-In-Reply-To: <97138@nixpkgs.nixlore.dev>
-References: <97138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avro-cpp: 1.8.2 -> 1.10.0
+Date: Sun, 05 Jun 2022 02:05:44 +0000
+Message-ID: <97154.closed.1654394744@nixpkgs.nixlore.dev>
+In-Reply-To: <97154@nixpkgs.nixlore.dev>
+References: <97154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97138#issuecomment-1134548021
-X-GitHub-Login: matklad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97154
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not really -- I haven't been touching faro since that time
+Closed without merging.
