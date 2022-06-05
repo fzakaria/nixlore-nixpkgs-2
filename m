@@ -1,35 +1,40 @@
-From: =?utf-8?q?Andr=C3=A9_Vitor_de_Lima_Matos?= <andre.vmatos@gmail.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 72/72] loki-lib: compile with c++11
-Date: Sun, 05 Jun 2022 14:47:19 +0000
-Message-ID: <176402.patch.c2ceee505a47@nixpkgs.nixlore.dev>
-In-Reply-To: <176402@nixpkgs.nixlore.dev>
-References: <176402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qmk: 1.0.0 -> 1.1.0
+Date: Sun, 05 Jun 2022 15:04:17 +0000
+Message-ID: <176403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176402/commits/c2ceee505a470d5f0b9740cea869701ffab5dade
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176403
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4b6301d6564cde7509895a222e2eea8fe347029c)
-It wouldn't build otherwise.
----
- pkgs/development/libraries/loki/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Description of changes
+upstream update, they don't keep a changelog unfortunately
 
-diff --git a/pkgs/development/libraries/loki/default.nix b/pkgs/development/libraries/loki/default.nix
-index 49b850eae65b..d89df53907be 100644
---- a/pkgs/development/libraries/loki/default.nix
-+++ b/pkgs/development/libraries/loki/default.nix
-@@ -14,6 +14,10 @@ stdenv.mkDerivation rec {
-     make build-shared
-   '';
- 
-+  NIX_CFLAGS_COMPILE = [
-+    "-std=c++11"
-+  ];
-+
-   enableParallelBuilding = true;
- 
-   meta = with lib; {
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176403
+base-commit: ec6dd63f838dc264d69409a0193d1127feeaefd1
