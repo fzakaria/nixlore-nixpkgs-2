@@ -1,80 +1,53 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] perl: 5.34.1 -> 5.36.0
-Date: Sun, 05 Jun 2022 00:34:25 +0000
-Message-ID: <176320.patch.20868cb2d07d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] unit: add perl536 as default, remove perl532
+Date: Sun, 05 Jun 2022 00:34:26 +0000
+Message-ID: <176320.patch.aea35e23d218@nixpkgs.nixlore.dev>
 In-Reply-To: <176320@nixpkgs.nixlore.dev>
 References: <176320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176320/commits/20868cb2d07dffa645e736d676a1e8df3e082284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176320/commits/aea35e23d218e03547490d88d378c18df7d4eba6
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- perl536: init at 5.36.0
-- perl: perl534 -> perl536
-- perlPackages: perl534Packages -> perl536Packages
-- perl532: remove
 ---
- pkgs/development/interpreters/perl/default.nix | 16 ++++++++--------
- pkgs/top-level/all-packages.nix                |  8 ++++----
- 2 files changed, 12 insertions(+), 12 deletions(-)
+ pkgs/servers/http/unit/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
-index f14c69811430..21fc51cdc585 100644
---- a/pkgs/development/interpreters/perl/default.nix
-+++ b/pkgs/development/interpreters/perl/default.nix
-@@ -222,14 +222,6 @@ let
-     setupHook = ./setup-hook-cross.sh;
-   });
- in {
--  # Maint version
--  perl532 = common {
--    perl = pkgs.perl532;
--    buildPerl = buildPackages.perl532;
--    version = "5.32.1";
--    sha256 = "0b7brakq9xs4vavhg391as50nbhzryc7fy5i65r81bnq3j897dh3";
--  };
--
-   # Maint version
-   perl534 = common {
-     perl = pkgs.perl534;
-@@ -238,6 +230,14 @@ in {
-     sha256 = "sha256-NXlRpJGwuhzjYRJjki/ux4zNWB3dwkpEawM+JazyQqE=";
-   };
- 
-+  # Maint version
-+  perl536 = common {
-+    perl = pkgs.perl536;
-+    buildPerl = buildPackages.perl536;
-+    version = "5.36.0";
-+    sha256 = "sha256-4mCFr4rDlvYq3YpTPDoOqMhJfYNvBok0esWr17ek4Ao=";
-+  };
-+
-   # the latest Devel version
-   perldevel = common {
-     perl = pkgs.perldevel;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bb8fffa9bddc..f8c45e6636f9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21976,14 +21976,14 @@ with pkgs;
-   ### DEVELOPMENT / PERL MODULES
- 
-   perlInterpreters = callPackages ../development/interpreters/perl {};
--  inherit (perlInterpreters) perl532 perl534 perldevel;
-+  inherit (perlInterpreters) perl534 perl536 perldevel;
- 
--  perl532Packages = recurseIntoAttrs perl532.pkgs;
-   perl534Packages = recurseIntoAttrs perl534.pkgs;
-+  perl536Packages = recurseIntoAttrs perl536.pkgs;
-   perldevelPackages = perldevel.pkgs;
- 
--  perl = perl534;
--  perlPackages = perl534Packages;
-+  perl = perl536;
-+  perlPackages = perl536Packages;
- 
-   ack = perlPackages.ack;
- 
+diff --git a/pkgs/servers/http/unit/default.nix b/pkgs/servers/http/unit/default.nix
+index 3483623db2e3..c1174383c95f 100644
+--- a/pkgs/servers/http/unit/default.nix
++++ b/pkgs/servers/http/unit/default.nix
+@@ -3,8 +3,8 @@
+ , withPython3 ? true, python3, ncurses
+ , withPHP80 ? false, php80
+ , withPHP81 ? true, php81
+-, withPerl532 ? false, perl532
+-, withPerl534 ? true, perl534
++, withPerl534 ? false, perl534
++, withPerl536 ? true, perl536
+ , withPerldevel ? false, perldevel
+ , withRuby_2_7 ? true, ruby_2_7
+ , withRuby_3_0 ? false, ruby_3_0
+@@ -46,8 +46,8 @@ in stdenv.mkDerivation rec {
+     ++ optionals withPython3 [ python3 ncurses ]
+     ++ optional withPHP80 php80-unit
+     ++ optional withPHP81 php81-unit
+-    ++ optional withPerl532 perl532
+     ++ optional withPerl534 perl534
++    ++ optional withPerl536 perl536
+     ++ optional withPerldevel perldevel
+     ++ optional withRuby_2_7 ruby_2_7
+     ++ optional withRuby_3_0 ruby_3_0
+@@ -71,8 +71,8 @@ in stdenv.mkDerivation rec {
+     ${optionalString withPython3    "./configure python --module=python3  --config=python3-config  --lib-path=${python3}/lib"}
+     ${optionalString withPHP80      "./configure php    --module=php80    --config=${php80-unit.unwrapped.dev}/bin/php-config --lib-path=${php80-unit}/lib"}
+     ${optionalString withPHP81      "./configure php    --module=php81    --config=${php81-unit.unwrapped.dev}/bin/php-config --lib-path=${php81-unit}/lib"}
+-    ${optionalString withPerl532    "./configure perl   --module=perl532  --perl=${perl532}/bin/perl"}
+     ${optionalString withPerl534    "./configure perl   --module=perl534  --perl=${perl534}/bin/perl"}
++    ${optionalString withPerl536    "./configure perl   --module=perl536  --perl=${perl536}/bin/perl"}
+     ${optionalString withPerldevel  "./configure perl   --module=perldev  --perl=${perldevel}/bin/perl"}
+     ${optionalString withRuby_2_7   "./configure ruby   --module=ruby27   --ruby=${ruby_2_7}/bin/ruby"}
+     ${optionalString withRuby_3_0   "./configure ruby   --module=ruby30   --ruby=${ruby_3_0}/bin/ruby"}
