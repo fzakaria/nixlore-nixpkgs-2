@@ -1,63 +1,29 @@
-From: "Azat Bahawi" <azat@bahawi.net>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gox: use buildGoModule
-Date: Sun, 05 Jun 2022 21:58:41 +0000
-Message-ID: <176478.patch.f42a6bcbf625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gox: use buildGoModule
+Date: Sun, 05 Jun 2022 22:01:11 +0000
+Message-ID: <176478.c1146890597@nixpkgs.nixlore.dev>
 In-Reply-To: <176478@nixpkgs.nixlore.dev>
 References: <176478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176478/commits/f42a6bcbf625637f5bca5df5c499323ca8b53969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176478#issuecomment-1146890597
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gox/default.nix | 23 +++++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/tools/gox/default.nix b/pkgs/development/tools/gox/default.nix
-index 4aa7a314c876..065f5bee224b 100644
---- a/pkgs/development/tools/gox/default.nix
-+++ b/pkgs/development/tools/gox/default.nix
-@@ -1,11 +1,14 @@
--{ lib, buildGoPackage, fetchFromGitHub }:
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, makeWrapper
-+, go
-+}:
- 
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "gox";
-   version = "1.0.1";
- 
--  goPackagePath = "github.com/mitchellh/gox";
--
-   src = fetchFromGitHub {
-     owner = "mitchellh";
-     repo = "gox";
-@@ -13,9 +16,21 @@ buildGoPackage rec {
-     sha256 = "0mkh81hd7kn45dz7b6yhzqsg2mvg1g6pwx89jjigxrnqhyg9vrl7";
-   };
- 
-+  vendorSha256 = null;
-+
-+  # This is required for wrapProgram.
-+  allowGoReference = true;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/gox --prefix PATH : ${lib.makeBinPath [ go ]}
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://github.com/mitchellh/gox";
-     description = "A dead simple, no frills Go cross compile tool";
-     license = licenses.mpl20;
-+    maintainers = with maintainers; [ azahi ];
-   };
- }
+I can't make wrapper creation to work here for some reason:
+```
+gox> post-installation fixup
+gox> shrinking RPATHs of ELF executables and libraries in /nix/store/kbnh1mafh1bf0gnybs6rhgbyx32nzvda-gox-1.0.1
+gox> shrinking /nix/store/kbnh1mafh1bf0gnybs6rhgbyx32nzvda-gox-1.0.1/bin/gox
+gox> patchelf: cannot find section '.dynamic'. The input file is most likely statically linked
+gox> strip is /nix/store/61zfi5pmhb0d91422f186x26v7b52y5k-gcc-wrapper-11.3.0/bin/strip
+gox> stripping (with command strip and flags -S) in /nix/store/kbnh1mafh1bf0gnybs6rhgbyx32nzvda-gox-1.0.1/bin
+gox> patching script interpreter paths in /nix/store/kbnh1mafh1bf0gnybs6rhgbyx32nzvda-gox-1.0.1
+gox> checking for references to /build/ in /nix/store/kbnh1mafh1bf0gnybs6rhgbyx32nzvda-gox-1.0.1...
+gox> patchelf: cannot find section '.dynamic'. The input file is most likely statically linked
+error: output '/nix/store/kbnh1mafh1bf0gnybs6rhgbyx32nzvda-gox-1.0.1' is not allowed to refer to the following paths:
+         /nix/store/4mz4navg6bwavsfkwzpphbsm284ns087-go-1.17.10
+```
+Any help would be appreciated.
