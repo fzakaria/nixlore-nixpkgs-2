@@ -1,19 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell-language-server missing wrapping scripts checking ABI compatibility
-Date: Sat, 04 Jun 2022 22:24:01 +0000
-Message-ID: <175565.c1146694437@nixpkgs.nixlore.dev>
-In-Reply-To: <175565@nixpkgs.nixlore.dev>
-References: <175565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] python310Packages.pyramid_jinja2: disable failing tests
+Date: Sun, 05 Jun 2022 08:40:47 +0000
+Message-ID: <175568.merged.1654418447@nixpkgs.nixlore.dev>
+In-Reply-To: <175568@nixpkgs.nixlore.dev>
+References: <175568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175565#issuecomment-1146694437
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175568
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdepillabout Thank you for the explanation.
-
-This seems like an improvement either way. I just feel like it would take (at least me) a while to figure out how to do it.
-
-The ABI_HASHES seem to get generated somewhere in here: https://github.com/haskell/haskell-language-server/blob/b5a37f7fc360596899cb2945f363030f44156415/GNUmakefile
+Merged into release-22.05 as 6d39682788c2054bd1e7f7f4e897418f16f8f929.
