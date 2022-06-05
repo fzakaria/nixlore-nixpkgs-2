@@ -1,42 +1,37 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/72] lua5_4: fix CVE-2022-28805
-Date: Sun, 05 Jun 2022 14:46:45 +0000
-Message-ID: <176402.patch.b34c389a4868@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/72] glib: 2.72.1 -> 2.72.2
+Date: Sun, 05 Jun 2022 14:46:46 +0000
+Message-ID: <176402.patch.6690e2776b42@nixpkgs.nixlore.dev>
 In-Reply-To: <176402@nixpkgs.nixlore.dev>
 References: <176402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176402/commits/b34c389a486839a9149492ddbc6f5a3398a6c691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176402/commits/6690e2776b421f8b33812603181a7aed6e880885
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5a7d0b6b34e1414c7fe1e9ddd4c8407e03510bff)
+(cherry picked from commit 83f683bfa294dd4fe0c28c06ec70526f10ff0f70)
 ---
- pkgs/development/interpreters/lua-5/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/glib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/lua-5/default.nix b/pkgs/development/interpreters/lua-5/default.nix
-index 40aa429d8e27..a160ee039f3a 100644
---- a/pkgs/development/interpreters/lua-5/default.nix
-+++ b/pkgs/development/interpreters/lua-5/default.nix
-@@ -7,7 +7,17 @@ rec {
-     hash = "1yxvjvnbg4nyrdv10bq42gz6dr66pyan28lgzfygqfwy2rv24qgq";
-     makeWrapper = makeBinaryWrapper;
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index 2c02bac92d2c..29a1f642089d 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -45,11 +45,11 @@ in
  
--    patches = lib.optional stdenv.isDarwin ./5.4.darwin.patch;
-+    patches = lib.optional stdenv.isDarwin ./5.4.darwin.patch
-+      ++ [
-+        (fetchpatch {
-+          name = "CVE-2022-28805.patch";
-+          url = "https://github.com/lua/lua/commit/1f3c6f4534c6411313361697d98d1145a1f030fa.patch";
-+          sha256 = "sha256-YTwoolSnRNJIHFPVijSO6ZDw35BG5oWYralZ8qOb9y8=";
-+          stripLen = 1;
-+          extraPrefix = "src/";
-+          excludes = [ "src/testes/*" ];
-+        })
-+      ];
+ stdenv.mkDerivation rec {
+   pname = "glib";
+-  version = "2.72.1";
++  version = "2.72.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "wH5XFHslTO+SzoCgN43AwCpDWOfeRwLp9AMGl4EJX+I=";
++    sha256 = "eNWZoTPbp/4gNt+o24+2Exq5ZCeD/JV4sHogmVJS0t4=";
    };
  
-   lua5_4_compat = lua5_4.override({
+   patches = optionals stdenv.isDarwin [
