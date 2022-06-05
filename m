@@ -1,67 +1,99 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/22] python2Packages.flask: remove
-Date: Sun, 05 Jun 2022 19:28:15 +0000
-Message-ID: <176454.patch.b566290cdbd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/22] python2Packages.werkzeug: remove
+Date: Sun, 05 Jun 2022 19:28:16 +0000
+Message-ID: <176454.patch.162b4c10065b@nixpkgs.nixlore.dev>
 In-Reply-To: <176454@nixpkgs.nixlore.dev>
 References: <176454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176454/commits/b566290cdbd987d5117c4e955ef85ba4786233b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176454/commits/162b4c10065bb716d09b48ddaa717fe22046c46c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python2-modules/flask/default.nix         | 28 -------------------
- pkgs/top-level/python2-packages.nix           |  2 --
- 2 files changed, 30 deletions(-)
- delete mode 100644 pkgs/development/python2-modules/flask/default.nix
+ .../python2-modules/werkzeug/default.nix      | 60 -------------------
+ pkgs/top-level/python2-packages.nix           |  2 -
+ 2 files changed, 62 deletions(-)
+ delete mode 100644 pkgs/development/python2-modules/werkzeug/default.nix
 
-diff --git a/pkgs/development/python2-modules/flask/default.nix b/pkgs/development/python2-modules/flask/default.nix
+diff --git a/pkgs/development/python2-modules/werkzeug/default.nix b/pkgs/development/python2-modules/werkzeug/default.nix
 deleted file mode 100644
-index 27f436c3c53c..000000000000
---- a/pkgs/development/python2-modules/flask/default.nix
+index c03cc6935d2f..000000000000
+--- a/pkgs/development/python2-modules/werkzeug/default.nix
 +++ /dev/null
-@@ -1,28 +0,0 @@
--{ lib, buildPythonPackage, fetchPypi
--, itsdangerous, click, werkzeug, jinja2, pytest }:
+@@ -1,60 +0,0 @@
+-{ lib, stdenv, buildPythonPackage, fetchPypi
+-, itsdangerous, hypothesis
+-, pytestCheckHook, requests
+-, pytest-timeout
+- }:
 -
 -buildPythonPackage rec {
--  version = "1.1.2";
--  pname = "Flask";
+-  pname = "Werkzeug";
+-  version = "1.0.1";
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "4efa1ae2d7c9865af48986de8aeb8504bf32c7f3d6fdc9353d34b21f4b127060";
+-    sha256 = "6c80b1e5ad3665290ea39320b91e1be1e0d5f60652b964a3070216de83d2e47c";
 -  };
 -
--  checkInputs = [ pytest ];
--  propagatedBuildInputs = [ itsdangerous click werkzeug jinja2 ];
+-  propagatedBuildInputs = [ itsdangerous ];
+-  checkInputs = [ pytestCheckHook requests hypothesis pytest-timeout ];
 -
--  checkPhase = ''
--    py.test
+-  postPatch = ''
+-    # ResourceWarning causes tests to fail
+-    rm tests/test_routing.py
 -  '';
 -
--  # Tests require extra dependencies
--  doCheck = false;
+-  disabledTests = [
+-    "test_save_to_pathlib_dst"
+-    "test_cookie_maxsize"
+-    "test_cookie_samesite_attribute"
+-    "test_cookie_samesite_invalid"
+-    "test_range_parsing"
+-    "test_content_range_parsing"
+-    "test_http_date_lt_1000"
+-    "test_best_match_works"
+-    "test_date_to_unix"
+-    "test_easteregg"
+-
+-    # Seems to be a problematic test-case:
+-    #
+-    # > warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+-    # E pytest.PytestUnraisableExceptionWarning: Exception ignored in: <_io.FileIO [closed]>
+-    # E
+-    # E Traceback (most recent call last):
+-    # E   File "/nix/store/cwv8aj4vsqvimzljw5dxsxy663vjgibj-python3.9-Werkzeug-1.0.1/lib/python3.9/site-packages/werkzeug/formparser.py", line 318, in parse_multipart_headers
+-    # E     return Headers(result)
+-    # E ResourceWarning: unclosed file <_io.FileIO name=11 mode='rb+' closefd=True>
+-    "test_basic_routing"
+-    "test_merge_slashes_match"
+-    "test_merge_slashes_build"
+-    "TestMultiPart"
+-    "TestHTTPUtility"
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    "test_get_machine_id"
+-  ];
 -
 -  meta = with lib; {
--    homepage = "http://flask.pocoo.org/";
--    description = "A microframework based on Werkzeug, Jinja 2, and good intentions";
+-    homepage = "https://palletsprojects.com/p/werkzeug/";
+-    description = "A WSGI utility library for Python";
 -    license = licenses.bsd3;
+-    maintainers = [ ];
 -  };
 -}
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index 108be5b87952..776586f46266 100644
+index 776586f46266..1a448d704d80 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -36,8 +36,6 @@ with self; with super; {
+@@ -156,8 +156,6 @@ with self; with super; {
  
-   filelock =  callPackage ../development/python2-modules/filelock { };
+   typing = callPackage ../development/python2-modules/typing { };
  
--  flask = callPackage ../development/python2-modules/flask { };
+-  werkzeug = callPackage ../development/python2-modules/werkzeug { };
 -
-   freezegun = callPackage ../development/python2-modules/freezegun { };
+   wsproto = callPackage ../development/python2-modules/wsproto { };
  
-   futures = callPackage ../development/python2-modules/futures { };
+   zeek = disabled super.zeek;
