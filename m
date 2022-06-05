@@ -1,19 +1,18 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hoogleLocal: allow substitutes again
-Date: Sun, 05 Jun 2022 02:59:05 +0000
-Message-ID: <176298.r995969937@nixpkgs.nixlore.dev>
-In-Reply-To: <176298@nixpkgs.nixlore.dev>
-References: <176298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lexicon: 3.9.4 -> 3.11.2
+Date: Sun, 05 Jun 2022 03:01:54 +0000
+Message-ID: <176287.c1146730513@nixpkgs.nixlore.dev>
+In-Reply-To: <176287@nixpkgs.nixlore.dev>
+References: <176287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176298#pullrequestreview-995969937
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176287#issuecomment-1146730513
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> The tests don't pass: https://github.com/NixOS/nixpkgs/pull/176287/checks?check_run_id=6740652896
 
-LGTM, thanks!
-
-Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
+It's a race condition, probably because multiple tests are run in parallel.
+Someone should open an upstream issue. I'll do so in a few days if I find the time.
