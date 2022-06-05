@@ -1,13 +1,13 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nimPackages cross-compilation fix
-Date: Sun, 05 Jun 2022 16:22:44 +0000
-Message-ID: <174601.rc889709673@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jun 2022 19:34:27 +0000
+Message-ID: <174601.rc889728461@nixpkgs.nixlore.dev>
 In-Reply-To: <174601.rc884137313@nixpkgs.nixlore.dev>
 References: <174601@nixpkgs.nixlore.dev> <174601.rc884137313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174601#discussion_r889709673
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174601#discussion_r889728461
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      callPackage ../development/nim-packages/build-nim-package {
 > +        inherit (buildPackages.buildPackages.nimPackages) nim_builder;
 
-maybe you should use makeScopeWithSplicing
+What would be the difference?
