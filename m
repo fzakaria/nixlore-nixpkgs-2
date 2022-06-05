@@ -1,27 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: fix pam_tty_audit config
-Date: Sat, 04 Jun 2022 16:13:52 +0000
-Message-ID: <174951.rc889584700@nixpkgs.nixlore.dev>
-In-Reply-To: <174951.patch.8111e4f113b4@nixpkgs.nixlore.dev>
-References: <174951@nixpkgs.nixlore.dev> <174951.patch.8111e4f113b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] release-notes: don't encourage people to copy secrets to the store
+Date: Sun, 05 Jun 2022 08:32:19 +0000
+Message-ID: <174981.merged.1654417939@nixpkgs.nixlore.dev>
+In-Reply-To: <174981@nixpkgs.nixlore.dev>
+References: <174981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174951#discussion_r889584700
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174981
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -594,12 +594,13 @@ let
-> [...]
->            '' +
-> -          optionalString cfg.ttyAudit.enable ''
-> -            session required ${pkgs.pam}/lib/security/pam_tty_audit.so
-> -                open_only=${toString cfg.ttyAudit.openOnly}
-> -                ${optionalString (cfg.ttyAudit.enablePattern != null) "enable=${cfg.ttyAudit.enablePattern}"}
-> -                ${optionalString (cfg.ttyAudit.disablePattern != null) "disable=${cfg.ttyAudit.disablePattern}"}
-> -          '' +
-> +          optionalString cfg.ttyAudit.enable (concatStringsSep " \\\n  " ([
-
-I'm not even so sure this needs line endings in the first place. It just needs spaces afaik. I messed up the previous thing.
+Merged into release-22.05 as 61a805b39f7935e66c886bc59aadffb070f5d8af.
