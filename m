@@ -1,62 +1,62 @@
 From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ocamlPackages.ao: init at 0.2.4
-Date: Sun, 05 Jun 2022 23:35:33 +0000
-Message-ID: <176486.patch.8fe42ba08c88@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ocamlPackages.mad: init at 0.5.2
+Date: Sun, 05 Jun 2022 23:35:34 +0000
+Message-ID: <176486.patch.d7949f1bfd55@nixpkgs.nixlore.dev>
 In-Reply-To: <176486@nixpkgs.nixlore.dev>
 References: <176486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176486/commits/8fe42ba08c88ded3e06a21fe96c79f6986228a0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176486/commits/d7949f1bfd559b0f3b51efbcc7253c4a9025ce1d
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ao/default.nix | 23 +++++++++++++++++++
+ .../development/ocaml-modules/mad/default.nix | 23 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
  2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/ao/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/mad/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/ao/default.nix b/pkgs/development/ocaml-modules/ao/default.nix
+diff --git a/pkgs/development/ocaml-modules/mad/default.nix b/pkgs/development/ocaml-modules/mad/default.nix
 new file mode 100644
-index 000000000000..6abc7f98f639
+index 000000000000..79e2fd035f5a
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/ao/default.nix
++++ b/pkgs/development/ocaml-modules/mad/default.nix
 @@ -0,0 +1,23 @@
-+{ lib, buildDunePackage, fetchFromGitHub, dune-configurator, libao }:
++{ lib, buildDunePackage, fetchFromGitHub, dune-configurator, libmad }:
 +
 +buildDunePackage rec {
-+  pname = "ao";
-+  version = "0.2.4";
++  pname = "mad";
++  version = "0.5.2";
 +
 +  src = fetchFromGitHub {
 +    owner = "savonet";
-+    repo = "ocaml-ao";
++    repo = "ocaml-mad";
 +    rev = "v${version}";
-+    sha256 = "sha256-HhJdb4i9B4gz3emgDCDT4riQuAsY4uP/47biu7EZ+sk=";
++    sha256 = "sha256-iJjANV2M68v3C3db1n9Y8V6yJKuDBDSjtMteamndN7U=";
 +  };
 +
 +  buildInputs = [ dune-configurator ];
-+  propagatedBuildInputs = [ libao ];
++  propagatedBuildInputs = [ libmad ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/savonet/ocaml-ao";
-+    description = "OCaml bindings for libao";
-+    license = licenses.lgpl21Plus;
++    homepage = "https://github.com/savonet/ocaml-mad";
++    description = "Bindings for the mad library which provides functions for encoding wave audio files into mp3";
++    license = licenses.gpl2Plus;
 +    maintainers = with maintainers; [ dandellion ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 75bd76afffb4..88fe98c4fef5 100644
+index 88fe98c4fef5..c3577cc1bffc 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -36,6 +36,8 @@ let
+@@ -746,6 +746,8 @@ let
  
-     ansiterminal = callPackage ../development/ocaml-modules/ansiterminal { };
+     macaque = callPackage ../development/ocaml-modules/macaque { };
  
-+    ao = callPackage ../development/ocaml-modules/ao { };
++    mad = callPackage ../development/ocaml-modules/mad { };
 +
-     apron = callPackage ../development/ocaml-modules/apron { };
+     magic = callPackage ../development/ocaml-modules/magic { };
  
-     arp = callPackage ../development/ocaml-modules/arp { };
+     magic-mime = callPackage ../development/ocaml-modules/magic-mime { };
