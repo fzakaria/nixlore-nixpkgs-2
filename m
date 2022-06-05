@@ -1,30 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anime-downloader: init at 5.0.14
-Date: Sun, 05 Jun 2022 10:15:40 +0000
-Message-ID: <176331.c1146778453@nixpkgs.nixlore.dev>
-In-Reply-To: <176331@nixpkgs.nixlore.dev>
-References: <176331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 2.3.3 -> 2.3.4
+Date: Sun, 05 Jun 2022 10:15:53 +0000
+Message-ID: <176356.c1146778527@nixpkgs.nixlore.dev>
+In-Reply-To: <176356@nixpkgs.nixlore.dev>
+References: <176356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176331#issuecomment-1146778453
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176356#issuecomment-1146778527
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-` results/anime-downloader/bin/anime  gui` doesn't start but taht wouldnt be blocking.
-
-I've first tried
-```
-results/anime-downloader/bin/anime watch -n
-anime: anime-downloader 5.0.9
-Enter a anime name or url: spy family
-```
-which blocked
-then I've tried the example from the tutorial https://anime-downlader.readthedocs.io/en/latest/usage/watch.html#anime-watch-new
-but for me it looks stuck again
-```
-results/anime-downloader/bin/anime watch 'code geass' -n
-anime: anime-downloader 5.0.9
-```
-I wonder if it's due to packaging or a bug in the program ?
+I looked for another PR but I missed it. Sorry for the noise.
