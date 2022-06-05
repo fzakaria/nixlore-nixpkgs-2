@@ -1,56 +1,45 @@
-From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
+From: "Yureien" <Yureien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cython: 0.29.28 -> 0.29.30
-Date: Sun, 05 Jun 2022 16:43:20 +0000
-Message-ID: <176417.patch.9a40b19bedee@nixpkgs.nixlore.dev>
-In-Reply-To: <176417@nixpkgs.nixlore.dev>
-References: <176417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dragonflydb: init at 0.1.0
+Date: Sun, 05 Jun 2022 16:44:35 +0000
+Message-ID: <176418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176417/commits/9a40b19bedee45a583cb7dce92b8cf20e6e14d44
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176418
+X-GitHub-Login: Yureien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/Cython/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/Cython/default.nix b/pkgs/development/python-modules/Cython/default.nix
-index 5ceabe766b86..15ddfbe9f7a5 100644
---- a/pkgs/development/python-modules/Cython/default.nix
-+++ b/pkgs/development/python-modules/Cython/default.nix
-@@ -4,7 +4,6 @@
- , fetchPypi
- , fetchpatch
- , python
--, glibcLocales
- , pkg-config
- , gdb
- , numpy
-@@ -24,12 +23,13 @@ let
-   ;
- 
- in buildPythonPackage rec {
--  pname = "Cython";
--  version = "0.29.28";
-+  pname = "cython";
-+  version = "0.29.30";
- 
-   src = fetchPypi {
--    inherit pname version;
--    sha256 = "sha256-1vrCNCgCww5RQmgo/ghP9N6xszhzZ8+Yl2uy5ktvjkU=";
-+    pname = "Cython";
-+    inherit version;
-+    sha256 = "sha256-IjW2Laj+b6i5lCLI5YPy+5XhQ4Z9M3tcdeS5oahl+eM=";
-   };
- 
-   nativeBuildInputs = [
-@@ -40,7 +40,6 @@ in buildPythonPackage rec {
-     gdb numpy ncurses
-   ];
- 
--  buildInputs = [ glibcLocales ];
-   LC_ALL = "en_US.UTF-8";
- 
-   patches = [
+Added [DragonflyDB](https://dragonflydb.io/), a modern replacement for Redis and Memcached.
+
+Source URL: https://github.com/dragonflydb/dragonfly
+
+Closes #175918.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176418
+base-commit: e2de23b6db6c1f36bbf52e953929bb9283c549bf
