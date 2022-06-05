@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.simplisafe-python: 2022.05.2 -> 2022.06.0
-Date: Sun, 05 Jun 2022 15:36:18 +0000
-Message-ID: <176353.merged.1654443378@nixpkgs.nixlore.dev>
-In-Reply-To: <176353@nixpkgs.nixlore.dev>
-References: <176353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grapejuice: 4.10.2 -> 5.1.1
+Date: Sun, 05 Jun 2022 15:36:19 +0000
+Message-ID: <176384.rc889705235@nixpkgs.nixlore.dev>
+In-Reply-To: <176384.rc889704784@nixpkgs.nixlore.dev>
+References: <176384@nixpkgs.nixlore.dev> <176384.rc889704784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176353
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176384#discussion_r889705235
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5712b213a30eefe2adfdc6e0828a8b8d4a08663.
+> diff --git a/pkgs/games/grapejuice/default.nix b/pkgs/games/grapejuice/default.nix
+> @@ -9,21 +10,21 @@
+> [...]
+>  , xdg-user-dirs
+> -, wine
+> +, gettext
+>  , winetricks
+> -, pciutils
+> -, glxinfo
+> +, wineWowPackages
+> +, ...
+
+remove the wine override in all-packages.nix from grapejuice
