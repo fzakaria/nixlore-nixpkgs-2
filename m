@@ -1,30 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grapejuice: 4.10.2 -> 5.1.1
-Date: Sun, 05 Jun 2022 15:31:57 +0000
-Message-ID: <176384.rc889704784@nixpkgs.nixlore.dev>
-In-Reply-To: <176384.patch.8974c1ced3f6@nixpkgs.nixlore.dev>
-References: <176384@nixpkgs.nixlore.dev> <176384.patch.8974c1ced3f6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psst: 2022-01-25 -> 2022-05-19 and fix build
+Date: Sun, 05 Jun 2022 15:34:04 +0000
+Message-ID: <176213.merged.1654443244@nixpkgs.nixlore.dev>
+In-Reply-To: <176213@nixpkgs.nixlore.dev>
+References: <176213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176384#discussion_r889704784
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176213
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/grapejuice/default.nix b/pkgs/games/grapejuice/default.nix
-> @@ -9,21 +10,21 @@
-> [...]
->  , xdg-user-dirs
-> -, wine
-> +, gettext
->  , winetricks
-> -, pciutils
-> -, glxinfo
-> +, wineWowPackages
-> +, ...
-
-```suggestion
-```
-
-unnecessary
+Merged into master as 1acba8b3e5d35eb971519785e9dce857b95cbdbc.
