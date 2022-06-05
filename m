@@ -1,39 +1,63 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gox: use buildGoModule
-Date: Sun, 05 Jun 2022 21:58:40 +0000
-Message-ID: <176478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gox: use buildGoModule
+Date: Sun, 05 Jun 2022 21:58:41 +0000
+Message-ID: <176478.patch.f42a6bcbf625@nixpkgs.nixlore.dev>
+In-Reply-To: <176478@nixpkgs.nixlore.dev>
+References: <176478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176478/commits/f42a6bcbf625637f5bca5df5c499323ca8b53969
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176478
-base-commit: d160efc709563ed24d43e6103c56c3858f6c8cc6
+ pkgs/development/tools/gox/default.nix | 23 +++++++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/gox/default.nix b/pkgs/development/tools/gox/default.nix
+index 4aa7a314c876..065f5bee224b 100644
+--- a/pkgs/development/tools/gox/default.nix
++++ b/pkgs/development/tools/gox/default.nix
+@@ -1,11 +1,14 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, makeWrapper
++, go
++}:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "gox";
+   version = "1.0.1";
+ 
+-  goPackagePath = "github.com/mitchellh/gox";
+-
+   src = fetchFromGitHub {
+     owner = "mitchellh";
+     repo = "gox";
+@@ -13,9 +16,21 @@ buildGoPackage rec {
+     sha256 = "0mkh81hd7kn45dz7b6yhzqsg2mvg1g6pwx89jjigxrnqhyg9vrl7";
+   };
+ 
++  vendorSha256 = null;
++
++  # This is required for wrapProgram.
++  allowGoReference = true;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  postFixup = ''
++    wrapProgram $out/bin/gox --prefix PATH : ${lib.makeBinPath [ go ]}
++  '';
++
+   meta = with lib; {
+     homepage = "https://github.com/mitchellh/gox";
+     description = "A dead simple, no frills Go cross compile tool";
+     license = licenses.mpl20;
++    maintainers = with maintainers; [ azahi ];
+   };
+ }
