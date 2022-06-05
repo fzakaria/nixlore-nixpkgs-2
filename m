@@ -1,41 +1,40 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nimPackages.zippy: 0.7.3 -> 0.9.9
-Date: Sun, 05 Jun 2022 07:44:32 +0000
-Message-ID: <176342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nimPackages.zippy: 0.7.3 -> 0.9.9
+Date: Sun, 05 Jun 2022 07:44:33 +0000
+Message-ID: <176342.patch.874f433b33e5@nixpkgs.nixlore.dev>
+In-Reply-To: <176342@nixpkgs.nixlore.dev>
+References: <176342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176342/commits/874f433b33e5146b054d0fcfacaee1398cdae268
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Motivation: Nitter is now using 0.9.9 (https://github.com/NixOS/nixpkgs/pull/176279)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176342
-base-commit: 34a7b3142e34796133fcb3f9c857d7b17982fdaa
+ pkgs/development/nim-packages/zippy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/nim-packages/zippy/default.nix b/pkgs/development/nim-packages/zippy/default.nix
+index ba27b0858f59..b15caf7e883c 100644
+--- a/pkgs/development/nim-packages/zippy/default.nix
++++ b/pkgs/development/nim-packages/zippy/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildNimPackage rec {
+   pname = "zippy";
+-  version = "0.7.3";
++  version = "0.9.9";
+ 
+   nativeBuildInputs = [ unzip ];
+ 
+@@ -10,7 +10,7 @@ buildNimPackage rec {
+     owner = "guzba";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-w64ENRyP3mNTtESSt7CDDxUkjYSfziNVVedkO4HIuJ8=";
++    hash = "sha256-IrZzDPaXy+8KfDn5Mk6WoEx1XPVsRrhCWt53yxtpekY=";
+   };
+ 
+   doCheck = true;
