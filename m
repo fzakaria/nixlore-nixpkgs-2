@@ -1,15 +1,15 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hecate: 0.0.1 -> unstable-2022-05-23
-Date: Sun, 05 Jun 2022 00:00:00 +0000
-Message-ID: <176241.c1146705984@nixpkgs.nixlore.dev>
-In-Reply-To: <176241@nixpkgs.nixlore.dev>
-References: <176241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poetry: mark insecure
+Date: Sun, 05 Jun 2022 00:00:28 +0000
+Message-ID: <176268.closed.1654387228@nixpkgs.nixlore.dev>
+In-Reply-To: <176268@nixpkgs.nixlore.dev>
+References: <176268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176241#issuecomment-1146705984
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176268
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please replace `buildGoPackage ` with `buildGoModule ` like I do?
+Closed without merging.
