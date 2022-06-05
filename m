@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metrics job: schedule on any machine, for now
-Date: Sun, 05 Jun 2022 09:08:48 +0000
-Message-ID: <172837.c1146769642@nixpkgs.nixlore.dev>
-In-Reply-To: <172837@nixpkgs.nixlore.dev>
-References: <172837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rivet: 3.1.5 -> 3.1.6
+Date: Sun, 05 Jun 2022 16:01:36 +0000
+Message-ID: <172935.merged.1654444896@nixpkgs.nixlore.dev>
+In-Reply-To: <172935@nixpkgs.nixlore.dev>
+References: <172935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172837#issuecomment-1146769642
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172935
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #176350 for `release-21.11`.
+Merged into master as ec6dd63f838dc264d69409a0193d1127feeaefd1.
