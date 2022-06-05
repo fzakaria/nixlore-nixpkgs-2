@@ -1,187 +1,125 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/22] salut_a_toi: remove
-Date: Sun, 05 Jun 2022 19:28:07 +0000
-Message-ID: <176454.patch.4fcb482cf33f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/22] cura_stable: remove
+Date: Sun, 05 Jun 2022 19:28:08 +0000
+Message-ID: <176454.patch.fa289b54cb11@nixpkgs.nixlore.dev>
 In-Reply-To: <176454@nixpkgs.nixlore.dev>
 References: <176454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176454/commits/4fcb482cf33fb7175703e1b3ffed825188e2e420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176454/commits/fa289b54cb1164e5d7531329f59e515558c62bd1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../salut-a-toi/default.nix                   | 60 -----------------
- .../salut-a-toi/requirements.nix              | 67 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
- 4 files changed, 1 insertion(+), 129 deletions(-)
- delete mode 100644 pkgs/applications/networking/instant-messengers/salut-a-toi/default.nix
- delete mode 100644 pkgs/applications/networking/instant-messengers/salut-a-toi/requirements.nix
+ pkgs/applications/misc/cura/stable.nix | 72 --------------------------
+ pkgs/top-level/aliases.nix             |  1 +
+ pkgs/top-level/all-packages.nix        |  3 --
+ 3 files changed, 1 insertion(+), 75 deletions(-)
+ delete mode 100644 pkgs/applications/misc/cura/stable.nix
 
-diff --git a/pkgs/applications/networking/instant-messengers/salut-a-toi/default.nix b/pkgs/applications/networking/instant-messengers/salut-a-toi/default.nix
+diff --git a/pkgs/applications/misc/cura/stable.nix b/pkgs/applications/misc/cura/stable.nix
 deleted file mode 100644
-index 6a6302e74955..000000000000
---- a/pkgs/applications/networking/instant-messengers/salut-a-toi/default.nix
+index d330a8a5ae28..000000000000
+--- a/pkgs/applications/misc/cura/stable.nix
 +++ /dev/null
-@@ -1,60 +0,0 @@
--{ lib, stdenv, fetchurl, python27Packages, file }:
+@@ -1,72 +0,0 @@
+-{ lib, stdenv, python27Packages, curaengine, makeDesktopItem, fetchFromGitHub }:
 -
--let
--  inherit (python27Packages) python;
--  requirements = (import ./requirements.nix {
--    inherit lib fetchurl;
--    pythonPackages = python27Packages;
--  });
+-stdenv.mkDerivation rec {
+-  pname = "cura";
+-  version = "15.06.03";
 -
--in
--  stdenv.mkDerivation rec {
--    pname = "salut-a-toi";
--    version = "0.6.1";
--
--    src = fetchurl {
--      url = "ftp://ftp.goffi.org/sat/sat-${version}.tar.bz2";
--      sha256 = "0kn9403n8fpzl0hsb9kkzicsmzq2fjl627l31yykbqzc4nsr780d";
--    };
--
--    buildInputs = with python27Packages;
--    [
--      python twisted urwid wxPython pygobject2
--      dbus-python wrapPython setuptools file
--      pycrypto pyxdg
--    ] ++  (with requirements; [
--      pyfeed
--      wokkel
--    ]);
--
--    configurePhase = ''
--      sed -i "/use_setuptools/d" setup.py
--      sed -e "s@sys.prefix@'$out'@g" -i setup.py
--      sed -e "1aexport PATH=\"\$PATH\":\"$out/bin\":\"${python27Packages.twisted}/bin\"" -i src/sat.sh
--      sed -e "1aexport PYTHONPATH=\"\$PYTHONPATHPATH\":\"$PYTHONPATH\":"$out/${python.sitePackages}"" -i src/sat.sh
--
--      echo 'import wokkel.muc' | python
--    '';
--
--    buildPhase = ''
--      ${python.interpreter} setup.py build
--    '';
--
--    installPhase = ''
--      ${python.interpreter} setup.py install --prefix="$out"
--
--      for i in "$out/bin"/*; do
--      head -n 1 "$i" | grep -E '[/ ]python( |$)' && {
--        wrapProgram "$i" --prefix PYTHONPATH : "$PYTHONPATH:$out/${python.sitePackages}"
--      } || true
--      done
--    '';
--
--    meta = with lib; {
--      homepage = "http://sat.goffi.org/";
--      description = "A multi-frontend XMPP client";
--      platforms = platforms.linux;
--      maintainers = [ maintainers.raskin ];
--      license = licenses.gpl3Plus;
--    };
--  }
-diff --git a/pkgs/applications/networking/instant-messengers/salut-a-toi/requirements.nix b/pkgs/applications/networking/instant-messengers/salut-a-toi/requirements.nix
-deleted file mode 100644
-index a8e711c447d5..000000000000
---- a/pkgs/applications/networking/instant-messengers/salut-a-toi/requirements.nix
-+++ /dev/null
-@@ -1,67 +0,0 @@
--{ fetchurl
--, lib
--, pythonPackages
--}:
--
--let
--  buildPythonPackage = pythonPackages.buildPythonPackage;
--
--  xe = buildPythonPackage rec {
--    url = "http://www.blarg.net/%7Esteveha/xe-0.7.4.tar.gz";
--    name = lib.nameFromURL url ".tar";
--    src = fetchurl {
--      inherit url;
--      sha256 = "0v9878cl0y9cczdsr6xjy8v9l139lc23h4m5f86p4kpf2wlnpi42";
--    };
--
--    # error: invalid command 'test'
--    doCheck = false;
--
--    meta = {
--      homepage = "http://home.blarg.net/~steveha/xe.html";
--      description = "XML elements";
--    };
+-  src = fetchFromGitHub {
+-    owner = "daid";
+-    repo = "Cura";
+-    rev = version;
+-    sha256 = "sha256-o1cAi4Wi19WOijlRB9iYwNEpSNnmywUj5Bth8rRhqFA=";
 -  };
 -
--in {
+-  desktopItem = makeDesktopItem {
+-    name = "Cura";
+-    exec = "cura";
+-    icon = "cura";
+-    comment = "Cura";
+-    desktopName = "Cura";
+-    genericName = "3D printing host software";
+-    categories = [ "GNOME" "GTK" "Utility" ];
+-  };
 -
--  pyfeed = (buildPythonPackage rec {
--    url = "http://www.blarg.net/%7Esteveha/pyfeed-0.7.4.tar.gz";
+-  python_deps = with python27Packages; [ pyopengl pyserial numpy wxPython30 power setuptools ];
 -
--    name = lib.nameFromURL url ".tar";
+-  pythonPath = python_deps;
 -
--    src = fetchurl {
--      inherit url;
--      sha256 = "1h4msq573m7wm46h3cqlx4rsn99f0l11rhdqgf50lv17j8a8vvy1";
--    };
+-  propagatedBuildInputs = python_deps;
 -
--    propagatedBuildInputs = [ xe ];
+-  buildInputs = [ curaengine python27Packages.wrapPython ];
 -
--    # error: invalid command 'test'
--    doCheck = false;
+-  configurePhase = "";
+-  buildPhase = "";
 -
--    meta = with lib; {
--      homepage = "http://home.blarg.net/~steveha/pyfeed.html";
--      description = "Tools for syndication feeds";
--    };
+-  patches = [ ./numpy-cast.patch ];
 -
--  });
+-  installPhase = ''
+-    # Install Python code.
+-    site_packages=$out/lib/python2.7/site-packages
+-    mkdir -p $site_packages
+-    cp -r Cura $site_packages/
 -
--  wokkel = buildPythonPackage (rec {
--    url = "http://wokkel.ik.nu/releases/0.7.0/wokkel-0.7.0.tar.gz";
--    name = lib.nameFromURL url ".tar";
--    src = fetchurl {
--      inherit url;
--      sha256 = "0rnshrzw8605x05mpd8ndrx3ri8h6cx713mp8sl4f04f4gcrz8ml";
--    };
+-    # Install resources.
+-    resources=$out/share/cura
+-    mkdir -p $resources
+-    cp -r resources/* $resources/
+-    sed -i 's|os.path.join(os.path.dirname(__file__), "../../resources")|"'$resources'"|g' $site_packages/Cura/util/resources.py
 -
--    propagatedBuildInputs = with pythonPackages; [twisted python-dateutil];
+-    # Install executable.
+-    mkdir -p $out/bin
+-    cp Cura/cura.py $out/bin/cura
+-    chmod +x $out/bin/cura
+-    sed -i 's|#!/usr/bin/python|#!/usr/bin/env python|' $out/bin/cura
+-    wrapPythonPrograms
 -
--    meta = with lib; {
--      description = "Some (mainly XMPP-related) additions to twisted";
--      homepage = "http://wokkel.ik.nu/";
--      license = licenses.mit;
--    };
--  });
+-    # Make it find CuraEngine.
+-    echo "def getEngineFilename(): return '${curaengine}/bin/CuraEngine'" >> $site_packages/Cura/util/sliceEngine.py
 -
+-    # Install desktop item.
+-    mkdir -p "$out"/share/applications
+-    cp "$desktopItem"/share/applications/* "$out"/share/applications/
+-    mkdir -p "$out"/share/icons
+-    ln -s "$resources/images/c.png" "$out"/share/icons/cura.png
+-  '';
+-
+-  meta = with lib; {
+-    description = "3D printing host software";
+-    homepage = "https://github.com/daid/Cura";
+-    license = licenses.agpl3;
+-    platforms = platforms.linux;
+-  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 377b16558ed9..febc01bc550f 100644
+index febc01bc550f..b98eba42fe42 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1226,6 +1226,7 @@ mapAliases ({
-   s6Networking = throw "'s6Networking' has been renamed to/replaced by 's6-networking'"; # Converted to throw 2022-02-22
-   s6PortableUtils = throw "'s6PortableUtils' has been renamed to/replaced by 's6-portable-utils'"; # Converted to throw 2022-02-22
-   sagemath = throw "'sagemath' has been renamed to/replaced by 'sage'"; # Converted to throw 2022-02-22
-+  salut_a_toi = throw "salut_a_toi was removed because it was broken and used Python 2"; # added 2022-06-05
-   sam = throw "'sam' has been renamed to/replaced by 'deadpixi-sam'"; # Converted to throw 2022-02-22
-   samsungUnifiedLinuxDriver = throw "'samsungUnifiedLinuxDriver' has been renamed to/replaced by 'samsung-unified-linux-driver'"; # Converted to throw 2022-02-22
-   sane-backends-git = sane-backends; # Added 2021-02-19
+@@ -267,6 +267,7 @@ mapAliases ({
+   cudnn_cudatoolkit_9_0 = throw "cudnn_cudatoolkit_9_0 has been removed in favor of newer versions"; # Added 2021-04-18
+   cudnn_cudatoolkit_9_1 = throw "cudnn_cudatoolkit_9_1 has been removed in favor of newer versions"; # Added 2021-04-18
+   cudnn_cudatoolkit_9_2 = throw "cudnn_cudatoolkit_9_2 has been removed in favor of newer versions"; # Added 2021-04-18
++  cura_stable = throw "cura_stable was removed because it was broken and used Python 2"; # added 2022-06-05
+   curl_unix_socket = throw "curl_unix_socket has been dropped due to the lack of maintanence from upstream since 2015"; # Added 2022-06-02
+   cutensor = throw "cutensor is now part of cudaPackages*"; # Added 2022-04-04
+   cutensor_cudatoolkit_10 = throw "cutensor* is now part of cudaPackages*"; # Added 2022-04-04
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 58f8758fe164..d3c49c2b4d9d 100644
+index d3c49c2b4d9d..9a471dbe87fc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10104,8 +10104,6 @@ with pkgs;
+@@ -29651,9 +29651,6 @@ with pkgs;
+   };
  
-   salt = callPackage ../tools/admin/salt {};
+   curaengine_stable = callPackage ../applications/misc/curaengine/stable.nix { };
+-  cura_stable = callPackage ../applications/misc/cura/stable.nix {
+-    curaengine = curaengine_stable;
+-  };
  
--  salut_a_toi = callPackage ../applications/networking/instant-messengers/salut-a-toi {};
--
-   samim-fonts = callPackage ../data/fonts/samim-fonts {};
+   curaengine = callPackage ../applications/misc/curaengine { inherit (python3.pkgs) libarcus; };
  
-   saml2aws = callPackage ../tools/security/saml2aws {
