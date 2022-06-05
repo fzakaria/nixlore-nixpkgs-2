@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "celestefox" <celestefox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/openldap: add bootstrapContents option
-Date: Tue, 19 Apr 2022 00:16:16 +0000
-Message-ID: <92544.c1101873634@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jun 2022 19:32:04 +0000
+Message-ID: <92544.c1146870453@nixpkgs.nixlore.dev>
 In-Reply-To: <92544@nixpkgs.nixlore.dev>
 References: <92544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92544#issuecomment-1101873634
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92544#issuecomment-1146870453
+X-GitHub-Login: celestefox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+While this just got my attention: I have gone way off the path that needs this, and do not intend to make any changes, so I'm closing this pull request.
