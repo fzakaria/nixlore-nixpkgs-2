@@ -1,36 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evolution-ews: 3.44.1 -> 3.44.2
-Date: Sun, 05 Jun 2022 02:45:27 +0000
-Message-ID: <176330.patch.e8327b038480@nixpkgs.nixlore.dev>
-In-Reply-To: <176330@nixpkgs.nixlore.dev>
-References: <176330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lexicon: 3.9.4 -> 3.11.2
+Date: Sun, 05 Jun 2022 02:49:02 +0000
+Message-ID: <176287.r995969514@nixpkgs.nixlore.dev>
+In-Reply-To: <176287@nixpkgs.nixlore.dev>
+References: <176287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176330/commits/e8327b03848088b35c6eabc101bdb3d817dfdf8b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176287#pullrequestreview-995969514
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../mailreaders/evolution/evolution-ews/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-index d678e3b517b3..bb7f6c96de45 100644
---- a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-+++ b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "evolution-ews";
--  version = "3.44.1";
-+  version = "3.44.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "LJNidefwnQtOtWgMVb/4Xw2A0lU4R2Gm0Z3XfOaU/oM=";
-+    sha256 = "xXPzlxA8FybyS+Tz+f0gzrvJtEW6CysOt8lI/YQVBho=";
-   };
- 
-   nativeBuildInputs = [ cmake gettext intltool pkg-config ];
+The tests don't pass: https://github.com/NixOS/nixpkgs/pull/176287/checks?check_run_id=6740652896
+
+Confirmed locally with `nixpkgs-review pr 176287`:
+
+```
+error: builder for '/nix/store/bkh4hjxa5babhm7zrnw475srja7yp0y2-lexicon-3.11.2.drv' failed with exit code 1;
+       last 10 log lines:
+       > >       with io.open(filename, mode="rb") as f:
+       > E       FileNotFoundError: [Errno 2] No such file or directory: 'oci_api_key.pem'
+       >
+       > /nix/store/q6mxvqf6j00sl0qyy8vjsm5v1pji0gx7-python3.9-oci-2.63.0/lib/python3.9/site-packages/oci/signer.py:31: FileNotFoundError
+       > =========================== short test summary info ============================
+       > FAILED lexicon/tests/providers/test_oci.py::OciProviderTests::test_provider_when_calling_create_record_for_A_with_valid_name_and_content
+       > FAILED lexicon/tests/providers/test_oci.py::OciProviderTests::test_provider_when_calling_list_records_after_setting_ttl
+       > FAILED lexicon/tests/providers/test_oci.py::OciProviderTests::test_provider_when_calling_create_record_for_TXT_with_fqdn_name_and_content
+       > FAILED lexicon/tests/providers/test_oci.py::OciProviderTests::test_provider_when_calling_list_records_with_fqdn_name_filter_should_return_record
+       > =========== 4 failed, 2019 passed, 217 skipped in 129.41s (0:02:09) ============
+       For full logs, run 'nix log /nix/store/bkh4hjxa5babhm7zrnw475srja7yp0y2-lexicon-3.11.2.drv'.
+error: 1 dependencies of derivation '/nix/store/m7gaizpmxqf5mhmd8fv8zshyqx28ki52-review-shell.drv' failed to build
+```
