@@ -1,39 +1,98 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] smatch: 20120924 -> 1.72
-Date: Sun, 05 Jun 2022 00:10:06 +0000
-Message-ID: <176318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] smatch: 20120924 -> 1.72
+Date: Sun, 05 Jun 2022 00:10:07 +0000
+Message-ID: <176318.patch.3a34767c9bcf@nixpkgs.nixlore.dev>
+In-Reply-To: <176318@nixpkgs.nixlore.dev>
+References: <176318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176318/commits/3a34767c9bcfeea7809be5284202381c1ae3e675
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176318
-base-commit: 8ea209dfe3a9981f8186f976fc9bfaa075ece2c6
+ .../tools/analysis/smatch/default.nix         | 43 +++++++++++--------
+ pkgs/top-level/all-packages.nix               |  5 +--
+ 2 files changed, 25 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/smatch/default.nix b/pkgs/development/tools/analysis/smatch/default.nix
+index 82a32504d73a..b22c1c4411fa 100644
+--- a/pkgs/development/tools/analysis/smatch/default.nix
++++ b/pkgs/development/tools/analysis/smatch/default.nix
+@@ -1,34 +1,39 @@
+-{ lib, stdenv, fetchgit, sqlite, pkg-config, perl
+-, buildllvmsparse ? true
+-, buildc2xml ? true
+-, llvm, libxml2
++{ lib
++, stdenv
++, fetchFromGitHub
++, pkg-config
++, sqlite
++, openssl
++, buildllvmsparse ? false
++, buildc2xml ? false
++, libllvm
++, libxml2
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "smatch";
+-  version = "20120924";
++  version = "1.72";
+ 
+-  src = fetchgit {
+-    url = "git://repo.or.cz/${pname}.git";
+-    rev = "23656e3e578b700cbf96d043f039e6341a3ba5b9";
+-    sha256 = "0r43qi6vryqg450fj73yjwbb7gzcgx64rhrhb3r1m6a252srijiy";
++  src = fetchFromGitHub {
++    owner = "error27";
++    repo = "smatch";
++    rev = version;
++    sha256 = "sha256-XVW4sAgIxaJjAk75bp/O286uddIfgfKtIA2LniUGWBM=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ sqlite perl ]
+-   ++ lib.optional buildllvmsparse llvm
+-   ++ lib.optional buildc2xml libxml2;
+ 
+-  preBuild = ''
+-    sed -i Makefile \
+-      -e "s|^PREFIX=.*|PREFIX = $out|g"
+-  '';
++  buildInputs = [ sqlite openssl ]
++    ++ lib.optionals buildllvmsparse [ libllvm ]
++    ++ lib.optionals buildc2xml [ libxml2.dev ];
++
++  makeFlags = [ "PREFIX=${placeholder "out"}" "CXX=${stdenv.cc.targetPrefix}c++" ];
+ 
+   meta = with lib; {
+     description = "A semantic analysis tool for C";
+     homepage = "http://smatch.sourceforge.net/";
+-    maintainers = with maintainers; [];
+-    license = licenses.free; /* OSL, see http://www.opensource.org */
+-    platforms = platforms.linux;
++    maintainers = with maintainers; [ ];
++    license = licenses.gpl2Plus;
++    platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 51b8eb6f2688..1f22502e4e9a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16208,10 +16208,7 @@ with pkgs;
+ 
+   sloc = nodePackages.sloc;
+ 
+-  smatch = callPackage ../development/tools/analysis/smatch {
+-    buildllvmsparse = false;
+-    buildc2xml = false;
+-  };
++  smatch = callPackage ../development/tools/analysis/smatch { };
+ 
+   smc = callPackage ../tools/misc/smc { };
+ 
