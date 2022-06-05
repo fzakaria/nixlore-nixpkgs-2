@@ -1,58 +1,43 @@
-From: "GoldsteinE" <GoldsteinE@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskell.packages.ghc922.servant-server fails to build
-Date: Sun, 05 Jun 2022 17:06:39 +0000
-Message-ID: <176423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mcomix: init at 2.0.2; mcomix3: remove and alias it to mcomix
+Date: Sun, 05 Jun 2022 17:14:03 +0000
+Message-ID: <176424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176423
-X-GitHub-Login: GoldsteinE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176424
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix build nixpkgs#haskell.packages.ghc922.servant-server`
+###### Description of changes
 
-### Build log
-```
-@nix { "action": "setPhase", "phase": "setupCompilerEnvironmentPhase" }
-setupCompilerEnvironmentPhase
-Build with /nix/store/7idwy2bg4zk1d5ygz5aa5nng18qnv2am-ghc-9.2.2.
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking sources
-unpacking source archive /nix/store/kpnq3sbkiyi0ghi06w5s8mbvf551jp2b-servant-server-0.19.1.tar.gz
-source root is servant-server-0.19.1
-setting SOURCE_DATE_EPOCH to timestamp 1000000000 of file servant-server-0.19.1/test/Spec.hs
-@nix { "action": "setPhase", "phase": "patchPhase" }
-patching sources
-Replace Cabal file with edited version from mirror://hackage/servant-server-0.19.1/revision/2.cabal.
-applying patch /nix/store/wbx5kbi27ich390z99zr6ldcxmyxpns8-61d0d14b5cb01db3d589101b3f17b0178f52e386.diff
-patching file src/Servant/Server/Internal.hs
-Reversed (or previously applied) patch detected!  Assume -R? [n]
-Apply anyway? [n]
-Skipping patch.
-2 out of 2 hunks ignored -- saving rejects to file src/Servant/Server/Internal.hs.rej
-```
-### Additional context
-NixOS, nixpkgs flake 236cc2971ac72acd90f0ae3a797f9f83098b17ec
+This was removed in https://github.com/NixOS/nixpkgs/pull/74295 because it was compatible with Python 2 only. mcomix3 was a fork originally introduced to port it to Python 3, however upstream eventually released version 2.x, porting it to Python 3.
 
-### Notify maintainers
+About the mcomix3 removal: mcomix3 fork now recommends usage of mcomix.
 
-Probably @guibou and Haskell team, but I’m not sure how to ping teams
+###### Things done
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[goldstein@think:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.18.0, NixOS, 22.11 (Raccoon), 22.11.20220603.236cc29`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"nixos-21.05pre291486.900115a4f7f"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/176423
+GitHub: https://github.com/NixOS/nixpkgs/pull/176424
+base-commit: 7ed016627f9b7c3a0ab068cb526ad37ec2f8bcc7
