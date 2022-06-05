@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noisetorch: 0.11.5 -> 0.12.0
-Date: Sun, 05 Jun 2022 13:11:58 +0000
-Message-ID: <176333.c1146802326@nixpkgs.nixlore.dev>
-In-Reply-To: <176333@nixpkgs.nixlore.dev>
-References: <176333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "gst_all_1.gst-plugins-good: add missing deps for qt5Support"
+Date: Sun, 05 Jun 2022 13:13:00 +0000
+Message-ID: <176378.r996005264@nixpkgs.nixlore.dev>
+In-Reply-To: <176378@nixpkgs.nixlore.dev>
+References: <176378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176333#issuecomment-1146802326
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176378#pullrequestreview-996005264
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #176395 for `release-22.05`.
+Approved.
+
+Reviewed-by: klemensn <klemensn@users.noreply.github.com>
