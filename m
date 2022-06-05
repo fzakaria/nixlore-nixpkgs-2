@@ -1,15 +1,30 @@
-From: "OliverEvans96" <OliverEvans96@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.Gleam.gleam: init at 1.3.0
-Date: Fri, 03 Jun 2022 04:27:52 +0000
-Message-ID: <126329.c1145573552@nixpkgs.nixlore.dev>
-In-Reply-To: <126329@nixpkgs.nixlore.dev>
-References: <126329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timeshift: init at 22.06.1
+Date: Sun, 05 Jun 2022 11:13:04 +0000
+Message-ID: <126481.rc889680626@nixpkgs.nixlore.dev>
+In-Reply-To: <126481.patch.c7cb6f953936@nixpkgs.nixlore.dev>
+References: <126481@nixpkgs.nixlore.dev> <126481.patch.c7cb6f953936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126329#issuecomment-1145573552
-X-GitHub-Login: OliverEvans96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126481#discussion_r889680626
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sharno I would finish it myself, but I'm a bit preoccupied right now with family things, and don't have much spare attention. If you  have some free cycles to knock it out, I would definitely appreciate it! Otherwise, I'll come back to it when I get a chance.
+> diff --git a/pkgs/applications/backup/timeshift/wrapper.nix b/pkgs/applications/backup/timeshift/wrapper.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    lndir "${timeshift-unwrapped}" "$out"
+> +    runHook postInstall
+> +  '';
+> +
+> +  dontWrapGApps = true;
+> +
+> +  preFixup = ''
+> +    declare -a makeWrapperArgs=(
+
+```suggestion
+    makeWrapperArgs=(
+```
+We generally don't do this and I think we should go just with the default here to avoid hard to debug problems in stdenv.
