@@ -1,41 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/72] librsvg: 2.54.1 -> 2.54.3
-Date: Sun, 05 Jun 2022 14:46:20 +0000
-Message-ID: <176402.patch.0b6b10340aed@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/72] nspr: 4.33 -> 4.34
+Date: Sun, 05 Jun 2022 14:46:21 +0000
+Message-ID: <176402.patch.5faf8c49f7a3@nixpkgs.nixlore.dev>
 In-Reply-To: <176402@nixpkgs.nixlore.dev>
 References: <176402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176402/commits/0b6b10340aedf7942d29aaa6c44e7e91620226e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176402/commits/5faf8c49f7a3a647fac89cd10fc3010bc3e88b4e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2bab6e81ef9f067f101f7f3b6578199541d756ad)
+(cherry picked from commit a7be0f278d4379a30ae1d3be8578368274fae12d)
 ---
- pkgs/development/libraries/librsvg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/nspr/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index a1dde0bdb794..fe097b6c6677 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -27,7 +27,7 @@
+diff --git a/pkgs/development/libraries/nspr/default.nix b/pkgs/development/libraries/nspr/default.nix
+index 1a8eb93ce3d4..3e9d7bf45856 100644
+--- a/pkgs/development/libraries/nspr/default.nix
++++ b/pkgs/development/libraries/nspr/default.nix
+@@ -7,11 +7,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "librsvg";
--  version = "2.54.1";
-+  version = "2.54.3";
- 
-   outputs = [ "out" "dev" "installedTests" ] ++ lib.optionals withIntrospection [
-     "devdoc"
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+   pname = "nspr";
+-  version = "4.33";
++  version = "4.34";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1VV++9zEFaQYDhEWt/c2y3EbJT0RDZX6huyDD3ACZiU=";
-+    sha256 = "ZhWPLvRt3iYAJoRsTaEC5KndTlKTAQ8wlJxswm3W7+g=";
+     url = "mirror://mozilla/nspr/releases/v${version}/src/nspr-${version}.tar.gz";
+-    sha256 = "1mwklrsx05ga30crr9xi6nl4d49d5mzx2x533bxw4l0fpqay6gmj";
++    sha256 = "177rxcf3lglabs7sgwcvf72ww4v56qa71lc495wl13sxs4f03vxy";
    };
  
-   cargoVendorDir = "vendor";
+   patches = [
+@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS/Reference/NSPR_functions";
+     description = "Netscape Portable Runtime, a platform-neutral API for system-level and libc-like functions";
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ ajs124 ];
+     platforms = platforms.all;
+     license = licenses.mpl20;
+   };
