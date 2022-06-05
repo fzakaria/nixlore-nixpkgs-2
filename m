@@ -1,31 +1,33 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/72] nss_esr: 3.68.3 -> 3.68.4
-Date: Sun, 05 Jun 2022 14:46:52 +0000
-Message-ID: <176402.patch.20d0439be83f@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/72] nss_latest: 3.78 -> 3.79
+Date: Sun, 05 Jun 2022 14:46:53 +0000
+Message-ID: <176402.patch.7686e5a458db@nixpkgs.nixlore.dev>
 In-Reply-To: <176402@nixpkgs.nixlore.dev>
 References: <176402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176402/commits/20d0439be83f9404a7e3d44a2f6d2e5d0c033a2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176402/commits/7686e5a458db333724f428f6535425c3251b084f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_68_4.rst
-(cherry picked from commit bf5c00fc75b36f9647d9832d1262f07f433d02d7)
+https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_79.rst
+(cherry picked from commit ae1f1709b7cb5e8cd9b72ac3e9c6f82462abcff5)
 ---
- pkgs/development/libraries/nss/esr.nix | 4 ++--
+ pkgs/development/libraries/nss/latest.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/esr.nix b/pkgs/development/libraries/nss/esr.nix
-index a958fa059d6d..27f19298068d 100644
---- a/pkgs/development/libraries/nss/esr.nix
-+++ b/pkgs/development/libraries/nss/esr.nix
-@@ -1,4 +1,4 @@
+diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
+index 622c9fca8586..e9d02fba3121 100644
+--- a/pkgs/development/libraries/nss/latest.nix
++++ b/pkgs/development/libraries/nss/latest.nix
+@@ -5,6 +5,6 @@
+ #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
+ 
  import ./generic.nix {
--  version = "3.68.3";
--  sha256 = "sha256-5NDZsLVhfLM0gSZC7YAfjlH1mVyN2FwN78jMra/Lwzc=";
-+  version = "3.68.4";
-+  sha256 = "sha256-K5/T9aG0nzs7KdEgAmdPcEgRViV1b7R3KELsfDm+Fgs=";
+-  version = "3.78";
+-  sha256 = "sha256-9FXzQeeHwRZzKOgKhPd7mlV9WVBm3aZIahh01y2miAA=";
++  version = "3.79";
++  sha256 = "sha256-698tapZhO2/nCtV56fmD4OlOARAXHPspmdtjPTOUpRQ=";
  }
