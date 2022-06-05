@@ -1,17 +1,15 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-ffmpeg: 4.4.1-4 -> 5.0.1-5
-Date: Sun, 05 Jun 2022 17:38:46 +0000
-Message-ID: <176426.r996025867@nixpkgs.nixlore.dev>
-In-Reply-To: <176426@nixpkgs.nixlore.dev>
-References: <176426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose: remove ipaddress
+Date: Sun, 05 Jun 2022 17:40:11 +0000
+Message-ID: <176311.merged.1654450811@nixpkgs.nixlore.dev>
+In-Reply-To: <176311@nixpkgs.nixlore.dev>
+References: <176311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176426#pullrequestreview-996025867
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176311
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: justinas <justinas@users.noreply.github.com>
+Merged into master as 39ef40f45694a8c77cc56bfb233283b2cefc189f.
