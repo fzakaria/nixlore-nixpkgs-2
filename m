@@ -1,33 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/72] gtk3: fixup build on *-darwin
-Date: Sun, 05 Jun 2022 14:46:59 +0000
-Message-ID: <176402.patch.20f8d917cfe2@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/72] Merge release-22.05 into staging-next-22.05
+Date: Sun, 05 Jun 2022 14:47:00 +0000
+Message-ID: <176402.patch.1a98982ac56d@nixpkgs.nixlore.dev>
 In-Reply-To: <176402@nixpkgs.nixlore.dev>
 References: <176402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176402/commits/20f8d917cfe2be2dced06a2ce8d06512dd933179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176402/commits/1a98982ac56d3a1170add1835bc43dcbc8a68dd0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 161315c4de69fde33c330afcaa6ec69a965232df)
----
- pkgs/development/libraries/gtk/3.x.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-index 3f78753346dd..f3f3f0c108a1 100644
---- a/pkgs/development/libraries/gtk/3.x.nix
-+++ b/pkgs/development/libraries/gtk/3.x.nix
-@@ -213,6 +213,9 @@ stdenv.mkDerivation rec {
-       wrapProgram $dev/bin/$program \
-         --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH:$out/share/gsettings-schemas/${pname}-${version}"
-     done
-+  '' + lib.optionalString stdenv.isDarwin ''
-+    # a comment created a cycle between outputs
-+    sed '/^# ModulesPath =/d' -i "$out"/lib/gtk-*/*/immodules.cache
-   '';
- 
-   passthru = {
+[nixlore: commit 1a98982ac56d3a1170add1835bc43dcbc8a68dd0 is a merge and has no patch of its own.]
