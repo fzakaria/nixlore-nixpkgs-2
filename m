@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/72] glib: 2.72.1 -> 2.72.2
-Date: Sun, 05 Jun 2022 14:46:46 +0000
-Message-ID: <176402.patch.6690e2776b42@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/72] Merge release-22.05 into staging-next-22.05
+Date: Sun, 05 Jun 2022 14:46:47 +0000
+Message-ID: <176402.patch.ceb66e98c364@nixpkgs.nixlore.dev>
 In-Reply-To: <176402@nixpkgs.nixlore.dev>
 References: <176402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176402/commits/6690e2776b421f8b33812603181a7aed6e880885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176402/commits/ceb66e98c364df83e8fab806fb82a78e4d1d95e1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 83f683bfa294dd4fe0c28c06ec70526f10ff0f70)
----
- pkgs/development/libraries/glib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 2c02bac92d2c..29a1f642089d 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -45,11 +45,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "glib";
--  version = "2.72.1";
-+  version = "2.72.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "wH5XFHslTO+SzoCgN43AwCpDWOfeRwLp9AMGl4EJX+I=";
-+    sha256 = "eNWZoTPbp/4gNt+o24+2Exq5ZCeD/JV4sHogmVJS0t4=";
-   };
- 
-   patches = optionals stdenv.isDarwin [
+[nixlore: commit ceb66e98c364df83e8fab806fb82a78e4d1d95e1 is a merge and has no patch of its own.]
