@@ -1,32 +1,19 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libosinfo: disable devdoc output when cross compiling
-Date: Sun, 05 Jun 2022 10:47:34 +0000
-Message-ID: <176366.patch.9feb7fe28aef@nixpkgs.nixlore.dev>
-In-Reply-To: <176366@nixpkgs.nixlore.dev>
-References: <176366@nixpkgs.nixlore.dev>
+Subject: Re: hedgedoc does not build on master
+Date: Sun, 05 Jun 2022 10:49:01 +0000
+Message-ID: <176127.c1146782555@nixpkgs.nixlore.dev>
+In-Reply-To: <176127@nixpkgs.nixlore.dev>
+References: <176127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176366/commits/9feb7fe28aeffd762cdfbc78c98c6f7838905cf5
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176127#issuecomment-1146782555
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libosinfo/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+[`prepareAndInvokeNPM`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/node-packages/node-env.nix#L357) which is used by `buildNodeDependencies` just sets `export HOME=$TMPDIR` which seems to be `/build` in practice.
 
-diff --git a/pkgs/development/libraries/libosinfo/default.nix b/pkgs/development/libraries/libosinfo/default.nix
-index a1dd23357dec..894aee90ff4b 100644
---- a/pkgs/development/libraries/libosinfo/default.nix
-+++ b/pkgs/development/libraries/libosinfo/default.nix
-@@ -30,7 +30,8 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-olLgD8WA3rIdoNqMCqA7jDHoRAuESMi5gUP6tHfTIwU=";
-   };
- 
--  outputs = [ "out" "dev" "devdoc" ];
-+  outputs = [ "out" "dev" ]
-+    ++ lib.optional (stdenv.hostPlatform == stdenv.buildPlatform) "devdoc";
- 
-   nativeBuildInputs = [
-     pkg-config
+Adding `export HOME=$TMPDIR` to the beginning of `buildPhase` fixes both `hedgedoc` as well as `jellyfin-web` (mentioned in related issue above) for me. 
+
+As this issue seems to concern pretty much all node packages which call npm manually during their `buildPhase`, it might make sense to set HOME for all of them. Not sure yet whats the best way to do so.
