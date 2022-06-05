@@ -1,12 +1,12 @@
 From: "juboba" <juboba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evolution-ews: 3.44.1 -> 3.44.2
-Date: Sun, 05 Jun 2022 08:59:30 +0000
-Message-ID: <176330.r995988283@nixpkgs.nixlore.dev>
-In-Reply-To: <176330@nixpkgs.nixlore.dev>
-References: <176330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack-term: use buildGoModule
+Date: Sun, 05 Jun 2022 09:02:35 +0000
+Message-ID: <176247.r995988466@nixpkgs.nixlore.dev>
+In-Reply-To: <176247@nixpkgs.nixlore.dev>
+References: <176247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176330#pullrequestreview-995988283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176247#pullrequestreview-995988466
 X-GitHub-Login: juboba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
