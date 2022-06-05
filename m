@@ -1,8 +1,8 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-22.05] gstreamer plugins good: fix qt support
-Date: Sun, 05 Jun 2022 12:30:07 +0000
-Message-ID: <176345.closed.1654432207@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jun 2022 12:30:10 +0000
+Message-ID: <176345.reopened.1654432210@nixpkgs.nixlore.dev>
 In-Reply-To: <176345@nixpkgs.nixlore.dev>
 References: <176345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
