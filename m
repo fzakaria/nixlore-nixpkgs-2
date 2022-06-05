@@ -1,42 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python310Packages.wheel-inspect: relax entry-points-txt constraint
-Date: Sun, 05 Jun 2022 22:06:56 +0000
-Message-ID: <176479.patch.f74ef9f98a72@nixpkgs.nixlore.dev>
-In-Reply-To: <176479@nixpkgs.nixlore.dev>
-References: <176479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vulkan-tools: fix Hydra breakage on Darwin
+Date: Sun, 05 Jun 2022 22:12:51 +0000
+Message-ID: <176480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176479/commits/f74ef9f98a726b718259c51396c0cde796dd0e44
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176480
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wheel-inspect/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/wheel-inspect/default.nix b/pkgs/development/python-modules/wheel-inspect/default.nix
-index 9c55dce7a353..438084e6c058 100644
---- a/pkgs/development/python-modules/wheel-inspect/default.nix
-+++ b/pkgs/development/python-modules/wheel-inspect/default.nix
-@@ -43,12 +43,19 @@ buildPythonPackage rec {
-   postPatch = ''
-     substituteInPlace tox.ini \
-       --replace " --cov=wheel_inspect --no-cov-on-fail" ""
-+    substituteInPlace setup.cfg \
-+      --replace "entry-points-txt ~= 0.1.0" "entry-points-txt >= 0.1.0"
-   '';
- 
-   pythonImportsCheck = [
-     "wheel_inspect"
-   ];
- 
-+  pytestFlagsArray = [
-+    "-W"
-+    "ignore::DeprecationWarning"
-+  ];
-+
-   meta = with lib; {
-     description = "Extract information from wheels";
-     homepage = "https://github.com/jwodder/wheel-inspect";
+Darwin requires access to Xcode for `ibtool`, so disable building on Hydra. This fixes the breakage reported by @vcunat in #169379.
+
+**Sandbox:** set to relaxed on Darwin
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176480
+base-commit: e2de23b6db6c1f36bbf52e953929bb9283c549bf
