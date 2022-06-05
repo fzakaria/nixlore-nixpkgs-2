@@ -1,161 +1,322 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "booklearner" <booklearner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] smtcoq: fix cvc4 dependency
-Date: Sun, 05 Jun 2022 00:44:37 +0000
-Message-ID: <176321.patch.3de12b09872b@nixpkgs.nixlore.dev>
-In-Reply-To: <176321@nixpkgs.nixlore.dev>
-References: <176321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] json-c: 0.15 -> 0.16
+Date: Sun, 05 Jun 2022 01:00:11 +0000
+Message-ID: <176147.c1146715567@nixpkgs.nixlore.dev>
+In-Reply-To: <176147@nixpkgs.nixlore.dev>
+References: <176147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176321/commits/3de12b09872b1758ebb3b1fd5c9399fe11dac880
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176147#issuecomment-1146715567
+X-GitHub-Login: booklearner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/smtcoq/cvc4.nix  | 44 +++++++++++++
- .../coq-modules/smtcoq/default.nix            |  3 +-
- .../coq-modules/smtcoq/minisat-fenv.patch     | 65 +++++++++++++++++++
- 3 files changed, 111 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/coq-modules/smtcoq/cvc4.nix
- create mode 100644 pkgs/development/coq-modules/smtcoq/minisat-fenv.patch
+Result of `nixpkgs-review pr 176147` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/coq-modules/smtcoq/cvc4.nix b/pkgs/development/coq-modules/smtcoq/cvc4.nix
-new file mode 100644
-index 000000000000..7e31ba67b4f4
---- /dev/null
-+++ b/pkgs/development/coq-modules/smtcoq/cvc4.nix
-@@ -0,0 +1,44 @@
-+{ lib, stdenv, cln, fetchurl, gmp, swig, pkg-config
-+, readline, libantlr3c, boost, jdk8, autoreconfHook
-+, python3, antlr3_4
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "cvc4";
-+  version = "1.6";
-+
-+  src = fetchurl {
-+    url = "https://cvc4.cs.stanford.edu/downloads/builds/src/cvc4-${version}.tar.gz";
-+    sha256 = "1iw793zsi48q91lxpf8xl8lnvv0jsj4whdad79rakywkm1gbs62w";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook pkg-config ];
-+  buildInputs = [ gmp readline swig libantlr3c antlr3_4 boost jdk8 python3 ]
-+    ++ lib.optionals stdenv.isLinux [ cln ];
-+
-+  configureFlags = [
-+    "--enable-language-bindings=c,c++,java"
-+    "--enable-gpl"
-+    "--with-readline"
-+    "--with-boost=${boost.dev}"
-+  ] ++ lib.optionals stdenv.isLinux [ "--with-cln" ];
-+
-+  prePatch = ''
-+    patch -p1 -i ${./minisat-fenv.patch} -d src/prop/minisat
-+    patch -p1 -i ${./minisat-fenv.patch} -d src/prop/bvminisat
-+  '';
-+
-+  preConfigure = ''
-+    patchShebangs ./src/
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with lib; {
-+    description = "A high-performance theorem prover and SMT solver";
-+    homepage    = "http://cvc4.cs.stanford.edu/web/";
-+    license     = licenses.gpl3;
-+    platforms   = platforms.unix;
-+    maintainers = with maintainers; [ vbgl thoughtpolice gebner ];
-+  };
-+}
-diff --git a/pkgs/development/coq-modules/smtcoq/default.nix b/pkgs/development/coq-modules/smtcoq/default.nix
-index 4b4f888cca08..093c1ef15d74 100644
---- a/pkgs/development/coq-modules/smtcoq/default.nix
-+++ b/pkgs/development/coq-modules/smtcoq/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, mkCoqDerivation, coq, trakt, cvc4, veriT, zchaff, fetchurl, version ? null }:
-+{ lib, stdenv, pkgs, mkCoqDerivation, coq, trakt, veriT, zchaff, fetchurl, version ? null }:
- with lib;
- 
- let
-@@ -10,6 +10,7 @@ let
-     };
-     meta.broken = false;
-   });
-+  cvc4 = pkgs.callPackage ./cvc4.nix {};
- in
- 
- mkCoqDerivation {
-diff --git a/pkgs/development/coq-modules/smtcoq/minisat-fenv.patch b/pkgs/development/coq-modules/smtcoq/minisat-fenv.patch
-new file mode 100644
-index 000000000000..686d5a1c5b49
---- /dev/null
-+++ b/pkgs/development/coq-modules/smtcoq/minisat-fenv.patch
-@@ -0,0 +1,65 @@
-+From 7f1016ceab9b0f57a935bd51ca6df3d18439b472 Mon Sep 17 00:00:00 2001
-+From: Will Dietz <w@wdtz.org>
-+Date: Tue, 17 Oct 2017 22:57:02 -0500
-+Subject: [PATCH] use fenv instead of non-standard fpu_control
-+
-+---
-+ core/Main.cc   | 8 ++++++--
-+ simp/Main.cc   | 8 ++++++--
-+ utils/System.h | 2 +-
-+ 3 files changed, 13 insertions(+), 5 deletions(-)
-+
-+diff --git a/core/Main.cc b/core/Main.cc
-+index 2b0d97b..8ad95fb 100644
-+--- a/core/Main.cc
-++++ b/core/Main.cc
-+@@ -78,8 +78,12 @@ int main(int argc, char** argv)
-+         // printf("This is MiniSat 2.0 beta\n");
-+         
-+ #if defined(__linux__)
-+-        fpu_control_t oldcw, newcw;
-+-        _FPU_GETCW(oldcw); newcw = (oldcw & ~_FPU_EXTENDED) | _FPU_DOUBLE; _FPU_SETCW(newcw);
-++        fenv_t fenv;
-++
-++        fegetenv(&fenv);
-++        fenv.__control_word &= ~0x300; /* _FPU_EXTENDED */
-++        fenv.__control_word |= 0x200; /* _FPU_DOUBLE */
-++        fesetenv(&fenv);
-+         printf("WARNING: for repeatability, setting FPU to use double precision\n");
-+ #endif
-+         // Extra options:
-+diff --git a/simp/Main.cc b/simp/Main.cc
-+index 2804d7f..39bfb71 100644
-+--- a/simp/Main.cc
-++++ b/simp/Main.cc
-+@@ -79,8 +79,12 @@ int main(int argc, char** argv)
-+         // printf("This is MiniSat 2.0 beta\n");
-+         
-+ #if defined(__linux__)
-+-        fpu_control_t oldcw, newcw;
-+-        _FPU_GETCW(oldcw); newcw = (oldcw & ~_FPU_EXTENDED) | _FPU_DOUBLE; _FPU_SETCW(newcw);
-++        fenv_t fenv;
-++
-++        fegetenv(&fenv);
-++        fenv.__control_word &= ~0x300; /* _FPU_EXTENDED */
-++        fenv.__control_word |= 0x200; /* _FPU_DOUBLE */
-++        fesetenv(&fenv);
-+         printf("WARNING: for repeatability, setting FPU to use double precision\n");
-+ #endif
-+         // Extra options:
-+diff --git a/utils/System.h b/utils/System.h
-+index 1758192..c0ad13a 100644
-+--- a/utils/System.h
-++++ b/utils/System.h
-+@@ -22,7 +22,7 @@ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWA
-+ #define Minisat_System_h
-+ 
-+ #if defined(__linux__)
-+-#include <fpu_control.h>
-++#include <fenv.h>
-+ #endif
-+ 
-+ #include "mtl/IntTypes.h"
-+-- 
-+2.14.2
-+
+  267 packages marked as broken and skipped:
+
+- ajour
+- almanah
+- appvm
+- arcanPackages.arcan
+- arcanPackages.xarcan
+- atom
+- atom-beta
+- bedup
+- biboumi
+- bluetooth_battery
+- brickd
+- brltty
+- btrbk
+- bucklespring-libinput
+- cardboard
+- cloud-init
+- clutter
+- collectd
+- connman_dmenu
+- cutemaze
+- datadog-agent
+- datadog-process-agent
+- dfilemanager
+- docker-machine-kvm
+- dockle
+- entangle
+- exaile
+- fast-cli
+- fgallery
+- filebeat7
+- flycast
+- frr
+- gcr
+- gimp-with-plugins
+- glimpse-with-plugins
+- gmic-qt-krita
+- gnome-recipes
+- gnome.eog
+- gnome.nautilus-python
+- gusb
+- hyperion-ng
+- ibus-engines.libthai
+- idasen
+- interlock
+- journalbeat
+- journalbeat6
+- jpsxdec
+- kaffeine
+- kappanhang
+- kodiPackages.inputstream-adaptive
+- kodiPackages.inputstream-ffmpegdirect
+- kodiPackages.inputstream-rtmp
+- kodiPackages.joystick
+- kodiPackages.libretro
+- kodiPackages.libretro-genplus
+- kodiPackages.libretro-mgba
+- kodiPackages.libretro-snes9x
+- kodiPackages.pvr-hdhomerun
+- kodiPackages.pvr-hts
+- kodiPackages.pvr-iptvsimple
+- kodiPackages.steam-controller
+- kodiPackages.vfs-libarchive
+- kodiPackages.vfs-sftp
+- krunner-pass
+- latte-dock
+- libdnf
+- liberio
+- libinput
+- liblogging
+- libmanette
+- libretro.dolphin
+- libsForQt5.alkimia
+- libsForQt5.falkon
+- libsForQt5.packagekit-qt
+- libsForQt512.alkimia
+- libsForQt512.falkon
+- libsForQt512.packagekit-qt
+- libsForQt514.alkimia
+- libsForQt514.falkon
+- libsForQt514.packagekit-qt
+- libsForQt515.alkimia
+- libsForQt515.falkon
+- libsForQt515.packagekit-qt
+- libvirt
+- lightly-qt
+- maia-icon-theme
+- malcontent
+- malcontent-ui
+- mate.marco
+- mate.mate-control-center
+- mate.mate-indicator-applet
+- mate.mate-media
+- mate.mate-netbook
+- mate.mate-notification-daemon
+- mate.mate-panel
+- mate.mate-polkit
+- mate.mate-power-manager
+- mate.mate-screensaver
+- mate.mate-session-manager
+- mate.mate-settings-daemon
+- mate.mate-settings-daemon-wrapped
+- mate.mate-system-monitor
+- mate.mate-utils
+- microdnf
+- mirakurun
+- mousai
+- mpris-scrobbler
+- neard
+- networkmanager_dmenu
+- nixops_unstable
+- ntopng
+- onboard
+- packagekit
+- pandoc-drawio-filter
+- passExtensions.pass-tomb
+- patray
+- pcsx2
+- pdns
+- perl532Packages.LogJournald
+- perl532Packages.SysVirt
+- perl534Packages.LogJournald
+- perl534Packages.SysVirt
+- persepolis
+- picard
+- piglit
+- plasma-pass
+- plasma5Packages.alkimia
+- plasma5Packages.falkon
+- plasma5Packages.packagekit-qt
+- polkit
+- prometheus-postfix-exporter
+- pulseaudio
+- pulseaudioFull
+- puppeteer-cli
+- pykms
+- python310Packages.adax-local
+- python310Packages.bedup
+- python310Packages.bt-proximity
+- python310Packages.ds4drv
+- python310Packages.fjaraskupan
+- python310Packages.gattlib
+- python310Packages.guestfs
+- python310Packages.halohome
+- python310Packages.homeassistant-pyozw
+- python310Packages.idasen
+- python310Packages.journalwatch
+- python310Packages.libvirt
+- python310Packages.loopy
+- python310Packages.mkdocs-drawio-exporter
+- python310Packages.nxt-python
+- python310Packages.paperwork-backend
+- python310Packages.paperwork-shell
+- python310Packages.pulsectl
+- python310Packages.pybluez
+- python310Packages.pycec
+- python310Packages.pykulersky
+- python310Packages.pystemd
+- python310Packages.python-gammu
+- python310Packages.python-uinput
+- python310Packages.python-vlc
+- python310Packages.pyudev
+- python310Packages.rtslib
+- python310Packages.systemd
+- python310Packages.tpm2-pytss
+- python39Packages.adax-local
+- python39Packages.bedup
+- python39Packages.bt-proximity
+- python39Packages.ds4drv
+- python39Packages.fjaraskupan
+- python39Packages.gattlib
+- python39Packages.guestfs
+- python39Packages.halohome
+- python39Packages.homeassistant-pyozw
+- python39Packages.idasen
+- python39Packages.journalwatch
+- python39Packages.libvirt
+- python39Packages.loopy
+- python39Packages.mkdocs-drawio-exporter
+- python39Packages.nxt-python
+- python39Packages.paperwork-backend
+- python39Packages.paperwork-shell
+- python39Packages.pulsectl
+- python39Packages.pybluez
+- python39Packages.pycec
+- python39Packages.pykulersky
+- python39Packages.pystemd
+- python39Packages.python-gammu
+- python39Packages.python-uinput
+- python39Packages.python-vlc
+- python39Packages.pyudev
+- python39Packages.rtslib
+- python39Packages.systemd
+- python39Packages.tpm2-pytss
+- qemu_full
+- qemu_xen
+- qemu_xen-light
+- qemu_xen_4_10
+- qemu_xen_4_10-light
+- qlcplus
+- qt6Packages.quazip
+- quassel
+- quasselClient
+- quodlibet-xine
+- quodlibet-xine-full
+- recapp
+- retroarchFull
+- rocketchat-desktop
+- rootbar
+- rpcbind
+- rshell
+- rubyPackages.ruby-libvirt
+- rubyPackages.ruby-lxc
+- rubyPackages_2_7.ruby-libvirt
+- rubyPackages_2_7.ruby-lxc
+- rubyPackages_3_0.ruby-libvirt
+- rubyPackages_3_0.ruby-lxc
+- rubyPackages_3_1.ruby-libvirt
+- rubyPackages_3_1.ruby-lxc
+- run-scaled
+- sanoid
+- sharedown
+- strongswanNM
+- stubby
+- sublime-music
+- subsurface
+- surf
+- sway-contrib.grimshot
+- symbolic-preview
+- sysprof
+- telepresence
+- toppler
+- tvheadend
+- udiskie
+- uhub
+- unbound-full
+- unbound-with-systemd
+- update-resolv-conf
+- utox
+- vimix-gtk-themes
+- virt-manager-qt
+- virtlyst
+- waffle
+- waybar
+- wayfire
+- wayfireApplications-unwrapped.wayfire
+- wayfireApplications-unwrapped.wayfirePlugins.wayfire
+- wayfireApplications-unwrapped.wayfirePlugins.wf-shell
+- wayfireApplications-unwrapped.wcm
+- wayfirePlugins.wayfire
+- wayfirePlugins.wf-shell
+- wcm
+- whitesur-gtk-theme
+- wshowkeys
+- x11basic
+- xfce.xfce4-weather-plugin
+- xorg.xf86inputevdev
+- xorg.xf86inputlibinput
+- xorg.xf86videoamdgpu
+- xorg.xf86videoati
+- xorg.xf86videonouveau
+- xorg.xf86videoopenchrome
+- xorg.xf86videoqxl
+- yambar
+- yubikey-personalization-gui
+- zmap
+- zoneminder
+- zpool-auto-expand-partitions
+
+  12 packages failed to build:
+
+- gimp (gimpPlugins.gimp)
+- gimpPlugins.gmic (glimpsePlugins.gmic)
+- girara
+- glimpse (glimpsePlugins.gimp)
+- libmypaint
+- pianobar
+- postgresql11Packages.postgis
+- postgresql12Packages.postgis
+- postgresql13Packages.postgis
+- postgresqlPackages.postgis (postgresql14Packages.postgis)
+- rnp
+- zathura
+
+  19 packages built:
+
+- clamav
+- gen-oath-safe
+- hubicfuse
+- json_c
+- liblognorm
+- libu2f-host
+- libubox
+- mpw
+- ndpi
+- newsboat
+- poke
+- spectre-cli
+- ssldump
+- ttyd
+- ubus
+- uci
+- uqmi
+- yubikey-manager
+- yubikey-personalization
