@@ -1,45 +1,58 @@
-From: "kaleocheng" <kaleocheng@users.noreply.github.com>
+From: "Kaleo" <kaleocheng@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/picom: add useLocalConfig option
-Date: Sun, 05 Jun 2022 11:10:00 +0000
-Message-ID: <176373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/picom: add useLocalConfig option
+Date: Sun, 05 Jun 2022 11:10:01 +0000
+Message-ID: <176373.patch.a1c4cc9a6fdf@nixpkgs.nixlore.dev>
+In-Reply-To: <176373@nixpkgs.nixlore.dev>
+References: <176373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176373/commits/a1c4cc9a6fdf9f3993e2733b4e5bb7d98bdcd646
 X-GitHub-Login: kaleocheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 This option is to allow user to use their own picom config.
+The current cfg does not include all picoms options, so user
+have to use `services.picom.settings` for some options
+like blur-*, considering most picom users alreay have their
+own picom config, it's easier for them by this option.
 
-The current cfg does not include all picoms options, so user have to use `services.picom.settings` for some options like blur-*, considering most picom users alreay have their own picom config, it's easier for them by this option.
-
- For reference from picom man page https://github.com/yshui/picom/blob/next/man/picom.1.asciidoc#configuration-files
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+For reference from picom man page:
+> If --config is not used, picom will seek for a configuration
+ file in $XDG_CONFIG_HOME/picom.conf (~/.config/picom.conf, usually),
+ then $XDG_CONFIG_HOME/picom/picom.conf, then $XDG_CONFIG_DIRS/picom.conf
+ (often /etc/xdg/picom.conf), then $XDG_CONFIG_DIRS/picom/picom.conf.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176373
-base-commit: 6218ada158442e098eb28ad42b283ea9c92b5475
+ nixos/modules/services/x11/picom.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/x11/picom.nix b/nixos/modules/services/x11/picom.nix
+index b40e20bcd357..f21adf385879 100644
+--- a/nixos/modules/services/x11/picom.nix
++++ b/nixos/modules/services/x11/picom.nix
+@@ -62,6 +62,14 @@ in {
+       '';
+     };
+ 
++    useLocalConfig = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Whether or not to use local config file(e.g. ~/.config/picom.conf)
++      '';
++    };
++
+     experimentalBackends = mkOption {
+       type = types.bool;
+       default = false;
+@@ -320,7 +328,8 @@ in {
+       };
+ 
+       serviceConfig = {
+-        ExecStart = "${pkgs.picom}/bin/picom --config ${configFile}"
++        ExecStart = "${pkgs.picom}/bin/picom"
++          + (optionalString (!cfg.useLocalConfig) " --config ${configFile}")
+           + (optionalString cfg.experimentalBackends " --experimental-backends");
+         RestartSec = 3;
+         Restart = "always";
