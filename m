@@ -1,15 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vimPlugins.coq_nvim needs aditional handling
-Date: Thu, 02 Jun 2022 23:45:09 +0000
-Message-ID: <168928.closed.1654213509@nixpkgs.nixlore.dev>
-In-Reply-To: <168928@nixpkgs.nixlore.dev>
-References: <168928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode: fix auto encoding detection crashing editor window
+Date: Sun, 05 Jun 2022 10:09:37 +0000
+Message-ID: <168882.c1146777529@nixpkgs.nixlore.dev>
+In-Reply-To: <168882@nixpkgs.nixlore.dev>
+References: <168882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168928
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168882#issuecomment-1146777529
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR #176357 for `release-21.11`.
