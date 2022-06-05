@@ -1,69 +1,40 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/72] cups: 2.4.1 -> 2.4.2
-Date: Sun, 05 Jun 2022 14:46:29 +0000
-Message-ID: <176402.patch.fee9a02002a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/72] libtiff: add patches for CVE-2022-1354 & CVE-2022-1355
+Date: Sun, 05 Jun 2022 14:46:30 +0000
+Message-ID: <176402.patch.36ce478716c2@nixpkgs.nixlore.dev>
 In-Reply-To: <176402@nixpkgs.nixlore.dev>
 References: <176402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176402/commits/fee9a02002a4385b1a939b4947ec2a61fc07429d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176402/commits/36ce478716c2ce0559032c8b52ef0b78f0529a5f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-26691.
-https://github.com/OpenPrinting/cups/releases/tag/v2.4.2
-
-(cherry picked from commit c590c23f495a04ede004b9f0cfbc48a07765afce)
+(cherry picked from commit 8d8b43cb3c5069e6a90b011e3882dd27a91e63bb)
 ---
- pkgs/misc/cups/default.nix | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libtiff/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
-index af43c55072c3..c30833937be8 100644
---- a/pkgs/misc/cups/default.nix
-+++ b/pkgs/misc/cups/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv
- , fetchurl
-+, fetchpatch
- , pkg-config
- , removeReferencesTo
- , zlib
-@@ -26,19 +27,32 @@ stdenv.mkDerivation rec {
-   pname = "cups";
- 
-   # After 2.2.6, CUPS requires headers only available in macOS 10.12+
--  version = if stdenv.isDarwin then "2.2.6" else "2.4.1";
-+  version = if stdenv.isDarwin then "2.2.6" else "2.4.2";
- 
-   src = fetchurl (if stdenv.isDarwin then {
-     url = "https://github.com/apple/cups/releases/download/v${version}/cups-${version}-source.tar.gz";
-     sha256 = "16qn41b84xz6khrr2pa2wdwlqxr29rrrkjfi618gbgdkq9w5ff20";
-   } else {
-     url = "https://github.com/OpenPrinting/cups/releases/download/v${version}/cups-${version}-source.tar.gz";
--    sha256 = "sha256-xzOfdfjU8t7FDGczQaRfwGtohbttQ2bWv1mk5sEK4Xg=";
-+    sha256 = "sha256-8DzLQLCH0eMJQKQOAUHcu6Jj85l0wg658lIQZsnGyQg=";
-   });
- 
-   outputs = [ "out" "lib" "dev" "man" ];
- 
--  patches = lib.optional (version == "2.2.6") ./0001-TargetConditionals.patch;
-+  patches = lib.optionals (version == "2.2.6") [
-+    ./0001-TargetConditionals.patch
+diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
+index 6b455d992b8c..410447a78321 100644
+--- a/pkgs/development/libraries/libtiff/default.nix
++++ b/pkgs/development/libraries/libtiff/default.nix
+@@ -83,6 +83,16 @@ stdenv.mkDerivation rec {
+       url = "https://gitlab.com/libtiff/libtiff/-/commit/a95b799f65064e4ba2e2dfc206808f86faf93e85.patch";
+       sha256 = "0i61kkjaixdn2p933lpma9s6i0772vhxjxxcwyqagw96lmszrcm7";
+     })
 +    (fetchpatch {
-+      name = "CVE-2022-26691.patch";
-+      url = "https://github.com/OpenPrinting/cups/commit/de4f8c196106033e4c372dce3e91b9d42b0b9444.patch";
-+      sha256 = "sha256-IKOtV7bCS6PstwK6YqnYRYTeH562jWwkley86p+6Of8=";
-+      excludes = [ "CHANGES.md" ];
++      name = "CVE-2022-1354.patch";
++      url = "https://gitlab.com/libtiff/libtiff/-/commit/87f580f39011109b3bb5f6eca13fac543a542798.patch";
++      sha256 = "0171c662xiv3295x4wsq6qq0v90js51j54vsl7wm043kjkrp1fsb";
 +    })
 +    (fetchpatch {
-+      name = "CVE-2022-26691-fix-comment.patch";
-+      url = "https://github.com/OpenPrinting/cups/commit/411b6136f450a583ee08c3880fa09dbe837eb3f1.patch";
-+      sha256 = "sha256-dVopmr34c9N5H2ZZz52rXVnHQBuDTNo8M40x9455+jQ=";
++      name = "CVE-2022-1355.patch";
++      url = "https://gitlab.com/libtiff/libtiff/-/commit/c1ae29f9ebacd29b7c3e0c7db671af7db3584bc2.patch";
++      sha256 = "1y75c72s41pl39d5zr5pmkiyfrancllv8fbl10zvc67pg3qjq4v8";
 +    })
-+  ];
+   ];
  
    postPatch = ''
-     substituteInPlace cups/testfile.c \
