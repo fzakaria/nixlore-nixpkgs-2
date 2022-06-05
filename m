@@ -1,39 +1,27 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dieharder: add -fcommon workaround
-Date: Sun, 05 Jun 2022 17:56:25 +0000
-Message-ID: <176429.patch.dcb168b10932@nixpkgs.nixlore.dev>
-In-Reply-To: <176429@nixpkgs.nixlore.dev>
-References: <176429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lexicon: 3.9.4 -> 3.11.2
+Date: Sun, 05 Jun 2022 18:00:10 +0000
+Message-ID: <176287.rc889719244@nixpkgs.nixlore.dev>
+In-Reply-To: <176287.rc889717529@nixpkgs.nixlore.dev>
+References: <176287@nixpkgs.nixlore.dev> <176287.rc889717529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176429/commits/dcb168b10932b1b72396d5ac30ccd9a2394d97ae
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176287#discussion_r889719244
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Workaround build failure on -fno-common toolchains like upstream
-gcc-10. Otherwise build fails as:
+> diff --git a/pkgs/development/python-modules/softlayer-zeep/default.nix b/pkgs/development/python-modules/softlayer-zeep/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +
+> +  pythonImportsCheck = [ "zeep" ];
+> +
+> +  meta = {
+> +    description = "A modern/fast Python SOAP client based on lxml / requests";
+> +    homepage = "https://github.com/softlayer/softlayer-zeep";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ ];
 
-    ld: include/dieharder/parse.h:21: multiple definition of `splitbuf';
-      include/dieharder/parse.h:21: first defined here
----
- pkgs/tools/security/dieharder/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/tools/security/dieharder/default.nix b/pkgs/tools/security/dieharder/default.nix
-index 6e368c21c362..aa363a24a771 100644
---- a/pkgs/tools/security/dieharder/default.nix
-+++ b/pkgs/tools/security/dieharder/default.nix
-@@ -15,6 +15,11 @@ stdenv.mkDerivation rec {
-     ./stdint.patch
-   ];
- 
-+  # Workaround build failure on -fno-common toolchains:
-+  #   ld: include/dieharder/parse.h:21: multiple definition of `splitbuf';
-+  #     include/dieharder/parse.h:21: first defined here
-+  NIX_CFLAGS_COMPILE = "-fcommon";
-+
-   buildInputs = [ gsl ];
- 
-   passthru = {
+> @blitz @flyfloh You should step up and maintain softlayer as well as softlayer-zeep.
