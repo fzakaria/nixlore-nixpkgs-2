@@ -1,21 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: make toPythonApplication pure
-Date: Sun, 05 Jun 2022 11:40:06 +0000
-Message-ID: <176323.c1146788939@nixpkgs.nixlore.dev>
-In-Reply-To: <176323@nixpkgs.nixlore.dev>
-References: <176323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] pipewire: Never set an empty LD_LIBRARY_PATH
+Date: Sun, 05 Jun 2022 11:40:14 +0000
+Message-ID: <176382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176323#issuecomment-1146788939
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176382
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My understanding is you want to get rid of `PYTHONPATH`
+Bot-based backport to `release-21.11`, triggered by a label in #174410.
 
-Yes.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-This would mean we would need to remove it from https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/python/mk-python-derivation.nix#L151= and move it to buildInputs?
-
-Edit: I just tried that and it also does not work. I think this is a nix-shell issue which we cannot easily fix.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176382
+base-commit: 536caf8cc3a492a1e04668e60c95fa2dd5baa82f
