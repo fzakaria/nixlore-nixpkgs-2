@@ -1,20 +1,46 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/5]_[Backport_release-22.05]_ocamlPackages.menhir:_2021?= =?utf-8?q?1128_=E2=86=92_20220210?=
-Date: Sun, 05 Jun 2022 13:49:18 +0000
-Message-ID: <176397@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/5]_oacmlPackages.odate:_make_compatible_with_menhir_?= =?utf-8?q?=E2=89=A5_20211215?=
+Date: Sun, 05 Jun 2022 13:49:19 +0000
+Message-ID: <176397.patch.eb28f71f145a@nixpkgs.nixlore.dev>
+In-Reply-To: <176397@nixpkgs.nixlore.dev>
+References: <176397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176397/commits/eb28f71f145ac4e34579c6657fa7f2d4258fc778
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #175292.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 3b024fd6722e914cb98d78f30a43091e24f20b2e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176397
-base-commit: e56f11391a431fa1063cd8ae9784c2efd4516619
+ pkgs/development/ocaml-modules/odate/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/odate/default.nix b/pkgs/development/ocaml-modules/odate/default.nix
+index 8967a3815471..24d2c04c6ca6 100644
+--- a/pkgs/development/ocaml-modules/odate/default.nix
++++ b/pkgs/development/ocaml-modules/odate/default.nix
+@@ -6,9 +6,7 @@ buildDunePackage rec {
+   pname = "odate";
+   version = "0.6";
+ 
+-  useDune2 = true;
+-
+-  minimumOCamlVersion = "4.07";
++  minimalOCamlVersion = "4.07";
+ 
+   src = fetchFromGitHub {
+     owner = "hhugo";
+@@ -21,6 +19,11 @@ buildDunePackage rec {
+ 
+   nativeBuildInputs = [ menhir ];
+ 
++  # Ensure compatibility of v0.6 with menhir ≥ 20220210
++  preBuild = ''
++    substituteInPlace dune-project --replace "(using menhir 1.0)" "(using menhir 2.0)"
++  '';
++
+   meta = {
+     description = "Date and duration in OCaml";
+     inherit (src.meta) homepage;
