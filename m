@@ -1,17 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "juboba" <juboba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pyjwt: 2.3.0 -> 2.4.0
-Date: Sat, 04 Jun 2022 23:41:02 +0000
-Message-ID: <173284.c1146703580@nixpkgs.nixlore.dev>
-In-Reply-To: <173284@nixpkgs.nixlore.dev>
-References: <173284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phraseapp-client: remove
+Date: Sun, 05 Jun 2022 09:25:10 +0000
+Message-ID: <173130.c1146772119@nixpkgs.nixlore.dev>
+In-Reply-To: <173130@nixpkgs.nixlore.dev>
+References: <173130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173284#issuecomment-1146703580
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173130#issuecomment-1146772119
+X-GitHub-Login: juboba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's the hold up here?
+> @manveru are you still interested in this? If so, you could package https://github.com/phrase/phrase-cli and we could drop this and point the alias to that.
 
-There was an issue with `beets`.
+hi @ajs124 I already packaged `phrase-cli`!
+
+cc @manveru
