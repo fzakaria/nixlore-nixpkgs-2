@@ -1,68 +1,64 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/22] python2Packages.freezegun: remove
-Date: Sun, 05 Jun 2022 19:28:23 +0000
-Message-ID: <176454.patch.a9aba22cdc61@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/22] python2Packages.wsproto: remove
+Date: Sun, 05 Jun 2022 19:28:24 +0000
+Message-ID: <176454.patch.3367f6e4e69c@nixpkgs.nixlore.dev>
 In-Reply-To: <176454@nixpkgs.nixlore.dev>
 References: <176454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176454/commits/a9aba22cdc612c4c704ae1f3173c232e63ecaa89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176454/commits/3367f6e4e69c06a5063d14e62211a8705af8188e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python2-modules/freezegun/default.nix     | 29 -------------------
+ .../python2-modules/wsproto/default.nix       | 25 -------------------
  pkgs/top-level/python2-packages.nix           |  2 --
- 2 files changed, 31 deletions(-)
- delete mode 100644 pkgs/development/python2-modules/freezegun/default.nix
+ 2 files changed, 27 deletions(-)
+ delete mode 100644 pkgs/development/python2-modules/wsproto/default.nix
 
-diff --git a/pkgs/development/python2-modules/freezegun/default.nix b/pkgs/development/python2-modules/freezegun/default.nix
+diff --git a/pkgs/development/python2-modules/wsproto/default.nix b/pkgs/development/python2-modules/wsproto/default.nix
 deleted file mode 100644
-index 7f77616f2a4e..000000000000
---- a/pkgs/development/python2-modules/freezegun/default.nix
+index a8488d8c4ab8..000000000000
+--- a/pkgs/development/python2-modules/wsproto/default.nix
 +++ /dev/null
-@@ -1,29 +0,0 @@
--{ lib
--, buildPythonPackage
--, fetchPypi
--, python-dateutil
--, six
--, mock
--, nose
--, pytest
--}:
+@@ -1,25 +0,0 @@
+-{ lib, buildPythonPackage, fetchPypi, h11, enum34, pytest }:
 -
 -buildPythonPackage rec {
--  pname = "freezegun";
--  version = "0.3.15";
+-  pname = "wsproto";
+-  version = "0.14.1";
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "e2062f2c7f95cc276a834c22f1a17179467176b624cc6f936e8bc3be5535ad1b";
+-    sha256 = "051s127qb5dladxa14n9nqajwq7xki1dz1was5r5v9df5a0jq8pd";
 -  };
 -
--  propagatedBuildInputs = [ python-dateutil six ];
--  checkInputs = [ mock nose pytest ];
+-  propagatedBuildInputs = [ h11 enum34 ];
+-
+-  checkInputs = [ pytest ];
+-
+-  checkPhase = ''
+-    py.test
+-  '';
 -
 -  meta = with lib; {
--    description = "FreezeGun: Let your Python tests travel through time";
--    homepage = "https://github.com/spulec/freezegun";
--    license = licenses.asl20;
+-    description = "Pure Python, pure state-machine WebSocket implementation";
+-    homepage = "https://github.com/python-hyper/wsproto/";
+-    license = licenses.mit;
 -  };
--
 -}
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index 707ebf653435..1d70793d4d43 100644
+index 1d70793d4d43..82116cc17d9e 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -30,8 +30,6 @@ with self; with super; {
+@@ -146,8 +146,6 @@ with self; with super; {
  
-   filelock =  callPackage ../development/python2-modules/filelock { };
+   typing = callPackage ../development/python2-modules/typing { };
  
--  freezegun = callPackage ../development/python2-modules/freezegun { };
+-  wsproto = callPackage ../development/python2-modules/wsproto { };
 -
-   futures = callPackage ../development/python2-modules/futures { };
+   zeek = disabled super.zeek;
  
-   google-apputils = callPackage ../development/python2-modules/google-apputils { };
+   zipp = callPackage ../development/python2-modules/zipp { };
