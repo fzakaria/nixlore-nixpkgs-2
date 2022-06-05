@@ -1,40 +1,41 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/72] libtiff: add patches for CVE-2022-1354 & CVE-2022-1355
-Date: Sun, 05 Jun 2022 14:46:30 +0000
-Message-ID: <176402.patch.36ce478716c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/72] mesa: 22.0.2 -> 22.0.3
+Date: Sun, 05 Jun 2022 14:46:31 +0000
+Message-ID: <176402.patch.63c1814f995b@nixpkgs.nixlore.dev>
 In-Reply-To: <176402@nixpkgs.nixlore.dev>
 References: <176402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176402/commits/36ce478716c2ce0559032c8b52ef0b78f0529a5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176402/commits/63c1814f995be2ea3412c68fa3301533d107b1a8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8d8b43cb3c5069e6a90b011e3882dd27a91e63bb)
+(cherry picked from commit 44c5652c191901a25a63740c43a6ec0f45ec1959)
 ---
- pkgs/development/libraries/libtiff/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/libraries/mesa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
-index 6b455d992b8c..410447a78321 100644
---- a/pkgs/development/libraries/libtiff/default.nix
-+++ b/pkgs/development/libraries/libtiff/default.nix
-@@ -83,6 +83,16 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.com/libtiff/libtiff/-/commit/a95b799f65064e4ba2e2dfc206808f86faf93e85.patch";
-       sha256 = "0i61kkjaixdn2p933lpma9s6i0772vhxjxxcwyqagw96lmszrcm7";
-     })
-+    (fetchpatch {
-+      name = "CVE-2022-1354.patch";
-+      url = "https://gitlab.com/libtiff/libtiff/-/commit/87f580f39011109b3bb5f6eca13fac543a542798.patch";
-+      sha256 = "0171c662xiv3295x4wsq6qq0v90js51j54vsl7wm043kjkrp1fsb";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-1355.patch";
-+      url = "https://gitlab.com/libtiff/libtiff/-/commit/c1ae29f9ebacd29b7c3e0c7db671af7db3584bc2.patch";
-+      sha256 = "1y75c72s41pl39d5zr5pmkiyfrancllv8fbl10zvc67pg3qjq4v8";
-+    })
-   ];
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 9b5a3e877f9a..e9dfac91f2ba 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -34,7 +34,7 @@ with lib;
+ let
+   # Release calendar: https://www.mesa3d.org/release-calendar.html
+   # Release frequency: https://www.mesa3d.org/releasing.html#schedule
+-  version = "22.0.2";
++  version = "22.0.3";
+   branch  = versions.major version;
  
-   postPatch = ''
+ self = stdenv.mkDerivation {
+@@ -48,7 +48,7 @@ self = stdenv.mkDerivation {
+       "ftp://ftp.freedesktop.org/pub/mesa/${version}/mesa-${version}.tar.xz"
+       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
+     ];
+-    sha256 = "11b8mcplvis7nadcwi1jf3529i2za2q1bkb7609q0rnfvihaakyz";
++    sha256 = "1fgbs2k495z6r6iax1qsvs4n2qz2hnb9gimg3bvvm6ka4zsk0awz";
+   };
+ 
+   # TODO:
