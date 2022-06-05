@@ -1,39 +1,15 @@
-From: "helium18" <helium18@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grapejuice: 4.10.2 -> 5.1.1
-Date: Sun, 05 Jun 2022 15:34:21 +0000
-Message-ID: <176384.rc889705049@nixpkgs.nixlore.dev>
-In-Reply-To: <176384.rc889704784@nixpkgs.nixlore.dev>
-References: <176384@nixpkgs.nixlore.dev> <176384.rc889704784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.aesara: 2.6.6 -> 2.7.1, python310Packages.pymc: unstable-2022-05-23 -> 4.0.0
+Date: Sun, 05 Jun 2022 15:35:07 +0000
+Message-ID: <176349.merged.1654443307@nixpkgs.nixlore.dev>
+In-Reply-To: <176349@nixpkgs.nixlore.dev>
+References: <176349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176384#discussion_r889705049
-X-GitHub-Login: helium18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176349
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/grapejuice/default.nix b/pkgs/games/grapejuice/default.nix
-> @@ -9,21 +10,21 @@
-> [...]
->  , xdg-user-dirs
-> -, wine
-> +, gettext
->  , winetricks
-> -, pciutils
-> -, glxinfo
-> +, wineWowPackages
-> +, ...
-
-```
-error: anonymous function at /home/helium/code/pr/nixpkgs/pkgs/games/grapejuice/default.nix:1:1 called with unexpected argument 'wine'
-
-       at /home/helium/code/pr/nixpkgs/lib/customisation.nix:69:16:
-
-           68|     let
-           69|       result = f origArgs;
-             |                ^
-           70|
-```
-
-without that `nix-build -A grapejuice` fails with this 
-(https://discourse.nixos.org/t/cant-upgrade-nixos-unexpected-argument-specialargs/13539/2)
+Merged into master as 1f6e68ebae99b5e907180c31dcaff7b2b454e30c.
