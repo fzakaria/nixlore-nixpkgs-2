@@ -1,21 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.simplisafe-python: 2022.05.2 -> 2022.06.0
-Date: Sun, 05 Jun 2022 10:07:05 +0000
-Message-ID: <176353.c1146777181@nixpkgs.nixlore.dev>
-In-Reply-To: <176353@nixpkgs.nixlore.dev>
-References: <176353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] vscode: fix auto encoding detection crashing editor window
+Date: Sun, 05 Jun 2022 10:09:34 +0000
+Message-ID: <176357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176353#issuecomment-1146777181
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176357
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 176353` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.11`, triggered by a label in #168882.
 
-  3 packages built:
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- home-assistant-component-tests.simplisafe
-- python310Packages.simplisafe-python
-- python39Packages.simplisafe-python
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176357
+base-commit: 536caf8cc3a492a1e04668e60c95fa2dd5baa82f
