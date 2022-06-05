@@ -1,15 +1,15 @@
-From: "kirinnee" <kirinnee@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dotnet-ef
-Date: Mon, 23 May 2022 12:16:28 +0000
-Message-ID: <161332.closed.1653308188@nixpkgs.nixlore.dev>
-In-Reply-To: <161332@nixpkgs.nixlore.dev>
-References: <161332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/installer: add kexec-boot
+Date: Sun, 05 Jun 2022 18:53:00 +0000
+Message-ID: <161253.c1146865062@nixpkgs.nixlore.dev>
+In-Reply-To: <161253@nixpkgs.nixlore.dev>
+References: <161253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161332
-X-GitHub-Login: kirinnee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161253#issuecomment-1146865062
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+We forgot to document kexec-boot and now this happens: https://github.com/NixOS/nixpkgs/pull/176004
