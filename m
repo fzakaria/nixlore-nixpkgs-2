@@ -1,70 +1,45 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/22] python2Packages.lpod: remove
-Date: Sun, 05 Jun 2022 19:28:27 +0000
-Message-ID: <176454.patch.e5dcb4efd2ad@nixpkgs.nixlore.dev>
-In-Reply-To: <176454@nixpkgs.nixlore.dev>
-References: <176454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] roccat-tools: add -fcommon workaround
+Date: Sun, 05 Jun 2022 19:32:31 +0000
+Message-ID: <176455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176454/commits/e5dcb4efd2ad2b376949676da1a5203fa7c90603
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176455
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python2-modules/lpod/default.nix          | 31 -------------------
- pkgs/top-level/python2-packages.nix           |  2 --
- 2 files changed, 33 deletions(-)
- delete mode 100644 pkgs/development/python2-modules/lpod/default.nix
+Workaround build failure on -fno-common toolchains like upstream
+gcc-10. Otherwise build fails as:
 
-diff --git a/pkgs/development/python2-modules/lpod/default.nix b/pkgs/development/python2-modules/lpod/default.nix
-deleted file mode 100644
-index 9c719d234f89..000000000000
---- a/pkgs/development/python2-modules/lpod/default.nix
-+++ /dev/null
-@@ -1,31 +0,0 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, lxml
--, docutils
--, pillow
--, isPy3k
--}:
--
--buildPythonPackage {
--  version = "1.1.7";
--  pname = "python-lpod";
--  # lpod library currently does not support Python 3.x
--  disabled = isPy3k;
--
--  propagatedBuildInputs = [ lxml docutils pillow ];
--
--  src = fetchFromGitHub {
--    owner = "lpod";
--    repo = "lpod-python";
--    rev = "dee32120ee582ff337b0c52a95a9a87cca71fd67";
--    sha256 = "1mikvzp27wxkzpr2lii4wg1hhx8h610agckqynvsrdc8v3nw9ciw";
--  };
--
--  meta = with lib; {
--    homepage = "https://github.com/lpod/lpod-python/";
--    description = "Library implementing the ISO/IEC 26300 OpenDocument Format standard (ODF) ";
--    license = licenses.gpl3;
--  };
--
--}
-diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index 8b43c25fb235..717c16785704 100644
---- a/pkgs/top-level/python2-packages.nix
-+++ b/pkgs/top-level/python2-packages.nix
-@@ -46,8 +46,6 @@ with self; with super; {
- 
-   jinja2 = callPackage ../development/python2-modules/jinja2 { };
- 
--  lpod = callPackage ../development/python2-modules/lpod { };
--
-   marisa = callPackage ../development/python2-modules/marisa {
-     inherit (pkgs) marisa;
-   };
+    ld: ryos_talk.c.o:(.bss+0x0): multiple definition of `RyosWriteCheckWait';
+      ryos_custom_lights.c.o:(.bss+0x0): first defined here
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176455
+base-commit: 2d012163f23495d81116960fae15288db5285ec7
