@@ -1,15 +1,21 @@
-From: "ethorsoe" <ethorsoe@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-good: add missing deps for qt5Support
-Date: Sun, 05 Jun 2022 09:54:00 +0000
-Message-ID: <176246.c1146775469@nixpkgs.nixlore.dev>
-In-Reply-To: <176246@nixpkgs.nixlore.dev>
-References: <176246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aiolookin: 0.1.0 -> 0.1.1
+Date: Sun, 05 Jun 2022 09:57:14 +0000
+Message-ID: <176352.c1146775820@nixpkgs.nixlore.dev>
+In-Reply-To: <176352@nixpkgs.nixlore.dev>
+References: <176352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176246#issuecomment-1146775469
-X-GitHub-Login: ethorsoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176352#issuecomment-1146775820
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe we need 22.05 backport for this
+Result of `nixpkgs-review pr 176352` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant-component-tests.lookin
+- python310Packages.aiolookin
+- python39Packages.aiolookin
