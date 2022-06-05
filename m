@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "noto-fonts-cjk: switch back to variable font"
-Date: Sun, 05 Jun 2022 15:10:09 +0000
-Message-ID: <174753.c1146831554@nixpkgs.nixlore.dev>
-In-Reply-To: <174753@nixpkgs.nixlore.dev>
-References: <174753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nimPackages cross-compilation fix
+Date: Sun, 05 Jun 2022 16:22:44 +0000
+Message-ID: <174601.rc889709673@nixpkgs.nixlore.dev>
+In-Reply-To: <174601.rc884137313@nixpkgs.nixlore.dev>
+References: <174601@nixpkgs.nixlore.dev> <174601.rc884137313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174753#issuecomment-1146831554
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174601#discussion_r889709673
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/top-level/nim-packages.nix b/pkgs/top-level/nim-packages.nix
+> @@ -1,12 +1,14 @@
+> [...]
+>    let callPackage = self.callPackage;
+>    in {
+>      inherit nim;
+>      nim_builder = callPackage ../development/nim-packages/nim_builder { };
+>      buildNimPackage =
+> -      callPackage ../development/nim-packages/build-nim-package { };
+> +      callPackage ../development/nim-packages/build-nim-package {
+> +        inherit (buildPackages.buildPackages.nimPackages) nim_builder;
 
-https://discourse.nixos.org/t/noto-fonts-cjk-font-look-too-thin-on-nixos-22-05-and-kde-plasma/19528/2
+maybe you should use makeScopeWithSplicing
