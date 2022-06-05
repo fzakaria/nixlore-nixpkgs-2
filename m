@@ -1,107 +1,158 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mcomix: init at 2.0.2
-Date: Sun, 05 Jun 2022 17:14:04 +0000
-Message-ID: <176424.patch.5a8e7406ca7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mcomix3: remove and alias it to mcomix
+Date: Sun, 05 Jun 2022 17:14:05 +0000
+Message-ID: <176424.patch.09e3c1209172@nixpkgs.nixlore.dev>
 In-Reply-To: <176424@nixpkgs.nixlore.dev>
 References: <176424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176424/commits/5a8e7406ca7d56b1b1d8590d44ca1966887eb9ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176424/commits/09e3c1209172a224d3ca6be2de4466f2612f4a4c
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was removed in https://github.com/NixOS/nixpkgs/pull/74295 because
-it was compatible with Python 2 only. mcomix3 was a fork originally
-introduced to port it to Python 3, however upstream eventually released
-version 2.x, porting it to Python 3.
+The mcomix3 fork now recommends usage of mcomix.
 ---
- pkgs/applications/graphics/mcomix/default.nix | 64 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/applications/graphics/mcomix/default.nix
+ .../applications/graphics/mcomix3/default.nix | 105 ------------------
+ pkgs/top-level/aliases.nix                    |   1 +
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 1 insertion(+), 107 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/mcomix3/default.nix
 
-diff --git a/pkgs/applications/graphics/mcomix/default.nix b/pkgs/applications/graphics/mcomix/default.nix
-new file mode 100644
-index 000000000000..530ae0013b5a
---- /dev/null
-+++ b/pkgs/applications/graphics/mcomix/default.nix
-@@ -0,0 +1,64 @@
-+{ lib
-+, fetchurl
-+, gdk-pixbuf
-+, gobject-introspection
-+, gtk3
-+, mcomix
-+, python3
-+, testVersion
-+, wrapGAppsHook
-+
-+# Recommended Dependencies:
-+, lhasa
-+, mupdf
-+, p7zip
-+, unrar
-+, unrarSupport ? false  # unfree software
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "mcomix";
-+  version = "2.0.2";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/mcomix/${pname}-${version}.tar.gz";
-+    sha256 = "sha256-7zjQcT5WoHxy+YzCDJ6s2ngOOfO4L9exuqBqacecClg=";
-+  };
-+
-+  buildInputs = [ gobject-introspection gtk3 gdk-pixbuf ];
-+  nativeBuildInputs = [ wrapGAppsHook ];
-+  propagatedBuildInputs = (with python3.pkgs; [ pillow pygobject3 pycairo ]);
-+
-+  # Tests are broken
-+  doCheck = false;
-+
-+  # Correct wrapper behavior, see https://github.com/NixOS/nixpkgs/issues/56943
-+  # until https://github.com/NixOS/nixpkgs/pull/102613
-+  strictDeps = false;
-+
-+  # prevent double wrapping
-+  dontWrapGApps = true;
-+
-+  preFixup = ''
-+    makeWrapperArgs+=(
-+      "''${gappsWrapperArgs[@]}"
-+      "--prefix" "PATH" ":" "${lib.makeBinPath ([ p7zip lhasa mupdf ] ++ lib.optional (unrarSupport) unrar)}"
-+    )
-+  '';
-+
-+  passthru.tests.version = testVersion {
-+    package = mcomix;
-+  };
-+
-+  meta = with lib; {
-+    description = "Comic book reader and image viewer";
-+    longDescription = ''
-+      User-friendly, customizable image viewer, specifically designed to handle
-+      comic books and manga supporting a variety of container formats
-+      (including CBR, CBZ, CB7, CBT, LHA and PDF)
-+    '';
-+    homepage = "https://sourceforge.net/projects/mcomix/";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ thiagokokada ];
-+  };
-+}
+diff --git a/pkgs/applications/graphics/mcomix3/default.nix b/pkgs/applications/graphics/mcomix3/default.nix
+deleted file mode 100644
+index 30a056738975..000000000000
+--- a/pkgs/applications/graphics/mcomix3/default.nix
++++ /dev/null
+@@ -1,105 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, wrapGAppsHook
+-, installShellFiles
+-, python3
+-, gobject-introspection
+-, gtk3
+-, gdk-pixbuf
+-
+-# Recommended Dependencies:
+-, unrarSupport ? false  # unfree software
+-, unrar
+-, p7zip
+-, lhasa
+-, mupdf
+-}:
+-
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "mcomix3";
+-  version = "unstable-2021-04-23";
+-
+-  # no official release on pypi/github and no build system
+-  src = fetchFromGitHub {
+-    repo   = "${pname}";
+-    owner  = "multiSnow";
+-    rev = "139344e23898c28484328fc29fd0c6659affb12d";
+-    sha256 = "0q9xgl60ryf7qmy5vgzgfry4rvw5j9rb4d1ilxmpjmvm7dd3fm2k";
+-  };
+-
+-  buildInputs = [ gobject-introspection gtk3 gdk-pixbuf ];
+-  nativeBuildInputs = [ wrapGAppsHook installShellFiles ];
+-  propagatedBuildInputs = (with python3.pkgs; [ pillow pygobject3 pycairo ]);
+-
+-  format = "other";
+-
+-  # Correct wrapper behavior, see https://github.com/NixOS/nixpkgs/issues/56943
+-  # until https://github.com/NixOS/nixpkgs/pull/102613
+-  strictDeps = false;
+-
+-  preInstall = ''
+-    libdir=$out/lib/${python3.libPrefix}/site-packages
+-    mkdir -p $out/share/{icons/hicolor,man/man1,applications,metainfo,thumbnailers}
+-    mkdir -p $out/bin $libdir
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    substituteInPlace mime/*.desktop \
+-      --replace "Exec=mcomix" "Exec=mcomix3" \
+-      --replace "Icon=mcomix" "Icon=${pname}"
+-    ${python3.executable} installer.py --srcdir=mcomix --target=$libdir
+-    mv $libdir/mcomix/mcomixstarter.py $out/bin/${pname}
+-    mv $libdir/mcomix/comicthumb.py $out/bin/comicthumb
+-    mv $libdir/mcomix/mcomix/* $libdir/mcomix
+-
+-    runHook postInstall
+-  '';
+-
+-  postInstall = ''
+-    rmdir $libdir/mcomix/mcomix
+-    mv man/mcomix.1 man/${pname}.1
+-    installManPage man/*
+-    cp -r mime/icons/* $out/share/icons/hicolor/
+-    cp mime/*.desktop $out/share/applications/
+-    cp mime/*.appdata.xml $out/share/metainfo/
+-    cp mime/*.thumbnailer $out/share/thumbnailers/
+-    for folder in $out/share/icons/hicolor/*; do
+-        mkdir $folder/{apps,mimetypes}
+-        mv $folder/*.png $folder/mimetypes
+-        cp $libdir/mcomix/images/$(basename $folder)/mcomix.png $folder/apps/${pname}.png
+-        cp $folder/mimetypes/application-x-cbt.png $folder/mimetypes/application-x-cbr.png
+-        cp $folder/mimetypes/application-x-cbt.png $folder/mimetypes/application-x-cbz.png
+-    done
+-  '';
+-
+-  # prevent double wrapping
+-  dontWrapGApps = true;
+-  preFixup = ''
+-    makeWrapperArgs+=(
+-      "''${gappsWrapperArgs[@]}"
+-      "--prefix" "PATH" ":" "${lib.makeBinPath ([ p7zip lhasa mupdf ] ++ lib.optional (unrarSupport) unrar)}"
+-    )
+-  '';
+-
+-  # real pytests broken upstream
+-  checkPhase = ''
+-    $out/bin/comicthumb --help > /dev/null
+-    $out/bin/${pname} --help > /dev/null
+-  '';
+-
+-  meta = with lib; {
+-    description = "Comic book reader and image viewer; python3 fork of mcomix";
+-    longDescription = ''
+-      User-friendly, customizable image viewer, specifically designed to handle
+-      comic books and manga supporting a variety of container formats
+-      (including CBR, CBZ, CB7, CBT, LHA and PDF)
+-    '';
+-    homepage = "https://github.com/multiSnow/mcomix3";
+-    changelog = "https://github.com/multiSnow/mcomix3/blob/gtk3/ChangeLog";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ confus ];
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 7ef48d6193d1..a1620d99d222 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -833,6 +833,7 @@ mapAliases ({
+   matrique = spectral; # Added 2020-01-27
+   maui-nota = libsForQt5.mauiPackages.nota; # added 2022-05-17
+   mcgrid = throw "mcgrid has been removed from nixpkgs, as it's not compatible with rivet 3"; # Added 2020-05-23
++  mcomix3 = mcomix; # Added 2022-06-05
+   mediatomb = throw "mediatomb is no longer maintained upstream, use gerbera instead"; # added 2022-01-04
+   meme = meme-image-generator; # Added 2021-04-21
+   memtest86 = throw "'memtest86' has been renamed to/replaced by 'memtest86plus'"; # Converted to throw 2022-02-22
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 98f94a756695..f563e1dc4fbe 100644
+index f563e1dc4fbe..a2c3b14d2811 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -28037,6 +28037,8 @@ with pkgs;
+@@ -28039,8 +28039,6 @@ with pkgs;
  
-   mbrola = callPackage ../applications/audio/mbrola { };
+   mcomix = callPackage ../applications/graphics/mcomix { };
  
-+  mcomix = callPackage ../applications/graphics/mcomix { };
-+
-   mcomix3 = callPackage ../applications/graphics/mcomix3 {};
- 
+-  mcomix3 = callPackage ../applications/graphics/mcomix3 {};
+-
    mcpp = callPackage ../development/compilers/mcpp { };
+ 
+   mda_lv2 = callPackage ../applications/audio/mda-lv2 { };
