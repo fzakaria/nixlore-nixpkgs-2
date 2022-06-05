@@ -1,40 +1,43 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lilo: add -fcommon workaround
-Date: Sun, 05 Jun 2022 19:09:36 +0000
-Message-ID: <176446.patch.a38af4931825@nixpkgs.nixlore.dev>
-In-Reply-To: <176446@nixpkgs.nixlore.dev>
-References: <176446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] aws-sso-cli: init at 1.9.2
+Date: Sun, 05 Jun 2022 19:12:40 +0000
+Message-ID: <176447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176446/commits/a38af4931825722f973ad89e99d8c7e43fe6865a
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176447
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Workaround build failure on -fno-common toolchains like upstream
-gcc-10. Otherwise build fails as:
+###### Description of changes
 
-    ld: identify.o:(.bss+0x0): multiple definition of `identify';
-      common.o:(.bss+0x160): first defined here
+https://github.com/synfinatic/aws-sso-cli
+
+AWS SSO CLI is a secure replacement for using the [aws configure sso](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html) wizard; it makes it easy to manage your shell environment variables allowing you to access the AWS API & web console using CLI tools.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/misc/lilo/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/tools/misc/lilo/default.nix b/pkgs/tools/misc/lilo/default.nix
-index bba9db383907..f72cdc422be0 100644
---- a/pkgs/tools/misc/lilo/default.nix
-+++ b/pkgs/tools/misc/lilo/default.nix
-@@ -8,6 +8,12 @@ stdenv.mkDerivation rec {
-     hash = "sha256-4VjxneRWDJNevgUHwht5v/F2GLkjDYB2/oxf/5/b1bE=";
-   };
-   nativeBuildInputs = [ dev86 sharutils ];
-+
-+  # Workaround build failure on -fno-common toolchains:
-+  #   ld: identify.o:(.bss+0x0): multiple definition of `identify';
-+  #     common.o:(.bss+0x160): first defined here
-+  NIX_CFLAGS_COMPILE = "-fcommon";
-+
-   makeFlags = [
-     "DESTDIR=${placeholder "out"}"
-     "SBIN_DIR=/bin"
+GitHub: https://github.com/NixOS/nixpkgs/pull/176447
+base-commit: a58de450c514aa1bc5a4999f92656ab6b600dc59
