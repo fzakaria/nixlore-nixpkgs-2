@@ -1,13 +1,13 @@
-From: "helium18" <helium18@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grapejuice: 4.10.2 -> 5.1.1
-Date: Sun, 05 Jun 2022 15:37:50 +0000
-Message-ID: <176384.rc889705321@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jun 2022 15:38:37 +0000
+Message-ID: <176384.rc889705381@nixpkgs.nixlore.dev>
 In-Reply-To: <176384.rc889705123@nixpkgs.nixlore.dev>
 References: <176384@nixpkgs.nixlore.dev> <176384.rc889705123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176384#discussion_r889705321
-X-GitHub-Login: helium18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176384#discussion_r889705381
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  }
 > +
 
-I use https://editorconfig.org/ with vim. Not sure how it missed that. I'll fix it :+1:
+i use that too + https://github.com/mcauley-penney/tidy.nvim
