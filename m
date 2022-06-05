@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.regenmaschine: 2022.05.1 -> 2022.06.0
-Date: Sun, 05 Jun 2022 10:23:46 +0000
-Message-ID: <176362.patch.de295b31a899@nixpkgs.nixlore.dev>
-In-Reply-To: <176362@nixpkgs.nixlore.dev>
-References: <176362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clang-tools: don't hardcode list of tools & provide multiple versions
+Date: Sun, 05 Jun 2022 10:28:04 +0000
+Message-ID: <176254.c1146779996@nixpkgs.nixlore.dev>
+In-Reply-To: <176254@nixpkgs.nixlore.dev>
+References: <176254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176362/commits/de295b31a899f25922867a3cec5ad34b2287812b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176254#issuecomment-1146779996
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/regenmaschine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/regenmaschine/default.nix b/pkgs/development/python-modules/regenmaschine/default.nix
-index a18e8cb2e8b5..2ce16013ce49 100644
---- a/pkgs/development/python-modules/regenmaschine/default.nix
-+++ b/pkgs/development/python-modules/regenmaschine/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "regenmaschine";
--  version = "2022.05.1";
-+  version = "2022.06.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "bachya";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-E66qs8EC5o2WNMlv8ITK98De639wwhscbSFjljDzrks=";
-+    sha256 = "sha256-fmoq0mOhD8Y3P9IgghxiTuS9b3gMUUyCCXmYnqN9ue0=";
-   };
- 
-   nativeBuildInputs = [
+Sure, why not 🙂
