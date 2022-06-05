@@ -1,23 +1,18 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/version: Require a stateVersion
-Date: Sun, 05 Jun 2022 12:08:00 +0000
-Message-ID: <176295.rc889685535@nixpkgs.nixlore.dev>
-In-Reply-To: <176295.patch.691842f52749@nixpkgs.nixlore.dev>
-References: <176295@nixpkgs.nixlore.dev> <176295.patch.691842f52749@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jun 2022 12:11:50 +0000
+Message-ID: <176295.c1146793446@nixpkgs.nixlore.dev>
+In-Reply-To: <176295@nixpkgs.nixlore.dev>
+References: <176295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176295#discussion_r889685535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176295#issuecomment-1146793446
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
-> @@ -82,8 +82,6 @@ in
->  
->      stateVersion = mkOption {
->        type = types.str;
-> -      default = cfg.release;
+> 22.05 shows a warning for this, so we can safely remove it now.
 
-Was going to suggest `throw`ing a custom error in `default`, but that will obfuscate _which_ system is missing this info. The module system's built-in message includes the entire attribute path.
-(This is assuming NixOS gets hooked into a deployment tool's module system correctly; can't vouch for each of them, but NixOps has an open PR that will accomplish this.)
+It's only been merged for less than a month though https://github.com/NixOS/nixpkgs/pull/124261#event-6562836219
+Not sure how often nixos-unstable users generally update, but it seems a bit short.
