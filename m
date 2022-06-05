@@ -1,51 +1,30 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] portaudio: fix cross compilation
-Date: Sun, 05 Jun 2022 11:11:33 +0000
-Message-ID: <176374.patch.e5cb00691412@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] portaudio: set strictDeps
+Date: Sun, 05 Jun 2022 11:11:34 +0000
+Message-ID: <176374.patch.a0aeec7e43d0@nixpkgs.nixlore.dev>
 In-Reply-To: <176374@nixpkgs.nixlore.dev>
 References: <176374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176374/commits/e5cb0069141235c32c740b688355fbd640b84e80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176374/commits/a0aeec7e43d0e162070340e5986f6e8caa22f4a6
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/portaudio/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/portaudio/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/libraries/portaudio/default.nix b/pkgs/development/libraries/portaudio/default.nix
-index c1c76a900175..d96a85fb8336 100644
+index d96a85fb8336..22ff1e450c19 100644
 --- a/pkgs/development/libraries/portaudio/default.nix
 +++ b/pkgs/development/libraries/portaudio/default.nix
-@@ -3,6 +3,7 @@
- , fetchurl
- , alsa-lib
- , pkg-config
-+, which
- , AudioUnit
- , AudioToolbox
- , CoreAudio
-@@ -18,7 +19,7 @@ stdenv.mkDerivation rec {
+@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
      sha256 = "1vrdrd42jsnffh6rq8ap2c6fr4g9fcld89z649fs06bwqx1bzvs7";
    };
  
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [ pkg-config which ];
++  strictDeps = true;
+   nativeBuildInputs = [ pkg-config which ];
    buildInputs = lib.optional (!stdenv.isDarwin) alsa-lib;
  
-   configureFlags = [ "--disable-mac-universal" "--enable-cxx" ];
-@@ -34,6 +35,11 @@ stdenv.mkDerivation rec {
-   #     https://github.com/PortAudio/portaudio/commit/28d2781d9216115543aa3f0a0ffb7b4ee0fac551.patch
-   enableParallelBuilding = false;
- 
-+  postPatch = ''
-+    # workaround for the configure script which expects an absolute path
-+    export AR=$(which $AR)
-+  '';
-+
-   # not sure why, but all the headers seem to be installed by the make install
-   installPhase = ''
-     make install
