@@ -1,37 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darwin.file_cmds: add -fcommon workaround
-Date: Sun, 05 Jun 2022 13:06:31 +0000
-Message-ID: <176394.patch.7d6048d0adac@nixpkgs.nixlore.dev>
-In-Reply-To: <176394@nixpkgs.nixlore.dev>
-References: <176394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noisetorch: 0.11.5 -> 0.12.0
+Date: Sun, 05 Jun 2022 13:06:52 +0000
+Message-ID: <176333.merged.1654434412@nixpkgs.nixlore.dev>
+In-Reply-To: <176333@nixpkgs.nixlore.dev>
+References: <176333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176394/commits/7d6048d0adac9b952e3f9c8b9f8fadde514c9324
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176333
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Workaround build failure on -fno-common toolchains like upstream
-clang-11. Otherwise build fails as:
-
-    duplicate symbol '_chdname' in: ar_io.o tty_subs.o
----
- .../darwin/apple-source-releases/file_cmds/default.nix        | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/file_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/file_cmds/default.nix
-index 981e1370437d..cfa66d2c3536 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/file_cmds/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/file_cmds/default.nix
-@@ -17,6 +17,10 @@ appleDerivation {
-     sed -i -re "s/name = ([a-zA-Z]+);/name = \1; productName = \1;/" file_cmds.xcodeproj/project.pbxproj
-   '';
- 
-+  # Workaround build failure on -fno-common toolchains:
-+  #   duplicate symbol '_chdname' in: ar_io.o tty_subs.o
-+  NIX_CFLAGS_COMPILE = "-fcommon";
-+
-   # temporary install phase until xcodebuild has "install" support
-   installPhase = ''
-     for f in Products/Release/*; do
+Merged into master as 31ba494b7de7835477e706b7b7818e2895c1d1a9.
