@@ -1,19 +1,15 @@
-From: "klemensn" <klemensn@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-good: add missing deps for qt5Support
-Date: Sun, 05 Jun 2022 09:29:32 +0000
-Message-ID: <176246.r995990121@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jun 2022 09:31:23 +0000
+Message-ID: <176246.merged.1654421483@nixpkgs.nixlore.dev>
 In-Reply-To: <176246@nixpkgs.nixlore.dev>
 References: <176246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176246#pullrequestreview-995990121
-X-GitHub-Login: klemensn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176246
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Fixes #176300, thanks.
-
-Reviewed-by: klemensn <klemensn@users.noreply.github.com>
+Merged into master as cf3cb3c272d32eab56bcf7a7bca416c9cbbe578f.
