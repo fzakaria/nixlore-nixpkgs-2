@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docker-compose: default to v2
-Date: Sun, 05 Jun 2022 17:40:25 +0000
-Message-ID: <176217.c1146854668@nixpkgs.nixlore.dev>
-In-Reply-To: <176217@nixpkgs.nixlore.dev>
-References: <176217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages: add default meta.mainProgram
+Date: Sun, 05 Jun 2022 17:40:47 +0000
+Message-ID: <176398.r996025996@nixpkgs.nixlore.dev>
+In-Reply-To: <176398@nixpkgs.nixlore.dev>
+References: <176398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176217#issuecomment-1146854668
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176398#pullrequestreview-996025996
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> While this seems like the technical better approach, I just want to note that that the v1 version `docker-compose` won't work anymore after the next staging bump due to some removed dependencies as I got told by @mweinelt. So you might want to look into those as well or else there is little value in keeping v1 around.
+Approved.
 
-That was a slight oversight by me and is fixed with #176311
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
