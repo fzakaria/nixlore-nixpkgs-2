@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] gstreamer plugins good: fix qt support
-Date: Sun, 05 Jun 2022 12:30:40 +0000
-Message-ID: <176345.c1146796064@nixpkgs.nixlore.dev>
-In-Reply-To: <176345@nixpkgs.nixlore.dev>
-References: <176345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] WIP: probe -fcommon fixes for darwin
+Date: Sun, 05 Jun 2022 12:32:31 +0000
+Message-ID: <176348.c1146796313@nixpkgs.nixlore.dev>
+In-Reply-To: <176348@nixpkgs.nixlore.dev>
+References: <176348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176345#issuecomment-1146796064
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176348#issuecomment-1146796313
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+darwin.top succeeded: https://logs.nix.ci/?attempt_id=4fa2ac45-2466-497b-9cec-ba53a35c6043&key=nixos%2Fnixpkgs.176348
+
+Proposed as https://github.com/NixOS/nixpkgs/pull/176351
