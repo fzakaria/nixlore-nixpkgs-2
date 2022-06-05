@@ -1,15 +1,15 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mold: wrap with ld-wrapper
-Date: Sun, 05 Jun 2022 11:26:16 +0000
-Message-ID: <172452.c1146787113@nixpkgs.nixlore.dev>
-In-Reply-To: <172452@nixpkgs.nixlore.dev>
-References: <172452@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 114: zlog-1.2.15: 1 advisory [7.5]
+Date: Sun, 05 Jun 2022 15:39:14 +0000
+Message-ID: <172529.c1146835798@nixpkgs.nixlore.dev>
+In-Reply-To: <172529@nixpkgs.nixlore.dev>
+References: <172529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172452#issuecomment-1146787113
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172529#issuecomment-1146835798
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-would be totally neat if this got merged
+This issue should be closed ? Since the patch has been merged since 9 days ago, no ?
