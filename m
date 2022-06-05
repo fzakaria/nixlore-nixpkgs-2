@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] exiftool: fix mainProgram
-Date: Sun, 05 Jun 2022 10:58:43 +0000
-Message-ID: <176372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exiftool: fix mainProgram
+Date: Sun, 05 Jun 2022 10:58:44 +0000
+Message-ID: <176372.patch.1792193cde4c@nixpkgs.nixlore.dev>
+In-Reply-To: <176372@nixpkgs.nixlore.dev>
+References: <176372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176372/commits/1792193cde4c463eb3a95e1849584c0f23f476c7
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #175457.
+By default `lib.getExe` and `nix run` assume there is a binary at
+"$out/bin/$pname" unless "meta.mainProgram" is specified. Since the
+pname here is "perl5.34.1-Image-ExifTool", pass the "meta.mainProgram".
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit e58688ff18dfcdd452968005e7944c74d3a1acc7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176372
-base-commit: 3e7031b70f8ff76a24c781691665056a367011ea
+ pkgs/top-level/perl-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index b51d39157bb7..6f1973d0e737 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -11495,6 +11495,8 @@ let
+       description = "A tool to read, write and edit EXIF meta information";
+       homepage = "https://exiftool.org/";
+ 
++      mainProgram = "exiftool";
++
+       longDescription = ''
+         ExifTool is a platform-independent Perl library plus a command-line
+         application for reading, writing and editing meta information in a wide
