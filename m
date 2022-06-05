@@ -1,41 +1,90 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brig: use buildGoModule
-Date: Sun, 05 Jun 2022 15:50:04 +0000
-Message-ID: <176407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brig: use buildGoModule
+Date: Sun, 05 Jun 2022 15:50:05 +0000
+Message-ID: <176407.patch.ae2cdd7ca482@nixpkgs.nixlore.dev>
+In-Reply-To: <176407@nixpkgs.nixlore.dev>
+References: <176407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176407/commits/ae2cdd7ca482f1039349ab799a5aa8c2e6279ad0
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Switch to `buildGoModule`. Checks are disabled because they require ipfs to be up and running.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176407
-base-commit: 9e6c6ad804fd4b75a6e6d3401bdcba37fa8a4b39
+ pkgs/applications/networking/brig/default.nix | 52 +++++++++++++++----
+ 1 file changed, 42 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/networking/brig/default.nix b/pkgs/applications/networking/brig/default.nix
+index 20b685a162fe..d049ed4e3893 100644
+--- a/pkgs/applications/networking/brig/default.nix
++++ b/pkgs/applications/networking/brig/default.nix
+@@ -1,25 +1,57 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, installShellFiles
++}:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "brig";
+   version = "0.4.1";
+-  rev = "v${version}";
+-
+-  goPackagePath = "github.com/sahib/brig";
+-  subPackages = ["."];
+ 
+   src = fetchFromGitHub {
+     owner = "sahib";
+     repo = "brig";
+-    inherit rev;
++    rev = "v${version}";
+     sha256 = "0gi39jmnzqrgj146yw8lcmgmvzx7ii1dgw4iqig7kx8c0jiqi600";
+   };
+ 
++  vendorSha256 = null;
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  subPackages = [ "." ];
++
++  ldflags = [ "-s" "-w" ] ++ (with lib;
++    mapAttrsToList (n: v: "-X github.com/sahib/brig/version.${n}=${v}")
++      (with versions; {
++        Major = major version;
++        Minor = minor version;
++        Patch = patch version;
++        ReleaseType = "";
++        BuildTime = "1970-01-01T00:00:00+0000";
++        GitRev = src.rev;
++      }));
++
++  postInstall = ''
++    installShellCompletion --cmd brig \
++      --bash $src/autocomplete/bash_autocomplete \
++      --zsh $src/autocomplete/zsh_autocomplete
++  '';
++
++  # There are no tests for the brig executable.
++  doCheck = false;
++
+   meta = with lib; {
+-    description = "File synchronization on top of ipfs with git like interface and FUSE filesystem";
+-    homepage = "https://github.com/sahib/brig";
++    description = "File synchronization on top of IPFS with a git-like interface and a FUSE filesystem";
++    longDescription = ''
++      brig is a distributed and secure file synchronization tool with a version
++      control system. It is based on IPFS, written in Go and will feel familiar
++      to git users. Think of it as a swiss army knife for file synchronization
++      or as a peer to peer alternative to Dropbox.
++    '';
++    homepage = "https://brig.readthedocs.io";
++    changelog = "https://github.com/sahib/brig/releases/tag/${src.rev}";
+     license = licenses.agpl3;
+-    platforms = platforms.unix;
+     maintainers = with maintainers; [ offline ];
+   };
+ }
