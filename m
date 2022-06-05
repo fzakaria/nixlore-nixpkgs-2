@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cernlib: add -fcommon workaround
-Date: Sun, 05 Jun 2022 17:37:22 +0000
-Message-ID: <176427.c1146854260@nixpkgs.nixlore.dev>
-In-Reply-To: <176427@nixpkgs.nixlore.dev>
-References: <176427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-ffmpeg: 4.4.1-4 -> 5.0.1-5
+Date: Sun, 05 Jun 2022 17:37:46 +0000
+Message-ID: <176426.c1146854309@nixpkgs.nixlore.dev>
+In-Reply-To: <176426@nixpkgs.nixlore.dev>
+References: <176426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176427#issuecomment-1146854260
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176426#issuecomment-1146854309
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not enough. Needs a blanket flag.
+I don't think they need to be in sync. This should be compatible with the stable Jellyfin release since this ffmpeg release is also a stable one. They expect you to be using it with the stable release of Jellyfin.
