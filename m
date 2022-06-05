@@ -1,22 +1,18 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Milo123459" <Milo123459@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anime-downloader: init at 5.0.14
-Date: Sun, 05 Jun 2022 13:38:09 +0000
-Message-ID: <176331.rc889693815@nixpkgs.nixlore.dev>
-In-Reply-To: <176331.rc889693126@nixpkgs.nixlore.dev>
-References: <176331@nixpkgs.nixlore.dev> <176331.rc889693126@nixpkgs.nixlore.dev>
+Subject: Add `updateScript` to VLang
+Date: Sun, 05 Jun 2022 13:38:24 +0000
+Message-ID: <176396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176331#discussion_r889693815
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176396
+X-GitHub-Login: Milo123459
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/anime-downloader/default.nix b/pkgs/applications/video/anime-downloader/default.nix
-> @@ -0,0 +1,60 @@
-> +{ lib, python3Packages, aria2, mpv, nodejs }:
-> +with python3Packages;
-> +let
-> +  pySmartDL = buildPythonPackage rec {
+## Issue description
 
-that's it, and ideally you put yourself maintainer of those 3 even if in practice people help eachother even when they are not maintainers
+Add an [`updateScript`](https://nixos.org/manual/nixpkgs/stable/#var-passthru-updateScript) to the vlang manifest so that it can be autoupdated by an autoupdater, like https://github.com/ryantm/nixpkgs-update/issues/309#issuecomment-1146503355
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/176396
