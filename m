@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clang-tools: don't hardcode list of tools & provide multiple versions
-Date: Sun, 05 Jun 2022 09:24:06 +0000
-Message-ID: <176254.c1146772004@nixpkgs.nixlore.dev>
-In-Reply-To: <176254@nixpkgs.nixlore.dev>
-References: <176254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-good: add missing deps for qt5Support
+Date: Sun, 05 Jun 2022 09:29:32 +0000
+Message-ID: <176246.r995990121@nixpkgs.nixlore.dev>
+In-Reply-To: <176246@nixpkgs.nixlore.dev>
+References: <176246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176254#issuecomment-1146772004
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176246#pullrequestreview-995990121
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport to stable as well?
+Approved.
+
+Fixes #176300, thanks.
+
+Reviewed-by: klemensn <klemensn@users.noreply.github.com>
