@@ -1,17 +1,24 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "meebey" <meebey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avro-cpp: 1.10.2 -> 1.11.0
-Date: Sun, 05 Jun 2022 01:31:31 +0000
-Message-ID: <176306.r995966455@nixpkgs.nixlore.dev>
-In-Reply-To: <176306@nixpkgs.nixlore.dev>
-References: <176306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc/builders/images/dockertools: improve shadowSetup example
+Date: Sun, 05 Jun 2022 01:47:58 +0000
+Message-ID: <176324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176306#pullrequestreview-995966455
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176324
+X-GitHub-Login: meebey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The example snippet will fail with this error as it is not self contained and
+assumes `shadowSetup` was given:
 
-Reviewed-by: rasendubi <rasendubi@users.noreply.github.com>
+    $ nix-build docker-image.nix
+    error: undefined variable 'shadowSetup' at docker-image.nix:20:7
+
+Instead use the full reference to `shadowSetup` in the example so it will work
+as stated.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176324
+base-commit: f910bc55af53a0e7f5a8606be882f37eb514ac23
