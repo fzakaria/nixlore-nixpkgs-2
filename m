@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "samhug" <samhug@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mozillavpn:_2.8.0_=E2=86=92_2.8.3?=
-Date: Sun, 05 Jun 2022 16:43:20 +0000
-Message-ID: <174199.merged.1654447400@nixpkgs.nixlore.dev>
-In-Reply-To: <174199@nixpkgs.nixlore.dev>
-References: <174199@nixpkgs.nixlore.dev>
+Subject: Re: Super+/ is broken in pop-shell, because the pop-launcher is missing from our package
+Date: Sun, 05 Jun 2022 17:21:18 +0000
+Message-ID: <174353.c1146851968@nixpkgs.nixlore.dev>
+In-Reply-To: <174353@nixpkgs.nixlore.dev>
+References: <174353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174199
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174353#issuecomment-1146851968
+X-GitHub-Login: samhug
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a84bcf38c814c518680695aeabb36eefd6398232.
+I cleaned up the pop-launcher package I've been using and made a PR #176303
