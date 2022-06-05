@@ -1,15 +1,17 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 22.0.4 -> 22.1.1
-Date: Thu, 02 Jun 2022 19:38:03 +0000
-Message-ID: <170003.c1145269623@nixpkgs.nixlore.dev>
-In-Reply-To: <170003@nixpkgs.nixlore.dev>
-References: <170003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seehecht: init at 3.0.2
+Date: Sun, 05 Jun 2022 14:13:15 +0000
+Message-ID: <169607.c1146812554@nixpkgs.nixlore.dev>
+In-Reply-To: <169607@nixpkgs.nixlore.dev>
+References: <169607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170003#issuecomment-1145269623
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169607#issuecomment-1146812554
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test tinywl sway
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/517
