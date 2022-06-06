@@ -1,82 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.pysptk: add pythonImportsCheck
-Date: Mon, 06 Jun 2022 03:55:03 +0000
-Message-ID: <176501.patch.2001193711aa@nixpkgs.nixlore.dev>
-In-Reply-To: <176501@nixpkgs.nixlore.dev>
-References: <176501@nixpkgs.nixlore.dev>
+Subject: nixos.tests.firefox{,-esr} fails on hydra
+Date: Mon, 06 Jun 2022 04:03:12 +0000
+Message-ID: <176502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176501/commits/2001193711aa0eeef68dfb71d2e2e67fc040ffc9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176502
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pysptk/default.nix         | 32 +++++++++++++------
- 1 file changed, 23 insertions(+), 9 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/pysptk/default.nix b/pkgs/development/python-modules/pysptk/default.nix
-index 71088adf61ed..e229648bc75d 100644
---- a/pkgs/development/python-modules/pysptk/default.nix
-+++ b/pkgs/development/python-modules/pysptk/default.nix
-@@ -1,16 +1,26 @@
--{ stdenv
--, lib
--, buildPythonPackage, fetchPypi
--, numpy, scipy, cython, six, decorator
-+{ lib
-+, stdenv
-+, buildPythonPackage
-+, cython
-+, decorator
-+, fetchPypi
-+, numpy
-+, pytestCheckHook
-+, pythonOlder
-+, scipy
-+, six
- }:
- 
- buildPythonPackage rec {
-   pname = "pysptk";
-   version = "0.1.21";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-AZUDI9AL57tXz7VzPGF9uEeKW4/6JsaBUiFkigl640Q=";
-+    hash = "sha256-AZUDI9AL57tXz7VzPGF9uEeKW4/6JsaBUiFkigl640Q=";
-   };
- 
-   PYSPTK_BUILD_VERSION = 0;
-@@ -20,19 +30,23 @@ buildPythonPackage rec {
-   ];
- 
-   propagatedBuildInputs = [
-+    decorator
-     numpy
-     scipy
-     six
--    decorator
-   ];
- 
--  # No tests in the PyPI tarball
-+  # Tests are not part of the PyPI releases
-   doCheck = false;
- 
-+  pythonImportsCheck = [
-+    "pysptk"
-+  ];
-+
-   meta = with lib; {
-     broken = stdenv.isDarwin;
--    description = "A python wrapper for Speech Signal Processing Toolkit (SPTK)";
--    homepage = "https://pysptk.readthedocs.io/en/latest/";
-+    description = "Wrapper for Speech Signal Processing Toolkit (SPTK)";
-+    homepage = "https://pysptk.readthedocs.io/";
-     license = licenses.mit;
-     maintainers = with maintainers; [ hyphon81 ];
-   };
+Likely caused by build failure of `nixosTests.allDrivers.firefox{,-esr}`.
+
+- https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/firefox.nix
+- https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.firefox.x86_64-linux
+- https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.firefox-esr.x86_64-linux
+
+https://github.com/NixOS/nixpkgs/blob/66172026e025bfdf08d5be4f9b8d5be9b70f912f/nixos/tests/firefox.nix#L53-L64
+
+[Sample run](https://hydra.nixos.org/build/179329476/nixlog/1):
+```
+testScriptWithTypes:48: error: Argument 1 to "contextmanager" has incompatible
+type "Callable[[Machine], None]"; expected
+"Callable[[Machine], Iterator[<nothing>]]"
+    @contextmanager
+     ^
+testScriptWithTypes:49: error: The return type of a generator function should
+be "Generator" or one of its supertypes
+    def audio_recording(machine: Machine) -> None:
+    ^
+Found 2 errors in 1 file (checked 1 source file)
+builder for '/nix/store/s3xnkjsvn2b6fj6h7d3z5dqk66ykgfln-nixos-test-driver-firefox.drv' failed with exit code 1
+```
+### Additional context
+
+I am really sorry I didn't test this in #176182 and seems like this is one of channel blockers left.
+
+- https://github.com/NixOS/nixpkgs/pull/171280
+- https://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents
+
+### Notify maintainers
+
+Firefox maintainer @mweinelt, also cc #171280 @m1-s.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/176502
