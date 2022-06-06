@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos.tests.firefox{,-esr} fails on hydra
-Date: Mon, 06 Jun 2022 06:51:51 +0000
-Message-ID: <176502.c1147109718@nixpkgs.nixlore.dev>
-In-Reply-To: <176502@nixpkgs.nixlore.dev>
-References: <176502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xscreensaver: add missing Perl libs
+Date: Mon, 06 Jun 2022 06:53:06 +0000
+Message-ID: <176498.merged.1654498386@nixpkgs.nixlore.dev>
+In-Reply-To: <176498@nixpkgs.nixlore.dev>
+References: <176498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176502#issuecomment-1147109718
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176498
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I think you can just remove the `-> None` and it'll typecheck fine.
+Merged into master as 0ab21ed9c1f98326fbac5ac8e422e0a519ce06a4.
