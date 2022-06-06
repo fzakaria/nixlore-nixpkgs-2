@@ -1,23 +1,15 @@
-From: "elikoga" <elikoga@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Umami
-Date: Sun, 05 Jun 2022 23:44:24 +0000
-Message-ID: <172063.c1146908335@nixpkgs.nixlore.dev>
-In-Reply-To: <172063@nixpkgs.nixlore.dev>
-References: <172063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages: update
+Date: Mon, 06 Jun 2022 17:28:47 +0000
+Message-ID: <172096.c1147699018@nixpkgs.nixlore.dev>
+In-Reply-To: <172096@nixpkgs.nixlore.dev>
+References: <172096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172063#issuecomment-1146908335
-X-GitHub-Login: elikoga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172096#issuecomment-1147699018
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elikoga/nixpkgs/tree/umami https://github.com/NixOS/nixpkgs/compare/master...elikoga:umami
-
-Has a initial non-working umami thing
-
-It doesn't build because Umami does some internet requests at build time: https://github.com/mikecao/umami/blob/master/scripts/build-geo.js
-
-And I don't really wanna patch Umami right now or open an upstream issue
-
-Hope this helps though
+I've tried to improve the situation in https://github.com/NixOS/nixpkgs/pull/176375
