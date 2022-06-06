@@ -1,54 +1,34 @@
-From: "winny-" <winny-@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Feature request - services.zfs.autoSnapshot.enable: warn if no datasets are set up
-Date: Mon, 06 Jun 2022 21:51:57 +0000
-Message-ID: <176636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-lsp: use buildGoModule
+Date: Mon, 06 Jun 2022 22:13:02 +0000
+Message-ID: <176616.c1147985957@nixpkgs.nixlore.dev>
+In-Reply-To: <176616@nixpkgs.nixlore.dev>
+References: <176616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176636
-X-GitHub-Login: winny-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176616#issuecomment-1147985957
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-While `services.zfs.autoSnapshot.enable` is set to `true`, there is no feedback if the configuration does not have any effect - such as the case if the user did not set `com.sun:auto-snapshot=true` on any of the datasets.
+@Kranzes `vendorSha256` is null here because the source repository already has a `./vendor` directory with vendored dependencies. If I'm understanding Go's build system and `buildGoModule` correctly, these dependencies are already present and not being pulled during build phase, and thus reproducible, given that changes in vendor would reflect in the tarball/git repo's hash.
 
-### Steps To Reproduce
-
-Steps to reproduce the behavior:
-1. Create a ZFS based install
-2. Forget to set `com.sun:auto-snapshot=true` on any of the datasets
-3. Add `services.zfs.autoSnapshot.enable=true;` to your `configuration.nix`
-
-### Expected behavior
-`nixos-rebuild switch` should complain about a configuration that does not make sense.  Probably not be an error, perhaps warn the user they need to take additional action to enable the feature.
-
-### Additional context
-
-Documentation and notes about using this feature:
-
-- https://search.nixos.org/options?channel=22.05&show=services.zfs.autoSnapshot.enable&from=0&size=50&sort=relevance&type=packages&query=autosnapshot.enable
-- https://nixos.wiki/wiki/ZFS#How_to_use_the_auto-snapshotting_service
-
-### Notify maintainers
-
-Checked git blame, at-ing the two authors that touched `zfs.nix` recently:
-
-- @ElvishJerricco
-- @grahamc
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-winston@stargate ~ $ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.43, NixOS, 22.05 (Quokka), 22.05.379.08950a6e29c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"nixos-22.05.379.08950a6e29c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+I can do something like this:
+```diff
+diff --git i/pkgs/development/tools/misc/terraform-lsp/default.nix w/pkgs/development/tools/misc/terraform-lsp/default.nix
+index 1f35f769623..ce8f5c08fcf 100644
+--- i/pkgs/development/tools/misc/terraform-lsp/default.nix
++++ w/pkgs/development/tools/misc/terraform-lsp/default.nix
+@@ -14,7 +14,8 @@ buildGoModule rec {
+     sha256 = "111350jbq0dp0qhk48j12hrlisd1fwzqpcv357igrbqf6ki7r78q";
+   };
+ 
+-  vendorSha256 = null;
++  deleteVendor = true;
++  vendorSha256 = "sha256-0CdGQ4wwFyY7GQ1pm6aZ9jGx1D+ST6Hbq9NxJuCPJYE=";
+ 
+   ldflags = [ "-s" "-w" "-X main.Version=${version}" "-X main.GitCommit=${src.rev}" ];
 ```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/176636
+Which would delete vendored dependencies, repopulate them, and then check for their hash. But I honestly think that this is a bit excessive and gives us nothing of value since we have already checked for the source's hash.
