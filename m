@@ -1,42 +1,24 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.broadcom_sta: fix build for Linux 5.18
-Date: Mon, 06 Jun 2022 07:41:32 +0000
-Message-ID: <176519.c1147147698@nixpkgs.nixlore.dev>
-In-Reply-To: <176519@nixpkgs.nixlore.dev>
-References: <176519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetchzip: force UTF-8 compatible locale to unpack non-ASCII symbols
+Date: Mon, 06 Jun 2022 07:51:32 +0000
+Message-ID: <176253.rc889906999@nixpkgs.nixlore.dev>
+In-Reply-To: <176253.patch.ffb456ae61d1@nixpkgs.nixlore.dev>
+References: <176253@nixpkgs.nixlore.dev> <176253.patch.ffb456ae61d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176519#issuecomment-1147147698
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176253#discussion_r889906999
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 176519` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
+> @@ -5,7 +5,10 @@
+>  # (e.g. due to minor changes in the compression algorithm, or changes
+>  # in timestamps).
+>  
+> -{ lib, fetchurl, unzip }:
+> +# Have to pull in glibcLocales for unzip in setup-hook.sh to handle
+> +# UTF-8 aware locale:
 
-  2 packages failed to build:
-
-- linuxKernel.packages.linux_5_18.broadcom_sta
-- linuxKernel.packages.linux_latest_libre.broadcom_sta
-
-  19 packages built:
-
-- linuxKernel.packages.linux_4_14.broadcom_sta
-- linuxKernel.packages.linux_4_14_hardened.broadcom_sta
-- linuxKernel.packages.linux_4_19.broadcom_sta
-- linuxKernel.packages.linux_4_19_hardened.broadcom_sta
-- linuxKernel.packages.linux_4_9.broadcom_sta
-- linuxKernel.packages.linux_5_10.broadcom_sta
-- linuxKernel.packages.linux_5_10_hardened.broadcom_sta
-- linuxKernel.packages.linux_5_15.broadcom_sta
-- linuxKernel.packages.linux_hardened.broadcom_sta (linuxKernel.packages.linux_5_15_hardened.broadcom_sta)
-- linuxKernel.packages.linux_5_17.broadcom_sta
-- linuxKernel.packages.linux_5_17_hardened.broadcom_sta
-- linuxKernel.packages.linux_5_4.broadcom_sta
-- linuxKernel.packages.linux_5_4_hardened.broadcom_sta
-- linuxKernel.packages.linux_libre.broadcom_sta
-- linuxKernel.packages.linux_lqx.broadcom_sta
-- linuxKernel.packages.linux_testing_bcachefs.broadcom_sta
-- linuxKernel.packages.linux_xanmod.broadcom_sta
-- linuxKernel.packages.linux_xanmod_latest.broadcom_sta
-- linuxKernel.packages.linux_zen.broadcom_sta
+Please move the comment to nativeBuildInputs.
