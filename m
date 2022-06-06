@@ -1,23 +1,25 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some plugins for haskell-language-server 8.10.7 are missing
-Date: Sat, 04 Jun 2022 22:00:15 +0000
-Message-ID: <168064.c1146691884@nixpkgs.nixlore.dev>
-In-Reply-To: <168064@nixpkgs.nixlore.dev>
-References: <168064@nixpkgs.nixlore.dev>
+Subject: Re: gnucash needs dconf
+Date: Mon, 06 Jun 2022 03:22:03 +0000
+Message-ID: <168205.c1146993859@nixpkgs.nixlore.dev>
+In-Reply-To: <168205@nixpkgs.nixlore.dev>
+References: <168205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168064#issuecomment-1146691884
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168205#issuecomment-1146993859
+X-GitHub-Login: StephenWithPH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mjrussell Let’s continue here, because this now definitely a downstream problem.
+I did some work to get GnuCash's settings (which use GSettings) to work right on nix in #152518. During that work, I found the same problem. I recall seeing emphatic guidance written by someone authoritative in the nix space that your fix:
 
-I have been told that the monthly hls releases aren‘t a thing anymore, so the wait could probably be longer than I anticipated.
+> The problem can be fixed by adding programs.dconf.enable = true; to the configuration.
 
-Pulling in the patch into nixpkgs is not super trivial depending on your experience, but I will gladly help and am reachable in #haskell:nixos.org on matrix.
+is inappropriate for a nix package because that is system-level configuration that lives outside of any given package.
 
-The way to go would be this: go the pkgs/development/haskell-modules/configuration-ghc-8.10.nix file and search the hls-hlint-plugin override. Remove my overrideCabal call for the misguided sed based patch and instead do a appendPatch + fetchpatch combo for the #2854 PR from hls repo as for example seen a few lines earlier in the same file. You will need the `relative` option to fetchpatch to restrict it to the hls-hlint-plugin patch.
+Since I'm running nixos, I made that change in my `configuration.nix`, and everything with the aforementioned PR began working as expected.
 
-Don‘t hesitate to ask if anything is unclear.
+Like you, I find that unsatisfying... especially in the case of using nix as a package manager on a foreign distro.
+
+If you come across any revisions to the canonical nix way of handling this sort of thing, please `@` me.
