@@ -1,146 +1,71 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/35] lib/testing/matrix: matrix.*.value -> matrix.*.choice
-Date: Mon, 06 Jun 2022 14:17:07 +0000
-Message-ID: <176557.patch.354e70baf757@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/35] nixos/testing: Move entrypoint to nixos/lib + doc
+Date: Mon, 06 Jun 2022 14:17:08 +0000
+Message-ID: <176557.patch.3e6dac85984b@nixpkgs.nixlore.dev>
 In-Reply-To: <176557@nixpkgs.nixlore.dev>
 References: <176557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557/commits/354e70baf757920a05566ee9e341fe4bd3f599e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557/commits/3e6dac85984b4d1a66e93a50c0fafa44763f3945
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/testing/matrix.nix | 14 +++++++-------
- nixos/tests/avahi.nix        |  4 ++--
- nixos/tests/cassandra.nix    |  2 +-
- nixos/tests/hostname.nix     |  4 ++--
- nixos/tests/networking.nix   |  6 +++---
- 5 files changed, 15 insertions(+), 15 deletions(-)
+ nixos/doc/manual/development/writing-nixos-tests.section.md | 5 +++--
+ nixos/lib/testing/default.nix                               | 1 +
+ nixos/tests/make-test-python.nix                            | 3 +--
+ 3 files changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/lib/testing/matrix.nix b/nixos/lib/testing/matrix.nix
-index 2d8daba999cb..a315e74a6c35 100644
---- a/nixos/lib/testing/matrix.nix
-+++ b/nixos/lib/testing/matrix.nix
-@@ -53,7 +53,7 @@ let
-           the cookie, so we skip this choice.
-         '';
-       };
--      value = mkOption {
-+      choice = mkOption {
-         type = types.lazyAttrsOf (types.submodule (choiceModule decision.name extendModules));
-       };
-     };
-@@ -96,7 +96,7 @@ in
-         You define
+diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
+index d80e314e6251..7b8f6361180b 100644
+--- a/nixos/doc/manual/development/writing-nixos-tests.section.md
++++ b/nixos/doc/manual/development/writing-nixos-tests.section.md
+@@ -49,7 +49,8 @@ Tests that are part of NixOS are added to [`nixos/tests/all-tests.nix`](https://
+   hostname = runTest ./hostname.nix;
+ ```
  
-         ```nix
--          matrix.pill.value.blue.module = { config, ... }: {
-+          matrix.pill.choice.blue.module = { config, ... }: {
-             defaults.networking.domain = "bed.home.lan";
-           };
-         ```
-@@ -106,7 +106,7 @@ in
-         You define
+-Overrides can be added by defining an anonymous module in `all-tests.nix`.
++Overrides can be added by defining an anonymous module in `nixos/tests/all-tests.nix`.
++For the purpose of constructing a test matrix, use the `matrix` options instead.
  
-         ```nix
--          matrix.pill.value.red.module = { config, ... }: {
-+          matrix.pill.choice.red.module = { config, ... }: {
-             defaults.networking.domain = "wonderland.example.com";
-           };
-         ```
-@@ -153,16 +153,16 @@ in
-           (k: _: lib.mkOptionDefault (throw ''
-             Test matrix module parameter `${k}` has not been decided yet.
-             This can happen when a matrix definition references a matrix-provided
--            module parameter before its value has been decided.
-+            module parameter before its choice has been decided.
- 
-             If you used it in a matrix.<name>.enable field, you may improve the
-             ordering of decision with matrix.<name>.after.
- 
--            If you used it in a matrix.<name>.value submodule, you may reference it
-+            If you used it in a matrix.<name>.choice submodule, you may reference it
-             by adding the module parameter to the submodule definition itself.
-             For example:
- 
--                matrix.foo.value.bar.module = { config, lib, ${k}, ... }: {
-+                matrix.foo.choice.bar.module = { config, lib, ${k}, ... }: {
-                   xyz = f ${k};
-                 }
- 
-@@ -218,7 +218,7 @@ in
-       else
-         lib.recurseIntoAttrs (
-           optionalAttrs (!config.minimalResult) { inherit extend; }
--          // lib.mapAttrs' (k: v: lib.nameValuePair "${nextChoice}-${k}" v.module.result) config.matrix.${nextChoice}.value
-+          // lib.mapAttrs' (k: v: lib.nameValuePair "${nextChoice}-${k}" v.module.result) config.matrix.${nextChoice}.choice
-         );
-   };
+ ```nix
+   hostname = runTest {
+@@ -80,7 +81,7 @@ nixos-lib.runTest {
  }
-diff --git a/nixos/tests/avahi.nix b/nixos/tests/avahi.nix
-index 5de173fa05d6..42c4817cc391 100644
---- a/nixos/tests/avahi.nix
-+++ b/nixos/tests/avahi.nix
-@@ -6,8 +6,8 @@
-     maintainers = [ eelco ];
-   };
+ ```
  
--  matrix.variation.value.plain.module = { };
--  matrix.variation.value.networkd.module = {
-+  matrix.variation.choice.plain.module = { };
-+  matrix.variation.choice.networkd.module = {
-     defaults.networking = {
-       useNetworkd = true;
-       useDHCP = false;
-diff --git a/nixos/tests/cassandra.nix b/nixos/tests/cassandra.nix
-index 461463e7d551..42929dddb4f2 100644
---- a/nixos/tests/cassandra.nix
-+++ b/nixos/tests/cassandra.nix
-@@ -48,7 +48,7 @@ in
-     maintainers = with lib.maintainers; [ johnazoidberg ];
-   };
+-`runTest` returns a derivation that runs the test.
++`runTest` returns a derivation that runs the test, or a tree of attribute sets containing such derivations.
  
--  matrix.version.value = {
-+  matrix.version.choice = {
-     cassandra_2_1.module = { params.testPackage = pkgs.cassandra_2_1; };
-     cassandra_2_2.module = { params.testPackage = pkgs.cassandra_2_2; };
-     cassandra_3_0.module = { params.testPackage = pkgs.cassandra_3_0; };
-diff --git a/nixos/tests/hostname.nix b/nixos/tests/hostname.nix
-index b8aaf7ffb5e1..306018c7cf47 100644
---- a/nixos/tests/hostname.nix
-+++ b/nixos/tests/hostname.nix
-@@ -18,8 +18,8 @@ in
+ ## Configuring the nodes {#sec-nixos-test-nodes}
  
-   name = "hostname-${fqdn}";
+diff --git a/nixos/lib/testing/default.nix b/nixos/lib/testing/default.nix
+index 7b676ed4591b..ee9fec9e07c9 100644
+--- a/nixos/lib/testing/default.nix
++++ b/nixos/lib/testing/default.nix
+@@ -14,6 +14,7 @@ let
+     ./name.nix
+     ./network.nix
+     ./nodes.nix
++    ./params.nix
+     ./pkgs.nix
+     ./run.nix
+     ./testScript.nix
+diff --git a/nixos/tests/make-test-python.nix b/nixos/tests/make-test-python.nix
+index 7281b29b24f5..28569f1d2955 100644
+--- a/nixos/tests/make-test-python.nix
++++ b/nixos/tests/make-test-python.nix
+@@ -1,10 +1,9 @@
+ f: {
+   system ? builtins.currentSystem,
+   pkgs ? import ../.. { inherit system; config = {}; overlays = []; },
+-  hydra ? false,
+   ...
+ } @ args:
  
--  matrix.domain.value.explicit.module.params.domain = "adomain";
--  matrix.domain.value.implicit.module.params.domain = null;
-+  matrix.domain.choice.explicit.module.params.domain = "adomain";
-+  matrix.domain.choice.implicit.module.params.domain = null;
+-with import ../lib/testing-python.nix { inherit system pkgs hydra; };
++with import ../lib/testing-python.nix { inherit system pkgs; };
  
-   nodes.machine = { lib, pkgs, ... }: {
-     networking.hostName = hostName;
-diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
-index 930f6cfa972f..07f33a1bd3e6 100644
---- a/nixos/tests/networking.nix
-+++ b/nixos/tests/networking.nix
-@@ -71,13 +71,13 @@ in {
-   defaults.networking.useNetworkd = lib.mkForce networkd;
-   name = "networking-${testcase}-${implementation}";
- 
--  matrix.implementation.value.networkd.module = { ... }: {
-+  matrix.implementation.choice.networkd.module = { ... }: {
-     _module.args.networkd = true;
-   };
--  matrix.implementation.value.scripted.module = { ... }: {
-+  matrix.implementation.choice.scripted.module = { ... }: {
-     _module.args.networkd = false;
-   };
--  matrix.testcase.value = {
-+  matrix.testcase.choice = {
-     loopback.module = {
-       nodes.client = { pkgs, ... }: {
-         networking.useDHCP = false;
+ makeTest (if pkgs.lib.isFunction f then f (args // { inherit pkgs; inherit (pkgs) lib; }) else f)
