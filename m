@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "python310Packages.flask-restful: remove condition from patch"
-Date: Mon, 06 Jun 2022 18:32:22 +0000
-Message-ID: <176586.merged.1654540342@nixpkgs.nixlore.dev>
-In-Reply-To: <176586@nixpkgs.nixlore.dev>
-References: <176586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka-comfy: init at 0.1.0
+Date: Mon, 06 Jun 2022 18:35:40 +0000
+Message-ID: <176580.c1147760329@nixpkgs.nixlore.dev>
+In-Reply-To: <176580@nixpkgs.nixlore.dev>
+References: <176580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176586
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176580#issuecomment-1147760329
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 632a8936b3584a3a979d429f03196a6e2e290459.
+Result of `nixpkgs-review pr 176580` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- iosevka-comfy
