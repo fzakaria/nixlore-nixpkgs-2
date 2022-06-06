@@ -1,27 +1,15 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.posix-time2: init at 2.0.0
-Date: Mon, 06 Jun 2022 19:25:14 +0000
-Message-ID: <176575.rc890475555@nixpkgs.nixlore.dev>
-In-Reply-To: <176575.rc890445974@nixpkgs.nixlore.dev>
-References: <176575@nixpkgs.nixlore.dev> <176575.rc890445974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sct: unstable-2015-11-16 -> 0.5
+Date: Mon, 06 Jun 2022 19:36:53 +0000
+Message-ID: <176563.merged.1654544213@nixpkgs.nixlore.dev>
+In-Reply-To: <176563@nixpkgs.nixlore.dev>
+References: <176563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176575#discussion_r890475555
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176563
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/unix-errno/default.nix b/pkgs/development/ocaml-modules/unix-errno/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  version = "0.6.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "xapi-project";
-> +    repo = "ocaml-unix-errno";
-> +    rev = version;
-> +    sha256 = "sha256-t97rAogcObwVyxLneNp4wrcdx2hfdweqc7W8JMmWthk=";
-> +  };
-
-why? source seems identical and grabbing actual source is very standard practice
+Merged into master as da01abc1d3401df84fc087599793cd4cea3de38d.
