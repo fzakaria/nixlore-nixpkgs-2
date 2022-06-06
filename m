@@ -1,27 +1,25 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.mm: init at 0.8.1
-Date: Mon, 06 Jun 2022 08:07:32 +0000
-Message-ID: <176486.rc889917839@nixpkgs.nixlore.dev>
-In-Reply-To: <176486.rc889895539@nixpkgs.nixlore.dev>
-References: <176486@nixpkgs.nixlore.dev> <176486.rc889895539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yersinia: add -fcommon workaround
+Date: Mon, 06 Jun 2022 08:11:28 +0000
+Message-ID: <176461.c1147172418@nixpkgs.nixlore.dev>
+In-Reply-To: <176461@nixpkgs.nixlore.dev>
+References: <176461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176486#discussion_r889917839
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176461#issuecomment-1147172418
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/mm/default.nix b/pkgs/development/ocaml-modules/mm/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    owner = "savonet";
-> +    repo = "ocaml-mm";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-7ozt+OgKNxMnjl2R+/ce27ZyL+T6BShvnnFE5BasJC4=";
-> +  };
-> +
-> +  buildInputs = [ dune-configurator ];
-> +  propagatedBuildInputs = [ alsa ao mad pulseaudio theora ]; # ocamlsdl is blocked in nixpkgs from building for ocaml >= 4.06
+Looks like it's the other way around: `./configure` is geenrated in `.nix` file, but some of `.dev` depends are missing (like `glib.dev`):
 
-ocamlsdl is an optional dependency for mm, but the minimalOcamlversion in mm is above the maximum version allowed for  ocamlsdl in nixpkgs. See https://github.com/NixOS/nixpkgs/blob/a43da8cc8b1f2ed2849f14b8f8f18f813883b7e3/pkgs/development/ocaml-modules/ocamlsdl/default.nix#L7-L9
+```
+configure.in:828: error: possibly undefined macro: AM_GLIB_GNU_GETTEXT
+      If this token and others are legitimate, please use m4_pattern_allow.
+      See the Autoconf documentation.
+Running ./configure ...
+checking build system type... ./config.guess: unable to guess system type
+```
+
+Added `glib` as a build depend. I wonder if `gtk` and others are needed unconditionally as well.
