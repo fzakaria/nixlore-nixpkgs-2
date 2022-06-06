@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't reach graphical user interface on nix unstable
-Date: Mon, 06 Jun 2022 07:31:39 +0000
-Message-ID: <171770.c1147140278@nixpkgs.nixlore.dev>
-In-Reply-To: <171770@nixpkgs.nixlore.dev>
-References: <171770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xmppc: init at 0.1.2
+Date: Mon, 06 Jun 2022 15:52:42 +0000
+Message-ID: <171587.merged.1654530762@nixpkgs.nixlore.dev>
+In-Reply-To: <171587@nixpkgs.nixlore.dev>
+References: <171587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171770#issuecomment-1147140278
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171587
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this issue has always existed on NixOS.
+Merged into master as baaadec9ed3c3782752987a2785c4731afd78154.
