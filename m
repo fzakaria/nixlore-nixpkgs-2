@@ -1,17 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conform: init at 0.1.0-alpha.25
-Date: Mon, 06 Jun 2022 14:12:27 +0000
-Message-ID: <175771.r996677417@nixpkgs.nixlore.dev>
-In-Reply-To: <175771@nixpkgs.nixlore.dev>
-References: <175771@nixpkgs.nixlore.dev>
+Subject: Re: `openldap-2.6.2` fails to build with `ld` input file not found
+Date: Mon, 06 Jun 2022 15:40:18 +0000
+Message-ID: <175626.c1147592804@nixpkgs.nixlore.dev>
+In-Reply-To: <175626@nixpkgs.nixlore.dev>
+References: <175626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175771#pullrequestreview-996677417
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175626#issuecomment-1147592804
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Closed in #176290
