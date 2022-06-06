@@ -1,41 +1,34 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310Packages.siobrultech-protocols: 0.5.0 -> 0.6.0
-Date: Mon, 06 Jun 2022 10:53:20 +0000
-Message-ID: <176537.patch.02ecc69c7745@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.greeneye-monitor: relax version constraint
+Date: Mon, 06 Jun 2022 10:53:21 +0000
+Message-ID: <176537.patch.a67ae3bccc7c@nixpkgs.nixlore.dev>
 In-Reply-To: <176537@nixpkgs.nixlore.dev>
 References: <176537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176537/commits/02ecc69c77459677f2a48273a76f2a606c9b19a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176537/commits/a67ae3bccc7c557fef57aeae7f25315e682fb5c8
 X-GitHub-Login: jakobneufeld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sdwilsh/siobrultech-protocols/releases/tag/v0.6.0
 ---
- .../python-modules/siobrultech-protocols/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/greeneye-monitor/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/siobrultech-protocols/default.nix b/pkgs/development/python-modules/siobrultech-protocols/default.nix
-index 169f7edef5b9..3da681dd97c7 100644
---- a/pkgs/development/python-modules/siobrultech-protocols/default.nix
-+++ b/pkgs/development/python-modules/siobrultech-protocols/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "siobrultech-protocols";
--  version = "0.5.0";
-+  version = "0.6.0";
- 
-   disabled = pythonOlder "3.8";
- 
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "sdwilsh";
-     repo = "siobrultech-protocols";
-     rev = "v${version}";
--    hash = "sha256-bpWOfdwNHJXfKcANSu69YgXsxsfUhaH63/fXF6H+MNg=";
-+    hash = "sha256-d4zAwcSCyC78dJZtxFkpdYurxDRon2cRgzInllP2qJQ=";
+diff --git a/pkgs/development/python-modules/greeneye-monitor/default.nix b/pkgs/development/python-modules/greeneye-monitor/default.nix
+index fbc8f62fc0c5..76da49a9ee6d 100644
+--- a/pkgs/development/python-modules/greeneye-monitor/default.nix
++++ b/pkgs/development/python-modules/greeneye-monitor/default.nix
+@@ -22,6 +22,11 @@ buildPythonPackage rec {
+     hash = "sha256-weZTOVFBlB6TxFs8pLWfyB7WD/bn3ljBjX2tVi1Zc/I=";
    };
  
-   checkInputs = [
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "siobrultech_protocols==" "siobrultech_protocols>="
++  '';
++
+   propagatedBuildInputs = [
+     aiohttp
+     siobrultech-protocols
