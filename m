@@ -1,41 +1,32 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pipewire: create home directory for the pipewire user when running systemwide
-Date: Mon, 06 Jun 2022 15:09:01 +0000
-Message-ID: <176561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pipewire: create home directory for the pipewire user when running systemwide
+Date: Mon, 06 Jun 2022 15:09:02 +0000
+Message-ID: <176561.patch.955d1a6dde98@nixpkgs.nixlore.dev>
+In-Reply-To: <176561@nixpkgs.nixlore.dev>
+References: <176561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176561/commits/955d1a6dde9862822fbb0f2d6be9bfa51fdbc689
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes #176484.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+wireplumber wants to store state there
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176561
-base-commit: 9f16efef4b196eb4a98ce3388b77247e0b8d20a3
+ nixos/modules/services/desktops/pipewire/pipewire.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/desktops/pipewire/pipewire.nix b/nixos/modules/services/desktops/pipewire/pipewire.nix
+index 6459b22519db..07b5dd12ffc5 100644
+--- a/nixos/modules/services/desktops/pipewire/pipewire.nix
++++ b/nixos/modules/services/desktops/pipewire/pipewire.nix
+@@ -251,6 +251,8 @@ in {
+         ] ++ lib.optional config.security.rtkit.enable "rtkit";
+         description = "Pipewire system service user";
+         isSystemUser = true;
++        home = "/var/lib/pipewire";
++        createHome = true;
+       };
+       groups.pipewire.gid = config.ids.gids.pipewire;
+     };
