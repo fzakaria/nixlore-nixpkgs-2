@@ -1,20 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "pogoba" <pogoba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfscrape: init at 2.1.1
-Date: Mon, 06 Jun 2022 16:49:36 +0000
-Message-ID: <176416.c1147661124@nixpkgs.nixlore.dev>
-In-Reply-To: <176416@nixpkgs.nixlore.dev>
-References: <176416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] map: init at 0.1.1
+Date: Mon, 06 Jun 2022 16:58:09 +0000
+Message-ID: <176552.rc890349021@nixpkgs.nixlore.dev>
+In-Reply-To: <176552.rc890329669@nixpkgs.nixlore.dev>
+References: <176552@nixpkgs.nixlore.dev> <176552.rc890329669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176416#issuecomment-1147661124
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176552#discussion_r890349021
+X-GitHub-Login: pogoba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 176416` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2980,6 +2980,8 @@ with pkgs;
+>  
+>    clac = callPackage ../tools/misc/clac {};
+>  
+> +  map_cmd = callPackage ../tools/misc/map_cmd {};
 
-  2 packages built:
-
-- python310Packages.cfscrape
-- python39Packages.cfscrape
+map-cmd sounds good
