@@ -1,17 +1,19 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hedgedoc does not build on master
-Date: Mon, 06 Jun 2022 22:48:52 +0000
-Message-ID: <176127.c1148008746@nixpkgs.nixlore.dev>
-In-Reply-To: <176127@nixpkgs.nixlore.dev>
-References: <176127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anime-downloader: init at 5.0.14
+Date: Mon, 06 Jun 2022 23:12:04 +0000
+Message-ID: <176331.c1148021650@nixpkgs.nixlore.dev>
+In-Reply-To: <176331@nixpkgs.nixlore.dev>
+References: <176331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176127#issuecomment-1148008746
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176331#issuecomment-1148021650
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This issue also affect the peertube service. It set it's home directory to the peertube derivation, and so, it doesn't start. @mohe2015 (or another peertube maintainer), you may be interested in this issue (not sure it's a good idea to ping the whole peertube maintainers maintainer team...)
+Result of `nixpkgs-review pr 176331` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Currently not using NixOS so pinging @Izorkin
+  1 package built:
+
+- anime-downloader
