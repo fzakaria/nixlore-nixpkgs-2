@@ -1,13 +1,13 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Introduce a type for options that contain the path to a secret file
-Date: Mon, 06 Jun 2022 17:20:44 +0000
-Message-ID: <174978.rc890365956@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jun 2022 17:45:43 +0000
+Message-ID: <174978.rc890385688@nixpkgs.nixlore.dev>
 In-Reply-To: <174978.rc890362204@nixpkgs.nixlore.dev>
 References: <174978@nixpkgs.nixlore.dev> <174978.rc890362204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174978#discussion_r890365956
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174978#discussion_r890385688
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            outputName = "out";
 > +            canBePublic = true;
 
-I initially tried toString but then `"${config.the.option}"` does not work anymore, you explicitly need to use `toString`. This way makes the migration fully transparent.
+odd, it seems to work fine here.
