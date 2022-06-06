@@ -1,15 +1,15 @@
-From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnucash needs dconf
-Date: Mon, 06 Jun 2022 19:29:30 +0000
-Message-ID: <168205.c1147822354@nixpkgs.nixlore.dev>
-In-Reply-To: <168205@nixpkgs.nixlore.dev>
-References: <168205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fixLibtool(): replace /usr/bin/file in ./configure, add file to common-path.nix
+Date: Mon, 06 Jun 2022 19:35:46 +0000
+Message-ID: <168413.c1147829964@nixpkgs.nixlore.dev>
+In-Reply-To: <168413@nixpkgs.nixlore.dev>
+References: <168413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168205#issuecomment-1147822354
-X-GitHub-Login: PhilippWoelfel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168413#issuecomment-1147829964
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the idea of having an assertion, if that's possible, or at least a warning.
+i have this alias `betterblame='git log -p -M --follow --stat --'`
