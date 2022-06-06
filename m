@@ -1,17 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magnetico: remove
-Date: Mon, 06 Jun 2022 18:11:24 +0000
-Message-ID: <176080.r996989704@nixpkgs.nixlore.dev>
-In-Reply-To: <176080@nixpkgs.nixlore.dev>
-References: <176080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cubiomes-viewer: 2.1.1 -> 2.2.2
+Date: Mon, 06 Jun 2022 18:15:44 +0000
+Message-ID: <176145.c1147741921@nixpkgs.nixlore.dev>
+In-Reply-To: <176145@nixpkgs.nixlore.dev>
+References: <176145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176080#pullrequestreview-996989704
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176145#issuecomment-1147741921
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/901
