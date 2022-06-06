@@ -1,19 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.graphql-language-service-cli: init at 3.2.26
-Date: Mon, 06 Jun 2022 19:26:07 +0000
-Message-ID: <176463.r997099883@nixpkgs.nixlore.dev>
-In-Reply-To: <176463@nixpkgs.nixlore.dev>
-References: <176463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: add ipset runtime dependency
+Date: Mon, 06 Jun 2022 19:47:07 +0000
+Message-ID: <176520.c1147842588@nixpkgs.nixlore.dev>
+In-Reply-To: <176520@nixpkgs.nixlore.dev>
+References: <176520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176463#pullrequestreview-997099883
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176520#issuecomment-1147842588
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-Reviewed-by: malob <malob@users.noreply.github.com>
+I think ipset no longer works with our firewall. NixOS uses now nftables with an iptables compatibility layer. https://wiki.nftables.org/wiki-nftables/index.php/Moving_from_ipset_to_nftables
