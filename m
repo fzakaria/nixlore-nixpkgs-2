@@ -1,15 +1,30 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/installer: add kexec-boot
-Date: Sun, 05 Jun 2022 18:53:00 +0000
-Message-ID: <161253.c1146865062@nixpkgs.nixlore.dev>
-In-Reply-To: <161253@nixpkgs.nixlore.dev>
-References: <161253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.gtkme: init at version 1.5.1
+Date: Mon, 06 Jun 2022 18:23:08 +0000
+Message-ID: <161423.rc890417056@nixpkgs.nixlore.dev>
+In-Reply-To: <161423.patch.ff845153ac41@nixpkgs.nixlore.dev>
+References: <161423@nixpkgs.nixlore.dev> <161423.patch.ff845153ac41@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161253#issuecomment-1146865062
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161423#discussion_r890417056
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We forgot to document kexec-boot and now this happens: https://github.com/NixOS/nixpkgs/pull/176004
+> diff --git a/pkgs/development/python2-modules/gtkme/default.nix b/pkgs/development/python2-modules/gtkme/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-NIUgnbfcHjbPfsH3CF2Bywo8owrdsi1wqDoMxOa+2U4=";
+> +  };
+> +
+> +  nativeBuildInputs = [ pkg-config gobject-introspection gtk3 ];
+> +  buildInputs = [ pygobject3 glib ];
+> +  propagatedBuildInputs = [ gtk3 ];
+
+```suggestion
+  buildInputs = [ glib gtk3 ];
+  propagatedBuildInputs = [ pygobject3 ];
+```
