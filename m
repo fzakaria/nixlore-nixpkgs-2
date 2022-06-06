@@ -1,32 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sunpaper: init at unstable-2022-04-01
-Date: Mon, 06 Jun 2022 13:00:55 +0000
-Message-ID: <174156.rc890124300@nixpkgs.nixlore.dev>
-In-Reply-To: <174156.rc885559442@nixpkgs.nixlore.dev>
-References: <174156@nixpkgs.nixlore.dev> <174156.rc885559442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watson: patch fixing shell completion
+Date: Mon, 06 Jun 2022 13:35:26 +0000
+Message-ID: <174315.rc890154281@nixpkgs.nixlore.dev>
+In-Reply-To: <174315.patch.7850afe2b4e0@nixpkgs.nixlore.dev>
+References: <174315@nixpkgs.nixlore.dev> <174315.patch.7850afe2b4e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174156#discussion_r890124300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174315#discussion_r890154281
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/sunpaper/default.nix b/pkgs/tools/X11/sunpaper/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    wallutils
-> +    sunwait
-> +  ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace sunpaper.sh \
-> +      --replace '$HOME/sunpaper/images/' "$out/images/" \
-> +      --replace '$HOME/.cache' "$TMPDIR/.sunpapercache" \
+> diff --git a/pkgs/applications/office/watson/default.nix b/pkgs/applications/office/watson/default.nix
+> @@ -13,6 +13,15 @@ buildPythonApplication rec {
+>      sha256 = "sha256-/AASYeMkt18KPJljAjNPRYOpg/T5xuM10LJq4LrFD0g=";
+>    };
+>  
+> +  patches = [
+> +    # https://github.com/TailorDev/Watson/pull/473
+> +    (pkgs.fetchpatch {
 
-We shouldn't need to patch this at all and just do the following to fix it in the sandbox.
-
+```suggestion
+    (fetchpatch {
 ```
-preBuild = ''
-  export HOME=$(mktemp -d)
-'';
