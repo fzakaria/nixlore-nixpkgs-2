@@ -1,143 +1,108 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/35] nixosTests.hostname: Simplify
-Date: Mon, 06 Jun 2022 14:16:56 +0000
-Message-ID: <176557.patch.0922560594da@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/35] nixosTests.avahi: Use module system based runner
+Date: Mon, 06 Jun 2022 14:16:57 +0000
+Message-ID: <176557.patch.ffbc7875c136@nixpkgs.nixlore.dev>
 In-Reply-To: <176557@nixpkgs.nixlore.dev>
 References: <176557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557/commits/0922560594da9ee9e8ef5f2935c6a7a68c6f5378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557/commits/ffbc7875c13615c39007e38b6b1eed420139b390
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/hostname.nix | 96 ++++++++++++++++++----------------------
- 1 file changed, 42 insertions(+), 54 deletions(-)
+ nixos/tests/all-tests.nix |  3 +--
+ nixos/tests/avahi.nix     | 57 +++++++++++++++++++--------------------
+ 2 files changed, 28 insertions(+), 32 deletions(-)
 
-diff --git a/nixos/tests/hostname.nix b/nixos/tests/hostname.nix
-index e0bb5f97ddb5..8c2ae9ae64cd 100644
---- a/nixos/tests/hostname.nix
-+++ b/nixos/tests/hostname.nix
-@@ -1,78 +1,66 @@
--test@{ config, lib, ... }:
-+test@{ config, lib, params, ... }:
- let
-   inherit (lib) optionalString mkOption;
--  inherit (config.params) domain fqdn fqdnOrNull;
-+  inherit (params) domain;
-   hostName = "ahost";
-+  fqdnOrNull = if domain == null then null else fqdn;
-+  fqdn = hostName + (optionalString (domain != null) ".${domain}");
- 
-   getStr = str: # maybeString2String
-     let res = builtins.tryEval str;
-     in if (res.success && res.value != null) then res.value else "null";
-+
- in
- {
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 7b0e1f4ce9af..20b1f9320c68 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -85,8 +85,7 @@ in {
+   atop = handleTest ./atop.nix {};
+   atuin = handleTest ./atuin.nix {};
+   auth-mysql = handleTest ./auth-mysql.nix {};
+-  avahi = handleTest ./avahi.nix {};
+-  avahi-with-resolved = handleTest ./avahi.nix { networkd = true; };
++  avahi = runTest ./avahi.nix;
+   babeld = handleTest ./babeld.nix {};
+   bazarr = handleTest ./bazarr.nix {};
+   bcachefs = handleTestOn ["x86_64-linux" "aarch64-linux"] ./bcachefs.nix {};
+diff --git a/nixos/tests/avahi.nix b/nixos/tests/avahi.nix
+index c53a95903291..6caea3b3323d 100644
+--- a/nixos/tests/avahi.nix
++++ b/nixos/tests/avahi.nix
+@@ -1,38 +1,35 @@
+-{ system ? builtins.currentSystem
+-, config ? {}
+-, pkgs ? import ../.. { inherit system config; }
+-# bool: whether to use networkd in the tests
+-, networkd ? false
+-} @ args:
 -
-   meta = with lib.maintainers; {
-     maintainers = [ primeos blitz ];
+ # Test whether `avahi-daemon' and `libnss-mdns' work as expected.
+-import ./make-test-python.nix {
++{ lib, ... }:
++{
+   name = "avahi";
+-  meta = with pkgs.lib.maintainers; {
++  meta = with lib.maintainers; {
+     maintainers = [ eelco ];
    };
  
--  options.params = {
--    domain = mkOption { };
--    fqdn = mkOption { readOnly = true; default = hostName + (optionalString (domain != null) ".${domain}"); };
--    fqdnOrNull = mkOption {
--      readOnly = true;
--      default =
--        if domain == null then null else fqdn;
--    };
--  };
--
--  config = {
--    name = "hostname-${fqdn}";
-+  name = "hostname-${fqdn}";
- 
--    matrix.domain.value.explicit =
--      { params.domain = "adomain"; };
--    matrix.domain.value.implicit =
--      { params.domain = null; };
-+  matrix.domain.value.explicit.params.domain = "adomain";
-+  matrix.domain.value.implicit.params.domain = null;
- 
--    nodes.machine = { lib, pkgs, ... }: {
--      networking.hostName = hostName;
--      networking.domain = domain;
-+  nodes.machine = { lib, pkgs, ... }: {
-+    networking.hostName = hostName;
-+    networking.domain = domain;
- 
--      environment.systemPackages = with pkgs; [
--        inetutils
--      ];
--    };
-+    environment.systemPackages = with pkgs; [
-+      inetutils
-+    ];
+-  nodes = let
+-    cfg = { ... }: {
+-      services.avahi = {
+-        enable = true;
+-        nssmdns = true;
+-        publish.addresses = true;
+-        publish.domain = true;
+-        publish.enable = true;
+-        publish.userServices = true;
+-        publish.workstation = true;
+-        extraServiceFiles.ssh = "${pkgs.avahi}/etc/avahi/services/ssh.service";
+-      };
+-    } // pkgs.lib.optionalAttrs (networkd) {
+-      networking = {
+-        useNetworkd = true;
+-        useDHCP = false;
+-      };
++  matrix.variation.value.plain = { };
++  matrix.variation.value.networkd = {
++    defaults.networking = {
++      useNetworkd = true;
++      useDHCP = false;
++    };
 +  };
++
++  defaults = { pkgs, ... }: {
++    services.avahi = {
++      enable = true;
++      nssmdns = true;
++      publish.addresses = true;
++      publish.domain = true;
++      publish.enable = true;
++      publish.userServices = true;
++      publish.workstation = true;
++      extraServiceFiles.ssh = "${pkgs.avahi}/etc/avahi/services/ssh.service";
+     };
+-  in {
+-    one = cfg;
+-    two = cfg;
++  };
++
++  nodes = {
++    one = { };
++    two = { };
+   };
  
--    testScript = { nodes, ... }: ''
--      start_all()
-+  testScript = { nodes, ... }: ''
-+    start_all()
- 
--      machine = ${hostName}
-+    machine = ${hostName}
- 
--      machine.wait_for_unit("network-online.target")
-+    machine.wait_for_unit("network-online.target")
- 
--      # Test if NixOS computes the correct FQDN (either a FQDN or an error/null):
--      assert "${getStr nodes.machine.config.networking.fqdn}" == "${getStr fqdnOrNull}"
-+    # Test if NixOS computes the correct FQDN (either a FQDN or an error/null):
-+    assert "${getStr nodes.machine.config.networking.fqdn}" == "${getStr fqdnOrNull}"
- 
--      # The FQDN, domain name, and hostname detection should work as expected:
--      assert "${fqdn}" == machine.succeed("hostname --fqdn").strip()
--      assert "${optionalString (domain != null) domain}" == machine.succeed("dnsdomainname").strip()
--      assert (
--          "${hostName}"
--          == machine.succeed(
--              'hostnamectl status | grep "Static hostname" | cut -d: -f2'
--          ).strip()
--      )
-+    # The FQDN, domain name, and hostname detection should work as expected:
-+    assert "${fqdn}" == machine.succeed("hostname --fqdn").strip()
-+    assert "${optionalString (domain != null) domain}" == machine.succeed("dnsdomainname").strip()
-+    assert (
-+        "${hostName}"
-+        == machine.succeed(
-+            'hostnamectl status | grep "Static hostname" | cut -d: -f2'
-+        ).strip()
-+    )
- 
--      # 127.0.0.1 and ::1 should resolve back to "localhost":
--      assert (
--          "localhost" == machine.succeed("getent hosts 127.0.0.1 | awk '{print $2}'").strip()
--      )
--      assert "localhost" == machine.succeed("getent hosts ::1 | awk '{print $2}'").strip()
-+    # 127.0.0.1 and ::1 should resolve back to "localhost":
-+    assert (
-+        "localhost" == machine.succeed("getent hosts 127.0.0.1 | awk '{print $2}'").strip()
-+    )
-+    assert "localhost" == machine.succeed("getent hosts ::1 | awk '{print $2}'").strip()
- 
--      # 127.0.0.2 should resolve back to the FQDN and hostname:
--      fqdn_and_host_name = "${optionalString (domain != null) "${hostName}.${domain} "}${hostName}"
--      assert (
--          fqdn_and_host_name
--          == machine.succeed("getent hosts 127.0.0.2 | awk '{print $2,$3}'").strip()
--      )
--    '';
--  };
-+    # 127.0.0.2 should resolve back to the FQDN and hostname:
-+    fqdn_and_host_name = "${optionalString (domain != null) "${hostName}.${domain} "}${hostName}"
-+    assert (
-+        fqdn_and_host_name
-+        == machine.succeed("getent hosts 127.0.0.2 | awk '{print $2,$3}'").strip()
-+    )
-+  '';
- }
+   testScript = ''
+@@ -76,4 +73,4 @@ import ./make-test-python.nix {
+     two.succeed("avahi-browse -r -t _ssh._tcp | tee out >&2")
+     two.succeed("test `wc -l < out` -gt 0")
+   '';
+-} args
++}
