@@ -1,27 +1,41 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gobject-introspection: support cross-compilation
-Date: Mon, 06 Jun 2022 02:00:14 +0000
-Message-ID: <176464.rc889775448@nixpkgs.nixlore.dev>
-In-Reply-To: <176464.patch.944781be23e8@nixpkgs.nixlore.dev>
-References: <176464@nixpkgs.nixlore.dev> <176464.patch.944781be23e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coreutils: use SRI hash format
+Date: Mon, 06 Jun 2022 02:12:07 +0000
+Message-ID: <176493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176464#discussion_r889775448
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176493
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
-> @@ -119,6 +134,32 @@ stdenv.mkDerivation rec {
-> [...]
-> +      depsBuildBuild = [ pkgsBuildBuild.makeBinaryWrapper ];
-> +    } ''
-> +      makeWrapper ${buildPackages.gobject-introspection.dev}/bin/g-ir-scanner \
-> +        $out/bin/g-ir-scanner \
-> +        --inherit-argv0 \
-> +        --add-flags '--use-binary-wrapper=${stdenv.hostPlatform.emulator buildPackages}' \
-> +        --add-flags '--use-ldd-wrapper=${buildPackages.prelink}/bin/prelink-rtld' \
-> +        --add-flags '--add-include-path=${buildPackages.gobject-introspection.dev}/share/gir-1.0'
+Also, some reformatting.
 
-this may not be necessary for us
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176493
+base-commit: 064a605987c0ff66db54b3caa185542c1115dee2
