@@ -1,29 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vapoursynth: Add to pythonPackages
-Date: Mon, 06 Jun 2022 19:16:10 +0000
-Message-ID: <175770.rc890466647@nixpkgs.nixlore.dev>
-In-Reply-To: <175770.patch.36431ec1c5df@nixpkgs.nixlore.dev>
-References: <175770@nixpkgs.nixlore.dev> <175770.patch.36431ec1c5df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-unifi-exporter: remove
+Date: Mon, 06 Jun 2022 19:36:28 +0000
+Message-ID: <176036.rc890484432@nixpkgs.nixlore.dev>
+In-Reply-To: <176036.patch.826bef9b514b@nixpkgs.nixlore.dev>
+References: <176036@nixpkgs.nixlore.dev> <176036.patch.826bef9b514b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175770#discussion_r890466647
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176036#discussion_r890484432
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vapoursynth/default.nix b/pkgs/development/python-modules/vapoursynth/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  ];
-> +
-> +  buildInputs = [
-> +    vapoursynth
-> +  ];
-> +
-> +  checkPhase = ''
-> +    python -m unittest discover -s $src/test -p "*test.py"
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1112,6 +1112,7 @@ mapAliases ({
+>    prometheus-cups-exporter = throw "outdated and broken by design; removed by developer"; # Added 2021-03-16
+>    prometheus-dmarc-exporter = dmarc-metrics-exporter; # added 2022-05-31
+>    prometheus-mesos-exporter = throw "prometheus-mesos-exporter is deprecated and archived by upstream"; # Added 2022-04-05
+> +  prometheus-unifi-exporter = throw "prometheus-unifi-exporter is deprecated and archived by upstream"; # Added 2022-06-03
 
 ```suggestion
-    ${python.interpreter} -m unittest discover -s $src/test -p "*test.py"
+  prometheus-unifi-exporter = throw "prometheus-unifi-exporter is deprecated and archived by upstream, use unifi-poller instead"; # Added 2022-06-03
 ```
