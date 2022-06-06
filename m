@@ -1,66 +1,27 @@
-From: "Alexandre Iooss" <erdnaxe@crans.org>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] binbloom: init at 2.0
-Date: Mon, 06 Jun 2022 08:02:49 +0000
-Message-ID: <176521.patch.0c127705a0c5@nixpkgs.nixlore.dev>
-In-Reply-To: <176521@nixpkgs.nixlore.dev>
-References: <176521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.mm: init at 0.8.1
+Date: Mon, 06 Jun 2022 08:07:32 +0000
+Message-ID: <176486.rc889917839@nixpkgs.nixlore.dev>
+In-Reply-To: <176486.rc889895539@nixpkgs.nixlore.dev>
+References: <176486@nixpkgs.nixlore.dev> <176486.rc889895539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176521/commits/0c127705a0c5ead6c60973c6cb77ce10ce790a10
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176486#discussion_r889917839
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/binbloom/default.nix | 27 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/tools/security/binbloom/default.nix
+> diff --git a/pkgs/development/ocaml-modules/mm/default.nix b/pkgs/development/ocaml-modules/mm/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    owner = "savonet";
+> +    repo = "ocaml-mm";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-7ozt+OgKNxMnjl2R+/ce27ZyL+T6BShvnnFE5BasJC4=";
+> +  };
+> +
+> +  buildInputs = [ dune-configurator ];
+> +  propagatedBuildInputs = [ alsa ao mad pulseaudio theora ]; # ocamlsdl is blocked in nixpkgs from building for ocaml >= 4.06
 
-diff --git a/pkgs/tools/security/binbloom/default.nix b/pkgs/tools/security/binbloom/default.nix
-new file mode 100644
-index 000000000000..0805e7b988d4
---- /dev/null
-+++ b/pkgs/tools/security/binbloom/default.nix
-@@ -0,0 +1,27 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, autoreconfHook
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "binbloom";
-+  version = "2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "quarkslab";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-UiKiDey/pHtJDr4UYqt+T/TneKig5tT8YU2u98Ttjmo=";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook ];
-+
-+  meta = with lib; {
-+    description = "Raw binary firmware analysis software";
-+    homepage = "https://github.com/quarkslab/binbloom";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ erdnaxe ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2ce6d217dd35..2fed98b2c731 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -256,6 +256,8 @@ with pkgs;
- 
-   beyond-identity = callPackage ../tools/security/beyond-identity {};
- 
-+  binbloom = callPackage ../tools/security/binbloom {};
-+
-   bingo = callPackage ../development/tools/bingo {};
- 
-   bootstrap-studio = callPackage ../development/web/bootstrap-studio {};
+ocamlsdl is an optional dependency for mm, but the minimalOcamlversion in mm is above the maximum version allowed for  ocamlsdl in nixpkgs. See https://github.com/NixOS/nixpkgs/blob/a43da8cc8b1f2ed2849f14b8f8f18f813883b7e3/pkgs/development/ocaml-modules/ocamlsdl/default.nix#L7-L9
