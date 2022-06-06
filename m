@@ -1,38 +1,20 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.black: disable test on aarch64-linux
-Date: Mon, 06 Jun 2022 06:19:15 +0000
-Message-ID: <176511.patch.fd7ddfc4f5e1@nixpkgs.nixlore.dev>
-In-Reply-To: <176511@nixpkgs.nixlore.dev>
-References: <176511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] python3Packages.black: disable test on aarch64-linux
+Date: Mon, 06 Jun 2022 06:19:22 +0000
+Message-ID: <176512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176511/commits/fd7ddfc4f5e14af1922b8f7134e1546443086edc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176512
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This test reproducibly triggers the max open files limit on our
-aarch64 hydra builders. Disable it for now to make tests work again but
-this can't be the final solution.
+Bot-based backport to `release-22.05`, triggered by a label in #176410.
 
-https://hydra.nixos.org/build/179001754
-(cherry picked from commit 3fcf9f18ddfdbf108b371637410821b6f388ef67)
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- pkgs/development/python-modules/black/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/python-modules/black/default.nix b/pkgs/development/python-modules/black/default.nix
-index ea4fb0b4a74d..366a107572d2 100644
---- a/pkgs/development/python-modules/black/default.nix
-+++ b/pkgs/development/python-modules/black/default.nix
-@@ -57,6 +57,9 @@ buildPythonPackage rec {
-     # Fail on Hydra, see https://github.com/NixOS/nixpkgs/pull/130785
-     "test_bpo_2142_workaround"
-     "test_skip_magic_trailing_comma"
-+  ] ++ lib.optionals (stdenv.isLinux && stdenv.isAarch64) [
-+    # exceeds max open files on hydra builders
-+    "test_blackd_supported_version"
-   ];
- 
-   propagatedBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/176512
+base-commit: 991b652b2d1d6b658d4617c3754ca1506b0c9b1a
