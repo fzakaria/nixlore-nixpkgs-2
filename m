@@ -1,39 +1,95 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maligned: 2018-07-07 -> unstable-2022-02-04
-Date: Mon, 06 Jun 2022 19:53:20 +0000
-Message-ID: <176611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maligned: 2018-07-07 -> unstable-2022-02-04
+Date: Mon, 06 Jun 2022 19:53:21 +0000
+Message-ID: <176611.patch.9a373323142a@nixpkgs.nixlore.dev>
+In-Reply-To: <176611@nixpkgs.nixlore.dev>
+References: <176611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176611/commits/9a373323142ad35737ab74fa7b29d4fa6ccf0542
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176611
-base-commit: 4af74fa1fbc263bbba2f0e11c3552242e8f96aa8
+ pkgs/development/tools/maligned/default.nix | 27 +++++++++++----------
+ pkgs/development/tools/maligned/deps.nix    | 20 ---------------
+ 2 files changed, 14 insertions(+), 33 deletions(-)
+ delete mode 100644 pkgs/development/tools/maligned/deps.nix
+
+diff --git a/pkgs/development/tools/maligned/default.nix b/pkgs/development/tools/maligned/default.nix
+index 06cd23e40f4b..f39b83489f99 100644
+--- a/pkgs/development/tools/maligned/default.nix
++++ b/pkgs/development/tools/maligned/default.nix
+@@ -1,30 +1,31 @@
+-{ buildGoPackage
+-, lib
++{ lib
++, buildGoModule
+ , fetchFromGitHub
++, go
+ }:
+ 
+-buildGoPackage rec {
+-  pname = "maligned-unstable";
+-  version = "2018-07-07";
+-  rev = "6e39bd26a8c8b58c5a22129593044655a9e25959";
+-
+-  goPackagePath = "github.com/mdempsky/maligned";
++buildGoModule rec {
++  pname = "maligned";
++  version = "unstable-2022-02-04";
++  rev = "d7cd9a96ae47d02b08234503b54709ad4ae82105";
+ 
+   src = fetchFromGitHub {
+-    inherit rev;
+-
+     owner = "mdempsky";
+     repo = "maligned";
+-    sha256 = "08inr5xjqv9flrlyhqd8ck1q26y5xb6iilz0xkb6bqa4dl5ialhi";
++    inherit rev;
++    sha256 = "sha256-exljmDNtVhjJkvh0EomcbBXSsmQx4I59MHDfMWSQyKk=";
+   };
+ 
+-  goDeps = ./deps.nix;
++  vendorSha256 = "sha256-q/0lxZWk3a7brMsbLvZUSZ8XUHfWfx79qxjir1Vygx4=";
++
++  allowGoReference = true;
++
++  checkInputs = [ go ];
+ 
+   meta = with lib; {
+     description = "Tool to detect Go structs that would take less memory if their fields were sorted";
+     homepage = "https://github.com/mdempsky/maligned";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ kalbasit ];
+-    platforms = platforms.linux ++ platforms.darwin;
+   };
+ }
+diff --git a/pkgs/development/tools/maligned/deps.nix b/pkgs/development/tools/maligned/deps.nix
+deleted file mode 100644
+index afe5e50e47bd..000000000000
+--- a/pkgs/development/tools/maligned/deps.nix
++++ /dev/null
+@@ -1,20 +0,0 @@
+-[
+-  {
+-    goPackagePath = "github.com/kisielk/gotool";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/kisielk/gotool";
+-      rev = "80517062f582ea3340cd4baf70e86d539ae7d84d";
+-      sha256 = "14af2pa0ssyp8bp2mvdw184s5wcysk6akil3wzxmr05wwy951iwn";
+-    };
+-  }
+-  {
+-    goPackagePath = "golang.org/x/tools";
+-    fetch = {
+-      type = "git";
+-      url = "https://go.googlesource.com/tools";
+-      rev = "96e9e165b75e735822645eff82850b08c377be36";
+-      sha256 = "1zj9ck5sg9b0pphxybmvxf64hhcap7v7j37fx3v5aknf18crjjdg";
+-    };
+-  }
+-]
