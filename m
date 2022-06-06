@@ -1,15 +1,25 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whalebird: 4.5.4 -> 4.6.0, add aarch64 support
-Date: Mon, 06 Jun 2022 02:54:17 +0000
-Message-ID: <176476.c1146981517@nixpkgs.nixlore.dev>
-In-Reply-To: <176476@nixpkgs.nixlore.dev>
-References: <176476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unclutter-xfixes: fix cross-compilation
+Date: Mon, 06 Jun 2022 02:57:06 +0000
+Message-ID: <176495.r996101541@nixpkgs.nixlore.dev>
+In-Reply-To: <176495@nixpkgs.nixlore.dev>
+References: <176495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176476#issuecomment-1146981517
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176495#pullrequestreview-996101541
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see you are already bumping whalebird with this PR. Why not close #176181? You might only need to update the title of this PR to include the update (like `whalebird: 4.5.4 -> 4.6.0, add aarch64 support`).
+Approved.
+
+Changes LGTM
+
+Result of `nixpkgs-review pr 176495` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- unclutter-xfixes
+
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
