@@ -1,27 +1,25 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cassandra-cpp-driver: init at 2.16.2
-Date: Mon, 06 Jun 2022 16:29:41 +0000
-Message-ID: <176535.r996870902@nixpkgs.nixlore.dev>
-In-Reply-To: <176535@nixpkgs.nixlore.dev>
-References: <176535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] map: init at 0.1.1
+Date: Mon, 06 Jun 2022 16:34:27 +0000
+Message-ID: <176552.rc890329669@nixpkgs.nixlore.dev>
+In-Reply-To: <176552.patch.9b9faa5bf85b@nixpkgs.nixlore.dev>
+References: <176552@nixpkgs.nixlore.dev> <176552.patch.9b9faa5bf85b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176535#pullrequestreview-996870902
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176552#discussion_r890329669
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2980,6 +2980,8 @@ with pkgs;
+>  
+>    clac = callPackage ../tools/misc/clac {};
+>  
+> +  map_cmd = callPackage ../tools/misc/map_cmd {};
 
-Looks good to me.
-
-Two minor comments:
-- other distributions call this package cassandra-cpp-driver https://repology.org/project/cassandra-cpp-driver/information would you mind renaming this one to match?
-- according to the manual, this PR should have two commits
-  * `maintainers: add npatsakula`
-  * `cassandra_cpp: init at 2.16.2`
-
-I'll leave this open for a few days anyway in case someone else has comments.
-
-Reviewed-by: symphorien <symphorien@users.noreply.github.com>
+```suggestion
+  map-cli = callPackage ../tools/misc/map {};
+```
+or map-xargs or map-cmd
