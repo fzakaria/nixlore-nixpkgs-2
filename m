@@ -1,17 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.twitchapi: 2.5.3 -> 2.5.4
-Date: Mon, 06 Jun 2022 04:21:16 +0000
-Message-ID: <176500.r996130825@nixpkgs.nixlore.dev>
-In-Reply-To: <176500@nixpkgs.nixlore.dev>
-References: <176500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igraph: 0.9.8 -> 0.9.9
+Date: Mon, 06 Jun 2022 04:22:08 +0000
+Message-ID: <176261.merged.1654489328@nixpkgs.nixlore.dev>
+In-Reply-To: <176261@nixpkgs.nixlore.dev>
+References: <176261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176500#pullrequestreview-996130825
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176261
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
+Merged into master as d3d975f71c4a038984286d3b25fe964125e80bad.
