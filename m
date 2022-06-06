@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] oh-my-posh: init at 8.29.4
-Date: Mon, 06 Jun 2022 13:40:20 +0000
-Message-ID: <170641.rc890158868@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jun 2022 15:48:36 +0000
+Message-ID: <170641.rc890289663@nixpkgs.nixlore.dev>
 In-Reply-To: <170641.patch.a7212f5f8555@nixpkgs.nixlore.dev>
 References: <170641@nixpkgs.nixlore.dev> <170641.patch.a7212f5f8555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170641#discussion_r890158868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170641#discussion_r890289663
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,17 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,37 @@
 > [...]
 > +
-> +  ldflags = [ "-a" "-s" "-w" "-X" "main.Version=${version}" "-extldflags" ''"-static"'' ];
-> +
-> +  tags = [ "netgo" "osusergo" "static_build" ];
-> +
-> +  postInstall = ''
-> +    mkdir -p $out
-> +    cp -r ${src}/themes $out
+> +  meta = with lib; {
+> +    description = "A prompt theme engine for any shell";
+> +    homepage = "https://ohmyposh.dev/";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ shrykewindgrace ];
+> +    # it should on darwin, too, but I do not have the expertise to make it work on nix
+> +    platforms = platforms.linux;
 
 ```suggestion
-    mkdir -p $out/share/oh-my-posh
-    cp -r ${src}/themes $out/share/oh-my-posh/
+    broken = stdenv.isDarwin;
 ```
+Maybe add a short comment about the error.
+
+Also please squash all package commits into ``oh-my-posh: init at 8.1.0``.
