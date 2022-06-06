@@ -1,110 +1,101 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/35] nixos/testing: Add matrix.<name>.choice.<name>.enable
-Date: Mon, 06 Jun 2022 14:17:22 +0000
-Message-ID: <176557.patch.dd150e74b22e@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/35] nixos/testing: Add matrix.<decision>.choice.<choice>.value alias
+Date: Mon, 06 Jun 2022 14:17:23 +0000
+Message-ID: <176557.patch.66ac8ed3fc20@nixpkgs.nixlore.dev>
 In-Reply-To: <176557@nixpkgs.nixlore.dev>
 References: <176557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557/commits/dd150e74b22ef3dea6e26aa0d9f92af20b38ab89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557/commits/66ac8ed3fc20abbfe23cbb90c26141eaefa65f37
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../writing-nixos-tests.section.md            |  4 +-
- nixos/lib/testing/matrix.nix                  | 47 +++++++++++++++++--
- 2 files changed, 45 insertions(+), 6 deletions(-)
+ .../writing-nixos-tests.section.md            |  2 +-
+ nixos/lib/testing/matrix.nix                  | 27 ++++++++++++++++---
+ nixos/tests/hostname.nix                      |  4 +--
+ 3 files changed, 26 insertions(+), 7 deletions(-)
 
 diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
-index 83179ecec936..82304ab78382 100644
+index 82304ab78382..6a0deff1e9e8 100644
 --- a/nixos/doc/manual/development/writing-nixos-tests.section.md
 +++ b/nixos/doc/manual/development/writing-nixos-tests.section.md
-@@ -643,14 +643,12 @@ The reason is that `matrix.foo.choice.qux.module.something` refers to a module a
+@@ -523,7 +523,7 @@ It has picked up on the `matrix` and only returns the derivations constructed fo
  
- In this example, hardcoding the value of `foo`, `"qux"`, was also a valid solution.
+ The arguments to the test module, which is called by `runTest` to create each configuration in the matrix, are built up as follows:
+  - `<decision>` in `matrix.<decision>` corresponds to the argument name to the test module.
+- - `<choice>` in `choice.<choice>` corresponds to the named argument's value as a string. Non-string values can be set with `_module.args` or other options inside [`choice.<choice>.module`](#opt-matrix._name_.choice._name_.module).
++ - `<choice>` in `choice.<choice>` corresponds to the named argument's value as a string by default. A different value can be set with [`choice.<choice>.value`](#opt-matrix._name_.choice._name_.value) or by adding configuration via [`choice.<choice>.module`](#opt-matrix._name_.choice._name_.module).
  
--<!-- TBD
- ### Omitting combinations from the test matrix {#sec-nixos-test-matrix-ordering}
- 
- The previous section described that it is possible to reference information from parent nodes of the "decision tree" constructed by `matrix.*` options.
- By referencing such partially decided scopes, we can construct a test matrix where some combinations are skipped.
- 
--This is achieved with the [`matrix.<name>.enable`](#opt-matrix._name_.enable) and [`matrix.<decision>.after`](#opt-matrix._name_.after) options.
---->
-+This is achieved with the [`matrix.<name>.choice.<name>.enable`](#test-opt-matrix._name_.enable) option.
- 
- ## Test Options Reference {#sec-test-options-reference}
- 
+ `runTest` works by invoking the module system to lazily produce all option values, and then extracts only specific values from it.
+ This means that some options exist, but are never evaluated.
 diff --git a/nixos/lib/testing/matrix.nix b/nixos/lib/testing/matrix.nix
-index 361d2ba9fddc..3870adf27bb9 100644
+index 3870adf27bb9..8c20fcc1ec65 100644
 --- a/nixos/lib/testing/matrix.nix
 +++ b/nixos/lib/testing/matrix.nix
-@@ -52,6 +52,10 @@ let
-           choices will be applied, and the depth of the relevant subtree
-           returned by `runTest` will be reduced by one node.
+@@ -86,7 +86,7 @@ let
+     };
+   };
  
-+          A similar effect can be achieved with
-+          {option}`matrix.<name>.choice.<name>.enable`, which allows single
-+          choices to be omitted, but does not reduce the decision tree depth.
-+
-           By avoiding useless test parameter combinations, you can reduce your testing workload,
-           and by avoiding nonsensical combinations, you can make all reasonable tests pass.
- 
-@@ -84,6 +88,36 @@ let
- 
-   choiceModule = decisionName: extendModules: { name, ... }: {
+-  choiceModule = decisionName: extendModules: { name, ... }: {
++  choiceModule = decisionName: extendModules: { config, name, ... }: {
      options = {
-+      enable = mkOption {
+       enable = mkOption {
+         description = mdDoc ''
+@@ -125,17 +125,36 @@ let
+           NixOS-level options can be specified in the {option}`nodes.<name>` and {option}`defaults` sub-options.
+         '';
+         example = { defaults.services.foo.backend = "xyz"; };
+-        type = (extendModules { modules = [ (inMatrixModule decisionName name) ]; }).type;
++        type = (extendModules { modules = [ (inMatrixModule decisionName name config.value) ]; }).type;
+         default = { };
+         visible = "shallow";
+       };
++      value = mkOption {
++        type = types.raw;
 +        description = mdDoc ''
-+          Whether to produce a test for this choice.
++          A value for the module argument that has the name of the decision name.
 +
-+          This can be used in combination with {option}`matrix.<name>.after` to
-+          make sure all information is present. For example:
++          Example:
 +
 +          ```nix
-+          { backend, ... }: {
-+            matrix.backend.choice.rest = ...;
-+            matrix.backend.choice.smtp = ...;
++          { package, ... }:
++          {
++            matrix.package.choice.hello.value = pkgs.hello;
 +
-+            # Make sure testsuite logic only runs where backend
-+            # has been decided.
-+            matrix.testsuite.after = ["backend"];
-+
-+            matrix.testsuite.choice.transactions = {
-+
-+              # The SMTP backend does not support transactions.
-+              enable = backend != "smtp";
-+
-+              module = ...;
-+            };
-+            matrix.testsuite.choice.login = ...;
++            nodes.machine = f (package.version);
 +          }
 +          ```
 +        '';
-+        type = types.bool;
-+        default = true;
++        defaultText = lib.literalMD "The name of the choice as a string.";
++        default = name;
 +      };
-       module = mkOption {
-         description = mdDoc ''
-           The effects of making a choice. You can specify any test-level option here.
-@@ -248,8 +282,15 @@ in
-       if sortedEnable == [ ]
-       then config
-       else
--        lib.recurseIntoAttrs (
--          lib.mapAttrs' (k: v: lib.nameValuePair "${nextDecision}-${k}" v.module.result) config.matrix.${nextDecision}.choice
--        ) // config.exposeIntermediateAttrs config;
-+        lib.recurseIntoAttrs
-+          (
-+            lib.mapAttrs'
-+              (k: v: lib.nameValuePair "${nextDecision}-${k}" v.module.result)
-+              (lib.filterAttrs
-+                (k: v: v.enable)
-+                config.matrix.${nextDecision}.choice
-+              )
-+          )
-+        // config.exposeIntermediateAttrs config;
+     };
    };
- }
+ 
+-  inMatrixModule = decisionName: choiceName:
++  inMatrixModule = decisionName: choiceName: choiceValue:
+     {
+       config = {
+-        _module.args.${decisionName} = lib.mkDefault choiceName;
++        _module.args.${decisionName} = lib.mkDefault choiceValue;
+         matrixDecisionsMade.${decisionName} = choiceName;
+         matrixIsRoot = false;
+       };
+diff --git a/nixos/tests/hostname.nix b/nixos/tests/hostname.nix
+index 01376e946595..cb53e433d48b 100644
+--- a/nixos/tests/hostname.nix
++++ b/nixos/tests/hostname.nix
+@@ -17,8 +17,8 @@ in
+ 
+   name = "hostname-${fqdn}";
+ 
+-  matrix.domain.choice.explicit.module._module.args.domain = "adomain";
+-  matrix.domain.choice.implicit.module._module.args.domain = null;
++  matrix.domain.choice.explicit.value = "adomain";
++  matrix.domain.choice.implicit.value = null;
+ 
+   nodes.machine = { lib, pkgs, ... }: {
+     networking.hostName = hostName;
