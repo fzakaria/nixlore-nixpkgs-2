@@ -1,15 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "piousdeer" <piousdeer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.siobrultech-protocols: 0.5.0 -> 0.6.0
-Date: Mon, 06 Jun 2022 10:26:12 +0000
-Message-ID: <176499.merged.1654511172@nixpkgs.nixlore.dev>
-In-Reply-To: <176499@nixpkgs.nixlore.dev>
-References: <176499@nixpkgs.nixlore.dev>
+Subject: Qomui - OpenVPN GUI
+Date: Mon, 06 Jun 2022 10:27:12 +0000
+Message-ID: <176532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176499
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176532
+X-GitHub-Login: piousdeer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7afa444b361bee14e6a64be991ae8e24c960ce2f.
+**Project description**
+Qomui (Qt OpenVPN Management UI) is an easy-to-use OpenVPN/WireGuard gui for GNU/Linux with some unique features such as provider-independent support for double-hop connections. Qomui supports multiple providers with added convenience when using AirVPN, PIA, ProtonVPN, Windscribe or Mullvad.
+
+**Metadata**
+
+* homepage URL: https://github.com/corrad1nho/qomui#readme
+* source URL: https://github.com/corrad1nho/qomui
+* license: gpl3
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/176532
