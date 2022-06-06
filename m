@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.smbus2: 0.4.1 -> 0.4.2
-Date: Mon, 06 Jun 2022 08:21:07 +0000
-Message-ID: <176504.merged.1654503667@nixpkgs.nixlore.dev>
-In-Reply-To: <176504@nixpkgs.nixlore.dev>
-References: <176504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yersinia: add -fcommon workaround
+Date: Mon, 06 Jun 2022 08:21:31 +0000
+Message-ID: <176461.c1147181758@nixpkgs.nixlore.dev>
+In-Reply-To: <176461@nixpkgs.nixlore.dev>
+References: <176461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176504
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176461#issuecomment-1147181758
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8c9a5b0218fccadadd5595a8d4960b3153665cc.
+Dropped all the unrelated changes and left `-fcommon` workaround alone. I suggest fixing `aarch64` separately.
