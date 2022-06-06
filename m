@@ -1,19 +1,21 @@
-From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3.9-jupyterlab_server-2.12.0 tests failing
-Date: Mon, 06 Jun 2022 15:56:15 +0000
-Message-ID: <176525.c1147608606@nixpkgs.nixlore.dev>
-In-Reply-To: <176525@nixpkgs.nixlore.dev>
-References: <176525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] calamares installer: quality of life improvements
+Date: Mon, 06 Jun 2022 16:01:16 +0000
+Message-ID: <176475.c1147613450@nixpkgs.nixlore.dev>
+In-Reply-To: <176475@nixpkgs.nixlore.dev>
+References: <176475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176525#issuecomment-1147608606
-X-GitHub-Login: idontgetoutmuch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176475#issuecomment-1147613450
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have now stopped and restarted the nix daemon. Sandboxing seems to make things worse
+The biggest issue I had was https://github.com/calamares/calamares/issues/1106 as this gives a pretty poor experience for laptop users. The installer just says there's no internet and that installation can't proceed, and offers no advice or clues on what to do next. Even worse, once internet is set up, the installer still doesn't proceed and has to be restarted. But I guess that last bit has to wait until 3.3 officially comes out. Still, it would be good to include a message about what to do instead of stopping completely.
 
-Without sandboxing, I get: `FAILED (skips=2019, failures=10, errors=100, successes=9009)`
+It would also be nice to include HiDPI icons. It rendered fine on my system's screen, but all the graphics were clearly pixel-doubled.
 
-With sandboxing, I get: `FAILED (skips=2102, failures=21, errors=677, successes=8370)`
+I wonder if more informational slides could be added to the installation process. Right now while the user waits for the installation they are just told about the three main "declarative, reliable, reproducible" points. This could be an opportunity to explain to the user the very basics of Nix and NixOS and point them to the manual as well. Even just something like "/etc/nixos/configuration.nix contains your system configuration and declares your installed packages. you'll need to run `nixos-rebuild switch` each time you change it." would be useful.
+
+I'm glad the `nixos-install` log is now viewable in the log pane. Does this also provide a better estimate of install percentage?
