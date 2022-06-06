@@ -1,15 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pysptk: 0.1.20 -> 0.1.21
-Date: Mon, 06 Jun 2022 14:49:53 +0000
-Message-ID: <176501.merged.1654526993@nixpkgs.nixlore.dev>
-In-Reply-To: <176501@nixpkgs.nixlore.dev>
-References: <176501@nixpkgs.nixlore.dev>
+Subject: Re: python3.9-jupyterlab_server-2.12.0 tests failing
+Date: Mon, 06 Jun 2022 14:52:53 +0000
+Message-ID: <176525.c1147537487@nixpkgs.nixlore.dev>
+In-Reply-To: <176525@nixpkgs.nixlore.dev>
+References: <176525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176501
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176525#issuecomment-1147537487
+X-GitHub-Login: idontgetoutmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f16efef4b196eb4a98ce3388b77247e0b8d20a3.
+> That's with a 1-year old channel...
+
+With
+
+```
+git log --oneline -1
+d85ed9ea2ad Merge pull request #161942 from aaronjheng/mongosh
+CommitDate: Mon Jun 6 16:08:30 2022 +0200
+```
+
+the old version of macOS succeeds
+
+```
+nix-shell -I nixpkgs=/Users/dom/nixpkgs -p python3Packages.jupyterlab_server
+```
+
+so it seems to be something to do with macOS 21.5 (or at least something after 19.6)
