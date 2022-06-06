@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "elikoga" <elikoga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/config.nix: Fix missing attribute when no config keys are undeclared
-Date: Mon, 06 Jun 2022 00:16:33 +0000
-Message-ID: <176477.c1146915127@nixpkgs.nixlore.dev>
-In-Reply-To: <176477@nixpkgs.nixlore.dev>
-References: <176477@nixpkgs.nixlore.dev>
+Subject: Re: Change hashes to SRI format
+Date: Mon, 06 Jun 2022 00:18:22 +0000
+Message-ID: <176283.c1146915639@nixpkgs.nixlore.dev>
+In-Reply-To: <176283@nixpkgs.nixlore.dev>
+References: <176283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176477#issuecomment-1146915127
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176283#issuecomment-1146915639
+X-GitHub-Login: elikoga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+wondering: Would this cause a mass-rebuild?
