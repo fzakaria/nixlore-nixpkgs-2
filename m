@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fulcrum: 1.6.0 -> 1.7.0
-Date: Mon, 06 Jun 2022 12:39:22 +0000
-Message-ID: <176545.merged.1654519162@nixpkgs.nixlore.dev>
-In-Reply-To: <176545@nixpkgs.nixlore.dev>
-References: <176545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lispPackages: update to Quicklisp 2022-02-20
+Date: Mon, 06 Jun 2022 12:44:24 +0000
+Message-ID: <176413.c1147406760@nixpkgs.nixlore.dev>
+In-Reply-To: <176413@nixpkgs.nixlore.dev>
+References: <176413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176545
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176413#issuecomment-1147406760
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0938bae5fe3b0b2c391bf0b1946323a61e1227db.
+Well, apparently there is a circular dep in Quicklisp (between .asd files not between systems within, but unfortunately precompilation is a hell if we do not follow .asd files as units; we can just drop something if it is simply tests, though)
+
+The trace lists a lot of packages; which of them build?
