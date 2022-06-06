@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] srb2,srb2kart: init
-Date: Mon, 06 Jun 2022 14:11:53 +0000
-Message-ID: <170295.closed.1654524713@nixpkgs.nixlore.dev>
-In-Reply-To: <170295@nixpkgs.nixlore.dev>
-References: <170295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim: Generate per-plugin config in different languages
+Date: Mon, 06 Jun 2022 20:40:38 +0000
+Message-ID: <170533.c1147903642@nixpkgs.nixlore.dev>
+In-Reply-To: <170533@nixpkgs.nixlore.dev>
+References: <170533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170295
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170533#issuecomment-1147903642
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nix2vim-prerelease/18980/4
