@@ -1,31 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sigtop: init at 0.3.1
-Date: Mon, 06 Jun 2022 16:02:05 +0000
-Message-ID: <167497.rc890302376@nixpkgs.nixlore.dev>
-In-Reply-To: <167497.patch.fe1ef16ea981@nixpkgs.nixlore.dev>
-References: <167497@nixpkgs.nixlore.dev> <167497.patch.fe1ef16ea981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cgit: init
+Date: Mon, 06 Jun 2022 18:29:34 +0000
+Message-ID: <167319.c1147754585@nixpkgs.nixlore.dev>
+In-Reply-To: <167319@nixpkgs.nixlore.dev>
+References: <167319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167497#discussion_r890302376
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167319#issuecomment-1147754585
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/sigtop/default.nix b/pkgs/tools/backup/sigtop/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    # `portable` branch
-> +    rev = "945c5844d25e2b130809334cbc8f3fa1cd85aaf9";
-> +    sha256 = "1gmxyjx7kbr2n33aq84ipa2pfhrdw7v7ggz01qd54nqyvp8hdbzs";
-> +  };
-> +
-> +  buildInputs = [ openssl ];
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-
-```suggestion
-  nativeBuildInputs = [ pkg-config ];
-
-  buildInputs = [ openssl ];
-```
+I understand, but if multiple parallel instances of cgit are desired, I think, it's the best place to enable them.
