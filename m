@@ -1,46 +1,49 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_galculator:_pull_fix_pending_upstream_inclusion_for?= =?utf-8?q?_-fno-common_toolc=E2=80=A6?=
-Date: Mon, 06 Jun 2022 17:05:51 +0000
-Message-ID: <176577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] galculator: pull fix pending upstream inclusion for -fno-common toolchains
+Date: Mon, 06 Jun 2022 17:05:52 +0000
+Message-ID: <176577.patch.e2d15bd6fed9@nixpkgs.nixlore.dev>
+In-Reply-To: <176577@nixpkgs.nixlore.dev>
+References: <176577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176577/commits/e2d15bd6fed9a7d2d29599ccf98115090cc53c85
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…hains
-
 Without the change build fails on upstream gcc-10 as:
 
     ld: galculator-config_file.o:src/config_file.c:42:
       multiple definition of `prefs'; galculator-main.o:src/main.c:52: first defined here
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176577
-base-commit: 9a995f5c6a0b7e782017b725eb8a34ff0d7de527
+ pkgs/applications/misc/galculator/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/galculator/default.nix b/pkgs/applications/misc/galculator/default.nix
+index 287a2fca3637..a96cbb566106 100644
+--- a/pkgs/applications/misc/galculator/default.nix
++++ b/pkgs/applications/misc/galculator/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub
++{ lib, stdenv, fetchFromGitHub, fetchpatch
+ , autoreconfHook, intltool
+ , gtk, pkg-config, flex }:
+ 
+@@ -13,6 +13,16 @@ stdenv.mkDerivation rec {
+     sha256 = "0q0hb62f266709ncyq96bpx4a40a1i6dc5869byvd7x285sx1c2w";
+   };
+ 
++  patches = [
++    # Pul patch pending upstream inclusion for -fno-common toolchain support:
++    #   https://github.com/galculator/galculator/pull/45
++    (fetchpatch {
++      name = "fno-common.patch";
++      url = "https://github.com/galculator/galculator/commit/501a9e3feeb2e56889c0ff98ab6d0ab20348ccd6.patch";
++      sha256 = "08c9d2b49a1mizgk7v37dp8r96x389zc13mzv4dcy16x448lhp67";
++    })
++  ];
++
+   nativeBuildInputs = [ autoreconfHook intltool pkg-config ];
+   buildInputs = [ gtk flex ];
+ 
