@@ -1,35 +1,40 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] igraph: 0.9.8 -> 0.9.9
-Date: Mon, 06 Jun 2022 04:10:12 +0000
-Message-ID: <176261.c1147015789@nixpkgs.nixlore.dev>
-In-Reply-To: <176261@nixpkgs.nixlore.dev>
-References: <176261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whalebird: 4.5.4 -> 4.6.0, add aarch64 support
+Date: Mon, 06 Jun 2022 04:10:26 +0000
+Message-ID: <176476.rc889808801@nixpkgs.nixlore.dev>
+In-Reply-To: <176476.patch.b5ad148a637e@nixpkgs.nixlore.dev>
+References: <176476@nixpkgs.nixlore.dev> <176476.patch.b5ad148a637e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176261#issuecomment-1147015789
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176476#discussion_r889808801
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 176261` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/whalebird/default.nix b/pkgs/applications/misc/whalebird/default.nix
+> @@ -1,28 +1,47 @@
+> [...]
+> +  desktopItem = makeDesktopItem {
+> +    desktopName = "Whalebird";
+> +    genericName = "An Electron based Mastodon client for Windows, Mac and Linux";
+> +    categories = [ "Network" ];
+> +    exec = "@out@/bin/whalebird";
+> +    icon = "whalebird";
+> +    name = "whalebird";
+> +  };
 
-  17 packages built:
+```suggestion
+  desktopItem = [
+    (makeDesktopItem {
+      desktopName = "Whalebird";
+      comment = meta.description;
+      categories = [ "Network" ];
+      exec = "whalebird";
+      icon = "whalebird";
+      name = "whalebird";
+    })
+  ];
+```
 
-- hal-hardware-analyzer
-- igraph
-- python310Packages.explorerscript
-- python310Packages.igraph
-- python310Packages.kmapper
-- python310Packages.scikit-tda
-- python310Packages.skytemple-dtef
-- python310Packages.skytemple-files
-- python310Packages.skytemple-ssb-debugger
-- python39Packages.explorerscript
-- python39Packages.igraph
-- python39Packages.kmapper
-- python39Packages.scikit-tda
-- python39Packages.skytemple-dtef
-- python39Packages.skytemple-files
-- python39Packages.skytemple-ssb-debugger
-- skytemple
+Generally, the `desktopItem` structure should be a list. Also, I've replaced the `genericName` part with `comment`, as the package meta description kind of matches the previous content. You can still use `genericName`, but try to make into something shorter (like "Mastodon Client").
