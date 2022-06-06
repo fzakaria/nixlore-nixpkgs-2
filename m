@@ -1,15 +1,30 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] htop-vim: unstable-2021-10-11 -> unstable-2022-05-24
-Date: Mon, 06 Jun 2022 22:29:57 +0000
-Message-ID: <176615.merged.1654554597@nixpkgs.nixlore.dev>
-In-Reply-To: <176615@nixpkgs.nixlore.dev>
-References: <176615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-lsp: use buildGoModule
+Date: Mon, 06 Jun 2022 22:33:43 +0000
+Message-ID: <176616.c1148000721@nixpkgs.nixlore.dev>
+In-Reply-To: <176616@nixpkgs.nixlore.dev>
+References: <176616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176615
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176616#issuecomment-1148000721
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as fa5a81c651f82ca80d57b02ebc87a2ffe9d2de1f.
+That is not possible because of [this snippet](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/go-modules/generic/default.nix#L103-L106).
+
+If I try to explicitly specify `vendorSha256` without enabling `deleteVendor`, I'll just get an error:
+```
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking sources
+unpacking source archive /nix/store/0psn9dl7sqbl31kfc72rfzi4nfjg58zl-source
+source root is source
+@nix { "action": "setPhase", "phase": "patchPhase" }
+patching sources
+@nix { "action": "setPhase", "phase": "configurePhase" }
+configuring
+@nix { "action": "setPhase", "phase": "buildPhase" }
+building
+vendor folder exists, please set 'vendorSha256 = null;' in your expression
+```
