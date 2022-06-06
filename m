@@ -1,22 +1,17 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] perlPackages: add meta.mainProgram to many packages
-Date: Mon, 06 Jun 2022 16:55:10 +0000
-Message-ID: <172413.rc890346359@nixpkgs.nixlore.dev>
-In-Reply-To: <172413.patch.1a5f94115ce8@nixpkgs.nixlore.dev>
-References: <172413@nixpkgs.nixlore.dev> <172413.patch.1a5f94115ce8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: remove ``? null``
+Date: Mon, 06 Jun 2022 17:05:22 +0000
+Message-ID: <172200.r996912607@nixpkgs.nixlore.dev>
+In-Reply-To: <172200@nixpkgs.nixlore.dev>
+References: <172200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172413#discussion_r890346359
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172200#pullrequestreview-996912607
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -5124,6 +5165,7 @@ let
->      meta = {
->        description = "Hexadecimal Dumper";
->        maintainers = with maintainers; [ AndersonTorres ];
-> +      mainProgram = "hexdump";
+Approved.
 
-This might conflict with the `hexdump` utiity from util-linux?
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
