@@ -1,172 +1,135 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/35] nixosTests.cassandra: Use module based runner
-Date: Mon, 06 Jun 2022 14:16:59 +0000
-Message-ID: <176557.patch.f492ba6b2441@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/35] lib/modules: Add attrArgName
+Date: Mon, 06 Jun 2022 14:17:00 +0000
+Message-ID: <176557.patch.b7f1b131225c@nixpkgs.nixlore.dev>
 In-Reply-To: <176557@nixpkgs.nixlore.dev>
 References: <176557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557/commits/f492ba6b24418e86b5fd8ed042bd249ee4171976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557/commits/b7f1b131225c6311c625abd261a8e779102a2295
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... and
-
- - improve passthru.tests.
- - move version matrix into test module
- - remove rec keyword in package
+(cherry picked from commit d06f5fa5e4b579639531445daa68b4ef1ae0ad7a)
 ---
- nixos/tests/all-tests.nix                |  4 +---
- nixos/tests/cassandra.nix                | 25 +++++++++++++++++-------
- pkgs/servers/nosql/cassandra/generic.nix | 25 +++++++++++-------------
- 3 files changed, 30 insertions(+), 24 deletions(-)
+ lib/modules.nix                               |  5 ++-
+ lib/tests/modules.sh                          |  1 +
+ .../nested-extendModules-with-name.nix        | 33 +++++++++++++++++++
+ lib/types.nix                                 |  5 +--
+ 4 files changed, 41 insertions(+), 3 deletions(-)
+ create mode 100644 lib/tests/modules/nested-extendModules-with-name.nix
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 20b1f9320c68..1bf9642ceb4c 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -116,9 +116,7 @@ in {
-   cage = handleTest ./cage.nix {};
-   cagebreak = handleTest ./cagebreak.nix {};
-   calibre-web = handleTest ./calibre-web.nix {};
--  cassandra_3_0 = handleTest ./cassandra.nix { testPackage = pkgs.cassandra_3_0; };
--  cassandra_3_11 = handleTest ./cassandra.nix { testPackage = pkgs.cassandra_3_11; };
--  cassandra_4 = handleTest ./cassandra.nix { testPackage = pkgs.cassandra_4; };
-+  cassandra = runTest ./cassandra.nix;
-   ceph-multi-node = handleTestOn ["x86_64-linux"] ./ceph-multi-node.nix {};
-   ceph-single-node = handleTestOn ["x86_64-linux"] ./ceph-single-node.nix {};
-   ceph-single-node-bluestore = handleTestOn ["x86_64-linux"] ./ceph-single-node-bluestore.nix {};
-diff --git a/nixos/tests/cassandra.nix b/nixos/tests/cassandra.nix
-index a19d525c3431..94cfa508c0a0 100644
---- a/nixos/tests/cassandra.nix
-+++ b/nixos/tests/cassandra.nix
-@@ -1,8 +1,8 @@
--import ./make-test-python.nix ({ pkgs, lib, testPackage ? pkgs.cassandra, ... }:
-+{ pkgs, lib, params, ... }:
- let
-   clusterName = "NixOS Automated-Test Cluster";
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 5e6bee6aabe3..817b35895775 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -110,6 +110,7 @@ rec {
+                   args ? {}
+                 , # This would be remove in the future, Prefer _module.check option instead.
+                   check ? true
++                , attrArgName ? "name"
+                 }:
+     let
+       withWarnings = x:
+@@ -330,15 +331,17 @@ rec {
+         modules ? [],
+         specialArgs ? {},
+         prefix ? [],
++        attrArgName ? "name",
+         }:
+           evalModules (evalModulesArgs // {
+             modules = regularModules ++ modules;
+             specialArgs = evalModulesArgs.specialArgs or {} // specialArgs;
+             prefix = extendArgs.prefix or evalModulesArgs.prefix or [];
++            inherit attrArgName;
+           });
  
--  testRemoteAuth = lib.versionAtLeast testPackage.version "3.11";
-+  testRemoteAuth = lib.versionAtLeast params.testPackage.version "3.11";
-   jmxRoles = [{ username = "me"; password = "password"; }];
-   jmxRolesFile = ./cassandra-jmx-roles;
-   jmxAuthArgs = "-u ${(builtins.elemAt jmxRoles 0).username} -pw ${(builtins.elemAt jmxRoles 0).password}";
-@@ -26,13 +26,11 @@ let
-       listenAddress = ipAddress;
-       rpcAddress = ipAddress;
-       seedAddresses = [ "192.168.1.1" ];
--      package = testPackage;
-       maxHeapSize = "${numMaxHeapSize}M";
-       heapNewSize = "100M";
-       inherit jmxPort;
-     };
-   nodeCfg = ipAddress: extra: {pkgs, config, ...}: rec {
--    environment.systemPackages = [ testPackage ];
-     networking = {
-       firewall.allowedTCPPorts = [ 7000 9042 services.cassandra.jmxPort ];
-       useDHCP = false;
-@@ -42,13 +40,26 @@ let
-     };
-     services.cassandra = cassandraCfg ipAddress // extra;
-   };
-+
- in
- {
--  name = "cassandra-${testPackage.version}";
-+  name = "cassandra-${params.testPackage.version}";
-   meta = {
-     maintainers = with lib.maintainers; [ johnazoidberg ];
-   };
- 
-+  matrix.version.value = {
-+    cassandra_2_1 = { params.testPackage = pkgs.cassandra_2_1; };
-+    cassandra_2_2 = { params.testPackage = pkgs.cassandra_2_2; };
-+    cassandra_3_0 = { params.testPackage = pkgs.cassandra_3_0; };
-+    cassandra_3_11 = { params.testPackage = pkgs.cassandra_3_11; };
-+  };
-+
-+  defaults = {
-+    services.cassandra.package = params.testPackage;
-+    environment.systemPackages = [ params.testPackage ];
-+  };
-+
-   nodes = {
-     cass0 = nodeCfg "192.168.1.1" {};
-     cass1 = nodeCfg "192.168.1.2" (lib.optionalAttrs testRemoteAuth { inherit jmxRoles; remoteJmx = true; });
-@@ -127,6 +138,6 @@ in
-   '';
- 
-   passthru = {
--    inherit testPackage;
-+    inherit (params) testPackage;
-   };
--})
-+}
-diff --git a/pkgs/servers/nosql/cassandra/generic.nix b/pkgs/servers/nosql/cassandra/generic.nix
-index 45bea6fed4c5..afdbd887e4d2 100644
---- a/pkgs/servers/nosql/cassandra/generic.nix
-+++ b/pkgs/servers/nosql/cassandra/generic.nix
-@@ -31,13 +31,13 @@ let
-   ];
- in
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "cassandra";
-   inherit version;
- 
-   src = fetchurl {
-     inherit sha256;
--    url = "mirror://apache/cassandra/${version}/apache-cassandra-${version}-bin.tar.gz";
-+    url = "mirror://apache/cassandra/${finalAttrs.version}/apache-cassandra-${finalAttrs.version}-bin.tar.gz";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-@@ -49,15 +49,15 @@ stdenv.mkDerivation rec {
-     mv * $out
- 
-     # Clean up documentation.
--    mkdir -p $out/share/doc/${pname}-${version}
-+    mkdir -p $out/share/doc/${finalAttrs.pname}-${finalAttrs.version}
-     mv $out/CHANGES.txt \
-        $out/LICENSE.txt \
-        $out/NEWS.txt \
-        $out/NOTICE.txt \
--       $out/share/doc/${pname}-${version}
-+       $out/share/doc/${finalAttrs.pname}-${finalAttrs.version}
- 
-     if [[ -d $out/doc ]]; then
--      mv "$out/doc/"* $out/share/doc/${pname}-${version}
-+      mv "$out/doc/"* $out/share/doc/${finalAttrs.pname}-${finalAttrs.version}
-       rmdir $out/doc
-     fi
- 
-@@ -104,15 +104,12 @@ stdenv.mkDerivation rec {
-   '';
- 
-   passthru = {
--    tests =
--      let
--        test = nixosTests."cassandra_${generation}";
--      in
--      {
--        nixos =
--          assert test.testPackage.version == version;
--          test;
-+    tests = {
-+      nixos = nixosTests.cassandra.extend {
-+        matrix.version.enable = false;
-+        params.testPackage = finalAttrs.finalPackage;
+       type = lib.types.submoduleWith {
+-        inherit modules specialArgs;
++        inherit modules specialArgs attrArgName;
        };
-+    };
  
-     updateScript = callPackage ./update-script.nix { inherit generation; };
-   };
-@@ -124,4 +121,4 @@ stdenv.mkDerivation rec {
-     license = licenses.asl20;
-     maintainers = [ maintainers.roberth ];
-   } // extraMeta;
--}
-+})
+       result = withWarnings {
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index cde4da643937..f461bcfc5c67 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -351,6 +351,7 @@ checkConfigOutput 'ok' config.freeformItems.foo.bar ./adhoc-freeformType-survive
+ # because of an `extendModules` bug, issue 168767.
+ checkConfigOutput '^1$' config.sub.specialisation.value ./extendModules-168767-imports.nix
+ 
++checkConfigOutput '^"foo=qux,bar=xyz"$' config.result ./nested-extendModules-with-name.nix
+ # doRename works when `warnings` does not exist.
+ checkConfigOutput '^1234$' config.c.d.e ./doRename-basic.nix
+ # doRename adds a warning.
+diff --git a/lib/tests/modules/nested-extendModules-with-name.nix b/lib/tests/modules/nested-extendModules-with-name.nix
+new file mode 100644
+index 000000000000..2a7395804a4e
+--- /dev/null
++++ b/lib/tests/modules/nested-extendModules-with-name.nix
+@@ -0,0 +1,33 @@
++{ config, extendModules, lib, ... }:
++let
++  inherit (lib) mkOption types;
++  inherit (types) attrsOf submodule;
++in
++{
++  options = {
++    withKey = mkOption {
++      type = attrsOf (
++        submodule ({ name, ... }: {
++          options.value = mkOption {
++            type = attrsOf (
++              (extendModules {
++                attrArgName = name;
++              }).type
++            );
++          };
++        })
++      );
++    };
++    res = mkOption {
++      type = types.str;
++    };
++    result = mkOption {
++      default = config.withKey.foo.value.qux.withKey.bar.value.xyz.res;
++    };
++  };
++  config = {
++    withKey.foo.value.qux.withKey.bar.value.xyz = { foo, bar, lib, config, ... }: {
++      res = "foo=" + foo + ",bar=" + bar;
++    };
++  };
++}
+diff --git a/lib/types.nix b/lib/types.nix
+index 666e6502d161..757c64c1512f 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -695,6 +695,7 @@ rec {
+       { modules
+       , specialArgs ? {}
+       , shorthandOnlyDefinesConfig ? false
++      , attrArgName ? "name"
+       , description ? null
+       }@attrs:
+       let
+@@ -724,7 +725,7 @@ rec {
+             # &gt; and &lt; wouldn't be encoded correctly so the encoded values
+             # would be used, and use of `<` and `>` would break the XML document.
+             # It shouldn't cause an issue since this is cosmetic for the manual.
+-            _module.args.name = lib.mkOptionDefault "‹name›";
++            _module.args.${attrArgName} = lib.mkOptionDefault "‹name›";
+           }] ++ modules;
+         };
+ 
+@@ -741,7 +742,7 @@ rec {
+         check = x: isAttrs x || isFunction x || path.check x;
+         merge = loc: defs:
+           (base.extendModules {
+-            modules = [ { _module.args.name = last loc; } ] ++ allModules defs;
++            modules = [ { _module.args.${attrArgName} = last loc; } ] ++ allModules defs;
+             prefix = loc;
+           }).config;
+         emptyValue = { value = {}; };
