@@ -1,37 +1,20 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plocate: 1.1.15 -> 1.1.16
-Date: Mon, 06 Jun 2022 20:04:20 +0000
-Message-ID: <176614.patch.8f482ad98f6c@nixpkgs.nixlore.dev>
-In-Reply-To: <176614@nixpkgs.nixlore.dev>
-References: <176614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] htop-vim: unstable-2021-10-11 -> unstable-2022-05-24
+Date: Mon, 06 Jun 2022 20:05:36 +0000
+Message-ID: <176615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176614/commits/8f482ad98f6c25954afb4ddeee81b0f7f520a0b1
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176615
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/plocate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #176582.
 
-diff --git a/pkgs/tools/misc/plocate/default.nix b/pkgs/tools/misc/plocate/default.nix
-index f4504a73637e..468b2ca7842b 100644
---- a/pkgs/tools/misc/plocate/default.nix
-+++ b/pkgs/tools/misc/plocate/default.nix
-@@ -14,12 +14,12 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "plocate";
--  version = "1.1.15";
-+  version = "1.1.16";
- 
-   src = fetchgit {
-     url = "https://git.sesse.net/plocate";
-     rev = version;
--    sha256 = "sha256-r8/LivQhJkMTE8ejznr+eGplXFrQl4xwCgXOwbR4wlw=";
-+    sha256 = "sha256-rwvzDr3leve8BQ30+c3l1+q/7+u7FhPQ7iFcvbx/HjM=";
-   };
- 
-   postPatch = ''
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176615
+base-commit: f05e7d39a48db1cd5bcdc7775e171779d7b4a8a6
