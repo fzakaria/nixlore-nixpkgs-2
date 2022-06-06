@@ -1,24 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nss: add option to use p11-kit
-Date: Sat, 07 May 2022 17:43:15 +0000
-Message-ID: <96763.c1120249546@nixpkgs.nixlore.dev>
-In-Reply-To: <96763@nixpkgs.nixlore.dev>
-References: <96763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [Reverted] Module-builtin assertions, disabling assertions and submodule assertions
+Date: Mon, 06 Jun 2022 22:25:18 +0000
+Message-ID: <97023.c1147995233@nixpkgs.nixlore.dev>
+In-Reply-To: <97023@nixpkgs.nixlore.dev>
+References: <97023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96763#issuecomment-1120249546
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97023#issuecomment-1147995233
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rnhmjoj the commit message says:
+Not having this is a layering violation, as `lib.mkRenamedOptionModule` and friends reference these options, that are implemented by NixOS and not exposed separately.
 
-```
-This commit adds an option to replace libnssckbi with the
-p11-kit-trust[1] module. It makes all NSS application (like Firefox,
-Chromium, etc.) use the system trust store (/etc/ssl/certs/ in NixOS)
-and other PKCS#11 modules without ad-hoc configuration.
-```
-
-It however seems p11-kit doesn't properly discover PKCS#11 modules on NixOS. I opened https://github.com/NixOS/nixpkgs/issues/171978.
+Encountered this again while working on the NixOS test framework https://github.com/NixOS/nixpkgs/pull/176557.
