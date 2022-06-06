@@ -1,41 +1,47 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cura: 4.12.1 -> 4.13.1
-Date: Mon, 06 Jun 2022 08:12:15 +0000
-Message-ID: <176522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cura: 4.12.1 -> 4.13.1
+Date: Mon, 06 Jun 2022 08:12:16 +0000
+Message-ID: <176522.patch.4549f69311df@nixpkgs.nixlore.dev>
+In-Reply-To: <176522@nixpkgs.nixlore.dev>
+References: <176522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176522/commits/4549f69311dfc7b40218ef08c525749e648674d5
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updated to 4.13.1 (last release pre v5) - pre #175191
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176522
-base-commit: a43da8cc8b1f2ed2849f14b8f8f18f813883b7e3
+ pkgs/applications/misc/cura/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/cura/default.nix b/pkgs/applications/misc/cura/default.nix
+index 521da8e2f8e9..31202a4be6e3 100644
+--- a/pkgs/applications/misc/cura/default.nix
++++ b/pkgs/applications/misc/cura/default.nix
+@@ -3,20 +3,20 @@
+ 
+ mkDerivation rec {
+   pname = "cura";
+-  version = "4.12.1";
++  version = "4.13.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Ultimaker";
+     repo = "Cura";
+     rev = version;
+-    sha256 = "sha256-QvX9o1nrYmY6zzPcxl+xD6JTMdphzT/is1SMYrISu4o=";
++    sha256 = "sha256-R88SdAxx3tkQCDInrFTKad1tPSDTSYaVAPUVmdk94Xk=";
+   };
+ 
+   materials = fetchFromGitHub {
+     owner = "Ultimaker";
+     repo = "fdm_materials";
+-    rev = version;
+-    sha256 = "0ykf14j4yx4cf12qw0d4bff9ixrx96m6wxqvi83sn721y7dsd2rs";
++    rev = "4.13.2";
++    sha256 = "sha256-7y4OcbeQHv+loJ4cMgPU0e818Zsv90EwARdztNWS8zM=";
+   };
+ 
+   buildInputs = [ qtbase qtquickcontrols2 qtgraphicaleffects ];
