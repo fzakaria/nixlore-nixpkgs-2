@@ -1,15 +1,20 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fulcrum: 1.6.0 -> 1.7.0
-Date: Mon, 06 Jun 2022 12:16:06 +0000
-Message-ID: <176545.c1147384305@nixpkgs.nixlore.dev>
-In-Reply-To: <176545@nixpkgs.nixlore.dev>
-References: <176545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] drawio: 18.1.3 -> 19.0.0
+Date: Mon, 06 Jun 2022 12:17:08 +0000
+Message-ID: <176546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176545#issuecomment-1147384305
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176546
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @erikarvstedt
+Bot-based backport to `release-21.11`, triggered by a label in #176212.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176546
+base-commit: 07a8317a793f3fa4d6f43674d09ae35bb6b7a6f8
