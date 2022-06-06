@@ -1,27 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memtest86+: 5.01-coreboot-002 -> 6.00-beta2
-Date: Mon, 06 Jun 2022 00:23:17 +0000
-Message-ID: <176049.rc889757097@nixpkgs.nixlore.dev>
-In-Reply-To: <176049.rc889732460@nixpkgs.nixlore.dev>
-References: <176049@nixpkgs.nixlore.dev> <176049.rc889732460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/plasma5: add a few extra things by default
+Date: Mon, 06 Jun 2022 00:35:33 +0000
+Message-ID: <175738.rc889758921@nixpkgs.nixlore.dev>
+In-Reply-To: <175738.rc889041312@nixpkgs.nixlore.dev>
+References: <175738@nixpkgs.nixlore.dev> <175738.rc889041312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176049#discussion_r889757097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175738#discussion_r889758921
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/memtest86+/default.nix b/pkgs/tools/misc/memtest86+/default.nix
-> @@ -1,31 +1,35 @@
-> [...]
-> -  NIX_CFLAGS_COMPILE = "-I. -std=gnu90";
-> +  # Binaries are booted directly by BIOS/UEFI or bootloader
-> +  # and should not be patched/stripped
-> +  dontPatchELF = true;
-> +  dontStrip = true;
+> diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+> @@ -344,6 +344,7 @@ in
 >  
-> -  hardeningDisable = [ "all" ];
-> +  passthru.efi = "${finalAttrs.finalPackage}/memtest.efi";
+>            qtvirtualkeyboard
+>  
+> +          qt5.qttools
 
-last time I checked finalAttrs had some major performance issues which needed to be solved.
+I think that changes things a bit.
+
+but I think we want to do the following
+
+```suggestion
+    (lib.getBin qttools)
+```
