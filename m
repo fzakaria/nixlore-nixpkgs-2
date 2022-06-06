@@ -1,165 +1,185 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/35] nixosTests.hostname: Convert to module and plug into the matrix
-Date: Mon, 06 Jun 2022 14:16:53 +0000
-Message-ID: <176557.patch.4e121bb72cfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/35] nixosTests.hostname: Move initialization to all-tests.nix
+Date: Mon, 06 Jun 2022 14:16:54 +0000
+Message-ID: <176557.patch.dfcc7a77c22e@nixpkgs.nixlore.dev>
 In-Reply-To: <176557@nixpkgs.nixlore.dev>
 References: <176557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557/commits/4e121bb72cfec86975a751ed14bc13d5924c4a3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557/commits/dfcc7a77c22e34034ad05790efaefdd863d59c68
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This should be possible to do for all tests, so we can
+remove boilerplate glue and replace it by modules and
+matrix settings.
 ---
- nixos/tests/hostname.nix | 126 ++++++++++++++++++++++-----------------
- 1 file changed, 70 insertions(+), 56 deletions(-)
+ nixos/tests/all-tests.nix |   2 +-
+ nixos/tests/hostname.nix  | 126 ++++++++++++++++++--------------------
+ 2 files changed, 60 insertions(+), 68 deletions(-)
 
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index ced2687ed9a4..7b0e1f4ce9af 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -292,7 +292,7 @@ in {
+   hocker-fetchdocker = handleTest ./hocker-fetchdocker {};
+   hockeypuck = handleTest ./hockeypuck.nix { };
+   home-assistant = handleTest ./home-assistant.nix {};
+-  hostname = handleTest ./hostname.nix {};
++  hostname = runTest ./hostname.nix;
+   hound = handleTest ./hound.nix {};
+   hub = handleTest ./git/hub.nix {};
+   hydra = handleTest ./hydra {};
 diff --git a/nixos/tests/hostname.nix b/nixos/tests/hostname.nix
-index 1de8f19267af..52a373136c28 100644
+index 52a373136c28..e0bb5f97ddb5 100644
 --- a/nixos/tests/hostname.nix
 +++ b/nixos/tests/hostname.nix
-@@ -1,72 +1,86 @@
--{ system ? builtins.currentSystem,
--  config ? {},
--  pkgs ? import ../.. { inherit system config; }
-+{ system ? builtins.currentSystem
-+, config ? { }
-+, pkgs ? import ../.. { inherit system config; }
- }:
- 
- with import ../lib/testing-python.nix { inherit system pkgs; };
- with pkgs.lib;
+@@ -1,86 +1,78 @@
+-{ system ? builtins.currentSystem
+-, config ? { }
+-, pkgs ? import ../.. { inherit system config; }
+-}:
 -
+-with import ../lib/testing-python.nix { inherit system pkgs; };
+-with pkgs.lib;
++test@{ config, lib, ... }:
  let
--  makeHostNameTest = hostName: domain: fqdnOrNull:
--    let
--      fqdn = hostName + (optionalString (domain != null) ".${domain}");
--      getStr = str: # maybeString2String
--        let res = builtins.tryEval str;
--        in if (res.success && res.value != null) then res.value else "null";
--    in
--      makeTest {
--        name = "hostname-${fqdn}";
--        meta = with pkgs.lib.maintainers; {
--          maintainers = [ primeos blitz ];
--        };
-+  getStr = str: # maybeString2String
-+    let res = builtins.tryEval str;
-+    in if (res.success && res.value != null) then res.value else "null";
-+in
++  inherit (lib) optionalString mkOption;
++  inherit (config.params) domain fqdn fqdnOrNull;
++  hostName = "ahost";
++
+   getStr = str: # maybeString2String
+     let res = builtins.tryEval str;
+     in if (res.success && res.value != null) then res.value else "null";
+ in
++{
  
--        nodes.machine = { lib, ... }: {
--          networking.hostName = hostName;
--          networking.domain = domain;
-+runTest (test@{ config, ... }:
-+  let
-+    inherit (config.params) domain fqdn fqdnOrNull;
-+    hostName = "ahost";
-+  in
-+  {
+-runTest (test@{ config, ... }:
+-  let
+-    inherit (config.params) domain fqdn fqdnOrNull;
+-    hostName = "ahost";
+-  in
+-  {
+-
+-    meta = with pkgs.lib.maintainers; {
+-      maintainers = [ primeos blitz ];
+-    };
++  meta = with lib.maintainers; {
++    maintainers = [ primeos blitz ];
++  };
  
--          environment.systemPackages = with pkgs; [
--            inetutils
--          ];
--        };
-+    meta = with pkgs.lib.maintainers; {
-+      maintainers = [ primeos blitz ];
-+    };
- 
--        testScript = { nodes, ... }: ''
--          start_all()
-+    options.params = {
-+      domain = mkOption { };
-+      fqdn = mkOption { readOnly = true; default = hostName + (optionalString (domain != null) ".${domain}"); };
-+      fqdnOrNull = mkOption {
-+        readOnly = true;
-+        default =
-+          if domain == null then null else fqdn;
-+      };
-+    };
- 
--          machine = ${hostName}
-+    config = {
-+      name = "hostname-${fqdn}";
- 
--          machine.wait_for_unit("network-online.target")
-+      matrix.domain.value.explicit =
-+        { params.domain = "adomain"; };
-+      matrix.domain.value.implicit =
-+        { params.domain = null; };
- 
--          # Test if NixOS computes the correct FQDN (either a FQDN or an error/null):
--          assert "${getStr nodes.machine.config.networking.fqdn}" == "${getStr fqdnOrNull}"
-+      nodes.machine = { lib, ... }: {
-+        networking.hostName = hostName;
-+        networking.domain = domain;
- 
--          # The FQDN, domain name, and hostname detection should work as expected:
--          assert "${fqdn}" == machine.succeed("hostname --fqdn").strip()
--          assert "${optionalString (domain != null) domain}" == machine.succeed("dnsdomainname").strip()
--          assert (
--              "${hostName}"
--              == machine.succeed(
--                  'hostnamectl status | grep "Static hostname" | cut -d: -f2'
--              ).strip()
--          )
-+        environment.systemPackages = with pkgs; [
-+          inetutils
-+        ];
-+      };
- 
--          # 127.0.0.1 and ::1 should resolve back to "localhost":
--          assert (
--              "localhost" == machine.succeed("getent hosts 127.0.0.1 | awk '{print $2}'").strip()
--          )
--          assert "localhost" == machine.succeed("getent hosts ::1 | awk '{print $2}'").strip()
-+      testScript = { nodes, ... }: ''
-+        start_all()
- 
--          # 127.0.0.2 should resolve back to the FQDN and hostname:
--          fqdn_and_host_name = "${optionalString (domain != null) "${hostName}.${domain} "}${hostName}"
--          assert (
--              fqdn_and_host_name
--              == machine.succeed("getent hosts 127.0.0.2 | awk '{print $2,$3}'").strip()
--          )
--        '';
+-    options.params = {
+-      domain = mkOption { };
+-      fqdn = mkOption { readOnly = true; default = hostName + (optionalString (domain != null) ".${domain}"); };
+-      fqdnOrNull = mkOption {
+-        readOnly = true;
+-        default =
+-          if domain == null then null else fqdn;
 -      };
-+        machine = ${hostName}
++  options.params = {
++    domain = mkOption { };
++    fqdn = mkOption { readOnly = true; default = hostName + (optionalString (domain != null) ".${domain}"); };
++    fqdnOrNull = mkOption {
++      readOnly = true;
++      default =
++        if domain == null then null else fqdn;
+     };
++  };
  
--in
--{
--  noExplicitDomain = makeHostNameTest "ahost" null null;
-+        machine.wait_for_unit("network-online.target")
-+
-+        # Test if NixOS computes the correct FQDN (either a FQDN or an error/null):
-+        assert "${getStr nodes.machine.config.networking.fqdn}" == "${getStr fqdnOrNull}"
-+
-+        # The FQDN, domain name, and hostname detection should work as expected:
-+        assert "${fqdn}" == machine.succeed("hostname --fqdn").strip()
-+        assert "${optionalString (domain != null) domain}" == machine.succeed("dnsdomainname").strip()
-+        assert (
-+            "${hostName}"
-+            == machine.succeed(
-+                'hostnamectl status | grep "Static hostname" | cut -d: -f2'
-+            ).strip()
-+        )
-+
-+        # 127.0.0.1 and ::1 should resolve back to "localhost":
-+        assert (
-+            "localhost" == machine.succeed("getent hosts 127.0.0.1 | awk '{print $2}'").strip()
-+        )
-+        assert "localhost" == machine.succeed("getent hosts ::1 | awk '{print $2}'").strip()
+-    config = {
+-      name = "hostname-${fqdn}";
++  config = {
++    name = "hostname-${fqdn}";
  
--  explicitDomain = makeHostNameTest "ahost" "adomain" "ahost.adomain";
--}
-+        # 127.0.0.2 should resolve back to the FQDN and hostname:
-+        fqdn_and_host_name = "${optionalString (domain != null) "${hostName}.${domain} "}${hostName}"
-+        assert (
-+            fqdn_and_host_name
-+            == machine.succeed("getent hosts 127.0.0.2 | awk '{print $2,$3}'").strip()
-+        )
-+      '';
+-      matrix.domain.value.explicit =
+-        { params.domain = "adomain"; };
+-      matrix.domain.value.implicit =
+-        { params.domain = null; };
++    matrix.domain.value.explicit =
++      { params.domain = "adomain"; };
++    matrix.domain.value.implicit =
++      { params.domain = null; };
+ 
+-      nodes.machine = { lib, ... }: {
+-        networking.hostName = hostName;
+-        networking.domain = domain;
++    nodes.machine = { lib, pkgs, ... }: {
++      networking.hostName = hostName;
++      networking.domain = domain;
+ 
+-        environment.systemPackages = with pkgs; [
+-          inetutils
+-        ];
+-      };
++      environment.systemPackages = with pkgs; [
++        inetutils
++      ];
 +    };
-+  })
+ 
+-      testScript = { nodes, ... }: ''
+-        start_all()
++    testScript = { nodes, ... }: ''
++      start_all()
+ 
+-        machine = ${hostName}
++      machine = ${hostName}
+ 
+-        machine.wait_for_unit("network-online.target")
++      machine.wait_for_unit("network-online.target")
+ 
+-        # Test if NixOS computes the correct FQDN (either a FQDN or an error/null):
+-        assert "${getStr nodes.machine.config.networking.fqdn}" == "${getStr fqdnOrNull}"
++      # Test if NixOS computes the correct FQDN (either a FQDN or an error/null):
++      assert "${getStr nodes.machine.config.networking.fqdn}" == "${getStr fqdnOrNull}"
+ 
+-        # The FQDN, domain name, and hostname detection should work as expected:
+-        assert "${fqdn}" == machine.succeed("hostname --fqdn").strip()
+-        assert "${optionalString (domain != null) domain}" == machine.succeed("dnsdomainname").strip()
+-        assert (
+-            "${hostName}"
+-            == machine.succeed(
+-                'hostnamectl status | grep "Static hostname" | cut -d: -f2'
+-            ).strip()
+-        )
++      # The FQDN, domain name, and hostname detection should work as expected:
++      assert "${fqdn}" == machine.succeed("hostname --fqdn").strip()
++      assert "${optionalString (domain != null) domain}" == machine.succeed("dnsdomainname").strip()
++      assert (
++          "${hostName}"
++          == machine.succeed(
++              'hostnamectl status | grep "Static hostname" | cut -d: -f2'
++          ).strip()
++      )
+ 
+-        # 127.0.0.1 and ::1 should resolve back to "localhost":
+-        assert (
+-            "localhost" == machine.succeed("getent hosts 127.0.0.1 | awk '{print $2}'").strip()
+-        )
+-        assert "localhost" == machine.succeed("getent hosts ::1 | awk '{print $2}'").strip()
++      # 127.0.0.1 and ::1 should resolve back to "localhost":
++      assert (
++          "localhost" == machine.succeed("getent hosts 127.0.0.1 | awk '{print $2}'").strip()
++      )
++      assert "localhost" == machine.succeed("getent hosts ::1 | awk '{print $2}'").strip()
+ 
+-        # 127.0.0.2 should resolve back to the FQDN and hostname:
+-        fqdn_and_host_name = "${optionalString (domain != null) "${hostName}.${domain} "}${hostName}"
+-        assert (
+-            fqdn_and_host_name
+-            == machine.succeed("getent hosts 127.0.0.2 | awk '{print $2,$3}'").strip()
+-        )
+-      '';
+-    };
+-  })
++      # 127.0.0.2 should resolve back to the FQDN and hostname:
++      fqdn_and_host_name = "${optionalString (domain != null) "${hostName}.${domain} "}${hostName}"
++      assert (
++          fqdn_and_host_name
++          == machine.succeed("getent hosts 127.0.0.2 | awk '{print $2,$3}'").strip()
++      )
++    '';
++  };
++}
