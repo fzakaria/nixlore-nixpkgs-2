@@ -1,15 +1,25 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snipe-it: 5.4.3 -> 6.0.2
-Date: Mon, 06 Jun 2022 07:44:50 +0000
-Message-ID: <173272.c1147150036@nixpkgs.nixlore.dev>
-In-Reply-To: <173272@nixpkgs.nixlore.dev>
-References: <173272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iptables: 1.8.7 -> 1.8.8
+Date: Mon, 06 Jun 2022 11:47:02 +0000
+Message-ID: <173114.rc890071169@nixpkgs.nixlore.dev>
+In-Reply-To: <173114.patch.131fce41a3b2@nixpkgs.nixlore.dev>
+References: <173114@nixpkgs.nixlore.dev> <173114.patch.131fce41a3b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173272#issuecomment-1147150036
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173114#discussion_r890071169
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think so. It hasn't broken anything in my manual testing so far and therefore won't require any intervention by the user.
+> diff --git a/pkgs/os-specific/linux/iptables/default.nix b/pkgs/os-specific/linux/iptables/default.nix
+> @@ -1,19 +1,35 @@
+>  { lib, stdenv, fetchurl, pkg-config, pruneLibtoolFiles, flex, bison
+>  , libmnl, libnetfilter_conntrack, libnfnetlink, libnftnl, libpcap
+>  , nftablesCompat ? true
+> +, fetchpatch
+>  }:
+>  
+>  with lib;
+
+It would be nice to remove this.
