@@ -1,27 +1,42 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.mm: init at 0.8.1
-Date: Mon, 06 Jun 2022 07:33:23 +0000
-Message-ID: <176486.rc889895539@nixpkgs.nixlore.dev>
-In-Reply-To: <176486.patch.aa0291b690f1@nixpkgs.nixlore.dev>
-References: <176486@nixpkgs.nixlore.dev> <176486.patch.aa0291b690f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.broadcom_sta: fix build for Linux 5.18
+Date: Mon, 06 Jun 2022 07:41:32 +0000
+Message-ID: <176519.c1147147698@nixpkgs.nixlore.dev>
+In-Reply-To: <176519@nixpkgs.nixlore.dev>
+References: <176519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176486#discussion_r889895539
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176519#issuecomment-1147147698
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/mm/default.nix b/pkgs/development/ocaml-modules/mm/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    owner = "savonet";
-> +    repo = "ocaml-mm";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-7ozt+OgKNxMnjl2R+/ce27ZyL+T6BShvnnFE5BasJC4=";
-> +  };
-> +
-> +  buildInputs = [ dune-configurator ];
-> +  propagatedBuildInputs = [ alsa ao mad pulseaudio theora ]; # ocamlsdl is blocked in nixpkgs from building for ocaml >= 4.06
+Result of `nixpkgs-review pr 176519` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I don’t understand the comment. What does it mean?
+  2 packages failed to build:
+
+- linuxKernel.packages.linux_5_18.broadcom_sta
+- linuxKernel.packages.linux_latest_libre.broadcom_sta
+
+  19 packages built:
+
+- linuxKernel.packages.linux_4_14.broadcom_sta
+- linuxKernel.packages.linux_4_14_hardened.broadcom_sta
+- linuxKernel.packages.linux_4_19.broadcom_sta
+- linuxKernel.packages.linux_4_19_hardened.broadcom_sta
+- linuxKernel.packages.linux_4_9.broadcom_sta
+- linuxKernel.packages.linux_5_10.broadcom_sta
+- linuxKernel.packages.linux_5_10_hardened.broadcom_sta
+- linuxKernel.packages.linux_5_15.broadcom_sta
+- linuxKernel.packages.linux_hardened.broadcom_sta (linuxKernel.packages.linux_5_15_hardened.broadcom_sta)
+- linuxKernel.packages.linux_5_17.broadcom_sta
+- linuxKernel.packages.linux_5_17_hardened.broadcom_sta
+- linuxKernel.packages.linux_5_4.broadcom_sta
+- linuxKernel.packages.linux_5_4_hardened.broadcom_sta
+- linuxKernel.packages.linux_libre.broadcom_sta
+- linuxKernel.packages.linux_lqx.broadcom_sta
+- linuxKernel.packages.linux_testing_bcachefs.broadcom_sta
+- linuxKernel.packages.linux_xanmod.broadcom_sta
+- linuxKernel.packages.linux_xanmod_latest.broadcom_sta
+- linuxKernel.packages.linux_zen.broadcom_sta
