@@ -1,27 +1,25 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchzip: force UTF-8 compatible locale to unpack non-ASCII symbols
-Date: Mon, 06 Jun 2022 07:30:13 +0000
-Message-ID: <176253.rc889893437@nixpkgs.nixlore.dev>
-In-Reply-To: <176253.patch.ffb456ae61d1@nixpkgs.nixlore.dev>
-References: <176253@nixpkgs.nixlore.dev> <176253.patch.ffb456ae61d1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.mm: init at 0.8.1
+Date: Mon, 06 Jun 2022 07:31:53 +0000
+Message-ID: <176486.rc889894559@nixpkgs.nixlore.dev>
+In-Reply-To: <176486.patch.8fe42ba08c88@nixpkgs.nixlore.dev>
+References: <176486@nixpkgs.nixlore.dev> <176486.patch.8fe42ba08c88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176253#discussion_r889893437
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176486#discussion_r889894559
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/unzip/setup-hook.sh b/pkgs/tools/archivers/unzip/setup-hook.sh
-> @@ -1,5 +1,11 @@
-> [...]
-> -    unzip -qq "$curSrc"
+> diff --git a/pkgs/development/ocaml-modules/ao/default.nix b/pkgs/development/ocaml-modules/ao/default.nix
+> @@ -0,0 +1,25 @@
+> +{ lib, buildDunePackage, fetchFromGitHub, dune-configurator, libao }:
 > +
-> +    # UTF-8 locale is needed for unzip on glibc to handle UTF-8 symbols:
-> +    #   https://github.com/NixOS/nixpkgs/issues/176225#issuecomment-1146617263
-> +    # Otherwise unzip unpacks escaped file names as if '-U' options was in effect.
-> +    #
-> +    # Pick en_US.UTF-8 as most possible to be present on glibc, musl and darwin.
-> +    LANG=en_US.UTF-8 unzip -qq "$curSrc"
+> +buildDunePackage rec {
+> +  pname = "ao";
+> +  version = "0.2.4";
+> +
+> +  minimalOCamlVersion = "2.0";
 
-C.UTF-8 maybe?
+This line is surprising…
