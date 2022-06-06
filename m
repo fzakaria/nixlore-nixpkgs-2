@@ -1,20 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyeight: 0.2.0 -> 0.3.0
-Date: Mon, 06 Jun 2022 21:39:10 +0000
-Message-ID: <176627.c1147959111@nixpkgs.nixlore.dev>
-In-Reply-To: <176627@nixpkgs.nixlore.dev>
-References: <176627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-lsp: use buildGoModule
+Date: Mon, 06 Jun 2022 21:43:02 +0000
+Message-ID: <176616.r997281759@nixpkgs.nixlore.dev>
+In-Reply-To: <176616@nixpkgs.nixlore.dev>
+References: <176616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176627#issuecomment-1147959111
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176616#pullrequestreview-997281759
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 176627` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  2 packages built:
+Please specify a hash for vendorSha256. Do this for all the PRs you've created in the past couple of days.
 
-- python310Packages.pyeight
-- python39Packages.pyeight
+I am not going to manually go through all of your PRs with a similar change and review them to add a hash. This hash isn't *needed* but highly recommended to avoid having unreproducibile builds.
+
+Tagging @aaronjheng since they seem to be doing a similar thing right now.
