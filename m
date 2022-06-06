@@ -1,21 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mario-kr" <mario-kr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] itch: open binary directly
-Date: Mon, 06 Jun 2022 13:35:04 +0000
-Message-ID: <173613.c1147454867@nixpkgs.nixlore.dev>
-In-Reply-To: <173613@nixpkgs.nixlore.dev>
-References: <173613@nixpkgs.nixlore.dev>
+Subject: Re: AdGuardHome settings should have a schema_version
+Date: Mon, 06 Jun 2022 14:39:29 +0000
+Message-ID: <173938.c1147523609@nixpkgs.nixlore.dev>
+In-Reply-To: <173938@nixpkgs.nixlore.dev>
+References: <173938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173613#issuecomment-1147454867
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173938#issuecomment-1147523609
+X-GitHub-Login: mario-kr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `tools/games` an appropriate path for Butler?
+Hi,
 
-Normally that path is for games but game related tools might also fit in there. Otherwise applications/misc or tools/misc.
+This is probably also the cause for the checkPhase removing the original `bind_hosts` list?
 
->  Should it maybe be in the same folder as Itch?
-
-If it is a very direct dependency of itch and has no use outside of itch this would be probably be the better option.
+I made an example yaml, and let the checkPhase command ron through it, here's the diff (right side = original before config check):
+```
+bind_host: 1.0.0.0                                              bind_host: 1.0.0.0
+bind_port: 3000                                                 bind_port: 3000
+dns:                                                            dns:
+                                                              >   bind_host: 1.2.3.4
+  bind_hosts:                                                     bind_hosts:
+  - 1.2.3.4                                                   |   - 5.6.7.8
+  bootstrap_dns:                                              |   - 10.11.12.13
+  - 8.8.8.8                                                   |   bootstrap_dns: 8.8.8.8
+  port: 53                                                        port: 53
+  querylog_interval: 2160h                                    |
+os:                                                           <
+  group: ""                                                   <
+  rlimit_nofile: 0                                            <
+  user: ""                                                    <
+schema_version: 12                                            <
+```
+My immediate asumption would be, that an older schema-check removes `bind_hosts` completely, and a newer one renames or moves the value of `bind_host` into `bind_hosts`
