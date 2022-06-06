@@ -1,27 +1,34 @@
-From: "seberm" <seberm@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whoogle-search: create new package
-Date: Mon, 06 Jun 2022 21:09:00 +0000
-Message-ID: <167249.rc890572387@nixpkgs.nixlore.dev>
-In-Reply-To: <167249.rc878073405@nixpkgs.nixlore.dev>
-References: <167249@nixpkgs.nixlore.dev> <167249.rc878073405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cgit: init
+Date: Mon, 06 Jun 2022 21:29:04 +0000
+Message-ID: <167319.rc890585579@nixpkgs.nixlore.dev>
+In-Reply-To: <167319.rc890550603@nixpkgs.nixlore.dev>
+References: <167319@nixpkgs.nixlore.dev> <167319.rc890550603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167249#discussion_r890572387
-X-GitHub-Login: seberm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167319#discussion_r890585579
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/whoogle-search/default.nix b/pkgs/applications/networking/whoogle-search/default.nix
-> @@ -0,0 +1,76 @@
+> diff --git a/nixos/modules/services/networking/cgit.nix b/nixos/modules/services/networking/cgit.nix
+> @@ -0,0 +1,192 @@
 > [...]
-> +    ln -s /var/lib/whoogle-search/static $out/${python3.sitePackages}/app/static
-> +  '';
+> +        }
+> +      '';
 > +
-> +  postPatch = ''
-> +    # Remove the version pinning
-> +    sed -i 's/[><=]=[0-9.]*//' requirements.txt
-> +
-> +    # Remove dev packages and packages installed by dependencies
+> +in
+> +{
+> +  options = {
+> +    services.cgit = mkOption {
+> +      type = types.listOf (types.submodule ({ config, ... }: {
 
-Only the dev packages are now removed.
+you could do the same with attrsOf.
+```
+services.cgit."git.example.com" = { ... };
+services.cgit."git.example.com2" = { nginx.virtualHost = "git.example.com"; nginx.location = "/git"; }
+```
+
+also I'm not sure if having multiple cgits on one instance is a common usecase.
+attrs are generally preferred because they can be referenced again at some other point or can be overridden which is not possible with lists
