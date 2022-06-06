@@ -1,28 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whalebird: 4.5.4 -> 4.6.0, add aarch64 support
-Date: Mon, 06 Jun 2022 03:38:18 +0000
-Message-ID: <176476.rc889800050@nixpkgs.nixlore.dev>
-In-Reply-To: <176476.rc889789668@nixpkgs.nixlore.dev>
-References: <176476@nixpkgs.nixlore.dev> <176476.rc889789668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metadata-cleaner: 2.2.2 -> 2.2.3
+Date: Mon, 06 Jun 2022 03:38:23 +0000
+Message-ID: <176167.merged.1654486703@nixpkgs.nixlore.dev>
+In-Reply-To: <176167@nixpkgs.nixlore.dev>
+References: <176167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176476#discussion_r889800050
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176167
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/whalebird/default.nix b/pkgs/applications/misc/whalebird/default.nix
-> @@ -1,17 +1,35 @@
-> [...]
->  , nodePackages, alsa-lib, gtk3, libdbusmenu, libxshmfence, mesa, nss }:
->  
-> +let
-> +  desktopItem = makeDesktopItem {
-> +    desktopName = "Whalebird";
-> +    genericName = "An Electron based Mastodon client for Windows, Mac and Linux";
-> +    categories = [ "Network" ];
-> +    exec = "opt/Whalebird/whalebird";
-
-:heavy_check_mark: 
-`$out` isn't in scope here, so i applied the `@out@` placeholder + install-time `substitute --subst-var out` technique i see used elsewhere (e.g. in `pkgs/games/scummvm/games.nix`)
+Merged into master as d33e96ee4a28fda92f9fa159e110a1a825aa85fb.
