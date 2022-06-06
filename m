@@ -1,39 +1,41 @@
-From: "DarkOnion0" <darkonion0@clapot.org>
+From: "necrophcodr" <necrophcodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lens: 5.3.4 -> 5.5.3
-Date: Mon, 06 Jun 2022 15:36:45 +0000
-Message-ID: <176564.patch.f6e2e3a1e15a@nixpkgs.nixlore.dev>
-In-Reply-To: <176564@nixpkgs.nixlore.dev>
-References: <176564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gmqcc: init at unstable-2021-07-09
+Date: Mon, 06 Jun 2022 15:38:26 +0000
+Message-ID: <176565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176564/commits/f6e2e3a1e15a1670a73817f3ef58c561e35ebb40
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176565
+X-GitHub-Login: necrophcodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/lens/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/lens/default.nix b/pkgs/applications/networking/cluster/lens/default.nix
-index 151649ba22ee..ef70e2832800 100644
---- a/pkgs/applications/networking/cluster/lens/default.nix
-+++ b/pkgs/applications/networking/cluster/lens/default.nix
-@@ -2,13 +2,13 @@
- 
- let
-   pname = "lens";
--  version = "5.3.4";
--  build = "${version}-latest.20220120.1";
-+  version = "5.5.3";
-+  build = "${version}-latest.20220602.2";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "https://api.k8slens.dev/binaries/Lens-${build}.x86_64.AppImage";
--    sha256 = "sha256-9vRLQFSocVkHAfgwdKSPhSAO4G/v/ANd0WQmilcZiVw=";
-+    sha256 = "sha256-lwiwyXoO+7KgDnQ2Ly0QK0oEVHR73nsMZMGOd2j48dg=";
-     name = "${pname}.AppImage";
-   };
- 
+This adds GMQCC, a modern QuakeC compiler, from https://graphitemaster.github.io/gmqcc/.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176565
+base-commit: 0eabc2a88880199eaa8585bdcd65d65dec746511
