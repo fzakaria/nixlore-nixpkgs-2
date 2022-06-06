@@ -1,27 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] nixosTest matrix (prev also modularity, option docs)
-Date: Mon, 06 Jun 2022 15:17:20 +0000
-Message-ID: <176557.rc890260115@nixpkgs.nixlore.dev>
-In-Reply-To: <176557.patch.1b39fb2f294a@nixpkgs.nixlore.dev>
-References: <176557@nixpkgs.nixlore.dev> <176557.patch.1b39fb2f294a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-22.05] [staging] openldap: Fix some issues by applying patches
+Date: Mon, 06 Jun 2022 15:36:36 +0000
+Message-ID: <176562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557#discussion_r890260115
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176562
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing/matrix.nix b/nixos/lib/testing/matrix.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +          matrix.pill.value.red = { config, ... }: {
-> +            defaults.networking.domain = "wonderland.example.com";
-> +          };
-> +        ```
-> +
-> +        you test in wonderland, and I show you how deep the rabbit hole goes...
-> +
-> +        Remember, all I'm offering is the multiverse... Follow me...
+Bot-based backport to `staging-22.05`, triggered by a label in #176290.
 
-Just :heart:
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176562
+base-commit: cf19ffbfe65805d74fb5b1f5e5dffd1ca2e0446c
