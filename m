@@ -1,82 +1,423 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/35] nixos/testing: Remove redundant attributes from release.nix (hydra)
-Date: Mon, 06 Jun 2022 14:17:03 +0000
-Message-ID: <176557.patch.80aa03d9e58a@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/35] nixos/testing/matrix: Add module indirection to avoid ambiguous `name` module arg
+Date: Mon, 06 Jun 2022 14:17:04 +0000
+Message-ID: <176557.patch.c4807baf84af@nixpkgs.nixlore.dev>
 In-Reply-To: <176557@nixpkgs.nixlore.dev>
 References: <176557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557/commits/80aa03d9e58ac90e76cac0aa0c3e50a524b6baed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557/commits/c4807baf84afb7ed2e69b08e985809eab48bec4b
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/testing/matrix.nix     | 21 +++++++++++++++------
- nixos/tests/make-test-python.nix |  3 ++-
- 2 files changed, 17 insertions(+), 7 deletions(-)
+ nixos/lib/testing/matrix.nix | 57 +++++++++++++++++++++++-------------
+ nixos/lib/testing/params.nix |  2 +-
+ nixos/tests/avahi.nix        |  4 +--
+ nixos/tests/cassandra.nix    |  8 ++---
+ nixos/tests/hostname.nix     |  4 +--
+ nixos/tests/networking.nix   | 45 ++++++++++++++--------------
+ 6 files changed, 68 insertions(+), 52 deletions(-)
 
 diff --git a/nixos/lib/testing/matrix.nix b/nixos/lib/testing/matrix.nix
-index 2b9ab1c7aa1e..0aa8c71a8143 100644
+index 0aa8c71a8143..2d8daba999cb 100644
 --- a/nixos/lib/testing/matrix.nix
 +++ b/nixos/lib/testing/matrix.nix
-@@ -1,6 +1,6 @@
- { config, lib, options, extendModules, moduleType, ... }:
- let
--  inherit (lib) mkOption types;
-+  inherit (lib) mkOption optionalAttrs types;
+@@ -6,15 +6,7 @@ let
  
-   extendModule = module: extendModules { modules = [ module ]; };
+   extend = module: (extendModule module).config.result;
  
-@@ -115,6 +115,15 @@ in
-       '';
-       type = types.raw;
+-  inMatrixModule = choiceName:
+-    {
+-      config = {
+-        _matrixAttrsDone.${choiceName} = { };
+-        _matrixRoot = false;
+-      };
+-    };
+-
+-  choice = choice@{ name, ... }: {
++  decisionModule = decision@{ name, ... }: {
+     options = {
+       after = mkOption {
+         description = ''
+@@ -62,15 +54,40 @@ let
+         '';
+       };
+       value = mkOption {
+-        type = types.lazyAttrsOf (extendModules { modules = [ (inMatrixModule choice.name) ]; attrArgName = choice.name; }).type;
++        type = types.lazyAttrsOf (types.submodule (choiceModule decision.name extendModules));
+       };
      };
-+    minimalResult = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Whether to remove utilities like `extend` from the result.
+   };
 +
-+        We remove these when run on Hydra.
-+      '';
++  choiceModule = decisionName: extendModules: { name, ... }: {
++    options = {
++      module = mkOption {
++        description = ''
++          The effects of making a choice. You can specify any test-level option here.
++
++          NixOS-level options can be specified in the {option}`nodes.<name>` and {option}`defaults` sub-options.
++        '';
++        example = { defaults.services.foo.backend = "xyz"; };
++        type = (extendModules { modules = [ (inMatrixModule decisionName name) ]; }).type;
++        default = { };
++      };
 +    };
-     _matrixRoot = mkOption {
++  };
++
++  inMatrixModule = decisionName: choiceName:
++    {
++      config = {
++        _module.args.${decisionName} = choiceName;
++        matrixDecisionsMade.${decisionName} = choiceName;
++        matrixIsRoot = false;
++      };
++    };
++
+ in
+ {
+   options = {
+     matrix = mkOption {
+-      type = types.lazyAttrsOf (types.submodule choice);
++      type = types.lazyAttrsOf (types.submodule decisionModule);
+       description = ''
+         Wake up, Neo...
+ 
+@@ -79,7 +96,7 @@ in
+         You define
+ 
+         ```nix
+-          matrix.pill.value.blue = { config, ... }: {
++          matrix.pill.value.blue.module = { config, ... }: {
+             defaults.networking.domain = "bed.home.lan";
+           };
+         ```
+@@ -89,7 +106,7 @@ in
+         You define
+ 
+         ```nix
+-          matrix.pill.value.red = { config, ... }: {
++          matrix.pill.value.red.module = { config, ... }: {
+             defaults.networking.domain = "wonderland.example.com";
+           };
+         ```
+@@ -102,8 +119,8 @@ in
+       '';
+       default = { };
+     };
+-    _matrixAttrsDone = mkOption {
+-      type = types.attrsOf (types.enum [{ }]);
++    matrixDecisionsMade = mkOption {
++      type = types.attrsOf types.str;
+       default = { };
+     };
+     result = mkOption {
+@@ -124,14 +141,14 @@ in
+         We remove these when run on Hydra.
+       '';
+     };
+-    _matrixRoot = mkOption {
++    matrixIsRoot = mkOption {
        default = true;
        internal = true;
-@@ -186,13 +195,13 @@ in
-             system
-             type
-             ;
--
--          inherit extend;
--        } // config.passthru
-+        }
-+        // optionalAttrs (!config.minimalResult) { inherit extend; }
-+        // config.passthru
+     };
+   };
+   config = {
+     _module.args =
+-      if config._matrixRoot then
++      if config.matrixIsRoot then
+         lib.mapAttrs
+           (k: _: lib.mkOptionDefault (throw ''
+             Test matrix module parameter `${k}` has not been decided yet.
+@@ -145,7 +162,7 @@ in
+             by adding the module parameter to the submodule definition itself.
+             For example:
+ 
+-                matrix.foo.value.bar = { config, lib, ${k}, ... }: {
++                matrix.foo.value.bar.module = { config, lib, ${k}, ... }: {
+                   xyz = f ${k};
+                 }
+ 
+@@ -159,7 +176,7 @@ in
+ 
+     result =
+       let
+-        choicesRemaining = lib.filterAttrs (choice: v: ! config._matrixAttrsDone?${choice}) config.matrix;
++        choicesRemaining = lib.filterAttrs (choice: v: ! config.matrixDecisionsMade?${choice}) config.matrix;
+         isBefore = a: b:
+           if lib.elem a.name b.value.after
+           then true
+@@ -201,7 +218,7 @@ in
        else
          lib.recurseIntoAttrs (
--          { inherit extend; } //
--          lib.mapAttrs' (k: v: lib.nameValuePair "${nextChoice}-${k}" v.result) config.matrix.${nextChoice}.value
-+          optionalAttrs (!config.minimalResult) { inherit extend; }
-+          // lib.mapAttrs' (k: v: lib.nameValuePair "${nextChoice}-${k}" v.result) config.matrix.${nextChoice}.value
+           optionalAttrs (!config.minimalResult) { inherit extend; }
+-          // lib.mapAttrs' (k: v: lib.nameValuePair "${nextChoice}-${k}" v.result) config.matrix.${nextChoice}.value
++          // lib.mapAttrs' (k: v: lib.nameValuePair "${nextChoice}-${k}" v.module.result) config.matrix.${nextChoice}.value
          );
    };
  }
-diff --git a/nixos/tests/make-test-python.nix b/nixos/tests/make-test-python.nix
-index 28569f1d2955..7281b29b24f5 100644
---- a/nixos/tests/make-test-python.nix
-+++ b/nixos/tests/make-test-python.nix
-@@ -1,9 +1,10 @@
- f: {
-   system ? builtins.currentSystem,
-   pkgs ? import ../.. { inherit system; config = {}; overlays = []; },
-+  hydra ? false,
-   ...
- } @ args:
+diff --git a/nixos/lib/testing/params.nix b/nixos/lib/testing/params.nix
+index 8d4c4fa34168..896c747b0da7 100644
+--- a/nixos/lib/testing/params.nix
++++ b/nixos/lib/testing/params.nix
+@@ -7,7 +7,7 @@ in
+     params = mkOption {
+       description = ''
+         A namespace for ad-hoc definitions that you can override in options
+-        such as `interactive` and `matrix.<choice>.values.<name>`.
++        such as `interactive` and `matrix.<choice>.values.<name>.module`.
  
--with import ../lib/testing-python.nix { inherit system pkgs; };
-+with import ../lib/testing-python.nix { inherit system pkgs hydra; };
+         These definitions are available in the `params` module argument.
+       '';
+diff --git a/nixos/tests/avahi.nix b/nixos/tests/avahi.nix
+index 6caea3b3323d..5de173fa05d6 100644
+--- a/nixos/tests/avahi.nix
++++ b/nixos/tests/avahi.nix
+@@ -6,8 +6,8 @@
+     maintainers = [ eelco ];
+   };
  
- makeTest (if pkgs.lib.isFunction f then f (args // { inherit pkgs; inherit (pkgs) lib; }) else f)
+-  matrix.variation.value.plain = { };
+-  matrix.variation.value.networkd = {
++  matrix.variation.value.plain.module = { };
++  matrix.variation.value.networkd.module = {
+     defaults.networking = {
+       useNetworkd = true;
+       useDHCP = false;
+diff --git a/nixos/tests/cassandra.nix b/nixos/tests/cassandra.nix
+index 94cfa508c0a0..461463e7d551 100644
+--- a/nixos/tests/cassandra.nix
++++ b/nixos/tests/cassandra.nix
+@@ -49,10 +49,10 @@ in
+   };
+ 
+   matrix.version.value = {
+-    cassandra_2_1 = { params.testPackage = pkgs.cassandra_2_1; };
+-    cassandra_2_2 = { params.testPackage = pkgs.cassandra_2_2; };
+-    cassandra_3_0 = { params.testPackage = pkgs.cassandra_3_0; };
+-    cassandra_3_11 = { params.testPackage = pkgs.cassandra_3_11; };
++    cassandra_2_1.module = { params.testPackage = pkgs.cassandra_2_1; };
++    cassandra_2_2.module = { params.testPackage = pkgs.cassandra_2_2; };
++    cassandra_3_0.module = { params.testPackage = pkgs.cassandra_3_0; };
++    cassandra_3_11.module = { params.testPackage = pkgs.cassandra_3_11; };
+   };
+ 
+   defaults = {
+diff --git a/nixos/tests/hostname.nix b/nixos/tests/hostname.nix
+index 8c2ae9ae64cd..3727c01e6f44 100644
+--- a/nixos/tests/hostname.nix
++++ b/nixos/tests/hostname.nix
+@@ -18,8 +18,8 @@ in
+ 
+   name = "hostname-${fqdn}";
+ 
+-  matrix.domain.value.explicit.params.domain = "adomain";
+-  matrix.domain.value.implicit.params.domain = null;
++  matrix.domain.value.explicit.module.params.domain = "adomain";
++  matrix.domain.value.implicit.module.params.domain = null;
+ 
+   nodes.machine = { lib, pkgs, ... }: {
+     networking.hostName = hostName;
+diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
+index ae7e727f3910..930f6cfa972f 100644
+--- a/nixos/tests/networking.nix
++++ b/nixos/tests/networking.nix
+@@ -71,14 +71,14 @@ in {
+   defaults.networking.useNetworkd = lib.mkForce networkd;
+   name = "networking-${testcase}-${implementation}";
+ 
+-  matrix.implementation.value.networkd = { ... }: {
++  matrix.implementation.value.networkd.module = { ... }: {
+     _module.args.networkd = true;
+   };
+-  matrix.implementation.value.scripted = { ... }: {
++  matrix.implementation.value.scripted.module = { ... }: {
+     _module.args.networkd = false;
+   };
+   matrix.testcase.value = {
+-    loopback = {
++    loopback.module = {
+       nodes.client = { pkgs, ... }: {
+         networking.useDHCP = false;
+       };
+@@ -90,7 +90,7 @@ in {
+         assert "inet6 ::1/128" in loopback_addresses
+       '';
+     };
+-    static = {
++    static.module = {
+       nodes.router = router;
+       nodes.client = { pkgs, ... }: {
+         virtualisation.vlans = [ 1 2 ];
+@@ -143,7 +143,7 @@ in {
+               client.wait_until_succeeds("ping -c 1 fd00:1234:5678:3::1")
+         '';
+     };
+-    routeType = {
++    routeType.module = {
+       nodes.client = { pkgs, ... }: {
+         networking = {
+           useDHCP = false;
+@@ -160,7 +160,7 @@ in {
+         client.succeed("ip -4 route list table local | grep 'local 192.168.1.127'")
+       '';
+     };
+-    dhcpDefault = {
++    dhcpDefault.module = {
+       nodes.router = router;
+       nodes.client = { lib, ... }: {
+         # Disable test driver default config
+@@ -178,7 +178,7 @@ in {
+         client.succeed("ping -c 1 192.168.1.2")
+       '';
+     };
+-    dhcpSimple = {
++    dhcpSimple.module = {
+       nodes.router = router;
+       nodes.client = { pkgs, ... }: {
+         virtualisation.vlans = [ 1 2 ];
+@@ -232,7 +232,7 @@ in {
+               router.wait_until_succeeds("ping -c 1 fd00:1234:5678:2::2")
+         '';
+     };
+-    dhcpOneIf = {
++    dhcpOneIf.module = {
+       nodes.router = router;
+       nodes.client = { pkgs, ... }: {
+         virtualisation.vlans = [ 1 2 ];
+@@ -275,7 +275,7 @@ in {
+               router.fail("ping -c 1 192.168.2.2")
+         '';
+     };
+-    bond = let
++    bond.module = let
+       node = address: { pkgs, ... }: {
+         virtualisation.vlans = [ 1 2 ];
+         networking = {
+@@ -313,7 +313,7 @@ in {
+                   client.succeed('grep -q "Bonding Mode: IEEE 802.3ad Dynamic link aggregation" /proc/net/bonding/bond0')
+         '';
+     };
+-    bridge = let
++    bridge.module = let
+       node = { address, vlan }: { pkgs, ... }: {
+         virtualisation.vlans = [ vlan ];
+         networking = {
+@@ -358,7 +358,7 @@ in {
+               router.wait_until_succeeds("ping -c 1 192.168.1.3")
+         '';
+     };
+-    macvlan = {
++    macvlan.module = {
+       nodes.router = router;
+       nodes.client = { pkgs, ... }: {
+         environment.systemPackages = [ pkgs.iptables ]; # to debug firewall rules
+@@ -412,7 +412,7 @@ in {
+               router.wait_until_succeeds("ping -c 1 192.168.1.3")
+         '';
+     };
+-    fou = {
++    fou.module = {
+       nodes.machine = { ... }: {
+         virtualisation.vlans = [ 1 ];
+         networking = {
+@@ -456,7 +456,7 @@ in {
+           } in fous, "fou4 exists"
+         '';
+     };
+-    sit = let
++    sit.module = let
+       node = { address4, remote, address6 }: { pkgs, ... }: {
+         virtualisation.vlans = [ 1 ];
+         networking = {
+@@ -517,7 +517,7 @@ in {
+               client2.wait_until_succeeds("ping -c 1 fc00::2")
+         '';
+     };
+-    gre = let
++    gre.module = let
+       node = { pkgs, ... }: {
+         networking = {
+           useDHCP = false;
+@@ -627,7 +627,7 @@ in {
+               assert links[0]['linkinfo']['info_data']['ttl'] == 255, "ttl not set for gre6Tunnel"
+         '';
+     };
+-    vlan = let
++    vlan.module = let
+       node = address: { pkgs, ... }: {
+         #virtualisation.vlans = [ 1 ];
+         networking = {
+@@ -658,7 +658,7 @@ in {
+               client2.succeed("ip addr show dev vlan >&2")
+         '';
+     };
+-    vlan-ping = let
++    vlan-ping.module = let
+         baseIP = number: "10.10.10.${number}";
+         vlanIP = number: "10.1.1.${number}";
+         baseInterface = "eth1";
+@@ -678,7 +678,6 @@ in {
+         clientNodeNum = "2";
+ 
+     in {
+-      name = "vlan-ping";
+       nodes.server = node serverNodeNum;
+       nodes.client = node clientNodeNum;
+       testScript = { ... }:
+@@ -698,7 +697,7 @@ in {
+               server.succeed("ping -I ${vlanInterface} -c 1 ${vlanIP clientNodeNum}")
+         '';
+     };
+-    virtual = {
++    virtual.module = {
+       nodes.machine = {
+         networking.useDHCP = false;
+         networking.interfaces.tap0 = {
+@@ -756,7 +755,7 @@ in {
+             ), "Some virtual interface has not been properly cleaned:\n{}".format(residue)
+       '';
+     };
+-    privacy = {
++    privacy.module = {
+       nodes.router = { ... }: {
+         virtualisation.vlans = [ 1 ];
+         boot.kernel.sysctl."net.ipv6.conf.all.forwarding" = true;
+@@ -836,7 +835,7 @@ in {
+               )
+         '';
+     };
+-    routes = {
++    routes.module = {
+       nodes.machine = {
+         networking.useDHCP = false;
+         networking.interfaces.eth0 = {
+@@ -915,7 +914,7 @@ in {
+             ), "The IPv6 routing table has not been properly cleaned:\n{}".format(ipv6Residue)
+       '';
+     };
+-    rename = {
++    rename.module = {
+       nodes.machine = { pkgs, ... }: {
+         virtualisation.vlans = [ 1 ];
+         networking = {
+@@ -940,7 +939,7 @@ in {
+       nodes = { };
+     # even with disabled networkd, systemd.network.links should work
+     # (as it's handled by udev, not networkd)
+-    link = {
++    link.module = {
+       nodes.client = { pkgs, ... }: {
+         virtualisation.vlans = [ 1 ];
+         networking = {
+@@ -961,7 +960,7 @@ in {
+         assert "mtu 1442" in client.succeed("ip l show dev foo")
+       '';
+     };
+-    wlanInterface = let
++    wlanInterface.module = let
+       testMac = "06:00:00:00:02:00";
+     in {
+       nodes.machine = { pkgs, ... }: {
