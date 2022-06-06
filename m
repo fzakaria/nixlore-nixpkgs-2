@@ -1,19 +1,20 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wfdb: init at 10.6.2
-Date: Mon, 06 Jun 2022 00:58:43 +0000
-Message-ID: <176334.r996065463@nixpkgs.nixlore.dev>
-In-Reply-To: <176334@nixpkgs.nixlore.dev>
-References: <176334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] libadwaita: 1.1.1 -> 1.1.2
+Date: Mon, 06 Jun 2022 01:02:15 +0000
+Message-ID: <176490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176334#pullrequestreview-996065463
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176490
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 176334` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.05`, triggered by a label in #175790.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- wfdb
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176490
+base-commit: b5243a0c099cecfa284065ff7076c6ce5ffb8d93
