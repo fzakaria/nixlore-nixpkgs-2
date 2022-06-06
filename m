@@ -1,34 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] remctl: init at 3.17
-Date: Wed, 11 May 2022 15:09:23 +0000
-Message-ID: <110336.rc870438918@nixpkgs.nixlore.dev>
-In-Reply-To: <110336.patch.f334e1e3bdc7@nixpkgs.nixlore.dev>
-References: <110336@nixpkgs.nixlore.dev> <110336.patch.f334e1e3bdc7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: add cgit sub-service (v2)
+Date: Mon, 06 Jun 2022 10:29:35 +0000
+Message-ID: <110270.c1147300318@nixpkgs.nixlore.dev>
+In-Reply-To: <110270@nixpkgs.nixlore.dev>
+References: <110270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110336#discussion_r870438918
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110270#issuecomment-1147300318
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/remctl/default.nix b/pkgs/development/python-modules/remctl/default.nix
-> @@ -0,0 +1,15 @@
-> [...]
-> +  inherit (remctl) pname version meta;
-> +  src = remctl.pythonsrc;
-> +  postPatch = ''
-> +    sed -i '/install_requires/d' setup.py
-> +  '';
-> +  buildInputs = [ remctl ];
-> +  checkInputs = [ pytestCheckHook ];
-> +  patches = [
-
-```suggestion
-
-  buildInputs = [ remctl ];
-
-  checkInputs = [ pytestCheckHook ];
-
-  patches = [
-```
+I added a location prefix to #167319 and move to options to `services.nginx.virtualHost.….cgit` as well. #167319 should now do everything this PR does as well as git clone over http and proper settings order in cgitrc.
