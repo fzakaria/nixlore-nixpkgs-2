@@ -1,33 +1,25 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/kdeconnect: remove alias from default package
-Date: Mon, 06 Jun 2022 16:22:37 +0000
-Message-ID: <176574.patch.cd84ff3d3852@nixpkgs.nixlore.dev>
-In-Reply-To: <176574@nixpkgs.nixlore.dev>
-References: <176574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: create home directory for the pipewire user when running systemwide
+Date: Mon, 06 Jun 2022 16:28:24 +0000
+Message-ID: <176561.rc890324743@nixpkgs.nixlore.dev>
+In-Reply-To: <176561.patch.955d1a6dde98@nixpkgs.nixlore.dev>
+References: <176561@nixpkgs.nixlore.dev> <176561.patch.955d1a6dde98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176574/commits/cd84ff3d38526e38a9ed1822f3c48dff540795ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176561#discussion_r890324743
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/kdeconnect.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/desktops/pipewire/pipewire.nix b/nixos/modules/services/desktops/pipewire/pipewire.nix
+> @@ -251,6 +251,8 @@ in {
+>          ] ++ lib.optional config.security.rtkit.enable "rtkit";
+>          description = "Pipewire system service user";
+>          isSystemUser = true;
+> +        home = "/var/lib/pipewire";
+> +        createHome = true;
 
-diff --git a/nixos/modules/programs/kdeconnect.nix b/nixos/modules/programs/kdeconnect.nix
-index df698e84dd70..10d6e18a3d14 100644
---- a/nixos/modules/programs/kdeconnect.nix
-+++ b/nixos/modules/programs/kdeconnect.nix
-@@ -12,8 +12,8 @@ with lib;
-       implementation if you use Gnome.
-     '';
-     package = mkOption {
--      default = pkgs.kdeconnect;
--      defaultText = literalExpression "pkgs.kdeconnect";
-+      default = pkgs.plasma5Packages.kdeconnect-kde;
-+      defaultText = literalExpression "pkgs.plasma5Packages.kdeconnect-kde";
-       type = types.package;
-       example = literalExpression "pkgs.gnomeExtensions.gsconnect";
-       description = ''
+We should set homeMode.
+
+Isn't it enough to create this directory with systemds StateDirectory.
