@@ -1,24 +1,21 @@
-From: "alemswaj" <alemswaj@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Hamsket
-Date: Mon, 06 Jun 2022 09:11:52 +0000
-Message-ID: <176526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lispPackages: update to Quicklisp 2022-02-20
+Date: Mon, 06 Jun 2022 09:19:08 +0000
+Message-ID: <176413.c1147240197@nixpkgs.nixlore.dev>
+In-Reply-To: <176413@nixpkgs.nixlore.dev>
+References: <176413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176526
-X-GitHub-Login: alemswaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176413#issuecomment-1147240197
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Free and Open Source messaging and emailing app that combines common web applications into one. 
-It is fork/successor to Rambox community edition. Since Rambox went closed source this could be useful.
+> @lukego Does cl-interpol still build after update?
 
-**Metadata**
+It does for me, yes.
 
-* homepage URL: https://github.com/TheGoddessInari/hamsket
-* source URL: https://github.com/TheGoddessInari/hamsket/releases
-* license: gpl3+
-* platforms: linux
+But the question highlights that we really need a systematic way to test for breakages. Have people already looked into this?
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/176526
+I believe that Quicklisp itself tests by separately loading each package in a fresh image. I suppose that we could do that in a shell loop over the packages that we include? But it might be nicer to make a derivation of it.
