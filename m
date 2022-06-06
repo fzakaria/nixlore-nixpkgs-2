@@ -1,71 +1,41 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] xdgmenumaker: 1.5 -> 1.6
-Date: Mon, 06 Jun 2022 15:59:30 +0000
-Message-ID: <176568.patch.2a4b80a24d79@nixpkgs.nixlore.dev>
-In-Reply-To: <176568@nixpkgs.nixlore.dev>
-References: <176568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] appflowy: 0.0.3 -> 0.0.4
+Date: Mon, 06 Jun 2022 16:00:27 +0000
+Message-ID: <176569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176568/commits/2a4b80a24d79cdfb0ad12986f5f0b7c18bd650b7
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176569
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/xdgmenumaker/default.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/xdgmenumaker/default.nix b/pkgs/applications/misc/xdgmenumaker/default.nix
-index 2028ca1c78e8..357fa7f59648 100644
---- a/pkgs/applications/misc/xdgmenumaker/default.nix
-+++ b/pkgs/applications/misc/xdgmenumaker/default.nix
-@@ -1,7 +1,9 @@
- { lib
- , fetchFromGitHub
--, glib
-+, atk
-+, gdk-pixbuf
- , gobject-introspection
-+, pango
- , python3Packages
- , txt2tags
- , wrapGAppsHook
-@@ -10,13 +12,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "xdgmenumaker";
--  version = "1.5";
-+  version = "1.6";
- 
-   src = fetchFromGitHub {
-     owner = "gapan";
-     repo = pname;
-     rev = version;
--    sha256 = "1vrsp5c1ah7p4dpwd6aqvinpwzd8crdimvyyr3lbm3c6cwpyjmif";
-+    sha256 = "Q38m8YrvkkTCY2dByvPj+Ee1DMSUbWvwSDI0kW182bU=";
-   };
- 
-   format = "other";
-@@ -32,7 +34,9 @@ python3Packages.buildPythonApplication rec {
-   ];
- 
-   buildInputs = [
--    glib
-+    atk
-+    gdk-pixbuf
-+    pango
-   ];
- 
-   pythonPath = with python3Packages; [
-@@ -44,10 +48,6 @@ python3Packages.buildPythonApplication rec {
-     "PREFIX=${placeholder "out"}"
-   ];
- 
--  installFlags = [
--    "DESTDIR="
--  ];
--
-   preFixup = ''
-     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-   '';
+Update appflowy to the latest version
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176569
+base-commit: 9b345bc7fab742af8e7f193fc9198f114e86fff1
