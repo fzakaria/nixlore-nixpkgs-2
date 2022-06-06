@@ -1,50 +1,41 @@
-From: "Ian M. Jones" <ian@ianmjones.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] juju: 2.9.27 -> 2.9.31
-Date: Mon, 06 Jun 2022 21:01:42 +0000
-Message-ID: <176628.patch.c53840067c48@nixpkgs.nixlore.dev>
-In-Reply-To: <176628@nixpkgs.nixlore.dev>
-References: <176628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: 15.0.1 -> 15.0.2
+Date: Mon, 06 Jun 2022 21:04:27 +0000
+Message-ID: <176629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176628/commits/c53840067c489898bf34229924de5f0350bd7eee
-X-GitHub-Login: ianmjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176629
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/juju/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/juju/default.nix b/pkgs/applications/networking/juju/default.nix
-index b22cea57987c..ef7b33061dc9 100644
---- a/pkgs/applications/networking/juju/default.nix
-+++ b/pkgs/applications/networking/juju/default.nix
-@@ -2,20 +2,24 @@
- 
- buildGoModule rec {
-   pname = "juju";
--  version = "2.9.27";
-+  version = "2.9.31";
- 
-   src = fetchFromGitHub {
-     owner = "juju";
-     repo = "juju";
-     rev = "juju-${version}";
--    sha256 = "sha256-4G+veQkPY6n/uRMsBWQgig/6IDc0Y2nXDpMUyC1ShF4=";
-+    sha256 = "sha256-vRe7H7wtZUTsAJa6QVP+BTDDkJsfgIlBVpGcvtU1e0g=";
-   };
- 
--  vendorSha256 = "sha256-Ieaf+Qp/7/6nv2ftHY3pbtOg+t7dYAuMv4BvhRaAZ9E=";
-+  vendorSha256 = "sha256-Tx5RazLrNZ5GMRu4/jKhuNN7m1mQw4V7TBcIed/Gssg=";
- 
-   # Disable tests because it attempts to use a mongodb instance
-   doCheck = false;
- 
-+  subPackages = [
-+    "cmd/juju"
-+  ];
-+
-   meta = with lib; {
-     description = "Open source modelling tool for operating software in the cloud";
-     homepage = "https://juju.is";
+###### Description of changes
+https://about.gitlab.com/releases/2022/06/06/gitlab-15-0-2-released/
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176629
+base-commit: 0eaa72390bacff63a6d2b8f22aeb288a83e53b1f
