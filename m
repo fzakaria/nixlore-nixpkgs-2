@@ -1,24 +1,15 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] sdrangel: 6.18.1 -> 6.20.3
-Date: Mon, 06 Jun 2022 20:46:17 +0000
-Message-ID: <169078.c1147908430@nixpkgs.nixlore.dev>
-In-Reply-To: <169078@nixpkgs.nixlore.dev>
-References: <169078@nixpkgs.nixlore.dev>
+Subject: Re: git 2.35.2 breaks nixos-rebuild with flake repo owned by non-root user
+Date: Mon, 06 Jun 2022 23:06:16 +0000
+Message-ID: <169193.c1148017846@nixpkgs.nixlore.dev>
+In-Reply-To: <169193@nixpkgs.nixlore.dev>
+References: <169193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169078#issuecomment-1147908430
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169193#issuecomment-1148017846
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 169078` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- aptdec
-- dab_lib
-- dsdcc
-- libmirisdr-4
-- sdrangel
-- sgp4
+with upgrade to nix 2.9.0, this is started happening to me again
