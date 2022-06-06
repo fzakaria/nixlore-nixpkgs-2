@@ -1,22 +1,29 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whalebird: 4.5.4 -> 4.6.0, add aarch64 support
-Date: Mon, 06 Jun 2022 02:58:33 +0000
-Message-ID: <176476.rc889789895@nixpkgs.nixlore.dev>
-In-Reply-To: <176476.patch.b5ad148a637e@nixpkgs.nixlore.dev>
-References: <176476@nixpkgs.nixlore.dev> <176476.patch.b5ad148a637e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jpegexiforient: fix cross-compilation
+Date: Mon, 06 Jun 2022 02:59:29 +0000
+Message-ID: <176494.r996102302@nixpkgs.nixlore.dev>
+In-Reply-To: <176494@nixpkgs.nixlore.dev>
+References: <176494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176476#discussion_r889789895
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176494#pullrequestreview-996102302
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/whalebird/default.nix b/pkgs/applications/misc/whalebird/default.nix
-> @@ -22,7 +40,10 @@ stdenv.mkDerivation rec {
->    dontConfigure = true;
+Approved.
 
-```suggestion
-```
+Result of `nixpkgs-review pr 176494` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please remove this line. It shouldn't bring any problems.
+  7 packages built:
+
+- deco
+- feh
+- jpegexiforient
+- multilockscreen
+- python310Packages.pywal
+- pywal (python39Packages.pywal)
+- wpgtk
+
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
