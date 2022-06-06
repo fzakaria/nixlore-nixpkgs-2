@@ -1,45 +1,87 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/printing: Add openFirewall option
-Date: Mon, 06 Jun 2022 11:02:48 +0000
-Message-ID: <176539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/printing: Add openFirewall option
+Date: Mon, 06 Jun 2022 11:02:49 +0000
+Message-ID: <176539.patch.373bfdaa1315@nixpkgs.nixlore.dev>
+In-Reply-To: <176539@nixpkgs.nixlore.dev>
+References: <176539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176539/commits/373bfdaa1315e29118ab54843702e55a46ba6b63
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add
-```
-services.printing.openFirewall = true;
-```
-option to open TCP ports specified in `printing.listenAdddresses` required for network printer sharing.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176539
-base-commit: f743f021fccbccac6dbf38d3f6700002d839a3d4
+ nixos/modules/services/printing/cupsd.nix | 23 +++++++++++++++++++++++
+ nixos/tests/printing.nix                  |  2 +-
+ 2 files changed, 24 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
+index 279b26bb8957..25367f8e61d4 100644
+--- a/nixos/modules/services/printing/cupsd.nix
++++ b/nixos/modules/services/printing/cupsd.nix
+@@ -108,6 +108,13 @@ let
+   containsGutenprint = pkgs: length (filterGutenprint pkgs) > 0;
+   getGutenprint = pkgs: head (filterGutenprint pkgs);
+ 
++  parsePorts = addresses: let
++    splitAddress = addr: lib.strings.splitString ":" addr;
++    extractPort = addr: builtins.elemAt (builtins.tail (splitAddress addr)) 0;
++    toInt = str: lib.strings.toInt str;
++  in
++    builtins.map (address: toInt (extractPort address)) addresses;
++
+ in
+ 
+ {
+@@ -172,6 +179,15 @@ in
+         '';
+       };
+ 
++      openFirewall = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to open the firewall for TCP/UDP ports specified in
++          listenAdrresses option.
++        '';
++      };
++
+       bindirCmds = mkOption {
+         type = types.lines;
+         internal = true;
+@@ -463,6 +479,13 @@ in
+ 
+     security.pam.services.cups = {};
+ 
++    networking.firewall = let
++      listenPorts = parsePorts cfg.listenAddresses;
++    in mkIf cfg.openFirewall {
++      allowedTCPPorts = listenPorts;
++      allowedUDPPorts = listenPorts;
++    };
++
+   };
+ 
+   meta.maintainers = with lib.maintainers; [ matthewbauer ];
+diff --git a/nixos/tests/printing.nix b/nixos/tests/printing.nix
+index 7df042e72e90..29c5d810f215 100644
+--- a/nixos/tests/printing.nix
++++ b/nixos/tests/printing.nix
+@@ -19,6 +19,7 @@ import ./make-test-python.nix (
+       startWhenNeeded = socket;
+       listenAddresses = [ "*:631" ];
+       defaultShared = true;
++      openFirewall = true;
+       extraConf = ''
+         <Location />
+           Order allow,deny
+@@ -26,7 +27,6 @@ import ./make-test-python.nix (
+         </Location>
+       '';
+     };
+-    networking.firewall.allowedTCPPorts = [ 631 ];
+     # Add a HP Deskjet printer connected via USB to the server.
+     hardware.printers.ensurePrinters = [{
+       name = "DeskjetLocal";
