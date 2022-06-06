@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim: Generate per-plugin config in different languages
-Date: Mon, 06 Jun 2022 20:40:38 +0000
-Message-ID: <170533.c1147903642@nixpkgs.nixlore.dev>
-In-Reply-To: <170533@nixpkgs.nixlore.dev>
-References: <170533@nixpkgs.nixlore.dev>
+Subject: Re: keycloak: CRC errors on keycloak 17.0.1
+Date: Mon, 06 Jun 2022 22:33:25 +0000
+Message-ID: <170539.c1148000536@nixpkgs.nixlore.dev>
+In-Reply-To: <170539@nixpkgs.nixlore.dev>
+References: <170539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170533#issuecomment-1147903642
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170539#issuecomment-1148000536
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nix2vim-prerelease/18980/4
+I'm not able to reproduce this in `nixos-unstable`, but it looks like this issue was/is caused by https://github.com/madler/zlib/issues/618 and could be fixed by https://github.com/madler/zlib/commit/ec3df00224d4b396e2ac6586ab5d25f673caa4c2. Are you still experiencing this? If so, we should try pulling in the patch.
