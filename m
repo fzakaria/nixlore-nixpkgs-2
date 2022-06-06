@@ -1,39 +1,26 @@
-From: "fortuneteller2k" <lythe1107@gmail.com>
+From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.rtl8814au: 2022-02-21 -> 2022-05-23
-Date: Mon, 06 Jun 2022 06:15:16 +0000
-Message-ID: <176510.patch.8b5fb4ef2c9c@nixpkgs.nixlore.dev>
-In-Reply-To: <176510@nixpkgs.nixlore.dev>
-References: <176510@nixpkgs.nixlore.dev>
+Subject: Re: gnucash: Getting quotes is broken in 22.05
+Date: Mon, 06 Jun 2022 06:15:26 +0000
+Message-ID: <176230.c1147086933@nixpkgs.nixlore.dev>
+In-Reply-To: <176230@nixpkgs.nixlore.dev>
+References: <176230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176510/commits/8b5fb4ef2c9cd3601b08f64083762d1b15a47ae7
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176230#issuecomment-1147086933
+X-GitHub-Login: StephenWithPH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/rtl8814au/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I can reproduce this on my machine from nixpkgs/master, so it's not a 22.05 problem.
 
-diff --git a/pkgs/os-specific/linux/rtl8814au/default.nix b/pkgs/os-specific/linux/rtl8814au/default.nix
-index dce8733c0cca..d0df8a732ea6 100644
---- a/pkgs/os-specific/linux/rtl8814au/default.nix
-+++ b/pkgs/os-specific/linux/rtl8814au/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation {
-   pname = "rtl8814au";
--  version = "${kernel.version}-unstable-2022-02-21";
-+  version = "${kernel.version}-unstable-2022-05-23";
- 
-   src = fetchFromGitHub {
-     owner = "morrownr";
-     repo = "8814au";
--    rev = "a538e3878c4b7b0b012f2d2fe7804390caaebd90";
--    sha256 = "sha256-xBGbcy/WonFrNflMlFCD/JQOFKhPrv0J3j2XcXWc6hk=";
-+    rev = "687f05c73e22dc14d5f24f2bb92f2ecac3cc71d5";
-+    sha256 = "sha256-Yf+DcghbclHKckskqBAu1crGf2a4f/X947nlNGG09iM=";
-   };
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
+```
+$ nixos-version 
+20.03.3330.1db42b7fe38 (Markhor)
+
+$ nix-channel --list
+nixpkgs https://nixos.org/channels/nixos-21.11
+unstable https://nixos.org/channels/nixpkgs-unstable
+```
+
+Interestingly, when I backport GnuCash's derivation from nixpkgs/master back to a known-good commit (7b74a76d9b8d6dfc097a6578e3f3999392d7cfad), things appear ok. I'll continue digging.
