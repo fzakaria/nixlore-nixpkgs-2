@@ -1,135 +1,178 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/35] lib/modules: Add attrArgName
-Date: Mon, 06 Jun 2022 14:17:00 +0000
-Message-ID: <176557.patch.b7f1b131225c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/35] nixos/testing/matrix: Add matrix choice to module args + format
+Date: Mon, 06 Jun 2022 14:17:01 +0000
+Message-ID: <176557.patch.e65670ec49d9@nixpkgs.nixlore.dev>
 In-Reply-To: <176557@nixpkgs.nixlore.dev>
 References: <176557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557/commits/b7f1b131225c6311c625abd261a8e779102a2295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557/commits/e65670ec49d9c8e24892dec11c1537a7e3db55be
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d06f5fa5e4b579639531445daa68b4ef1ae0ad7a)
 ---
- lib/modules.nix                               |  5 ++-
- lib/tests/modules.sh                          |  1 +
- .../nested-extendModules-with-name.nix        | 33 +++++++++++++++++++
- lib/types.nix                                 |  5 +--
- 4 files changed, 41 insertions(+), 3 deletions(-)
- create mode 100644 lib/tests/modules/nested-extendModules-with-name.nix
+ nixos/lib/testing/matrix.nix | 109 ++++++++++++++++++++++++-----------
+ 1 file changed, 75 insertions(+), 34 deletions(-)
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 5e6bee6aabe3..817b35895775 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -110,6 +110,7 @@ rec {
-                   args ? {}
-                 , # This would be remove in the future, Prefer _module.check option instead.
-                   check ? true
-+                , attrArgName ? "name"
-                 }:
-     let
-       withWarnings = x:
-@@ -330,15 +331,17 @@ rec {
-         modules ? [],
-         specialArgs ? {},
-         prefix ? [],
-+        attrArgName ? "name",
-         }:
-           evalModules (evalModulesArgs // {
-             modules = regularModules ++ modules;
-             specialArgs = evalModulesArgs.specialArgs or {} // specialArgs;
-             prefix = extendArgs.prefix or evalModulesArgs.prefix or [];
-+            inherit attrArgName;
-           });
+diff --git a/nixos/lib/testing/matrix.nix b/nixos/lib/testing/matrix.nix
+index 9b740e293fe1..2b9ab1c7aa1e 100644
+--- a/nixos/lib/testing/matrix.nix
++++ b/nixos/lib/testing/matrix.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, extendModules, ... }:
++{ config, lib, options, extendModules, moduleType, ... }:
+ let
+   inherit (lib) mkOption types;
  
-       type = lib.types.submoduleWith {
--        inherit modules specialArgs;
-+        inherit modules specialArgs attrArgName;
+@@ -6,11 +6,13 @@ let
+ 
+   extend = module: (extendModule module).config.result;
+ 
+-  inMatrixModule = choiceName: {
+-    config = {
+-      _matrixAttrsDone.${choiceName} = {};
++  inMatrixModule = choiceName:
++    {
++      config = {
++        _matrixAttrsDone.${choiceName} = { };
++        _matrixRoot = false;
++      };
+     };
+-  };
+ 
+   choice = choice@{ name, ... }: {
+     options = {
+@@ -32,7 +34,7 @@ let
+           ```
+         '';
+         type = types.listOf types.str;
+-        default = [];
++        default = [ ];
        };
+       enable = mkOption {
+         type = types.bool;
+@@ -60,7 +62,7 @@ let
+         '';
+       };
+       value = mkOption {
+-        type = types.lazyAttrsOf (extendModule (inMatrixModule choice.name)).type;
++        type = types.lazyAttrsOf (extendModules { modules = [ (inMatrixModule choice.name) ]; attrArgName = choice.name; }).type;
+       };
+     };
+   };
+@@ -98,37 +100,75 @@ in
  
-       result = withWarnings {
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index cde4da643937..f461bcfc5c67 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -351,6 +351,7 @@ checkConfigOutput 'ok' config.freeformItems.foo.bar ./adhoc-freeformType-survive
- # because of an `extendModules` bug, issue 168767.
- checkConfigOutput '^1$' config.sub.specialisation.value ./extendModules-168767-imports.nix
  
-+checkConfigOutput '^"foo=qux,bar=xyz"$' config.result ./nested-extendModules-with-name.nix
- # doRename works when `warnings` does not exist.
- checkConfigOutput '^1234$' config.c.d.e ./doRename-basic.nix
- # doRename adds a warning.
-diff --git a/lib/tests/modules/nested-extendModules-with-name.nix b/lib/tests/modules/nested-extendModules-with-name.nix
-new file mode 100644
-index 000000000000..2a7395804a4e
---- /dev/null
-+++ b/lib/tests/modules/nested-extendModules-with-name.nix
-@@ -0,0 +1,33 @@
-+{ config, extendModules, lib, ... }:
-+let
-+  inherit (lib) mkOption types;
-+  inherit (types) attrsOf submodule;
-+in
-+{
-+  options = {
-+    withKey = mkOption {
-+      type = attrsOf (
-+        submodule ({ name, ... }: {
-+          options.value = mkOption {
-+            type = attrsOf (
-+              (extendModules {
-+                attrArgName = name;
-+              }).type
-+            );
-+          };
-+        })
-+      );
+       '';
+-      default = {};
++      default = { };
+     };
+     _matrixAttrsDone = mkOption {
+-      type = types.attrsOf (types.enum [{}]);
+-      default = {};
++      type = types.attrsOf (types.enum [{ }]);
++      default = { };
+     };
+     result = mkOption {
++      description = ''
++        _Normally computed by the test framework._
++
++        The tests to be run in a single derivation, or nested attrsets
++        of derivations when `matrix` options are set.
++      '';
+       type = types.raw;
+     };
++    _matrixRoot = mkOption {
++      default = true;
++      internal = true;
 +    };
-+    res = mkOption {
-+      type = types.str;
-+    };
-+    result = mkOption {
-+      default = config.withKey.foo.value.qux.withKey.bar.value.xyz.res;
-+    };
-+  };
-+  config = {
-+    withKey.foo.value.qux.withKey.bar.value.xyz = { foo, bar, lib, config, ... }: {
-+      res = "foo=" + foo + ",bar=" + bar;
-+    };
-+  };
-+}
-diff --git a/lib/types.nix b/lib/types.nix
-index 666e6502d161..757c64c1512f 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -695,6 +695,7 @@ rec {
-       { modules
-       , specialArgs ? {}
-       , shorthandOnlyDefinesConfig ? false
-+      , attrArgName ? "name"
-       , description ? null
-       }@attrs:
-       let
-@@ -724,7 +725,7 @@ rec {
-             # &gt; and &lt; wouldn't be encoded correctly so the encoded values
-             # would be used, and use of `<` and `>` would break the XML document.
-             # It shouldn't cause an issue since this is cosmetic for the manual.
--            _module.args.name = lib.mkOptionDefault "‹name›";
-+            _module.args.${attrArgName} = lib.mkOptionDefault "‹name›";
-           }] ++ modules;
-         };
+   };
+   config = {
+-    result = let
+-      choicesRemaining = lib.filterAttrs (choice: v: ! config._matrixAttrsDone?${choice}) config.matrix;
+-      isBefore = a: b:
+-        if lib.elem a.name b.value.after
+-        then true
+-        else if lib.elem b.name a.value.after
+-        then false
+-        else a.name < b.name;
+-      sorted = lib.toposort isBefore (lib.mapAttrsToList lib.nameValuePair choicesRemaining);
+-      sortedList =
+-        if sorted ? cycle then
+-          throw "The matrix.<choice>.after relation contains a paradox of causality.\n\n> You see, there is only one constant, one universal, it is the only\n> real truth: causality. Action. Reaction. Cause and effect.\n      -- The Merovingian, Matrix Reloaded, Lilly and Lana Wachowski\n\nPlease break the cycle:\n${prettyCycle}"
+-        else sorted.result;
+-      prettyCycle =
+-        lib.concatMapStrings (x: "  ${x.name}     --after-->\n") (sorted.cycle)
+-         + "  ${(lib.head sorted.cycle).name}";
+-      sortedEnable = lib.filter (c: c.value.enable) sortedList;
+-      nextChoice = (lib.head sortedEnable).name;
+-    in
+-      if sortedEnable == []
++    _module.args =
++      if config._matrixRoot then
++        lib.mapAttrs
++          (k: _: lib.mkOptionDefault (throw ''
++            Test matrix module parameter `${k}` has not been decided yet.
++            This can happen when a matrix definition references a matrix-provided
++            module parameter before its value has been decided.
++
++            If you used it in a matrix.<name>.enable field, you may improve the
++            ordering of decision with matrix.<name>.after.
++
++            If you used it in a matrix.<name>.value submodule, you may reference it
++            by adding the module parameter to the submodule definition itself.
++            For example:
++
++                matrix.foo.value.bar = { config, lib, ${k}, ... }: {
++                  xyz = f ${k};
++                }
++
++            Alternatively, if `xyz` does not need to be within a `matrix` definition,
++            and it is not involved in `matrix` decision making, you can move it up
++            into the general module, so that it references the final parameters,
++            without taking them from a scope where they haven't been decided yet.
++          ''))
++          config.matrix
++      else { };
++
++    result =
++      let
++        choicesRemaining = lib.filterAttrs (choice: v: ! config._matrixAttrsDone?${choice}) config.matrix;
++        isBefore = a: b:
++          if lib.elem a.name b.value.after
++          then true
++          else if lib.elem b.name a.value.after
++          then false
++          else a.name < b.name;
++        sorted = lib.toposort isBefore (lib.mapAttrsToList lib.nameValuePair choicesRemaining);
++        sortedList =
++          if sorted ? cycle then
++            throw "The matrix.<choice>.after relation contains a paradox of causality.\n\n> You see, there is only one constant, one universal, it is the only\n> real truth: causality. Action. Reaction. Cause and effect.\n      -- The Merovingian, Matrix Reloaded, Lilly and Lana Wachowski\n\nPlease break the cycle:\n${prettyCycle}"
++          else sorted.result;
++        prettyCycle =
++          lib.concatMapStrings (x: "  ${x.name}     --after-->\n") (sorted.cycle)
++          + "  ${(lib.head sorted.cycle).name}";
++        sortedEnable = lib.filter (c: c.value.enable) sortedList;
++        nextChoice = (lib.head sortedEnable).name;
++      in
++      if sortedEnable == [ ]
+       then
+         {
+           # Make a fixed selection of `run` attributes, so we can return
+@@ -149,9 +189,10 @@ in
  
-@@ -741,7 +742,7 @@ rec {
-         check = x: isAttrs x || isFunction x || path.check x;
-         merge = loc: defs:
-           (base.extendModules {
--            modules = [ { _module.args.name = last loc; } ] ++ allModules defs;
-+            modules = [ { _module.args.${attrArgName} = last loc; } ] ++ allModules defs;
-             prefix = loc;
-           }).config;
-         emptyValue = { value = {}; };
+           inherit extend;
+         } // config.passthru
+-      else lib.recurseIntoAttrs (
+-        { inherit extend; } //
+-        lib.mapAttrs' (k: v: lib.nameValuePair "${nextChoice}-${k}" v.result) config.matrix.${nextChoice}.value
+-      );
++      else
++        lib.recurseIntoAttrs (
++          { inherit extend; } //
++          lib.mapAttrs' (k: v: lib.nameValuePair "${nextChoice}-${k}" v.result) config.matrix.${nextChoice}.value
++        );
+   };
+ }
