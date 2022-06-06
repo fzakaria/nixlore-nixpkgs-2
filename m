@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python-minimal: don't clean meta.maintainer
-Date: Mon, 06 Jun 2022 07:00:59 +0000
-Message-ID: <176386.merged.1654498859@nixpkgs.nixlore.dev>
-In-Reply-To: <176386@nixpkgs.nixlore.dev>
-References: <176386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lispPackages: update to Quicklisp 2022-02-20
+Date: Mon, 06 Jun 2022 07:05:01 +0000
+Message-ID: <176413.c1147118575@nixpkgs.nixlore.dev>
+In-Reply-To: <176413@nixpkgs.nixlore.dev>
+References: <176413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176386
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176413#issuecomment-1147118575
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cca70b73249b0a114d9c3713a16af2bf50b36366.
+@lukego Does cl-interpol still build after update?
