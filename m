@@ -1,25 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "soupglasses" <soupglasses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] iptables: 1.8.7 -> 1.8.8
-Date: Mon, 06 Jun 2022 12:42:31 +0000
-Message-ID: <173114.rc890109476@nixpkgs.nixlore.dev>
-In-Reply-To: <173114.rc890071169@nixpkgs.nixlore.dev>
-References: <173114@nixpkgs.nixlore.dev> <173114.rc890071169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferium: init at 4.1.1
+Date: Mon, 06 Jun 2022 15:44:54 +0000
+Message-ID: <173201.c1147597427@nixpkgs.nixlore.dev>
+In-Reply-To: <173201@nixpkgs.nixlore.dev>
+References: <173201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173114#discussion_r890109476
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173201#issuecomment-1147597427
+X-GitHub-Login: soupglasses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/iptables/default.nix b/pkgs/os-specific/linux/iptables/default.nix
-> @@ -1,19 +1,35 @@
->  { lib, stdenv, fetchurl, pkg-config, pruneLibtoolFiles, flex, bison
->  , libmnl, libnetfilter_conntrack, libnfnetlink, libnftnl, libpcap
->  , nftablesCompat ? true
-> +, fetchpatch
->  }:
->  
->  with lib;
+You can patch out the 1.61 requirement rather easily.
 
-fetchpatch is used
+You can check out how im doing it here: https://github.com/imsofi/nur-pkgs/blob/main/pkgs/ferium
