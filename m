@@ -1,49 +1,54 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "LeifAndersen" <LeifAndersen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] galculator: pull fix pending upstream inclusion for -fno-common toolchains
-Date: Mon, 06 Jun 2022 17:05:52 +0000
-Message-ID: <176577.patch.e2d15bd6fed9@nixpkgs.nixlore.dev>
-In-Reply-To: <176577@nixpkgs.nixlore.dev>
-References: <176577@nixpkgs.nixlore.dev>
+Subject: OpenLDAP regression, ppolicy overlay missing in 22.05
+Date: Mon, 06 Jun 2022 17:14:23 +0000
+Message-ID: <176578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176577/commits/e2d15bd6fed9a7d2d29599ccf98115090cc53c85
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176578
+X-GitHub-Login: LeifAndersen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change build fails on upstream gcc-10 as:
+### Describe the bug
+In NixOS 22.11, the file `"${pkgs.openldap}/etc/schema/ppolicy.ldif"` was part of the openldap package. In nixos 22.05, it seems to have disappeared with no replacement.
 
-    ld: galculator-config_file.o:src/config_file.c:42:
-      multiple definition of `prefs'; galculator-main.o:src/main.c:52: first defined here
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install openldap (from nixos 22.05)
+2. Go to `"${pkgs.openldap}/etc/schema/`
+3. Note that ppolicy.ldif is missing.
+
+### Expected behavior
+I expected ppolicy.ldif to be part of the openldap package, as it was in NixOS 22.11.  (Or at least in some other optional openldap 'plugin' package.)
+
+### Screenshots
+N/A
+
+### Additional context
+N/A
+
+### Notify maintainers
+@ajs124 @dasJ @mweinelt 
+
+### Metadata
+I did have to downgrade back to 21.11, so right now its:
+
+```
+leif@nixos ~ $ nix-shell -p nix-info --run "nix-info -m"
+these paths will be fetched (0.07 MiB download, 0.34 MiB unpacked):
+  /nix/store/pbh7amf03i8fj84x5gh5dw2ir6g20w04-bash-interactive-5.1-p8-dev
+  /nix/store/ydi7m5hgm1qd4r67z0vp8vjr14s8jh3p-stdenv-linux
+copying path '/nix/store/pbh7amf03i8fj84x5gh5dw2ir6g20w04-bash-interactive-5.1-p8-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/ydi7m5hgm1qd4r67z0vp8vjr14s8jh3p-stdenv-linux' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.118, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos-21.11.337786.2de556c4cd4, nixos-old-21.11, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/applications/misc/galculator/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/misc/galculator/default.nix b/pkgs/applications/misc/galculator/default.nix
-index 287a2fca3637..a96cbb566106 100644
---- a/pkgs/applications/misc/galculator/default.nix
-+++ b/pkgs/applications/misc/galculator/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub
-+{ lib, stdenv, fetchFromGitHub, fetchpatch
- , autoreconfHook, intltool
- , gtk, pkg-config, flex }:
- 
-@@ -13,6 +13,16 @@ stdenv.mkDerivation rec {
-     sha256 = "0q0hb62f266709ncyq96bpx4a40a1i6dc5869byvd7x285sx1c2w";
-   };
- 
-+  patches = [
-+    # Pul patch pending upstream inclusion for -fno-common toolchain support:
-+    #   https://github.com/galculator/galculator/pull/45
-+    (fetchpatch {
-+      name = "fno-common.patch";
-+      url = "https://github.com/galculator/galculator/commit/501a9e3feeb2e56889c0ff98ab6d0ab20348ccd6.patch";
-+      sha256 = "08c9d2b49a1mizgk7v37dp8r96x389zc13mzv4dcy16x448lhp67";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ autoreconfHook intltool pkg-config ];
-   buildInputs = [ gtk flex ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/176578
