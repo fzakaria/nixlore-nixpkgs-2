@@ -1,17 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmqcc: init at unstable-2021-07-09
-Date: Mon, 06 Jun 2022 23:27:34 +0000
-Message-ID: <176565.c1148032233@nixpkgs.nixlore.dev>
-In-Reply-To: <176565@nixpkgs.nixlore.dev>
-References: <176565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-22.05] jwm: 2.4.1 -> 2.4.2
+Date: Mon, 06 Jun 2022 23:46:51 +0000
+Message-ID: <176637.merged.1654559211@nixpkgs.nixlore.dev>
+In-Reply-To: <176637@nixpkgs.nixlore.dev>
+References: <176637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176565#issuecomment-1148032233
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176637
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if it gets confusing, the referenced line of the comments is always the last of the diff
-
-thank you for your contribution :confetti_ball:
+Merged into release-22.05 as 782443388ebc03bdce62b6bc025fc8046f12f4eb.
