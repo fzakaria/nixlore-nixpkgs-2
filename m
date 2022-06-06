@@ -1,24 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "collinarnett" <collinarnett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.flask-restful: remove condition from patch
-Date: Mon, 06 Jun 2022 17:49:35 +0000
-Message-ID: <175416.rc890388706@nixpkgs.nixlore.dev>
-In-Reply-To: <175416.rc884512168@nixpkgs.nixlore.dev>
-References: <175416@nixpkgs.nixlore.dev> <175416.rc884512168@nixpkgs.nixlore.dev>
+Subject: Re: DNS does not work with Raspberri Pi as k3s agent
+Date: Mon, 06 Jun 2022 18:30:25 +0000
+Message-ID: <175513.c1147755254@nixpkgs.nixlore.dev>
+In-Reply-To: <175513@nixpkgs.nixlore.dev>
+References: <175513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175416#discussion_r890388706
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175513#issuecomment-1147755254
+X-GitHub-Login: collinarnett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flask-restful/default.nix b/pkgs/development/python-modules/flask-restful/default.nix
-> @@ -26,7 +26,7 @@ buildPythonPackage rec {
->      hash = "sha256-zOxlC4NdSBkhOMhTKa4Dc15s7VjpstnCFG1shMBvpT4=";
->    };
->  
-> -  patches = lib.optionals (lib.versionAtLeast werkzeug.version "2.1.0") [
-
-> I also don't think we should do that because it increases maintenance.
-
-How would this increase maintenance?
+I figured it out after many ablations that what I was missing was opening these ports on both machines.
+```nix
+networking.firewall.allowedTCPPorts = [ 6443 ];
+networking.firewall.allowedUDPPorts = [ 8472 ];
+```
+I didn't need any other additions to my configs.
