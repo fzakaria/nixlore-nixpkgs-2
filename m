@@ -1,17 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "JeremiahSecrist" <JeremiahSecrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] cfscrape: init at 2.1.1
-Date: Mon, 06 Jun 2022 18:13:28 +0000
-Message-ID: <176583.r996991868@nixpkgs.nixlore.dev>
-In-Reply-To: <176583@nixpkgs.nixlore.dev>
-References: <176583@nixpkgs.nixlore.dev>
+Subject: autopair for fish
+Date: Mon, 06 Jun 2022 18:15:07 +0000
+Message-ID: <176594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176583#pullrequestreview-996991868
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176594
+X-GitHub-Login: JeremiahSecrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+_This is a plugin for fish. It can automatically insert, erase, and skip matching pairs as you type in the command-line: (), [], {}, "", and ''. zsh-autopair is already on this platform, but not this fish variant. Thank you in advance if you add this!_
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+**Metadata**
+
+* source URL: https://github.com/jorgebucaran/autopair.fish
+* license: mit
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/176594
