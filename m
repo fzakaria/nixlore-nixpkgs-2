@@ -1,19 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cc-wrapper: Allow user to override -target for clang
-Date: Tue, 07 Jun 2022 21:13:49 +0000
-Message-ID: <176152.c1149173822@nixpkgs.nixlore.dev>
-In-Reply-To: <176152@nixpkgs.nixlore.dev>
-References: <176152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eresi: pull fix pending upstream inclusion for -fno-common toolchains
+Date: Tue, 07 Jun 2022 21:13:56 +0000
+Message-ID: <176436.merged.1654636436@nixpkgs.nixlore.dev>
+In-Reply-To: <176436@nixpkgs.nixlore.dev>
+References: <176436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176152#issuecomment-1149173822
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176436
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel like there was a reason for the if, elif chaining, but maybe it's just how it was written.
-
-Could that be because we're using a very old bash on MacOS and this is used during bootstrap or something? Hopefully someone else can confirm or deny.
-
-@happysalada do you know?
+Merged into master as 514a628de2007ffb62781b89fcd8cc75b6a7da4f.
