@@ -1,22 +1,54 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: cargo: Use rustc and cargo built on Build for cross-compiling
-Date: Tue, 07 Jun 2022 10:56:49 +0000
-Message-ID: <176694.rc891073657@nixpkgs.nixlore.dev>
-In-Reply-To: <176694.patch.9ee10432a4b7@nixpkgs.nixlore.dev>
-References: <176694@nixpkgs.nixlore.dev> <176694.patch.9ee10432a4b7@nixpkgs.nixlore.dev>
+Subject: pythonRelaxDepsHook
+Date: Tue, 07 Jun 2022 10:57:25 +0000
+Message-ID: <176695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176694#discussion_r891073657
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176695
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
-> @@ -18,6 +18,7 @@
->  , CoreFoundation, Security, SystemConfiguration
->  , pkgsBuildTarget, pkgsBuildBuild
->  , makeRustPlatform
-> +, fast_cross ? ((stdenv.buildPlatform == stdenv.hostPlatform) && (stdenv.hostPlatform != stdenv.targetPlatform))
+### Describe the bug
+It looks like that the new `pythonRelaxDepsHook` is handling more that just the dependencies if there is name match.
+ 
+### Steps To Reproduce
 
-I'm not sure this should be overrideable, since it presumably wouldn't work in any other case, and shouldn't ever be the wrong thing to do in this case.
+Use `pythonRelaxDepsHook` for a module that starts with the name of the module which should be handled by the hook, `pytest-*` and the constraint on `pytest` should be removed.
+
+```bash
+$ nix-build -A python310Packages.pytest-annotate
+[...]
+adding 'pytest_annotate-1.0.4.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+/build/pytest-annotate-1.0.4/dist /build/pytest-annotate-1.0.4
+Bad wheel filename ''
+[...]
+```
+
+I haven't investigated this further or with other combinations. It works fine if the constraints are removed with `sed` or `substituteInPlace`.
+
+### Expected behavior
+Only the dependencies should be touched.
+
+### Notify maintainers
+
+@thiagokokada
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.39, NixOS, 22.11 (Raccoon), 22.11pre381914.f1c167688a6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/176695
