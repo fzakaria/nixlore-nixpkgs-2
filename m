@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotter: 0.12.10 -> 0.12.11
-Date: Tue, 07 Jun 2022 11:05:43 +0000
-Message-ID: <176338.c1148519358@nixpkgs.nixlore.dev>
-In-Reply-To: <176338@nixpkgs.nixlore.dev>
-References: <176338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [staging] openldap: remove deprecated options, improve encapsulation
+Date: Tue, 07 Jun 2022 11:24:26 +0000
+Message-ID: <176449.c1148536670@nixpkgs.nixlore.dev>
+In-Reply-To: <176449@nixpkgs.nixlore.dev>
+References: <176449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176338#issuecomment-1148519358
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176449#issuecomment-1148536670
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/903
+The changes to the package look alright, I haven't really ever looked at the module though. Would be nice if somebody else could review those, that knows how this module works.
