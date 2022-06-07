@@ -1,35 +1,15 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-fallback-paths.nix: Update to 2.9.1
-Date: Tue, 07 Jun 2022 13:40:51 +0000
-Message-ID: <176710.patch.2940046394a6@nixpkgs.nixlore.dev>
-In-Reply-To: <176710@nixpkgs.nixlore.dev>
-References: <176710@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_coqPackages.coq-elpi:_1.13.0_=E2=86=92_1.14.0?=
+Date: Tue, 07 Jun 2022 13:51:39 +0000
+Message-ID: <176696.c1148706723@nixpkgs.nixlore.dev>
+In-Reply-To: <176696@nixpkgs.nixlore.dev>
+References: <176696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176710/commits/2940046394a6063657bcd27e61c0d019b51a4764
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176696#issuecomment-1148706723
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/installer/tools/nix-fallback-paths.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/nixos/modules/installer/tools/nix-fallback-paths.nix b/nixos/modules/installer/tools/nix-fallback-paths.nix
-index 8fc8cc4baad5..bd09724ebfa2 100644
---- a/nixos/modules/installer/tools/nix-fallback-paths.nix
-+++ b/nixos/modules/installer/tools/nix-fallback-paths.nix
-@@ -1,7 +1,7 @@
- {
--  x86_64-linux = "/nix/store/6mjgljq8sm9bsz6k22as5ar3jw78644m-nix-2.8.1";
--  i686-linux = "/nix/store/c4yjv4l8wncdla6ycicvsjrdf40xjkpp-nix-2.8.1";
--  aarch64-linux = "/nix/store/qkgvks80mdibq7m86hqasgr5lpixbnmh-nix-2.8.1";
--  x86_64-darwin = "/nix/store/riz4mzb1xhp36088ffnp40lz52bpxz01-nix-2.8.1";
--  aarch64-darwin = "/nix/store/dirm8hsnmvvzjs21hrx8i84w8k453jzp-nix-2.8.1";
-+  x86_64-linux = "/nix/store/6g4fla3vkcxihph282a0v3cd10709y7c-nix-2.9.1";
-+  i686-linux = "/nix/store/j143221z44469zx21f5m9a47x7y1jpr5-nix-2.9.1";
-+  aarch64-linux = "/nix/store/c4z3vy1sgm49la8bvmdrrpssgk4iw2nk-nix-2.9.1";
-+  x86_64-darwin = "/nix/store/cqdwb7khf6zg94bz7lnvfjqx6z775qaw-nix-2.9.1";
-+  aarch64-darwin = "/nix/store/1brkxcs287n1px2i4fq39l7h51hjv0f8-nix-2.9.1";
- }
+Successfully tested on coq-nix-toolbox: https://github.com/coq-community/coq-nix-toolbox/pull/107 (the job for Coq 8.15 used coq-elpi 1.14.0 with elpi 1.15.0)
