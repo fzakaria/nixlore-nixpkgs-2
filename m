@@ -1,41 +1,49 @@
-From: "hyqhyq3" <hyqhyq3@users.noreply.github.com>
+From: "yangqihuang" <yangqihuang@moonton.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] subversion: enable darwin keychain support
-Date: Tue, 07 Jun 2022 15:32:39 +0000
-Message-ID: <176730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] subversion: enable darwin keychain support
+Date: Tue, 07 Jun 2022 15:32:40 +0000
+Message-ID: <176730.patch.67b955f1d7e8@nixpkgs.nixlore.dev>
+In-Reply-To: <176730@nixpkgs.nixlore.dev>
+References: <176730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176730/commits/67b955f1d7e84a77cc2ad0bfb84214b4be63b668
 X-GitHub-Login: hyqhyq3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-enable subversion macos keychain  support.
-
-###### Things done
-
-- Built on platform(s)
-  - [ * ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ * ] aarch64-darwin
-- [ * ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176730
-base-commit: 09570ee4a943b5b3e686f71fa93e4745e33316d3
+ pkgs/applications/version-management/subversion/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
+index 13bdc31f735d..7c1388066c52 100644
+--- a/pkgs/applications/version-management/subversion/default.nix
++++ b/pkgs/applications/version-management/subversion/default.nix
+@@ -8,7 +8,7 @@
+ , lib, stdenv, fetchurl, apr, aprutil, zlib, sqlite, openssl, lz4, utf8proc
+ , autoconf, libtool
+ , apacheHttpd ? null, expat, swig ? null, jdk ? null, python3 ? null, py3c ? null, perl ? null
+-, sasl ? null, serf ? null
++, sasl ? null, serf ? null, darwin ? null
+ }:
+ 
+ assert bdbSupport -> aprutil.bdbSupport;
+@@ -38,7 +38,8 @@ let
+       ++ lib.optional httpSupport serf
+       ++ lib.optionals pythonBindings [ python3 py3c ]
+       ++ lib.optional perlBindings perl
+-      ++ lib.optional saslSupport sasl;
++      ++ lib.optional saslSupport sasl
++      ++ lib.optional stdenv.hostPlatform.isDarwin (with darwin.apple_sdk.frameworks; [ CoreServices Security ]);
+ 
+     patches = [ ./apr-1.patch ] ++ extraPatches;
+ 
+@@ -57,7 +58,6 @@ let
+       (lib.withFeatureAs (pythonBindings || perlBindings) "swig" swig)
+       (lib.withFeatureAs saslSupport "sasl" sasl)
+       (lib.withFeatureAs httpSupport "serf" serf)
+-      "--disable-keychain"
+       "--with-zlib=${zlib.dev}"
+       "--with-sqlite=${sqlite.dev}"
+     ] ++ lib.optionals javahlBindings [
