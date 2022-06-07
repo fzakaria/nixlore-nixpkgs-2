@@ -1,19 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Tomahna" <Tomahna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang won't build for bpf target
-Date: Tue, 07 Jun 2022 07:31:00 +0000
-Message-ID: <176128.c1148301406@nixpkgs.nixlore.dev>
-In-Reply-To: <176128@nixpkgs.nixlore.dev>
-References: <176128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metals: 0.11.5 -> 0.11.6
+Date: Tue, 07 Jun 2022 08:02:10 +0000
+Message-ID: <176131.r997680467@nixpkgs.nixlore.dev>
+In-Reply-To: <176131@nixpkgs.nixlore.dev>
+References: <176131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176128#issuecomment-1148301406
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176131#pullrequestreview-997680467
+X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would allow me to remove this abomination :rocket:
+Approved.
 
-https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/tools/security/tracee/default.nix#L14-L24
+Tested on darwin, builds fine, basic metals functions work fine too. So LGTM.
 
-I can't weigh in on the possible downsides though
+Reviewed-by: Tomahna <Tomahna@users.noreply.github.com>
