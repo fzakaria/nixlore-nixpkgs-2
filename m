@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] dxvk: refactor derivation and Darwin support
-Date: Tue, 07 Jun 2022 13:08:27 +0000
-Message-ID: <175851.rc891203112@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jun 2022 13:08:47 +0000
+Message-ID: <175851.rc891203505@nixpkgs.nixlore.dev>
 In-Reply-To: <175851.patch.54d3d61b0c8f@nixpkgs.nixlore.dev>
 References: <175851@nixpkgs.nixlore.dev> <175851.patch.54d3d61b0c8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175851#discussion_r891203112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175851#discussion_r891203505
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/misc/dxvk/default.nix b/pkgs/misc/dxvk/default.nix
 > @@ -70,32 +72,17 @@ let
 > [...]
->      meta = {
->        description = "A Vulkan-based translation layer for Direct3D 9/10/11";
->        homepage = "https://github.com/doitsujin/dxvk";
->        changelog = "https://github.com/doitsujin/dxvk/releases";
->        maintainers = [ lib.maintainers.reckenrode ];
->        license = lib.licenses.zlib;
-> -      platforms = lib.platforms.unix;
-> +      platforms = [ "x86_64-darwin" "i686-freebsd" "x86_64-freebsd" "i686-linux" "x86_64-linux" ];
+> -        patches = old.patches or [ ] ++ [
+> -          # Apply MoltenVK’s DXVK compatability patch. This is needed to fake support for certain
+> -          # extensions. There is no package for a patched MoltenVK to avoid any confusion by users
+> -          # whether they should use it. Except with DXVK, the answer is always no.
+> -          old.passthru.dxvkPatch
+> -        ];
+> -      });
+> +      lib.warn "patchMoltenVK is deprecated, does nothing, and is no longer necessary. Use MoltenVK directly." moltenvk;
 
-```suggestion
-      platforms = [ "x86_64-darwin" "i686-linux" "x86_64-linux" ];
-```
-freebsd has no fully working stdenv last time I checked and since we are exluding aarch64 I think we want to keep this on tested platforms. Or maybe just set broken to aarch64.
+FYI this will make ofborg fail if used in nixpkgs.
