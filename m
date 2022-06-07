@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] jellyfin: fix permissions on state directory
-Date: Tue, 07 Jun 2022 10:05:11 +0000
-Message-ID: <175761.c1148463767@nixpkgs.nixlore.dev>
-In-Reply-To: <175761@nixpkgs.nixlore.dev>
-References: <175761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] remove some packages marked broken for over 1.5 years
+Date: Tue, 07 Jun 2022 11:22:29 +0000
+Message-ID: <175961.c1148534908@nixpkgs.nixlore.dev>
+In-Reply-To: <175961@nixpkgs.nixlore.dev>
+References: <175961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175761#issuecomment-1148463767
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175961#issuecomment-1148534908
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/security-vulnerability-in-jellyfin-module/19581/1
+idk, tbh. I don't think we backport things like this and the packages are already marked as broken on there, so it's not like they present a security risk or anything.
