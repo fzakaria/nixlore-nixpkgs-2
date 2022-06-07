@@ -1,15 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] timeshift: init at 22.06.1
-Date: Sun, 05 Jun 2022 11:15:17 +0000
-Message-ID: <126481.r995997027@nixpkgs.nixlore.dev>
-In-Reply-To: <126481@nixpkgs.nixlore.dev>
-References: <126481@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jun 2022 02:25:51 +0000
+Message-ID: <126481.rc890709727@nixpkgs.nixlore.dev>
+In-Reply-To: <126481.rc889680715@nixpkgs.nixlore.dev>
+References: <126481@nixpkgs.nixlore.dev> <126481.rc889680715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126481#pullrequestreview-995997027
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126481#discussion_r890709727
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not super sure about all the wrapping and seperation but should be fine.
+> diff --git a/pkgs/applications/backup/timeshift/unwrapped.nix b/pkgs/applications/backup/timeshift/unwrapped.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +  ];
+> +
+> +  postPatch = ''
+> +    find ./src -mindepth 1 -name "*.vala" -type f -exec sed -i 's/"\/sbin\/blkid"/"blkid"/g' {} \;
+> +    substituteInPlace ./src/makefile \
+> +        --replace "SHELL=/bin/bash" "SHELL=${bash}" \
+> +        --replace "prefix=/usr" "prefix=$out" \
+> +        --replace "sysconfdir=/etc" "sysconfdir=$out/etc"
+
+They were hard-coded when I wrote these expressions. I'll check if things get better now.
+
+Update: Ahh, I got it. The variables in a Makefile can be overrided from the command line.
