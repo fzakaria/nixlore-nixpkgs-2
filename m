@@ -1,12 +1,12 @@
 From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] photoprism: init at 220302-0059f429
-Date: Tue, 07 Jun 2022 15:37:38 +0000
-Message-ID: <170953.rc891391551@nixpkgs.nixlore.dev>
-In-Reply-To: <170953.rc890924304@nixpkgs.nixlore.dev>
-References: <170953@nixpkgs.nixlore.dev> <170953.rc890924304@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jun 2022 15:38:07 +0000
+Message-ID: <170953.rc891392076@nixpkgs.nixlore.dev>
+In-Reply-To: <170953.rc890922142@nixpkgs.nixlore.dev>
+References: <170953@nixpkgs.nixlore.dev> <170953.rc890922142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170953#discussion_r891391551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170953#discussion_r891392076
 X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/photoprism.nix b/nixos/modules/services/web-apps/photoprism.nix
 > @@ -0,0 +1,291 @@
 > [...]
-> +      allowedTCPPorts = [ cfg.port ];
+> +        for the supported environment variables.
+> +      '';
 > +    };
 > +
-> +    users = {
-> +      users.${cfg.user} = {
-> +        inherit (cfg) group;
-> +        home = cfg.dataDir;
-> +        createHome = true;
+> +    package = mkOption {
+> +      type = types.package;
+> +      default = pkgs.photoprism;
+> +      defaultText = "pkgs.photoprism";
 
-Photoprism stores data (including a sqlite database, if not using mysql) in this directory
+Thanks
