@@ -1,12 +1,12 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pipewire: create home directory for the pipewire user when running systemwide
-Date: Tue, 07 Jun 2022 20:48:07 +0000
-Message-ID: <176561.rc891696078@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jun 2022 20:48:28 +0000
+Message-ID: <176561.rc891696431@nixpkgs.nixlore.dev>
 In-Reply-To: <176561.rc890324743@nixpkgs.nixlore.dev>
 References: <176561@nixpkgs.nixlore.dev> <176561.rc890324743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176561#discussion_r891696078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176561#discussion_r891696431
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +        home = "/var/lib/pipewire";
 > +        createHome = true;
 
-The default is 700, not 755.
+(but also oh god someone stole my speaker volume whatever should I do)
