@@ -1,15 +1,17 @@
-From: "rimmington" <rimmington@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bisected Regression: Bismuth Broken
-Date: Tue, 07 Jun 2022 04:08:24 +0000
-Message-ID: <171318.c1148171968@nixpkgs.nixlore.dev>
-In-Reply-To: <171318@nixpkgs.nixlore.dev>
-References: <171318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-driver: Typecheck TestScript
+Date: Tue, 07 Jun 2022 13:56:08 +0000
+Message-ID: <171280.c1148712269@nixpkgs.nixlore.dev>
+In-Reply-To: <171280@nixpkgs.nixlore.dev>
+References: <171280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171318#issuecomment-1148171968
-X-GitHub-Login: rimmington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171280#issuecomment-1148712269
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For anyone else who stumbles across this: `trash ~/.cache/{k*,plasma*}` fixed this issue for me, so give that a shot.
+Test-driver-only builds are coming in at https://hydra.nixos.org/eval/1766071?full=1&filter=nixos.tests.allDrivers#tabs-new
+
+The ones with red crosses are likely to be caused by this PR. Help is appreciated.
