@@ -1,15 +1,20 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sbsigntool: 0.9.1 -> 0.9.4
-Date: Tue, 07 Jun 2022 20:33:07 +0000
-Message-ID: <176786.c1149138482@nixpkgs.nixlore.dev>
-In-Reply-To: <176786@nixpkgs.nixlore.dev>
-References: <176786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] rmfuse: Re-lock dependencies
+Date: Tue, 07 Jun 2022 20:35:06 +0000
+Message-ID: <176798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176786#issuecomment-1149138482
-X-GitHub-Login: charles-dyfis-net
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176798
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinged the person who took over the role in which I used this tool in my former day job to suggest that they give the PR a smoketest. Not in a position to do anything more than simple code reads now.
+Bot-based backport to `release-22.05`, triggered by a label in #176315.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176798
+base-commit: 11e805f9935f6ab4b049351ac14f2d1aa93cf1d3
