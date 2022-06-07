@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] photoprism: init at 220302-0059f429
-Date: Tue, 07 Jun 2022 23:02:30 +0000
-Message-ID: <170953.rc891775446@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jun 2022 23:02:51 +0000
+Message-ID: <170953.rc891775608@nixpkgs.nixlore.dev>
 In-Reply-To: <170953.r998932149@nixpkgs.nixlore.dev>
 References: <170953@nixpkgs.nixlore.dev> <170953.r998932149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170953#discussion_r891775446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170953#discussion_r891775608
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,291 @@
 > [...]
 > +
-> +    siteCaption = mkOption {
-> +      type = types.str;
-> +      default = "Browse Your Life";
-> +      description = "Web UI caption.";
+> +        See <link xlink:href="https://dl.photoprism.app/docker/docker-compose.yml"/>
+> +        and <link xlink:href="https://github.com/photoprism/photoprism/blob/develop/internal/config/flags.go"/>
+> +        for the supported environment variables.
+> +      '';
 > +    };
 > +
-> +    extraEnv = mkOption {
+> +    package = mkOption {
 
-Maybe we should only have a setting called `environment` and follow https://github.com/NixOS/rfcs/pull/42.
+Why is this option needed?
