@@ -1,25 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: 19.0.0 -> 19.0.1
-Date: Tue, 07 Jun 2022 05:28:31 +0000
-Message-ID: <176599.c1148213297@nixpkgs.nixlore.dev>
-In-Reply-To: <176599@nixpkgs.nixlore.dev>
-References: <176599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] jpegexiforient: fix cross-compilation
+Date: Tue, 07 Jun 2022 05:31:34 +0000
+Message-ID: <176665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176599#issuecomment-1148213297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176665
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `release-22.05`, triggered by a label in #176494.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-176599-to-release-22.05 origin/release-22.05
-cd .worktree/backport-176599-to-release-22.05
-git checkout -b backport-176599-to-release-22.05
-ancref=$(git merge-base 0858b1f26bd41c06314d35b77e8ded715de50208 60d0be36a11c3471ca8fee0ededa17944d187a29)
-git cherry-pick -x $ancref..60d0be36a11c3471ca8fee0ededa17944d187a29
-```
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176665
+base-commit: 51ec056092c0f6455aeacc669b33d98fbc0bd431
