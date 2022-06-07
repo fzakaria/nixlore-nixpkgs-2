@@ -1,35 +1,49 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maintainers: add pbsds
-Date: Tue, 07 Jun 2022 14:26:55 +0000
-Message-ID: <176714.patch.7adf1db45066@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] vscode-extensions.sanaajani.taskrunnercode: init at 0.3.0
+Date: Tue, 07 Jun 2022 14:26:56 +0000
+Message-ID: <176714.patch.558f045240d6@nixpkgs.nixlore.dev>
 In-Reply-To: <176714@nixpkgs.nixlore.dev>
 References: <176714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176714/commits/7adf1db45066efa315c3488eeed92c53b778d2aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176714/commits/558f045240d6ab234f1d0217b868ea46b2ccf604
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../editors/vscode/extensions/default.nix     | 20 +++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6647f94f8f83..ef93fca44fbc 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9848,6 +9848,12 @@
-     githubId = 6498458;
-     name = "pebble kite";
-   };
-+  pbsds = {
-+    name = "Peder Bergebakken Sundt";
-+    email = "pbsds@hotmail.com";
-+    github = "pbsds";
-+    githubId = 140964;
-+  };
-   pcarrier = {
-     email = "pc@rrier.ca";
-     github = "pcarrier";
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 21c1187c4ad4..53371dfd29b5 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -1804,6 +1804,26 @@ let
+         };
+       };
+ 
++      sanaajani.taskrunnercode = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "taskrunnercode";
++          publisher = "sanaajani";
++          version = "0.3.0";
++          sha256 = "NVGMM9ugmYZNCWhNmclcGuVJPhJ9h4q2G6nNzVUEpes=";
++        };
++        meta = {
++          description = "Extension to view and run tasks from Explorer pane";
++          longDescription = ''
++            This extension adds an additional "Task Runner" view in your Explorer Pane
++            to visualize and individually run the auto-detected or configured tasks
++            in your project.
++          '';
++          homepage = "https://github.com/sana-ajani/taskrunner-code";
++          license = lib.licenses.mit;
++          maintainers = with lib.maintainers; [ pbsds ];
++        };
++      };
++
+       scala-lang.scala = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "scala";
