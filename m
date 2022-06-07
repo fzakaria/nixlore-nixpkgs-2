@@ -1,33 +1,105 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poetry: mark insecure
-Date: Tue, 07 Jun 2022 19:47:33 +0000
-Message-ID: <176791.patch.0086f66fd5cd@nixpkgs.nixlore.dev>
-In-Reply-To: <176791@nixpkgs.nixlore.dev>
-References: <176791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dulwich: 0.20.42 -> 0.20.43
+Date: Tue, 07 Jun 2022 19:48:40 +0000
+Message-ID: <176784.c1149096226@nixpkgs.nixlore.dev>
+In-Reply-To: <176784@nixpkgs.nixlore.dev>
+References: <176784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176791/commits/0086f66fd5cd1f071a4a45da525269669168b2cb
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176784#issuecomment-1149096226
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The version of urllib3 in poetry.lock (1.25.11) is vulnerable to
-CVE-2021-33503.
----
- .../tools/poetry2nix/poetry2nix/pkgs/poetry/default.nix        | 3 +++
- 1 file changed, 3 insertions(+)
+Result of `nixpkgs-review pr 176784` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/default.nix
-index 8e52d7387c40..9aabc17c90bc 100644
---- a/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/default.nix
-+++ b/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/default.nix
-@@ -53,5 +53,8 @@ poetry2nix.mkPoetryApplication {
-   meta = with lib; {
-     inherit (python.meta) platforms;
-     maintainers = with maintainers; [ adisbladis jakewaksbaum ];
-+    knownVulnerabilities = [
-+      "CVE-2021-33503"  # urllib3 version in poetry.lock is vulnerable
-+    ];
-   };
- }
+  2 packages marked as broken and skipped:
+
+- python310Packages.optuna
+- python39Packages.optuna
+
+  3 packages failed to build:
+
+- hydra_unstable
+- python39Packages.python-heatclient
+- swiftclient (python39Packages.python-swiftclient)
+
+  76 packages built:
+
+- breezy (python39Packages.breezy)
+- cabal2nix
+- dep2nix
+- devpi-client
+- dvc
+- dvc-with-remotes
+- errbot
+- flatpak-builder
+- klaus (python39Packages.klaus)
+- nix-prefetch-bzr
+- nix-prefetch-scripts
+- nix-update-source
+- openstackclient (python39Packages.python-openstackclient)
+- python310Packages.breezy
+- python310Packages.check-manifest
+- python310Packages.cliff
+- python310Packages.dulwich
+- python310Packages.hacking
+- python310Packages.hg-git
+- python310Packages.keystoneauth1
+- python310Packages.klaus
+- python310Packages.openstackdocstheme
+- python310Packages.openstacksdk
+- python310Packages.osc-lib
+- python310Packages.oslo-concurrency
+- python310Packages.oslo-config
+- python310Packages.oslo-context
+- python310Packages.oslo-db
+- python310Packages.oslo-i18n
+- python310Packages.oslo-log
+- python310Packages.oslo-serialization
+- python310Packages.oslo-utils
+- python310Packages.python-cinderclient
+- python310Packages.python-glanceclient
+- python310Packages.python-heatclient
+- python310Packages.python-ironicclient
+- python310Packages.python-keystoneclient
+- python310Packages.python-manilaclient
+- python310Packages.python-novaclient
+- python310Packages.python-openstackclient
+- python310Packages.python-swiftclient
+- python310Packages.scmrepo
+- python310Packages.stestr
+- python310Packages.subunit2sql
+- python310Packages.tempest
+- python39Packages.check-manifest
+- python39Packages.cliff
+- python39Packages.dulwich
+- python39Packages.hacking
+- python39Packages.hg-git
+- python39Packages.keystoneauth1
+- python39Packages.openstackdocstheme
+- python39Packages.openstacksdk
+- python39Packages.osc-lib
+- python39Packages.oslo-concurrency
+- python39Packages.oslo-config
+- python39Packages.oslo-context
+- python39Packages.oslo-db
+- python39Packages.oslo-i18n
+- python39Packages.oslo-log
+- python39Packages.oslo-serialization
+- python39Packages.oslo-utils
+- python39Packages.python-cinderclient
+- python39Packages.python-glanceclient
+- python39Packages.python-ironicclient
+- python39Packages.python-keystoneclient
+- python39Packages.python-manilaclient
+- python39Packages.python-novaclient
+- python39Packages.scmrepo
+- python39Packages.stestr
+- python39Packages.subunit2sql
+- python39Packages.tempest
+- rabbitvcs
+- reno
+- vcstool
+- xandikos
