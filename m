@@ -1,43 +1,67 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_coqPackages.coq-elpi:_1.13.0_=E2=86=92_1.14.0?=
-Date: Tue, 07 Jun 2022 11:21:38 +0000
-Message-ID: <176696@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_ocamlPackages.elpi:_1.14.1_=E2=86=92_1.15.0?=
+Date: Tue, 07 Jun 2022 11:21:39 +0000
+Message-ID: <176696.patch.4a45f895ea22@nixpkgs.nixlore.dev>
+In-Reply-To: <176696@nixpkgs.nixlore.dev>
+References: <176696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176696/commits/4a45f895ea22c5d26ef6485892606d920e78d9be
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Drop dependency on `camlp5`!
-
-This PR subsumes #167709. cc @gares
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176696
-base-commit: 71153a85f7a8e1ed437d91eab3e44343e511408e
+ .../development/ocaml-modules/elpi/default.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/elpi/default.nix b/pkgs/development/ocaml-modules/elpi/default.nix
+index 40d1c3d9b31c..098f9f3ca512 100644
+--- a/pkgs/development/ocaml-modules/elpi/default.nix
++++ b/pkgs/development/ocaml-modules/elpi/default.nix
+@@ -1,13 +1,16 @@
+ { lib
+ , buildDunePackage, camlp5
++, ocaml
++, menhir, menhirLib
+ , re, perl, ncurses
+ , ppxlib, ppx_deriving
+ , ppxlib_0_15, ppx_deriving_0_15
+ , coqPackages
+-, version ? "1.14.1"
++, version ? if lib.versionAtLeast ocaml.version "4.07" then "1.15.0" else "1.14.1"
+ }:
+ with lib;
+ let fetched = coqPackages.metaFetch ({
++    release."1.15.0".sha256 = "sha256:1ngdc41sgyzyz3i3lkzjhnj66gza5h912virkh077dyv17ysb6ar";
+     release."1.14.1".sha256 = "sha256-BZPVL8ymjrE9kVGyf6bpc+GA2spS5JBpkUtZi04nPis=";
+     release."1.13.7".sha256 = "10fnwz30bsvj7ii1vg4l1li5pd7n0qqmwj18snkdr5j9gk0apc1r";
+     release."1.13.5".sha256 = "02a6r23mximrdvs6kgv6rp0r2dgk7zynbs99nn7lphw2c4189kka";
+@@ -23,11 +26,16 @@ buildDunePackage rec {
+   pname = "elpi";
+   inherit (fetched) version src;
+ 
+-  minimumOCamlVersion = "4.04";
++  minimalOCamlVersion = "4.04";
+ 
+-  buildInputs = [ perl ncurses ];
++  buildInputs = [ perl ncurses ]
++  ++ optional (versionAtLeast version "1.15" || version == "dev") menhir;
+ 
+-  propagatedBuildInputs = [ camlp5 re ]
++  propagatedBuildInputs = [ re ]
++  ++ (if versionAtLeast version "1.15" || version == "dev"
++     then [ menhirLib ]
++     else [ camlp5 ]
++  )
+   ++ (if lib.versionAtLeast version "1.13" || version == "dev"
+      then [ ppxlib ppx_deriving ]
+      else [ ppxlib_0_15 ppx_deriving_0_15 ]
+@@ -43,6 +51,4 @@ buildDunePackage rec {
+   postPatch = ''
+     substituteInPlace elpi_REPL.ml --replace "tput cols" "${ncurses}/bin/tput cols"
+   '';
+-
+-  useDune2 = true;
+ }
