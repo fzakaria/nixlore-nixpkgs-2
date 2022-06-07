@@ -1,39 +1,39 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: =?utf-8?q?Jakub_Koz=C5=82owski?= <kubukoz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scala-cli: 0.1.6 -> 0.1.7
-Date: Tue, 07 Jun 2022 02:01:24 +0000
-Message-ID: <176651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scala-cli: 0.1.6 -> 0.1.7
+Date: Tue, 07 Jun 2022 02:01:25 +0000
+Message-ID: <176651.patch.22f30538f291@nixpkgs.nixlore.dev>
+In-Reply-To: <176651@nixpkgs.nixlore.dev>
+References: <176651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176651/commits/22f30538f29181226cfd6e90cb1b75fd73f95c9b
 X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176651
-base-commit: 0396c6355900dc1645013d1576c6cff1737c85ae
+ .../development/tools/build-managers/scala-cli/sources.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/scala-cli/sources.json b/pkgs/development/tools/build-managers/scala-cli/sources.json
+index eaa53705260a..464675569fd7 100644
+--- a/pkgs/development/tools/build-managers/scala-cli/sources.json
++++ b/pkgs/development/tools/build-managers/scala-cli/sources.json
+@@ -1,13 +1,13 @@
+ {
+-  "version": "0.1.6",
++  "version": "0.1.7",
+   "assets": {
+     "x86_64-darwin": {
+       "asset": "scala-cli-x86_64-apple-darwin.gz",
+-      "sha256": "1wcm47x0w4gdhkqrqjn0qvgnn36c707mz9m260pdnnffja203vyr"
++      "sha256": "1sly3s9y742nms8kqwh2cikjkcnbkkafsql8sw2w2zr53z28g10v"
+     },
+     "x86_64-linux": {
+       "asset": "scala-cli-x86_64-pc-linux.gz",
+-      "sha256": "1jwv67p2r6kxqlz8p2zvk5g5jdswl8cymj822b88lbp78a497kc6"
++      "sha256": "1lgcbxzhwqfnj6n81w1ssdcrn1j0c93chqgh0zzqi08w8wk3x4j5"
+     }
+   }
+ }
