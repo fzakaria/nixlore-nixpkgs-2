@@ -1,27 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] luarocks: 3.8.0 -> 3.9.0
-Date: Tue, 07 Jun 2022 05:49:34 +0000
-Message-ID: <176375.rc890789919@nixpkgs.nixlore.dev>
-In-Reply-To: <176375.patch.75a0709f6733@nixpkgs.nixlore.dev>
-References: <176375@nixpkgs.nixlore.dev> <176375.patch.75a0709f6733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: add ipset runtime dependency
+Date: Tue, 07 Jun 2022 06:14:02 +0000
+Message-ID: <176520.c1148238304@nixpkgs.nixlore.dev>
+In-Reply-To: <176520@nixpkgs.nixlore.dev>
+References: <176520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176375#discussion_r890789919
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176520#issuecomment-1148238304
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-> @@ -332,15 +332,23 @@ with prev;
-> [...]
-> +    pname = "libluv";
-> +    inherit (prev.luv) version meta src;
->  
->        cmakeFlags = [
->          "-DBUILD_SHARED_LIBS=ON"
->          "-DBUILD_MODULE=OFF"
-> -        "-DWITH_SHARED_LIBUV=ON"
-> +        "-DWITH_SHARED_LIBUV=TOTO"
+I _think_ this still ends up being something we want.
 
-is this a typo?
+My understanding is that the default kube-proxy setup uses iptables and doesn't use ipset for anything. That's currently using the iptables-nft version of iptables, and I don't think that changes (other than this removing a warning from being printed).
+
+However, k8s (and k3s) supports running kube-proxy in ipvs mode, which uses ipvs + ipset (and I think uses iptables in a more limited way too?). Some of that's described [here](https://github.com/kubernetes/kubernetes/tree/v1.24.1/pkg/proxy/ipvs#prerequisite).
+
+I haven't switched my k3s cluster to ipvs yet, but I think the way to figure out if this change works correctly would be to run a cluster with ipvs and verify service routing works.
+
+I'll do a little more experimenting and research; thanks for the nudge to verify this more properly!
