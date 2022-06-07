@@ -1,12 +1,12 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] vscode-extensions.sanaajani.taskrunnercode: init at 0.3.0
-Date: Tue, 07 Jun 2022 14:26:56 +0000
-Message-ID: <176714.patch.558f045240d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] vscode-extensions.shd101wyy.markdown-preview-enhanced : init at 0.6.3
+Date: Tue, 07 Jun 2022 14:26:57 +0000
+Message-ID: <176714.patch.71d8d2dbb6cf@nixpkgs.nixlore.dev>
 In-Reply-To: <176714@nixpkgs.nixlore.dev>
 References: <176714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176714/commits/558f045240d6ab234f1d0217b868ea46b2ccf604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176714/commits/71d8d2dbb6cf4233c09d789907513f07996947dd
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,33 +17,33 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 20 insertions(+)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 21c1187c4ad4..53371dfd29b5 100644
+index 53371dfd29b5..bb493e685a84 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1804,6 +1804,26 @@ let
+@@ -1873,6 +1873,26 @@ let
          };
        };
  
-+      sanaajani.taskrunnercode = buildVscodeMarketplaceExtension {
++      shd101wyy.markdown-preview-enhanced = buildVscodeMarketplaceExtension {
 +        mktplcRef = {
-+          name = "taskrunnercode";
-+          publisher = "sanaajani";
-+          version = "0.3.0";
-+          sha256 = "NVGMM9ugmYZNCWhNmclcGuVJPhJ9h4q2G6nNzVUEpes=";
++          publisher = "shd101wyy";
++          name = "markdown-preview-enhanced";
++          version = "0.6.3";
++          sha256 = "dCWERQ5rHnmYLtYl12gJ+dXLnpMu55WnmF1VfdP0x34=";
 +        };
 +        meta = {
-+          description = "Extension to view and run tasks from Explorer pane";
++          description = "Provides a live preview of markdown using either markdown-it or pandoc";
 +          longDescription = ''
-+            This extension adds an additional "Task Runner" view in your Explorer Pane
-+            to visualize and individually run the auto-detected or configured tasks
-+            in your project.
++            Markdown Preview Enhanced provides you with many useful functionalities
++            such as automatic scroll sync, math typesetting, mermaid, PlantUML,
++            pandoc, PDF export, code chunk, presentation writer, etc.
 +          '';
-+          homepage = "https://github.com/sana-ajani/taskrunner-code";
-+          license = lib.licenses.mit;
++          homepage = "https://github.com/shd101wyy/vscode-markdown-preview-enhanced";
++          license = lib.licenses.ncsa;
 +          maintainers = with lib.maintainers; [ pbsds ];
 +        };
 +      };
 +
-       scala-lang.scala = buildVscodeMarketplaceExtension {
+       shyykoserhiy.vscode-spotify = buildVscodeMarketplaceExtension {
          mktplcRef = {
-           name = "scala";
+           name = "vscode-spotify";
