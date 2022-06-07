@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "njakes" <njakes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protonvpn-gui: 1.9.0 -> 1.10.0
-Date: Tue, 07 Jun 2022 19:06:06 +0000
-Message-ID: <176782.patch.b71008099dc1@nixpkgs.nixlore.dev>
-In-Reply-To: <176782@nixpkgs.nixlore.dev>
-References: <176782@nixpkgs.nixlore.dev>
+Subject: UnityHub new 3.0 package change
+Date: Tue, 07 Jun 2022 19:17:11 +0000
+Message-ID: <176783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176782/commits/b71008099dc1a15eb0b3953e1479f71f039c700c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176783
+X-GitHub-Login: njakes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/protonvpn-gui/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
+Unity is changing the way they deliver the editor via the UnityHub.  They have shifted away from the appimage and have started Debian and RHEL repositories.  They are not producing the appimage anymore.
 
-diff --git a/pkgs/applications/networking/protonvpn-gui/default.nix b/pkgs/applications/networking/protonvpn-gui/default.nix
-index e69fa4089930..46ac403b0d89 100644
---- a/pkgs/applications/networking/protonvpn-gui/default.nix
-+++ b/pkgs/applications/networking/protonvpn-gui/default.nix
-@@ -17,13 +17,13 @@
- 
- buildPythonApplication rec {
-   pname = "protonvpn-gui";
--  version = "1.9.0";
-+  version = "1.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "ProtonVPN";
-     repo = "linux-app";
--    rev = version;
--    sha256 = "sha256-+YLrIhe7kzQHPRk/3D1r56ESS1BdDxP1PFeNIg/kGLw=";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-6IRkJKtdQQ9Yixb9CkT3tGNY0MYFZyvz1/6buZo5eYU=";
-   };
- 
-   nativeBuildInputs = [
+Would it be possible to add the new UnityHub to NixOS?
+
+The new download instructions are here:
+https://docs.unity3d.com/hub/manual/InstallHub.html#install-hub-linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/176783
