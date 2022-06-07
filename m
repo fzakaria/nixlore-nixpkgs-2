@@ -1,15 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages.urllib3: mark insecure
-Date: Tue, 07 Jun 2022 02:20:12 +0000
-Message-ID: <176431.merged.1654568412@nixpkgs.nixlore.dev>
-In-Reply-To: <176431@nixpkgs.nixlore.dev>
-References: <176431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anime-downloader: init at 5.0.14
+Date: Tue, 07 Jun 2022 02:24:21 +0000
+Message-ID: <176331.rc890709137@nixpkgs.nixlore.dev>
+In-Reply-To: <176331.patch.41b5af8b6595@nixpkgs.nixlore.dev>
+References: <176331@nixpkgs.nixlore.dev> <176331.patch.41b5af8b6595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176431
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176331#discussion_r890709137
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d23be02c22add83d28588ac164dcbac733305b04.
+> diff --git a/pkgs/applications/video/anime-downloader/default.nix b/pkgs/applications/video/anime-downloader/default.nix
+> @@ -0,0 +1,44 @@
+> +{ lib, python3Packages, aria2, mpv, nodejs, fetchFromGitHub }:
+> +with python3Packages;
+
+```suggestion
+
+```
