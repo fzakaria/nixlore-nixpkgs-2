@@ -1,17 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Yureien" <Yureien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caf: 0.18.5 -> 0.18.6
-Date: Mon, 06 Jun 2022 12:27:50 +0000
-Message-ID: <175151.c1147393435@nixpkgs.nixlore.dev>
-In-Reply-To: <175151@nixpkgs.nixlore.dev>
-References: <175151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expressvpn: init at 3.25.0.13
+Date: Tue, 07 Jun 2022 17:59:00 +0000
+Message-ID: <175140.rc891553785@nixpkgs.nixlore.dev>
+In-Reply-To: <175140.rc889714870@nixpkgs.nixlore.dev>
+References: <175140@nixpkgs.nixlore.dev> <175140.rc889714870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175151#issuecomment-1147393435
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175140#discussion_r891553785
+X-GitHub-Login: Yureien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why still draft? Something broken?
+> diff --git a/nixos/modules/services/networking/expressvpn.nix b/nixos/modules/services/networking/expressvpn.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +    '';
+> +  };
+> +
+> +  config = lib.mkIf config.services.expressvpn.enable {
+> +    boot.kernelModules = [ "tun" ];
+> +
+> +    environment.systemPackages = [ pkgs.expressvpn ];
+> +    systemd.packages = [ pkgs.expressvpn ];
 
-I waited for the `zeek` update but unfortunately there is still an issue which requires work. Not sure if `zeek` 5.x would help.
+Erm, so what should I do instead then?
