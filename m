@@ -1,15 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dxvk: refactor derivation and Darwin support
-Date: Tue, 07 Jun 2022 14:08:56 +0000
-Message-ID: <175851.c1148728006@nixpkgs.nixlore.dev>
-In-Reply-To: <175851@nixpkgs.nixlore.dev>
-References: <175851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] kitty: 0.25.0 -> 0.25.1
+Date: Tue, 07 Jun 2022 14:54:57 +0000
+Message-ID: <175757.c1148786051@nixpkgs.nixlore.dev>
+In-Reply-To: <175757@nixpkgs.nixlore.dev>
+References: <175757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175851#issuecomment-1148728006
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175757#issuecomment-1148786051
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I removed FreeBSD from the list of platforms and also the compatibility shim. I’d really like to backport this for Linux users, but I can remove label if possibly breaking darwin is an issue.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/904
