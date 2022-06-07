@@ -1,39 +1,85 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: remove usage of runCommandNoCC aliases
-Date: Tue, 07 Jun 2022 14:57:36 +0000
-Message-ID: <176723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: remove usage of runCommandNoCC aliases
+Date: Tue, 07 Jun 2022 14:57:37 +0000
+Message-ID: <176723.patch.43d4ddf28e0f@nixpkgs.nixlore.dev>
+In-Reply-To: <176723@nixpkgs.nixlore.dev>
+References: <176723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176723/commits/43d4ddf28e0facf1e5b8e8cb3cd86871d250ab03
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176723
-base-commit: e93823409f9e6b8e878edf060b430a14353a28f9
+ nixos/modules/hardware/gpgsmartcards.nix                      | 2 +-
+ nixos/modules/programs/captive-browser.nix                    | 2 +-
+ pkgs/build-support/trivial-builders.nix                       | 1 -
+ pkgs/development/tools/rust/rust-analyzer/test-neovim-lsp.nix | 4 ++--
+ pkgs/pkgs-lib/formats.nix                                     | 2 +-
+ 5 files changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/hardware/gpgsmartcards.nix b/nixos/modules/hardware/gpgsmartcards.nix
+index 6e5fcda6b851..4c1d0cc5b2a3 100644
+--- a/nixos/modules/hardware/gpgsmartcards.nix
++++ b/nixos/modules/hardware/gpgsmartcards.nix
+@@ -19,7 +19,7 @@ let
+   # per debian's udev deb hook (https://man7.org/linux/man-pages/man1/dh_installudev.1.html)
+   destination = "60-scdaemon.rules";
+ 
+-  scdaemonUdevRulesPkg = pkgs.runCommandNoCC "scdaemon-udev-rules" {} ''
++  scdaemonUdevRulesPkg = pkgs.runCommand "scdaemon-udev-rules" {} ''
+     loc="$out/lib/udev/rules.d/"
+     mkdir -p "''${loc}"
+     cp "${scdaemonRules}" "''${loc}/${destination}"
+diff --git a/nixos/modules/programs/captive-browser.nix b/nixos/modules/programs/captive-browser.nix
+index aad554c2bd66..1e5c6ff9b244 100644
+--- a/nixos/modules/programs/captive-browser.nix
++++ b/nixos/modules/programs/captive-browser.nix
+@@ -98,7 +98,7 @@ in
+ 
+   config = mkIf cfg.enable {
+     environment.systemPackages = [
+-      (pkgs.runCommandNoCC "captive-browser-desktop-item" { } ''
++      (pkgs.runCommand "captive-browser-desktop-item" { } ''
+         install -Dm444 -t $out/share/applications ${desktopItem}/share/applications/*.desktop
+       '')
+     ];
+diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+index 1e04c9b0e293..c889b3865f65 100644
+--- a/pkgs/build-support/trivial-builders.nix
++++ b/pkgs/build-support/trivial-builders.nix
+@@ -10,7 +10,6 @@ rec {
+   *
+   * Examples:
+   * runCommand "name" {envVariable = true;} ''echo hello > $out''
+-  * runCommandNoCC "name" {envVariable = true;} ''echo hello > $out'' # equivalent to prior
+   * runCommandCC "name" {} ''gcc -o myfile myfile.c; cp myfile $out'';
+   *
+   * The `*Local` variants force a derivation to be built locally,
+diff --git a/pkgs/development/tools/rust/rust-analyzer/test-neovim-lsp.nix b/pkgs/development/tools/rust/rust-analyzer/test-neovim-lsp.nix
+index 6782a7418a68..963e134075ed 100644
+--- a/pkgs/development/tools/rust/rust-analyzer/test-neovim-lsp.nix
++++ b/pkgs/development/tools/rust/rust-analyzer/test-neovim-lsp.nix
+@@ -1,5 +1,5 @@
+-{ runCommandNoCC, cargo, neovim, rust-analyzer, rustc }:
+-runCommandNoCC "test-neovim-rust-analyzer" {
++{ runCommand, cargo, neovim, rust-analyzer, rustc }:
++runCommand "test-neovim-rust-analyzer" {
+   nativeBuildInputs = [ cargo neovim rust-analyzer rustc ];
+ 
+   testRustSrc = /* rust */ ''
+diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+index cb46b63dd0c4..fc52128a7e99 100644
+--- a/pkgs/pkgs-lib/formats.nix
++++ b/pkgs/pkgs-lib/formats.nix
+@@ -357,7 +357,7 @@ rec {
+           } // lib.mapAttrs (_name: type: elixirOr type) lib.types;
+         };
+ 
+-      generate = name: value: pkgs.runCommandNoCC name
++      generate = name: value: pkgs.runCommand name
+         {
+           value = toConf value;
+           passAsFile = [ "value" ];
