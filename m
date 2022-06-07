@@ -1,27 +1,23 @@
-From: "jevy" <jevy@users.noreply.github.com>
+From: "dasisdormax" <dasisdormax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sunpaper: init at unstable-2022-04-01
-Date: Tue, 07 Jun 2022 10:24:15 +0000
-Message-ID: <174156.rc891045946@nixpkgs.nixlore.dev>
-In-Reply-To: <174156.rc885125182@nixpkgs.nixlore.dev>
-References: <174156@nixpkgs.nixlore.dev> <174156.rc885125182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astc-encoder: 3.6 -> 3.7
+Date: Tue, 07 Jun 2022 10:37:37 +0000
+Message-ID: <174408.c1148494278@nixpkgs.nixlore.dev>
+In-Reply-To: <174408@nixpkgs.nixlore.dev>
+References: <174408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174156#discussion_r891045946
-X-GitHub-Login: jevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174408#issuecomment-1148494278
+X-GitHub-Login: dasisdormax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/sunpaper/default.nix b/pkgs/tools/X11/sunpaper/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    substituteInPlace sunpaper.sh \
-> +      --replace '$HOME/sunpaper/images/' "$out/images/"
-> +    substituteInPlace sunpaper.sh \
-> +      --replace '$HOME/.cache' "$TMPDIR/.sunpapercache"
-> +    substituteInPlace sunpaper.sh \
-> +      --replace "sunwait" "${sunwait}/bin/sunwait"
-> +    substituteInPlace sunpaper.sh \
-> +      --replace "setwallpaper" "${wallutils}/bin/setwallpaper"
+Hey everyone.
 
-@etu @ckiee *phew* I was stressing trying to figure out how to make the wrapper work
+From my testing, the version works fine on Linux machines, but the build fails on MacOS. I tried different build options but could not make it work. I always got error messages about unsupported CPU instructions, see the attached build log.
+
+[MacOS build log](https://github.com/NixOS/nixpkgs/files/8852349/astc-encoder-3.7-nix-build-macos.log)
+
+The version builds normally on my machine with the [upstream CMake build instructions](https://github.com/ARM-software/astc-encoder/blob/main/Docs/Building.md).
+
+Does anyone have an idea what the problem could be and how to fix it? Otherwise, I would like to skip this version for now.
