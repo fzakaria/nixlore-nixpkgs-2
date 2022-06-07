@@ -1,29 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: use SRI hash format
-Date: Tue, 07 Jun 2022 00:53:42 +0000
-Message-ID: <176493.rc890674831@nixpkgs.nixlore.dev>
-In-Reply-To: <176493.patch.251daa8b0d92@nixpkgs.nixlore.dev>
-References: <176493@nixpkgs.nixlore.dev> <176493.patch.251daa8b0d92@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anime-downloader: init at 5.0.14
+Date: Tue, 07 Jun 2022 01:39:33 +0000
+Message-ID: <176331.c1148101269@nixpkgs.nixlore.dev>
+In-Reply-To: <176331@nixpkgs.nixlore.dev>
+References: <176331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176493#discussion_r890674831
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176331#issuecomment-1148101269
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-> @@ -10,27 +19,27 @@
-> [...]
-> -  pname = "coreutils${optionalString (!minimal) "-full"}";
-> +  pname = "coreutils${lib.optionalString (!minimal) "-full"}";
->    version = "9.1";
->  
->    src = fetchurl {
->      url = "mirror://gnu/coreutils/coreutils-${version}.tar.xz";
-> -    sha256 = "sha256:08q4b0w7mwfxbqjs712l6wrwl2ijs7k50kssgbryg9wbsw8g98b1";
-> +    sha256 = "sha256-YaH0ENeLp+fzelpPUObRMgrKMzdUhKMlXt3xejhYBCM=";
+Result of `nixpkgs-review pr 176331` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    hash = "sha256-YaH0ENeLp+fzelpPUObRMgrKMzdUhKMlXt3xejhYBCM=";
-```
+  1 package built:
+
+- anime-downloader
