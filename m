@@ -1,16 +1,20 @@
-From: "LEv145" <LEv145@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Problem with rtkit daemon
-Date: Tue, 07 Jun 2022 21:35:23 +0000
-Message-ID: <176800.c1149192226@nixpkgs.nixlore.dev>
-In-Reply-To: <176800@nixpkgs.nixlore.dev>
-References: <176800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] terraform-providers.hetznerdns: init at 2.1.0
+Date: Tue, 07 Jun 2022 21:36:42 +0000
+Message-ID: <176811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176800#issuecomment-1149192226
-X-GitHub-Login: LEv145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176811
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![изображение](https://user-images.githubusercontent.com/40071054/172486287-3ebbbfa3-be6b-4b2c-a715-37f6a6c68ff9.png)
-Hmm, the sound works some time after logging in, although `rtkit-daemon` doesn't work, I thought it was because of this
+Bot-based backport to `release-22.05`, triggered by a label in #176717.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176811
+base-commit: 11e805f9935f6ab4b049351ac14f2d1aa93cf1d3
