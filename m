@@ -1,20 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.validphys2: add missing dependencies
-Date: Tue, 07 Jun 2022 21:08:27 +0000
-Message-ID: <176734.c1149169152@nixpkgs.nixlore.dev>
-In-Reply-To: <176734@nixpkgs.nixlore.dev>
-References: <176734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sbsigntool: 0.9.1 -> 0.9.4
+Date: Tue, 07 Jun 2022 21:08:34 +0000
+Message-ID: <176786.c1149169246@nixpkgs.nixlore.dev>
+In-Reply-To: <176786@nixpkgs.nixlore.dev>
+References: <176786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176734#issuecomment-1149169152
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176786#issuecomment-1149169246
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 176734` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- python310Packages.validphys2
-- validphys2 (python39Packages.validphys2)
+@charles-dyfis-net This better works. I'm booting my system with this. :sweat_smile: 
+https://github.com/hmenke/nixos-modules/commit/dc188396a815a0de2f623d5d72d7430909b45e7c
