@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.uvicorn: 0.17.5 -> 0.17.6
-Date: Tue, 07 Jun 2022 00:32:10 +0000
-Message-ID: <174783.c1148067957@nixpkgs.nixlore.dev>
-In-Reply-To: <174783@nixpkgs.nixlore.dev>
-References: <174783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sm64ex-coop: init at 0.pre+date=2022-05-14
+Date: Tue, 07 Jun 2022 13:41:54 +0000
+Message-ID: <174759.c1148694041@nixpkgs.nixlore.dev>
+In-Reply-To: <174759@nixpkgs.nixlore.dev>
+References: <174759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174783#issuecomment-1148067957
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174759#issuecomment-1148694041
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allowing tests to be run in these small portions was the compromise we reached to prevent python maintainers from getting massively annoyed when they had to build home-assistant tests when one of its 650+ dependencies was touched.
-
-Inflating the rebuild count is really just a nuisance and the smaller issue here.
+@SuperSandro2000 @thiagokokada Is there anything blocking this? I'd love to see it get merged :)
