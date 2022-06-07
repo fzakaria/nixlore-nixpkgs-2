@@ -1,15 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libagar_test: add -fcommon workaround
-Date: Tue, 07 Jun 2022 21:12:38 +0000
-Message-ID: <176444.c1149172702@nixpkgs.nixlore.dev>
-In-Reply-To: <176444@nixpkgs.nixlore.dev>
-References: <176444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cc-wrapper: Allow user to override -target for clang
+Date: Tue, 07 Jun 2022 21:13:49 +0000
+Message-ID: <176152.c1149173822@nixpkgs.nixlore.dev>
+In-Reply-To: <176152@nixpkgs.nixlore.dev>
+References: <176152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176444#issuecomment-1149172702
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176152#issuecomment-1149173822
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @RamKromberg
+I feel like there was a reason for the if, elif chaining, but maybe it's just how it was written.
+
+Could that be because we're using a very old bash on MacOS and this is used during bootstrap or something? Hopefully someone else can confirm or deny.
+
+@happysalada do you know?
