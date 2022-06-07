@@ -1,71 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonRelaxDepsHook
-Date: Tue, 07 Jun 2022 13:34:53 +0000
-Message-ID: <176695.c1148684984@nixpkgs.nixlore.dev>
-In-Reply-To: <176695@nixpkgs.nixlore.dev>
-References: <176695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-fallback-paths.nix: Update to 2.9.1
+Date: Tue, 07 Jun 2022 13:40:50 +0000
+Message-ID: <176710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176695#issuecomment-1148684984
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176710
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is another case:
+###### Description of changes
 
-```nix
-{ lib
-, buildPythonPackage
-, fetchFromGitHub
-, poetry-core
-, pysigma
-, pytestCheckHook
-, pythonOlder
-, pythonRelaxDepsHook
-}:
+###### Things done
 
-buildPythonPackage rec {
-  pname = "pysigma-backend-insightidr";
-  version = "0.1.5";
-  format = "pyproject";
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  disabled = pythonOlder "3.8";
-
-  src = fetchFromGitHub {
-    owner = "SigmaHQ";
-    repo = "pySigma-backend-insightidr";
-    rev = "refs/tags/v${version}";
-    hash = "sha256-RjBRFNMIpjW/x5vShXUgi25oOmvRlD2zP6mNQJ7sG8M=";
-  };
-
-  nativeBuildInputs = [
-    poetry-core
-    pythonRelaxDepsHook
-  ];
-
-  propagatedBuildInputs = [
-    pysigma
-  ];
-
-  pythonRelaxDeps = [
-    "pysigma"
-  ];
-
-  checkInputs = [
-    pytestCheckHook
-  ];
-
-  pythonImportsCheck = [
-    "sigma.backends.insight_idr"
-    "sigma.pipelines.insight_idr"
-  ];
-
-  meta = with lib; {
-    description = "Library to support the Rapid7 InsightIDR backend for pySigma";
-    homepage = "https://github.com/SigmaHQ/pySigma-backend-insightidr";
-    license = with licenses; [ lgpl21Only ];
-    maintainers = with maintainers; [ fab ];
-  };
-}
-````
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176710
+base-commit: c596556ee2ba4371dad0fa8ee2c407b5393c9544
