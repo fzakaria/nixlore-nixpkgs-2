@@ -1,27 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Introduce a type for options that contain the path to a secret file
-Date: Mon, 06 Jun 2022 18:23:50 +0000
-Message-ID: <174978.rc890417581@nixpkgs.nixlore.dev>
-In-Reply-To: <174978.rc890362204@nixpkgs.nixlore.dev>
-References: <174978@nixpkgs.nixlore.dev> <174978.rc890362204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.bravado-core: disable failing tests
+Date: Tue, 07 Jun 2022 09:31:15 +0000
+Message-ID: <174952.rc890994522@nixpkgs.nixlore.dev>
+In-Reply-To: <174952.rc883728400@nixpkgs.nixlore.dev>
+References: <174952@nixpkgs.nixlore.dev> <174952.rc883728400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174978#discussion_r890417581
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174952#discussion_r890994522
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -395,6 +396,35 @@ rec {
+> diff --git a/pkgs/development/python-modules/bravado-core/default.nix b/pkgs/development/python-modules/bravado-core/default.nix
+> @@ -1,47 +1,106 @@
 > [...]
-> +          let res = {
-> +            type = "derivation";
-> +            name = "secretFileMadeWorldReadable";
-> +            outPath = "${path}";
-> +            outputs = [ "out" ];
-> +            out = res;
-> +            outputName = "out";
-> +            canBePublic = true;
+>      six
+> -    pytz
+> -    msgpack
+>      swagger-spec-validator
+>  
+> -    # the following 3 packages are included when jsonschema (3.2) is installed
+> +    # the following packages are included when jsonschema (3.2) is installed
+>      # as jsonschema[format], which reflects what happens in setup.py
 
-indeed it works, I must have tested wrong.
+Yes, we should. Probably after the update to 4.6.0.
