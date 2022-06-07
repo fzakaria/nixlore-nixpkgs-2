@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NULLx76" <NULLx76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] kitty: 0.25.0 -> 0.25.1
-Date: Tue, 07 Jun 2022 14:54:57 +0000
-Message-ID: <175757.c1148786051@nixpkgs.nixlore.dev>
-In-Reply-To: <175757@nixpkgs.nixlore.dev>
-References: <175757@nixpkgs.nixlore.dev>
+Subject: Re: pyopenssl fails to build on aarch64-darwin
+Date: Tue, 07 Jun 2022 14:59:46 +0000
+Message-ID: <175875.c1148791862@nixpkgs.nixlore.dev>
+In-Reply-To: <175875@nixpkgs.nixlore.dev>
+References: <175875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175757#issuecomment-1148786051
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175875#issuecomment-1148791862
+X-GitHub-Login: NULLx76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/904
+@nagisa I am encountering the same problem, not sure what is causing it
