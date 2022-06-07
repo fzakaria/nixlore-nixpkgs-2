@@ -1,39 +1,61 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tfplugindocs: init at 0.9.0
-Date: Tue, 07 Jun 2022 07:46:34 +0000
-Message-ID: <176676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tfplugindocs: init at 0.9.0
+Date: Tue, 07 Jun 2022 07:46:35 +0000
+Message-ID: <176676.patch.360206abd00b@nixpkgs.nixlore.dev>
+In-Reply-To: <176676@nixpkgs.nixlore.dev>
+References: <176676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176676/commits/360206abd00bea2ec8ddc0f714f5845e7c2210f6
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176676
-base-commit: cb26845685076ac02be9b9972a712d500fec9384
+ .../tools/tfplugindocs/default.nix            | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/tools/tfplugindocs/default.nix
+
+diff --git a/pkgs/development/tools/tfplugindocs/default.nix b/pkgs/development/tools/tfplugindocs/default.nix
+new file mode 100644
+index 000000000000..8308092d3369
+--- /dev/null
++++ b/pkgs/development/tools/tfplugindocs/default.nix
+@@ -0,0 +1,22 @@
++{ buildGoModule, fetchFromGitHub, lib }:
++
++buildGoModule rec {
++  pname = "tfplugindocs";
++  version = "0.9.0";
++
++  src = fetchFromGitHub {
++    owner = "hashicorp";
++    repo = "terraform-plugin-docs";
++    rev = "v${version}";
++    sha256 = "sha256-1grwbi/nG0d2NwEE/eOeo1+0uGpZ1BRJdubyLwhvKfU=";
++  };
++
++  vendorSha256 = "sha256-VhnPRBVlvR/Xh7wkX7qx0m5s+yBOCJQE1zcAe8//lNw=";
++
++  meta = with lib; {
++    description = "Generate and validate Terraform plugin/provider documentation";
++    homepage = "https://github.com/hashicorp/terraform-plugin-docs";
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ lewo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fa1a9c46f08b..a2621dade782 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1213,6 +1213,8 @@ with pkgs;
+ 
+   tfk8s = callPackage ../tools/misc/tfk8s { };
+ 
++  tfplugindocs = callPackage ../development/tools/tfplugindocs { };
++
+   thumbs = callPackage ../tools/misc/thumbs { };
+ 
+   tnat64 = callPackage ../tools/networking/tnat64 { };
