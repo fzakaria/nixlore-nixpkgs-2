@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] citrix_workspace: 21.12.0 -> 22.05.0, added myself as maintainer
-Date: Thu, 02 Jun 2022 20:47:22 +0000
-Message-ID: <162208.merged.1654202842@nixpkgs.nixlore.dev>
-In-Reply-To: <162208@nixpkgs.nixlore.dev>
-References: <162208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pep257: rename to pydocstyle, python3Packages.pytest-pep257: abandoned by upstream
+Date: Tue, 07 Jun 2022 22:28:51 +0000
+Message-ID: <162222.c1149235554@nixpkgs.nixlore.dev>
+In-Reply-To: <162222@nixpkgs.nixlore.dev>
+References: <162222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162208
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162222#issuecomment-1149235554
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0de1ad7cdabfda0d5b6b22ccf22c59744eb2093c.
+Was part of #166489
