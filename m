@@ -1,43 +1,44 @@
-From: "arximboldi" <arximboldi@users.noreply.github.com>
+From: =?utf-8?q?Juan_Pedro_Bol=C3=ADvar_Puente?= <raskolnikov@gnu.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] amuled: add option to only build web, add top-level amule-web
-Date: Tue, 07 Jun 2022 18:06:40 +0000
-Message-ID: <176775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] amuled: fix build
+Date: Tue, 07 Jun 2022 18:06:41 +0000
+Message-ID: <176775.patch.42d2a02a220a@nixpkgs.nixlore.dev>
+In-Reply-To: <176775@nixpkgs.nixlore.dev>
+References: <176775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176775/commits/42d2a02a220aa2c63e03e3cf28b1dbcf468717aa
 X-GitHub-Login: arximboldi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This fixes the `amule-daemon` package, which was broken due to mistakes in the Amule CMake code.
-
-It also introduces `amule-web` which also needed some workarounds, as it was failing to build when not built together with some of the other targets included in the codebase.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176775
-base-commit: f3b7d6414b06eb493ed7f258a6938be440b7cdaf
+ pkgs/tools/networking/p2p/amule/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/p2p/amule/default.nix b/pkgs/tools/networking/p2p/amule/default.nix
+index 9431da7cf468..fe64276976fc 100644
+--- a/pkgs/tools/networking/p2p/amule/default.nix
++++ b/pkgs/tools/networking/p2p/amule/default.nix
+@@ -53,6 +53,12 @@ stdenv.mkDerivation rec {
+     "-DBUILD_DAEMON=${if enableDaemon then "ON" else "OFF"}"
+     "-DBUILD_REMOTEGUI=${if client then "ON" else "OFF"}"
+     "-DBUILD_WEBSERVER=${if httpServer then "ON" else "OFF"}"
++    # building only the daemon fails when these are not set... this is
++    # due to mistakes in the Amule cmake code, but it does not cause
++    # extra code to be built...
++    "-Dwx_NEED_GUI=ON"
++    "-Dwx_NEED_ADV=ON"
++    "-Dwx_NEED_NET=ON"
+   ];
+ 
+   # aMule will try to `dlopen' libupnp and libixml, so help it
+@@ -79,7 +85,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ ];
+     platforms = platforms.unix;
+-    # cmake fails: Cannot specify link libraries for target "wxWidgets::ADV" which is not built by this project.
+-    broken = enableDaemon || stdenv.isDarwin;
++    broken = stdenv.isDarwin;
+   };
+ }
