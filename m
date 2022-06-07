@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] photoprism: init at 220302-0059f429
-Date: Tue, 07 Jun 2022 22:53:08 +0000
-Message-ID: <170953.rc891771186@nixpkgs.nixlore.dev>
-In-Reply-To: <170953.rc890924304@nixpkgs.nixlore.dev>
-References: <170953@nixpkgs.nixlore.dev> <170953.rc890924304@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jun 2022 22:59:44 +0000
+Message-ID: <170953.rc891774172@nixpkgs.nixlore.dev>
+In-Reply-To: <170953.r998932149@nixpkgs.nixlore.dev>
+References: <170953@nixpkgs.nixlore.dev> <170953.r998932149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170953#discussion_r891771186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170953#discussion_r891774172
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,18 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/photoprism.nix b/nixos/modules/services/web-apps/photoprism.nix
 > @@ -0,0 +1,291 @@
 > [...]
-> +      allowedTCPPorts = [ cfg.port ];
-> +    };
+> +          "~@cpu-emulation"
+> +          "~@obsolete"
+> +        ];
+> +        SystemCallErrorNumber = "EPERM";
+> +        ProtectHostname = true;
+> +      };
 > +
-> +    users = {
-> +      users.${cfg.user} = {
-> +        inherit (cfg) group;
-> +        home = cfg.dataDir;
-> +        createHome = true;
+> +      environment = lib.recursiveUpdate {
 
-We should use
-```
-DynamicUser = true;
-User = "photoprism";
-StateDirectory = "photoprism";
-```
+Why recursive?
