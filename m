@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: 19.0.1 -> 19.0.2
-Date: Tue, 07 Jun 2022 22:18:59 +0000
-Message-ID: <176759.merged.1654640339@nixpkgs.nixlore.dev>
-In-Reply-To: <176759@nixpkgs.nixlore.dev>
-References: <176759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.validphys2: add missing dependencies
+Date: Tue, 07 Jun 2022 22:20:13 +0000
+Message-ID: <176734.merged.1654640413@nixpkgs.nixlore.dev>
+In-Reply-To: <176734@nixpkgs.nixlore.dev>
+References: <176734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176759
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176734
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 229fec8739c8188242ef4af48b036854819094f1.
+Merged into master as fa1d382bd6944b7b2d9f753b455b08ae99b075f1.
