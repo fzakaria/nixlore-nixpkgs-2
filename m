@@ -1,193 +1,169 @@
 From: "Noah Fontes" <noah@noahfontes.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] autoPatchelfHook: fix detection under crossSystem
-Date: Tue, 07 Jun 2022 19:22:18 +0000
-Message-ID: <176785.patch.31dec016368e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] autoPatchelfHook: improve arch/ABI compatibility
+Date: Tue, 07 Jun 2022 19:22:19 +0000
+Message-ID: <176785.patch.4e4709583a05@nixpkgs.nixlore.dev>
 In-Reply-To: <176785@nixpkgs.nixlore.dev>
 References: <176785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176785/commits/31dec016368e81ab623b2c61dc55fd81f6d6bbd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176785/commits/4e4709583a052b1ad100e7300d91ed1d018ef0ec
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In #84415, autoPatchelfHook was taught to use the correct path to the
-readelf binary when a crossSystem is specified. Unfortunately, the
-remainder of the functionality in the script depended on ldd, which only
-reads ELF files of its own architecture. It has the further unfortunate
-quality of not reporting any useful error, but rather that the file is
-not a dynamic executable.
+Fully enabling crossSystem support for autoPatchelfHook came with some
+perhaps unintended consequences of being a bit more aggressive about
+patching ELF files from architectures/ABIs that differ from the target
+(previously, those files would be ignored because ldd usually couldn't
+handle them).
 
-This change uses patchelf to directly analyze the DT_NEEDED tags in the
-target files instead, which correctly works across architectures. It
-also updates the use of objdump to be prefix-aware $OBJDUMP (which would
-have been required in the PR mentioned above, but we never made it that
-far into the script execution).
+This change adds architecture and rough OS ABI detection to the script
+so that it doesn't try to blindly replace the interpreter of files that
+can't possibly use that interpreter, and also makes sure it doesn't
+accidentally use libraries of other architectures/ABIs.
 
-(cherry picked from commit b79483d2b72c8e349a8fa8a6e67e8061d82d6027)
+(cherry picked from commit 4765a3e153040b9576cbc086dab46fa7abda381d)
 ---
- .../setup-hooks/auto-patchelf.sh              | 95 ++++++++++++++-----
- 1 file changed, 71 insertions(+), 24 deletions(-)
+ .../setup-hooks/auto-patchelf.sh              | 88 ++++++++++++++++---
+ 1 file changed, 78 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-index 511371931de8..0bbf6faf10a1 100644
+index 0bbf6faf10a1..42cd021f266e 100644
 --- a/pkgs/build-support/setup-hooks/auto-patchelf.sh
 +++ b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-@@ -37,7 +37,6 @@ isExecutable() {
- declare -Ag autoPatchelfCachedDepsAssoc
- declare -ag autoPatchelfCachedDeps
+@@ -62,10 +62,9 @@ getRpathFromElfBinary() {
+     # NOTE: This does not use runPatchelf because it may encounter non-ELF
+     # files. Caller is expected to check the return code if needed.
+     local rpath
+-    rpath="$(patchelf --print-rpath "$1" 2> /dev/null)" || return $?
++    IFS=':' read -ra rpath < <(patchelf --print-rpath "$1" 2> /dev/null) || return $?
  
--
- addToDepCache() {
-     if [[ ${autoPatchelfCachedDepsAssoc[$1]+f} ]]; then return; fi
- 
-@@ -53,25 +52,70 @@ declare -gi depCacheInitialised=0
- declare -gi doneRecursiveSearch=0
- declare -g foundDependency
- 
--getDepsFromSo() {
--    ldd "$1" 2> /dev/null | sed -n -e 's/[^=]*=> *\(.\+\) \+([^)]*)$/\1/p'
-+getDepsFromElfBinary() {
-+    # NOTE: This does not use runPatchelf because it may encounter non-ELF
-+    # files. Caller is expected to check the return code if needed.
-+    patchelf --print-needed "$1" 2> /dev/null
+-    local IFS=':'
+-    printf "%s\n" $rpath
++    printf "%s\n" "${rpath[@]}"
  }
  
--populateCacheWithRecursiveDeps() {
--    local so found foundso
--    for so in "${autoPatchelfCachedDeps[@]}"; do
--        for found in $(getDepsFromSo "$so"); do
--            local base="${found##*/}"
--            local soname="${base%.so*}"
--            for foundso in "${found%/*}/$soname".so*; do
-+getRpathFromElfBinary() {
-+    # NOTE: This does not use runPatchelf because it may encounter non-ELF
-+    # files. Caller is expected to check the return code if needed.
-+    local rpath
-+    rpath="$(patchelf --print-rpath "$1" 2> /dev/null)" || return $?
-+
-+    local IFS=':'
-+    printf "%s\n" $rpath
-+}
-+
-+populateCacheForDep() {
-+    local so="$1"
-+    local rpath found
-+    rpath="$(getRpathFromElfBinary "$so")" || return 1
-+
-+    for found in $(getDepsFromElfBinary "$so"); do
-+        local rpathElem
-+        for rpathElem in $rpath; do
-+            # Ignore empty element or $ORIGIN magic variable which should be
-+            # deterministically resolved by adding this package's library
-+            # files early anyway.
-+            #
-+            # shellcheck disable=SC2016
-+            # (Expressions don't expand in single quotes, use double quotes for
-+            # that.)
-+            if [[ -z "$rpathElem" || "$rpathElem" == *'$ORIGIN'* ]]; then
-+                continue
-+            fi
-+
-+            local soname="${found%.so*}"
-+            local foundso=
-+            for foundso in "$rpathElem/$soname".so*; do
-                 addToDepCache "$foundso"
-             done
-+
-+            # Found in this element of the rpath, no need to check others.
-+            if [ -n "$foundso" ]; then
-+                break
-+            fi
-         done
+ populateCacheForDep() {
+@@ -114,8 +113,52 @@ populateCacheWithRecursiveDeps() {
      done
-+
-+    # Not found in any rpath element.
-+    return 1
-+}
-+
-+populateCacheWithRecursiveDeps() {
-+    # Dependencies may add more to the end of this array, so we use a counter
-+    # with while instead of a regular for loop here.
-+    local -i i=0
-+    while [ $i -lt ${#autoPatchelfCachedDeps[@]} ]; do
-+        populateCacheForDep "${autoPatchelfCachedDeps[$i]}"
-+        i=$i+1
-+    done
  }
  
- getSoArch() {
--    objdump -f "$1" | sed -ne 's/^architecture: *\([^,]\+\).*/\1/p'
-+    $OBJDUMP -f "$1" | sed -ne 's/^architecture: *\([^,]\+\).*/\1/p'
+-getSoArch() {
+-    $OBJDUMP -f "$1" | sed -ne 's/^architecture: *\([^,]\+\).*/\1/p'
++getBinArch() {
++    $OBJDUMP -f "$1" 2> /dev/null | sed -ne 's/^architecture: *\([^,]\+\).*/\1/p'
++}
++
++# Returns the specific OS ABI for an ELF file in the format produced by
++# readelf(1), like "UNIX - System V" or "UNIX - GNU".
++getBinOsabi() {
++    $READELF -h "$1" 2> /dev/null | sed -ne 's/^[ \t]*OS\/ABI:[ \t]*\(.*\)/\1/p'
++}
++
++# Tests whether two OS ABIs are compatible, taking into account the generally
++# accepted compatibility of SVR4 ABI with other ABIs.
++areBinOsabisCompatible() {
++    local wanted="$1"
++    local got="$2"
++
++    if [[ -z "$wanted" || -z "$got" ]]; then
++        # One of the types couldn't be detected, so as a fallback we'll assume
++        # they're compatible.
++        return 0
++    fi
++
++    # Generally speaking, the base ABI (0x00), which is represented by
++    # readelf(1) as "UNIX - System V", indicates broad compatibility with other
++    # ABIs.
++    #
++    # TODO: This isn't always true. For example, some OSes embed ABI
++    # compatibility into SHT_NOTE sections like .note.tag and .note.ABI-tag.
++    # It would be prudent to add these to the detection logic to produce better
++    # ABI information.
++    if [[ "$wanted" == "UNIX - System V" ]]; then
++        return 0
++    fi
++
++    # Similarly here, we should be able to link against a superset of features,
++    # so even if the target has another ABI, this should be fine.
++    if [[ "$got" == "UNIX - System V" ]]; then
++        return 0
++    fi
++
++    # Otherwise, we simply return whether the ABIs are identical.
++    if [[ "$wanted" == "$got" ]]; then
++        return 0
++    fi
++
++    return 1
  }
  
  # NOTE: If you want to use this function outside of the autoPatchelf function,
-@@ -129,25 +173,25 @@ autoPatchelfFile() {
-         fi
-     fi
+@@ -126,6 +169,7 @@ getSoArch() {
+ findDependency() {
+     local filename="$1"
+     local arch="$2"
++    local osabi="$3"
+     local lib dep
  
--    echo "searching for dependencies of $toPatch" >&2
-+    local libcLib
-+    libcLib="$(< "$NIX_CC/nix-support/orig-libc")/lib"
+     if [ $depCacheInitialised -eq 0 ]; then
+@@ -137,7 +181,7 @@ findDependency() {
  
--    # We're going to find all dependencies based on ldd output, so we need to
--    # clear the RPATH first.
--    runPatchelf --remove-rpath "$toPatch"
-+    echo "searching for dependencies of $toPatch" >&2
+     for dep in "${autoPatchelfCachedDeps[@]}"; do
+         if [ "$filename" = "${dep##*/}" ]; then
+-            if [ "$(getSoArch "$dep")" = "$arch" ]; then
++            if [ "$(getBinArch "$dep")" = "$arch" ] && areBinOsabisCompatible "$osabi" "$(getBinOsabi "$dep")"; then
+                 foundDependency="$dep"
+                 return 0
+             fi
+@@ -162,6 +206,23 @@ autoPatchelfFile() {
  
--    # If the file is not a dynamic executable, ldd/sed will fail,
--    # in which case we return, since there is nothing left to do.
-     local missing
--    missing="$(
--        ldd "$toPatch" 2> /dev/null | \
--            sed -n -e 's/^[\t ]*\([^ ]\+\) => not found.*/\1/p'
--    )" || return 0
-+    missing="$(getDepsFromElfBinary "$toPatch")" || return 0
- 
-     # This ensures that we get the output of all missing dependencies instead
-     # of failing at the first one, because it's more useful when working on a
+     local interpreter
+     interpreter="$(< "$NIX_CC/nix-support/dynamic-linker")"
++
++    local interpreterArch interpreterOsabi toPatchArch toPatchOsabi
++    interpreterArch="$(getBinArch "$interpreter")"
++    interpreterOsabi="$(getBinOsabi "$interpreter")"
++    toPatchArch="$(getBinArch "$toPatch")"
++    toPatchOsabi="$(getBinOsabi "$toPatch")"
++
++    if [ "$interpreterArch" != "$toPatchArch" ]; then
++        # Our target architecture is different than this file's architecture,
++        # so skip it.
++        echo "skipping $toPatch because its architecture ($toPatchArch) differs from target ($interpreterArch)" >&2
++        return 0
++    elif ! areBinOsabisCompatible "$interpreterOsabi" "$toPatchOsabi"; then
++        echo "skipping $toPatch because its OS ABI ($toPatchOsabi) is not compatible with target ($interpreterOsabi)" >&2
++        return 0
++    fi
++
+     if isExecutable "$toPatch"; then
+         runPatchelf --set-interpreter "$interpreter" "$toPatch"
+         # shellcheck disable=SC2154
+@@ -186,14 +247,21 @@ autoPatchelfFile() {
      # new package where you don't yet know its dependencies.
  
      for dep in $missing; do
-+        # Check whether this library exists in libc. If so, we don't need to do
-+        # any futher searching -- it will be resolved correctly by the linker.
-+        if [ -f "$libcLib/$dep" ]; then
-+            continue
-+        fi
-+
-         echo -n "  $dep -> " >&2
-         if findDependency "$dep" "$(getSoArch "$toPatch")"; then
-             rpath="$rpath${rpath:+:}${foundDependency%/*}"
-@@ -184,7 +228,7 @@ addAutoPatchelfSearchPath() {
-     done
+-        # Check whether this library exists in libc. If so, we don't need to do
+-        # any futher searching -- it will be resolved correctly by the linker.
+-        if [ -f "$libcLib/$dep" ]; then
++        if [[ "$dep" == /* ]]; then
++            # This is an absolute path. If it exists, just use it. Otherwise,
++            # we probably want this to produce an error when checked (because
++            # just updating the rpath won't satisfy it).
++            if [ -f "$dep" ]; then
++                continue
++            fi
++        elif [ -f "$libcLib/$dep" ]; then
++            # This library exists in libc, and will be correctly resolved by
++            # the linker.
+             continue
+         fi
  
-     while IFS= read -r -d '' file; do
--    addToDepCache "$file"
-+        addToDepCache "$file"
-     done <  <(find "$@" "${findOpts[@]}" \! -type d \
-             \( -name '*.so' -o -name '*.so.*' \) -print0)
- }
-@@ -220,10 +264,10 @@ autoPatchelf() {
-       segmentHeaders="$(LANG=C $READELF -l "$file")"
-       # Skip if the ELF file doesn't have segment headers (eg. object files).
-       # not using grep -q, because it can cause Broken pipe
--      [ -n "$(echo "$segmentHeaders" | grep '^Program Headers:')" ] || continue
-+      grep -q '^Program Headers:' <<<"$segmentHeaders" || continue
-       if isExecutable "$file"; then
-           # Skip if the executable is statically linked.
--          [ -n "$(echo "$segmentHeaders" | grep "^ *INTERP\\>")" ] || continue
-+          grep -q "^ *INTERP\\>" <<<"$segmentHeaders" || continue
-       fi
-       # Jump file if patchelf is unable to parse it
-       # Some programs contain binary blobs for testing,
-@@ -255,6 +299,9 @@ autoPatchelf() {
- # So what we do here is basically run in postFixup and emulate the same
- # behaviour as fixupOutputHooks because the setup hook for patchelf is run in
- # fixupOutput and the postFixup hook runs later.
-+#
-+# shellcheck disable=SC2016
-+# (Expressions don't expand in single quotes, use double quotes for that.)
- postFixupHooks+=('
-     if [ -z "${dontAutoPatchelf-}" ]; then
-         autoPatchelf -- $(for output in $outputs; do
+         echo -n "  $dep -> " >&2
+-        if findDependency "$dep" "$(getSoArch "$toPatch")"; then
++        if findDependency "$dep" "$toPatchArch" "$toPatchOsabi"; then
+             rpath="$rpath${rpath:+:}${foundDependency%/*}"
+             echo "found: $foundDependency" >&2
+         else
