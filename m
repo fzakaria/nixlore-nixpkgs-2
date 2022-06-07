@@ -1,15 +1,27 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.protonvpn-nm-lib: 3.10.0 -> 3.11.0
-Date: Tue, 07 Jun 2022 22:16:40 +0000
-Message-ID: <176817.c1149227750@nixpkgs.nixlore.dev>
-In-Reply-To: <176817@nixpkgs.nixlore.dev>
-References: <176817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eww: 0.2.0 -> 0.3.0
+Date: Tue, 07 Jun 2022 22:18:24 +0000
+Message-ID: <176776.rc891754919@nixpkgs.nixlore.dev>
+In-Reply-To: <176776.patch.4908a6e888e8@nixpkgs.nixlore.dev>
+References: <176776@nixpkgs.nixlore.dev> <176776.patch.4908a6e888e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176817#issuecomment-1149227750
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176776#discussion_r891754919
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backporting as the version from 22.05 does not work because of [dbus dependencies](https://github.com/NixOS/nixpkgs/issues/175512)
+> diff --git a/pkgs/applications/window-managers/eww/default.nix b/pkgs/applications/window-managers/eww/default.nix
+> @@ -10,16 +10,18 @@
+> [...]
+> -    sha256 = "050zc3w1z9f2vg6sz86mdxf345gd3s3jf09gf4y8y1mqkzs86b8x";
+> +    sha256 = "055il2b3k8x6mrrjin6vkajpksc40phcp4j1iq0pi8v3j7zsfk1a";
+>    };
+>  
+> -  cargoSha256 = "sha256-LejnTVv9rhL9CVW1fgj2gFv4amHQeziu5uaH2ae8AAw=";
+> +  cargoSha256 = "sha256-3hGA730g8E4rwQ9V0wSLUcAEmockXi+spwp50cgf0Mw=";
+> +
+> +  cargoPatches = [ ./Cargo.lock.patch ];
+
+I would suggest to use substituteInPlace if possible.
