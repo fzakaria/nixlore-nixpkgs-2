@@ -1,36 +1,20 @@
-From: "DarkOnion0" <darkonion0@clapot.org>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drawio: 18.1.3 -> 19.0.2
-Date: Tue, 07 Jun 2022 18:20:58 +0000
-Message-ID: <176777.patch.adc9804e82e6@nixpkgs.nixlore.dev>
-In-Reply-To: <176777@nixpkgs.nixlore.dev>
-References: <176777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-22.05] portaudio: fix cross compilation
+Date: Tue, 07 Jun 2022 18:21:15 +0000
+Message-ID: <176778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176777/commits/adc9804e82e6630f4a132559337224f43b5519fb
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176778
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/drawio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-22.05`, triggered by a label in #176374.
 
-diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
-index 4eecd35e1755..674a87dea47e 100644
---- a/pkgs/applications/graphics/drawio/default.nix
-+++ b/pkgs/applications/graphics/drawio/default.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "drawio";
--  version = "18.1.3";
-+  version = "19.0.2";
- 
-   src = fetchurl {
-     url = "https://github.com/jgraph/drawio-desktop/releases/download/v${version}/drawio-x86_64-${version}.rpm";
--    sha256 = "0abb33e790071368d1f549e5f41e8692cd565bdae8fabee23e660ace2020a743";
-+    sha256 = "46b4e7269628100ea3c083dee75308d9746780e46eac15d2c5495fdeece7e323";
-   };
- 
-   nativeBuildInputs = [
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176778
+base-commit: ae39e1e3b60b944c2a595fe3f9a0fd9fd1902165
