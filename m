@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.0.1188 -> 2.0.1195
-Date: Tue, 07 Jun 2022 09:24:15 +0000
-Message-ID: <176621.merged.1654593855@nixpkgs.nixlore.dev>
-In-Reply-To: <176621@nixpkgs.nixlore.dev>
-References: <176621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] fluxcd: 0.30.2 -> 0.31.0
+Date: Tue, 07 Jun 2022 09:26:47 +0000
+Message-ID: <176686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176621
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176686
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 033bd4fa9a8fbe0c68a88e925d9a884161044b25.
+Bot-based backport to `release-22.05`, triggered by a label in #176660.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176686
+base-commit: 51ec056092c0f6455aeacc669b33d98fbc0bd431
