@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] vscode: fix auto encoding detection crashing editor window
-Date: Tue, 07 Jun 2022 04:17:33 +0000
-Message-ID: <176357.merged.1654575453@nixpkgs.nixlore.dev>
-In-Reply-To: <176357@nixpkgs.nixlore.dev>
-References: <176357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gobject-introspection: support cross-compilation
+Date: Tue, 07 Jun 2022 04:35:23 +0000
+Message-ID: <176464.c1148185874@nixpkgs.nixlore.dev>
+In-Reply-To: <176464@nixpkgs.nixlore.dev>
+References: <176464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176357
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176464#issuecomment-1148185874
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 877e24dac6687f24a1745af4f0f280ac10b5751d.
+I do like this better than having it in json-glib at least :). Still need to try it out
