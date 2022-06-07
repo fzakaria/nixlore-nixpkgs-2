@@ -1,45 +1,30 @@
 From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/36] haskellPackages.jsaddle-hello: mark broken on darwin
-Date: Tue, 07 Jun 2022 19:37:41 +0000
-Message-ID: <176788.patch.9d037cf43f6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/36] tamarin-prover: remove darwin from hydraPlatforms
+Date: Tue, 07 Jun 2022 19:37:42 +0000
+Message-ID: <176788.patch.529de76e8aae@nixpkgs.nixlore.dev>
 In-Reply-To: <176788@nixpkgs.nixlore.dev>
 References: <176788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176788/commits/9d037cf43f6cffc12f8277d0209840424b9d9541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176788/commits/529de76e8aae5a94ed217117c0f1b532dbf692cd
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-hackage2nix/main.yaml        | 1 +
- pkgs/development/haskell-modules/hackage-packages.nix          | 3 +++
- 2 files changed, 4 insertions(+)
+ pkgs/applications/science/logic/tamarin-prover/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index a5bce3144304..b5cf7285977a 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -465,6 +465,7 @@ unsupported-platforms:
-   HSoM:                                         [ x86_64-darwin, aarch64-darwin ]
-   iwlib:                                        [ x86_64-darwin, aarch64-darwin ]
-   Jazzkell:                                     [ x86_64-darwin, aarch64-darwin ] # depends on Euterpea
-+  jsaddle-hello:                                [ x86_64-darwin, aarch64-darwin ] # depends on jsaddle-webkit2gtk
-   jsaddle-webkit2gtk:                           [ x86_64-darwin, aarch64-darwin ]
-   keid-core:                                    [ aarch64-linux ]
-   keid-geometry:                                [ aarch64-linux ]
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 3bb9d8fb4b71..1014b47114ef 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -160438,6 +160438,9 @@ self: {
-        ];
-        description = "JSaddle Hello World, an example package";
-        license = lib.licenses.mit;
-+       platforms = [
-+         "aarch64-linux" "armv7l-linux" "i686-linux" "x86_64-linux"
-+       ];
-      }) {};
+diff --git a/pkgs/applications/science/logic/tamarin-prover/default.nix b/pkgs/applications/science/logic/tamarin-prover/default.nix
+index 08b8a681b2d5..02e60b398c38 100644
+--- a/pkgs/applications/science/logic/tamarin-prover/default.nix
++++ b/pkgs/applications/science/logic/tamarin-prover/default.nix
+@@ -21,6 +21,7 @@ let
+     homepage    = "https://tamarin-prover.github.io";
+     description = "Security protocol verification in the symbolic model";
+     maintainers = [ lib.maintainers.thoughtpolice ];
++    hydraPlatforms = lib.platforms.linux; # maude is broken on darwin
+   };
  
-   "jsaddle-warp" = callPackage
+   # tamarin use symlinks to the LICENSE and Setup.hs files, so for these sublibraries
