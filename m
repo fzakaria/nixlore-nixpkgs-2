@@ -1,63 +1,35 @@
 From: "Tom McLaughlin" <tom@codedown.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] Update descriptions to use lib.mdDoc
-Date: Tue, 07 Jun 2022 10:17:36 +0000
-Message-ID: <176691.patch.b3de807a6a69@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] Re-add `DynamicUser = true` per review discussion
+Date: Tue, 07 Jun 2022 10:17:37 +0000
+Message-ID: <176691.patch.b744fee88058@nixpkgs.nixlore.dev>
 In-Reply-To: <176691@nixpkgs.nixlore.dev>
 References: <176691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176691/commits/b3de807a6a691c48d433c45437d4192cae8c4818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176691/commits/b744fee8805876a96c816aa1ec425160d63c3cab
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../continuous-integration/github-runner/options.nix        | 6 +++---
- .../services/continuous-integration/github-runners.nix      | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ .../continuous-integration/github-runner/service.nix        | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/continuous-integration/github-runner/options.nix b/nixos/modules/services/continuous-integration/github-runner/options.nix
-index 9c11b7f9172d..daae32c9e81f 100644
---- a/nixos/modules/services/continuous-integration/github-runner/options.nix
-+++ b/nixos/modules/services/continuous-integration/github-runner/options.nix
-@@ -104,7 +104,7 @@ with lib;
- 
-   extraEnvironment = mkOption {
-     type = types.attrs;
--    description = ''
-+    description = lib.mdDoc ''
-       Extra environment variables to set for the runner, as an attrset.
-     '';
-     example = {
-@@ -115,7 +115,7 @@ with lib;
- 
-   serviceOverrides = mkOption {
-     type = types.attrs;
--    description = ''
-+    description = lib.mdDoc ''
-       Overrides for the systemd service. Can be used to adjust the sandboxing options.
-     '';
-     example = {
-@@ -153,7 +153,7 @@ with lib;
- 
-   user = mkOption {
-     type = types.str;
--    description = ''
-+    description = lib.mdDoc ''
-       User under which to run the service. If null, will use a systemd dynamic user.
-     '';
-     default = null;
-diff --git a/nixos/modules/services/continuous-integration/github-runners.nix b/nixos/modules/services/continuous-integration/github-runners.nix
-index 3e62d29736a0..693dc17076ff 100644
---- a/nixos/modules/services/continuous-integration/github-runners.nix
-+++ b/nixos/modules/services/continuous-integration/github-runners.nix
-@@ -30,7 +30,7 @@ in
-         tokenFile = "/secrets/token2";
-       };
-     };
--    description = ''
-+    description = lib.mdDoc ''
-       Multiple GitHub Runners.
-     '';
-   };
+diff --git a/nixos/modules/services/continuous-integration/github-runner/service.nix b/nixos/modules/services/continuous-integration/github-runner/service.nix
+index eb1f9caddae1..208ada4f31a3 100644
+--- a/nixos/modules/services/continuous-integration/github-runner/service.nix
++++ b/nixos/modules/services/continuous-integration/github-runner/service.nix
+@@ -238,7 +238,11 @@ with lib;
+     # You may want to set this to `true` if not using coverage tooling on
+     # compiled code
+     LockPersonality = false;
++
++    # Note that this has some interactions with the User setting; so you may
++    # want to consult the systemd docs if using both.
++    DynamicUser = true;
+   } // (
+-    if cfg.user == null then { DynamicUser = true; } else { User = cfg.user; }
++    lib.optionalAttrs (cfg.user != null) { User = cfg.user; }
+   ) // cfg.serviceOverrides;
+ }
