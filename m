@@ -1,17 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qt6.qtbase: add patch: use qt.conf from NIXOS_QT_CONF
-Date: Tue, 07 Jun 2022 17:12:59 +0000
-Message-ID: <174306.c1148946384@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jun 2022 17:34:02 +0000
+Message-ID: <174306.c1148971242@nixpkgs.nixlore.dev>
 In-Reply-To: <174306@nixpkgs.nixlore.dev>
 References: <174306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174306#issuecomment-1148946384
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174306#issuecomment-1148971242
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ... then the env var is missing in python's `os.environ["NIXOS_QT_CONF"]`
+pyqt6 -> buildPythonPackage -> buildPhase -> `python -m pip wheel`
+-> pyqt-builder builder.py -> sip builder.py -> `os.environ["NIXOS_QT_CONF"]` is empty
 
-Where is that python run? In the same build? Another build? At runtime? Sounds to me like we want to wrap the binary and enforce the env. Would that work?
+here its no problem as the value is constant, so no need to export
