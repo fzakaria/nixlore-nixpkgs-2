@@ -1,22 +1,29 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "jevy" <jevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] box86: init at 0.2.6
-Date: Tue, 07 Jun 2022 10:16:29 +0000
-Message-ID: <174113.c1148474783@nixpkgs.nixlore.dev>
-In-Reply-To: <174113@nixpkgs.nixlore.dev>
-References: <174113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sunpaper: init at unstable-2022-04-01
+Date: Tue, 07 Jun 2022 10:22:27 +0000
+Message-ID: <174156.rc891044295@nixpkgs.nixlore.dev>
+In-Reply-To: <174156.rc885559442@nixpkgs.nixlore.dev>
+References: <174156@nixpkgs.nixlore.dev> <174156.rc885559442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174113#issuecomment-1148474783
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174156#discussion_r891044295
+X-GitHub-Login: jevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It kinda works:
-```bash
-$ file /nix/store/nd9cygzqn4vr5jr2sznajz698i5r13mi-box86-0.2.6/bin/box86
-/nix/store/nd9cygzqn4vr5jr2sznajz698i5r13mi-box86-0.2.6/bin/box86: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /nix/store/f3kxgygcywqzxfkh7azpm4nfcy0aldyl-glibc-2.34-210/lib/ld-linux-armhf.so.3, for GNU/Linux 2.6.32, not stripped
-$ /nix/store/nd9cygzqn4vr5jr2sznajz698i5r13mi-box86-0.2.6/bin/box86 $(nix-build '<nixpkgs>' -A pkgs.coreutils --system i686-linux --no-out-link)/bin/echo test
-Box86 with Dynarec v0.2.6 nogit built on Jan  1 1980 00:00:00
-Error: PltResolver: Symbol __prctl_time64(ver 2: __prctl_time64@GLIBC_2.34) not found, cannot apply R_386_JMP_SLOT 0x821ea50 (0x804d036) in /nix/store/436zxq4ics2mmxfh4iswj2lf6bpjabxr-coreutils-9.0/bin/echo
-```
+> diff --git a/pkgs/tools/X11/sunpaper/default.nix b/pkgs/tools/X11/sunpaper/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    wallutils
+> +    sunwait
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace sunpaper.sh \
+> +      --replace '$HOME/sunpaper/images/' "$out/images/" \
+> +      --replace '$HOME/.cache' "$TMPDIR/.sunpapercache" \
+
+I tried this locally, but if I removed line 28 and 29, it doesn't seem like the sandbox `HOME` variable would be used at runtime right? It would only be set during this build.  
+
+Thanks for your patience working with me @SuperSandro2000. Still trying to get my head around how to do this properly for my first package :D
