@@ -1,50 +1,47 @@
-From: "Vincent Laporte" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/3]_ocamlPackages.elpi:_1.15.0_=E2=86=92_1.15.2?=
-Date: Tue, 07 Jun 2022 11:21:40 +0000
-Message-ID: <176696.patch.a3f2abd14e51@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_coqPackages.coq-elpi:_1.13.0_=E2=86=92_1.14.0?=
+Date: Tue, 07 Jun 2022 11:21:41 +0000
+Message-ID: <176696.patch.1fba72b799b5@nixpkgs.nixlore.dev>
 In-Reply-To: <176696@nixpkgs.nixlore.dev>
 References: <176696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176696/commits/a3f2abd14e516c9598fec3200a42bdd1ceda7824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176696/commits/1fba72b799b56534d74a2738c921d6963f692a72
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Pierre Roux <pierre.roux@onera.fr>
 ---
- pkgs/development/ocaml-modules/elpi/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/coq-modules/coq-elpi/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/elpi/default.nix b/pkgs/development/ocaml-modules/elpi/default.nix
-index 098f9f3ca512..3b133407c30a 100644
---- a/pkgs/development/ocaml-modules/elpi/default.nix
-+++ b/pkgs/development/ocaml-modules/elpi/default.nix
-@@ -2,14 +2,16 @@
- , buildDunePackage, camlp5
- , ocaml
- , menhir, menhirLib
-+, stdlib-shims
- , re, perl, ncurses
- , ppxlib, ppx_deriving
- , ppxlib_0_15, ppx_deriving_0_15
- , coqPackages
--, version ? if lib.versionAtLeast ocaml.version "4.07" then "1.15.0" else "1.14.1"
-+, version ? if lib.versionAtLeast ocaml.version "4.07" then "1.15.2" else "1.14.1"
- }:
- with lib;
- let fetched = coqPackages.metaFetch ({
-+    release."1.15.2".sha256 = "sha256-XgopNP83POFbMNyl2D+gY1rmqGg03o++Ngv3zJfCn2s=";
-     release."1.15.0".sha256 = "sha256:1ngdc41sgyzyz3i3lkzjhnj66gza5h912virkh077dyv17ysb6ar";
-     release."1.14.1".sha256 = "sha256-BZPVL8ymjrE9kVGyf6bpc+GA2spS5JBpkUtZi04nPis=";
-     release."1.13.7".sha256 = "10fnwz30bsvj7ii1vg4l1li5pd7n0qqmwj18snkdr5j9gk0apc1r";
-@@ -31,7 +33,7 @@ buildDunePackage rec {
-   buildInputs = [ perl ncurses ]
-   ++ optional (versionAtLeast version "1.15" || version == "dev") menhir;
- 
--  propagatedBuildInputs = [ re ]
-+  propagatedBuildInputs = [ re stdlib-shims ]
-   ++ (if versionAtLeast version "1.15" || version == "dev"
-      then [ menhirLib ]
-      else [ camlp5 ]
+diff --git a/pkgs/development/coq-modules/coq-elpi/default.nix b/pkgs/development/coq-modules/coq-elpi/default.nix
+index 03fe8c32d5c3..4b471b55b482 100644
+--- a/pkgs/development/coq-modules/coq-elpi/default.nix
++++ b/pkgs/development/coq-modules/coq-elpi/default.nix
+@@ -6,20 +6,21 @@ with builtins; with lib; let
+     { case = "8.12"; out = { version = "1.12.0"; };}
+     { case = "8.13"; out = { version = "1.13.7"; };}
+     { case = "8.14"; out = { version = "1.13.7"; };}
+-    { case = "8.15"; out = { version = "1.14.1"; };}
+-  ] { version = "1.14.1"; } );
++    { case = "8.15"; out = { version = "1.15.0"; };}
++  ] {} );
+ in mkCoqDerivation {
+   pname = "elpi";
+   repo  = "coq-elpi";
+   owner = "LPCIC";
+   inherit version;
+   defaultVersion = lib.switch coq.coq-version [
+-    { case = "8.15"; out = "1.13.0"; }
++    { case = "8.15"; out = "1.14.0"; }
+     { case = "8.14"; out = "1.11.2"; }
+     { case = "8.13"; out = "1.11.1"; }
+     { case = "8.12"; out = "1.8.3_8.12"; }
+     { case = "8.11"; out = "1.6.3_8.11"; }
+   ] null;
++  release."1.14.0".sha256     = "sha256:1v2p5dlpviwzky2i14cj7gcgf8cr0j54bdm9fl5iz1ckx60j6nvp";
+   release."1.13.0".sha256     = "1j7s7dlnjbw222gnbrsjgmjck1yrx7h6hwm8zikcyxi0zys17w7n";
+   release."1.12.1".sha256     = "sha256-4mO6/co7NcIQSGIQJyoO8lNWXr6dqz+bIYPO/G0cPkY=";
+   release."1.11.2".sha256     = "0qk5cfh15y2zrja7267629dybd3irvxk1raz7z8qfir25a81ckd4";
