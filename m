@@ -1,22 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove kvark from maintaining Mozilla packages
-Date: Tue, 07 Jun 2022 10:43:38 +0000
-Message-ID: <176508.r997919433@nixpkgs.nixlore.dev>
-In-Reply-To: <176508@nixpkgs.nixlore.dev>
-References: <176508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotter: 0.12.10 -> 0.12.11
+Date: Tue, 07 Jun 2022 11:05:43 +0000
+Message-ID: <176338.c1148519358@nixpkgs.nixlore.dev>
+In-Reply-To: <176338@nixpkgs.nixlore.dev>
+References: <176338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176508#pullrequestreview-997919433
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176338#issuecomment-1148519358
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks for your contributions, I've used moz-phab quite recently and was positively suprised that we have it!
-
-Please also remove yourself from
-> pkgs/development/python-modules/result/default.nix:43:21:
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/903
