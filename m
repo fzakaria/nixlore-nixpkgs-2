@@ -1,24 +1,23 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: cargo: Use rustc and cargo built on Build for cross-compiling
-Date: Tue, 07 Jun 2022 20:46:33 +0000
-Message-ID: <176694.rc891694928@nixpkgs.nixlore.dev>
-In-Reply-To: <176694.patch.9ee10432a4b7@nixpkgs.nixlore.dev>
-References: <176694@nixpkgs.nixlore.dev> <176694.patch.9ee10432a4b7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: create home directory for the pipewire user when running systemwide
+Date: Tue, 07 Jun 2022 20:46:50 +0000
+Message-ID: <176561.rc891695163@nixpkgs.nixlore.dev>
+In-Reply-To: <176561.rc890324743@nixpkgs.nixlore.dev>
+References: <176561@nixpkgs.nixlore.dev> <176561.rc890324743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176694#discussion_r891694928
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176561#discussion_r891695163
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-> @@ -105,6 +107,24 @@ in stdenv.mkDerivation rec {
->      "--set rust.jemalloc"
->    ];
->  
-> +  # if we already have a rust compiler for build just compile the target std
-> +  # library and reuse compiler
-> +  buildPhase = if fastCross then "
+> diff --git a/nixos/modules/services/desktops/pipewire/pipewire.nix b/nixos/modules/services/desktops/pipewire/pipewire.nix
+> @@ -251,6 +251,8 @@ in {
+>          ] ++ lib.optional config.security.rtkit.enable "rtkit";
+>          description = "Pipewire system service user";
+>          isSystemUser = true;
+> +        home = "/var/lib/pipewire";
+> +        createHome = true;
 
-Make sure to call the hooks here and in the installPhase.
+Okay, fine for me. We should still set homeMode to something other than 755.
