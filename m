@@ -1,24 +1,24 @@
-From: "Alxhr0" <Alxhr0@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add fastfetch
-Date: Tue, 07 Jun 2022 20:39:03 +0000
-Message-ID: <176799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.adb-shell: 0.4.2 -> 0.4.3
+Date: Tue, 07 Jun 2022 20:39:07 +0000
+Message-ID: <176795.c1149144514@nixpkgs.nixlore.dev>
+In-Reply-To: <176795@nixpkgs.nixlore.dev>
+References: <176795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176799
-X-GitHub-Login: Alxhr0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176795#issuecomment-1149144514
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-fastfetch is a [neofetch] like tool for fetching system information and displaying them in a pretty way. It is written in c to achieve much better performance,
+Result of `nixpkgs-review pr 176795` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  6 packages built:
 
-
-* source URL: https://github.com/LinusDierheimer/fastfetch
-* license: mit, bsd, gpl2+ ,:  mit
-* platforms: unix, linux, darwin, : linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/176799
+- ghost
+- home-assistant-component-tests.androidtv
+- python310Packages.adb-shell
+- python310Packages.androidtv
+- python39Packages.adb-shell
+- python39Packages.androidtv
