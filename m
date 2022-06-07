@@ -1,15 +1,27 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "jakobneufeld" <jakobneufeld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] libadwaita: 1.1.1 -> 1.1.2
-Date: Tue, 07 Jun 2022 15:38:10 +0000
-Message-ID: <176490.merged.1654616290@nixpkgs.nixlore.dev>
-In-Reply-To: <176490@nixpkgs.nixlore.dev>
-References: <176490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dt-shell-color-scripts: init at 1.0.0
+Date: Tue, 07 Jun 2022 15:56:43 +0000
+Message-ID: <176537.rc891412636@nixpkgs.nixlore.dev>
+In-Reply-To: <176537.rc890715571@nixpkgs.nixlore.dev>
+References: <176537@nixpkgs.nixlore.dev> <176537.rc890715571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176490
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176537#discussion_r891412636
+X-GitHub-Login: jakobneufeld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as fd5a117f094ef8adb9d0aff34c74eff650b95022.
+> diff --git a/pkgs/tools/misc/dt-shell-color-scripts/default.nix b/pkgs/tools/misc/dt-shell-color-scripts/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +      license = with licenses; [ mit ];
+> +      maintainers = with maintainers; [ drzoidberg ];
+> +    };
+> +    buildInputs = [ bash ];
+> +    nativeBuildInputs = [ makeWrapper ];
+> +    installPhase = ''
+> +      # Adjust shebangs in all files to comform to nix stadards
+> +      find . -type f -exec sed -i "1s/.*/#!\/usr\/bin\/env bash/" {} +
+
+did not know that patchShebangs existed
