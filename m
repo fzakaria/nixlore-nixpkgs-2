@@ -1,19 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] portaudio: fix cross compilation
-Date: Tue, 07 Jun 2022 04:42:55 +0000
-Message-ID: <176374.r997493636@nixpkgs.nixlore.dev>
-In-Reply-To: <176374@nixpkgs.nixlore.dev>
-References: <176374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: move jemalloc to propagatedBuildInputs
+Date: Tue, 07 Jun 2022 05:05:44 +0000
+Message-ID: <176505.merged.1654578344@nixpkgs.nixlore.dev>
+In-Reply-To: <176505@nixpkgs.nixlore.dev>
+References: <176505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176374#pullrequestreview-997493636
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176505
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Seems safe for backporting too to me. I retargeted to staging due to the rebuild count.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Merged into master as 0b91b2497149e94e3ef147ab5d209854d8b4b2f7.
