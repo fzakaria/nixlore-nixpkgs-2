@@ -1,16 +1,15 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sbsigntool: 0.9.1 -> 0.9.4
-Date: Tue, 07 Jun 2022 21:08:34 +0000
-Message-ID: <176786.c1149169246@nixpkgs.nixlore.dev>
-In-Reply-To: <176786@nixpkgs.nixlore.dev>
-References: <176786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macopix: add -fcommon workaround
+Date: Tue, 07 Jun 2022 21:09:46 +0000
+Message-ID: <176590.merged.1654636186@nixpkgs.nixlore.dev>
+In-Reply-To: <176590@nixpkgs.nixlore.dev>
+References: <176590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176786#issuecomment-1149169246
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176590
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@charles-dyfis-net This better works. I'm booting my system with this. :sweat_smile: 
-https://github.com/hmenke/nixos-modules/commit/dc188396a815a0de2f623d5d72d7430909b45e7c
+Merged into master as f1fd44e2839fa07aa2310474d8870b65fa0a2c75.
