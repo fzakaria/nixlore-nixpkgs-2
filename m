@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tauon: 7.1.3 -> 7.2.1
-Date: Mon, 06 Jun 2022 23:56:57 +0000
-Message-ID: <173939.merged.1654559817@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jun 2022 00:01:55 +0000
+Message-ID: <173939.c1148049920@nixpkgs.nixlore.dev>
 In-Reply-To: <173939@nixpkgs.nixlore.dev>
 References: <173939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173939
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173939#issuecomment-1148049920
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 064a605987c0ff66db54b3caa185542c1115dee2.
+Successfully created backport PR #176641 for `release-22.05`.
