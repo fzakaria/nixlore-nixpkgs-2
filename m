@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerd: 1.6.5 -> 1.6.6
-Date: Tue, 07 Jun 2022 21:29:34 +0000
-Message-ID: <176631.merged.1654637374@nixpkgs.nixlore.dev>
-In-Reply-To: <176631@nixpkgs.nixlore.dev>
-References: <176631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.24.2 -> 1.26.0
+Date: Tue, 07 Jun 2022 21:30:44 +0000
+Message-ID: <176670.r998868608@nixpkgs.nixlore.dev>
+In-Reply-To: <176670@nixpkgs.nixlore.dev>
+References: <176670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176631
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176670#pullrequestreview-998868608
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff71240d2e5cbb634b42b4bdb05f5a3cd9622493.
+Approved.
+
+Reviewed-by: danderson <danderson@users.noreply.github.com>
