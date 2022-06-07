@@ -1,17 +1,15 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.05] scala-cli: 0.1.5 -> 0.1.6, add updater script
-Date: Tue, 07 Jun 2022 02:09:16 +0000
-Message-ID: <176652.r997421382@nixpkgs.nixlore.dev>
-In-Reply-To: <176652@nixpkgs.nixlore.dev>
-References: <176652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] textadept: 10.8 -> 11.3
+Date: Tue, 07 Jun 2022 02:10:47 +0000
+Message-ID: <176633.merged.1654567847@nixpkgs.nixlore.dev>
+In-Reply-To: <176633@nixpkgs.nixlore.dev>
+References: <176633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176652#pullrequestreview-997421382
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176633
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kubukoz <kubukoz@users.noreply.github.com>
+Merged into master as d4ffa9c225279492e3cf802aa09cbc673939041c.
