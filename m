@@ -1,32 +1,20 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] nixos/tests/convos: fix tests
-Date: Mon, 06 Jun 2022 23:50:31 +0000
-Message-ID: <176640.patch.8532168fd7c9@nixpkgs.nixlore.dev>
-In-Reply-To: <176640@nixpkgs.nixlore.dev>
-References: <176640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] tauon: 7.1.3 -> 7.2.1
+Date: Tue, 07 Jun 2022 00:01:53 +0000
+Message-ID: <176641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176640/commits/8532168fd7c975b7e492bbfae7f9448c60323938
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176641
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Fix journal grep test
----
- nixos/tests/convos.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-22.05`, triggered by a label in #173939.
 
-diff --git a/nixos/tests/convos.nix b/nixos/tests/convos.nix
-index cc0c2e75893c..a5dafed8f6f0 100644
---- a/nixos/tests/convos.nix
-+++ b/nixos/tests/convos.nix
-@@ -24,7 +24,7 @@ in
-   testScript = ''
-     machine.wait_for_unit("convos")
-     machine.wait_for_open_port(${toString port})
--    machine.succeed("journalctl -u convos | grep -q 'Listening at.*${toString port}'")
-+    machine.succeed("journalctl -u convos | grep -q 'application available at.*${toString port}'")
-     machine.succeed("curl -f http://localhost:${toString port}/")
-   '';
- })
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176641
+base-commit: 782443388ebc03bdce62b6bc025fc8046f12f4eb
