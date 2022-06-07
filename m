@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] photoprism: init at 220302-0059f429
-Date: Tue, 07 Jun 2022 22:59:44 +0000
-Message-ID: <170953.rc891774172@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jun 2022 23:00:46 +0000
+Message-ID: <170953.rc891774607@nixpkgs.nixlore.dev>
 In-Reply-To: <170953.r998932149@nixpkgs.nixlore.dev>
 References: <170953@nixpkgs.nixlore.dev> <170953.r998932149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170953#discussion_r891774172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170953#discussion_r891774607
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/photoprism.nix b/nixos/modules/services/web-apps/photoprism.nix
 > @@ -0,0 +1,291 @@
 > [...]
-> +          "~@cpu-emulation"
-> +          "~@obsolete"
-> +        ];
-> +        SystemCallErrorNumber = "EPERM";
-> +        ProtectHostname = true;
-> +      };
-> +
-> +      environment = lib.recursiveUpdate {
+> +        ProtectHome = true;
+> +        ProtectKernelLogs = true;
+> +        ProtectKernelModules = true;
+> +        ProtectKernelTunables = true;
+> +        ProtectSystem = "strict";
+> +        BindPaths = [
+> +          cfg.dataDir
+> +          cfg.originalsDir
 
-Why recursive?
+Does PhotoPrism need write access to that directory?
