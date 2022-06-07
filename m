@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: 19.0.0 -> 19.0.1
-Date: Tue, 07 Jun 2022 05:22:15 +0000
-Message-ID: <176599.merged.1654579335@nixpkgs.nixlore.dev>
-In-Reply-To: <176599@nixpkgs.nixlore.dev>
-References: <176599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/release.nix: Add `nixos.tests.allDrivers`
+Date: Tue, 07 Jun 2022 05:27:34 +0000
+Message-ID: <176581.c1148212688@nixpkgs.nixlore.dev>
+In-Reply-To: <176581@nixpkgs.nixlore.dev>
+References: <176581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176599
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176581#issuecomment-1148212688
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5a780401bac40ceffc58766c1d74a356a21da57.
+Hydra had issues with recursing into `nixos.tests.allDrivers.allDrivers.allDrivers...` and this PR seems to drop that cycle 🎉
