@@ -1,40 +1,34 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python310Packages.pysigma: 0.5.2 -> 0.6.2
-Date: Tue, 07 Jun 2022 14:16:21 +0000
-Message-ID: <176713.patch.1a3924b8585d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python310Packages.pysigma-pipeline-windows: relax pysigma constraint
+Date: Tue, 07 Jun 2022 14:16:22 +0000
+Message-ID: <176713.patch.0e11ec9a23d6@nixpkgs.nixlore.dev>
 In-Reply-To: <176713@nixpkgs.nixlore.dev>
 References: <176713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176713/commits/1a3924b8585d08135245df975e182249f8fea925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176713/commits/0e11ec9a23d6132d86c45deb88b2a32813c48b43
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pysigma/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pysigma-pipeline-windows/default.nix      | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pysigma/default.nix b/pkgs/development/python-modules/pysigma/default.nix
-index 210e90405817..17e6a27ea57d 100644
---- a/pkgs/development/python-modules/pysigma/default.nix
-+++ b/pkgs/development/python-modules/pysigma/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix b/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix
+index ef8595fa873c..a9eda723eb2c 100644
+--- a/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix
++++ b/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix
+@@ -29,6 +29,11 @@ buildPythonPackage rec {
+     pysigma
+   ];
  
- buildPythonPackage rec {
-   pname = "pysigma";
--  version = "0.5.2";
-+  version = "0.6.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "SigmaHQ";
-     repo = "pySigma";
-     rev = "v${version}";
--    hash = "sha256-U5jBFnWC73W9tFco5faiqGmk8K+Ig18f9HhXJ4vhhGs=";
-+    hash = "sha256-/SZe4pzlhlkzW84WOjPOibfdznf5uLHL5RsNnT/EL9M=";
-   };
- 
-   nativeBuildInputs = [
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace 'pysigma = "^0.5.0"' 'pysigma = "^0.6.0"'
++  '';
++
+   checkInputs = [
+     pytestCheckHook
+   ];
