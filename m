@@ -1,41 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oh-my-zsh: 2022-06-05 -> 2022-06-06
-Date: Tue, 07 Jun 2022 07:35:01 +0000
-Message-ID: <176675.patch.77a8fe2570c6@nixpkgs.nixlore.dev>
-In-Reply-To: <176675@nixpkgs.nixlore.dev>
-References: <176675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-mimir: fix package name in module
+Date: Tue, 07 Jun 2022 07:36:18 +0000
+Message-ID: <176635.rc890865129@nixpkgs.nixlore.dev>
+In-Reply-To: <176635.patch.f5ef819e24c4@nixpkgs.nixlore.dev>
+References: <176635@nixpkgs.nixlore.dev> <176635.patch.f5ef819e24c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176675/commits/77a8fe2570c6cfea336a32289fc0a2ca52708a86
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176635#discussion_r890865129
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/monitoring/mimir.nix b/nixos/modules/services/monitoring/mimir.nix
+> @@ -29,7 +29,7 @@ in {
+>  
+>    config = mkIf cfg.enable {
+>      # for mimirtool
+> -    environment.systemPackages = [ pkgs.mimir ];
+> +    environment.systemPackages = [ pkgs.grafana-mimir ];
 
-diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
-index 70e296196b2e..60bf482a82e1 100644
---- a/pkgs/shells/zsh/oh-my-zsh/default.nix
-+++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
-@@ -5,15 +5,15 @@
- , git, nix, nixfmt, jq, coreutils, gnused, curl, cacert, bash }:
- 
- stdenv.mkDerivation rec {
--  version = "2022-06-05";
-+  version = "2022-06-06";
-   pname = "oh-my-zsh";
--  rev = "6622210d7d4afe859f11c5d50c177bd5e500f2c6";
-+  rev = "d41ca84af1271e8bfbe26f581cebe3b86521d0db";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "ohmyzsh";
-     repo = "ohmyzsh";
--    sha256 = "3+3ekdryhiILou+8yJpq7axS2PEHDCWnBCQ5373m1uo=";
-+    sha256 = "87jAe5cEPj6e1raovj8sD4LZB1sfrSZkCleW8of2HP8=";
-   };
- 
-   strictDeps = true;
+I think that's because the module was referencing pname directly, see https://github.com/NixOS/nixpkgs/blob/d32a2bf207f41506cbcc86f69e057a47b8a83456/pkgs/servers/monitoring/mimir/default.nix#L3
+
+And in top level is `grafana-mimir` (see pkgs/top-level/all-packages.nix - Line 21795 - Commit cb26845685076ac02be9b9972a712d500fec9384).
+
+Wouldn't it be better to match the package name everywhere?
