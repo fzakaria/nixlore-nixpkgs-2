@@ -1,15 +1,49 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] python3Packages.validphys2: add missing dependencies
-Date: Tue, 07 Jun 2022 23:08:14 +0000
-Message-ID: <176818.c1149257281@nixpkgs.nixlore.dev>
-In-Reply-To: <176818@nixpkgs.nixlore.dev>
-References: <176818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fx_cast: 0.1.2 -> 0.2.0
+Date: Tue, 07 Jun 2022 23:17:20 +0000
+Message-ID: <176821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176818#issuecomment-1149257281
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176821
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh never mind, sorry.
+###### Description of changes
+
+https://github.com/hensm/fx_cast/releases/tag/v0.2.0
+
+Funny things:
+1 - Current version of this package in nixpkgs does not build within any channel;
+2 - ~This builds successfully in `nix-shell` (without `set +e`), but not in `nix-build`;~ (works now)
+3 - Can I kill that python2 import? It's a workaround for nix 20.09...
+
+~I've only tested the binary in `result/bin/fx_cast`. I'll "undraft" this PR once I test it in an actual system and while casting a tab.~ (fully tested now)
+
+###### Things done
+
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176821
+base-commit: d46e5140083a69d500ad86ddaa7770965304d89b
