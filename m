@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_[Backport_release-22.05]_coq:_8.15.1_=E2=86=92_?= =?utf-8?q?8.15.2?=
-Date: Tue, 07 Jun 2022 09:56:45 +0000
-Message-ID: <176077.merged.1654595805@nixpkgs.nixlore.dev>
-In-Reply-To: <176077@nixpkgs.nixlore.dev>
-References: <176077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages: add default meta.mainProgram
+Date: Tue, 07 Jun 2022 10:30:14 +0000
+Message-ID: <176398.c1148487616@nixpkgs.nixlore.dev>
+In-Reply-To: <176398@nixpkgs.nixlore.dev>
+References: <176398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176077
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176398#issuecomment-1148487616
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 4974116c6fe1d2d3be74d15f8d6ebb7c700ab8f2.
+Sounds good, if you do that change then mine can be reverted. I'm not a perl maintainer so I was only looking for a minimal change.
