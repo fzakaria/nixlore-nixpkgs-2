@@ -1,40 +1,98 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Mr Hedgehog" <hedgehog@mrhedgehog.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: mrhedgehog -> thehedgeh0g
-Date: Tue, 07 Jun 2022 15:29:56 +0000
-Message-ID: <176728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: mrhedgehog -> thehedgeh0g
+Date: Tue, 07 Jun 2022 15:29:57 +0000
+Message-ID: <176728.patch.3e7621390c2f@nixpkgs.nixlore.dev>
+In-Reply-To: <176728@nixpkgs.nixlore.dev>
+References: <176728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176728/commits/3e7621390c2f59a54fef2222f4bfab46cb534936
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-This just updates my maintainer id.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176728
-base-commit: c5c3959e53ea72208f0203d7240b169e45798cf4
+ maintainers/maintainer-list.nix               | 22 +++++++++----------
+ .../misc/sway-launcher-desktop/default.nix    |  2 +-
+ pkgs/development/tools/goresym/default.nix    |  2 +-
+ pkgs/shells/fish/plugins/hydro.nix            |  2 +-
+ 4 files changed, 14 insertions(+), 14 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b4c4029925f7..38c74580f514 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8799,17 +8799,6 @@
+     githubId = 3073833;
+     name = "Massimo Redaelli";
+   };
+-  mrhedgehog = {
+-    name = "Mr Hedgehog";
+-    email = "hedgehog@mrhedgehog.xyz";
+-    matrix = "@mrhedgehog:jupiterbroadcasting.com";
+-    github = "ModdedGamers";
+-    githubId = 35778371;
+-    keys = [{
+-      longkeyid = "rsa4096/0x7D5107866B1C6752";
+-      fingerprint = "38A0 29B0 4A7E 4C13 A4BB  86C8 7D51 0786 6B1C 6752";
+-    }];
+-  };
+   mrkkrp = {
+     email = "markkarpov92@gmail.com";
+     github = "mrkkrp";
+@@ -12779,6 +12768,17 @@
+     githubId = 8547242;
+     name = "Stefan Rohrbacher";
+   };
++  thehedgeh0g = {
++    name = "The Hedgehog";
++    email = "hedgehog@mrhedgehog.xyz";
++    matrix = "@mrhedgehog:jupiterbroadcasting.com";
++    github = "ModdedGamers";
++    githubId = 35778371;
++    keys = [{
++      longkeyid = "rsa4096/0x7D5107866B1C6752";
++      fingerprint = "38A0 29B0 4A7E 4C13 A4BB  86C8 7D51 0786 6B1C 6752";
++    }];
++  };
+   thelegy = {
+     email = "mail+nixos@0jb.de";
+     github = "thelegy";
+diff --git a/pkgs/applications/misc/sway-launcher-desktop/default.nix b/pkgs/applications/misc/sway-launcher-desktop/default.nix
+index 7955e5c8ce1d..b67122965234 100644
+--- a/pkgs/applications/misc/sway-launcher-desktop/default.nix
++++ b/pkgs/applications/misc/sway-launcher-desktop/default.nix
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+     changelog = "https://github.com/Biont/sway-launcher-desktop/releases/tag/v${version}";
+     license = licenses.gpl3;
+     platforms = platforms.linux;
+-    maintainers = [ maintainers.mrhedgehog ];
++    maintainers = [ maintainers.thehedgeh0g ];
+     mainProgram = "${pname}";
+   };
+ }
+diff --git a/pkgs/development/tools/goresym/default.nix b/pkgs/development/tools/goresym/default.nix
+index b41811689675..199d3f468f05 100644
+--- a/pkgs/development/tools/goresym/default.nix
++++ b/pkgs/development/tools/goresym/default.nix
+@@ -21,6 +21,6 @@ buildGoModule rec {
+     description = "Go symbol recovery tool";
+     homepage = "https://github.com/mandiant/GoReSym";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ mrhedgehog ];
++    maintainers = with maintainers; [ thehedgeh0g ];
+   };
+ }
+diff --git a/pkgs/shells/fish/plugins/hydro.nix b/pkgs/shells/fish/plugins/hydro.nix
+index eddb88a225d2..cd8705d54716 100644
+--- a/pkgs/shells/fish/plugins/hydro.nix
++++ b/pkgs/shells/fish/plugins/hydro.nix
+@@ -15,6 +15,6 @@ buildFishPlugin rec {
+     description = "Ultra-pure, lag-free prompt with async Git status";
+     homepage = "https://github.com/jorgebucaran/hydro";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ mrhedgehog ];
++    maintainers = with maintainers; [ thehedgeh0g ];
+   };
+ }
