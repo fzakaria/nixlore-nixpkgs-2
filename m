@@ -1,20 +1,52 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] python3Packages.validphys2: add missing dependencies
-Date: Tue, 07 Jun 2022 22:26:31 +0000
-Message-ID: <176818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.validphys2: add missing dependencies
+Date: Tue, 07 Jun 2022 22:26:32 +0000
+Message-ID: <176818.patch.ffba905c650e@nixpkgs.nixlore.dev>
+In-Reply-To: <176818@nixpkgs.nixlore.dev>
+References: <176818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176818/commits/ffba905c650e0cdfc12ca65e3341182d25efb3cf
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #176734.
+Those are needed for the report generation.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 21a7d22546e637c259db3f5c39a6d7b1f4ecbcba)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176818
-base-commit: 2465176f04986a0136b9f326bd060954bd71b1e6
+ pkgs/development/python-modules/validphys2/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/python-modules/validphys2/default.nix b/pkgs/development/python-modules/validphys2/default.nix
+index d434cbcc621c..c417cb47e2d3 100644
+--- a/pkgs/development/python-modules/validphys2/default.nix
++++ b/pkgs/development/python-modules/validphys2/default.nix
+@@ -1,7 +1,12 @@
+ { lib
+ , buildPythonPackage
++, lhapdf
+ , nnpdf
++, prompt-toolkit
+ , reportengine
++, requests
++, seaborn
++, validobj
+ }:
+ 
+ buildPythonPackage rec {
+@@ -21,8 +26,13 @@ buildPythonPackage rec {
+   '';
+ 
+   propagatedBuildInputs = [
++    lhapdf
+     nnpdf
++    prompt-toolkit
+     reportengine
++    requests
++    seaborn
++    validobj
+   ];
+ 
+   doCheck = false; # no tests
