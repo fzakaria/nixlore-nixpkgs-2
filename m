@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tljuniper" <tljuniper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] python310Packages.fsspec: 2022.3.0 -> 2022.5.0, python310Packages.dask: 2022.02.1 -> 2022.05.0
-Date: Mon, 06 Jun 2022 17:44:34 +0000
-Message-ID: <174098.closed.1654537474@nixpkgs.nixlore.dev>
-In-Reply-To: <174098@nixpkgs.nixlore.dev>
-References: <174098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/test-driver: additional Python packages in test driver
+Date: Tue, 07 Jun 2022 06:41:39 +0000
+Message-ID: <174441.c1148258641@nixpkgs.nixlore.dev>
+In-Reply-To: <174441@nixpkgs.nixlore.dev>
+References: <174441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174098
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174441#issuecomment-1148258641
+X-GitHub-Login: tljuniper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks everyone as well!
+
+> Still curious why numpy
+
+It's rather well known and allows for a nice one-liner to check if the lib is there. We could change it so something more test-related though. I have a small typo-fix PR coming up for some docs, that might be a good place to squeeze in that change.
+
+Sorry for not replying earlier; I didn't have access to my desk the past few days.
