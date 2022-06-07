@@ -1,15 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: add coq-artifacts and coq-thirdparty
-Date: Tue, 07 Jun 2022 17:03:55 +0000
-Message-ID: <175873.closed.1654621435@nixpkgs.nixlore.dev>
-In-Reply-To: <175873@nixpkgs.nixlore.dev>
-References: <175873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv4: disable hdf5 for cross-compilation
+Date: Tue, 07 Jun 2022 17:28:30 +0000
+Message-ID: <175987.c1148966450@nixpkgs.nixlore.dev>
+In-Reply-To: <175987@nixpkgs.nixlore.dev>
+References: <175987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175873
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175987#issuecomment-1148966450
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR #176768 for `staging-22.05`.
