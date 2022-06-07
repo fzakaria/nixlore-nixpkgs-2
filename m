@@ -1,400 +1,50 @@
 From: "Tom McLaughlin" <tom@codedown.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] Dedent
-Date: Tue, 07 Jun 2022 09:24:11 +0000
-Message-ID: <176685.patch.57d18758977d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] Be able to set user
+Date: Tue, 07 Jun 2022 09:24:12 +0000
+Message-ID: <176685.patch.e0133b5e4e82@nixpkgs.nixlore.dev>
 In-Reply-To: <176685@nixpkgs.nixlore.dev>
 References: <176685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176685/commits/57d18758977dfee7955c1cfbaee4440cdde0c5e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176685/commits/e0133b5e4e82d930627bc92105c08b83d06127eb
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../github-runner/service.nix                 | 372 +++++++++---------
- 1 file changed, 186 insertions(+), 186 deletions(-)
+ .../continuous-integration/github-runner/service.nix     | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
 diff --git a/nixos/modules/services/continuous-integration/github-runner/service.nix b/nixos/modules/services/continuous-integration/github-runner/service.nix
-index 9b702a759fba..ce11c884508b 100644
+index ce11c884508b..58af0ef2d05d 100644
 --- a/nixos/modules/services/continuous-integration/github-runner/service.nix
 +++ b/nixos/modules/services/continuous-integration/github-runner/service.nix
-@@ -21,191 +21,191 @@
+@@ -43,7 +43,7 @@ with lib;
+     config.nix.package
+   ] ++ cfg.extraPackages;
  
- with lib;
+-  serviceConfig = rec {
++  serviceConfig = (rec {
+     ExecStart = "${cfg.package}/bin/runsvc.sh";
  
--    {
--      description = "GitHub Actions runner";
+     # Does the following, sequentially:
+@@ -160,9 +160,6 @@ with lib;
+       "${stateDir}/${currentConfigTokenFilename}"
+     ];
+ 
+-    # By default, use a dynamically allocated user
+-    DynamicUser = true;
 -
--      wantedBy = [ "multi-user.target" ];
--      wants = [ "network-online.target" ];
--      after = [ "network.target" "network-online.target" ];
--
--      environment = {
--        HOME = runtimeDir;
--        RUNNER_ROOT = runtimeDir;
--      };
--
--      path = (with pkgs; [
--        bash
--        coreutils
--        git
--        gnutar
--        gzip
--      ]) ++ [
--        config.nix.package
--      ] ++ cfg.extraPackages;
--
--      serviceConfig = rec {
--        ExecStart = "${cfg.package}/bin/runsvc.sh";
--
--        # Does the following, sequentially:
--        # - If the module configuration or the token has changed, purge the state directory,
--        #   and create the current and the new token file with the contents of the configured
--        #   token. While both files have the same content, only the later is accessible by
--        #   the service user.
--        # - Configure the runner using the new token file. When finished, delete it.
--        # - Set up the directory structure by creating the necessary symlinks.
--        ExecStartPre =
--          let
--            # Wrapper script which expects the full path of the state, runtime and logs
--            # directory as arguments. Overrides the respective systemd variables to provide
--            # unambiguous directory names. This becomes relevant, for example, if the
--            # caller overrides any of the StateDirectory=, RuntimeDirectory= or LogDirectory=
--            # to contain more than one directory. This causes systemd to set the respective
--            # environment variables with the path of all of the given directories, separated
--            # by a colon.
--            writeScript = name: lines: pkgs.writeShellScript "${svcName}-${name}.sh" ''
--              set -euo pipefail
--
--              STATE_DIRECTORY="$1"
--              RUNTIME_DIRECTORY="$2"
--              LOGS_DIRECTORY="$3"
--
--              ${lines}
--            '';
--            currentConfigPath = "$STATE_DIRECTORY/.nixos-current-config.json";
--            runnerRegistrationConfig = getAttrs [ "name" "tokenFile" "url" "runnerGroup" "extraLabels" ] cfg;
--            newConfigPath = builtins.toFile "${svcName}-config.json" (builtins.toJSON runnerRegistrationConfig);
--            newConfigTokenFilename = ".new-token";
--            runnerCredFiles = [
--              ".credentials"
--              ".credentials_rsaparams"
--              ".runner"
--            ];
--            unconfigureRunner = writeScript "unconfigure" ''
--              differs=
--              # Set `differs = 1` if current and new runner config differ or if `currentConfigPath` does not exist
--              ${pkgs.diffutils}/bin/diff -q '${newConfigPath}' "${currentConfigPath}" >/dev/null 2>&1 || differs=1
--              # Also trigger a registration if the token content changed
--              ${pkgs.diffutils}/bin/diff -q \
--                "$STATE_DIRECTORY"/${currentConfigTokenFilename} \
--                ${escapeShellArg cfg.tokenFile} \
--                >/dev/null 2>&1 || differs=1
--
--              if [[ -n "$differs" ]]; then
--                echo "Config has changed, removing old runner state."
--                echo "The old runner will still appear in the GitHub Actions UI." \
--                  "You have to remove it manually."
--                find "$STATE_DIRECTORY/" -mindepth 1 -delete
--
--                # Copy the configured token file to the state dir and allow the service user to read the file
--                install --mode=666 ${escapeShellArg cfg.tokenFile} "$STATE_DIRECTORY/${newConfigTokenFilename}"
--                # Also copy current file to allow for a diff on the next start
--                install --mode=600 ${escapeShellArg cfg.tokenFile} "$STATE_DIRECTORY/${currentConfigTokenFilename}"
--              fi
--            '';
--            configureRunner = writeScript "configure" ''
--              if [[ -e "$STATE_DIRECTORY/${newConfigTokenFilename}" ]]; then
--                echo "Configuring GitHub Actions Runner"
--
--                token=$(< "$STATE_DIRECTORY"/${newConfigTokenFilename})
--                RUNNER_ROOT="$STATE_DIRECTORY" ${cfg.package}/bin/config.sh \
--                  --unattended \
--                  --disableupdate \
--                  --work "$RUNTIME_DIRECTORY" \
--                  --url ${escapeShellArg cfg.url} \
--                  --token "$token" \
--                  --labels ${escapeShellArg (concatStringsSep "," cfg.extraLabels)} \
--                  --name ${escapeShellArg cfg.name} \
--                  ${optionalString cfg.replace "--replace"} \
--                  ${optionalString (cfg.runnerGroup != null) "--runnergroup ${escapeShellArg cfg.runnerGroup}"}
--
--                # Move the automatically created _diag dir to the logs dir
--                mkdir -p  "$STATE_DIRECTORY/_diag"
--                cp    -r  "$STATE_DIRECTORY/_diag/." "$LOGS_DIRECTORY/"
--                rm    -rf "$STATE_DIRECTORY/_diag/"
--
--                # Cleanup token from config
--                rm "$STATE_DIRECTORY/${newConfigTokenFilename}"
--
--                # Symlink to new config
--                ln -s '${newConfigPath}' "${currentConfigPath}"
--              fi
--            '';
--            setupRuntimeDir = writeScript "setup-runtime-dirs" ''
--              # Link _diag dir
--              ln -s "$LOGS_DIRECTORY" "$RUNTIME_DIRECTORY/_diag"
--
--              # Link the runner credentials to the runtime dir
--              ln -s "$STATE_DIRECTORY"/{${lib.concatStringsSep "," runnerCredFiles}} "$RUNTIME_DIRECTORY/"
--            '';
--          in
--          map (x: "${x} ${escapeShellArgs [ stateDir runtimeDir logsDir ]}") [
--            "+${unconfigureRunner}" # runs as root
--            configureRunner
--            setupRuntimeDir
--          ];
--
--        # Contains _diag
--        LogsDirectory = [ systemdDir ];
--        # Default RUNNER_ROOT which contains ephemeral Runner data
--        RuntimeDirectory = [ systemdDir ];
--        # Home of persistent runner data, e.g., credentials
--        StateDirectory = [ systemdDir ];
--        StateDirectoryMode = "0700";
--        WorkingDirectory = runtimeDir;
--
--        InaccessiblePaths = [
--          # Token file path given in the configuration
--          cfg.tokenFile
--          # Token file in the state directory
--          "${stateDir}/${currentConfigTokenFilename}"
-+{
-+  description = "GitHub Actions runner";
-+
-+  wantedBy = [ "multi-user.target" ];
-+  wants = [ "network-online.target" ];
-+  after = [ "network.target" "network-online.target" ];
-+
-+  environment = {
-+    HOME = runtimeDir;
-+    RUNNER_ROOT = runtimeDir;
-+  };
-+
-+  path = (with pkgs; [
-+    bash
-+    coreutils
-+    git
-+    gnutar
-+    gzip
-+  ]) ++ [
-+    config.nix.package
-+  ] ++ cfg.extraPackages;
-+
-+  serviceConfig = rec {
-+    ExecStart = "${cfg.package}/bin/runsvc.sh";
-+
-+    # Does the following, sequentially:
-+    # - If the module configuration or the token has changed, purge the state directory,
-+    #   and create the current and the new token file with the contents of the configured
-+    #   token. While both files have the same content, only the later is accessible by
-+    #   the service user.
-+    # - Configure the runner using the new token file. When finished, delete it.
-+    # - Set up the directory structure by creating the necessary symlinks.
-+    ExecStartPre =
-+      let
-+        # Wrapper script which expects the full path of the state, runtime and logs
-+        # directory as arguments. Overrides the respective systemd variables to provide
-+        # unambiguous directory names. This becomes relevant, for example, if the
-+        # caller overrides any of the StateDirectory=, RuntimeDirectory= or LogDirectory=
-+        # to contain more than one directory. This causes systemd to set the respective
-+        # environment variables with the path of all of the given directories, separated
-+        # by a colon.
-+        writeScript = name: lines: pkgs.writeShellScript "${svcName}-${name}.sh" ''
-+          set -euo pipefail
-+
-+          STATE_DIRECTORY="$1"
-+          RUNTIME_DIRECTORY="$2"
-+          LOGS_DIRECTORY="$3"
-+
-+          ${lines}
-+        '';
-+        currentConfigPath = "$STATE_DIRECTORY/.nixos-current-config.json";
-+        runnerRegistrationConfig = getAttrs [ "name" "tokenFile" "url" "runnerGroup" "extraLabels" ] cfg;
-+        newConfigPath = builtins.toFile "${svcName}-config.json" (builtins.toJSON runnerRegistrationConfig);
-+        newConfigTokenFilename = ".new-token";
-+        runnerCredFiles = [
-+          ".credentials"
-+          ".credentials_rsaparams"
-+          ".runner"
-         ];
--
--        # By default, use a dynamically allocated user
--        DynamicUser = true;
--
--        KillMode = "process";
--        KillSignal = "SIGTERM";
--
--        # Hardening (may overlap with DynamicUser=)
--        # The following options are only for optimizing:
--        # systemd-analyze security github-runner
--        AmbientCapabilities = "";
--        CapabilityBoundingSet = "";
--        # ProtectClock= adds DeviceAllow=char-rtc r
--        DeviceAllow = "";
--        LockPersonality = true;
--        NoNewPrivileges = true;
--        PrivateDevices = true;
--        PrivateMounts = true;
--        PrivateTmp = true;
--        PrivateUsers = true;
--        ProtectClock = true;
--        ProtectControlGroups = true;
--        ProtectHome = true;
--        ProtectHostname = true;
--        ProtectKernelLogs = true;
--        ProtectKernelModules = true;
--        ProtectKernelTunables = true;
--        ProtectSystem = "strict";
--        RemoveIPC = true;
--        RestrictNamespaces = true;
--        RestrictRealtime = true;
--        RestrictSUIDSGID = true;
--        UMask = "0066";
--        ProtectProc = "invisible";
--        ProcSubset = "pid";
--        SystemCallFilter = [
--          "~@debug"
--          "~@mount"
--          "~@privileged"
--          "~@cpu-emulation"
--          "~@obsolete"
-+        unconfigureRunner = writeScript "unconfigure" ''
-+          differs=
-+          # Set `differs = 1` if current and new runner config differ or if `currentConfigPath` does not exist
-+          ${pkgs.diffutils}/bin/diff -q '${newConfigPath}' "${currentConfigPath}" >/dev/null 2>&1 || differs=1
-+          # Also trigger a registration if the token content changed
-+          ${pkgs.diffutils}/bin/diff -q \
-+            "$STATE_DIRECTORY"/${currentConfigTokenFilename} \
-+            ${escapeShellArg cfg.tokenFile} \
-+            >/dev/null 2>&1 || differs=1
-+
-+          if [[ -n "$differs" ]]; then
-+            echo "Config has changed, removing old runner state."
-+            echo "The old runner will still appear in the GitHub Actions UI." \
-+              "You have to remove it manually."
-+            find "$STATE_DIRECTORY/" -mindepth 1 -delete
-+
-+            # Copy the configured token file to the state dir and allow the service user to read the file
-+            install --mode=666 ${escapeShellArg cfg.tokenFile} "$STATE_DIRECTORY/${newConfigTokenFilename}"
-+            # Also copy current file to allow for a diff on the next start
-+            install --mode=600 ${escapeShellArg cfg.tokenFile} "$STATE_DIRECTORY/${currentConfigTokenFilename}"
-+          fi
-+        '';
-+        configureRunner = writeScript "configure" ''
-+          if [[ -e "$STATE_DIRECTORY/${newConfigTokenFilename}" ]]; then
-+            echo "Configuring GitHub Actions Runner"
-+
-+             token=$(< "$STATE_DIRECTORY"/${newConfigTokenFilename})
-+             RUNNER_ROOT="$STATE_DIRECTORY" ${cfg.package}/bin/config.sh \
-+               --unattended \
-+               --disableupdate \
-+               --work "$RUNTIME_DIRECTORY" \
-+               --url ${escapeShellArg cfg.url} \
-+               --token "$token" \
-+               --labels ${escapeShellArg (concatStringsSep "," cfg.extraLabels)} \
-+               --name ${escapeShellArg cfg.name} \
-+               ${optionalString cfg.replace "--replace"} \
-+               ${optionalString (cfg.runnerGroup != null) "--runnergroup ${escapeShellArg cfg.runnerGroup}"}
-+
-+            # Move the automatically created _diag dir to the logs dir
-+            mkdir -p  "$STATE_DIRECTORY/_diag"
-+            cp    -r  "$STATE_DIRECTORY/_diag/." "$LOGS_DIRECTORY/"
-+            rm    -rf "$STATE_DIRECTORY/_diag/"
-+
-+            # Cleanup token from config
-+            rm "$STATE_DIRECTORY/${newConfigTokenFilename}"
-+
-+            # Symlink to new config
-+            ln -s '${newConfigPath}' "${currentConfigPath}"
-+          fi
-+        '';
-+        setupRuntimeDir = writeScript "setup-runtime-dirs" ''
-+          # Link _diag dir
-+          ln -s "$LOGS_DIRECTORY" "$RUNTIME_DIRECTORY/_diag"
-+
-+          # Link the runner credentials to the runtime dir
-+          ln -s "$STATE_DIRECTORY"/{${lib.concatStringsSep "," runnerCredFiles}} "$RUNTIME_DIRECTORY/"
-+        '';
-+      in
-+        map (x: "${x} ${escapeShellArgs [ stateDir runtimeDir logsDir ]}") [
-+          "+${unconfigureRunner}" # runs as root
-+          configureRunner
-+          setupRuntimeDir
-         ];
--        RestrictAddressFamilies = [ "AF_INET" "AF_INET6" "AF_UNIX" "AF_NETLINK" ];
--
--        # Needs network access
--        PrivateNetwork = false;
--        # Cannot be true due to Node
--        MemoryDenyWriteExecute = false;
--      };
--    }
-+
-+    # Contains _diag
-+    LogsDirectory = [ systemdDir ];
-+    # Default RUNNER_ROOT which contains ephemeral Runner data
-+    RuntimeDirectory = [ systemdDir ];
-+    # Home of persistent runner data, e.g., credentials
-+    StateDirectory = [ systemdDir ];
-+    StateDirectoryMode = "0700";
-+    WorkingDirectory = runtimeDir;
-+
-+    InaccessiblePaths = [
-+      # Token file path given in the configuration
-+      cfg.tokenFile
-+      # Token file in the state directory
-+      "${stateDir}/${currentConfigTokenFilename}"
-+    ];
-+
-+    # By default, use a dynamically allocated user
-+    DynamicUser = true;
-+
-+    KillMode = "process";
-+    KillSignal = "SIGTERM";
-+
-+    # Hardening (may overlap with DynamicUser=)
-+    # The following options are only for optimizing:
-+    # systemd-analyze security github-runner
-+    AmbientCapabilities = "";
-+    CapabilityBoundingSet = "";
-+    # ProtectClock= adds DeviceAllow=char-rtc r
-+    DeviceAllow = "";
-+    LockPersonality = true;
-+    NoNewPrivileges = true;
-+    PrivateDevices = true;
-+    PrivateMounts = true;
-+    PrivateTmp = true;
-+    PrivateUsers = true;
-+    ProtectClock = true;
-+    ProtectControlGroups = true;
-+    ProtectHome = true;
-+    ProtectHostname = true;
-+    ProtectKernelLogs = true;
-+    ProtectKernelModules = true;
-+    ProtectKernelTunables = true;
-+    ProtectSystem = "strict";
-+    RemoveIPC = true;
-+    RestrictNamespaces = true;
-+    RestrictRealtime = true;
-+    RestrictSUIDSGID = true;
-+    UMask = "0066";
-+    ProtectProc = "invisible";
-+    ProcSubset = "pid";
-+    SystemCallFilter = [
-+      "~@debug"
-+      "~@mount"
-+      "~@privileged"
-+      "~@cpu-emulation"
-+      "~@obsolete"
-+    ];
-+    RestrictAddressFamilies = [ "AF_INET" "AF_INET6" "AF_UNIX" "AF_NETLINK" ];
-+
-+    # Needs network access
-+    PrivateNetwork = false;
-+    # Cannot be true due to Node
-+    MemoryDenyWriteExecute = false;
-+  };
-+}
+     KillMode = "process";
+     KillSignal = "SIGTERM";
+ 
+@@ -207,5 +204,7 @@ with lib;
+     PrivateNetwork = false;
+     # Cannot be true due to Node
+     MemoryDenyWriteExecute = false;
+-  };
++  }) // (
++    if cfg.user == null then { DynamicUser = true; } else { User = cfg.user; }
++  );
+ }
