@@ -1,79 +1,89 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python310Packages.overly: init at 0.1.85
-Date: Tue, 07 Jun 2022 22:02:38 +0000
-Message-ID: <176815.patch.d81b3f58647e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python310Packages.asks: init at 3.0.0
+Date: Tue, 07 Jun 2022 22:02:39 +0000
+Message-ID: <176815.patch.6af9affe98bc@nixpkgs.nixlore.dev>
 In-Reply-To: <176815@nixpkgs.nixlore.dev>
 References: <176815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176815/commits/d81b3f58647e3127329b801f0210a00f2445020b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176815/commits/6af9affe98bc165a9883341767887b89f905bb86
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/overly/default.nix         | 40 +++++++++++++++++++
+ .../python-modules/asks/default.nix           | 50 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/overly/default.nix
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/asks/default.nix
 
-diff --git a/pkgs/development/python-modules/overly/default.nix b/pkgs/development/python-modules/overly/default.nix
+diff --git a/pkgs/development/python-modules/asks/default.nix b/pkgs/development/python-modules/asks/default.nix
 new file mode 100644
-index 000000000000..8fec61e13845
+index 000000000000..c67841c03463
 --- /dev/null
-+++ b/pkgs/development/python-modules/overly/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/asks/default.nix
+@@ -0,0 +1,50 @@
 +{ lib
-+, stdenv
 +, buildPythonPackage
 +, pythonOlder
-+, fetchPypi
++, fetchFromGitHub
++, anyio
++, async_generator
 +, h11
-+, sansio-multipart
++, curio
++, overly
++, pytestCheckHook
++, trio
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "overly";
-+  version = "0.1.85";
++  pname = "asks";
++  version = "3.0.0";
 +
 +  disabled = pythonOlder "3.6";
 +
 +  format = "setuptools";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "20a99526c7859acc859e87afd97b5c4916405e7477834f727b49210e478370cb";
++  src = fetchFromGitHub {
++    owner = "theelous3";
++    repo = "asks";
++    rev = "v${version}";
++    hash = "sha256-ipQ5n2386DqR3kNpmTVhNPG+LC7gfCbvrlZ97+UP55g=";
 +  };
 +
 +  propagatedBuildInputs = [
++    anyio
++    async_generator
 +    h11
-+    sansio-multipart
 +  ];
 +
-+  # upstream has no tests
-+  doCheck = false;
++  checkInputs = [
++    curio
++    overly
++    pytestCheckHook
++    trio
++  ];
 +
-+  pythonImportsCheck = [ "overly" ];
++  pythonImportsCheck = [ "asks" ];
 +
 +  meta = {
-+    description = "An overly configurable http server for client testing";
-+    homepage = "https://github.com/theelous3/overly";
++    description = "Async requests-like HTTP library for Python";
++    homepage = "https://github.com/theelous3/asks";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ dotlambda ];
-+    broken = stdenv.isDarwin;  # https://github.com/theelous3/overly/issues/2
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a63811c25100..c84ba0da8da8 100644
+index c84ba0da8da8..4e41a5b0f1ad 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6380,6 +6380,8 @@ in {
+@@ -667,6 +667,8 @@ in {
  
-   openapi-core = callPackage ../development/python-modules/openapi-core { };
+   asgiref = callPackage ../development/python-modules/asgiref { };
  
-+  overly = callPackage ../development/python-modules/overly { };
++  asks = callPackage ../development/python-modules/asks { };
 +
-   pandas-stubs = callPackage ../development/python-modules/pandas-stubs { };
+   asmog = callPackage ../development/python-modules/asmog { };
  
-   parameterizedtestcase = callPackage ../development/python-modules/parameterizedtestcase { };
+   asn1 = callPackage ../development/python-modules/asn1 { };
