@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cernlib: add -fcommon workaround
-Date: Tue, 07 Jun 2022 21:06:47 +0000
-Message-ID: <176427.merged.1654636007@nixpkgs.nixlore.dev>
-In-Reply-To: <176427@nixpkgs.nixlore.dev>
-References: <176427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cc-wrapper: Allow user to override -target for clang
+Date: Tue, 07 Jun 2022 21:07:34 +0000
+Message-ID: <176152.c1149168406@nixpkgs.nixlore.dev>
+In-Reply-To: <176152@nixpkgs.nixlore.dev>
+References: <176152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176427
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176152#issuecomment-1149168406
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 089050964d977837516118f68db84a44fe75365f.
+Hey @Ericson2314 I've rebased on-top of staging and re-targted the PR accordingly. Also made it so -target should only show up once in the final params just once. This ends up causing a full rebuild of clang which then ripples out, this did not happen with the previous approach, just an fyi.
