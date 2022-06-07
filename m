@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.adb-shell: 0.4.2 -> 0.4.3
-Date: Tue, 07 Jun 2022 22:15:38 +0000
-Message-ID: <176795.merged.1654640138@nixpkgs.nixlore.dev>
-In-Reply-To: <176795@nixpkgs.nixlore.dev>
-References: <176795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.protonvpn-nm-lib: 3.10.0 -> 3.11.0
+Date: Tue, 07 Jun 2022 22:16:40 +0000
+Message-ID: <176817.c1149227750@nixpkgs.nixlore.dev>
+In-Reply-To: <176817@nixpkgs.nixlore.dev>
+References: <176817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176795
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176817#issuecomment-1149227750
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebb5a66200275a616591c528c12348b282a589f4.
+Backporting as the version from 22.05 does not work because of [dbus dependencies](https://github.com/NixOS/nixpkgs/issues/175512)
