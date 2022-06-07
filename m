@@ -1,105 +1,45 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.dulwich: 0.20.42 -> 0.20.43
-Date: Tue, 07 Jun 2022 19:48:40 +0000
-Message-ID: <176784.c1149096226@nixpkgs.nixlore.dev>
-In-Reply-To: <176784@nixpkgs.nixlore.dev>
-References: <176784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildPerlPackage: don't mess with `pname` and phase out use of `name`
+Date: Tue, 07 Jun 2022 19:50:56 +0000
+Message-ID: <176792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176784#issuecomment-1149096226
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176792
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 176784` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  2 packages marked as broken and skipped:
+Currently `buildPerlPackage` prefixes the Perl version to the package's `pname`, which results in `nix run` not being able to work for any packages build with it out of the box. This commit corrects that and phases out the ability to set `name` directly, as well as refactors the code to not require `cleanedAttrs`.
 
-- python310Packages.optuna
-- python39Packages.optuna
+I don't have any real experience with the Perl echo system in `nixpkgs` so careful review from someone who does is essential here.
 
-  3 packages failed to build:
+This PR also requires essentially a full rebuild of `nixpkgs` so if there are any other changes folks have been wanting to make to how perl packaging works in `nixpkgs`, I'd be happy to add those onto the PR.
 
-- hydra_unstable
-- python39Packages.python-heatclient
-- swiftclient (python39Packages.python-swiftclient)
+###### Things done
 
-  76 packages built:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- breezy (python39Packages.breezy)
-- cabal2nix
-- dep2nix
-- devpi-client
-- dvc
-- dvc-with-remotes
-- errbot
-- flatpak-builder
-- klaus (python39Packages.klaus)
-- nix-prefetch-bzr
-- nix-prefetch-scripts
-- nix-update-source
-- openstackclient (python39Packages.python-openstackclient)
-- python310Packages.breezy
-- python310Packages.check-manifest
-- python310Packages.cliff
-- python310Packages.dulwich
-- python310Packages.hacking
-- python310Packages.hg-git
-- python310Packages.keystoneauth1
-- python310Packages.klaus
-- python310Packages.openstackdocstheme
-- python310Packages.openstacksdk
-- python310Packages.osc-lib
-- python310Packages.oslo-concurrency
-- python310Packages.oslo-config
-- python310Packages.oslo-context
-- python310Packages.oslo-db
-- python310Packages.oslo-i18n
-- python310Packages.oslo-log
-- python310Packages.oslo-serialization
-- python310Packages.oslo-utils
-- python310Packages.python-cinderclient
-- python310Packages.python-glanceclient
-- python310Packages.python-heatclient
-- python310Packages.python-ironicclient
-- python310Packages.python-keystoneclient
-- python310Packages.python-manilaclient
-- python310Packages.python-novaclient
-- python310Packages.python-openstackclient
-- python310Packages.python-swiftclient
-- python310Packages.scmrepo
-- python310Packages.stestr
-- python310Packages.subunit2sql
-- python310Packages.tempest
-- python39Packages.check-manifest
-- python39Packages.cliff
-- python39Packages.dulwich
-- python39Packages.hacking
-- python39Packages.hg-git
-- python39Packages.keystoneauth1
-- python39Packages.openstackdocstheme
-- python39Packages.openstacksdk
-- python39Packages.osc-lib
-- python39Packages.oslo-concurrency
-- python39Packages.oslo-config
-- python39Packages.oslo-context
-- python39Packages.oslo-db
-- python39Packages.oslo-i18n
-- python39Packages.oslo-log
-- python39Packages.oslo-serialization
-- python39Packages.oslo-utils
-- python39Packages.python-cinderclient
-- python39Packages.python-glanceclient
-- python39Packages.python-ironicclient
-- python39Packages.python-keystoneclient
-- python39Packages.python-manilaclient
-- python39Packages.python-novaclient
-- python39Packages.scmrepo
-- python39Packages.stestr
-- python39Packages.subunit2sql
-- python39Packages.tempest
-- rabbitvcs
-- reno
-- vcstool
-- xandikos
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176792
+base-commit: 7f1a9610cb3a2b97c2c3ec4892dec4ef4b29a997
