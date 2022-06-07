@@ -1,22 +1,15 @@
-From: "njakes" <njakes@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: UnityHub new 3.0 package change
-Date: Tue, 07 Jun 2022 19:17:11 +0000
-Message-ID: <176783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-22.05] portaudio: fix cross compilation
+Date: Tue, 07 Jun 2022 19:19:18 +0000
+Message-ID: <176778.merged.1654629558@nixpkgs.nixlore.dev>
+In-Reply-To: <176778@nixpkgs.nixlore.dev>
+References: <176778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176783
-X-GitHub-Login: njakes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176778
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Unity is changing the way they deliver the editor via the UnityHub.  They have shifted away from the appimage and have started Debian and RHEL repositories.  They are not producing the appimage anymore.
-
-Would it be possible to add the new UnityHub to NixOS?
-
-The new download instructions are here:
-https://docs.unity3d.com/hub/manual/InstallHub.html#install-hub-linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/176783
+Merged into staging-22.05 as ed9eb4d122e10603a5f8f2afea7b5aaa7fdf53a3.
