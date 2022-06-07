@@ -1,17 +1,20 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: 19.0.0 -> 19.0.1
-Date: Tue, 07 Jun 2022 05:35:49 +0000
-Message-ID: <176599.c1148217165@nixpkgs.nixlore.dev>
-In-Reply-To: <176599@nixpkgs.nixlore.dev>
-References: <176599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-22.05] libqmi: disable introspection and gtk-doc when cross-compiling
+Date: Tue, 07 Jun 2022 05:37:16 +0000
+Message-ID: <176667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176599#issuecomment-1148217165
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176667
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I actually don't think automatic backport will work if #176547 and  #176546 did not get merged :thinking: 
+Bot-based backport to `staging-22.05`, triggered by a label in #175983.
 
-You're right, I didn't know about this strange behavior (I'm pretty new to backporting). I will just backport this PR manually
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176667
+base-commit: 5d5436c42bfc45c7e6e28d4806674878630d32df
