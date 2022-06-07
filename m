@@ -1,22 +1,23 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rust: cargo: Use rustc and cargo built on Build for cross-compiling
-Date: Tue, 07 Jun 2022 10:54:28 +0000
-Message-ID: <176694.rc891071649@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jun 2022 10:55:32 +0000
+Message-ID: <176694.rc891072581@nixpkgs.nixlore.dev>
 In-Reply-To: <176694.patch.9ee10432a4b7@nixpkgs.nixlore.dev>
 References: <176694@nixpkgs.nixlore.dev> <176694.patch.9ee10432a4b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176694#discussion_r891071649
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176694#discussion_r891072581
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/cargo_cross.nix b/pkgs/development/compilers/rust/cargo_cross.nix
-> @@ -0,0 +1,23 @@
-> +
-> +{stdenv, pkgsBuildBuild, makeShellWrapper, cacert, rustc}:
-> +
-> +stdenv.mkDerivation {
+> diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
+> @@ -18,6 +18,7 @@
+>  , CoreFoundation, Security, SystemConfiguration
+>  , pkgsBuildTarget, pkgsBuildBuild
+>  , makeRustPlatform
+> +, fast_cross ? ((stdenv.buildPlatform == stdenv.hostPlatform) && (stdenv.hostPlatform != stdenv.targetPlatform))
+>  }:
 
-`runCommand` is probably more suitable for this.  Should also inherit most of `meta`, and link to all the non-executable stuff like man pages, because people will want to use the cross cargo in nix shells.
+I think we use camelCase for options
