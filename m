@@ -1,17 +1,25 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_coqPackages.coq-elpi:_1.13.0_=E2=86=92_1.14.0?=
-Date: Tue, 07 Jun 2022 12:41:18 +0000
-Message-ID: <176696.c1148614819@nixpkgs.nixlore.dev>
-In-Reply-To: <176696@nixpkgs.nixlore.dev>
-References: <176696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-mimir: fix package name in module
+Date: Tue, 07 Jun 2022 12:50:12 +0000
+Message-ID: <176635.rc891180616@nixpkgs.nixlore.dev>
+In-Reply-To: <176635.rc890865129@nixpkgs.nixlore.dev>
+References: <176635@nixpkgs.nixlore.dev> <176635.rc890865129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176696#issuecomment-1148614819
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176635#discussion_r891180616
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is some overlap with #176681 from @proux01 I'm not sure one subsumes the other.
+> diff --git a/nixos/modules/services/monitoring/mimir.nix b/nixos/modules/services/monitoring/mimir.nix
+> @@ -29,7 +29,7 @@ in {
+>  
+>    config = mkIf cfg.enable {
+>      # for mimirtool
+> -    environment.systemPackages = [ pkgs.mimir ];
+> +    environment.systemPackages = [ pkgs.grafana-mimir ];
 
-Not exactly but if the two comments above are applied it would become the case. #176681 could then be closed.
+grafana-loki was introduced because there is already a loki package.
+The only mimir reference is this one, I feel it makes things a little easier to reference.
+that being said, if you feel strongly about this, happy to merge an MR that way.
