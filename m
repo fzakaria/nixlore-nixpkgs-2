@@ -1,19 +1,24 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metals: 0.11.5 -> 0.11.6
-Date: Tue, 07 Jun 2022 14:41:25 +0000
-Message-ID: <176131.r998291847@nixpkgs.nixlore.dev>
-In-Reply-To: <176131@nixpkgs.nixlore.dev>
-References: <176131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.05] opensnitch-ui: fix events table and notifications
+Date: Tue, 07 Jun 2022 15:15:03 +0000
+Message-ID: <176472.c1148811180@nixpkgs.nixlore.dev>
+In-Reply-To: <176472@nixpkgs.nixlore.dev>
+References: <176472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176131#pullrequestreview-998291847
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176472#issuecomment-1148811180
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@raboof I'm running stable and tested with:
+```
+nix-env -e opensnitch-ui
+git branch local/backport-175954-to-release-22.05 upstream/backport-175954-to-release-22.05
+git checkout local/backport-175954-to-release-22.05
+nix-env -f . -iA opensnitch-ui
+opensnitch-ui
+```
 
-LGTM, built on NixOS x86_64
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+Works as intended.
