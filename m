@@ -1,15 +1,21 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] discord: 0.0.17 -> 0.0.18
-Date: Wed, 08 Jun 2022 22:00:07 +0000
-Message-ID: <176957.merged.1654725607@nixpkgs.nixlore.dev>
-In-Reply-To: <176957@nixpkgs.nixlore.dev>
-References: <176957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_9: 2.9.0 -> 2.9.1
+Date: Wed, 08 Jun 2022 22:16:43 +0000
+Message-ID: <176827.c1150469284@nixpkgs.nixlore.dev>
+In-Reply-To: <176827@nixpkgs.nixlore.dev>
+References: <176827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176957
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176827#issuecomment-1150469284
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 578757aec2445fe6efbb8f1a4c6b92d7a0559a6f.
+> > Squash [2940046](https://github.com/NixOS/nixpkgs/commit/2940046394a6063657bcd27e61c0d019b51a4764) into your commit and then land this please :)
+> 
+> 
+> 
+> I'm assuming that someone will want to backport the commit in this PR so I don't see why they should be squashed?
+
+Fair enough, good thinking
