@@ -1,63 +1,106 @@
 From: "Majiir Paktu" <majiir@nabaal.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pythonPackages.streamdeck: init at 0.9.1
-Date: Wed, 08 Jun 2022 01:41:02 +0000
-Message-ID: <176830.patch.0b74dbc67da7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] streamdeck-ui: init at 2.0.4
+Date: Wed, 08 Jun 2022 01:41:03 +0000
+Message-ID: <176830.patch.af3bded6a332@nixpkgs.nixlore.dev>
 In-Reply-To: <176830@nixpkgs.nixlore.dev>
 References: <176830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176830/commits/0b74dbc67da7c532cbbab22e1cbef042a85e3d32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176830/commits/af3bded6a33268478ff6a64808c6465235952f96
 X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/streamdeck/default.nix     | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/streamdeck/default.nix
+ .../misc/streamdeck-ui/default.nix            | 67 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/applications/misc/streamdeck-ui/default.nix
 
-diff --git a/pkgs/development/python-modules/streamdeck/default.nix b/pkgs/development/python-modules/streamdeck/default.nix
+diff --git a/pkgs/applications/misc/streamdeck-ui/default.nix b/pkgs/applications/misc/streamdeck-ui/default.nix
 new file mode 100644
-index 000000000000..c0c733b0e149
+index 000000000000..3666eb5aed43
 --- /dev/null
-+++ b/pkgs/development/python-modules/streamdeck/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/applications/misc/streamdeck-ui/default.nix
+@@ -0,0 +1,67 @@
 +{ lib
-+, stdenv
-+, buildPythonPackage
-+, fetchPypi
++, pkgs
++, python3Packages
++, wrapQtAppsHook
++, writeText
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "streamdeck";
-+  version = "0.9.1";
++python3Packages.buildPythonApplication rec {
++  pname = "streamdeck-ui";
++  version = "2.0.4";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0116a376afc18f3abbf79cc1a4409f81472e19197d5641b9e97e697d105cbdc0";
++  src = python3Packages.fetchPypi {
++    pname = "streamdeck_ui";
++    inherit version;
++    sha256 = "650bef0da4957e0d2e2b4cd9c74a55715bcf1526d9ef2cdd04271364117a5845";
 +  };
 +
++  # Add udev rules to allow non-root access to the Stream Deck.
++  # To enable these rules on NixOS, add this to your system configuration:
++  #
++  #     system.udev.packages = [ pkgs.streamdeck-ui ];
++  postInstall =
++    let
++      udevRulesName = "70-streamdeck.rules";
++      udevRules = ''
++        SUBSYSTEM=="usb", ATTRS{idVendor}=="0fd9", ATTRS{idProduct}=="0060", TAG+="uaccess"
++        SUBSYSTEM=="usb", ATTRS{idVendor}=="0fd9", ATTRS{idProduct}=="0063", TAG+="uaccess"
++        SUBSYSTEM=="usb", ATTRS{idVendor}=="0fd9", ATTRS{idProduct}=="006c", TAG+="uaccess"
++        SUBSYSTEM=="usb", ATTRS{idVendor}=="0fd9", ATTRS{idProduct}=="006d", TAG+="uaccess"
++        SUBSYSTEM=="usb", ATTRS{idVendor}=="0fd9", ATTRS{idProduct}=="0080", TAG+="uaccess"
++      '';
++    in
++      ''
++        mkdir -p "$out/etc/udev/rules.d"
++        cp ${writeText udevRulesName udevRules} $out/etc/udev/rules.d/${udevRulesName}
++      '';
++
++  # Help the 'streamdeck' library find libhidapi-libusb
++  qtWrapperArgs = [ "--prefix LD_LIBRARY_PATH : ${pkgs.hidapi}/lib" ];
++
++  dontWrapQtApps = true;
++  makeWrapperArgs = [ "\${qtWrapperArgs[@]}" ];
++
++  nativeBuildInputs = [ wrapQtAppsHook ];
++
++  propagatedBuildInputs = with python3Packages; [
++    setuptools
++    filetype
++    cairosvg
++    pillow
++    pynput
++    pyside2
++    streamdeck
++    xlib
++  ];
++
++  # Skip tests because they require an X server
++  doCheck = false;
++
 +  meta = with lib; {
-+    broken = stdenv.isDarwin;
-+    description = "Python library to control the Elgato Stream Deck";
-+    homepage = "https://github.com/abcminiuser/python-elgato-streamdeck";
++    description = "A Linux compatible UI for the Elgato Stream Deck";
++    homepage = "https://timothycrosley.github.io/streamdeck-ui/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ majiir ];
 +  };
 +}
 +
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2e553cf8addf..7e5867077548 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10099,6 +10099,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 73693bab099b..b0912da487e7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27166,6 +27166,8 @@ with pkgs;
  
-   stravalib = callPackage ../development/python-modules/stravalib { };
+   srain = callPackage ../applications/networking/irc/srain { };
  
-+  streamdeck = callPackage ../development/python-modules/streamdeck { };
++  streamdeck-ui = libsForQt5.callPackage ../applications/misc/streamdeck-ui { };
 +
-   streaming-form-data = callPackage ../development/python-modules/streaming-form-data { };
- 
-   streamlabswater = callPackage ../development/python-modules/streamlabswater { };
+   super-productivity = callPackage ../applications/office/super-productivity {
+     electron = electron_17;
+   };
