@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fped: add -fcommon workaround
-Date: Wed, 08 Jun 2022 07:33:34 +0000
-Message-ID: <176852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fped: add -fcommon workaround
+Date: Wed, 08 Jun 2022 07:33:35 +0000
+Message-ID: <176852.patch.4c33f198e31b@nixpkgs.nixlore.dev>
+In-Reply-To: <176852@nixpkgs.nixlore.dev>
+References: <176852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176852/commits/4c33f198e31bd6c95ae7b063bda6a0d6c233946e
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,31 +17,23 @@ gcc-10. Otherwise build fails as:
 
     ld: postscript.o:postscript.h:29: multiple definition of
       `postscript_params'; fped.o:postscript.h:29: first defined here
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176852
-base-commit: 152319bcd92c128dc303042fd94137c501a31776
+ pkgs/applications/science/electronics/fped/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/applications/science/electronics/fped/default.nix b/pkgs/applications/science/electronics/fped/default.nix
+index f1c458f40d9f..b1244b79a89f 100644
+--- a/pkgs/applications/science/electronics/fped/default.nix
++++ b/pkgs/applications/science/electronics/fped/default.nix
+@@ -14,6 +14,11 @@ stdenv.mkDerivation {
+     sha256 = "0xv364a00zwxhd9kg1z9sch5y0cxnrhk546asspyb9bh58sdzfy7";
+   };
+ 
++  # Workaround build failure on -fno-common toolchains:
++  #   ld: postscript.o:postscript.h:29: multiple definition of
++  #     `postscript_params'; fped.o:postscript.h:29: first defined here
++  NIX_CFLAGS_COMPILE = "-fcommon";
++
+   # This uses '/bin/bash', '/usr/local' and 'lex' by default
+   makeFlags = [
+     "PREFIX=${placeholder "out"}"
