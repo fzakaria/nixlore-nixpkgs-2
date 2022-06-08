@@ -1,40 +1,59 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Mr Hedgehog" <hedgehog@mrhedgehog.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fishPlugins.autopair-fish: init at 1.0.4
-Date: Wed, 08 Jun 2022 11:53:50 +0000
-Message-ID: <176884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fishPlugins.autopair-fish: init at 1.0.3
+Date: Wed, 08 Jun 2022 11:53:51 +0000
+Message-ID: <176884.patch.ac70da549f5a@nixpkgs.nixlore.dev>
+In-Reply-To: <176884@nixpkgs.nixlore.dev>
+References: <176884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176884/commits/ac70da549f5a25c144aa0f605428b8595629e731
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Adds the fish autopair plugin, closes #176594.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176884
-base-commit: 070314b62d7b243ee127bda8710e0020776c48a8
+ pkgs/shells/fish/plugins/autopair-fish.nix | 20 ++++++++++++++++++++
+ pkgs/shells/fish/plugins/default.nix       |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/shells/fish/plugins/autopair-fish.nix
+
+diff --git a/pkgs/shells/fish/plugins/autopair-fish.nix b/pkgs/shells/fish/plugins/autopair-fish.nix
+new file mode 100644
+index 000000000000..57be03019af4
+--- /dev/null
++++ b/pkgs/shells/fish/plugins/autopair-fish.nix
+@@ -0,0 +1,20 @@
++{ lib, stdenv, buildFishPlugin, fetchFromGitHub }:
++
++buildFishPlugin rec {
++  pname = "autopair.fish";
++  version = "1.0.3";
++
++  src = fetchFromGitHub {
++    owner = "jorgebucaran";
++    repo = "autopair.fish";
++    rev = version;
++    sha256 = "sha256-l6WJ2kjDO/TnU9FSigjxk5xFp90xl68gDfggkE/wrlM=";
++  };
++
++  meta = with lib; {
++    description = "Auto-complete matching pairs in the Fish command line.";
++    homepage = "https://github.com/jorgebucaran/autopair.fish";
++    license = licenses.mit;
++    maintainers = with maintainers; [ thehedgeh0g ];
++  };
++}
+diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
+index 1adf040d64f9..0cc6eb6b89ed 100644
+--- a/pkgs/shells/fish/plugins/default.nix
++++ b/pkgs/shells/fish/plugins/default.nix
+@@ -2,6 +2,8 @@
+ 
+ lib.makeScope newScope (self: with self; {
+ 
++  autopair-fish = callPackage ./autopair-fish.nix { };
++
+   buildFishPlugin = callPackage ./build-fish-plugin.nix { };
+ 
+   clownfish = callPackage ./clownfish.nix { };
