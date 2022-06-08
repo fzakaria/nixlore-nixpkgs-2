@@ -1,17 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] calamares installer: quality of life improvements
-Date: Tue, 07 Jun 2022 23:40:17 +0000
-Message-ID: <176475.c1149277923@nixpkgs.nixlore.dev>
-In-Reply-To: <176475@nixpkgs.nixlore.dev>
-References: <176475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gobject-introspection: support cross-compilation
+Date: Wed, 08 Jun 2022 00:03:43 +0000
+Message-ID: <176464.rc891800034@nixpkgs.nixlore.dev>
+In-Reply-To: <176464.rc891618048@nixpkgs.nixlore.dev>
+References: <176464@nixpkgs.nixlore.dev> <176464.rc891618048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176475#issuecomment-1149277923
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176464#discussion_r891800034
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that in the mentioned video  the firefox package is still part of `environment.systemPackages` instead of in `user.users.foo.packages`. We also added thunderbird. 
+> diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+> @@ -92,7 +95,24 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+> -  '';
+> +  '' + lib.optionalString (stdenv.hostPlatform != stdenv.targetPlatform) (
+> +    let
+> +      crossFile = writeText "cross-file.conf" ''
+> +        [binaries]
+> +        # fixes errors such as
+> +        # [Errno 8] Exec format error: './gdk3-scan'
+> +        exe_wrapper = ${lib.escapeShellArg (stdenv.targetPlatform.emulator buildPackages)}
 
-We made that change in https://github.com/NixOS/nixpkgs/commit/6051f8028dd0487d73a657b524e4247934d34350
+done
