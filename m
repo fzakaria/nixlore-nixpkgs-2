@@ -1,15 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.bitbox02: 5.3.0 -> 6.0.0
-Date: Wed, 08 Jun 2022 09:41:02 +0000
-Message-ID: <162573.merged.1654681262@nixpkgs.nixlore.dev>
-In-Reply-To: <162573@nixpkgs.nixlore.dev>
-References: <162573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] schleuder: init
+Date: Wed, 08 Jun 2022 12:57:10 +0000
+Message-ID: <162808.rc892327683@nixpkgs.nixlore.dev>
+In-Reply-To: <162808.rc889526744@nixpkgs.nixlore.dev>
+References: <162808@nixpkgs.nixlore.dev> <162808.rc889526744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162573
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162808#discussion_r892327683
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c54d2a0936c10d1713086a26c02709fb53ac060.
+> diff --git a/nixos/tests/schleuder.nix b/nixos/tests/schleuder.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +        schleuder-cli list new security@${domain} alice@${domain} alice.asc
+> +
+> +        msmtp --auto-from security@${domain} --host=${domain} --port=25 --tls --tls-starttls <<EOF
+> +        Subject: really big security issue!!
+> +        From: person@${domain}
+> +
+> +        I found a big security problem!
+> +        EOF
+
+Why does this work? I'd expect it not to o.o
