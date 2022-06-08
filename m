@@ -1,27 +1,36 @@
 From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/cgit: init
-Date: Tue, 07 Jun 2022 06:37:22 +0000
-Message-ID: <167319.rc890817655@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jun 2022 11:16:45 +0000
+Message-ID: <167319.rc892232899@nixpkgs.nixlore.dev>
 In-Reply-To: <167319.patch.45f06d9712bd@nixpkgs.nixlore.dev>
 References: <167319@nixpkgs.nixlore.dev> <167319.patch.45f06d9712bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167319#discussion_r890817655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167319#discussion_r892232899
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/cgit.nix b/nixos/modules/services/networking/cgit.nix
-> @@ -0,0 +1,194 @@
+> diff --git a/nixos/tests/cgit.nix b/nixos/tests/cgit.nix
+> @@ -0,0 +1,58 @@
 > [...]
-> +      type = types.attrsOf (types.submodule ({ config, ... }: {
-> +        options = {
-> +          enable = mkEnableOption "cgit";
-> +
-> +          nginx.virtualHost = mkOption {
-> +            description = "VirtualHost to serve cgit on, defaults to the attribute name.";
-> +            type = types.nullOr types.str;
-> +            default = null;
+> +        "git init --bare -b master /srv/git/some-repo"
+> +        " && git init -b master reference"
+> +        " && (cd reference"
+> +        " && git remote add origin /srv/git/some-repo"
+> +        " && date > date.txt"
+> +        " && git add date.txt"
+> +        " && git -c user.name=test -c user.email=test@localhost commit -m 'add date'"
+> +        " && git push -u origin master)"
 
-you can use `default = config._module.args.name;` to make the default the attribute key of the attrsOf
+maybe something like this would be cooler?
+```
+"${pkgs.writeScript "test-git" ''
+  #!/bin/sh
+  set -efu
+  git init --bare -b matser /srv/git/some-repo
+  git init -b master reference
+  ...
+''}"
+```
