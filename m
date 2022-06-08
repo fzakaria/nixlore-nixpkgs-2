@@ -1,19 +1,17 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] aws: remove, recommend `awscli` / `awscli2`
-Date: Wed, 08 Jun 2022 04:20:58 +0000
-Message-ID: <176707.r999096057@nixpkgs.nixlore.dev>
-In-Reply-To: <176707@nixpkgs.nixlore.dev>
-References: <176707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: remove `runVend`
+Date: Wed, 08 Jun 2022 04:44:20 +0000
+Message-ID: <176831.r999107961@nixpkgs.nixlore.dev>
+In-Reply-To: <176831@nixpkgs.nixlore.dev>
+References: <176831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176707#pullrequestreview-999096057
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176831#pullrequestreview-999107961
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Diff and ofborg LGTM.
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
