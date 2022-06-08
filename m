@@ -1,24 +1,30 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] itch: open binary directly
-Date: Wed, 08 Jun 2022 07:28:39 +0000
-Message-ID: <173613.rc892012984@nixpkgs.nixlore.dev>
-In-Reply-To: <173613.patch.b3080101af5f@nixpkgs.nixlore.dev>
-References: <173613@nixpkgs.nixlore.dev> <173613.patch.b3080101af5f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311: 3.11.0a7 -> 3.11.0b3
+Date: Wed, 08 Jun 2022 08:02:05 +0000
+Message-ID: <173998.c1149592676@nixpkgs.nixlore.dev>
+In-Reply-To: <173998@nixpkgs.nixlore.dev>
+References: <173998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173613#discussion_r892012984
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173998#issuecomment-1149592676
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -607,6 +607,7 @@ mapAliases ({
->    iops = throw "iops was removed: upstream is gone"; # Added 2022-02-06
->    iproute = iproute2; # moved from top-level 2021-03-14
->    ipsecTools = throw "ipsecTools has benn removed, because it was no longer maintained upstream"; # Added 2021-12-15
-> +  itch-setup = throw "itch-setup has benn removed, use itch instead"; # Added 2022-06-02
+I'm getting an error on `x86_64-darwin`:
 
-```suggestion
-  itch-setup = itch.itch-setup; # Added 2022-06-02
+```
+./Modules/posixmodule.c:7320:9: error: implicit declaration of function 'openpty' is invalid in C99 [-Werror,-Wimplicit-function-declaration]
+    if (openpty(&master_fd, &slave_fd, NULL, NULL, NULL) != 0)
+        ^
+./Modules/posixmodule.c:7320:9: note: did you mean 'openat'?
+/nix/store/5vn284y91qrpvhw6rfq7947p2qxxsr2c-Libsystem-1238.60.2/include/sys/fcntl.h:516:5: note: 'openat' declared here
+int     openat(int, const char *, int, ...) __DARWIN_NOCANCEL(openat) __OSX_AVAILABLE_STARTING(__MAC_10_10, __IPHONE_8_0);
+        ^
+./Modules/posixmodule.c:7417:9: error: implicit declaration of function 'login_tty' is invalid in C99 [-Werror,-Wimplicit-function-declaration]
+    if (login_tty(fd) == -1) {
+        ^
+./Modules/posixmodule.c:7471:11: error: implicit declaration of function 'forkpty' is invalid in C99 [-Werror,-Wimplicit-function-declaration]
+    pid = forkpty(&master_fd, NULL, NULL, NULL);
 ```
