@@ -1,40 +1,55 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pywemo: 0.9.0 -> 0.9.1
-Date: Wed, 08 Jun 2022 00:55:04 +0000
-Message-ID: <176825.patch.c628b82e31c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant: 2022.6.3 -> 2022.6.4
+Date: Wed, 08 Jun 2022 00:55:05 +0000
+Message-ID: <176825.patch.0763848b3ccc@nixpkgs.nixlore.dev>
 In-Reply-To: <176825@nixpkgs.nixlore.dev>
 References: <176825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176825/commits/c628b82e31c049812397d4909393c27efaefe982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176825/commits/0763848b3ccc5df9f7cc0e0ec324d1acc96133c5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/home-assistant/core/releases/tag/2022.6.4
 ---
- pkgs/development/python-modules/pywemo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pywemo/default.nix b/pkgs/development/python-modules/pywemo/default.nix
-index 6f7456480638..fd54ccf3d974 100644
---- a/pkgs/development/python-modules/pywemo/default.nix
-+++ b/pkgs/development/python-modules/pywemo/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 9cc272f62a43..91573f635b2a 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "pywemo";
--  version = "0.9.0";
-+  version = "0.9.1";
-   format = "pyproject";
+ {
+-  version = "2022.6.3";
++  version = "2022.6.4";
+   components = {
+     "abode" = ps: with ps; [
+       abodepy
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 62d996bb9a32..913c7318ebc9 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -166,7 +166,7 @@ let
+   extraPackagesFile = writeText "home-assistant-packages" (lib.concatMapStringsSep "\n" (pkg: pkg.pname) extraBuildInputs);
  
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-x4wIn+X70z5cCIhOfpQCj7qy0kEagnMcscxUls1697o=";
-+    hash = "sha256-RgG2bKA7ifuOPX0ZDKv92S4Gpp9zaansKiEpYrYfPt4=";
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2022.6.3";
++  hassVersion = "2022.6.4";
+ 
+ in python.pkgs.buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -184,7 +184,7 @@ in python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = version;
+-    hash = "sha256-dYJbYrOwjJ2OO+gYT9UmCam+gNvSycFGUEeHBoGTqSM=";
++    hash = "sha256-ec6f8H9nU2edsailp1OCPwTFXnPm+NRqNha6Gk3xN44=";
    };
  
-   nativeBuildInputs = [
+   # leave this in, so users don't have to constantly update their downstream patch handling
