@@ -1,48 +1,15 @@
-From: "Mr Hedgehog" <hedgehog@mrhedgehog.xyz>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mprocs: 0.2.2 -> 0.4.0
-Date: Wed, 08 Jun 2022 12:31:28 +0000
-Message-ID: <176890.patch.b54c34e4584a@nixpkgs.nixlore.dev>
-In-Reply-To: <176890@nixpkgs.nixlore.dev>
-References: <176890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonvpn-gui: 1.9.0 -> 1.10.0
+Date: Wed, 08 Jun 2022 12:34:59 +0000
+Message-ID: <176782.c1149857150@nixpkgs.nixlore.dev>
+In-Reply-To: <176782@nixpkgs.nixlore.dev>
+References: <176782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176890/commits/b54c34e4584a6605dc96d89af438a137108ef40d
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176782#issuecomment-1149857150
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mprocs/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/tools/misc/mprocs/default.nix b/pkgs/tools/misc/mprocs/default.nix
-index 2a14f252f4ad..a91b2a4d6acb 100644
---- a/pkgs/tools/misc/mprocs/default.nix
-+++ b/pkgs/tools/misc/mprocs/default.nix
-@@ -2,21 +2,21 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mprocs";
--  version = "0.2.2";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "pvolok";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-9wac2jlh8MLggcYuEHVUPYPjhfzGN+4o1XT8B9pj4f8=";
-+    sha256 = "sha256-IzaXcEm4eUpLWsn59ZSiIJ0mCegLhBiA3ONKI1Djemk=";
-   };
- 
--  cargoSha256 = "sha256-vGhoM5VMJO+ppLk8DetNZ8UteU6ifdtRe1HNJ0dSB+0=";
-+  cargoSha256 = "sha256-nTFCFmmS3IIm+D2PjvDxUKQGTn2h0ajXtxLuosa9rRY=";
- 
-   meta = with lib; {
-     description = "A TUI tool to run multiple commands in parallel and show the output of each command separately";
-     homepage = "https://github.com/pvolok/mprocs";
-     license = licenses.mit;
--    maintainers = [ maintainers.GaetanLepage ];
-+    maintainers = with maintainers; [ GaetanLepage thehedgeh0g ];
-   };
- }
+@ofborg eval
