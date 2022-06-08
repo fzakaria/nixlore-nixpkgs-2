@@ -1,34 +1,19 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nix-daemon: set LimitNOFILE to 1048576
-Date: Wed, 08 Jun 2022 10:08:00 +0000
-Message-ID: <176873.patch.d1dea16cf82d@nixpkgs.nixlore.dev>
-In-Reply-To: <176873@nixpkgs.nixlore.dev>
-References: <176873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei: 2.7.1 -> 2.7.2
+Date: Wed, 08 Jun 2022 10:09:02 +0000
+Message-ID: <176872.c1149723494@nixpkgs.nixlore.dev>
+In-Reply-To: <176872@nixpkgs.nixlore.dev>
+References: <176872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176873/commits/d1dea16cf82d97fd65059db6fc93c4d2f688df77
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176872#issuecomment-1149723494
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes 'too many open files'
+Result of `nixpkgs-review pr 176872` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(cherry picked from commit c8f5b17a98b357e24fe0eb5a117820899b363750)
----
- nixos/modules/services/misc/nix-daemon.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+  1 package built:
 
-diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-index a4d2d10af70f..f6f74d12e106 100644
---- a/nixos/modules/services/misc/nix-daemon.nix
-+++ b/nixos/modules/services/misc/nix-daemon.nix
-@@ -734,7 +734,7 @@ in
-             CPUSchedulingPolicy = cfg.daemonCPUSchedPolicy;
-             IOSchedulingClass = cfg.daemonIOSchedClass;
-             IOSchedulingPriority = cfg.daemonIOSchedPriority;
--            LimitNOFILE = 4096;
-+            LimitNOFILE = 1048576;
-           };
- 
-         restartTriggers = [ nixConf ];
+- nuclei
