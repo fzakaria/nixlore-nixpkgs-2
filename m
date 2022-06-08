@@ -1,17 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] digidoc: Replace wrap with rpath addition
-Date: Wed, 08 Jun 2022 21:04:58 +0000
-Message-ID: <176693.c1150413645@nixpkgs.nixlore.dev>
-In-Reply-To: <176693@nixpkgs.nixlore.dev>
-References: <176693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.fido2: 0.9.3 -> 1.0.0
+Date: Wed, 08 Jun 2022 21:07:06 +0000
+Message-ID: <176916.c1150415310@nixpkgs.nixlore.dev>
+In-Reply-To: <176916@nixpkgs.nixlore.dev>
+References: <176916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176693#issuecomment-1150413645
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176916#issuecomment-1150415310
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should still keep the link to the upstream issue / PR.
+> > @prusnak This caused quite a few regressions.
+> 
+> Do you have a list somewhere?
 
-Any idea on why you need to patch both the `.so` and the executable?
+See @r-ryantm's original comment: "12 packages failed to build"
