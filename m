@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] keepassxc: Wrap once
-Date: Wed, 08 Jun 2022 21:23:39 +0000
-Message-ID: <176376.merged.1654723419@nixpkgs.nixlore.dev>
-In-Reply-To: <176376@nixpkgs.nixlore.dev>
-References: <176376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gobject-introspection: support cross-compilation
+Date: Wed, 08 Jun 2022 21:24:01 +0000
+Message-ID: <176464.rc892879651@nixpkgs.nixlore.dev>
+In-Reply-To: <176464.rc892863099@nixpkgs.nixlore.dev>
+References: <176464@nixpkgs.nixlore.dev> <176464.rc892863099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176376
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176464#discussion_r892879651
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 13f96c06749a10ecb39092532f63bc0ddd5ea28b.
+> diff --git a/pkgs/development/libraries/gobject-introspection/giscanner-ignore-error-return-codes-from-ldd-wrapper.patch b/pkgs/development/libraries/gobject-introspection/giscanner-ignore-error-return-codes-from-ldd-wrapper.patch
+> @@ -0,0 +1,30 @@
+> [...]
+> +--- a/giscanner/shlibs.py
+> ++++ b/giscanner/shlibs.py
+> +@@ -103,7 +103,7 @@ def _resolve_non_libtool(options, binary, libraries):
+> +             args.extend(['otool', '-L', binary.args[0]])
+> +         else:
+> +             args.extend(['ldd', binary.args[0]])
+> +-        output = subprocess.check_output(args)
+> ++        output = subprocess.run(args, check=False, stdout=subprocess.PIPE).stdout
+
+Could we maybe only ignore status 127?
