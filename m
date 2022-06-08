@@ -1,45 +1,48 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Mr Hedgehog" <hedgehog@mrhedgehog.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mprocs: 0.2.2 -> 0.4.0
-Date: Wed, 08 Jun 2022 12:31:27 +0000
-Message-ID: <176890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mprocs: 0.2.2 -> 0.4.0
+Date: Wed, 08 Jun 2022 12:31:28 +0000
+Message-ID: <176890.patch.b54c34e4584a@nixpkgs.nixlore.dev>
+In-Reply-To: <176890@nixpkgs.nixlore.dev>
+References: <176890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176890/commits/b54c34e4584a6605dc96d89af438a137108ef40d
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Updates the mprocs package.
-
-All releases between 0.2.2 and 0.4.0:
-* [0.4.0 Release Notes](https://github.com/pvolok/mprocs/releases/tag/v0.4.0)
-* [0.3.0 Release Notes](https://github.com/pvolok/mprocs/releases/tag/v0.3.0)
-* [0.2.3 Release Notes](https://github.com/pvolok/mprocs/releases/tag/v0.2.3)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176890
-base-commit: 67b282f040c69ef3cc2c6c378c049a1539c22493
+ pkgs/tools/misc/mprocs/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/mprocs/default.nix b/pkgs/tools/misc/mprocs/default.nix
+index 2a14f252f4ad..a91b2a4d6acb 100644
+--- a/pkgs/tools/misc/mprocs/default.nix
++++ b/pkgs/tools/misc/mprocs/default.nix
+@@ -2,21 +2,21 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "mprocs";
+-  version = "0.2.2";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "pvolok";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-9wac2jlh8MLggcYuEHVUPYPjhfzGN+4o1XT8B9pj4f8=";
++    sha256 = "sha256-IzaXcEm4eUpLWsn59ZSiIJ0mCegLhBiA3ONKI1Djemk=";
+   };
+ 
+-  cargoSha256 = "sha256-vGhoM5VMJO+ppLk8DetNZ8UteU6ifdtRe1HNJ0dSB+0=";
++  cargoSha256 = "sha256-nTFCFmmS3IIm+D2PjvDxUKQGTn2h0ajXtxLuosa9rRY=";
+ 
+   meta = with lib; {
+     description = "A TUI tool to run multiple commands in parallel and show the output of each command separately";
+     homepage = "https://github.com/pvolok/mprocs";
+     license = licenses.mit;
+-    maintainers = [ maintainers.GaetanLepage ];
++    maintainers = with maintainers; [ GaetanLepage thehedgeh0g ];
+   };
+ }
