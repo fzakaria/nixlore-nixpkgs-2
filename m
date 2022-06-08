@@ -1,23 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] gobject-introspection: support cross-compilation
-Date: Wed, 08 Jun 2022 01:20:04 +0000
-Message-ID: <176464.rc891832187@nixpkgs.nixlore.dev>
-In-Reply-To: <176464.patch.79d349b0877c@nixpkgs.nixlore.dev>
-References: <176464@nixpkgs.nixlore.dev> <176464.patch.79d349b0877c@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jun 2022 01:24:42 +0000
+Message-ID: <176464.rc891833851@nixpkgs.nixlore.dev>
+In-Reply-To: <176464@nixpkgs.nixlore.dev>
+References: <176464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176464#discussion_r891832187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176464#discussion_r891833851
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17565,7 +17565,10 @@ with pkgs;
->    gns3-gui = gns3Packages.guiStable;
->    gns3-server = gns3Packages.serverStable;
->  
-> -  gobject-introspection = callPackage ../development/libraries/gobject-introspection {
-> +  gobject-introspection = if (stdenv.hostPlatform != stdenv.targetPlatform)
+> diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+> @@ -101,6 +105,28 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+> +        }
+> +        preConfigureHooks+=(add_meson_exe_wrapper_cross_flag)
+> +      '';
+> +    in
+> +
+> +    if (stdenv.buildPlatform != stdenv.hostPlatform) then
+> +      makeSetupHook { name = "mesonCrossEmulatorWrapper"; } crossHook
+> +    else "";
 
-Is this a good place for something like this, as opposed to e.g. https://github.com/NixOS/nixpkgs/blob/a785565fb9f75c7361232b3da1c4384e8f0da8a2/pkgs/stdenv/cross/default.nix?
+Maybe make this `throw` so that people do not accidentally introduce empty string to inputs, which could be an issue if we ever decide to be more strict about inputs (cannot find the relevant PR now).
