@@ -1,39 +1,36 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "Thiago Franco de Moraes" <totonixsame@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Zettlr: 2.2.6 -> 2.3.0
-Date: Wed, 08 Jun 2022 22:29:00 +0000
-Message-ID: <176961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Zettlr: 2.2.6 -> 2.3.0
+Date: Wed, 08 Jun 2022 22:29:01 +0000
+Message-ID: <176961.patch.fd3351ec3b08@nixpkgs.nixlore.dev>
+In-Reply-To: <176961@nixpkgs.nixlore.dev>
+References: <176961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176961/commits/fd3351ec3b081010251111cc547730d72ebf1f14
 X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176961
-base-commit: 942c1d820c93d5ca3163f1620cc34d10fe8c4e85
+ pkgs/applications/misc/zettlr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/zettlr/default.nix b/pkgs/applications/misc/zettlr/default.nix
+index bd9e5a87bf9b..cfee5cb43e3f 100644
+--- a/pkgs/applications/misc/zettlr/default.nix
++++ b/pkgs/applications/misc/zettlr/default.nix
+@@ -8,11 +8,11 @@
+ # Based on https://gist.github.com/msteen/96cb7df66a359b827497c5269ccbbf94 and joplin-desktop nixpkgs.
+ let
+   pname = "zettlr";
+-  version = "2.2.6";
++  version = "2.3.0";
+   name = "${pname}-${version}";
+   src = fetchurl {
+     url = "https://github.com/Zettlr/Zettlr/releases/download/v${version}/Zettlr-${version}-x86_64.appimage";
+-    sha256 = "sha256-f01WLxp8fe7y2EwTUhpPqcRuWBs/9lMaAAOdybmHB5M=";
++    sha256 = "sha256-3p9RO6hpioYF6kdGV+/9guoqxaPCJG73OsrN69SHQHk=";
+   };
+   appimageContents = appimageTools.extractType2 {
+     inherit name src;
