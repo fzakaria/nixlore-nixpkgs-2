@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cc-wrapper: Allow user to override -target for clang
-Date: Wed, 08 Jun 2022 18:46:01 +0000
-Message-ID: <176152.rc892743129@nixpkgs.nixlore.dev>
-In-Reply-To: <176152.patch.0fdc72b7e94f@nixpkgs.nixlore.dev>
-References: <176152@nixpkgs.nixlore.dev> <176152.patch.0fdc72b7e94f@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jun 2022 18:47:52 +0000
+Message-ID: <176152.rc892744527@nixpkgs.nixlore.dev>
+In-Reply-To: <176152.rc892743129@nixpkgs.nixlore.dev>
+References: <176152@nixpkgs.nixlore.dev> <176152.rc892743129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176152#discussion_r892743129
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176152#discussion_r892744527
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        needsTarget=1
 > +        export clangTarget=${targetPlatform.config}
 
-Cause the other rename I would call this `defaultTarget` too.
+will fix
