@@ -1,41 +1,60 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] foo2zjs: Fix AirPrint color printing for Dell1250c
-Date: Wed, 08 Jun 2022 17:11:59 +0000
-Message-ID: <176930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] foo2zjs: Fix AirPrint color printing for Dell1250c
+Date: Wed, 08 Jun 2022 17:12:00 +0000
+Message-ID: <176930.patch.0752ba3568a1@nixpkgs.nixlore.dev>
+In-Reply-To: <176930@nixpkgs.nixlore.dev>
+References: <176930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176930/commits/0752ba3568a1893762c52a7882a7f48e65439e3c
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Color printing fails with Dell 1250 laser printer when shared via AirPrint. This patch fixes `DefaultColorMode` PPD option so that iOS clients will be able to color print on this device, see: https://github.com/OpenPrinting/cups/issues/272
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176930
-base-commit: ecf2791d8b2a53d72545fc3650b1386f7284c064
+ pkgs/misc/drivers/foo2zjs/default.nix               |  6 +++++-
+ pkgs/misc/drivers/foo2zjs/dell1250c-color-fix.patch | 13 +++++++++++++
+ 2 files changed, 18 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/misc/drivers/foo2zjs/dell1250c-color-fix.patch
+
+diff --git a/pkgs/misc/drivers/foo2zjs/default.nix b/pkgs/misc/drivers/foo2zjs/default.nix
+index ca50ad2f1cc9..c1d38656b267 100644
+--- a/pkgs/misc/drivers/foo2zjs/default.nix
++++ b/pkgs/misc/drivers/foo2zjs/default.nix
+@@ -13,11 +13,15 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./no-hardcode-fw.diff
+-    # Support HBPL1 printers https://www.dechifro.org/hbpl/
++    # Support HBPL1 printers. Updated patch based on
++    # https://www.dechifro.org/hbpl/
+     ./hbpl1.patch
+     # Fix "Unimplemented paper code" error for hbpl1 printers
+     # https://github.com/mikerr/foo2zjs/pull/2
+     ./papercode-format-fix.patch
++    # Fix AirPrint color printing for Dell 1250c
++    # See https://github.com/OpenPrinting/cups/issues/272
++    ./dell1250c-color-fix.patch
+   ];
+ 
+   makeFlags = [
+diff --git a/pkgs/misc/drivers/foo2zjs/dell1250c-color-fix.patch b/pkgs/misc/drivers/foo2zjs/dell1250c-color-fix.patch
+new file mode 100644
+index 000000000000..74a03b8abed6
+--- /dev/null
++++ b/pkgs/misc/drivers/foo2zjs/dell1250c-color-fix.patch
+@@ -0,0 +1,13 @@
++diff --git a/PPD/Dell-1250c.ppd b/PPD/Dell-1250c.ppd
++index 828ecd6..7e78ce4 100644
++--- a/PPD/Dell-1250c.ppd
+++++ b/PPD/Dell-1250c.ppd
++@@ -95,7 +95,7 @@
++ *OpenUI *ColorMode/Color Mode: PickOne
++ *FoomaticRIPOption ColorMode: enum CmdLine A
++ *OrderDependency: 120 AnySetup *ColorMode
++-*DefaultColorMode: Monochrome
+++*DefaultColorMode: Color
++ *ColorMode Color/Color: "%% FoomaticRIPOptionSetting: ColorMode=Color"
++ *FoomaticRIPOptionSetting ColorMode=Color: "-c "
++ *ColorMode Monochrome/Monochrome: "%% FoomaticRIPOptionSetting: ColorMode=Monochrome"
