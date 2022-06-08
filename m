@@ -1,27 +1,27 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] schleuder: init
-Date: Wed, 08 Jun 2022 14:24:13 +0000
-Message-ID: <162808.rc892452125@nixpkgs.nixlore.dev>
-In-Reply-To: <162808.rc889526796@nixpkgs.nixlore.dev>
-References: <162808@nixpkgs.nixlore.dev> <162808.rc889526796@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jun 2022 14:26:44 +0000
+Message-ID: <162808.rc892455263@nixpkgs.nixlore.dev>
+In-Reply-To: <162808.rc889529697@nixpkgs.nixlore.dev>
+References: <162808@nixpkgs.nixlore.dev> <162808.rc889529697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162808#discussion_r892452125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162808#discussion_r892455263
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/schleuder.nix b/nixos/tests/schleuder.nix
-> @@ -0,0 +1,96 @@
+> diff --git a/nixos/modules/services/mail/schleuder.nix b/nixos/modules/services/mail/schleuder.nix
+> @@ -0,0 +1,100 @@
 > [...]
-> +        #!${pkgs.runtimeShell}
-> +        set -exuo pipefail
-> +
-> +        sudo -u alice gpg --passphrase-fd 0 --batch --yes --quick-generate-key 'alice@${domain}' rsa4096 sign,encr < <(echo)
-> +        sudo -u alice gpg --armor --export alice@${domain} > alice.asc
-> +        schleuder-cli list new security@${domain} alice@${domain} alice.asc
-> +
-> +        msmtp --auto-from security@${domain} --host=${domain} --port=25 --tls --tls-starttls <<EOF
+> +      default = [];
+> +      example = ["securelists.example.com"];
+> +      };
+> +    */
+> +    settings = lib.mkOption {
+> +      description = "Settings for schleuder.yml";
+> +      type = settingsFormat.type;
+> +      default = { };
 
-That or add a comment.
+That preset wouldn't be visible on search.nixos.org.
