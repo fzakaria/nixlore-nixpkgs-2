@@ -1,32 +1,32 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "Rick van Schijndel" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] feedbackd: add comment explaining why introspection is disabled for cross
-Date: Wed, 08 Jun 2022 19:08:06 +0000
-Message-ID: <176942.patch.0cd5a3f42364@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] feedbackd: comment that optional devdoc depends on gir
+Date: Wed, 08 Jun 2022 19:08:07 +0000
+Message-ID: <176942.patch.77b752743fba@nixpkgs.nixlore.dev>
 In-Reply-To: <176942@nixpkgs.nixlore.dev>
 References: <176942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176942/commits/0cd5a3f4236442441edefc1e22550cead5a60c55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176942/commits/77b752743fba61b04a5e3679cf9a3947972c49e8
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 322a6cc95b97cbaeefcdf14800ab936c79ff1dc1)
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+(cherry picked from commit 56651dbdda39919718f4d2fbe3f6b2e3bdd89207)
 ---
- pkgs/applications/misc/feedbackd/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/misc/feedbackd/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/misc/feedbackd/default.nix b/pkgs/applications/misc/feedbackd/default.nix
-index 82ee381bb1ef..b13bde486222 100644
+index b13bde486222..71b75b350e6e 100644
 --- a/pkgs/applications/misc/feedbackd/default.nix
 +++ b/pkgs/applications/misc/feedbackd/default.nix
-@@ -65,6 +65,8 @@ stdenv.mkDerivation rec {
-   mesonFlags = [
-     "-Dgtk_doc=${lib.boolToString (stdenv.buildPlatform == stdenv.hostPlatform)}"
-     "-Dman=true"
-+    # TODO(mindavi): introspection broken due to https://github.com/NixOS/nixpkgs/issues/72868
-+    #                can be removed if cross-compiling gobject-introspection works.
-     "-Dintrospection=${if (stdenv.buildPlatform == stdenv.hostPlatform) then "enabled" else "disabled"}"
-   ];
+@@ -33,6 +33,7 @@ stdenv.mkDerivation rec {
+   version = "0.0.0+git20211018";
  
+   outputs = [ "out" "dev" ]
++    # remove if cross-compiling gobject-introspection works
+     ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [ "devdoc" ];
+ 
+   src = fetchFromGitLab {
