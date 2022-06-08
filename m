@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ec2-amis: add release 22.05
-Date: Wed, 08 Jun 2022 15:44:49 +0000
-Message-ID: <175655.c1150089546@nixpkgs.nixlore.dev>
-In-Reply-To: <175655@nixpkgs.nixlore.dev>
-References: <175655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python Updates 2022-06-01 (was: python3: 3.9 -> 3.10)
+Date: Wed, 08 Jun 2022 18:28:39 +0000
+Message-ID: <175805.merged.1654712919@nixpkgs.nixlore.dev>
+In-Reply-To: <175805@nixpkgs.nixlore.dev>
+References: <175805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175655#issuecomment-1150089546
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175805
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #176920 for `release-22.05`.
+Merged into staging as 351556ffacfaf628fec725f36e2430816b0357f0.
