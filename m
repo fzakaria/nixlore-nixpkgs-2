@@ -1,28 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] photoprism: init at 220302-0059f429
-Date: Wed, 08 Jun 2022 16:21:53 +0000
-Message-ID: <170953.rc892591340@nixpkgs.nixlore.dev>
-In-Reply-To: <170953.rc891929789@nixpkgs.nixlore.dev>
-References: <170953@nixpkgs.nixlore.dev> <170953.rc891929789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreboot-toolchain: 4.16 -> 4.17
+Date: Wed, 08 Jun 2022 18:36:00 +0000
+Message-ID: <171044.c1150259211@nixpkgs.nixlore.dev>
+In-Reply-To: <171044@nixpkgs.nixlore.dev>
+References: <171044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170953#discussion_r892591340
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171044#issuecomment-1150259211
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/photoprism/frontend.nix b/pkgs/servers/photoprism/frontend.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    runHook postBuild
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir $out
-> +    cp -r assets $out/
-
-Yeah that should work.
-What's the default value for this environment variable, i.e. why did $out/assets work?
+@GrahamcOfBorg build coreboot-toolchain.i386 coreboot-toolchain.arm coreboot-toolchain.aarch64 coreboot-toolchain.riscv coreboot-toolchain.ppc64 coreboot-toolchain.nds32le coreboot-toolchain.x64
