@@ -1,23 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/podman: add user socket/service
-Date: Wed, 08 Jun 2022 18:30:58 +0000
-Message-ID: <176809.rc892729356@nixpkgs.nixlore.dev>
-In-Reply-To: <176809.patch.e50247ea2c5b@nixpkgs.nixlore.dev>
-References: <176809@nixpkgs.nixlore.dev> <176809.patch.e50247ea2c5b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] coq_8_16: init at 8.16+rc1
+Date: Wed, 08 Jun 2022 18:36:58 +0000
+Message-ID: <176927.merged.1654713418@nixpkgs.nixlore.dev>
+In-Reply-To: <176927@nixpkgs.nixlore.dev>
+References: <176927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176809#discussion_r892729356
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176927
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/podman/default.nix b/nixos/modules/virtualisation/podman/default.nix
-> @@ -153,6 +153,12 @@ in
->        systemd.sockets.podman.wantedBy = [ "sockets.target" ];
->        systemd.sockets.podman.socketConfig.SocketGroup = "podman";
->  
-> +      systemd.user.services.podman.serviceConfig = {
-> +        ExecStart = [ "" "${cfg.package}/bin/podman $LOGGING system service" ];
-
-Is the empty string intentional?
+Merged into release-22.05 as 81123ec5672b56d6b3ac5f772c7ca773b1d16443.
