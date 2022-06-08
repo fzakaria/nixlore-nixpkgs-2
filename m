@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gpredict: pull upstream fix for -fno-common toolchains
-Date: Wed, 08 Jun 2022 08:04:40 +0000
-Message-ID: <176861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gpredict: pull upstream fix for -fno-common toolchains
+Date: Wed, 08 Jun 2022 08:04:41 +0000
+Message-ID: <176861.patch.2f9d125d5820@nixpkgs.nixlore.dev>
+In-Reply-To: <176861@nixpkgs.nixlore.dev>
+References: <176861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176861/commits/2f9d125d5820ead05c19aa2eeb1a695451958b64
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +16,34 @@ Without the change build fails on upstream gcc-10 as:
 
     ld: save-pass.o:src/qth-data.h:36: multiple definition of
        `qth_data_type'; gtk-azel-plot.o:src/qth-data.h:36: first defined here
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176861
-base-commit: 7ca27a436a023d1adbd2f5687f7bb481c1b92fa0
+ .../science/astronomy/gpredict/default.nix           | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/astronomy/gpredict/default.nix b/pkgs/applications/science/astronomy/gpredict/default.nix
+index 3f82ff7b52a8..1fd2d4ac2adc 100644
+--- a/pkgs/applications/science/astronomy/gpredict/default.nix
++++ b/pkgs/applications/science/astronomy/gpredict/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, pkg-config, intltool
++{ lib, stdenv, fetchurl, fetchpatch, pkg-config, intltool
+ , gtk3, glib, curl, goocanvas2, gpsd
+ , hamlib, wrapGAppsHook
+ }:
+@@ -14,6 +14,16 @@ in stdenv.mkDerivation {
+     sha256 = "0hwf97kng1zy8rxyglw04x89p0bg07zq30hgghm20yxiw2xc8ng7";
+   };
+ 
++  patches = [
++    # Pull upstream fix for -fno-common toolchains:
++    #   https://github.com/csete/gpredict/issues/195
++    (fetchpatch {
++      name = "fno-common.patch";
++      url = "https://github.com/csete/gpredict/commit/c565bb3d48777bfe17114b5d01cd81150521f056.patch";
++      sha256 = "1jhy9hpqlachq32bkij60q3dxkgi1kkr80rm29jjxqpmambf406a";
++    })
++  ];
++
+   nativeBuildInputs = [ pkg-config intltool wrapGAppsHook ];
+   buildInputs = [ curl glib gtk3 goocanvas2 gpsd hamlib ];
+ 
