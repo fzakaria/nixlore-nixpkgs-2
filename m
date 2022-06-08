@@ -1,46 +1,79 @@
-From: "dcbaker" <dcbaker@users.noreply.github.com>
+From: "Dylan Baker" <dylan@pnwbakers.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apitrace: 7.1-git -> 11.1
-Date: Wed, 08 Jun 2022 16:05:01 +0000
-Message-ID: <176923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apitrace: 7.1-git -> 11.1
+Date: Wed, 08 Jun 2022 16:05:02 +0000
+Message-ID: <176923.patch.a739b7fdd733@nixpkgs.nixlore.dev>
+In-Reply-To: <176923@nixpkgs.nixlore.dev>
+References: <176923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176923/commits/a739b7fdd7330727962a21fb44c646c560f1fdc4
 X-GitHub-Login: dcbaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 The following changes are made:
  - glibc compat patch is no longer required
  - upstream has moved from python2 to python3
  - upstream now uses git submodules for vendored sources
-
-https://github.com/apitrace/apitrace/compare/7.0...11.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176923
-base-commit: 32c523914fdb8bf9cc7912b1eba023a8daaae2e8
+ pkgs/applications/graphics/apitrace/default.nix | 17 ++++++-----------
+ .../graphics/apitrace/glibc-2.34-compat.patch   | 13 -------------
+ 2 files changed, 6 insertions(+), 24 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/apitrace/glibc-2.34-compat.patch
+
+diff --git a/pkgs/applications/graphics/apitrace/default.nix b/pkgs/applications/graphics/apitrace/default.nix
+index 756f0da9f348..e93212ab53bb 100644
+--- a/pkgs/applications/graphics/apitrace/default.nix
++++ b/pkgs/applications/graphics/apitrace/default.nix
+@@ -1,25 +1,20 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, libX11, procps, python2, libdwarf, qtbase, qtwebkit, wrapQtAppsHook, libglvnd }:
++{ lib, stdenv, fetchFromGitHub, cmake, libX11, procps, python3, libdwarf, qtbase, qtwebkit, wrapQtAppsHook, libglvnd }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "apitrace";
+-  version = "7.1-572-g${builtins.substring 0 8 src.rev}";
++  version = "11.1";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "11bwb0l8cr1bf9bj1s6cbmi77d5fy4qrphj9cgmcd8jpa862anp5";
+-    rev = "26966134f15d28f6b4a9a0a560017b3ba36d60bf";
++    sha256 = "sha256-rvC6iVWNNxH11hzQvRTo+SQi9jEUCPWGSdJmKJe9SQ0=";
++    rev = version;
+     repo = "apitrace";
+     owner = "apitrace";
++    fetchSubmodules = true;
+   };
+ 
+-  patches = [
+-    # glibc 2.34 compat
+-    # derived from https://github.com/apitrace/apitrace/commit/d28a980802ad48568c87da02d630c8babfe163bb
+-    ./glibc-2.34-compat.patch
+-  ];
+-
+   # LD_PRELOAD wrappers need to be statically linked to work against all kinds
+   # of games -- so it's fine to use e.g. bundled snappy.
+-  buildInputs = [ libX11 procps python2 libdwarf qtbase qtwebkit ];
++  buildInputs = [ libX11 procps python3 libdwarf qtbase qtwebkit ];
+ 
+   nativeBuildInputs = [ cmake wrapQtAppsHook ];
+ 
+diff --git a/pkgs/applications/graphics/apitrace/glibc-2.34-compat.patch b/pkgs/applications/graphics/apitrace/glibc-2.34-compat.patch
+deleted file mode 100644
+index 3f8cebe030c0..000000000000
+--- a/pkgs/applications/graphics/apitrace/glibc-2.34-compat.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/wrappers/dlsym.cpp b/wrappers/dlsym.cpp
+-index 2eda082..0c0c8ee 100644
+---- a/wrappers/dlsym.cpp
+-+++ b/wrappers/dlsym.cpp
+-@@ -34,7 +34,7 @@
+- #include "os.hpp"
+- 
+- 
+--#ifdef __GLIBC__
+-+#if defined(__GLIBC__) && __GLIBC__ == 2 && __GLIBC_MINOR__ < 34
+- 
+- 
+- #include <dlfcn.h>
