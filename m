@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "malbarbo" <malbarbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ibus: fix services.dbus.package
-Date: Wed, 08 Jun 2022 12:45:58 +0000
-Message-ID: <176880.c1149868957@nixpkgs.nixlore.dev>
-In-Reply-To: <176880@nixpkgs.nixlore.dev>
-References: <176880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mozart2: use default jdk and add mozart2WithGui derivation.
+Date: Wed, 08 Jun 2022 12:47:50 +0000
+Message-ID: <176892.c1149870896@nixpkgs.nixlore.dev>
+In-Reply-To: <176892@nixpkgs.nixlore.dev>
+References: <176892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176880#issuecomment-1149868957
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176892#issuecomment-1149870896
+X-GitHub-Login: malbarbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+Created on top of https://github.com/NixOS/nixpkgs/pull/176891.
