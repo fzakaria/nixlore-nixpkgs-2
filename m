@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.fido2: 0.9.3 -> 1.0.0
-Date: Wed, 08 Jun 2022 15:15:19 +0000
-Message-ID: <176916.patch.aa40fe91ba0c@nixpkgs.nixlore.dev>
-In-Reply-To: <176916@nixpkgs.nixlore.dev>
-References: <176916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mprocs: 0.2.2 -> 0.4.0
+Date: Wed, 08 Jun 2022 15:15:55 +0000
+Message-ID: <176890.merged.1654701355@nixpkgs.nixlore.dev>
+In-Reply-To: <176890@nixpkgs.nixlore.dev>
+References: <176890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176916/commits/aa40fe91ba0c702054add4c7fd6ba387bc812383
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176890
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fido2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/fido2/default.nix b/pkgs/development/python-modules/fido2/default.nix
-index e550fe89ec78..129d18639234 100644
---- a/pkgs/development/python-modules/fido2/default.nix
-+++ b/pkgs/development/python-modules/fido2/default.nix
-@@ -9,11 +9,11 @@
- 
- buildPythonPackage rec {
-   pname = "fido2";
--  version = "0.9.3";
-+  version = "1.0.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "b45e89a6109cfcb7f1bb513776aa2d6408e95c4822f83a253918b944083466ec";
-+    sha256 = "sha256-JQmklYtmbXR/1XVN+pNX2i2BtS7cDs/3W2jOqTkVTAI=";
-   };
- 
-   propagatedBuildInputs = [ six cryptography ];
+Merged into master as b2a6b6ea79dd873fe09202cfacaaaaa1f496a6fe.
