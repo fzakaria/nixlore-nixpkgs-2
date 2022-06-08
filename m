@@ -1,17 +1,17 @@
-From: "malbarbo" <malbarbo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mozart2: fix build.
-Date: Wed, 08 Jun 2022 17:54:51 +0000
-Message-ID: <176891.c1150220834@nixpkgs.nixlore.dev>
-In-Reply-To: <176891@nixpkgs.nixlore.dev>
-References: <176891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-nats-exporter: init at 0.9.3
+Date: Wed, 08 Jun 2022 18:01:23 +0000
+Message-ID: <176919.c1150226786@nixpkgs.nixlore.dev>
+In-Reply-To: <176919@nixpkgs.nixlore.dev>
+References: <176919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176891#issuecomment-1150220834
-X-GitHub-Login: malbarbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176919#issuecomment-1150226786
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> do you mind if I discuss all the changes in #176892 ?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Not at all.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/906
