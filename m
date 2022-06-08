@@ -1,27 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cc-wrapper: Allow user to override -target for clang
-Date: Wed, 08 Jun 2022 18:50:59 +0000
-Message-ID: <176152.rc892747038@nixpkgs.nixlore.dev>
-In-Reply-To: <176152.patch.0fdc72b7e94f@nixpkgs.nixlore.dev>
-References: <176152@nixpkgs.nixlore.dev> <176152.patch.0fdc72b7e94f@nixpkgs.nixlore.dev>
+Subject: Re: haskell.packages.ghc922.servant-server fails to build
+Date: Wed, 08 Jun 2022 19:00:16 +0000
+Message-ID: <176423.c1150284904@nixpkgs.nixlore.dev>
+In-Reply-To: <176423@nixpkgs.nixlore.dev>
+References: <176423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176152#discussion_r892747038
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176423#issuecomment-1150284904
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-> @@ -38,35 +39,23 @@ nParams=${#params[@]}
-> [...]
-> +
-> +    case "$p" in
-> +        -[cSEM] | -MM) dontLink=1 ;;
-> +        -cc1) cc1=1 ;;
-> +        -nostdinc) cInclude=0 cxxInclude=0 ;;
-> +        -nostdinc++) cxxInclude=0 ;;
-> +        -nostdlib) cxxLibrary=0 ;;
-> +        -target|--target=*) needsTarget=0;;
-
-Is this automatically passed through?
+I locally use a `servant-server` with a different patch. I'll try to push that tomorrow.
