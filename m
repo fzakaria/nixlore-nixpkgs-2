@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] logseq: 0.7.0 -> 0.7.2
-Date: Wed, 08 Jun 2022 05:22:43 +0000
-Message-ID: <176842.patch.2b36a876cf72@nixpkgs.nixlore.dev>
-In-Reply-To: <176842@nixpkgs.nixlore.dev>
-References: <176842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/firefox-syncserver: init
+Date: Wed, 08 Jun 2022 05:32:57 +0000
+Message-ID: <176835.rc891935471@nixpkgs.nixlore.dev>
+In-Reply-To: <176835.patch.fd184d63e929@nixpkgs.nixlore.dev>
+References: <176835@nixpkgs.nixlore.dev> <176835.patch.fd184d63e929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176842/commits/2b36a876cf727a8c0df27460e11d120aa0710ef8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176835#discussion_r891935471
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/logseq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/syncstorage-rs/default.nix b/pkgs/servers/syncstorage-rs/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  # probably not needed after the next release
+> +  buildFeatures = [ "grpcio/openssl" ];
+> +
+> +  # almost all tests need a DB to test against
+> +  doCheck = false;
+> +
+> +  meta = {
+> +    description = "Mozilla Sync Storage built with Rust.";
 
-diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
-index 70d21acc05b4..56f5de454ff6 100644
---- a/pkgs/applications/misc/logseq/default.nix
-+++ b/pkgs/applications/misc/logseq/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "logseq";
--  version = "0.7.0";
-+  version = "0.7.2";
- 
-   src = fetchurl {
-     url = "https://github.com/logseq/logseq/releases/download/${version}/logseq-linux-x64-${version}.AppImage";
--    sha256 = "sha256-oXNSd0ZU2ZsMK51tq8iq2sfuLg0ZHaiXhpJpWZkEmeY=";
-+    sha256 = "sha256-i5YaQcxUdkbLmQGO3T4jVhs2fZdUZy5ZV61ydsZFELM=";
-     name = "${pname}-${version}.AppImage";
-   };
- 
+```suggestion
+    description = "Mozilla Sync Storage built with Rust";
+```
