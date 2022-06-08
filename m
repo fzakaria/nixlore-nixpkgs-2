@@ -1,26 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asleap: init at 06-20-2021
-Date: Wed, 08 Jun 2022 07:30:46 +0000
-Message-ID: <175969.c1149564095@nixpkgs.nixlore.dev>
-In-Reply-To: <175969@nixpkgs.nixlore.dev>
-References: <175969@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_qarte:_4.15.1_=E2=86=92_4.17.1?=
+Date: Wed, 08 Jun 2022 08:11:38 +0000
+Message-ID: <175690.merged.1654675898@nixpkgs.nixlore.dev>
+In-Reply-To: <175690@nixpkgs.nixlore.dev>
+References: <175690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175969#issuecomment-1149564095
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175690
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Error:
-
-```
-error: undefined variable 'thehedgeh0g'
-
-       at /home/fab/.cache/nixpkgs-review/pr-175969/nixpkgs/pkgs/tools/networking/asleap/default.nix:25:39:
-
-           24|     license = licenses.gpl2Only;
-           25|     maintainers = with maintainers; [ thehedgeh0g ];
-             |                                       ^
-           26|   };
-```
+Merged into master as e6b4eb3b78c949d7e3e05badbe90cc792d9d5c52.
