@@ -1,30 +1,28 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildPerlPackage: don't mess with `pname` and phase out use of `name`
-Date: Wed, 08 Jun 2022 09:48:52 +0000
-Message-ID: <176792.rc892155111@nixpkgs.nixlore.dev>
-In-Reply-To: <176792.patch.399732b44926@nixpkgs.nixlore.dev>
-References: <176792@nixpkgs.nixlore.dev> <176792.patch.399732b44926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: add passthru.tests
+Date: Wed, 08 Jun 2022 09:52:34 +0000
+Message-ID: <176808.rc892158722@nixpkgs.nixlore.dev>
+In-Reply-To: <176808.patch.de05adebbc03@nixpkgs.nixlore.dev>
+References: <176808@nixpkgs.nixlore.dev> <176808.patch.de05adebbc03@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176792#discussion_r892155111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176808#discussion_r892158722
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/perl.section.md b/doc/languages-frameworks/perl.section.md
-> @@ -139,9 +142,10 @@ This program takes a Perl module name, looks it up on CPAN, fetches and unpacks
-> [...]
->  $ nix-generate-from-cpan XML::Simple
->    XMLSimple = buildPerlPackage rec {
-> -    name = "XML-Simple-2.22";
-> +    pname = "XML-Simple";
-> +    version = "2.22";
->      src = fetchurl {
-> -      url = "mirror://cpan/authors/id/G/GR/GRANTM/${name}.tar.gz";
-> +      url = "mirror://cpan/authors/id/G/GR/GRANTM/XML-Simple-2.22.tar.gz";
+> diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+> @@ -196,7 +196,10 @@ rec {
+>      sha256 = "sha256-LkRCumyNHVBSsXRp1ovNMGCeidK/jVCjh9H1HSE1Lm8=";
+>      vendorSha256 = "sha256-CVgAmPM0nt0Wx+N0qs+IO5KwCWnbfif70EHjBi0bIsQ=";
+>      patches = [ ./provider-path-0_15.patch ];
+> -    passthru = { inherit plugins; };
+> +    passthru = {
+> +      inherit plugins;
+> +      tests = { inherit terraform_plugins_test; };
+> +     };
 
 ```suggestion
-      url = "mirror://cpan/authors/id/G/GR/GRANTM/${pname}-${version}.tar.gz";
+    };
 ```
-?
