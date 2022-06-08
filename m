@@ -1,37 +1,17 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gimpPlugins.waveletSharpen: add -fcommon workaround
-Date: Wed, 08 Jun 2022 19:02:27 +0000
-Message-ID: <176940.patch.6fd94e99329b@nixpkgs.nixlore.dev>
-In-Reply-To: <176940@nixpkgs.nixlore.dev>
-References: <176940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqalculate: add build C/C++ compiler to depsBuildBuild
+Date: Wed, 08 Jun 2022 19:03:21 +0000
+Message-ID: <176936.c1150287545@nixpkgs.nixlore.dev>
+In-Reply-To: <176936@nixpkgs.nixlore.dev>
+References: <176936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176940/commits/6fd94e99329b6f4caa519f8a6fe0e36dc9642bf5
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176936#issuecomment-1150287545
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Workaround build failure on -fno-common toolchains like upstream
-gcc-10. Otherwise build fails as:
+The fix is just as incomprehensible to me as the original issue.  Clearly we already have a working compiler as a dependency, configure finds it, and other packages build fine with it.  What was going wrong here?  And why does the compiler from `buildPackages.stdenv.cc` work?  Is it another gcc version, does it include extra libraries (like `libm`?)?
 
-    ld: interface.o:(.bss+0xe0): multiple definition of `fimg'; plugin.o:(.bss+0x40): first defined here
----
- pkgs/applications/graphics/gimp/plugins/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
-index 79760bb31a65..e24d5614f35b 100644
---- a/pkgs/applications/graphics/gimp/plugins/default.nix
-+++ b/pkgs/applications/graphics/gimp/plugins/default.nix
-@@ -229,6 +229,10 @@ in
-       Filters/Enhance/Wavelet sharpen
-     */
-     name = "wavelet-sharpen-0.1.2";
-+    # Workaround build failure on -fno-common toolchains like upstream
-+    # gcc-10. Otherwise build fails as:
-+    #   ld: interface.o:(.bss+0xe0): multiple definition of `fimg'; plugin.o:(.bss+0x40): first defined here
-+    NIX_CFLAGS_COMPILE = "-fcommon";
-     NIX_LDFLAGS = "-lm";
-     src = fetchurl {
-       url = "https://github.com/pixlsus/registry.gimp.org_static/raw/master/registry.gimp.org/files/wavelet-sharpen-0.1.2.tar.gz";
+Apparently we're already using `depsBuildBuild = [ buildPackages.stdenv.cc ]` 89 times in nixpkgs, so this seems to be a pretty common issue.
