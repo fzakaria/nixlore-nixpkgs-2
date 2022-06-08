@@ -1,26 +1,19 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apksigner: build from source
-Date: Wed, 08 Jun 2022 07:16:54 +0000
-Message-ID: <174082.c1149552213@nixpkgs.nixlore.dev>
-In-Reply-To: <174082@nixpkgs.nixlore.dev>
-References: <174082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] larynx: Init at 1.1.0 (WIP)
+Date: Wed, 08 Jun 2022 10:19:11 +0000
+Message-ID: <174131.r999482280@nixpkgs.nixlore.dev>
+In-Reply-To: <174131@nixpkgs.nixlore.dev>
+References: <174131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174082#issuecomment-1149552213
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174131#pullrequestreview-999482280
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's neat, but it doesn't build with Gradle 5, only works with 6 or 7:
-```
-<===----------> 30% EXECUTING [4s]> :jar
-> Task :startScripts FAILED
+Approved.
 
-FAILURE: Build failed with an exception.
+I haven't tested the Python parts but the onnxruntime stuff seems pretty much the same as I originally implemented.
 
-* What went wrong:
-A problem was found with the configuration of task ':startScripts'.
-> No value has been specified for property 'mainClassName'.
-```
-Full log: https://gist.github.com/jakubgs/d8c736c83dc20b6ad43d897f913692de
+Reviewed-by: puffnfresh <puffnfresh@users.noreply.github.com>
