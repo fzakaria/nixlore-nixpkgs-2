@@ -1,15 +1,15 @@
-From: "mitya57" <mitya57@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dropbox: Re-add setuptools to propagatedBuildInputs
-Date: Wed, 08 Jun 2022 15:24:07 +0000
-Message-ID: <176913.c1150065046@nixpkgs.nixlore.dev>
-In-Reply-To: <176913@nixpkgs.nixlore.dev>
-References: <176913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aws: remove, recommend `awscli` / `awscli2`
+Date: Wed, 08 Jun 2022 15:25:11 +0000
+Message-ID: <176707.c1150066303@nixpkgs.nixlore.dev>
+In-Reply-To: <176707@nixpkgs.nixlore.dev>
+References: <176707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176913#issuecomment-1150065046
-X-GitHub-Login: mitya57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176707#issuecomment-1150066303
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe `pythonImportsCheck` runs in build environment, and that environment has setuptools installed because this package has `format = "setuptools"`?
+todo (self-note): add a note to the 22.11 release notes
