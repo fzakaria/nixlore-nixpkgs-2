@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picard: 2.8 -> 2.8.1
-Date: Wed, 08 Jun 2022 08:06:23 +0000
-Message-ID: <176862.patch.d15848b8d09b@nixpkgs.nixlore.dev>
-In-Reply-To: <176862@nixpkgs.nixlore.dev>
-References: <176862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] mujmap: 0.1.1 -> 0.2.0
+Date: Wed, 08 Jun 2022 08:09:25 +0000
+Message-ID: <176833.merged.1654675765@nixpkgs.nixlore.dev>
+In-Reply-To: <176833@nixpkgs.nixlore.dev>
+References: <176833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176862/commits/d15848b8d09b7919d257b5d912afee82c02c1049
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176833
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/picard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/picard/default.nix b/pkgs/applications/audio/picard/default.nix
-index aff62e96576a..481f151ed561 100644
---- a/pkgs/applications/audio/picard/default.nix
-+++ b/pkgs/applications/audio/picard/default.nix
-@@ -18,13 +18,13 @@ let
- in
- pythonPackages.buildPythonApplication rec {
-   pname = "picard";
--  version = "2.8";
-+  version = "2.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "metabrainz";
-     repo = pname;
-     rev = "refs/tags/release-${version}";
--    sha256 = "sha256-DG5b3mw6AL4HSF3diGXOqIeH/eXGqLOsbcnPbD6kznE=";
-+    sha256 = "sha256-KEKOouTNmmZiPyKo8xCQv6Zkreidtz2DaEbHjuwJJvY=";
-   };
- 
-   nativeBuildInputs = [ gettext qt5.wrapQtAppsHook qt5.qtbase ]
+Merged into release-22.05 as 60eee107fac5fa5d4644f046de1aefbc56c89ca3.
