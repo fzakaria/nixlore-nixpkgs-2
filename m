@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elasticsearch-plugins: 7.16.1 -> 7.17.4
-Date: Wed, 08 Jun 2022 08:54:31 +0000
-Message-ID: <176257.merged.1654678471@nixpkgs.nixlore.dev>
-In-Reply-To: <176257@nixpkgs.nixlore.dev>
-References: <176257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hidapi: 0.11.2 -> 0.12.0
+Date: Wed, 08 Jun 2022 09:38:46 +0000
+Message-ID: <176509.merged.1654681126@nixpkgs.nixlore.dev>
+In-Reply-To: <176509@nixpkgs.nixlore.dev>
+References: <176509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176257
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176509
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30ac7a885494a2d306586c1e7fa0d09e2df4f97d.
+Merged into master as 543f9893c851909c59725556e327c722f56a6227.
