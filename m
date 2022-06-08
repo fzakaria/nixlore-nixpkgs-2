@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_qarte:_4.15.1_=E2=86=92_4.17.1?=
-Date: Wed, 08 Jun 2022 08:18:16 +0000
-Message-ID: <175690.c1149608309@nixpkgs.nixlore.dev>
-In-Reply-To: <175690@nixpkgs.nixlore.dev>
-References: <175690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stuntrally: 2.6.1 -> 2.6.2
+Date: Wed, 08 Jun 2022 08:35:22 +0000
+Message-ID: <176001.merged.1654677322@nixpkgs.nixlore.dev>
+In-Reply-To: <176001@nixpkgs.nixlore.dev>
+References: <176001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175690#issuecomment-1149608309
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176001
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #176865 for `release-22.05`.
+Merged into master as 48195904d5055a82503c67417cc1e9e78cc62aff.
