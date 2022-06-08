@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix shell does not provide Alex, Happy to Cabal-Install
-Date: Wed, 08 Jun 2022 19:00:00 +0000
-Message-ID: <176887.c1150284676@nixpkgs.nixlore.dev>
-In-Reply-To: <176887@nixpkgs.nixlore.dev>
-References: <176887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.0.17 -> 0.0.18
+Date: Wed, 08 Jun 2022 19:00:47 +0000
+Message-ID: <176937.c1150285331@nixpkgs.nixlore.dev>
+In-Reply-To: <176937@nixpkgs.nixlore.dev>
+References: <176937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176887#issuecomment-1150284676
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176937#issuecomment-1150285331
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #130556
+Result of `nixpkgs-review pr 176937` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- discord
