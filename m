@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.fido2: 0.9.3 -> 1.0.0
-Date: Wed, 08 Jun 2022 20:57:13 +0000
-Message-ID: <176916.c1150407537@nixpkgs.nixlore.dev>
-In-Reply-To: <176916@nixpkgs.nixlore.dev>
-References: <176916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: 1.0.5 -> 1.0.6
+Date: Wed, 08 Jun 2022 21:01:17 +0000
+Message-ID: <176807.merged.1654722077@nixpkgs.nixlore.dev>
+In-Reply-To: <176807@nixpkgs.nixlore.dev>
+References: <176807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176916#issuecomment-1150407537
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176807
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@prusnak This caused quite a few regressions.
+Merged into master as 6ef2b63f3929c62a1ec6a960234fe06940ce3b10.
