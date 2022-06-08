@@ -1,47 +1,43 @@
 From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: loslesscut-bin crashes at startup
-Date: Wed, 08 Jun 2022 22:30:52 +0000
-Message-ID: <176962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] pypy3Packages.bootstrapped-pip: fix build
+Date: Wed, 08 Jun 2022 22:45:16 +0000
+Message-ID: <176963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176963
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Losslesscut crashes at startup due to missing `--disable-seccomp-filter-sandbox`
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-shell -p losslesscut-bin` 
-2. `losslesscut` # crash
-3. `losslesscut --disable-seccomp-filter-sandbox`  # works
+PyPy3 ignores the local wheel package when `pyproject.toml` is present, so this file is removed before building, similar to the build of `setuptools`.
 
-### Expected behavior
-Losslesscut works out-of-the-box.
+Fixes https://github.com/NixOS/nixpkgs/issues/150818
 
-`pkgs/applications/video/losslesscut-bin/appimage.nix` probably just needs a 
-`wrapProgram $out/bin/${nameExecutable} --add-flags "--disable-seccomp-filter-sandbox"`
-in `extraInstallCommands`.
+###### Things done
 
-### Notify maintainers
-@ShamrockLee
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.43, NixOS, 22.05 (Quokka), 22.05.git.fc189538fd8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"home-manager-22.05.tar.gz, mypkgs, nixos-22.05, nur, unstable"`
- - channels(markus): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/176962
+GitHub: https://github.com/NixOS/nixpkgs/pull/176963
+base-commit: 641aa8f54abe9d70e7727cb90dd1febd58c1c6b8
