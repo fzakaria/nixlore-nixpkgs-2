@@ -1,43 +1,103 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dippi: init at 4.0.0
-Date: Wed, 08 Jun 2022 12:21:29 +0000
-Message-ID: <176888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dippi: init at 4.0.0
+Date: Wed, 08 Jun 2022 12:21:30 +0000
+Message-ID: <176888.patch.684782e874bc@nixpkgs.nixlore.dev>
+In-Reply-To: <176888@nixpkgs.nixlore.dev>
+References: <176888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176888/commits/684782e874bc78fa691c366fd2dce5f0f282e7e4
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-A really simple tool helps you calculate display info, find out if a display is a good choice based on its size and resolution.
-
-https://github.com/cassidyjames/dippi
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176888
-base-commit: ea807ef733c41a1521ab59185e6aa71fedc67187
+ pkgs/tools/graphics/dippi/default.nix | 64 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/tools/graphics/dippi/default.nix
+
+diff --git a/pkgs/tools/graphics/dippi/default.nix b/pkgs/tools/graphics/dippi/default.nix
+new file mode 100644
+index 000000000000..9c037d6d4a9f
+--- /dev/null
++++ b/pkgs/tools/graphics/dippi/default.nix
+@@ -0,0 +1,64 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, meson
++, ninja
++, pkg-config
++, python3
++, vala
++, glib
++, gtk3
++, gtk4
++, libadwaita
++, wrapGAppsHook4
++, appstream-glib
++, desktop-file-utils
++}:
++
++stdenv.mkDerivation rec {
++  pname = "dippi";
++  version = "4.0.0";
++
++  src = fetchFromGitHub {
++    owner = "cassidyjames";
++    repo = "dippi";
++    rev = version;
++    hash = "sha256-6eZRz3/LaZwy8DzC/8q9Jrebcx86hHri6KBgThU7Dhw=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    vala
++    pkg-config
++    wrapGAppsHook4
++    appstream-glib
++    desktop-file-utils
++    # For post_install.py
++    python3
++    glib
++    gtk3
++  ];
++
++  buildInputs = [
++    glib
++    gtk4
++    libadwaita
++  ];
++
++  postPatch = ''
++    patchShebangs build-aux/meson/post_install.py
++  '';
++
++  postInstall = ''
++    ln -s $out/bin/com.github.cassidyjames.dippi $out/bin/dippi
++  '';
++
++  meta = with lib; {
++    description = "Calculate display info like DPI and aspect ratio";
++    homepage = "https://github.com/cassidyjames/dippi";
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ zendo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fbe82143c24e..1ca1729b2562 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -549,6 +549,8 @@ with pkgs;
+ 
+   umoci = callPackage ../applications/virtualization/umoci {};
+ 
++  dippi = callPackage ../tools/graphics/dippi {};
++
+   dispad = callPackage ../tools/X11/dispad { };
+ 
+   dupeguru = callPackage ../applications/misc/dupeguru { };
