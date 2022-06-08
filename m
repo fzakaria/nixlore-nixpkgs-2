@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss: 3.68.4 -> 3.79
-Date: Wed, 08 Jun 2022 21:31:51 +0000
-Message-ID: <176794.merged.1654723911@nixpkgs.nixlore.dev>
-In-Reply-To: <176794@nixpkgs.nixlore.dev>
-References: <176794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] discord: 0.0.17 -> 0.0.18
+Date: Wed, 08 Jun 2022 21:32:12 +0000
+Message-ID: <176957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176794
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176957
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 936519402a704e9b8fc83e84d176d472aa57dc69.
+Bot-based backport to `release-22.05`, triggered by a label in #176937.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176957
+base-commit: 13f96c06749a10ecb39092532f63bc0ddd5ea28b
