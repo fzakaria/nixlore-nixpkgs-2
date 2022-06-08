@@ -1,40 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.hahomematic: 1.8.4 -> 1.8.6
-Date: Wed, 08 Jun 2022 03:45:40 +0000
-Message-ID: <176837.patch.4a46e50241e3@nixpkgs.nixlore.dev>
-In-Reply-To: <176837@nixpkgs.nixlore.dev>
-References: <176837@nixpkgs.nixlore.dev>
+Subject: indilib: ZWO and QHY cameras aren't recognised
+Date: Wed, 08 Jun 2022 04:01:03 +0000
+Message-ID: <176838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176837/commits/4a46e50241e311926ee2ea63b5b4455e21e45bf0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176838
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hahomematic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+In the indi-3rdparty repo, ZWO and QHY cameras come with firmware and udev rules. 
 
-diff --git a/pkgs/development/python-modules/hahomematic/default.nix b/pkgs/development/python-modules/hahomematic/default.nix
-index 7627488a071b..2299ee6f37d1 100644
---- a/pkgs/development/python-modules/hahomematic/default.nix
-+++ b/pkgs/development/python-modules/hahomematic/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "hahomematic";
--  version = "1.8.4";
-+  version = "1.8.6";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "danielperna84";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-ZoHH96BliXDTO6+yVs+GFSAxG9wx32tHrr74zTVq1FI=";
-+    sha256 = "sha256-ODSw152UXvw3DUGlnY96CwnSec5C1XHYookXLFxWGQ0=";
-   };
- 
-   propagatedBuildInputs = [
+- [ ] The udev rules in `$indi-full-out/lib/udev/rules.d` don't seem to fire. I assume this is because udev isn't aware of them?
+- [ ] QHY firmware needs the `fxload` program, so `fxload` should be added to `indi-firmware.nix`. Further, the udev rules need to be adjusted to patch the hardcoded `/sbin/fxload`.
+
+
+### Notify maintainers
+
+@hjones2199 @r-ryantm 
+### Metadata
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.18.0, NixOS, 22.05 (Quokka), 22.05.538.d9794b04bff`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"home-manager-22.05.tar.gz, nixos-22.05"`
+ - channels(spacekitteh): `"nixpkgs-22.05"`
+ - nixpkgs: `/home/spacekitteh/.nix-defexpr/channels/nixpkgs`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/176838
