@@ -1,34 +1,22 @@
-From: "libjared" <libjared@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.packages.ghcjs.ghcjs-base: fix build
-Date: Wed, 08 Jun 2022 21:16:42 +0000
-Message-ID: <176953.patch.81b8cb86244a@nixpkgs.nixlore.dev>
-In-Reply-To: <176953@nixpkgs.nixlore.dev>
-References: <176953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/resolved.nix: Add services.resolved.dnsovertls
+Date: Wed, 08 Jun 2022 21:17:17 +0000
+Message-ID: <176922.rc892875218@nixpkgs.nixlore.dev>
+In-Reply-To: <176922.rc892615691@nixpkgs.nixlore.dev>
+References: <176922@nixpkgs.nixlore.dev> <176922.rc892615691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176953/commits/81b8cb86244a877304c0a066bce688c9db52950f
-X-GitHub-Login: hypevhs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176922#discussion_r892875218
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest aeson doesn't build in ghcjs because it includes text-short
-in its dependency tree, which hangs on checkPhase because it uses C FFI.
-But since ghcjs-base has an upper bound on aeson<1.6 anyway, just
-override it.
----
- pkgs/development/haskell-modules/configuration-ghcjs.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
+> @@ -119,6 +119,48 @@ in
+>        '';
+>      };
+>  
+> +    services.resolved.dnsovertls = mkOption {
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghcjs.nix b/pkgs/development/haskell-modules/configuration-ghcjs.nix
-index bab115ce6417..0578c3f677fe 100644
---- a/pkgs/development/haskell-modules/configuration-ghcjs.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghcjs.nix
-@@ -20,6 +20,7 @@ self: super:
- 
-   ghcjs-base = dontCheck (self.callPackage ../compilers/ghcjs/ghcjs-base.nix {
-     fetchFromGitHub = pkgs.buildPackages.fetchFromGitHub;
-+    aeson = self.aeson_1_5_6_0;
-   });
- 
-   # GHCJS does not ship with the same core packages as GHC.
+I changed it
