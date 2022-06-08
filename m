@@ -1,27 +1,15 @@
-From: "Yureien" <Yureien@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expressvpn: init at 3.25.0.13
-Date: Tue, 07 Jun 2022 17:59:00 +0000
-Message-ID: <175140.rc891553785@nixpkgs.nixlore.dev>
-In-Reply-To: <175140.rc889714870@nixpkgs.nixlore.dev>
-References: <175140@nixpkgs.nixlore.dev> <175140.rc889714870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dendrite: 0.8.5 -> 0.8.6
+Date: Wed, 08 Jun 2022 08:34:52 +0000
+Message-ID: <175134.c1149625006@nixpkgs.nixlore.dev>
+In-Reply-To: <175134@nixpkgs.nixlore.dev>
+References: <175134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175140#discussion_r891553785
-X-GitHub-Login: Yureien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175134#issuecomment-1149625006
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/expressvpn.nix b/nixos/modules/services/networking/expressvpn.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +    '';
-> +  };
-> +
-> +  config = lib.mkIf config.services.expressvpn.enable {
-> +    boot.kernelModules = [ "tun" ];
-> +
-> +    environment.systemPackages = [ pkgs.expressvpn ];
-> +    systemd.packages = [ pkgs.expressvpn ];
-
-Erm, so what should I do instead then?
+Gentle ping!
