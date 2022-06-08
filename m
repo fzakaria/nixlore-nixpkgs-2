@@ -1,41 +1,63 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmux: fix segfault
-Date: Wed, 08 Jun 2022 14:16:01 +0000
-Message-ID: <176909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmux: fix segfault
+Date: Wed, 08 Jun 2022 14:16:02 +0000
+Message-ID: <176909.patch.0facb5980628@nixpkgs.nixlore.dev>
+In-Reply-To: <176909@nixpkgs.nixlore.dev>
+References: <176909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176909/commits/0facb59806289273f2571c76f6c665a1476afbc9
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-v3.3 introduced a regression when used with `run-shell`. This fix is already in tmux master.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176909
-base-commit: e2851dcdae0ce4f1deae76034b4e5691f8b0b38b
+ pkgs/tools/misc/tmux/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/tmux/default.nix b/pkgs/tools/misc/tmux/default.nix
+index 0d9ef7cd21d1..1c50081fdcfb 100644
+--- a/pkgs/tools/misc/tmux/default.nix
++++ b/pkgs/tools/misc/tmux/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , autoreconfHook
+ , bison
+ , libevent
+@@ -16,11 +17,10 @@ let
+     owner = "imomaliev";
+     repo = "tmux-bash-completion";
+     rev = "f5d53239f7658f8e8fbaf02535cc369009c436d6";
+-    sha256 = "0sq2g3w0h3mkfa6qwqdw93chb5f1hgkz5vdl8yw8mxwdqwhsdprr";
++    hash = "sha256-Od+mIceN94q4R7Tt8ueDwZUF2Ui8YY6NcrMOCPh4Ams=";
+   };
+ 
+ in
+-
+ stdenv.mkDerivation rec {
+   pname = "tmux";
+   version = "3.3";
+@@ -31,9 +31,18 @@ stdenv.mkDerivation rec {
+     owner = "tmux";
+     repo = "tmux";
+     rev = version;
+-    sha256 = "sha256-Sxj2vXkbbPNRrqJKeIYwI7xdBtwRbl6a6a3yZr7UWW0=";
++    hash = "sha256-Sxj2vXkbbPNRrqJKeIYwI7xdBtwRbl6a6a3yZr7UWW0=";
+   };
+ 
++  patches = [
++    # https://github.com/tmux/tmux/issues/3206
++    (fetchpatch {
++      url = "https://github.com/tmux/tmux/commit/18838fbc877b5c003449fa10df353405c024f0f5.patch";
++      hash = "sha256-OX1EDYiJyzAG6Znn8rRX+TxQ42rY3bMogtpHKKj3g6U=";
++      name = "fix_segfault_with_v3_3.patch";
++    })
++  ];
++
+   nativeBuildInputs = [
+     pkg-config
+     autoreconfHook
