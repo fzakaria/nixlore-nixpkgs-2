@@ -1,20 +1,30 @@
-From: "isker" <isker@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nitter: use global redis
-Date: Wed, 08 Jun 2022 19:17:51 +0000
-Message-ID: <176258.c1150300925@nixpkgs.nixlore.dev>
-In-Reply-To: <176258@nixpkgs.nixlore.dev>
-References: <176258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cc-wrapper: Allow user to override -target for clang
+Date: Wed, 08 Jun 2022 19:18:50 +0000
+Message-ID: <176152.rc892771776@nixpkgs.nixlore.dev>
+In-Reply-To: <176152.rc892747038@nixpkgs.nixlore.dev>
+References: <176152@nixpkgs.nixlore.dev> <176152.rc892747038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176258#issuecomment-1150300925
-X-GitHub-Login: isker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176152#discussion_r892771776
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  We could reserve a specific port (services.redis.servers.nitter.port = 6380). Any thoughs?
+> diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+> @@ -38,35 +39,23 @@ nParams=${#params[@]}
+> [...]
+> +
+> +    case "$p" in
+> +        -[cSEM] | -MM) dontLink=1 ;;
+> +        -cc1) cc1=1 ;;
+> +        -nostdinc) cInclude=0 cxxInclude=0 ;;
+> +        -nostdinc++) cxxInclude=0 ;;
+> +        -nostdlib) cxxLibrary=0 ;;
+> +        -target|--target=*) needsTarget=0;;
 
-This seems to be what's happening in other services:
-https://github.com/NixOS/nixpkgs/blob/716d19e37546be55edf80dac559df10dcff4e64b/nixos/modules/services/misc/gitlab.nix#L965-L970
+Yep params comes from https://github.com/NixOS/nixpkgs/pull/176152/files#diff-5b214d4b19e3f1e9146a43659772fb2e7a5830badc02d53087ea62f5f5860b93R34
+and params is maybe reset in the NIX_ENFORCE_PURITY if branch, but that basically filters out any -I/-L/-isystem args that `badPath` doesn't like from params. similar happens for march/mtune=native filtering.
 
-That being said, I don't think there's anything remotely sensitive in redis with nitter.
+So in the end ${params[@]} ends up with the params provided by the caller possibly without any impure paths or mtune/march flags, here https://github.com/NixOS/nixpkgs/pull/176152/files#diff-5b214d4b19e3f1e9146a43659772fb2e7a5830badc02d53087ea62f5f5860b93R200
