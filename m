@@ -1,39 +1,15 @@
-From: "Alvar Penning" <post@0x21.biz>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-shadowsocks2: 0.1.4 -> 0.1.5
-Date: Wed, 08 Jun 2022 19:28:28 +0000
-Message-ID: <176945.patch.513bc4d418f6@nixpkgs.nixlore.dev>
-In-Reply-To: <176945@nixpkgs.nixlore.dev>
-References: <176945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.fido2: 0.9.3 -> 1.0.0
+Date: Wed, 08 Jun 2022 19:30:58 +0000
+Message-ID: <176916.merged.1654716658@nixpkgs.nixlore.dev>
+In-Reply-To: <176916@nixpkgs.nixlore.dev>
+References: <176916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176945/commits/513bc4d418f6c1642c7253f80485cadea24814f0
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176916
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/shadowsocks/go-shadowsocks2/releases/tag/v0.1.5
----
- pkgs/tools/networking/go-shadowsocks2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/go-shadowsocks2/default.nix b/pkgs/tools/networking/go-shadowsocks2/default.nix
-index 0c8505c7001e..a5679c8562bc 100644
---- a/pkgs/tools/networking/go-shadowsocks2/default.nix
-+++ b/pkgs/tools/networking/go-shadowsocks2/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "go-shadowsocks2";
--  version = "0.1.4";
-+  version = "0.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "shadowsocks";
-     repo = "go-shadowsocks2";
-     rev = "v${version}";
--    sha256 = "sha256-ouJGrVribymak4SWaLbGhlp41iuw07VdxCypoBr1hWA=";
-+    sha256 = "sha256-z2+5q8XlxMN7x86IOMJ0qbrW4Wrm1gp8GWew51yBRFg=";
-   };
- 
-   vendorSha256 = "sha256-RrHksWET5kicbdQ5HRDWhNxx4rTi2zaVeaPoLdg4uQw=";
+Merged into master as 4ec9f2b32acaab50b492c1b443703ce7dc725156.
