@@ -1,27 +1,23 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] playwright: init at 1.22.0
-Date: Wed, 08 Jun 2022 16:35:20 +0000
-Message-ID: <171577.rc892604214@nixpkgs.nixlore.dev>
-In-Reply-To: <171577.rc892060302@nixpkgs.nixlore.dev>
-References: <171577@nixpkgs.nixlore.dev> <171577.rc892060302@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jun 2022 16:57:43 +0000
+Message-ID: <171577.c1150164845@nixpkgs.nixlore.dev>
+In-Reply-To: <171577@nixpkgs.nixlore.dev>
+References: <171577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171577#discussion_r892604214
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171577#issuecomment-1150164845
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +    "playwright"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Python version of the Playwright testing and automation library";
-> +    homepage = "https://github.com/microsoft/playwright-python/";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ techknowlogick ];
-
-updated, thanks :)
+Umm..?
+```
+[nix-shell:~/.cache/nixpkgs-review/rev-b7e7175bb2c5cf8e68266c6163c55c11f33097a4]$ playwright
+/nix/store/1py2chwr13pkzq3w41wakbdnr8fnls1q-python3.10-playwright-1.22.0/lib/python3.10/site-packages/playwright/driver/playwright.sh: line 3: /nix/store/1py2chwr13pkzq3w41wakbdnr8fnls1q-python3.10-playwright-1.22.0/lib/python3.10/site-packages/playwright/driver/node: No such file or directory
+ 
+[nix-shell:~/.cache/nixpkgs-review/rev-b7e7175bb2c5cf8e68266c6163c55c11f33097a4]$ playwright --help
+/nix/store/1py2chwr13pkzq3w41wakbdnr8fnls1q-python3.10-playwright-1.22.0/lib/python3.10/site-packages/playwright/driver/playwright.sh: line 3: /nix/store/1py2chwr13pkzq3w41wakbdnr8fnls1q-python3.10-playwright-1.22.0/lib/python3.10/site-packages/playwright/driver/node: No such file or directory
+ 
+```
