@@ -1,27 +1,27 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cc-wrapper: Allow user to override -target for clang
-Date: Wed, 08 Jun 2022 20:49:03 +0000
-Message-ID: <176152.rc892855188@nixpkgs.nixlore.dev>
-In-Reply-To: <176152.rc892850326@nixpkgs.nixlore.dev>
-References: <176152@nixpkgs.nixlore.dev> <176152.rc892850326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gobject-introspection: support cross-compilation
+Date: Wed, 08 Jun 2022 20:59:55 +0000
+Message-ID: <176464.rc892863099@nixpkgs.nixlore.dev>
+In-Reply-To: <176464.patch.944781be23e8@nixpkgs.nixlore.dev>
+References: <176464@nixpkgs.nixlore.dev> <176464.patch.944781be23e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176152#discussion_r892855188
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176464#discussion_r892863099
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-> @@ -81,29 +70,29 @@ fi
+> diff --git a/pkgs/development/libraries/gobject-introspection/giscanner-ignore-error-return-codes-from-ldd-wrapper.patch b/pkgs/development/libraries/gobject-introspection/giscanner-ignore-error-return-codes-from-ldd-wrapper.patch
+> @@ -0,0 +1,30 @@
 > [...]
-> +
-> +        path=""
-> +        case "$p" in
-> +            -I/* | -L/*) path=${p:2} ;;
-> +            -I | -L | -isystem) path=$p2 n+=1 ;;
-> +        esac
-> +
-> +        if badPath "$path"; then
+> +--- a/giscanner/shlibs.py
+> ++++ b/giscanner/shlibs.py
+> +@@ -103,7 +103,7 @@ def _resolve_non_libtool(options, binary, libraries):
+> +             args.extend(['otool', '-L', binary.args[0]])
+> +         else:
+> +             args.extend(['ldd', binary.args[0]])
+> +-        output = subprocess.check_output(args)
+> ++        output = subprocess.run(args, check=False, stdout=subprocess.PIPE).stdout
 
-fixed
+Meh, this is not really nice since it may also ignore any _real_ errors too :/
