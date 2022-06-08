@@ -1,38 +1,15 @@
-From: "Tom Repetti" <trepetti@cs.columbia.edu>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protonvpn-cli: add missing dbus-python dependency
-Date: Wed, 08 Jun 2022 13:50:44 +0000
-Message-ID: <176905.patch.c9f9c15d3ac9@nixpkgs.nixlore.dev>
-In-Reply-To: <176905@nixpkgs.nixlore.dev>
-References: <176905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appflowy: 0.0.3 -> 0.0.4
+Date: Wed, 08 Jun 2022 13:50:57 +0000
+Message-ID: <176569.merged.1654696257@nixpkgs.nixlore.dev>
+In-Reply-To: <176569@nixpkgs.nixlore.dev>
+References: <176569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176905/commits/c9f9c15d3ac9d9622c99d2104c4153f3982b5050
-X-GitHub-Login: trepetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176569
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/protonvpn-cli/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/networking/protonvpn-cli/default.nix b/pkgs/applications/networking/protonvpn-cli/default.nix
-index f247b5d14824..351a83ace3a8 100644
---- a/pkgs/applications/networking/protonvpn-cli/default.nix
-+++ b/pkgs/applications/networking/protonvpn-cli/default.nix
-@@ -5,6 +5,7 @@
- , protonvpn-nm-lib
- , pythondialog
- , dialog
-+, dbus-python
- }:
- 
- buildPythonApplication rec {
-@@ -25,6 +26,7 @@ buildPythonApplication rec {
-     protonvpn-nm-lib
-     pythondialog
-     dialog
-+    dbus-python
-   ];
- 
-   # Project has a dummy test
+Merged into master as 0eabc2a88880199eaa8585bdcd65d65dec746511.
