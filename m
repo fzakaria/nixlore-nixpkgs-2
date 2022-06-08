@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] gobject-introspection: support cross-compilation
-Date: Wed, 08 Jun 2022 01:27:32 +0000
-Message-ID: <176464.rc891834967@nixpkgs.nixlore.dev>
-In-Reply-To: <176464@nixpkgs.nixlore.dev>
-References: <176464@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jun 2022 01:29:28 +0000
+Message-ID: <176464.rc891835733@nixpkgs.nixlore.dev>
+In-Reply-To: <176464.rc891834967@nixpkgs.nixlore.dev>
+References: <176464@nixpkgs.nixlore.dev> <176464.rc891834967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176464#discussion_r891834967
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176464#discussion_r891835733
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +        add_meson_exe_wrapper_cross_flag() {
 > +          mesonFlagsArray+=(--cross-file=${crossFile})
 
-I wonder about how this composes – if one needs to specify more stuff in cross file. At minimum, we should probably mention that this sets `--cross-file` in the docs.
+`--cross-file` can be specified multiple times, newest invocations will override the older ones 
+(we actually specify a cross-file in make-derivation.nix already)
