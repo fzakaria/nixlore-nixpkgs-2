@@ -1,31 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.pre-commit-hooks: update disabled
-Date: Wed, 08 Jun 2022 15:45:26 +0000
-Message-ID: <176921.patch.a35930dbc96d@nixpkgs.nixlore.dev>
-In-Reply-To: <176921@nixpkgs.nixlore.dev>
-References: <176921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx-sso: use buildGoModule
+Date: Wed, 08 Jun 2022 15:47:53 +0000
+Message-ID: <176910.rc892554785@nixpkgs.nixlore.dev>
+In-Reply-To: <176910.rc892470531@nixpkgs.nixlore.dev>
+References: <176910@nixpkgs.nixlore.dev> <176910.rc892470531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176921/commits/a35930dbc96d6b291afcc76dec9e7dab92cecb00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176910#discussion_r892554785
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pre-commit-hooks/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/servers/nginx-sso/default.nix b/pkgs/servers/nginx-sso/default.nix
+> @@ -1,19 +1,24 @@
+> [...]
+> -    sha256 = "0z5h92rpr1rcfk11ggsb9w4ipg93fcb9byll7vl4c0mfcqkpm2dr";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-uYl6J2auAkboPpT6lRZzI70bCU9LvxfCdCyHfLNIsHw=";
+>    };
+>  
+> +  vendorSha256 = null;
+> +
+> +  doCheck = false;
 
-diff --git a/pkgs/development/python-modules/pre-commit-hooks/default.nix b/pkgs/development/python-modules/pre-commit-hooks/default.nix
-index acf827903774..282dd59a05c0 100644
---- a/pkgs/development/python-modules/pre-commit-hooks/default.nix
-+++ b/pkgs/development/python-modules/pre-commit-hooks/default.nix
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-   version = "4.3.0";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "pre-commit";
+I took another look at this failure and patched that case. All seems to be working now, including nixosTests.
