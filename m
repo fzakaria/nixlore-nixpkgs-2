@@ -1,41 +1,63 @@
-From: "bpaulin" <bpaulin@users.noreply.github.com>
+From: "Bruno Paulin" <brunopaulin@bpaulin.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pinniped: init at 0.17.0
-Date: Wed, 08 Jun 2022 11:47:30 +0000
-Message-ID: <176882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pinniped: init at 0.17.0
+Date: Wed, 08 Jun 2022 11:47:31 +0000
+Message-ID: <176882.patch.fda9082208f1@nixpkgs.nixlore.dev>
+In-Reply-To: <176882@nixpkgs.nixlore.dev>
+References: <176882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176882/commits/fda9082208f1b85646fd5e17904524f1cdc116f9
 X-GitHub-Login: bpaulin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adding https://github.com/vmware-tanzu/pinniped "Pinniped is the easy, secure way to log in to your Kubernetes clusters."
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176882
-base-commit: d055d2b83d9c2876cb9831352f2be09a0378eacb
+ .../networking/cluster/pinniped/default.nix   | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/pinniped/default.nix
+
+diff --git a/pkgs/applications/networking/cluster/pinniped/default.nix b/pkgs/applications/networking/cluster/pinniped/default.nix
+new file mode 100644
+index 000000000000..0bc206e44c49
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/pinniped/default.nix
+@@ -0,0 +1,24 @@
++{ lib, fetchFromGitHub, buildGoModule }:
++
++buildGoModule rec{
++  pname = "pinniped";
++  version = "0.17.0";
++
++  src = fetchFromGitHub {
++    owner = "vmware-tanzu";
++    repo = "pinniped";
++    rev = "v${version}";
++    sha256 = "sha256-0h7zyKe2gmC1n9EB5FRVI/io7Yj+91ZAtLy+1u3gyO0=";
++  };
++
++  subPackages = "cmd/pinniped";
++
++  vendorSha256 = "sha256-8ohyyciL1ORYOxPu64W0jXASTv+vVZR8StutzbF9N4Y=";
++
++  meta = with lib; {
++    description = "Tool to securely log in to your Kubernetes clusters";
++    homepage = "https://pinniped.dev/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ "bpaulin" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ee4e22440c57..ce457ea79bc9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28923,6 +28923,8 @@ with pkgs;
+ 
+   ktunnel = callPackage ../applications/networking/cluster/ktunnel { };
+ 
++  pinniped = callPackage ../applications/networking/cluster/pinniped { };
++
+   pgo-client = callPackage ../applications/networking/cluster/pgo-client { };
+ 
+   popeye = callPackage ../applications/networking/cluster/popeye { };
