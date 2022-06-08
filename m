@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_9: 2.9.0 -> 2.9.1
-Date: Wed, 08 Jun 2022 01:32:16 +0000
-Message-ID: <176827.c1149348612@nixpkgs.nixlore.dev>
-In-Reply-To: <176827@nixpkgs.nixlore.dev>
-References: <176827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwdata: 0.347 -> 0.360
+Date: Wed, 08 Jun 2022 01:35:03 +0000
+Message-ID: <176802.rc891837932@nixpkgs.nixlore.dev>
+In-Reply-To: <176802.patch.bcf29733e936@nixpkgs.nixlore.dev>
+References: <176802@nixpkgs.nixlore.dev> <176802.patch.bcf29733e936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176827#issuecomment-1149348612
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176802#discussion_r891837932
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be merged with https://github.com/NixOS/nixpkgs/pull/176710 which bumps `nix-fallback-paths`.
+> diff --git a/pkgs/os-specific/linux/hwdata/default.nix b/pkgs/os-specific/linux/hwdata/default.nix
+> @@ -2,24 +2,26 @@
+> [...]
+>    configureFlags = [ "--datadir=${placeholder "out"}/share" ];
+>  
+>    doCheck = false; # this does build machine-specific checks (e.g. enumerates PCI bus)
+>  
+>    outputHashMode = "recursive";
+>    outputHashAlgo = "sha256";
+> -  outputHash = "0haaczd6pi9q2vdlvbwn7100sb87zsy64z94xhpbmlari4vzjmz0";
+> +  outputHash = "sha256-gkgnHy1XwP87qpQiAm31AIAkxgGm5JYxMBr60kvd+gE=";
+
+The `sha256-` prefix is redundant.
