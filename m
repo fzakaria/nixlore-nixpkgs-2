@@ -1,35 +1,64 @@
 From: "Tejas Agarwal" <tejasagarwalbly@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add tejasag
-Date: Wed, 08 Jun 2022 09:26:47 +0000
-Message-ID: <176867.patch.98ff4139d1cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] oak: init at 0.2
+Date: Wed, 08 Jun 2022 09:26:48 +0000
+Message-ID: <176867.patch.74ffc379504d@nixpkgs.nixlore.dev>
 In-Reply-To: <176867@nixpkgs.nixlore.dev>
 References: <176867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176867/commits/98ff4139d1cf6a235e92a041b48abedf6b623dee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176867/commits/74ffc379504d21d031e559d37bb1c43d399ea6e1
 X-GitHub-Login: tejasag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/interpreters/oak/default.nix | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/interpreters/oak/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b4c4029925f7..1183a266957a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12647,6 +12647,12 @@
-     githubId = 139251;
-     name = "Tom Hunger";
-   };
-+  tejasag = {
-+    name = "Tejas Agarwal";
-+    email = "tejasagarwalbly@gmail.com";
-+    github = "tejasag";
-+    githubId = 67542663;
+diff --git a/pkgs/development/interpreters/oak/default.nix b/pkgs/development/interpreters/oak/default.nix
+new file mode 100644
+index 000000000000..29b476e7c7e3
+--- /dev/null
++++ b/pkgs/development/interpreters/oak/default.nix
+@@ -0,0 +1,25 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "oak";
++  version = "0.2";
++
++  src = fetchFromGitHub {
++    owner = "thesephist";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-00UanINtrFyjQWiAw1ucB4eEODMr9+wT+99Zy2Oc1j4=";
 +  };
-   telotortium = {
-     email = "rirelan@gmail.com";
-     github = "telotortium";
++
++  vendorSha256 = "sha256-iQtb3zNa57nB6x4InVPw7FCmW7XPw5yuz0OcfASXPD8=";
++
++  meta = with lib; {
++    description = "Expressive, simple, dynamic programming language";
++    homepage = "https://oaklang.org/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ tejasag ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fbe82143c24e..30ef919a8bbe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14369,6 +14369,8 @@ with pkgs;
+ 
+   ngn-k = callPackage ../development/interpreters/ngn-k { };
+ 
++  oak = callPackage ../development/interpreters/oak { };
++
+   obb = callPackage ../development/interpreters/clojure/obb.nix { };
+ 
+   octave = callPackage ../development/interpreters/octave {
