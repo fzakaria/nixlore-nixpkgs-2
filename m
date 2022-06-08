@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei: 2.7.1 -> 2.7.2
-Date: Wed, 08 Jun 2022 10:09:02 +0000
-Message-ID: <176872.c1149723494@nixpkgs.nixlore.dev>
-In-Reply-To: <176872@nixpkgs.nixlore.dev>
-References: <176872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] nixos/nix-daemon: set LimitNOFILE to 1Mi
+Date: Wed, 08 Jun 2022 10:20:34 +0000
+Message-ID: <176873.merged.1654683634@nixpkgs.nixlore.dev>
+In-Reply-To: <176873@nixpkgs.nixlore.dev>
+References: <176873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176872#issuecomment-1149723494
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176873
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 176872` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- nuclei
+Merged into release-22.05 as 328b3188f1a7c44980b2c41eec1e2e6e8474949e.
