@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfsprogs: 5.16.0 -> 5.18.0
-Date: Wed, 08 Jun 2022 20:25:00 +0000
-Message-ID: <176150.merged.1654719900@nixpkgs.nixlore.dev>
-In-Reply-To: <176150@nixpkgs.nixlore.dev>
-References: <176150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.docopt-ng: 0.7.2 -> 0.8.1, staticjinja: 4.1.2 -> 4.1.3
+Date: Wed, 08 Jun 2022 20:26:30 +0000
+Message-ID: <176209.c1150377083@nixpkgs.nixlore.dev>
+In-Reply-To: <176209@nixpkgs.nixlore.dev>
+References: <176209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176150
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176209#issuecomment-1150377083
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22e4347db2ea8f0880ddcedcfb163552eb57a7ef.
+It uses `toPythonApplication` and the update touches "python-modules". I don't think that there is a hard rule on this and there will be plenty of cases were it was done differently.
