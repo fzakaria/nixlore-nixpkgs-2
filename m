@@ -1,47 +1,28 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] release-cross.nix: fix cross bootstrap tools eval
-Date: Wed, 08 Jun 2022 13:29:03 +0000
-Message-ID: <176901.patch.5dfe7f928e43@nixpkgs.nixlore.dev>
-In-Reply-To: <176901@nixpkgs.nixlore.dev>
-References: <176901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmqcc: init at unstable-2021-07-09
+Date: Wed, 08 Jun 2022 13:31:25 +0000
+Message-ID: <176565.rc892374570@nixpkgs.nixlore.dev>
+In-Reply-To: <176565.patch.13712fce0efb@nixpkgs.nixlore.dev>
+References: <176565@nixpkgs.nixlore.dev> <176565.patch.13712fce0efb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176901/commits/5dfe7f928e43d6e493f3bec504fa94b6c38ee0c4
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176565#discussion_r892374570
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In 5643714dea5, I changed pkgs/stdenv/linux/make-bootstrap-tools.nix
-to take a package set instead of system and localSystem arguments, but
-I forgot to update make-bootstrap-tools-cross.nix.
+> diff --git a/pkgs/development/compilers/gmqcc/default.nix b/pkgs/development/compilers/gmqcc/default.nix
+> @@ -0,0 +1,43 @@
+> +{ lib
+> +, pkgs
+> +, stdenv
+> +, fetchFromGitHub
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +    pname = "gmqcc";
 
-Fixes: 5643714dea5 ("stdenvBootstrapTools: inherit {cross,local}System")
----
- pkgs/stdenv/linux/make-bootstrap-tools-cross.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+One last nitpick: it seems this whole file is badly indented. Like, it starts with 4 spaces for indentation, and them switch to 2. Generally we use 2 everywhere.
 
-diff --git a/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix b/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
-index 02eb112451bd..2665330206e1 100644
---- a/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
-+++ b/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
-@@ -1,11 +1,16 @@
- {system ? builtins.currentSystem}:
- 
- let
-+  inherit (releaseLib) lib;
-+  releaseLib = import ../../top-level/release-lib.nix {
-+    # We're not using any functions from release-lib.nix that look at
-+    # supportedSystems.
-+    supportedSystems = [];
-+  };
-+
-   make = crossSystem: import ./make-bootstrap-tools.nix {
--    localSystem = { inherit system; };
--    inherit crossSystem;
-+    pkgs = releaseLib.pkgsForCross crossSystem system;
-   };
--  lib = import ../../../lib;
- in lib.mapAttrs (n: make) (with lib.systems.examples; {
-   armv5tel   = sheevaplug;
-   pogoplug4  = pogoplug4;
+You can use something like `nixpkgs-fmt` to fix the indentation of this file if you want.
