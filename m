@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] photoprism: init at 220302-0059f429
-Date: Wed, 08 Jun 2022 15:04:02 +0000
-Message-ID: <170953.rc892502596@nixpkgs.nixlore.dev>
-In-Reply-To: <170953.rc891929789@nixpkgs.nixlore.dev>
-References: <170953@nixpkgs.nixlore.dev> <170953.rc891929789@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jun 2022 15:12:57 +0000
+Message-ID: <170953.rc892513204@nixpkgs.nixlore.dev>
+In-Reply-To: <170953.rc891926294@nixpkgs.nixlore.dev>
+References: <170953@nixpkgs.nixlore.dev> <170953.rc891926294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170953#discussion_r892502596
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170953#discussion_r892513204
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/photoprism/frontend.nix b/pkgs/servers/photoprism/frontend.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/pkgs/servers/photoprism/libtensorflow.nix b/pkgs/servers/photoprism/libtensorflow.nix
+> @@ -0,0 +1,89 @@
 > [...]
-> +    runHook postBuild
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir $out
-> +    cp -r assets $out/
+> +    let
+> +      rpath = lib.makeLibraryPath [ stdenv.cc.libc stdenv.cc.cc.lib ];
+> +    in
+> +    ''
+> +      chmod -R +w lib
+> +      patchelf --set-rpath "${rpath}:$out/lib" lib/libtensorflow.so
+> +      patchelf --set-rpath "${rpath}" lib/libtensorflow_framework.so
+> +    '';
 
-Maybe `share/photoprism`?
+I agree, looks better.
