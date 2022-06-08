@@ -1,20 +1,17 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Allowing NixOS VM's to be run on macOS
-Date: Wed, 08 Jun 2022 16:59:27 +0000
-Message-ID: <108984.c1150166509@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jun 2022 17:05:31 +0000
+Message-ID: <108984.c1150174076@nixpkgs.nixlore.dev>
 In-Reply-To: <108984@nixpkgs.nixlore.dev>
 References: <108984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108984#issuecomment-1150166509
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108984#issuecomment-1150174076
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix run` on an intel mac with this flake fails with:
+@willcohen Oh, yeah, to build this you need to have a Linux builder configured for your Nix daemon. I actually have built everything for this already, now copying everything to an Intel MacBook with very old Nix setup, hoping that it'll be able to run this...
 
-`error: a 'x86_64-linux' with features {} is required to build '/nix/store/89zr2gg8dd8mw8x5nq33fyy65imsc2qv-append-initrd-secrets.drv', but I am a 'x86_64-darwin' with features {benchmark, big-parallel, nixos-test}`.
-
-
-It earlier also failed with the same error but for `stdenv-linux`, but rerunning `nix run` a few times settled on `initrd-secrets`.
+@zupo I'll try this out first on a laptop that I have nearby. I'll reach out to you if it won't be enough.
