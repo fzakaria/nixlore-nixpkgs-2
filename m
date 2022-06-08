@@ -1,15 +1,29 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "tejasag" <tejasag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: mrhedgehog -> thehedgeh0g
-Date: Wed, 08 Jun 2022 08:27:48 +0000
-Message-ID: <176728.c1149617778@nixpkgs.nixlore.dev>
-In-Reply-To: <176728@nixpkgs.nixlore.dev>
-References: <176728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eww: 0.2.0 -> 0.3.0
+Date: Wed, 08 Jun 2022 08:29:02 +0000
+Message-ID: <176776.rc892072097@nixpkgs.nixlore.dev>
+In-Reply-To: <176776.rc891754919@nixpkgs.nixlore.dev>
+References: <176776@nixpkgs.nixlore.dev> <176776.rc891754919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176728#issuecomment-1149617778
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176776#discussion_r892072097
+X-GitHub-Login: tejasag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-<del>Yes it would be slightly easier,</del> but of course we are able to deal with this so it's totally fine either way. **Edit:** Since GitHub also auto-completes names based on display name in addition to account name, I retract my comment. Also I'd like to stress again that GitHub completion is merely a convenience and *not* a requirement for a name, and that all sensible names are valid.
+> diff --git a/pkgs/applications/window-managers/eww/default.nix b/pkgs/applications/window-managers/eww/default.nix
+> @@ -10,16 +10,18 @@
+> [...]
+> -    sha256 = "050zc3w1z9f2vg6sz86mdxf345gd3s3jf09gf4y8y1mqkzs86b8x";
+> +    sha256 = "055il2b3k8x6mrrjin6vkajpksc40phcp4j1iq0pi8v3j7zsfk1a";
+>    };
+>  
+> -  cargoSha256 = "sha256-LejnTVv9rhL9CVW1fgj2gFv4amHQeziu5uaH2ae8AAw=";
+> +  cargoSha256 = "sha256-3hGA730g8E4rwQ9V0wSLUcAEmockXi+spwp50cgf0Mw=";
+> +
+> +  cargoPatches = [ ./Cargo.lock.patch ];
+
+https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/rust.section.md#building-a-crate-with-an-absent-or-out-of-date-cargolock-file-building-a-crate-with-an-absent-or-out-of-date-cargolock-file
+
+This suggests using `cargoPatches`
