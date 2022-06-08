@@ -1,12 +1,10 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fbpanel: add -fcommon workaround
-Date: Wed, 08 Jun 2022 07:28:09 +0000
-Message-ID: <176851.patch.364e63d1640e@nixpkgs.nixlore.dev>
-In-Reply-To: <176851@nixpkgs.nixlore.dev>
-References: <176851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fped: add -fcommon workaround
+Date: Wed, 08 Jun 2022 07:33:34 +0000
+Message-ID: <176852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176851/commits/364e63d1640edc7abeac8ac44bd86cc806f9f33b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176852
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,23 +13,33 @@ Content-Transfer-Encoding: 8bit
 Workaround build failure on -fno-common toolchains like upstream
 gcc-10. Otherwise build fails as:
 
-    ld: plugin.o:(.bss+0x0): multiple definition of `stam'; panel.o:(.bss+0x20): first defined here
----
- pkgs/applications/window-managers/fbpanel/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+    ld: postscript.o:postscript.h:29: multiple definition of
+      `postscript_params'; fped.o:postscript.h:29: first defined here
 
-diff --git a/pkgs/applications/window-managers/fbpanel/default.nix b/pkgs/applications/window-managers/fbpanel/default.nix
-index 1a87f29f67cd..33a313eb8eec 100644
---- a/pkgs/applications/window-managers/fbpanel/default.nix
-+++ b/pkgs/applications/window-managers/fbpanel/default.nix
-@@ -19,6 +19,10 @@ stdenv.mkDerivation rec {
-       --replace "CFLAGSX =" "CFLAGSX = -I${gdk-pixbuf-xlib.dev}/include/gdk-pixbuf-2.0"
-   '';
- 
-+  # Workaround build failure on -fno-common toolchains like upstream
-+  # gcc-10. Otherwise build fails as:
-+  #   ld: plugin.o:(.bss+0x0): multiple definition of `stam'; panel.o:(.bss+0x20): first defined here
-+  NIX_CFLAGS_COMPILE = "-fcommon";
-   NIX_LDFLAGS="-lX11";
- 
-   meta = with lib; {
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176852
+base-commit: 152319bcd92c128dc303042fd94137c501a31776
