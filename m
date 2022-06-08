@@ -1,98 +1,39 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vend: remove
-Date: Wed, 08 Jun 2022 02:12:42 +0000
-Message-ID: <176831.patch.516f4dec1e6e@nixpkgs.nixlore.dev>
-In-Reply-To: <176831@nixpkgs.nixlore.dev>
-References: <176831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] easyjson, goa: remove unnecessary deps.nix
+Date: Wed, 08 Jun 2022 02:17:08 +0000
+Message-ID: <176832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176831/commits/516f4dec1e6e8cbec73a356ca4d520c2300fef82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176832
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is no longer used by `buildGoModule`
----
- pkgs/development/tools/vend/default.nix       | 37 -------------------
- pkgs/development/tools/vend/remove_tidy.patch | 13 -------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 52 deletions(-)
- delete mode 100644 pkgs/development/tools/vend/default.nix
- delete mode 100644 pkgs/development/tools/vend/remove_tidy.patch
+###### Description of changes
 
-diff --git a/pkgs/development/tools/vend/default.nix b/pkgs/development/tools/vend/default.nix
-deleted file mode 100644
-index 0b037a9068c1..000000000000
---- a/pkgs/development/tools/vend/default.nix
-+++ /dev/null
-@@ -1,37 +0,0 @@
--{ lib, buildGoModule, fetchFromGitHub }:
--
--buildGoModule rec {
--  pname = "vend";
--
--  /*
--  This package is used to generate vendor folders for
--  packages that use the `runVend` option with `buildGoModule`.
--
--  Do not update this package without checking that the vendorSha256
--  hashes of packages using the `runVend` option are unchanged
--  or updating their vendorSha256 hashes if necessary.
--  */
--  version = "1.0.2";
--  # Disable the bot
--  # nixpkgs-update: no auto update
--
--  # Disable `mod tidy`, patch was refused upstream
--  # https://github.com/nomad-software/vend/pull/9
--  patches = [ ./remove_tidy.patch ];
--
--  src = fetchFromGitHub {
--    owner = "nomad-software";
--    repo = "vend";
--    rev = "v${version}";
--    sha256 = "0h9rwwb56nzs46xsvl92af71i8b3wz3pf9ngi8v0i2bpk7p3p89d";
--  };
--
--  vendorSha256 = null;
--
--  meta = with lib; {
--    homepage = "https://github.com/nomad-software/vend";
--    description = "A utility which vendors go code including c dependencies";
--    maintainers = with maintainers; [ c00w mic92 zowoq ];
--    license = licenses.mit;
--  };
--}
-diff --git a/pkgs/development/tools/vend/remove_tidy.patch b/pkgs/development/tools/vend/remove_tidy.patch
-deleted file mode 100644
-index d5db74a1bd70..000000000000
---- a/pkgs/development/tools/vend/remove_tidy.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/cli/cmd.go b/cli/cmd.go
--index c766559..3a133fd 100644
----- a/cli/cmd.go
--+++ b/cli/cmd.go
--@@ -12,7 +12,7 @@ import (
-- // UpdateModule makes sure the module is updated ready to vendor the
-- // dependencies.
-- func UpdateModule() {
---	var commands = []string{"tidy", "download", "vendor"}
--+	var commands = []string{"download", "vendor"}
-- 
-- 	for _, command := range commands {
-- 		cmd := exec.Command("go", "mod", command)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 29ef48496f40..909cef72d937 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11288,8 +11288,6 @@ with pkgs;
- 
-   vcstool = callPackage ../development/tools/vcstool { };
- 
--  vend = callPackage ../development/tools/vend { };
--
-   verco = callPackage ../applications/version-management/verco { };
- 
-   verilator = callPackage ../applications/science/electronics/verilator {};
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/176832
+base-commit: a785565fb9f75c7361232b3da1c4384e8f0da8a2
