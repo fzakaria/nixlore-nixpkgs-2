@@ -1,67 +1,39 @@
-From: "ulvgard" <ulvgard@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: font ttf-envy-code-r fail installation
-Date: Wed, 08 Jun 2022 11:34:48 +0000
-Message-ID: <176877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/mailman: uwsgi listen on ipv6
+Date: Wed, 08 Jun 2022 11:34:52 +0000
+Message-ID: <176878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176877
-X-GitHub-Login: ulvgard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176878
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Can not install the font ttf-envy-code-r
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-env -iA nixos.ttf-envy-code-r`
-2. Relevant part of build log, including the error is: 
-```Console
-...
-building '/nix/store/m3ydf0is6kpn978966flzzbbhd5al89f-ttf-envy-code-r-0.PR7.drv'...
+###### Things done
 
-trying http://download.damieng.com/fonts/original/EnvyCodeR-PR7.zip
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   183  100   183    0     0   2149      0 --:--:-- --:--:-- --:--:--  2178
-100  168k  100  168k    0     0   263k      0 --:--:-- --:--:-- --:--:--  263k
-unpacking source archive /build/EnvyCodeR-PR7.zip
-unzip:  cannot find or open /build/file, /build/file.zip or /build/file.ZIP.
-error: builder for '/nix/store/m3ydf0is6kpn978966flzzbbhd5al89f-ttf-envy-code-r-0.PR7.drv' failed with exit code 9;
-       last 8 log lines:
-       >
-       > trying http://download.damieng.com/fonts/original/EnvyCodeR-PR7.zip
-       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-       >                                  Dload  Upload   Total   Spent    Left  Speed
-       > 100   183  100   183    0     0   2149      0 --:--:-- --:--:-- --:--:--  2178
-       > 100  168k  100  168k    0     0   263k      0 --:--:-- --:--:-- --:--:--  263k
-       > unpacking source archive /build/EnvyCodeR-PR7.zip
-       > unzip:  cannot find or open /build/file, /build/file.zip or /build/file.ZIP.
-...
-```
-
-
-### Expected behavior
-Package builds and install without error
-
-### Additional context
-Possibly related to this: https://github.com/NixOS/nixpkgs/pull/173430 
-
-### Notify maintainers
-No maintainer in meta. @OmnipotentEntity was last person to work on this package (master).
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.43, NixOS, 22.05 (Quokka), 22.05.538.d9794b04bff`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/176877
+GitHub: https://github.com/NixOS/nixpkgs/pull/176878
+base-commit: 6b94629394148771699231cbac523deedd7c64ed
