@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "pyrotek45" <pyrotek45@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webp-pixbuf-loader: init at 0.0.3
-Date: Sun, 05 Jun 2022 16:15:44 +0000
-Message-ID: <152312.c1146841788@nixpkgs.nixlore.dev>
-In-Reply-To: <152312@nixpkgs.nixlore.dev>
-References: <152312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve: init at 17.4.3
+Date: Wed, 08 Jun 2022 15:26:14 +0000
+Message-ID: <152113.c1150067668@nixpkgs.nixlore.dev>
+In-Reply-To: <152113@nixpkgs.nixlore.dev>
+References: <152113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152312#issuecomment-1146841788
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152113#issuecomment-1150067668
+X-GitHub-Login: pyrotek45
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Versopm 0.0.5 released :)
+i get the error (unsupported gpu processing mode) when i try to update my config for gpu , no options are available.
+
+im ruining on an amd ryzen 7 1700x with a amd ati radeon RX 580.
+
+any way to fix that?
