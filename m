@@ -1,39 +1,45 @@
-From: "Henri Menke" <henri@henrimenke.de>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libusb1: 1.0.25 -> 1.0.26
-Date: Thu, 09 Jun 2022 21:45:57 +0000
-Message-ID: <177097.patch.e5584bc53df5@nixpkgs.nixlore.dev>
-In-Reply-To: <177097@nixpkgs.nixlore.dev>
-References: <177097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spaceFM: add -fcommon workaround
+Date: Thu, 09 Jun 2022 21:50:52 +0000
+Message-ID: <177098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177097/commits/e5584bc53df565158182415a8afe6911ef80dea8
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177098
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7f8d28e99bb43316e8b8d57edb02bd84ac3e2376)
----
- pkgs/development/libraries/libusb1/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Workaround build failure on -fno-common toolchains like upstream
+gcc-10. Otherwise build fails as:
 
-diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
-index 24b147d142d7..3b23402fe33c 100644
---- a/pkgs/development/libraries/libusb1/default.nix
-+++ b/pkgs/development/libraries/libusb1/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libusb";
--  version = "1.0.25";
-+  version = "1.0.26";
- 
-   src = fetchFromGitHub {
-     owner = "libusb";
-     repo = "libusb";
-     rev = "v${version}";
--    sha256 = "141wygijjcgka0h31504cdlvih4l2j02j67pcbb2l527p7dbc5pn";
-+    sha256 = "sha256-LEy45YiFbueCCi8d2hguujMsxBezaTUERHUpFsTKGZQ=";
-   };
- 
-   outputs = [ "out" "dev" ];
+    ld: spacefm-item-prop.o:src/settings.h:123: multiple definition of
+      `xsets'; vfs/spacefm-vfs-file-info.o:src/settings.h:123: first defined here
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177098
+base-commit: 327784722db77839832f5f8ae6613c0445b41ac4
