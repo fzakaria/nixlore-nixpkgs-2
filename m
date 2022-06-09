@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todoman: disable failing test and unmark broken for darwin
-Date: Thu, 09 Jun 2022 17:34:29 +0000
-Message-ID: <176956.merged.1654796069@nixpkgs.nixlore.dev>
-In-Reply-To: <176956@nixpkgs.nixlore.dev>
-References: <176956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] digidoc: Replace wrap with rpath addition
+Date: Thu, 09 Jun 2022 17:36:31 +0000
+Message-ID: <176693.c1151410704@nixpkgs.nixlore.dev>
+In-Reply-To: <176693@nixpkgs.nixlore.dev>
+References: <176693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176956
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176693#issuecomment-1151410704
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdf46783c776c84389e7ee46193e5a18adc119f6.
+@klemensn can you push the comment additions? Otherwise this LGTM.
