@@ -1,21 +1,31 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rex: init at 1.13.4
-Date: Thu, 09 Jun 2022 16:30:16 +0000
-Message-ID: <173454.c1151350388@nixpkgs.nixlore.dev>
-In-Reply-To: <173454@nixpkgs.nixlore.dev>
-References: <173454@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jun 2022 17:30:25 +0000
+Message-ID: <173454.rc893780707@nixpkgs.nixlore.dev>
+In-Reply-To: <173454.patch.4f0cf3d6787d@nixpkgs.nixlore.dev>
+References: <173454@nixpkgs.nixlore.dev> <173454.patch.4f0cf3d6787d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173454#issuecomment-1151350388
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173454#discussion_r893780707
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 173454` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -1329,6 +1329,21 @@ let
+> [...]
+> +    pname = "AWS-Signature4";
+> +    version = "1.02";
+> +    src = fetchurl {
+> +      url = "mirror://cpan/authors/id/L/LD/LDS/AWS-Signature4-1.02.tar.gz";
+> +      sha256 =
+> +        "20bbc16cb3454fe5e8cf34fe61f1a91fe26c3f17e449ff665fcbbb92ab443ebd";
+> +    };
+> +    propagatedBuildInputs = with perlPackages; [ LWP TimeDate URI ];
 
-  3 packages built:
+```suggestion
+    propagatedBuildInputs = [ LWP TimeDate URI ];
+```
 
-- perl532Packages.AWSSignature4
-- perl534Packages.AWSSignature4
-- rex
+`perlPackages` is already available.
