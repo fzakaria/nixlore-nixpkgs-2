@@ -1,37 +1,20 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_7/7]_tracker-miners:_3.3.0_=E2=86=92_3.3.1?=
-Date: Thu, 09 Jun 2022 19:02:18 +0000
-Message-ID: <177075.patch.3f896ec0592a@nixpkgs.nixlore.dev>
-In-Reply-To: <177075@nixpkgs.nixlore.dev>
-References: <177075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] nixos/openconnect: add autoStart option
+Date: Thu, 09 Jun 2022 19:03:47 +0000
+Message-ID: <177076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177075/commits/3f896ec0592a26df81502afabd1c88ec8b76c9dd
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177076
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/tracker-miners/-/compare/3.3.0...3.3.1
----
- pkgs/development/libraries/tracker-miners/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #174959.
 
-diff --git a/pkgs/development/libraries/tracker-miners/default.nix b/pkgs/development/libraries/tracker-miners/default.nix
-index b4e2e3b78715..3224355e0451 100644
---- a/pkgs/development/libraries/tracker-miners/default.nix
-+++ b/pkgs/development/libraries/tracker-miners/default.nix
-@@ -47,11 +47,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tracker-miners";
--  version = "3.3.0";
-+  version = "3.3.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "izh967d0BhwGrfsmeg4ODz0heZNxvwHQVklaubjdlBc=";
-+    sha256 = "Pt3G0nLAKWn6TCwV360MSddtAh8aJ+xwi2m+gCU1PJQ=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177076
+base-commit: ce7d4c4e958d88248ddd87c05d32a263bd6f3043
