@@ -1,32 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "tejasag" <tejasag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purescript: build from source
-Date: Thu, 09 Jun 2022 08:53:58 +0000
-Message-ID: <176998.c1150853534@nixpkgs.nixlore.dev>
-In-Reply-To: <176998@nixpkgs.nixlore.dev>
-References: <176998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eww: 0.2.0 -> 0.3.0
+Date: Thu, 09 Jun 2022 08:59:20 +0000
+Message-ID: <176776.rc893253208@nixpkgs.nixlore.dev>
+In-Reply-To: <176776.rc891754919@nixpkgs.nixlore.dev>
+References: <176776@nixpkgs.nixlore.dev> <176776.rc891754919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176998#issuecomment-1150853534
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176776#discussion_r893253208
+X-GitHub-Login: tejasag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m a bit sceptical. haskell.packages.ghc8107.purescript was fixed by me last week and all it took me was about an hour, so I’m not sure all this manually orchestrated stuff is necessary.
+> diff --git a/pkgs/applications/window-managers/eww/default.nix b/pkgs/applications/window-managers/eww/default.nix
+> @@ -10,16 +10,18 @@
+> [...]
+> -    sha256 = "050zc3w1z9f2vg6sz86mdxf345gd3s3jf09gf4y8y1mqkzs86b8x";
+> +    sha256 = "055il2b3k8x6mrrjin6vkajpksc40phcp4j1iq0pi8v3j7zsfk1a";
+>    };
+>  
+> -  cargoSha256 = "sha256-LejnTVv9rhL9CVW1fgj2gFv4amHQeziu5uaH2ae8AAw=";
+> +  cargoSha256 = "sha256-3hGA730g8E4rwQ9V0wSLUcAEmockXi+spwp50cgf0Mw=";
+> +
+> +  cargoPatches = [ ./Cargo.lock.patch ];
 
-I’m away for the weekend, I’ll have a closer look next week.
-
-> On 9. Jun 2022, at 10:45, Dennis Gosnell ***@***.***> wrote:
-> 
-> ﻿
-> Stepping back a bit, is there a way to run cabal2nix on every package in a cabal.project.freeze file, using the versions therein?
-> 
-> As far as I know, there is currently no tooling to generate a Nixpkgs Haskell package set based on either a cabal.project.freeze file, or a stack.yaml file.
-> 
-> There have been some tools in the past that do this, like https://github.com/input-output-hk/stack2nix. There have been other more recent projects that have tried to implement this (but didn't succeed?), like https://github.com/NorfairKing/stacklock2nix.
-> 
-> (haskell.nix does have this functionality, but it doesn't produce package sets that are compatible with the Nixpkgs Haskell stuff.)
-> 
-> —
-> Reply to this email directly, view it on GitHub, or unsubscribe.
-> You are receiving this because you were mentioned.
+How would i go about finding that exact version = "0.2.0" string through substitueInPlace? eyes
