@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: allow recommended proxy settings to be enabled per location
-Date: Thu, 09 Jun 2022 15:11:10 +0000
-Message-ID: <176979.c1151250085@nixpkgs.nixlore.dev>
-In-Reply-To: <176979@nixpkgs.nixlore.dev>
-References: <176979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firefox{,-bin}-unwrapped: 101.0 -> 101.0.1
+Date: Thu, 09 Jun 2022 15:12:27 +0000
+Message-ID: <176986.c1151251633@nixpkgs.nixlore.dev>
+In-Reply-To: <176986@nixpkgs.nixlore.dev>
+References: <176986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176979#issuecomment-1151250085
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176986#issuecomment-1151251633
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Idea sounds good to me but I can't comment to much on the design.
+Release notes are up: https://www.mozilla.org/en-US/firefox/101.0.1/releasenotes/
