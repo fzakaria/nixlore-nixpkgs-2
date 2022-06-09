@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_kotlin{-native}:_1.6.21_=E2=86=92_1.7.0?=
-Date: Thu, 09 Jun 2022 19:29:41 +0000
-Message-ID: <177042.merged.1654802981@nixpkgs.nixlore.dev>
-In-Reply-To: <177042@nixpkgs.nixlore.dev>
-References: <177042@nixpkgs.nixlore.dev>
+Subject: Re: Segmentation fault \ For many non-NixOS "Apps" \ "Linux Distros" without systemd (Slackware)
+Date: Thu, 09 Jun 2022 19:30:33 +0000
+Message-ID: <176965.c1151534391@nixpkgs.nixlore.dev>
+In-Reply-To: <176965@nixpkgs.nixlore.dev>
+References: <176965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177042
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176965#issuecomment-1151534391
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1ab20e9a281932503e2e7be3c0cad2fe18dcd72.
+It's probably linked to graphic drivers rather than systemd. can you try https://github.com/guibou/nixGL ?
