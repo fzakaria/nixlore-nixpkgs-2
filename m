@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix: patch curl netrc regression
-Date: Thu, 09 Jun 2022 14:18:25 +0000
-Message-ID: <176974.c1151180228@nixpkgs.nixlore.dev>
-In-Reply-To: <176974@nixpkgs.nixlore.dev>
-References: <176974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages: Add pyocclient and dash bootstrap components
+Date: Thu, 09 Jun 2022 14:19:14 +0000
+Message-ID: <177038.c1151181098@nixpkgs.nixlore.dev>
+In-Reply-To: <177038@nixpkgs.nixlore.dev>
+References: <177038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176974#issuecomment-1151180228
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177038#issuecomment-1151181098
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> And only affects cachix users if it turns out to not be correct/complete or unsafe.
-
-This is not the case. It affects all nix users.
+@ofborg build python3Packages.pyocclient python3Packages.dash-bootstrap-components
