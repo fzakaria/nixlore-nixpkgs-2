@@ -1,42 +1,41 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "sagikazarmark" <sagikazarmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/openldap: fix systemd rejecting notification
-Date: Thu, 09 Jun 2022 20:12:39 +0000
-Message-ID: <177084.patch.bd0fe743953e@nixpkgs.nixlore.dev>
-In-Reply-To: <177084@nixpkgs.nixlore.dev>
-References: <177084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dagger: 0.2.12 -> 0.2.18
+Date: Thu, 09 Jun 2022 20:23:33 +0000
+Message-ID: <177085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177084/commits/bd0fe743953ede63f1921403446d78c0ce43a65f
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177085
+X-GitHub-Login: sagikazarmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On one of the two machines I have running openldap, openldap failed to start due to a "timeout". Increasing the allowed startup delay didn't help.
+###### Description of changes
 
-I noticed the following in logs:
-```
-openldap.service: Got notification message from PID 5224, but reception only permitted for main PID 5223
-```
+Update dagger to the latest version
 
-It turns out that on this machine at least, openldap apparently sends the notification from a non-main process, which means that we need this NotifyAccess setting for systemd to record that it successfully started. Without it, after 30 seconds systemd kills the process because it didn't receive the sd_notify call.
+###### Things done
 
-Somehow the other machine I have on nixos running ldap works fine even without this, but I could not figure out what changes the behavior.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Given that AFAIU NotifyAccess still restricts to "from the cgroup of the service", I think this change should be safe.
 ---
- nixos/modules/services/databases/openldap.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/databases/openldap.nix b/nixos/modules/services/databases/openldap.nix
-index 1967a2371bdd..d80d1b07b97c 100644
---- a/nixos/modules/services/databases/openldap.nix
-+++ b/nixos/modules/services/databases/openldap.nix
-@@ -312,6 +312,7 @@ in {
-           "-h" (lib.concatStringsSep " " cfg.urlList)
-         ]);
-         Type = "notify";
-+        NotifyAccess = "all";
-         PIDFile = cfg.settings.attrs.olcPidFile;
-       };
-     };
+GitHub: https://github.com/NixOS/nixpkgs/pull/177085
+base-commit: 9458f8031a8748c06585c84cc4177fb061aef76f
