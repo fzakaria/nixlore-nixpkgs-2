@@ -1,36 +1,45 @@
-From: "ajs124" <git@ajs124.de>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unbound: 1.14.0 -> 1.16.0
-Date: Thu, 09 Jun 2022 22:16:12 +0000
-Message-ID: <177102.patch.cf32ea06a472@nixpkgs.nixlore.dev>
-In-Reply-To: <177102@nixpkgs.nixlore.dev>
-References: <177102@nixpkgs.nixlore.dev>
+Subject: syntax error, unexpected '=', expecting ')' in system.replaceRuntimeDependencies
+Date: Thu, 09 Jun 2022 22:31:44 +0000
+Message-ID: <177103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177102/commits/cf32ea06a472828674203e08ef728a116e3f04de
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177103
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/unbound/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+```
+       at /nix/store/d3kmcclwdvpl7ag54rqj16haiqb5gnky-references.nix:508:101:
 
-diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
-index b92fb23d64e5..cf1c7f717e66 100644
---- a/pkgs/tools/networking/unbound/default.nix
-+++ b/pkgs/tools/networking/unbound/default.nix
-@@ -43,11 +43,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "unbound";
--  version = "1.14.0";
-+  version = "1.16.0";
- 
-   src = fetchurl {
-     url = "https://nlnetlabs.nl/downloads/unbound/unbound-${version}.tar.gz";
--    sha256 = "sha256-bvkcvwLVKZ6rOTKMCFc5Pee0iFov5yM93+PBJP9aicg=";
-+    hash = "sha256-ZwFTTJOOsBliZgEZHtxtAS/FNMCdJBjVuSgn2wy+SKU=";
-   };
- 
-   outputs = [ "out" "lib" "man" ]; # "dev" would only split ~20 kB
+          507|   "/nix/store/1bmw5jqqhr4m1v3m400vd49szyqlng8z-libimobiledevice-1.3.0+date=2022-05-22" = [
+          508|     (builtins.storePath /nix/store/99piydkdj8jf5qjp7rsbdxjbmmgcrq6h-libimobiledevice-glue-0.pre+date=2022-05-22)
+             |                                                                                                     ^
+          509|     (builtins.storePath /nix/store/bbkyz80ngh3ckp38njiq5jwamqppfjch-libusbmuxd-2.0.2+date=2022-05-04)
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Here's my config: https://github.com/ilya-fedin/nixos-configuration
+    I got the error while upgrading to nixpkgs e0169d7a9d324afebf5679551407756c77af8930
+
+### Expected behavior
+A successful system rebuild
+
+### Notify maintainers
+@shlevy
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.17.5-zen1, NixOS, 22.05 (Quokka), 22.05.20220503.cbe587c`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.9.0pre20220428_4bb111c`
+ - nixpkgs: `/etc/static/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/177103
