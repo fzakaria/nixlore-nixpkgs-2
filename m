@@ -1,27 +1,25 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rex: init at 1.13.4
-Date: Thu, 09 Jun 2022 17:42:16 +0000
-Message-ID: <173454.rc893791894@nixpkgs.nixlore.dev>
-In-Reply-To: <173454.rc893781503@nixpkgs.nixlore.dev>
-References: <173454@nixpkgs.nixlore.dev> <173454.rc893781503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iptables: 1.8.7 -> 1.8.8
+Date: Thu, 09 Jun 2022 18:35:44 +0000
+Message-ID: <173114.rc893840006@nixpkgs.nixlore.dev>
+In-Reply-To: <173114.rc890071169@nixpkgs.nixlore.dev>
+References: <173114@nixpkgs.nixlore.dev> <173114.rc890071169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173454#discussion_r893791894
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173114#discussion_r893840006
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -1329,6 +1329,21 @@ let
-> [...]
+> diff --git a/pkgs/os-specific/linux/iptables/default.nix b/pkgs/os-specific/linux/iptables/default.nix
+> @@ -1,19 +1,35 @@
+>  { lib, stdenv, fetchurl, pkg-config, pruneLibtoolFiles, flex, bison
+>  , libmnl, libnetfilter_conntrack, libnfnetlink, libnftnl, libpcap
+>  , nftablesCompat ? true
+> +, fetchpatch
+>  }:
 >  
-> +  AWSSignature4 = perlPackages.buildPerlModule {
-> +    pname = "AWS-Signature4";
-> +    version = "1.02";
-> +    src = fetchurl {
-> +      url = "mirror://cpan/authors/id/L/LD/LDS/AWS-Signature4-1.02.tar.gz";
-> +      sha256 =
-> +        "20bbc16cb3454fe5e8cf34fe61f1a91fe26c3f17e449ff665fcbbb92ab443ebd";
+>  with lib;
 
-done!
+I was talking about the `with lib` line.
