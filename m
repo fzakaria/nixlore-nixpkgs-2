@@ -1,17 +1,15 @@
-From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_kotlin{-native}:_1.6.21_=E2=86=92_1.7.0?=
-Date: Thu, 09 Jun 2022 18:48:07 +0000
-Message-ID: <177042.r1001832364@nixpkgs.nixlore.dev>
-In-Reply-To: <177042@nixpkgs.nixlore.dev>
-References: <177042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: fix segfault
+Date: Thu, 09 Jun 2022 18:55:54 +0000
+Message-ID: <176909.closed.1654800954@nixpkgs.nixlore.dev>
+In-Reply-To: <176909@nixpkgs.nixlore.dev>
+References: <176909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177042#pullrequestreview-1001832364
-X-GitHub-Login: SubhrajyotiSen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176909
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SubhrajyotiSen <SubhrajyotiSen@users.noreply.github.com>
+Closed without merging.
