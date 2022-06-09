@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snakemake: 7.8.1 -> 7.8.2
-Date: Thu, 09 Jun 2022 19:52:08 +0000
-Message-ID: <177083.patch.acf23020f041@nixpkgs.nixlore.dev>
-In-Reply-To: <177083@nixpkgs.nixlore.dev>
-References: <177083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/openldap: fix systemd rejecting notification
+Date: Thu, 09 Jun 2022 20:12:38 +0000
+Message-ID: <177084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177083/commits/acf23020f04182974d820526801a54912e619603
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177084
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/snakemake/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+On one of the two machines I have running openldap, openldap failed to start due to a "timeout". Increasing the allowed startup delay didn't help.
 
-diff --git a/pkgs/applications/science/misc/snakemake/default.nix b/pkgs/applications/science/misc/snakemake/default.nix
-index 56335397e884..ac44ce6e2135 100644
---- a/pkgs/applications/science/misc/snakemake/default.nix
-+++ b/pkgs/applications/science/misc/snakemake/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "snakemake";
--  version = "7.8.1";
-+  version = "7.8.2";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "snakemake";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-bb6bu4IiW3zaQ3PP/wgRuIwHihC5/6ZS4YSNRk3Tu4s=";
-+    hash = "sha256-ZJg7yJS4uODnXwyuwE0uY5CNg1CYyGqSIFYPntAlU5k=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+I noticed the following in logs:
+```
+openldap.service: Got notification message from PID 5224, but reception only permitted for main PID 5223
+```
+
+It turns out that on this machine at least, openldap apparently sends the notification from a non-main process, which means that we need this NotifyAccess setting for systemd to record that it successfully started. Without it, after 30 seconds systemd kills the process because it didn't receive the sd_notify call.
+
+Somehow the other machine I have on nixos running ldap works fine even without this, but I could not figure out what changes the behavior.
+
+Given that AFAIU NotifyAccess still restricts to "from the cgroup of the service", I think this change should be safe.
+
+###### Things done
+
+- Tested with my regular config and `systemd.services.openldap.serviceConfig.NotifyAccess = "all";`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+This probably needs a backport to 22.05.
+
+cc @mweinelt for review as you switched to type=notify recently :)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177084
+base-commit: 8b78e69b76477a3b64d90ac40f6374a5d00d5d04
