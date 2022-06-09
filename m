@@ -1,22 +1,37 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "Jamie Quigley" <jamie@quigley.xyz>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfrankenstein: init at 0.9.1
+Subject: [PATCH 1/1] build-support/makeDesktopItem: make overridable
 Date: Thu, 09 Jun 2022 14:13:39 +0000
-Message-ID: <177031.rc893559114@nixpkgs.nixlore.dev>
-In-Reply-To: <177031.patch.ff0abe086656@nixpkgs.nixlore.dev>
-References: <177031@nixpkgs.nixlore.dev> <177031.patch.ff0abe086656@nixpkgs.nixlore.dev>
+Message-ID: <177039.patch.1f4324c3de95@nixpkgs.nixlore.dev>
+In-Reply-To: <177039@nixpkgs.nixlore.dev>
+References: <177039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177031#discussion_r893559114
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177039/commits/1f4324c3de95e7a1237abcf07e103248a7b7bcdd
+X-GitHub-Login: Sciencentistguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/pdfrankenstein/default.nix b/pkgs/applications/office/pdfrankenstein/default.nix
-> @@ -0,0 +1,45 @@
-> +{ buildGo118Module, fetchFromGitHub, lib, pkg-config, makeWrapper, gdk-pixbuf, inkscape, poppler_utils, qpdf, gtk3, glib }:
-> +
-> +buildGo118Module rec {
+---
+ pkgs/build-support/make-desktopitem/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-It is better to use buildGomodule and then overwrite the version in pkgs/top-level/all-packages.nix.
-That way when the default version gets updated (to 118, or further) it's more easily replaced
+diff --git a/pkgs/build-support/make-desktopitem/default.nix b/pkgs/build-support/make-desktopitem/default.nix
+index e09fd0e20f22..af314aa338c8 100644
+--- a/pkgs/build-support/make-desktopitem/default.nix
++++ b/pkgs/build-support/make-desktopitem/default.nix
+@@ -4,7 +4,7 @@
+ # Please keep in spec order for easier maintenance.
+ # When adding a new value, don't forget to update the Version field below!
+ # See https://specifications.freedesktop.org/desktop-entry-spec/desktop-entry-spec-latest.html
+-{ name # The name of the desktop file
++lib.makeOverridable ({ name # The name of the desktop file
+ , type ? "Application"
+ # version is hardcoded
+ , desktopName # The name of the application
+@@ -115,4 +115,4 @@ writeTextFile {
+   destination = "/share/applications/${name}.desktop";
+   text = builtins.concatStringsSep "\n" content;
+   checkPhase = ''${buildPackages.desktop-file-utils}/bin/desktop-file-validate "$target"'';
+-}
++})
