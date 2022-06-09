@@ -1,39 +1,37 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_6/7]_tepl:_6.0.1_=E2=86=92_6.0.2?=
-Date: Thu, 09 Jun 2022 19:02:17 +0000
-Message-ID: <177075.patch.d38eed08f08d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_7/7]_tracker-miners:_3.3.0_=E2=86=92_3.3.1?=
+Date: Thu, 09 Jun 2022 19:02:18 +0000
+Message-ID: <177075.patch.3f896ec0592a@nixpkgs.nixlore.dev>
 In-Reply-To: <177075@nixpkgs.nixlore.dev>
 References: <177075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177075/commits/d38eed08f08dd2372e7a577e89deca917668fb6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177075/commits/3f896ec0592a26df81502afabd1c88ec8b76c9dd
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/swilmet/tepl/-/compare/6.0.1...6.0.2
+https://gitlab.gnome.org/GNOME/tracker-miners/-/compare/3.3.0...3.3.1
 ---
- pkgs/development/libraries/tepl/default.nix | 4 ++--
+ pkgs/development/libraries/tracker-miners/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/tepl/default.nix b/pkgs/development/libraries/tepl/default.nix
-index a10ad67b23d9..e7918ea56e29 100644
---- a/pkgs/development/libraries/tepl/default.nix
-+++ b/pkgs/development/libraries/tepl/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/development/libraries/tracker-miners/default.nix b/pkgs/development/libraries/tracker-miners/default.nix
+index b4e2e3b78715..3224355e0451 100644
+--- a/pkgs/development/libraries/tracker-miners/default.nix
++++ b/pkgs/development/libraries/tracker-miners/default.nix
+@@ -47,11 +47,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "tepl";
--  version = "6.0.1";
-+  version = "6.0.2";
- 
-   outputs = [ "out" "dev" "devdoc" ];
+   pname = "tracker-miners";
+-  version = "3.3.0";
++  version = "3.3.1";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "J08Fa75V8wpq5EQq0i8VfQTTphtWjZC8hRF7txMgIME=";
-+    sha256 = "W0qcbGG9AAVT75eZ9MpiXQX1gBA2+ywvkopJRIyQPAk=";
+-    sha256 = "izh967d0BhwGrfsmeg4ODz0heZNxvwHQVklaubjdlBc=";
++    sha256 = "Pt3G0nLAKWn6TCwV360MSddtAh8aJ+xwi2m+gCU1PJQ=";
    };
  
    nativeBuildInputs = [
