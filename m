@@ -1,42 +1,41 @@
-From: "MrTarantoga" <MrTarantoga@users.noreply.github.com>
+From: "Goetz" <goetz-dev@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] RStudio: 1.4.1717 -> 2022.02.3+492
-Date: Thu, 09 Jun 2022 12:48:55 +0000
-Message-ID: <177021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] RStudio: 1.4.1717 -> 2022.02.3+492
+Date: Thu, 09 Jun 2022 12:48:56 +0000
+Message-ID: <177021.patch.bbfc6883de78@nixpkgs.nixlore.dev>
+In-Reply-To: <177021@nixpkgs.nixlore.dev>
+References: <177021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177021/commits/bbfc6883de78c44c1d59221668e4e6b396377389
 X-GitHub-Login: MrTarantoga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-The current RStudio version does not compile with the new nixos-22.05 branch. This is related to the gcc and R version increase.
-
-Release Notes  for [2022.02.3+492](https://www.rstudio.com/products/rstudio/release-notes/)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The old version does not compile with gcc11. Also the used nixos-22.05
+libraries (R interpreter) have changed their interfaces that have to be
+also patched. Updating RStudio is usefull.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177021
-base-commit: 7a375487d222c5bda806c3e428582bca54589b64
+ pkgs/applications/editors/rstudio/default.nix |   31 +-
+ .../editors/rstudio/disable-quarto.patch      |   22 +
+ .../editors/rstudio/fix-resources-path.patch  |   19 +
+ .../applications/editors/rstudio/package.json |   72 +-
+ .../editors/rstudio/use-system-node.patch     |   28 +
+ pkgs/applications/editors/rstudio/yarn.lock   |  913 +++++---
+ .../applications/editors/rstudio/yarndeps.nix | 1956 ++++++++++-------
+ 7 files changed, 1965 insertions(+), 1076 deletions(-)
+ create mode 100644 pkgs/applications/editors/rstudio/disable-quarto.patch
+ create mode 100644 pkgs/applications/editors/rstudio/fix-resources-path.patch
+ create mode 100644 pkgs/applications/editors/rstudio/use-system-node.patch
+
+[nixlore: this patch is 315554 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
+diff --git a/pkgs/applications/editors/rstudio/disable-quarto.patch b/pkgs/applications/editors/rstudio/disable-quarto.patch
+diff --git a/pkgs/applications/editors/rstudio/fix-resources-path.patch b/pkgs/applications/editors/rstudio/fix-resources-path.patch
+diff --git a/pkgs/applications/editors/rstudio/package.json b/pkgs/applications/editors/rstudio/package.json
+diff --git a/pkgs/applications/editors/rstudio/use-system-node.patch b/pkgs/applications/editors/rstudio/use-system-node.patch
+diff --git a/pkgs/applications/editors/rstudio/yarn.lock b/pkgs/applications/editors/rstudio/yarn.lock
+diff --git a/pkgs/applications/editors/rstudio/yarndeps.nix b/pkgs/applications/editors/rstudio/yarndeps.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/bbfc6883de78c44c1d59221668e4e6b396377389.patch
