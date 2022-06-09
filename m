@@ -1,42 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python310Packages.psrpcore: init at 0.1.2
-Date: Thu, 09 Jun 2022 09:17:15 +0000
-Message-ID: <177007.patch.aa7ef89f480f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python310Packages.requests-credssp: init at 2.0.0
+Date: Thu, 09 Jun 2022 09:17:16 +0000
+Message-ID: <177007.patch.fdc59cca1e27@nixpkgs.nixlore.dev>
 In-Reply-To: <177007@nixpkgs.nixlore.dev>
 References: <177007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177007/commits/aa7ef89f480f55e369b1b817ab4238d2888bd74b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177007/commits/fdc59cca1e27b9e87ca93af388d28879bffaf129
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/psrpcore/default.nix       | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  6 ++-
- 2 files changed, 48 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/python-modules/psrpcore/default.nix
+ .../requests-credssp/default.nix              | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/requests-credssp/default.nix
 
-diff --git a/pkgs/development/python-modules/psrpcore/default.nix b/pkgs/development/python-modules/psrpcore/default.nix
+diff --git a/pkgs/development/python-modules/requests-credssp/default.nix b/pkgs/development/python-modules/requests-credssp/default.nix
 new file mode 100644
-index 000000000000..41c514d2ca63
+index 000000000000..20ce327b4eda
 --- /dev/null
-+++ b/pkgs/development/python-modules/psrpcore/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/requests-credssp/default.nix
+@@ -0,0 +1,55 @@
 +{ lib
 +, buildPythonPackage
 +, cryptography
 +, fetchFromGitHub
++, gssapi
++, krb5
++, pyspnego
 +, pytestCheckHook
 +, pythonOlder
-+, xmldiff
++, requests
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "psrpcore";
-+  version = "0.1.2";
-+  format = "pyproject";
++  pname = "requests-credssp";
++  version = "2.0.0";
++  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
 +
@@ -44,47 +47,48 @@ index 000000000000..41c514d2ca63
 +    owner = "jborean93";
 +    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-f1NGE+wSgi8yqBicZZRfUqzinsqazuIaoAje2y+dK1w=";
++    hash = "sha256-HHLEmQ+mNjMjpR6J+emrKFM+2PiYq32o7Gnoo0gUrNA=";
 +  };
 +
 +  propagatedBuildInputs = [
 +    cryptography
++    pyspnego
++    requests
 +  ];
 +
 +  checkInputs = [
 +    pytestCheckHook
-+    xmldiff
 +  ];
 +
++  passthru.optional-dependencies = {
++    kerberos = [
++      # pyspnego[kerberos] will have those two dependencies
++      gssapi
++      krb5
++    ];
++  };
 +
 +  pythonImportsCheck = [
-+    "psrpcore"
++    "requests_credssp"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Library for the PowerShell Remoting Protocol (PSRP)";
-+    homepage = "https://github.com/jborean93/psrpcore";
++    description = "HTTPS CredSSP authentication with the requests library";
++    homepage = "https://github.com/jborean93/requests-credssp";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2e553cf8addf..b8733f1d673d 100644
+index b8733f1d673d..d553d1d7a806 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6445,11 +6445,13 @@ in {
+@@ -9142,6 +9142,8 @@ in {
  
-   pencompy = callPackage ../development/python-modules/pencompy { };
+   requests-cache = callPackage ../development/python-modules/requests-cache { };
  
-+  phonopy = callPackage ../development/python-modules/phonopy { };
++  requests-credssp = callPackage ../development/python-modules/requests-credssp { };
 +
-   pixcat = callPackage ../development/python-modules/pixcat { };
+   requests-hawk = callPackage ../development/python-modules/requests-hawk { };
  
--  pyprecice = callPackage ../development/python-modules/pyprecice { };
-+  psrpcore = callPackage ../development/python-modules/psrpcore { };
- 
--  phonopy = callPackage ../development/python-modules/phonopy { };
-+  pyprecice = callPackage ../development/python-modules/pyprecice { };
- 
-   phpserialize = callPackage ../development/python-modules/phpserialize { };
- 
+   requests = callPackage ../development/python-modules/requests { };
