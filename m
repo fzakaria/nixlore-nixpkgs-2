@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zchaff: 2004.5.13 -> 2007.3.12, fix coqPackages.smtcoq
-Date: Thu, 09 Jun 2022 11:06:49 +0000
-Message-ID: <176321.c1150984736@nixpkgs.nixlore.dev>
-In-Reply-To: <176321@nixpkgs.nixlore.dev>
-References: <176321@nixpkgs.nixlore.dev>
+Subject: Re: jellyfin-web does not build on master
+Date: Thu, 09 Jun 2022 11:58:52 +0000
+Message-ID: <176288.c1151031327@nixpkgs.nixlore.dev>
+In-Reply-To: <176288@nixpkgs.nixlore.dev>
+References: <176288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176321#issuecomment-1150984736
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176288#issuecomment-1151031327
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What’s the issue with `cvc4`?
+jellyfin-web now builds on master, since the NPM update was reverted in https://github.com/NixOS/nixpkgs/pull/177002.
+
+If upstream does not remove the dependency on the home directory, I think it might be best to open a new common issue instead of one for each affected package, so I'm closing this issue. Feel free to re-open if you feel otherwise.
