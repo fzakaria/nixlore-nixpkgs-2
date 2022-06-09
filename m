@@ -1,32 +1,20 @@
-From: "Dominique Martinet" <asmadeus@codewreck.org>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] logrotate: do not add mail if 'mail = false' is specified
-Date: Thu, 09 Jun 2022 23:23:34 +0000
-Message-ID: <177106.patch.f878c8994f5e@nixpkgs.nixlore.dev>
-In-Reply-To: <177106@nixpkgs.nixlore.dev>
-References: <177106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-21.11] zlib: backport upstream fix on CRC validation
+Date: Thu, 09 Jun 2022 23:46:45 +0000
+Message-ID: <177107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177106/commits/f878c8994f5e0e2dda73fc347940e439080ee2a7
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177107
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reported-by: Ricardo M. Correia <rcorreia@wizy.org>
----
- nixos/modules/services/logging/logrotate.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `staging-21.11`, triggered by a label in #177053.
 
-diff --git a/nixos/modules/services/logging/logrotate.nix b/nixos/modules/services/logging/logrotate.nix
-index e6eb0552c9e9..dfc58d7d539c 100644
---- a/nixos/modules/services/logging/logrotate.nix
-+++ b/nixos/modules/services/logging/logrotate.nix
-@@ -193,7 +193,7 @@ let
-   };
- 
-   mailOption =
--    if foldr (n: a: a || n ? mail) false (attrValues cfg.settings)
-+    if foldr (n: a: a || (n.mail or false) != false) false (attrValues cfg.settings)
-     then "--mail=${pkgs.mailutils}/bin/mail"
-     else "";
- in
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177107
+base-commit: 48a4292f82b68610cfe5ab03688120e11d41e933
