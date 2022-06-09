@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] beets: fix external plugins in pluginOverrides
-Date: Thu, 09 Jun 2022 13:12:03 +0000
-Message-ID: <176988.merged.1654780323@nixpkgs.nixlore.dev>
-In-Reply-To: <176988@nixpkgs.nixlore.dev>
-References: <176988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix: patch curl netrc regression
+Date: Thu, 09 Jun 2022 13:13:41 +0000
+Message-ID: <176974.c1151103905@nixpkgs.nixlore.dev>
+In-Reply-To: <176974@nixpkgs.nixlore.dev>
+References: <176974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176988
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176974#issuecomment-1151103905
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as df60447f0283848e4d50f68f9cb053fbdc5c978d.
+I'm going to merge this by the end of the day (EU time) as this is impacting a lot of Cachix users.
