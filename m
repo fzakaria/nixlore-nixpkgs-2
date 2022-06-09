@@ -1,15 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libsixel: init at 1.10.3
-Date: Thu, 09 Jun 2022 08:13:08 +0000
-Message-ID: <150911.c1150812662@nixpkgs.nixlore.dev>
-In-Reply-To: <150911@nixpkgs.nixlore.dev>
-References: <150911@nixpkgs.nixlore.dev>
+Subject: Re: pypy3Packages.bootstrapped-pip fails to build
+Date: Thu, 09 Jun 2022 09:02:39 +0000
+Message-ID: <150818.c1150862309@nixpkgs.nixlore.dev>
+In-Reply-To: <150818@nixpkgs.nixlore.dev>
+References: <150818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150911#issuecomment-1150812662
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150818#issuecomment-1150862309
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rmcgibbo I think you can merge as no further objections were raised.
+Which branch is this on?
