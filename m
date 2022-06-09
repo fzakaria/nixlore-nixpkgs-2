@@ -1,15 +1,28 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/types: allow custom `submoduleWith` descriptions
-Date: Thu, 09 Jun 2022 16:19:40 +0000
-Message-ID: <173621.c1151340524@nixpkgs.nixlore.dev>
-In-Reply-To: <173621@nixpkgs.nixlore.dev>
-References: <173621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] avahi: cleanup
+Date: Thu, 09 Jun 2022 23:38:43 +0000
+Message-ID: <173913.rc894039983@nixpkgs.nixlore.dev>
+In-Reply-To: <173913.patch.eb31cd04f1ac@nixpkgs.nixlore.dev>
+References: <173913@nixpkgs.nixlore.dev> <173913.patch.eb31cd04f1ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173621#issuecomment-1151340524
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173913#discussion_r894039983
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-boop
+> diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
+> @@ -26,45 +34,75 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+> +  configureFlags = [
+> +    "--disable-gdbm"
+> +    "--disable-mono"
+> +    # Use non-deprecated path https://github.com/lathiat/avahi/pull/376
+> +    "--with-dbus-sys=${placeholder "out"}/share/dbus-1/system.d"
+> +    (lib.enableFeature gtk3Support "gtk3")
+> +    (lib.enableFeature qt4Support "qt4")
+
+```suggestion
+```
