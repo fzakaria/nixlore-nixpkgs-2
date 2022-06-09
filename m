@@ -1,27 +1,18 @@
-From: "tejasag" <tejasag@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eww: 0.2.0 -> 0.3.0
-Date: Thu, 09 Jun 2022 08:59:20 +0000
-Message-ID: <176776.rc893253208@nixpkgs.nixlore.dev>
-In-Reply-To: <176776.rc891754919@nixpkgs.nixlore.dev>
-References: <176776@nixpkgs.nixlore.dev> <176776.rc891754919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] pypy3Packages.bootstrapped-pip: fix build
+Date: Thu, 09 Jun 2022 09:06:28 +0000
+Message-ID: <176963.c1150866125@nixpkgs.nixlore.dev>
+In-Reply-To: <176963@nixpkgs.nixlore.dev>
+References: <176963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176776#discussion_r893253208
-X-GitHub-Login: tejasag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176963#issuecomment-1150866125
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/eww/default.nix b/pkgs/applications/window-managers/eww/default.nix
-> @@ -10,16 +10,18 @@
-> [...]
-> -    sha256 = "050zc3w1z9f2vg6sz86mdxf345gd3s3jf09gf4y8y1mqkzs86b8x";
-> +    sha256 = "055il2b3k8x6mrrjin6vkajpksc40phcp4j1iq0pi8v3j7zsfk1a";
->    };
->  
-> -  cargoSha256 = "sha256-LejnTVv9rhL9CVW1fgj2gFv4amHQeziu5uaH2ae8AAw=";
-> +  cargoSha256 = "sha256-3hGA730g8E4rwQ9V0wSLUcAEmockXi+spwp50cgf0Mw=";
-> +
-> +  cargoPatches = [ ./Cargo.lock.patch ];
+Closing this because of https://github.com/NixOS/nixpkgs/issues/150818#issuecomment-1150863671.
 
-How would i go about finding that exact version = "0.2.0" string through substitueInPlace? eyes
+---
+Nevermind. I was building pypyPackages.
