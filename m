@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-nats-exporter: init at 0.9.3
-Date: Thu, 09 Jun 2022 00:38:18 +0000
-Message-ID: <176919.merged.1654735098@nixpkgs.nixlore.dev>
-In-Reply-To: <176919@nixpkgs.nixlore.dev>
-References: <176919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] digidoc: Replace wrap with rpath addition
+Date: Thu, 09 Jun 2022 00:49:22 +0000
+Message-ID: <176693.c1150555140@nixpkgs.nixlore.dev>
+In-Reply-To: <176693@nixpkgs.nixlore.dev>
+References: <176693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176919
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176693#issuecomment-1150555140
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d071e7b625b8e8d37bdaee9900b8287d029f0c6.
+> I think we should still keep the link to the upstream issue / PR.
+
+Alright.
+
+> Any idea on why you need to patch both the `.so` and the executable?
+
+Because `qdigidoc4` itself has code to load `opensc-pkcs11.so`, just like `libdigidocpp.so` does.
