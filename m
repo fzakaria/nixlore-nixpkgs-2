@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-admonish: init at 1.6.0
-Date: Thu, 09 Jun 2022 15:50:02 +0000
-Message-ID: <176166.c1151309410@nixpkgs.nixlore.dev>
-In-Reply-To: <176166@nixpkgs.nixlore.dev>
-References: <176166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cc-wrapper: Allow user to override -target for clang
+Date: Thu, 09 Jun 2022 16:15:14 +0000
+Message-ID: <176152.c1151336406@nixpkgs.nixlore.dev>
+In-Reply-To: <176152@nixpkgs.nixlore.dev>
+References: <176152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176166#issuecomment-1151309410
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176152#issuecomment-1151336406
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/913
+It *looks* like the fail is in the case that handles -I/, -I, -L/, -L, -isystem. My build is still going, but I'm pretty sure it would have failed by now. I'll wait until this build is done and then go about debugging why that case is failing. Of course its the one that was "obvious" and I didn't try testing ... :grin:
