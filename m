@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VS Code: Error about missing `jschardet` when opening menu/file
-Date: Sun, 05 Jun 2022 10:02:38 +0000
-Message-ID: <152939.c1146776512@nixpkgs.nixlore.dev>
-In-Reply-To: <152939@nixpkgs.nixlore.dev>
-References: <152939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CockroachDB: 20.1.8 -> {20.2.18, 21.1.13, 21.2.4}
+Date: Thu, 09 Jun 2022 11:58:17 +0000
+Message-ID: <152626.c1151030793@nixpkgs.nixlore.dev>
+In-Reply-To: <152626@nixpkgs.nixlore.dev>
+References: <152626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152939#issuecomment-1146776512
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152626#issuecomment-1151030793
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the change didn't backport to 21.11
+@ankhers how is it going? Can you resolve the conflict?
