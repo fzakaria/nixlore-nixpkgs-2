@@ -1,37 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purescript: build from source
-Date: Thu, 09 Jun 2022 11:04:53 +0000
-Message-ID: <176998.rc893368515@nixpkgs.nixlore.dev>
-In-Reply-To: <176998.rc893216253@nixpkgs.nixlore.dev>
-References: <176998@nixpkgs.nixlore.dev> <176998.rc893216253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/modules/installer/kexec/kexec-boot.nix: move into nixos/lib, expose `kexec` nixos/release.nix
+Date: Thu, 09 Jun 2022 11:05:14 +0000
+Message-ID: <177010.rc893368794@nixpkgs.nixlore.dev>
+In-Reply-To: <177010.rc893355582@nixpkgs.nixlore.dev>
+References: <177010@nixpkgs.nixlore.dev> <177010.rc893355582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176998#discussion_r893368515
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177010#discussion_r893368794
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/purescript/purescript/generate.sh b/pkgs/development/compilers/purescript/purescript/generate.sh
-> @@ -0,0 +1,15 @@
+> diff --git a/nixos/doc/manual/installation/installing-kexec.section.md b/nixos/doc/manual/installation/installing-kexec.section.md
+> @@ -0,0 +1,59 @@
 > [...]
-> +cabal2nix cabal://bower-json-1.0.0.1 > generated/bower-json.nix
-> +cabal2nix cabal://language-javascript-0.7.0.0 > generated/language-javascript.nix
-> +cabal2nix https://hackage.haskell.org/package/lens-4.19.2/revision/6.cabal > generated/lens.nix
-> +cabal2nix cabal://memory-0.15.0 > generated/memory.nix
-> +cabal2nix cabal://semialign-1.1.0.1 > generated/semialign.nix
-> +cabal2nix cabal://vector-0.12.3.1 > generated/vector.nix
-> +cabal2nix cabal://witherable-0.4.1 > generated/witherable.nix
-> +cabal2nix --revision v0.15.2 https://github.com/purescript/purescript > generated/purescript.nix
+> +
+> +{
+> +  myNetboot = makeKexec {
+> +    module = ./path/to/my/config.nix;
+> +    inherit system;
+> +  };
+> +}
+> +```
 
-> Are you sure that the versions of the Haskell packages in the package set produced with these overrides is identical to the package set you get when building with `stack` in the PureScript repo?
+It is still possible to provide a simplified interface, as previously discussed in https://github.com/NixOS/nixpkgs/pull/161253#discussion_r811306610
 
-On the contrary, I am quite sure that they are *not* identical.  That list was produced, and minimized, by hand.
-
-However I *am* confident that the resulting binary obeys all of `purescript.cabal`'s version bounds, which are quite tight (and often exact) under the default `useJailbreak=false`.
-
-> If you did it by hand, it seems like it would be quite annoying to have to do it every time there is a new version of PureScript released.
-
-Yes, although my bigger concern is that this expression will become broken due to changes in `release-haskell.nix`, since I tried to maximize the number of packages taken from there (and minimize the number for which `generate.sh` runs `cabal2nix`).
-
-This is what brought me to write [this comment](https://github.com/NixOS/nixpkgs/pull/176998#issuecomment-1150777650).  At the moment that is the only strategy I can think of that would keep this expression robust and maintainable.
+I've been somewhat critical of it because of eval performance, but the simplicity of such an interface is very much worth it for use cases where the kexec variant isn't evaluated often. https://github.com/NixOS/rfcs/pull/22 would make it a no-brainer.
