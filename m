@@ -1,65 +1,45 @@
 From: "Shamrock Lee" <44064051+ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] caprine-bin.x86_64-appimage: passthru pname version src
-Date: Thu, 09 Jun 2022 16:17:11 +0000
-Message-ID: <177056.patch.eba559008c5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] caprine-bin: 2.55.4 -> 2.55.5
+Date: Thu, 09 Jun 2022 16:17:12 +0000
+Message-ID: <177056.patch.e05b14dd27a9@nixpkgs.nixlore.dev>
 In-Reply-To: <177056@nixpkgs.nixlore.dev>
 References: <177056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177056/commits/eba559008c5fbfbbd3d3d50e9bb4465e1db8706a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177056/commits/e05b14dd27a90b4dfee91d9c30360f41c1c2ecfe
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use pname version instead of name as appimageTools now support that
-
-Passthru pname version src for users' convenience
 ---
- .../caprine-bin/build-from-appimage.nix           | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ .../networking/instant-messengers/caprine-bin/default.nix   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/caprine-bin/build-from-appimage.nix b/pkgs/applications/networking/instant-messengers/caprine-bin/build-from-appimage.nix
-index d08e1cd1ba48..4194f4c22887 100644
---- a/pkgs/applications/networking/instant-messengers/caprine-bin/build-from-appimage.nix
-+++ b/pkgs/applications/networking/instant-messengers/caprine-bin/build-from-appimage.nix
-@@ -9,16 +9,19 @@
- }:
- 
+diff --git a/pkgs/applications/networking/instant-messengers/caprine-bin/default.nix b/pkgs/applications/networking/instant-messengers/caprine-bin/default.nix
+index 04e0e91ddc28..c6e020cdc252 100644
+--- a/pkgs/applications/networking/instant-messengers/caprine-bin/default.nix
++++ b/pkgs/applications/networking/instant-messengers/caprine-bin/default.nix
+@@ -1,7 +1,7 @@
+ { lib, callPackage, stdenvNoCC }:
  let
--  name = "${pname}-${version}";
-   src = fetchurl {
-     url = "https://github.com/sindresorhus/caprine/releases/download/v${version}/Caprine-${version}.AppImage";
-     name = "Caprine-${version}.AppImage";
-     inherit sha256;
+   pname = "caprine";
+-  version = "2.55.4";
++  version = "2.55.5";
+   metaCommon = with lib; {
+     description = "An elegant Facebook Messenger desktop app";
+     homepage = "https://sindresorhus.com/caprine";
+@@ -10,11 +10,11 @@ let
    };
--  extracted = appimageTools.extractType2 { inherit name src; };
-+  extracted = appimageTools.extractType2 { inherit pname version src; };
+   x86_64-appimage = callPackage ./build-from-appimage.nix {
+     inherit pname version metaCommon;
+-    sha256 = "221PyDoCkWqDdewCkFycpjMTcVOcl58blCjrC7O7xyk=";
++    sha256 = "MMbyiLBrdMGENRq493XzkcsDoXr3Aq3rXAni1egkPbo=";
+   };
+   x86_64-dmg = callPackage ./build-from-dmg.nix {
+     inherit pname version metaCommon;
+-    sha256 = "6SOqlH7Z9DuQVR4i1OltnSb4dJscFUxaXxgNkE5FVUE=";
++    sha256 = "1txuSQk6tH0xsjPk5cWUVnaAw4XBOr1+Fel06NLKFfk=";
+   };
  in
- (appimageTools.wrapType2 {
--  inherit name src;
-+  inherit pname version src;
-+
-+  passthru = {
-+    inherit pname version src;
-+  };
- 
-   profile = ''
-     export LC_ALL=C.UTF-8
-@@ -27,7 +30,7 @@ in
-   extraPkgs = pkgs: appimageTools.defaultFhsEnvArgs.multiPkgs pkgs;
- 
-   extraInstallCommands = ''
--    mv $out/bin/{${name},caprine}
-+    mv $out/bin/{${pname}-${version},caprine}
- 
-     mkdir -p $out/share
-     "${xorg.lndir}/bin/lndir" -silent "${extracted}/usr/share" "$out/share"
-@@ -42,6 +45,4 @@ in
-     platforms = [ "x86_64-linux" ];
-     mainProgram = "caprine";
-   };
--}) // {
--  inherit pname version;
--}
-+})
+ (if stdenvNoCC.isDarwin then x86_64-dmg else x86_64-appimage).overrideAttrs (oldAttrs: {
