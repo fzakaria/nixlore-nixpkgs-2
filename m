@@ -1,21 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purescript: build from source
-Date: Thu, 09 Jun 2022 08:45:00 +0000
-Message-ID: <176998.c1150844445@nixpkgs.nixlore.dev>
-In-Reply-To: <176998@nixpkgs.nixlore.dev>
-References: <176998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] fluxcd: 0.31.0 -> 0.31.1
+Date: Thu, 09 Jun 2022 08:49:57 +0000
+Message-ID: <177004.merged.1654764597@nixpkgs.nixlore.dev>
+In-Reply-To: <177004@nixpkgs.nixlore.dev>
+References: <177004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176998#issuecomment-1150844445
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177004
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Stepping back a bit, is there a way to run cabal2nix on every package in a cabal.project.freeze file, using the versions therein?
-
-As far as I know, there is currently no tooling to generate a Nixpkgs Haskell package set based on either a cabal.project.freeze file, or a stack.yaml file.
-
-There have been some tools in the past that do this, like https://github.com/input-output-hk/stack2nix.  There have been other more recent projects that have tried to implement this (but didn't succeed?), like https://github.com/NorfairKing/stacklock2nix.
-
-(haskell.nix does have this functionality, but it doesn't produce package sets that are compatible with the Nixpkgs Haskell stuff.)
+Merged into release-22.05 as 91ec188c8afc379ac38e391ab6bee02f84ecb453.
