@@ -1,50 +1,49 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonRelaxDepsHook: fix usage in packages with `-` in pname
-Date: Thu, 09 Jun 2022 17:35:23 +0000
-Message-ID: <177062.patch.61223d51de58@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pysigma-backend-insightidr: use pythonRelaxDepsHook
+Date: Thu, 09 Jun 2022 17:35:24 +0000
+Message-ID: <177062.patch.0d71f8a2bc0b@nixpkgs.nixlore.dev>
 In-Reply-To: <177062@nixpkgs.nixlore.dev>
 References: <177062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177062/commits/61223d51de5824c57754990c606f91aeae0fc730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177062/commits/0d71f8a2bc0b47189e348e68245334971ba0d05f
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Fabian Affolter <fabian@affolter-engineering.ch>
 ---
- .../python/hooks/python-relax-deps-hook.sh            | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ .../python-modules/pysigma-backend-insightidr/default.nix   | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh b/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh
-index 7e1cfe51724b..1c515ea92139 100644
---- a/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh
-@@ -59,10 +59,11 @@ _pythonRemoveDeps() {
- pythonRelaxDepsHook() {
-     pushd dist
+diff --git a/pkgs/development/python-modules/pysigma-backend-insightidr/default.nix b/pkgs/development/python-modules/pysigma-backend-insightidr/default.nix
+index 46346f466b20..583abc11f6dc 100644
+--- a/pkgs/development/python-modules/pysigma-backend-insightidr/default.nix
++++ b/pkgs/development/python-modules/pysigma-backend-insightidr/default.nix
+@@ -5,6 +5,7 @@
+ , pysigma
+ , pytestCheckHook
+ , pythonOlder
++, pythonRelaxDepsHook
+ }:
  
--    local -r package="$pname-$version"
-+    # See https://peps.python.org/pep-0491/#escaping-and-unicode
-+    local -r pkg_name="${pname//[^[:alnum:].]/_}-$version"
-     local -r unpack_dir="unpacked"
--    local -r metadata_file="$unpack_dir/$package/$package.dist-info/METADATA"
--    local -r wheel=$(echo "$package"*".whl")
-+    local -r metadata_file="$unpack_dir/$pkg_name/$pkg_name.dist-info/METADATA"
-+    local -r wheel=$(printf "$pkg_name"*".whl")
+ buildPythonPackage rec {
+@@ -23,12 +24,17 @@ buildPythonPackage rec {
  
-     @pythonInterpreter@ -m wheel unpack --dest "$unpack_dir" "$wheel"
-     rm -rf "$wheel"
-@@ -72,10 +73,10 @@ pythonRelaxDepsHook() {
+   nativeBuildInputs = [
+     poetry-core
++    pythonRelaxDepsHook
+   ];
  
-     if (( "${NIX_DEBUG:-0}" >= 1 )); then
-         echo "pythonRelaxDepsHook: resulting METADATA:"
--        cat "$unpack_dir/$package/$package.dist-info/METADATA"
-+        cat "$unpack_dir/$pkg_name/$pkg_name.dist-info/METADATA"
-     fi
+   propagatedBuildInputs = [
+     pysigma
+   ];
  
--    @pythonInterpreter@ -m wheel pack "$unpack_dir/$package"
-+    @pythonInterpreter@ -m wheel pack "$unpack_dir/$pkg_name"
- 
-     popd
- }
++  pythonRelaxDeps = [
++    "pysigma"
++  ];
++
+   checkInputs = [
+     pytestCheckHook
+   ];
