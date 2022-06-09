@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.peaqevcore: 0.2.0 -> 0.3.4
-Date: Thu, 09 Jun 2022 03:41:24 +0000
-Message-ID: <176983.patch.72b895f7e3c0@nixpkgs.nixlore.dev>
-In-Reply-To: <176983@nixpkgs.nixlore.dev>
-References: <176983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nodejs-10_x: remove"
+Date: Thu, 09 Jun 2022 04:04:16 +0000
+Message-ID: <176967.c1150644111@nixpkgs.nixlore.dev>
+In-Reply-To: <176967@nixpkgs.nixlore.dev>
+References: <176967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176983/commits/72b895f7e3c05a2252325c7a284e6e3e52416e1b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176967#issuecomment-1150644111
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/peaqevcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/peaqevcore/default.nix b/pkgs/development/python-modules/peaqevcore/default.nix
-index 6f89cd615743..519084e073e9 100644
---- a/pkgs/development/python-modules/peaqevcore/default.nix
-+++ b/pkgs/development/python-modules/peaqevcore/default.nix
-@@ -6,14 +6,14 @@
- 
- buildPythonPackage rec {
-   pname = "peaqevcore";
--  version = "0.2.0";
-+  version = "0.3.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-M7jBwpo9yMggd81xiWH9SSJ1axGXiC5uQo/jnRcQ3/4=";
-+    hash = "sha256-s2OPHA3uBoWFnEz51itif3icErYkXhayvQ3+0b6jyjE=";
-   };
- 
-   postPatch = ''
+For some reason I don't get an error when running `nixpkgs-review rev HEAD --disable-aliases`.
