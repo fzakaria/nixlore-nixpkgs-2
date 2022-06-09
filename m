@@ -1,13 +1,13 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] schleuder: init
-Date: Thu, 09 Jun 2022 08:59:05 +0000
-Message-ID: <162808.rc893252905@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jun 2022 09:42:58 +0000
+Message-ID: <162808.rc893296881@nixpkgs.nixlore.dev>
 In-Reply-To: <162808.rc889526744@nixpkgs.nixlore.dev>
 References: <162808@nixpkgs.nixlore.dev> <162808.rc889526744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162808#discussion_r893252905
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162808#discussion_r893296881
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        I found a big security problem!
 > +        EOF
 
-Bash doesn't strip the leading space, but somehow msmtp seems to be fine with it. Bash would strip leading tabs with `<<-EOF` but, well, tabs.
+I'd expect mail to be fine with it.
