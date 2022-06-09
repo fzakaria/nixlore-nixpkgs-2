@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonRelaxDepsHook: fix usage in packages with `-` in pname
-Date: Thu, 09 Jun 2022 17:03:44 +0000
-Message-ID: <176721.c1151379222@nixpkgs.nixlore.dev>
-In-Reply-To: <176721@nixpkgs.nixlore.dev>
-References: <176721@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_alarm-clock-applet:_pull_fix_pending_upstream_i?= =?utf-8?q?nclusion_for_-fno-comm=E2=80=A6?=
+Date: Thu, 09 Jun 2022 17:11:58 +0000
+Message-ID: <177000.merged.1654794718@nixpkgs.nixlore.dev>
+In-Reply-To: <177000@nixpkgs.nixlore.dev>
+References: <177000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176721#issuecomment-1151379222
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177000
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-are the failing builds related?
+Merged into master as 5770bec753f445616b0d14b513c592f263c0c8f5.
