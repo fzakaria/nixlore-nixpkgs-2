@@ -1,42 +1,70 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "Matt Wittmann" <mwittmann@relaytx.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.rdkit: 2020.09.5 -> 2022.03.3
-Date: Thu, 09 Jun 2022 00:18:25 +0000
-Message-ID: <176969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.rdkit: 2020.09.5 -> 2022.03.3
+Date: Thu, 09 Jun 2022 00:18:26 +0000
+Message-ID: <176969.patch.6ab2871989ea@nixpkgs.nixlore.dev>
+In-Reply-To: <176969@nixpkgs.nixlore.dev>
+References: <176969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176969/commits/6ab2871989ea231dd5252e679cc5bdf1f78a17d5
 X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Upgrade pythonPackages.rdkit: 2020.09.5 -> 2022.03.3
-- Update external dependencies
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/176969
-base-commit: 6c2776e8f276850336f19281ceb7bd8bd9c108c0
+ .../python-modules/rdkit/default.nix          | 22 +++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rdkit/default.nix b/pkgs/development/python-modules/rdkit/default.nix
+index 1ec7301dabd1..f98e4d992a32 100644
+--- a/pkgs/development/python-modules/rdkit/default.nix
++++ b/pkgs/development/python-modules/rdkit/default.nix
+@@ -27,21 +27,20 @@ let
+     yaehmop = fetchFromGitHub {
+       owner = "greglandrum";
+       repo = "yaehmop";
+-      rev = "1b13b52e2738a77715b1bad876e3b4e93f2b5269";
+-      sha256 = "1jp7wz8win4mgwxkaz2gnrgsaaqgln04n2lwgfr96isdv1klf62d";
++      rev = "cfb5aeebbdf5ae93c4f4eeb14c7a507dea54ae9e";
++      sha256 = "sha256-QMnc5RyHlY3giw9QmrkGntiA+Srs7OhCIKs9GGo5DfQ=";
++    };
++    freesasa = fetchFromGitHub {
++      owner = "mittinatten";
++      repo = "freesasa";
++      rev = "2.1.1";
++      sha256 = "sha256-fUJvLDTVhpBWl9MavZwp0kAO5Df1QuHEKqe20CXNfcg=";
+     };
+-    freesasa = fetchFromGitHub
+-      {
+-        owner = "mittinatten";
+-        repo = "freesasa";
+-        rev = "2.0.3";
+-        sha256 = "0x686zm9fpyg5647fdgxnxgbwav99nc6ymh4bmkr2063yyda4kzc";
+-      };
+   };
+ in
+ buildPythonPackage rec {
+   pname = "rdkit";
+-  version = "2020.09.5";
++  version = "2022.03.3";
+ 
+   src =
+     let
+@@ -51,7 +50,7 @@ buildPythonPackage rec {
+       owner = pname;
+       repo = pname;
+       rev = "Release_${versionTag}";
+-      sha256 = "1ycbjia223d0w9xiwk36x2vkdidsx198rzkfyxz48cbax9vvklzq";
++      sha256 = "sha256-YZq1JKDlCQVvjv7+XpEhD/wfFcQ5m3i5VO4rNQ3ONRQ=";
+     };
+ 
+   unpackPhase = ''
+@@ -114,6 +113,7 @@ buildPythonPackage rec {
+     "-DEIGEN3_INCLUDE_DIR=${eigen}/include/eigen3"
+     "-DRDK_INSTALL_INTREE=OFF"
+     "-DRDK_INSTALL_STATIC_LIBS=OFF"
++    "-DRDK_INSTALL_COMIC_FONTS=OFF"
+     "-DRDK_BUILD_INCHI_SUPPORT=ON"
+     "-DRDK_BUILD_AVALON_SUPPORT=ON"
+     "-DRDK_BUILD_FREESASA_SUPPORT=ON"
