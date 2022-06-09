@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.05] opensnitch-ui: fix events table and notifications
-Date: Thu, 09 Jun 2022 07:30:38 +0000
-Message-ID: <176472.merged.1654759838@nixpkgs.nixlore.dev>
-In-Reply-To: <176472@nixpkgs.nixlore.dev>
-References: <176472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gobject-introspection: support cross-compilation
+Date: Thu, 09 Jun 2022 08:39:55 +0000
+Message-ID: <176464.c1150839443@nixpkgs.nixlore.dev>
+In-Reply-To: <176464@nixpkgs.nixlore.dev>
+References: <176464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176472
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176464#issuecomment-1150839443
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as ea7f796287d459a329bd83b54ec858cb9c600bba.
+Cool, yeah, if it's not always needed I think it's preferred to not have to have an emulator unless it's really needed.
