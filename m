@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwdata: 0.347 -> 0.360
-Date: Thu, 09 Jun 2022 23:17:53 +0000
-Message-ID: <176802.rc894032000@nixpkgs.nixlore.dev>
-In-Reply-To: <176802.rc891837932@nixpkgs.nixlore.dev>
-References: <176802@nixpkgs.nixlore.dev> <176802.rc891837932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx-sso: use buildGoModule
+Date: Thu, 09 Jun 2022 23:27:34 +0000
+Message-ID: <176910.c1151709186@nixpkgs.nixlore.dev>
+In-Reply-To: <176910@nixpkgs.nixlore.dev>
+References: <176910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176802#discussion_r894032000
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176910#issuecomment-1151709186
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/hwdata/default.nix b/pkgs/os-specific/linux/hwdata/default.nix
-> @@ -2,24 +2,26 @@
-> [...]
->    configureFlags = [ "--datadir=${placeholder "out"}/share" ];
->  
->    doCheck = false; # this does build machine-specific checks (e.g. enumerates PCI bus)
->  
->    outputHashMode = "recursive";
->    outputHashAlgo = "sha256";
-> -  outputHash = "0haaczd6pi9q2vdlvbwn7100sb87zsy64z94xhpbmlari4vzjmz0";
-> +  outputHash = "sha256-gkgnHy1XwP87qpQiAm31AIAkxgGm5JYxMBr60kvd+gE=";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Dropped the algorithm instead. Also dropping sha- from SRI hashes shouldn't be done because then we can't convert the key to hash.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/520
