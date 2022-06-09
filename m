@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] open-vm-tools: fix shared folders
-Date: Thu, 09 Jun 2022 14:52:27 +0000
-Message-ID: <175985.c1151223267@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jun 2022 15:07:40 +0000
+Message-ID: <175985.c1151244961@nixpkgs.nixlore.dev>
 In-Reply-To: <175985@nixpkgs.nixlore.dev>
 References: <175985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175985#issuecomment-1151223267
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175985#issuecomment-1151244961
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/912
+platforms has no darwin so we can ignore it right now.
