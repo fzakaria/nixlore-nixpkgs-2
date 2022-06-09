@@ -1,20 +1,20 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rekor-cli, rekor-server: 0.7.0 -> 0.8.0
-Date: Thu, 09 Jun 2022 13:00:13 +0000
-Message-ID: <177018.c1151089841@nixpkgs.nixlore.dev>
-In-Reply-To: <177018@nixpkgs.nixlore.dev>
-References: <177018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] poppler: 22.04.0 -> 22.06.0
+Date: Thu, 09 Jun 2022 13:01:58 +0000
+Message-ID: <177026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177018#issuecomment-1151089841
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177026
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 177018` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.05`, triggered by a label in #176898.
 
-  2 packages built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- rekor-cli
-- rekor-server
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177026
+base-commit: eea6ffb68477be3bcc2758c89329d0e8bb7e8688
