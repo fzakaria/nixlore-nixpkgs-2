@@ -1,15 +1,15 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plik: 1.3.4 -> 1.3.5
-Date: Tue, 07 Jun 2022 10:33:11 +0000
-Message-ID: <159685.c1148490352@nixpkgs.nixlore.dev>
-In-Reply-To: <159685@nixpkgs.nixlore.dev>
-References: <159685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound: 1.14.0 -> 1.15.0
+Date: Thu, 09 Jun 2022 03:09:49 +0000
+Message-ID: <159866.c1150620017@nixpkgs.nixlore.dev>
+In-Reply-To: <159866@nixpkgs.nixlore.dev>
+References: <159866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159685#issuecomment-1148490352
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159866#issuecomment-1150620017
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok I have a local build of 1.3.6 with the --version flag working correctly, I'll push a PR
+[`unbound 1.16.0`](https://nlnetlabs.nl/projects/unbound/download/#unbound-1-16-0) is out.
