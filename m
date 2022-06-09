@@ -1,159 +1,132 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] mkPythonDerivation: add relaxDeps option, enable it by default
-Date: Thu, 09 Jun 2022 17:35:25 +0000
-Message-ID: <177062.patch.e97551185004@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] treewide: remove pythonRelaxDepsHook from nativeBuildInputs
+Date: Thu, 09 Jun 2022 17:35:26 +0000
+Message-ID: <177062.patch.7e65be7ea3dc@nixpkgs.nixlore.dev>
 In-Reply-To: <177062@nixpkgs.nixlore.dev>
 References: <177062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177062/commits/e975511850040b24dff4412d70507c8564ed4584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177062/commits/7e65be7ea3dca8872177e1079c8748ed49e67e8e
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will add `pythonRelaxDepsHook` to all formats that builds wheel
-inside `mkPythonDerivation`, so it is not necessary to add it manually
-to `nativeBuildInputs` anymore.
-
-Should be safe, since the hook itself is modified to not do anything in
-case of `pythonRelaxDeps` or `pythonRemoveDeps` is unset.
 ---
- doc/languages-frameworks/python.section.md    |  7 +++---
- .../python/hooks/python-relax-deps-hook.sh    | 22 +++++++++++--------
- .../python/mk-python-derivation.nix           |  9 ++++++++
- 3 files changed, 26 insertions(+), 12 deletions(-)
+ pkgs/applications/misc/archivy/default.nix                   | 2 --
+ pkgs/applications/version-management/gitless/default.nix     | 2 --
+ pkgs/development/compilers/vyper/default.nix                 | 2 --
+ pkgs/development/python-modules/pymc/default.nix             | 5 -----
+ .../python-modules/pysigma-backend-insightidr/default.nix    | 2 --
+ pkgs/development/python-modules/testtools/default.nix        | 2 --
+ 6 files changed, 15 deletions(-)
 
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index 3211ae616a1c..ba7df6345000 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -687,7 +687,6 @@ pkg3>=1.0,<=2.0
- we can do:
+diff --git a/pkgs/applications/misc/archivy/default.nix b/pkgs/applications/misc/archivy/default.nix
+index c8b0e00b1275..639e795712fa 100644
+--- a/pkgs/applications/misc/archivy/default.nix
++++ b/pkgs/applications/misc/archivy/default.nix
+@@ -31,8 +31,6 @@ buildPythonApplication rec {
+     hash = "sha256-ns1Y0DqqnTAQMEt+oBJ/P2gqKqPsX9P3/Z4561qzuns";
+   };
  
- ```
 -  nativeBuildInputs = [ pythonRelaxDepsHook ];
-   pythonRelaxDeps = [ "pkg1" "pkg3" ];
-   pythonRemoveDeps = [ "pkg2" ];
- ```
-@@ -703,7 +702,6 @@ Another option is to pass `true`, that will relax/remove all dependencies, for
- example:
- 
- ```
--  nativeBuildInputs = [ pythonRelaxDepsHook ];
+-
    pythonRelaxDeps = true;
- ```
  
-@@ -972,7 +970,7 @@ following are specific to `buildPythonPackage`:
- * `permitUserSite ? false`: Skip setting the `PYTHONNOUSERSITE` environment
-   variable in wrapped programs.
- * `format ? "setuptools"`: Format of the source. Valid options are
--  `"setuptools"`, `"pyproject"`, `"flit"`, `"wheel"`, and `"other"`.
-+  `"setuptools"`, `"pyproject"`, `"flit"`, `"wheel"`, `"egg"`, and `"other"`.
-   `"setuptools"` is for when the source has a `setup.py` and `setuptools` is
-   used to build a wheel, `flit`, in case `flit` should be used to build a wheel,
-   and `wheel` in case a wheel is provided. Use `other` when a custom
-@@ -995,6 +993,9 @@ following are specific to `buildPythonPackage`:
- * `postShellHook`: Hook to execute commands after `shellHook`.
- * `removeBinByteCode ? true`: Remove bytecode from `/bin`. Bytecode is only
-   created when the filenames end with `.py`.
-+* `relaxDeps ? !(builtins.elem format [ "egg" "other" ])`: Relax Python
-+  dependencies restrictions for packages build in wheel format. See the
-+  dedicated (section)[#using-pythonrelaxdepshook] for more information.
- * `setupPyGlobalFlags ? []`: List of flags passed to `setup.py` command.
- * `setupPyBuildFlags ? []`: List of flags passed to `setup.py build_ext` command.
+   propagatedBuildInputs = [
+diff --git a/pkgs/applications/version-management/gitless/default.nix b/pkgs/applications/version-management/gitless/default.nix
+index 31ab40d79478..43e2047c0216 100644
+--- a/pkgs/applications/version-management/gitless/default.nix
++++ b/pkgs/applications/version-management/gitless/default.nix
+@@ -15,8 +15,6 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-xo5EWtP2aN8YzP8ro3bnxZwUGUp0PHD0g8hk+Y+gExE=";
+   };
  
-diff --git a/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh b/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh
-index 1c515ea92139..566e997f348e 100644
---- a/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh
-@@ -4,12 +4,10 @@
- #
- # Example usage in a derivation:
- #
--#   { …, pythonPackages, … }:
-+#   { … }:
- #
- #   pythonPackages.buildPythonPackage {
- #     …
--#     nativeBuildInputs = [ pythonPackages.pythonRelaxDepsHook ];
--#
- #     # This will relax the dependency restrictions
- #     # e.g.: abc>1,<=2 -> abc
- #     pythonRelaxDeps = [ "abc" ];
-@@ -23,12 +21,18 @@
- #     …
- #   }
+-  nativeBuildInputs = [ python3.pkgs.pythonRelaxDepsHook ];
+-
+   propagatedBuildInputs = with python3.pkgs; [
+     sh
+     pygit2
+diff --git a/pkgs/development/compilers/vyper/default.nix b/pkgs/development/compilers/vyper/default.nix
+index ee24cc646e49..cf404a8d0632 100644
+--- a/pkgs/development/compilers/vyper/default.nix
++++ b/pkgs/development/compilers/vyper/default.nix
+@@ -2,7 +2,6 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pythonOlder
+-, pythonRelaxDepsHook
+ , writeText
+ , asttokens
+ , pycryptodome
+@@ -42,7 +41,6 @@ buildPythonPackage rec {
+     # ever since https://github.com/vyperlang/vyper/pull/2816
+     git
  
-+_runHook() {
-+    # Check if either the env variables are empty or set to 0 (false)
-+    return [[ -z "${pythonRelaxDeps:-}" ]] \
-+        || [[ "$pythonRelaxDeps" == 0 ]] \
-+        || [[ -z "${pythonRemoveDeps:-}" ]] \
-+        || [[ "$pythonRemoveDeps" == 0 ]]
-+}
-+
- _pythonRelaxDeps() {
-     local -r metadata_file="$1"
+-    pythonRelaxDepsHook
+     pytest-runner
+     setuptools-scm
+   ];
+diff --git a/pkgs/development/python-modules/pymc/default.nix b/pkgs/development/python-modules/pymc/default.nix
+index 4fce3800ef1f..08682c272114 100644
+--- a/pkgs/development/python-modules/pymc/default.nix
++++ b/pkgs/development/python-modules/pymc/default.nix
+@@ -9,7 +9,6 @@
+ , fetchFromGitHub
+ , numpy
+ , pythonOlder
+-, pythonRelaxDepsHook
+ , scipy
+ , typing-extensions
+ }:
+@@ -28,10 +27,6 @@ buildPythonPackage rec {
+     hash = "sha256-ZMuDQJ+bmrQlrem/OqU/hIie3ZQkAqayU3N8ZtaW7xo=";
+   };
  
--    if [[ -z "${pythonRelaxDeps:-}" ]] || [[ "$pythonRelaxDeps" == 0 ]]; then
--        return
--    elif [[ "$pythonRelaxDeps" == 1 ]]; then
-+    if [[ "$pythonRelaxDeps" == 1 ]]; then
-         sed -i "$metadata_file" -r \
-             -e 's/(Requires-Dist: \S*) \(.*\)/\1/'
-     else
-@@ -42,9 +46,7 @@ _pythonRelaxDeps() {
- _pythonRemoveDeps() {
-     local -r metadata_file="$1"
+-  nativeBuildInputs = [
+-    pythonRelaxDepsHook
+-  ];
+-
+   propagatedBuildInputs = [
+     aeppl
+     aesara
+diff --git a/pkgs/development/python-modules/pysigma-backend-insightidr/default.nix b/pkgs/development/python-modules/pysigma-backend-insightidr/default.nix
+index 583abc11f6dc..840cc815fbff 100644
+--- a/pkgs/development/python-modules/pysigma-backend-insightidr/default.nix
++++ b/pkgs/development/python-modules/pysigma-backend-insightidr/default.nix
+@@ -5,7 +5,6 @@
+ , pysigma
+ , pytestCheckHook
+ , pythonOlder
+-, pythonRelaxDepsHook
+ }:
  
--    if [[ -z "${pythonRemoveDeps:-}" ]] || [[ "$pythonRemoveDeps" == 0 ]]; then
--        return
--    elif [[ "$pythonRemoveDeps" == 1 ]]; then
-+    if [[ "$pythonRemoveDeps" == 1 ]]; then
-         sed -i "$metadata_file" \
-             -e '/Requires-Dist:.*/d'
-     else
-@@ -57,6 +59,8 @@ _pythonRemoveDeps() {
- }
+ buildPythonPackage rec {
+@@ -24,7 +23,6 @@ buildPythonPackage rec {
  
- pythonRelaxDepsHook() {
-+    _runHook || return 0
-+
-     pushd dist
+   nativeBuildInputs = [
+     poetry-core
+-    pythonRelaxDepsHook
+   ];
  
-     # See https://peps.python.org/pep-0491/#escaping-and-unicode
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index 4917b167046e..138e51476306 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -19,6 +19,7 @@
- , pythonNamespacesHook
- , pythonRemoveBinBytecodeHook
- , pythonRemoveTestsDirHook
-+, pythonRelaxDepsHook
- , setuptoolsBuildHook
- , setuptoolsCheckHook
- , wheelUnpackHook
-@@ -78,6 +79,12 @@
- # However, some packages do provide executables with extensions, and thus bytecode is generated.
- , removeBinBytecode ? true
+   propagatedBuildInputs = [
+diff --git a/pkgs/development/python-modules/testtools/default.nix b/pkgs/development/python-modules/testtools/default.nix
+index 430d0374ef20..49333ee223ed 100644
+--- a/pkgs/development/python-modules/testtools/default.nix
++++ b/pkgs/development/python-modules/testtools/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, pythonRelaxDepsHook
+ , pbr
+ , python-mimeparse
+ , extras
+@@ -21,7 +20,6 @@ buildPythonPackage rec {
  
-+# Relax Python dependencies version.
-+# This works by modifying the METADATA inside wheel, so it only works for
-+# formats that builds a wheel
-+# See `pythonRelaxDeps` and `pythonRemoveDeps` for its usage
-+, relaxDeps ? !(builtins.elem format [ "egg" "other" ])
-+
- # Several package formats are supported.
- # "setuptools" : Install a common setuptools/distutils based package. This builds a wheel.
- # "wheel" : Install from a pre-compiled wheel.
-@@ -124,6 +131,8 @@ let
-       setuptools pythonCatchConflictsHook
-     ] ++ lib.optionals removeBinBytecode [
-       pythonRemoveBinBytecodeHook
-+    ] ++ lib.optionals relaxDeps [
-+      pythonRelaxDepsHook
-     ] ++ lib.optionals (lib.hasSuffix "zip" (attrs.src.name or "")) [
-       unzip
-     ] ++ lib.optionals (format == "setuptools") [
+   propagatedBuildInputs = [ pbr python-mimeparse extras ];
+   buildInputs = [ traceback2 ];
+-  nativeBuildInputs = [ pythonRelaxDepsHook ];
+ 
+   # testscenarios has a circular dependency on testtools
+   doCheck = false;
