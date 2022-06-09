@@ -1,24 +1,24 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-commander: unstable-2021-08-05 -> 2.37.3
-Date: Thu, 09 Jun 2022 16:21:47 +0000
-Message-ID: <176473.c1151342360@nixpkgs.nixlore.dev>
-In-Reply-To: <176473@nixpkgs.nixlore.dev>
-References: <176473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.graphql-language-service-cli: init at 3.2.26
+Date: Thu, 09 Jun 2022 17:08:56 +0000
+Message-ID: <176463.rc893759082@nixpkgs.nixlore.dev>
+In-Reply-To: <176463.patch.3db738e71efe@nixpkgs.nixlore.dev>
+References: <176463@nixpkgs.nixlore.dev> <176463.patch.3db738e71efe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176473#issuecomment-1151342360
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176463#discussion_r893759082
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some tags, including 2.30.0, are deleted by the upstream.
+> diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+> @@ -64226,7 +64262,7 @@ let
+>        version = "3.0.2";
+>        src = fetchurl {
+>          url = "https://registry.npmjs.org/structured-source/-/structured-source-3.0.2.tgz";
+> -        sha1 = "dd802425e0f53dc4a6e7aca3752901a1ccda7af5";
+> +        sha512 = "Ap7JHfKgmH40SUjumqyKTHYHNZ8GvGQskP34ks0ElHCDEig+bYGpmXVksxPSrgcY9rkJqhVMzfeg5GIpZelfpQ==";
 
-Here are available tags now:
-
-- v2.32.1
-- v2.33.0
-- v2.33.1
-- v2.34.0
-- v2.34.1
-- v2.35.0
+I wonder why so many hashes were changed from `sha1` to `sha512`.
+cc @svanderburg
