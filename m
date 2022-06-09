@@ -1,39 +1,58 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome_mplayer: add -fcommon workaround
-Date: Thu, 09 Jun 2022 21:10:03 +0000
-Message-ID: <177091.patch.045b2473c154@nixpkgs.nixlore.dev>
-In-Reply-To: <177091@nixpkgs.nixlore.dev>
-References: <177091@nixpkgs.nixlore.dev>
+Subject: Comment.nvim doesn't work when lazyloaded
+Date: Thu, 09 Jun 2022 21:11:04 +0000
+Message-ID: <177092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177091/commits/045b2473c154344559165a5ed83dc37a38049f2a
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177092
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Workaround build failure on -fno-common toolchains like upstream
-gcc-10. Otherwise build fails as:
+### Describe the bug
+A clear and concise description of what the bug is.
+When I try to use Comment.nvim in Neovim, the keybindings do nothing.
 
-    ld: mpris-interface.o:src/playlist.h:32: multiple definition of
-      `plclose'; gui.o:src/playlist.h:32: first defined here
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install Neovim with the plugin `comment-nvim` via Nix.
+2. Call the setup function for Comment.nvim.
+3. Press `gcc` in a plaintext file.
+
+### Expected behavior
+A clear and concise description of what you expected to happen.
+When I press the keybind `gcc`, the selected line should be commented in Neovim.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+This plugin works on Arch Linux with Packer.nvim, but not on NixOS with Nix.
+
+### Notify maintainers
+
+@QuantMint
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+these 2 paths will be fetched (0.07 MiB download, 0.34 MiB unpacked):
+  /nix/store/6pkx11fz05v4m8jgx76y1q1ri6llpf3i-bash-interactive-5.1-p16-dev
+  /nix/store/ypszvxqskanxpxplcda0pfa6kmj2yjy0-stdenv-linux
+copying path '/nix/store/6pkx11fz05v4m8jgx76y1q1ri6llpf3i-bash-interactive-5.1-p16-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/ypszvxqskanxpxplcda0pfa6kmj2yjy0-stdenv-linux' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.43, NixOS, 22.11 (Raccoon), 22.11pre384129.e0169d7a9d3`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.9.0`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/applications/video/gnome-mplayer/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/applications/video/gnome-mplayer/default.nix b/pkgs/applications/video/gnome-mplayer/default.nix
-index de56865410ed..a63671accec4 100644
---- a/pkgs/applications/video/gnome-mplayer/default.nix
-+++ b/pkgs/applications/video/gnome-mplayer/default.nix
-@@ -23,6 +23,11 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+  # Workaround build failure on -fno-common toolchains:
-+  #   ld: mpris-interface.o:src/playlist.h:32: multiple definition of
-+  #     `plclose'; gui.o:src/playlist.h:32: first defined here
-+  NIX_CFLAGS_COMPILE = "-fcommon";
-+
-   meta = with lib; {
-     description = "Gnome MPlayer, a simple GUI for MPlayer";
-     homepage = "https://sites.google.com/site/kdekorte2/gnomemplayer";
+GitHub: https://github.com/NixOS/nixpkgs/issues/177092
