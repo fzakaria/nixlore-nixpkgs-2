@@ -1,42 +1,114 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: remove references to nodejs-10_x
-Date: Thu, 09 Jun 2022 08:43:54 +0000
-Message-ID: <177006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: remove references to nodejs-10_x
+Date: Thu, 09 Jun 2022 08:43:55 +0000
+Message-ID: <177006.patch.42550027d89c@nixpkgs.nixlore.dev>
+In-Reply-To: <177006@nixpkgs.nixlore.dev>
+References: <177006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177006/commits/42550027d89ce743b1c104cbf2a192d059186b92
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
 nodejs-10_x was dropped by https://github.com/NixOS/nixpkgs/pull/175637
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177006
-base-commit: d2f72cbfe0aa7d4d7960d8f2c587959031779c19
+ .../networking/cluster/spacegun/generate-dependencies.sh        | 2 +-
+ .../networking/cluster/spacegun/node-composition.nix            | 2 +-
+ pkgs/misc/base16-builder/generate.sh                            | 2 +-
+ pkgs/misc/base16-builder/node-packages.nix                      | 2 +-
+ pkgs/servers/web-apps/cryptpad/generate.sh                      | 2 +-
+ pkgs/tools/networking/airfield/deps.sh                          | 2 +-
+ pkgs/tools/networking/airfield/node.nix                         | 2 +-
+ 7 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/spacegun/generate-dependencies.sh b/pkgs/applications/networking/cluster/spacegun/generate-dependencies.sh
+index bda3d1727c4f..389229e04f24 100644
+--- a/pkgs/applications/networking/cluster/spacegun/generate-dependencies.sh
++++ b/pkgs/applications/networking/cluster/spacegun/generate-dependencies.sh
+@@ -6,7 +6,7 @@ curl https://raw.githubusercontent.com/dvallin/spacegun/f88cfd1cf653995a301ef4db
+ curl https://raw.githubusercontent.com/dvallin/spacegun/f88cfd1cf653995a301ef4db4a1e387ef3ca01a1/package-lock.json -o package-lock.json
+ 
+ node2nix \
+-  --nodejs-10 \
++  --nodejs-12 \
+   --node-env ../../../../development/node-packages/node-env.nix \
+   --development \
+   --input package.json \
+diff --git a/pkgs/applications/networking/cluster/spacegun/node-composition.nix b/pkgs/applications/networking/cluster/spacegun/node-composition.nix
+index 9d532a3861a1..02fdb925fb1b 100644
+--- a/pkgs/applications/networking/cluster/spacegun/node-composition.nix
++++ b/pkgs/applications/networking/cluster/spacegun/node-composition.nix
+@@ -2,7 +2,7 @@
+ 
+ {pkgs ? import <nixpkgs> {
+     inherit system;
+-  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs-10_x"}:
++  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs-12_x"}:
+ 
+ let
+   nodeEnv = import ../../../../development/node-packages/node-env.nix {
+diff --git a/pkgs/misc/base16-builder/generate.sh b/pkgs/misc/base16-builder/generate.sh
+index 3fcfb5bcbc06..1d06b6230dbb 100755
+--- a/pkgs/misc/base16-builder/generate.sh
++++ b/pkgs/misc/base16-builder/generate.sh
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env nix-shell
+ #! nix-shell -i bash -p nodePackages.node2nix
+-exec node2nix --nodejs-10 \
++exec node2nix --nodejs-12 \
+      --input node-packages.json \
+      --output node-packages-generated.nix \
+      --supplement-input supplement.json \
+diff --git a/pkgs/misc/base16-builder/node-packages.nix b/pkgs/misc/base16-builder/node-packages.nix
+index 459157b82a4c..006429c9ed44 100644
+--- a/pkgs/misc/base16-builder/node-packages.nix
++++ b/pkgs/misc/base16-builder/node-packages.nix
+@@ -2,7 +2,7 @@
+ 
+ {pkgs ? import <nixpkgs> {
+     inherit system;
+-  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs-10_x"}:
++  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs-12_x"}:
+ 
+ let
+   globalBuildInputs = pkgs.lib.attrValues (import ./supplement.nix {
+diff --git a/pkgs/servers/web-apps/cryptpad/generate.sh b/pkgs/servers/web-apps/cryptpad/generate.sh
+index 925420c49a58..da2253889f88 100755
+--- a/pkgs/servers/web-apps/cryptpad/generate.sh
++++ b/pkgs/servers/web-apps/cryptpad/generate.sh
+@@ -6,7 +6,7 @@
+ cryptpadSrc=$(nix eval '(import ../../../.. {}).cryptpad.src' --raw)
+ echo "cryptpad src: $cryptpadSrc"
+ 
+-nix-shell -I nixpkgs=../../../.. -p '(nodePackages.override { nodejs = nodejs-10_x; }).bower2nix' --run "bower2nix $cryptpadSrc/bower.json bower-packages.nix"
++nix-shell -I nixpkgs=../../../.. -p '(nodePackages.override { nodejs = nodejs-12_x; }).bower2nix' --run "bower2nix $cryptpadSrc/bower.json bower-packages.nix"
+ 
+ 
+ set -euo pipefail
+diff --git a/pkgs/tools/networking/airfield/deps.sh b/pkgs/tools/networking/airfield/deps.sh
+index f33ec8e2ab56..81767110283f 100755
+--- a/pkgs/tools/networking/airfield/deps.sh
++++ b/pkgs/tools/networking/airfield/deps.sh
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env nix-shell
+ #! nix-shell -i bash -p nodePackages.node2nix
+ 
+-node2nix --nodejs-10 -i deps.json \
++node2nix --nodejs-12 -i deps.json \
+   --no-copy-node-env \
+   -e ../../../development/node-packages/node-env.nix -c node.nix
+diff --git a/pkgs/tools/networking/airfield/node.nix b/pkgs/tools/networking/airfield/node.nix
+index e6ff9b78d386..9f0040e2f446 100644
+--- a/pkgs/tools/networking/airfield/node.nix
++++ b/pkgs/tools/networking/airfield/node.nix
+@@ -2,7 +2,7 @@
+ 
+ {pkgs ? import <nixpkgs> {
+     inherit system;
+-  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs-10_x"}:
++  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs-12_x"}:
+ 
+ let
+   nodeEnv = import ../../../development/node-packages/node-env.nix {
