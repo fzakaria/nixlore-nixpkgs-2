@@ -1,24 +1,27 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "bpaulin" <bpaulin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 0.31.0 -> 0.31.1
-Date: Thu, 09 Jun 2022 05:27:24 +0000
-Message-ID: <176987.r1000737002@nixpkgs.nixlore.dev>
-In-Reply-To: <176987@nixpkgs.nixlore.dev>
-References: <176987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinniped: init at 0.17.0
+Date: Thu, 09 Jun 2022 05:36:47 +0000
+Message-ID: <176882.rc893087658@nixpkgs.nixlore.dev>
+In-Reply-To: <176882.rc892819428@nixpkgs.nixlore.dev>
+References: <176882@nixpkgs.nixlore.dev> <176882.rc892819428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176987#pullrequestreview-1000737002
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176882#discussion_r893087658
+X-GitHub-Login: bpaulin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/cluster/pinniped/default.nix b/pkgs/applications/networking/cluster/pinniped/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  };
+> +
+> +  subPackages = "cmd/pinniped";
+> +
+> +  vendorSha256 = "sha256-8ohyyciL1ORYOxPu64W0jXASTv+vVZR8StutzbF9N4Y=";
+> +
+> +  meta = with lib; {
+> +    description = "Pinniped is the easy, secure way to log in to your Kubernetes clusters.";
 
-Diff and ofborg LGTM.
-
-Probably will need to backport it too since it comes with a few fixes, notably:
-
-- Fix libgit2 SSH host key verification (source-controller & image-automation-controller)
-- Fix service account impersonation when using target namespace (helm-controller)
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+thanks, done
