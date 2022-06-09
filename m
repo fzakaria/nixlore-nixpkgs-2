@@ -1,39 +1,37 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_4/7]_gupnp-av:_0.14.0_=E2=86=92_0.14.1?=
-Date: Thu, 09 Jun 2022 19:02:15 +0000
-Message-ID: <177075.patch.2746ab80ca76@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_5/7]_networkmanagerapplet:_1.26.0_=E2=86=92_1.28.0?=
+Date: Thu, 09 Jun 2022 19:02:16 +0000
+Message-ID: <177075.patch.5b6038016ee1@nixpkgs.nixlore.dev>
 In-Reply-To: <177075@nixpkgs.nixlore.dev>
 References: <177075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177075/commits/2746ab80ca76741f8af15a4327f30a74aab83c4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177075/commits/5b6038016ee14d158006ec2f91a27a10850f41c5
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gupnp-av/-/compare/gupnp-av-0.14.0...gupnp-av-0.14.1
+https://gitlab.gnome.org/GNOME/network-manager-applet/-/compare/1.26.0...1.28.0
 ---
- pkgs/development/libraries/gupnp-av/default.nix | 4 ++--
+ pkgs/tools/networking/networkmanager/applet/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gupnp-av/default.nix b/pkgs/development/libraries/gupnp-av/default.nix
-index 52baba6bfa58..0ef4ac9a0192 100644
---- a/pkgs/development/libraries/gupnp-av/default.nix
-+++ b/pkgs/development/libraries/gupnp-av/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/tools/networking/networkmanager/applet/default.nix b/pkgs/tools/networking/networkmanager/applet/default.nix
+index cca96577ad4c..0cdd01247653 100644
+--- a/pkgs/tools/networking/networkmanager/applet/default.nix
++++ b/pkgs/tools/networking/networkmanager/applet/default.nix
+@@ -25,11 +25,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gupnp-av";
--  version = "0.14.0";
-+  version = "0.14.1";
- 
-   outputs = [ "out" "dev" "devdoc" ];
+   pname = "network-manager-applet";
+-  version = "1.26.0";
++  version = "1.28.0";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "IK7VRvyILnij8YagyLzlyEHMOkS36lKCmPvcgllvsVY=";
-+    sha256 = "t5zgzEsMZtnFS8Ihg6EOVwmgAR0q8nICWUjvyrM6Pk8=";
+-    sha256 = "sha256-aWEbKQZK29Vzlf4+Uanr3h6nlGFfd2kARTorvj2M3f0=";
++    sha256 = "sha256-XANIWB3p5hkYWqdLdH8H9AMSQX45Wv4LKTzJVd8U5Jw=";
    };
  
-   nativeBuildInputs = [
+   mesonFlags = [
