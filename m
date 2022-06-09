@@ -1,22 +1,21 @@
-From: "johnjameswhitman" <johnjameswhitman@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todoman: disable failing test and unmark broken for darwin
-Date: Thu, 09 Jun 2022 01:24:36 +0000
-Message-ID: <176956.rc892991309@nixpkgs.nixlore.dev>
-In-Reply-To: <176956.patch.5ad7773cdac7@nixpkgs.nixlore.dev>
-References: <176956@nixpkgs.nixlore.dev> <176956.patch.5ad7773cdac7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nodejs-10_x: remove"
+Date: Thu, 09 Jun 2022 01:30:25 +0000
+Message-ID: <176967.c1150575342@nixpkgs.nixlore.dev>
+In-Reply-To: <176967@nixpkgs.nixlore.dev>
+References: <176967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176956#discussion_r892991309
-X-GitHub-Login: johnjameswhitman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176967#issuecomment-1150575342
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/todoman/default.nix b/pkgs/applications/office/todoman/default.nix
-> @@ -67,6 +67,7 @@ buildPythonApplication rec {
->      "test_default_command"
->      "test_main"
->      "test_missing_cache_dir"
-> +    "test_sorting_fields"
+> Interesting… why would this break eval, if trying to evaluate `nodejs-10_x` was already `throw`ing, since it was marked as insecure thinking
 
-Should we only do this if the tests are running on darwin?
+Idk, but you can try it out by running `nixpkgs-review rev HEAD`.
+
+> IMO we should just `sed -i 's/nodejs-10_x/nodejs-12_x/g` for these files shrug
+
+Sure, feel free to open a PR.
