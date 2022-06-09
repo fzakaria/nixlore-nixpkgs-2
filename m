@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.developer_cmds: add -fcommon workaround
-Date: Thu, 09 Jun 2022 17:23:21 +0000
-Message-ID: <176389.merged.1654795401@nixpkgs.nixlore.dev>
-In-Reply-To: <176389@nixpkgs.nixlore.dev>
-References: <176389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] gstreamer plugins good: fix qt support
+Date: Thu, 09 Jun 2022 17:32:17 +0000
+Message-ID: <176345.c1151407021@nixpkgs.nixlore.dev>
+In-Reply-To: <176345@nixpkgs.nixlore.dev>
+References: <176345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176389
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176345#issuecomment-1151407021
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d07b20daf3b496bfd9121c67eefb504e26ca7ac6.
+@GrahamcOfBorg  eval
