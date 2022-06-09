@@ -1,15 +1,40 @@
-From: "guzba" <guzba@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nimPackages.zippy: 0.7.3 -> 0.9.9
-Date: Thu, 09 Jun 2022 22:16:39 +0000
-Message-ID: <176342.c1151674356@nixpkgs.nixlore.dev>
-In-Reply-To: <176342@nixpkgs.nixlore.dev>
-References: <176342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftrace: Pull tools into PATH
+Date: Thu, 09 Jun 2022 22:44:00 +0000
+Message-ID: <176158.r1002079155@nixpkgs.nixlore.dev>
+In-Reply-To: <176158@nixpkgs.nixlore.dev>
+References: <176158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176342#issuecomment-1151674356
-X-GitHub-Login: guzba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176158#pullrequestreview-1002079155
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a note that the issue in zippy noted above has been resolved in zippy 0.9.11. See https://github.com/zedeus/nitter/commit/5cceca4e9396e760517f616ae45d01ea37b704a8 and https://github.com/guzba/zippy/issues/45
+Approved.
+
+Sorry for the delay, I'm still not sure about these links (if there's no deprecation warning it's always going to be a hard call to remove the links later imo -- even if I agree without giving a window for migration it's even worse so it's not a reason not to do it)
+
+Adding a wrapper is probably overkill although it wouldn't be that hard (untested):
+```
+#!/bin/sh
+
+BINDIR="$(dirname "$0")/../../../bin"
+TOOL="$BINDIR/$(basename "$0")"
+if ! [ -e "$TOOL" ]; then
+    echo "No such tool $TOOL"
+    exit 1
+fi
+
+echo "Using share/bpftrace/tools/*.bt is deprecated and will be removed, use script in PATH instead" >&2
+
+exec "$TOOL" "$@"
+```
+with scripts moved to bin, and a link to this (defined as pkgs.writeScript or whatever) for compat?
+
+But, yeah, well, overkill.
+
+Regardless of deprecation warning, this is still better than what we have in all aspects so +1.
+
+Reviewed-by: martinetd <martinetd@users.noreply.github.com>
