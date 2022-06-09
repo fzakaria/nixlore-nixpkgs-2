@@ -1,81 +1,40 @@
-From: "Goetz" <goetz-dev@web.de>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Fix not FHS paths
-Date: Thu, 09 Jun 2022 12:48:58 +0000
-Message-ID: <177021.patch.f4c5c86fbbe2@nixpkgs.nixlore.dev>
-In-Reply-To: <177021@nixpkgs.nixlore.dev>
-References: <177021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: Use schedutil by default
+Date: Thu, 09 Jun 2022 12:51:35 +0000
+Message-ID: <177022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177021/commits/f4c5c86fbbe264d67e4eb416add0a7eee17d3f49
-X-GitHub-Login: MrTarantoga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177022
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Create explicit nix path replacement of hard coded FHS paths for pandoc and nodejs.
----
- pkgs/applications/editors/rstudio/default.nix         |  5 +++--
- .../editors/rstudio/pandoc-nix-path.patch             | 11 +++++++++++
- .../editors/rstudio/use-system-node.patch             |  2 +-
- 3 files changed, 15 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/applications/editors/rstudio/pandoc-nix-path.patch
+###### Description of changes
+The performance governor simply uses the maximum frequency on some CPUs, this isn't exactly ideal and we should use schedutil by default like arch does since linux [4.9](https://aur.archlinux.org/cgit/aur.git/tree/config?h=linux-lts49).
 
-diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
-index 9bab7e2ce715..9a362fec65be 100644
---- a/pkgs/applications/editors/rstudio/default.nix
-+++ b/pkgs/applications/editors/rstudio/default.nix
-@@ -128,6 +128,7 @@ in
-       ./clang-location.patch
-       ./use-system-node.patch
-       ./fix-resources-path.patch
-+      ./pandoc-nix-path.patch
-     ];
- 
-     postPatch = ''
-@@ -137,14 +138,14 @@ in
-         --replace 'SOCI_LIBRARY_DIR "/usr/lib"' 'SOCI_LIBRARY_DIR "${soci}/lib"'
- 
-       substituteInPlace src/gwt/build.xml \
--        --replace '/usr/bin/node' '${nodejs}/bin/node'
-+        --replace '@node@' ${nodejs}
- 
-       substituteInPlace src/cpp/core/libclang/LibClang.cpp \
-         --replace '@libclang@' ${llvmPackages.libclang.lib} \
-         --replace '@libclang.so@' ${llvmPackages.libclang.lib}/lib/libclang.so
- 
-       substituteInPlace src/cpp/session/include/session/SessionConstants.hpp \
--        --replace "bin/pandoc" "${pandoc}/bin/pandoc"
-+        --replace '@pandoc@' ${pandoc}/bin/pandoc
-     '';
- 
-     hunspellDictionaries = with lib; filter isDerivation (unique (attrValues hunspellDicts));
-diff --git a/pkgs/applications/editors/rstudio/pandoc-nix-path.patch b/pkgs/applications/editors/rstudio/pandoc-nix-path.patch
-new file mode 100644
-index 000000000000..a2b9bbd9f02b
---- /dev/null
-+++ b/pkgs/applications/editors/rstudio/pandoc-nix-path.patch
-@@ -0,0 +1,11 @@
-+--- a/src/cpp/session/include/session/SessionConstants.hpp
-++++ b/src/cpp/session/include/session/SessionConstants.hpp
-+@@ -140,7 +140,7 @@
-+ #ifdef QUARTO_ENABLED
-+ # define kDefaultPandocPath        "bin/quarto/bin"
-+ #else
-+-# define kDefaultPandocPath        "bin/pandoc"
-++# define kDefaultPandocPath        "@pandoc@"
-+ #endif
-+ 
-+ #define kDefaultQuartoPath         "bin/quarto"
-diff --git a/pkgs/applications/editors/rstudio/use-system-node.patch b/pkgs/applications/editors/rstudio/use-system-node.patch
-index a7e005cd9455..b78adbaee263 100644
---- a/pkgs/applications/editors/rstudio/use-system-node.patch
-+++ b/pkgs/applications/editors/rstudio/use-system-node.patch
-@@ -21,7 +21,7 @@
- -      property="node.bin"
- -      value="/opt/rstudio-tools/dependencies/common/node/${node.version}/bin/node"
- -      file="/opt/rstudio-tools/dependencies/common/node/${node.version}/bin/node"/>
--+   <property name="node.bin" value="/usr/bin/node"/>
-++   <property name="node.bin" value="@node@/bin/node"/>
- 
-     <property name="panmirror.dir" value="./panmirror/src/editor"/>
-     <property name="panmirror.build.dir" value="./www/js/panmirror"/>
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177022
+base-commit: 2721aade9919997c5c4d45cdae3873b167dcd1f1
