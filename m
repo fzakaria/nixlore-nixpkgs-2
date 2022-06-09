@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hidapi: 0.11.2 -> 0.12.0.post2
-Date: Thu, 09 Jun 2022 07:26:16 +0000
-Message-ID: <176870.merged.1654759576@nixpkgs.nixlore.dev>
-In-Reply-To: <176870@nixpkgs.nixlore.dev>
-References: <176870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runc: 1.1.2 -> 1.1.3
+Date: Thu, 09 Jun 2022 07:26:53 +0000
+Message-ID: <176973.merged.1654759613@nixpkgs.nixlore.dev>
+In-Reply-To: <176973@nixpkgs.nixlore.dev>
+References: <176973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176870
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176973
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 169874d6a3bcf61a70a85e9f46fb91ec05b6b715.
+Merged into master as 368a80ecd8fc7d842b7e923a7a563fe105251b36.
