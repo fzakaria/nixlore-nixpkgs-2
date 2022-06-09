@@ -1,24 +1,29 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [nixos-21.05] autoPatchelfHook: fix packages that use stdenvNoCC
-Date: Thu, 09 Jun 2022 19:56:59 +0000
-Message-ID: <176785.c1151560937@nixpkgs.nixlore.dev>
-In-Reply-To: <176785@nixpkgs.nixlore.dev>
-References: <176785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arrow-cpp: pin jemalloc tarball
+Date: Thu, 09 Jun 2022 20:13:44 +0000
+Message-ID: <177037.rc893915135@nixpkgs.nixlore.dev>
+In-Reply-To: <177037.patch.9c0e8711f22a@nixpkgs.nixlore.dev>
+References: <177037@nixpkgs.nixlore.dev> <177037.patch.9c0e8711f22a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176785#issuecomment-1151560937
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177037#discussion_r893915135
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` fails with eval error, like ofborg, but running `nix-env --option system x86_64-linux -f /path/to/nixpkgs -qaP --xml --out-path --show-trace` works fine. (That's the same command as `nixpkgs-review` uses.) I also ran `nixpkgs-review` on a trivial diff (whitespace) on release-21.05 to compare, and it fails there too. I'm unsure what's going on, perhaps it mistakes the target branch?
+> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+> @@ -78,11 +78,15 @@ stdenv.mkDerivation rec {
+> [...]
+> -  ${if enableJemalloc then "ARROW_JEMALLOC_URL" else null} = jemalloc.src;
+> -
+>    # versions are all taken from
+>    # https://github.com/apache/arrow/blob/apache-arrow-8.0.0/cpp/thirdparty/versions.txt
+>  
+> +  ${if enableJemalloc then "ARROW_JEMALLOC_URL" else null} = fetchurl {
+> +    url =
+> +      "https://github.com/jemalloc/jemalloc/releases/download/5.2.1/jemalloc-5.2.1.tar.bz2";
 
-Anyway, `nixpkgs-review`  produced a build.nix expression which lists 918 changed packages. Out of these, this PR causes two new failures:
-
-* filebot
-* fishnet
-
-The failure mode is that these packages contain freebsd libraries, on linux(!), which obviously patchelf has problems resolving. (In other words, this uncovers two packaging bugs.)
-
-I plan to land this PR in a few days, unless there are objections.
+```suggestion
+    url = "https://github.com/jemalloc/jemalloc/releases/download/5.2.1/jemalloc-5.2.1.tar.bz2";
+```
