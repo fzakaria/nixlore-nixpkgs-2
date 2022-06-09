@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix / update pulseview and libsigrok
-Date: Thu, 09 Jun 2022 07:47:20 +0000
-Message-ID: <171380.closed.1654760840@nixpkgs.nixlore.dev>
-In-Reply-To: <171380@nixpkgs.nixlore.dev>
-References: <171380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coreboot-toolchain: remove hardcoded hash of 21.11's `x86_64-linux.stdenv`
+Date: Thu, 09 Jun 2022 07:58:08 +0000
+Message-ID: <171223.c1150797550@nixpkgs.nixlore.dev>
+In-Reply-To: <171223@nixpkgs.nixlore.dev>
+References: <171223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171380
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171223#issuecomment-1150797550
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ping...
