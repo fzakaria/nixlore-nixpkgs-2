@@ -1,15 +1,15 @@
-From: "CaptainSpof" <CaptainSpof@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.bismuth: 2.3.0 -> 3.0.0
-Date: Thu, 09 Jun 2022 07:17:43 +0000
-Message-ID: <165383.c1150761034@nixpkgs.nixlore.dev>
-In-Reply-To: <165383@nixpkgs.nixlore.dev>
-References: <165383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add Docker Desktop
+Date: Thu, 09 Jun 2022 15:10:15 +0000
+Message-ID: <165363.c1151249015@nixpkgs.nixlore.dev>
+In-Reply-To: <165363@nixpkgs.nixlore.dev>
+References: <165363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165383#issuecomment-1150761034
-X-GitHub-Login: CaptainSpof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165363#issuecomment-1151249015
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reporting back! It is really appreciated @rimmington  :+1:
+Just a note, `docker-desktop` for Linux [was released recently](https://www.docker.com/blog/the-magic-of-docker-desktop-is-now-available-on-linux/). I had a quick go at integrating it into this PR, but didn't succeed yet. What I did find was a similar link to what you're using here https://desktop.docker.com/linux/main/amd64/appcast.xml
