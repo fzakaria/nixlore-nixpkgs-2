@@ -1,30 +1,29 @@
-From: "edanaher" <edanaher@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `pidgin` does not like `plugins` override via overlays
-Date: Mon, 23 May 2022 18:40:40 +0000
-Message-ID: <162061.c1135014987@nixpkgs.nixlore.dev>
-In-Reply-To: <162061@nixpkgs.nixlore.dev>
-References: <162061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] logrotate: update to freeform
+Date: Thu, 09 Jun 2022 03:28:26 +0000
+Message-ID: <162063.rc893036729@nixpkgs.nixlore.dev>
+In-Reply-To: <162063.patch.829c611b489f@nixpkgs.nixlore.dev>
+References: <162063@nixpkgs.nixlore.dev> <162063.patch.829c611b489f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162061#issuecomment-1135014987
-X-GitHub-Login: edanaher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162063#discussion_r893036729
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Incidentally, I also ran into this using the old-style `packageOverrides`.  For anyone else who runs into this before an fix is merged, a simple workaround is to name your overridden package pidgin-with-plugins while still overriding the pidgin package. in the original example in this issue:
+> diff --git a/nixos/modules/services/logging/logrotate.nix b/nixos/modules/services/logging/logrotate.nix
+> @@ -86,23 +89,113 @@ let
+> [...]
+> +              echo "the config file being tested!"
+> +              false
+> +      fi
+> +    '';
+> +  };
+> +
+> +  mailOption =
+> +    if foldr (n: a: a || n ? mail) false (attrValues cfg.settings)
 
-```
-$ nix build --impure --expr 'with import ./. { overlays = [(final: prev: { pidgin-with-plugins = prev.pidgin.override ({ plugins = [prev.pidgin-window-merge]; }); })]; }; pidgin-with-plugins'
-```
+Sorry for the late comment, but this doesn't seem to be accounting for when the user sets `mail = false` (so that `nomail` appears in the appropriate section in `logrotate.conf`).
 
-Or what I actually have in my .nixpkgs/config.nix:
-```
-{
-  ...
-  packageOverrides = pkgs: rec {
-    pidgin-with-plugins = pkgs.pidgin.override {
-      plugins = [ pkgs.pidgin-otr pkgs.pidgin-osd pkgs.purple-hangouts pkgs.purple-googlechat ];
-    };
-}
-```
+In other words, if the user sets `mail = false` in one of the sections in the settings, the `--mail` option will get added even though no section in the settings actually sets `mail = true`.
