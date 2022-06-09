@@ -1,45 +1,20 @@
-From: "Shamrock Lee" <44064051+ShamrockLee@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] caprine-bin: 2.55.4 -> 2.55.5
-Date: Thu, 09 Jun 2022 16:17:12 +0000
-Message-ID: <177056.patch.e05b14dd27a9@nixpkgs.nixlore.dev>
-In-Reply-To: <177056@nixpkgs.nixlore.dev>
-References: <177056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] nix: patch curl netrc regression
+Date: Thu, 09 Jun 2022 16:19:16 +0000
+Message-ID: <177057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177056/commits/e05b14dd27a90b4dfee91d9c30360f41c1c2ecfe
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177057
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/caprine-bin/default.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #176974.
 
-diff --git a/pkgs/applications/networking/instant-messengers/caprine-bin/default.nix b/pkgs/applications/networking/instant-messengers/caprine-bin/default.nix
-index 04e0e91ddc28..c6e020cdc252 100644
---- a/pkgs/applications/networking/instant-messengers/caprine-bin/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/caprine-bin/default.nix
-@@ -1,7 +1,7 @@
- { lib, callPackage, stdenvNoCC }:
- let
-   pname = "caprine";
--  version = "2.55.4";
-+  version = "2.55.5";
-   metaCommon = with lib; {
-     description = "An elegant Facebook Messenger desktop app";
-     homepage = "https://sindresorhus.com/caprine";
-@@ -10,11 +10,11 @@ let
-   };
-   x86_64-appimage = callPackage ./build-from-appimage.nix {
-     inherit pname version metaCommon;
--    sha256 = "221PyDoCkWqDdewCkFycpjMTcVOcl58blCjrC7O7xyk=";
-+    sha256 = "MMbyiLBrdMGENRq493XzkcsDoXr3Aq3rXAni1egkPbo=";
-   };
-   x86_64-dmg = callPackage ./build-from-dmg.nix {
-     inherit pname version metaCommon;
--    sha256 = "6SOqlH7Z9DuQVR4i1OltnSb4dJscFUxaXxgNkE5FVUE=";
-+    sha256 = "1txuSQk6tH0xsjPk5cWUVnaAw4XBOr1+Fel06NLKFfk=";
-   };
- in
- (if stdenvNoCC.isDarwin then x86_64-dmg else x86_64-appimage).overrideAttrs (oldAttrs: {
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177057
+base-commit: 2119531de64bd2c27b2fe8b0e7b3d46b6ef66e08
