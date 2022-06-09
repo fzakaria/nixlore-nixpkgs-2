@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonRelaxDepsHook: fix usage in packages with `-` in pname
-Date: Thu, 09 Jun 2022 16:37:04 +0000
-Message-ID: <176721.c1151356664@nixpkgs.nixlore.dev>
-In-Reply-To: <176721@nixpkgs.nixlore.dev>
-References: <176721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib: backport upstream fix on CRC validation
+Date: Thu, 09 Jun 2022 16:37:56 +0000
+Message-ID: <177053.c1151357393@nixpkgs.nixlore.dev>
+In-Reply-To: <177053@nixpkgs.nixlore.dev>
+References: <177053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176721#issuecomment-1151356664
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177053#issuecomment-1151357393
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @FRidh
+This will be a stdenv rebuild and needs to be (quietly) rebased onto the staging/master merge base and retargeted onto staging.
