@@ -1,19 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer: add kexec-tarball
-Date: Thu, 09 Jun 2022 20:35:31 +0000
-Message-ID: <176004.c1151594388@nixpkgs.nixlore.dev>
-In-Reply-To: <176004@nixpkgs.nixlore.dev>
-References: <176004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libbpf: Use kernel sources instead of mirror
+Date: Thu, 09 Jun 2022 21:24:08 +0000
+Message-ID: <175622.c1151640474@nixpkgs.nixlore.dev>
+In-Reply-To: <175622@nixpkgs.nixlore.dev>
+References: <175622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176004#issuecomment-1151594388
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175622#issuecomment-1151640474
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have not seen any incompatibilities issues with delivering an own `kexec` in various Linux distributions I tested this kexec tarball before. Can you elaborate on that? Afaik it's a kernel api that should be the same everywhere. kexec tools might be not as clean as doing `systemctl kexec`, but if one does not care about the previous system than the old state does not really matter.
+> I have been doing more research and getting more familiar with the bpf landscape, and I am beginning to think it would actually be a huge win if nixpkgs had kernel headers and libbpf for each kernel version. This blog post mentions the problem of portability across kernel versions [nakryiko.com/posts/bpf-portability-and-co-re](https://nakryiko.com/posts/bpf-portability-and-co-re/).
 
-> The kexec-tarball introduced here brings the kexec binary and all of its transitive dependencies in nix/store inside the tarball, which needs to be extracted to /. This assumes that location is something the user is able to write to.
+Uh ? bpf co-re is precisely about not recompiling your bpf program for each kernel version, for nixos since you'll depend on libbpf that means using the standalone version as well.
 
-You need root permission to do kexec anyway, so writing permissions can be expected. The transitive dependencies is actually whole point of this tarball. Extracting to `/` is fine if you don't intend to keep the original OS, which is the main use case for kexec-based installers as far as I cann see..
+As said previously: if you want for your own applications to use the kernel's version feel free to add a new linuxPackages.libbpf, but please keep the standalone libbpf for bcc/bpftrace. Having these depend on the kernel version is a huge loss for me.
