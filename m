@@ -1,79 +1,110 @@
 From: =?utf-8?q?Lo=C3=AFc_Reynier?= <loic@loicreynier.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.pytest-param-files: init at 0.3.4
-Date: Thu, 09 Jun 2022 13:07:22 +0000
-Message-ID: <177029.patch.737da0915746@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.myst-parser: init at 0.18.0
+Date: Thu, 09 Jun 2022 13:07:23 +0000
+Message-ID: <177029.patch.7da38d0f4a2b@nixpkgs.nixlore.dev>
 In-Reply-To: <177029@nixpkgs.nixlore.dev>
 References: <177029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177029/commits/737da0915746fa4a297e7cd6d66e34126d190ee1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177029/commits/7da38d0f4a2b03dc5182e65a5bd87c45837ef55d
 X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-param-files/default.nix            | 40 +++++++++++++++++++
+ .../python-modules/myst-parser/default.nix    | 71 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-param-files/default.nix
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/development/python-modules/myst-parser/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-param-files/default.nix b/pkgs/development/python-modules/pytest-param-files/default.nix
+diff --git a/pkgs/development/python-modules/myst-parser/default.nix b/pkgs/development/python-modules/myst-parser/default.nix
 new file mode 100644
-index 000000000000..c2ed3da53640
+index 000000000000..6358dccdb065
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-param-files/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/myst-parser/default.nix
+@@ -0,0 +1,71 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, flit-core
-+, pytest
++, pythonOlder
++, docutils
++, jinja2
++, markdown-it-py
++, mdit-py-plugins
++, pyyaml
++, sphinx
++, typing-extensions
++, beautifulsoup4
++, pytest-param-files
++, pytest-regressions
++, sphinx-pytest
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-param-files";
-+  version = "0.3.4";
++  pname = "myst-parser";
++  version = "0.18.0";
++
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "chrisjsewell";
++    owner = "executablebooks";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "sha256-Q7wWoggJN2w2a2umQHx5TsVcugqpovBEtOKruNMZQ8A=";
++    sha256 = "sha256-GEtrC7o5YnkuvBfQQfhG5P74QMiHz63Fdh1cC/r5CF0=";
 +  };
 +
 +  format = "flit";
 +
 +  nativeBuildInputs = [ flit-core ];
 +
-+  buildInputs = [
-+    pytest
++  propagatedBuildInputs = [
++    docutils
++    jinja2
++    mdit-py-plugins
++    markdown-it-py
++    pyyaml
++    sphinx
++    typing-extensions
 +  ];
 +
-+  pythonImportsCheck = [ "pytest_param_files" ];
++  pythonImportsCheck = [ "myst_parser" ];
 +
 +  checkInputs = [
++    beautifulsoup4
++    pytest-param-files
++    pytest-regressions
++    sphinx-pytest
 +    pytestCheckHook
 +  ];
 +
++  disabledTests = [
++    # AssertionError due to different files
++    "test_basic"
++    "test_footnotes"
++    "test_gettext_html"
++    "test_fieldlist_extension"
++  ];
++
 +  meta = with lib; {
-+    description = "Package to generate parametrized pytests from external files";
-+    homepage = "https://github.com/chrisjsewell/pytest-param-files";
++    description = "Sphinx and Docutils extension to parse MyST";
++    homepage = "https://myst-parser.readthedocs.io/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ loicreynier ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b16672b35c7e..0a90ab56bce0 100644
+index 0a90ab56bce0..eed343602250 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8324,6 +8324,8 @@ in {
+@@ -5641,6 +5641,8 @@ in {
  
-   pytest-ordering = callPackage ../development/python-modules/pytest-ordering { };
+   mysql-connector = callPackage ../development/python-modules/mysql-connector { };
  
-+  pytest-param-files = callPackage ../development/python-modules/pytest-param-files { };
++  myst-parser = callPackage ../development/python-modules/myst-parser { };
 +
-   pytest-pylint = callPackage ../development/python-modules/pytest-pylint { };
+   nad-receiver = callPackage ../development/python-modules/nad-receiver { };
  
-   pytest-qt = callPackage ../development/python-modules/pytest-qt { };
+   nagiosplugin = callPackage ../development/python-modules/nagiosplugin { };
