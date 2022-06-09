@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] asterisk: 16.25.1 -> 16.26.1, 18.11.1 -> 18.12.1, 19.3.1 -> 19.4.1
-Date: Thu, 09 Jun 2022 08:16:36 +0000
-Message-ID: <175717.c1150816183@nixpkgs.nixlore.dev>
-In-Reply-To: <175717@nixpkgs.nixlore.dev>
-References: <175717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodejs: 16.15.0 -> 16.15.1, 18.2.0 -> 18.3.0
+Date: Thu, 09 Jun 2022 08:39:53 +0000
+Message-ID: <175874.c1150839418@nixpkgs.nixlore.dev>
+In-Reply-To: <175874@nixpkgs.nixlore.dev>
+References: <175874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175717#issuecomment-1150816183
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175874#issuecomment-1150839418
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+>is it acceptable to revert this commit while waiting for a fix upstream?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/908
+yes, reverted in https://github.com/NixOS/nixpkgs/pull/177002
