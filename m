@@ -1,47 +1,42 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nixos: Fix use of nixpkgs.localSystem
-Date: Thu, 09 Jun 2022 10:00:58 +0000
-Message-ID: <177012.patch.e15308727693@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixos/eval-config: Allow system to be set modularly when arg is null
+Date: Thu, 09 Jun 2022 10:00:59 +0000
+Message-ID: <177012.patch.711e653a6530@nixpkgs.nixlore.dev>
 In-Reply-To: <177012@nixpkgs.nixlore.dev>
 References: <177012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177012/commits/e15308727693143d45904eeba3cd0b72fd643be5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177012/commits/711e653a65300652f680aa9aa7e26b609f7d232e
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-localSystem is ill-defined because unlike hostPlatform, its
-meaning is different in a cross or non-cross context.
 ---
- nixos/modules/services/misc/dysnomia.nix          | 2 +-
- nixos/modules/virtualisation/nixos-containers.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ nixos/lib/eval-config.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/misc/dysnomia.nix b/nixos/modules/services/misc/dysnomia.nix
-index 7d9c39a69737..1964fa93f936 100644
---- a/nixos/modules/services/misc/dysnomia.nix
-+++ b/nixos/modules/services/misc/dysnomia.nix
-@@ -186,7 +186,7 @@ in
+diff --git a/nixos/lib/eval-config.nix b/nixos/lib/eval-config.nix
+index 3b58ef297973..791a03a3ba3c 100644
+--- a/nixos/lib/eval-config.nix
++++ b/nixos/lib/eval-config.nix
+@@ -9,7 +9,9 @@
+ # expressions are ever made modular at the top level) can just use
+ # types.submodule instead of using eval-config.nix
+ evalConfigArgs@
+-{ # !!! system can be set modularly, would be nice to remove
++{ # !!! system can be set modularly, would be nice to remove,
++  #     however, removing or changing this default is too much
++  #     of a breaking change. To set it modularly, pass `null`.
+   system ? builtins.currentSystem
+ , # !!! is this argument needed any more? The pkgs argument can
+   # be set modularly anyway.
+@@ -48,7 +50,7 @@ let
+       # this.  Since the latter defaults to the former, the former should
+       # default to the argument. That way this new default could propagate all
+       # they way through, but has the last priority behind everything else.
+-      nixpkgs.system = lib.mkDefault system;
++      nixpkgs.system = lib.mkIf (system != null) (lib.mkDefault system);
  
-     dysnomia.properties = {
-       hostname = config.networking.hostName;
--      inherit (config.nixpkgs.localSystem) system;
-+      inherit (pkgs.stdenv.hostPlatform) system;
- 
-       supportedTypes = [
-         "echo"
-diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-index b93015157129..deb9742a2c11 100644
---- a/nixos/modules/virtualisation/nixos-containers.nix
-+++ b/nixos/modules/virtualisation/nixos-containers.nix
-@@ -132,7 +132,7 @@ let
- 
-       # If the host is 64-bit and the container is 32-bit, add a
-       # --personality flag.
--      ${optionalString (config.nixpkgs.localSystem.system == "x86_64-linux") ''
-+      ${optionalString (pkgs.stdenv.hostPlatform.system == "x86_64-linux") ''
-         if [ "$(< ''${SYSTEM_PATH:-/nix/var/nix/profiles/per-container/$INSTANCE/system}/system)" = i686-linux ]; then
-           extraFlags+=" --personality=x86"
-         fi
+       _module.args.pkgs = lib.mkIf (pkgs_ != null) (lib.mkForce pkgs_);
+     };
