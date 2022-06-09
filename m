@@ -1,40 +1,55 @@
-From: =?utf-8?q?Lo=C3=AFc_Reynier?= <loic@loicreynier.fr>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] toipe: 0.4.0 -> 0.4.1
-Date: Thu, 09 Jun 2022 09:44:06 +0000
-Message-ID: <177009.patch.4b5bf7de5945@nixpkgs.nixlore.dev>
-In-Reply-To: <177009@nixpkgs.nixlore.dev>
-References: <177009@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/modules/installer/kexec/kexec-boot.nix: move into nixos/lib, expose `kexec` nixos/release.nix
+Date: Thu, 09 Jun 2022 09:49:06 +0000
+Message-ID: <177010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177009/commits/4b5bf7de594510073180e9b0a02285ecb91090d5
-X-GitHub-Login: loicreynier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177010
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/toipe/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`nixos/modules/installer/kexec/kexec-boot.nix` doesn't contain any
+custom NixOS config, other than importing `netboot-minimal.nix`.
 
-diff --git a/pkgs/applications/misc/toipe/default.nix b/pkgs/applications/misc/toipe/default.nix
-index ca842ff6db00..1b41f9ae53e9 100644
---- a/pkgs/applications/misc/toipe/default.nix
-+++ b/pkgs/applications/misc/toipe/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "toipe";
--  version = "0.4.0";
-+  version = "0.4.1";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-lAvFCvNm55SjRmrhIkMBiM0nSlAG+jUEKLlLaGs1RkY=";
-+    sha256 = "sha256-aunejitHVNIB/zIDgX3mlA1FzG7wIxlDCFdUvtuzQnc=";
-   };
- 
--  cargoSha256 = "sha256-WmWH/x69H17uHQEB0+GRUtApJnSEkoeFLLweP8NoBrk=";
-+  cargoSha256 = "sha256-Nabc2lPpsUCcWEJzL6U84UoIJ5PCtYKVyLRhjhiqhpE=";
- 
-   meta = with lib; {
-     description = "Trusty terminal typing tester";
+It's a bit annoying to use - you need to import that file into your
+system configuration, to then get an attribute pointing to the netboot
+artifacts.
+
+Move the function into nixos/lib/make-kexec.nix, so it can be used
+outside NixOS configuration context.
+
+This allows using it from nixos/release.nix, and expose a
+`kexec.$system`, like we already have `netboot.$system`.
+
+Once that's all in place, we document its usage, which now is pleasingly
+similar to creating iPXE artifacts.
+
+Continuation of https://github.com/NixOS/nixpkgs/pull/161253#issuecomment-1146865062.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177010
+base-commit: 519e07b2970ccdc1f4a458b1e02f184db1cb79a5
