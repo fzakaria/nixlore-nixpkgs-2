@@ -1,80 +1,125 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.pulumi-aws: use sourceRoot
-Date: Thu, 09 Jun 2022 18:25:49 +0000
-Message-ID: <177071.patch.ab4e0fc110eb@nixpkgs.nixlore.dev>
-In-Reply-To: <177071@nixpkgs.nixlore.dev>
-References: <177071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.nvim-lastplace: init at 2021-10-15
+Date: Thu, 09 Jun 2022 18:27:54 +0000
+Message-ID: <177064.c1151464259@nixpkgs.nixlore.dev>
+In-Reply-To: <177064@nixpkgs.nixlore.dev>
+References: <177064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177071/commits/ab4e0fc110eb4850da9eb410d0d81920641b7456
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177064#issuecomment-1151464259
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pulumi-aws/default.nix     | 31 ++++++++++---------
- 1 file changed, 17 insertions(+), 14 deletions(-)
+Result of `nixpkgs-review pr 177064` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pulumi-aws/default.nix b/pkgs/development/python-modules/pulumi-aws/default.nix
-index ce48389e9867..170a24ff70fb 100644
---- a/pkgs/development/python-modules/pulumi-aws/default.nix
-+++ b/pkgs/development/python-modules/pulumi-aws/default.nix
-@@ -1,40 +1,43 @@
--{ stdenv
--, lib
-+{ lib
-+, stdenv
- , buildPythonPackage
- , fetchFromGitHub
- , fetchpatch
--, pulumi
- , parver
-+, pulumi
-+, pythonOlder
- , semver
--, isPy27
- }:
- 
- buildPythonPackage rec {
-   pname = "pulumi-aws";
--  # version is independant of pulumi's.
-+  # Version is independant of pulumi's.
-   version = "5.7.2";
--  disabled = isPy27;
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "pulumi";
-     repo = "pulumi-aws";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-oy2TBxE9zDbRc6cSml4nwibAAEq3anWngoxj6h4sYbU=";
-+    hash = "sha256-oy2TBxE9zDbRc6cSml4nwibAAEq3anWngoxj6h4sYbU=";
-   };
- 
-+  sourceRoot = "${src.name}/sdk/python";
-+
-   propagatedBuildInputs = [
--    pulumi
-     parver
-+    pulumi
-     semver
-   ];
- 
--  postPatch = ''
--    cd sdk/python
--  '';
--
--  # checks require cloud resources
-+  # Checks require cloud resources
-   doCheck = false;
--  pythonImportsCheck = ["pulumi_aws"];
-+
-+  pythonImportsCheck = [
-+    "pulumi_aws"
-+  ];
- 
-   meta = with lib; {
-     broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
+  107 packages built:
+
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.SpaceVim
+- vimPlugins.aerial-nvim
+- vimPlugins.ale
+- vimPlugins.aurora
+- vimPlugins.barbar-nvim
+- vimPlugins.bufferline-nvim
+- vimPlugins.chad
+- vimPlugins.circles-nvim
+- vimPlugins.cmp-tabnine
+- vimPlugins.cmp-treesitter
+- vimPlugins.coc-lua
+- vimPlugins.coc-nvim
+- vimPlugins.comment-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.copilot-vim
+- vimPlugins.coq-artifacts
+- vimPlugins.coq-thirdparty
+- vimPlugins.coq_nvim
+- vimPlugins.crates-nvim
+- vimPlugins.defx-nvim
+- vimPlugins.diffview-nvim
+- vimPlugins.doki-theme-vim
+- vimPlugins.dressing-nvim
+- vimPlugins.editorconfig-nvim
+- vimPlugins.fern-vim
+- vimPlugins.flutter-tools-nvim
+- vimPlugins.friendly-snippets
+- vimPlugins.fzf-lua
+- vimPlugins.gitlinker-nvim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.glow-nvim
+- vimPlugins.gruvbox-nvim
+- vimPlugins.hop-nvim
+- vimPlugins.impatient-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.lexima-vim
+- vimPlugins.lir-nvim
+- vimPlugins.ncm2
+- vimPlugins.ncm2-jedi
+- vimPlugins.ncm2-ultisnips
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neovim-ayu
+- vimPlugins.nightfox-nvim
+- vimPlugins.null-ls-nvim
+- vimPlugins.nvim-autopairs
+- vimPlugins.nvim-bqf
+- vimPlugins.nvim-cmp
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-dap-ui
+- vimPlugins.nvim-fzf
+- vimPlugins.nvim-gps
+- vimPlugins.nvim-lastplace
+- vimPlugins.nvim-lightbulb
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-notify
+- vimPlugins.nvim-scrollview
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-context
+- vimPlugins.nvim-yarp
+- vimPlugins.octo-nvim
+- vimPlugins.onedark-nvim
+- vimPlugins.orgmode
+- vimPlugins.papercolor-theme
+- vimPlugins.plenary-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.sqlite-lua
+- vimPlugins.srcery-vim
+- vimPlugins.tagbar
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.toggleterm-nvim
+- vimPlugins.ultisnips
+- vimPlugins.vifm-vim
+- vimPlugins.vim-airline
+- vimPlugins.vim-autoformat
+- vimPlugins.vim-clap
+- vimPlugins.vim-colorschemes
+- vimPlugins.vim-flutter
+- vimPlugins.vim-fugitive
+- vimPlugins.vim-go
+- vimPlugins.vim-graphql
+- vimPlugins.vim-javacomplete2
+- vimPlugins.vim-markbar
+- vimPlugins.vim-merginal
+- vimPlugins.vim-move
+- vimPlugins.vim-rails
+- vimPlugins.vim-test
+- vimPlugins.vim-vp4
+- vimPlugins.vim-which-key
+- vimPlugins.vimtex
+- vimPlugins.yats-vim
+- vimPlugins.zephyr-nvim
