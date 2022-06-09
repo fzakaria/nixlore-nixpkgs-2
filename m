@@ -1,41 +1,49 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_upower:_0.99.17_=E2=86=92_0.99.19?=
-Date: Thu, 09 Jun 2022 13:28:00 +0000
-Message-ID: <177033@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_upower:_0.99.17_=E2=86=92_0.99.19?=
+Date: Thu, 09 Jun 2022 13:28:01 +0000
+Message-ID: <177033.patch.1cc2026421f1@nixpkgs.nixlore.dev>
+In-Reply-To: <177033@nixpkgs.nixlore.dev>
+References: <177033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177033/commits/1cc2026421f1d31079bc94bb1cce16fdc4bb032c
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 https://gitlab.freedesktop.org/upower/upower/-/blob/v0.99.19/NEWS
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177033
-base-commit: dcaa5dca4f37d777afaa3b3ff55823d909d3b6cf
+ pkgs/os-specific/linux/upower/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/upower/default.nix b/pkgs/os-specific/linux/upower/default.nix
+index f083184a1145..2111ce0a4e5c 100644
+--- a/pkgs/os-specific/linux/upower/default.nix
++++ b/pkgs/os-specific/linux/upower/default.nix
+@@ -23,7 +23,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "upower";
+-  version = "0.99.17";
++  version = "0.99.19";
+ 
+   outputs = [ "out" "dev" ]
+     ++ lib.optionals withDocs [ "devdoc" ];
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+     owner = "upower";
+     repo = "upower";
+     rev = "v${version}";
+-    sha256 = "xvvqzGxgkuGcvnO12jnLURNJUoSlnMw2g/mnII+i6Bs=";
++    sha256 = "gpLsBh4jgiDO8bxic2BTFhjIwc2q/tuAIxykTHqK6UM=";
+   };
+ 
+   strictDeps = true;
+@@ -74,6 +74,7 @@ stdenv.mkDerivation rec {
+     "-Dos_backend=linux"
+     "-Dsystemdsystemunitdir=${placeholder "out"}/etc/systemd/system"
+     "-Dudevrulesdir=${placeholder "out"}/lib/udev/rules.d"
++    "-Dudevhwdbdir=${placeholder "out"}/lib/udev/hwdb.d"
+     "-Dintrospection=${if (stdenv.buildPlatform == stdenv.hostPlatform) then "auto" else "disabled"}"
+     "-Dgtk-doc=${lib.boolToString withDocs}"
+   ];
