@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eww: 0.2.0 -> 0.3.0
-Date: Thu, 09 Jun 2022 18:28:25 +0000
-Message-ID: <176776.merged.1654799305@nixpkgs.nixlore.dev>
-In-Reply-To: <176776@nixpkgs.nixlore.dev>
-References: <176776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] apple_sdk_11_0: make available for use on x86_64-darwin
+Date: Thu, 09 Jun 2022 18:28:56 +0000
+Message-ID: <176661.c1151465110@nixpkgs.nixlore.dev>
+In-Reply-To: <176661@nixpkgs.nixlore.dev>
+References: <176661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176776
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176661#issuecomment-1151465110
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f9c6212557c2fb6f3c55689468df1b15963d066.
+We're not bumping that far. And I'm not entirely sure we even should keep up with Apple's support schedule. That leaves a lot of hardware out there without access to Nixpkgs and no tangible advantage for users on more recent systems.
+
+The current idea is to keep the default SDK recent-ish (emphasis on the ish) and provide ways to build with newer SDKs only for packages that really need it.
