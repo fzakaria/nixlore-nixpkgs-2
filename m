@@ -1,31 +1,31 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: loslesscut-bin crashes at startup
-Date: Thu, 09 Jun 2022 14:10:24 +0000
-Message-ID: <176962.c1151170396@nixpkgs.nixlore.dev>
-In-Reply-To: <176962@nixpkgs.nixlore.dev>
-References: <176962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfrankenstein: init at 0.9.1
+Date: Thu, 09 Jun 2022 14:11:03 +0000
+Message-ID: <177031.rc893556207@nixpkgs.nixlore.dev>
+In-Reply-To: <177031.patch.ff0abe086656@nixpkgs.nixlore.dev>
+References: <177031@nixpkgs.nixlore.dev> <177031.patch.ff0abe086656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176962#issuecomment-1151170396
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177031#discussion_r893556207
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wamserma Thank you for reminding!
+> diff --git a/pkgs/applications/office/pdfrankenstein/default.nix b/pkgs/applications/office/pdfrankenstein/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +        poppler_utils
+> +        qpdf
+> +      ]}
+> +  '';
+> +
+> +
+> +  meta = with lib; {
+> +    description = "GUI tool that intends to fill the gap on Linux where a good capable PDF annotator like Adobe Acrobat does not exist.";
 
-After a quick test, `losslesscut-bin` 3.43.0 does run out-of-the-box on my machine
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.111, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.5.0pre20211206_d1aaa7e`
- - nixpkgs: `/nix/store/3g25cg20m43hvsy17d7nz0jxwk79a77w-source`
+```suggestion
+    description = "A capable GUI PDF annotator";
 ```
 
-Does it crash because the user namespaces is unavailable?
-
-Does the same problem happen to `caprine`, it is another electron app packaged the same way. Does it happen to `chromium` itself?
+The long string can maybe go into `longDescription`
