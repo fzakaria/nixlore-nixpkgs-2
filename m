@@ -1,45 +1,42 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: syntax error, unexpected '=', expecting ')' in system.replaceRuntimeDependencies
-Date: Thu, 09 Jun 2022 22:31:44 +0000
-Message-ID: <177103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dart: 2.17.0 -> 2.17.3
+Date: Thu, 09 Jun 2022 23:03:18 +0000
+Message-ID: <177104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177103
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177104
+X-GitHub-Login: NANASHI0X74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-```
-       at /nix/store/d3kmcclwdvpl7ag54rqj16haiqb5gnky-references.nix:508:101:
+###### Description of changes
 
-          507|   "/nix/store/1bmw5jqqhr4m1v3m400vd49szyqlng8z-libimobiledevice-1.3.0+date=2022-05-22" = [
-          508|     (builtins.storePath /nix/store/99piydkdj8jf5qjp7rsbdxjbmmgcrq6h-libimobiledevice-glue-0.pre+date=2022-05-22)
-             |                                                                                                     ^
-          509|     (builtins.storePath /nix/store/bbkyz80ngh3ckp38njiq5jwamqppfjch-libusbmuxd-2.0.2+date=2022-05-04)
-```
+Update dart from 2.17.0 to the current stable release 2.17.3 where at least 2.17.1 is also required by flutter 3.0.1.
+https://dart.dev/get-dart
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Here's my config: https://github.com/ilya-fedin/nixos-configuration
-    I got the error while upgrading to nixpkgs e0169d7a9d324afebf5679551407756c77af8930
+###### Things done
 
-### Expected behavior
-A successful system rebuild
-
-### Notify maintainers
-@shlevy
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.17.5-zen1, NixOS, 22.05 (Quokka), 22.05.20220503.cbe587c`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.9.0pre20220428_4bb111c`
- - nixpkgs: `/etc/static/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/177103
+GitHub: https://github.com/NixOS/nixpkgs/pull/177104
+base-commit: 99fcf0ee74957231ff0471228e9a59f976a0266b
