@@ -1,43 +1,41 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] mmc-utils: 2021-05-11 -> unstable-2022-04-26
-Date: Thu, 09 Jun 2022 11:25:24 +0000
-Message-ID: <177016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] mmc-utils: update homepage and src URL
+Date: Thu, 09 Jun 2022 11:25:25 +0000
+Message-ID: <177016.patch.636956626d12@nixpkgs.nixlore.dev>
+In-Reply-To: <177016@nixpkgs.nixlore.dev>
+References: <177016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177016/commits/636956626d125a787c6fb3a5e80d001f44b8f9e0
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updated the upstream to the non-personal git repo now also used by debian, as discussed in #176405.
-
-Unfortunately I'm not able to test the execution of this package beyond the help message.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+These are also used by Debian.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177016
-base-commit: 7eb78c6d040df835a754d2abed7760c4da0d5cf0
+ pkgs/os-specific/linux/mmc-utils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/mmc-utils/default.nix b/pkgs/os-specific/linux/mmc-utils/default.nix
+index 7430182e5d2e..ae13cc299eb1 100644
+--- a/pkgs/os-specific/linux/mmc-utils/default.nix
++++ b/pkgs/os-specific/linux/mmc-utils/default.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation {
+   version = "2021-05-11";
+ 
+   src = fetchgit {
+-    url = "git://git.kernel.org/pub/scm/linux/kernel/git/cjb/mmc-utils.git";
++    url = "git://git.kernel.org/pub/scm/utils/mmc/mmc-utils.git";
+     rev = "43282e80e174cc73b09b81a4d17cb3a7b4dc5cfc";
+     sha256 = "0l06ahmprqshh75pkdpagb8fgnp2bwn8q8hwp1yl3laww2ghm8i5";
+   };
+@@ -20,7 +20,7 @@ stdenv.mkDerivation {
+ 
+   meta = with lib; {
+     description = "Configure MMC storage devices from userspace";
+-    homepage = "http://git.kernel.org/cgit/linux/kernel/git/cjb/mmc-utils.git/";
++    homepage = "https://git.kernel.org/pub/scm/utils/mmc/mmc-utils.git/";
+     license = licenses.gpl2;
+     maintainers = [ maintainers.dezgeg ];
+     platforms = platforms.linux;
