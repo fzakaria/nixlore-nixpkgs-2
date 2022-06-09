@@ -1,39 +1,106 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boulder: release-2019-10-13 -> release-2022-05-31
-Date: Thu, 09 Jun 2022 23:18:25 +0000
-Message-ID: <177105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boulder: release-2019-10-13 -> release-2022-05-31
+Date: Thu, 09 Jun 2022 23:18:26 +0000
+Message-ID: <177105.patch.e9a86f48915f@nixpkgs.nixlore.dev>
+In-Reply-To: <177105@nixpkgs.nixlore.dev>
+References: <177105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177105/commits/e9a86f48915f2ea7e2709210c82946b47544a808
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177105
-base-commit: 72b1ec0a79b1fc50f6cc0694c2f0b1eb384a932e
+ pkgs/tools/admin/boulder/default.nix | 53 +++++++++++++++++++---------
+ pkgs/top-level/all-packages.nix      |  4 ++-
+ 2 files changed, 40 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/tools/admin/boulder/default.nix b/pkgs/tools/admin/boulder/default.nix
+index 706ac84afb33..6de6ae6c0202 100644
+--- a/pkgs/tools/admin/boulder/default.nix
++++ b/pkgs/tools/admin/boulder/default.nix
+@@ -1,30 +1,51 @@
+-{ buildGoPackage
+-, libtool
++{ lib
++, buildGoModule
+ , fetchFromGitHub
+-, lib
+ }:
+ 
+-buildGoPackage rec{
+-
++buildGoModule rec {
+   pname = "boulder";
+-  version = "release-2019-10-13";
+-
+-  goPackagePath = "github.com/letsencrypt/boulder";
+-
+-  buildInputs = [ libtool ];
++  version = "release-2022-05-31";
++  rev = "99dcb9a5b31be576a55e33184581c942421bc172";
+ 
+   src = fetchFromGitHub {
+     owner = "letsencrypt";
+     repo = "boulder";
+     rev = version;
+-    sha256 = "0kis23dnjja6jp192rjpv2m9m2zmzfwhs93440nxg354k6fp8jdg";
++    sha256 = "sha256-x1Vf8agwVTgSkDVEdAnG3div+MzRsMi96jKJRc2s8Ks=";
+   };
+ 
+-  meta = {
++  vendorSha256 = null;
++
++  subPackages = [ "cmd/boulder" ];
++
++  ldflags = with lib;
++    mapAttrsToList (n: v: ''"-X github.com/letsencrypt/boulder/core.Build${n}=${v}"'') {
++      ID = substring 0 8 rev;
++      Host = "nixbld@localhost";
++      Time = "Thu  1 Jan 00:00:00 UTC 1970";
++    };
++
++  postInstall = ''
++    for i in $($out/bin/boulder --list); do
++      ln -s $out/bin/boulder $out/bin/$i
++    done
++  '';
++
++  # There are no tests for cmd/boulder.
++  doCheck = false;
++
++  meta = with lib; {
+     homepage = "https://github.com/letsencrypt/boulder";
+-    description = "An ACME-based CA, written in Go";
+-    license = [ lib.licenses.mpl20 ];
+-    maintainers = [ ];
++    description = "An ACME-based certificate authority, written in Go";
++    longDescription = ''
++      This is an implementation of an ACME-based CA. The ACME protocol allows
++      the CA to automatically verify that an applicant for a certificate
++      actually controls an identifier, and allows domain holders to issue and
++      revoke certificates for their domains. Boulder is the software that runs
++      Let's Encrypt.
++    '';
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ azahi ];
+   };
+-
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 57099552868d..051f10120f22 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2047,7 +2047,9 @@ with pkgs;
+ 
+   botamusique = callPackage ../tools/audio/botamusique { };
+ 
+-  boulder = callPackage ../tools/admin/boulder { };
++  boulder = callPackage ../tools/admin/boulder {
++    buildGoModule = buildGo118Module;
++  };
+ 
+   btrfs-heatmap = callPackage ../tools/filesystems/btrfs-heatmap { };
+ 
