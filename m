@@ -1,15 +1,19 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Heroic Games Launcher Cannot see other installed protons, nor use proton
-Date: Thu, 09 Jun 2022 01:38:27 +0000
-Message-ID: <171077.c1150579165@nixpkgs.nixlore.dev>
-In-Reply-To: <171077@nixpkgs.nixlore.dev>
-References: <171077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warpd: init at 1.2.2
+Date: Thu, 09 Jun 2022 05:55:20 +0000
+Message-ID: <171304.r1000755015@nixpkgs.nixlore.dev>
+In-Reply-To: <171304@nixpkgs.nixlore.dev>
+References: <171304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171077#issuecomment-1150579165
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171304#pullrequestreview-1000755015
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately I haven't been able to test that one yet, haven't gotten the time.
+Approved.
+
+Binary is working as expected on X and man page is OK.
+
+Reviewed-by: McSinyx <McSinyx@users.noreply.github.com>
