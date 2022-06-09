@@ -1,15 +1,19 @@
-From: "jrobsonchase" <jrobsonchase@users.noreply.github.com>
+From: "RasmusRendal" <RasmusRendal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode-extensions.vadimcn.vscode-lldb fails to build
-Date: Thu, 09 Jun 2022 14:44:53 +0000
-Message-ID: <176697.c1151214059@nixpkgs.nixlore.dev>
-In-Reply-To: <176697@nixpkgs.nixlore.dev>
-References: <176697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: Build cmake packages directly from nix store
+Date: Thu, 09 Jun 2022 14:46:12 +0000
+Message-ID: <177036.c1151215705@nixpkgs.nixlore.dev>
+In-Reply-To: <177036@nixpkgs.nixlore.dev>
+References: <177036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176697#issuecomment-1151214059
-X-GitHub-Login: jrobsonchase
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177036#issuecomment-1151215705
+X-GitHub-Login: RasmusRendal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, hence "to the same effect." My point was that the version that you saw in `nix-info` is not actually the version that they were building that fails to build. If you replace that commit with one of the `-unstable` branches, you'll see the failure.
+> `$src` usually is not a directory, only when fetchers like `fetchzip` or `fetchgit` are used.
+
+Ah, makes sense. How about only setting `cmakeDir=$src` if `$src` is defined?
+
+Or maybe even just having `cmakeDir="."` in the derivations which don't use fetchers, since compiling something that hasn't been fetched even might be the exception? `rg -l '[iI]nputs = .* cmake ' | xargs grep -L 'src ='` gives an approximation, which is 47 files. Some of those look like they inherit `src` frome somewhere else.
