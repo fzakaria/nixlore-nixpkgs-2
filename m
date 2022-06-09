@@ -1,15 +1,15 @@
-From: "anti-social" <anti-social@users.noreply.github.com>
+From: "pinn3" <pinn3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Inconsistent Mosquitto ACL rules
-Date: Thu, 09 Jun 2022 14:56:31 +0000
-Message-ID: <174971.closed.1654786591@nixpkgs.nixlore.dev>
-In-Reply-To: <174971@nixpkgs.nixlore.dev>
-References: <174971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/openconnect: add autoStart option
+Date: Thu, 09 Jun 2022 17:16:19 +0000
+Message-ID: <174959.c1151392758@nixpkgs.nixlore.dev>
+In-Reply-To: <174959@nixpkgs.nixlore.dev>
+References: <174959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174971
-X-GitHub-Login: anti-social
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174959#issuecomment-1151392758
+X-GitHub-Login: pinn3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Could we get this backported to 22.05?
