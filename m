@@ -1,19 +1,15 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] sdrangel: 6.18.1 -> 6.20.3
-Date: Wed, 08 Jun 2022 20:51:23 +0000
-Message-ID: <169078.r1000443350@nixpkgs.nixlore.dev>
-In-Reply-To: <169078@nixpkgs.nixlore.dev>
-References: <169078@nixpkgs.nixlore.dev>
+Subject: Re: git 2.35.2 breaks nixos-rebuild with flake repo owned by non-root user
+Date: Thu, 09 Jun 2022 18:43:22 +0000
+Message-ID: <169193.c1151476600@nixpkgs.nixlore.dev>
+In-Reply-To: <169193@nixpkgs.nixlore.dev>
+References: <169193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169078#pullrequestreview-1000443350
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169193#issuecomment-1151476600
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Everything I tested works well.
-
-Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>
+This also affects `url = "path:/foo/bar"` type flake inputs when they're git repos.
