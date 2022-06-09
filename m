@@ -1,84 +1,79 @@
 From: =?utf-8?q?Lo=C3=AFc_Reynier?= <loic@loicreynier.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.sphinx-pytest: init at 0.0.3
-Date: Thu, 09 Jun 2022 13:07:21 +0000
-Message-ID: <177029.patch.eafcfbf6e5af@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.pytest-param-files: init at 0.3.4
+Date: Thu, 09 Jun 2022 13:07:22 +0000
+Message-ID: <177029.patch.737da0915746@nixpkgs.nixlore.dev>
 In-Reply-To: <177029@nixpkgs.nixlore.dev>
 References: <177029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177029/commits/eafcfbf6e5af2916cb5689d4927647a57ce71175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177029/commits/737da0915746fa4a297e7cd6d66e34126d190ee1
 X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinx-pytest/default.nix  | 45 +++++++++++++++++++
+ .../pytest-param-files/default.nix            | 40 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/sphinx-pytest/default.nix
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-param-files/default.nix
 
-diff --git a/pkgs/development/python-modules/sphinx-pytest/default.nix b/pkgs/development/python-modules/sphinx-pytest/default.nix
+diff --git a/pkgs/development/python-modules/pytest-param-files/default.nix b/pkgs/development/python-modules/pytest-param-files/default.nix
 new file mode 100644
-index 000000000000..c1ecb232c8b5
+index 000000000000..c2ed3da53640
 --- /dev/null
-+++ b/pkgs/development/python-modules/sphinx-pytest/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/pytest-param-files/default.nix
+@@ -0,0 +1,40 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, flit-core
 +, pytest
-+, sphinx
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sphinx-pytest";
-+  version = "0.0.3";
++  pname = "pytest-param-files";
++  version = "0.3.4";
 +
 +  src = fetchFromGitHub {
 +    owner = "chrisjsewell";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "sha256-vRHPq6BAuhn5QvHG2BGen9v6ezA3RgFVtustsNxU+n8=";
++    sha256 = "sha256-Q7wWoggJN2w2a2umQHx5TsVcugqpovBEtOKruNMZQ8A=";
 +  };
 +
 +  format = "flit";
 +
 +  nativeBuildInputs = [ flit-core ];
 +
-+  propagatedBuildInputs = [
-+    sphinx
-+  ];
-+
 +  buildInputs = [
 +    pytest
 +  ];
 +
-+  pythonImportsCheck = [ "sphinx_pytest" ];
++  pythonImportsCheck = [ "pytest_param_files" ];
 +
 +  checkInputs = [
 +    pytestCheckHook
 +  ];
 +
 +  meta = with lib; {
-+    description = "Helpful pytest fixtures for Sphinx extensions";
-+    homepage = "https://github.com/chrisjsewell/sphinx-pytest";
++    description = "Package to generate parametrized pytests from external files";
++    homepage = "https://github.com/chrisjsewell/pytest-param-files";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ loicreynier ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2e553cf8addf..b16672b35c7e 100644
+index b16672b35c7e..0a90ab56bce0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9893,6 +9893,8 @@ in {
+@@ -8324,6 +8324,8 @@ in {
  
-   sphinx-better-theme = callPackage ../development/python-modules/sphinx-better-theme { };
+   pytest-ordering = callPackage ../development/python-modules/pytest-ordering { };
  
-+  sphinx-pytest = callPackage ../development/python-modules/sphinx-pytest { };
++  pytest-param-files = callPackage ../development/python-modules/pytest-param-files { };
 +
-   sphinxcontrib-actdiag = callPackage ../development/python-modules/sphinxcontrib-actdiag { };
+   pytest-pylint = callPackage ../development/python-modules/pytest-pylint { };
  
-   sphinxcontrib-apidoc = callPackage ../development/python-modules/sphinxcontrib-apidoc { };
+   pytest-qt = callPackage ../development/python-modules/pytest-qt { };
