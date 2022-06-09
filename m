@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: Fortran: disable format hardening
-Date: Thu, 09 Jun 2022 01:32:47 +0000
-Message-ID: <174709.merged.1654738367@nixpkgs.nixlore.dev>
-In-Reply-To: <174709@nixpkgs.nixlore.dev>
-References: <174709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nimPackages cross-compilation fix
+Date: Thu, 09 Jun 2022 19:18:25 +0000
+Message-ID: <174601.rc893873306@nixpkgs.nixlore.dev>
+In-Reply-To: <174601.rc884137313@nixpkgs.nixlore.dev>
+References: <174601@nixpkgs.nixlore.dev> <174601.rc884137313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174709
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174601#discussion_r893873306
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 78028df447940506d1b7b819773795c9a3b92e70.
+> diff --git a/pkgs/top-level/nim-packages.nix b/pkgs/top-level/nim-packages.nix
+> @@ -1,12 +1,14 @@
+> [...]
+>    let callPackage = self.callPackage;
+>    in {
+>      inherit nim;
+>      nim_builder = callPackage ../development/nim-packages/nim_builder { };
+>      buildNimPackage =
+> -      callPackage ../development/nim-packages/build-nim-package { };
+> +      callPackage ../development/nim-packages/build-nim-package {
+> +        inherit (buildPackages.buildPackages.nimPackages) nim_builder;
+
+I don't think makeScopeWithSplicing is a drop-in replacement, but of course it's not documented...
