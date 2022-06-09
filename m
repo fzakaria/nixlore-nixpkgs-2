@@ -1,125 +1,94 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python310Packages.neo4j: fix name
-Date: Thu, 09 Jun 2022 09:17:18 +0000
-Message-ID: <177007.patch.eba9d69732a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python310Packages.pywerview: init at 0.4.0
+Date: Thu, 09 Jun 2022 09:17:19 +0000
+Message-ID: <177007.patch.332422d41089@nixpkgs.nixlore.dev>
 In-Reply-To: <177007@nixpkgs.nixlore.dev>
 References: <177007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177007/commits/eba9d69732a22430e0717096889d23c46a56373b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177007/commits/332422d41089a99e2833871650616ea412c219e7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/neo4j-driver/default.nix   | 39 -------------------
- .../python-modules/neo4j/default.nix          | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +-
- 3 files changed, 40 insertions(+), 40 deletions(-)
- delete mode 100644 pkgs/development/python-modules/neo4j-driver/default.nix
- create mode 100644 pkgs/development/python-modules/neo4j/default.nix
+ .../python-modules/pywerview/default.nix      | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pywerview/default.nix
 
-diff --git a/pkgs/development/python-modules/neo4j-driver/default.nix b/pkgs/development/python-modules/neo4j-driver/default.nix
-deleted file mode 100644
-index fc5b98dd448e..000000000000
---- a/pkgs/development/python-modules/neo4j-driver/default.nix
-+++ /dev/null
-@@ -1,39 +0,0 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, pythonOlder
--, pytz
--}:
--
--buildPythonPackage rec {
--  pname = "neo4j-driver";
--  version = "4.4.4";
--  format = "setuptools";
--
--  disabled = pythonOlder "3.7";
--
--  src = fetchFromGitHub {
--    owner = "neo4j";
--    repo = "neo4j-python-driver";
--    rev = version;
--    sha256 = "sha256-Sd+ZeyJCzqGsBl3rdxfKPD0gYZ49qAfiRbuXaNGpj8M=";
--  };
--
--  propagatedBuildInputs = [
--    pytz
--  ];
--
--  # Missing dependencies
--  doCheck = false;
--
--  pythonImportsCheck = [
--    "neo4j"
--  ];
--
--  meta = with lib; {
--    description = "Neo4j Bolt Driver for Python";
--    homepage = "https://github.com/neo4j/neo4j-python-driver";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ fab ];
--  };
--}
-diff --git a/pkgs/development/python-modules/neo4j/default.nix b/pkgs/development/python-modules/neo4j/default.nix
+diff --git a/pkgs/development/python-modules/pywerview/default.nix b/pkgs/development/python-modules/pywerview/default.nix
 new file mode 100644
-index 000000000000..8a0d1ce39439
+index 000000000000..9dbb19738bee
 --- /dev/null
-+++ b/pkgs/development/python-modules/neo4j/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/pywerview/default.nix
+@@ -0,0 +1,55 @@
 +{ lib
++, beautifulsoup4
 +, buildPythonPackage
 +, fetchFromGitHub
++, gssapi
++, impacket
++, ldap3
++, lxml
++, pyasn1
 +, pythonOlder
-+, pytz
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "neo4j";
-+  version = "4.4.4";
++  pname = "pywerview";
++  version = "0.4.0";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "neo4j";
-+    repo = "neo4j-python-driver";
-+    rev = version;
-+    hash = "sha256-Sd+ZeyJCzqGsBl3rdxfKPD0gYZ49qAfiRbuXaNGpj8M=";
++    owner = "the-useless-one";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-nrPhyBHW13dkXFC5YJfrkiztAxMw4KuEif0zCdjQEq0=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    pytz
++    beautifulsoup4
++    gssapi
++    impacket
++    ldap3
++    lxml
++    pyasn1
 +  ];
 +
-+  # Missing dependencies
++  # Module has no tests
 +  doCheck = false;
 +
++  postPatch = ''
++    # https://github.com/the-useless-one/pywerview/pull/51
++    substituteInPlace setup.py \
++      --replace "bs4" "beautifulsoup4"
++  '';
++
 +  pythonImportsCheck = [
-+    "neo4j"
++    "pywerview"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Neo4j Bolt Driver for Python";
-+    homepage = "https://github.com/neo4j/neo4j-python-driver";
-+    license = licenses.asl20;
++    description = "Module for PowerSploit's PowerView support";
++    homepage = "https://github.com/the-useless-one/pywerview";
++    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6c746cc814da..7cb4910213d1 100644
+index 7cb4910213d1..26fb14885d6a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5729,7 +5729,7 @@ in {
+@@ -8885,6 +8885,8 @@ in {
  
-   neo = callPackage ../development/python-modules/neo { };
+   pywemo = callPackage ../development/python-modules/pywemo { };
  
--  neo4j-driver = callPackage ../development/python-modules/neo4j-driver { };
-+  neo4j = callPackage ../development/python-modules/neo4j { };
++  pywerview = callPackage ../development/python-modules/pywerview { };
++
+   pywick = callPackage ../development/python-modules/pywick { };
  
-   nessclient = callPackage ../development/python-modules/nessclient { };
- 
+   pywilight = callPackage ../development/python-modules/pywilight { };
