@@ -1,38 +1,41 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jansson: enable shared library installation
-Date: Thu, 09 Jun 2022 17:50:55 +0000
-Message-ID: <177063.patch.938f2ce1017f@nixpkgs.nixlore.dev>
-In-Reply-To: <177063@nixpkgs.nixlore.dev>
-References: <177063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.nvim-lastplace: init at 2021-10-15
+Date: Thu, 09 Jun 2022 17:57:46 +0000
+Message-ID: <177064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177063/commits/938f2ce1017ff1fdb25abec3f22a0821618af8cb
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177064
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without shared libraries metworkmanager fails to build:
+###### Description of changes
 
-    $ nix build -f. networkmanager -L
-    ...
-    networkmanager> meson.build:269:2: ERROR: Assert failed: Unable to determine Jansson SONAME
+Updated `vimPlugins` and `chargoSha256` for `maple-bin` in `vim-clap` override. Added `nvim-lastplace`.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/jansson/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/libraries/jansson/default.nix b/pkgs/development/libraries/jansson/default.nix
-index 44d48329fad0..aafbe839bd4c 100644
---- a/pkgs/development/libraries/jansson/default.nix
-+++ b/pkgs/development/libraries/jansson/default.nix
-@@ -13,6 +13,10 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ];
- 
-+  # networkmanager relies on libjansson.so:
-+  #   https://github.com/NixOS/nixpkgs/pull/176302#issuecomment-1150239453
-+  cmakeFlags = [ "-DJANSSON_BUILD_SHARED_LIBS=ON" ];
-+
-   meta = with lib; {
-     homepage = "https://github.com/akheron/jansson";
-     description = "C library for encoding, decoding and manipulating JSON data";
+GitHub: https://github.com/NixOS/nixpkgs/pull/177064
+base-commit: fdf46783c776c84389e7ee46193e5a18adc119f6
