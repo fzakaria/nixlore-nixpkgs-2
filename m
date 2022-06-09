@@ -1,15 +1,20 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jansson: 2.13.1 -> 2.14
-Date: Thu, 09 Jun 2022 17:51:08 +0000
-Message-ID: <176302.c1151426195@nixpkgs.nixlore.dev>
-In-Reply-To: <176302@nixpkgs.nixlore.dev>
-References: <176302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-ffmpeg: 4.4.1-4 -> 5.0.1-5
+Date: Thu, 09 Jun 2022 18:12:06 +0000
+Message-ID: <176426.c1151444950@nixpkgs.nixlore.dev>
+In-Reply-To: <176426@nixpkgs.nixlore.dev>
+References: <176426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176302#issuecomment-1151426195
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176426#issuecomment-1151444950
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed fix as https://github.com/NixOS/nixpkgs/pull/177063
+Result of `nixpkgs-review pr 176426` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- jellyfin
+- jellyfin-ffmpeg
