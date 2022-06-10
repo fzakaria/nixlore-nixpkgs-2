@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.azure-mgmt-containerservice: 19.1.0 -> 20.0.0
-Date: Fri, 10 Jun 2022 17:34:17 +0000
-Message-ID: <177159.merged.1654882457@nixpkgs.nixlore.dev>
-In-Reply-To: <177159@nixpkgs.nixlore.dev>
-References: <177159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] nixVersions.unstable: pre20220530 -> pre20220610
+Date: Fri, 10 Jun 2022 17:34:52 +0000
+Message-ID: <177195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177159
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177195
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b42499e6d851965e3e08f616e5d46f5abb062abb.
+Bot-based backport to `release-22.05`, triggered by a label in #177184.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177195
+base-commit: 2739a9c64ea12b34bd4c30e80cbcafc08393710f
