@@ -1,93 +1,41 @@
-From: "Benjamin Asbach" <asbachb@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oraclejdk14: Removed as it's end of life since 09/2020
-Date: Fri, 10 Jun 2022 23:49:52 +0000
-Message-ID: <177232.patch.1b18f0e3758a@nixpkgs.nixlore.dev>
-In-Reply-To: <177232@nixpkgs.nixlore.dev>
-References: <177232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vault: 1.10.3 -> 1.10.4, vault-bin: 1.10.3 -> 1.10.4
+Date: Fri, 10 Jun 2022 23:53:14 +0000
+Message-ID: <177233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177232/commits/1b18f0e3758a6b82d6c4b8a142cfab9a0123bd7e
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177233
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/oraclejdk/jdk14-linux.nix       | 54 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 2 files changed, 56 deletions(-)
- delete mode 100644 pkgs/development/compilers/oraclejdk/jdk14-linux.nix
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/oraclejdk/jdk14-linux.nix b/pkgs/development/compilers/oraclejdk/jdk14-linux.nix
-deleted file mode 100644
-index 6604ebbef82d..000000000000
---- a/pkgs/development/compilers/oraclejdk/jdk14-linux.nix
-+++ /dev/null
-@@ -1,54 +0,0 @@
--{ lib, stdenv
--, requireFile
--, xorg
--, zlib
--, freetype
--, alsa-lib
--, setJavaClassPath
--}:
--
--let result = stdenv.mkDerivation rec {
--  pname = "oraclejdk";
--  version = "14.0.2";
--
--  src = requireFile {
--    name = "jdk-${version}_linux-x64_bin.tar.gz";
--    url = "https://www.oracle.com/java/technologies/javase-jdk14-downloads.html";
--    sha256 = "cb811a86926cc0f529d16bec7bd2e25fb73e75125bbd1775cdb9a96998593dde";
--  };
--
--  installPhase = ''
--    mv ../$sourceRoot $out
--
--    mkdir -p $out/nix-support
--    printWords ${setJavaClassPath} > $out/nix-support/propagated-build-inputs
--
--    # Set JAVA_HOME automatically.
--    cat <<EOF >> $out/nix-support/setup-hook
--    if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
--    EOF
--  '';
--
--  postFixup = ''
--    rpath="$out/lib/jli:$out/lib/server:$out/lib:${lib.strings.makeLibraryPath [ stdenv.cc.cc zlib xorg.libX11 xorg.libXext xorg.libXtst xorg.libXi xorg.libXrender freetype alsa-lib]}"
--
--    for f in $(find $out -name "*.so") $(find $out -type f -perm -0100); do
--      patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$f" || true
--      patchelf --set-rpath   "$rpath"                                    "$f" || true
--    done
--
--    for f in $(find $out -name "*.so") $(find $out -type f -perm -0100); do
--      if ldd "$f" | fgrep 'not found'; then echo "in file $f"; fi
--    done
--  '';
--
--  passthru.jre = result;
--  passthru.home = result;
--
--  dontStrip = true; # See: https://github.com/NixOS/patchelf/issues/10
--
--  meta = with lib; {
--    license = licenses.unfree;
--    platforms = [ "x86_64-linux" ];
--  };
--}; in result
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a3f93bdfe181..129e897791f1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13265,8 +13265,6 @@ with pkgs;
- 
-   oraclejdk11 = callPackage ../development/compilers/oraclejdk/jdk11-linux.nix { };
- 
--  oraclejdk14 = callPackage ../development/compilers/oraclejdk/jdk14-linux.nix { };
--
-   jasmin = callPackage ../development/compilers/jasmin { };
- 
-   java-service-wrapper = callPackage ../tools/system/java-service-wrapper {
+https://github.com/hashicorp/vault/releases/tag/v1.10.4
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177233
+base-commit: b03082ac7986809ae792dbf1c592ecd45c513ec8
