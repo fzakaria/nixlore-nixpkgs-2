@@ -1,16 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Comment.nvim doesn't work when lazyloaded
-Date: Fri, 10 Jun 2022 00:16:25 +0000
-Message-ID: <177092.c1151738651@nixpkgs.nixlore.dev>
-In-Reply-To: <177092@nixpkgs.nixlore.dev>
-References: <177092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound: 1.14.0 -> 1.16.0
+Date: Fri, 10 Jun 2022 00:17:15 +0000
+Message-ID: <177102.c1151739045@nixpkgs.nixlore.dev>
+In-Reply-To: <177102@nixpkgs.nixlore.dev>
+References: <177102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177092#issuecomment-1151738651
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177102#issuecomment-1151739045
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1) The keymap exists on `:map`.
-2) My actual test file was a .lua file, sorry for being unclear.
+Might as well clean up meta.maintainers while you're at it.
