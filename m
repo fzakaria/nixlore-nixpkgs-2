@@ -1,32 +1,32 @@
 From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/58] idsk: stdenv -> gcc10Stdenv
-Date: Fri, 10 Jun 2022 02:27:56 +0000
-Message-ID: <177119.patch.d089be3ff44e@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/58] iqueue: stdenv -> gcc10Stdenv
+Date: Fri, 10 Jun 2022 02:27:57 +0000
+Message-ID: <177119.patch.22924a9f9666@nixpkgs.nixlore.dev>
 In-Reply-To: <177119@nixpkgs.nixlore.dev>
 References: <177119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177119/commits/d089be3ff44ef58593b7911f9ba746bc5f5f9151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177119/commits/22924a9f9666b07d216c62e6fee51270ee539e61
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0590c39ffac4a76facd3c177c16c62677017e6f7)
+(cherry picked from commit daa692e42c78791505b2cb9f04df2721be490021)
 ---
  pkgs/top-level/all-packages.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e28a3062ec69..282488274508 100644
+index 282488274508..ab7b92bfe6fa 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -34030,7 +34030,7 @@ with pkgs;
+@@ -1616,7 +1616,7 @@ with pkgs;
  
-   utsushi-networkscan = callPackage ../misc/drivers/utsushi/networkscan.nix { };
+   writefreely = callPackage ../applications/misc/writefreely { };
  
--  idsk = callPackage ../tools/filesystems/idsk { };
-+  idsk = callPackage ../tools/filesystems/idsk { stdenv = gcc10StdenvCompat; };
+-  iqueue = callPackage ../development/libraries/iqueue { };
++  iqueue = callPackage ../development/libraries/iqueue { stdenv = gcc10StdenvCompat; };
  
-   colima = callPackage ../applications/virtualization/colima { };
+   lifecycled = callPackage ../tools/misc/lifecycled { };
  
