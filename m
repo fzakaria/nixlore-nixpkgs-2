@@ -1,20 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-21.11] firefox{,-bin}-unwrapped: 101.0 -> 101.0.1
-Date: Fri, 10 Jun 2022 22:26:18 +0000
-Message-ID: <177223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] firefox-unwrapped: 101.0 -> 101.0.1
+Date: Fri, 10 Jun 2022 22:26:19 +0000
+Message-ID: <177223.patch.dd3dc15a1be6@nixpkgs.nixlore.dev>
+In-Reply-To: <177223@nixpkgs.nixlore.dev>
+References: <177223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177223/commits/dd3dc15a1be6687b3560aca88c81f77a68f8725f
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #176986.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+https://www.mozilla.org/en-US/firefox/101.0.1/releasenotes/
+(cherry picked from commit 3a852683aa3365f5628cc4435249da394dba50cd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177223
-base-commit: ca6a296d570da133fbdbf48e69eeadebb298165d
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 317087ff9ef7..32ddf86e833b 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -7,10 +7,10 @@ in
+ rec {
+   firefox = common rec {
+     pname = "firefox";
+-    version = "101.0";
++    version = "101.0.1";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "fffe7e0940c1443fcdc5b205677764cb4e04b29f33fcfafb2857d383700584f309806b81fc4989efb56cc12a3cca1ff7d451b647050c43e98777b5c952ed5d56";
++      sha512 = "435a7f6013582933e75c41e554a45beda30b5affd7d3ed7d2876026609ba7f17b2c20b507d9d0c9ce2379e335ec09b021257ba30ac55fabf02dca54b03ea70b4";
+     };
+ 
+     meta = {
