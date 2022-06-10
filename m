@@ -1,58 +1,40 @@
-From: "Astro" <astro@spaceboyz.net>
+From: "RobbieGM" <RobbieGM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] speed-dreams: 2.2.2 -> 2.2.3
-Date: Fri, 10 Jun 2022 01:24:35 +0000
-Message-ID: <177114.patch.90f443a17b6c@nixpkgs.nixlore.dev>
-In-Reply-To: <177114@nixpkgs.nixlore.dev>
-References: <177114@nixpkgs.nixlore.dev>
+Subject: ~~Blacklisted kernel modules~~ hardened kernel causes mouse to not function
+Date: Fri, 10 Jun 2022 01:26:23 +0000
+Message-ID: <177115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177114/commits/90f443a17b6c2b7eab033eef1fc558c1c23a2e77
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177115
+X-GitHub-Login: RobbieGM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/speed-dreams/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### Describe the bug
+When using the [hardened profile](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/profiles/hardened.nix), my Rosewill neon M60 mouse no longer works.
 
-diff --git a/pkgs/games/speed-dreams/default.nix b/pkgs/games/speed-dreams/default.nix
-index c0bb7b67e04b..b97e755b2753 100644
---- a/pkgs/games/speed-dreams/default.nix
-+++ b/pkgs/games/speed-dreams/default.nix
-@@ -3,7 +3,7 @@ libXext, libSM, libICE, libXi, libXt, libXrender, libXxf86vm, openscenegraph, ex
- libpng, zlib, bash, SDL2, enet, libjpeg, cmake, pkg-config, libvorbis, runtimeShell, curl }:
- 
- let
--  version = "2.2.2-r6553";
-+  version = "2.2.3-r7616";
-   shortVersion = builtins.substring 0 5 version;
- in
- stdenv.mkDerivation rec {
-@@ -12,22 +12,22 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/speed-dreams/${shortVersion}/speed-dreams-src-base-${version}.tar.xz";
--    sha256 = "1l47d2619kpfkvdwbkwr311qss6jjfwvgl5h9z2w3bwdgz0mbaij";
-+    sha256 = "sha256-GvB8SDZB9UivJSsQfMMon9N5MURdxTOwsaN4F0XQUCE=";
-   };
- 
-   cars-and-tracks = fetchurl {
-     url = "mirror://sourceforge/speed-dreams/${shortVersion}/speed-dreams-src-hq-cars-and-tracks-${version}.tar.xz";
--    sha256 = "0l8ba5pzqqcfy4inyxy2lrrhhgfs43xab7fy751xz2xqpqpfksyq";
-+    sha256 = "sha256-BuryCUvBD7rKmApCNsTkRN0UJ1q6P3sdYrSzpTqdTHc=";
-   };
- 
-   more-cars-and-tracks = fetchurl {
-     url = "mirror://sourceforge/speed-dreams/${shortVersion}/speed-dreams-src-more-hq-cars-and-tracks-${version}.tar.xz";
--    sha256 = "10w180mhhk6dw4cza6mqa0hp5qgym9lcizfwykqbgcvs01yl2yqb";
-+    sha256 = "sha256-GSCHYbJS352yAMczzss7tYSQXwLQV68rv/XkyGy+GoY=";
-   };
- 
-   wip-cars-and-tracks = fetchurl {
-     url = "mirror://sourceforge/speed-dreams/${shortVersion}/speed-dreams-src-wip-cars-and-tracks-${version}.tar.xz";
--    sha256 = "1wad9yaydaryhyi7ckyaii124h0z7kziqgcl475a5jr7ggbxc24q";
-+    sha256 = "sha256-r/IOSf+UZg2e+WIHn2QNDO6qQUhpIJvh7EF2jQ7lyyA=";
-   };
- 
-   sourceRoot = ".";
+### Steps To Reproduce
+Unfortunately reproducing this may or may not require having my exact mouse. But using the hardened profile caused it to no longer work.
+
+### Expected behavior
+The mouse should function. Obviously I don't expect you to make a substitute kernel module for the qnx ones (which were suggested to be potentially insecure), but maybe a warning in the configuration file is in order.
+
+### Additional context
+After comment-bisecting a copy of hardened.nix, I found that blacklisting the "qnx4" and/or "qnx6" module caused the issue (I didn't bother doing the last bisection.)
+
+### Notify maintainers
+
+@joachifm @emily
+
+### Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.43-hardened1, NixOS, 22.05 (Quokka), 22.05.518.7a20c208aac`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos-22.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/177115
