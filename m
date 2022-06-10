@@ -1,33 +1,17 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "pimeys" <pimeys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] php81: 8.1.6 -> 8.1.7
-Date: Fri, 10 Jun 2022 07:27:12 +0000
-Message-ID: <177136.patch.5d890c086aa2@nixpkgs.nixlore.dev>
-In-Reply-To: <177136@nixpkgs.nixlore.dev>
-References: <177136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prisma-engines: 3.14.0 -> 3.15.1
+Date: Fri, 10 Jun 2022 07:27:26 +0000
+Message-ID: <177058.c1152058021@nixpkgs.nixlore.dev>
+In-Reply-To: <177058@nixpkgs.nixlore.dev>
+References: <177058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177136/commits/5d890c086aa288a7dd93f1de87573391d2e82717
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177058#issuecomment-1152058021
+X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/php/8.1.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The engines must be there though and the flake/shell definition must have the env vars for the CLI to work, but yes that sounds feasible.
 
-diff --git a/pkgs/development/interpreters/php/8.1.nix b/pkgs/development/interpreters/php/8.1.nix
-index 72d00639b622..7c289dbb6cbd 100644
---- a/pkgs/development/interpreters/php/8.1.nix
-+++ b/pkgs/development/interpreters/php/8.1.nix
-@@ -2,8 +2,8 @@
- 
- let
-   base = callPackage ./generic.nix (_args // {
--    version = "8.1.6";
--    sha256 = "ezUzBLdAdVT3DT4QGiJqH8It7K5cTELtJwxOOJv6G2Y=";
-+    version = "8.1.7";
-+    sha256 = "uBZ1PrAFUR5pXZCUXCcJPDI2zHPbEmJlbZ+t1z6tfp0=";
-   });
- 
- in
+The only thing what I'm thinking is there might be people who want the CLI to their system.
