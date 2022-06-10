@@ -1,57 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python3Packages.selectors2: fix mapping import
-Date: Fri, 10 Jun 2022 12:19:10 +0000
-Message-ID: <177171.patch.1c701dd3689d@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python3Packages.snowflake-connector-python: relax cryptography constraint
+Date: Fri, 10 Jun 2022 12:19:11 +0000
+Message-ID: <177171.patch.323bc125fe3d@nixpkgs.nixlore.dev>
 In-Reply-To: <177171@nixpkgs.nixlore.dev>
 References: <177171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171/commits/1c701dd3689de71189e3afddefaa849081d289ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171/commits/323bc125fe3d07b4aa6e816f5426a7d0427dc40d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The library is otherwise unmaintained and should be removed once
-something larger comes up.
 ---
- .../python-modules/selectors2/default.nix          |  4 ++++
- .../python-modules/selectors2/mapping-import.patch | 14 ++++++++++++++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/development/python-modules/selectors2/mapping-import.patch
+ .../python-modules/snowflake-connector-python/default.nix      | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/selectors2/default.nix b/pkgs/development/python-modules/selectors2/default.nix
-index 3f594c5a59fb..dc108502ce9c 100644
---- a/pkgs/development/python-modules/selectors2/default.nix
-+++ b/pkgs/development/python-modules/selectors2/default.nix
-@@ -10,6 +10,10 @@ buildPythonPackage rec {
-     sha256 = "1f1bbaac203a23fbc851dc1b5a6e92c50698cc8cefa5873eb5b89eef53d1d82b";
-   };
+diff --git a/pkgs/development/python-modules/snowflake-connector-python/default.nix b/pkgs/development/python-modules/snowflake-connector-python/default.nix
+index 5077bbd2d175..06474e645e47 100644
+--- a/pkgs/development/python-modules/snowflake-connector-python/default.nix
++++ b/pkgs/development/python-modules/snowflake-connector-python/default.nix
+@@ -45,7 +45,8 @@ buildPythonPackage rec {
  
-+  patches = [
-+    ./mapping-import.patch
-+  ];
-+
-   checkInputs = [ nose psutil mock ];
+   postPatch = ''
+     substituteInPlace setup.cfg \
+-      --replace "pyOpenSSL>=16.2.0,<23.0.0" "pyOpenSSL"
++      --replace "pyOpenSSL>=16.2.0,<23.0.0" "pyOpenSSL" \
++      --replace "cryptography>=3.1.0,<37.0.0" "cryptography"
+   '';
  
-   checkPhase = ''
-diff --git a/pkgs/development/python-modules/selectors2/mapping-import.patch b/pkgs/development/python-modules/selectors2/mapping-import.patch
-new file mode 100644
-index 000000000000..64f74a5ce29b
---- /dev/null
-+++ b/pkgs/development/python-modules/selectors2/mapping-import.patch
-@@ -0,0 +1,14 @@
-+diff --git a/selectors2.py b/selectors2.py
-+index 1625a30..c4a1231 100644
-+--- a/selectors2.py
-++++ b/selectors2.py
-+@@ -22,7 +22,8 @@
-+ # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-+ # SOFTWARE.
-+ 
-+-from collections import namedtuple, Mapping
-++from collections import namedtuple
-++from collections.abc import Mapping
-+ import errno
-+ import math
-+ import platform
+   # Tests require encrypted secrets, see
