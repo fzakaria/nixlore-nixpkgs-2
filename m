@@ -1,32 +1,32 @@
 From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/58] jigdo: stdenv -> gcc10Stdenv
-Date: Fri, 10 Jun 2022 02:27:59 +0000
-Message-ID: <177119.patch.753f6b396d6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/58] libdynd: stdenv -> gcc10Stdenv
+Date: Fri, 10 Jun 2022 02:28:00 +0000
+Message-ID: <177119.patch.5aa020b0f576@nixpkgs.nixlore.dev>
 In-Reply-To: <177119@nixpkgs.nixlore.dev>
 References: <177119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177119/commits/753f6b396d6c0ba2daf80a3ccd1eb5ca4ed39688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177119/commits/5aa020b0f576f5ff1bb2e828c799aca4b70a0604
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 872f42247b166b06bc163ab113fff475cf48e44a)
+(cherry picked from commit 14a2dec50d54bcd6db2c346098e5e2d7d94d5912)
 ---
  pkgs/top-level/all-packages.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9e57e1c45d44..17886fc6a908 100644
+index 17886fc6a908..4832cec81e73 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -27441,7 +27441,7 @@ with pkgs;
+@@ -21237,7 +21237,7 @@ with pkgs;
  
-   jgmenu = callPackage ../applications/misc/jgmenu { };
+   zlib-ng = callPackage ../development/libraries/zlib-ng { };
  
--  jigdo = callPackage ../applications/misc/jigdo { };
-+  jigdo = callPackage ../applications/misc/jigdo { stdenv = gcc10StdenvCompat; };
+-  libdynd = callPackage ../development/libraries/libdynd { };
++  libdynd = callPackage ../development/libraries/libdynd { stdenv = gcc10StdenvCompat; };
  
-   jitsi = callPackage ../applications/networking/instant-messengers/jitsi { };
+   zlog = callPackage ../development/libraries/zlog { };
  
