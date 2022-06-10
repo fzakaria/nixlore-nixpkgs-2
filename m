@@ -1,17 +1,18 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.timetagger: 22.4.2 -> 22.6.2
-Date: Fri, 10 Jun 2022 16:41:46 +0000
-Message-ID: <177190.c1152546088@nixpkgs.nixlore.dev>
-In-Reply-To: <177190@nixpkgs.nixlore.dev>
-References: <177190@nixpkgs.nixlore.dev>
+Subject: .desktop files for kenta cho (ABA) games
+Date: Fri, 10 Jun 2022 16:43:11 +0000
+Message-ID: <177193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177190#issuecomment-1152546088
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177193
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am on vacation, someone else feel free to ack this.
--- 
-Sent from mobile
+They all are graphical games and they all lack desktop files.
+
+From https://github.com/NixOS/nixpkgs/pull/173894#issuecomment-1152404977
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/177193
