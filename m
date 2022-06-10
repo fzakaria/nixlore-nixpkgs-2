@@ -1,35 +1,32 @@
 From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/58] mitscheme: stdenv -> gcc10Stdenv
-Date: Fri, 10 Jun 2022 02:28:04 +0000
-Message-ID: <177119.patch.c5fc385bfacc@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/58] mkcue: stdenv -> gcc10Stdenv
+Date: Fri, 10 Jun 2022 02:28:05 +0000
+Message-ID: <177119.patch.2223fa4343aa@nixpkgs.nixlore.dev>
 In-Reply-To: <177119@nixpkgs.nixlore.dev>
 References: <177119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177119/commits/c5fc385bfacc4ec76552e8b68e9eb1140174382b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177119/commits/2223fa4343aae36854c69b0598aca84b432163a9
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7976cdf59e6ab91cbab01c8c560847ff19e3772d)
+(cherry picked from commit 33851c466f24548a12d90759fcbc3ab7138c4eb6)
 ---
- pkgs/top-level/all-packages.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f8cacdb203b8..c22413a99b02 100644
+index c22413a99b02..718140e10a15 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13478,9 +13478,8 @@ with pkgs;
+@@ -8342,7 +8342,7 @@ with pkgs;
  
-   mint = callPackage ../development/compilers/mint { };
+   mkclean = callPackage ../applications/video/mkclean {};
  
--  mitscheme = callPackage ../development/compilers/mit-scheme {
--    texLive = texlive.combine { inherit (texlive) scheme-small epsf texinfo; };
--  };
-+  mitscheme = callPackage ../development/compilers/mit-scheme
-+    { stdenv = gcc10StdenvCompat; texLive = texlive.combine { inherit (texlive) scheme-small epsf texinfo; }; };
+-  mkcue = callPackage ../tools/cd-dvd/mkcue { };
++  mkcue = callPackage ../tools/cd-dvd/mkcue { stdenv = gcc10StdenvCompat; };
  
-   mitschemeX11 = mitscheme.override {
-     enableX11 = true;
+   mkp224o = callPackage ../tools/security/mkp224o { };
+ 
