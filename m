@@ -1,51 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pantheon.elementary-videos: 2.8.3 -> 2.8.4
-Date: Fri, 10 Jun 2022 11:15:02 +0000
-Message-ID: <177161.patch.89f6d209ad36@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pantheon.elementary-notifications: 6.0.1 -> 6.0.2
+Date: Fri, 10 Jun 2022 11:15:03 +0000
+Message-ID: <177161.patch.9bb49b913ef3@nixpkgs.nixlore.dev>
 In-Reply-To: <177161@nixpkgs.nixlore.dev>
 References: <177161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177161/commits/89f6d209ad3648ab21272edc0ce23666cef47814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177161/commits/9bb49b913ef3d25eae3ab0912e55ef6edafb5254
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 22e8068097cf022d8f2d212d3f8b2a7ebfb6c035)
+(cherry picked from commit 6667e3670fcbdc5f4c8a5b29601f48035f922e67)
 ---
- pkgs/desktops/pantheon/apps/elementary-videos/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .../pantheon/services/elementary-notifications/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-videos/default.nix b/pkgs/desktops/pantheon/apps/elementary-videos/default.nix
-index d4c03a076579..9059338da479 100644
---- a/pkgs/desktops/pantheon/apps/elementary-videos/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-videos/default.nix
-@@ -7,7 +7,6 @@
- , ninja
- , vala
- , python3
--, desktop-file-utils
- , gtk3
- , granite
- , libgee
-@@ -20,17 +19,16 @@
+diff --git a/pkgs/desktops/pantheon/services/elementary-notifications/default.nix b/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
+index 4cea8b0894d2..afde58c5f509 100644
+--- a/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
++++ b/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
+@@ -17,13 +17,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-videos";
--  version = "2.8.3";
-+  version = "2.8.4";
+   pname = "elementary-notifications";
+-  version = "6.0.1";
++  version = "6.0.2";
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = "videos";
+     repo = "notifications";
      rev = version;
--    sha256 = "sha256-3V8iDy68ngdFTJxAGimuGi4vPru32pHYevThA0RwNpE=";
-+    sha256 = "sha256-IUIY/WgGPVRYk9O+ZocopoBF7TlLnTtScNwO6gDCALw=";
+-    sha256 = "sha256-AEcZVQPAQLa202/Yvq0GihY8BfMEH46iXeQ5u3QvuXg=";
++    sha256 = "sha256-kM//T3P8gMGnCMDJ1caQQGgD6HBOQo0wp2wZGMUUPuU=";
    };
  
    nativeBuildInputs = [
--    desktop-file-utils
-     meson
-     ninja
-     pkg-config
