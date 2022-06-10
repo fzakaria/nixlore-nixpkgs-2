@@ -1,52 +1,52 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/19] zdoom: use SRI hash format
-Date: Fri, 10 Jun 2022 02:20:28 +0000
-Message-ID: <177118.patch.ce51fe80f8e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/19] zoom: use SRI hash format
+Date: Fri, 10 Jun 2022 02:20:29 +0000
+Message-ID: <177118.patch.3b224dccc330@nixpkgs.nixlore.dev>
 In-Reply-To: <177118@nixpkgs.nixlore.dev>
 References: <177118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177118/commits/ce51fe80f8e91b1dec219d21f3184cfad30087cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177118/commits/3b224dccc3306043d1f7ee4dc1229a95e464d665
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/zdoom/zdbsp.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/games/zoom/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/zdoom/zdbsp.nix b/pkgs/games/zdoom/zdbsp.nix
-index e688b908e126..d18eb144292f 100644
---- a/pkgs/games/zdoom/zdbsp.nix
-+++ b/pkgs/games/zdoom/zdbsp.nix
-@@ -1,4 +1,9 @@
--{ lib, stdenv, fetchzip, cmake, zlib }:
+diff --git a/pkgs/games/zoom/default.nix b/pkgs/games/zoom/default.nix
+index 02cfc28ebeef..e281caee72a2 100644
+--- a/pkgs/games/zoom/default.nix
++++ b/pkgs/games/zoom/default.nix
+@@ -1,4 +1,11 @@
+-{ lib, stdenv, fetchurl, perl, expat, xlibsWrapper, freetype }:
 +{ lib
 +, stdenv
-+, fetchzip
-+, cmake
-+, zlib
++, fetchurl
++, perl
++, expat
++, xlibsWrapper
++, freetype
 +}:
  
- stdenv.mkDerivation rec {
-   pname = "zdbsp";
-@@ -6,7 +11,7 @@ stdenv.mkDerivation rec {
+ # !!! assert freetype == xorg.freetype
  
-   src = fetchzip {
-     url = "https://zdoom.org/files/utils/zdbsp/zdbsp-${version}-src.zip";
--    sha256 = "1j6k0appgjjj3ffbll9hy9nnbqr17szd1s66q08zrbkfqf6g8f0d";
-+    sha256 = "sha256-DTj0jMNurvwRwMbo0L4+IeNlbfIwUbqcG1LKd68C08g=";
-     stripRoot = false;
+@@ -8,7 +15,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://www.logicalshift.co.uk/unix/zoom/zoom-${version}.tar.gz";
+-    sha256 = "1g6van7f7sg3zfcz80mncnnbccyg2hnm0hq4x558vpsm0lf7z5pj";
++    hash = "sha256-8pZ/HAVV341K6QRDUC0UzzO2rGW2AvSZ++Pp445V27w=";
    };
  
-@@ -23,8 +28,8 @@ stdenv.mkDerivation rec {
-   '';
+   buildInputs = [ perl expat xlibsWrapper freetype ];
+@@ -16,6 +23,7 @@ stdenv.mkDerivation rec {
+   NIX_CFLAGS_COMPILE = "-I${freetype}/include/freetype2 -fgnu89-inline";
  
    meta = with lib; {
--    description = "ZDoom's internal node builder for DOOM maps";
-     homepage = "https://zdoom.org/wiki/ZDBSP";
-+    description = "ZDoom's internal node builder for DOOM maps";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ lassulus siraben ];
-     platforms = platforms.unix;
++    homepage = "https://www.logicalshift.co.uk/unix/zoom/";
+     description = "Player for Z-Code, TADS and HUGO stories or games";
+     longDescription = ''
+       Zoom is a player for Z-Code, TADS and HUGO stories or games. These are
