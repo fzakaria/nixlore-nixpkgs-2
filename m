@@ -1,47 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] diffoscope: 214 -> 215
-Date: Fri, 10 Jun 2022 12:19:13 +0000
-Message-ID: <177171.patch.ae784e7d3ed2@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] python3Packages.hyperion-py: fix python3.10 support
+Date: Fri, 10 Jun 2022 12:19:14 +0000
+Message-ID: <177171.patch.61d056d212b2@nixpkgs.nixlore.dev>
 In-Reply-To: <177171@nixpkgs.nixlore.dev>
 References: <177171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171/commits/ae784e7d3ed26a4649723aa431317bd3923a8f40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171/commits/61d056d212b22b985e06b4212a45fb8f40afa302
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable failing test on python3.10
 ---
- pkgs/tools/misc/diffoscope/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../python-modules/hyperion-py/default.nix            | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-index add11f233880..cc227fb75bf2 100644
---- a/pkgs/tools/misc/diffoscope/default.nix
-+++ b/pkgs/tools/misc/diffoscope/default.nix
-@@ -11,11 +11,11 @@
- # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
- python3Packages.buildPythonApplication rec {
-   pname = "diffoscope";
--  version = "214";
-+  version = "215";
+diff --git a/pkgs/development/python-modules/hyperion-py/default.nix b/pkgs/development/python-modules/hyperion-py/default.nix
+index 7837deea6dba..ed57ad767b07 100644
+--- a/pkgs/development/python-modules/hyperion-py/default.nix
++++ b/pkgs/development/python-modules/hyperion-py/default.nix
+@@ -2,6 +2,7 @@
+ , aiohttp
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , pytestCheckHook
+ , pythonOlder
+ , pythonAtLeast
+@@ -13,7 +14,7 @@
+ buildPythonPackage rec {
+   pname = "hyperion-py";
+   version = "0.7.5";
+-  disabled = pythonOlder "3.8" || pythonAtLeast "3.10";
++  disabled = pythonOlder "3.8";
+   format = "pyproject";
  
-   src = fetchurl {
-     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
--    sha256 = "sha256-ap+U9b+pCfQ2UwqQDTx0mQ0nvXJsl4D89Q/Ecl7w+8c=";
-+    sha256 = "sha256-OiAuR4uY9m6322d93JMFFQrXMLv6XD3D24j7K7BRl10=";
+   src = fetchFromGitHub {
+@@ -23,6 +24,14 @@ buildPythonPackage rec {
+     sha256 = "sha256-arcnpCQsRuiWCrAz/t4TCjTe8DRDtRuzYp8k7nnjGDk=";
    };
  
-   outputs = [ "out" "man" ];
-@@ -77,6 +77,9 @@ python3Packages.buildPythonApplication rec {
-     # fails because it fails to determine llvm version
-     "test_item3_deflate_llvm_bitcode"
- 
-+    # OSError: [Errno 84] Invalid or incomplete multibyte or wide character: b'/build/pytest-of-nixbld/pytest-0/\xf0(\x8c('
-+    "test_non_unicode_filename"
++  patches = [
++    (fetchpatch {
++      # python3.10 compat: Drop loop kwarg in asyncio.sleep call
++      url = "https://github.com/dermotduffy/hyperion-py/commit/f02af52fcce17888984c99bfc03935e372011394.patch";
++      hash = "sha256-4nfsQVxd77VV9INwNxTyFRDlAjwdTYqfSGuF487hFCs=";
++    })
++  ];
 +
-     # disable formatting tests because they can break on black updates
-     "test_code_is_black_clean"
-   ] ++ lib.optionals stdenv.isDarwin [
+   nativeBuildInputs = [
+     poetry-core
+   ];
