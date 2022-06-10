@@ -1,15 +1,15 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "therishidesai" <therishidesai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pywlroots: 0.15.15 -> 0.15.17
-Date: Fri, 10 Jun 2022 20:22:57 +0000
-Message-ID: <176576.closed.1654892577@nixpkgs.nixlore.dev>
-In-Reply-To: <176576@nixpkgs.nixlore.dev>
-References: <176576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/luksroot: add tryEmptyPassphrase option
+Date: Fri, 10 Jun 2022 20:26:27 +0000
+Message-ID: <176828.c1152712670@nixpkgs.nixlore.dev>
+In-Reply-To: <176828@nixpkgs.nixlore.dev>
+References: <176828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176576
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176828#issuecomment-1152712670
+X-GitHub-Login: therishidesai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+CC: @peterwilli @ck3d
