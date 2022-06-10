@@ -1,19 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/modules/installer/kexec/kexec-boot.nix: move into nixos/lib, expose `kexec` nixos/release.nix
-Date: Fri, 10 Jun 2022 10:56:29 +0000
-Message-ID: <177010.c1152238182@nixpkgs.nixlore.dev>
-In-Reply-To: <177010@nixpkgs.nixlore.dev>
-References: <177010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dt-shell-color-scripts: init at unstable-2022-02-22
+Date: Fri, 10 Jun 2022 10:58:20 +0000
+Message-ID: <176756.rc894405334@nixpkgs.nixlore.dev>
+In-Reply-To: <176756.patch.2ba52d316c66@nixpkgs.nixlore.dev>
+References: <176756@nixpkgs.nixlore.dev> <176756.patch.2ba52d316c66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177010#issuecomment-1152238182
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176756#discussion_r894405334
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks ok.
+> diff --git a/pkgs/tools/misc/dt-shell-color-scripts/default.nix b/pkgs/tools/misc/dt-shell-color-scripts/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +, fetchFromGitLab
+> +, runtimeShell
+> +, bash
+> +, makeWrapper
+> +}:
+> +
+> +stdenv.mkDerivation {
+> +    pname = "dt-shell-color-scripts";
 
-> rename
-
-We could rename `system.build.netbootRamdisk` to `system.build.wholeOSRamdisk` and extract its dependencies into a similarly named module.
+indentations are just two spaces, not four.
