@@ -1,34 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] cantoolz: fix python3.10 support
-Date: Fri, 10 Jun 2022 12:19:23 +0000
-Message-ID: <177171.patch.852ef21b34da@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] i3a: relax python version constraint
+Date: Fri, 10 Jun 2022 12:19:24 +0000
+Message-ID: <177171.patch.9641ef024d6f@nixpkgs.nixlore.dev>
 In-Reply-To: <177171@nixpkgs.nixlore.dev>
 References: <177171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171/commits/852ef21b34da1c745aa78a18b36eba2c7547963a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171/commits/9641ef024d6ff2cf4af13bff9884b6e7026ac53d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/cantoolz/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/misc/i3a/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/tools/networking/cantoolz/default.nix b/pkgs/tools/networking/cantoolz/default.nix
-index b31dc21b7a32..ca0d05131ca7 100644
---- a/pkgs/tools/networking/cantoolz/default.nix
-+++ b/pkgs/tools/networking/cantoolz/default.nix
-@@ -16,6 +16,11 @@ python3.pkgs.buildPythonApplication rec {
+diff --git a/pkgs/misc/i3a/default.nix b/pkgs/misc/i3a/default.nix
+index 36f58c16cc2d..3171289bcac7 100644
+--- a/pkgs/misc/i3a/default.nix
++++ b/pkgs/misc/i3a/default.nix
+@@ -9,9 +9,17 @@ python3Packages.buildPythonApplication rec {
+     hash = "sha256-2k1HYtgJ76qXLvX6RmOSKtMMg+K722n8U9YmBANvQvE=";
    };
  
-   patches = [
-+    (fetchpatch {
-+      # Import Iterable from collections.abc
-+      url = "https://github.com/CANToolz/CANToolz/commit/9e818946716a744b3c7356f248e24ea650791d1f.patch";
-+      hash = "sha256-BTQ0Io2RF8WpWlLoYfBj8IhL92FRR8ustGClt28/R8c=";
-+    })
-     (fetchpatch {
-       # Replace time.clock() which was removed, https://github.com/CANToolz/CANToolz/pull/30
-       url = "https://github.com/CANToolz/CANToolz/pull/30/commits/d75574523d3b273c40fb714532c4de27f9e6dd3e.patch";
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "python_requires='>=3.7,<3.10'," "python_requires='>=3.7',"
++  '';
++
+   nativeBuildInputs = [ python3Packages.setuptools-scm ];
++
+   propagatedBuildInputs = [ python3Packages.i3ipc ];
+ 
++  doCheck = false;
++
+   meta = with lib; {
+     homepage = "https://git.goral.net.pl/mgoral/i3a";
+     description = "A set of scripts used for automation of i3 and sway window manager layouts";
