@@ -1,27 +1,19 @@
-From: "hamburger1984" <hamburger1984@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hwatch: init at 0.3.6
-Date: Fri, 10 Jun 2022 17:32:10 +0000
-Message-ID: <177188.rc894759023@nixpkgs.nixlore.dev>
-In-Reply-To: <177188.rc894681724@nixpkgs.nixlore.dev>
-References: <177188@nixpkgs.nixlore.dev> <177188.rc894681724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.azure-mgmt-containerservice: 19.1.0 -> 20.0.0
+Date: Fri, 10 Jun 2022 17:34:08 +0000
+Message-ID: <177159.r1003125444@nixpkgs.nixlore.dev>
+In-Reply-To: <177159@nixpkgs.nixlore.dev>
+References: <177159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177188#discussion_r894759023
-X-GitHub-Login: hamburger1984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177159#pullrequestreview-1003125444
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/hwatch/default.nix b/pkgs/tools/misc/hwatch/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "blacknon";
-> +    repo = pname;
-> +    rev = "d86479f3b101be7c7b4ed0da3f008b5f2bf583fe";
-> +    sha256 = "sha256-dGntqLq+wDEsYU1HInX4g7De+WnDZcFpep/zxudlNSk=";
-> +  };
-> +
-> +  cargoPatches = [
+Approved.
 
-Definitely
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
