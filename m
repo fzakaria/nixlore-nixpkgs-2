@@ -1,19 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "reversebeginner" <reversebeginner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] assh: 2.12.2 -> 2.14.0
-Date: Fri, 10 Jun 2022 09:38:51 +0000
-Message-ID: <177155.c1152173557@nixpkgs.nixlore.dev>
-In-Reply-To: <177155@nixpkgs.nixlore.dev>
-References: <177155@nixpkgs.nixlore.dev>
+Subject: Enable either wpa_suplicant or networkmanager on nixos-generate-config by defauly
+Date: Fri, 10 Jun 2022 09:40:59 +0000
+Message-ID: <177156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177155#issuecomment-1152173557
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177156
+X-GitHub-Login: reversebeginner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 177155` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+When install the NixOS, I think its a nice to have the ability to only run the command `nixos-generate-config` and `nixos-install` command without touching the `configuration.nix`.
 
-  1 package built:
+I know there's a comment that point out in the `configuration.nix` to choose either `wpa_supplicant` or `networkmanager`. Most of the time when I install NixOS, i just modify `configuration.nix` only to enable them and then after rebooting, clone my nixos config from github and apply them.
 
-- assh
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/177156
