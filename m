@@ -1,59 +1,36 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python310Packages.locket: 0.2.1 -> 1.0.0
-Date: Fri, 10 Jun 2022 12:19:44 +0000
-Message-ID: <177171.patch.348353cf3616@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python310Packages.s3fs: 2022.2.0 -> 2022.5.0
+Date: Fri, 10 Jun 2022 12:19:45 +0000
+Message-ID: <177171.patch.9cf7ead18068@nixpkgs.nixlore.dev>
 In-Reply-To: <177171@nixpkgs.nixlore.dev>
 References: <177171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171/commits/348353cf3616d9b597d1a4ef7bf0b565eac44dbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171/commits/9cf7ead180687b2211c34035551008a2f14db42d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/locket/default.nix         | 21 +++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/s3fs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/locket/default.nix b/pkgs/development/python-modules/locket/default.nix
-index fd75a965c52f..e416d8dd8288 100644
---- a/pkgs/development/python-modules/locket/default.nix
-+++ b/pkgs/development/python-modules/locket/default.nix
-@@ -1,21 +1,30 @@
--{ lib, buildPythonPackage, fetchPypi, pytest }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+}:
+diff --git a/pkgs/development/python-modules/s3fs/default.nix b/pkgs/development/python-modules/s3fs/default.nix
+index 4bfe4be5e8cd..10e2c3b51608 100644
+--- a/pkgs/development/python-modules/s3fs/default.nix
++++ b/pkgs/development/python-modules/s3fs/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
-   pname = "locket";
--  version = "0.2.1";
-+  version = "1.0.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
+   pname = "s3fs";
+-  version = "2022.2.0";
++  version = "2022.5.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "3e1faba403619fe201552f083f1ecbf23f550941bc51985ac6ed4d02d25056dd";
-+    hash = "sha256-XA1MBSqLu/dQ4Fao5lzNMJCG9PDxii6sMGqN+kESpjI=";
+-    sha256 = "sha256-RhHQ9+QeW8nawwCQcOCtN9qHpC9t73W0gTwG9+QEpzg=";
++    sha256 = "sha256-tAo8v6+Ay6uvDjMjMRF8ysaSkO/aw0cYT7OrYAP3BGU=";
    };
  
--  buildInputs = [ pytest ];
--
-   # weird test requirements (spur.local>=0.3.7,<0.4)
-   doCheck = false;
- 
-+  pythonImportsCheck = [
-+    "locket"
-+  ];
-+
-   meta = with lib; {
--    description = "Locket implements a lock that can be used by multiple processes provided they use the same path.";
-+    description = "Library which provides a lock that can be used by multiple processes";
-     homepage = "https://github.com/mwilliamson/locket.py";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ teh ];
+   buildInputs = [
