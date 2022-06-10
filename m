@@ -1,20 +1,57 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] chromium: 102.0.5005.61 -> 102.0.5005.115
-Date: Fri, 10 Jun 2022 20:26:27 +0000
-Message-ID: <177211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: 102.0.5005.61 -> 102.0.5005.115
+Date: Fri, 10 Jun 2022 20:26:28 +0000
+Message-ID: <177211.patch.b105122fb27b@nixpkgs.nixlore.dev>
+In-Reply-To: <177211@nixpkgs.nixlore.dev>
+References: <177211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177211/commits/b105122fb27b3ab8fbe264e6f99c4e5f94320805
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #177204.
+https://chromereleases.googleblog.com/2022/06/stable-channel-update-for-desktop.html
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+This update includes 7 security fixes.
 
+CVEs:
+CVE-2022-2007 CVE-2022-2008 CVE-2022-2010 CVE-2022-2011
+
+(cherry picked from commit 41c362c9d16c623b5b4b936832a96a34b61595be)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177211
-base-commit: 7655f0df7dc699f74247b8a67dc9bae04e48d7be
+ .../browsers/chromium/upstream-info.json           | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 5cd12fbd2826..cd575e473cdf 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -1,8 +1,8 @@
+ {
+   "stable": {
+-    "version": "102.0.5005.61",
+-    "sha256": "07vbi3gn9g4n04b2qi2hm34r122snrqaifa46yk3pyh1d79rfdqs",
+-    "sha256bin64": "100n8k3d9k5bq58irc36ig6m5m0lxggffyk4crqqqcib2anqd0zv",
++    "version": "102.0.5005.115",
++    "sha256": "1rj7vy824vn513hiivc90lnxvxyi2s0qkdmfqsdssv9v6zjl079h",
++    "sha256bin64": "0b32sscbjnvr98lk962i9k2srckv2s7fp9pifmsv5jlwndjhzm7y",
+     "deps": {
+       "gn": {
+         "version": "2022-04-14",
+@@ -12,10 +12,10 @@
+       }
+     },
+     "chromedriver": {
+-      "version": "102.0.5005.27",
+-      "sha256_linux": "1978xwj9kf8nihgakmnzgibizq6wp74qp2d2fxgrsgggjy1clmbv",
+-      "sha256_darwin": "0abnqpdm5hgirzj9g2zwkjcc7cwnnr3va4qn09g5yqndlbvi9nqd",
+-      "sha256_darwin_aarch64": "0mw7vypghnw3qdci8g11hgfwbfln471dq1mymxn4bi7691xxb6a2"
++      "version": "102.0.5005.61",
++      "sha256_linux": "0fzmvggb4jkjx8cdanarlqqava8xdf3z5wrx560x7772pgd7q02b",
++      "sha256_darwin": "1y6wq5waivrc5svlwj1svcsh0w72lp68kid52q4qwi044d0l25jg",
++      "sha256_darwin_aarch64": "03xvmix3hkzlvsv1k5yai2hvsvv60in59n3wdwxkb79fdnkpr3i3"
+     }
+   },
+   "beta": {
