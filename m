@@ -1,50 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] communi: 3.5.0 -> 3.6.0
-Date: Fri, 10 Jun 2022 23:44:24 +0000
-Message-ID: <177231.patch.4b0beae63cf8@nixpkgs.nixlore.dev>
-In-Reply-To: <177231@nixpkgs.nixlore.dev>
-References: <177231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oraclejdk14: Removed as it's end of life since 09/2020
+Date: Fri, 10 Jun 2022 23:49:51 +0000
+Message-ID: <177232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177231/commits/4b0beae63cf8de5d1a6b7484bf04f00991bf4636
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177232
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/irc/communi/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+###### Description of changes
+Removed `oraclejdk14` as it's EOL since 09/2020.
 
-diff --git a/pkgs/applications/networking/irc/communi/default.nix b/pkgs/applications/networking/irc/communi/default.nix
-index c8c36049a2a4..b9321f0797fa 100644
---- a/pkgs/applications/networking/irc/communi/default.nix
-+++ b/pkgs/applications/networking/irc/communi/default.nix
-@@ -2,13 +2,16 @@
- 
- stdenv.mkDerivation rec {
-   pname = "communi";
--  version = "3.5.0";
-+  version = "3.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "communi";
-     repo = "communi-desktop";
--    rev = "v${version}";
--    sha256 = "sha256-Ua5uXs2mEDrljvtIcdn1Kb+l5NJtRpB0AAbBz+DU+YE=";
-+    # Without https://github.com/communi/communi-desktop/pull/146 fetching fails with
-+    #     fatal: unable to connect to github.com:
-+    #     github.com[0: 140.82.112.3]: errno=Connection timed out
-+    rev = "5d813dc6e64a623cd5d78f024c8a0720a5155a28";
-+    hash = "sha256-ci91Bf0EkhlPDO+NcpnMmT/vE41i5RD2mXbRAnMB++M=";
-     fetchSubmodules = true;
-   };
- 
-@@ -53,6 +56,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/communi/communi-desktop";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ hrdinka ];
--    platforms = platforms.all;
-+    platforms = platforms.linux;
-   };
- }
+see #170825
+
+###### Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177232
+base-commit: b03082ac7986809ae792dbf1c592ecd45c513ec8
