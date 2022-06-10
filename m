@@ -1,15 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 102.0.5005.61 -> 102.0.5005.115
-Date: Fri, 10 Jun 2022 20:26:21 +0000
-Message-ID: <177204.c1152712598@nixpkgs.nixlore.dev>
-In-Reply-To: <177204@nixpkgs.nixlore.dev>
-References: <177204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] chromium: 102.0.5005.61 -> 102.0.5005.115
+Date: Fri, 10 Jun 2022 20:26:27 +0000
+Message-ID: <177211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177204#issuecomment-1152712598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177211
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #177210 for `release-21.11`.
+Bot-based backport to `release-22.05`, triggered by a label in #177204.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177211
+base-commit: 7655f0df7dc699f74247b8a67dc9bae04e48d7be
