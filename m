@@ -1,136 +1,94 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python310Packages.dask: 2022.05.0 -> 2022.05.2
-Date: Fri, 10 Jun 2022 12:19:49 +0000
-Message-ID: <177171.patch.15b67040bb14@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python310Packages.distributed: 2022.5.0 -> 2022.5.2
+Date: Fri, 10 Jun 2022 12:19:50 +0000
+Message-ID: <177171.patch.71d5ec64ffc0@nixpkgs.nixlore.dev>
 In-Reply-To: <177171@nixpkgs.nixlore.dev>
 References: <177171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171/commits/15b67040bb14c12b3e4d47efac7a2ad2885cd2c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171/commits/71d5ec64ffc00157c29ddc3deb21ecf7afc95e53
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dask/default.nix           | 49 ++++++++++++-------
- 1 file changed, 32 insertions(+), 17 deletions(-)
+ .../python-modules/distributed/default.nix    | 30 +++++++++----------
+ 1 file changed, 14 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
-index 59869efbffd8..d0662536538f 100644
---- a/pkgs/development/python-modules/dask/default.nix
-+++ b/pkgs/development/python-modules/dask/default.nix
-@@ -4,6 +4,7 @@
+diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
+index 5a0cfcab967f..426ee1107909 100644
+--- a/pkgs/development/python-modules/distributed/default.nix
++++ b/pkgs/development/python-modules/distributed/default.nix
+@@ -1,57 +1,55 @@
+ { lib
  , buildPythonPackage
+-, fetchPypi
+ , click
  , cloudpickle
- , distributed
-+, fastparquet
- , fetchFromGitHub
- , fetchpatch
- , fsspec
-@@ -12,17 +13,19 @@
- , packaging
- , pandas
- , partd
-+, pyarrow
- , pytest-rerunfailures
- , pytest-xdist
- , pytestCheckHook
- , pythonOlder
- , pyyaml
-+, scipy
+ , dask
++, fetchPypi
++, jinja2
++, locket
+ , msgpack
++, packaging
+ , psutil
++, pythonOlder
++, pyyaml
+ , sortedcontainers
+ , tblib
  , toolz
+ , tornado
++, urllib3
+ , zict
+-, pyyaml
+-, mpi4py
+-, bokeh
+-, pythonOlder
  }:
  
  buildPythonPackage rec {
-   pname = "dask";
--  version = "2022.02.1";
-+  version = "2022.05.2";
+   pname = "distributed";
+-  version = "2022.5.0";
++  version = "2022.5.2";
    format = "setuptools";
  
    disabled = pythonOlder "3.7";
-@@ -31,7 +34,7 @@ buildPythonPackage rec {
-     owner = "dask";
-     repo = pname;
-     rev = version;
--    hash = "sha256-A8ktvfpow/QKAEEt9SUnkTqYFJCrV1mgnuDIP3gdyrE=";
-+    hash = "sha256-8M70Pf61PhYnBPRhSG55eWg6gK0lxsIFKF+cRCsf0/U=";
+ 
+-  # get full repository need conftest.py to run tests
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-vI32FPtRwEaHVHjmR8AVOfX0GgCr89h+8savAJMtxQk=";
++    hash = "sha256-BEqsUfpk/Z4WsaLEMVIg0oHw5cwbBfTT03hSQm8efLY=";
    };
  
    propagatedBuildInputs = [
-@@ -41,48 +44,60 @@ buildPythonPackage rec {
-     partd
-     pyyaml
-     toolz
--    pandas
--    jinja2
 -    bokeh
--    numpy
+     click
+     cloudpickle
+     dask
+-    mpi4py
++    jinja2
++    locket
+     msgpack
++    packaging
+     psutil
+     pyyaml
+     sortedcontainers
+     tblib
+     toolz
+     tornado
++    urllib3
+     zict
    ];
  
--  doCheck = true;
-+  passthru.optional-dependencies = {
-+    array = [
-+      numpy
-+    ];
-+    dataframe = [
-+      numpy
-+      pandas
-+    ];
-+    distributed = [
-+      distributed
-+    ];
-+    diagnostics = [
-+      bokeh
-+      jinja2
-+    ];
-+  };
+-  postPatch = ''
+-    substituteInPlace requirements.txt \
+-      --replace "dask == 2022.02.0" "dask"
+-  '';
+-
+-  # when tested random tests would fail and not repeatably
++  # When tested random tests would fail and not repeatably
+   doCheck = false;
  
-   checkInputs = [
-+    fastparquet
-+    pyarrow
-     pytestCheckHook
-     pytest-rerunfailures
-     pytest-xdist
-+    scipy
-   ];
- 
-   dontUseSetuptoolsCheck = true;
- 
-   postPatch = ''
--    # versioneer hack to set version of github package
-+    # versioneer hack to set version of GitHub package
-     echo "def get_versions(): return {'dirty': False, 'error': None, 'full-revisionid': None, 'version': '${version}'}" > dask/_version.py
- 
-     substituteInPlace setup.py \
-       --replace "version=versioneer.get_version()," "version='${version}'," \
-       --replace "cmdclass=versioneer.get_cmdclass()," ""
-+
-+    substituteInPlace setup.cfg \
-+      --replace " --durations=10" "" \
-+      --replace " -v" ""
-   '';
- 
-   pytestFlagsArray = [
--    # rerun failed tests up to three times
-+    # Rerun failed tests up to three times
-     "--reruns 3"
--    # don't run tests that require network access
-+    # Don't run tests that require network access
-     "-m 'not network'"
-   ];
- 
-   disabledTests = lib.optionals stdenv.isDarwin [
--    # this test requires features of python3Packages.psutil that are
-+    # Test requires features of python3Packages.psutil that are
-     # blocked in sandboxed-builds
-     "test_auto_blocksize_csv"
--  ] ++ [
--    # A deprecation warning from newer sqlalchemy versions makes these tests
--    # to fail https://github.com/dask/dask/issues/7406
--    "test_sql"
--    # Test interrupt fails intermittently https://github.com/dask/dask/issues/2192
--    "test_interrupt"
-   ];
- 
-   __darwinAllowLocalNetworking = true;
+   pythonImportsCheck = [
