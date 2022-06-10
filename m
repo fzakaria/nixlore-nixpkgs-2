@@ -1,17 +1,15 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_hint_plan: init at 14-1.4.0
-Date: Fri, 10 Jun 2022 18:30:01 +0000
-Message-ID: <177192.c1152628451@nixpkgs.nixlore.dev>
-In-Reply-To: <177192@nixpkgs.nixlore.dev>
-References: <177192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] nixVersions.unstable: pre20220530 -> pre20220610
+Date: Fri, 10 Jun 2022 18:32:25 +0000
+Message-ID: <177195.merged.1654885945@nixpkgs.nixlore.dev>
+In-Reply-To: <177195@nixpkgs.nixlore.dev>
+References: <177195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177192#issuecomment-1152628451
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177195
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The commit message should be `postgresqlPackages.pg_hint_plan: init at 14-1.4.0`
-
-Thanks for the review, hopefully all good now!
+Merged into release-22.05 as 7655f0df7dc699f74247b8a67dc9bae04e48d7be.
