@@ -1,31 +1,59 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/19] otto-matic: use SRI hash format
-Date: Fri, 10 Jun 2022 02:20:18 +0000
-Message-ID: <177118.patch.2922710cb579@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/19] tworld2: use SRI hash format
+Date: Fri, 10 Jun 2022 02:20:19 +0000
+Message-ID: <177118.patch.233e380f3b09@nixpkgs.nixlore.dev>
 In-Reply-To: <177118@nixpkgs.nixlore.dev>
 References: <177118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177118/commits/2922710cb57981ac90f09d66791c6637bbb0e1e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177118/commits/233e380f3b09efc4fb67d80898a59e494c1b6baa
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/otto-matic/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/games/tworld2/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/games/otto-matic/default.nix b/pkgs/games/otto-matic/default.nix
-index 5dd7f98e4569..2257b50e0c8d 100644
---- a/pkgs/games/otto-matic/default.nix
-+++ b/pkgs/games/otto-matic/default.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
-     owner = "jorio";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256:1yd4clks7kr2hn69c4q1ykc92sw6axbspambm03viapr834bjz3q";
-+    sha256 = "sha256-eHy5yED5qrgHqKuqq1dXhmuR2PQBE5aMhSLPoydlpPk=";
-     fetchSubmodules = true;
+diff --git a/pkgs/games/tworld2/default.nix b/pkgs/games/tworld2/default.nix
+index 1db1dcf5f065..158d494fb32d 100644
+--- a/pkgs/games/tworld2/default.nix
++++ b/pkgs/games/tworld2/default.nix
+@@ -1,8 +1,8 @@
+ { stdenv
+ , lib
+ , fetchurl
+-, qt4
+ , SDL
++, qt4
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -11,10 +11,11 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://tw2.bitbusters.club/downloads/tworld-${version}-src.tar.gz";
+-    sha256 = "sha256:1y55v2shk2xxcds7bdwdjaq9lka31sgdp2469zqnvldchwbvcb2i";
++    hash = "sha256-USy2F4es0W3xT4aI254OQ02asJKNt3V0Y72LCbXYpfg=";
    };
  
+-  buildInputs = [ qt4 SDL ];
++  buildInputs = [ SDL qt4 ];
++
+   enableParallelBuilding = true;
+ 
+   postConfigure = ''
+@@ -36,10 +37,10 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "Tile World 2: Tile World is a reimplementation of the game Chip's Challenge";
+     homepage = "https://tw2.bitbusters.club/";
++    description = "Tile World 2: Tile World is a reimplementation of the game Chip's Challenge";
+     license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
+     maintainers = with maintainers; [ drperceptron ];
++    platforms = platforms.linux;
+   };
+ }
