@@ -1,31 +1,35 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python3Packages.cfn-flip: fix hash
-Date: Fri, 10 Jun 2022 12:19:07 +0000
-Message-ID: <177171.patch.80577b644cfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python3Packages.node_progressive: mark unconditionally as broken
+Date: Fri, 10 Jun 2022 12:19:08 +0000
+Message-ID: <177171.patch.3a5f90269a98@nixpkgs.nixlore.dev>
 In-Reply-To: <177171@nixpkgs.nixlore.dev>
 References: <177171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171/commits/80577b644cfee47ad180cdc98e92163f6e980f44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171/commits/3a5f90269a98ba782b0133314b434f4df8c1d017
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cfn-flip/default.nix | 2 +-
+ pkgs/development/python-modules/nose_progressive/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/cfn-flip/default.nix b/pkgs/development/python-modules/cfn-flip/default.nix
-index 105775a4547e..f19a6aba260f 100644
---- a/pkgs/development/python-modules/cfn-flip/default.nix
-+++ b/pkgs/development/python-modules/cfn-flip/default.nix
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "awslabs";
-     repo = "aws-cfn-template-flip";
-     rev = version;
--    hash = "sha256-1cV0mHc6+P0CbnLIMSSwNEzDB+1QzNjioH/EoIo40xU=";
-+    hash = "sha256-lfhTR3+D1FvblhQGF83AB8+I8WDPBTmo+q22ksgDgt4=";
+diff --git a/pkgs/development/python-modules/nose_progressive/default.nix b/pkgs/development/python-modules/nose_progressive/default.nix
+index a483b2b7af89..fb9a8e61bdae 100644
+--- a/pkgs/development/python-modules/nose_progressive/default.nix
++++ b/pkgs/development/python-modules/nose_progressive/default.nix
+@@ -24,11 +24,11 @@ buildPythonPackage rec {
+   doCheck = !isPy3k;
+ 
+   meta = with lib; {
+-    broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
+     homepage = "https://github.com/erikrose/nose-progressive";
+     description = "A testrunner with a progress bar and smarter tracebacks";
+     license = licenses.mit;
+     maintainers = with maintainers; [ domenkozar ];
++    broken = true; # relies on 2to3 conversion, which was removed from setuptools>=58.0
    };
  
-   propagatedBuildInputs = [
+ }
