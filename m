@@ -1,32 +1,32 @@
 From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/58] clingcon: stdenv -> gcc10Stdenv
-Date: Fri, 10 Jun 2022 02:27:41 +0000
-Message-ID: <177119.patch.7e1e22358feb@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/58] cxxtools: stdenv -> gcc10Stdenv
+Date: Fri, 10 Jun 2022 02:27:42 +0000
+Message-ID: <177119.patch.8c1830e5d52c@nixpkgs.nixlore.dev>
 In-Reply-To: <177119@nixpkgs.nixlore.dev>
 References: <177119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177119/commits/7e1e22358feb0b88e98b9ad830ec2b80b9a9178d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177119/commits/8c1830e5d52cd99afdc2fb8dcd11419167a366d8
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c6af26acfc7e15420c288dcc488a79afc816036d)
+(cherry picked from commit e46b811478874c17d6041ce70b1e7d00c5970ab4)
 ---
  pkgs/top-level/all-packages.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d988302eac2c..fc2e762cf816 100644
+index fc2e762cf816..6a3796c5e324 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2992,7 +2992,7 @@ with pkgs;
+@@ -16924,7 +16924,7 @@ with pkgs;
  
-   clingo = callPackage ../applications/science/logic/potassco/clingo.nix { };
+   cutelyst = libsForQt5.callPackage ../development/libraries/cutelyst { };
  
--  clingcon = callPackage ../applications/science/logic/potassco/clingcon.nix { };
-+  clingcon = callPackage ../applications/science/logic/potassco/clingcon.nix { stdenv = gcc10StdenvCompat; };
+-  cxxtools = callPackage ../development/libraries/cxxtools { };
++  cxxtools = callPackage ../development/libraries/cxxtools { stdenv = gcc10StdenvCompat; };
  
-   clprover = callPackage ../applications/science/logic/clprover/clprover.nix { };
+   cwiid = callPackage ../development/libraries/cwiid { };
  
