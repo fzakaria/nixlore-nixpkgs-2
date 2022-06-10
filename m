@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "loicreynier" <loicreynier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mmc-utils: 2021-05-11 -> unstable-2022-04-26
-Date: Fri, 10 Jun 2022 08:49:47 +0000
-Message-ID: <177016.merged.1654850987@nixpkgs.nixlore.dev>
-In-Reply-To: <177016@nixpkgs.nixlore.dev>
-References: <177016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.myst-parser: init at 0.18.0
+Date: Fri, 10 Jun 2022 09:01:57 +0000
+Message-ID: <177029.c1152141657@nixpkgs.nixlore.dev>
+In-Reply-To: <177029@nixpkgs.nixlore.dev>
+References: <177029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177016
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177029#issuecomment-1152141657
+X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18ad5579c4fd3dbb4dbc864a5d11ab8eeffbd6a5.
+Thanks for the review @fabaff, I commited your fixes and squashed everything in three commits.
