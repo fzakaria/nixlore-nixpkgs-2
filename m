@@ -1,27 +1,17 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyqt6: init
-Date: Fri, 10 Jun 2022 14:20:02 +0000
-Message-ID: <175510.rc894585068@nixpkgs.nixlore.dev>
-In-Reply-To: <175510.patch.be3e2c7f7713@nixpkgs.nixlore.dev>
-References: <175510@nixpkgs.nixlore.dev> <175510.patch.be3e2c7f7713@nixpkgs.nixlore.dev>
+Subject: Re: Infinite recursion encountered after updating to nixpkgs with warnUndeclaredOptions
+Date: Fri, 10 Jun 2022 16:37:32 +0000
+Message-ID: <175196.c1152542981@nixpkgs.nixlore.dev>
+In-Reply-To: <175196@nixpkgs.nixlore.dev>
+References: <175196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175510#discussion_r894585068
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175196#issuecomment-1152542981
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyqt/6.x.nix b/pkgs/development/python-modules/pyqt/6.x.nix
-> @@ -0,0 +1,158 @@
-> [...]
-> +    runHook preConfigure
-> +
-> +    export PYTHONPATH=$PYTHONPATH:${out}/lib/${python.libPrefix}/site-packages
-> +
-> +    sip-build --no-make \
-> +     --confirm-license \
-> +     --build-dir=dist \
-> +     --target-dir=${out}/lib/${python.libPrefix}/site-packages \
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-`lib/${python.libPrefix}/site-packages` == `${python.sitePackages}`
+https://discourse.nixos.org/t/21-11-22-05-upgrade-questions-thread/19386/27
