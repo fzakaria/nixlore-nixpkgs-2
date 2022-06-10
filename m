@@ -1,87 +1,39 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/17] linux/hardened/patches/5.18: init at 5.18.3-hardened1
-Date: Fri, 10 Jun 2022 21:26:26 +0000
-Message-ID: <177216.patch.a2c6e4372a49@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/17] linux/hardened/patches/5.4: 5.4.196-hardened1 -> 5.4.197-hardened1
+Date: Fri, 10 Jun 2022 21:26:27 +0000
+Message-ID: <177216.patch.5dc09cd84f44@nixpkgs.nixlore.dev>
 In-Reply-To: <177216@nixpkgs.nixlore.dev>
 References: <177216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177216/commits/a2c6e4372a49bd5d6e2e5ddf2e181ad6a258597c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177216/commits/5dc09cd84f4456c6d3ce3b601a0c91c15dbccc33
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/kernel-generic.nix                      |  1 +
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 ++++++++++
- pkgs/top-level/all-packages.nix                     |  2 ++
- pkgs/top-level/linux-kernels.nix                    |  2 ++
- 4 files changed, 15 insertions(+)
+ pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/tests/kernel-generic.nix b/nixos/tests/kernel-generic.nix
-index 1e60198abdd0..5e6682d1045d 100644
---- a/nixos/tests/kernel-generic.nix
-+++ b/nixos/tests/kernel-generic.nix
-@@ -31,6 +31,7 @@ let
-       linux_5_10_hardened
-       linux_5_15_hardened
-       linux_5_17_hardened
-+      linux_5_18_hardened
- 
-       linux_testing;
-   };
 diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 6d0ba9664720..94d3c35de3b0 100644
+index 94d3c35de3b0..7f2ee97406ee 100644
 --- a/pkgs/os-specific/linux/kernel/hardened/patches.json
 +++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -49,6 +49,16 @@
-         "sha256": "0r2skbgxzw42cn29mr7i9w7fczzxhc1lx3xvri44ljjyfdqn7r0b",
-         "version": "5.17.14"
-     },
-+    "5.18": {
-+        "patch": {
-+            "extra": "-hardened1",
-+            "name": "linux-hardened-5.18.3-hardened1.patch",
-+            "sha256": "1kfnknpw2g39j7gqy6mqjmkaxkmdigx617rz2vpqvjxddfv59764",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.18.3-hardened1/linux-hardened-5.18.3-hardened1.patch"
-+        },
-+        "sha256": "1sngy576db1zl2284kd0j8ds4biln0q98wnywirzsg3c0w2v8367",
-+        "version": "5.18.3"
-+    },
+@@ -62,11 +62,11 @@
      "5.4": {
          "patch": {
              "extra": "-hardened1",
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 899a1823ed86..f629729e4d70 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23294,6 +23294,8 @@ with pkgs;
-   linux_5_15_hardened = linuxKernel.kernels.linux_5_15_hardened;
-   linuxPackages_5_17_hardened = linuxKernel.packages.linux_5_17_hardened;
-   linux_5_17_hardened = linuxKernel.kernels.linux_5_17_hardened;
-+  linuxPackages_5_18_hardened = linuxKernel.packages.linux_5_18_hardened;
-+  linux_5_18_hardened = linuxKernel.kernels.linux_5_18_hardened;
- 
-   # Hardkernel (Odroid) kernels.
-   linuxPackages_hardkernel_latest = linuxKernel.packageAliases.linux_hardkernel_latest;
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 2f53fc73874e..b635eb01fd7a 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -244,6 +244,7 @@ in {
-     linux_5_10_hardened = hardenedKernelFor kernels.linux_5_10 { };
-     linux_5_15_hardened = hardenedKernelFor kernels.linux_5_15 { };
-     linux_5_17_hardened = hardenedKernelFor kernels.linux_5_17 { };
-+    linux_5_18_hardened = hardenedKernelFor kernels.linux_5_18 { };
- 
-   }));
-   /*  Linux kernel modules are inherently tied to a specific kernel.  So
-@@ -551,6 +552,7 @@ in {
-     linux_5_10_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_5_10 { });
-     linux_5_15_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_5_15 { });
-     linux_5_17_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_5_17 { });
-+    linux_5_18_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_5_18 { });
- 
-     linux_zen = recurseIntoAttrs (packagesFor kernels.linux_zen);
-     linux_lqx = recurseIntoAttrs (packagesFor kernels.linux_lqx);
+-            "name": "linux-hardened-5.4.196-hardened1.patch",
+-            "sha256": "11q9sadncbz84yhsai7xdbrgmcbghj0hc1lqc45767v1f3snmpyi",
+-            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.196-hardened1/linux-hardened-5.4.196-hardened1.patch"
++            "name": "linux-hardened-5.4.197-hardened1.patch",
++            "sha256": "0kqfviyx5aigadm051y9xkbyscnn9f92zwqxkjkxhpn0y684i7n5",
++            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.197-hardened1/linux-hardened-5.4.197-hardened1.patch"
+         },
+-        "sha256": "1x5irgki792f21hm5146xary0260cl9r475kvw8vm9w32vyx18ig",
+-        "version": "5.4.196"
++        "sha256": "1a1nzrx873vwlpm018l6rk19yh59badvwsknw3chbkbhzjrigbf2",
++        "version": "5.4.197"
+     }
+ }
