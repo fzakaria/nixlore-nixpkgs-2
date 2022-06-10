@@ -1,33 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python3Packages.sanic-tesing: relax httpx constraint
-Date: Fri, 10 Jun 2022 12:18:58 +0000
-Message-ID: <177171.patch.17da2b4c251f@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] python3Packages.fastapi-mail: relax http constraint
+Date: Fri, 10 Jun 2022 12:18:59 +0000
+Message-ID: <177171.patch.731a3c93bb50@nixpkgs.nixlore.dev>
 In-Reply-To: <177171@nixpkgs.nixlore.dev>
 References: <177171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171/commits/17da2b4c251f23f68229bd1daae28b1dbfdd076c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171/commits/731a3c93bb507da27b586b8f4dea9725b8cd4455
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sanic-testing/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/fastapi-mail/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/sanic-testing/default.nix b/pkgs/development/python-modules/sanic-testing/default.nix
-index 173e2b91ff79..398f3dad6322 100644
---- a/pkgs/development/python-modules/sanic-testing/default.nix
-+++ b/pkgs/development/python-modules/sanic-testing/default.nix
-@@ -23,6 +23,10 @@ buildPythonPackage rec {
-     "testsout"
-   ];
+diff --git a/pkgs/development/python-modules/fastapi-mail/default.nix b/pkgs/development/python-modules/fastapi-mail/default.nix
+index fabc32412669..4396ed47f35c 100644
+--- a/pkgs/development/python-modules/fastapi-mail/default.nix
++++ b/pkgs/development/python-modules/fastapi-mail/default.nix
+@@ -31,6 +31,11 @@ buildPythonPackage rec {
+     hash = "sha256-PkA7qkdDUd7mrtvb6IbCzFRq6X0M3iKY+FKuNConJ5A=";
+   };
  
 +  postPatch = ''
-+    sed -i 's/httpx>=.*"/httpx"/' setup.py
++    substituteInPlace pyproject.toml \
++      --replace 'httpx = "^0.22.0"' 'httpx = "*"'
 +  '';
 +
-   propagatedBuildInputs = [
-     httpx
-     sanic
+   nativeBuildInputs = [
+     poetry-core
+   ];
