@@ -1,57 +1,90 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/19] julius: use SRI hash format
-Date: Fri, 10 Jun 2022 02:20:22 +0000
-Message-ID: <177118.patch.e28fc76d2cdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/19] koules: use SRI hash format
+Date: Fri, 10 Jun 2022 02:20:23 +0000
+Message-ID: <177118.patch.d2ebaafd9081@nixpkgs.nixlore.dev>
 In-Reply-To: <177118@nixpkgs.nixlore.dev>
 References: <177118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177118/commits/e28fc76d2cdb785ef46c8fe0344bb5a814ad83d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177118/commits/d2ebaafd9081c26a5da581898e562b348ecf4a95
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/julius/default.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ pkgs/games/koules/default.nix | 33 +++++++++++++++++----------------
+ 1 file changed, 17 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/games/julius/default.nix b/pkgs/games/julius/default.nix
-index 84970d110550..df1ff2bd1a06 100644
---- a/pkgs/games/julius/default.nix
-+++ b/pkgs/games/julius/default.nix
-@@ -1,4 +1,11 @@
--{ lib, stdenv, fetchFromGitHub, cmake, SDL2, SDL2_mixer, libpng }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, SDL2
-+, SDL2_mixer
-+, cmake
-+, libpng
-+}:
+diff --git a/pkgs/games/koules/default.nix b/pkgs/games/koules/default.nix
+index e2c7c55cbb70..360415dc2e1d 100644
+--- a/pkgs/games/koules/default.nix
++++ b/pkgs/games/koules/default.nix
+@@ -2,29 +2,28 @@
+ , lib
+ , fetchurl
+ , fetchzip
+-, makeDesktopItem
+ , copyDesktopItems
+-, imake
+ , gccmakedep
++, imake
++, installShellFiles
+ , libX11
+ , libXext
+-, installShellFiles
++, makeDesktopItem
+ }:
  
+ let
+   debian-extras = fetchzip {
+     url = "mirror://debian/pool/main/k/koules/koules_1.4-27.debian.tar.xz";
+-    sha256 = "0bq1rr6vxqmx2k0dhyrqnwwfiw4h2ycbj576v66vwr0jaq5plil3";
++    hash = "sha256-g0Z6C1YSZL6N2eYUuZgXkPDoOLc4e9jAFL3ivk3OAS8=";
+   };
+ in
+-
  stdenv.mkDerivation rec {
-   pname = "julius";
-@@ -8,18 +15,18 @@ stdenv.mkDerivation rec {
-     owner = "bvschaik";
-     repo = "julius";
-     rev = "v${version}";
--    sha256 = "0w7kmgz9ya0ck9cxhsyralarg7y6ydx4plmh33r4mkxkamlr7493";
-+    hash = "sha256-I5GTaVWzz0ryGLDSS3rzxp+XFVXZa9hZmgwon/6r83A=";
+   pname = "koules";
+   version = "1.4";
+ 
+   src = fetchurl {
+     url = "https://www.ucw.cz/~hubicka/koules/packages/${pname}${version}-src.tar.gz";
+-    sha256 = "06x2wkpns14kii9fxmxbmj5lma371qj00hgl7fc5kggfmzz96vy3";
++    hash = "sha256-w2+T/q/uvVmYO/RBACQOZ6hKi6yr1+5SjJMEbe/kohs=";
    };
  
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ SDL2 SDL2_mixer libpng ];
+   nativeBuildInputs = [ imake gccmakedep installShellFiles copyDesktopItems ];
+@@ -57,20 +56,22 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-  desktopItems = [ (makeDesktopItem {
+-    desktopName = "Koules";
+-    name = "koules";
+-    exec = "xkoules";
+-    icon = "koules";
+-    comment = "Push your enemies away, but stay away from obstacles";
+-    categories = [ "Game" "ArcadeGame" ];
+-  }) ];
++  desktopItems = [
++    (makeDesktopItem {
++      desktopName = "Koules";
++      name = "koules";
++      exec = "xkoules";
++      icon = "koules";
++      comment = "Push your enemies away, but stay away from obstacles";
++      categories = [ "Game" "ArcadeGame" ];
++    })
++  ];
  
    meta = with lib; {
--    description = "An open source re-implementation of Caesar III";
-     homepage = "https://github.com/bvschaik/julius";
-+    description = "An open source re-implementation of Caesar III";
-     license = licenses.agpl3;
-+    maintainers = with maintainers; [ Thra11 ];
-     platforms = platforms.all;
-     broken = stdenv.isDarwin;
--    maintainers = with maintainers; [ Thra11 ];
+-    description = "Fast arcade game based on the fundamental law of body attraction";
+     homepage = "https://www.ucw.cz/~hubicka/koules/English/";
++    description = "Fast arcade game based on the fundamental law of body attraction";
+     license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
+     maintainers = [ maintainers.iblech ];
++    platforms = platforms.linux;
    };
  }
