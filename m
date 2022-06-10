@@ -1,15 +1,15 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] *: riscv fixes/changes
-Date: Fri, 10 Jun 2022 01:43:02 +0000
-Message-ID: <168826.c1151817801@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jun 2022 02:02:22 +0000
+Message-ID: <168826.c1151833404@nixpkgs.nixlore.dev>
 In-Reply-To: <168826@nixpkgs.nixlore.dev>
 References: <168826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168826#issuecomment-1151817801
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168826#issuecomment-1151833404
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao the image from Zhaofeng does not require the same procedure to work. So what is the reason that we require a u-boot flashing procedure specifically for this PR?
+The images from Fedora and Zhaofeng both follows a very specific partition layout as enforced by the factory u-boot. While our patched u-boot works with all generic images following the distro boot specification.
