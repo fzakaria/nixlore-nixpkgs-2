@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywlroots: 0.15.15 -> 0.15.17
-Date: Fri, 10 Jun 2022 17:35:39 +0000
-Message-ID: <176573.c1152589077@nixpkgs.nixlore.dev>
-In-Reply-To: <176573@nixpkgs.nixlore.dev>
-References: <176573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.sagemaker: 2.93.1 -> 2.94.0
+Date: Fri, 10 Jun 2022 17:41:36 +0000
+Message-ID: <177055.r1003132440@nixpkgs.nixlore.dev>
+In-Reply-To: <177055@nixpkgs.nixlore.dev>
+References: <177055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176573#issuecomment-1152589077
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177055#pullrequestreview-1003132440
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/521
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
