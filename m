@@ -1,18 +1,42 @@
-From: "reversebeginner" <reversebeginner@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Enable either wpa_suplicant or networkmanager on nixos-generate-config by defauly
-Date: Fri, 10 Jun 2022 09:40:59 +0000
-Message-ID: <177156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] lib/modules: Make unifyModuleSyntax key optional, remove extensionOffset
+Date: Fri, 10 Jun 2022 09:45:12 +0000
+Message-ID: <177157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177156
-X-GitHub-Login: reversebeginner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177157
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When install the NixOS, I think its a nice to have the ability to only run the command `nixos-generate-config` and `nixos-install` command without touching the `configuration.nix`.
+###### Description of changes
 
-I know there's a comment that point out in the `configuration.nix` to choose either `wpa_supplicant` or `networkmanager`. Most of the time when I install NixOS, i just modify `configuration.nix` only to enable them and then after rebooting, clone my nixos config from github and apply them.
+Tried to make it work in #177080 but that still didn't solve all cases in practice (wip #176557). Found a simpler solution: don't number anonymous modules at all. Keys are assigned at a later stage anyway. We don't have to reinvent that solution in `submoduleWith`.
+Numbering was introduced in https://github.com/NixOS/nixpkgs/commit/5002e6afbc70c6bf80efa5f997707b877cb59cdd as part of a solution for improving file locations in error messages. This goal is preserved.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/177156
+GitHub: https://github.com/NixOS/nixpkgs/pull/177157
+base-commit: a233a518b6fcb8e220ccfa60b3f64e17a642b7da
