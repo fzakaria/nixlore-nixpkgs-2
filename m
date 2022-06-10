@@ -1,28 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] avahi: cleanup
-Date: Fri, 10 Jun 2022 00:48:19 +0000
-Message-ID: <173913.rc894068925@nixpkgs.nixlore.dev>
-In-Reply-To: <173913.patch.eb31cd04f1ac@nixpkgs.nixlore.dev>
-References: <173913@nixpkgs.nixlore.dev> <173913.patch.eb31cd04f1ac@nixpkgs.nixlore.dev>
+Subject: Re: Failed to rebuild on Raspberry PI4 b+, caused by `bootloader` related options, after recently upgraded
+Date: Fri, 10 Jun 2022 08:13:13 +0000
+Message-ID: <173948.c1152096976@nixpkgs.nixlore.dev>
+In-Reply-To: <173948@nixpkgs.nixlore.dev>
+References: <173948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173913#discussion_r894068925
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173948#issuecomment-1152096976
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
-> @@ -1,22 +1,30 @@
-> [...]
->  , qt5Support ? false
->  , withLibdnssdCompat ? false
->  , python ? null
-> -, withPython ? false }:
-> +, withPython ? false
-> +}:
->  
->  assert qt4Support -> qt4 != null;
-
-```suggestion
-```
+I'm also affected by this issue while trying to upgrade from 21.11 to 22.05. Is there any workaround?
