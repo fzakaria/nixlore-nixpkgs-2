@@ -1,57 +1,50 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] mapnik: unvendor scons
-Date: Fri, 10 Jun 2022 12:19:21 +0000
-Message-ID: <177171.patch.a45f138a414e@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python310Packages.limits: 2.6.2 -> 2.6.3
+Date: Fri, 10 Jun 2022 12:19:22 +0000
+Message-ID: <177171.patch.c146fde7a03d@nixpkgs.nixlore.dev>
 In-Reply-To: <177171@nixpkgs.nixlore.dev>
 References: <177171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171/commits/a45f138a414e63445747870f54a3be77e9b25c6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171/commits/c146fde7a03d6adb8ce456e9dc5bbb117c6886b1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mapnik/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/limits/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/mapnik/default.nix b/pkgs/development/libraries/mapnik/default.nix
-index 14eb3c047e2a..13e34bebee63 100644
---- a/pkgs/development/libraries/mapnik/default.nix
-+++ b/pkgs/development/libraries/mapnik/default.nix
-@@ -1,12 +1,15 @@
- { lib, stdenv, fetchzip
- , boost, cairo, freetype, gdal, harfbuzz, icu, libjpeg, libpng, libtiff
- , libwebp, libxml2, proj, python3, python ? python3, sqlite, zlib
-+, sconsPackages
+diff --git a/pkgs/development/python-modules/limits/default.nix b/pkgs/development/python-modules/limits/default.nix
+index 56816c74d50c..c28986085830 100644
+--- a/pkgs/development/python-modules/limits/default.nix
++++ b/pkgs/development/python-modules/limits/default.nix
+@@ -17,7 +17,7 @@
  
- # supply a postgresql package to enable the PostGIS input plugin
- , postgresql ? null
- }:
+ buildPythonPackage rec {
+   pname = "limits";
+-  version = "2.6.2";
++  version = "2.6.3";
+   format = "setuptools";
  
--stdenv.mkDerivation rec {
-+let
-+  scons = sconsPackages.scons_3_0_1;
-+in stdenv.mkDerivation rec {
-   pname = "mapnik";
-   version = "3.1.0";
- 
-@@ -16,10 +19,16 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-qqPqN4vs3ZsqKgnx21yQhX8OzHca/0O+3mvQ/vnC5EY=";
+   disabled = pythonOlder "3.7";
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+     postFetch = ''
+       rm "$out/limits/_version.py"
+     '';
+-    hash = "sha256-1TfwGxEgf6LFYSaNLyVRtJVOnTVNxvswoKMFNWrNOv0=";
++    hash = "sha256-YAuq8QycQ55emU2S0rQHxdHCD+jSRmzUKeYFdrV9NzM=";
    };
  
-+  postPatch = ''
-+    substituteInPlace configure \
-+      --replace '$PYTHON scons/scons.py' ${scons}/bin/scons
-+    rm -r scons
-+  '';
-+
-   # a distinct dev output makes python-mapnik fail
-   outputs = [ "out" ];
+   propagatedBuildInputs = [
+@@ -56,9 +56,6 @@ buildPythonPackage rec {
+     substituteInPlace pytest.ini \
+       --replace "--cov=limits" "" \
+       --replace "-K" ""
+-    # redis-py-cluster doesn't support redis > 4
+-    substituteInPlace tests/conftest.py \
+-      --replace "import rediscluster" ""
  
--  nativeBuildInputs = [ python3 ];
-+  nativeBuildInputs = [ scons ];
- 
-   buildInputs = [
-     boost cairo freetype gdal harfbuzz icu libjpeg libpng libtiff
+     # Recreate _version.py, deleted at fetch time due to non-reproducibility.
+     echo 'def get_versions(): return {"version": "${version}"}' > limits/_version.py
