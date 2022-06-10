@@ -1,15 +1,19 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] apple_sdk_11_0: make available for use on x86_64-darwin
-Date: Fri, 10 Jun 2022 10:39:25 +0000
-Message-ID: <176661.c1152225779@nixpkgs.nixlore.dev>
-In-Reply-To: <176661@nixpkgs.nixlore.dev>
-References: <176661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/modules/installer/kexec/kexec-boot.nix: move into nixos/lib, expose `kexec` nixos/release.nix
+Date: Fri, 10 Jun 2022 10:56:29 +0000
+Message-ID: <177010.c1152238182@nixpkgs.nixlore.dev>
+In-Reply-To: <177010@nixpkgs.nixlore.dev>
+References: <177010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176661#issuecomment-1152225779
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177010#issuecomment-1152238182
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One sensible test that someone on aarch64-darwin should run is whether this has any effect on bootstrapping stdenv.
+Looks ok.
+
+> rename
+
+We could rename `system.build.netbootRamdisk` to `system.build.wholeOSRamdisk` and extract its dependencies into a similarly named module.
