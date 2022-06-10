@@ -1,42 +1,124 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lib/modules: Make unifyModuleSyntax key optional, remove extensionOffset
-Date: Fri, 10 Jun 2022 09:45:12 +0000
-Message-ID: <177157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lib/modules: Make unifyModuleSyntax key optional, remove extensionOffset
+Date: Fri, 10 Jun 2022 09:45:13 +0000
+Message-ID: <177157.patch.155d248729b8@nixpkgs.nixlore.dev>
+In-Reply-To: <177157@nixpkgs.nixlore.dev>
+References: <177157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177157/commits/155d248729b88e70f0bf1e2af33bb8003b0eab2d
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Tried to make it work in #177080 but that still didn't solve all cases in practice (wip #176557). Found a simpler solution: don't number anonymous modules at all. Keys are assigned at a later stage anyway. We don't have to reinvent that solution in `submoduleWith`.
-Numbering was introduced in https://github.com/NixOS/nixpkgs/commit/5002e6afbc70c6bf80efa5f997707b877cb59cdd as part of a solution for improving file locations in error messages. This goal is preserved.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Tried to make it work in #177080 but that still didn't solve all
+cases in practice (wip #176557). Found a simpler solution:
+don't number anonymous modules at all. Keys are assigned at a
+later stage anyway. We don't have to reinvent that solution in
+submoduleWith.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177157
-base-commit: a233a518b6fcb8e220ccfa60b3f64e17a642b7da
+ lib/modules.nix | 14 +++++---------
+ lib/types.nix   | 12 +++---------
+ 2 files changed, 8 insertions(+), 18 deletions(-)
+
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 48ddb31508f2..d823773a2ff8 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -113,10 +113,6 @@ rec {
+                   args ? {}
+                 , # This would be remove in the future, Prefer _module.check option instead.
+                   check ? true
+-                  # Internal variable to avoid `_key` collisions regardless
+-                  # of `extendModules`. Used in `submoduleWith`.
+-                  # Test case: lib/tests/modules, "168767"
+-                , extensionOffset ? 0
+                 }:
+     let
+       withWarnings = x:
+@@ -345,17 +341,15 @@ rec {
+         modules ? [],
+         specialArgs ? {},
+         prefix ? [],
+-        extensionOffset ? length modules,
+         }:
+           evalModules (evalModulesArgs // {
+             modules = regularModules ++ modules;
+             specialArgs = evalModulesArgs.specialArgs or {} // specialArgs;
+             prefix = extendArgs.prefix or evalModulesArgs.prefix or [];
+-            inherit extensionOffset;
+           });
+ 
+       type = lib.types.submoduleWith {
+-        inherit modules specialArgs extensionOffset;
++        inherit modules specialArgs;
+       };
+ 
+       result = withWarnings {
+@@ -461,19 +455,21 @@ rec {
+         throw "Module `${key}' has an unsupported attribute `${head (attrNames badAttrs)}'. This is caused by introducing a top-level `config' or `options' attribute. Add configuration attributes immediately on the top level instead, or move all of them (namely: ${toString (attrNames badAttrs)}) into the explicit `config' attribute."
+       else
+         { _file = toString m._file or file;
+-          key = toString m.key or key;
+           disabledModules = m.disabledModules or [];
+           imports = m.imports or [];
+           options = m.options or {};
+           config = addFreeformType (addMeta (m.config or {}));
++        } // optionalAttrs (m?key || key != null) {
++          key = toString m.key or key;
+         }
+     else
+       { _file = toString m._file or file;
+-        key = toString m.key or key;
+         disabledModules = m.disabledModules or [];
+         imports = m.require or [] ++ m.imports or [];
+         options = {};
+         config = addFreeformType (addMeta (removeAttrs m ["_file" "key" "disabledModules" "require" "imports" "freeformType"]));
++      } // optionalAttrs (m?key || key != null) {
++        key = toString m.key or key;
+       };
+ 
+   applyModuleArgsIfFunction = key: f: args@{ config, options, lib, ... }: if isFunction f then
+diff --git a/lib/types.nix b/lib/types.nix
+index 147b92f784c9..4a224099c925 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -571,11 +571,6 @@ rec {
+       , specialArgs ? {}
+       , shorthandOnlyDefinesConfig ? false
+       , description ? null
+-
+-        # Internal variable to avoid `_key` collisions regardless
+-        # of `extendModules`. Wired through by `evalModules`.
+-        # Test case: lib/tests/modules, "168767"
+-      , extensionOffset ? 0
+       }@attrs:
+       let
+         inherit (lib.modules) evalModules;
+@@ -584,14 +579,14 @@ rec {
+           then value: value
+           else value: { config = value; };
+ 
+-        allModules = defs: imap1 (n: { value, file }:
++        allModules = defs: map ({ value, file }:
+           if isFunction value
+           then setFunctionArgs
+-                (args: lib.modules.unifyModuleSyntax file "${toString file}-${toString (n + extensionOffset)}" (value args))
++                (args: lib.modules.unifyModuleSyntax file null (value args))
+                 (functionArgs value)
+           else if isAttrs value
+           then
+-            lib.modules.unifyModuleSyntax file "${toString file}-${toString (n + extensionOffset)}" (shorthandToModule value)
++            lib.modules.unifyModuleSyntax file null (shorthandToModule value)
+           else value
+         ) defs;
+ 
+@@ -632,7 +627,6 @@ rec {
+           (base.extendModules {
+             modules = [ { _module.args.name = last loc; } ] ++ allModules defs;
+             prefix = loc;
+-            extensionOffset = extensionOffset + length defs;
+           }).config;
+         emptyValue = { value = {}; };
+         getSubOptions = prefix: (base.extendModules
