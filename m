@@ -1,37 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] quodlibet: 4.4.0 -> 4.5.0
-Date: Fri, 10 Jun 2022 12:19:12 +0000
-Message-ID: <177171.patch.1d1120aab019@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] diffoscope: 214 -> 215
+Date: Fri, 10 Jun 2022 12:19:13 +0000
+Message-ID: <177171.patch.ae784e7d3ed2@nixpkgs.nixlore.dev>
 In-Reply-To: <177171@nixpkgs.nixlore.dev>
 References: <177171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171/commits/1d1120aab019d96c52ed67cf42572a2e8d38be4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171/commits/ae784e7d3ed26a4649723aa431317bd3923a8f40
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://quodlibet.readthedocs.io/en/latest/changelog.html#release-4-5-0
+Disable failing test on python3.10
 ---
- pkgs/applications/audio/quodlibet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/diffoscope/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/quodlibet/default.nix b/pkgs/applications/audio/quodlibet/default.nix
-index 6c8ad8225f0b..49b320703d13 100644
---- a/pkgs/applications/audio/quodlibet/default.nix
-+++ b/pkgs/applications/audio/quodlibet/default.nix
-@@ -9,11 +9,11 @@
- let optionals = lib.optionals; in
- python3.pkgs.buildPythonApplication rec {
-   pname = "quodlibet${tag}";
--  version = "4.4.0";
-+  version = "4.5.0";
+diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
+index add11f233880..cc227fb75bf2 100644
+--- a/pkgs/tools/misc/diffoscope/default.nix
++++ b/pkgs/tools/misc/diffoscope/default.nix
+@@ -11,11 +11,11 @@
+ # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
+ python3Packages.buildPythonApplication rec {
+   pname = "diffoscope";
+-  version = "214";
++  version = "215";
  
    src = fetchurl {
-     url = "https://github.com/quodlibet/quodlibet/releases/download/release-${version}/quodlibet-${version}.tar.gz";
--    sha256 = "sha256-oDMY0nZ+SVlVF2PQqH+tl3OHr3EmCP5XJxQXaiS782c=";
-+    sha256 = "sha256-MBYVgp9lLLr+2zVTkjcWKli8HucaVn0kn3eJ2SaCRbw=";
+     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
+-    sha256 = "sha256-ap+U9b+pCfQ2UwqQDTx0mQ0nvXJsl4D89Q/Ecl7w+8c=";
++    sha256 = "sha256-OiAuR4uY9m6322d93JMFFQrXMLv6XD3D24j7K7BRl10=";
    };
  
-   nativeBuildInputs = [ wrapGAppsHook gettext ];
+   outputs = [ "out" "man" ];
+@@ -77,6 +77,9 @@ python3Packages.buildPythonApplication rec {
+     # fails because it fails to determine llvm version
+     "test_item3_deflate_llvm_bitcode"
+ 
++    # OSError: [Errno 84] Invalid or incomplete multibyte or wide character: b'/build/pytest-of-nixbld/pytest-0/\xf0(\x8c('
++    "test_non_unicode_filename"
++
+     # disable formatting tests because they can break on black updates
+     "test_code_is_black_clean"
+   ] ++ lib.optionals stdenv.isDarwin [
