@@ -1,38 +1,40 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/7]_networkmanagerapplet:_1.26.0_=E2=86=92_1.28.0?=
-Date: Fri, 10 Jun 2022 14:45:47 +0000
-Message-ID: <177187.patch.0b68ef598223@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_6/7]_tepl:_6.0.1_=E2=86=92_6.0.2?=
+Date: Fri, 10 Jun 2022 14:45:48 +0000
+Message-ID: <177187.patch.35043a0e5b64@nixpkgs.nixlore.dev>
 In-Reply-To: <177187@nixpkgs.nixlore.dev>
 References: <177187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177187/commits/0b68ef5982238562b67dff5f32edab1e05a01126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177187/commits/35043a0e5b64013d728a0eb7cf6553b8c7e5a62c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/network-manager-applet/-/compare/1.26.0...1.28.0
-(cherry picked from commit 5b6038016ee14d158006ec2f91a27a10850f41c5)
+https://gitlab.gnome.org/swilmet/tepl/-/compare/6.0.1...6.0.2
+(cherry picked from commit d38eed08f08dd2372e7a577e89deca917668fb6b)
 ---
- pkgs/tools/networking/networkmanager/applet/default.nix | 4 ++--
+ pkgs/development/libraries/tepl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/networkmanager/applet/default.nix b/pkgs/tools/networking/networkmanager/applet/default.nix
-index cca96577ad4c..0cdd01247653 100644
---- a/pkgs/tools/networking/networkmanager/applet/default.nix
-+++ b/pkgs/tools/networking/networkmanager/applet/default.nix
-@@ -25,11 +25,11 @@
+diff --git a/pkgs/development/libraries/tepl/default.nix b/pkgs/development/libraries/tepl/default.nix
+index a10ad67b23d9..e7918ea56e29 100644
+--- a/pkgs/development/libraries/tepl/default.nix
++++ b/pkgs/development/libraries/tepl/default.nix
+@@ -15,13 +15,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "network-manager-applet";
--  version = "1.26.0";
-+  version = "1.28.0";
+   pname = "tepl";
+-  version = "6.0.1";
++  version = "6.0.2";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-aWEbKQZK29Vzlf4+Uanr3h6nlGFfd2kARTorvj2M3f0=";
-+    sha256 = "sha256-XANIWB3p5hkYWqdLdH8H9AMSQX45Wv4LKTzJVd8U5Jw=";
+-    sha256 = "J08Fa75V8wpq5EQq0i8VfQTTphtWjZC8hRF7txMgIME=";
++    sha256 = "W0qcbGG9AAVT75eZ9MpiXQX1gBA2+ywvkopJRIyQPAk=";
    };
  
-   mesonFlags = [
+   nativeBuildInputs = [
