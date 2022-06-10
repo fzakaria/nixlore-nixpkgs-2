@@ -1,43 +1,72 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] xdgmenumaker: avoid double wrapping
-Date: Fri, 10 Jun 2022 11:39:38 +0000
-Message-ID: <177169.patch.1a657e328f56@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] xdgmenumaker: 1.5 -> 1.6
+Date: Fri, 10 Jun 2022 11:39:39 +0000
+Message-ID: <177169.patch.fff47df0474a@nixpkgs.nixlore.dev>
 In-Reply-To: <177169@nixpkgs.nixlore.dev>
 References: <177169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177169/commits/1a657e328f56f210f7ed5c780e20d970c6b0eefc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177169/commits/fff47df0474ac3f22db749aa83abf99a81e86414
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8a24a370c348441b0c181ed89050fd31b8ed606d)
+(cherry picked from commit 2a4b80a24d79cdfb0ad12986f5f0b7c18bd650b7)
 ---
- pkgs/applications/misc/xdgmenumaker/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/misc/xdgmenumaker/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/applications/misc/xdgmenumaker/default.nix b/pkgs/applications/misc/xdgmenumaker/default.nix
-index 5fa3180f43e6..2028ca1c78e8 100644
+index 2028ca1c78e8..357fa7f59648 100644
 --- a/pkgs/applications/misc/xdgmenumaker/default.nix
 +++ b/pkgs/applications/misc/xdgmenumaker/default.nix
-@@ -23,6 +23,8 @@ python3Packages.buildPythonApplication rec {
+@@ -1,7 +1,9 @@
+ { lib
+ , fetchFromGitHub
+-, glib
++, atk
++, gdk-pixbuf
+ , gobject-introspection
++, pango
+ , python3Packages
+ , txt2tags
+ , wrapGAppsHook
+@@ -10,13 +12,13 @@
  
-   strictDeps = false;
+ python3Packages.buildPythonApplication rec {
+   pname = "xdgmenumaker";
+-  version = "1.5";
++  version = "1.6";
  
-+  dontWrapGApps = true;
-+
-   nativeBuildInputs = [
-     gobject-introspection
-     txt2tags
-@@ -46,6 +48,10 @@ python3Packages.buildPythonApplication rec {
-     "DESTDIR="
+   src = fetchFromGitHub {
+     owner = "gapan";
+     repo = pname;
+     rev = version;
+-    sha256 = "1vrsp5c1ah7p4dpwd6aqvinpwzd8crdimvyyr3lbm3c6cwpyjmif";
++    sha256 = "Q38m8YrvkkTCY2dByvPj+Ee1DMSUbWvwSDI0kW182bU=";
+   };
+ 
+   format = "other";
+@@ -32,7 +34,9 @@ python3Packages.buildPythonApplication rec {
    ];
  
-+  preFixup = ''
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
-   passthru.updateScript = gitUpdater {inherit pname version; };
+   buildInputs = [
+-    glib
++    atk
++    gdk-pixbuf
++    pango
+   ];
  
-   meta = with lib; {
+   pythonPath = with python3Packages; [
+@@ -44,10 +48,6 @@ python3Packages.buildPythonApplication rec {
+     "PREFIX=${placeholder "out"}"
+   ];
+ 
+-  installFlags = [
+-    "DESTDIR="
+-  ];
+-
+   preFixup = ''
+     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+   '';
