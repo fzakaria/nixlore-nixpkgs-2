@@ -1,15 +1,15 @@
-From: "therishidesai" <therishidesai@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/luksroot: add tryEmptyPassphrase option
-Date: Fri, 10 Jun 2022 20:26:27 +0000
-Message-ID: <176828.c1152712670@nixpkgs.nixlore.dev>
-In-Reply-To: <176828@nixpkgs.nixlore.dev>
-References: <176828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firefox{,-bin}-unwrapped: 101.0 -> 101.0.1
+Date: Fri, 10 Jun 2022 20:35:37 +0000
+Message-ID: <176986.merged.1654893337@nixpkgs.nixlore.dev>
+In-Reply-To: <176986@nixpkgs.nixlore.dev>
+References: <176986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176828#issuecomment-1152712670
-X-GitHub-Login: therishidesai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176986
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC: @peterwilli @ck3d
+Merged into master as 2d997b63ae5c54019018c5f3704ba52a100cc77e.
