@@ -1,59 +1,86 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/19] tworld2: use SRI hash format
-Date: Fri, 10 Jun 2022 02:20:19 +0000
-Message-ID: <177118.patch.233e380f3b09@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/19] fairymax: use SRI hash format
+Date: Fri, 10 Jun 2022 02:20:20 +0000
+Message-ID: <177118.patch.1404529e1dfc@nixpkgs.nixlore.dev>
 In-Reply-To: <177118@nixpkgs.nixlore.dev>
 References: <177118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177118/commits/233e380f3b09efc4fb67d80898a59e494c1b6baa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177118/commits/1404529e1dfc07bf4bc163fe9d131ffffa65e858
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/tworld2/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/games/fairymax/default.nix | 38 +++++++++++++++++++++------------
+ 1 file changed, 24 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/games/tworld2/default.nix b/pkgs/games/tworld2/default.nix
-index 1db1dcf5f065..158d494fb32d 100644
---- a/pkgs/games/tworld2/default.nix
-+++ b/pkgs/games/tworld2/default.nix
-@@ -1,8 +1,8 @@
- { stdenv
- , lib
- , fetchurl
--, qt4
- , SDL
-+, qt4
- }:
- 
- stdenv.mkDerivation rec {
-@@ -11,10 +11,11 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://tw2.bitbusters.club/downloads/tworld-${version}-src.tar.gz";
--    sha256 = "sha256:1y55v2shk2xxcds7bdwdjaq9lka31sgdp2469zqnvldchwbvcb2i";
-+    hash = "sha256-USy2F4es0W3xT4aI254OQ02asJKNt3V0Y72LCbXYpfg=";
-   };
- 
--  buildInputs = [ qt4 SDL ];
-+  buildInputs = [ SDL qt4 ];
+diff --git a/pkgs/games/fairymax/default.nix b/pkgs/games/fairymax/default.nix
+index 49a91e7a64d4..b493f4dcfa27 100644
+--- a/pkgs/games/fairymax/default.nix
++++ b/pkgs/games/fairymax/default.nix
+@@ -1,39 +1,49 @@
+-{lib, stdenv, fetchurl}:
++{ lib
++, stdenv
++, fetchurl
++}:
 +
-   enableParallelBuilding = true;
- 
-   postConfigure = ''
-@@ -36,10 +37,10 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+   pname = "fairymax";
+   version = "4.8";
++
+   src = fetchurl {
+     url = "http://home.hccnet.nl/h.g.muller/fmax4_8w.c";
+-    sha256 = "01vxhpa4z0613mkgkzmsln293wxmyp5kdzil93cd1ik51q4gwjca";
++    hash = "sha256-ikn+CA5lxtDYSDT+Nsv1tfORhKW6/vlmHcGAT9SFfQc=";
+   };
++
+   ini = fetchurl {
+     url = "http://home.hccnet.nl/h.g.muller/fmax.ini";
+-    sha256 = "1zwx70g3gspbqx1zf9gm1may8jrli9idalvskxbdg33qgjys47cn";
++    hash = "sha256-lh2ivXx4jNdWn3pT1WKKNEvkVQ31JfdDx+vqNx44nf8=";
+   };
++
+   unpackPhase = ''
+     cp ${src} fairymax.c
+     cp ${ini} fmax.ini
    '';
- 
-   meta = with lib; {
--    description = "Tile World 2: Tile World is a reimplementation of the game Chip's Challenge";
-     homepage = "https://tw2.bitbusters.club/";
-+    description = "Tile World 2: Tile World is a reimplementation of the game Chip's Challenge";
-     license = licenses.gpl2Plus;
--    platforms = platforms.linux;
-     maintainers = with maintainers; [ drperceptron ];
-+    platforms = platforms.linux;
++
+   buildPhase = ''
+-    $CC *.c -Wno-return-type -o fairymax -DINI_FILE='"'"$out/share/fairymax/fmax.ini"'"'
++    cc *.c -Wno-return-type \
++      -o fairymax \
++      -DINI_FILE='"'"$out/share/fairymax/fmax.ini"'"'
+   '';
++
+   installPhase = ''
+     mkdir -p "$out"/{bin,share/fairymax}
+     cp fairymax "$out/bin"
+     cp fmax.ini "$out/share/fairymax"
+   '';
+-  meta = {
++
++  meta = with lib; {
++    homepage = "http://home.hccnet.nl/h.g.muller/dwnldpage.html";
+     description = "A small chess engine supporting fairy pieces";
+     longDescription = ''
+-       A version of micro-Max that reads the piece description
+-       from a file fmax.ini, so that arbitrary fairy pieces can be
+-       implemented. This version (4.8J) supports up to 15 piece types,
+-       and board sizes up to 12x8. A Linux port exists in the
+-       format of a debian package.
++       A version of micro-Max that reads the piece description from a file
++       fmax.ini, so that arbitrary fairy pieces can be implemented. This version
++       (4.8J) supports up to 15 piece types, and board sizes up to 12x8.
+     '';
+-    license = lib.licenses.free ;
+-    maintainers = [lib.maintainers.raskin];
+-    platforms = lib.platforms.all;
+-    homepage = "http://home.hccnet.nl/h.g.muller/dwnldpage.html";
++    license = licenses.free;
++    maintainers = [ maintainers.raskin ];
++    platforms = platforms.all;
    };
  }
