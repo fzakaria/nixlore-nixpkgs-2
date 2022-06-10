@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.sunpy: 4.0.0 -> 4.0.1
-Date: Fri, 10 Jun 2022 00:55:39 +0000
-Message-ID: <177113.patch.3abb144ebf3b@nixpkgs.nixlore.dev>
-In-Reply-To: <177113@nixpkgs.nixlore.dev>
-References: <177113@nixpkgs.nixlore.dev>
+Subject: Re: Comment.nvim doesn't work when lazyloaded
+Date: Fri, 10 Jun 2022 01:02:10 +0000
+Message-ID: <177092.c1151768864@nixpkgs.nixlore.dev>
+In-Reply-To: <177092@nixpkgs.nixlore.dev>
+References: <177092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177113/commits/3abb144ebf3b2e18c8ef8a80ca7265628054d241
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177092#issuecomment-1151768864
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sunpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/sunpy/default.nix b/pkgs/development/python-modules/sunpy/default.nix
-index 78c5665d102f..b9fc0a652439 100644
---- a/pkgs/development/python-modules/sunpy/default.nix
-+++ b/pkgs/development/python-modules/sunpy/default.nix
-@@ -31,14 +31,14 @@
- 
- buildPythonPackage rec {
-   pname = "sunpy";
--  version = "4.0.0";
-+  version = "4.0.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-01eGYls8eE2e3vzDYXz5D1xQs7pxpmHt89aBKCvVdLg=";
-+    hash = "sha256-TKOJcEg5A3zjuJbH/tugoX7A7vxSwcE20jJ5QuvWTu8=";
-   };
- 
-   nativeBuildInputs = [
+I've had a slight revelation: Comment.nvim works when autoloaded, but NOT when lazyloaded. Will update the title accordingly.
