@@ -1,19 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nvidia-open: init at 515.43.04
-Date: Thu, 09 Jun 2022 23:31:15 +0000
-Message-ID: <172660.r1002102885@nixpkgs.nixlore.dev>
-In-Reply-To: <172660@nixpkgs.nixlore.dev>
-References: <172660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: move matrix services into their category
+Date: Fri, 10 Jun 2022 06:04:03 +0000
+Message-ID: <172819.c1151983288@nixpkgs.nixlore.dev>
+In-Reply-To: <172819@nixpkgs.nixlore.dev>
+References: <172819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172660#pullrequestreview-1002102885
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172819#issuecomment-1151983288
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I don't see anything that would break it for existing users.
-
-Reviewed-by: eadwu <eadwu@users.noreply.github.com>
+Gentle ping!
