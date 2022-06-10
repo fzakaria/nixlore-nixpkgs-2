@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lsof: pull fix pending upstream inclusion for -fno-common toolchains
-Date: Fri, 10 Jun 2022 07:39:01 +0000
-Message-ID: <177141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lsof: pull fix pending upstream inclusion for -fno-common toolchains
+Date: Fri, 10 Jun 2022 07:39:02 +0000
+Message-ID: <177141.patch.701a79a798f9@nixpkgs.nixlore.dev>
+In-Reply-To: <177141@nixpkgs.nixlore.dev>
+References: <177141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177141/commits/701a79a798f9f2e2ec66bdac53db6af0e4c162a2
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,36 @@ Content-Transfer-Encoding: 8bit
 Without the change build fails on upstream llvm-11 as:
 
     duplicate symbol '_Cfp' in: ddev.o dfile.o
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177141
-base-commit: 53d99f8319e1d99d1496134cd3f387304500f8a7
+ pkgs/development/tools/misc/lsof/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/lsof/default.nix b/pkgs/development/tools/misc/lsof/default.nix
+index 94e3722598b0..f3f29cc1acd6 100644
+--- a/pkgs/development/tools/misc/lsof/default.nix
++++ b/pkgs/development/tools/misc/lsof/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, buildPackages, ncurses }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, buildPackages, ncurses }:
+ 
+ let dialect = with lib; last (splitString "-" stdenv.hostPlatform.system); in
+ 
+@@ -16,7 +16,17 @@ stdenv.mkDerivation rec {
+     sha256 = "0yxv2jg6rnzys49lyrz9yjb4knamah4xvlqj596y6ix3vm4k3chp";
+   };
+ 
+-  patches = [ ./no-build-info.patch ];
++  patches = [
++    ./no-build-info.patch
++
++    # Pull upstream fix for -fno-common toolchains:
++    #   https://github.com/lsof-org/lsof/pull/221
++    (fetchpatch {
++      name = "fno-common.patch";
++      url = "https://github.com/lsof-org/lsof/commit/80e7c890585deec02c527dbcf42bc0e5d8d7c534.patch";
++      sha256 = "17xshi7j7af9nli1zjk1m5f4il2ajvvhw7lii8g8d27rkkgyb8g6";
++    })
++  ];
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isMusl ''
+     substituteInPlace dialects/linux/dlsof.h --replace "defined(__UCLIBC__)" 1
