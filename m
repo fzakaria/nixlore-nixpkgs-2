@@ -1,19 +1,33 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonRelaxDepsHook: fix usage in packages with `-` in pname
-Date: Fri, 10 Jun 2022 07:59:57 +0000
-Message-ID: <176721.c1152084979@nixpkgs.nixlore.dev>
-In-Reply-To: <176721@nixpkgs.nixlore.dev>
-References: <176721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.myst-parser: init at 0.18.0
+Date: Fri, 10 Jun 2022 08:39:03 +0000
+Message-ID: <177029.rc894294650@nixpkgs.nixlore.dev>
+In-Reply-To: <177029.patch.7da38d0f4a2b@nixpkgs.nixlore.dev>
+References: <177029@nixpkgs.nixlore.dev> <177029.patch.7da38d0f4a2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176721#issuecomment-1152084979
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177029#discussion_r894294650
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > When pname includes - or some other non alpha-numeric characters...
-> 
-> The guidelines says that `pname` should be normalized according to PEP 0503. Thus only `-` should be part of a package's `pname` (at least new packages).  
+> diff --git a/pkgs/development/python-modules/myst-parser/default.nix b/pkgs/development/python-modules/myst-parser/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  # , sphinx-pytest
+> +  # , pytestCheckHook
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "myst-parser";
+> +  version = "0.18.0";
+> +
 
-Huh... Ok. Are you saying that we should only convert `-` to `_` them? I can also do this instead, it is just that the current regex should be more complete according to the PEP 0491 guidelines.
+The modules doesn't support [obsolete Python releases](https://github.com/executablebooks/MyST-Parser/blob/v0.18.0/pyproject.toml#L35).
+
+```suggestion
+
+  disabled = pythonOlder "3.7";
+
+```
