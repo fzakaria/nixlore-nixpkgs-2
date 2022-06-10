@@ -1,57 +1,41 @@
-From: "Johannes Maier" <johannes.maier@mailbox.org>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] angband: add SDL2 frontend
-Date: Fri, 10 Jun 2022 21:16:37 +0000
-Message-ID: <177214.patch.5e8d7cb7569d@nixpkgs.nixlore.dev>
-In-Reply-To: <177214@nixpkgs.nixlore.dev>
-References: <177214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] home-assistant: 2022.6.4 -> 2022.6.5
+Date: Fri, 10 Jun 2022 21:22:36 +0000
+Message-ID: <177215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177214/commits/5e8d7cb7569d4fcfddcf59fed556cf2a3c928f69
-X-GitHub-Login: kenranunderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177215
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it possible to compile Angband against SDL2 (and its other
-libraries) to have a graphical frontend available, with tiles and
-sound.  The default remains ASCII-only Angband; enable SDL2 by using
-an override.
+https://github.com/home-assistant/core/releases/tag/2022.6.5
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/games/angband/default.nix | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/games/angband/default.nix b/pkgs/games/angband/default.nix
-index 3f706b42c32c..c6dbb631767f 100644
---- a/pkgs/games/angband/default.nix
-+++ b/pkgs/games/angband/default.nix
-@@ -1,4 +1,6 @@
--{ lib, stdenv, fetchFromGitHub, autoreconfHook, ncurses5 }:
-+{ lib, stdenv, fetchFromGitHub, autoreconfHook, ncurses5
-+, enableSdl2 ? false, SDL2, SDL2_image, SDL2_sound, SDL2_mixer, SDL2_ttf
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "angband";
-@@ -11,8 +13,19 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-Fp3BGCZYYdQCKXOLYsT4zzlibNRlbELZi26ofrbGGPQ=";
-   };
- 
-+
-   nativeBuildInputs = [ autoreconfHook ];
--  buildInputs = [ ncurses5 ];
-+  buildInputs = [ ncurses5 ]
-+  ++ lib.optionals enableSdl2 [
-+    SDL2
-+    SDL2_image
-+    SDL2_sound
-+    SDL2_mixer
-+    SDL2_ttf
-+  ];
-+
-+  configureFlags = lib.optional enableSdl2 "--enable-sdl2";
-+
-   installFlags = [ "bindir=$(out)/bin" ];
- 
-   meta = with lib; {
+GitHub: https://github.com/NixOS/nixpkgs/pull/177215
+base-commit: 714df451b8f037c71faea262560b0d6f9979a361
