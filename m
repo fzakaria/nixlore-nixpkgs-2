@@ -1,17 +1,15 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Comment.nvim doesn't work when lazyloaded
-Date: Fri, 10 Jun 2022 00:34:27 +0000
-Message-ID: <177092.c1151749246@nixpkgs.nixlore.dev>
-In-Reply-To: <177092@nixpkgs.nixlore.dev>
-References: <177092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-21.11] zlib: backport upstream fix on CRC validation
+Date: Fri, 10 Jun 2022 00:36:49 +0000
+Message-ID: <177107.c1151750834@nixpkgs.nixlore.dev>
+In-Reply-To: <177107@nixpkgs.nixlore.dev>
+References: <177107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177092#issuecomment-1151749246
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177107#issuecomment-1151750834
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I'm unable to reproduce using the same commit (latest unstable) and just the basic setup `require('Comment').setup()`. 
-
-Perhaps there is some interaction with other plugins with the same keymap? (i'm not too sure). But one think you could try is disable all other plugins and see if the problem still exists
+Builds on x86_64-linux and aarch64-linux.
