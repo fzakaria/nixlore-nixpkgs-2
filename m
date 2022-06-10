@@ -1,60 +1,94 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/19] leela-zero: use SRI hash format
-Date: Fri, 10 Jun 2022 02:20:24 +0000
-Message-ID: <177118.patch.8e41788cba33@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/19] performous: use SRI hash format
+Date: Fri, 10 Jun 2022 02:20:25 +0000
+Message-ID: <177118.patch.5b6c9db81097@nixpkgs.nixlore.dev>
 In-Reply-To: <177118@nixpkgs.nixlore.dev>
 References: <177118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177118/commits/8e41788cba33409cf2e1113b14cc7b19f97f5adf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177118/commits/5b6c9db8109797eece80a590890107e8aa744b21
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/leela-zero/default.nix | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ pkgs/games/performous/default.nix | 53 +++++++++++++++++++++++--------
+ 1 file changed, 39 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/games/leela-zero/default.nix b/pkgs/games/leela-zero/default.nix
-index 13b423832e67..e7b6c7934188 100644
---- a/pkgs/games/leela-zero/default.nix
-+++ b/pkgs/games/leela-zero/default.nix
-@@ -1,5 +1,13 @@
--{ lib, stdenv, fetchFromGitHub, cmake, boost
--, opencl-headers, ocl-icd, qtbase , zlib }:
+diff --git a/pkgs/games/performous/default.nix b/pkgs/games/performous/default.nix
+index c4af373cdcdd..10ce4dd06fcd 100644
+--- a/pkgs/games/performous/default.nix
++++ b/pkgs/games/performous/default.nix
+@@ -1,32 +1,57 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, gettext
+-, glibmm, libxmlxx, pango, librsvg
+-, SDL2, glew, boost, ffmpeg, portaudio, libepoxy
 +{ lib
 +, stdenv
 +, fetchFromGitHub
-+, cmake
++, SDL2
 +, boost
-+, opencl-headers
-+, ocl-icd
-+, qtbase
-+, zlib
-+}:
++, cmake
++, ffmpeg
++, gettext
++, glew
++, glibmm
++, libepoxy
++, librsvg
++, libxmlxx
++, pango
++, pkg-config
++, portaudio
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "leela-zero";
-@@ -9,7 +17,7 @@ stdenv.mkDerivation rec {
-     owner = "gcp";
-     repo = "leela-zero";
-     rev = "v${version}";
--    sha256 = "1k04ld1ysabxb8ivci3ji5by9vb3yvnflkf2fscs1x0bp7d6j101";
-+    sha256 = "sha256-AQRp2rkL9KCZdsJN6uz2Y+3kV4lyRLYjWn0p7UOjBMw=";
-     fetchSubmodules = true;
-   };
+   pname = "performous";
+   version = "1.1";
  
-@@ -21,9 +29,9 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Go engine modeled after AlphaGo Zero";
--    homepage    = "https://github.com/gcp/leela-zero";
--    license     = licenses.gpl3;
-+    homepage = "https://github.com/gcp/leela-zero";
-+    license = licenses.gpl3Plus;
-     maintainers = [ maintainers.averelld maintainers.omnipotententity ];
+-  meta = with lib; {
+-    description = "Karaoke, band and dancing game";
+-    homepage    = "http://performous.org/";
+-    license     = licenses.gpl2Plus;
 -    platforms   = platforms.linux;
-+    platforms = platforms.linux;
+-  };
+-
+   src = fetchFromGitHub {
+     owner = "performous";
+     repo = "performous";
+     rev = version;
+-    sha256 = "08j0qhr65l7qnd5vxl4l07523qpvdwi31h4vzl3lfiinx1zcgr4x";
++    hash = "sha256-neTHfug2RkcH/ZvAMCJv++IhygGU0L5Ls/jQYjLEQCI=";
    };
+ 
+   patches = [ ./performous-cmake.patch ];
+ 
+-  nativeBuildInputs = [ cmake pkg-config gettext ];
++  nativeBuildInputs = [
++    cmake
++    gettext
++    pkg-config
++  ];
+ 
+   buildInputs = [
+-    glibmm libxmlxx pango librsvg
+-    SDL2 glew boost ffmpeg portaudio libepoxy
++    SDL2
++    boost
++    ffmpeg
++    glew
++    glibmm
++    libepoxy
++    librsvg
++    libxmlxx
++    pango
++    portaudio
+   ];
++
++  meta = with lib; {
++    homepage = "http://performous.org/";
++    description = "Karaoke, band and dancing game";
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
++  };
  }
