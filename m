@@ -1,39 +1,38 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Moheeb Aljaroudi" <egoist@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oksh: 7.0 -> 7.1
-Date: Fri, 10 Jun 2022 00:34:10 +0000
-Message-ID: <177109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oksh: 7.0 -> 7.1
+Date: Fri, 10 Jun 2022 00:34:11 +0000
+Message-ID: <177109.patch.1d8b8365a02e@nixpkgs.nixlore.dev>
+In-Reply-To: <177109@nixpkgs.nixlore.dev>
+References: <177109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177109/commits/1d8b8365a02efbf668311dc9db06cb98d49e7302
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177109
-base-commit: a58de450c514aa1bc5a4999f92656ab6b600dc59
+ pkgs/shells/oksh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/oksh/default.nix b/pkgs/shells/oksh/default.nix
+index c56bd179c74f..79fc1e481c02 100644
+--- a/pkgs/shells/oksh/default.nix
++++ b/pkgs/shells/oksh/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "oksh";
+-  version = "7.0";
++  version = "7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ibara";
+     repo = pname;
+     rev = "${pname}-${version}";
+-    sha256 = "sha256-076nD0aPps6n5qkR3LQJ6Kn2g3mkov+/M0qSvxNLZ6o=";
++    sha256 = "sha256-cRUL4JwwZ1Nfs9exzleEvJYCZz6knKbjnC9xeRMvClA=";
+   };
+ 
+   strictDeps = true;
