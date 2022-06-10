@@ -1,39 +1,15 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] linux/hardened/patches/5.4: 5.4.196-hardened1 -> 5.4.197-hardened1
-Date: Fri, 10 Jun 2022 21:26:27 +0000
-Message-ID: <177216.patch.5dc09cd84f44@nixpkgs.nixlore.dev>
-In-Reply-To: <177216@nixpkgs.nixlore.dev>
-References: <177216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant: 2022.6.4 -> 2022.6.5
+Date: Fri, 10 Jun 2022 21:31:25 +0000
+Message-ID: <177215.c1152752126@nixpkgs.nixlore.dev>
+In-Reply-To: <177215@nixpkgs.nixlore.dev>
+References: <177215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177216/commits/5dc09cd84f4456c6d3ce3b601a0c91c15dbccc33
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177215#issuecomment-1152752126
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 94d3c35de3b0..7f2ee97406ee 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -62,11 +62,11 @@
-     "5.4": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-5.4.196-hardened1.patch",
--            "sha256": "11q9sadncbz84yhsai7xdbrgmcbghj0hc1lqc45767v1f3snmpyi",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.196-hardened1/linux-hardened-5.4.196-hardened1.patch"
-+            "name": "linux-hardened-5.4.197-hardened1.patch",
-+            "sha256": "0kqfviyx5aigadm051y9xkbyscnn9f92zwqxkjkxhpn0y684i7n5",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.197-hardened1/linux-hardened-5.4.197-hardened1.patch"
-         },
--        "sha256": "1x5irgki792f21hm5146xary0260cl9r475kvw8vm9w32vyx18ig",
--        "version": "5.4.196"
-+        "sha256": "1a1nzrx873vwlpm018l6rk19yh59badvwsknw3chbkbhzjrigbf2",
-+        "version": "5.4.197"
-     }
- }
+https://github.com/NixOS/nixpkgs/pull/176970
