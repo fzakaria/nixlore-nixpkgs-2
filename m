@@ -1,39 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.bc-python-hcl2: 0.3.42 -> 0.3.43
-Date: Fri, 10 Jun 2022 08:02:42 +0000
-Message-ID: <177144.patch.e6a8399cafca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] checkov: 2.0.1206 -> 2.0.1209
+Date: Fri, 10 Jun 2022 08:02:43 +0000
+Message-ID: <177144.patch.310422912295@nixpkgs.nixlore.dev>
 In-Reply-To: <177144@nixpkgs.nixlore.dev>
 References: <177144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177144/commits/e6a8399cafcadd3f44e59db8487d9ee44190e727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177144/commits/310422912295630de7f752bc7c12af3c9905ab03
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bc-python-hcl2/default.nix | 4 ++--
+ pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bc-python-hcl2/default.nix b/pkgs/development/python-modules/bc-python-hcl2/default.nix
-index a3dee2254621..21e2914ecf61 100644
---- a/pkgs/development/python-modules/bc-python-hcl2/default.nix
-+++ b/pkgs/development/python-modules/bc-python-hcl2/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
+index 280354ebf516..ec5074402758 100644
+--- a/pkgs/development/tools/analysis/checkov/default.nix
++++ b/pkgs/development/tools/analysis/checkov/default.nix
+@@ -32,14 +32,14 @@ with py.pkgs;
  
- buildPythonPackage rec {
-   pname = "bc-python-hcl2";
--  version = "0.3.42";
-+  version = "0.3.43";
+ buildPythonApplication rec {
+   pname = "checkov";
+-  version = "2.0.1206";
++  version = "2.0.1209";
    format = "setuptools";
  
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-s4O2xoNafYHFBToxkKzgJ5NjQH4M5D7PcpsmiAZqR/8=";
-+    hash = "sha256-rUmvhmqvVtblmqzbYJcHUdFSw2PsPGbZFPJRi3Xtjv0=";
+   src = fetchFromGitHub {
+     owner = "bridgecrewio";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-5pnT9JcE1BY4kgqycfNLm3PiTqZdw2V9ksz2E+jfFkY=";
++    hash = "sha256-q2TwkmP16SvhMJkBcvYMfjbXP6GKZpzEQh7H9N+H20U=";
    };
  
-   # Nose is required during build process, so can not use `checkInputs`.
+   nativeBuildInputs = with py.pkgs; [
