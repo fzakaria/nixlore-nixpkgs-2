@@ -1,137 +1,50 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "kenranunderscore" <kenranunderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django_4: enable tests
-Date: Fri, 10 Jun 2022 21:07:57 +0000
-Message-ID: <177213.patch.7845d74f15d0@nixpkgs.nixlore.dev>
-In-Reply-To: <177213@nixpkgs.nixlore.dev>
-References: <177213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] angband: optionally enable SDL2 frontend
+Date: Fri, 10 Jun 2022 21:16:36 +0000
+Message-ID: <177214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177213/commits/7845d74f15d0075f62a5ee2ca8e1d079d5b80147
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177214
+X-GitHub-Login: kenranunderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django/4.nix  | 40 ++++++++++++++-----
- .../django/django_4_pythonpath.patch          | 12 ++++++
- 2 files changed, 41 insertions(+), 11 deletions(-)
- create mode 100644 pkgs/development/python-modules/django/django_4_pythonpath.patch
+This makes it possible to compile Angband against SDL2 (and its other
+libraries) to have a graphical frontend available, with tiles and
+sound.  The default remains ASCII-only Angband; enable SDL2 by using
+an override.
 
-diff --git a/pkgs/development/python-modules/django/4.nix b/pkgs/development/python-modules/django/4.nix
-index db702d0ed7a6..bbbf74353c73 100644
---- a/pkgs/development/python-modules/django/4.nix
-+++ b/pkgs/development/python-modules/django/4.nix
-@@ -25,14 +25,13 @@
- , bcrypt
- , docutils
- , geoip2
-+, glibcLocales
- , jinja2
--, python-memcached
- , numpy
- , pillow
- , pylibmc
- , pymemcache
- , python
--, pytz
- , pywatchman
- , pyyaml
- , redis
-@@ -58,6 +57,8 @@ buildPythonPackage rec {
-       src = ./django_4_set_zoneinfo_dir.patch;
-       zoneinfo = tzdata + "/share/zoneinfo";
-     })
-+    # make sure the tests don't remove packages from our pythonpath
-+    ./django_4_pythonpath.patch
-   ] ++ lib.optionals withGdal [
-     (substituteAll {
-       src = ./django_4_set_geos_gdal_lib.patch;
-@@ -67,6 +68,11 @@ buildPythonPackage rec {
-     })
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace tests/utils_tests/test_autoreload.py \
-+      --replace "/usr/bin/python" "${python.interpreter}"
-+  '';
-+
-   nativeBuildInputs = [
-     setuptools
-   ];
-@@ -78,36 +84,48 @@ buildPythonPackage rec {
-     backports-zoneinfo
-   ];
- 
--  # Fails to import asgiref in ~200 tests
--  # ModuleNotFoundError: No module named 'asgiref'
--  doCheck = false;
-+  passthru.optional-dependencies = {
-+    argon2 = [
-+      argon2-cffi
-+    ];
-+    bcrypt = [
-+      bcrypt
-+    ];
-+  };
- 
-   nativeCheckInputs = [
-     aiosmtpd
--    argon2-cffi
-     asgiref
--    bcrypt
-     docutils
-     geoip2
-+    glibcLocales
-     jinja2
--    python-memcached
-     numpy
-     pillow
-     pylibmc
-     pymemcache
--    pytz
-     pywatchman
-     pyyaml
-     redis
-     selenium
-     tblib
-     tzdata
--  ];
-+  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
-+
-+  preCheck = ''
-+    # make sure the installed library gets imported
-+    rm -rf django
-+
-+    export LC_TIME=UTC
-+    export TZDIR=${tzdata}/${python.sitePackages}/tzdata/zoneinfo
-+  '';
- 
-   checkPhase = ''
-     runHook preCheck
- 
--    ${python.interpreter} tests/runtests.py
-+    pushd tests
-+    ${python.interpreter} runtests.py --settings=test_sqlite
-+    popd
- 
-     runHook postCheck
-   '';
-diff --git a/pkgs/development/python-modules/django/django_4_pythonpath.patch b/pkgs/development/python-modules/django/django_4_pythonpath.patch
-new file mode 100644
-index 000000000000..e845be7697d8
---- /dev/null
-+++ b/pkgs/development/python-modules/django/django_4_pythonpath.patch
-@@ -0,0 +1,12 @@
-+diff --git a/tests/admin_scripts/tests.py b/tests/admin_scripts/tests.py
-+index 9d2ca839d5..6377f49caa 100644
-+--- a/tests/admin_scripts/tests.py
-++++ b/tests/admin_scripts/tests.py
-+@@ -127,6 +127,7 @@ class AdminScriptTestCase(SimpleTestCase):
-+             del test_environ["DJANGO_SETTINGS_MODULE"]
-+         python_path = [base_dir, django_dir, tests_dir]
-+         python_path.extend(ext_backend_base_dirs)
-++        python_path.extend(sys.path)
-+         test_environ["PYTHONPATH"] = os.pathsep.join(python_path)
-+         test_environ["PYTHONWARNINGS"] = ""
-+ 
+###### Description of changes
+
+Add a boolean flag (preserving the previous behaviour as default) to optionally pass the `--enable-sdl2` option to `./configure`. The resulting Angband binary may be still be used as before even when setting the flag; the additional frontend is optional.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+There don't seem to be any tests or packages that depend on `angband`.
+
+As this is my first PR here, any feedback is very welcome :) For instance I'm not quite sure whether adding the `SDL2` packages to the arguments was correct, but I guess laziness does its part here!?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177214
+base-commit: 6651a99300d58d22fab0f7471c9266dccc877a7e
