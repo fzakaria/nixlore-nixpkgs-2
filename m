@@ -1,32 +1,35 @@
 From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/58] mrustc-bootstrap: stdenv -> gcc10Stdenv
-Date: Fri, 10 Jun 2022 02:28:07 +0000
-Message-ID: <177119.patch.a0b805e42b5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/58] nano-wallet: stdenv -> gcc10Stdenv
+Date: Fri, 10 Jun 2022 02:28:08 +0000
+Message-ID: <177119.patch.a3b5a1fe0b54@nixpkgs.nixlore.dev>
 In-Reply-To: <177119@nixpkgs.nixlore.dev>
 References: <177119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177119/commits/a0b805e42b5f9737dd7c9e4e3a32d00e9b323576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177119/commits/a3b5a1fe0b5446b41e70032125b6290ff967ad40
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 41e537a5851b4c9d707118172cb88b0ce1d095e1)
+(cherry picked from commit 3eac0002ecaf7ff6964aae36e1148c084199f3c6)
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0a95be0c65fa..a7d2313cfb73 100644
+index a7d2313cfb73..dc6c6f2eee8e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13670,7 +13670,7 @@ with pkgs;
+@@ -31197,9 +31197,8 @@ with pkgs;
  
-   mrustc = callPackage ../development/compilers/mrustc { };
-   mrustc-minicargo = callPackage ../development/compilers/mrustc/minicargo.nix { };
--  mrustc-bootstrap = callPackage ../development/compilers/mrustc/bootstrap.nix { };
-+  mrustc-bootstrap = callPackage ../development/compilers/mrustc/bootstrap.nix { stdenv = gcc10StdenvCompat; };
+   napari = with python3Packages; toPythonApplication napari;
  
-   rustPackages_1_60 = rust_1_60.packages.stable;
-   rustPackages = rustPackages_1_60;
+-  nano-wallet = libsForQt5.callPackage ../applications/blockchains/nano-wallet {
+-    boost = boost172;
+-  };
++  nano-wallet = libsForQt5.callPackage ../applications/blockchains/nano-wallet
++    { stdenv = gcc10StdenvCompat; boost = boost172; };
+ 
+   namecoin  = callPackage ../applications/blockchains/namecoin { withGui = true; };
+   namecoind = callPackage ../applications/blockchains/namecoin { withGui = false; };
