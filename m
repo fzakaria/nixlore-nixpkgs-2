@@ -1,38 +1,32 @@
 From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/58] stuntrally: stdenv -> gcc10Stdenv
-Date: Fri, 10 Jun 2022 02:28:25 +0000
-Message-ID: <177119.patch.472eb16a5dfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/58] swfmill: stdenv -> gcc10Stdenv
+Date: Fri, 10 Jun 2022 02:28:26 +0000
+Message-ID: <177119.patch.39e4f16c13aa@nixpkgs.nixlore.dev>
 In-Reply-To: <177119@nixpkgs.nixlore.dev>
 References: <177119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177119/commits/472eb16a5dfd98181c4f3a2c50e1a5a3852e7fde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177119/commits/39e4f16c13aac741f8ae93db208218078b9b3f63
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 70e3e0d8392e72d58418bbe987bc9797b2207bde)
+(cherry picked from commit 8c379ef34fd7e9cf64377f0b0a89ad2fee25dd6a)
 ---
- pkgs/top-level/all-packages.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ed6803a8a036..2cec5b135000 100644
+index 2cec5b135000..0be866be9b86 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32230,12 +32230,8 @@ with pkgs;
+@@ -16266,7 +16266,7 @@ with pkgs;
  
-   stt = callPackage ../tools/audio/stt { };
+   c3c = callPackage ../development/compilers/c3c { };
  
--  stuntrally = callPackage ../games/stuntrally {
--    ogre = ogre1_9;
--    mygui = mygui.override {
--      withOgre = true;
--    };
--  };
-+  stuntrally = callPackage ../games/stuntrally
-+    { stdenv = gcc10StdenvCompat; ogre = ogre1_9; mygui = mygui.override { withOgre = true; }; };
+-  swfmill = callPackage ../tools/video/swfmill { };
++  swfmill = callPackage ../tools/video/swfmill { stdenv = gcc10StdenvCompat; };
  
-   superTux = callPackage ../games/supertux { };
- 
+   swftools = callPackage ../tools/video/swftools {
+     stdenv = gccStdenv;
