@@ -1,32 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python3Packages.snowflake-connector-python: relax cryptography constraint
-Date: Fri, 10 Jun 2022 12:19:11 +0000
-Message-ID: <177171.patch.323bc125fe3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] quodlibet: 4.4.0 -> 4.5.0
+Date: Fri, 10 Jun 2022 12:19:12 +0000
+Message-ID: <177171.patch.1d1120aab019@nixpkgs.nixlore.dev>
 In-Reply-To: <177171@nixpkgs.nixlore.dev>
 References: <177171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171/commits/323bc125fe3d07b4aa6e816f5426a7d0427dc40d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171/commits/1d1120aab019d96c52ed67cf42572a2e8d38be4e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://quodlibet.readthedocs.io/en/latest/changelog.html#release-4-5-0
 ---
- .../python-modules/snowflake-connector-python/default.nix      | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/audio/quodlibet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/snowflake-connector-python/default.nix b/pkgs/development/python-modules/snowflake-connector-python/default.nix
-index 5077bbd2d175..06474e645e47 100644
---- a/pkgs/development/python-modules/snowflake-connector-python/default.nix
-+++ b/pkgs/development/python-modules/snowflake-connector-python/default.nix
-@@ -45,7 +45,8 @@ buildPythonPackage rec {
+diff --git a/pkgs/applications/audio/quodlibet/default.nix b/pkgs/applications/audio/quodlibet/default.nix
+index 6c8ad8225f0b..49b320703d13 100644
+--- a/pkgs/applications/audio/quodlibet/default.nix
++++ b/pkgs/applications/audio/quodlibet/default.nix
+@@ -9,11 +9,11 @@
+ let optionals = lib.optionals; in
+ python3.pkgs.buildPythonApplication rec {
+   pname = "quodlibet${tag}";
+-  version = "4.4.0";
++  version = "4.5.0";
  
-   postPatch = ''
-     substituteInPlace setup.cfg \
--      --replace "pyOpenSSL>=16.2.0,<23.0.0" "pyOpenSSL"
-+      --replace "pyOpenSSL>=16.2.0,<23.0.0" "pyOpenSSL" \
-+      --replace "cryptography>=3.1.0,<37.0.0" "cryptography"
-   '';
+   src = fetchurl {
+     url = "https://github.com/quodlibet/quodlibet/releases/download/release-${version}/quodlibet-${version}.tar.gz";
+-    sha256 = "sha256-oDMY0nZ+SVlVF2PQqH+tl3OHr3EmCP5XJxQXaiS782c=";
++    sha256 = "sha256-MBYVgp9lLLr+2zVTkjcWKli8HucaVn0kn3eJ2SaCRbw=";
+   };
  
-   # Tests require encrypted secrets, see
+   nativeBuildInputs = [ wrapGAppsHook gettext ];
