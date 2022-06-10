@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "KenMacD" <KenMacD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: use SRI hash format
-Date: Fri, 10 Jun 2022 11:34:07 +0000
-Message-ID: <176493.c1152265677@nixpkgs.nixlore.dev>
-In-Reply-To: <176493@nixpkgs.nixlore.dev>
-References: <176493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waydroid: 1.2.0 -> 1.2.1
+Date: Fri, 10 Jun 2022 13:15:07 +0000
+Message-ID: <176414.c1152349041@nixpkgs.nixlore.dev>
+In-Reply-To: <176414@nixpkgs.nixlore.dev>
+References: <176414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176493#issuecomment-1152265677
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176414#issuecomment-1152349041
+X-GitHub-Login: KenMacD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am cogitating reopening this PR specifically.
+Works for me. The version is required for kernels `>= 5.18` as `ashmem` has been removed.
