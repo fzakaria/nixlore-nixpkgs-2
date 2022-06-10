@@ -1,27 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] schleuder: init
-Date: Thu, 09 Jun 2022 09:42:58 +0000
-Message-ID: <162808.rc893296881@nixpkgs.nixlore.dev>
-In-Reply-To: <162808.rc889526744@nixpkgs.nixlore.dev>
-References: <162808@nixpkgs.nixlore.dev> <162808.rc889526744@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jun 2022 16:05:03 +0000
+Message-ID: <162808.rc894686135@nixpkgs.nixlore.dev>
+In-Reply-To: <162808.rc889529349@nixpkgs.nixlore.dev>
+References: <162808@nixpkgs.nixlore.dev> <162808.rc889529349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162808#discussion_r893296881
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162808#discussion_r894686135
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/schleuder.nix b/nixos/tests/schleuder.nix
-> @@ -0,0 +1,96 @@
+> diff --git a/nixos/modules/services/mail/schleuder.nix b/nixos/modules/services/mail/schleuder.nix
+> @@ -0,0 +1,100 @@
 > [...]
-> +        schleuder-cli list new security@${domain} alice@${domain} alice.asc
-> +
-> +        msmtp --auto-from security@${domain} --host=${domain} --port=25 --tls --tls-starttls <<EOF
-> +        Subject: really big security issue!!
-> +        From: person@${domain}
-> +
-> +        I found a big security problem!
-> +        EOF
+> +    /* maybe one day....
+> +      domains = lib.mkOption {
+> +      description = "Domains for which mail should be handled by Schleuder.";
+> +      type = lib.types.listOf lib.types.str;
+> +      default = [];
+> +      example = ["securelists.example.com"];
+> +      };
+> +    */
 
-I'd expect mail to be fine with it.
+Made the description of the unimplemented option clearer :)
