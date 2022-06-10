@@ -1,94 +1,80 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] python310Packages.distributed: 2022.5.0 -> 2022.5.2
-Date: Fri, 10 Jun 2022 12:19:50 +0000
-Message-ID: <177171.patch.71d5ec64ffc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python310Packages.streamz: disable flaky tests
+Date: Fri, 10 Jun 2022 12:19:51 +0000
+Message-ID: <177171.patch.ddb88d2ea46c@nixpkgs.nixlore.dev>
 In-Reply-To: <177171@nixpkgs.nixlore.dev>
 References: <177171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171/commits/71d5ec64ffc00157c29ddc3deb21ecf7afc95e53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171/commits/ddb88d2ea46c01ac08ba98aee9b2e93d39ae43d0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/distributed/default.nix    | 30 +++++++++----------
- 1 file changed, 14 insertions(+), 16 deletions(-)
+ .../python-modules/streamz/default.nix         | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
-index 5a0cfcab967f..426ee1107909 100644
---- a/pkgs/development/python-modules/distributed/default.nix
-+++ b/pkgs/development/python-modules/distributed/default.nix
-@@ -1,57 +1,55 @@
- { lib
+diff --git a/pkgs/development/python-modules/streamz/default.nix b/pkgs/development/python-modules/streamz/default.nix
+index ae2cd9504359..0b2fb134a921 100644
+--- a/pkgs/development/python-modules/streamz/default.nix
++++ b/pkgs/development/python-modules/streamz/default.nix
+@@ -3,6 +3,7 @@
  , buildPythonPackage
--, fetchPypi
- , click
- , cloudpickle
- , dask
-+, fetchPypi
-+, jinja2
-+, locket
- , msgpack
-+, packaging
- , psutil
-+, pythonOlder
-+, pyyaml
- , sortedcontainers
- , tblib
+ , confluent-kafka
+ , distributed
++, fetchpatch
+ , fetchPypi
+ , flaky
+ , graphviz
+@@ -15,7 +16,6 @@
  , toolz
  , tornado
-+, urllib3
  , zict
--, pyyaml
--, mpi4py
--, bokeh
--, pythonOlder
+-, fetchpatch
  }:
  
  buildPythonPackage rec {
-   pname = "distributed";
--  version = "2022.5.0";
-+  version = "2022.5.2";
-   format = "setuptools";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
  
-   disabled = pythonOlder "3.7";
- 
--  # get full repository need conftest.py to run tests
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-vI32FPtRwEaHVHjmR8AVOfX0GgCr89h+8savAJMtxQk=";
-+    hash = "sha256-BEqsUfpk/Z4WsaLEMVIg0oHw5cwbBfTT03hSQm8efLY=";
+-    sha256 = "sha256-0wZ1ldLFRAIL9R+gLfwsFbL+gvdORAkYWNjnDmeafm8=";
++    hash = "sha256-0wZ1ldLFRAIL9R+gLfwsFbL+gvdORAkYWNjnDmeafm8=";
    };
  
-   propagatedBuildInputs = [
--    bokeh
-     click
-     cloudpickle
-     dask
--    mpi4py
-+    jinja2
-+    locket
-     msgpack
-+    packaging
-     psutil
-     pyyaml
-     sortedcontainers
-     tblib
-     toolz
-     tornado
-+    urllib3
-     zict
+   patches = [
+@@ -36,7 +36,9 @@ buildPythonPackage rec {
+       name = "fix-tests-against-distributed-2021.10.0.patch";
+       url = "https://github.com/python-streamz/streamz/commit/5bd3bc4d305ff40c740bc2550c8491be9162778a.patch";
+       sha256 = "1xzxcbf7yninkyizrwm3ahqk6ij2fmh0454iqjx2n7mmzx3sazx7";
+-      includes = ["streamz/tests/test_dask.py"];
++      includes = [
++        "streamz/tests/test_dask.py"
++      ];
+     })
    ];
  
--  postPatch = ''
--    substituteInPlace requirements.txt \
--      --replace "dask == 2022.02.0" "dask"
--  '';
--
--  # when tested random tests would fail and not repeatably
-+  # When tested random tests would fail and not repeatably
-   doCheck = false;
+@@ -63,15 +65,17 @@ buildPythonPackage rec {
+   ];
  
-   pythonImportsCheck = [
+   disabledTests = [
+-    # test_tcp_async fails on sandbox build
++    # Test fail in the sandbox
+     "test_tcp_async"
+     "test_tcp"
+     "test_partition_timeout"
+-    # flaky
+-    "test_from_iterable_backpressure"
++    # Tests are flaky
++    "test_from_iterable"
++    "test_buffer"
+   ];
++
+   disabledTestPaths = [
+-    # disable kafka tests
++    # Disable kafka tests
+     "streamz/tests/test_kafka.py"
+   ];
+ 
