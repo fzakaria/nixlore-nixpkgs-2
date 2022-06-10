@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] retroarchBare: add -fcommon workaround
-Date: Fri, 10 Jun 2022 08:19:16 +0000
-Message-ID: <177146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] retroarchBare: add -fcommon workaround
+Date: Fri, 10 Jun 2022 08:19:17 +0000
+Message-ID: <177146.patch.6130c92db656@nixpkgs.nixlore.dev>
+In-Reply-To: <177146@nixpkgs.nixlore.dev>
+References: <177146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177146/commits/6130c92db65606145f7d7f869f08f59f37af5edf
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +16,25 @@ Workaround build failure on -fno-common toolchains like upstream
 gcc-10 or llvm-11. Otherwise build fails as:
 
     duplicate symbol '_apple_platform' in:ui_cocoa.o cocoa_common.o
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177146
-base-commit: 5cf890c3fcabbc4618cef1f5a4b7ac87f542a6d8
+ pkgs/applications/emulators/retroarch/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/emulators/retroarch/default.nix b/pkgs/applications/emulators/retroarch/default.nix
+index e9aa7d80d57f..0a078f68c7a3 100644
+--- a/pkgs/applications/emulators/retroarch/default.nix
++++ b/pkgs/applications/emulators/retroarch/default.nix
+@@ -126,7 +126,12 @@ stdenv.mkDerivation rec {
+ 
+   # Workaround for the following error affecting newer versions of Clang:
+   # ./config.def.h:xxx:x: error: 'TARGET_OS_TV' is not defined, evaluates to 0 [-Werror,-Wundef-prefix=TARGET_OS_]
+-  NIX_CFLAGS_COMPILE = lib.optional stdenv.cc.isClang [ "-Wno-undef-prefix" ];
++  NIX_CFLAGS_COMPILE = lib.optionals stdenv.cc.isClang [ "-Wno-undef-prefix" ]
++    # Workaround build failure on -fno-common toolchains:
++    #   duplicate symbol '_apple_platform' in:ui_cocoa.o cocoa_common.o
++    # TODO: drop when upstream gets a fix for it:
++    #   https://github.com/libretro/RetroArch/issues/14025
++    ++ lib.optionals stdenv.isDarwin [ "-fcommon" ];
+ 
+   meta = with lib; {
+     homepage = "https://libretro.com";
