@@ -1,15 +1,27 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zchaff: 2004.5.13 -> 2007.3.12, fix coqPackages.smtcoq
-Date: Fri, 10 Jun 2022 15:41:01 +0000
-Message-ID: <176321.c1152494553@nixpkgs.nixlore.dev>
-In-Reply-To: <176321@nixpkgs.nixlore.dev>
-References: <176321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gobject-introspection: support cross-compilation
+Date: Fri, 10 Jun 2022 16:35:42 +0000
+Message-ID: <176464.rc894709724@nixpkgs.nixlore.dev>
+In-Reply-To: <176464.rc892866796@nixpkgs.nixlore.dev>
+References: <176464@nixpkgs.nixlore.dev> <176464.rc892866796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176321#issuecomment-1152494553
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176464#discussion_r894709724
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/smtcoq/smtcoq/issues/107
+> diff --git a/pkgs/development/tools/misc/prelink/default.nix b/pkgs/development/tools/misc/prelink/default.nix
+> @@ -1,22 +1,46 @@
+> [...]
+> -  src = fetchurl {
+> -    url = "https://people.redhat.com/jakub/prelink/prelink-${version}.tar.bz2";
+> -    sha256 = "1w20f6ilqrz8ca51qhrn1n13h7q1r34k09g33d6l2vwvbrhcffb3";
+> -  };
+> +  # PASS 36 FAIL 10
+> +  # ld: cannot find reloc2lib2.so: No such file or directory
+> +  # cp: cannot create regular file 'deps1.tree/lib/libstdc++.so.6.0.29.orig': Permission denied
+> +  doCheck = false;
+
+done
