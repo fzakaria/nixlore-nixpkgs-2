@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: 16.15.0 -> 16.15.1
-Date: Fri, 10 Jun 2022 15:30:59 +0000
-Message-ID: <177137.reopened.1654875059@nixpkgs.nixlore.dev>
-In-Reply-To: <177137@nixpkgs.nixlore.dev>
-References: <177137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopass: 1.14.2 -> 1.14.3
+Date: Fri, 10 Jun 2022 15:31:31 +0000
+Message-ID: <177183.r1002974768@nixpkgs.nixlore.dev>
+In-Reply-To: <177183@nixpkgs.nixlore.dev>
+References: <177183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177137
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177183#pullrequestreview-1002974768
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
