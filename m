@@ -1,15 +1,21 @@
-From: "LEv145" <LEv145@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Problem with rtkit daemon
-Date: Fri, 10 Jun 2022 20:40:43 +0000
-Message-ID: <176800.reopened.1654893643@nixpkgs.nixlore.dev>
-In-Reply-To: <176800@nixpkgs.nixlore.dev>
-References: <176800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyhiveapi: 0.5.5 -> 0.5.9
+Date: Fri, 10 Jun 2022 21:42:14 +0000
+Message-ID: <176970.c1152757368@nixpkgs.nixlore.dev>
+In-Reply-To: <176970@nixpkgs.nixlore.dev>
+References: <176970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176800
-X-GitHub-Login: LEv145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176970#issuecomment-1152757368
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Result of `nixpkgs-review pr 176970` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant-component-tests.hive
+- python310Packages.pyhiveapi
+- python39Packages.pyhiveapi
