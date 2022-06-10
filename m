@@ -1,17 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] perlPackages: add meta.mainProgram to many packages
-Date: Fri, 10 Jun 2022 12:47:25 +0000
-Message-ID: <172413.r1002714697@nixpkgs.nixlore.dev>
-In-Reply-To: <172413@nixpkgs.nixlore.dev>
-References: <172413@nixpkgs.nixlore.dev>
+Subject: Re: RStudio doesn't build anymore
+Date: Fri, 10 Jun 2022 15:15:25 +0000
+Message-ID: <172313.c1152469856@nixpkgs.nixlore.dev>
+In-Reply-To: <172313@nixpkgs.nixlore.dev>
+References: <172313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172413#pullrequestreview-1002714697
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172313#issuecomment-1152469856
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
+Unfortunately I don't understand this error at all. Do you maybe have some old settings files around? Possibly, can you move away all RStudio settings in your home directory and try again?
