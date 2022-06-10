@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Infinite recursion encountered after updating to nixpkgs with warnUndeclaredOptions
-Date: Fri, 10 Jun 2022 16:37:32 +0000
-Message-ID: <175196.c1152542981@nixpkgs.nixlore.dev>
-In-Reply-To: <175196@nixpkgs.nixlore.dev>
-References: <175196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyjwt: 2.3.0 -> 2.4.0
+Date: Fri, 10 Jun 2022 18:34:48 +0000
+Message-ID: <175396.c1152631888@nixpkgs.nixlore.dev>
+In-Reply-To: <175396@nixpkgs.nixlore.dev>
+References: <175396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175196#issuecomment-1152542981
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175396#issuecomment-1152631888
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/21-11-22-05-upgrade-questions-thread/19386/27
+Should we backport or apply a patch on 21.11 and 22.05?
