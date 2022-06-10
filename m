@@ -1,116 +1,66 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "stevecheckoway" <stevecheckoway@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Building static-linux-musl binary with clang: gcc_eh library not found
-Date: Fri, 10 Jun 2022 05:14:59 +0000
-Message-ID: <177129@nixpkgs.nixlore.dev>
+Subject: Ruby's mkmf produces Makefiles with incorrect paths
+Date: Fri, 10 Jun 2022 05:27:05 +0000
+Message-ID: <177130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177129
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177130
+X-GitHub-Login: stevecheckoway
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
+Ruby's `mkmf` library produces a `Makefile` containing the linker flag `-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-ruby-2.7.6/lib`. Both Ruby 3.1.2p20 and Ruby 2.7.6 produce `Makefile`s with that exact same path.
 
-After upgrading nixpkgs to 22.05 from 21.11, trying to build a simple hello world C program, using the `pkgsStatic.llvmPackages_11.stdenv` or `pkgsStatic.llvmPackages.stdenv` or `pkgsStatic.clangStdenv` results in
-```
-/nix/store/fnw7g7s8z6wmaank060jpqppl0hiqbal-x86_64-unknown-linux-musl-binutils-2.38/bin/x86_64-unknown-linux-musl-ld: cannot find -lgcc_eh: No such file or directory
-clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
-```
 ### Steps To Reproduce
 Steps to reproduce the behavior:
-1. flake.nix:
-    ```nix
-    {
-      inputs.nixpkgs.url = "nixpkgs/nixos-22.05";
+1. Create the file `extconf.rb` with the following two lines.
+   ```ruby
+   require 'mkmf'
+   create_makefile('bug')
+   ```
+2. Run `nix-shell --pure -p ruby`. (Or `nix-shell --pure -p ruby_3_1`.)
+3. Run `ruby extconf.rb`
+4. Examine the `Makefile`.
 
-      outputs = { nixpkgs, ... }:
-        let
-          system = "x86_64-linux";
-          pkgs = import nixpkgs { inherit system; };
-          pkgsStatic = pkgs.pkgsStatic;
-          stdenvStatic = pkgsStatic.llvmPackages.stdenv;
-          # also tried:
-          # stdenvStatic = pkgsStatic.clangStdenv;
-        in
-        {
-          packages.${system}.default = stdenvStatic.mkDerivation {
-            name = "hello";
-            src = ./.;
-            unpackPhase = ''
-              cat > hello.c <<"EOF"
-              #include <stdio.h>
-              int main() {
-                printf("hello, world\n");
-              }
-              EOF
-            '';
-            buildPhase = "$CC -o hello hello.c";
-            installPhase = "install -D -t $out/bin hello";
-          };
-        };
-    }
-    ```
-2. `nix build .`
-    ```console
-    $ nix build .
-    error: builder for '/nix/store/pgk2n1vcmy4gjkqycbqs1wblmjmwhwpz-hello-x86_64-unknown-linux-musl.drv' failed with exit code 1;
-           last 9 log lines:
-           > unpacking sources
-           > patching sources
-           > updateAutotoolsGnuConfigScriptsPhase
-           > configuring
-           > no configure script, doing nothing
-           > building
-           > clang-11: warning: argument unused during compilation: '-pie' [-Wunused-command-line-argument]
-           > /nix/store/fnw7g7s8z6wmaank060jpqppl0hiqbal-x86_64-unknown-linux-musl-binutils-2.38/bin/x86_64-unknown-linux-musl-ld: cannot find -lgcc_eh: No such file or directory
-           > clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
-           For full logs, run 'nix log /nix/store/pgk2n1vcmy4gjkqycbqs1wblmjmwhwpz-hello-x86_64-unknown-linux-musl.drv'.
-    ```
+Here's the output when I follow these steps.
+
+```console
+% printf "require 'mkmf'\ncreate_makefile('bug')\n" > extconf.rb
+% nix-shell --pure -p ruby_3_1
+
+[nix-shell:~/programming/extconf-bug]$ ruby extconf.rb
+creating Makefile
+
+[nix-shell:~/programming/extconf-bug]$ grep eeeee Makefile
+ldflags  = -L. -fstack-protector-strong -L/nix/store/kajnjyc3340hqd3hby7fz7hdw26aa9dy-gettext-0.21/lib -L/nix/store/k8nl69w6vyks538qxdx62al8g9z394w7-file-5.41/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-ruby-2.7.6/lib -L/nix/store/v6fvmjvp520s0vg15zsfpvn01rpy7vzi-libffi-3.4.2-dev/lib -L/nix/store/xkngbsr08qm90qrz7ngckf38anval8bi-ncurses-6.3-dev/lib -L/nix/store/5k4yvh7dsndny15zf7wjk5hs3pp7vs6w-zlib-1.2.12-dev/lib -L/nix/store/azp0qdvjmcws7hj2b5pzj68v4vpp7p6b-openssl-1.1.1o-dev/lib -L/nix/store/mbmnl59rfaj6kww61w3pwgdvdqib14nz-gdbm-1.23/lib -L/nix/store/6fpbrnj9v3babx03zj07zk03msbqnpja-libyaml-0.2.5/lib -L/nix/store/hxygwa1k49my5b8k8nm3nqjjr12ayj02-libiconv-50/lib -L/nix/store/knxwdpj06dziskmzhqrqgrab5a4g6wlp-libobjc-11.0.0/lib -L/nix/store/4qwaj5hmblwdhblk7vfxwg0hbqngjf03-libobjc-11.0.0/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-clang-wrapper-11.1.0/resource-root/lib -L/nix/store/lg0ykg3q8rdmpilhiqwxvas3wdpx890s-libSystem-11.0.0/lib
+```
+
 ### Expected behavior
-
-I am able to build a static executable, based on musl, with clang.
-
-### Additional context
-
-It seems like the gcc_eh.a library is indeed missing:
-```
-ls /nix/store/d41dvnv1rir038hxx8k8xf57icrfz7l4-x86_64-unknown-linux-musl-stage-final-gcc-11.3.0/lib64/gcc/x86_64-unknown-linux-musl/11.3.0/*.a
-   libgcc.a    libgcov.a
-```
-Removing the `-lgcc_eh` option from the linker flags and manually running the resulting command produces a valid executable. (but I suppose this only works since I am not using exceptions ?)
+I expect this to produce a `Makefile` without the linker flag to the nonexistent path.
 
 ### Notify maintainers
+@vrthra @manveru @marsam
 
 ### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
 ```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.43, NixOS, 22.05 (Quokka)`
+% nix-shell -p nix-info --run "nix-info -m"
+these 2 paths will be fetched (0.01 MiB download, 0.14 MiB unpacked):
+  /nix/store/9is81fx0kgpggn91wpqak6nzmrn1l5d5-DarwinTools-1
+  /nix/store/wca7qkln6jf20w5m3aqbsqvvq105m8ma-nix-info
+copying path '/nix/store/9is81fx0kgpggn91wpqak6nzmrn1l5d5-DarwinTools-1' from 'https://cache.nixos.org'...
+copying path '/nix/store/wca7qkln6jf20w5m3aqbsqvvq105m8ma-nix-info' from 'https://cache.nixos.org'...
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 21.5.0, macOS 12.4`
  - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"nixos-21.11.336538.64fc73bd74f, nixos-hardware"`
- - channels(claudio): `"nixos-21.11.334139.1bd4bbd49be"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Note, I am using nix flake to configure my system:
-```console
-$ nix flake info
-Resolved URL:  git+file:///home/claudio/src/nix-config
-Locked URL:    git+file:///home/claudio/src/nix-config
-Description:   NixOS and Home Manager config
-Path:          /nix/store/sy3hlsffnh0mcbx6f597yj9pmcwa70fk-source
-Last modified: 2022-06-06 22:44:21
-Inputs:
-├───flake-compat: github:edolstra/flake-compat/b7547d3eed6f32d06102ead8991ec52ab0a4f1a7
-├───flake-utils: github:numtide/flake-utils/3cecb5b042f7f209c56ffd8371b2711a290ec797
-├───home-manager: github:nix-community/home-manager/a8d00f5c038cf7ec54e7dac9c57b171c1217f008
-│   └───nixpkgs follows input 'nixpkgs'
-├───nixos-hardware: github:NixOS/nixos-hardware/816a935bf5aa5f77cb1f03ebfe20ab13b112d0f1
-└───nixpkgs: github:NixOS/nixpkgs/d9794b04bffb468b886c553557489977ae5f4c65
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.8.0`
+ - channels(steve): `"nixpkgs-21.11-darwin-21.11-darwin"`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/177129
+GitHub: https://github.com/NixOS/nixpkgs/issues/177130
