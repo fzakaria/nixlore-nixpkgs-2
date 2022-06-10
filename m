@@ -1,32 +1,17 @@
-From: "Alexander Bantyev" <balsoft@balsoft.ru>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/58] yafaray-core: stdenv -> gcc10Stdenv
-Date: Fri, 10 Jun 2022 02:28:37 +0000
-Message-ID: <177119.patch.e2bb4ac359ff@nixpkgs.nixlore.dev>
-In-Reply-To: <177119@nixpkgs.nixlore.dev>
-References: <177119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] Treewide: SRI hashes
+Date: Fri, 10 Jun 2022 02:32:15 +0000
+Message-ID: <177118.c1151854616@nixpkgs.nixlore.dev>
+In-Reply-To: <177118@nixpkgs.nixlore.dev>
+References: <177118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177119/commits/e2bb4ac359ff75d11e886b0ae752fc3c30539edb
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177118#issuecomment-1151854616
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8a6dbc8b7d4ea08956e651b02a824520fda7aed2)
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> We still have not settled on the attribute name, see [#79987 (comment)](https://github.com/NixOS/nixpkgs/pull/79987#discussion_r378735698)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 63b9293d1754..951b860cfd7c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11862,7 +11862,7 @@ with pkgs;
- 
-   xwinwrap = callPackage ../tools/X11/xwinwrap {};
- 
--  yafaray-core = callPackage ../tools/graphics/yafaray-core { };
-+  yafaray-core = callPackage ../tools/graphics/yafaray-core { stdenv = gcc10StdenvCompat; };
- 
-   yajsv = callPackage ../tools/misc/yajsv { };
- 
+So it should be the case of keeping `sha256`?
