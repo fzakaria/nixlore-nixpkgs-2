@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.google-cloud-videointelligence: 2.7.0 -> 2.7.1
-Date: Fri, 10 Jun 2022 00:09:56 +0000
-Message-ID: <176658.merged.1654819796@nixpkgs.nixlore.dev>
-In-Reply-To: <176658@nixpkgs.nixlore.dev>
-References: <176658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-access-context-manager: 0.1.11 -> 0.1.12
+Date: Fri, 10 Jun 2022 00:10:06 +0000
+Message-ID: <176657.merged.1654819806@nixpkgs.nixlore.dev>
+In-Reply-To: <176657@nixpkgs.nixlore.dev>
+References: <176657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176657
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a4444af22ca09c4b5a818a456ef2630310cd10f.
+Merged into master as 40e083190f9017491a01baed356d44f3cdb20585.
