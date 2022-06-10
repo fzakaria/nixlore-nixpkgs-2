@@ -1,15 +1,25 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] delly: 0.9.1 -> 1.0.3
-Date: Fri, 10 Jun 2022 12:43:13 +0000
-Message-ID: <174547.c1152319675@nixpkgs.nixlore.dev>
-In-Reply-To: <174547@nixpkgs.nixlore.dev>
-References: <174547@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gpsbabel:_1.7.0_=E2=86=92_1.8.0?=
+Date: Fri, 10 Jun 2022 16:02:13 +0000
+Message-ID: <174284.rc894683427@nixpkgs.nixlore.dev>
+In-Reply-To: <174284.rc880873538@nixpkgs.nixlore.dev>
+References: <174284@nixpkgs.nixlore.dev> <174284.rc880873538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174547#issuecomment-1152319675
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174284#discussion_r894683427
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"2 weeks later" :)
+> diff --git a/pkgs/applications/misc/gpsbabel/default.nix b/pkgs/applications/misc/gpsbabel/default.nix
+> @@ -1,59 +1,97 @@
+> -{ lib, stdenv, fetchFromGitHub, fetchpatch, libusb1, qtbase, zlib, IOKit, which, expat }:
+> +{ lib, stdenv, fetchFromGitHub, fetchurl, pkg-config, which
+> +, qtbase, qmake, qttools, qttranslations, wrapQtAppsHook
+> +, libusb1, shapelib, zlib
+> +, withGUI ? false, qtserialport
+> +, withMapPreview ? (!stdenv.isDarwin), qtwebengine
+> +, withDoc ? false, docbook_xml_dtd_45, docbook_xsl, expat, fop, libxml2, libxslt, perl
+
+What about building documentation only for `gpsbabel-gui`? To keep `gpsbabel` minimal.
