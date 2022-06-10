@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx-sso: use buildGoModule
-Date: Fri, 10 Jun 2022 17:16:05 +0000
-Message-ID: <176910.merged.1654881365@nixpkgs.nixlore.dev>
-In-Reply-To: <176910@nixpkgs.nixlore.dev>
-References: <176910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-image-renderer: fix build
+Date: Fri, 10 Jun 2022 17:35:12 +0000
+Message-ID: <176902.c1152588775@nixpkgs.nixlore.dev>
+In-Reply-To: <176902@nixpkgs.nixlore.dev>
+References: <176902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176910
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176902#issuecomment-1152588775
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7928207b49712808c7524c12dcee003353a605ef.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/916
