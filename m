@@ -1,60 +1,63 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python310Packages.immutables: 0.17 -> 0.18
-Date: Fri, 10 Jun 2022 12:19:39 +0000
-Message-ID: <177171.patch.269e8cfefb64@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python310Packages.pyathena: 2.5.2 -> 2.9.1
+Date: Fri, 10 Jun 2022 12:19:40 +0000
+Message-ID: <177171.patch.141824ed0dc2@nixpkgs.nixlore.dev>
 In-Reply-To: <177171@nixpkgs.nixlore.dev>
 References: <177171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171/commits/269e8cfefb64119fe17c0c8fc14463a3449d6792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171/commits/141824ed0dc2aad39fc95c02177ab3fdaab8cc7f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/immutables/default.nix          | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pyathena/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/immutables/default.nix b/pkgs/development/python-modules/immutables/default.nix
-index 83d6336fe597..34a48ed2a1f6 100644
---- a/pkgs/development/python-modules/immutables/default.nix
-+++ b/pkgs/development/python-modules/immutables/default.nix
-@@ -9,17 +9,19 @@
+diff --git a/pkgs/development/python-modules/pyathena/default.nix b/pkgs/development/python-modules/pyathena/default.nix
+index 7a44cf995e3f..78a75817bee0 100644
+--- a/pkgs/development/python-modules/pyathena/default.nix
++++ b/pkgs/development/python-modules/pyathena/default.nix
+@@ -1,16 +1,16 @@
+ { lib
+-, buildPythonPackage
+-, fetchPypi
+ , boto3
+ , botocore
++, buildPythonPackage
++, fetchPypi
+ , pandas
+-, tenacity
+ , pythonOlder
++, tenacity
+ }:
  
  buildPythonPackage rec {
-   pname = "immutables";
--  version = "0.17";
-+  version = "0.18";
-+  format = "setuptools";
-+
-   disabled = pythonOlder "3.6";
+   pname = "pyathena";
+-  version = "2.5.2";
++  version = "2.9.1";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "MagicStack";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-4VuB8eTWHD4hEDj11u/talfv38h2BhogSZmEVyUtnko=";
-+    hash = "sha256-lXCoPTcpTOv9K0xCVjbrP3qlzP9tfk/e3Rk3oOmbS/Y=";
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "PyAthena";
+     inherit version;
+-    sha256 = "sha256-vjoK6lEitvd5vqSEE/ael8q00O05lquKIviFK/bPlVQ=";
++    hash = "sha256-b1JdJhSe4ezKN4afZexwc/YT7OM9nIXHK7ca6nYRGnY=";
    };
  
--  propagatedBuildInputs = [
-+  propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
-     typing-extensions
+   propagatedBuildInputs = [
+@@ -38,9 +38,9 @@ buildPythonPackage rec {
    ];
- 
-@@ -33,10 +35,12 @@ buildPythonPackage rec {
-     "testMypyImmu"
-   ];
- 
--  pythonImportsCheck = [ "immutables" ];
-+  pythonImportsCheck = [
-+    "immutables"
-+  ];
  
    meta = with lib; {
--    description = "An immutable mapping type for Python";
-+    description = "An immutable mapping type";
-     homepage = "https://github.com/MagicStack/immutables";
-     license = with licenses; [ asl20 ];
-     maintainers = with maintainers; [ catern ];
++    description = "Python DB API 2.0 (PEP 249) client for Amazon Athena";
+     homepage = "https://github.com/laughingman7743/PyAthena/";
+     license = licenses.mit;
+-    description = "Python DB API 2.0 (PEP 249) client for Amazon Athena";
+     maintainers = with maintainers; [ turion ];
+   };
+ }
