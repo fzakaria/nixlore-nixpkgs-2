@@ -1,32 +1,38 @@
 From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/58] strelka: stdenv -> gcc10Stdenv
-Date: Fri, 10 Jun 2022 02:28:24 +0000
-Message-ID: <177119.patch.e57538106c7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/58] stuntrally: stdenv -> gcc10Stdenv
+Date: Fri, 10 Jun 2022 02:28:25 +0000
+Message-ID: <177119.patch.472eb16a5dfd@nixpkgs.nixlore.dev>
 In-Reply-To: <177119@nixpkgs.nixlore.dev>
 References: <177119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177119/commits/e57538106c7b662ef557cf76ca5f3e94f418605a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177119/commits/472eb16a5dfd98181c4f3a2c50e1a5a3852e7fde
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 38a3766228d556e4effa03b12a4cefe07ea0eb50)
+(cherry picked from commit 70e3e0d8392e72d58418bbe987bc9797b2207bde)
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2451a0606c95..ed6803a8a036 100644
+index ed6803a8a036..2cec5b135000 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32859,7 +32859,7 @@ with pkgs;
+@@ -32230,12 +32230,8 @@ with pkgs;
  
-   star = callPackage ../applications/science/biology/star { };
+   stt = callPackage ../tools/audio/stt { };
  
--  strelka = callPackage ../applications/science/biology/strelka { };
-+  strelka = callPackage ../applications/science/biology/strelka { stdenv = gcc10StdenvCompat; };
+-  stuntrally = callPackage ../games/stuntrally {
+-    ogre = ogre1_9;
+-    mygui = mygui.override {
+-      withOgre = true;
+-    };
+-  };
++  stuntrally = callPackage ../games/stuntrally
++    { stdenv = gcc10StdenvCompat; ogre = ogre1_9; mygui = mygui.override { withOgre = true; }; };
  
-   inherit (callPackages ../applications/science/biology/sumatools {})
-       sumalibs
+   superTux = callPackage ../games/supertux { };
+ 
