@@ -1,32 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tiagolobocastro" <tiagolobocastro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libdwarf CVE-2022-32200
-Date: Fri, 10 Jun 2022 22:50:16 +0000
-Message-ID: <177227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] p3x-onenote: 2020.10.111 -> 2022.4.127
+Date: Fri, 10 Jun 2022 23:27:49 +0000
+Message-ID: <177228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177227
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177228
+X-GitHub-Login: tiagolobocastro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following security vulnerability in libdwarf has been published.
+###### Description of changes
 
-> libdwarf 0.4.0 has a heap-based buffer over-read in _dwarf_check_string_valid in dwarf_util.c.
+###### Things done
 
-https://nvd.nist.gov/vuln/detail/CVE-2022-32200
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-We have two vulnerable versions:
-- 20210528
--  0.4.0
-
-The patch we need to apply is:
-- https://github.com/davea42/libdwarf-code/commit/8151575a6ace77d005ca5bb5d71c1bfdba3f7069
-
-Maintainer:
- - @Atry 
-
-Please reference the CVE id with `Fixes: CVE-2022-32200` in the commit message.
+i386-linux AppImage is no longer released
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/177227
+GitHub: https://github.com/NixOS/nixpkgs/pull/177228
+base-commit: cc31b35e173fd43029aed2be38aa4755d538a399
