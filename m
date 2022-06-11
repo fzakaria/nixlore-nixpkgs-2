@@ -1,27 +1,26 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rapidjson: run tests
-Date: Sat, 11 Jun 2022 18:17:40 +0000
-Message-ID: <177249.rc895053396@nixpkgs.nixlore.dev>
-In-Reply-To: <177249.patch.11cc18cddd0a@nixpkgs.nixlore.dev>
-References: <177249@nixpkgs.nixlore.dev> <177249.patch.11cc18cddd0a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.lvmrun: mark as broken
+Date: Sat, 11 Jun 2022 18:25:21 +0000
+Message-ID: <177276.c1152976930@nixpkgs.nixlore.dev>
+In-Reply-To: <177276@nixpkgs.nixlore.dev>
+References: <177276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177249#discussion_r895053396
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177276#issuecomment-1152976930
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-rapidjson/default.nix b/pkgs/development/python-modules/python-rapidjson/default.nix
-> @@ -1,37 +1,52 @@
-> [...]
-> +    version = "unstable-2022-05-24";
-> +    src = fetchFromGitHub {
-> +      owner = "Tencent";
-> +      repo = "rapidjson";
-> +      rev = "232389d4f1012dddec4ef84861face2d2ba85709";
-> +      hash = "sha256-RLvDcInUa8E8DRA4U/oXEE8+TZ0SDXXDU/oWvpfDWjw=";
-> +    };
-> +    patches = lib.tail old.patches;
+We can apply the fix proposed upstream. Or can add a `-fcommon` workaround. When I sent the patch upstream over email I got the following:
 
-This may cause issues in the future if rapidjson is changed without updating this
+```
+The use of lvmrun is not supported anymore due to 64 bit issues. We have been working on a replacement in Helium
+where we use llvm instead. This is ongoing work, and although you can run programs
+we still have quite a bit of maintenance to do before it works as  a product but you can play with it
+if get it from https://github.com/Helium4Haskell.
+
+We are mostly working in codegen-llvm-typed right now.
+```
+
+I thought of removing it in `nixpkgs` as effectively abandoned.
