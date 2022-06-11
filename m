@@ -1,64 +1,45 @@
-From: "Casey Marshall" <git@cmars.tech>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix(protonvpn-cli): protonvpn-cli depends on dbus-python
-Date: Sat, 11 Jun 2022 15:41:39 +0000
-Message-ID: <177303.patch.f63a20b6fc9c@nixpkgs.nixlore.dev>
-In-Reply-To: <177303@nixpkgs.nixlore.dev>
-References: <177303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: fallback to throttled downloads instead of aborting
+Date: Sat, 11 Jun 2022 15:42:50 +0000
+Message-ID: <177304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177303/commits/f63a20b6fc9c3d911b8208bb93cdbfe9a8f04bb5
-X-GitHub-Login: cmars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177304
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-protonvpn-cli does not work without dbus-python. This adds the
-dependency. Without this patch:
+###### Description of changes
 
-```
-$ protonvpn-cli status
-Traceback (most recent call last):
-  File "/nix/store/4lyfsgv6ik3i8d861fds7bc5s4hnqyfw-protonvpn-cli-3.11.1/bin/.protonvpn-cli-wrapped", line 9, in <module>
-    sys.exit(main())
-  File "/nix/store/4lyfsgv6ik3i8d861fds7bc5s4hnqyfw-protonvpn-cli-3.11.1/lib/python3.9/site-packages/protonvpn_cli/main.py", line 21, in main
-    ProtonVPNCLI()
-  File "/nix/store/4lyfsgv6ik3i8d861fds7bc5s4hnqyfw-protonvpn-cli-3.11.1/lib/python3.9/site-packages/protonvpn_cli/cli.py", line 65, in __init__
-    res = getattr(self, args.command)()
-  File "/nix/store/4lyfsgv6ik3i8d861fds7bc5s4hnqyfw-protonvpn-cli-3.11.1/lib/python3.9/site-packages/protonvpn_cli/cli.py", line 174, in status
-    return self.cli_wrapper.status()
-  File "/nix/store/4lyfsgv6ik3i8d861fds7bc5s4hnqyfw-protonvpn-cli-3.11.1/lib/python3.9/site-packages/protonvpn_cli/cli_wrapper.py", line 857, in status
-    if not self.protonvpn.get_active_protonvpn_connection():
-  File "/nix/store/1jhp3mgs9f21nrgb58gy3qg7gjrqq44v-python3.9-protonvpn-nm-lib-3.9.0/lib/python3.9/site-packages/protonvpn_nm_lib/api.py", line 407, in get_active_protonvpn_connection
-    return self._env.connection_backend\
-  File "/nix/store/1jhp3mgs9f21nrgb58gy3qg7gjrqq44v-python3.9-protonvpn-nm-lib-3.9.0/lib/python3.9/site-packages/protonvpn_nm_lib/core/environment.py", line 43, in connection_backend
-    from .connection_backend import ConnectionBackend
-  File "/nix/store/1jhp3mgs9f21nrgb58gy3qg7gjrqq44v-python3.9-protonvpn-nm-lib-3.9.0/lib/python3.9/site-packages/protonvpn_nm_lib/core/connection_backend/__init__.py", line 1, in <module>
-    from .nm_client import nm_client # noqa
-  File "/nix/store/1jhp3mgs9f21nrgb58gy3qg7gjrqq44v-python3.9-protonvpn-nm-lib-3.9.0/lib/python3.9/site-packages/protonvpn_nm_lib/core/connection_backend/nm_client/nm_client.py", line 3, in <module>
-    from dbus.mainloop.glib import DBusGMainLoop
-ModuleNotFoundError: No module named 'dbus'
-```
+The issue in #169358 happens because I included a patch (#165131) to help with download throttling. Without the patch, `youtube-dl 2021.12.17` works but downloads will be capped at < 100kB/s. This includes a further patch to fallback to throttled download in case YouTube changes as well as a further change to make unthrottled downloads work with current YouTube. There are three ways to proceed:
+
+1) Merge this PR. This will lead to fast downloads now, but perhaps throttled (but working) downloads if YouTube updates its code again.
+2) Track `youtube-dl` master instead of patching the latest released version.
+3) Revert the throttling patch from #165131. This will lead to throttled (but working) downloads.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/protonvpn-cli/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/networking/protonvpn-cli/default.nix b/pkgs/applications/networking/protonvpn-cli/default.nix
-index f247b5d14824..8e28c537679e 100644
---- a/pkgs/applications/networking/protonvpn-cli/default.nix
-+++ b/pkgs/applications/networking/protonvpn-cli/default.nix
-@@ -3,6 +3,7 @@
- , pythonOlder
- , fetchFromGitHub
- , protonvpn-nm-lib
-+, dbus-python
- , pythondialog
- , dialog
- }:
-@@ -23,6 +24,7 @@ buildPythonApplication rec {
- 
-   propagatedBuildInputs = [
-     protonvpn-nm-lib
-+    dbus-python
-     pythondialog
-     dialog
-   ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/177304
+base-commit: 6478045724f2413bf200b8efc687ebe0058ab39e
