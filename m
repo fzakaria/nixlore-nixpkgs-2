@@ -1,67 +1,97 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] smpeg: 390 -> 0.4.5
-Date: Sat, 11 Jun 2022 16:34:59 +0000
-Message-ID: <177309.patch.ad5243d94041@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] smpeg2: unstable-2017-10-18 -> unstable-2022-05-26
+Date: Sat, 11 Jun 2022 16:35:00 +0000
+Message-ID: <177309.patch.3da65d0955d2@nixpkgs.nixlore.dev>
 In-Reply-To: <177309@nixpkgs.nixlore.dev>
 References: <177309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177309/commits/ad5243d94041b3618c10f51833e7e9e68f45a673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177309/commits/3da65d0955d2e5d76ee9d7e24ada9e6fc86ea60a
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-change source to new upstream
-http://svn.icculus.org/smpeg/trunk/
-they moved to github
-
-0.4.5 is revision 399 on svn
-
-http://svn.icculus.org/smpeg?view=rev&revision=399
-
-https://github.com/icculus/smpeg/tags
 ---
- pkgs/development/libraries/smpeg/default.nix | 21 ++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+ pkgs/development/libraries/smpeg2/default.nix | 17 ++++------
+ .../libraries/smpeg2/hufftable-uint_max.patch | 33 -------------------
+ 2 files changed, 7 insertions(+), 43 deletions(-)
+ delete mode 100644 pkgs/development/libraries/smpeg2/hufftable-uint_max.patch
 
-diff --git a/pkgs/development/libraries/smpeg/default.nix b/pkgs/development/libraries/smpeg/default.nix
-index 8e50945ee996..8b54cb37a32c 100644
---- a/pkgs/development/libraries/smpeg/default.nix
-+++ b/pkgs/development/libraries/smpeg/default.nix
-@@ -1,13 +1,14 @@
--{ lib, stdenv, fetchsvn, SDL, autoconf, automake, libtool, gtk2, m4, pkg-config, libGLU, libGL, makeWrapper }:
-+{ lib, stdenv, fetchFromGitHub, SDL, autoconf, automake, libtool, gtk2, m4, pkg-config, libGLU, libGL, makeWrapper }:
+diff --git a/pkgs/development/libraries/smpeg2/default.nix b/pkgs/development/libraries/smpeg2/default.nix
+index d57cc91f26e2..48281ba04ec1 100644
+--- a/pkgs/development/libraries/smpeg2/default.nix
++++ b/pkgs/development/libraries/smpeg2/default.nix
+@@ -2,7 +2,7 @@
+ , autoconf
+ , automake
+ , darwin
+-, fetchsvn
++, fetchFromGitHub
+ , makeWrapper
+ , pkg-config
+ , SDL2
+@@ -10,18 +10,15 @@
  
  stdenv.mkDerivation rec {
--  pname = "smpeg-svn";
--  version = "390";
--
+   pname = "smpeg2";
+-  version = "unstable-2017-10-18";
++  version = "unstable-2022-05-26";
+ 
 -  src = fetchsvn {
 -    url = "svn://svn.icculus.org/smpeg/trunk";
--    rev = version;
--    sha256 = "0ynwn7ih5l2b1kpzpibns9bb9wzfjak7mgrb1ji0dkn2q5pv6lr0";
-+  pname = "smpeg";
-+  version = "0.4.5";
-+
+-    rev = "413";
+-    sha256 = "193amdwgxkb1zp7pgr72fvrdhcg3ly72qpixfxxm85rzz8g2kr77";
 +  src = fetchFromGitHub {
 +    owner = "icculus";
 +    repo = "smpeg";
-+    rev = "release_${builtins.replaceStrings ["."] ["_"] version}";
-+    sha256 = "sha256-nq/i7cFGpJXIuTwN/ScLMX7FN8NMdgdsRM9xOD3uycs=";
++    rev = "c5793e5f3f2765fc09c24380d7e92136a0e33d3b";
++    sha256 = "sha256-Z0u83K1GIXd0jUYo5ZyWUH2Zt7Hn8z+yr06DAtAEukw=";
    };
  
-   patches = [
-@@ -19,10 +20,10 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  buildInputs = [ SDL gtk2 libGLU libGL ];
+-  patches = [
+-    ./hufftable-uint_max.patch
+-  ];
 -
-   nativeBuildInputs = [ autoconf automake libtool m4 pkg-config makeWrapper ];
+   nativeBuildInputs = [ autoconf automake makeWrapper pkg-config ];
  
-+  buildInputs = [ SDL gtk2 libGLU libGL ];
-+
-   preConfigure = ''
-     touch NEWS AUTHORS ChangeLog
-     sh autogen.sh
+   buildInputs = [ SDL2 ]
+diff --git a/pkgs/development/libraries/smpeg2/hufftable-uint_max.patch b/pkgs/development/libraries/smpeg2/hufftable-uint_max.patch
+deleted file mode 100644
+index 165feb4428c2..000000000000
+--- a/pkgs/development/libraries/smpeg2/hufftable-uint_max.patch
++++ /dev/null
+@@ -1,33 +0,0 @@
+---- a/audio/hufftable.cpp
+-+++ b/audio/hufftable.cpp
+-@@ -9,6 +9,7 @@
+- #include "config.h"
+- #endif
+- 
+-+#include <climits>
+- #include "MPEGaudio.h"
+- 
+- static const unsigned int
+-@@ -550,11 +551,11 @@ htd33[ 31][2]={{ 16,  1},{  8,  1},{  4,
+- 
+- const HUFFMANCODETABLE MPEGaudio::ht[HTN]=
+- {
+--  { 0, 0-1, 0-1, 0,  0, htd33},
+-+  { 0, UINT_MAX, UINT_MAX, 0,  0, htd33},
+-   { 1, 2-1, 2-1, 0,  7,htd01},
+-   { 2, 3-1, 3-1, 0, 17,htd02},
+-   { 3, 3-1, 3-1, 0, 17,htd03},
+--  { 4, 0-1, 0-1, 0,  0, htd33},
+-+  { 4, UINT_MAX, UINT_MAX, 0,  0, htd33},
+-   { 5, 4-1, 4-1, 0, 31,htd05},
+-   { 6, 4-1, 4-1, 0, 31,htd06},
+-   { 7, 6-1, 6-1, 0, 71,htd07},
+-@@ -564,7 +565,7 @@ const HUFFMANCODETABLE MPEGaudio::ht[HTN
+-   {11, 8-1, 8-1, 0,127,htd11},
+-   {12, 8-1, 8-1, 0,127,htd12},
+-   {13,16-1,16-1, 0,511,htd13},
+--  {14, 0-1, 0-1, 0,  0, htd33},
+-+  {14, UINT_MAX, UINT_MAX, 0,  0, htd33},
+-   {15,16-1,16-1, 0,511,htd15},
+-   {16,16-1,16-1, 1,511,htd16},
+-   {17,16-1,16-1, 2,511,htd16},
