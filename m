@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nats-server: 2.7.4 -> 2.8.4
-Date: Sat, 11 Jun 2022 05:17:30 +0000
-Message-ID: <177043.merged.1654924650@nixpkgs.nixlore.dev>
-In-Reply-To: <177043@nixpkgs.nixlore.dev>
-References: <177043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/luksroot: add tryEmptyPassphrase option
+Date: Sat, 11 Jun 2022 06:37:21 +0000
+Message-ID: <176828.r1003430663@nixpkgs.nixlore.dev>
+In-Reply-To: <176828@nixpkgs.nixlore.dev>
+References: <176828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177043
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176828#pullrequestreview-1003430663
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bd5219cc1a2a9a6d703f80d8b473c0c25f22a3e.
+Approved.
+
+The code and test looks good to me. I am interested in how people will use this option in a secure way.
+
+Reviewed-by: ck3d <ck3d@users.noreply.github.com>
