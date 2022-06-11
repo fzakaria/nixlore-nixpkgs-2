@@ -1,13 +1,13 @@
-From: "Yureien" <Yureien@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] expressvpn: init at 3.25.0.13
-Date: Fri, 10 Jun 2022 20:00:20 +0000
-Message-ID: <175140.rc894851902@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jun 2022 00:56:58 +0000
+Message-ID: <175140.rc894955902@nixpkgs.nixlore.dev>
 In-Reply-To: <175140.rc889714870@nixpkgs.nixlore.dev>
 References: <175140@nixpkgs.nixlore.dev> <175140.rc889714870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175140#discussion_r894851902
-X-GitHub-Login: Yureien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175140#discussion_r894955902
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    environment.systemPackages = [ pkgs.expressvpn ];
 > +    systemd.packages = [ pkgs.expressvpn ];
 
-@SuperSandro2000
+Only add it to the specific systemd unit that needs it.
