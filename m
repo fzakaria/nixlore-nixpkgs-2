@@ -1,15 +1,36 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-22.05] nginxStable: 1.20.2 -> 1.22.0
-Date: Sat, 11 Jun 2022 08:34:46 +0000
-Message-ID: <175465.merged.1654936486@nixpkgs.nixlore.dev>
-In-Reply-To: <175465@nixpkgs.nixlore.dev>
-References: <175465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/58] Fix packages broken by gcc 10->11 update
+Date: Sat, 11 Jun 2022 13:13:44 +0000
+Message-ID: <175177.rc895025329@nixpkgs.nixlore.dev>
+In-Reply-To: <175177.patch.8a6dbc8b7d4e@nixpkgs.nixlore.dev>
+References: <175177@nixpkgs.nixlore.dev> <175177.patch.8a6dbc8b7d4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175465
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175177#discussion_r895025329
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 601d67acc0bc4deb92e8c0915c7117aa0c19c61e.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -32284,12 +32269,8 @@ with pkgs;
+> [...]
+> -  stuntrally = callPackage ../games/stuntrally {
+> -    ogre = ogre1_9;
+> -    mygui = mygui.override {
+> -      withOgre = true;
+> -    };
+> -  };
+> +  stuntrally = callPackage ../games/stuntrally
+> +    { stdenv = gcc10StdenvCompat; ogre = ogre1_9; mygui = mygui.override { withOgre = true; }; };
+
+This formatting is very odd.
+
+```suggestion
+;
+  stuntrally = callPackage ../games/stuntrally {
+    stdenv = gcc10StdenvCompat;
+    ogre = ogre1_9;
+    mygui = mygui.override { withOgre = true; };
+  };
+```
