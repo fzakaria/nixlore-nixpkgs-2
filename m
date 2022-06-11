@@ -1,36 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bdf2psf: 1.207 -> 1.208
-Date: Sat, 11 Jun 2022 13:54:00 +0000
-Message-ID: <177292.patch.87dd8422384c@nixpkgs.nixlore.dev>
-In-Reply-To: <177292@nixpkgs.nixlore.dev>
-References: <177292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2022-06-10
+Date: Sat, 11 Jun 2022 13:57:38 +0000
+Message-ID: <177171.c1152932351@nixpkgs.nixlore.dev>
+In-Reply-To: <177171@nixpkgs.nixlore.dev>
+References: <177171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177292/commits/87dd8422384c2c7d2fcba62fd91e55c309a33779
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171#issuecomment-1152932351
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/bdf2psf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/tools/misc/bdf2psf/default.nix b/pkgs/tools/misc/bdf2psf/default.nix
-index 06b8aa4d9609..41afb16a6fea 100644
---- a/pkgs/tools/misc/bdf2psf/default.nix
-+++ b/pkgs/tools/misc/bdf2psf/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bdf2psf";
--  version = "1.207";
-+  version = "1.208";
- 
-   src = fetchurl {
-     url = "mirror://debian/pool/main/c/console-setup/bdf2psf_${version}_all.deb";
--    sha256 = "0k9dv4s44k1khrhr6acsb2sqr5iq3d03ync82nzan5j7mckzs76v";
-+    sha256 = "0s57k2f11xkp8dddihkmvjj91s9chsny76qgk7nxq8svdwrv980g";
-   };
- 
-   nativeBuildInputs = [ dpkg ];
+https://discourse.nixos.org/t/nix-macos-monthly/12330/24
