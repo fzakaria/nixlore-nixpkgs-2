@@ -1,27 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] smpeg: fix handling of pkg-config
-Date: Sat, 11 Jun 2022 15:46:26 +0000
-Message-ID: <177297.rc895039623@nixpkgs.nixlore.dev>
-In-Reply-To: <177297.rc895037687@nixpkgs.nixlore.dev>
-References: <177297@nixpkgs.nixlore.dev> <177297.rc895037687@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jun 2022 15:46:50 +0000
+Message-ID: <177297.merged.1654962410@nixpkgs.nixlore.dev>
+In-Reply-To: <177297@nixpkgs.nixlore.dev>
+References: <177297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177297#discussion_r895039623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177297
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/smpeg/gtk.patch b/pkgs/development/libraries/smpeg/gtk.patch
-> @@ -0,0 +1,15 @@
-> [...]
-> + 
-> +   no_gtk=""
-> + 
-> +-  AC_PATH_PROG(PKG_CONFIG, pkg-config, no)
-> +-
-> +   if test x$PKG_CONFIG != xno ; then
-> +-    if pkg-config --atleast-pkgconfig-version 0.7 ; then
-> ++    if $PKG_CONFIG --atleast-pkgconfig-version 0.7 ; then
-
-okay
+Merged into master as 6478045724f2413bf200b8efc687ebe0058ab39e.
