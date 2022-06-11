@@ -1,27 +1,27 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] streamdeck-ui: init at 2.0.4
-Date: Sat, 11 Jun 2022 00:49:36 +0000
-Message-ID: <176830.rc894954954@nixpkgs.nixlore.dev>
-In-Reply-To: <176830.patch.af3bded6a332@nixpkgs.nixlore.dev>
-References: <176830@nixpkgs.nixlore.dev> <176830.patch.af3bded6a332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] apple_sdk_11_0: make available for use on x86_64-darwin
+Date: Sat, 11 Jun 2022 00:53:47 +0000
+Message-ID: <176661.c1152821011@nixpkgs.nixlore.dev>
+In-Reply-To: <176661@nixpkgs.nixlore.dev>
+References: <176661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176830#discussion_r894954954
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176661#issuecomment-1152821011
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/streamdeck-ui/default.nix b/pkgs/applications/misc/streamdeck-ui/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +    in
-> +      ''
-> +        mkdir -p "$out/etc/udev/rules.d"
-> +        cp ${writeText udevRulesName udevRules} $out/etc/udev/rules.d/${udevRulesName}
-> +      '';
-> +
-> +  # Help the 'streamdeck' library find libhidapi-libusb
-> +  qtWrapperArgs = [ "--prefix LD_LIBRARY_PATH : ${pkgs.hidapi}/lib" ];
+After running `nix store gc`, and trying to rebuild `stdenv`, I get an error.
 
-Is this the right approach? The `streamdeck` library [uses CDLL to load `libhidapi-libusb`](https://github.com/abcminiuser/python-elgato-streamdeck/blob/3fd78df3f8d89a3e37f4f146dc92b91bb9842037/src/StreamDeck/Transport/LibUSBHIDAPI.py#L39).
+```
+$ nix build --rebuild .#stdenv --option substituters ''
+error: derivation '/nix/store/f6d7lwrknzcwbsjds36sgfl6cqpp82qy-bootstrap-stage0-clang-wrapper-11.1.0.drv' requires non-existent output 'out' from input derivation '/nix/store/ns4bvhwbwjjwizgvm4h0yf5gz2p7x7mf-bash-5.1-p16.drv'
+```
+
+Running this on master, I also get a (different) error.
+
+```
+$ nix build --rebuild github:NixOS/nixpkgs#stdenv --option substituters ''
+error: derivation '/nix/store/4xfgcw1ajb12hjgvqa2rxz2m88w6ab6x-clang-11-12-LLVMgold-path.patch.drv' requires non-existent output 'lib' from input derivation '/nix/store/rd66ahrsdnghs9yjibscm7rrxlw09afq-llvm-11.1.0.drv'
+```
