@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] smpeg: 390 -> 0.4.5
-Date: Sat, 11 Jun 2022 16:34:58 +0000
-Message-ID: <177309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] smpeg: 390 -> 0.4.5
+Date: Sat, 11 Jun 2022 16:34:59 +0000
+Message-ID: <177309.patch.ad5243d94041@nixpkgs.nixlore.dev>
+In-Reply-To: <177309@nixpkgs.nixlore.dev>
+References: <177309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177309/commits/ad5243d94041b3618c10f51833e7e9e68f45a673
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,41 +21,47 @@ they moved to github
 http://svn.icculus.org/smpeg?view=rev&revision=399
 
 https://github.com/icculus/smpeg/tags
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-change source to new upstream
-http://svn.icculus.org/smpeg/trunk/
-they moved to github
-
-0.4.5 is revision 399 on svn
-
-http://svn.icculus.org/smpeg?view=rev&revision=399
-
-https://github.com/icculus/smpeg/tags
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177309
-base-commit: 419e07c3823fff0bbe24b2759a2d73a01ecd3c69
+ pkgs/development/libraries/smpeg/default.nix | 21 ++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/libraries/smpeg/default.nix b/pkgs/development/libraries/smpeg/default.nix
+index 8e50945ee996..8b54cb37a32c 100644
+--- a/pkgs/development/libraries/smpeg/default.nix
++++ b/pkgs/development/libraries/smpeg/default.nix
+@@ -1,13 +1,14 @@
+-{ lib, stdenv, fetchsvn, SDL, autoconf, automake, libtool, gtk2, m4, pkg-config, libGLU, libGL, makeWrapper }:
++{ lib, stdenv, fetchFromGitHub, SDL, autoconf, automake, libtool, gtk2, m4, pkg-config, libGLU, libGL, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+-  pname = "smpeg-svn";
+-  version = "390";
+-
+-  src = fetchsvn {
+-    url = "svn://svn.icculus.org/smpeg/trunk";
+-    rev = version;
+-    sha256 = "0ynwn7ih5l2b1kpzpibns9bb9wzfjak7mgrb1ji0dkn2q5pv6lr0";
++  pname = "smpeg";
++  version = "0.4.5";
++
++  src = fetchFromGitHub {
++    owner = "icculus";
++    repo = "smpeg";
++    rev = "release_${builtins.replaceStrings ["."] ["_"] version}";
++    sha256 = "sha256-nq/i7cFGpJXIuTwN/ScLMX7FN8NMdgdsRM9xOD3uycs=";
+   };
+ 
+   patches = [
+@@ -19,10 +20,10 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  buildInputs = [ SDL gtk2 libGLU libGL ];
+-
+   nativeBuildInputs = [ autoconf automake libtool m4 pkg-config makeWrapper ];
+ 
++  buildInputs = [ SDL gtk2 libGLU libGL ];
++
+   preConfigure = ''
+     touch NEWS AUTHORS ChangeLog
+     sh autogen.sh
