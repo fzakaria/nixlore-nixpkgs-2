@@ -1,46 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 102.0.5005.61 -> 102.0.5005.115
-Date: Sat, 11 Jun 2022 20:21:12 +0000
-Message-ID: <177330.patch.69c4953f4b6b@nixpkgs.nixlore.dev>
-In-Reply-To: <177330@nixpkgs.nixlore.dev>
-References: <177330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfsec: 1.21.2 -> 1.23.3
+Date: Sat, 11 Jun 2022 20:34:14 +0000
+Message-ID: <177328.merged.1654979654@nixpkgs.nixlore.dev>
+In-Reply-To: <177328@nixpkgs.nixlore.dev>
+References: <177328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177330/commits/69c4953f4b6bf2ed6df453a20be9537d52ceee29
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177328
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index ff7d61800daf..e1dc07c76980 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -45,9 +45,9 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "102.0.5005.61",
--    "sha256": "07vbi3gn9g4n04b2qi2hm34r122snrqaifa46yk3pyh1d79rfdqs",
--    "sha256bin64": "100n8k3d9k5bq58irc36ig6m5m0lxggffyk4crqqqcib2anqd0zv",
-+    "version": "102.0.5005.115",
-+    "sha256": "1rj7vy824vn513hiivc90lnxvxyi2s0qkdmfqsdssv9v6zjl079h",
-+    "sha256bin64": "0b32sscbjnvr98lk962i9k2srckv2s7fp9pifmsv5jlwndjhzm7y",
-     "deps": {
-       "gn": {
-         "version": "2022-04-14",
-@@ -56,8 +56,8 @@
-         "sha256": "0b5xs0chcv3hfhy71rycsmgxnqbm375a333hwav8929k9cbi5p9h"
-       },
-       "ungoogled-patches": {
--        "rev": "102.0.5005.61-1",
--        "sha256": "1hlyi6k894blkkqmqsizx72bag2vj6wlpza0fvi8db5wp6i5b58g"
-+        "rev": "102.0.5005.115-1",
-+        "sha256": "1z2xkxxviggyyksga74cqa4v73gynlgzi22ckg8yv84qxrklik6p"
-       }
-     }
-   }
+Merged into master as 5931baebc5b28e833b799f6c0c2585d30ddefae0.
