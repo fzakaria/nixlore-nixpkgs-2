@@ -1,41 +1,74 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mojave-gtk-theme: 2022-05-12 -> 2022-06-07
-Date: Sat, 11 Jun 2022 21:27:11 +0000
-Message-ID: <177337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mojave-gtk-theme: gnome-shell needed at build time
+Date: Sat, 11 Jun 2022 21:27:12 +0000
+Message-ID: <177337.patch.718de163d051@nixpkgs.nixlore.dev>
+In-Reply-To: <177337@nixpkgs.nixlore.dev>
+References: <177337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177337/commits/718de163d05149f72f2bfd2af899a456403a259b
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update to version [2022-06-07](https://github.com/vinceliuice/Mojave-gtk-theme/releases/tag/2022-06-07)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177337
-base-commit: 89690dcb46558d3db0e9d01aba8a317628f5503a
+ pkgs/data/themes/mojave/default.nix | 8 +++++++-
+ pkgs/top-level/all-packages.nix     | 4 +++-
+ 2 files changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/themes/mojave/default.nix b/pkgs/data/themes/mojave/default.nix
+index e8e98ab0ebfe..64682ddf90bb 100644
+--- a/pkgs/data/themes/mojave/default.nix
++++ b/pkgs/data/themes/mojave/default.nix
+@@ -3,6 +3,7 @@
+ , fetchFromGitHub
+ , fetchurl
+ , glib
++, gnome-shell
+ , gtk-engine-murrine
+ , gtk_engines
+ , inkscape
+@@ -52,6 +53,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [
+     glib
++    gnome-shell
+     inkscape
+     jdupes
+     optipng
+@@ -72,7 +74,10 @@ stdenv.mkDerivation rec {
+   dontRewriteSymlinks = true;
+ 
+   postPatch = ''
+-    patchShebangs .
++    patchShebangs \
++      install.sh \
++      src/main/gtk-3.0/make_gresource_xml.sh \
++      src/main/gtk-4.0/make_gresource_xml.sh
+ 
+     for f in \
+       render-assets.sh \
+@@ -87,6 +92,7 @@ stdenv.mkDerivation rec {
+       src/assets/metacity-1/render-assets.sh \
+       src/assets/xfwm4/render-assets.sh
+     do
++      patchShebangs $f
+       substituteInPlace $f \
+         --replace /usr/bin/inkscape ${inkscape}/bin/inkscape \
+         --replace /usr/bin/optipng ${optipng}/bin/optipng
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3acea3b9da9d..ac84d20a59fa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24644,7 +24644,9 @@ with pkgs;
+ 
+   mobile-broadband-provider-info = callPackage ../data/misc/mobile-broadband-provider-info { };
+ 
+-  mojave-gtk-theme = callPackage ../data/themes/mojave { };
++  mojave-gtk-theme = callPackage ../data/themes/mojave {
++    inherit (gnome) gnome-shell;
++  };
+ 
+   moka-icon-theme = callPackage ../data/icons/moka-icon-theme { };
+ 
