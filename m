@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.whois: 0.9.15 -> 0.9.16
-Date: Sat, 11 Jun 2022 08:51:04 +0000
-Message-ID: <177263.patch.ddd6391d95c5@nixpkgs.nixlore.dev>
-In-Reply-To: <177263@nixpkgs.nixlore.dev>
-References: <177263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.whois: 0.9.15 -> 0.9.16
+Date: Sat, 11 Jun 2022 08:57:30 +0000
+Message-ID: <177262.c1152885060@nixpkgs.nixlore.dev>
+In-Reply-To: <177262@nixpkgs.nixlore.dev>
+References: <177262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177263/commits/ddd6391d95c5fd8365f6d5db6cff015e6ac93736
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177262#issuecomment-1152885060
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/whois/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 177262` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/whois/default.nix b/pkgs/development/python-modules/whois/default.nix
-index 7f51e2c61ef3..51ed08fe4ced 100644
---- a/pkgs/development/python-modules/whois/default.nix
-+++ b/pkgs/development/python-modules/whois/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "whois";
--  version = "0.9.15";
-+  version = "0.9.16";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "DannyCork";
-     repo = "python-whois";
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-Pfogvo0s678KHO85r4yopEaL4n/2cIY1+CnQu3iB8xc=";
-+    sha256 = "sha256-tpgRBTA+0c0F5XA+dusqPHlegV5r2Ny7AZeRBvS1pcQ=";
-   };
- 
-   propagatedBuildInputs = [
+  4 packages built:
+
+- dnstwist
+- home-assistant-component-tests.whois
+- python310Packages.whois
+- python39Packages.whois
