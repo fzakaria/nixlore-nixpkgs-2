@@ -1,39 +1,66 @@
-From: "Builditluc" <Builditluc@users.noreply.github.com>
+From: "Builditluc" <37375448+Builditluc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hoard: init at 1.0.1
-Date: Sat, 11 Jun 2022 11:14:49 +0000
-Message-ID: <177275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hoard: init at 1.0.1
+Date: Sat, 11 Jun 2022 11:14:50 +0000
+Message-ID: <177275.patch.e329b995f260@nixpkgs.nixlore.dev>
+In-Reply-To: <177275@nixpkgs.nixlore.dev>
+References: <177275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177275/commits/e329b995f260ac8e134dfe95565a7dc312afa0db
 X-GitHub-Login: Builditluc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177275
-base-commit: 8c74650575fc6b8f894439bfee9ecbd15455426b
+ pkgs/tools/misc/hoard/default.nix | 27 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/tools/misc/hoard/default.nix
+
+diff --git a/pkgs/tools/misc/hoard/default.nix b/pkgs/tools/misc/hoard/default.nix
+new file mode 100644
+index 000000000000..e69b517b4e15
+--- /dev/null
++++ b/pkgs/tools/misc/hoard/default.nix
+@@ -0,0 +1,27 @@
++{ lib, rustPlatform, fetchFromGitHub, ncurses, openssl, pkg-config, stdenv, Security }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "hoard";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "Hyde46";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-xXZ1bbCRhS8/rb1eIErvw2wEWF1unLXSP/YKn5Z4Vwo=";
++  };
++
++  buildInputs = [ ncurses openssl ]
++    ++ lib.optional stdenv.isDarwin Security;
++
++  nativeBuildInputs = [ pkg-config ];
++
++  cargoSha256 = "sha256-c60yxbZG258R5iH6x0LhipbyXal/kDxddEzTfl82hCE=";
++
++  meta = with lib; {
++    description = "CLI command organizer written in rust";
++    homepage = "https://github.com/hyde46/hoard";
++    license = licenses.mit;
++    maintainers = with maintainers; [ builditluc ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c813319b074f..f546a52a1c65 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21844,6 +21844,8 @@ with pkgs;
+ 
+   hiawatha = callPackage ../servers/http/hiawatha {};
+ 
++  hoard = callPackage ../tools/misc/hoard { inherit (darwin) Security; };
++
+   home-assistant = callPackage ../servers/home-assistant { };
+ 
+   home-assistant-cli = callPackage ../servers/home-assistant/cli.nix { };
