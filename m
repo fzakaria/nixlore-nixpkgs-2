@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: markdown option docs
-Date: Sat, 11 Jun 2022 01:16:36 +0000
-Message-ID: <176146.rc894958322@nixpkgs.nixlore.dev>
-In-Reply-To: <176146.rc894951763@nixpkgs.nixlore.dev>
-References: <176146@nixpkgs.nixlore.dev> <176146.rc894951763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: update git.kernel.org/cgit homepage URLs
+Date: Sat, 11 Jun 2022 07:01:58 +0000
+Message-ID: <176405.merged.1654930918@nixpkgs.nixlore.dev>
+In-Reply-To: <176405@nixpkgs.nixlore.dev>
+References: <176405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176146#discussion_r894958322
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176405
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-options-doc/mergeJSON.py b/nixos/lib/make-options-doc/mergeJSON.py
-> @@ -41,6 +41,138 @@ def unpivot(options: Dict[Key, Option]) -> Dict[str, JSON]:
-> [...]
-> +                def not_supported(children, **kwargs):
-> +                    raise NotImplementedError("md node not supported yet", name, children, **kwargs)
-> +                return not_supported
-> +
-> +        def text(self, text):
-> +            return escape(text)
-> +        def paragraph(self, text):
-> +            return text + "\n\n"
-
-I meant skipping preprocessing for the markdown content hoping for better performance as less and less DocBook descriptions exist. But it appears the performance impact is negligible anyway.
+Merged into master as 1dfc20711add181db58758595f826572abc4580c.
