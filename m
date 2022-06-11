@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hansemschnokeloch" <hansemschnokeloch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.asf-search: 3.0.6 -> 3.2.2
-Date: Sat, 11 Jun 2022 09:45:07 +0000
-Message-ID: <177269.patch.be8b3c48ba1b@nixpkgs.nixlore.dev>
-In-Reply-To: <177269@nixpkgs.nixlore.dev>
-References: <177269@nixpkgs.nixlore.dev>
+Subject: vmware workstation / player font issue (square characters instead of text)
+Date: Sat, 11 Jun 2022 09:47:58 +0000
+Message-ID: <177270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177269/commits/be8b3c48ba1ba3fdda088131361adf0ade7d3467
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177270
+X-GitHub-Login: hansemschnokeloch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asf-search/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Fonts are missing, square characters are displayed
 
-diff --git a/pkgs/development/python-modules/asf-search/default.nix b/pkgs/development/python-modules/asf-search/default.nix
-index b868b5f13628..949d1877f1ed 100644
---- a/pkgs/development/python-modules/asf-search/default.nix
-+++ b/pkgs/development/python-modules/asf-search/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonPackage rec {
-   pname = "asf_search";
--  version = "3.0.6";
-+  version = "3.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "asfadmin";
-     repo = "Discovery-asf_search";
--    rev = "v${version}";
--    sha256 = "1jzah2l1db1p2mv59w9qf0x3a9hk6s5rzy0jnp2smsddvyxfwcyn";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-9fJp4P2cD11ppU80Av/aJOcqpaBwuYgdWWBTMo/HCeo=";
-   };
- 
-   propagatedBuildInputs = [ pytz shapely importlib-metadata requests python-dateutil ];
+![vmware](https://user-images.githubusercontent.com/792829/173182655-98c74116-a0c8-4d11-ae3b-c1654821a3d4.png)
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install vmware-workstation
+2. Start vmware workstation or player
+
+### Additional context
+I started a discussion on https://discourse.nixos.org/t/font-issue-with-vmware-workstation/19669
+
+### Notify maintainers
+
+/cc @deinferno
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.43, NixOS, 22.05 (Quokka), 22.05.714.e5556c75ac0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos-22.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/177270
