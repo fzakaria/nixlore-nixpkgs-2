@@ -1,44 +1,41 @@
-From: "Daniel Olsen" <daniel.olsen99@gmail.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] lib/tests/misc: Add tests for charToInt, escapeC, and normalizePath
-Date: Sat, 11 Jun 2022 10:38:43 +0000
-Message-ID: <177273.patch.23c1754fff74@nixpkgs.nixlore.dev>
-In-Reply-To: <177273@nixpkgs.nixlore.dev>
-References: <177273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firejail: 0.9.68 -> 0.9.70
+Date: Sat, 11 Jun 2022 10:42:31 +0000
+Message-ID: <177274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177273/commits/23c1754fff74ee55ca2fa7188130805a7793c9c0
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177274
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/tests/misc.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+###### Description of changes
 
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index 74020bc7c8e5..8e0cf1f45bb6 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -312,6 +312,21 @@ runTests {
-     expected = true;
-   };
- 
-+  testNormalizePath = {
-+    expr = strings.normalizePath "//a/b//c////d/";
-+    expected = "/a/b/c/d/";
-+  };
-+
-+  testCharToInt = {
-+    expr = strings.charToInt "A";
-+    expected = 65;
-+  };
-+
-+  testEscapeC = {
-+    expr = strings.escapeC [ " " ] "Hello World";
-+    expected = "Hello\\x20World";
-+  };
-+
- # LISTS
- 
-   testFilter = {
+Update to version 0.9.70. Removed all the patches which are now included upstream :)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177274
+base-commit: f53b2517bb2b40e0ff1267619292bfa079fc1703
