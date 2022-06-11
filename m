@@ -1,22 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jevy" <jevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fcitx5-qt: add support for qt6 applications
-Date: Sat, 11 Jun 2022 15:02:22 +0000
-Message-ID: <174218.rc895035507@nixpkgs.nixlore.dev>
-In-Reply-To: <174218.rc895033710@nixpkgs.nixlore.dev>
-References: <174218@nixpkgs.nixlore.dev> <174218.rc895033710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sunpaper: init at unstable-2022-04-01
+Date: Sat, 11 Jun 2022 15:46:46 +0000
+Message-ID: <174156.rc895039676@nixpkgs.nixlore.dev>
+In-Reply-To: <174156.rc885559442@nixpkgs.nixlore.dev>
+References: <174156@nixpkgs.nixlore.dev> <174156.rc885559442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174218#discussion_r895035507
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174156#discussion_r895039676
+X-GitHub-Login: jevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/i18n/input-method/fcitx5.nix b/nixos/modules/i18n/input-method/fcitx5.nix
-> @@ -32,6 +32,7 @@ in {
->          GTK_IM_MODULE = "fcitx";
->          QT_IM_MODULE = "fcitx";
->          XMODIFIERS = "@im=fcitx";
-> +        QT_PLUGIN_PATH = [ "${fcitx5Package}/${pkgs.qt6.qtbase.qtPluginPrefix}" ];
+> diff --git a/pkgs/tools/X11/sunpaper/default.nix b/pkgs/tools/X11/sunpaper/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    wallutils
+> +    sunwait
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace sunpaper.sh \
+> +      --replace '$HOME/sunpaper/images/' "$out/images/" \
+> +      --replace '$HOME/.cache' "$TMPDIR/.sunpapercache" \
 
-Qt automatically rejects incompatible plugins, thus nothing to worry about.
+Aha! I was overcomplicating things then. I'm going to let the script manage it as it currently is upstream, in `$HOME/.cache` and not replace it.
