@@ -1,26 +1,40 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeciv: 2.6.6 -> 3.0.1
-Date: Sat, 11 Jun 2022 07:34:28 +0000
-Message-ID: <177222.rc894990611@nixpkgs.nixlore.dev>
-In-Reply-To: <177222.rc894988988@nixpkgs.nixlore.dev>
-References: <177222@nixpkgs.nixlore.dev> <177222.rc894988988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.aurorapy: 0.2.7 -> 0.2.6
+Date: Sat, 11 Jun 2022 08:22:08 +0000
+Message-ID: <177261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177222#discussion_r894990611
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177261
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/freeciv/default.nix b/pkgs/games/freeciv/default.nix
-> @@ -1,6 +1,6 @@
->  { lib, stdenv, fetchFromGitHub, autoreconfHook, lua5_3, pkg-config, python3
-> -, zlib, bzip2, curl, xz, gettext, libiconv
-> -, sdlClient ? true, SDL, SDL_mixer, SDL_image, SDL_ttf, SDL_gfx, freetype, fluidsynth
-> +, zlib, bzip2, curl, xz, gettext, libiconv, icu
-> +, sdlClient ? true, SDL2, SDL2_mixer, SDL2_image, SDL2_ttf, SDL2_gfx, freetype, fluidsynth
+###### Description of changes
+https://gitlab.com/energievalsabbia/aurorapy/-/compare/0.2.5...0.2.7?from_project_id=4400392
 
-none of the clients are enabled simultaneously, I think?
-"freeciv" is sdl2 (formerly sdl), "freeciv_gtk" is gtk3, "freeciv_qt" is qt5, all different derivations, just as it was before.
+###### Things done
 
-Did the sdl client work well before they moved to sdl2?  I wouldn't know, I have no idea who uses that or why it even exists.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177261
+base-commit: c0d782e7b7b81174e056f7dbc991e82314488239
