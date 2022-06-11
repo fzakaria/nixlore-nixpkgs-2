@@ -1,96 +1,134 @@
 From: "Majiir Paktu" <majiir@nabaal.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] pythonPackages.streamdeck: init at 0.9.1
-Date: Sat, 11 Jun 2022 02:09:46 +0000
-Message-ID: <177240.patch.879407cf60dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] streamdeck-ui: init at 2.0.4
+Date: Sat, 11 Jun 2022 02:09:47 +0000
+Message-ID: <177240.patch.38cc2b70ef3a@nixpkgs.nixlore.dev>
 In-Reply-To: <177240@nixpkgs.nixlore.dev>
 References: <177240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177240/commits/879407cf60dc01b00ed80146dfdf825610e591a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177240/commits/38cc2b70ef3a06804907977fa98c09a5abc701f2
 X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/streamdeck/default.nix     | 36 +++++++++++++++++++
- .../streamdeck/hardcode-libusb.patch          | 13 +++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/streamdeck/default.nix
- create mode 100644 pkgs/development/python-modules/streamdeck/hardcode-libusb.patch
+ .../misc/streamdeck-ui/default.nix            | 95 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 97 insertions(+)
+ create mode 100644 pkgs/applications/misc/streamdeck-ui/default.nix
 
-diff --git a/pkgs/development/python-modules/streamdeck/default.nix b/pkgs/development/python-modules/streamdeck/default.nix
+diff --git a/pkgs/applications/misc/streamdeck-ui/default.nix b/pkgs/applications/misc/streamdeck-ui/default.nix
 new file mode 100644
-index 000000000000..7d7f00710377
+index 000000000000..141652e63d69
 --- /dev/null
-+++ b/pkgs/development/python-modules/streamdeck/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/applications/misc/streamdeck-ui/default.nix
+@@ -0,0 +1,95 @@
 +{ lib
-+, stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, substituteAll
-+, pkgs
++, python3Packages
++, fetchFromGitHub
++, poetry
++, copyDesktopItems
++, wrapQtAppsHook
++, writeText
++, makeDesktopItem
++, xvfb-run
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "streamdeck";
-+  version = "0.9.1";
++python3Packages.buildPythonApplication rec {
++  pname = "streamdeck-ui";
++  version = "2.0.4";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0116a376afc18f3abbf79cc1a4409f81472e19197d5641b9e97e697d105cbdc0";
++  src = fetchFromGitHub {
++    repo = pname;
++    owner = "timothycrosley";
++    rev = "v${version}";
++    hash = "sha256-NV4BkHEgfxIOuLfmn0vcPNqivmHLD6v7jLdLZgnrb0Q=";
 +  };
 +
-+  patches = [
-+    # substitute libusb path
-+    (substituteAll {
-+      src = ./hardcode-libusb.patch;
-+      libusb = "${pkgs.hidapi}/lib/libhidapi-libusb${stdenv.hostPlatform.extensions.sharedLibrary}";
-+    })
++  desktopItems = [ (makeDesktopItem {
++    name = "streamdeck-ui";
++    desktopName = "Stream Deck UI";
++    icon = "streamdeck-ui";
++    exec = "streamdeck --no-ui";
++    comment = "UI for the Elgato Stream Deck";
++    categories = [ "Utility" ];
++    noDisplay = true;
++  }) ];
++
++  postInstall =
++    let
++      udevRules = ''
++        SUBSYSTEM=="usb", ATTRS{idVendor}=="0fd9", ATTRS{idProduct}=="0060", TAG+="uaccess"
++        SUBSYSTEM=="usb", ATTRS{idVendor}=="0fd9", ATTRS{idProduct}=="0063", TAG+="uaccess"
++        SUBSYSTEM=="usb", ATTRS{idVendor}=="0fd9", ATTRS{idProduct}=="006c", TAG+="uaccess"
++        SUBSYSTEM=="usb", ATTRS{idVendor}=="0fd9", ATTRS{idProduct}=="006d", TAG+="uaccess"
++        SUBSYSTEM=="usb", ATTRS{idVendor}=="0fd9", ATTRS{idProduct}=="0080", TAG+="uaccess"
++      '';
++    in
++      ''
++        mkdir -p "$out/etc/udev/rules.d"
++        cp ${writeText "70-streamdeck.rules" udevRules} $out/etc/udev/rules.d/70-streamdeck.rules
++
++        mkdir -p "$out/share/pixmaps"
++        cp streamdeck_ui/logo.png $out/share/pixmaps/streamdeck-ui.png
++      '';
++
++  dontWrapQtApps = true;
++  makeWrapperArgs = [ "\${qtWrapperArgs[@]}" ];
++
++  format = "pyproject";
++
++  nativeBuildInputs = [
++    poetry
++    copyDesktopItems
++    wrapQtAppsHook
 +  ];
 +
-+  pythonImportsCheck = [ "StreamDeck" ];
-+  doCheck = false;
++  propagatedBuildInputs = with python3Packages; [
++    setuptools
++    filetype
++    cairosvg
++    pillow
++    pynput
++    pyside2
++    streamdeck
++    xlib
++  ];
++
++  checkInputs = [
++    xvfb-run
++    python3Packages.pytest
++    python3Packages.hypothesis-auto
++  ];
++
++  # Ignored tests are not in a running or passing state.
++  # Fixes have been merged upstream but not yet released.
++  # Revisit these ignored tests on each update.
++  checkPhase = ''
++    xvfb-run pytest tests \
++      --ignore=tests/test_api.py \
++      --ignore=tests/test_filter.py \
++      --ignore=tests/test_stream_deck_monitor.py
++  '';
 +
 +  meta = with lib; {
-+    description = "Python library to control the Elgato Stream Deck";
-+    homepage = "https://github.com/abcminiuser/python-elgato-streamdeck";
++    description = "Linux compatible UI for the Elgato Stream Deck";
++    homepage = "https://timothycrosley.github.io/streamdeck-ui/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ majiir ];
-+    broken = stdenv.isDarwin;
 +  };
 +}
-diff --git a/pkgs/development/python-modules/streamdeck/hardcode-libusb.patch b/pkgs/development/python-modules/streamdeck/hardcode-libusb.patch
-new file mode 100644
-index 000000000000..acef15b54052
---- /dev/null
-+++ b/pkgs/development/python-modules/streamdeck/hardcode-libusb.patch
-@@ -0,0 +1,13 @@
-+diff --git a/src/StreamDeck/Transport/LibUSBHIDAPI.py b/src/StreamDeck/Transport/LibUSBHIDAPI.py
-+index 824c59c..f13754e 100644
-+--- a/src/StreamDeck/Transport/LibUSBHIDAPI.py
-++++ b/src/StreamDeck/Transport/LibUSBHIDAPI.py
-+@@ -110,7 +110,7 @@ class LibUSBHIDAPI(Transport):
-+ 
-+             search_library_names = {
-+                 "Windows": ["hidapi.dll", "libhidapi-0.dll"],
-+-                "Linux": ["libhidapi-libusb.so", "libhidapi-libusb.so.0"],
-++                "Linux": ["@libusb@"],
-+                 "Darwin": ["libhidapi.dylib"],
-+             }
-+ 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ff5c109d671f..22c535986695 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10248,6 +10248,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 44f895c0e448..626c5d9f1df6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27679,6 +27679,8 @@ with pkgs;
  
-   stravalib = callPackage ../development/python-modules/stravalib { };
+   srain = callPackage ../applications/networking/irc/srain { };
  
-+  streamdeck = callPackage ../development/python-modules/streamdeck { };
++  streamdeck-ui = libsForQt5.callPackage ../applications/misc/streamdeck-ui { };
 +
-   streaming-form-data = callPackage ../development/python-modules/streaming-form-data { };
- 
-   streamlabswater = callPackage ../development/python-modules/streamlabswater { };
+   super-productivity = callPackage ../applications/office/super-productivity {
+     electron = electron_17;
+   };
