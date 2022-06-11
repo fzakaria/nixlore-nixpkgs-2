@@ -1,48 +1,47 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "Chuang Zhu" <git@chuang.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchYarnDeps: support hash in pkg.integrity
-Date: Sat, 11 Jun 2022 06:48:39 +0000
-Message-ID: <177255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchYarnDeps: support hash in pkg.integrity
+Date: Sat, 11 Jun 2022 06:48:40 +0000
+Message-ID: <177255.patch.a37013cb8ee6@nixpkgs.nixlore.dev>
+In-Reply-To: <177255@nixpkgs.nixlore.dev>
+References: <177255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177255/commits/a37013cb8ee62efcfb4e4db7302c370e7a8f347d
 X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-A package in yarn.lock generally looks like this:
-```
-argparse@^2.0.1:
-  version "2.0.1"
-  resolved "https://registry.yarnpkg.com/argparse/-/argparse-2.0.1.tgz#246f50f3ca78a3240f6c997e8a9bd1eac49e4b38"
-  integrity sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==
-```
-Previously `fetchYarnDeps` uses the SHA-1 hash in the `resolved` field. However, not all packages have a hash in the `resolved` url. This PR supports using the hash in the `integrity` field.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177255
-base-commit: 6bd5219cc1a2a9a6d703f80d8b473c0c25f22a3e
+ pkgs/build-support/node/fetch-yarn-deps/index.js | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/node/fetch-yarn-deps/index.js b/pkgs/build-support/node/fetch-yarn-deps/index.js
+index f3662a543616..b66e1220218d 100755
+--- a/pkgs/build-support/node/fetch-yarn-deps/index.js
++++ b/pkgs/build-support/node/fetch-yarn-deps/index.js
+@@ -33,11 +33,11 @@ const urlToName = url => {
+ 	}
+ }
+ 
+-const downloadFileHttps = (fileName, url, expectedHash) => {
++const downloadFileHttps = (fileName, url, expectedHash, hashType = 'sha1') => {
+ 	return new Promise((resolve, reject) => {
+ 		https.get(url, (res) => {
+ 			const file = fs.createWriteStream(fileName)
+-			const hash = crypto.createHash('sha1')
++			const hash = crypto.createHash(hashType)
+ 			res.pipe(file)
+ 			res.pipe(hash).setEncoding('hex')
+ 			res.on('end', () => {
+@@ -100,6 +100,10 @@ const downloadPkg = (pkg, verbose) => {
+ 	} else if (isGitUrl(url)) {
+ 		return downloadGit(fileName, url.replace(/^git\+/, ''), hash)
+ 	} else if (url.startsWith('https://')) {
++		if (typeof pkg.integrity === 'string' || pkg.integrity instanceof String) {
++			const [ type, checksum ] = pkg.integrity.split('-')
++			return downloadFileHttps(fileName, url, Buffer.from(checksum, 'base64').toString('hex'), type)
++		}
+ 		return downloadFileHttps(fileName, url, hash)
+ 	} else if (url.startsWith('file:')) {
+ 		console.warn(`ignoring unsupported file:path url "${url}"`)
