@@ -1,24 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-meta.nix: Add package warnings
-Date: Sat, 11 Jun 2022 11:23:37 +0000
-Message-ID: <177272.rc895011652@nixpkgs.nixlore.dev>
-In-Reply-To: <177272.patch.08d0536146a9@nixpkgs.nixlore.dev>
-References: <177272@nixpkgs.nixlore.dev> <177272.patch.08d0536146a9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angband: optionally enable SDL2 frontend
+Date: Sat, 11 Jun 2022 11:25:09 +0000
+Message-ID: <177214.merged.1654946709@nixpkgs.nixlore.dev>
+In-Reply-To: <177214@nixpkgs.nixlore.dev>
+References: <177214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177272#discussion_r895011652
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177214
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -117,6 +116,16 @@ let
->    showLicense = showLicenseOrSourceType;
->    showSourceType = showLicenseOrSourceType;
->  
-> +  hasWarning = attrs: (attrs.meta.issues or []) != [];
-> +
-> +  ignoreWarningsDefaultPredicate = x: builtins.elem (getName x) (config.ignoreWarningsPackages or []);
-
-We are using `getName` here, which uses both the pname and the version. I wonder whether only using pname would be a more sensible default here.
+Merged into master as aee69b63685ed57d36c644dd10a67dcd6afdcfbc.
