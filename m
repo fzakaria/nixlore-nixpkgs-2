@@ -1,18 +1,22 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/test-driver: Typecheck TestScript
-Date: Sat, 11 Jun 2022 11:56:44 +0000
-Message-ID: <171280.c1152910832@nixpkgs.nixlore.dev>
-In-Reply-To: <171280@nixpkgs.nixlore.dev>
-References: <171280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warpd: init at 1.2.2
+Date: Sat, 11 Jun 2022 12:52:58 +0000
+Message-ID: <171304.rc895023391@nixpkgs.nixlore.dev>
+In-Reply-To: <171304.patch.62188e8b0fb7@nixpkgs.nixlore.dev>
+References: <171304@nixpkgs.nixlore.dev> <171304.patch.62188e8b0fb7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171280#issuecomment-1152910832
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171304#discussion_r895023391
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ok this looks good to me. I can imagine that as soon as we merge this, some people will jump at me for breaking their tests.
+> diff --git a/pkgs/applications/accessibility/warpd/default.nix b/pkgs/applications/accessibility/warpd/default.nix
+> @@ -0,0 +1,48 @@
+> +{ waylandBuild ? false, lib, fetchFromGitHub, stdenv, xorg, installShellFiles
+> +, cairo, libxkbcommon, wayland, darwin }:
 
-Checking in. This single-handedly broke ~ 40 tests because of stuff like `wait_for_open_port("80")`.
-This is pretty trivial to fix and could have been done in this PR...
+```suggestion
+, cairo, libxkbcommon, wayland, ApplicationServices, Cocoa }:
+```
