@@ -1,46 +1,34 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] palemoon: Fix 31.1.0 bump
-Date: Sat, 11 Jun 2022 14:06:08 +0000
-Message-ID: <177295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] palemoon: Fix 31.1.0 bump
+Date: Sat, 11 Jun 2022 14:06:09 +0000
+Message-ID: <177295.patch.00a84f9f2fba@nixpkgs.nixlore.dev>
+In-Reply-To: <177295@nixpkgs.nixlore.dev>
+References: <177295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177295/commits/00a84f9f2fba3f924888649391078b86c9c61b57
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-#176854 was broken and shouldn't have been merged as-is. The wrong commit - a release candidate one - was used for this tag:
-
-![Bildschirmfoto von 2022-06-11 16-02-45](https://user-images.githubusercontent.com/23431373/173191145-67404994-44c0-413b-bb36-00cb22723764.png)
-
-Fix this by changing the tag to the correct one:
-![Bildschirmfoto von 2022-06-11 16-03-45](https://user-images.githubusercontent.com/23431373/173191172-7cf0138c-11ff-40ba-a1c7-21c588d90986.png)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177295
-base-commit: 949505991d660a26a2d0f7062de3d628b6ef77ce
+ pkgs/applications/networking/browsers/palemoon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
+index 842e44686a06..77419c95eb0a 100644
+--- a/pkgs/applications/networking/browsers/palemoon/default.nix
++++ b/pkgs/applications/networking/browsers/palemoon/default.nix
+@@ -51,9 +51,9 @@ stdenv.mkDerivation rec {
+     domain = "repo.palemoon.org";
+     owner = "MoonchildProductions";
+     repo = "Pale-Moon";
+-    rev = "${version}_Release";
++    rev = "${version}_Release_build2"; # Remove _build2 when bumping past 31.1.0
+     fetchSubmodules = true;
+-    sha256 = "sha256-82OvD4q89D0rxMdzPEabMGLXXtEt4A7P6p2gKi7o+oA=";
++    sha256 = "sha256-x3n4OeZbnJCPCVjsZJW1nBYlsEYn6fXt80voYWQSNq4=";
+   };
+ 
+   nativeBuildInputs = [
