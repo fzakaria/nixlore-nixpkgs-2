@@ -1,26 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] munge: fix cross compilation
-Date: Sat, 11 Jun 2022 17:08:46 +0000
-Message-ID: <177294.rc895047277@nixpkgs.nixlore.dev>
-In-Reply-To: <177294.patch.faacc88c9308@nixpkgs.nixlore.dev>
-References: <177294@nixpkgs.nixlore.dev> <177294.patch.faacc88c9308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-firmware: 20220509 -> 20220610
+Date: Sat, 11 Jun 2022 17:09:19 +0000
+Message-ID: <177288.merged.1654967359@nixpkgs.nixlore.dev>
+In-Reply-To: <177288@nixpkgs.nixlore.dev>
+References: <177288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177294#discussion_r895047277
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177288
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/munge/default.nix b/pkgs/tools/security/munge/default.nix
-> @@ -21,8 +25,13 @@ stdenv.mkDerivation rec {
->  
->    configureFlags = [
->      "--localstatedir=/var"
-> +    "--with-libgcrypt-prefix=${libgcrypt.dev}"
->    ];
->  
-> +  # workaround for cross compilation: https://github.com/dun/munge/issues/103
-> +  ac_cv_file__dev_spx = "yes";
-
-Do we want to set these unconditionally?
+Merged into master as 55b8202e6661d3e1cd56058fff56a025eee0174b.
