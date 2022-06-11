@@ -1,25 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-devedition-bin-unwrapped: 102.0b5 -> 102.0b6
-Date: Sat, 11 Jun 2022 23:11:52 +0000
-Message-ID: <177244.c1153016166@nixpkgs.nixlore.dev>
-In-Reply-To: <177244@nixpkgs.nixlore.dev>
-References: <177244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-cbindgen: 0.24.2 -> 0.24.3
+Date: Sat, 11 Jun 2022 23:17:34 +0000
+Message-ID: <177333.merged.1654989454@nixpkgs.nixlore.dev>
+In-Reply-To: <177333@nixpkgs.nixlore.dev>
+References: <177333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177244#issuecomment-1153016166
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177333
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-177244-to-release-22.05 origin/release-22.05
-cd .worktree/backport-177244-to-release-22.05
-git checkout -b backport-177244-to-release-22.05
-ancref=$(git merge-base dcb619aed6bece12e633af7e842c49649be35a95 3cd8c2f4577f86abc95501d96739ec0df7190ae6)
-git cherry-pick -x $ancref..3cd8c2f4577f86abc95501d96739ec0df7190ae6
-```
+Merged into staging as 6e5275692afe7695f01835b57b79e7403ff28db0.
