@@ -1,49 +1,148 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Make escapeSystemdPath implement the correct systemd escaping algorithm
-Date: Sat, 11 Jun 2022 10:38:38 +0000
-Message-ID: <177273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] lib.strings: Add function to convert character to number
+Date: Sat, 11 Jun 2022 10:38:39 +0000
+Message-ID: <177273.patch.a08741ffbdf1@nixpkgs.nixlore.dev>
+In-Reply-To: <177273@nixpkgs.nixlore.dev>
+References: <177273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177273/commits/a08741ffbdf1adfb8c4acc790120faed8251ee79
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-There's a regression in regards to systemd mount units on 22.05:
-Since https://github.com/NixOS/nixpkgs/pull/152372 we validate unit names but that validation isn't the same as what `escapeSystemdPath` does, notably it doesn't replace ( ) in my case
-`filesSystems` uses `escapeSystemdPath` to convert the mountpoint to the unit name.
-
-I've added a few functions to help convert the paths to the proper C escapes implementing the algorithm described in `man systemd.unit` But this is my first time working or changing anything significant in lib, so I'd be really happy for pointers on how to do this better utilizing functions we maybe already have?
-
-I tested this on my configuration (cherry-picked to 22.05) and it seems fine... but this is a basically-8 year old function I'm changing which is pretty scary...
-
-I also only did ASCII special chars, but without something like a builtins function for the UTF-8 conversion stuff I don't know if it's possible to generalize
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177273
-base-commit: b7d8c687782c8f9a1d425a7e486eb989654f6468
+ lib/ascii-table.nix | 96 +++++++++++++++++++++++++++++++++++++++++++++
+ lib/strings.nix     | 15 +++++++
+ 2 files changed, 111 insertions(+)
+ create mode 100644 lib/ascii-table.nix
+
+diff --git a/lib/ascii-table.nix b/lib/ascii-table.nix
+new file mode 100644
+index 000000000000..c564e12bcc6f
+--- /dev/null
++++ b/lib/ascii-table.nix
+@@ -0,0 +1,96 @@
++{ " "  = 32;
++  "!"  = 33;
++  "\"" = 34;
++  "#"  = 35;
++  "$"  = 36;
++  "%"  = 37;
++  "&"  = 38;
++  "'"  = 39;
++  "("  = 40;
++  ")"  = 41;
++  "*"  = 42;
++  "+"  = 43;
++  ","  = 44;
++  "-"  = 45;
++  "."  = 46;
++  "/"  = 47;
++  "0"  = 48;
++  "1"  = 49;
++  "2"  = 50;
++  "3"  = 51;
++  "4"  = 52;
++  "5"  = 53;
++  "6"  = 54;
++  "7"  = 55;
++  "8"  = 56;
++  "9"  = 57;
++  ":"  = 58;
++  ";"  = 59;
++  "<"  = 60;
++  "="  = 61;
++  ">"  = 62;
++  "?"  = 63;
++  "@"  = 64;
++  "A"  = 65;
++  "B"  = 66;
++  "C"  = 67;
++  "D"  = 68;
++  "E"  = 69;
++  "F"  = 70;
++  "G"  = 71;
++  "H"  = 72;
++  "I"  = 73;
++  "J"  = 74;
++  "K"  = 75;
++  "L"  = 76;
++  "M"  = 77;
++  "N"  = 78;
++  "O"  = 79;
++  "P"  = 80;
++  "Q"  = 81;
++  "R"  = 82;
++  "S"  = 83;
++  "T"  = 84;
++  "U"  = 85;
++  "V"  = 86;
++  "W"  = 87;
++  "X"  = 88;
++  "Y"  = 89;
++  "Z"  = 90;
++  "["  = 91;
++  "\\" = 92;
++  "]"  = 93;
++  "^"  = 94;
++  "_"  = 95;
++  "`"  = 96;
++  "a"  = 97;
++  "b"  = 98;
++  "c"  = 99;
++  "d"  = 100;
++  "e"  = 101;
++  "f"  = 102;
++  "g"  = 103;
++  "h"  = 104;
++  "i"  = 105;
++  "j"  = 106;
++  "k"  = 107;
++  "l"  = 108;
++  "m"  = 109;
++  "n"  = 110;
++  "o"  = 111;
++  "p"  = 112;
++  "q"  = 113;
++  "r"  = 114;
++  "s"  = 115;
++  "t"  = 116;
++  "u"  = 117;
++  "v"  = 118;
++  "w"  = 119;
++  "x"  = 120;
++  "y"  = 121;
++  "z"  = 122;
++  "{"  = 123;
++  "|"  = 124;
++  "}"  = 125;
++  "~"  = 126;
++}
+diff --git a/lib/strings.nix b/lib/strings.nix
+index 295d98900e99..54f89d1be258 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -294,6 +294,21 @@ rec {
+       map f (stringToCharacters s)
+     );
+ 
++  /* Convert char to ascii value, must be in printable range
++
++     Type: charToInt :: string -> int
++
++     Example:
++       charToInt "A"
++       => 65
++       charToInt "("
++       => 40
++
++  */
++  charToInt = let
++    table = import ./ascii-table.nix;
++  in c: builtins.getAttr c table;
++
+   /* Escape occurrence of the elements of `list` in `string` by
+      prefixing it with a backslash.
+ 
