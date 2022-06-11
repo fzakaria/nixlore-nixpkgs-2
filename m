@@ -1,40 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aurorapy: 0.2.7 -> 0.2.6
-Date: Sat, 11 Jun 2022 08:22:09 +0000
-Message-ID: <177261.patch.d02648d09f31@nixpkgs.nixlore.dev>
-In-Reply-To: <177261@nixpkgs.nixlore.dev>
-References: <177261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.awscrt: 0.13.11 -> 0.13.13
+Date: Sat, 11 Jun 2022 08:23:57 +0000
+Message-ID: <177259.r1003438551@nixpkgs.nixlore.dev>
+In-Reply-To: <177259@nixpkgs.nixlore.dev>
+References: <177259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177261/commits/d02648d09f319a14f984a01074bef1e8c238a08c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177259#pullrequestreview-1003438551
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aurorapy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/aurorapy/default.nix b/pkgs/development/python-modules/aurorapy/default.nix
-index 00eb71e3d7da..7e59d9c8bc95 100644
---- a/pkgs/development/python-modules/aurorapy/default.nix
-+++ b/pkgs/development/python-modules/aurorapy/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "aurorapy";
--  version = "0.2.7";
-+  version = "0.2.6";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "energievalsabbia";
-     repo = pname;
-     rev = version;
--    hash = "sha256-rGwfGq3zdoG9NCGqVN29Q4bWApk5B6CRdsW9ctWgOec=";
-+    hash = "sha256-DMlzzLe94dbeHjESmLc045v7vQ//IEsngAv7TeVznHE=";
-   };
- 
-   propagatedBuildInputs = [
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
