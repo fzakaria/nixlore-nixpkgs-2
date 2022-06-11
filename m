@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NULLx76" <NULLx76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sigtop: init at 0.3.1
-Date: Sat, 11 Jun 2022 17:58:21 +0000
-Message-ID: <167497.rc895051804@nixpkgs.nixlore.dev>
-In-Reply-To: <167497.patch.fe1ef16ea981@nixpkgs.nixlore.dev>
-References: <167497@nixpkgs.nixlore.dev> <167497.patch.fe1ef16ea981@nixpkgs.nixlore.dev>
+Subject: Re: Radarr fails to handle Gzip encoded requests
+Date: Sat, 11 Jun 2022 20:04:35 +0000
+Message-ID: <167506.c1152990217@nixpkgs.nixlore.dev>
+In-Reply-To: <167506@nixpkgs.nixlore.dev>
+References: <167506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167497#discussion_r895051804
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167506#issuecomment-1152990217
+X-GitHub-Login: NULLx76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/sigtop/default.nix b/pkgs/tools/backup/sigtop/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  makeFlags = [
-> +    "PREFIX=\${out}"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Utility to export messages, attachments and other data from Signal Desktop";
-> +    license = licenses.isc;
-> +    maintainers = with maintainers; [ fricklerhandwerk ];
-
-You should set platforms.
+seems fixed, closing the issue
