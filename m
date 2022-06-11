@@ -1,42 +1,83 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] rapidfuzz-cpp: 1.0.1 -> 1.0.2
-Date: Sat, 11 Jun 2022 21:44:05 +0000
-Message-ID: <177338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] catch2_3: init at 3.0.1
+Date: Sat, 11 Jun 2022 21:44:06 +0000
+Message-ID: <177338.patch.92839d15e6af@nixpkgs.nixlore.dev>
+In-Reply-To: <177338@nixpkgs.nixlore.dev>
+References: <177338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177338/commits/92839d15e6af222e3e8fec02569e6cfe115440e7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/maxbachmann/rapidfuzz-cpp/releases/tag/v1.0.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @yuuyins
-
+Version 3 is not backwards compatible with version 2:
+https://github.com/catchorg/Catch2/blob/v3.0.1/docs/migrate-v2-to-v3.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177338
-base-commit: 2ca29d0bee1c4c04cea804be224f49f832c92910
+ pkgs/development/libraries/catch2/3.nix | 42 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/libraries/catch2/3.nix
+
+diff --git a/pkgs/development/libraries/catch2/3.nix b/pkgs/development/libraries/catch2/3.nix
+new file mode 100644
+index 000000000000..aaf8c5d5d057
+--- /dev/null
++++ b/pkgs/development/libraries/catch2/3.nix
+@@ -0,0 +1,42 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, python3
++}:
++
++stdenv.mkDerivation rec {
++  pname = "catch2";
++  version = "3.0.1";
++
++  src = fetchFromGitHub {
++    owner = "catchorg";
++    repo = "Catch2";
++    rev = "v${version}";
++    hash = "sha256-GcMkAgSfQnWs8wQeQD4ZMxJZED8V7FWBU04qMCutlPo=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  cmakeFlags = [
++    "-DCATCH_DEVELOPMENT_BUILD=ON"
++    "-DCATCH_BUILD_TESTING=${if doCheck then "ON" else "OFF"}"
++  ];
++
++  doCheck = true;
++
++  checkInputs = [
++    python3
++  ];
++
++  meta = {
++    description = "Modern, C++-native, test framework for unit-tests";
++    homepage = "https://github.com/catchorg/Catch2";
++    changelog = "https://github.com/catchorg/Catch2/blob/${src.rev}/docs/release-notes.md";
++    license = lib.licenses.boost;
++    maintainers = with lib.maintainers; [ dotlambda ];
++    platforms = lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5c19bae4a72b..fd15e23b82a8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2951,6 +2951,8 @@ with pkgs;
+ 
+   catch2 = callPackage ../development/libraries/catch2 { };
+ 
++  catch2_3 = callPackage ../development/libraries/catch2/3.nix { };
++
+   catdoc = callPackage ../tools/text/catdoc { };
+ 
+   catdocx = callPackage ../tools/text/catdocx { };
