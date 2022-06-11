@@ -1,42 +1,56 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ncspot: 0.9.8 -> 0.10.0
-Date: Sat, 11 Jun 2022 00:14:04 +0000
-Message-ID: <177235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ncspot: 0.9.8 -> 0.10.0
+Date: Sat, 11 Jun 2022 00:14:05 +0000
+Message-ID: <177235.patch.44f2769f055b@nixpkgs.nixlore.dev>
+In-Reply-To: <177235@nixpkgs.nixlore.dev>
+References: <177235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177235/commits/44f2769f055b00606fbb6e14ce2f8a5dc3134f8d
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
 https://github.com/hrkfdn/ncspot/releases/tag/v0.10.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177235
-base-commit: b03082ac7986809ae792dbf1c592ecd45c513ec8
+ pkgs/applications/audio/ncspot/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/audio/ncspot/default.nix b/pkgs/applications/audio/ncspot/default.nix
+index 050c54e168d2..c929f1da5b61 100644
+--- a/pkgs/applications/audio/ncspot/default.nix
++++ b/pkgs/applications/audio/ncspot/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, rustPlatform, pkg-config, ncurses, openssl, libiconv
++{ stdenv, lib, fetchFromGitHub, rustPlatform, pkg-config, ncurses, openssl
+ , withALSA ? true, alsa-lib
+ , withPulseAudio ? false, libpulseaudio
+ , withPortAudio ? false, portaudio
+@@ -7,21 +7,21 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "ncspot";
+-  version = "0.9.8";
++  version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hrkfdn";
+     repo = "ncspot";
+     rev = "v${version}";
+-    sha256 = "sha256-lrEIFPi55aP9utAaMIFtqocpkbDXRJqS/jlGUtE26kE=";
++    sha256 = "sha256-lZ7wFhXJ9I4IcHLLoyMTnq3MJDtUNcVdMHYLThuN7c8=";
+   };
+ 
+-  cargoSha256 = "sha256-vkNGQ3SXKJpUqDZ4TfmlSleAPAOQnsEncE8475NLJ4M=";
++  cargoSha256 = "sha256-JLNB196GWpLyCrZ8fBH8+1RF1fa6PhdwFw6RW3fUARM=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ ncurses openssl ]
+-    ++ lib.optional stdenv.isDarwin libiconv
++  buildInputs = [ ncurses ]
++    ++ lib.optional stdenv.isLinux openssl
+     ++ lib.optional withALSA alsa-lib
+     ++ lib.optional withPulseAudio libpulseaudio
+     ++ lib.optional withPortAudio portaudio
