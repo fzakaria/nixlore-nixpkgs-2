@@ -1,134 +1,56 @@
 From: "Majiir Paktu" <majiir@nabaal.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] streamdeck-ui: init at 2.0.4
-Date: Sat, 11 Jun 2022 02:09:47 +0000
-Message-ID: <177240.patch.38cc2b70ef3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] pythonPackages.xlib: fix 'No protocol specified'
+Date: Sat, 11 Jun 2022 02:09:48 +0000
+Message-ID: <177240.patch.68f01e2424fa@nixpkgs.nixlore.dev>
 In-Reply-To: <177240@nixpkgs.nixlore.dev>
 References: <177240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177240/commits/38cc2b70ef3a06804907977fa98c09a5abc701f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177240/commits/68f01e2424fa65307943f47468d95d4c3062d44d
 X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes an upstream bug (python-xlib/python-xlib#207). Without this patch,
+streamdeck-ui breaks on NixOS systems running GNOME on Xorg.
 ---
- .../misc/streamdeck-ui/default.nix            | 95 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 97 insertions(+)
- create mode 100644 pkgs/applications/misc/streamdeck-ui/default.nix
+ pkgs/development/python-modules/xlib/default.nix    |  4 ++++
+ .../xlib/fix-no-protocol-specified.patch            | 13 +++++++++++++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/development/python-modules/xlib/fix-no-protocol-specified.patch
 
-diff --git a/pkgs/applications/misc/streamdeck-ui/default.nix b/pkgs/applications/misc/streamdeck-ui/default.nix
-new file mode 100644
-index 000000000000..141652e63d69
---- /dev/null
-+++ b/pkgs/applications/misc/streamdeck-ui/default.nix
-@@ -0,0 +1,95 @@
-+{ lib
-+, python3Packages
-+, fetchFromGitHub
-+, poetry
-+, copyDesktopItems
-+, wrapQtAppsHook
-+, writeText
-+, makeDesktopItem
-+, xvfb-run
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "streamdeck-ui";
-+  version = "2.0.4";
-+
-+  src = fetchFromGitHub {
-+    repo = pname;
-+    owner = "timothycrosley";
-+    rev = "v${version}";
-+    hash = "sha256-NV4BkHEgfxIOuLfmn0vcPNqivmHLD6v7jLdLZgnrb0Q=";
-+  };
-+
-+  desktopItems = [ (makeDesktopItem {
-+    name = "streamdeck-ui";
-+    desktopName = "Stream Deck UI";
-+    icon = "streamdeck-ui";
-+    exec = "streamdeck --no-ui";
-+    comment = "UI for the Elgato Stream Deck";
-+    categories = [ "Utility" ];
-+    noDisplay = true;
-+  }) ];
-+
-+  postInstall =
-+    let
-+      udevRules = ''
-+        SUBSYSTEM=="usb", ATTRS{idVendor}=="0fd9", ATTRS{idProduct}=="0060", TAG+="uaccess"
-+        SUBSYSTEM=="usb", ATTRS{idVendor}=="0fd9", ATTRS{idProduct}=="0063", TAG+="uaccess"
-+        SUBSYSTEM=="usb", ATTRS{idVendor}=="0fd9", ATTRS{idProduct}=="006c", TAG+="uaccess"
-+        SUBSYSTEM=="usb", ATTRS{idVendor}=="0fd9", ATTRS{idProduct}=="006d", TAG+="uaccess"
-+        SUBSYSTEM=="usb", ATTRS{idVendor}=="0fd9", ATTRS{idProduct}=="0080", TAG+="uaccess"
-+      '';
-+    in
-+      ''
-+        mkdir -p "$out/etc/udev/rules.d"
-+        cp ${writeText "70-streamdeck.rules" udevRules} $out/etc/udev/rules.d/70-streamdeck.rules
-+
-+        mkdir -p "$out/share/pixmaps"
-+        cp streamdeck_ui/logo.png $out/share/pixmaps/streamdeck-ui.png
-+      '';
-+
-+  dontWrapQtApps = true;
-+  makeWrapperArgs = [ "\${qtWrapperArgs[@]}" ];
-+
-+  format = "pyproject";
-+
-+  nativeBuildInputs = [
-+    poetry
-+    copyDesktopItems
-+    wrapQtAppsHook
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    setuptools
-+    filetype
-+    cairosvg
-+    pillow
-+    pynput
-+    pyside2
-+    streamdeck
-+    xlib
-+  ];
-+
-+  checkInputs = [
-+    xvfb-run
-+    python3Packages.pytest
-+    python3Packages.hypothesis-auto
-+  ];
-+
-+  # Ignored tests are not in a running or passing state.
-+  # Fixes have been merged upstream but not yet released.
-+  # Revisit these ignored tests on each update.
-+  checkPhase = ''
-+    xvfb-run pytest tests \
-+      --ignore=tests/test_api.py \
-+      --ignore=tests/test_filter.py \
-+      --ignore=tests/test_stream_deck_monitor.py
-+  '';
-+
-+  meta = with lib; {
-+    description = "Linux compatible UI for the Elgato Stream Deck";
-+    homepage = "https://timothycrosley.github.io/streamdeck-ui/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ majiir ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 44f895c0e448..626c5d9f1df6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27679,6 +27679,8 @@ with pkgs;
- 
-   srain = callPackage ../applications/networking/irc/srain { };
- 
-+  streamdeck-ui = libsForQt5.callPackage ../applications/misc/streamdeck-ui { };
-+
-   super-productivity = callPackage ../applications/office/super-productivity {
-     electron = electron_17;
+diff --git a/pkgs/development/python-modules/xlib/default.nix b/pkgs/development/python-modules/xlib/default.nix
+index edb4761af3a8..05d5e095a163 100644
+--- a/pkgs/development/python-modules/xlib/default.nix
++++ b/pkgs/development/python-modules/xlib/default.nix
+@@ -22,6 +22,10 @@ buildPythonPackage rec {
+     sha256 = "155p9xhsk01z9vdml74h07svlqy6gljnx9c6qbydcr14lwghwn06";
    };
+ 
++  patches = [
++    ./fix-no-protocol-specified.patch
++  ];
++
+   nativeBuildInputs = [ setuptools-scm ];
+   buildInputs = [ xorg.libX11 ];
+   propagatedBuildInputs = [ six ];
+diff --git a/pkgs/development/python-modules/xlib/fix-no-protocol-specified.patch b/pkgs/development/python-modules/xlib/fix-no-protocol-specified.patch
+new file mode 100644
+index 000000000000..1f3ab927f840
+--- /dev/null
++++ b/pkgs/development/python-modules/xlib/fix-no-protocol-specified.patch
+@@ -0,0 +1,13 @@
++diff --git a/Xlib/xauth.py b/Xlib/xauth.py
++index 2ed7dd5..303bd49 100644
++--- a/Xlib/xauth.py
+++++ b/Xlib/xauth.py
++@@ -120,6 +120,8 @@ class Xauthority(object):
++         matches = {}
++ 
++         for efam, eaddr, enum, ename, edata in self.entries:
+++            if enum == b'' and ename not in matches:
+++                enum = num
++             if efam == family and eaddr == address and num == enum:
++                 matches[ename] = edata
++ 
