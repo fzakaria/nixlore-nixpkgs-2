@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datalad: init at 0.16.5
-Date: Sat, 11 Jun 2022 13:12:36 +0000
-Message-ID: <171302.merged.1654953156@nixpkgs.nixlore.dev>
-In-Reply-To: <171302@nixpkgs.nixlore.dev>
-References: <171302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-driver: Typecheck TestScript
+Date: Sat, 11 Jun 2022 21:08:14 +0000
+Message-ID: <171280.c1152998625@nixpkgs.nixlore.dev>
+In-Reply-To: <171280@nixpkgs.nixlore.dev>
+References: <171280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171302
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171280#issuecomment-1152998625
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c74650575fc6b8f894439bfee9ecbd15455426b.
+> This is pretty trivial to fix and could have been done in this PR...
+
+Thank you for helping out!
+
+I'm surprised that we didn't catch these errors despite the many ofborg builds.
+I wish it was feasible to run all tests before merging, but it takes a lot of resources and effort to chunk them up and weed through the false positives.
+
+At least now we have a hydra page that lists the failing drivers; https://hydra.nixos.org/jobset/nixos/trunk-combined with search `nixos.tests.allDrivers`.
+
+@m1-s would you be able to have a look and fix some types or disable typechecking on some errors that remain?
