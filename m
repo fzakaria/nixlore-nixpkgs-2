@@ -1,15 +1,26 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] firefox{,-bin}-unwrapped: 101.0 -> 101.0.1
-Date: Fri, 10 Jun 2022 22:26:44 +0000
-Message-ID: <176986.c1152778058@nixpkgs.nixlore.dev>
-In-Reply-To: <176986@nixpkgs.nixlore.dev>
-References: <176986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dt-shell-color-scripts: init at unstable-2022-02-22
+Date: Sat, 11 Jun 2022 00:13:18 +0000
+Message-ID: <176756.rc894949762@nixpkgs.nixlore.dev>
+In-Reply-To: <176756.patch.2ba52d316c66@nixpkgs.nixlore.dev>
+References: <176756@nixpkgs.nixlore.dev> <176756.patch.2ba52d316c66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176986#issuecomment-1152778058
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176756#discussion_r894949762
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+> diff --git a/pkgs/tools/misc/dt-shell-color-scripts/default.nix b/pkgs/tools/misc/dt-shell-color-scripts/default.nix
+> @@ -0,0 +1,44 @@
+> +{ stdenv
+> +, lib
+> +, fetchFromGitLab
+> +, runtimeShell
+> +, bash
+
+```suggestion
+```
+
+Unneeded input.
