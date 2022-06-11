@@ -1,17 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/contributing: replace outdated 'nix run' syntax for nixpkgs-review
-Date: Sat, 11 Jun 2022 14:20:03 +0000
-Message-ID: <177219.r1003468367@nixpkgs.nixlore.dev>
-In-Reply-To: <177219@nixpkgs.nixlore.dev>
-References: <177219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hound: 0.4.0 -> 0.5.0
+Date: Sat, 11 Jun 2022 14:20:06 +0000
+Message-ID: <177229.c1152936428@nixpkgs.nixlore.dev>
+In-Reply-To: <177229@nixpkgs.nixlore.dev>
+References: <177229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177219#pullrequestreview-1003468367
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177229#issuecomment-1152936428
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 177229` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+  1 package built:
+
+- hound
