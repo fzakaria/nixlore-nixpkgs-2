@@ -1,29 +1,59 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/picom: remove deprecated refreshRate option
-Date: Sat, 11 Jun 2022 07:02:14 +0000
-Message-ID: <177256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/picom: remove deprecated refreshRate option
+Date: Sat, 11 Jun 2022 07:02:15 +0000
+Message-ID: <177256.patch.26526f02ad01@nixpkgs.nixlore.dev>
+In-Reply-To: <177256@nixpkgs.nixlore.dev>
+References: <177256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177256/commits/26526f02ad016c78fb5bb252d3cd54d4eceb052c
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Remove an option deprecated by upstream. Fix #175765.
-
-###### Things done
-
-- [x] Tested, with `nix-build -E '(import ./nixos {configuration={services.picom={enable=true; refreshRate=60;};};}).vm'`
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fix #175765
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177256
-base-commit: 1dfc20711add181db58758595f826572abc4580c
+ nixos/modules/services/x11/picom.nix | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
+
+diff --git a/nixos/modules/services/x11/picom.nix b/nixos/modules/services/x11/picom.nix
+index b40e20bcd357..2eef71f71fcb 100644
+--- a/nixos/modules/services/x11/picom.nix
++++ b/nixos/modules/services/x11/picom.nix
+@@ -51,6 +51,11 @@ in {
+ 
+   imports = [
+     (mkAliasOptionModule [ "services" "compton" ] [ "services" "picom" ])
++    (mkRemovedOptionModule [ "services" "picom" "refreshRate" ] ''
++      This option corresponds to `refresh-rate`, which has been unused
++      since picom v6 and was subsequently removed by upstream.
++      See https://github.com/yshui/picom/commit/bcbc410
++    '')
+   ];
+ 
+   options.services.picom = {
+@@ -235,15 +240,6 @@ in {
+       '';
+     };
+ 
+-    refreshRate = mkOption {
+-      type = types.ints.unsigned;
+-      default = 0;
+-      example = 60;
+-      description = ''
+-       Screen refresh rate (0 = automatically detect).
+-      '';
+-    };
+-
+     settings = with types;
+     let
+       scalar = oneOf [ bool int float str ]
+@@ -306,7 +302,6 @@ in {
+       # other options
+       backend          = cfg.backend;
+       vsync            = cfg.vSync;
+-      refresh-rate     = cfg.refreshRate;
+     };
+ 
+     systemd.user.services.picom = {
