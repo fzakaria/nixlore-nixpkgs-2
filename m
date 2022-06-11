@@ -1,42 +1,40 @@
-From: "Daniel Olsen" <daniel.olsen99@gmail.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] lib.strings: Add function to do C-style escaping
-Date: Sat, 11 Jun 2022 10:38:40 +0000
-Message-ID: <177273.patch.4c420ee4854d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] lib.strings: Add normalizePath dedupes extranous /'s in filepaths
+Date: Sat, 11 Jun 2022 10:38:41 +0000
+Message-ID: <177273.patch.4284ac9dfb11@nixpkgs.nixlore.dev>
 In-Reply-To: <177273@nixpkgs.nixlore.dev>
 References: <177273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177273/commits/4c420ee4854d8b0a9d0d224588f0cd033f6b4381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177273/commits/4284ac9dfb118097eb9e2d5f27e11208f2e715e4
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Daniel Olsen <daniel.olsen99@gmail.com>
 ---
- lib/strings.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ lib/strings.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/lib/strings.nix b/lib/strings.nix
-index 54f89d1be258..b12dac54f4ff 100644
+index b12dac54f4ff..be217cb06469 100644
 --- a/lib/strings.nix
 +++ b/lib/strings.nix
-@@ -320,6 +320,19 @@ rec {
+@@ -185,6 +185,16 @@ rec {
    */
-   escape = list: replaceChars list (map (c: "\\${c}") list);
+   makeBinPath = makeSearchPathOutput "bin" "bin";
  
-+  /* Escape occurence of the element of `list` in `string` by
-+     converting to its ASCII value and prefixing it with \\x.
-+     Only works for printable ascii characters.
++  /* Normalize path, removing extranous /s
 +
-+     Type: escapeC = [string] -> string -> string
++     Type: normalizePath :: string -> string
 +
 +     Example:
-+       escapeC [" "] "foo bar"
-+       => "foo\\x20bar"
-+
++       normalizePath "/a//b///c/"
++       => "/a/b/c/"
 +  */
-+  escapeC = list: replaceChars list (map (c: "\\x${ toLower (lib.toHexString (charToInt c))}") list);
++  normalizePath = s: (builtins.foldl' (x: y: if y == "/" && hasSuffix "/" x then x else x+y) "" (splitString "" s));
 +
-   /* Quote string to be used safely within the Bourne shell.
+   /* Depending on the boolean `cond', return either the given string
+      or the empty string. Useful to concatenate against a bigger string.
  
-      Type: escapeShellArg :: string -> string
