@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopass: 1.14.2 -> 1.14.3
-Date: Sat, 11 Jun 2022 00:37:18 +0000
-Message-ID: <177183.merged.1654907838@nixpkgs.nixlore.dev>
-In-Reply-To: <177183@nixpkgs.nixlore.dev>
-References: <177183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prisma-engines: 3.14.0 -> 3.15.1
+Date: Sat, 11 Jun 2022 00:49:08 +0000
+Message-ID: <177058.merged.1654908548@nixpkgs.nixlore.dev>
+In-Reply-To: <177058@nixpkgs.nixlore.dev>
+References: <177058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177183
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177058
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0e9109c12eaee527fbae2e7ac3d6b79588b26d3.
+Merged into master as b60f922d95cff55ad79877117b355490e6c178a0.
