@@ -1,43 +1,35 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.exo: 4.16.3 -> 4.16.4
-Date: Sat, 11 Jun 2022 22:04:43 +0000
-Message-ID: <177340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.exo: 4.16.3 -> 4.16.4
+Date: Sat, 11 Jun 2022 22:04:44 +0000
+Message-ID: <177340.patch.46f92ca4da55@nixpkgs.nixlore.dev>
+In-Reply-To: <177340@nixpkgs.nixlore.dev>
+References: <177340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177340/commits/46f92ca4da555844ce6bc47278d9ed30c7954a4f
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update to version [4.16.4](https://gitlab.xfce.org/xfce/exo/-/tags/exo-4.16.4)
-
-Fixes https://github.com/NixOS/nixpkgs/issues/177339
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes: CVE-2022-32278
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177340
-base-commit: 9de4b4b9a058865e8cc508570c866ef3f9b7c5ea
+ pkgs/desktops/xfce/core/exo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/core/exo/default.nix b/pkgs/desktops/xfce/core/exo/default.nix
+index 7c891bd03584..27a5041eac02 100644
+--- a/pkgs/desktops/xfce/core/exo/default.nix
++++ b/pkgs/desktops/xfce/core/exo/default.nix
+@@ -4,9 +4,9 @@
+ mkXfceDerivation {
+   category = "xfce";
+   pname = "exo";
+-  version = "4.16.3";
++  version = "4.16.4";
+ 
+-  sha256 = "sha256-PG3GWpZ04sX4HrgAy2Sqcb+vdhiNk7C3YP7KpwgHj+g=";
++  sha256 = "sha256-/BKgQYmDaiptzlTTFqDm2aHykTCHm4MIvWnjxKYi6Es=";
+ 
+   nativeBuildInputs = [
+     libxslt
