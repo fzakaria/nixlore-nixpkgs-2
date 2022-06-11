@@ -1,98 +1,37 @@
-From: "Azat Bahawi" <azat@bahawi.net>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyperledger-fabric: 1.3.0 -> 2.4.3
-Date: Sat, 11 Jun 2022 12:53:51 +0000
-Message-ID: <177282.patch.c078673f07aa@nixpkgs.nixlore.dev>
-In-Reply-To: <177282@nixpkgs.nixlore.dev>
-References: <177282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdns-recursor: 4.6.2 -> 4.7.0
+Date: Sat, 11 Jun 2022 12:59:44 +0000
+Message-ID: <177283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177282/commits/c078673f07aa272309bb6d26902c5d92d25be8eb
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177283
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/misc/hyperledger-fabric/default.nix | 60 ++++++++++++-------
- 1 file changed, 40 insertions(+), 20 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/hyperledger-fabric/default.nix b/pkgs/tools/misc/hyperledger-fabric/default.nix
-index c2c48bfa7d80..ba3c9495a43f 100644
---- a/pkgs/tools/misc/hyperledger-fabric/default.nix
-+++ b/pkgs/tools/misc/hyperledger-fabric/default.nix
-@@ -1,35 +1,55 @@
--{ lib, buildGoPackage, fetchFromGitHub }:
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
- 
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "hyperledger-fabric";
--  version = "1.3.0";
--
--  goPackagePath = "github.com/hyperledger/fabric";
--
--  # taken from https://github.com/hyperledger/fabric/blob/v1.3.0/Makefile#L108
--  subPackages = [
--    "common/tools/configtxgen"
--    "common/tools/configtxlator"
--    "common/tools/cryptogen"
--    "common/tools/idemixgen"
--    "cmd/discover"
--    "peer"
--    "orderer"
--  ];
-+  version = "2.4.3";
-+  commit = "9711fb5d0c16297584f5c53123f589110828736f";
- 
-   src = fetchFromGitHub {
-     owner = "hyperledger";
-     repo = "fabric";
-     rev = "v${version}";
--    sha256 = "08qrrxzgkqg9v7n3y8f2vggyqx9j65wisxi17hrabz5mzaq299xs";
-+    sha256 = "sha256-gXVahzpuIUWAHq4gJ1rbq943zIuWrl/ojDMQDFfI14I=";
-   };
- 
--  doCheck = true;
-+  vendorSha256 = null;
-+
-+  postPatch = ''
-+    # Broken
-+    rm cmd/peer/main_test.go
-+  '';
-+
-+  subPackages = [
-+    "cmd/configtxgen"
-+    "cmd/configtxlator"
-+    "cmd/cryptogen"
-+    "cmd/discover"
-+    "cmd/ledgerutil"
-+    "cmd/orderer"
-+    "cmd/osnadmin"
-+    "cmd/peer"
-+  ];
-+
-+  ldflags = lib.mapAttrsToList
-+    (n: v: "github.com/hyperledger/fabric/common/metadata.${n}=${v}") {
-+      Version = version;
-+      CommitSha = commit;
-+    };
- 
-   meta = with lib; {
--    description = "An implementation of blockchain technology, leveraging familiar and proven technologies";
-+    description = "High-performance, secure, permissioned blockchain network";
-+    longDescription = ''
-+      Hyperledger Fabric is an enterprise-grade permissioned distributed ledger
-+      framework for developing solutions and applications. Its modular and
-+      versatile design satisfies a broad range of industry use cases. It offers
-+      a unique approach to consensus that enables performance at scale while
-+      preserving privacy.
-+    '';
-     homepage = "https://wiki.hyperledger.org/display/fabric";
-     license = licenses.asl20;
--    maintainers = [ maintainers.marsam ];
-+    maintainers = with maintainers; [ marsam ];
-   };
- }
+Version bump
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested with `pdns-recursor.tests` (depends on https://github.com/NixOS/nixpkgs/pull/177278)
+- [x] Tested compilation of all packages that depend on this change
+- [x] Tested basic functionality of all binary files
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177283
+base-commit: 01e4d1a67f6062a6c59046dbc4461659ccff8031
