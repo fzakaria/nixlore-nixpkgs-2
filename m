@@ -1,85 +1,69 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "Jiehong" <Jiehong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.vqgan-jax: init at unstable-2022-04-20
-Date: Sat, 11 Jun 2022 17:59:12 +0000
-Message-ID: <177319.patch.4f1a4628cfd8@nixpkgs.nixlore.dev>
-In-Reply-To: <177319@nixpkgs.nixlore.dev>
-References: <177319@nixpkgs.nixlore.dev>
+Subject: dmd 2.097.2 build broken on 22.05 (x86_64)
+Date: Sat, 11 Jun 2022 18:05:35 +0000
+Message-ID: <177320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177319/commits/4f1a4628cfd854429f565a09dc8b31d4fcfb7e88
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177320
+X-GitHub-Login: Jiehong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/vqgan-jax/default.nix      | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/vqgan-jax/default.nix
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/vqgan-jax/default.nix b/pkgs/development/python-modules/vqgan-jax/default.nix
-new file mode 100644
-index 000000000000..7310bf393c0c
---- /dev/null
-+++ b/pkgs/development/python-modules/vqgan-jax/default.nix
-@@ -0,0 +1,46 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, flax
-+, jax
-+, jaxlib
-+, transformers
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "vqgan-jax";
-+  version = "unstable-2022-04-20";
-+
-+  src = fetchFromGitHub {
-+    owner = "patil-suraj";
-+    repo = "vqgan-jax";
-+    rev = "1be20eee476e5d35c30e4ec3ed12222018af8ce4";
-+    sha256 = "sha256-OZihAXpE0UsgauQ38XDmAF+lrIgz05uK0ro8SCdVsPc=";
-+  };
-+
-+  format = "setuptools";
-+
-+  buildInputs = [
-+    jaxlib
-+  ];
-+
-+  propagatedBuildInputs = [
-+    flax
-+    jax
-+    transformers
-+  ];
-+
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "vqgan_jax"
-+  ];
-+
-+  meta = with lib; {
-+    description = "JAX implementation of VQGAN";
-+    homepage = "https://github.com/patil-suraj/vqgan-jax";
-+    # license unknown: https://github.com/patil-suraj/vqgan-jax/issues/9
-+    license = lib.licenses.unfree;
-+    maintainers = with maintainers; [ r-burns ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 78a1d34e399e..fdfc61a8dbee 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11034,6 +11034,8 @@ in {
- 
-   vpk = callPackage ../development/python-modules/vpk { };
- 
-+  vqgan-jax = callPackage ../development/python-modules/vqgan-jax { };
-+
-   vsts = callPackage ../development/python-modules/vsts { };
- 
-   vsts-cd-manager = callPackage ../development/python-modules/vsts-cd-manager { };
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. update to latest 22.05
+2. nix-shell -p dmd
+
+
+### Expected behavior
+Build should work, or be marked as broken.
+
+### Screenshots / Logs
+
+```
+(...)
+make[1]: Leaving directory '/build/druntime/test/lifetime'
+2 modules passed unittests
+2 modules passed unittests
+make[1]: Leaving directory '/build/druntime/test/gc'
+error: builder for '/nix/store/hyj1j2pb9im7akmnsq68wz3lqf5bhcnj-dmd-2.097.2.drv' failed with exit code 2;
+       last 10 log lines:
+       >     p = 0x7ffff7725000, size = 10, parent = (nil)
+       >     p = 0x7ffff7bbe000, size = 32768, parent = (nil)
+       >     p = 0x7ffff7bc7000, size = 4113, parent = (nil)
+       > 2 modules passed unittests
+       > 2 modules passed unittests
+       > rm generated/linux/release/64/large_aggregate_destroy_21097
+       > make[1]: Leaving directory '/build/druntime/test/lifetime'
+       > 2 modules passed unittests
+       > 2 modules passed unittests
+       > make[1]: Leaving directory '/build/druntime/test/gc'
+       For full logs, run 'nix log /nix/store/hyj1j2pb9im7akmnsq68wz3lqf5bhcnj-dmd-2.097.2.drv'.
+
+```
+
+
+### Notify maintainers
+@ThomasMader 
+@lionello 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.43, NixOS, 22.05 (Quokka), 22.05.751.8b66e3f2ebc`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos-22.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/177320
