@@ -1,24 +1,29 @@
-From: "kenranunderscore" <kenranunderscore@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angband: optionally enable SDL2 frontend
-Date: Sat, 11 Jun 2022 06:57:41 +0000
-Message-ID: <177214.rc894987199@nixpkgs.nixlore.dev>
-In-Reply-To: <177214.rc894917751@nixpkgs.nixlore.dev>
-References: <177214@nixpkgs.nixlore.dev> <177214.rc894917751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/picom: remove deprecated refreshRate option
+Date: Sat, 11 Jun 2022 07:02:14 +0000
+Message-ID: <177256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177214#discussion_r894987199
-X-GitHub-Login: kenranunderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177256
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/angband/default.nix b/pkgs/games/angband/default.nix
-> @@ -1,4 +1,8 @@
-> -{ lib, stdenv, fetchFromGitHub, autoreconfHook, ncurses5 }:
-> +{ lib, stdenv, fetchFromGitHub, autoreconfHook, ncurses5, SDL2, SDL2_image
-> +, SDL2_sound, SDL2_mixer, SDL2_ttf,
-> +# Override this to enable the SDL2 frontend for Angband, for instance:
-> +# pkgs.angband.override { enableSdl2 = true; }.
-> +enableSdl2 ? false }:
+###### Description of changes
 
-Sure, that makes sense! I didn't see any info on formatting/formatters used. Is there no such thing in use?
+Remove an option deprecated by upstream. Fix #175765.
+
+###### Things done
+
+- [x] Tested, with `nix-build -E '(import ./nixos {configuration={services.picom={enable=true; refreshRate=60;};};}).vm'`
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177256
+base-commit: 1dfc20711add181db58758595f826572abc4580c
