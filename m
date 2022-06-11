@@ -1,44 +1,69 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] ceph: use python39
-Date: Sat, 11 Jun 2022 06:37:50 +0000
-Message-ID: <177253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ceph: use python39
+Date: Sat, 11 Jun 2022 06:37:51 +0000
+Message-ID: <177253.patch.edc8808603be@nixpkgs.nixlore.dev>
+In-Reply-To: <177253@nixpkgs.nixlore.dev>
+References: <177253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177253/commits/edc8808603be2e13cf5b6ec3cbcca61de3de3ba0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 Boost 1.75 is not compatible with Python 3.10.
-The default version of `python3` was changed in https://github.com/NixOS/nixpkgs/pull/175805 and that change is now in [staging-next](https://github.com/NixOS/nixpkgs/pull/177171).
-The version of Boost Ceph uses was pinned to 1.75 in 83b45c228556.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I did not test whether Ceph builds fine with a more recent version of Boost.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177253
-base-commit: 7317f1e3e390c43ee53d0e0ac606b0187a0b0ce3
+ pkgs/tools/filesystems/ceph/default.nix | 12 +++++++++---
+ pkgs/top-level/all-packages.nix         |  1 -
+ 2 files changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+index 678835bf7bf8..47a76c33c80e 100644
+--- a/pkgs/tools/filesystems/ceph/default.nix
++++ b/pkgs/tools/filesystems/ceph/default.nix
+@@ -2,7 +2,7 @@
+ , ensureNewerSourcesHook
+ , cmake, pkg-config
+ , which, git
+-, boost
++, boost175
+ , libxml2, zlib, lz4
+ , openldap, lttng-ust
+ , babeltrace, gperf
+@@ -21,7 +21,7 @@
+ , doxygen
+ , graphviz
+ , fmt
+-, python3
++, python39
+ 
+ # Optional Dependencies
+ , yasm ? null, fcgi ? null, expat ? null
+@@ -104,7 +104,13 @@ let
+     meta = getMeta "Ceph common module for code shared by manager modules";
+   };
+ 
+-  python = python3;
++  # Boost 1.75 is not compatible with Python 3.10
++  python = python39;
++
++  boost = boost175.override {
++    enablePython = true;
++    inherit python;
++  };
+ 
+   ceph-python-env = python.withPackages (ps: [
+     ps.sphinx
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e0e58fec366c..3960268aa7db 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4601,7 +4601,6 @@ with pkgs;
+ 
+   libceph = ceph.lib;
+   inherit (callPackages ../tools/filesystems/ceph {
+-    boost = boost175.override { enablePython = true; python = python3; };
+     lua = lua5_4;
+   })
+     ceph
