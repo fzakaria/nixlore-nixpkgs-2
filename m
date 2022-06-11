@@ -1,33 +1,30 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnirehtet: add sourceType binaryBytecode
-Date: Sat, 11 Jun 2022 12:37:01 +0000
-Message-ID: <177280.patch.6ca5cccdca82@nixpkgs.nixlore.dev>
-In-Reply-To: <177280@nixpkgs.nixlore.dev>
-References: <177280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hoard: init at 1.0.1
+Date: Sat, 11 Jun 2022 12:48:34 +0000
+Message-ID: <177275.rc895023019@nixpkgs.nixlore.dev>
+In-Reply-To: <177275.patch.e329b995f260@nixpkgs.nixlore.dev>
+References: <177275@nixpkgs.nixlore.dev> <177275.patch.e329b995f260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177280/commits/6ca5cccdca82e916b798eed8d3519cf7ec58fec7
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177275#discussion_r895023019
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/gnirehtet/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/tools/misc/hoard/default.nix b/pkgs/tools/misc/hoard/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    owner = "Hyde46";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-xXZ1bbCRhS8/rb1eIErvw2wEWF1unLXSP/YKn5Z4Vwo=";
+> +  };
+> +
+> +
+> +  buildInputs = [ ncurses openssl ] ++ lib.optional stdenv.isDarwin Security;
 
-diff --git a/pkgs/tools/networking/gnirehtet/default.nix b/pkgs/tools/networking/gnirehtet/default.nix
-index 123ab3d76eef..d0c5e92236fd 100644
---- a/pkgs/tools/networking/gnirehtet/default.nix
-+++ b/pkgs/tools/networking/gnirehtet/default.nix
-@@ -43,6 +43,10 @@ rustPlatform.buildRustPackage {
-       This relies on adb, make sure you have the required permissions/udev rules.
-     '';
-     homepage = "https://github.com/Genymobile/gnirehtet";
-+    sourceProvenance = with sourceTypes; [
-+      fromSource
-+      binaryBytecode  # gnirehtet.apk
-+    ];
-     license = licenses.asl20;
-     maintainers = with maintainers; [ symphorien ];
-     platforms = platforms.unix;
+```suggestion
+  buildInputs = [ ncurses openssl ]
+    ++ lib.optional stdenv.isDarwin Security;
+```
