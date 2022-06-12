@@ -1,33 +1,19 @@
-From: "nek0" <nek0@nek0.eu>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] krita: 5.0.6 -> 5.0.8
-Date: Sun, 12 Jun 2022 11:58:41 +0000
-Message-ID: <177393.patch.b25f38ac4e21@nixpkgs.nixlore.dev>
-In-Reply-To: <177393@nixpkgs.nixlore.dev>
-References: <177393@nixpkgs.nixlore.dev>
+Subject: Re: dmd 2.097.2 build broken on 22.05 (x86_64)
+Date: Sun, 12 Jun 2022 12:18:26 +0000
+Message-ID: <177320.c1153147393@nixpkgs.nixlore.dev>
+In-Reply-To: <177320@nixpkgs.nixlore.dev>
+References: <177320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177393/commits/b25f38ac4e210f88aaf394471e11b002b79b11e2
-X-GitHub-Login: nek0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177320#issuecomment-1153147393
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix saving bug
----
- pkgs/applications/graphics/krita/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Just in case this wasn't obvious, bisected failure to the gdb bump e6491be4e39a7dcd1337ba50cccc00a59c8f44aa. [Bisect log here](https://github.com/NixOS/nixpkgs/files/8885745/177320_dmd_bisect.txt).
 
-diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
-index 4aea1c4d9813..603c1a44f4f2 100644
---- a/pkgs/applications/graphics/krita/default.nix
-+++ b/pkgs/applications/graphics/krita/default.nix
-@@ -1,7 +1,7 @@
- { callPackage, ... } @ args:
- 
- callPackage ./generic.nix (args // {
--  version = "5.0.6";
-+  version = "5.0.8";
-   kde-channel = "stable";
--  sha256 = "sha256:0qhf7vm13v33yk67n7wdcgrqpk7yvajdlkqcp7zhrl2z7qdnvmzd";
-+  sha256 = "sha256:7R0fpQc+4MQVDh/enhCTgpgOqU0y5YRShrv/ILa/XkU=";
- })
+I also tested the current bump PR #170903 and a local bump to the latest [D 2.100.0](https://dlang.org/changelog/2.100.0.html) but the error persists. Only thing that fixes it is reverting e6491be4e39a7dcd1337ba50cccc00a59c8f44aa.
+
+We should either remove or fix the affected test on our end and inform upstream about this.
