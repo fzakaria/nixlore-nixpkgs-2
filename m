@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fuse3: 3.10.5 -> 3.11.0
-Date: Sun, 12 Jun 2022 10:28:47 +0000
-Message-ID: <177271.merged.1655029727@nixpkgs.nixlore.dev>
-In-Reply-To: <177271@nixpkgs.nixlore.dev>
-References: <177271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_9: pull patch to add missing git-dir flags
+Date: Sun, 12 Jun 2022 10:29:22 +0000
+Message-ID: <177353.c1153123944@nixpkgs.nixlore.dev>
+In-Reply-To: <177353@nixpkgs.nixlore.dev>
+References: <177353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177271
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177353#issuecomment-1153123944
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b108b8cc326d00c0adb59dede00e401b62a3b8df.
+I thought this problem was introduced with git 2.35.2 and affects all version of nix.
