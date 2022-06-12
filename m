@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghcjs.ghcjs-base: fix build
-Date: Sun, 12 Jun 2022 13:36:13 +0000
-Message-ID: <176953.merged.1655040973@nixpkgs.nixlore.dev>
-In-Reply-To: <176953@nixpkgs.nixlore.dev>
-References: <176953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firefox{,-bin}-unwrapped: 101.0 -> 101.0.1
+Date: Sun, 12 Jun 2022 13:41:37 +0000
+Message-ID: <176986.c1153173068@nixpkgs.nixlore.dev>
+In-Reply-To: <176986@nixpkgs.nixlore.dev>
+References: <176986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176953
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176986#issuecomment-1153173068
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as dff27af18dc2305162c441e01762bb20eb34e915.
+I don't reproduce it anymore anyway.
