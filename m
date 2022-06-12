@@ -1,30 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dalle-mini: init at 0.1.0
-Date: Sun, 12 Jun 2022 16:42:34 +0000
-Message-ID: <177315.rc895205331@nixpkgs.nixlore.dev>
-In-Reply-To: <177315.patch.a53a77a90ea6@nixpkgs.nixlore.dev>
-References: <177315@nixpkgs.nixlore.dev> <177315.patch.a53a77a90ea6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] kodi.packages.urllib3: 1.26.4+matrix.1 -> 1.26.8+matrix.1
+Date: Sun, 12 Jun 2022 16:43:08 +0000
+Message-ID: <177421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177315#discussion_r895205331
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177421
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dalle-mini/default.nix b/pkgs/development/python-modules/dalle-mini/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  format = "setuptools";
-> +
-> +  propagatedBuildInputs = [
-> +    einops
-> +    emoji
-> +    flax
-> +    ftfy
-> +    jaxlib
+Bot-based backport to `release-21.11`, triggered by a label in #176391.
 
-```suggestion
-    jax
-```
-according to `setup.cfg`. I wonder why it doesn't complain.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177421
+base-commit: d5fcf27f4f2d8b48243e40613d47493f34fe6ccf
