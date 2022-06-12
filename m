@@ -1,27 +1,19 @@
 From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] minica: use buildGoModule
-Date: Sun, 12 Jun 2022 15:24:10 +0000
-Message-ID: <177408.rc895193398@nixpkgs.nixlore.dev>
-In-Reply-To: <177408.patch.4aae393064b4@nixpkgs.nixlore.dev>
-References: <177408@nixpkgs.nixlore.dev> <177408.patch.4aae393064b4@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jun 2022 15:24:47 +0000
+Message-ID: <177408.r1003631140@nixpkgs.nixlore.dev>
+In-Reply-To: <177408@nixpkgs.nixlore.dev>
+References: <177408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177408#discussion_r895193398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177408#pullrequestreview-1003631140
 X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/minica/default.nix b/pkgs/tools/security/minica/default.nix
-> @@ -1,33 +1,32 @@
-> [...]
-> -    sha256 = "18518wp3dcjhf3mdkg5iwxqr3326n6jwcnqhyibphnb2a58ap7ny";
-> +    sha256 = "sha256-3p6rUFFiWXhX9BBbxqWxRoyRceexvNnqcFCyNi5HoaA=";
->    };
->  
-> -  ldflags = [
-> -    "-X main.BuildVersion=${version}"
-> -  ];
-> +  vendorSha256 = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
+Approved.
 
-When should or shouldn't you add vendorSha256? I noticed in #177203 it was set to null.
+Looks good. Accidently started the acme test twice 😛 but if that passes I'm happy to see it merged.
+
+Reviewed-by: m1cr0man <m1cr0man@users.noreply.github.com>
