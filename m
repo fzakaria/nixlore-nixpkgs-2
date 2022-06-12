@@ -1,13 +1,13 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] norouter: init at 0.6.4
-Date: Sun, 12 Jun 2022 22:41:15 +0000
-Message-ID: <177445.rc895242958@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jun 2022 22:52:34 +0000
+Message-ID: <177445.rc895244003@nixpkgs.nixlore.dev>
 In-Reply-To: <177445.rc895240340@nixpkgs.nixlore.dev>
 References: <177445@nixpkgs.nixlore.dev> <177445.rc895240340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177445#discussion_r895242958
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177445#discussion_r895244003
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  installCheckPhase = ''
 > +    $out/bin/norouter --version | grep ${version} > /dev/null
 
-Well, there are upstream integration tests: https://github.com/norouter/norouter/tree/master/integration
-But I'm not competent enough to implement them in nixos. I would tend to trust them upstream, though. Not sure if that's an acceptable stance.
-
-What about unit-tests? (like: https://github.com/norouter/norouter/tree/master/cmd/norouter) Wouldn't they be already run by the nixpkgs instrumentation?
+nevermind, I overlooked the fact that this was just the install checks. That should be sufficient.
