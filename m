@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vopono: 0.8.10 -> 0.9.1
-Date: Sun, 12 Jun 2022 22:09:53 +0000
-Message-ID: <177416.merged.1655071793@nixpkgs.nixlore.dev>
-In-Reply-To: <177416@nixpkgs.nixlore.dev>
-References: <177416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] norouter: init at 0.6.4
+Date: Sun, 12 Jun 2022 22:14:05 +0000
+Message-ID: <177445.rc895240340@nixpkgs.nixlore.dev>
+In-Reply-To: <177445.patch.8fbe78de2659@nixpkgs.nixlore.dev>
+References: <177445@nixpkgs.nixlore.dev> <177445.patch.8fbe78de2659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177416
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177445#discussion_r895240340
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79b259e28718e93b9b71d070bad4b0c57321e3c2.
+> diff --git a/pkgs/tools/networking/norouter/default.nix b/pkgs/tools/networking/norouter/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  };
+> +
+> +  vendorSha256 = "sha256-DZ2kcNV8AzNogAUTaeus4rz9gCFo0wm306jcz/cAj0M=";
+> +
+> +  subPackages = [ "cmd/norouter" ];
+> +  doInstallCheck = true;
+> +  installCheckPhase = ''
+> +    $out/bin/norouter --version | grep ${version} > /dev/null
+
+no tests?
