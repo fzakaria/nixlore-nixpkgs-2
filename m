@@ -1,39 +1,65 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] tree-sitter: init tree-sitter-{go-work,rego,sql}, update grammars
-Date: Sun, 12 Jun 2022 01:18:11 +0000
-Message-ID: <177354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] tree-sitter: init tree-sitter-go-work
+Date: Sun, 12 Jun 2022 01:18:12 +0000
+Message-ID: <177354.patch.47cbc38f087d@nixpkgs.nixlore.dev>
+In-Reply-To: <177354@nixpkgs.nixlore.dev>
+References: <177354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177354/commits/47cbc38f087ddecb4feb68ac19a0d1b07422b3aa
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177354
-base-commit: 3108e6f9e38a3e3e206e7256e25522f2a5f2930f
+ .../tools/parsing/tree-sitter/grammars/default.nix    |  1 +
+ .../tree-sitter/grammars/tree-sitter-gowork.json      | 11 +++++++++++
+ pkgs/development/tools/parsing/tree-sitter/update.nix |  4 ++++
+ 3 files changed, 16 insertions(+)
+ create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-gowork.json
+
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+index 05964496ea87..0292a6f80e05 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+@@ -30,6 +30,7 @@
+   tree-sitter-glimmer = lib.importJSON ./tree-sitter-glimmer.json;
+   tree-sitter-glsl = lib.importJSON ./tree-sitter-glsl.json;
+   tree-sitter-go = lib.importJSON ./tree-sitter-go.json;
++  tree-sitter-gowork = lib.importJSON ./tree-sitter-gowork.json;
+   tree-sitter-godot-resource = lib.importJSON ./tree-sitter-godot-resource.json;
+   tree-sitter-gomod = lib.importJSON ./tree-sitter-gomod.json;
+   tree-sitter-graphql = lib.importJSON ./tree-sitter-graphql.json;
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-gowork.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-gowork.json
+new file mode 100644
+index 000000000000..590d0c77d614
+--- /dev/null
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-gowork.json
+@@ -0,0 +1,11 @@
++{
++  "url": "https://github.com/omertuc/tree-sitter-go-work",
++  "rev": "6dd9dd79fb51e9f2abc829d5e97b15015b6a8ae2",
++  "date": "2021-12-18T20:13:22+01:00",
++  "path": "/nix/store/7a4raw2gi4xgbg858cs0davbplj7m8rq-tree-sitter-gowork",
++  "sha256": "1kzrs4rpby3b0h87rbr02k55k3mmkmdy7rvl11q95b3ym0smmyqb",
++  "fetchLFS": false,
++  "fetchSubmodules": false,
++  "deepClone": false,
++  "leaveDotGit": false
++}
+diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
+index 1512f985fa42..34cda7ef33bf 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/update.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
+@@ -178,6 +178,10 @@ let
+       orga = "camdencheek";
+       repo = "tree-sitter-go-mod";
+     };
++    "tree-sitter-gowork" = {
++      orga = "omertuc";
++      repo = "tree-sitter-go-work";
++    };
+     "tree-sitter-graphql" = {
+       orga = "bkegley";
+       repo = "tree-sitter-graphql";
