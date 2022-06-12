@@ -1,17 +1,28 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: markdown option docs
-Date: Sun, 12 Jun 2022 09:35:21 +0000
-Message-ID: <176146.c1153115006@nixpkgs.nixlore.dev>
-In-Reply-To: <176146@nixpkgs.nixlore.dev>
-References: <176146@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jun 2022 09:37:08 +0000
+Message-ID: <176146.rc895143600@nixpkgs.nixlore.dev>
+In-Reply-To: <176146.patch.320aa2a7910a@nixpkgs.nixlore.dev>
+References: <176146@nixpkgs.nixlore.dev> <176146.patch.320aa2a7910a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176146#issuecomment-1153115006
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176146#discussion_r895143600
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> if a level of options is not exclusive `mdDoc` or exclusively docbook
+> diff --git a/nixos/doc/manual/development/option-declarations.section.md b/nixos/doc/manual/development/option-declarations.section.md
+> @@ -56,7 +56,14 @@ The function `mkOption` accepts the following arguments.
+>  `description`
+>  
+>  :   A textual description of the option, in DocBook format, that will be
+> -    included in the NixOS manual.
+> +    included in the NixOS manual. During the migration process from DocBook
+> +    to CommonMark the description may also be written in CommonMark, but has
+> +    to be wrapped in `lib.mdDoc` to differentiate it from DocBook. See
+> +    the nixpkgs manual for [the list of CommonMark extensionds](
 
-I'm not sure if it's worth the effort. Option merging is quite rare in NixOS, so I wouldn't expect much trouble from false positives if the error message mentions the possibility. I think it's ok to mention the "bad" error message in the tracking issue. It's a temporary state of affairs anyway, during the transition.
+```suggestion
+    the nixpkgs manual for [the list of CommonMark extensions](
+```
