@@ -1,33 +1,40 @@
-From: "kenranunderscore" <kenranunderscore@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sil-q: init at 1.5.0
-Date: Sun, 12 Jun 2022 19:48:56 +0000
-Message-ID: <177331.c1153275529@nixpkgs.nixlore.dev>
-In-Reply-To: <177331@nixpkgs.nixlore.dev>
-References: <177331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _1password: 2.3.1 -> 2.4.1
+Date: Sun, 12 Jun 2022 19:57:10 +0000
+Message-ID: <177435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177331#issuecomment-1153275529
-X-GitHub-Login: kenranunderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177435
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've tried running this using `nix run` and it may be ideal to add `mainProgram = "sil"` as well (please see https://nixos.org/manual/nix/unstable/command-ref/new-cli/nix3-run.html#description for more unformation on this).
+###### Description of changes
 
-Thanks, fixed that! I didn't try it with `nix run` and it's something I'll do in the future for sure.
+https://app-updates.agilebits.com/product_history/CLI2#v2040101
+###### Things done
 
-> Additionally, when running it after building it, it simply produces the following message:
-> 
-> ```
-> ./result/bin/sil: Cannot create the '~/.sil/apex/scores.raw' file!
-> 
-> The 'lib' directory is probably missing or broken.
-> Perhaps the archive was not extracted correctly.
-> See the manual for more information.
-> ```
-> 
-> Am I missing something here?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-No you're not. I have introduced that by replacing `--run ...` with a `--set ...` in the `wrapProgram` call, and it has worked on my machine because I already had the directory from tests before that, sorry. The `~/.sil` was in single quotes in the wrapper script, so no shell expansion took place. Should be fixed now as well. Thanks for trying it out!
-
-Edit: @necrophcodr In my mails I saw another comment of yours regarding `install`. I guess that's been deleted, or am I looking int the wrong place?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177435
+base-commit: b319b5eb26e954d4f0889935fc7c5568eebb514b
