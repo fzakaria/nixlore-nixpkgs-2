@@ -1,27 +1,22 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "oneingan" <oneingan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] certstrap: use buildGoModule
-Date: Sun, 12 Jun 2022 14:43:14 +0000
-Message-ID: <177407.rc895187040@nixpkgs.nixlore.dev>
-In-Reply-To: <177407.patch.7181e7bfa903@nixpkgs.nixlore.dev>
-References: <177407@nixpkgs.nixlore.dev> <177407.patch.7181e7bfa903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/fontconfig: remove binding "same" from default fonts alias
+Date: Sun, 12 Jun 2022 14:43:41 +0000
+Message-ID: <177411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177407#discussion_r895187040
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177411
+X-GitHub-Login: oneingan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/certstrap/default.nix b/pkgs/tools/security/certstrap/default.nix
-> @@ -1,21 +1,33 @@
-> [...]
->      owner = "square";
->      repo = "certstrap";
->      rev = "v${version}";
-> -    sha256 = "1ymchnn7c9g3pq7rw4lrwsd6z3wfjx90g7qgrw6r5hssl77mnscj";
-> +    sha256 = "sha256-kmlbz6Faw5INzw+fB1KXjo9vmuaZEp4PvuMldqyFrPo=";
->    };
->  
-> +  vendorSha256 = null;
+###### Description of changes
+Is hard to overwrite default font from user config while system uses "same" binding. Forcing user bind "strong" to take priority.
 
-Null doesn't seem right?
+`As far as I can tell, the "same" binding is meant to be a substitution rule: if you want to make, say, "DjvU Sns" actually use "DejaVu Sans".  It does not feel right to use it for the generic sans, sans-serif, and monospace families.`
+
+As discussed here: https://lists.sr.ht/~protesilaos/dotfiles/%3C87h75k1s0z.fsf%40nadanix.com%3E
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177411
+base-commit: 914ef51ffa88d9b386c71bdc88bffc5273c08ada
