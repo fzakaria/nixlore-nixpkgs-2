@@ -1,17 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] communi: 3.5.0 -> 3.6.0
-Date: Sun, 12 Jun 2022 16:21:27 +0000
-Message-ID: <177231.c1153224411@nixpkgs.nixlore.dev>
-In-Reply-To: <177231@nixpkgs.nixlore.dev>
-References: <177231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hwatch: init at 0.3.6
+Date: Sun, 12 Jun 2022 16:32:30 +0000
+Message-ID: <177188.c1153227168@nixpkgs.nixlore.dev>
+In-Reply-To: <177188@nixpkgs.nixlore.dev>
+References: <177188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177231#issuecomment-1153224411
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177188#issuecomment-1153227168
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Running the app doesn't actually work there (never did)
+Result of `nixpkgs-review pr 177188` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Then I'll set `meta.platforms` to `linux`.
+  1 package built:
+
+- hwatch
