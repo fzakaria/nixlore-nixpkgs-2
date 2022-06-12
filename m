@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi.packages.urllib3: 1.26.4+matrix.1 -> 1.26.8+matrix.1
-Date: Sun, 12 Jun 2022 16:43:22 +0000
-Message-ID: <176391.c1153229675@nixpkgs.nixlore.dev>
-In-Reply-To: <176391@nixpkgs.nixlore.dev>
-References: <176391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lexicon: 3.9.4 -> 3.11.2
+Date: Sun, 12 Jun 2022 16:56:53 +0000
+Message-ID: <176287.c1153232749@nixpkgs.nixlore.dev>
+In-Reply-To: <176287@nixpkgs.nixlore.dev>
+References: <176287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176391#issuecomment-1153229675
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176287#issuecomment-1153232749
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #177422 for `release-22.05`.
+@blitz @flyfloh If you don't want to maintain those Python packages then we should open a PR removing lexicon instead.
