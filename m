@@ -1,44 +1,80 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] smbscan: init at unstable-2022-05-26
-Date: Sun, 12 Jun 2022 20:15:18 +0000
-Message-ID: <177437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] smbscan: init at unstable-2022-05-26
+Date: Sun, 12 Jun 2022 20:15:19 +0000
+Message-ID: <177437.patch.1cd4b21e0744@nixpkgs.nixlore.dev>
+In-Reply-To: <177437@nixpkgs.nixlore.dev>
+References: <177437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177437/commits/1cd4b21e0744ffa775b50d7c76e36cff761d6496
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Tool to enumerate file shares
-
-https://github.com/jeffhacks/smbscan
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177437
-base-commit: 5c71a549d947e6a36a4f87613c8ce6cd84c16abd
+ pkgs/tools/security/smbscan/default.nix | 41 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/tools/security/smbscan/default.nix
+
+diff --git a/pkgs/tools/security/smbscan/default.nix b/pkgs/tools/security/smbscan/default.nix
+new file mode 100644
+index 000000000000..a3a2257c065c
+--- /dev/null
++++ b/pkgs/tools/security/smbscan/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, fetchFromGitHub
++, python3
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "smbscan";
++  version = "unstable-2022-05-26";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "jeffhacks";
++    repo = pname;
++    rev = "1b19d6040cab279b97bf002934bf6f8b34d6a8b4";
++    hash = "sha256-cL1mnyzIbHB/X4c7sZKVv295LNnjqwR8TZBMe9s/peg=";
++  };
++
++  propagatedBuildInputs = with python3.pkgs; [
++    impacket
++    python-slugify
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -vD smbscan.py $out/bin/smbscan
++    install -vd $out/${python3.sitePackages}/
++    cp {scan_internals,scan,setup,local_logging,arg_parser}.py $out/${python3.sitePackages}
++    install -vd $out/${python3.sitePackages}/wordlists/
++    cp wordlists/pattern* $out/${python3.sitePackages}/wordlists
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Tool to enumerate file shares";
++    homepage = "https://github.com/jeffhacks/smbscan";
++    license = with licenses; [ gpl3Only ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 280a79821a39..e32dd78d8699 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1209,6 +1209,8 @@ with pkgs;
+ 
+   sdlookup = callPackage ../tools/security/sdlookup { };
+ 
++  smbscan = callPackage ../tools/security/smbscan { };
++
+   spectre-cli = callPackage ../tools/security/spectre-cli { };
+ 
+   sx-go = callPackage ../tools/security/sx-go { };
