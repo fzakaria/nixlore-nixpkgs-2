@@ -1,15 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 5.45.0 -> 5.45.1
-Date: Sun, 12 Jun 2022 04:01:05 +0000
-Message-ID: <177230.c1153064608@nixpkgs.nixlore.dev>
-In-Reply-To: <177230@nixpkgs.nixlore.dev>
-References: <177230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hwatch: init at 0.3.6
+Date: Sun, 12 Jun 2022 04:09:26 +0000
+Message-ID: <177188.c1153065592@nixpkgs.nixlore.dev>
+In-Reply-To: <177188@nixpkgs.nixlore.dev>
+References: <177188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177230#issuecomment-1153064608
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177188#issuecomment-1153065592
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-21.11 is still on 5.34.0. Should we backport all updates since that version?
+`0.3.6` was released 3 hours ago, and thx for the PR to adding Cargo.lock!
+https://github.com/blacknon/hwatch/releases/tag/0.3.6
