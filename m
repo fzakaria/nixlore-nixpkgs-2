@@ -1,42 +1,69 @@
-From: "dnr" <dnr@users.noreply.github.com>
+From: "David Reiss" <dnr@dnr.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gphotos-sync: 2.14.2 -> 3.04
-Date: Sun, 12 Jun 2022 02:15:43 +0000
-Message-ID: <177358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.types-pyyaml: init at 6.0.8
+Date: Sun, 12 Jun 2022 02:15:44 +0000
+Message-ID: <177358.patch.fd2bcd5171e5@nixpkgs.nixlore.dev>
+In-Reply-To: <177358@nixpkgs.nixlore.dev>
+References: <177358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177358/commits/fd2bcd5171e537ee032bd53e065e6a63654960c1
 X-GitHub-Login: dnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The gphotos-sync project is active again and released a large update. The most important change was switching away from an OAuth method that's been deprecated by Google, which would prevent new users from setting it up for their account. See https://github.com/gilesknap/gphotos-sync/releases for more details.
-
-Also adds `python3Packages.types-pyyaml` which is a new dependency.
-
-###### Things done
-
-I tested the new oauth flow on my account (though with an old client secret).
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - package tests still pass, although many try to access the network and have to be disabled
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177358
-base-commit: dc4adc2c1573db5c2a1870d716e9940a010ea0e9
+ .../python-modules/types-pyyaml/default.nix   | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/types-pyyaml/default.nix
+
+diff --git a/pkgs/development/python-modules/types-pyyaml/default.nix b/pkgs/development/python-modules/types-pyyaml/default.nix
+new file mode 100644
+index 000000000000..113e2bd88778
+--- /dev/null
++++ b/pkgs/development/python-modules/types-pyyaml/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "types-pyyaml";
++  version = "6.0.8";
++  format = "setuptools";
++
++  src = fetchPypi {
++    pname = "types-PyYAML";
++    inherit version;
++    sha256 = "0f349hmw597f2gcja445fsrlnfzb0dj7fy62g8wcbydlgcvmsjfr";
++  };
++
++  # Module doesn't have tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "yaml-stubs"
++  ];
++
++  meta = with lib; {
++    description = "Typing stubs for PyYAML";
++    homepage = "https://github.com/python/typeshed";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ dnr ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 78a1d34e399e..73adf17e304b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10728,6 +10728,8 @@ in {
+ 
+   types-pytz = callPackage ../development/python-modules/types-pytz { };
+ 
++  types-pyyaml = callPackage ../development/python-modules/types-pyyaml { };
++
+   types-redis = callPackage ../development/python-modules/types-redis { };
+ 
+   types-requests = callPackage ../development/python-modules/types-requests { };
