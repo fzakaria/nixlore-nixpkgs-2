@@ -1,59 +1,39 @@
-From: "Justinas Stankevicius" <justinas@justinas.org>
+From: "k4leg" <k4leg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg-full: add opencl
-Date: Sun, 12 Jun 2022 20:27:52 +0000
-Message-ID: <177438.patch.97c98ab16bfd@nixpkgs.nixlore.dev>
-In-Reply-To: <177438@nixpkgs.nixlore.dev>
-References: <177438@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ventoy-bin: 1.0.75 -> 1.0.76
+Date: Sun, 12 Jun 2022 20:29:23 +0000
+Message-ID: <177439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177438/commits/97c98ab16bfd1fa1a524a8b03c73ef19d0afc00a
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177439
+X-GitHub-Login: k4leg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg-full/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
-index 9d9a1a126cb2..408066f90cd0 100644
---- a/pkgs/development/libraries/ffmpeg-full/default.nix
-+++ b/pkgs/development/libraries/ffmpeg-full/default.nix
-@@ -103,7 +103,8 @@
- , xz ? null # xz-utils
- , nvenc ? !stdenv.isDarwin && !stdenv.isAarch64, nv-codec-headers ? null # NVIDIA NVENC support
- , openal ? null # OpenAL 1.1 capture support
--#, opencl ? null # OpenCL code
-+, ocl-icd ? null # OpenCL ICD
-+, opencl-headers ? null # OpenCL headers
- , opencore-amr ? null # AMR-NB de/encoder & AMR-WB decoder
- #, opencv ? null # Video filtering
- , openglExtlib ? false, libGL ? null, libGLU ? null # OpenGL rendering
-@@ -164,7 +165,7 @@
-  *
-  * Not packaged:
-  *   aacplus avisynth cdio-paranoia crystalhd libavc1394 libiec61883
-- *   libnut libquvi nvenc opencl oss shine twolame
-+ *   libnut libquvi nvenc oss shine twolame
-  *   utvideo vo-aacenc vo-amrwbenc xvmc zvbi blackmagic-design-desktop-video
-  *
-  * Need fixes to support Darwin:
-@@ -377,7 +378,7 @@ stdenv.mkDerivation rec {
-     (enableFeature (xz != null) "lzma")
-     (enableFeature nvenc "nvenc")
-     (enableFeature (openal != null) "openal")
--    #(enableFeature opencl "opencl")
-+    (enableFeature (ocl-icd != null && opencl-headers != null) "opencl")
-     (enableFeature (opencore-amr != null && version3Licensing) "libopencore-amrnb")
-     #(enableFeature (opencv != null) "libopencv")
-     (enableFeature openglExtlib "opengl")
-@@ -431,7 +432,7 @@ stdenv.mkDerivation rec {
-     bzip2 celt dav1d fontconfig freetype frei0r fribidi game-music-emu gnutls gsm
-     libjack2 ladspaH lame libaom libass libbluray libbs2b libcaca libdc1394 libmodplug libmysofa
-     libogg libopus librsvg libssh libtheora libvdpau libvorbis libvpx libwebp libX11
--    libxcb libXv libXext libxml2 xz openal openjpeg libpulseaudio rav1e svt-av1 rtmpdump opencore-amr
-+    libxcb libXv libXext libxml2 xz openal ocl-icd opencl-headers openjpeg libpulseaudio rav1e svt-av1 rtmpdump opencore-amr
-     samba SDL2 soxr speex srt vid-stab vo-amrwbenc x264 x265 xavs xvidcore
-     zeromq4 zimg zlib openh264
-   ] ++ optionals openglExtlib [ libGL libGLU ]
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177439
+base-commit: 3108e6f9e38a3e3e206e7256e25522f2a5f2930f
