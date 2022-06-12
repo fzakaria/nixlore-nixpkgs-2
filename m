@@ -1,19 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hwatch: init at 0.3.6
-Date: Sun, 12 Jun 2022 16:32:30 +0000
-Message-ID: <177188.c1153227168@nixpkgs.nixlore.dev>
-In-Reply-To: <177188@nixpkgs.nixlore.dev>
-References: <177188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conan: mark insecure
+Date: Sun, 12 Jun 2022 16:34:02 +0000
+Message-ID: <177362.rc895204369@nixpkgs.nixlore.dev>
+In-Reply-To: <177362.rc895149711@nixpkgs.nixlore.dev>
+References: <177362@nixpkgs.nixlore.dev> <177362.rc895149711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177188#issuecomment-1153227168
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177362#discussion_r895204369
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 177188` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
+> @@ -31,6 +31,11 @@ let newPython = python3.override {
+>        disabledTests = [
+>          "test_ec_verify_should_return_false_if_signature_invalid"
+>        ];
+> +      meta = oldAttrs.meta // {
 
-  1 package built:
-
-- hwatch
+Makes the code too complicated and the overridden expression is unlikely to ever set `meta.knownVulnerabilities`.
