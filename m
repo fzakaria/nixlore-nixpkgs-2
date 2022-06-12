@@ -1,12 +1,12 @@
 From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.vqgan-jax: init at unstable-2022-04-20
-Date: Sun, 12 Jun 2022 05:43:03 +0000
-Message-ID: <177319.rc895111018@nixpkgs.nixlore.dev>
-In-Reply-To: <177319.rc895107813@nixpkgs.nixlore.dev>
-References: <177319@nixpkgs.nixlore.dev> <177319.rc895107813@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jun 2022 05:43:45 +0000
+Message-ID: <177319.rc895111077@nixpkgs.nixlore.dev>
+In-Reply-To: <177319.rc895110417@nixpkgs.nixlore.dev>
+References: <177319@nixpkgs.nixlore.dev> <177319.rc895110417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177319#discussion_r895111018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177319#discussion_r895111077
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/vqgan-jax/default.nix b/pkgs/development/python-modules/vqgan-jax/default.nix
 > @@ -0,0 +1,36 @@
 > [...]
-> +  propagatedBuildInputs = [
-> +    flax
-> +    jaxlib
-> +    transformers
-> +  ];
+> +, pytorch
+> +, transformers
+> +}:
 > +
-> +  checkInputs = [
-> +    pytorch
+> +buildPythonPackage rec {
+> +  pname = "vqgan-jax";
+> +  version = "unstable-2022-04-20";
+> +
 
-The setuptools check phase is already running by default
+This is the default
