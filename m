@@ -1,27 +1,30 @@
-From: "dnr" <dnr@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gphotos-sync: 2.14.2 -> 3.04
-Date: Sun, 12 Jun 2022 22:34:40 +0000
-Message-ID: <177358.rc895242362@nixpkgs.nixlore.dev>
-In-Reply-To: <177358.rc895102719@nixpkgs.nixlore.dev>
-References: <177358@nixpkgs.nixlore.dev> <177358.rc895102719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] norouter: init at 0.6.4
+Date: Sun, 12 Jun 2022 22:41:15 +0000
+Message-ID: <177445.rc895242958@nixpkgs.nixlore.dev>
+In-Reply-To: <177445.rc895240340@nixpkgs.nixlore.dev>
+References: <177445@nixpkgs.nixlore.dev> <177445.rc895240340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177358#discussion_r895242362
-X-GitHub-Login: dnr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177445#discussion_r895242958
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/gphotos-sync/default.nix b/pkgs/tools/backup/gphotos-sync/default.nix
-> @@ -1,54 +1,81 @@
+> diff --git a/pkgs/tools/networking/norouter/default.nix b/pkgs/tools/networking/norouter/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
->    buildInputs = [
->      ffmpeg
->    ];
->  
->    checkInputs = with python3Packages; [
-> -    pytestCheckHook
->      mock
-> +    pytest
+> +  };
+> +
+> +  vendorSha256 = "sha256-DZ2kcNV8AzNogAUTaeus4rz9gCFo0wm306jcz/cAj0M=";
+> +
+> +  subPackages = [ "cmd/norouter" ];
+> +  doInstallCheck = true;
+> +  installCheckPhase = ''
+> +    $out/bin/norouter --version | grep ${version} > /dev/null
 
-I remember having problems with pytestCheckHook but it seems to work fine now, changed.
+Well, there are upstream integration tests: https://github.com/norouter/norouter/tree/master/integration
+But I'm not competent enough to implement them in nixos. I would tend to trust them upstream, though. Not sure if that's an acceptable stance.
+
+What about unit-tests? (like: https://github.com/norouter/norouter/tree/master/cmd/norouter) Wouldn't they be already run by the nixpkgs instrumentation?
