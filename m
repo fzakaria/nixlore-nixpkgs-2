@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] faraday-cli: 2.0.2 -> 2.1.5
-Date: Sun, 12 Jun 2022 09:31:24 +0000
-Message-ID: <177324.merged.1655026284@nixpkgs.nixlore.dev>
-In-Reply-To: <177324@nixpkgs.nixlore.dev>
-References: <177324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pulumi-aws: 5.7.2 -> 5.8.0
+Date: Sun, 12 Jun 2022 09:32:04 +0000
+Message-ID: <177314.r1003583393@nixpkgs.nixlore.dev>
+In-Reply-To: <177314@nixpkgs.nixlore.dev>
+References: <177314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177314#pullrequestreview-1003583393
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0887480e5db01a66602592a0768ab47524237e2f.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
