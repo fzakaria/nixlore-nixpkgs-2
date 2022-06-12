@@ -1,85 +1,105 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.kml2geojson: init at 5.1.0
-Date: Sun, 12 Jun 2022 12:56:35 +0000
-Message-ID: <177396.patch.67512331eb83@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.wktutils: init at 1.1.4
+Date: Sun, 12 Jun 2022 12:56:36 +0000
+Message-ID: <177396.patch.218093d36a58@nixpkgs.nixlore.dev>
 In-Reply-To: <177396@nixpkgs.nixlore.dev>
 References: <177396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177396/commits/67512331eb8317dd07982f39486f1f071ac0d3a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177396/commits/218093d36a5846643a5fb8ba5abfcdec6d00de4c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/kml2geojson/default.nix    | 46 +++++++++++++++++++
+ .../python-modules/wktutils/default.nix       | 66 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/kml2geojson/default.nix
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/wktutils/default.nix
 
-diff --git a/pkgs/development/python-modules/kml2geojson/default.nix b/pkgs/development/python-modules/kml2geojson/default.nix
+diff --git a/pkgs/development/python-modules/wktutils/default.nix b/pkgs/development/python-modules/wktutils/default.nix
 new file mode 100644
-index 000000000000..6ceb71a9e5be
+index 000000000000..a8cd9eb21019
 --- /dev/null
-+++ b/pkgs/development/python-modules/kml2geojson/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/wktutils/default.nix
+@@ -0,0 +1,66 @@
 +{ lib
 +, buildPythonPackage
-+, poetry-core
++, dateparser
++, defusedxml
 +, fetchFromGitHub
-+, pytestCheckHook
++, fiona
++, geomet
++, geopandas
++, kml2geojson
++, pyshp
 +, pythonOlder
-+, click
++, pyyaml
++, regex
++, requests
++, shapely
++, scikit-learn
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "kml2geojson";
-+  version = "5.1.0";
-+  format = "pyproject";
++  pname = "wktutils";
++  version = "1.1.4";
++  format = "setuptools";
 +
-+  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "mrcagney";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-iJEcXpvy+Y3MkxAF2Q1Tkcx8GxUVjeVzv6gl134zdiI=";
++    owner = "asfadmin";
++    repo = "Discovery-WKTUtils";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-/gcMnZ+wWflbvLlyfIaEoSYaLrsosMyD60ei/5Iis6E=";
 +  };
 +
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
 +  propagatedBuildInputs = [
-+    click
++    dateparser
++    defusedxml
++    fiona
++    geomet
++    geopandas
++    kml2geojson
++    pyshp
++    pyyaml
++    regex
++    requests
++    shapely
++    scikit-learn
 +  ];
 +
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "sklearn" "scikit-learn"
++  '';
++
++  # Module doesn't have tests
++  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "kml2geojson"
++    "WKTUtils"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Library to convert KML to GeoJSON";
-+    homepage = "https://github.com/mrcagney/kml2geojson";
-+    license = licenses.mit;
++    description = "Collection of tools for handling WKTs";
++    homepage = "https://github.com/asfadmin/Discovery-WKTUtils";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6fd6fcae0409..39dfd257c4db 100644
+index 39dfd257c4db..3bd0f219fef8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4743,6 +4743,8 @@ in {
+@@ -11200,6 +11200,8 @@ in {
  
-   kmapper = callPackage ../development/python-modules/kmapper { };
+   winsspi = callPackage ../development/python-modules/winsspi { };
  
-+  kml2geojson = callPackage ../development/python-modules/kml2geojson { };
++  wktutils = callPackage ../development/python-modules/wktutils { };
 +
-   kmsxx = toPythonModule (pkgs.kmsxx.override {
-     withPython = true;
-   });
+   wled = callPackage ../development/python-modules/wled { };
+ 
+   woob = callPackage ../development/python-modules/woob { };
