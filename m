@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.peaqevcore: 0.4.2 -> 0.4.7
-Date: Sun, 12 Jun 2022 03:46:55 +0000
-Message-ID: <177361.patch.4cb7a914b11b@nixpkgs.nixlore.dev>
-In-Reply-To: <177361@nixpkgs.nixlore.dev>
-References: <177361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 5.45.0 -> 5.45.1
+Date: Sun, 12 Jun 2022 04:01:05 +0000
+Message-ID: <177230.c1153064608@nixpkgs.nixlore.dev>
+In-Reply-To: <177230@nixpkgs.nixlore.dev>
+References: <177230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177361/commits/4cb7a914b11b4db61181d1f9d5efb8cdf1c942c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177230#issuecomment-1153064608
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/peaqevcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/peaqevcore/default.nix b/pkgs/development/python-modules/peaqevcore/default.nix
-index fb078bff61c9..629e9b9de616 100644
---- a/pkgs/development/python-modules/peaqevcore/default.nix
-+++ b/pkgs/development/python-modules/peaqevcore/default.nix
-@@ -6,14 +6,14 @@
- 
- buildPythonPackage rec {
-   pname = "peaqevcore";
--  version = "0.4.2";
-+  version = "0.4.7";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-s7vJ4rAOQPZBhCA8Q+ZJl6RBTBmP90XA9c6B/xwoHU0=";
-+    hash = "sha256-DEK8vOWHv+O6zpzluUkhozsihhM9Ad2lOCEf4YnT+Yk=";
-   };
- 
-   postPatch = ''
+21.11 is still on 5.34.0. Should we backport all updates since that version?
