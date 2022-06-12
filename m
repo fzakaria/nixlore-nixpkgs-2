@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 102.0.5005.61 -> 102.0.5005.115
-Date: Sun, 12 Jun 2022 10:19:34 +0000
-Message-ID: <177330.merged.1655029174@nixpkgs.nixlore.dev>
-In-Reply-To: <177330@nixpkgs.nixlore.dev>
-References: <177330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.transformers: 4.19.3 -> 4.19.4
+Date: Sun, 12 Jun 2022 10:20:14 +0000
+Message-ID: <177251.merged.1655029214@nixpkgs.nixlore.dev>
+In-Reply-To: <177251@nixpkgs.nixlore.dev>
+References: <177251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177330
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177251
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ccd20e70642a612277edc0e6dcadf198a8e49f2.
+Merged into master as d9065632716ae90db984dfbe133ee01b5495209d.
