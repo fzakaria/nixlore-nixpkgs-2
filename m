@@ -1,39 +1,138 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waitron: unstable-2020-01-24 -> unstable-2020-08-04
-Date: Sun, 12 Jun 2022 13:45:44 +0000
-Message-ID: <177404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waitron: unstable-2020-01-24 -> unstable-2020-08-04
+Date: Sun, 12 Jun 2022 13:45:45 +0000
+Message-ID: <177404.patch.3518e3309f24@nixpkgs.nixlore.dev>
+In-Reply-To: <177404@nixpkgs.nixlore.dev>
+References: <177404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177404/commits/3518e3309f24bb2454c8b09f9d9e80c2626f36f1
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177404
-base-commit: 324df04b67cf92017138a13737e7500e67060eb0
+ pkgs/tools/networking/waitron/default.nix | 33 ++++++++-----
+ pkgs/tools/networking/waitron/deps.nix    | 57 -----------------------
+ 2 files changed, 21 insertions(+), 69 deletions(-)
+ delete mode 100644 pkgs/tools/networking/waitron/deps.nix
+
+diff --git a/pkgs/tools/networking/waitron/default.nix b/pkgs/tools/networking/waitron/default.nix
+index 4f2f634d4942..7ef984147a32 100644
+--- a/pkgs/tools/networking/waitron/default.nix
++++ b/pkgs/tools/networking/waitron/default.nix
+@@ -1,29 +1,38 @@
+-{ lib, buildGoPackage, fetchFromGitHub, fetchhg, fetchbzr, fetchsvn }:
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "waitron";
+-  version = "unstable-2020-01-24";
+-
+-  goPackagePath = "github.com/ns1/waitron";
++  version = "unstable-2020-08-04";
++  rev = "2315857d94e3d1a1e79ac48f8f6a68d59d0ce300";
+ 
+   src = fetchFromGitHub {
+     owner = "ns1";
+     repo = "waitron";
+-    rev = "c96833619cbb0cf2bc71b1d7b534101e139cc6e6";
++    inherit rev;
+     sha256 = "sha256-ZkGhEOckIOYGb6Yjr4I4e9cjAHDfksRwHW+zgOMZ/FE=";
+   };
+ 
++  vendorSha256 = "sha256-grQFLo0BIIa/kNKF4vPw/V1WN9sxOucz6+wET2PBU1I=";
++
++  subPackages = [ "." ];
++
+   patches = [
+     ./staticfiles-directory.patch
+   ];
+ 
+-  goDeps = ./deps.nix;
+-
+-  meta = {
++  meta = with lib; {
+     description = "A tool to manage network booting of machines";
++    longDescription = ''
++      Waitron is used to build machines (primarily bare-metal, but anything that
++      understands PXE booting will work) based on definitions from any number of
++      specified inventory sources.
++    '';
+     homepage = "https://github.com/ns1/waitron";
+-    license =  lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ guibert ];
+-    platforms = lib.platforms.linux;
++    license =  licenses.asl20;
++    maintainers = with maintainers; [ guibert ];
++    platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/tools/networking/waitron/deps.nix b/pkgs/tools/networking/waitron/deps.nix
+deleted file mode 100644
+index 46369c783184..000000000000
+--- a/pkgs/tools/networking/waitron/deps.nix
++++ /dev/null
+@@ -1,57 +0,0 @@
+-# This file was generated by https://github.com/kamilchm/go2nix v1.3.0
+-[
+-  {
+-    goPackagePath = "github.com/flosch/pongo2";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/flosch/pongo2";
+-      rev = "bbf5a6c351f4d4e883daa40046a404d7553e0a00";
+-      sha256 = "0yqh58phznnxakm64w82gawrpndb0r85vsd1s7h244qqrq7w4avq";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/gorilla/handlers";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/gorilla/handlers";
+-      rev = "f08afc1876ad882db8074bcb8a4cc96107d3a5f4";
+-      sha256 = "1ysm6sw3jqa3h8pb5qpqgh44g91c23n3as277sh0vyp7282290jq";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/juju/errors";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/juju/errors";
+-      rev = "d42613fe1ab9e303fc850e7a19fda2e8eeb6516e";
+-      sha256 = "0qggzzvh9lzlfk8ixlyw8bw645rh0lrjrd367505hhl6cg18v8yf";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/julienschmidt/httprouter";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/julienschmidt/httprouter";
+-      rev = "8c9f31f047a304abedb5614d4a18a843cd5f4a40";
+-      sha256 = "00f5ja1yslrjclx3sf29mzpcsrpfd15kkw5ygv7n4jsyb4v3xgj6";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/satori/go.uuid";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/satori/go.uuid";
+-      rev = "b2ce2384e17bbe0c6d34077efa39dbab3e09123b";
+-      sha256 = "1yz4cx02377ijlf8mnn84j1dcmlwh8ncx7y3kw1zg2qw0z4x119c";
+-    };
+-  }
+-  {
+-    goPackagePath = "gopkg.in/yaml.v2";
+-    fetch = {
+-      type = "git";
+-      url = "https://gopkg.in/yaml.v2";
+-      rev = "53403b58ad1b561927d19068c655246f2db79d48";
+-      sha256 = "1inf7svydzscwv9fcjd2rm61a4xjk6jkswknybmns2n58shimapw";
+-    };
+-  }
+-]
