@@ -1,105 +1,90 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.wktutils: init at 1.1.4
-Date: Sun, 12 Jun 2022 12:56:36 +0000
-Message-ID: <177396.patch.218093d36a58@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.asf-search: 3.0.6 -> 3.2.2
+Date: Sun, 12 Jun 2022 12:56:37 +0000
+Message-ID: <177396.patch.bf580b0edebb@nixpkgs.nixlore.dev>
 In-Reply-To: <177396@nixpkgs.nixlore.dev>
 References: <177396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177396/commits/218093d36a5846643a5fb8ba5abfcdec6d00de4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177396/commits/bf580b0edebbd6d862749e545a740a33eb358169
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- enable tests
+- adjust inpuuuts
 ---
- .../python-modules/wktutils/default.nix       | 66 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 68 insertions(+)
- create mode 100644 pkgs/development/python-modules/wktutils/default.nix
+ .../python-modules/asf-search/default.nix     | 52 ++++++++++++++++---
+ 1 file changed, 44 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wktutils/default.nix b/pkgs/development/python-modules/wktutils/default.nix
-new file mode 100644
-index 000000000000..a8cd9eb21019
---- /dev/null
-+++ b/pkgs/development/python-modules/wktutils/default.nix
-@@ -0,0 +1,66 @@
+diff --git a/pkgs/development/python-modules/asf-search/default.nix b/pkgs/development/python-modules/asf-search/default.nix
+index b868b5f13628..7ac0bae903a6 100644
+--- a/pkgs/development/python-modules/asf-search/default.nix
++++ b/pkgs/development/python-modules/asf-search/default.nix
+@@ -1,21 +1,57 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, pytz, shapely, importlib-metadata, requests, python-dateutil }:
 +{ lib
 +, buildPythonPackage
 +, dateparser
-+, defusedxml
 +, fetchFromGitHub
-+, fiona
-+, geomet
-+, geopandas
-+, kml2geojson
-+, pyshp
++, importlib-metadata
++, numpy
++, pytestCheckHook
++, python-dateutil
 +, pythonOlder
-+, pyyaml
-+, regex
++, pytz
 +, requests
++, requests-mock
 +, shapely
-+, scikit-learn
++, wktutils
 +}:
-+
-+buildPythonPackage rec {
-+  pname = "wktutils";
-+  version = "1.1.4";
+ 
+ buildPythonPackage rec {
+-  pname = "asf_search";
+-  version = "3.0.6";
++  pname = "asf-search";
++  version = "3.2.2";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "asfadmin";
-+    repo = "Discovery-WKTUtils";
+ 
+   src = fetchFromGitHub {
+     owner = "asfadmin";
+     repo = "Discovery-asf_search";
+-    rev = "v${version}";
+-    sha256 = "1jzah2l1db1p2mv59w9qf0x3a9hk6s5rzy0jnp2smsddvyxfwcyn";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-/gcMnZ+wWflbvLlyfIaEoSYaLrsosMyD60ei/5Iis6E=";
-+  };
-+
++    hash = "sha256-9fJp4P2cD11ppU80Av/aJOcqpaBwuYgdWWBTMo/HCeo=";
+   };
+ 
+-  propagatedBuildInputs = [ pytz shapely importlib-metadata requests python-dateutil ];
 +  propagatedBuildInputs = [
 +    dateparser
-+    defusedxml
-+    fiona
-+    geomet
-+    geopandas
-+    kml2geojson
-+    pyshp
-+    pyyaml
-+    regex
++    importlib-metadata
++    numpy
++    python-dateutil
++    pytz
 +    requests
 +    shapely
-+    scikit-learn
++    wktutils
 +  ];
 +
++  checkInputs = [
++    pytestCheckHook
++    requests-mock
++  ];
+ 
+-  doCheck = false;
 +  postPatch = ''
 +    substituteInPlace setup.py \
-+      --replace "sklearn" "scikit-learn"
++      --replace "WKTUtils==" "WKTUtils>="
 +  '';
-+
-+  # Module doesn't have tests
-+  doCheck = false;
-+
+ 
+-  pythonImportsCheck = [ "asf_search" ];
 +  pythonImportsCheck = [
-+    "WKTUtils"
++    "asf_search"
 +  ];
-+
-+  meta = with lib; {
-+    description = "Collection of tools for handling WKTs";
-+    homepage = "https://github.com/asfadmin/Discovery-WKTUtils";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 39dfd257c4db..3bd0f219fef8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11200,6 +11200,8 @@ in {
  
-   winsspi = callPackage ../development/python-modules/winsspi { };
- 
-+  wktutils = callPackage ../development/python-modules/wktutils { };
-+
-   wled = callPackage ../development/python-modules/wled { };
- 
-   woob = callPackage ../development/python-modules/woob { };
+   meta = with lib; {
+     description = "Python wrapper for the ASF SearchAPI";
