@@ -1,15 +1,15 @@
-From: "Mazurel" <Mazurel@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mujoco: init at 2.1.1
-Date: Sat, 11 Jun 2022 19:43:41 +0000
-Message-ID: <162670.closed.1654976621@nixpkgs.nixlore.dev>
-In-Reply-To: <162670@nixpkgs.nixlore.dev>
-References: <162670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] submitting-changes.chapter.md: explain that purple arrows are manual
+Date: Sun, 12 Jun 2022 20:28:50 +0000
+Message-ID: <162960.c1153285275@nixpkgs.nixlore.dev>
+In-Reply-To: <162960@nixpkgs.nixlore.dev>
+References: <162960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162670
-X-GitHub-Login: Mazurel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162960#issuecomment-1153285275
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ping
