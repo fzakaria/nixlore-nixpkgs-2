@@ -1,37 +1,33 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "kenranunderscore" <kenranunderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wiki-js: 2.5.283 -> 2.5.284
-Date: Sun, 12 Jun 2022 19:47:44 +0000
-Message-ID: <177434.patch.186ba212b5ca@nixpkgs.nixlore.dev>
-In-Reply-To: <177434@nixpkgs.nixlore.dev>
-References: <177434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sil-q: init at 1.5.0
+Date: Sun, 12 Jun 2022 19:48:56 +0000
+Message-ID: <177331.c1153275529@nixpkgs.nixlore.dev>
+In-Reply-To: <177331@nixpkgs.nixlore.dev>
+References: <177331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177434/commits/186ba212b5ca0eddf74571b72abf2033c1bd4fbd
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177331#issuecomment-1153275529
+X-GitHub-Login: kenranunderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/requarks/wiki/releases/tag/v2.5.284
----
- pkgs/servers/web-apps/wiki-js/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I've tried running this using `nix run` and it may be ideal to add `mainProgram = "sil"` as well (please see https://nixos.org/manual/nix/unstable/command-ref/new-cli/nix3-run.html#description for more unformation on this).
 
-diff --git a/pkgs/servers/web-apps/wiki-js/default.nix b/pkgs/servers/web-apps/wiki-js/default.nix
-index 75ee013971de..b805afa84e65 100644
---- a/pkgs/servers/web-apps/wiki-js/default.nix
-+++ b/pkgs/servers/web-apps/wiki-js/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wiki-js";
--  version = "2.5.283";
-+  version = "2.5.284";
- 
-   src = fetchurl {
-     url = "https://github.com/Requarks/wiki/releases/download/v${version}/${pname}.tar.gz";
--    sha256 = "sha256-dQ1FWZ+WysdsRkbNapKm1psZx35biKrRvTfNklC89e8=";
-+    sha256 = "sha256-1kwC9wfx/8yKociV4wqrXRisgp/Ix5F4Iro6dQs1xG0=";
-   };
- 
-   sourceRoot = ".";
+Thanks, fixed that! I didn't try it with `nix run` and it's something I'll do in the future for sure.
+
+> Additionally, when running it after building it, it simply produces the following message:
+> 
+> ```
+> ./result/bin/sil: Cannot create the '~/.sil/apex/scores.raw' file!
+> 
+> The 'lib' directory is probably missing or broken.
+> Perhaps the archive was not extracted correctly.
+> See the manual for more information.
+> ```
+> 
+> Am I missing something here?
+
+No you're not. I have introduced that by replacing `--run ...` with a `--set ...` in the `wrapProgram` call, and it has worked on my machine because I already had the directory from tests before that, sorry. The `~/.sil` was in single quotes in the wrapper script, so no shell expansion took place. Should be fixed now as well. Thanks for trying it out!
+
+Edit: @necrophcodr In my mails I saw another comment of yours regarding `install`. I guess that's been deleted, or am I looking int the wrong place?
