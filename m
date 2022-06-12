@@ -1,27 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vqgan-jax: init at unstable-2022-04-20
-Date: Sun, 12 Jun 2022 16:49:44 +0000
-Message-ID: <177319.rc895206133@nixpkgs.nixlore.dev>
-In-Reply-To: <177319.rc895107813@nixpkgs.nixlore.dev>
-References: <177319@nixpkgs.nixlore.dev> <177319.rc895107813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conan: mark insecure
+Date: Sun, 12 Jun 2022 16:50:19 +0000
+Message-ID: <177362.rc895206186@nixpkgs.nixlore.dev>
+In-Reply-To: <177362.rc895149711@nixpkgs.nixlore.dev>
+References: <177362@nixpkgs.nixlore.dev> <177362.rc895149711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177319#discussion_r895206133
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177362#discussion_r895206186
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vqgan-jax/default.nix b/pkgs/development/python-modules/vqgan-jax/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  propagatedBuildInputs = [
-> +    flax
-> +    jaxlib
-> +    transformers
-> +  ];
-> +
-> +  checkInputs = [
-> +    pytorch
+> diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
+> @@ -31,6 +31,11 @@ let newPython = python3.override {
+>        disabledTests = [
+>          "test_ec_verify_should_return_false_if_signature_invalid"
+>        ];
+> +      meta = oldAttrs.meta // {
 
-That's because there are no tests; `setuptoolsCheckPhase` doesn't run any either. Set `doCheck = false` (with comment) and add `pythonImportsCheck`.
+Ok.
