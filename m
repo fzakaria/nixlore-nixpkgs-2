@@ -1,31 +1,21 @@
-From: "Ilya Fedin" <fedin-ilja2010@ya.ru>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] replace-dependency: fix a syntax error while generating references.nix
-Date: Sun, 12 Jun 2022 02:47:55 +0000
-Message-ID: <177360.patch.f767bee1f4f8@nixpkgs.nixlore.dev>
-In-Reply-To: <177360@nixpkgs.nixlore.dev>
-References: <177360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyhiveapi: 0.5.9 -> 0.5.10
+Date: Sun, 12 Jun 2022 03:16:09 +0000
+Message-ID: <177359.c1153059009@nixpkgs.nixlore.dev>
+In-Reply-To: <177359@nixpkgs.nixlore.dev>
+References: <177359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177360/commits/f767bee1f4f8ed5bbd8509cd33e116dd704f187b
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177359#issuecomment-1153059009
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/replace-dependency.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 177359` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/build-support/replace-dependency.nix b/pkgs/build-support/replace-dependency.nix
-index 15ab50bf3974..01b93c194c39 100644
---- a/pkgs/build-support/replace-dependency.nix
-+++ b/pkgs/build-support/replace-dependency.nix
-@@ -35,7 +35,7 @@ let
-             read ref_path
-             if [ "$ref_path" != "$path" ]
-             then
--                echo "    (builtins.storePath $ref_path)"
-+                echo "    (builtins.storePath (/. + \"$ref_path\"))"
-             fi
-             count=$(($count - 1))
-         done
+  3 packages built:
+
+- home-assistant-component-tests.hive
+- python310Packages.pyhiveapi
+- python39Packages.pyhiveapi
