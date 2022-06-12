@@ -1,19 +1,20 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dmd 2.097.2 build broken on 22.05 (x86_64)
-Date: Sun, 12 Jun 2022 12:18:26 +0000
-Message-ID: <177320.c1153147393@nixpkgs.nixlore.dev>
-In-Reply-To: <177320@nixpkgs.nixlore.dev>
-References: <177320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] metrics job: schedule on a dedicated machine again
+Date: Sun, 12 Jun 2022 12:31:30 +0000
+Message-ID: <177394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177320#issuecomment-1153147393
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177394
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just in case this wasn't obvious, bisected failure to the gdb bump e6491be4e39a7dcd1337ba50cccc00a59c8f44aa. [Bisect log here](https://github.com/NixOS/nixpkgs/files/8885745/177320_dmd_bisect.txt).
+Bot-based backport to `release-21.11`, triggered by a label in #177391.
 
-I also tested the current bump PR #170903 and a local bump to the latest [D 2.100.0](https://dlang.org/changelog/2.100.0.html) but the error persists. Only thing that fixes it is reverting e6491be4e39a7dcd1337ba50cccc00a59c8f44aa.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-We should either remove or fix the affected test on our end and inform upstream about this.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177394
+base-commit: 29461f6bd3125e886e51069c75ca34e203653e8f
