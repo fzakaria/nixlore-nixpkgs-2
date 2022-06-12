@@ -1,39 +1,20 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/prometheus-wireguard-exporter: fix broken options
-Date: Sun, 12 Jun 2022 18:34:21 +0000
-Message-ID: <177430.patch.e03d41fb6bb3@nixpkgs.nixlore.dev>
-In-Reply-To: <177430@nixpkgs.nixlore.dev>
-References: <177430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] strawberry: 1.0.3 -> 1.0.4
+Date: Sun, 12 Jun 2022 18:42:29 +0000
+Message-ID: <177431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177430/commits/e03d41fb6bb3076a4a868f173cb4019e4e92a816
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177431
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is apparently a breaking change in a patch-level release[1] where
-it's now necessary to specify values for each CLI argument.
+Bot-based backport to `release-22.05`, triggered by a label in #174754.
 
-[1] https://github.com/MindFlavor/prometheus_wireguard_exporter/releases/tag/3.6.1
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- .../services/monitoring/prometheus/exporters/wireguard.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/wireguard.nix b/nixos/modules/services/monitoring/prometheus/exporters/wireguard.nix
-index d4aa69629ec8..2d329a1af1cb 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/wireguard.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/wireguard.nix
-@@ -57,9 +57,9 @@ in {
-         ${pkgs.prometheus-wireguard-exporter}/bin/prometheus_wireguard_exporter \
-           -p ${toString cfg.port} \
-           -l ${cfg.listenAddress} \
--          ${optionalString cfg.verbose "-v"} \
--          ${optionalString cfg.singleSubnetPerField "-s"} \
--          ${optionalString cfg.withRemoteIp "-r"} \
-+          ${optionalString cfg.verbose "-v true"} \
-+          ${optionalString cfg.singleSubnetPerField "-s true"} \
-+          ${optionalString cfg.withRemoteIp "-r true"} \
-           ${optionalString (cfg.wireguardConfig != null) "-n ${escapeShellArg cfg.wireguardConfig}"}
-       '';
-       RestrictAddressFamilies = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/177431
+base-commit: 0965c895dc27955edfe2b8548f5e99e4a2d0df10
