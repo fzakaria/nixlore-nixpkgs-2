@@ -1,38 +1,27 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "kenranunderscore" <kenranunderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redis: 7.0.0 -> 7.0.2
-Date: Sun, 12 Jun 2022 21:27:43 +0000
-Message-ID: <177443.patch.b661c34a10aa@nixpkgs.nixlore.dev>
-In-Reply-To: <177443@nixpkgs.nixlore.dev>
-References: <177443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sil-q: init at 1.5.0
+Date: Sun, 12 Jun 2022 21:32:57 +0000
+Message-ID: <177331.rc895236090@nixpkgs.nixlore.dev>
+In-Reply-To: <177331.rc895234850@nixpkgs.nixlore.dev>
+References: <177331@nixpkgs.nixlore.dev> <177331.rc895234850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177443/commits/b661c34a10aacb5dd4ec957655d2f9a0288aa3b3
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177331#discussion_r895236090
+X-GitHub-Login: kenranunderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/redis/redis/releases/tag/7.0.1
-https://github.com/redis/redis/releases/tag/7.0.2
----
- pkgs/servers/nosql/redis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/sil-q/default.nix b/pkgs/games/sil-q/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +  makefile = "Makefile.std";
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp sil $out/bin
+> +    wrapProgram $out/bin/sil \
+> +      --run "set -u" \
+> +      --run "export ANGBAND_PATH=\$HOME/.sil" \
 
-diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
-index a99523cfd703..5483dece905e 100644
---- a/pkgs/servers/nosql/redis/default.nix
-+++ b/pkgs/servers/nosql/redis/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "redis";
--  version = "7.0.0";
-+  version = "7.0.2";
- 
-   src = fetchurl {
-     url = "https://download.redis.io/releases/${pname}-${version}.tar.gz";
--    sha256 = "sha256-KE2L0f2F1qVaBe5OfDHDGXetVsvzRO2DeQvusUi6pyA=";
-+    sha256 = "sha256-Xlfq/n1Kxey2p9ZNa2Hbd1YW2/kDKTs/zGYHFtvaXus=";
-   };
- 
-   # Cross-compiling fixes
+`--set` was what I tried before, but I couldn't get it to work; it kept escaping `$HOME` in some way or other, and the error that was pointed out above was due to me trying to then switch to `~`. I think that's why `--run "export ..."` is used in Sil's `default.nix` in the first place, but I'll try again tomorrow :)
