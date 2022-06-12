@@ -1,15 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libaom: propagate libvmaf dev output
-Date: Sun, 12 Jun 2022 07:01:15 +0000
-Message-ID: <177372.c1153088289@nixpkgs.nixlore.dev>
-In-Reply-To: <177372@nixpkgs.nixlore.dev>
-References: <177372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vqgan-jax: init at unstable-2022-04-20
+Date: Sun, 12 Jun 2022 07:12:53 +0000
+Message-ID: <177319.rc895122340@nixpkgs.nixlore.dev>
+In-Reply-To: <177319.rc895107813@nixpkgs.nixlore.dev>
+References: <177319@nixpkgs.nixlore.dev> <177319.rc895107813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177372#issuecomment-1153088289
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177319#discussion_r895122340
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dropping as @dali99 mentioned we might need to pull in more libraries.
+> diff --git a/pkgs/development/python-modules/vqgan-jax/default.nix b/pkgs/development/python-modules/vqgan-jax/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  propagatedBuildInputs = [
+> +    flax
+> +    jaxlib
+> +    transformers
+> +  ];
+> +
+> +  checkInputs = [
+> +    pytorch
+
+You can use pytest anyway.
