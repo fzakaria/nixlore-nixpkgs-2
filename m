@@ -1,27 +1,26 @@
-From: "necrophcodr" <necrophcodr@users.noreply.github.com>
+From: "MatthiasBenaets" <MatthiasBenaets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sem: init at 0.28.1
-Date: Sun, 12 Jun 2022 18:12:17 +0000
-Message-ID: <176928.rc895215312@nixpkgs.nixlore.dev>
-In-Reply-To: <176928.rc892644517@nixpkgs.nixlore.dev>
-References: <176928@nixpkgs.nixlore.dev> <176928.rc892644517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: init at 1.5.6
+Date: Sun, 12 Jun 2022 18:36:41 +0000
+Message-ID: <176819.rc895217944@nixpkgs.nixlore.dev>
+In-Reply-To: <176819.patch.21afeba49f87@nixpkgs.nixlore.dev>
+References: <176819@nixpkgs.nixlore.dev> <176819.patch.21afeba49f87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176928#discussion_r895215312
-X-GitHub-Login: necrophcodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176819#discussion_r895217944
+X-GitHub-Login: MatthiasBenaets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/sem/default.nix b/pkgs/development/tools/sem/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
+> diff --git a/pkgs/tools/misc/fastfetch/default.nix b/pkgs/tools/misc/fastfetch/default.nix
+> @@ -0,0 +1,23 @@
+> +{ cmake, fetchFromGitHub, lib, pkgconfig, stdenv }:
 > +
-> +  vendorSha256 = "sha256-fr88hZ8xxAeneRjUUDG/SrLu1hTU2C6iQltKgbjN+uU=";
-> +  subPackages = [ "." ];
-> +
-> +  ldflags = [ "-X main.version=${version}" "-X main.buildSource=nix" ];
-> +
-> +  postInstall = ''
-> +    mv $out/bin/cli $out/bin/sem
+> +stdenv.mkDerivation rec {
+> +  pname = "fastfetch";
+> +  version = "1.5.2";
 
-@Liberatys yes, you may want to use `install -m755 infile outfile` instead.
+```suggestion
+  version = "1.5.3";
+```
+Might as well change to the newest version since it came out on the same date.
