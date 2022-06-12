@@ -1,15 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dalle-mini: init at 0.1.0
-Date: Sun, 12 Jun 2022 05:54:27 +0000
-Message-ID: <177315.c1153079273@nixpkgs.nixlore.dev>
-In-Reply-To: <177315@nixpkgs.nixlore.dev>
-References: <177315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check-meta.nix: Add package warnings
+Date: Sun, 12 Jun 2022 06:17:28 +0000
+Message-ID: <177272.rc895115121@nixpkgs.nixlore.dev>
+In-Reply-To: <177272.patch.08d0536146a9@nixpkgs.nixlore.dev>
+References: <177272@nixpkgs.nixlore.dev> <177272.patch.08d0536146a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177315#issuecomment-1153079273
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177272#discussion_r895115121
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Add `doCheck = false` and a comment that upstream has no tests.
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -117,6 +116,16 @@ let
+>    showLicense = showLicenseOrSourceType;
+>    showSourceType = showLicenseOrSourceType;
+>  
+> +  hasWarning = attrs: (attrs.meta.issues or []) != [];
+> +
+> +  ignoreWarningsDefaultPredicate = x: builtins.elem (getName x) (config.ignoreWarningsPackages or []);
+> +  ignoreWarningsPredicate = x: (config.ignoreWarningsPredicate or ignoreWarningsDefaultPredicate) x;
+
+Please add to `pkgs/top-level/config.nix`, where you can also set the default and a description for the [config options reference in the manual](https://nixos.org/manual/nixpkgs/unstable/#opt-enableParallelBuildingByDefault).
