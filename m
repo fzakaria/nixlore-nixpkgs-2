@@ -1,41 +1,283 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/plasma5: add excludePackages option
-Date: Sun, 12 Jun 2022 11:34:45 +0000
-Message-ID: <177389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/plasma5: add excludePackages option
+Date: Sun, 12 Jun 2022 11:34:46 +0000
+Message-ID: <177389.patch.6350d8d9b366@nixpkgs.nixlore.dev>
+In-Reply-To: <177389@nixpkgs.nixlore.dev>
+References: <177389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177389/commits/6350d8d9b366fd6553dfe2160c4b43c28af97ac4
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is a pretty straightforward port of #151005. More things can probably be made optional, I've only added ones that I'm confident in.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is a pretty straightforward port of #151005.
+More things can probably be made optional, I've only added ones
+that I'm confident in.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177389
-base-commit: d9065632716ae90db984dfbe133ee01b5495209d
+ .../services/x11/desktop-managers/plasma5.nix | 226 ++++++++++--------
+ 1 file changed, 120 insertions(+), 106 deletions(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+index 3ca044ad5bc8..dada5f378ea4 100644
+--- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
++++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, pkgs, ... }:
++{ config, lib, pkgs, utils, ... }:
+ 
+ let
+   xcfg = config.services.xserver;
+@@ -30,7 +30,7 @@ let
+   inherit (libsForQt5) kdeGear kdeFrameworks plasma5;
+   inherit (pkgs) writeText;
+   inherit (lib)
+-    getBin optionalString
++    getBin optionalString literalExpression
+     mkRemovedOptionModule mkRenamedOptionModule
+     mkDefault mkIf mkMerge mkOption types;
+ 
+@@ -192,6 +192,13 @@ in
+       default = false;
+     };
+ 
++    excludePackages = mkOption {
++      description = "List of default packages to exclude from the configuration";
++      type = types.listOf types.package;
++      default = [];
++      example = literalExpression "[ pkgs.plasma5Packages.oxygen ]";
++    };
++
+     # Internally allows configuring kdeglobals globally
+     kdeglobals = mkOption {
+       internal = true;
+@@ -263,89 +270,94 @@ in
+       environment.systemPackages =
+         with libsForQt5;
+         with plasma5; with kdeGear; with kdeFrameworks;
+-        [
+-          frameworkintegration
+-          kactivities
+-          kauth
+-          kcmutils
+-          kconfig
+-          kconfigwidgets
+-          kcoreaddons
+-          kdoctools
+-          kdbusaddons
+-          kdeclarative
+-          kded
+-          kdesu
+-          kdnssd
+-          kemoticons
+-          kfilemetadata
+-          kglobalaccel
+-          kguiaddons
+-          kiconthemes
+-          kidletime
+-          kimageformats
+-          kinit
+-          kirigami2 # In system profile for SDDM theme. TODO: wrapper.
+-          kio
+-          kjobwidgets
+-          knewstuff
+-          knotifications
+-          knotifyconfig
+-          kpackage
+-          kparts
+-          kpeople
+-          krunner
+-          kservice
+-          ktextwidgets
+-          kwallet
+-          kwallet-pam
+-          kwalletmanager
+-          kwayland
+-          kwayland-integration
+-          kwidgetsaddons
+-          kxmlgui
+-          kxmlrpcclient
+-          plasma-framework
+-          solid
+-          sonnet
+-          threadweaver
+-
+-          breeze-qt5
+-          kactivitymanagerd
+-          kde-cli-tools
+-          kdecoration
+-          kdeplasma-addons
+-          kgamma5
+-          khotkeys
+-          kscreen
+-          kscreenlocker
+-          kwayland
+-          kwin
+-          kwrited
+-          libkscreen
+-          libksysguard
+-          milou
+-          plasma-browser-integration
+-          plasma-integration
+-          polkit-kde-agent
+-
+-          plasma-desktop
+-          plasma-workspace
+-          plasma-workspace-wallpapers
+-
+-          konsole
+-          oxygen
+-
+-          breeze-icons
+-          pkgs.hicolor-icon-theme
+-
+-          kde-gtk-config
+-          breeze-gtk
+-
+-          qtvirtualkeyboard
+-
+-          pkgs.xdg-user-dirs # Update user dirs as described in https://freedesktop.org/wiki/Software/xdg-user-dirs/
+-        ]
++        let
++          requiredPackages = [
++            frameworkintegration
++            kactivities
++            kauth
++            kcmutils
++            kconfig
++            kconfigwidgets
++            kcoreaddons
++            kdoctools
++            kdbusaddons
++            kdeclarative
++            kded
++            kdesu
++            kdnssd
++            kemoticons
++            kfilemetadata
++            kglobalaccel
++            kguiaddons
++            kiconthemes
++            kidletime
++            kimageformats
++            kinit
++            kirigami2 # In system profile for SDDM theme. TODO: wrapper.
++            kio
++            kjobwidgets
++            knewstuff
++            knotifications
++            knotifyconfig
++            kpackage
++            kparts
++            kpeople
++            krunner
++            kservice
++            ktextwidgets
++            kwallet
++            kwallet-pam
++            kwalletmanager
++            kwayland
++            kwayland-integration
++            kwidgetsaddons
++            kxmlgui
++            kxmlrpcclient
++            plasma-framework
++            solid
++            sonnet
++            threadweaver
++
++            breeze-qt5
++            kactivitymanagerd
++            kde-cli-tools
++            kdecoration
++            kdeplasma-addons
++            kgamma5
++            khotkeys
++            kscreen
++            kscreenlocker
++            kwayland
++            kwin
++            kwrited
++            libkscreen
++            libksysguard
++            milou
++            plasma-integration
++            polkit-kde-agent
++
++            plasma-desktop
++            plasma-workspace
++            plasma-workspace-wallpapers
++
++            breeze-icons
++            pkgs.hicolor-icon-theme
++
++            kde-gtk-config
++            breeze-gtk
++
++            qtvirtualkeyboard
++
++            pkgs.xdg-user-dirs # Update user dirs as described in https://freedesktop.org/wiki/Software/xdg-user-dirs/
++          ];
++          optionalPackages = [
++            plasma-browser-integration
++            konsole
++            oxygen
++          ];
++        in
++        requiredPackages
++        ++ utils.removePackagesByName optionalPackages cfg.excludePackages
+ 
+         # Phonon audio backend
+         ++ lib.optional (cfg.phononBackend == "gstreamer") libsForQt5.phonon-backend-gstreamer
+@@ -457,27 +469,29 @@ in
+       environment.systemPackages =
+         with libsForQt5;
+         with plasma5; with kdeGear; with kdeFrameworks;
+-        [
+-          ksystemstats
+-          kinfocenter
+-          kmenuedit
+-          plasma-systemmonitor
+-          spectacle
+-          systemsettings
+-
+-          dolphin
+-          dolphin-plugins
+-          ffmpegthumbs
+-          kdegraphics-thumbnailers
+-          khelpcenter
+-          kio-extras
+-          print-manager
+-
+-          elisa
+-          gwenview
+-          okular
+-        ]
+-      ;
++        let
++          requiredPackages = [
++            ksystemstats
++            kinfocenter
++            kmenuedit
++            plasma-systemmonitor
++            spectacle
++            systemsettings
++
++            dolphin
++            dolphin-plugins
++            ffmpegthumbs
++            kdegraphics-thumbnailers
++            kio-extras
++          ];
++          optionalPackages = [
++            elisa
++            gwenview
++            okular
++            khelpcenter
++            print-manager
++          ];
++      in requiredPackages ++ utils.removePackagesByName optionalPackages cfg.excludePackages;
+ 
+       systemd.user.services = {
+         plasma-run-with-systemd = {
