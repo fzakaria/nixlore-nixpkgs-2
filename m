@@ -1,10 +1,12 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: Promote config Options Reference to sub-chapter section
-Date: Sun, 12 Jun 2022 06:30:46 +0000
-Message-ID: <177370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: Promote config Options Reference to sub-chapter section
+Date: Sun, 12 Jun 2022 06:30:47 +0000
+Message-ID: <177370.patch.fa01afcf7f4d@nixpkgs.nixlore.dev>
+In-Reply-To: <177370@nixpkgs.nixlore.dev>
+References: <177370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177370/commits/fa01afcf7f4d98dc7953fb3ac22f68108d4a57d7
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,33 +15,42 @@ Content-Transfer-Encoding: 8bit
 It was hidden in the insecure packages section.
  - Lift it out.
  - Add an id
-
-Toc becomes as follows. Look for 2.6.
-
-![image](https://user-images.githubusercontent.com/496447/173220169-3517a125-c86a-492b-a80d-47d8a4bf1861.png)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177370
-base-commit: ec4e23d4e97b0391fafc356fd2625e8e93fc11f9
+ doc/using/configuration.chapter.md | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/doc/using/configuration.chapter.md b/doc/using/configuration.chapter.md
+index 842450ebf47f..2445aa32f2a7 100644
+--- a/doc/using/configuration.chapter.md
++++ b/doc/using/configuration.chapter.md
+@@ -164,14 +164,6 @@ There are several ways to tweak how Nix handles a package which has been marked
+ 
+     Note that `permittedInsecurePackages` is only checked if `allowInsecurePredicate` is not specified.
+ 
+-### `config` Options Reference
+-
+-The following attributes can be passed in [`config`](#chap-packageconfig).
+-
+-```{=docbook}
+-<include xmlns="http://www.w3.org/2001/XInclude" href="../doc-support/result/config-options.docbook.xml"/>
+-```
+-
+ ## Modify packages via `packageOverrides` {#sec-modify-via-packageOverrides}
+ 
+ You can define a function called `packageOverrides` in your local `~/.config/nixpkgs/config.nix` to override Nix packages. It must be a function that takes pkgs as an argument and returns a modified set of packages.
+@@ -184,6 +176,15 @@ You can define a function called `packageOverrides` in your local `~/.config/nix
+ }
+ ```
+ 
++## `config` Options Reference {#sec-config-options-reference}
++
++The following attributes can be passed in [`config`](#chap-packageconfig).
++
++```{=docbook}
++<include xmlns="http://www.w3.org/2001/XInclude" href="../doc-support/result/config-options.docbook.xml"/>
++```
++
++
+ ## Declarative Package Management {#sec-declarative-package-management}
+ 
+ ### Build an environment {#sec-building-environment}
