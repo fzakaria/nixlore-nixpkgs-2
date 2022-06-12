@@ -1,49 +1,33 @@
 From: "nek0" <nek0@nek0.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add nek0
-Date: Sun, 12 Jun 2022 11:58:40 +0000
-Message-ID: <177393.patch.c602569c9de4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] krita: 5.0.6 -> 5.0.8
+Date: Sun, 12 Jun 2022 11:58:41 +0000
+Message-ID: <177393.patch.b25f38ac4e21@nixpkgs.nixlore.dev>
 In-Reply-To: <177393@nixpkgs.nixlore.dev>
 References: <177393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177393/commits/c602569c9de4d51bb1cd9d5f0c88c914cd183ae5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177393/commits/b25f38ac4e210f88aaf394471e11b002b79b11e2
 X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fix saving bug
 ---
- maintainers/maintainer-list.nix              | 6 ++++++
- pkgs/applications/graphics/krita/generic.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ pkgs/applications/graphics/krita/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9fa9646cacbc..ee77b5974788 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9117,6 +9117,12 @@
-     githubId = 166791;
-     name = "Neil Mayhew";
-   };
-+  nek0 = {
-+    email = "nek0@nek0.eu";
-+    github = "nek0";
-+    githubId = 1859691;
-+    name = "Amedeo Molnár";
-+  };
-   nelsonjeppesen = {
-     email = "nix@jeppesen.io";
-     github = "NelsonJeppesen";
-diff --git a/pkgs/applications/graphics/krita/generic.nix b/pkgs/applications/graphics/krita/generic.nix
-index aaab492734fa..d5f778b592ac 100644
---- a/pkgs/applications/graphics/krita/generic.nix
-+++ b/pkgs/applications/graphics/krita/generic.nix
-@@ -61,7 +61,7 @@ mkDerivation rec {
-   meta = with lib; {
-     description = "A free and open source painting application";
-     homepage = "https://krita.org/";
--    maintainers = with maintainers; [ abbradar sifmelcara ];
-+    maintainers = with maintainers; [ abbradar sifmelcara nek0 ];
-     platforms = platforms.linux;
-     license = licenses.gpl3Only;
-   };
+diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
+index 4aea1c4d9813..603c1a44f4f2 100644
+--- a/pkgs/applications/graphics/krita/default.nix
++++ b/pkgs/applications/graphics/krita/default.nix
+@@ -1,7 +1,7 @@
+ { callPackage, ... } @ args:
+ 
+ callPackage ./generic.nix (args // {
+-  version = "5.0.6";
++  version = "5.0.8";
+   kde-channel = "stable";
+-  sha256 = "sha256:0qhf7vm13v33yk67n7wdcgrqpk7yvajdlkqcp7zhrl2z7qdnvmzd";
++  sha256 = "sha256:7R0fpQc+4MQVDh/enhCTgpgOqU0y5YRShrv/ILa/XkU=";
+ })
