@@ -1,10 +1,12 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix staging build for `gst_all_1.gst-plugins-bad`
-Date: Sun, 12 Jun 2022 07:37:58 +0000
-Message-ID: <177374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libjxl: Move brotli and libhwy to propagatedBuildInputs
+Date: Sun, 12 Jun 2022 07:37:59 +0000
+Message-ID: <177374.patch.9228c0a2d2f6@nixpkgs.nixlore.dev>
+In-Reply-To: <177374@nixpkgs.nixlore.dev>
+References: <177374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177374/commits/9228c0a2d2f69b2f6c31fd2f2d326571dc191775
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,35 +14,34 @@ Content-Transfer-Encoding: 8bit
 
 pkg-config dependencies aren't specified using store paths so
 they need to be propagated manually
-
-I also fixed the same issue in libjxl
-
-See #177372 and https://github.com/NixOS/nixpkgs/pull/159461#issuecomment-1153013669
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177374
-base-commit: 620cb7ccfcb076515b8b8e525ff90446d4973378
+ pkgs/development/libraries/libjxl/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libjxl/default.nix b/pkgs/development/libraries/libjxl/default.nix
+index c7ff1d0c5512..2017fc66d703 100644
+--- a/pkgs/development/libraries/libjxl/default.nix
++++ b/pkgs/development/libraries/libjxl/default.nix
+@@ -78,10 +78,8 @@ stdenv.mkDerivation rec {
+   # conclusively in its README or otherwise; they can best be determined
+   # by checking the CMake output for "Could NOT find".
+   buildInputs = [
+-    brotli
+     giflib
+     gperftools # provides `libtcmalloc`
+-    libhwy
+     libjpeg
+     libpng
+     libwebp
+@@ -89,6 +87,11 @@ stdenv.mkDerivation rec {
+     zlib
+   ];
+ 
++  propagatedBuildInputs = [
++    brotli
++    libhwy
++  ];
++
+   cmakeFlags = [
+     # For C dependencies like brotli, which are dynamically linked,
+     # we want to use the system libraries, so that we don't have to care about
