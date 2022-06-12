@@ -1,15 +1,21 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] [WIP] Lomiri DE
-Date: Thu, 09 Jun 2022 13:02:56 +0000
-Message-ID: <108366.c1151092729@nixpkgs.nixlore.dev>
-In-Reply-To: <108366@nixpkgs.nixlore.dev>
-References: <108366@nixpkgs.nixlore.dev>
+Subject: Re: Add an authentication plugin to cyrus sasl for XOAUTH2
+Date: Sun, 12 Jun 2022 08:30:38 +0000
+Message-ID: <108480.c1153102025@nixpkgs.nixlore.dev>
+In-Reply-To: <108480@nixpkgs.nixlore.dev>
+References: <108480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108366#issuecomment-1151092729
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108480#issuecomment-1153102025
+X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is very impressive :) I really would like to see get Lomiri working on NixOS. Have you already packaged the UBports apps? https://gitlab.com/ubports/apps
+`SASL_PATH` looks to be working, I've used it to glue in XOAUTH2 plugin from `libkgapi` to `kdepim-runtime`, so KMail can receive mail from Gmail:
+```nix
+(libsForQt5.kdepim-runtime.overrideAttrs (finalAttr: previousAttrs: {
+  qtWrapperArgs = [ ''--prefix SASL_PATH : ${pkgs.cyrus_sasl}/lib/sasl2:${pkgs.libsForQt5.libkgapi}/lib/sasl2'' ];
+}))
+```
+It probably should propagate somehow from `buildInputs`.
