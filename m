@@ -1,56 +1,27 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: Promote config Options Reference to sub-chapter section
-Date: Sun, 12 Jun 2022 06:30:47 +0000
-Message-ID: <177370.patch.fa01afcf7f4d@nixpkgs.nixlore.dev>
-In-Reply-To: <177370@nixpkgs.nixlore.dev>
-References: <177370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vqgan-jax: init at unstable-2022-04-20
+Date: Sun, 12 Jun 2022 06:43:50 +0000
+Message-ID: <177319.rc895118467@nixpkgs.nixlore.dev>
+In-Reply-To: <177319.rc895107813@nixpkgs.nixlore.dev>
+References: <177319@nixpkgs.nixlore.dev> <177319.rc895107813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177370/commits/fa01afcf7f4d98dc7953fb3ac22f68108d4a57d7
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177319#discussion_r895118467
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was hidden in the insecure packages section.
- - Lift it out.
- - Add an id
----
- doc/using/configuration.chapter.md | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/development/python-modules/vqgan-jax/default.nix b/pkgs/development/python-modules/vqgan-jax/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  propagatedBuildInputs = [
+> +    flax
+> +    jaxlib
+> +    transformers
+> +  ];
+> +
+> +  checkInputs = [
+> +    pytorch
 
-diff --git a/doc/using/configuration.chapter.md b/doc/using/configuration.chapter.md
-index 842450ebf47f..2445aa32f2a7 100644
---- a/doc/using/configuration.chapter.md
-+++ b/doc/using/configuration.chapter.md
-@@ -164,14 +164,6 @@ There are several ways to tweak how Nix handles a package which has been marked
- 
-     Note that `permittedInsecurePackages` is only checked if `allowInsecurePredicate` is not specified.
- 
--### `config` Options Reference
--
--The following attributes can be passed in [`config`](#chap-packageconfig).
--
--```{=docbook}
--<include xmlns="http://www.w3.org/2001/XInclude" href="../doc-support/result/config-options.docbook.xml"/>
--```
--
- ## Modify packages via `packageOverrides` {#sec-modify-via-packageOverrides}
- 
- You can define a function called `packageOverrides` in your local `~/.config/nixpkgs/config.nix` to override Nix packages. It must be a function that takes pkgs as an argument and returns a modified set of packages.
-@@ -184,6 +176,15 @@ You can define a function called `packageOverrides` in your local `~/.config/nix
- }
- ```
- 
-+## `config` Options Reference {#sec-config-options-reference}
-+
-+The following attributes can be passed in [`config`](#chap-packageconfig).
-+
-+```{=docbook}
-+<include xmlns="http://www.w3.org/2001/XInclude" href="../doc-support/result/config-options.docbook.xml"/>
-+```
-+
-+
- ## Declarative Package Management {#sec-declarative-package-management}
- 
- ### Build an environment {#sec-building-environment}
+Okay, not sure what you want here. The package doesn't use pytest. How should I manually run the setuptools tests?
