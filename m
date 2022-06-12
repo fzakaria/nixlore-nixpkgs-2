@@ -1,32 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "metrics job: schedule on any machine, for now"
-Date: Sun, 12 Jun 2022 11:47:21 +0000
-Message-ID: <177391.patch.e8c87f09460c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metrics job: schedule on a dedicated machine again
+Date: Sun, 12 Jun 2022 11:47:56 +0000
+Message-ID: <177391.merged.1655034476@nixpkgs.nixlore.dev>
 In-Reply-To: <177391@nixpkgs.nixlore.dev>
 References: <177391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177391/commits/e8c87f09460c565322f9ef05b781b31c4adcbdfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177391
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/metrics.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/top-level/metrics.nix b/pkgs/top-level/metrics.nix
-index 6caec7327e59..d413b881eaa7 100644
---- a/pkgs/top-level/metrics.nix
-+++ b/pkgs/top-level/metrics.nix
-@@ -4,8 +4,7 @@ with pkgs;
- 
- runCommand "nixpkgs-metrics"
-   { nativeBuildInputs = with pkgs.lib; map getBin [ nix time jq ];
--    # see https://github.com/NixOS/nixpkgs/issues/52436
--    #requiredSystemFeatures = [ "benchmark" ]; # dedicated `t2a` machine, by @vcunat
-+    requiredSystemFeatures = [ "benchmark" ]; # dedicated `t2a` machine, by @vcunat
-   }
-   ''
-     export NIX_STORE_DIR=$TMPDIR/store
+Merged into master as 72b1ec0a79b1fc50f6cc0694c2f0b1eb384a932e.
