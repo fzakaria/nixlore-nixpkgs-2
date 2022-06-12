@@ -1,17 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rapidjson: run tests
-Date: Sun, 12 Jun 2022 16:17:01 +0000
-Message-ID: <177249.c1153223149@nixpkgs.nixlore.dev>
-In-Reply-To: <177249@nixpkgs.nixlore.dev>
-References: <177249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ansible-doctor: 1.3.0 -> 1.4.0
+Date: Sun, 12 Jun 2022 16:17:11 +0000
+Message-ID: <177420.c1153223210@nixpkgs.nixlore.dev>
+In-Reply-To: <177420@nixpkgs.nixlore.dev>
+References: <177420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177249#issuecomment-1153223149
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177420#issuecomment-1153223210
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> thing that is a bit weird to me is that the package is overridden to a different version, which kinda negates some of the benefits of unvendoring.
+Result of `nixpkgs-review pr 177420` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It sadly doesn't work with the (very old) last release of rapidjson. But it hopefully will in the future.
+  2 packages built:
+
+- ansible-doctor (python39Packages.ansible-doctor)
+- python310Packages.ansible-doctor
