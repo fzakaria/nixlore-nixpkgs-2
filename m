@@ -1,15 +1,25 @@
-From: "luisnquin" <luisnquin@users.noreply.github.com>
+From: "necrophcodr" <necrophcodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'NixOS:master' into master
-Date: Sun, 12 Jun 2022 17:37:33 +0000
-Message-ID: <177426.patch.c4e05c6326dc@nixpkgs.nixlore.dev>
-In-Reply-To: <177426@nixpkgs.nixlore.dev>
-References: <177426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sil-q: init at 1.5.0
+Date: Sun, 12 Jun 2022 17:51:18 +0000
+Message-ID: <177331.c1153245892@nixpkgs.nixlore.dev>
+In-Reply-To: <177331@nixpkgs.nixlore.dev>
+References: <177331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177426/commits/c4e05c6326dc1107e2118a0d362487eb4e126ece
-X-GitHub-Login: luisnquin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177331#issuecomment-1153245892
+X-GitHub-Login: necrophcodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c4e05c6326dc1107e2118a0d362487eb4e126ece is a merge and has no patch of its own.]
+I've tried running this using `nix run` and it may be ideal to add `mainProgram = "sil"` as well (please see https://nixos.org/manual/nix/unstable/command-ref/new-cli/nix3-run.html#description for more unformation on this). Additionally, when running it after building it, it simply produces the following message:
+
+```
+./result/bin/sil: Cannot create the '~/.sil/apex/scores.raw' file!
+
+The 'lib' directory is probably missing or broken.
+Perhaps the archive was not extracted correctly.
+See the manual for more information.
+```
+
+Am I missing something here?
