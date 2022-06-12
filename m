@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sheldon: init at 0.6.6
-Date: Sun, 12 Jun 2022 21:26:26 +0000
-Message-ID: <177024.c1153297162@nixpkgs.nixlore.dev>
-In-Reply-To: <177024@nixpkgs.nixlore.dev>
-References: <177024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tensorflow: 2.8.0 -> 2.9.0
+Date: Sun, 12 Jun 2022 21:36:54 +0000
+Message-ID: <176803.c1153299585@nixpkgs.nixlore.dev>
+In-Reply-To: <176803@nixpkgs.nixlore.dev>
+References: <176803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177024#issuecomment-1153297162
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176803#issuecomment-1153299585
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes, mispoke, buildInputs is the right choice.
+@GrahamcOfBorg build python39Packages.tensorflow
