@@ -1,35 +1,45 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] archivebox: update Django to 3.1.14
-Date: Sun, 12 Jun 2022 05:03:00 +0000
-Message-ID: <177365.patch.aedd39d86911@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] archivebox: mark insecure
+Date: Sun, 12 Jun 2022 05:03:01 +0000
+Message-ID: <177365.patch.067314d87fef@nixpkgs.nixlore.dev>
 In-Reply-To: <177365@nixpkgs.nixlore.dev>
 References: <177365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177365/commits/aedd39d86911adb45ea06fa0bb8153282f37c0b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177365/commits/067314d87fef67f713a06b64042da4e7442c851f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Django 3.1 has reached the end of extended support and all
+vulnerabilities listed on [1] as affecting Django 3.2 should be assumed
+to also affect Django 3.1.
+
+[1]: https://www.djangoproject.com/weblog/2022/apr/11/security-releases/
 ---
- pkgs/applications/misc/archivebox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/archivebox/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/pkgs/applications/misc/archivebox/default.nix b/pkgs/applications/misc/archivebox/default.nix
-index b70cf4407501..a59b3b8ef44c 100644
+index a59b3b8ef44c..2d0990bab434 100644
 --- a/pkgs/applications/misc/archivebox/default.nix
 +++ b/pkgs/applications/misc/archivebox/default.nix
-@@ -6,10 +6,10 @@ let
-   python = python3.override {
-     packageOverrides = self: super: {
-       django = super.django_3.overridePythonAttrs (old: rec {
--        version = "3.1.7";
-+        version = "3.1.14";
-         src = old.src.override {
+@@ -11,6 +11,17 @@ let
            inherit version;
--          sha256 = "sha256-Ms55Lum2oMu+w0ASPiKayfdl3/jCpK6SR6FLK6OjZac=";
-+          sha256 = "72a4a5a136a214c39cf016ccdd6b69e2aa08c7479c66d93f3a9b5e4bb9d8a347";
+           sha256 = "72a4a5a136a214c39cf016ccdd6b69e2aa08c7479c66d93f3a9b5e4bb9d8a347";
          };
++        meta = old.meta // {
++          knownVulnerabilities = [
++            "CVE-2021-45115"
++            "CVE-2021-45116"
++            "CVE-2021-45452"
++            "CVE-2022-23833"
++            "CVE-2022-22818"
++            "CVE-2022-28347"
++            "CVE-2022-28346"
++          ];
++        };
        });
      };
+   };
