@@ -1,27 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "matthewpi" <matthewpi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] healthchecks: init at 2.2.1
-Date: Sun, 12 Jun 2022 13:21:26 +0000
-Message-ID: <175919.rc895173935@nixpkgs.nixlore.dev>
-In-Reply-To: <175919.patch.12d45dc3131d@nixpkgs.nixlore.dev>
-References: <175919@nixpkgs.nixlore.dev> <175919.patch.12d45dc3131d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] infra: init at 0.13.3
+Date: Sun, 12 Jun 2022 18:24:43 +0000
+Message-ID: <176009.rc895216562@nixpkgs.nixlore.dev>
+In-Reply-To: <176009.rc889672745@nixpkgs.nixlore.dev>
+References: <176009@nixpkgs.nixlore.dev> <176009.rc889672745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175919#discussion_r895173935
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176009#discussion_r895216562
+X-GitHub-Login: matthewpi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/healthchecks.nix b/nixos/modules/services/web-apps/healthchecks.nix
-> @@ -0,0 +1,185 @@
-> [...]
-> +      export $(cat ${environmentFile} | xargs);
-> +      ${pkg}/bin/healthchecks-manage "$@"
-> +    EOF
-> +  '');
-> +in
-> +{
-> +  options.services.healthchecks = {
-> +    enable = mkEnableOption "healthchecks";
+> diff --git a/pkgs/applications/networking/cluster/infra/default.nix b/pkgs/applications/networking/cluster/infra/default.nix
+> @@ -0,0 +1,45 @@
+> +{ lib, buildGo118Module, fetchFromGitHub }:
+> +
+> +buildGo118Module rec {
 
-This would be a good spot to include the expectation that generally this software is to be run behind a reverse proxy. I didn't see any instructions in upstream documentation so presumably this is a trivial task and simply mentioning a reverse proxy is sufficient.
+infra doesn't build with `go1.17` due to using a new feature provided in `go1.18`, so this will not work.
