@@ -1,21 +1,19 @@
-From: "matthewpi" <matthewpi@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] infra: init at 0.13.3
-Date: Sun, 12 Jun 2022 18:24:43 +0000
-Message-ID: <176009.rc895216562@nixpkgs.nixlore.dev>
-In-Reply-To: <176009.rc889672745@nixpkgs.nixlore.dev>
-References: <176009@nixpkgs.nixlore.dev> <176009.rc889672745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] healthchecks: init at 2.2.1
+Date: Sun, 12 Jun 2022 19:54:30 +0000
+Message-ID: <175919.c1153277390@nixpkgs.nixlore.dev>
+In-Reply-To: <175919@nixpkgs.nixlore.dev>
+References: <175919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176009#discussion_r895216562
-X-GitHub-Login: matthewpi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175919#issuecomment-1153277390
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/infra/default.nix b/pkgs/applications/networking/cluster/infra/default.nix
-> @@ -0,0 +1,45 @@
-> +{ lib, buildGo118Module, fetchFromGitHub }:
-> +
-> +buildGo118Module rec {
+@SuperSandro2000 Looks like you are using FIDO for authentication? Or do you just have it enabled on your hosts? Running `healthchecks-manage check` works in the test runner, as well as on one of my hosts.
 
-infra doesn't build with `go1.17` due to using a new feature provided in `go1.18`, so this will not work.
+I don't use FIDO yet and so I am unsure how to reproduce your issue locally. Does it work if you add `python3Packages.fido2` to `propagatedBuildInputs` of `healthchecks`? If so, i can test for the fido security option of course.
+
+It's a much more open problem in general as healthchecks supports quite a few integrations which of course may introduce additional runtime-dependencies. Personally I believe supporting the core functionality out of the box and using overrides for integrations with runtime dependencies is at least a first good step. Or do we need options for all of them?
