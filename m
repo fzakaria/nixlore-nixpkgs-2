@@ -1,15 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sourcehut: config nginx for GraphQL API
-Date: Mon, 13 Jun 2022 17:56:48 +0000
-Message-ID: <177546.c1154214935@nixpkgs.nixlore.dev>
-In-Reply-To: <177546@nixpkgs.nixlore.dev>
-References: <177546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conan: 1.47.0 -> 1.49.0
+Date: Mon, 13 Jun 2022 17:57:32 +0000
+Message-ID: <177450.merged.1655143052@nixpkgs.nixlore.dev>
+In-Reply-To: <177450@nixpkgs.nixlore.dev>
+References: <177450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177546#issuecomment-1154214935
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177450
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@McSinyx thanks for taking the lead on that, I'm not connected much these weeks so won't be able to help much.
+Merged into staging-next as fe8a3f1ff8d3a5f378aa2e5134647e7193d5d692.
