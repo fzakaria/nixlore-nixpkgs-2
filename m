@@ -1,57 +1,89 @@
 From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] trilium-desktop: add update script
-Date: Mon, 13 Jun 2022 08:17:02 +0000
-Message-ID: <177484.patch.966c6b1cdb83@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] trilium-desktop: cleanup
+Date: Mon, 13 Jun 2022 08:17:03 +0000
+Message-ID: <177484.patch.d60cd0bde5cb@nixpkgs.nixlore.dev>
 In-Reply-To: <177484@nixpkgs.nixlore.dev>
 References: <177484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177484/commits/966c6b1cdb8307369c963a118f2afe9951913eba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177484/commits/d60cd0bde5cb412cc3a47909986c33c0e689f0c8
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/trilium/default.nix |  2 ++
- pkgs/applications/office/trilium/update.sh   | 18 ++++++++++++++++++
- 2 files changed, 20 insertions(+)
- create mode 100755 pkgs/applications/office/trilium/update.sh
+ pkgs/applications/office/trilium/default.nix | 21 ++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/applications/office/trilium/default.nix b/pkgs/applications/office/trilium/default.nix
-index db3a4a29b609..0d5aa532f861 100644
+index 0d5aa532f861..954beb17294c 100644
 --- a/pkgs/applications/office/trilium/default.nix
 +++ b/pkgs/applications/office/trilium/default.nix
-@@ -65,6 +65,8 @@ in {
-     '';
+@@ -1,7 +1,7 @@
+-{ lib, stdenv, nixosTests, fetchurl, autoPatchelfHook, atomEnv, makeWrapper, makeDesktopItem, gtk3, libxshmfence, wrapGAppsHook }:
++{ lib, stdenv, nixosTests, fetchurl, autoPatchelfHook, atomEnv, makeWrapper, makeDesktopItem, copyDesktopItems, libxshmfence, wrapGAppsHook }:
  
-     dontStrip = true;
-+
-+    passthru.updateScript = ./update.sh;
+ let
+-  description = "Trilium Notes is a hierarchical note taking application with focus on building large personal knowledge bases";
++  description = "Hierarchical note taking application with focus on building large personal knowledge bases";
+   desktopItem = makeDesktopItem {
+     name = "Trilium";
+     exec = "trilium";
+@@ -11,7 +11,7 @@ let
+     categories = [ "Office" ];
    };
  
+-  meta = with lib; {
++  metaCommon = with lib; {
+     inherit description;
+     homepage = "https://github.com/zadam/trilium";
+     license = licenses.agpl3Plus;
+@@ -33,7 +33,10 @@ in {
+   trilium-desktop = stdenv.mkDerivation rec {
+     pname = "trilium-desktop";
+     inherit version;
+-    inherit meta;
++    meta = with metaCommon; {
++      inherit description homepage license sourceProvenance platforms maintainers;
++      mainProgram = "trilium";
++    };
  
-diff --git a/pkgs/applications/office/trilium/update.sh b/pkgs/applications/office/trilium/update.sh
-new file mode 100755
-index 000000000000..02af29dace2f
---- /dev/null
-+++ b/pkgs/applications/office/trilium/update.sh
-@@ -0,0 +1,18 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p coreutils curl jq
-+set -euo pipefail
+     src = fetchurl desktopSource;
+ 
+@@ -41,21 +44,23 @@ in {
+       autoPatchelfHook
+       makeWrapper
+       wrapGAppsHook
++      copyDesktopItems
+     ];
+ 
+-    buildInputs = atomEnv.packages ++ [ gtk3 libxshmfence ];
++    buildInputs = atomEnv.packages ++ [ libxshmfence ];
 +
-+cd $(dirname "${BASH_SOURCE[0]}")
-+
-+version=$(curl -s --show-error "https://api.github.com/repos/zadam/trilium/releases/latest" | jq -r '.tag_name' | tail -c +2)
-+
-+sha256_linux64=$(nix-prefetch-url --quiet https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-${version}.tar.xz)
-+sha256_linux64_server=$(nix-prefetch-url --quiet https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-server-${version}.tar.xz)
-+
-+setKV () {
-+    sed -i "s|$1 = \".*\"|$1 = \"${2:-}\"|" ./default.nix
-+}
-+
-+setKV version $version
-+setKV desktopSource.sha256 $sha256_linux64
-+setKV serverSource.sha256 $sha256_linux64_server
++    desktopItems = [ desktopItem ];
+ 
+     installPhase = ''
+       runHook preInstall
+       mkdir -p $out/bin
+       mkdir -p $out/share/trilium
+-      mkdir -p $out/share/{applications,icons/hicolor/128x128/apps}
++      mkdir -p $out/share/icons/hicolor/128x128/apps
+ 
+       cp -r ./* $out/share/trilium
+       ln -s $out/share/trilium/trilium $out/bin/trilium
+ 
+       ln -s $out/share/trilium/icon.png $out/share/icons/hicolor/128x128/apps/trilium.png
+-      cp ${desktopItem}/share/applications/* $out/share/applications
+       runHook postInstall
+     '';
+ 
+@@ -73,7 +78,7 @@ in {
+   trilium-server = stdenv.mkDerivation rec {
+     pname = "trilium-server";
+     inherit version;
+-    inherit meta;
++    meta = metaCommon;
+ 
+     src = fetchurl serverSource;
+ 
