@@ -1,23 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] python3Packages.pyjwt: mark insecure
-Date: Mon, 13 Jun 2022 17:02:31 +0000
-Message-ID: <177451.rc895945687@nixpkgs.nixlore.dev>
-In-Reply-To: <177451.patch.fa1b06bcb89e@nixpkgs.nixlore.dev>
-References: <177451@nixpkgs.nixlore.dev> <177451.patch.fa1b06bcb89e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atomic-operator: init at 0.8.5
+Date: Mon, 13 Jun 2022 17:02:43 +0000
+Message-ID: <177542.r1004664073@nixpkgs.nixlore.dev>
+In-Reply-To: <177542@nixpkgs.nixlore.dev>
+References: <177542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177451#discussion_r895945687
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177542#pullrequestreview-1004664073
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyjwt/default.nix b/pkgs/development/python-modules/pyjwt/default.nix
-> @@ -36,5 +36,8 @@ buildPythonPackage rec {
->      homepage = "https://github.com/jpadilla/pyjwt";
->      license = licenses.mit;
->      maintainers = with maintainers; [ prikhi ];
-> +    knownVulnerabilities = [
-> +      "CVE-2022-29217"
+Approved.
 
-https://github.com/jpadilla/pyjwt/security/advisories/GHSA-ffqj-6fqr-9h24
+LGTM, builds on x86_64 NixOS, and binaries run successfully
+
+Python's "pick" also builds correctly
+
+Reviewed-by: kamadorueda <kamadorueda@users.noreply.github.com>
