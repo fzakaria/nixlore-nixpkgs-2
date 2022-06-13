@@ -1,39 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] electron: mark meta.sourceProvenance
-Date: Mon, 13 Jun 2022 17:44:21 +0000
-Message-ID: <177550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] electron: mark meta.sourceProvenance
+Date: Mon, 13 Jun 2022 17:44:22 +0000
+Message-ID: <177550.patch.0ca71677b4dd@nixpkgs.nixlore.dev>
+In-Reply-To: <177550@nixpkgs.nixlore.dev>
+References: <177550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177550/commits/0ca71677b4dd036f6294da21b0d34543cf2ae294
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177550
-base-commit: 77c7a237fa64a9cdffec5dcfbf5c64fcb0b5f966
+ pkgs/development/tools/electron/generic.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/tools/electron/generic.nix b/pkgs/development/tools/electron/generic.nix
+index 72cce135e04e..0016e82c47cd 100644
+--- a/pkgs/development/tools/electron/generic.nix
++++ b/pkgs/development/tools/electron/generic.nix
+@@ -29,6 +29,7 @@ let
+     maintainers = with maintainers; [ travisbhartwell manveru prusnak ];
+     platforms = [ "x86_64-darwin" "x86_64-linux" "i686-linux" "armv7l-linux" "aarch64-linux" ]
+       ++ optionals (versionAtLeast version "11.0.0") [ "aarch64-darwin" ];
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     knownVulnerabilities = optional (versionOlder version "15.0.0") "Electron version ${version} is EOL";
+   };
+ 
