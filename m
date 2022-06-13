@@ -1,77 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ic4-y" <ic4-y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.pysmb: add format
-Date: Mon, 13 Jun 2022 08:36:15 +0000
-Message-ID: <177490.patch.ccad0503ba51@nixpkgs.nixlore.dev>
-In-Reply-To: <177490@nixpkgs.nixlore.dev>
-References: <177490@nixpkgs.nixlore.dev>
+Subject: Re: broadcom_sta fails to build (again), this time on kernel 5.18
+Date: Mon, 13 Jun 2022 08:38:47 +0000
+Message-ID: <177480.c1153639633@nixpkgs.nixlore.dev>
+In-Reply-To: <177480@nixpkgs.nixlore.dev>
+References: <177480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177490/commits/ccad0503ba519acda6647e439ab8555cd44e5c4e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177480#issuecomment-1153639633
+X-GitHub-Login: ic4-y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable on older Python releases
----
- .../python-modules/pysmb/default.nix          | 27 ++++++++++---------
- 1 file changed, 15 insertions(+), 12 deletions(-)
+Arch Linux appears to have a new patch here: [https://github.com/archlinux/svntogit-community/tree/packages/broadcom-wl-dkms/trunk](https://github.com/archlinux/svntogit-community/tree/packages/broadcom-wl-dkms/trunk)
 
-diff --git a/pkgs/development/python-modules/pysmb/default.nix b/pkgs/development/python-modules/pysmb/default.nix
-index fa02b6322eff..01f30bf2d5f1 100644
---- a/pkgs/development/python-modules/pysmb/default.nix
-+++ b/pkgs/development/python-modules/pysmb/default.nix
-@@ -1,20 +1,22 @@
--{ buildPythonPackage
-+{ lib
-+, buildPythonPackage
- , fetchPypi
--, lib
--
--# pythonPackages
- , pyasn1
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "pysmb";
-   version = "1.2.8";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
-     format = "setuptools";
-     extension = "zip";
--    sha256 = "sha256-OwfbFiF0ZQOdDCVpTAcFuDZjyoIlniCfNWbVd1Nqc5U=";
-+    hash = "sha256-OwfbFiF0ZQOdDCVpTAcFuDZjyoIlniCfNWbVd1Nqc5U=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -22,17 +24,18 @@ buildPythonPackage rec {
-   ];
- 
-   # Tests require Network Connectivity and a server up and running
--  #   https://github.com/miketeo/pysmb/blob/master/python3/tests/README_1st.txt
-+  # https://github.com/miketeo/pysmb/blob/master/python3/tests/README_1st.txt
-   doCheck = false;
- 
--  pythonImportsCheck = [ "nmb" "smb" ];
-+  pythonImportsCheck = [
-+    "nmb"
-+    "smb"
-+  ];
- 
--  meta = {
-+  meta = with lib; {
-     description = "Experimental SMB/CIFS library written in Python to support file sharing between Windows and Linux machines";
-     homepage = "https://miketeo.net/wp/index.php/projects/pysmb";
--    license = lib.licenses.zlib;
--    maintainers = with lib.maintainers; [
--      kamadorueda
--    ];
-+    license = licenses.zlib;
-+    maintainers = with maintainers; [ kamadorueda ];
-   };
- }
+Attempting to apply it has failed for me. I tried this block:
+
+```nix
+  boot.extraModulePackages = [ (config.boot.kernelPackages.broadcom_sta.overrideAttrs (old: {
+    patches = old.patches ++ [
+      (builtins.fetchurl {
+        url = "https://raw.githubusercontent.com/archlinux/svntogit-community/2e1fd240f9ce06f500feeaa3e4a9675e65e6b967/trunk/013-linux518.patch";
+        sha256 = "sha256:1img0a0vqnkmq4c21aywq2ajyigzcfhbbpg1hw9nx7cbj9hf6d0l";
+      })
+    ];
+  })) ];
+```
+
+Maybe someone who helped solve this the last time can comment? @X9VoiD @teto @SebastienWae
