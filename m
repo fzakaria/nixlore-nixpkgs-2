@@ -1,39 +1,36 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] llvmPackage_14.compiler-rt: fix build with libxcrypt
-Date: Mon, 13 Jun 2022 18:35:45 +0000
-Message-ID: <177556.patch.057ae3d0f141@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] screen: fix build with libxcrypt
+Date: Mon, 13 Jun 2022 18:35:46 +0000
+Message-ID: <177556.patch.be9bc07aa182@nixpkgs.nixlore.dev>
 In-Reply-To: <177556@nixpkgs.nixlore.dev>
 References: <177556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/057ae3d0f141bd8d86e5cfc7ef7650a65cda40f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/be9bc07aa182f2e15f26e4f6a800b55d2bc10408
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/14/compiler-rt/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/tools/misc/screen/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/llvm/14/compiler-rt/default.nix b/pkgs/development/compilers/llvm/14/compiler-rt/default.nix
-index 097410cd7981..ef2495714e45 100644
---- a/pkgs/development/compilers/llvm/14/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/14/compiler-rt/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, llvm_meta, version
- , monorepoSrc, runCommand
--, cmake, python3, xcbuild, libllvm, libcxxabi
-+, cmake, python3, xcbuild, libllvm, libcxxabi, libxcrypt
- }:
+diff --git a/pkgs/tools/misc/screen/default.nix b/pkgs/tools/misc/screen/default.nix
+index b5b3f2b189b6..f9d546a30fe3 100644
+--- a/pkgs/tools/misc/screen/default.nix
++++ b/pkgs/tools/misc/screen/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, autoreconfHook, ncurses, utmp, pam ? null }:
++{ lib, stdenv, fetchurl, autoreconfHook, ncurses, libxcrypt, utmp, pam ? null }:
  
- let
-@@ -38,6 +38,8 @@ stdenv.mkDerivation {
-     "-DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON"
-     "-DCMAKE_C_COMPILER_TARGET=${stdenv.hostPlatform.config}"
-     "-DCMAKE_ASM_COMPILER_TARGET=${stdenv.hostPlatform.config}"
-+  ] ++ lib.optionals (haveLibc && !isMusl) [
-+    "-DSANITIZER_COMMON_CFLAGS=-I${libxcrypt}/include"
-   ] ++ lib.optionals (useLLVM || bareMetal || isMusl) [
-     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
-     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+ stdenv.mkDerivation rec {
+   pname = "screen";
+@@ -22,6 +22,7 @@ stdenv.mkDerivation rec {
+   ];
+   buildInputs = [
+     ncurses
++    libxcrypt
+   ] ++ lib.optional stdenv.isLinux pam
+     ++ lib.optional stdenv.isDarwin utmp;
+ 
