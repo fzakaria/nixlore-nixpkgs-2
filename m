@@ -1,19 +1,23 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "cmm" <cmm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logrotate: do not add mail if 'mail = false' is specified
-Date: Mon, 13 Jun 2022 09:26:52 +0000
-Message-ID: <177106.r1004041289@nixpkgs.nixlore.dev>
-In-Reply-To: <177106@nixpkgs.nixlore.dev>
-References: <177106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeciv: 2.6.6 -> 3.0.1
+Date: Mon, 13 Jun 2022 09:28:05 +0000
+Message-ID: <177222.rc895514239@nixpkgs.nixlore.dev>
+In-Reply-To: <177222.rc894988988@nixpkgs.nixlore.dev>
+References: <177222@nixpkgs.nixlore.dev> <177222.rc894988988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177106#pullrequestreview-1004041289
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177222#discussion_r895514239
+X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/freeciv/default.nix b/pkgs/games/freeciv/default.nix
+> @@ -1,6 +1,6 @@
+>  { lib, stdenv, fetchFromGitHub, autoreconfHook, lua5_3, pkg-config, python3
+> -, zlib, bzip2, curl, xz, gettext, libiconv
+> -, sdlClient ? true, SDL, SDL_mixer, SDL_image, SDL_ttf, SDL_gfx, freetype, fluidsynth
+> +, zlib, bzip2, curl, xz, gettext, libiconv, icu
+> +, sdlClient ? true, SDL2, SDL2_mixer, SDL2_image, SDL2_ttf, SDL2_gfx, freetype, fluidsynth
 
-LGTM
-
-Reviewed-by: wizeman <wizeman@users.noreply.github.com>
+it's the upstream who pulled that rug, but you have a point.
