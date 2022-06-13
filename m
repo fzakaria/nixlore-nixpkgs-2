@@ -1,38 +1,33 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] perl: allow building without libcrypt
-Date: Mon, 13 Jun 2022 18:35:22 +0000
-Message-ID: <177556.patch.a369108233b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] libxcrypt: build using perl without libcrypt support
+Date: Mon, 13 Jun 2022 18:35:23 +0000
+Message-ID: <177556.patch.e36bd3c473bf@nixpkgs.nixlore.dev>
 In-Reply-To: <177556@nixpkgs.nixlore.dev>
 References: <177556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/a369108233b0494ccf77f7dd2bf797c8012b113a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/e36bd3c473bf86f0ec18faee2f5aa310316ec7cd
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/perl/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
-index 79e2bf84a0cd..01122fd4cde6 100644
---- a/pkgs/development/interpreters/perl/default.nix
-+++ b/pkgs/development/interpreters/perl/default.nix
-@@ -1,6 +1,7 @@
- { config, lib, stdenv, fetchurl, fetchFromGitHub, pkgs, buildPackages
- , callPackage
- , enableThreading ? true, coreutils, makeWrapper
-+, enableCrypt ? true
- , zlib
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f949ac587946..4e8b8c54f3a0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20709,7 +20709,9 @@ with pkgs;
  
-@@ -82,6 +83,7 @@ let
-       ++ optionals ((builtins.match ''5\.[0-9]*[13579]\..+'' version) != null) [ "-Dusedevel" "-Uversiononly" ]
-       ++ optional stdenv.isSunOS "-Dcc=gcc"
-       ++ optional enableThreading "-Dusethreads"
-+      ++ optional (!enableCrypt) "-A clear:d_crypt_r"
-       ++ optional stdenv.hostPlatform.isStatic "--all-static"
-       ++ optionals (!crossCompiling) [
-         "-Dprefix=${placeholder "out"}"
+   libx86 = callPackage ../development/libraries/libx86 {};
+ 
+-  libxcrypt = callPackage ../development/libraries/libxcrypt { };
++  libxcrypt = callPackage ../development/libraries/libxcrypt {
++    perl = perl.override { enableCrypt = false; };
++  };
+ 
+   libxdg_basedir = callPackage ../development/libraries/libxdg-basedir { };
+ 
