@@ -1,13 +1,13 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] logrotate: update to freeform
-Date: Thu, 09 Jun 2022 23:27:33 +0000
-Message-ID: <162063.rc894035836@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jun 2022 09:33:03 +0000
+Message-ID: <162063.rc895518797@nixpkgs.nixlore.dev>
 In-Reply-To: <162063.rc893037864@nixpkgs.nixlore.dev>
 References: <162063@nixpkgs.nixlore.dev> <162063.rc893037864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162063#discussion_r894035836
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162063#discussion_r895518797
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    if foldr (n: a: a || n ? mail) false (attrValues cfg.settings)
 > +    then "--mail=${pkgs.mailutils}/bin/mail"
 
-from logrotate changelog:
-```
-106:  - remove `-s` from `DEFAULT_MAIL_COMMAND` and improve its documentation (#152)
-```
-You might be looking at old man page? that dates 3.13.0 (2017)....
-
-looking at the code and not testing I think we're fine, my setup is half broken so it's a pain to test and I'll leave it at code inspection...
+Yes, I think you are correct.
+I was looking at https://linux.die.net/man/8/logrotate, which is what `man configuration.nix` pointed me at, but it seems that this man page is not up-to-date.
