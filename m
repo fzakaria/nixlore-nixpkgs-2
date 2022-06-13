@@ -1,15 +1,19 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxkbcommon: 1.4.0 -> 1.4.1
-Date: Mon, 13 Jun 2022 21:16:05 +0000
-Message-ID: <177386.merged.1655154965@nixpkgs.nixlore.dev>
-In-Reply-To: <177386@nixpkgs.nixlore.dev>
-References: <177386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.xf86videoxgi: pull upstream fix for -fno-common toolchains
+Date: Mon, 13 Jun 2022 21:20:54 +0000
+Message-ID: <177101.c1154451338@nixpkgs.nixlore.dev>
+In-Reply-To: <177101@nixpkgs.nixlore.dev>
+References: <177101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177386
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177101#issuecomment-1154451338
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as afbc154a2159868ffc726d7d1ef562f6de27bae2.
+Result of `nixpkgs-review pr 177101` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- xorg.xf86videoxgi
