@@ -1,75 +1,54 @@
-From: "WhyNotHugo" <WhyNotHugo@users.noreply.github.com>
+From: "Sciencentistguy" <Sciencentistguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing vim plugins results in vim not reading the default configuration file
-Date: Mon, 13 Jun 2022 12:07:33 +0000
-Message-ID: <177375.c1153833852@nixpkgs.nixlore.dev>
-In-Reply-To: <177375@nixpkgs.nixlore.dev>
-References: <177375@nixpkgs.nixlore.dev>
+Subject: tailscaled: running out of file descriptors on NixOS
+Date: Mon, 13 Jun 2022 12:14:09 +0000
+Message-ID: <177511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177375#issuecomment-1153833852
-X-GitHub-Login: WhyNotHugo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177511
+X-GitHub-Login: Sciencentistguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the meantime, I've figured out an alternative way to install plugins in which `wrapRc` _is not_ tampered as a side-effect:
+### Describe the bug
+`tailscaled` runs out of file descriptors on NixOS
 
-```nix
-{
-  description = "Hugo's neovim setup";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable `services.tailscale` and use its DNS
+2. wait
+3. massive packet loss
+4. logs show "too many open files"
 
-  inputs.flake-utils.url = "github:numtide/flake-utils";
+### Expected behavior
+It to not do that
 
-  outputs = { self, nixpkgs, flake-utils }:
-    flake-utils.lib.eachDefaultSystem
-      (system:
-        let
-          pkgs = import nixpkgs { inherit system; };
-          # Add all these things to path when this flake runs:
-          paths = pkgs.lib.makeBinPath [
-            pkgs.neovim
+### Screenshots
+https://gist.github.com/Sciencentistguy/06c72ff062de88f07f2b0e13e8e341c7
 
-            pkgs.clang
-            pkgs.docker-ls
-            pkgs.gopls
-            # ...
-          ];
+### Additional context
+https://github.com/Sciencentistguy/nixfiles/tree/a3c706bbfc0d775bccf15716f37062e8c385e811
 
-          # List of plugins
-          pluginList = with pkgs.vimPlugins; [
-            nvim-cmp
-            cmp-buffer
-            cmp-emoji
-            # ...
-            which-key-nvim
-          ];
+### Notify maintainers
+@danderson 
+@martinbaillie 
+@twitchyliquid64 
 
-          # Build a derivation which contains all plugins.
-          # This path is later added to $XDG_DATA_DIRS so neovim loads them all.
-          plugins = with pkgs.vimPlugins; (
-            pkgs.stdenv.mkDerivation
-              {
-                name = "hugos-neovim-plugins";
-                buildCommand = ''
-                  mkdir -p $out/nvim/site/pack/plugins/start/
-                  ${pkgs.lib.concatMapStringsSep "\n" (path: "ln -s ${path} $out/nvim/site/pack/plugins/start/")  pluginList }
-                '';
-              }
-          );
-        in
-        {
-          # The default package exposed by this flake is just a tiny
-          # wrapper around neovim:
-          defaultPackage = pkgs.writeShellScriptBin "v" ''
-            export PATH=${paths}:$PATH
-            export XDG_DATA_DIRS=${plugins.outPath}:$XDG_DATA_DIRS
-            nvim "$@"
-          '';
-        }
-      );
-}
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.43, NixOS, 22.11 (Raccoon), 22.11.20220610.7b3e907`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.9.1`
+ - channels(root): `""`
+ - nixpkgs: `/etc/nix/path/nixpkgs`
+
 ```
 
-The plugins merely need to be placed in a `XXX/nvim/site/pack/plugins/start/`, and then `XXX` needs to be added to `XDG_DATA_DIRS`.
-
-There is no need to override the configuration file at all.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/177511
