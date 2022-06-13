@@ -1,17 +1,24 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "sayanarijit" <sayanarijit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] apple_sdk_11_0: make available for use on x86_64-darwin
-Date: Mon, 13 Jun 2022 09:41:11 +0000
-Message-ID: <176661.c1153701817@nixpkgs.nixlore.dev>
-In-Reply-To: <176661@nixpkgs.nixlore.dev>
-References: <176661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xplr: 0.18.0 -> 0.19.0
+Date: Mon, 13 Jun 2022 10:18:09 +0000
+Message-ID: <176896.c1153737388@nixpkgs.nixlore.dev>
+In-Reply-To: <176896@nixpkgs.nixlore.dev>
+References: <176896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176661#issuecomment-1153701817
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176896#issuecomment-1153737388
+X-GitHub-Login: sayanarijit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@reckenrode, does the new build command have a similar option to `--check`? That should normally rebuild rather than substitute even if it's already in the store.
+Result of `nixpkgs-review pr 176896` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Those errors don't look good though, it seems that stdenv doesn't even build on master?
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  1 package built:
+
+- xplr
