@@ -1,38 +1,37 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] talloc: fix build with libxcrypt
-Date: Mon, 13 Jun 2022 18:35:42 +0000
-Message-ID: <177556.patch.5b572c53779e@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] vsftpd: fix build with libxcrypt
+Date: Mon, 13 Jun 2022 18:35:43 +0000
+Message-ID: <177556.patch.52f2785e67a2@nixpkgs.nixlore.dev>
 In-Reply-To: <177556@nixpkgs.nixlore.dev>
 References: <177556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/5b572c53779e03b51c4ecebd94a4592d8e765566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/52f2785e67a289486a43081c41934c4510bdd47a
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/talloc/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/servers/ftp/vsftpd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/talloc/default.nix b/pkgs/development/libraries/talloc/default.nix
-index cb7af61a63ed..fb52f75f8c10 100644
---- a/pkgs/development/libraries/talloc/default.nix
-+++ b/pkgs/development/libraries/talloc/default.nix
-@@ -4,6 +4,7 @@
- , pkg-config
- , readline
- , libxslt
-+, libxcrypt
- , docbook-xsl-nons
- , docbook_xml_dtd_42
- , fixDarwinDylibNames
-@@ -33,6 +34,7 @@ stdenv.mkDerivation rec {
-     python3
-     readline
-     libxslt
-+    libxcrypt
-   ];
+diff --git a/pkgs/servers/ftp/vsftpd/default.nix b/pkgs/servers/ftp/vsftpd/default.nix
+index 3a3517f4f230..601d14d342a1 100644
+--- a/pkgs/servers/ftp/vsftpd/default.nix
++++ b/pkgs/servers/ftp/vsftpd/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, libcap, libseccomp, openssl, pam, nixosTests }:
++{ lib, stdenv, fetchurl, libcap, libseccomp, openssl, pam, libxcrypt, nixosTests }:
  
-   wafPath = "buildtools/bin/waf";
+ stdenv.mkDerivation rec {
+   pname = "vsftpd";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-JrYCrkVLC6bZnvRKCba54N+n9nIoEGc23x8njHC8kdM=";
+   };
+ 
+-  buildInputs = [ libcap openssl libseccomp pam ];
++  buildInputs = [ libcap openssl libseccomp pam libxcrypt ];
+ 
+   patches = [ ./CVE-2015-1419.patch ];
+ 
