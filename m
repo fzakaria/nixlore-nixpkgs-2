@@ -1,37 +1,38 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] vsftpd: fix build with libxcrypt
-Date: Mon, 13 Jun 2022 18:35:43 +0000
-Message-ID: <177556.patch.52f2785e67a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] opensmtpd: fix build with libxcrypt
+Date: Mon, 13 Jun 2022 18:35:44 +0000
+Message-ID: <177556.patch.c1da1990ee06@nixpkgs.nixlore.dev>
 In-Reply-To: <177556@nixpkgs.nixlore.dev>
 References: <177556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/52f2785e67a289486a43081c41934c4510bdd47a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/c1da1990ee0631b77f88fa60be293eee21ddf297
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/ftp/vsftpd/default.nix | 4 ++--
+ pkgs/servers/mail/opensmtpd/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/ftp/vsftpd/default.nix b/pkgs/servers/ftp/vsftpd/default.nix
-index 3a3517f4f230..601d14d342a1 100644
---- a/pkgs/servers/ftp/vsftpd/default.nix
-+++ b/pkgs/servers/ftp/vsftpd/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, libcap, libseccomp, openssl, pam, nixosTests }:
-+{ lib, stdenv, fetchurl, libcap, libseccomp, openssl, pam, libxcrypt, nixosTests }:
+diff --git a/pkgs/servers/mail/opensmtpd/default.nix b/pkgs/servers/mail/opensmtpd/default.nix
+index 5f36b139781b..3bac9e0c6ef6 100644
+--- a/pkgs/servers/mail/opensmtpd/default.nix
++++ b/pkgs/servers/mail/opensmtpd/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, autoconf, automake, libtool, bison
+-, libasr, libevent, zlib, libressl, db, pam, nixosTests
++, libasr, libevent, zlib, libressl, db, pam, libxcrypt, nixosTests
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "vsftpd";
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-JrYCrkVLC6bZnvRKCba54N+n9nIoEGc23x8njHC8kdM=";
-   };
+@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
+   version = "6.8.0p2";
  
--  buildInputs = [ libcap openssl libseccomp pam ];
-+  buildInputs = [ libcap openssl libseccomp pam libxcrypt ];
+   nativeBuildInputs = [ autoconf automake libtool bison ];
+-  buildInputs = [ libasr libevent zlib libressl db pam ];
++  buildInputs = [ libasr libevent zlib libressl db pam libxcrypt ];
  
-   patches = [ ./CVE-2015-1419.patch ];
- 
+   src = fetchurl {
+     url = "https://www.opensmtpd.org/archives/${pname}-${version}.tar.gz";
