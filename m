@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] direnv: 2.31.0 -> 2.32.0
-Date: Mon, 13 Jun 2022 21:56:44 +0000
-Message-ID: <177492.merged.1655157404@nixpkgs.nixlore.dev>
-In-Reply-To: <177492@nixpkgs.nixlore.dev>
-References: <177492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.xf86videoxgi: pull upstream fix for -fno-common toolchains
+Date: Mon, 13 Jun 2022 21:58:02 +0000
+Message-ID: <177101.merged.1655157482@nixpkgs.nixlore.dev>
+In-Reply-To: <177101@nixpkgs.nixlore.dev>
+References: <177101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177492
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177101
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99647e7a12b870c97303d437898cd33562183b7c.
+Merged into master as 5179c4078bee6e4af142895974fd97e867f0f92a.
