@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] strawberry: 1.0.3 -> 1.0.4
-Date: Mon, 13 Jun 2022 02:54:55 +0000
-Message-ID: <177431.merged.1655088895@nixpkgs.nixlore.dev>
-In-Reply-To: <177431@nixpkgs.nixlore.dev>
-References: <177431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logrotate: do not add mail if 'mail = false' is specified
+Date: Mon, 13 Jun 2022 02:59:43 +0000
+Message-ID: <177106.c1153408658@nixpkgs.nixlore.dev>
+In-Reply-To: <177106@nixpkgs.nixlore.dev>
+References: <177106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177431
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177106#issuecomment-1153408658
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as a6879b20ec23566d33968cb00002861f9b9719f6.
+I hadn't noticed tests failed: n.mail is not necessarily a bool (it'll often be a string in practice, the destination mail address) so adjusted the fold to work with strings.
