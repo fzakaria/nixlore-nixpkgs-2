@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mailman-web does not build on 22.05 and unstable
-Date: Mon, 13 Jun 2022 05:24:00 +0000
-Message-ID: <177470.c1153486162@nixpkgs.nixlore.dev>
-In-Reply-To: <177470@nixpkgs.nixlore.dev>
-References: <177470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] certstrap: use buildGoModule
+Date: Mon, 13 Jun 2022 05:27:30 +0000
+Message-ID: <177407.rc895337541@nixpkgs.nixlore.dev>
+In-Reply-To: <177407.rc895187040@nixpkgs.nixlore.dev>
+References: <177407@nixpkgs.nixlore.dev> <177407.rc895187040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177470#issuecomment-1153486162
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177407#discussion_r895337541
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the report, starting a bisect.
+> diff --git a/pkgs/tools/security/certstrap/default.nix b/pkgs/tools/security/certstrap/default.nix
+> @@ -1,21 +1,33 @@
+> [...]
+>      owner = "square";
+>      repo = "certstrap";
+>      rev = "v${version}";
+> -    sha256 = "1ymchnn7c9g3pq7rw4lrwsd6z3wfjx90g7qgrw6r5hssl77mnscj";
+> +    sha256 = "sha256-kmlbz6Faw5INzw+fB1KXjo9vmuaZEp4PvuMldqyFrPo=";
+>    };
+>  
+> +  vendorSha256 = null;
+
+Ah, interesting, didn't know that
