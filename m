@@ -1,16 +1,15 @@
-From: "mehmooda" <mehmooda@users.noreply.github.com>
+From: "malbarbo" <malbarbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: cargo: Use rustc and cargo built on Build for cross-compiling
-Date: Mon, 13 Jun 2022 10:52:41 +0000
-Message-ID: <176694.c1153768447@nixpkgs.nixlore.dev>
-In-Reply-To: <176694@nixpkgs.nixlore.dev>
-References: <176694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mu-editor: start at 1.1.0-alpha.2
+Date: Mon, 13 Jun 2022 10:54:34 +0000
+Message-ID: <177034.c1153770085@nixpkgs.nixlore.dev>
+In-Reply-To: <177034@nixpkgs.nixlore.dev>
+References: <177034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176694#issuecomment-1153768447
-X-GitHub-Login: mehmooda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177034#issuecomment-1153770085
+X-GitHub-Login: malbarbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is ready now.
-I'll queue up a clean up to staging for the if else null into a lib.optionalString after this and master gets merged into staging.
+The upstream are working on the issue, so I think in the future we can try to upgrade to a new version. Also, there are previous attempts to package the mu editor but none are completed. This package can serve some users willing to use mu editor in nixos ans be the base for future upgrades.
