@@ -1,37 +1,96 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "marksisson" <marksisson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] tengine: fix build with libxcrypt
-Date: Mon, 13 Jun 2022 18:36:00 +0000
-Message-ID: <177556.patch.167544c2df5c@nixpkgs.nixlore.dev>
-In-Reply-To: <177556@nixpkgs.nixlore.dev>
-References: <177556@nixpkgs.nixlore.dev>
+Subject: on Darwin build machine, cross compiling to iOS simulator host fails with infinite recursion
+Date: Mon, 13 Jun 2022 18:40:18 +0000
+Message-ID: <177557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/167544c2df5c76d84819d8421f823be886691ff2
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177557
+X-GitHub-Login: marksisson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/tengine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. On Darwin build machine
+2. nix build "nixpkgs#pkgsCross.iphone64-simulator.hello" --show-trace
 
-diff --git a/pkgs/servers/http/tengine/default.nix b/pkgs/servers/http/tengine/default.nix
-index d7c8ea226feb..d464f7aa3e5f 100644
---- a/pkgs/servers/http/tengine/default.nix
-+++ b/pkgs/servers/http/tengine/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, openssl, zlib, pcre, libxml2, libxslt
-+{ lib, stdenv, fetchFromGitHub, openssl, zlib, pcre, libxcrypt, libxml2, libxslt
- , substituteAll, gd, geoip, gperftools, jemalloc, nixosTests
- , withDebug ? false
- , withMail ? false
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   buildInputs =
--    [ openssl zlib pcre libxml2 libxslt gd geoip gperftools jemalloc ]
-+    [ openssl zlib pcre libxcrypt libxml2 libxslt gd geoip gperftools jemalloc ]
-     ++ concatMap (mod: mod.inputs or []) modules;
- 
-   patches = singleton (substituteAll {
+### Build log
+```
+error: infinite recursion encountered
+
+       at /nix/store/i7zyzkinh6vi3h4xbjq67qwf8974z0yi-source/pkgs/stdenv/generic/make-derivation.nix:295:14:
+
+          294|       args = attrs.args or ["-e" (attrs.builder or ./default-builder.sh)];
+          295|       inherit stdenv;
+             |              ^
+          296|
+
+       … while evaluating the attribute 'stdenv' of the derivation 'MacOS_SDK-x86_64-apple-ios-10.12'
+
+       at /nix/store/i7zyzkinh6vi3h4xbjq67qwf8974z0yi-source/pkgs/stdenv/generic/make-derivation.nix:270:7:
+
+          269|     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+          270|       name =
+             |       ^
+          271|         let
+
+       … while evaluating the attribute 'disallowedRequisites' of the derivation 'apple-framework-CoreFoundation-x86_64-apple-ios'
+
+       at /nix/store/i7zyzkinh6vi3h4xbjq67qwf8974z0yi-source/pkgs/stdenv/generic/make-derivation.nix:270:7:
+
+          269|     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+          270|       name =
+             |       ^
+          271|         let
+
+       … while evaluating the attribute 'defaultBuildInputs' of the derivation 'stdenv-darwin'
+
+       at /nix/store/i7zyzkinh6vi3h4xbjq67qwf8974z0yi-source/pkgs/stdenv/generic/default.nix:99:14:
+
+           98|     // {
+           99|       inherit name;
+             |              ^
+          100|
+
+       … while evaluating the attribute 'stdenv' of the derivation 'hello-x86_64-apple-ios-2.12'
+
+       at /nix/store/i7zyzkinh6vi3h4xbjq67qwf8974z0yi-source/pkgs/stdenv/generic/make-derivation.nix:270:7:
+
+          269|     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+          270|       name =
+             |       ^
+          271|         let
+```
+
+### Additional context
+On macOS trying to build binary for iOS simulator
+
+### Notify maintainers
+@matthewbauer @Ericson2314 @sternenseemann 
+
+### Metadata
+```console
+[user@system:~]$ nix flake metadata nixpkgs
+Resolved URL:  github:NixOS/nixpkgs/nixpkgs-unstable
+Locked URL:    github:NixOS/nixpkgs/e1a1cfb56504d1b82a3953bfb0632b37a1ca8d30
+Description:   A collection of packages for the Nix package manager
+Path:          /nix/store/i7zyzkinh6vi3h4xbjq67qwf8974z0yi-source
+Revision:      e1a1cfb56504d1b82a3953bfb0632b37a1ca8d30
+Last modified: 2022-06-13 07:12:14
+
+[user@system:~]$ export NIX_PATH="nixpkgs=/nix/store/i7zyzkinh6vi3h4xbjq67qwf8974z0yi-source"
+
+[user@system:~]$ nix-info -m
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 22.0.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(marksisson): `""`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/i7zyzkinh6vi3h4xbjq67qwf8974z0yi-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/177557
