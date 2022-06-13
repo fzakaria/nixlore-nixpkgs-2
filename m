@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.wand: run tests
-Date: Sun, 12 Jun 2022 23:13:26 +0000
-Message-ID: <175677.c1153318163@nixpkgs.nixlore.dev>
-In-Reply-To: <175677@nixpkgs.nixlore.dev>
-References: <175677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.bite-parser: 0.1.1 -> 0.1.2
+Date: Mon, 13 Jun 2022 04:51:05 +0000
+Message-ID: <175726.closed.1655095865@nixpkgs.nixlore.dev>
+In-Reply-To: <175726@nixpkgs.nixlore.dev>
+References: <175726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175677#issuecomment-1153318163
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175726
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @pborzenkov
+Closed without merging.
