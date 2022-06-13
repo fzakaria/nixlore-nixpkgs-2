@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add a few additional nvim plugins
-Date: Mon, 13 Jun 2022 17:01:11 +0000
-Message-ID: <177514.c1154164778@nixpkgs.nixlore.dev>
-In-Reply-To: <177514@nixpkgs.nixlore.dev>
-References: <177514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.lvmrun: mark as broken
+Date: Mon, 13 Jun 2022 17:01:20 +0000
+Message-ID: <177276.c1154164932@nixpkgs.nixlore.dev>
+In-Reply-To: <177276@nixpkgs.nixlore.dev>
+References: <177276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177514#issuecomment-1154164778
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177276#issuecomment-1154164932
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ytou are supposed to launch `update.py --add` to get one commit per plugin formatted as `vimPlugins.catppuccin-vim: init at 2022-06-06 `. I've merged anyway.
+@trofi Thanks!  Could you rebase on the `haskell-updates` branch?
