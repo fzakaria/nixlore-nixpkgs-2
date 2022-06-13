@@ -1,45 +1,77 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_liblouis:_3.21.0_=E2=86=92_3.22.0?=
-Date: Mon, 13 Jun 2022 21:50:16 +0000
-Message-ID: <177570@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_liblouis:_3.21.0_=E2=86=92_3.22.0?=
+Date: Mon, 13 Jun 2022 21:50:17 +0000
+Message-ID: <177570.patch.0631bf9509f1@nixpkgs.nixlore.dev>
+In-Reply-To: <177570@nixpkgs.nixlore.dev>
+References: <177570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177570/commits/0631bf9509f1afcf02edba3ef51326093229ee23
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 http://liblouis.org/liblouis/2022/06/07/liblouis-release-3.22.0.html
 
 CVE-2022-26981
 
 Also correct license.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177570
-base-commit: 0d27868e91f821111be5cacfdc3166e932cfd429
+ .../libraries/liblouis/default.nix            | 22 +++++++------------
+ 1 file changed, 8 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/libraries/liblouis/default.nix b/pkgs/development/libraries/liblouis/default.nix
+index 6f630eedf5b9..32e58c9be0b2 100644
+--- a/pkgs/development/libraries/liblouis/default.nix
++++ b/pkgs/development/libraries/liblouis/default.nix
+@@ -1,7 +1,6 @@
+ { fetchFromGitHub
+ , lib
+ , stdenv
+-, fetchpatch
+ , autoreconfHook
+ , pkg-config
+ , gettext
+@@ -14,25 +13,17 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "liblouis";
+-  version = "3.21.0";
++  version = "3.22.0";
++
++  outputs = [ "out" "dev" "man" "info" "doc" ];
+ 
+   src = fetchFromGitHub {
+     owner = "liblouis";
+     repo = "liblouis";
+     rev = "v${version}";
+-    sha256 = "sha256-Hfn0dfXihtUfO3R+qJaetrPwupcIwblvi1DQdHCF1s8=";
++    sha256 = "sha256-EI/uaHXe0NlqdEw764q0SjerThYEVLRogUlmrsZwXnY=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "parenthesize-memcpy-calls-clang.patch";
+-      url = "https://github.com/liblouis/liblouis/commit/528f38938e9f539a251d9de92ad1c1b90401c4d0.patch";
+-      sha256 = "0hlhqsvd5wflg70bd7bmssnchk8znzbr93in0zpspzbyap6xz112";
+-    })
+-  ];
+-
+-  outputs = [ "out" "dev" "man" "info" "doc" ];
+-
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config
+@@ -71,7 +62,10 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Open-source braille translator and back-translator";
+     homepage = "http://liblouis.org/";
+-    license = licenses.lgpl21;
++    license = with licenses; [
++      lgpl21Plus # library
++      gpl3Plus # tools
++    ];
+     maintainers = with maintainers; [ jtojnar ];
+     platforms = platforms.unix;
+   };
