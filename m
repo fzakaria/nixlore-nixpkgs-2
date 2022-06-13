@@ -1,47 +1,30 @@
-From: "PlumpMath" <PlumpMath@users.noreply.github.com>
+From: "whentze" <whentze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/33] nbb: init at 0.5.103
-Date: Mon, 13 Jun 2022 13:44:03 +0000
-Message-ID: <173452.c1153933999@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jun 2022 15:22:37 +0000
+Message-ID: <173452.c1154060577@nixpkgs.nixlore.dev>
 In-Reply-To: <173452@nixpkgs.nixlore.dev>
 References: <173452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173452#issuecomment-1153933999
-X-GitHub-Login: PlumpMath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173452#issuecomment-1154060577
+X-GitHub-Login: whentze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @PlumpMath Thanks for your effort to add nbb to nixpkgs.
-> 
-> Since nbb is distributed as an npm package, I'd go with a pragmatic approach and just add the npm package to the list node packages in nix. If you are not familiar with it, here are the docs: https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/javascript.section.md#adding-and-updating-javascript-packages-in-nixpkgs
-> 
-> I tried that, and I was able to run the nbb repl.
-> 
-> The main issue I see with building it from source is that Clojure is not well supported in nixpkgs. There are some efforts to improve the situation, like [clj2nix](https://github.com/hlolli/clj2nix), [clojure-nix-locker](https://github.com/bevuta/clojure-nix-locker) or [clj-nix](https://github.com/jlesquembre/clj-nix) (I'm the author of the last one), but none of those are on nixpkgs yet. I'd go with the node package for now, and if in the future one of those gets into nixpkgs, we could consider trying to build nbb from the source.
+@PlumpMath
 
-A few years ago, when I was learning nixos for first time.
-After learning how to install nodejs package for the first time with the link you mentioned.
-Then I moved to node2nix right away.
-I didn't think of that. good hint thanks.
+No problem, my description wasn't very clear. Here's my view:
 
-Before going to bed this morning, I took setup of clj-nix hello, and put everything in my config nix (flake nix-darwin & nixos & wsl nixos). It's very fast and good (thanks for making clj-nix, it's fantastic @jlesquembre ).
+Your current error ("Build Error building classpath. Failed to read artifact descriptor for org.clojure:clojure:jar") is caused by the nix sandbox. What happens there is the clojure dependency management library `tools.deps` tries to pull a dependency from maven.org. It fails, because the sandbox bans all network access.
+In the specific error you're seeing, the dependency it's trying to fetch is `clojure` itself.
+However, even if you fixed that, all the other clojure and Java dedendencies of `nbb` would fail to get fetched for the same reason.
 
-So I'm talking about
-I was thinking about you and clj-nix.
+There are ways to stop `tools.deps` from pulling dependencies from the network.
+When using `clj2nix` or `clj-nix`, the way is to prefetch all the dependencies into a `/nix/store` path and then give that classpath to clojure in your derivation whenever you run it.
+Your PR already does the first part (prefetch) but not the second part.
+That is, you call `bb release` without anything to tell it about this precomputed classpath.
+For regular `clojure` or `clj` invocations, the flag you need to pass is `-Scp ${someClasspath}`.
+I do not know how to do it for `bb`, but the documentation can help you here.
 
-borkdude did mention you.
-(I didn't know until this morning, until I asked the nbb question)
-
-anyway like think 
-Because when release bb If I wind up with as clj-nix to install bb and build nbb, Assume will the build succeed? 
-that's what I thought in the morning. That's just my imagination, but for clj-nix to evolve, I plan to experiment more with clj-nix anyway.
-.
-Anyway, I'm going to try it by installing the nodejs nbb package as mentioned above, and if it doesn't work, I'm going to experiment with this thread from time to time.
-
-I'm not good at English, so what you mentioned above is the current clojure error, right? @whentze (sandbox false right! Thanks)
-and
-Please understand even if it can be frustrating because I don't understand the words well.
-If there's anything else I've missed, please reply. I'll do it right away.
-
-good day. Thanks all.
+The issue I linked to (https://clojure.atlassian.net/browse/TDEPS-223) is not directly related to this, but it is the cause of another error that you might run into later due to the way you have written your `deps.edn`. Currently, if you have both a `:git/tag` and `:git/sha` in there, it will always go to the network to fetch the tag. The sandbox will also stop this. You can fix this by removing `:git/tag` and putting in a full-length `:git/sha` instead of an abbreviated one.
