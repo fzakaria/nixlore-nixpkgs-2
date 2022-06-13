@@ -1,135 +1,41 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/modules: Add attrArgName
-Date: Mon, 13 Jun 2022 22:25:47 +0000
-Message-ID: <177576.patch.d06f5fa5e4b5@nixpkgs.nixlore.dev>
-In-Reply-To: <177576@nixpkgs.nixlore.dev>
-References: <177576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/globalprotect: add settings option for service configuration
+Date: Mon, 13 Jun 2022 22:50:21 +0000
+Message-ID: <177577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177576/commits/d06f5fa5e4b579639531445daa68b4ef1ae0ad7a
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177577
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/modules.nix                               |  5 ++-
- lib/tests/modules.sh                          |  2 ++
- .../nested-extendModules-with-name.nix        | 33 +++++++++++++++++++
- lib/types.nix                                 |  5 +--
- 4 files changed, 42 insertions(+), 3 deletions(-)
- create mode 100644 lib/tests/modules/nested-extendModules-with-name.nix
+###### Description of changes
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index d8ae497fb2d8..b36f1bb57a56 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -113,6 +113,7 @@ rec {
-                   args ? {}
-                 , # This would be remove in the future, Prefer _module.check option instead.
-                   check ? true
-+                , attrArgName ? "name"
-                 }:
-     let
-       withWarnings = x:
-@@ -341,15 +342,17 @@ rec {
-         modules ? [],
-         specialArgs ? {},
-         prefix ? [],
-+        attrArgName ? "name",
-         }:
-           evalModules (evalModulesArgs // {
-             modules = regularModules ++ modules;
-             specialArgs = evalModulesArgs.specialArgs or {} // specialArgs;
-             prefix = extendArgs.prefix or evalModulesArgs.prefix or [];
-+            inherit attrArgName;
-           });
- 
-       type = lib.types.submoduleWith {
--        inherit modules specialArgs;
-+        inherit modules specialArgs attrArgName;
-       };
- 
-       result = withWarnings {
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index 36af32ca89da..8f58b53da51d 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -337,6 +337,8 @@ checkConfigOutput 'ok' config.freeformItems.foo.bar ./adhoc-freeformType-survive
- # because of an `extendModules` bug, issue 168767.
- checkConfigOutput '^1$' config.sub.specialisation.value ./extendModules-168767-imports.nix
- 
-+checkConfigOutput '^"foo=qux,bar=xyz"$' config.result ./nested-extendModules-with-name.nix
-+
- cat <<EOF
- ====== module tests ======
- $pass Pass
-diff --git a/lib/tests/modules/nested-extendModules-with-name.nix b/lib/tests/modules/nested-extendModules-with-name.nix
-new file mode 100644
-index 000000000000..2a7395804a4e
---- /dev/null
-+++ b/lib/tests/modules/nested-extendModules-with-name.nix
-@@ -0,0 +1,33 @@
-+{ config, extendModules, lib, ... }:
-+let
-+  inherit (lib) mkOption types;
-+  inherit (types) attrsOf submodule;
-+in
-+{
-+  options = {
-+    withKey = mkOption {
-+      type = attrsOf (
-+        submodule ({ name, ... }: {
-+          options.value = mkOption {
-+            type = attrsOf (
-+              (extendModules {
-+                attrArgName = name;
-+              }).type
-+            );
-+          };
-+        })
-+      );
-+    };
-+    res = mkOption {
-+      type = types.str;
-+    };
-+    result = mkOption {
-+      default = config.withKey.foo.value.qux.withKey.bar.value.xyz.res;
-+    };
-+  };
-+  config = {
-+    withKey.foo.value.qux.withKey.bar.value.xyz = { foo, bar, lib, config, ... }: {
-+      res = "foo=" + foo + ",bar=" + bar;
-+    };
-+  };
-+}
-diff --git a/lib/types.nix b/lib/types.nix
-index caaa6dccc6d4..8a60eb63f43a 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -570,6 +570,7 @@ rec {
-       { modules
-       , specialArgs ? {}
-       , shorthandOnlyDefinesConfig ? false
-+      , attrArgName ? "name"
-       , description ? null
-       }@attrs:
-       let
-@@ -599,7 +600,7 @@ rec {
-             # &gt; and &lt; wouldn't be encoded correctly so the encoded values
-             # would be used, and use of `<` and `>` would break the XML document.
-             # It shouldn't cause an issue since this is cosmetic for the manual.
--            _module.args.name = lib.mkOptionDefault "‹name›";
-+            _module.args.${attrArgName} = lib.mkOptionDefault "‹name›";
-           }] ++ modules;
-         };
- 
-@@ -616,7 +617,7 @@ rec {
-         check = x: isAttrs x || isFunction x || path.check x;
-         merge = loc: defs:
-           (base.extendModules {
--            modules = [ { _module.args.name = last loc; } ] ++ allModules defs;
-+            modules = [ { _module.args.${attrArgName} = last loc; } ] ++ allModules defs;
-             prefix = loc;
-           }).config;
-         emptyValue = { value = {}; };
+Removed patches that prevented the program from reading configuration from /etc/gpservice/gp.conf. Added `settings` option that writes configuration file to /etc/gpservice/gp.conf.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177577
+base-commit: 5f2eb57725ce3781e01046ed26ad922d13900402
