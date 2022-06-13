@@ -1,50 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.watchdog: 2.1.8 -> 2.1.9
-Date: Mon, 13 Jun 2022 01:27:34 +0000
-Message-ID: <177454.patch.7b9ea61082b2@nixpkgs.nixlore.dev>
-In-Reply-To: <177454@nixpkgs.nixlore.dev>
-References: <177454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coreutils: use SRI hash format, reformat the package, minor buildInputs changes
+Date: Mon, 13 Jun 2022 01:50:19 +0000
+Message-ID: <177349.rc895270823@nixpkgs.nixlore.dev>
+In-Reply-To: <177349.patch.312928f0bc5d@nixpkgs.nixlore.dev>
+References: <177349@nixpkgs.nixlore.dev> <177349.patch.312928f0bc5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177454/commits/7b9ea61082b258b3d3fda61c6a82ee2b1b8bcf59
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177349#discussion_r895270823
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gorakhargosh/watchdog/releases/tag/v2.1.9
----
- pkgs/development/python-modules/watchdog/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+> @@ -75,80 +84,89 @@ stdenv.mkDerivation (rec {
+> [...]
+>    # (http://article.gmane.org/gmane.comp.gnu.core-utils.bugs/19025),
+>    # Darwin (http://article.gmane.org/gmane.comp.gnu.core-utils.bugs/19351),
+>    # and {Open,Free}BSD.
+>    # With non-standard storeDir: https://github.com/NixOS/nix/issues/512
+>    # On aarch64+musl, test-init.sh fails due to a segfault in diff.
+> -  doCheck = stdenv.hostPlatform == stdenv.buildPlatform
+> +  doCheck = isCross
+>      && (stdenv.hostPlatform.libc == "glibc" || stdenv.hostPlatform.isMusl)
 
-diff --git a/pkgs/development/python-modules/watchdog/default.nix b/pkgs/development/python-modules/watchdog/default.nix
-index 177848497b81..d051cd286d4f 100644
---- a/pkgs/development/python-modules/watchdog/default.nix
-+++ b/pkgs/development/python-modules/watchdog/default.nix
-@@ -12,12 +12,12 @@
- 
- buildPythonPackage rec {
-   pname = "watchdog";
--  version = "2.1.8";
-+  version = "2.1.9";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-bQMUkSaGSr0ycV1OkmfSdUzt4lppBSkBOZNWrTvF7P8=";
-+    sha256 = "43ce20ebb36a51f21fa376f76d1d4692452b2527ccd601950d69ed36b9e21609";
-   };
- 
-   patches = lib.optionals (stdenv.isDarwin && !stdenv.isAarch64) [
-@@ -43,10 +43,7 @@ buildPythonPackage rec {
-       --replace "--cov-report=term-missing" ""
-   '';
- 
--  disabledTests = [
--    # probably failing because of an encoding related issue
--    "test_create_wrong_encoding"
--  ] ++ lib.optionals (stdenv.isDarwin && !stdenv.isAarch64) [
-+  disabledTests = lib.optionals (stdenv.isDarwin && !stdenv.isAarch64) [
-     "test_delete"
-   ];
- 
+@dasJ about this line: is there any difference between `stdenv.hostPlatform.isMusl` and `stdenv.hostPlatform.libc == "musl"`?
