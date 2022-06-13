@@ -1,40 +1,30 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] apparmor: fix build with libxcrypt
-Date: Mon, 13 Jun 2022 18:35:30 +0000
-Message-ID: <177556.patch.2c2fde951cd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] pam: enable libxcrypt by default
+Date: Mon, 13 Jun 2022 18:35:31 +0000
+Message-ID: <177556.patch.5df544acc2a3@nixpkgs.nixlore.dev>
 In-Reply-To: <177556@nixpkgs.nixlore.dev>
 References: <177556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/2c2fde951cd116908de11759ca0c21302751f6ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/5df544acc2a346064ac0186cb9c2485c0b331afd
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/apparmor/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/pam/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
-index 3fd787bce6bd..933b4e176f76 100644
---- a/pkgs/os-specific/linux/apparmor/default.nix
-+++ b/pkgs/os-specific/linux/apparmor/default.nix
-@@ -18,6 +18,7 @@
- , writeShellScript
- , closureInfo
- , runCommand
-+, libxcrypt
+diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
+index 72f91e89c745..22e7057e343f 100644
+--- a/pkgs/os-specific/linux/pam/default.nix
++++ b/pkgs/os-specific/linux/pam/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, buildPackages, fetchurl, flex, cracklib, db4, gettext, audit
+ , nixosTests
+-, withLibxcrypt ? false, libxcrypt
++, withLibxcrypt ? true, libxcrypt
  }:
  
- let
-@@ -93,7 +94,8 @@ let
-       perl
-     ] ++ lib.optional withPython python;
- 
--    buildInputs = lib.optional withPerl perl
-+    buildInputs = [ libxcrypt ]
-+      ++ lib.optional withPerl perl
-       ++ lib.optional withPython python;
- 
-     # required to build apparmor-parser
+ stdenv.mkDerivation rec {
