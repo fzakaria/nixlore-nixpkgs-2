@@ -1,33 +1,73 @@
-From: "yangqihuang" <yangqihuang@moonton.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libnfc: fix build on darwin
-Date: Mon, 13 Jun 2022 12:39:18 +0000
-Message-ID: <177512.patch.442481052a48@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libnfc: specify license
+Date: Mon, 13 Jun 2022 12:39:19 +0000
+Message-ID: <177512.patch.afb6182f9a3f@nixpkgs.nixlore.dev>
 In-Reply-To: <177512@nixpkgs.nixlore.dev>
 References: <177512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177512/commits/442481052a4819cdba2c7acce0f9e6ac45ae1475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177512/commits/afb6182f9a3f3b14eb63a250e4b6fb2f4ad7efd3
 X-GitHub-Login: hyqhyq3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- update description
+- update style
 ---
- pkgs/development/libraries/libnfc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/libnfc/default.nix | 34 +++++++++++++++----
+ 1 file changed, 27 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/libraries/libnfc/default.nix b/pkgs/development/libraries/libnfc/default.nix
-index 03a9c199a680..51125420af94 100644
+index 51125420af94..88bc909ea0e6 100644
 --- a/pkgs/development/libraries/libnfc/default.nix
 +++ b/pkgs/development/libraries/libnfc/default.nix
-@@ -15,9 +15,9 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libusb-compat-0_1 readline ];
+@@ -1,4 +1,11 @@
+-{ lib, stdenv, fetchFromGitHub, libusb-compat-0_1, readline, cmake, pkg-config }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, libusb-compat-0_1
++, readline
++, cmake
++, pkg-config
++}:
  
-   configureFlags = [ "sysconfdir=/etc" ];
-+  cmakeFlags = lib.optionals stdenv.isDarwin [ "-DLIBNFC_DRIVER_PN532_I2C=OFF" "-DLIBNFC_DRIVER_PN532_SPI=OFF" ];
+ stdenv.mkDerivation rec {
+   pname = "libnfc";
+@@ -11,16 +18,29 @@ stdenv.mkDerivation rec {
+     sha256 = "5gMv/HajPrUL/vkegEqHgN2d6Yzf01dTMrx4l34KMrQ=";
+   };
+ 
+-  nativeBuildInputs = [ cmake pkg-config ];
+-  buildInputs = [ libusb-compat-0_1 readline ];
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
+ 
+-  configureFlags = [ "sysconfdir=/etc" ];
+-  cmakeFlags = lib.optionals stdenv.isDarwin [ "-DLIBNFC_DRIVER_PN532_I2C=OFF" "-DLIBNFC_DRIVER_PN532_SPI=OFF" ];
++  buildInputs = [
++    libusb-compat-0_1
++    readline
++  ];
++
++  configureFlags = [
++    "sysconfdir=/etc"
++  ];
++
++  cmakeFlags = lib.optionals stdenv.isDarwin [
++    "-DLIBNFC_DRIVER_PN532_I2C=OFF"
++    "-DLIBNFC_DRIVER_PN532_SPI=OFF"
++  ];
  
    meta = with lib; {
--    broken = stdenv.isDarwin;
-     description = "Open source library libnfc for Near Field Communication";
-     license = licenses.gpl3;
+-    description = "Open source library libnfc for Near Field Communication";
+-    license = licenses.gpl3;
++    description = "Library for Near Field Communication (NFC)";
      homepage = "https://github.com/nfc-tools/libnfc";
++    license = licenses.lgpl3Plus;
+     maintainers = with maintainers; [ offline ];
+     platforms = platforms.unix;
+   };
