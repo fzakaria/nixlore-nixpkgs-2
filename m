@@ -1,56 +1,170 @@
-From: "ethindp" <ethindp@users.noreply.github.com>
+From: "Ethin Probst" <harlydavidsen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] gnatboot: 4.1 -> 11.2.0-4
-Date: Mon, 13 Jun 2022 23:00:31 +0000
-Message-ID: <177579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] gnatboot: update to 11.2.0-4
+Date: Mon, 13 Jun 2022 23:00:32 +0000
+Message-ID: <177579.patch.ce26f3fd7805@nixpkgs.nixlore.dev>
+In-Reply-To: <177579@nixpkgs.nixlore.dev>
+References: <177579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177579/commits/ce26f3fd7805841212cb8501b2b6f7cb8c9b83ce
 X-GitHub-Login: ethindp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR does a couple things:
-
-* All gnat builds now use the gnatboot package instead of a previous gnat version.
-* The "gnat" package has been changed to reference "gnat12".
-* The gnatboot package now uses prebuilt binaries provided by the [Alire project](https://github.com/alire-project/gnat-fsf-builds).
-
-Notes:
-
-1. GNAT 6 and 9 do not build successfully. Build failures will continue to occur; this should, however, be resolvable if someone really needs these old versions.
-2. As of now, the gnatboot package uses x86-64-specific binaries. No other architectures are supported. Cross-compilation is possible, but will need to be bootstrapped from an x86-64 system.
-3. The aforementioned repository does contain cross-compilers for other architectures; however, these are x86-64-specific, so it seemed redundant to include them, as we can simply reproduce them in nixpkgs automatically.
-
-Suggestions:
-
-Due to the continuing build failures with GCC versions before 10.x.x, I suggest that we simply remove GCC versions older than 10.x.x. In particular, removal of GNAT 6 and 9 is strongly encouraged, as it is very unlikely that anyone
-will actually need to use these very old versions of Gnat.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ethin Probst <harlydavidsen@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177579
-base-commit: 5f2eb57725ce3781e01046ed26ad922d13900402
+ .../compilers/gnatboot/default.nix            | 131 ++++++++++++------
+ 1 file changed, 91 insertions(+), 40 deletions(-)
+
+diff --git a/pkgs/development/compilers/gnatboot/default.nix b/pkgs/development/compilers/gnatboot/default.nix
+index a23398d2e19d..fc2aa740e47a 100644
+--- a/pkgs/development/compilers/gnatboot/default.nix
++++ b/pkgs/development/compilers/gnatboot/default.nix
+@@ -1,55 +1,106 @@
+-{ lib, stdenv, fetchurl }:
+-
+-if stdenv.hostPlatform != stdenv.targetPlatform
+-then builtins.throw "gnatboot can't cross-compile"
+-else
+-
+-stdenv.mkDerivation {
+-  pname = "gentoo-gnatboot";
+-  version = "4.1";
+-
+-  src = if stdenv.hostPlatform.system == "i686-linux" then
+-    fetchurl {
+-      url = "mirror://gentoo/distfiles/gnatboot-4.1-i386.tar.bz2";
+-      sha256 = "0665zk71598204bf521vw68i5y6ccqarq9fcxsqp7ccgycb4lysr";
+-    }
+-  else if stdenv.hostPlatform.system == "x86_64-linux" then
+-    fetchurl {
+-      url = "mirror://gentoo/distfiles/gnatboot-4.1-amd64.tar.bz2";
+-      sha256 = "1li4d52lmbnfs6llcshlbqyik2q2q4bvpir0f7n38nagp0h6j0d4";
+-    }
+-  else
+-    throw "Platform not supported";
+-
+-  dontStrip = 1;
++{ stdenv, lib, autoPatchelfHook, fetchzip, lzma, ncurses5, readline, gmp, mpfr
++, expat, libipt, zlib, dejagnu, sourceHighlight, python3, elfutils, guile, glibc
++}:
+ 
+-  installPhase = ''
+-    mkdir -p $out
+-    cp -R * $out
++stdenv.mkDerivation rec {
++  pname = "gnatboot";
++  version = "11.2.0-4";
++  src = fetchzip {
++    url =
++      "https://github.com/alire-project/GNAT-FSF-builds/releases/download/gnat-"
++      + version + "/gnat-x86_64-linux-" + version + ".tar.gz";
++    hash = "sha256-8fMBJp6igH+Md5jE4LMubDmC4GLt4A+bZG/Xcz2LAJQ=";
++  };
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    lzma
++    ncurses5
++    readline
++    gmp
++    mpfr
++    expat
++    libipt
++    zlib
++    dejagnu
++    sourceHighlight
++    python3
++    elfutils
++    guile
++    glibc
++  ];
++
++  propagatedNativeBuildInputs = [
++    autoPatchelfHook
++    lzma
++    ncurses5
++    readline
++    gmp
++    mpfr
++    expat
++    libipt
++    zlib
++    dejagnu
++    sourceHighlight
++    python3
++    elfutils
++    guile
++    glibc
++  ];
+ 
+-    set +e
+-    for a in $out/bin/* ; do
+-      patchelf --interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
+-        --set-rpath $(cat $NIX_CC/nix-support/orig-libc)/lib:$(cat $NIX_CC/nix-support/orig-cc)/lib64:$(cat $NIX_CC/nix-support/orig-cc)/lib $a
+-    done
+-    set -e
++  buildInputs = [
++    autoPatchelfHook
++    lzma
++    ncurses5
++    readline
++    gmp
++    mpfr
++    expat
++    libipt
++    zlib
++    dejagnu
++    sourceHighlight
++    python3
++    elfutils
++    guile
++    glibc
++  ];
+ 
+-    mv $out/bin/gnatgcc_2wrap $out/bin/gnatgcc
+-    ln -s $out/bin/gnatgcc $out/bin/gcc
++  propagatedBuildInputs = [
++    autoPatchelfHook
++    lzma
++    ncurses5
++    readline
++    gmp
++    mpfr
++    expat
++    libipt
++    zlib
++    dejagnu
++    sourceHighlight
++    python3
++    elfutils
++    guile
++    glibc
++  ];
++
++  installPhase = ''
++    mkdir -p $out
++    cp -var * $out/
+   '';
+ 
+   passthru = {
+-    langC = true; # TRICK for gcc-wrapper to wrap it
++    langC = true;
+     langCC = false;
+     langFortran = false;
+     langAda = true;
+   };
+ 
+   meta = with lib; {
+-    homepage = "https://gentoo.org";
+-    license = licenses.gpl3Plus;
+-    maintainers = [ maintainers.lucus16 ];
+-
++    description = "GNAT, the GNU Ada Translator";
++    homepage = "https://www.gnu.org/software/gnat";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ ethindp ];
+     platforms = platforms.linux;
+   };
+ }
