@@ -1,42 +1,31 @@
-From: "ylecornec" <ylecornec@users.noreply.github.com>
+From: "Yves-Stan Le Cornec" <yves.stan.lecornec@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Bazel runtime dependencies in PATH
-Date: Mon, 13 Jun 2022 11:26:54 +0000
-Message-ID: <177507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] bazel_4: wraps bazel to add default runtime dependencies to PATH
+Date: Mon, 13 Jun 2022 11:26:55 +0000
+Message-ID: <177507.patch.14dcb2c92930@nixpkgs.nixlore.dev>
+In-Reply-To: <177507@nixpkgs.nixlore.dev>
+References: <177507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177507/commits/14dcb2c929304b1c6d9c36ea38f3b0ad72750f4f
 X-GitHub-Login: ylecornec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-This PR adds a wrapper around Bazel to ensure tools from `defaultShellPath` are in the PATH, to make them available to repository rules and genrules.
-
-If the `which` tool is missing in particular, this can lead to misleading error messages as reproduced in [this comment](https://github.com/NixOS/nixpkgs/pull/146389#commitcomment-73865801) (since `which python` fails, bazel mistakenly reports that `python` is missing from the environment).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Bazel requires basic runtime dependencies in the PATH for repository rules and genrules. When `which` is missing in particular, it can lead to misleading error messages.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177507
-base-commit: f5389ce140f4525942161ce2c8f1d99912962764
+ pkgs/development/tools/build-managers/bazel/bazel_4/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
+index 56a4d5b3b5a0..3b492848fc15 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
+@@ -591,6 +591,7 @@ stdenv.mkDerivation rec {
+     # The binary _must_ exist with this naming if your project contains a .bazelversion
+     # file.
+     cp ./bazel_src/scripts/packages/bazel.sh $out/bin/bazel
++    wrapProgram $out/bin/bazel $wrapperfile --suffix PATH : ${defaultShellPath}
+     mv ./bazel_src/output/bazel $out/bin/bazel-${version}-${system}-${arch}
+ 
+     mkdir $out/share
