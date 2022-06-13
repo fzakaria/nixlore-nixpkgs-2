@@ -1,70 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] libxcrypt: use tarball src, prune dependencies
-Date: Mon, 13 Jun 2022 18:35:21 +0000
-Message-ID: <177556.patch.7c29dcb80b3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] perl: allow building without libcrypt
+Date: Mon, 13 Jun 2022 18:35:22 +0000
+Message-ID: <177556.patch.a369108233b0@nixpkgs.nixlore.dev>
 In-Reply-To: <177556@nixpkgs.nixlore.dev>
 References: <177556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/7c29dcb80b3efb13f1018a531d0c67d2de06c481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/a369108233b0494ccf77f7dd2bf797c8012b113a
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libxcrypt/default.nix           | 33 +++++++------------
- 1 file changed, 11 insertions(+), 22 deletions(-)
+ pkgs/development/interpreters/perl/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/libxcrypt/default.nix b/pkgs/development/libraries/libxcrypt/default.nix
-index eadf6f91e1e0..b3f98d685709 100644
---- a/pkgs/development/libraries/libxcrypt/default.nix
-+++ b/pkgs/development/libraries/libxcrypt/default.nix
-@@ -1,36 +1,25 @@
--{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool, pkg-config, perl, fetchpatch }:
-+{ lib, stdenv, fetchurl, perl }:
+diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
+index 79e2bf84a0cd..01122fd4cde6 100644
+--- a/pkgs/development/interpreters/perl/default.nix
++++ b/pkgs/development/interpreters/perl/default.nix
+@@ -1,6 +1,7 @@
+ { config, lib, stdenv, fetchurl, fetchFromGitHub, pkgs, buildPackages
+ , callPackage
+ , enableThreading ? true, coreutils, makeWrapper
++, enableCrypt ? true
+ , zlib
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "libxcrypt";
-   version = "4.4.28";
- 
--  src = fetchFromGitHub {
--    owner = "besser82";
--    repo = "libxcrypt";
--    rev = "v${version}";
--    sha256 = "sha256-Ohf+RCOXnoCxAFnXXV9e2TCqpfZziQl+FGJTGDSQTF0=";
-+  src = fetchurl {
-+    url = "https://github.com/besser82/libxcrypt/releases/download/v${version}/libxcrypt-${version}.tar.xz";
-+    sha256 = "sha256-npNoEfn60R28ozyhm9l8VcUus8oVkB8nreBGzHnmnoc=";
-   };
- 
--  patches = [
--    # Fix for tests on musl is being upstreamed:
--    # https://github.com/besser82/libxcrypt/pull/157
--    # Applied in all environments to prevent patchrot
--    (fetchpatch {
--      url = "https://github.com/besser82/libxcrypt/commit/a4228faa0b96986abc076125cf97d352a063d92f.patch";
--      sha256 = "sha256-iGNz8eer6OkA0yR74WisE6GbFTYyXKw7koXl/R7DhVE=";
--    })
-+  configureFlags = [
-+    "--enable-hashes=all"
-+    "--enable-obsolete-api=glibc"
-+    "--disable-failure-tokens"
-   ];
- 
--  preConfigure = ''
--    patchShebangs autogen.sh
--    ./autogen.sh
--  '';
--
--  configureFlags = [
--    "--disable-werror"
-+  nativeBuildInputs = [
-+    perl
-   ];
- 
--  nativeBuildInputs = [ autoconf automake libtool pkg-config perl ];
-+  enableParallelBuilding = true;
- 
-   doCheck = true;
- 
+@@ -82,6 +83,7 @@ let
+       ++ optionals ((builtins.match ''5\.[0-9]*[13579]\..+'' version) != null) [ "-Dusedevel" "-Uversiononly" ]
+       ++ optional stdenv.isSunOS "-Dcc=gcc"
+       ++ optional enableThreading "-Dusethreads"
++      ++ optional (!enableCrypt) "-A clear:d_crypt_r"
+       ++ optional stdenv.hostPlatform.isStatic "--all-static"
+       ++ optionals (!crossCompiling) [
+         "-Dprefix=${placeholder "out"}"
