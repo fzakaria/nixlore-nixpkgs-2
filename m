@@ -1,65 +1,70 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] glibc: make crypt support optional
-Date: Mon, 13 Jun 2022 18:35:20 +0000
-Message-ID: <177556.patch.ff30c899d8bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] libxcrypt: use tarball src, prune dependencies
+Date: Mon, 13 Jun 2022 18:35:21 +0000
+Message-ID: <177556.patch.7c29dcb80b3e@nixpkgs.nixlore.dev>
 In-Reply-To: <177556@nixpkgs.nixlore.dev>
 References: <177556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/ff30c899d8bd92d1a1c9f4d4e81455b04cb0868e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/7c29dcb80b3efb13f1018a531d0c67d2de06c481
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The libcrypt library is going to be replaced with libxcrypt in packages
-that require it.
 ---
- pkgs/development/libraries/glibc/common.nix  | 5 ++++-
- pkgs/development/libraries/glibc/default.nix | 3 ++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ .../libraries/libxcrypt/default.nix           | 33 +++++++------------
+ 1 file changed, 11 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index 6ed0a4d4da0f..83cde0774949 100644
---- a/pkgs/development/libraries/glibc/common.nix
-+++ b/pkgs/development/libraries/glibc/common.nix
-@@ -36,6 +36,7 @@
- , withLinuxHeaders ? false
- , profilingLibraries ? false
- , withGd ? false
-+, withLibcrypt ? false
- , meta
- , extraBuildInputs ? []
- , extraNativeBuildInputs ? []
-@@ -183,7 +184,9 @@ stdenv.mkDerivation ({
-       # To avoid linking with -lgcc_s (dynamic link)
-       # so the glibc does not depend on its compiler store path
-       "libc_cv_as_needed=no"
--    ] ++ lib.optional withGd "--with-gd";
-+    ]
-+    ++ lib.optional withGd "--with-gd"
-+    ++ lib.optional (!withLibcrypt) "--disable-crypt";
+diff --git a/pkgs/development/libraries/libxcrypt/default.nix b/pkgs/development/libraries/libxcrypt/default.nix
+index eadf6f91e1e0..b3f98d685709 100644
+--- a/pkgs/development/libraries/libxcrypt/default.nix
++++ b/pkgs/development/libraries/libxcrypt/default.nix
+@@ -1,36 +1,25 @@
+-{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool, pkg-config, perl, fetchpatch }:
++{ lib, stdenv, fetchurl, perl }:
  
-   makeFlags = [
-     "OBJCOPY=${stdenv.cc.targetPrefix}objcopy"
-diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
-index 728b97d2f5f4..8602498f01b9 100644
---- a/pkgs/development/libraries/glibc/default.nix
-+++ b/pkgs/development/libraries/glibc/default.nix
-@@ -2,6 +2,7 @@
- , withLinuxHeaders ? true
- , profilingLibraries ? false
- , withGd ? false
-+, withLibcrypt? false
- , buildPackages
- }:
+ stdenv.mkDerivation rec {
+   pname = "libxcrypt";
+   version = "4.4.28";
  
-@@ -16,7 +17,7 @@ in
- callPackage ./common.nix { inherit stdenv; } {
-     pname = "glibc" + lib.optionalString withGd "-gd";
+-  src = fetchFromGitHub {
+-    owner = "besser82";
+-    repo = "libxcrypt";
+-    rev = "v${version}";
+-    sha256 = "sha256-Ohf+RCOXnoCxAFnXXV9e2TCqpfZziQl+FGJTGDSQTF0=";
++  src = fetchurl {
++    url = "https://github.com/besser82/libxcrypt/releases/download/v${version}/libxcrypt-${version}.tar.xz";
++    sha256 = "sha256-npNoEfn60R28ozyhm9l8VcUus8oVkB8nreBGzHnmnoc=";
+   };
  
--    inherit withLinuxHeaders profilingLibraries withGd;
-+    inherit withLinuxHeaders profilingLibraries withGd withLibcrypt;
+-  patches = [
+-    # Fix for tests on musl is being upstreamed:
+-    # https://github.com/besser82/libxcrypt/pull/157
+-    # Applied in all environments to prevent patchrot
+-    (fetchpatch {
+-      url = "https://github.com/besser82/libxcrypt/commit/a4228faa0b96986abc076125cf97d352a063d92f.patch";
+-      sha256 = "sha256-iGNz8eer6OkA0yR74WisE6GbFTYyXKw7koXl/R7DhVE=";
+-    })
++  configureFlags = [
++    "--enable-hashes=all"
++    "--enable-obsolete-api=glibc"
++    "--disable-failure-tokens"
+   ];
  
-     # Note:
-     # Things you write here override, and do not add to,
+-  preConfigure = ''
+-    patchShebangs autogen.sh
+-    ./autogen.sh
+-  '';
+-
+-  configureFlags = [
+-    "--disable-werror"
++  nativeBuildInputs = [
++    perl
+   ];
+ 
+-  nativeBuildInputs = [ autoconf automake libtool pkg-config perl ];
++  enableParallelBuilding = true;
+ 
+   doCheck = true;
+ 
