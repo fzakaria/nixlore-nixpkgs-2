@@ -1,25 +1,15 @@
-From: "Yureien" <Yureien@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetch: init at 1.5.6
-Date: Mon, 13 Jun 2022 16:40:26 +0000
-Message-ID: <176819.rc895926389@nixpkgs.nixlore.dev>
-In-Reply-To: <176819.rc895899885@nixpkgs.nixlore.dev>
-References: <176819@nixpkgs.nixlore.dev> <176819.rc895899885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/stdenv/linux: add powerpc64 bootstrap files
+Date: Mon, 13 Jun 2022 19:16:44 +0000
+Message-ID: <177001.c1154332380@nixpkgs.nixlore.dev>
+In-Reply-To: <177001@nixpkgs.nixlore.dev>
+References: <177001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176819#discussion_r895926389
-X-GitHub-Login: Yureien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177001#issuecomment-1154332380
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/fastfetch/default.nix b/pkgs/tools/misc/fastfetch/default.nix
-> @@ -0,0 +1,23 @@
-> +{ cmake, fetchFromGitHub, lib, pkgconfig, stdenv }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "fastfetch";
-> +  version = "1.5.3";
-> +
-> +  nativeBuildInputs = [ cmake pkgconfig ];
-
-Done
+Until these are uploaded to tarballs.nixos.org, please use working URLs for ease of testing/verification. Then once we get someone to do the upload, we can change the URLs to point to tarballs.nixos.org and verify that the hashes are the same before merging.
