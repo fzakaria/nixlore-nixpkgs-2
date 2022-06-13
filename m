@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.myst-parser: init at 0.18.0
-Date: Mon, 13 Jun 2022 21:27:43 +0000
-Message-ID: <177029.merged.1655155663@nixpkgs.nixlore.dev>
-In-Reply-To: <177029@nixpkgs.nixlore.dev>
-References: <177029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megaglest: pull upstream fix for -fno-common toolchains
+Date: Mon, 13 Jun 2022 21:53:41 +0000
+Message-ID: <176938.c1154476607@nixpkgs.nixlore.dev>
+In-Reply-To: <176938@nixpkgs.nixlore.dev>
+References: <176938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177029
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176938#issuecomment-1154476607
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbf3af529403d8f387e34f21ad49a60103de2517.
+Result of `nixpkgs-review pr 176938` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- megaglest
