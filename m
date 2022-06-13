@@ -1,65 +1,32 @@
-From: "Kevin Cox" <kevincox@kevincox.ca>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] watchlog: init at 1.152.0
-Date: Mon, 13 Jun 2022 16:46:29 +0000
-Message-ID: <177543.patch.41d033fc50f5@nixpkgs.nixlore.dev>
-In-Reply-To: <177543@nixpkgs.nixlore.dev>
-References: <177543@nixpkgs.nixlore.dev>
+Subject: Re: mailman-web does not build on 22.05 and unstable
+Date: Mon, 13 Jun 2022 16:51:10 +0000
+Message-ID: <177470.c1154155969@nixpkgs.nixlore.dev>
+In-Reply-To: <177470@nixpkgs.nixlore.dev>
+References: <177470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177543/commits/41d033fc50f59caeb58f1facdf5cd6ddb3947e48
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177470#issuecomment-1154155969
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/watchlog/default.nix | 26 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/tools/misc/watchlog/default.nix
+Oof:
+```
+761ecd1061f27c429bd06b11e16f85d2b0db8a6e is the first bad commit
+commit 761ecd1061f27c429bd06b11e16f85d2b0db8a6e
+Author: Martin Weinelt <hexa@darmstadt.ccc.de>
+Date:   Sun May 22 15:42:31 2022 +0200
 
-diff --git a/pkgs/tools/misc/watchlog/default.nix b/pkgs/tools/misc/watchlog/default.nix
-new file mode 100644
-index 000000000000..1cc323ca4577
---- /dev/null
-+++ b/pkgs/tools/misc/watchlog/default.nix
-@@ -0,0 +1,26 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitLab,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "watchlog";
-+  version = "1.152.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "kevincox";
-+    repo = "watchlog";
-+    rev = "v${version}";
-+    sha256 = "sha256-m0sqLi5qxQKfdFtHxo0DX4bV6lUNZP1JWt8NAfY+F5A=";
-+  };
-+
-+  cargoSha256 = "sha256-uIaGIHBB/ntGyBZL45E61E9fELR8UGRieb/fJQsB5NE=";
-+
-+  meta = {
-+    description = "Easier monitoring of live logs";
-+    homepage = "https://gitlab.com/kevincox/watchlog";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ kevincox ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5d53db14aa9d..2b3575040922 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11425,6 +11425,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) CoreServices Foundation;
-   };
- 
-+  watchlog = callPackage ../tools/misc/watchlog { };
-+
-   watchman = callPackage ../development/tools/watchman {
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
-     autoconf = buildPackages.autoconf269;
+    python39: 3.9.12 -> 3.9.13
+
+    https://www.python.org/downloads/release/python-3913/
+    https://blog.python.org/2022/05/python-3913-is-now-available.html
+
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+
+```
+That's going to be fun :D
