@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] various cross and gobject-introspection fixes
-Date: Mon, 13 Jun 2022 18:58:36 +0000
-Message-ID: <177538.rc896039444@nixpkgs.nixlore.dev>
-In-Reply-To: <177538.patch.20642e2ab0c2@nixpkgs.nixlore.dev>
-References: <177538@nixpkgs.nixlore.dev> <177538.patch.20642e2ab0c2@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jun 2022 19:00:11 +0000
+Message-ID: <177538.rc896040637@nixpkgs.nixlore.dev>
+In-Reply-To: <177538.rc896039444@nixpkgs.nixlore.dev>
+References: <177538@nixpkgs.nixlore.dev> <177538.rc896039444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177538#discussion_r896039444
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177538#discussion_r896040637
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  buildInputs = [ gobject-introspection ];
 
-Why add this to `buildInputs`? It should not be a runtime dependency.
+libgirepository can be used at runtime, right?
