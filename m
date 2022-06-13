@@ -1,22 +1,44 @@
-From: "samsky72" <samsky72@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add nvngx.dll and _nvngx.dll to Nvidia proprietary driver package
-Date: Mon, 13 Jun 2022 15:30:51 +0000
-Message-ID: <177533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mitmproxy2swagger: init at 0.6.0
+Date: Mon, 13 Jun 2022 15:35:29 +0000
+Message-ID: <177534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177533
-X-GitHub-Login: samsky72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177534
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, may be wrong packaging request, but is it possible to add nvngx.dll  and _nvngx.dll to proprietary Nvidia driver installation? These dll's is provided by Nvidia  in NVIDIA Linux Driver package for wine support.
-These dll's required to enable Nvidia DLSS technology, without it Proton ignore DLSS (i.e DLSS settings just grey).
+###### Description of changes
+Tool to automagically reverse-engineer REST APIs
 
-Please find related discussion on SteamOS gitlab.
-https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/issues/71
+https://github.com/alufers/mitmproxy2swagger
 
-Just in case, on arch based systems these dlls located by /usr/lib/nvidia/wine/
+Related to https://github.com/NixOS/nixpkgs/issues/81418
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/177533
+GitHub: https://github.com/NixOS/nixpkgs/pull/177534
+base-commit: 13f08d71ceff5101321e0291854495a1ec153a5e
