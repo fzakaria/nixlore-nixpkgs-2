@@ -1,23 +1,15 @@
-From: "Yureien" <Yureien@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetch: init at 1.5.6
-Date: Mon, 13 Jun 2022 13:55:55 +0000
-Message-ID: <176819.rc895747257@nixpkgs.nixlore.dev>
-In-Reply-To: <176819.rc895217944@nixpkgs.nixlore.dev>
-References: <176819@nixpkgs.nixlore.dev> <176819.rc895217944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] open-vm-tools: fix shared folders
+Date: Mon, 13 Jun 2022 14:36:35 +0000
+Message-ID: <177045.c1154004582@nixpkgs.nixlore.dev>
+In-Reply-To: <177045@nixpkgs.nixlore.dev>
+References: <177045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176819#discussion_r895747257
-X-GitHub-Login: Yureien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177045#issuecomment-1154004582
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/fastfetch/default.nix b/pkgs/tools/misc/fastfetch/default.nix
-> @@ -0,0 +1,23 @@
-> +{ cmake, fetchFromGitHub, lib, pkgconfig, stdenv }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "fastfetch";
-> +  version = "1.5.2";
-
-Done
+Now that the fix is in unstable can this be merged?
