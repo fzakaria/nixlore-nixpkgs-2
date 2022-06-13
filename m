@@ -1,19 +1,15 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] megaglest: pull upstream fix for -fno-common toolchains
-Date: Mon, 13 Jun 2022 21:53:41 +0000
-Message-ID: <176938.c1154476607@nixpkgs.nixlore.dev>
-In-Reply-To: <176938@nixpkgs.nixlore.dev>
-References: <176938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libseccomp: 2.5.3 -> 2.5.4
+Date: Mon, 13 Jun 2022 21:56:59 +0000
+Message-ID: <176972.merged.1655157419@nixpkgs.nixlore.dev>
+In-Reply-To: <176972@nixpkgs.nixlore.dev>
+References: <176972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176938#issuecomment-1154476607
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176972
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 176938` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- megaglest
+Merged into staging as 52e36bc559b7d48dece68ff5c6390bf8b1577721.
