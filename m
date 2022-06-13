@@ -1,43 +1,38 @@
-From: "Sergey Lukjanov" <me@slukjanov.name>
+From: "rgo3" <rgo3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-blackbox-exporter: 0.20.0 -> 0.21.0
-Date: Mon, 13 Jun 2022 16:15:45 +0000
-Message-ID: <177539.patch.2d9f9073a4a5@nixpkgs.nixlore.dev>
-In-Reply-To: <177539@nixpkgs.nixlore.dev>
-References: <177539@nixpkgs.nixlore.dev>
+Subject: docker-buildx does not display correct version information
+Date: Mon, 13 Jun 2022 16:16:18 +0000
+Message-ID: <177540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177539/commits/2d9f9073a4a549f8b934ad85a2606b3bb08c16a4
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177540
+X-GitHub-Login: rgo3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/blackbox-exporter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+When running `docker buildx version` the version displayed ist `0.0.0+unknown` because the correct version is not set at build-time via `ldflags`.
 
-diff --git a/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix b/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix
-index 430da1ea4d08..1e2f0a472d32 100644
---- a/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix
-@@ -2,17 +2,17 @@
- 
- buildGoModule rec {
-   pname = "blackbox_exporter";
--  version = "0.20.0";
-+  version = "0.21.0";
-   rev = "v${version}";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "prometheus";
-     repo = "blackbox_exporter";
--    sha256 = "sha256-Y3HdFIChkQVooxy2I2Gbqw3WLHsI4Zm+osHTzFluRZA=";
-+    sha256 = "sha256-u7MCZnzzEoPSk/SVlFRSc47YikQJ0lIxE4wchSN+aec=";
-   };
- 
--  vendorSha256 = "sha256-KFLR0In4txQQp5dt8P0yAFtf82b4SBq2xMnlz+vMuuU=";
-+  vendorSha256 = "sha256-7V5WEEy/Rz1QjscPD2Kz+viGkKQsWjs+8QN/3W7D+Ik=";
- 
-   # dns-lookup is performed for the tests
-   doCheck = false;
+### Steps To Reproduce
+1. Run `docker buildx version`
+
+### Expected behavior
+```
+[nix-shell:~]$ docker buildx version
+github.com/docker/buildx v0.8.2-docker <commit-hash>
+```
+### Additional context
+The version can probably be set in a similar way as with the docker-compose package.
+
+### Notify maintainers
+@bobrik @r-ryantm
+
+### Metadata
+```
+❯ nix-shell -p docker-buildx
+[nix-shell:~]$ docker buildx version
+github.com/docker/buildx 0.0.0+unknown
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/177540
