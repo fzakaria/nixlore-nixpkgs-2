@@ -1,39 +1,38 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] conserver: fix build with libxcrypt
-Date: Mon, 13 Jun 2022 18:35:50 +0000
-Message-ID: <177556.patch.d438cee6a6dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] dante: fix build with libxcrypt
+Date: Mon, 13 Jun 2022 18:35:51 +0000
+Message-ID: <177556.patch.71dad513b387@nixpkgs.nixlore.dev>
 In-Reply-To: <177556@nixpkgs.nixlore.dev>
 References: <177556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/d438cee6a6dc5eb7dd0c09bc4da5a40089aea2d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/71dad513b387f047fe88f4f3036d1409ce6f1a9e
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/conserver/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/servers/dante/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/conserver/default.nix b/pkgs/tools/misc/conserver/default.nix
-index d8bb437404d4..30ac050ee0d3 100644
---- a/pkgs/tools/misc/conserver/default.nix
-+++ b/pkgs/tools/misc/conserver/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , fetchpatch
- , autoreconfHook
-+, libxcrypt
- , gssapiSupport ? false
- , libkrb5
- , freeipmiSupport ? false
-@@ -36,7 +37,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/servers/dante/default.nix b/pkgs/servers/dante/default.nix
+index dd5967a2407b..742ee2a0e684 100644
+--- a/pkgs/servers/dante/default.nix
++++ b/pkgs/servers/dante/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv, fetchurl, fetchpatch, pam, libkrb5, cyrus_sasl, miniupnpc, autoreconfHook }:
++{ lib, stdenv, fetchurl, fetchpatch, autoreconfHook
++, pam, libkrb5, cyrus_sasl, miniupnpc, libxcrypt }:
  
-   nativeBuildInputs = [ autoreconfHook ];
+ stdenv.mkDerivation rec {
+   pname = "dante";
+@@ -10,7 +11,7 @@ stdenv.mkDerivation rec {
+   };
  
--  buildInputs = [ ]
-+  buildInputs = [ libxcrypt ]
-     ++ lib.optionals freeipmiSupport [ freeipmi ]
-     ++ lib.optionals gssapiSupport [ libkrb5 ]
-     ++ lib.optionals opensslSupport [ openssl ];
+   nativeBuildInputs = lib.optional stdenv.hostPlatform.isMips64 autoreconfHook;
+-  buildInputs = [ pam libkrb5 cyrus_sasl miniupnpc ];
++  buildInputs = [ pam libkrb5 cyrus_sasl miniupnpc libxcrypt ];
+ 
+   configureFlags = if !stdenv.isDarwin
+     then [ "--with-libc=libc.so.6" ]
