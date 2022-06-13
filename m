@@ -1,15 +1,15 @@
 From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dynamips: 0.2.21 -> 0.2.22
-Date: Mon, 13 Jun 2022 21:15:37 +0000
-Message-ID: <177392.merged.1655154937@nixpkgs.nixlore.dev>
-In-Reply-To: <177392@nixpkgs.nixlore.dev>
-References: <177392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundler-audit: 0.9.0.1 -> 0.9.1
+Date: Mon, 13 Jun 2022 21:15:53 +0000
+Message-ID: <177390.merged.1655154953@nixpkgs.nixlore.dev>
+In-Reply-To: <177390@nixpkgs.nixlore.dev>
+References: <177390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177390
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 558227fb40537fa73995104b54ade0bac80f1b9e.
+Merged into master as 14fc941cee56f3c5c75ae1fa6d01245718b927fd.
