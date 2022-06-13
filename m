@@ -1,15 +1,21 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cc-wrapper: Allow user to override -target for clang
-Date: Mon, 13 Jun 2022 19:45:45 +0000
-Message-ID: <176152.c1154360806@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jun 2022 20:23:28 +0000
+Message-ID: <176152.c1154392100@nixpkgs.nixlore.dev>
 In-Reply-To: <176152@nixpkgs.nixlore.dev>
 References: <176152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176152#issuecomment-1154360806
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176152#issuecomment-1154392100
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would tweak the names and make them consistent, but otherwise looks good!
+> I would tweak the names and make them consistent, but otherwise looks good!
+
+Can you elaborate? I copied the naming scheme used in bintools-wrapper:
+`add-darwin-ldflags-before.sh` -> `add-clang-cflags-before.sh`
+`add-local-ldflags-before.sh` -> `add-local-cflags-before.sh`
+
+Do you want me to prefix `-cflags` with `cc`?
