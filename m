@@ -1,10 +1,12 @@
-From: "mkenigs" <mkenigs@users.noreply.github.com>
+From: "Matthew Kenigsberg" <matthewkenigsberg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.ms-python.python: 2022.0.1814523869 -> 2022.9.11611009
-Date: Mon, 13 Jun 2022 23:03:37 +0000
-Message-ID: <177580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.ms-python.python: 2022.0.1814523869 -> 2022.9.11611009
+Date: Mon, 13 Jun 2022 23:03:38 +0000
+Message-ID: <177580.patch.57f641e4a392@nixpkgs.nixlore.dev>
+In-Reply-To: <177580@nixpkgs.nixlore.dev>
+References: <177580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177580/commits/57f641e4a39259b713a14a52b5a69f1c934a144d
 X-GitHub-Login: mkenigs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,33 +15,27 @@ Content-Transfer-Encoding: 8bit
 Allow vscode-utils.buildVscodeMarketplaceExtensions to pull vsix from
 its default location rather than specifying a GitHub URL, since that URL
 404's for the latest release
-
-I'm not quite sure why there was an exception for this extension
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177580
-base-commit: 5f2eb57725ce3781e01046ed26ad922d13900402
+ .../editors/vscode/extensions/python/default.nix         | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/python/default.nix b/pkgs/applications/editors/vscode/extensions/python/default.nix
+index 8d6834dceebf..a81b8ff9fc2d 100644
+--- a/pkgs/applications/editors/vscode/extensions/python/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/python/default.nix
+@@ -59,13 +59,8 @@ in vscode-utils.buildVscodeMarketplaceExtension rec {
+   mktplcRef = {
+     name = "python";
+     publisher = "ms-python";
+-    version = "2022.0.1814523869";
+-  };
+-
+-  vsix = fetchurl {
+-    name = "${mktplcRef.publisher}-${mktplcRef.name}.zip";
+-    url = "https://github.com/microsoft/vscode-python/releases/download/${mktplcRef.version}/ms-python-release.vsix";
+-    sha256 = "sha256-JDaimcOUDo9GuFA3mhbbGLwqZE9ejk8pWYc+9PrRhVk=";
++    version = "2022.9.11611009";
++    sha256 = "sha256-rIKxb0WQaJtleukOptShNsKvSaYZPYufu8BKXQUJ5Sg=";
+   };
+ 
+   buildInputs = [
