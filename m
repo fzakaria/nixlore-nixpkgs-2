@@ -1,39 +1,33 @@
-From: "hyqhyq3" <hyqhyq3@users.noreply.github.com>
+From: "yangqihuang" <yangqihuang@moonton.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libnfc: fix build on darwin
-Date: Mon, 13 Jun 2022 12:39:17 +0000
-Message-ID: <177512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libnfc: fix build on darwin
+Date: Mon, 13 Jun 2022 12:39:18 +0000
+Message-ID: <177512.patch.442481052a48@nixpkgs.nixlore.dev>
+In-Reply-To: <177512@nixpkgs.nixlore.dev>
+References: <177512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177512/commits/442481052a4819cdba2c7acce0f9e6ac45ae1475
 X-GitHub-Login: hyqhyq3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177512
-base-commit: e1a1cfb56504d1b82a3953bfb0632b37a1ca8d30
+ pkgs/development/libraries/libnfc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libnfc/default.nix b/pkgs/development/libraries/libnfc/default.nix
+index 03a9c199a680..51125420af94 100644
+--- a/pkgs/development/libraries/libnfc/default.nix
++++ b/pkgs/development/libraries/libnfc/default.nix
+@@ -15,9 +15,9 @@ stdenv.mkDerivation rec {
+   buildInputs = [ libusb-compat-0_1 readline ];
+ 
+   configureFlags = [ "sysconfdir=/etc" ];
++  cmakeFlags = lib.optionals stdenv.isDarwin [ "-DLIBNFC_DRIVER_PN532_I2C=OFF" "-DLIBNFC_DRIVER_PN532_SPI=OFF" ];
+ 
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
+     description = "Open source library libnfc for Near Field Communication";
+     license = licenses.gpl3;
+     homepage = "https://github.com/nfc-tools/libnfc";
