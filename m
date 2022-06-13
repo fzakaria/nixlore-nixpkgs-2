@@ -1,16 +1,16 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cacert: Drop python3Minimal
-Date: Mon, 13 Jun 2022 16:16:37 +0000
-Message-ID: <177541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cacert: Drop python3Minimal
+Date: Mon, 13 Jun 2022 16:16:38 +0000
+Message-ID: <177541.patch.1e1539c28187@nixpkgs.nixlore.dev>
+In-Reply-To: <177541@nixpkgs.nixlore.dev>
+References: <177541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177541/commits/1e1539c281879fa7ac4b1e2ad5cfba42a78963f9
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 This PR, https://github.com/NixOS/nixpkgs/pull/176291, started building
 `cacert` with `python3Minimal` to work around an infinite recursion
@@ -23,29 +23,23 @@ to work fine.
 
 The `mailcap` expression has since been altered and this infinite
 recursion issue doesn't reappear.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177541
-base-commit: 153ddcc04c7176b63356814dbbf50040609b0954
+ pkgs/top-level/all-packages.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 101c563d35b2..ec293e63135a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24192,10 +24192,7 @@ with pkgs;
+ 
+   brise = callPackage ../data/misc/brise { };
+ 
+-  cacert = callPackage ../data/misc/cacert {
+-    # avoid an infinite recursion through mailcap
+-    buildcatrust = with python3Minimal.pkgs; toPythonApplication buildcatrust;
+-  };
++  cacert = callPackage ../data/misc/cacert { };
+ 
+   caladea = callPackage ../data/fonts/caladea {};
+ 
