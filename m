@@ -1,15 +1,17 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] nixos/openldap: fix systemd rejecting notification
-Date: Mon, 13 Jun 2022 13:58:31 +0000
-Message-ID: <177520.merged.1655128711@nixpkgs.nixlore.dev>
-In-Reply-To: <177520@nixpkgs.nixlore.dev>
-References: <177520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kde-frameworks: 5.94 -> 5.95
+Date: Mon, 13 Jun 2022 13:58:41 +0000
+Message-ID: <177475.c1153950856@nixpkgs.nixlore.dev>
+In-Reply-To: <177475@nixpkgs.nixlore.dev>
+References: <177475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177520
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177475#issuecomment-1153950856
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 041ac28bb534c30e4502cb4bbe0d403a834e586e.
+> we are missing a few commits from <https://github.com/NixOS/nixpkgs/pull/173794/commits>
+
+I don’t understand what you are trying to say here. Do you mean that PR 173794 is still not yet complete and additional changes are required for it to work?
