@@ -1,27 +1,31 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] schleuder: init
-Date: Mon, 13 Jun 2022 15:32:51 +0000
-Message-ID: <162808.rc895862976@nixpkgs.nixlore.dev>
-In-Reply-To: <162808.rc894758891@nixpkgs.nixlore.dev>
-References: <162808@nixpkgs.nixlore.dev> <162808.rc894758891@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jun 2022 16:16:12 +0000
+Message-ID: <162808.rc895905213@nixpkgs.nixlore.dev>
+In-Reply-To: <162808.rc889528872@nixpkgs.nixlore.dev>
+References: <162808@nixpkgs.nixlore.dev> <162808.rc889528872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162808#discussion_r895862976
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162808#discussion_r895905213
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/mail/schleuder.nix b/nixos/modules/services/mail/schleuder.nix
-> @@ -0,0 +1,162 @@
+> @@ -0,0 +1,100 @@
 > [...]
-> +    set -exuo pipefail
-> +    umask 0077
-> +    ${pkgs.yq}/bin/yq \
-> +      --slurpfile overrides <(${pkgs.yq}/bin/yq . <${lib.escapeShellArg cfg.extraSettingsFile}) \
-> +      < ${settingsFormat.generate "schleuder.yml" cfg.settings} \
-> +      '. * $overrides[0]' \
-> +      > /etc/schleuder/schleuder.yml
-> +    chown schleuder /etc/schleuder/schleuder.yml
+> +      # review: does this make sense?
+> +      localRecipients = lib.mkIf (cfg.lists != [ ]) cfg.lists;
+> +    };
+> +    systemd.services = let commonServiceConfig = {
+> +      # We would have liked to use DynamicUser, but since the default
+> +      # database is SQLite and lives in StateDirectory, and that same
+> +      # database needs to be readable from the postfix service, this
+> +      # isn't trivial to do.
 
-Done
+That's weird, given that the implementation does create a user.
+
+> users.users.schleuder.isSystemUser = true;`
+
+What am I misunderstanding here?
