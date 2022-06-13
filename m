@@ -1,80 +1,93 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pick. init at 1.2.0
-Date: Mon, 13 Jun 2022 16:30:49 +0000
-Message-ID: <177542.patch.ee4b07bdd0f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] atomic-operator: init at 0.8.5
+Date: Mon, 13 Jun 2022 16:30:50 +0000
+Message-ID: <177542.patch.4ecbbe38052e@nixpkgs.nixlore.dev>
 In-Reply-To: <177542@nixpkgs.nixlore.dev>
 References: <177542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177542/commits/ee4b07bdd0f05059a0c2c12870d08ee70574dfc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177542/commits/4ecbbe38052e2d99884c4ac2422905c0032cdb7c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pick/default.nix           | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/pick/default.nix
+ .../security/atomic-operator/default.nix      | 54 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/tools/security/atomic-operator/default.nix
 
-diff --git a/pkgs/development/python-modules/pick/default.nix b/pkgs/development/python-modules/pick/default.nix
+diff --git a/pkgs/tools/security/atomic-operator/default.nix b/pkgs/tools/security/atomic-operator/default.nix
 new file mode 100644
-index 000000000000..f69bd06ea82a
+index 000000000000..c4e07b4d3418
 --- /dev/null
-+++ b/pkgs/development/python-modules/pick/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/tools/security/atomic-operator/default.nix
+@@ -0,0 +1,54 @@
 +{ lib
-+, buildPythonPackage
 +, fetchFromGitHub
-+, poetry-core
-+, pytestCheckHook
-+, pythonOlder
++, python3
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "pick";
-+  version = "1.2.0";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.7";
++python3.pkgs.buildPythonApplication rec {
++  pname = "atomic-operator";
++  version = "0.8.5";
++  format = "setuptools";
 +
 +  src = fetchFromGitHub {
-+    owner = "wong2";
++    owner = "swimlane";
 +    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-9y9O6Iqo07Q+aPM6AvyvjAMQzZQOSpal92Qto8p8bzI=";
++    rev = version;
++    hash = "sha256-fO8bvzeMdJVWlhpzdTmJo9mrT6iorsLqr/GPF9gvE70=";
 +  };
 +
-+  nativeBuildInputs = [
-+    poetry-core
++  propagatedBuildInputs = with python3.pkgs; [
++    attrs
++    certifi
++    chardet
++    charset-normalizer
++    fire
++    idna
++    paramiko
++    pick
++    pypsrp
++    pyyaml
++    requests
++    urllib3
 +  ];
 +
-+  checkInputs = [
++  checkInputs = with python3.pkgs; [
 +    pytestCheckHook
 +  ];
 +
 +  pythonImportsCheck = [
-+    "pick"
++    "atomic_operator"
++  ];
++
++  disabledTests = [
++    # Tests require network access
++    "test_download_of_atomic_red_team_repo"
++    "test_setting_input_arguments"
++    "test_config_parser"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Module to create curses-based interactive selection list in the terminal";
-+    homepage = "https://github.com/wong2/pick";
-+    license = with licenses; [ mit ];
++    description = "Tool to execute Atomic Red Team tests (Atomics)";
++    homepage = "https://www.atomic-operator.com/";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c45f5516bb6d..bd98ca8a842a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6473,6 +6473,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 280a79821a39..1ac60d0c16ee 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -255,6 +255,8 @@ with pkgs;
  
-   piccata = callPackage ../development/python-modules/piccata { };
+   authz0 = callPackage ../tools/security/authz0 { };
  
-+  pick = callPackage ../development/python-modules/pick { };
++  atomic-operator = callPackage ../tools/security/atomic-operator { };
 +
-   pickleshare = callPackage ../development/python-modules/pickleshare { };
+   avro-tools = callPackage ../development/tools/avro-tools { };
  
-   picos = callPackage ../development/python-modules/picos { };
+   bacnet-stack = callPackage ../tools/networking/bacnet-stack {};
