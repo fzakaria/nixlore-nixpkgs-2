@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Game-Warrior" <Game-Warrior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: 0.37.0 -> 0.39.0
-Date: Mon, 13 Jun 2022 15:52:37 +0000
-Message-ID: <177502.c1154093321@nixpkgs.nixlore.dev>
-In-Reply-To: <177502@nixpkgs.nixlore.dev>
-References: <177502@nixpkgs.nixlore.dev>
+Subject: Add grub-customizer
+Date: Mon, 13 Jun 2022 16:03:32 +0000
+Message-ID: <177537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177502#issuecomment-1154093321
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177537
+X-GitHub-Login: Game-Warrior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would set it broken for now.
+**Add the grub-customizer**
+It would be helpful for new users to have this program to edit the grub screen and boot order in a GUI 
+
+**Metadata**
+
+* homepage URL:https://launchpad.net/grub-customizer
+* source URL:https://code.launchpad.net/grub-customizer
+* license: GNU GPL v3
+* platforms:linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/177537
