@@ -1,17 +1,18 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "cdstealer" <cdstealer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/33] treewide: fetchFromGitHub
-Date: Mon, 13 Jun 2022 19:38:42 +0000
-Message-ID: <164248.c1154354922@nixpkgs.nixlore.dev>
-In-Reply-To: <164248@nixpkgs.nixlore.dev>
-References: <164248@nixpkgs.nixlore.dev>
+Subject: Re: libvirt: openGL does not work with Nvidia GPUs
+Date: Mon, 13 Jun 2022 20:56:41 +0000
+Message-ID: <164436.c1154431330@nixpkgs.nixlore.dev>
+In-Reply-To: <164436@nixpkgs.nixlore.dev>
+References: <164436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164248#issuecomment-1154354922
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164436#issuecomment-1154431330
+X-GitHub-Login: cdstealer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry for messing some checksums up. I automated it and do not exactly know, why some are wrong.
+Hi, I had the same issue with Gentoo.  I solved this by downgrading the proprietary driver from version 510 to 470.  I have a 1660Ti.
 
-When updating we could consider switching to the successor: https://github.com/ars3niy/tdlib-purple/
+Hope this helps.
+CD
