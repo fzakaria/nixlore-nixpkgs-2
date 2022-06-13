@@ -1,13 +1,13 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] various cross and gobject-introspection fixes
-Date: Mon, 13 Jun 2022 19:00:11 +0000
-Message-ID: <177538.rc896040637@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jun 2022 19:01:22 +0000
+Message-ID: <177538.rc896041545@nixpkgs.nixlore.dev>
 In-Reply-To: <177538.rc896039444@nixpkgs.nixlore.dev>
 References: <177538@nixpkgs.nixlore.dev> <177538.rc896039444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177538#discussion_r896040637
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177538#discussion_r896041545
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  buildInputs = [ gobject-introspection ];
 
-libgirepository can be used at runtime, right?
+Yes, but not by ATK.
