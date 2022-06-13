@@ -1,39 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] open-vm-tools: fix build with libxcrypt
-Date: Mon, 13 Jun 2022 18:35:49 +0000
-Message-ID: <177556.patch.fd944575287b@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] conserver: fix build with libxcrypt
+Date: Mon, 13 Jun 2022 18:35:50 +0000
+Message-ID: <177556.patch.d438cee6a6dc@nixpkgs.nixlore.dev>
 In-Reply-To: <177556@nixpkgs.nixlore.dev>
 References: <177556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/fd944575287b2164eac27e36946b5d6a355c27de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/d438cee6a6dc5eb7dd0c09bc4da5a40089aea2d0
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/open-vm-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/conserver/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/virtualization/open-vm-tools/default.nix b/pkgs/applications/virtualization/open-vm-tools/default.nix
-index d62964d10959..7755795306a6 100644
---- a/pkgs/applications/virtualization/open-vm-tools/default.nix
-+++ b/pkgs/applications/virtualization/open-vm-tools/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, lib, fetchFromGitHub, makeWrapper, autoreconfHook
- , bash, fuse3, libmspack, openssl, pam, xercesc, icu, libdnet, procps, libtirpc, rpcsvc-proto
--, libX11, libXext, libXinerama, libXi, libXrender, libXrandr, libXtst
-+, libX11, libXext, libXinerama, libXi, libXrender, libXrandr, libXtst, libxcrypt
- , pkg-config, glib, gdk-pixbuf-xlib, gtk3, gtkmm3, iproute2, dbus, systemd, which
- , libdrm, udev, util-linux
- , withX ? true
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "dev" ];
+diff --git a/pkgs/tools/misc/conserver/default.nix b/pkgs/tools/misc/conserver/default.nix
+index d8bb437404d4..30ac050ee0d3 100644
+--- a/pkgs/tools/misc/conserver/default.nix
++++ b/pkgs/tools/misc/conserver/default.nix
+@@ -3,6 +3,7 @@
+ , fetchFromGitHub
+ , fetchpatch
+ , autoreconfHook
++, libxcrypt
+ , gssapiSupport ? false
+ , libkrb5
+ , freeipmiSupport ? false
+@@ -36,7 +37,7 @@ stdenv.mkDerivation rec {
  
-   nativeBuildInputs = [ autoreconfHook makeWrapper pkg-config ];
--  buildInputs = [ fuse3 glib icu libdnet libdrm libmspack libtirpc openssl pam procps rpcsvc-proto udev xercesc ]
-+  buildInputs = [ fuse3 glib icu libdnet libdrm libmspack libtirpc libxcrypt openssl pam procps rpcsvc-proto udev xercesc ]
-       ++ lib.optionals withX [ gdk-pixbuf-xlib gtk3 gtkmm3 libX11 libXext libXinerama libXi libXrender libXrandr libXtst ];
+   nativeBuildInputs = [ autoreconfHook ];
  
-   postPatch = ''
+-  buildInputs = [ ]
++  buildInputs = [ libxcrypt ]
+     ++ lib.optionals freeipmiSupport [ freeipmi ]
+     ++ lib.optionals gssapiSupport [ libkrb5 ]
+     ++ lib.optionals opensslSupport [ openssl ];
