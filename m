@@ -1,86 +1,53 @@
-From: "Simone Ruffini" <simone.ruffini@tutanota.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] way-displays: init at 1.5.3
-Date: Mon, 13 Jun 2022 23:15:50 +0000
-Message-ID: <177582.patch.281713495f7c@nixpkgs.nixlore.dev>
-In-Reply-To: <177582@nixpkgs.nixlore.dev>
-References: <177582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor-browser-bundle-bin: 11.0.13 -> 11.0.14
+Date: Mon, 13 Jun 2022 23:19:35 +0000
+Message-ID: <177583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177582/commits/281713495f7c13ff252b7fe0dd6c33fa291c407d
-X-GitHub-Login: simoneruffini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177583
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/wayland/way-displays/default.nix | 47 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/tools/wayland/way-displays/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/wayland/way-displays/default.nix b/pkgs/tools/wayland/way-displays/default.nix
-new file mode 100644
-index 000000000000..77b97563d524
---- /dev/null
-+++ b/pkgs/tools/wayland/way-displays/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, pkg-config
-+, wayland
-+, libinput
-+, libyamlcpp
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "way-displays";
-+  version = "1.5.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "alex-courtis";
-+    repo = "way-displays";
-+    rev = "${version}";
-+    sha256 = "sha256-5A0qZRpWw3Deo9cGqGULpQMoPCVh85cWE/wJ5XSbVJk=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace src/cfg.cpp --replace "\"/etc" "\"$out/etc"
-+  '';
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    wayland
-+  ];
-+
-+  buildInputs = [
-+    wayland
-+    libyamlcpp
-+    libinput
-+  ];
-+
-+  makeFlags = [ "DESTDIR=$(out) PREFIX= PREFIX_ETC="];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/alex-courtis/way-displays";
-+    description = "Auto Manage Your Wayland Displays";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ simoneruffini ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3f7b1251e0a5..4a0dbddfd2a7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3133,6 +3133,8 @@ with pkgs;
- 
-   wayland-proxy-virtwl = callPackage ../tools/wayland/wayland-proxy-virtwl { };
- 
-+  way-displays = callPackage ../tools/wayland/way-displays { };
-+
-   wev = callPackage ../tools/wayland/wev { };
- 
-   wdomirror = callPackage ../tools/wayland/wdomirror { };
+Security release: https://blog.torproject.org/new-release-tor-browser-11014/
+
+> This version includes important [security updates](https://www.mozilla.org/en-US/security/advisories/mfsa2022-21/) to Firefox.
+
+Please add the security and backport-22.05 labels. Thanks!
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+  - Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+      1 package built:
+
+- tor-browser-bundle-bin
+
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Ping past reviewers/contributors: @FliegendeWurst @lourkeur
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177583
+base-commit: 5f2eb57725ce3781e01046ed26ad922d13900402
