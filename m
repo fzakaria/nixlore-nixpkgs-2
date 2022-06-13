@@ -1,525 +1,656 @@
 From: "Milan Hauth" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python3Packages.pyqt6-builder: init at 1.12.2
-Date: Mon, 13 Jun 2022 14:53:39 +0000
-Message-ID: <177530.patch.e7ae1de1569c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python3Packages.sip-pyqt6: init at 6.6.1
+Date: Mon, 13 Jun 2022 14:53:40 +0000
+Message-ID: <177530.patch.5723a7216f46@nixpkgs.nixlore.dev>
 In-Reply-To: <177530@nixpkgs.nixlore.dev>
 References: <177530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177530/commits/e7ae1de1569cd31ba2d1879e855a48d7f4b8616d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177530/commits/5723a7216f463ba45508c13c949b06d5d2966f87
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qt6 qmake is broken in nixpkgs
-instead of qmake, use qmake2cmake + cmake
-
-keep python3Packages.pyqt-builder for pyqt5
 ---
- .../0001-use-cmake-instead-of-qmake.patch     | 102 ++++++++++++++++++
- .../0002-debug-allow-to-dump-Makefile.patch   |  49 +++++++++
- .../0003-wrap-string-in-quotes.patch          |  28 +++++
- .../0004-find-exe-with-_app-suffix.patch      |  79 ++++++++++++++
- ...ILD_CORES-to-build-faster-by-default.patch |  35 ++++++
- .../0006-nix-use-cmakeFlags.patch             |  34 ++++++
- .../pyqt-builder/0007-nix-use-makeFlags.patch |  38 +++++++
- ...ool-wheel-use-sip-distinfo-from-PATH.patch |  25 +++++
- .../python-modules/pyqt-builder/6.nix         |  42 ++++++++
- 9 files changed, 432 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyqt-builder/0001-use-cmake-instead-of-qmake.patch
- create mode 100644 pkgs/development/python-modules/pyqt-builder/0002-debug-allow-to-dump-Makefile.patch
- create mode 100644 pkgs/development/python-modules/pyqt-builder/0003-wrap-string-in-quotes.patch
- create mode 100644 pkgs/development/python-modules/pyqt-builder/0004-find-exe-with-_app-suffix.patch
- create mode 100644 pkgs/development/python-modules/pyqt-builder/0005-nix-use-NIX_BUILD_CORES-to-build-faster-by-default.patch
- create mode 100644 pkgs/development/python-modules/pyqt-builder/0006-nix-use-cmakeFlags.patch
- create mode 100644 pkgs/development/python-modules/pyqt-builder/0007-nix-use-makeFlags.patch
- create mode 100644 pkgs/development/python-modules/pyqt-builder/0008-fix-tool-wheel-use-sip-distinfo-from-PATH.patch
- create mode 100644 pkgs/development/python-modules/pyqt-builder/6.nix
+ ...abi_version.py-raise-exceptions-from.patch |  57 ++++
+ .../sip/debug-dump-generated-files.patch      |  70 +++++
+ .../python-modules/sip/debug-wip.patch        |  34 +++
+ .../sip/feat-parallel-configure.patch         | 275 ++++++++++++++++++
+ .../sip/feat-print-configure-summary.patch    |  46 +++
+ .../sip/fix-UserException-text.patch          |  13 +
+ .../sip/fix-unbuffer-make-output.patch        |  24 ++
+ pkgs/development/python-modules/sip/pyqt6.nix |  42 +++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 9 files changed, 563 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sip/abi_version.py-raise-exceptions-from.patch
+ create mode 100644 pkgs/development/python-modules/sip/debug-dump-generated-files.patch
+ create mode 100644 pkgs/development/python-modules/sip/debug-wip.patch
+ create mode 100644 pkgs/development/python-modules/sip/feat-parallel-configure.patch
+ create mode 100644 pkgs/development/python-modules/sip/feat-print-configure-summary.patch
+ create mode 100644 pkgs/development/python-modules/sip/fix-UserException-text.patch
+ create mode 100644 pkgs/development/python-modules/sip/fix-unbuffer-make-output.patch
+ create mode 100644 pkgs/development/python-modules/sip/pyqt6.nix
 
-diff --git a/pkgs/development/python-modules/pyqt-builder/0001-use-cmake-instead-of-qmake.patch b/pkgs/development/python-modules/pyqt-builder/0001-use-cmake-instead-of-qmake.patch
+diff --git a/pkgs/development/python-modules/sip/abi_version.py-raise-exceptions-from.patch b/pkgs/development/python-modules/sip/abi_version.py-raise-exceptions-from.patch
 new file mode 100644
-index 000000000000..3108cec05f4f
+index 000000000000..0d6b49424670
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyqt-builder/0001-use-cmake-instead-of-qmake.patch
-@@ -0,0 +1,102 @@
-+From cf10caf18ca44c046e91c2cb0923e671846c0cb8 Mon Sep 17 00:00:00 2001
++++ b/pkgs/development/python-modules/sip/abi_version.py-raise-exceptions-from.patch
+@@ -0,0 +1,57 @@
++From c6cc3a790734d754845785d2556eaaa3d3cc4c1b Mon Sep 17 00:00:00 2001
 +From: Milan Hauth <milahu@gmail.com>
-+Date: Mon, 13 Jun 2022 14:38:51 +0200
-+Subject: [PATCH 1/5] use cmake instead of qmake
++Date: Thu, 7 Jul 2022 20:10:23 +0200
++Subject: [PATCH] sipbuild/module/abi_version.py: raise exceptions from None
 +
 +---
-+ pyqtbuild/builder.py | 62 +++++++++++++++++++++++++++++---------------
-+ 1 file changed, 41 insertions(+), 21 deletions(-)
++ sipbuild/module/abi_version.py | 10 +++++-----
++ 1 file changed, 5 insertions(+), 5 deletions(-)
 +
-+diff --git a/pyqtbuild/builder.py b/pyqtbuild/builder.py
-+index c3934e0..bad600d 100644
-+--- a/pyqtbuild/builder.py
-++++ b/pyqtbuild/builder.py
-+@@ -60,17 +60,26 @@ class QmakeBuilder(Builder):
-+                         os.path.abspath(os.path.dirname(sys.argv[0])),
-+                         self._sip_distinfo)
++diff --git a/sipbuild/module/abi_version.py b/sipbuild/module/abi_version.py
++index 827a8e0..51ea381 100644
++--- a/sipbuild/module/abi_version.py
+++++ b/sipbuild/module/abi_version.py
++@@ -61,11 +61,11 @@ def get_sip_module_version(abi_major_version):
++     # These are internal errors and should never happen.
++     if abi_minor_version is None:
++         raise ValueError(
++-                f"'SIP_ABI_MINOR_VERSION' not found for ABI {abi_major_version}")
+++                f"'SIP_ABI_MINOR_VERSION' not found for ABI {abi_major_version}") from None
 + 
-+-            # Check we have a qmake.
-+-            if self.qmake is None:
-+-                self.qmake = self._find_exe('qmake')
-+-                if self.qmake is None:
-+-                    raise PyProjectOptionException('qmake',
-+-                            "specify a working qmake or add it to PATH")
-+-            elif not self._is_exe(self.qmake):
-+-                raise PyProjectOptionException('qmake',
-+-                        "'{0}' is not a working qmake".format(self.qmake))
-+-
-+-            self.qmake = self._quote(os.path.abspath(self.qmake))
-++            def find_exe(name):
-++                nonlocal self
-++                val = None
-++                if hasattr(self, name):
-++                    val = getattr(self, name)
-++                if val is None:
-++                    val = self._find_exe(name)
-++                    if val is None:
-++                        raise PyProjectOptionException(name,
-++                            f"specify a working {name} or add it to PATH")
-++                elif not self._is_exe(val):
-++                    raise PyProjectOptionException(name,
-++                        f"'{val}' is not a working {name}")
-++                val = self._quote(os.path.abspath(val))
-++                return val
-++
-++            # qmake is still needed. TODO remove?
-++            self.qmake = find_exe("qmake")
-++            self.qmake2cmake_all = find_exe("qmake2cmake_all")
-++            self.cmake = find_exe("cmake")
++     if patch_version is None:
++         raise ValueError(
++-                f"'SIP_MODULE_PATCH_VERSION' not found for ABI {abi_major_version}")
+++                f"'SIP_MODULE_PATCH_VERSION' not found for ABI {abi_major_version}") from None
 + 
-+             # Use qmake to get the Qt configuration.
-+             self._get_qt_configuration()
-+@@ -642,26 +651,37 @@ macx {
-+         """ Run qmake against a .pro file.  fatal is set if a qmake failure is
-+         considered a fatal error, otherwise False is returned if qmake fails.
-+         The current directory must contain the .pro file.
-++
-++        patched version:
-++        run qmake2cmake
-++        run cmake
-+         """
++     return f'{abi_major_version}.{abi_minor_version}.{patch_version}'
 + 
-+         # Make sure the Makefile doesn't exist.
-+         mf_name = 'Makefile'
-+         self._remove_file(mf_name)
++@@ -80,7 +80,7 @@ def resolve_abi_version(abi_version, module=True):
 + 
-+-        # Build the command line.
-+-        args = [self.qmake]
-+-
-+-        # If the spec is the same as the default then we don't need to specify
-+-        # it.
-+-        if self.spec != self.qt_configuration['QMAKE_SPEC']:
-+-            args.append('-spec')
-+-            args.append(self.spec)
-++        # qmake2cmake_all: *.pro -> CMakeLists.txt
-++        args = [self.qmake2cmake_all]
++         if not os.path.isdir(get_module_source_dir(abi_major_version)):
++             raise UserException(
++-                    f"'{abi_version}' is not a supported ABI version")
+++                    f"'{abi_version}' is not a supported ABI version") from None
 + 
-+-        if recursive:
-+-            args.append('-recursive')
-++        args.append("--min-qt-version")
-++        args.append("6.3.0")
++         if len(parts) == 1:
++             minimum_minor_version = 0
++@@ -92,7 +92,7 @@ def resolve_abi_version(abi_version, module=True):
 + 
-++        args.append("--main-file")
-+         args.append(os.path.basename(pro_name))
++             if len(parts) > 2 or minimum_minor_version is None:
++                 raise UserException(
++-                        f"'{abi_version}' is not a valid ABI version")
+++                        f"'{abi_version}' is not a valid ABI version") from None
++     else:
++         abi_major_version = sorted(os.listdir(_module_source_dir), key=int)[-1]
++         minimum_minor_version = 0
++@@ -103,7 +103,7 @@ def resolve_abi_version(abi_version, module=True):
 + 
-++        args.append(".")
-++
-++        if self.debug:
-++            print(f"pyqtbuild/builder.py: args = {args}")
-++        self.project.run_command(args, fatal=fatal)
-++
-++        # cmake: CMakeLists.txt -> Makefile
-++        args = [self.cmake]
-++        args.append("-D" + "CMAKE_INSTALL_PREFIX=.") # default is /var/empty
-++        args.append(".")
-++        if self.debug:
-++            print(f"pyqtbuild/builder.py: args = {args}")
-+         self.project.run_command(args, fatal=fatal)
++     # Check we meet the minimum requirement.
++     if int(abi_minor_version) < minimum_minor_version:
++-        raise UserException(f"'{abi_version}' is not a supported ABI version")
+++        raise UserException(f"'{abi_version}' is not a supported ABI version") from None
 + 
-+         # Check that the Makefile was created.
++     if module:
++         # Return the module's version.
 +-- 
 +2.36.1
 +
-diff --git a/pkgs/development/python-modules/pyqt-builder/0002-debug-allow-to-dump-Makefile.patch b/pkgs/development/python-modules/pyqt-builder/0002-debug-allow-to-dump-Makefile.patch
+diff --git a/pkgs/development/python-modules/sip/debug-dump-generated-files.patch b/pkgs/development/python-modules/sip/debug-dump-generated-files.patch
 new file mode 100644
-index 000000000000..714f35acf02f
+index 000000000000..b9ed480f66e8
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyqt-builder/0002-debug-allow-to-dump-Makefile.patch
-@@ -0,0 +1,49 @@
-+From 450e740a4b613b47a153962bd1474956bc3ff394 Mon Sep 17 00:00:00 2001
++++ b/pkgs/development/python-modules/sip/debug-dump-generated-files.patch
+@@ -0,0 +1,70 @@
++From 4aca4a966ebdc8fbf6ac0b88c0b92d660bce6117 Mon Sep 17 00:00:00 2001
 +From: Milan Hauth <milahu@gmail.com>
-+Date: Mon, 13 Jun 2022 14:40:32 +0200
-+Subject: [PATCH 2/5] debug: allow to dump Makefile
++Date: Mon, 13 Jun 2022 22:56:44 +0200
++Subject: [PATCH 3/4] debug: dump generated files on SIP_DEBUG_DUMP_FILES
 +
 +---
-+ pyqtbuild/builder.py | 12 ++++++++++++
-+ 1 file changed, 12 insertions(+)
++ sipbuild/bindings.py | 22 ++++++++++++++++++++++
++ 1 file changed, 22 insertions(+)
 +
-+diff --git a/pyqtbuild/builder.py b/pyqtbuild/builder.py
-+index bad600d..1111bf6 100644
-+--- a/pyqtbuild/builder.py
-++++ b/pyqtbuild/builder.py
-+@@ -32,6 +32,12 @@ from sipbuild import (Buildable, BuildableModule, Builder, Option, Project,
-+ from .installable import QmakeTargetInstallable
++diff --git a/sipbuild/bindings.py b/sipbuild/bindings.py
++index 0b5f72a..80844da 100644
++--- a/sipbuild/bindings.py
+++++ b/sipbuild/bindings.py
++@@ -35,6 +35,13 @@ from .module import copy_nonshared_sources
++ from .version import SIP_VERSION
 + 
 + 
 ++def dump_file(file):
+++    "print file contents with line numbers"
 ++    with open(file, "r") as fh:
 ++        for num, line in enumerate(fh, start=1):
 ++            print(f"{file}:{num} {line}", end="")
 ++
 ++
-+ class QmakeBuilder(Builder):
-+     """ A project builder that uses qmake as the underlying build system. """
++ class Bindings(Configurable):
++     """ The encapsulation of a module's bindings. """
 + 
-+@@ -44,6 +50,9 @@ class QmakeBuilder(Builder):
-+         self.qt_version_str = ''
-+         self.qt_version_tag = ''
++@@ -125,6 +132,7 @@ class Bindings(Configurable):
 + 
-++        self.debug = os.environ.get("PYQT_BUILDER_DEBUG", False)
-++        self.debug_dump_make_files = os.environ.get("PYQT_BUILDER_debug_dump_make_filesS", False)
++         self.project = project
++         self.name = name
+++        self.debug_dump_files = os.environ.get("SIP_DEBUG_DUMP_FILES", False)
++ 
++         self.initialise_options(kwargs)
++ 
++@@ -201,6 +209,9 @@ class Bindings(Configurable):
++             generateExtracts(pt, extracts)
++ 
++         # Generate any type hints file.
+++        # NOTE(milahu) the *.pyi files are included
+++        # in the official PyQt6 wheel release from pypi.org
+++        # but they are not built with our config
++         if self.pep484_pyi and not self.internal:
++             project.progress(
++                     "Generating the {0} .pyi file".format(buildable.target))
++@@ -223,10 +234,21 @@ class Bindings(Configurable):
++ 
++         if header:
++             buildable.headers.append(header)
+++            if self.debug_dump_files:
+++                print(f"sipbuild/bindings.py: {self.name}: Generated header file: {header}")
+++                dump_file(header)
++ 
++         buildable.headers.extend(self.headers)
+++        if self.debug_dump_files:
+++            for f in self.headers:
+++                print(f"sipbuild/bindings.py: {self.name}: Extra header file: {f}")
+++                dump_file(f)
++ 
++         buildable.sources.extend(sources)
+++        if self.debug_dump_files:
+++            for f in sources:
+++                print(f"sipbuild/bindings.py: {self.name}: Generated source file: {f}")
+++                dump_file(f)
++ 
++         # Add the sip module code if it is not shared.
++         buildable.include_dirs.append(buildable.build_dir)
++-- 
++2.36.1
++
+diff --git a/pkgs/development/python-modules/sip/debug-wip.patch b/pkgs/development/python-modules/sip/debug-wip.patch
+new file mode 100644
+index 000000000000..e2969a13ab80
+--- /dev/null
++++ b/pkgs/development/python-modules/sip/debug-wip.patch
+@@ -0,0 +1,34 @@
++diff --git a/sipbuild/module/abi_version.py b/sipbuild/module/abi_version.py
++index 51ea381..779affa 100644
++--- a/sipbuild/module/abi_version.py
+++++ b/sipbuild/module/abi_version.py
++@@ -103,7 +103,7 @@ def resolve_abi_version(abi_version, module=True):
++ 
++     # Check we meet the minimum requirement.
++     if int(abi_minor_version) < minimum_minor_version:
++-        raise UserException(f"'{abi_version}' is not a supported ABI version") from None
+++        raise UserException(f"{abi_major_version}.{abi_minor_version} is not a supported ABI version. Minimum ABI version: {abi_major_version}.{minimum_minor_version}. Please update sip") from None
++ 
++     if module:
++         # Return the module's version.
++diff --git a/sipbuild/project.py b/sipbuild/project.py
++index 629d0b2..6e6ce5b 100644
++--- a/sipbuild/project.py
+++++ b/sipbuild/project.py
++@@ -160,6 +160,7 @@ class Project(AbstractProject, Configurable):
++         Option('quiet', option_type=bool,
++                 help="disable all progress messages"),
++         Option('verbose', option_type=bool,
+++                default=os.environ.get("SIP_DEBUG"),
++                 help="enable verbose progress messages"),
++         Option('name', help="the name used in sdist and wheel file names",
++                 metavar="NAME", tools=['sdist', 'wheel']),
++@@ -878,7 +879,7 @@ class Project(AbstractProject, Configurable):
++ 
++         # Add the user configurable options to the parser.
++         all_options = {}
++-        
 ++
-+         # Assume for the moment that this will be found on PATH.
-+         self._sip_distinfo = 'sip-distinfo'
-+ 
-+@@ -686,6 +695,9 @@ macx {
-+ 
-+         # Check that the Makefile was created.
-+         if os.path.isfile(mf_name):
-++            if self.debug or self.debug_dump_make_files:
-++                print(f"\npyqtbuild/builder.py: Produced Makefile: {mf_name}:")
-++                dump_file(mf_name)
-+             return True
-+ 
-+         if fatal:
-+-- 
-+2.36.1
-+
-diff --git a/pkgs/development/python-modules/pyqt-builder/0003-wrap-string-in-quotes.patch b/pkgs/development/python-modules/pyqt-builder/0003-wrap-string-in-quotes.patch
++         options = self.get_options()
++         if len(self.bindings) < 2:
++             # Remove the options that only make sense where the project has
+diff --git a/pkgs/development/python-modules/sip/feat-parallel-configure.patch b/pkgs/development/python-modules/sip/feat-parallel-configure.patch
 new file mode 100644
-index 000000000000..efec3aab0add
+index 000000000000..3130e36d1f0b
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyqt-builder/0003-wrap-string-in-quotes.patch
-@@ -0,0 +1,28 @@
-+From ee6f2ab530c399b0aaa9d0943f92324990db2b7d Mon Sep 17 00:00:00 2001
++++ b/pkgs/development/python-modules/sip/feat-parallel-configure.patch
+@@ -0,0 +1,275 @@
++From 3b86b3489dcbdcef3a83312cd168e05458a0d0ad Mon Sep 17 00:00:00 2001
 +From: Milan Hauth <milahu@gmail.com>
-+Date: Mon, 13 Jun 2022 14:41:12 +0200
-+Subject: [PATCH 3/5] wrap string in quotes
++Date: Fri, 17 Jun 2022 19:36:20 +0200
++Subject: [PATCH] feat: parallel configure
 +
-+workaround for bug in qmake2cmake
 +---
-+ pyqtbuild/builder.py | 4 +++-
-+ 1 file changed, 3 insertions(+), 1 deletion(-)
++ sipbuild/abstract_project.py |  61 +++++++++++----
++ sipbuild/bindings.py         |   1 +
++ sipbuild/project.py          | 144 ++++++++++++++++++++++++++++++++++-
++ 3 files changed, 187 insertions(+), 19 deletions(-)
 +
-+diff --git a/pyqtbuild/builder.py b/pyqtbuild/builder.py
-+index 1111bf6..de2fdb1 100644
-+--- a/pyqtbuild/builder.py
-++++ b/pyqtbuild/builder.py
-+@@ -259,7 +259,9 @@ class QmakeBuilder(Builder):
-+                     ' '.join(
-+                             ['install_' + installable.name
-+                                     for installable in project.installables])))
-+-            pro_lines.append('distinfo.extra = {}'.format(' '.join(args)))
-++            # assume that args is escaped already
-++            # see get_sip_distinfo_command_line in sip-6.6.1/sipbuild/project.py
-++            pro_lines.append('distinfo.extra = "{}"'.format(' '.join(args)))
-+             pro_lines.append(
-+                     'distinfo.path = {}'.format(self.qmake_quote(target_dir)))
-+             pro_lines.append('INSTALLS += distinfo')
-+-- 
-+2.36.1
-+
-diff --git a/pkgs/development/python-modules/pyqt-builder/0004-find-exe-with-_app-suffix.patch b/pkgs/development/python-modules/pyqt-builder/0004-find-exe-with-_app-suffix.patch
-new file mode 100644
-index 000000000000..f2cf6a41d624
---- /dev/null
-+++ b/pkgs/development/python-modules/pyqt-builder/0004-find-exe-with-_app-suffix.patch
-@@ -0,0 +1,79 @@
-+From a7213604bf26170c59a1c543942d419576130c5f Mon Sep 17 00:00:00 2001
-+From: Milan Hauth <milahu@gmail.com>
-+Date: Mon, 13 Jun 2022 14:42:37 +0200
-+Subject: [PATCH 4/5] find exe with _app suffix
-+
-+workaround for bug in qmake2cmake
-+---
-+ pyqtbuild/builder.py | 36 +++++++++++++++++++++++++++++++-----
-+ 1 file changed, 31 insertions(+), 5 deletions(-)
-+
-+diff --git a/pyqtbuild/builder.py b/pyqtbuild/builder.py
-+index de2fdb1..1649186 100644
-+--- a/pyqtbuild/builder.py
-++++ b/pyqtbuild/builder.py
-+@@ -611,6 +611,8 @@ macx {
++diff --git a/sipbuild/abstract_project.py b/sipbuild/abstract_project.py
++index 5e5b055..331e179 100644
++--- a/sipbuild/abstract_project.py
+++++ b/sipbuild/abstract_project.py
++@@ -112,16 +112,31 @@ class AbstractProject(ABC):
++ 
++             module_name = name[:-3]
++             object_name = None
+++            module = None
+++
+++            # try to import project from $PYTHONPATH
+++            # -> export PYTHONPATH="$PWD:$PYTHONPATH"
+++            # where $PWD is the folder with project.py
+++            if module_name == "project":
+++                try:
+++                    import project
+++                    # static import -> enable parallel configure + codegen
+++                    # check later with pickle.dumps
+++                    module = project
+++                except ImportError:
+++                    pass
+++
+++            if module is None:
+++                # Try and import the .py file.
+++                spec = importlib.util.spec_from_file_location(module_name, name)
+++                module = importlib.util.module_from_spec(spec)
+++
+++                try:
+++                    spec.loader.exec_module(module)
+++                except Exception as e:
+++                    raise UserException("Unable to import '{0}'".format(name),
+++                            detail=str(e))
++ 
++-            # Try and import the .py file.
++-            spec = importlib.util.spec_from_file_location(module_name, name)
++-            module = importlib.util.module_from_spec(spec)
++-
++-            try:
++-                spec.loader.exec_module(module)
++-            except Exception as e:
++-                raise UserException("Unable to import '{0}'".format(name),
++-                        detail=str(e))
++         else:
++             # Extract the module and any object name.
++             parts = name.split(':')
++@@ -133,13 +148,27 @@ class AbstractProject(ABC):
++             module_name = parts[0]
++             object_name = parts[1] if len(parts) == 2 else None
++ 
++-            # Try and import the module.
++-            try:
++-                module = importlib.import_module(module_name)
++-            except ImportError as e:
++-                raise UserException(
++-                        "Unable to import '{0}'".format(module_name),
++-                        detail=str(e))
+++            # try to import project.py from $PYTHONPATH
+++            # -> export PYTHONPATH="$PWD:$PYTHONPATH" (or similar)
+++            module = None
+++            if module_name == "project":
+++                try:
+++                    import project
+++                    # this "static import" of project allows parallel configure + codegen
+++                    print(f"sipbuild/abstract_project.py: import_callable: import project: ok")
+++                    module = project
+++                except ImportError as e:
+++                    print(f"sipbuild/abstract_project.py: import_callable: import project: fail")
+++                    pass
+++
+++            if module is None:
+++                # Try and import the module.
+++                try:
+++                    module = importlib.import_module(module_name)
+++                except ImportError as e:
+++                    raise UserException(
+++                            "Unable to import '{0}'".format(module_name),
+++                            detail=str(e))
++ 
++         # Get the callable object from the module.
++         if object_name is None:
++diff --git a/sipbuild/bindings.py b/sipbuild/bindings.py
++index 80844da..a7d6cff 100644
++--- a/sipbuild/bindings.py
+++++ b/sipbuild/bindings.py
++@@ -162,6 +162,7 @@ class Bindings(Configurable):
++         """
 + 
 +         project = self.project
+++        # NOTE project must be read-only for parallel processing
 + 
-++        platform_exe = [] # list of candidates
++         # The old parser had no concept of the encoding of a .sip file.  For
++         # the moment we say that files should be UTF-8.  If that proves to be a
++diff --git a/sipbuild/project.py b/sipbuild/project.py
++index 7f28d71..629d0b2 100644
++--- a/sipbuild/project.py
+++++ b/sipbuild/project.py
++@@ -30,6 +30,10 @@ import sys
++ import sysconfig
++ import tempfile
++ import warnings
+++import multiprocessing
+++import pickle
+++import io
+++import time
++ 
++ from .abstract_builder import AbstractBuilder
++ from .abstract_project import AbstractProject
++@@ -42,6 +46,44 @@ from .pyproject import (PyProjectException, PyProjectOptionException,
++         PyProjectUndefinedOptionException)
++ 
++ 
+++# Checking bindings is CPU-bound -> use multiprocess, not threads
+++def update_buildable_bindings_worker(binding):
+++    name = binding.name
+++    print(f"Checking the {name} bindings ...")
+++    sys.stdout.flush()
+++    # note: dont patch sys.stdout
+++    # as sys.stdout.encoding is needed in: yield str(line
+++    outbuf = io.StringIO()
+++    sys.stdout.write = outbuf.write
+++    sys.stderr.write = outbuf.write
 ++
-+         # Guess the name of make and set the default target and platform
-+         # specific name of the executable.
-+         if project.py_platform == 'win32':
-+@@ -622,15 +624,36 @@ macx {
-+                 platform_exe = os.path.join('release', exe + '.exe')
-+         else:
-+             makefile_target = None
-++            # linux/mac: no file extension
-++            # qmake2cmake can rename exe to f"{exe}_app"
-++            # example: QtQml -> QtQml_app
-++            # see qmake2cmake/pro2cmake.py
-++            # "# Avoid collision between executable name and QML module directory "
-++            # "(QTBUG-98568).\n"
-++            # -> use a list of filename candidates
-++            exe_candidates = [
-++                exe,
-++                f"{exe}_app"
-++            ]
-++            platform_exe = []
-+ 
-+             if project.py_platform == 'darwin':
-+-                platform_exe = os.path.join(exe + '.app', 'Contents', 'MacOS',
-+-                        exe)
-++                for e in exe_candidates:
-++                    platform_exe.append(
-++                        os.path.join(exe + '.app', 'Contents', 'MacOS', e)
-++                    )
-+             else:
-+-                platform_exe = os.path.join('.', exe)
-++                for e in exe_candidates:
-++                    platform_exe.append(
-++                        os.path.join('.', e)
-++                    )
+++    t1 = time.time()
+++    is_buildable = binding.is_buildable()
+++    t2 = time.time()
 ++
-++        if type(platform_exe) == str:
-++            platform_exe = [platform_exe]
-+ 
-+         # Make sure the executable doesn't exist.
-+-        self._remove_file(platform_exe)
-++        for f in platform_exe:
-++            self._remove_file(f)
-+ 
-+         args = [self._find_make()]
-+ 
-+@@ -639,7 +662,10 @@ macx {
-+ 
-+         project.run_command(args, fatal=fatal)
-+ 
-+-        return platform_exe if os.path.isfile(platform_exe) else None
-++        for candidate in platform_exe:
-++            if os.path.isfile(candidate):
-++                return candidate
-++        return None
-+ 
-+     def _run_project_make(self, install=False):
-+         """ Run make on the project.  The Makefile must be in the current
-+-- 
-+2.36.1
-+
-diff --git a/pkgs/development/python-modules/pyqt-builder/0005-nix-use-NIX_BUILD_CORES-to-build-faster-by-default.patch b/pkgs/development/python-modules/pyqt-builder/0005-nix-use-NIX_BUILD_CORES-to-build-faster-by-default.patch
-new file mode 100644
-index 000000000000..2bf1c8eadc56
---- /dev/null
-+++ b/pkgs/development/python-modules/pyqt-builder/0005-nix-use-NIX_BUILD_CORES-to-build-faster-by-default.patch
-@@ -0,0 +1,35 @@
-+From ab7cacc2f72a761a30fa7403d9eb37b1f0ffa75b Mon Sep 17 00:00:00 2001
-+From: Milan Hauth <milahu@gmail.com>
-+Date: Mon, 13 Jun 2022 14:43:09 +0200
-+Subject: [PATCH] nix: use NIX_BUILD_CORES to build faster by default
-+
-+---
-+ pyqtbuild/builder.py | 10 ++++++++++
-+ 1 file changed, 10 insertions(+)
-+
-+diff --git a/pyqtbuild/builder.py b/pyqtbuild/builder.py
-+index 1649186..2ba22d0 100644
-+--- a/pyqtbuild/builder.py
-++++ b/pyqtbuild/builder.py
-+@@ -293,8 +293,18 @@ class QmakeBuilder(Builder):
-+         options = super().get_options()
-+ 
-+         # Add our new options.
+++    dt = t2 - t1
+++    output = outbuf.getvalue()
+++    return (binding, is_buildable, output, dt)
 ++
-++        default_jobs = 1
+++
+++def print_message_serial_processing():
+++    print()
+++    print("sipbuild: slow path. will configure and generate bindings by serial processing.")
+++    print("To enable parallel configure and generate, try adding this to your build env:")
+++    print('  export PYTHONPATH="$PWD:$PYTHONPATH"')
+++    print("... where $PWD is the directory of your project.py file.")
+++    print()
+++
+++
+++def print_message_parallel_processing():
+++    print()
+++    print("sipbuild: fast path. will configure and generate bindings by parallel processing.")
+++    print("This is experimental and may cause build errors.")
+++    print("To force serial configure, run:")
+++    print('  SIP_SERIAL_CONFIGURE=1 sip')
+++    print()
+++
+++
++ class Project(AbstractProject, Configurable):
++     """ Encapsulate a project containing one or more sets of bindings. """
++ 
++@@ -650,9 +692,105 @@ class Project(AbstractProject, Configurable):
++         if self.enable:
++             return
++ 
++-        for b in list(self.bindings.values()):
++-            if not b.is_buildable():
++-                del self.bindings[b.name]
+++        if False:
+++            # debug: build only some bindings
+++            build_only_n_bindings = 3
+++            for key in list(self.bindings.keys())[build_only_n_bindings:]:
+++                del self.bindings[key]
+++
+++        # TODO use option --jobs
+++        num_jobs = 1
+++        max_num_jobs = multiprocessing.cpu_count()
 ++
 ++        # nix
 ++        if os.environ.get("enableParallelBuilding", False):
 ++            n = os.environ.get("NIX_BUILD_CORES", None)
 ++            if n:
-++                default_jobs = int(n)
+++                num_jobs = int(n)
 ++
-+         options.append(
-+                 Option('jobs', option_type=int,
-++                        default=default_jobs,
-+                         help="run N make jobs in parallel", metavar='N'))
+++        num_jobs = min(num_jobs, max_num_jobs) # sanitize
+++
+++        enable_parallel = False
+++        try:
+++            # pickle fails with dynamic import
+++            # see abstract_project.py -> def import_callable
+++            # multiprocessing uses pickle for IPC
+++            pickle.dumps(self.bindings)
+++            enable_parallel = True
+++        except pickle.PicklingError:
+++            pass
+++
+++        binding_is_buildable = dict()
+++
+++        if os.environ.get("SIP_SERIAL_CONFIGURE"):
+++            enable_parallel = False
+++
+++        if not enable_parallel or num_jobs == 1:
+++            # serial processing
+++            print()
+++            print(f"Checking {len(self.bindings)} bindings with serial processing.")
+++            print_message_serial_processing()
+++            print()
+++            for b in list(self.bindings.values()):
+++                is_buildable = b.is_buildable()
+++                binding_is_buildable[b.name] = is_buildable
+++
+++        else:
+++            # parallel processing
+++            # TODO freeze binding.project before passing to parallel worker
+++            # mutating project from worker is not supported
+++            # https://stackoverflow.com/questions/30190069/make-an-object-immutable
+++            print_message_parallel_processing()
+++            updated_bindings = dict()
+++            pool = multiprocessing.Pool(num_jobs)
+++            bindings_list = list(self.bindings.values())
+++            print()
+++            print(f"Checking {len(bindings_list)} bindings with parallel processing in {num_jobs} processes ...")
+++            print()
+++            sys.stdout.flush() # flush before patching sys.stdout.write
+++
+++            # Check bindings
+++            is_buildable_iter = pool.imap_unordered(update_buildable_bindings_worker, bindings_list)
+++
+++            t1 = time.time()
+++            dt_cpu = 0
+++            for (binding, is_buildable, output, dt) in is_buildable_iter:
+++                name = binding.name
+++                binding_is_buildable[name] = is_buildable
+++                updated_bindings[name] = binding
+++                dt_cpu += dt
+++                print()
+++                print(output)
+++                print(f"Checking the {name} bindings done after {dt:.2f} seconds.")
+++
+++                if is_buildable:
+++                    print(f"The {name} bindings can be built.")
+++                else:
+++                    print(f"The {name} bindings can not be built.")
+++                print()
+++                print(f"Checking done for {len(binding_is_buildable)} of {len(bindings_list)} bindings.")
+++                print()
+++            t2 = time.time()
+++            dt = t2 - t1
+++            print(f"Checking done for all bindings.")
+++            print()
+++            print(f"Checking {len(bindings_list)} bindings took {dt:.2f} seconds.")
+++            print()
+++            # worker can mutate bindings
+++            # example: modify binding.disabled_features
+++            # -> return mutated bindings back to project
+++
+++            for name in self.bindings.keys():
+++                self.bindings[name] = updated_bindings[name]
+++
+++        # keep all binding names for "Configure summary"
+++        self.all_binding_names = list(self.bindings.keys())
+++
+++        # checking done. now we can mutate self.bindings
+++        for name in self.all_binding_names:
+++            is_buildable = binding_is_buildable[name]
+++            if not is_buildable:
+++                del self.bindings[name]
 + 
-+         options.append(
++         if len(self.bindings) == 0:
++             raise UserException("There are no bindings that can be built")
 +-- 
 +2.36.1
 +
-diff --git a/pkgs/development/python-modules/pyqt-builder/0006-nix-use-cmakeFlags.patch b/pkgs/development/python-modules/pyqt-builder/0006-nix-use-cmakeFlags.patch
+diff --git a/pkgs/development/python-modules/sip/feat-print-configure-summary.patch b/pkgs/development/python-modules/sip/feat-print-configure-summary.patch
 new file mode 100644
-index 000000000000..37014f9e0b2b
+index 000000000000..0af226e4de56
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyqt-builder/0006-nix-use-cmakeFlags.patch
-@@ -0,0 +1,34 @@
-+From 93a8a80a80eb70097f0b1b470d64979b9aa2b93a Mon Sep 17 00:00:00 2001
++++ b/pkgs/development/python-modules/sip/feat-print-configure-summary.patch
+@@ -0,0 +1,46 @@
++From 90b10d5550446601832e7c10c8e8f08f6f68bed0 Mon Sep 17 00:00:00 2001
 +From: Milan Hauth <milahu@gmail.com>
-+Date: Fri, 24 Jun 2022 09:30:32 +0200
-+Subject: [PATCH] nix: use cmakeFlags
++Date: Fri, 17 Jun 2022 18:43:09 +0200
++Subject: [PATCH 2/4] feat: print configure summary
 +
 +---
-+ pyqtbuild/builder.py | 4 ++++
-+ 1 file changed, 4 insertions(+)
++ sipbuild/project.py | 16 +++++++++++++---
++ 1 file changed, 13 insertions(+), 3 deletions(-)
 +
-+diff --git a/pyqtbuild/builder.py b/pyqtbuild/builder.py
-+index 2ba22d0..143c0aa 100644
-+--- a/pyqtbuild/builder.py
-++++ b/pyqtbuild/builder.py
-+@@ -25,6 +25,7 @@
-+ import os
-+ import sys
-+ import sysconfig
-++import shlex
++diff --git a/sipbuild/project.py b/sipbuild/project.py
++index 9c48ddd..7f28d71 100644
++--- a/sipbuild/project.py
+++++ b/sipbuild/project.py
++@@ -164,6 +164,7 @@ class Project(AbstractProject, Configurable):
++         self.root_dir = os.getcwd()
++         self.bindings = collections.OrderedDict()
++         self.bindings_factories = []
+++        self.all_binding_names = []
++         self.builder = None
++         self.buildables = []
++         self.installables = []
++@@ -617,9 +618,18 @@ class Project(AbstractProject, Configurable):
++         self.verify_configuration(tool)
 + 
-+ from sipbuild import (Buildable, BuildableModule, Builder, Option, Project,
-+         PyProjectOptionException, UserException)
-+@@ -726,6 +727,9 @@ macx {
-+         # cmake: CMakeLists.txt -> Makefile
-+         args = [self.cmake]
-+         args.append("-D" + "CMAKE_INSTALL_PREFIX=.") # default is /var/empty
-++        # nix
-++        if os.environ.get("cmakeFlags"):
-++            args += shlex.split(os.environ.get("cmakeFlags"))
-+         args.append(".")
-+         if self.debug:
-+             print(f"pyqtbuild/builder.py: args = {args}")
++         if tool in Option.BUILD_TOOLS and self.bindings:
++-            self.progress(
++-                    "These bindings will be built: {}.".format(
++-                            ', '.join(self.bindings.keys())))
+++            print("\n\n" + "---- Configure summary ----")
+++            print("\n" + "These bindings will be built:" + "\n")
+++            for name in self.all_binding_names:
+++                is_buildable = name in self.bindings
+++                x = "x" if is_buildable else " "
+++                disabled_features_str = ""
+++                if is_buildable:
+++                    binding = self.bindings[name]
+++                    if binding.disabled_features:
+++                        disabled_features_str = ". disabled features: " + ", ".join(binding.disabled_features)
+++                print(f"  [{x}] {name}{disabled_features_str}")
+++            print("\n")
++ 
++     def update(self, tool):
++         """ This should be re-implemented by any user supplied sub-class to
 +-- 
 +2.36.1
 +
-diff --git a/pkgs/development/python-modules/pyqt-builder/0007-nix-use-makeFlags.patch b/pkgs/development/python-modules/pyqt-builder/0007-nix-use-makeFlags.patch
+diff --git a/pkgs/development/python-modules/sip/fix-UserException-text.patch b/pkgs/development/python-modules/sip/fix-UserException-text.patch
 new file mode 100644
-index 000000000000..33e291491655
+index 000000000000..be5d1a13711e
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyqt-builder/0007-nix-use-makeFlags.patch
-@@ -0,0 +1,38 @@
-+From 63207f26eccb7b0201546a5a1bdfafe05dc40a81 Mon Sep 17 00:00:00 2001
++++ b/pkgs/development/python-modules/sip/fix-UserException-text.patch
+@@ -0,0 +1,13 @@
++diff --git a/sipbuild/exceptions.py b/sipbuild/exceptions.py
++index 20763a1..838828c 100755
++--- a/sipbuild/exceptions.py
+++++ b/sipbuild/exceptions.py
++@@ -33,7 +33,7 @@ class UserException(Exception):
++         optional detail.
++         """
++ 
++-        super().__init__()
+++        super().__init__(text)
++ 
++         self.text = text
++         self.detail = detail
+diff --git a/pkgs/development/python-modules/sip/fix-unbuffer-make-output.patch b/pkgs/development/python-modules/sip/fix-unbuffer-make-output.patch
+new file mode 100644
+index 000000000000..01114dafb9af
+--- /dev/null
++++ b/pkgs/development/python-modules/sip/fix-unbuffer-make-output.patch
+@@ -0,0 +1,24 @@
++From ad940395f0eb2ad7774d327af0a7895b6db02236 Mon Sep 17 00:00:00 2001
 +From: Milan Hauth <milahu@gmail.com>
-+Date: Fri, 24 Jun 2022 10:11:46 +0200
-+Subject: [PATCH] nix: use makeFlags
++Date: Fri, 17 Jun 2022 18:45:14 +0200
++Subject: [PATCH 1/4] fix: unbuffer make output
 +
 +---
-+ pyqtbuild/builder.py | 8 ++++++++
-+ 1 file changed, 8 insertions(+)
++ sipbuild/project.py | 1 +
++ 1 file changed, 1 insertion(+)
 +
-+diff --git a/pyqtbuild/builder.py b/pyqtbuild/builder.py
-+index 143c0aa..7f79b21 100644
-+--- a/pyqtbuild/builder.py
-++++ b/pyqtbuild/builder.py
-+@@ -668,6 +668,10 @@ macx {
++diff --git a/sipbuild/project.py b/sipbuild/project.py
++index b63fae3..9c48ddd 100644
++--- a/sipbuild/project.py
+++++ b/sipbuild/project.py
++@@ -564,6 +564,7 @@ class Project(AbstractProject, Configurable):
++         for line in self.read_command_pipe(args, and_stderr=True, fatal=fatal):
++             if self.verbose:
++                 sys.stdout.write(line)
+++                sys.stdout.flush() # unbuffer output from make
 + 
-+         args = [self._find_make()]
-+ 
-++        # nix
-++        if os.environ.get("makeFlags"):
-++            args += shlex.split(os.environ.get("makeFlags"))
-++
-+         if makefile_target is not None:
-+             args.append(makefile_target)
-+ 
-+@@ -687,6 +691,10 @@ macx {
-+ 
-+         args = [self._find_make()]
-+ 
-++        # nix
-++        if os.environ.get("makeFlags"):
-++            args += shlex.split(os.environ.get("makeFlags"))
-++
-+         if install:
-+             args.append('install')
-+         elif project.py_platform != 'win32' and self.jobs:
++     def setup(self, pyproject, tool, tool_description):
++         """ Complete the configuration of the project. """
 +-- 
 +2.36.1
 +
-diff --git a/pkgs/development/python-modules/pyqt-builder/0008-fix-tool-wheel-use-sip-distinfo-from-PATH.patch b/pkgs/development/python-modules/pyqt-builder/0008-fix-tool-wheel-use-sip-distinfo-from-PATH.patch
+diff --git a/pkgs/development/python-modules/sip/pyqt6.nix b/pkgs/development/python-modules/sip/pyqt6.nix
 new file mode 100644
-index 000000000000..fdcab9ce3585
+index 000000000000..b35760889814
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyqt-builder/0008-fix-tool-wheel-use-sip-distinfo-from-PATH.patch
-@@ -0,0 +1,25 @@
-+From 24317fb31f4a82eeafbeac1edc929200bc349e10 Mon Sep 17 00:00:00 2001
-+From: Milan Hauth <milahu@gmail.com>
-+Date: Sat, 9 Jul 2022 21:30:46 +0200
-+Subject: [PATCH] fix: tool=wheel: use sip-distinfo from PATH
-+
-+---
-+ pyqtbuild/builder.py | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/pyqtbuild/builder.py b/pyqtbuild/builder.py
-+index 7f79b21..be43eda 100644
-+--- a/pyqtbuild/builder.py
-++++ b/pyqtbuild/builder.py
-+@@ -65,7 +65,7 @@ class QmakeBuilder(Builder):
-+             # it.  However for our own frontends we want to use the version
-+             # corresponding to the frontend (and, anyway, the frontend may not
-+             # be on PATH).
-+-            if tool != 'pep517':
-++            if not tool in {'pep517', 'wheel'}:
-+                 self._sip_distinfo = os.path.join(
-+                         os.path.abspath(os.path.dirname(sys.argv[0])),
-+                         self._sip_distinfo)
-+-- 
-+2.36.1
-+
-diff --git a/pkgs/development/python-modules/pyqt-builder/6.nix b/pkgs/development/python-modules/pyqt-builder/6.nix
-new file mode 100644
-index 000000000000..e1f2326488fc
---- /dev/null
-+++ b/pkgs/development/python-modules/pyqt-builder/6.nix
++++ b/pkgs/development/python-modules/sip/pyqt6.nix
 @@ -0,0 +1,42 @@
-+{ lib
-+, fetchPypi
-+, buildPythonPackage
-+, packaging
-+, sip-pyqt6
-+}:
++{ sip, fetchPypi, ply }:
 +
-+buildPythonPackage rec {
-+  pname = "pyqt6-builder";
-+  version = "1.13.0";
++# separate sip package for pyqt6-builder
++# to avoid rebuild of pyqt5
++
++(sip.overridePythonAttrs (old: rec {
++  pname = "sip-pyqt6";
++  version = "6.6.2";
 +
 +  src = fetchPypi {
-+    pname = "PyQt-builder";
++    pname = "sip";
 +    inherit version;
-+    sha256 = "sha256-SHdYDDjOtTIOEps4HQg7CoYBxoFm2LmXB/CPoKFonu8=";
++    sha256 = "sha256-Dj76wcXf2OUlrlcUCSffJpk+E/WLidFXfDFPQQW/2Q0=";
 +  };
 +
-+  patches = [
-+    ./0001-use-cmake-instead-of-qmake.patch
-+    ./0002-debug-allow-to-dump-Makefile.patch
-+    ./0003-wrap-string-in-quotes.patch
-+    ./0004-find-exe-with-_app-suffix.patch
-+    ./0005-nix-use-NIX_BUILD_CORES-to-build-faster-by-default.patch
-+    ./0006-nix-use-cmakeFlags.patch
-+    ./0007-nix-use-makeFlags.patch
-+    ./0008-fix-tool-wheel-use-sip-distinfo-from-PATH.patch
++  # sip 6.5.1 -> 6.6.2
++  propagatedBuildInputs = old.propagatedBuildInputs ++ [ ply ];
++
++  patches = old.patches ++ [
++    # cosmetic
++    ./fix-unbuffer-make-output.patch
++    ./feat-print-configure-summary.patch
++    # debug helper
++    ./debug-dump-generated-files.patch
++    # build faster
++    # example use: pkgs/development/python-modules/pyqt/6.nix
++    # upstream issue https://www.riverbankcomputing.com/pipermail/pyqt/2022-June/044717.html
++    ./feat-parallel-configure.patch
++    ./abi_version.py-raise-exceptions-from.patch
++    ./debug-wip.patch
++    ./fix-UserException-text.patch
 +  ];
 +
-+  propagatedBuildInputs = [ packaging sip-pyqt6 ];
++  # fix: support absolute filepath in name argument
++  # upstream issue https://www.riverbankcomputing.com/pipermail/pyqt/2022-June/044700.html
++  # required to build pyqt6
++  postPatch = ''
++    sed -i -E \
++      's/(prefix_dir) \+ ([a-z_.]+)/os.path.join(\1, \2)/g' \
++      sipbuild/distinfo/distinfo.py
++  '';
++}))
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index daa022b1308a..93cf960d6f0e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9782,6 +9782,8 @@ in {
+ 
+   sip = callPackage ../development/python-modules/sip { };
+ 
++  sip-pyqt6 = callPackage ../development/python-modules/sip/pyqt6.nix { };
 +
-+  pythonImportsCheck = [ "pyqtbuild" ];
-+
-+  # There aren't tests
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "PEP 517 compliant build system for PyQt";
-+    homepage = "https://pypi.org/project/PyQt-builder/";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ milahu ];
-+  };
-+}
+   sip_4 = callPackage ../development/python-modules/sip/4.x.nix { };
+ 
+   six = callPackage ../development/python-modules/six { };
