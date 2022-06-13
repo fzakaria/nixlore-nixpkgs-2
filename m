@@ -1,39 +1,67 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.rpi-gpio2: init at 0.3.0a3
-Date: Mon, 13 Jun 2022 14:23:56 +0000
-Message-ID: <177524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.rpi-gpio2: init at 0.3.0a3
+Date: Mon, 13 Jun 2022 14:23:57 +0000
+Message-ID: <177524.patch.4b8645ad1840@nixpkgs.nixlore.dev>
+In-Reply-To: <177524@nixpkgs.nixlore.dev>
+References: <177524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177524/commits/4b8645ad18407ee9dd6f2abf9a9d4390a18cba82
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177524
-base-commit: 81ccb11016c0e333f6158ec6af965a47c37e5055
+ .../python-modules/rpi-gpio2/default.nix      | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rpi-gpio2/default.nix
+
+diff --git a/pkgs/development/python-modules/rpi-gpio2/default.nix b/pkgs/development/python-modules/rpi-gpio2/default.nix
+new file mode 100644
+index 000000000000..3adf7a35ea74
+--- /dev/null
++++ b/pkgs/development/python-modules/rpi-gpio2/default.nix
+@@ -0,0 +1,28 @@
++{ lib, libgpiod, buildPythonPackage, fetchurl }:
++
++buildPythonPackage rec {
++  pname = "rpi-gpio2";
++  version = "0.3.0a3";
++
++  # PyPi source does not work for some reason
++  src = fetchurl {
++    url = "https://github.com/underground-software/RPi.GPIO2/archive/refs/tags/v${version}.tar.gz";
++    sha256 = "sha256-AY1AD2Yu66eJUqB4OStZnUeEhmISLVRrTOAcmEHjuOM=";
++  };
++
++  propagatedBuildInputs = [
++    libgpiod
++  ];
++
++  # Disable checks because they need to run on the specific platform
++  doCheck = false;
++
++  meta = with lib; {
++    homepage = "https://github.com/underground-software/RPi.GPIO2";
++    description = ''
++      Compatibility layer between RPi.GPIO syntax and libgpiod semantics
++    '';
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ onny ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5f19472f754a..872a35c0d357 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9344,6 +9344,8 @@ in {
+ 
+   rpi-gpio = callPackage ../development/python-modules/rpi-gpio { };
+ 
++  rpi-gpio2 = callPackage ../development/python-modules/rpi-gpio2 { };
++
+   rply = callPackage ../development/python-modules/rply { };
+ 
+   rpm = toPythonModule (pkgs.rpm.override {
