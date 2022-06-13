@@ -1,22 +1,19 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde-frameworks: 5.94 -> 5.95
-Date: Mon, 13 Jun 2022 13:03:47 +0000
-Message-ID: <177475.c1153888018@nixpkgs.nixlore.dev>
-In-Reply-To: <177475@nixpkgs.nixlore.dev>
-References: <177475@nixpkgs.nixlore.dev>
+Subject: Re: Installing vim plugins results in vim not reading the default configuration file
+Date: Mon, 13 Jun 2022 13:07:00 +0000
+Message-ID: <177375.c1153891400@nixpkgs.nixlore.dev>
+In-Reply-To: <177375@nixpkgs.nixlore.dev>
+References: <177375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177475#issuecomment-1153888018
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177375#issuecomment-1153891400
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try this with plasma 5.24 and frameworks 5.94 (or later) and notice there are no plasma themes:
+if you just want neovim, one can install neovim-unwrapped. 
 
-```
-$ plasma-apply-desktoptheme –list-themes
-You have the following Plasma themes on your system:
-```
+> Purity is nice, but I don't see why there shouldn't be a possibility to be impure if we want to.
 
-While you can toggle between light and dark, the plasma desktop themes list is blank. With 5.93 you see all the system-installed plasma themes.
+wrapRc is exposed at https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/neovim/wrapper.nix so it's possible. home-manager even shows https://github.com/nix-community/home-manager/blob/70824bb5c790b820b189f62f643f795b1d2ade2e/modules/programs/neovim.nix#L417 how to use it. I guess we should document it though.
