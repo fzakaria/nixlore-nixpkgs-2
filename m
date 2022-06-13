@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "takeda" <takeda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catch2: 2.13.8 -> 2.13.9
-Date: Sun, 12 Jun 2022 22:59:21 +0000
-Message-ID: <169730.merged.1655074761@nixpkgs.nixlore.dev>
-In-Reply-To: <169730@nixpkgs.nixlore.dev>
-References: <169730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maturin: 0.12.9 -> 0.12.12
+Date: Mon, 13 Jun 2022 21:07:27 +0000
+Message-ID: <169869.c1154440212@nixpkgs.nixlore.dev>
+In-Reply-To: <169869@nixpkgs.nixlore.dev>
+References: <169869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169730
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169869#issuecomment-1154440212
+X-GitHub-Login: takeda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfe98e2c07079bd9aa320032613b4df5de6dc321.
+This PR is obsoleted by https://github.com/NixOS/nixpkgs/pull/173323
