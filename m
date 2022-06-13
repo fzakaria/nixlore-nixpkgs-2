@@ -1,38 +1,38 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] alpine: fix build with libxcrypt
-Date: Mon, 13 Jun 2022 18:35:41 +0000
-Message-ID: <177556.patch.cc9be15a2f6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] talloc: fix build with libxcrypt
+Date: Mon, 13 Jun 2022 18:35:42 +0000
+Message-ID: <177556.patch.5b572c53779e@nixpkgs.nixlore.dev>
 In-Reply-To: <177556@nixpkgs.nixlore.dev>
 References: <177556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/cc9be15a2f6f11a33d28a85857717bebd8312841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/5b572c53779e03b51c4ecebd94a4592d8e765566
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/mailreaders/alpine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/talloc/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/networking/mailreaders/alpine/default.nix b/pkgs/applications/networking/mailreaders/alpine/default.nix
-index 04f1732f7a5b..7c168340b1ce 100644
---- a/pkgs/applications/networking/mailreaders/alpine/default.nix
-+++ b/pkgs/applications/networking/mailreaders/alpine/default.nix
-@@ -1,5 +1,5 @@
- {lib, stdenv, fetchurl, ncurses, tcl, openssl, pam, libkrb5
--, openldap
-+, openldap, libxcrypt
- }:
- 
- stdenv.mkDerivation rec {
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   buildInputs = [
--    ncurses tcl openssl pam libkrb5 openldap
-+    ncurses tcl openssl pam libkrb5 openldap libxcrypt
+diff --git a/pkgs/development/libraries/talloc/default.nix b/pkgs/development/libraries/talloc/default.nix
+index cb7af61a63ed..fb52f75f8c10 100644
+--- a/pkgs/development/libraries/talloc/default.nix
++++ b/pkgs/development/libraries/talloc/default.nix
+@@ -4,6 +4,7 @@
+ , pkg-config
+ , readline
+ , libxslt
++, libxcrypt
+ , docbook-xsl-nons
+ , docbook_xml_dtd_42
+ , fixDarwinDylibNames
+@@ -33,6 +34,7 @@ stdenv.mkDerivation rec {
+     python3
+     readline
+     libxslt
++    libxcrypt
    ];
  
-   hardeningDisable = [ "format" ];
+   wafPath = "buildtools/bin/waf";
