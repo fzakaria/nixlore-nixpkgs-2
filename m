@@ -1,39 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] libreswan: fix build with libxcrypt
-Date: Mon, 13 Jun 2022 18:35:59 +0000
-Message-ID: <177556.patch.555d39b246e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] tengine: fix build with libxcrypt
+Date: Mon, 13 Jun 2022 18:36:00 +0000
+Message-ID: <177556.patch.167544c2df5c@nixpkgs.nixlore.dev>
 In-Reply-To: <177556@nixpkgs.nixlore.dev>
 References: <177556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/555d39b246e9b7339d27634a483076adbecd0d23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/167544c2df5c76d84819d8421f823be886691ff2
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/libreswan/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/servers/http/tengine/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/libreswan/default.nix b/pkgs/tools/networking/libreswan/default.nix
-index 25ad29b1cfe7..01ac1af23ef0 100644
---- a/pkgs/tools/networking/libreswan/default.nix
-+++ b/pkgs/tools/networking/libreswan/default.nix
-@@ -11,6 +11,7 @@
- , pam
- , libevent
- , libcap_ng
-+, libxcrypt
- , curl
- , nspr
- , bash
-@@ -66,7 +67,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     systemd coreutils
-     gnused gawk gmp unbound pam libevent
--    libcap_ng curl nspr nss ldns
-+    libcap_ng libxcrypt curl nspr nss ldns
-     # needed to patch shebangs
-     python3 bash
-   ] ++ lib.optional stdenv.isLinux libselinux;
+diff --git a/pkgs/servers/http/tengine/default.nix b/pkgs/servers/http/tengine/default.nix
+index d7c8ea226feb..d464f7aa3e5f 100644
+--- a/pkgs/servers/http/tengine/default.nix
++++ b/pkgs/servers/http/tengine/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, openssl, zlib, pcre, libxml2, libxslt
++{ lib, stdenv, fetchFromGitHub, openssl, zlib, pcre, libxcrypt, libxml2, libxslt
+ , substituteAll, gd, geoip, gperftools, jemalloc, nixosTests
+ , withDebug ? false
+ , withMail ? false
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   buildInputs =
+-    [ openssl zlib pcre libxml2 libxslt gd geoip gperftools jemalloc ]
++    [ openssl zlib pcre libxcrypt libxml2 libxslt gd geoip gperftools jemalloc ]
+     ++ concatMap (mod: mod.inputs or []) modules;
+ 
+   patches = singleton (substituteAll {
