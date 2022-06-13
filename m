@@ -1,89 +1,116 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] libgudev: dont specialcase cross and pull patch
-Date: Mon, 13 Jun 2022 16:12:14 +0000
-Message-ID: <177538.patch.28ca82a86bbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] networkmanager: fix cross
+Date: Mon, 13 Jun 2022 16:12:15 +0000
+Message-ID: <177538.patch.bf15263d1c87@nixpkgs.nixlore.dev>
 In-Reply-To: <177538@nixpkgs.nixlore.dev>
 References: <177538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177538/commits/28ca82a86bbead53b1a5724bbb96a6dc88dfbde3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177538/commits/bf15263d1c87f64a86828786b54455fa1210036d
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to not have to have vala in both nativeBuildInputs and buildInputs
-
-https://gitlab.gnome.org/GNOME/libgudev/-/merge_requests/27
-
-> build: let meson handle gir, vala, gtk-doc dependencies
-> gnome.generate_gir
-> gnome.generate_vapi
-> gnome.gtkdoc
->
-> all do their own dependency finding in a cross-compilation friendly manner while
-> using dependency() with the default options does not
->
-> fixes finding vapigen while cross-compiling
+copy devdoc and man from native to cross
+doc does not have to be copied
 ---
- .../libraries/libgudev/default.nix            | 25 +++++++++++++++----
- 1 file changed, 20 insertions(+), 5 deletions(-)
+ .../networking/networkmanager/default.nix     | 24 +++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libgudev/default.nix b/pkgs/development/libraries/libgudev/default.nix
-index 6a63947c8a57..59df64e63558 100644
---- a/pkgs/development/libraries/libgudev/default.nix
-+++ b/pkgs/development/libraries/libgudev/default.nix
-@@ -7,8 +7,8 @@
- , glib
- , gnome
- , vala
--, withIntrospection ? (stdenv.buildPlatform == stdenv.hostPlatform)
- , gobject-introspection
-+, fetchpatch
+diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
+index 97a029d353b2..c170ed102872 100644
+--- a/pkgs/tools/networking/networkmanager/default.nix
++++ b/pkgs/tools/networking/networkmanager/default.nix
+@@ -34,6 +34,7 @@
+ , iputils
+ , kmod
+ , jansson
++, elfutils
+ , gtk-doc
+ , libxslt
+ , docbook_xsl
+@@ -43,14 +44,16 @@
+ , openconnect
+ , curl
+ , meson
++, mesonEmulatorHook
+ , ninja
+ , libpsl
+ , mobile-broadband-provider-info
+ , runtimeShell
++, buildPackages
  }:
  
+ let
+-  pythonForDocs = python3.withPackages (pkgs: with pkgs; [ pygobject3 ]);
++  pythonForDocs = python3.pythonForBuild.withPackages (pkgs: with pkgs; [ pygobject3 ]);
+ in
  stdenv.mkDerivation rec {
-@@ -22,6 +22,25 @@ stdenv.mkDerivation rec {
-     sha256 = "1al6nr492nzbm8ql02xhzwci2kwb1advnkaky3j9636jf08v41hd";
-   };
+   pname = "networkmanager";
+@@ -102,7 +105,9 @@ stdenv.mkDerivation rec {
+     "-Ddhcpcanon=no"
  
-+  patches = [
-+    # https://gitlab.gnome.org/GNOME/libgudev/-/merge_requests/27
-+    (fetchpatch {
-+      name = "gir-dep";
-+      url = "https://gitlab.gnome.org/GNOME/libgudev/-/commit/6bdde16a0cfde462502fce1d9a7eb6ec33f388bb.diff";
-+      sha256 = "sha256-bDtLUxOLEgyJURshqEQC4YCBTUVzQQP4qoWL786b3Z8=";
-+    })
-+    (fetchpatch {
-+      name = "vapi-dep";
-+      url = "https://gitlab.gnome.org/GNOME/libgudev/-/commit/d1f6457910842ba869c9871e7a2131fbe0d6b6be.diff";
-+      sha256 = "sha256-/PY8ziZST/vQvksJm69a3O6/YesknIxCDvj0z40piik=";
-+    })
-+    (fetchpatch {
-+      name = "gtk-doc-dep";
-+      url = "https://gitlab.gnome.org/GNOME/libgudev/-/commit/34336cbadbcaac8b9b029f730eed0bdf4c633617.diff";
-+      sha256 = "sha256-Bk05xe69LGqWH1uhLMZhwbVMSsCTyBrrOvqWic2TTd4=";
-+    })
-+  ];
-+
-   strictDeps = true;
+     # Miscellaneous
+-    "-Ddocs=true"
++    # almost cross-compiles, however fails with
++    # ** (process:9234): WARNING **: Failed to load shared library '/nix/store/...-networkmanager-aarch64-unknown-linux-gnu-1.38.2/lib/libnm.so.0' referenced by the typelib: /nix/store/...-networkmanager-aarch64-unknown-linux-gnu-1.38.2/lib/libnm.so.0: cannot open shared object file: No such file or directory
++    "-Ddocs=${lib.boolToString (stdenv.buildPlatform == stdenv.hostPlatform)}"
+     # We don't use firewalld in NixOS
+     "-Dfirewalld_zone=false"
+     "-Dtests=no"
+@@ -150,12 +155,12 @@ stdenv.mkDerivation rec {
+     mobile-broadband-provider-info
+     bluez5
+     dnsmasq
+-    gobject-introspection
+     modemmanager
+     readline
+     newt
+     libsoup
+     jansson
++    dbus # used to get directory paths with pkg-config during configuration
+   ];
  
-   depsBuildBuild = [ pkg-config ];
-@@ -32,7 +51,6 @@ stdenv.mkDerivation rec {
-     ninja
+   propagatedBuildInputs = [ gnutls libgcrypt ];
+@@ -167,7 +172,7 @@ stdenv.mkDerivation rec {
+     pkg-config
      vala
-     glib # for glib-mkenums needed during the build
--  ] ++ lib.optionals withIntrospection [
      gobject-introspection
+-    dbus
++    elfutils # used to find jansson soname
+     # Docs
+     gtk-doc
+     libxslt
+@@ -176,6 +181,8 @@ stdenv.mkDerivation rec {
+     docbook_xml_dtd_42
+     docbook_xml_dtd_43
+     pythonForDocs
++  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++    mesonEmulatorHook
    ];
  
-@@ -44,9 +62,6 @@ stdenv.mkDerivation rec {
-   mesonFlags = [
-     # There's a dependency cycle with umockdev and the tests fail to LD_PRELOAD anyway
-     "-Dtests=disabled"
--    "-Dintrospection=${if withIntrospection then "enabled" else "disabled"}"
--  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
--    "-Dvapi=disabled"
-   ];
+   doCheck = false; # requires /sys, the net
+@@ -183,6 +190,10 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     patchShebangs ./tools
+     patchShebangs libnm/generate-setting-docs.py
++
++    # TODO: submit upstream
++    substituteInPlace meson.build \
++      --replace "'vala', req" "'vala', native: false, req"
+   '';
  
+   preBuild = ''
+@@ -194,6 +205,11 @@ stdenv.mkDerivation rec {
+     ln -s $PWD/src/libnm-client-impl/libnm.so.0 ${placeholder "out"}/lib/libnm.so.0
+   '';
+ 
++  postFixup = lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
++    cp -r ${buildPackages.networkmanager.devdoc} $devdoc
++    cp -r ${buildPackages.networkmanager.man} $man
++  '';
++
    passthru = {
+     updateScript = gnome.updateScript {
+       packageName = "NetworkManager";
