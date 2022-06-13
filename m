@@ -1,38 +1,40 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] systemd: fix build with libxcrypt
-Date: Mon, 13 Jun 2022 18:35:33 +0000
-Message-ID: <177556.patch.f6011b26e4a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] libxcrypt: fix build with musl
+Date: Mon, 13 Jun 2022 18:35:34 +0000
+Message-ID: <177556.patch.f9090d5862c1@nixpkgs.nixlore.dev>
 In-Reply-To: <177556@nixpkgs.nixlore.dev>
 References: <177556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/f6011b26e4a0ce633aceb33db6f4c4c2e6660920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/f9090d5862c1ebdb8f00b1878372fb286da793d0
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/systemd/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/libraries/libxcrypt/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 1cde12f20229..28d385ad5eab 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -27,6 +27,7 @@
- , util-linux
- , kbd
- , kmod
-+, libxcrypt
+diff --git a/pkgs/development/libraries/libxcrypt/default.nix b/pkgs/development/libraries/libxcrypt/default.nix
+index b3f98d685709..dc2c5d3fb6cc 100644
+--- a/pkgs/development/libraries/libxcrypt/default.nix
++++ b/pkgs/development/libraries/libxcrypt/default.nix
+@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
+     "--enable-hashes=all"
+     "--enable-obsolete-api=glibc"
+     "--disable-failure-tokens"
++  ] ++ lib.optionals stdenv.hostPlatform.isMusl [
++    "--disable-werror"
+   ];
  
-   # Optional dependencies
- , pam
-@@ -360,6 +361,7 @@ stdenv.mkDerivation {
-       acl
-       audit
-       kmod
-+      libxcrypt
-       libcap
-       libidn2
-       libuuid
+   nativeBuildInputs = [
+@@ -21,7 +23,7 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  doCheck = true;
++  doCheck = !stdenv.hostPlatform.isMusl;
+ 
+   meta = with lib; {
+     description = "Extended crypt library for descrypt, md5crypt, bcrypt, and others";
