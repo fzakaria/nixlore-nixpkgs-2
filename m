@@ -1,17 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conan: 1.47.0 -> 1.49.0
-Date: Mon, 13 Jun 2022 17:34:09 +0000
-Message-ID: <177450.r1004699651@nixpkgs.nixlore.dev>
-In-Reply-To: <177450@nixpkgs.nixlore.dev>
-References: <177450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checksec: 2.5.0 -> 2.6.0
+Date: Mon, 13 Jun 2022 17:36:26 +0000
+Message-ID: <177548.c1154197498@nixpkgs.nixlore.dev>
+In-Reply-To: <177548@nixpkgs.nixlore.dev>
+References: <177548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177450#pullrequestreview-1004699651
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177548#issuecomment-1154197498
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 177548` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+  1 package built:
+
+- checksec
