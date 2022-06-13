@@ -1,31 +1,45 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] trilium: 0.51.2 -> 0.53.2 + update script
-Date: Mon, 13 Jun 2022 08:17:00 +0000
-Message-ID: <177484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] trilium-{desktop,server}: 0.51.2 -> 0.52.4
+Date: Mon, 13 Jun 2022 08:17:01 +0000
+Message-ID: <177484.patch.f442c325f685@nixpkgs.nixlore.dev>
+In-Reply-To: <177484@nixpkgs.nixlore.dev>
+References: <177484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177484/commits/f442c325f68562c8fcdb36290465030dd95bdc1f
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-New stable release: https://github.com/zadam/trilium/releases/tag/v0.52.2 https://github.com/zadam/trilium/releases/tag/v0.52.3
-Security update: https://github.com/zadam/trilium/releases/tag/v0.52.4
-New stable release: https://github.com/zadam/trilium/releases/tag/v0.53.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`
-- [x] Tested basic functionality of all binary files
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177484
-base-commit: de38ccd67e4d10e133cf2d349c1e8462f08973ac
+ pkgs/applications/office/trilium/default.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/office/trilium/default.nix b/pkgs/applications/office/trilium/default.nix
+index 1410ab320593..db3a4a29b609 100644
+--- a/pkgs/applications/office/trilium/default.nix
++++ b/pkgs/applications/office/trilium/default.nix
+@@ -20,17 +20,13 @@ let
+     maintainers = with maintainers; [ fliegendewurst ];
+   };
+ 
+-  version = "0.51.2";
++  version = "0.52.4";
+ 
+-  desktopSource = {
+-    url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-${version}.tar.xz";
+-    sha256 = "17bqcnpvflpi5dlz9m294diwd6as5wha5jcv9a3qvhh4pq0nyr4z";
+-  };
++  desktopSource.url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-${version}.tar.xz";
++  desktopSource.sha256 = "1b8hq7ql6r3ki9yi143r1b81icli6wy8r2c47npdj8h9rj30rx2c";
+ 
+-  serverSource = {
+-    url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-server-${version}.tar.xz";
+-    sha256 = "0jjvg75a4va5d81x8dvpzmzax7p0bqd7psv0alkkl13m91gai6ig";
+-  };
++  serverSource.url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-server-${version}.tar.xz";
++  serverSource.sha256 = "12lg7naf89cxaym9sfzxs9scwy6i95s2qf8yvyxqy6rl51cf4jfs";
+ 
+ in {
+ 
