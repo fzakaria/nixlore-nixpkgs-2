@@ -1,19 +1,15 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neverball: pull upstream fix for -fno-common toolchains
-Date: Mon, 13 Jun 2022 21:53:35 +0000
-Message-ID: <177094.c1154476536@nixpkgs.nixlore.dev>
-In-Reply-To: <177094@nixpkgs.nixlore.dev>
-References: <177094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] direnv: 2.31.0 -> 2.32.0
+Date: Mon, 13 Jun 2022 21:56:44 +0000
+Message-ID: <177492.merged.1655157404@nixpkgs.nixlore.dev>
+In-Reply-To: <177492@nixpkgs.nixlore.dev>
+References: <177492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177094#issuecomment-1154476536
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177492
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 177094` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- neverball
+Merged into master as 99647e7a12b870c97303d437898cd33562183b7c.
