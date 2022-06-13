@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.nvim-lastplace: init at 2021-10-15
-Date: Mon, 13 Jun 2022 17:32:29 +0000
-Message-ID: <177064.merged.1655141549@nixpkgs.nixlore.dev>
-In-Reply-To: <177064@nixpkgs.nixlore.dev>
-References: <177064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conan: 1.47.0 -> 1.49.0
+Date: Mon, 13 Jun 2022 17:34:09 +0000
+Message-ID: <177450.r1004699651@nixpkgs.nixlore.dev>
+In-Reply-To: <177450@nixpkgs.nixlore.dev>
+References: <177450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177064
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177450#pullrequestreview-1004699651
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77c7a237fa64a9cdffec5dcfbf5c64fcb0b5f966.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
