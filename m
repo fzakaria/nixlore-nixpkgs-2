@@ -1,37 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] ldapvi: fix build with libxcrypt
-Date: Mon, 13 Jun 2022 18:35:55 +0000
-Message-ID: <177556.patch.f51c3fd46971@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] atheme: fix build with libxcrypt
+Date: Mon, 13 Jun 2022 18:35:56 +0000
+Message-ID: <177556.patch.d017316b51a7@nixpkgs.nixlore.dev>
 In-Reply-To: <177556@nixpkgs.nixlore.dev>
 References: <177556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/f51c3fd469714434e2bd2f194f211479d4777eaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/d017316b51a712862b404d681e8f0ce4bc80db69
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/ldapvi/default.nix | 4 ++--
+ pkgs/servers/irc/atheme/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/ldapvi/default.nix b/pkgs/tools/misc/ldapvi/default.nix
-index f8862cfa5677..dd0d34f50fe5 100644
---- a/pkgs/tools/misc/ldapvi/default.nix
-+++ b/pkgs/tools/misc/ldapvi/default.nix
+diff --git a/pkgs/servers/irc/atheme/default.nix b/pkgs/servers/irc/atheme/default.nix
+index 9db7ef3aaca8..3df18bbe0c97 100644
+--- a/pkgs/servers/irc/atheme/default.nix
++++ b/pkgs/servers/irc/atheme/default.nix
 @@ -1,4 +1,4 @@
--{ lib, stdenv, fetchgit, openldap, openssl, popt, glib, ncurses, readline, pkg-config, cyrus_sasl, autoconf, automake }:
-+{ lib, stdenv, fetchgit, openldap, openssl, popt, glib, libxcrypt, ncurses, readline, pkg-config, cyrus_sasl, autoconf, automake }:
+-{ lib, stdenv, fetchgit, libmowgli, pkg-config, git, gettext, pcre, libidn, cracklib, openssl }:
++{ lib, stdenv, fetchgit, libmowgli, pkg-config, git, gettext, pcre, libidn, libxcrypt, cracklib, openssl }:
  
- stdenv.mkDerivation {
-   pname = "ldapvi";
-@@ -11,7 +11,7 @@ stdenv.mkDerivation {
+ stdenv.mkDerivation rec {
+   pname = "atheme";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
    };
  
-   nativeBuildInputs = [ pkg-config autoconf automake ];
--  buildInputs = [ openldap openssl popt glib ncurses readline cyrus_sasl ];
-+  buildInputs = [ openldap openssl popt glib libxcrypt ncurses readline cyrus_sasl ];
+   nativeBuildInputs = [ pkg-config git gettext ];
+-  buildInputs = [ libmowgli pcre libidn cracklib openssl ];
++  buildInputs = [ libmowgli pcre libidn libxcrypt cracklib openssl ];
  
-   preConfigure = ''
-     cd ldapvi
+   configureFlags = [
+     "--with-pcre"
