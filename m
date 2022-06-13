@@ -1,112 +1,62 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "gerhard" <gerhard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: netdata: cloud connection issues
-Date: Sun, 12 Jun 2022 11:17:00 +0000
-Message-ID: <127375.c1153132356@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jun 2022 09:10:45 +0000
+Message-ID: <127375.c1153671004@nixpkgs.nixlore.dev>
 In-Reply-To: <127375@nixpkgs.nixlore.dev>
 References: <127375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127375#issuecomment-1153132356
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127375#issuecomment-1153671004
+X-GitHub-Login: gerhard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made this module I'm calling our-netdata.nix and just adding to `imports`:
+Thank you @wmertens!
 
-```nix
-# Module to prototype what should go in the official module
-{ config, pkgs, lib, ... }:
-let
-  cfg = config.services.our-netdata;
-  goConf = metrics: pkgs.runCommand "goConf" { }
-    ''
-      mkdir -p $out
-      cp ${pkgs.netdata}/lib/netdata/conf.d/go.d.conf $out
-      cp ${pkgs.netdata}/lib/netdata/conf.d/go.d/* $out
-      chmod +w $out/*
-      ${pkgs.yq-go}/bin/yq -Pi e '.jobs += ${builtins.toJSON metrics}' $out/prometheus.conf
-    '';
+This felt wrong, but it did the job:
 
-in
+```console
+systemctl status netdata
+● netdata.service - Real time performance monitoring
+     Loaded: loaded (/etc/systemd/system/netdata.service; enabled; vendor preset: enabled)
+     Active: active (running) since Sun 2022-06-12 10:19:12 BST; 23h ago
+   Main PID: 16766 (netdata)
+         IP: 12.9G in, 110.8M out
+         IO: 92.0K read, 448.4M written
+      Tasks: 65 (limit: 77049)
+     Memory: 210.2M
+        CPU: 1h 12min 6.171s
+     CGroup: /system.slice/netdata.service
+             ├─16766 /nix/store/fmfk43ngn4bwjzzdl7zw8lcbjd7b7b9w-netdata-1.34.1/bin/netdata -P /run/netdata/netdata.pid -D -c /etc/netdata/netdata.conf
+             ├─16772 /nix/store/fmfk43ngn4bwjzzdl7zw8lcbjd7b7b9w-netdata-1.34.1/bin/netdata --special-spawn-server
+             ├─16825 /nix/store/fmfk43ngn4bwjzzdl7zw8lcbjd7b7b9w-netdata-1.34.1/libexec/netdata/plugins.d/go.d.plugin 1
+             ├─16826 /nix/store/w2g0a9qxxhvajnbgblngi1cg3a6xdp5g-wrapped-plugins/libexec/netdata/plugins.d/apps.plugin 1
+             └─65410 /nix/store/fmfk43ngn4bwjzzdl7zw8lcbjd7b7b9w-netdata-1.34.1/libexec/netdata/plugins.d/nfacct.plugin 1
 
-{
-  options.services.our-netdata = {
-    prometheusMetrics = lib.mkOption {
-      type = with lib.types; listOf attrs;
-      default = [ ];
-    };
-    register = lib.mkOption {
-      type = lib.types.bool;
-      default = false;
-      description = "Whether to register the node with Netdata Cloud";
-    };
-    token = lib.mkOption {
-      type = lib.types.str;
-      default = "";
-      description = "Claim token, copy this from the --claim-token= argument in the Netdata UI";
-    };
-    rooms = lib.mkOption {
-      type = lib.types.str;
-      default = "";
-      description = "Claim room IDs, copy this from the --claim-rooms= argument in the Netdata UI";
-    };
-    url = lib.mkOption { type = lib.types.str; default = "https://app.netdata.cloud"; };
-  };
-  config = {
-    services.netdata.enableAnalyticsReporting = true;
-    services.netdata.config = {
-      global = {
-        "debug log" = "/dev/null";
-        "access log" = "syslog";
-        "error log" = "syslog";
-        # Limit memory usage
-        "memory mode" = "dbengine";
-        "page cache size" = 16;
-        "dbengine multihost disk space" = 512;
-      };
-      "plugin:go.d" = lib.mkIf (cfg.prometheusMetrics != [ ]) {
-        # To configure go.d we must create an entire config directory
-        "command options" = "-c ${goConf cfg.prometheusMetrics}";
-      };
-    };
+Jun 12 10:19:12 x22 systemd[1]: Started Real time performance monitoring.
+Jun 12 10:19:12 x22 netdata[16766]: Found 0 legacy dbengines, setting multidb diskspace to 256MB
+Jun 12 10:19:12 x22 netdata[16766]: Created file '/var/lib/netdata/dbengine_multihost_size' to store the computed value
+Jun 12 10:19:12 x22 netdata[16766]: 2022-06-12 10:19:12: netdata INFO  : MAIN : Found 0 legacy dbengines, setting multidb diskspace to 256MB
+Jun 12 10:19:12 x22 netdata[16766]: 2022-06-12 10:19:12: netdata INFO  : MAIN : Created file '/var/lib/netdata/dbengine_multihost_size' to store the computed value
 
-    # It's ok to keep running during system activation    
-    systemd.services.netdata.stopIfChanged = false;
-    systemd.services.netdata.serviceConfig.ExecPostStart = ''
-      while [ "$(netdatacli ping)" != pong ]; do sleep 0.5; done
-    '';
-
-    systemd.services.registerNetdata =
-      assert !cfg.register || (cfg.token != "" && cfg.rooms != "");
-      lib.mkIf cfg.register {
-        description = "Netdata Cloud Registration";
-        requires = [ "netdata.service" ];
-        after = [ "netdata.service" ];
-        wantedBy = [ "multi-user.target" ];
-        path = with pkgs; [ curl openssl gawk netdata ];
-        serviceConfig = {
-          Type = "oneshot";
-          TimeoutSec = 60;
-        };
-        script = ''
-          if [ "$(netdatacli ping)" != pong ]; then
-            sleep 10
-            if [ "$(netdatacli ping)" != pong ]; then
-              echo netdata not running >&2
-              exit 200
-            fi
-          fi
-          if ! netdata-claim.sh -url=${cfg.url} -token=${cfg.token} -rooms=${cfg.rooms}; then
-            code=$?
-            # handle already-registered response
-            if [ $code -ne 13 ]; then
-              exit $code
-            fi
-            exit 0
-          fi
-        '';
-      };
-  };
-}
+PATH=nix/store/fmfk43ngn4bwjzzdl7zw8lcbjd7b7b9w-netdata-1.34.1/bin/:$PATH netdata-claim.sh -url=https://app.netdata.cloud -token=xxx
+Token: ****************
+Base URL: https://app.netdata.cloud
+Id: b90c1792-ea30-11ec-99a0-7c10c9bf175c
+Rooms:
+Hostname: x22
+Proxy:
+Netdata user: netdata
+Generating private/public key for the first time.
+Generating RSA private key, 2048 bit long modulus (2 primes)
+...................................+++++
+............+++++
+e is 65537 (0x010001)
+Extracting public key from private key.
+writing RSA key
+Connection attempt 1 successful
+Node was successfully claimed.
 ```
+
+I will use your example above to do it properly and add a oneshot systemd service.
