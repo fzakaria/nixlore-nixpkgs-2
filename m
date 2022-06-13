@@ -1,21 +1,17 @@
-From: "klemensn" <klemensn@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/plasma5: add excludePackages option
-Date: Mon, 13 Jun 2022 11:12:13 +0000
-Message-ID: <177389.r1004162344@nixpkgs.nixlore.dev>
-In-Reply-To: <177389@nixpkgs.nixlore.dev>
-References: <177389@nixpkgs.nixlore.dev>
+Subject: Re: NixOs: Can't connect to a WEP network: failure to add network: invalid message format
+Date: Mon, 13 Jun 2022 11:19:39 +0000
+Message-ID: <177501.c1153792631@nixpkgs.nixlore.dev>
+In-Reply-To: <177501@nixpkgs.nixlore.dev>
+References: <177501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177389#pullrequestreview-1004162344
-X-GitHub-Login: klemensn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177501#issuecomment-1153792631
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@tobiasBora I assume you've not changed your NetworkManager backend and are using `wpa_supplicant`. As of version 2.10 of `wpa_supplicant`, WEP support is not enabled by default (see https://github.com/NixOS/nixpkgs/pull/155266). Newer versions of NetworkManager have a better error about not supporting WEP (starting with 1.38), which is present in 22.05.
 
-This looks fine and makes sense to me.
-
-Surely there are more packages which ought to be in `optionalPackages` rather than `requiredPackages`, but these can always be moved later.
-
-Reviewed-by: klemensn <klemensn@users.noreply.github.com>
+You could work around this problem by overriding `wpa_supplicant` locally to build with `CONFIG_WEP=y`.
