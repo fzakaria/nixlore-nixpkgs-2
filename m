@@ -1,15 +1,561 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wandb: 0.12.17 -> 0.12.18
-Date: Mon, 13 Jun 2022 23:35:03 +0000
-Message-ID: <177463.c1154550141@nixpkgs.nixlore.dev>
-In-Reply-To: <177463@nixpkgs.nixlore.dev>
-References: <177463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libopenmpt: 0.6.3 -> 0.6.4
+Date: Mon, 13 Jun 2022 23:39:52 +0000
+Message-ID: <177476.c1154552666@nixpkgs.nixlore.dev>
+In-Reply-To: <177476@nixpkgs.nixlore.dev>
+References: <177476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177463#issuecomment-1154550141
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177476#issuecomment-1154552666
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll go ahead and merge tomorrow unless anyone objects
+Result of `nixpkgs-review pr 177476` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  20 packages marked as broken and skipped:
+
+- gnome.gnome-documents
+- libsForQt512.dragon
+- libsForQt512.kamoso
+- libsForQt512.kasts
+- libsForQt512.kdenlive
+- libsForQt512.kdeplasma-addons
+- libsForQt512.phonon-backend-gstreamer
+- libsForQt512.plasma-desktop
+- libsForQt512.plasma-mobile
+- libsForQt512.plasmatube
+- libsForQt514.dragon
+- libsForQt514.kamoso
+- libsForQt514.kasts
+- libsForQt514.kdenlive
+- libsForQt514.kdeplasma-addons
+- libsForQt514.phonon-backend-gstreamer
+- libsForQt514.plasma-desktop
+- libsForQt514.plasma-mobile
+- libsForQt514.plasmatube
+- xmonad_log_applet
+
+  513 packages failed to build:
+
+- ChowKick
+- adapta-gtk-theme
+- alfaview
+- alfis
+- almanah
+- amberol
+- apostrophe
+- aravis
+- ashpd-demo
+- astroid
+- audacious (audaciousQt5)
+- audio-recorder
+- authenticator
+- aws-workspaces
+- bada-bib
+- balsa
+- banking
+- baobab (gnome.baobab)
+- baresip
+- bespokesynth
+- bespokesynth-with-vst2
+- birdfont
+- blanket
+- bookworm
+- bottles
+- brasero
+- brasero-original
+- bubblemail
+- byzanz
+- cadence
+- calls
+- cambalache
+- cawbird
+- celluloid
+- chatty
+- chrome-gnome-shell
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-control-center
+- cinnamon.cinnamon-gsettings-overrides
+- cinnamon.cinnamon-screensaver
+- cinnamon.cjs
+- cinnamon.pix
+- cinnamon.xreader
+- citrix_workspace (citrix_workspace_22_05_0)
+- citrix_workspace_21_01_0
+- citrix_workspace_21_03_0
+- citrix_workspace_21_06_0
+- citrix_workspace_21_08_0
+- citrix_workspace_21_09_0
+- citrix_workspace_21_12_0
+- clapper
+- claws-mail
+- clementine
+- cog
+- colord-gtk4
+- contrast
+- cozy
+- d-spy
+- dbeaver
+- denemo
+- dropbox-cli
+- easyeffects
+- eclipse-mat
+- eclipses.eclipse-committers
+- eclipses.eclipse-cpp
+- eclipses.eclipse-java
+- eclipses.eclipse-jee
+- eclipses.eclipse-modeling
+- eclipses.eclipse-platform
+- eclipses.eclipse-rcp
+- eclipses.eclipse-scala-sdk
+- eclipses.eclipse-sdk
+- eiciel
+- elementary-planner
+- empathy (gnome.empathy)
+- enlightenment.econnman
+- enlightenment.ecrire
+- enlightenment.efl
+- enlightenment.enlightenment
+- enlightenment.ephoto
+- enlightenment.evisum
+- enlightenment.rage
+- enlightenment.terminology
+- eolie
+- eos-installer
+- ephemeral
+- epiphany (gnome.epiphany)
+- evince (gnome.evince ,pantheon.evince)
+- evolution
+- evolution-data-server (gnome.evolution-data-server)
+- evolution-ews
+- evolutionWithPlugins
+- farstream
+- fcitx5-gtk
+- fcitx5-with-addons
+- foliate
+- folks
+- font-manager
+- formiko
+- fractal
+- fragments
+- gajim
+- gcompris
+- gfbgraph
+- giara
+- gjay
+- glade
+- glom
+- gmrender-resurrect
+- gnome-builder
+- gnome-console
+- gnome-desktop (gnome.gnome-desktop)
+- gnome-feeds
+- gnome-firmware
+- gnome-inform7
+- gnome-keysign
+- gnome-network-displays
+- gnome-obfuscate
+- gnome-online-accounts
+- gnome-photos
+- gnome-podcasts
+- gnome-recipes
+- gnome-secrets
+- gnome-solanum
+- gnome-text-editor
+- gnome-tour
+- gnome.cheese
+- gnome.devhelp
+- gnome.eog
+- gnome.file-roller (pantheon.file-roller)
+- gnome.geary
+- gnome.ghex
+- gnome.gnome-applets
+- gnome.gnome-bluetooth
+- gnome.gnome-books
+- gnome.gnome-boxes
+- gnome.gnome-calculator
+- gnome.gnome-calendar
+- gnome.gnome-characters
+- gnome.gnome-chess
+- gnome.gnome-clocks
+- gnome.gnome-contacts
+- gnome.gnome-control-center
+- gnome.gnome-disk-utility
+- gnome.gnome-flashback
+- gnome.gnome-font-viewer
+- gnome.gnome-initial-setup
+- gnome.gnome-maps
+- gnome.gnome-music
+- gnome.gnome-notes
+- gnome.gnome-online-miners
+- gnome.gnome-panel
+- gnome.gnome-session
+- gnome.gnome-settings-daemon
+- gnome.gnome-settings-daemon338 (pantheon.gnome-settings-daemon)
+- gnome.gnome-shell
+- gnome.gnome-software
+- gnome.gnome-sound-recorder
+- gnome.gnome-terminal
+- gnome.gnome-todo
+- gnome.gnome-tweaks
+- gnome.gnome-user-share
+- gnome.gnome-weather
+- gnome.gpaste
+- gnome.gvfs
+- gnome.mutter
+- gnome.mutter338 (pantheon.mutter)
+- gnome.nautilus
+- gnome.nautilus-python
+- networkmanager-fortisslvpn (gnome.networkmanager-fortisslvpn)
+- networkmanager-l2tp (gnome.networkmanager-l2tp)
+- networkmanager-openconnect (gnome.networkmanager-openconnect)
+- networkmanager-openvpn (gnome.networkmanager-openvpn)
+- networkmanager-vpnc (gnome.networkmanager-vpnc)
+- gnome.polari
+- gnome.rygel
+- gnome.sushi
+- gnome.totem
+- yelp (gnome.yelp)
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.system-monitor
+- gnucash
+- gnunet-gtk
+- gnvim
+- gnvim-unwrapped
+- gotktrix
+- grass
+- grilo-plugins
+- gscrabble
+- gssdp-tools
+- gst_all_1.gst-editing-services
+- gst_all_1.gst-plugins-bad
+- gst_all_1.gst-rtsp-server
+- gst_all_1.gst-vaapi
+- gthumb
+- gtk4
+- gtkd
+- gtkmm4
+- gtksourceview5
+- haskellPackages.gi-ibus
+- haskellPackages.gi-javascriptcore
+- haskellPackages.gi-webkit2
+- haskellPackages.gi-webkit2webextension
+- haskellPackages.jsaddle-webkit2gtk
+- haskellPackages.reflex-dom
+- haskellPackages.webkit2gtk3-javascriptcore
+- helvum
+- hqplayerd
+- ib-controller
+- ibus
+- ibus-engines.anthy
+- ibus-engines.hangul
+- ibus-engines.kkc
+- ibus-engines.libpinyin
+- ibus-engines.libthai
+- ibus-engines.m17n
+- ibus-engines.mozc
+- ibus-engines.rime
+- ibus-engines.table
+- ibus-engines.table-chinese
+- ibus-engines.table-others
+- ibus-engines.typing-booster
+- ibus-engines.typing-booster-unwrapped
+- ibus-engines.uniemoji
+- ibus-qt
+- ibus-with-plugins
+- icon-library
+- jami-client-gnome
+- jpsxdec
+- kaidan
+- khronos
+- kicad-small
+- kicad-unstable-small
+- kooha
+- kotatogram-desktop-with-webkit
+- libadwaita
+- libgdata
+- libgepub
+- libgnome-games-support_2_0
+- libhandy_0
+- libnma-gtk4
+- libopenmpt
+- libportal-gtk4
+- libreoffice (libreoffice-still)
+- libreoffice-fresh
+- libreoffice-fresh-unwrapped
+- libreoffice-qt
+- libreoffice-unwrapped (libreoffice-still-unwrapped)
+- libsForQt5.dragon (libsForQt515.dragon ,plasma5Packages.dragon)
+- libsForQt5.kamoso (libsForQt515.kamoso ,plasma5Packages.kamoso)
+- libsForQt5.kasts (libsForQt515.kasts ,plasma5Packages.kasts)
+- libsForQt5.kdenlive (libsForQt515.kdenlive ,plasma5Packages.kdenlive)
+- libsForQt5.kdeplasma-addons (libsForQt515.kdeplasma-addons ,plasma5Packages.kdeplasma-addons)
+- libsForQt5.phonon-backend-gstreamer (libsForQt515.phonon-backend-gstreamer ,plasma5Packages.phonon-backend-gstreamer)
+- libsForQt5.plasma-desktop (libsForQt515.plasma-desktop ,plasma5Packages.plasma-desktop)
+- libsForQt5.plasma-mobile (libsForQt515.plasma-mobile ,plasma5Packages.plasma-mobile)
+- libsForQt5.plasmatube (libsForQt515.plasmatube ,plasma5Packages.plasmatube)
+- libsForQt5.telepathy (libsForQt515.telepathy ,plasma5Packages.telepathy)
+- libsForQt512.telepathy
+- libsForQt514.telepathy
+- libshumate
+- libzapojit
+- liferea
+- lispPackages.cl-webkit2
+- lispPackages.nyxt
+- lollypop
+- loxodo
+- luakit
+- lutris
+- lutris-free
+- lutris-unwrapped
+- mailnag
+- mailnagWithPlugins
+- mapmap
+- marker
+- mate.atril
+- mate.mate-user-guide
+- mavproxy
+- megapixels
+- metadata-cleaner
+- metamorphose2
+- meteo
+- midori-unwrapped
+- minigalaxy
+- mlterm
+- mmex
+- monitor
+- mopidy-iris
+- mopidy-jellyfin
+- mopidy-local
+- mopidy-mopify
+- mopidy-mpd
+- mopidy-mpris
+- mopidy-muse
+- mopidy-musicbox-webclient
+- mopidy-podcast
+- mopidy-scrobbler
+- mopidy-somafm
+- mopidy-soundcloud
+- mopidy-subidy
+- mopidy-tunein
+- mopidy-youtube
+- mopidy-ytmusic
+- mousai
+- nasc
+- nautilus-open-any-terminal
+- netease-cloud-music-gtk
+- networkmanager-sstp
+- networkmanager_strongswan
+- newsflash
+- nheko
+- notejot
+- notes-up
+- nvidia-vaapi-driver
+- nyxt
+- onboard
+- opera
+- osmo
+- pantheon.elementary-calculator
+- pantheon.elementary-calendar
+- pantheon.elementary-camera
+- pantheon.elementary-capnet-assist
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-mail
+- pantheon.elementary-music
+- pantheon.elementary-onboarding
+- pantheon.elementary-photos
+- pantheon.elementary-session-settings
+- pantheon.elementary-tasks
+- pantheon.elementary-videos
+- pantheon.epiphany
+- pantheon.file-roller-contract
+- pantheon.gala
+- pantheon.granite7
+- pantheon.switchboard-plug-a11y
+- pantheon.switchboard-plug-bluetooth
+- pantheon.switchboard-plug-keyboard
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-a11y
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-session
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-with-indicators
+- paperwork
+- paprefs
+- pdfpc
+- phoc
+- phosh
+- picard
+- pidgin
+- pidgin-carbons
+- pidgin-indicator
+- pidgin-latex
+- pidgin-mra
+- pidgin-msn-pecan
+- pidgin-opensteamworks
+- pidgin-osd
+- pidgin-otr
+- pidgin-sipe
+- pidgin-skypeweb
+- pidgin-window-merge
+- pidgin-xmpp-receipts
+- pika-backup
+- pipelight
+- pithos
+- pitivi
+- playonlinux
+- poedit
+- polychromatic
+- portfolio
+- pragha
+- printrun
+- protonvpn-gui
+- pulseaudioFull
+- pulseeffects-legacy
+- purple-discord
+- purple-facebook
+- purple-googlechat
+- purple-hangouts
+- purple-lurch
+- purple-matrix
+- purple-mm-sms
+- purple-plugin-pack
+- purple-slack
+- purple-vk-plugin
+- purple-xmpp-http-upload
+- python310Packages.humblewx
+- python310Packages.kicad
+- python310Packages.kivy
+- python310Packages.paperwork-backend
+- python310Packages.paperwork-shell
+- python310Packages.pythonefl
+- python310Packages.wxPython_4_0
+- python310Packages.wxPython_4_1
+- python39Packages.humblewx
+- python39Packages.kicad
+- python39Packages.kivy
+- python39Packages.paperwork-backend
+- python39Packages.paperwork-shell
+- python39Packages.pythonefl
+- python39Packages.wxPython_4_0
+- python39Packages.wxPython_4_1
+- pytrainer
+- q4wine
+- qgis
+- qgis-ltr
+- qgroundcontrol
+- qt-video-wlr
+- quisk
+- quodlibet
+- quodlibet-full
+- quodlibet-without-gst-plugins
+- quodlibet-xine
+- quodlibet-xine-full
+- qutebrowser
+- qxmpp
+- radiotray-ng
+- recapp
+- rednotebook
+- remmina
+- rhythmbox
+- rnote
+- rpiplay
+- run-scaled
+- rymcast
+- sayonara
+- setzer
+- shortwave
+- shotwell
+- skytemple
+- snippetpixie
+- sound-juicer
+- soundconverter
+- sparkleshare
+- spot
+- squeekboard
+- srb2
+- strawberry
+- subtitleeditor
+- surf
+- surf-display
+- symbolic-preview
+- tangram
+- tauon
+- tdesktop
+- telegram-purple
+- telepathy-farstream
+- telepathy-haze
+- termplay
+- thiefmd
+- tilix
+- timeline
+- tonelib-zoom
+- toxprpl
+- tracker-miners
+- transcribe
+- tunefish
+- ulauncher
+- unoconv
+- uxplay
+- vala-language-server
+- vimb-unwrapped
+- vimix-gtk-themes
+- viper4linux-gui
+- vocal
+- vokoscreen-ng
+- wails
+- warp
+- webkit2-sharp
+- webkitgtk
+- webkitgtk_4_1
+- whatsapp-for-linux
+- whitesur-gtk-theme
+- wike
+- wine (winePackages.full ,winePackages.stableFull)
+- wine-staging (winePackages.stagingFull)
+- wine-wayland (winePackages.waylandFull)
+- wine64 (wine64Packages.full ,wine64Packages.stableFull)
+- wine64Packages.stagingFull
+- wine64Packages.unstableFull
+- wine64Packages.waylandFull
+- winePackages.unstableFull
+- wineWowPackages.full (wineWowPackages.stableFull)
+- wineWowPackages.stagingFull
+- wineWowPackages.unstableFull
+- wineWowPackages.waylandFull
+- wingpanel-indicator-ayatana
+- woeusb-ng
+- wrapGAppsHook4
+- xdg-desktop-portal-gnome
+- xdg-desktop-portal-gtk
+- xfce.parole
+- xiphos
+- xplayer
+- xpra
+- xpraWithNvenc
+- yaxg
+- zrythm
+
+Seems to fail everything because of an alias or smth?
+```console
+$ nix --experimental-features nix-command build --no-link --keep-going --option build-use-sandbox relaxed -f /home/bt1cn/.cache/nixpkgs-review/pr-177476-2/build.nix
+error: Function called without required argument "openmpt123" at /home/bt1cn/.cache/nixpkgs-review/pr-177476-2/nixpkgs/pkgs/games/srb2/default.nix:9
+```
+Followed by *looots* of build errors for all of those pkgs.
