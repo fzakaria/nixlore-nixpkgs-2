@@ -1,31 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyjwt: mark insecure
-Date: Mon, 13 Jun 2022 01:11:28 +0000
-Message-ID: <177451.patch.fa1b06bcb89e@nixpkgs.nixlore.dev>
-In-Reply-To: <177451@nixpkgs.nixlore.dev>
-References: <177451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] python310Packages.pyjwt: fix CVE-2022-29217
+Date: Mon, 13 Jun 2022 01:12:33 +0000
+Message-ID: <177351.c1153352340@nixpkgs.nixlore.dev>
+In-Reply-To: <177351@nixpkgs.nixlore.dev>
+References: <177351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177451/commits/fa1b06bcb89edf8ef269b0a3c15bb300c91ee334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177351#issuecomment-1153352340
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyjwt/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> Even after changing `hash` to `sha256`, the patch from [jpadilla/pyjwt@9c52867](https://github.com/jpadilla/pyjwt/commit/9c528670c455b8d948aff95ed50e22940d1ad3fc) doesn't apply cleanly in `jwt/algorithms.py`. Any suggestions what to do?
 
-diff --git a/pkgs/development/python-modules/pyjwt/default.nix b/pkgs/development/python-modules/pyjwt/default.nix
-index 4617869988f6..431fd1ff960b 100644
---- a/pkgs/development/python-modules/pyjwt/default.nix
-+++ b/pkgs/development/python-modules/pyjwt/default.nix
-@@ -36,5 +36,8 @@ buildPythonPackage rec {
-     homepage = "https://github.com/jpadilla/pyjwt";
-     license = licenses.mit;
-     maintainers = with maintainers; [ prikhi ];
-+    knownVulnerabilities = [
-+      "CVE-2022-29217"
-+    ];
-   };
- }
+Since 21.11 is only supported until the end of the month, https://github.com/NixOS/nixpkgs/pull/177451 might be an appropriate "solution".
