@@ -1,40 +1,92 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "Alain Zscheile" <zseri.devel@ytrizja.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] kexec-tools: 2.0.23 -> 2.0.25
-Date: Mon, 13 Jun 2022 18:34:35 +0000
-Message-ID: <177556.patch.013a2f421aed@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] sord: unstable-2021-01-12 -> 0.16.14
+Date: Mon, 13 Jun 2022 18:34:36 +0000
+Message-ID: <177556.patch.b78bf087ed7e@nixpkgs.nixlore.dev>
 In-Reply-To: <177556@nixpkgs.nixlore.dev>
 References: <177556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/013a2f421aed8f14f4ef02cfbaf862eefff91ee6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/b78bf087ed7e15d48c6484f8b270c86a2f52a6e8
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
- pkgs/os-specific/linux/kexec-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/sord/default.nix | 37 +++++++++++++--------
+ pkgs/top-level/all-packages.nix             |  2 +-
+ 2 files changed, 25 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kexec-tools/default.nix b/pkgs/os-specific/linux/kexec-tools/default.nix
-index 6faa401eccc5..e10f3e4defb8 100644
---- a/pkgs/os-specific/linux/kexec-tools/default.nix
-+++ b/pkgs/os-specific/linux/kexec-tools/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/development/libraries/sord/default.nix b/pkgs/development/libraries/sord/default.nix
+index dee53bd3b2a7..efb8bf0b8952 100644
+--- a/pkgs/development/libraries/sord/default.nix
++++ b/pkgs/development/libraries/sord/default.nix
+@@ -1,31 +1,42 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, python3, serd, pcre, wafHook }:
++{ lib
++, stdenv
++, doxygen
++, fetchFromGitHub
++, meson
++, ninja
++, pcre
++, pkg-config
++, python3
++, serd
++}:
  
  stdenv.mkDerivation rec {
-   pname = "kexec-tools";
--  version = "2.0.23";
-+  version = "2.0.25";
+   pname = "sord";
+-  version = "unstable-2021-01-12";
++  version = "0.16.14";
  
-   src = fetchurl {
-     urls = [
-       "mirror://kernel/linux/utils/kernel/kexec/${pname}-${version}.tar.xz"
-       "http://horms.net/projects/kexec/kexec-tools/${pname}-${version}.tar.xz"
-     ];
--    sha256 = "qmPNbH3ZWwbOumJAp/3GeSeJytp1plXmcUmHF1IkJBs=";
-+    sha256 = "sha256-fOLl3vOOwE95/rEH0CJD3VhvvGhWnszwL0S606E+wH0=";
+-  # Commit picked in mitigation of #109729
+   src = fetchFromGitHub {
+     owner = "drobilla";
+     repo = pname;
+-    rev = "d2efdb2d026216449599350b55c2c85c0d3efb89";
+-    sha256 = "hHTwK+K6cj9MGO77a1IXiUZtEbXZ08cLGkYZ5eMOIVA=";
+-    fetchSubmodules = true;
++    rev = "v${version}";
++    hash = "sha256-S22Szpg6iXeana5t6EpbOtRstthgrJ4Z2cBrf7a9ZBk=";
    };
  
-   patches = [
+-  preConfigure = ''
+-    export PKGCONFIG="$PKG_CONFIG"
+-  '';
+-
+-  nativeBuildInputs = [ pkg-config python3 wafHook ];
++  nativeBuildInputs = [
++    doxygen
++    meson
++    ninja
++    pkg-config
++    python3
++  ];
+   buildInputs = [ pcre ];
+   propagatedBuildInputs = [ serd ];
+-  dontAddWafCrossFlags = true;
++
++  doCheck = true;
+ 
+   meta = with lib; {
+     homepage = "http://drobilla.net/software/sord";
+     description = "A lightweight C library for storing RDF data in memory";
+-    license = licenses.mit;
++    license = with licenses; [ bsd0 isc ];
+     maintainers = [ maintainers.goibhniu ];
+     platforms = platforms.unix;
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d5bf08f3f11b..c427687616da 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22004,7 +22004,7 @@ with pkgs;
+ 
+   sope = callPackage ../development/libraries/sope { };
+ 
+-  sord = callPackage ../development/libraries/sord {};
++  sord = callPackage ../development/libraries/sord { };
+ 
+   soundtouch = callPackage ../development/libraries/soundtouch {};
+ 
