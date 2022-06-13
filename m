@@ -1,73 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libnfc: specify license
-Date: Mon, 13 Jun 2022 12:39:19 +0000
-Message-ID: <177512.patch.afb6182f9a3f@nixpkgs.nixlore.dev>
-In-Reply-To: <177512@nixpkgs.nixlore.dev>
-References: <177512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] asciinema: 2.1.0 -> 2.2.0
+Date: Mon, 13 Jun 2022 12:39:27 +0000
+Message-ID: <177513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177512/commits/afb6182f9a3f3b14eb63a250e4b6fb2f4ad7efd3
-X-GitHub-Login: hyqhyq3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177513
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- update description
-- update style
----
- pkgs/development/libraries/libnfc/default.nix | 34 +++++++++++++++----
- 1 file changed, 27 insertions(+), 7 deletions(-)
+The project now uses `setup.cfg` instead of `setup.py` therefore we need to set `format = "pyproject";`.
 
-diff --git a/pkgs/development/libraries/libnfc/default.nix b/pkgs/development/libraries/libnfc/default.nix
-index 51125420af94..88bc909ea0e6 100644
---- a/pkgs/development/libraries/libnfc/default.nix
-+++ b/pkgs/development/libraries/libnfc/default.nix
-@@ -1,4 +1,11 @@
--{ lib, stdenv, fetchFromGitHub, libusb-compat-0_1, readline, cmake, pkg-config }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, libusb-compat-0_1
-+, readline
-+, cmake
-+, pkg-config
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "libnfc";
-@@ -11,16 +18,29 @@ stdenv.mkDerivation rec {
-     sha256 = "5gMv/HajPrUL/vkegEqHgN2d6Yzf01dTMrx4l34KMrQ=";
-   };
- 
--  nativeBuildInputs = [ cmake pkg-config ];
--  buildInputs = [ libusb-compat-0_1 readline ];
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
- 
--  configureFlags = [ "sysconfdir=/etc" ];
--  cmakeFlags = lib.optionals stdenv.isDarwin [ "-DLIBNFC_DRIVER_PN532_I2C=OFF" "-DLIBNFC_DRIVER_PN532_SPI=OFF" ];
-+  buildInputs = [
-+    libusb-compat-0_1
-+    readline
-+  ];
-+
-+  configureFlags = [
-+    "sysconfdir=/etc"
-+  ];
-+
-+  cmakeFlags = lib.optionals stdenv.isDarwin [
-+    "-DLIBNFC_DRIVER_PN532_I2C=OFF"
-+    "-DLIBNFC_DRIVER_PN532_SPI=OFF"
-+  ];
- 
-   meta = with lib; {
--    description = "Open source library libnfc for Near Field Communication";
--    license = licenses.gpl3;
-+    description = "Library for Near Field Communication (NFC)";
-     homepage = "https://github.com/nfc-tools/libnfc";
-+    license = licenses.lgpl3Plus;
-     maintainers = with maintainers; [ offline ];
-     platforms = platforms.unix;
-   };
+The tests try to find a python binary in `/usr/bin/python3`, so we need to patch them with the correct path.
+
+Release notes: https://github.com/asciinema/asciinema/releases/tag/v2.2.0
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177513
+base-commit: e1a1cfb56504d1b82a3953bfb0632b37a1ca8d30
