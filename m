@@ -1,45 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] luarocks: 3.8.0 -> 3.9.0
-Date: Mon, 13 Jun 2022 11:45:55 +0000
-Message-ID: <176375.c1153815271@nixpkgs.nixlore.dev>
-In-Reply-To: <176375@nixpkgs.nixlore.dev>
-References: <176375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [staging] openldap: remove deprecated options, improve encapsulation
+Date: Mon, 13 Jun 2022 13:32:47 +0000
+Message-ID: <176449.c1153920749@nixpkgs.nixlore.dev>
+In-Reply-To: <176449@nixpkgs.nixlore.dev>
+References: <176449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176375#issuecomment-1153815271
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176449#issuecomment-1153920749
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've squashed a few commits as advised.
-A nixpkgs-review gives me
-```
-16 packages marked as broken and skipped:
-lua51Packages.digestif lua51Packages.lmpfrlib lua52Packages.digestif lua52Packages.gitsigns-nvim lua52Packages.lmpfrlib lua53Packages.gitsigns-nvim lua53Packages.ljsyscall lua53Packages.luabitop luaPackages.digestif luaPackages.gitsigns-nvim luaPackages.lmpfrlib luajitPackages.digestif luajitPackages.lmpfrlib luajitPackages.luaffi quvi vimPlugins.coc-imselect
+I just landed #177084, which does the equivalent of https://github.com/NixOS/nixpkgs/commit/510650a40b6fbc66ee98fa4a6ace398745da697a ; this should be one fewer change to cherry-pick out :) (sorry I don't have much time for reviewing PRs right now, I learned of yours after making #177084 and decided to land as it was ready while yours seems much bigger and to still need some work at least from the review point of view)
 
-3 packages failed to build:
-d-seams luakit vimPlugins.lens-vim
-
-1502 packages built:
-```
-lens-vim is an upstream bug:
-```
-       > Error detected while processing command line:
-       > E154: Duplicate tag "g:lens#animate" in file /nix/store/9waanx9l6g6a0rskm9anyxnbmm86mw7w-vimplugin-lens.vim-2021-05-30/./doc/lens.txtFailed to build help tags!
-```
-I am tempted to say it's the same for luakit:
-```
-       > Generating 'pages/01-authors.html'...
-       > Generating 'pages/02-faq.html'...
-       > luajit: build-utils/docgen/gen.lua:27: invalid ref '"new-window-decision"'
-       > stack traceback:
-       >        [C]: in function 'assert'
-       >      build-utils/docgen/gen.lua:27: in function <build-utils/docgen/gen.lua:23>
-       >     [C]: in function 'gsub'
-       >        build-utils/docgen/gen.lua:23: in function 'format_text'
-       >       build-utils/docgen/gen.lua:379: in function 'gen'
-       >      build-utils/docgen/gen.lua:513: in function 'generate_documentation'
-       >   ./build-utils/docgen/makedoc.lua:84: in main chunk
-```
-d-seams is broken on unstable too so I would like to merge.
+Overall my suggestion for getting that PR landed would be, if your commits are more or less independent you should probably try to split it up into multiple small PRs, that has a better chance of getting it under the "I have 5 minutes to perform a review while $stuff is compiling at work" bar that gets PRs reviewed faster :)
