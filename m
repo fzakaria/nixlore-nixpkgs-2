@@ -1,12 +1,12 @@
 From: "Ethin Probst" <harlydavidsen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] gnatboot: sort dependencies and remove unnecessary build inputs
-Date: Mon, 13 Jun 2022 23:00:37 +0000
-Message-ID: <177579.patch.9876604e1bd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] gnatboot: restore hack comment as pointed out by @Mindavi.
+Date: Mon, 13 Jun 2022 23:00:38 +0000
+Message-ID: <177579.patch.0a570e61c9b0@nixpkgs.nixlore.dev>
 In-Reply-To: <177579@nixpkgs.nixlore.dev>
 References: <177579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177579/commits/9876604e1bd10e4ec5aac4056fd5ec2fe57b00c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177579/commits/0a570e61c9b001540b18b13f553c2f6046664758
 X-GitHub-Login: ethindp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,92 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethin Probst <harlydavidsen@gmail.com>
 ---
- .../compilers/gnatboot/default.nix            | 64 ++-----------------
- 1 file changed, 5 insertions(+), 59 deletions(-)
+ pkgs/development/compilers/gnatboot/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/compilers/gnatboot/default.nix b/pkgs/development/compilers/gnatboot/default.nix
-index a319dd660ba7..dd27a8dd530c 100644
+index dd27a8dd530c..37ec545d3ce0 100644
 --- a/pkgs/development/compilers/gnatboot/default.nix
 +++ b/pkgs/development/compilers/gnatboot/default.nix
-@@ -11,76 +11,22 @@ stdenv.mkDerivation rec {
-     hash = "sha256-8fMBJp6igH+Md5jE4LMubDmC4GLt4A+bZG/Xcz2LAJQ=";
-   };
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+   '';
  
--  nativeBuildInputs = [
--    autoPatchelfHook
--    lzma
--    ncurses5
--    readline
--    gmp
--    mpfr
--    expat
--    libipt
--    zlib
--    dejagnu
--    sourceHighlight
--    python3
--    elfutils
--    guile
--    glibc
--  ];
--
-   propagatedNativeBuildInputs = [
-     autoPatchelfHook
--    lzma
--    ncurses5
--    readline
--    gmp
--    mpfr
--    expat
--    libipt
--    zlib
-     dejagnu
--    sourceHighlight
--    python3
-     elfutils
--    guile
-+    expat
-     glibc
--  ];
--
--  buildInputs = [
--    autoPatchelfHook
--    lzma
--    ncurses5
--    readline
-     gmp
--    mpfr
--    expat
--    libipt
--    zlib
--    dejagnu
--    sourceHighlight
--    python3
--    elfutils
-     guile
--    glibc
--  ];
--
--  propagatedBuildInputs = [
--    autoPatchelfHook
-+    libipt
-     lzma
-+    mpfr
-     ncurses5
-+    python3
-     readline
--    gmp
--    mpfr
--    expat
--    libipt
--    zlib
--    dejagnu
-     sourceHighlight
--    python3
--    elfutils
--    guile
--    glibc
-+    zlib
-   ];
- 
-   installPhase = ''
+   passthru = {
+-    langC = true;
++    langC = true; # TRICK for gcc-wrapper to wrap it
+     langCC = false;
+     langFortran = false;
+     langAda = true;
