@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.pyunifiprotect: 3.8.0 -> 3.9.2
-Date: Mon, 13 Jun 2022 09:21:08 +0000
-Message-ID: <176725.merged.1655112068@nixpkgs.nixlore.dev>
-In-Reply-To: <176725@nixpkgs.nixlore.dev>
-References: <176725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] Clean coqPackages_8_16
+Date: Mon, 13 Jun 2022 09:24:42 +0000
+Message-ID: <176929.c1153685487@nixpkgs.nixlore.dev>
+In-Reply-To: <176929@nixpkgs.nixlore.dev>
+References: <176929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176725
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176929#issuecomment-1153685487
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0986c1070db59f50929ad043fa340120c659ec6e.
+@vbgl this seems ready, how do we move forward?
