@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smbscan: init at unstable-2022-05-26
-Date: Mon, 13 Jun 2022 20:15:58 +0000
-Message-ID: <177437.merged.1655151358@nixpkgs.nixlore.dev>
-In-Reply-To: <177437@nixpkgs.nixlore.dev>
-References: <177437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tree-sitter: init tree-sitter-{go-work,rego,sql}, update grammars
+Date: Mon, 13 Jun 2022 20:19:04 +0000
+Message-ID: <177354.r1004883081@nixpkgs.nixlore.dev>
+In-Reply-To: <177354@nixpkgs.nixlore.dev>
+References: <177354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177437
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177354#pullrequestreview-1004883081
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0662ee27271befa1d82d57bc55b2228231b75359.
+Approved.
+
+Applied to my local config and looks good in neovim. I only tested sql of the new grammars (not gowork or rego), and also ran through some of the updates (php, hcl, typescript), all fine.
+
+Reviewed-by: stephank <stephank@users.noreply.github.com>
