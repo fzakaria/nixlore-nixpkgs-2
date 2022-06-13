@@ -1,41 +1,267 @@
-From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
+From: =?utf-8?q?Christian_H=C3=B6ppner?= <christian.hoppner@serokell.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] nixos/nginx: make sslCertificate and sslCertificateKey nullable
-Date: Mon, 13 Jun 2022 08:22:04 +0000
-Message-ID: <177486.patch.9b9d5b03d2fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] docker.nix: Add options for named volumes and networks
+Date: Mon, 13 Jun 2022 08:22:05 +0000
+Message-ID: <177486.patch.3c5c7f1b50b8@nixpkgs.nixlore.dev>
 In-Reply-To: <177486@nixpkgs.nixlore.dev>
 References: <177486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177486/commits/9b9d5b03d2fc5e3ae6a01635e9640a3afb8a37ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177486/commits/3c5c7f1b50b81bb15d85e5ce474ffe04fc3c6473
 X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/40932
+2022-03-25: Removed changes deprecated by upstream
+Co-authored-by: Vladimir Serov <vladimir.serov@serokell.io>
 ---
- nixos/modules/services/web-servers/nginx/vhost-options.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ nixos/modules/virtualisation/docker.nix | 163 ++++++++++++++++++++++++
+ nixos/tests/docker.nix                  |  24 +++-
+ 2 files changed, 185 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-index 2c77d6ee8162..2a6d63ac0cf2 100644
---- a/nixos/modules/services/web-servers/nginx/vhost-options.nix
-+++ b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-@@ -162,13 +162,15 @@ with lib;
-     };
+diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
+index c6eca4d6ed58..9d7031c26ebd 100644
+--- a/nixos/modules/virtualisation/docker.nix
++++ b/nixos/modules/virtualisation/docker.nix
+@@ -10,6 +10,68 @@ let
+   proxy_env = config.networking.proxy.envVars;
+   settingsFormat = pkgs.formats.json {};
+   daemonSettingsFile = settingsFormat.generate "daemon.json" cfg.daemon.settings;
++
++  inherit (builtins) attrNames;
++
++  mkUncreateMaybe = networks: volumes: ''
++    set -euo pipefail
++
++    nexisting=$(${pkgs.coreutils}/bin/mktemp)
++    nwanted=$(${pkgs.coreutils}/bin/mktemp)
++    vexisting=$(${pkgs.coreutils}/bin/mktemp)
++    vwanted=$(${pkgs.coreutils}/bin/mktemp)
++
++    cleanup() {
++      rm -f "$nexisting" "$nwanted" "$vexisting" "$vwanted"
++    }
++    trap cleanup EXIT
++
++    ${pkgs.docker}/bin/docker network ls --format '{{.Name}}' > "$nexisting"
++    echo -e "bridge\nhost\nnone\n${concatStringsSep "\n" networks}" > "$nwanted"
++
++    ${pkgs.docker}/bin/docker volume ls --format '{{.Name}}' > "$vexisting"
++    echo -e "${concatStringsSep "\n" volumes}" > "$vwanted"
++
++    nsuperfluous="$(${pkgs.gnugrep}/bin/grep -vxF -f $nwanted $nexisting || true)"
++    vsuperfluous="$(${pkgs.gnugrep}/bin/grep -vxF -f $vwanted $vexisting || true)"
++
++    while read -r net; do
++      if [[ ! -z "$net" ]]; then
++        echo -n "Removed superfluous Docker network: "
++        ${pkgs.docker}/bin/docker network rm "$net" || true
++      fi
++    done <<< "$nsuperfluous"
++
++    while read -r vol; do
++      if [[ ! -z "$vol" ]]; then
++        echo -n "Removed superfluous Docker volume: "
++        ${pkgs.docker}/bin/docker volume rm "$vol" || true
++      fi
++    done <<< "$vsuperfluous"
++  '';
++
++  mkNetworkOpts = opts: concatStringsSep " "
++    ([ "--driver=${opts.driver}" ]
++    ++ optional (cfg ? subnet && cfg.subnet != null) "--subnet=${opts.subnet}"
++    ++ optional (cfg ? ip-range && cfg.ip-range != null) "--ip-range=${opts.ip-range}"
++    ++ optional (cfg ? gateway && cfg.gateway != null) "--gateway=${opts.gateway}"
++    ++ optional (cfg ? ipv6 && cfg.ipv6) "--ipv6"
++    ++ optional (cfg ? internal && cfg.internal) "--internal");
++
++
++  mkNetwork = name: opts: ''
++    if [[ $(${pkgs.docker}/bin/docker network ls --quiet --filter name=${name} | wc -c) -eq 0 ]]; then
++      echo "*** docker network create ${mkNetworkOpts opts} ${name}"
++      ${pkgs.docker}/bin/docker network create ${mkNetworkOpts opts} ${name}
++    fi
++  '';
++
++  mkVolume = name: ''
++    if [[ $(${pkgs.docker}/bin/docker volume ls --quiet --filter name=${name} | wc -c) -eq 0 ]]; then
++      echo "*** docker volume create ${name}"
++      ${pkgs.docker}/bin/docker volume create ${name}
++    fi
++  '';
+ in
  
-     sslCertificate = mkOption {
--      type = types.path;
-+      type = types.nullOr types.path;
-+      default = null;
-       example = "/var/host.cert";
-       description = "Path to server SSL certificate.";
-     };
+ {
+@@ -108,6 +170,16 @@ in
+           '';
+       };
  
-     sslCertificateKey = mkOption {
--      type = types.path;
-+      type = types.nullOr types.path;
-+      default = null;
-       example = "/var/host.key";
-       description = "Path to server SSL certificate key.";
++    logLevel =
++      mkOption {
++        type = types.enum ["debug" "info" "warn" "error" "fatal"];
++        default = "info";
++        description =
++          ''
++            This option determines the log level for the Docker daemon.
++          '';
++      };
++
+     extraOptions =
+       mkOption {
+         type = types.separatedString " ";
+@@ -159,6 +231,90 @@ in
+         Docker package to be used in the module.
+       '';
      };
++
++    volumes = mkOption {
++      default = [];
++      type = types.listOf types.str;
++      example = [ "volume_1" "volume_2" ];
++      description = ''
++        A list of named volumes that should be created.
++      '';
++    };
++
++
++    networks = mkOption {
++      default = {};
++      type = types.attrsOf (types.submodule {
++        options = {
++          driver = mkOption {
++            default = "bridge";
++            type = types.str;
++            example = "overlay";
++            description = ''
++              Driver to manage the network. One of bridge, or overlay.
++            '';
++          };
++
++          subnet = mkOption {
++            default = null;
++            type = types.nullOr types.str;
++            example = "172.28.0.0/16";
++            description = ''
++              Subnet in CIDR format that represents a network segment.
++            '';
++          };
++
++          ip-range = mkOption {
++            default = null;
++            type = types.nullOr types.str;
++            example = "172.28.5.0/24";
++            description = ''
++              Allocate container ip from a sub-range.
++            '';
++          };
++
++          gateway = mkOption {
++            default = null;
++            type = types.nullOr types.str;
++            example = "172.28.5.254";
++            description = ''
++              IPv4 or IPv6 Gateway for the master subnet.
++            '';
++          };
++
++          ipv6 = mkOption {
++            default = false;
++            type = types.bool;
++            example = true;
++            description = ''
++              Enable IPv6 networking.
++            '';
++          };
++
++          internal = mkOption {
++            default = false;
++            type = types.bool;
++            example = true;
++            description = ''
++              Restrict external access to the network.
++            '';
++          };
++        };
++      });
++
++      example = {
++        my-network = {
++          driver = "bridge";
++          subnet = "172.28.0.0/16";
++          ip-range = "172.28.5.0/24";
++          gateway = "172.28.5.254";
++        };
++      };
++
++      description = ''
++        A list of named networks to be created.
++      '';
++    };
+   };
+ 
+   ###### implementation
+@@ -179,6 +335,11 @@ in
+         after = [ "network.target" "docker.socket" ];
+         requires = [ "docker.socket" ];
+         environment = proxy_env;
++
++        postStart = mkUncreateMaybe (attrNames cfg.networks) cfg.volumes
++                  + concatStrings (mapAttrsToList mkNetwork cfg.networks)
++                  + concatStrings (map mkVolume cfg.volumes);
++
+         serviceConfig = {
+           Type = "notify";
+           ExecStart = [
+@@ -186,8 +347,10 @@ in
+             ''
+               ${cfg.package}/bin/dockerd \
+                 --config-file=${daemonSettingsFile} \
++                --log-level=${cfg.logLevel} \
+                 ${cfg.extraOptions}
+             ''];
++
+           ExecReload=[
+             ""
+             "${pkgs.procps}/bin/kill -s HUP $MAINPID"
+diff --git a/nixos/tests/docker.nix b/nixos/tests/docker.nix
+index dee7480eb4a9..1a2ca8619da0 100644
+--- a/nixos/tests/docker.nix
++++ b/nixos/tests/docker.nix
+@@ -10,8 +10,19 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+     docker =
+       { pkgs, ... }:
+         {
+-          virtualisation.docker.enable = true;
+-          virtualisation.docker.package = pkgs.docker;
++          virtualisation.docker = {
++            enable = true;
++            package = pkgs.docker;
++            volumes = [ "thevolume" ];
++            networks.thenetwork = {
++              driver = "bridge";
++              subnet = "172.28.0.0/16";
++              ip-range = "172.28.5.0/24";
++              gateway = "172.28.5.254";
++            };
++
++            logLevel = "warn";
++          };
+ 
+           users.users = {
+             noprivs = {
+@@ -43,6 +54,15 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+     docker.fail("sudo -u noprivs docker ps")
+     docker.succeed("docker stop sleeping")
+ 
++    $docker->succeed("docker volume ls | grep thevolume");
++    $docker->succeed("docker network ls | grep thenetwork");
++
++    $docker->succeed("docker volume create superfluousvolume");
++    $docker->succeed("docker network create superfluousnetwork");
++    $docker->systemctl("restart docker");
++    $docker->waitForUnit("docker.service");
++    $docker->fail("docker volume ls | grep superfluous");
++
+     # Must match version 4 times to ensure client and server git commits and versions are correct
+     docker.succeed('[ $(docker version | grep ${pkgs.docker.version} | wc -l) = "4" ]')
+     docker.succeed("systemctl restart systemd-sysctl")
