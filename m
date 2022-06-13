@@ -1,54 +1,37 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] gcc11: fix build with libxcrypt
-Date: Mon, 13 Jun 2022 18:35:25 +0000
-Message-ID: <177556.patch.0097f57b1fe0@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] llvmPackages_11.compiler-rt: fix build with libxcrypt
+Date: Mon, 13 Jun 2022 18:35:26 +0000
+Message-ID: <177556.patch.495e6501b695@nixpkgs.nixlore.dev>
 In-Reply-To: <177556@nixpkgs.nixlore.dev>
 References: <177556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/0097f57b1fe054aa3b43b4af66786e8f9ee00647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/495e6501b6952a8c0d667f052459d61b70f26701
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/gcc/11/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/llvm/11/compiler-rt/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
-index 3a61c5820b11..3b03e185dd86 100644
---- a/pkgs/development/compilers/gcc/11/default.nix
-+++ b/pkgs/development/compilers/gcc/11/default.nix
-@@ -26,6 +26,7 @@
- , gnused ? null
- , cloog # unused; just for compat with gcc4, as we override the parameter on some places
- , buildPackages
-+, libxcrypt
- }:
+diff --git a/pkgs/development/compilers/llvm/11/compiler-rt/default.nix b/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
+index 74c566763f6a..6790910ee830 100644
+--- a/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, llvm_meta, version, fetch, cmake, python3, xcbuild, libllvm, libcxxabi }:
++{ lib, stdenv, llvm_meta, version, fetch, cmake, python3, xcbuild, libllvm, libcxxabi, libxcrypt }:
  
- # Make sure we get GNU sed.
-@@ -180,7 +181,7 @@ stdenv.mkDerivation ({
-     ++ optional targetPlatform.isLinux patchelf;
+ let
  
-   buildInputs = [
--    gmp mpfr libmpc
-+    gmp mpfr libmpc libxcrypt
-     targetPackages.stdenv.cc.bintools # For linking code at run-time
-   ] ++ (optional (isl != null) isl)
-     ++ (optional (zlib != null) zlib)
-@@ -190,10 +191,12 @@ stdenv.mkDerivation ({
- 
-   NIX_LDFLAGS = lib.optionalString  hostPlatform.isSunOS "-lm -ldl";
- 
--  preConfigure = import ../common/pre-configure.nix {
-+  preConfigure = (import ../common/pre-configure.nix {
-     inherit lib;
-     inherit version targetPlatform hostPlatform gnatboot langAda langGo langJit crossStageStatic enableMultilib;
--  };
-+  }) + ''
-+    ln -sf ${libxcrypt}/include/crypt.h libsanitizer/sanitizer_common/crypt.h
-+  '';
- 
-   dontDisableStatic = true;
- 
+@@ -26,6 +26,8 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON"
+     "-DCMAKE_C_COMPILER_TARGET=${stdenv.hostPlatform.config}"
+     "-DCMAKE_ASM_COMPILER_TARGET=${stdenv.hostPlatform.config}"
++  ] ++ lib.optionals (haveLibc && !isMusl) [
++    "-DSANITIZER_COMMON_CFLAGS=-I${libxcrypt}/include"
+   ] ++ lib.optionals (useLLVM || bareMetal || isMusl || isNewDarwinBootstrap) [
+     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
