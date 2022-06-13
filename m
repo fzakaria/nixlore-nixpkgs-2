@@ -1,33 +1,63 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] gobject-introspection: use targetOffset to look for libraries for target
-Date: Mon, 13 Jun 2022 16:12:10 +0000
-Message-ID: <177538.patch.71cbf3b809b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] mesonEmulatorHook: check if the target binaries can be executed
+Date: Mon, 13 Jun 2022 16:12:11 +0000
+Message-ID: <177538.patch.2cbce6b01297@nixpkgs.nixlore.dev>
 In-Reply-To: <177538@nixpkgs.nixlore.dev>
 References: <177538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177538/commits/71cbf3b809b5a380d3434171ba5caabffdafb919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177538/commits/2cbce6b01297b623dc7d098e39b78e6935c11569
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes it finding the build and target gobject-introspection when it should only find the
-target gobject-introspection
+this prevents having to bring in the emulator when compiling e.g. pkgsStatic
 ---
- pkgs/development/libraries/gobject-introspection/setup-hook.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ doc/stdenv/cross-compilation.chapter.md | 4 ++--
+ pkgs/top-level/all-packages.nix         | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/gobject-introspection/setup-hook.sh b/pkgs/development/libraries/gobject-introspection/setup-hook.sh
-index 6bee47aeb096..50571a8f914d 100644
---- a/pkgs/development/libraries/gobject-introspection/setup-hook.sh
-+++ b/pkgs/development/libraries/gobject-introspection/setup-hook.sh
-@@ -10,7 +10,7 @@ make_gobject_introspection_find_gir_files() {
-     fi
- }
+diff --git a/doc/stdenv/cross-compilation.chapter.md b/doc/stdenv/cross-compilation.chapter.md
+index 7b8f2b4ce6cd..0eff70de5ca1 100644
+--- a/doc/stdenv/cross-compilation.chapter.md
++++ b/doc/stdenv/cross-compilation.chapter.md
+@@ -155,14 +155,14 @@ doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
  
--addEnvHooks "$hostOffset" make_gobject_introspection_find_gir_files
-+addEnvHooks "$targetOffset" make_gobject_introspection_find_gir_files
+ #### Package using Meson needs to run binaries for the host platform during build. {#cross-meson-runs-host-code}
  
- giDiscoverSelf() {
-     if [ -d "$prefix/lib/girepository-1.0" ]; then
+-Add `mesonEmulatorHook` cross conditionally to `nativeBuildInputs`.
++Add `mesonEmulatorHook` to `nativeBuildInputs` conditionally on if the target binaries can be executed.
+ 
+ e.g.
+ 
+ ```
+ nativeBuildInputs = [
+   meson
+-] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
++] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+   mesonEmulatorHook
+ ];
+ ```
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ac44da1d0c32..df041ee793e9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4131,7 +4131,7 @@ with pkgs;
+   # example of an error which this fixes
+   # [Errno 8] Exec format error: './gdk3-scan'
+   mesonEmulatorHook =
+-    if (stdenv.buildPlatform != stdenv.targetPlatform) then
++    if (!stdenv.buildPlatform.canExecute stdenv.targetPlatform) then
+       makeSetupHook
+         {
+           name = "mesonEmulatorHook";
+@@ -4142,7 +4142,7 @@ with pkgs;
+             '';
+           };
+         } ../development/tools/build-managers/meson/emulator-hook.sh
+-    else throw "mesonEmulatorHook has to be in a cross conditional i.e. (stdenv.buildPlatform != stdenv.hostPlatform)";
++    else throw "mesonEmulatorHook has to be in a conditional to check if the target binaries can be executed i.e. (!stdenv.buildPlatform.canExecute stdenv.hostPlatform)";
+ 
+   meson-tools = callPackage ../misc/meson-tools { };
+ 
