@@ -1,43 +1,79 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-vet: init at 0.1.0
-Date: Mon, 13 Jun 2022 13:03:17 +0000
-Message-ID: <177516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-vet: init at 0.1.0
+Date: Mon, 13 Jun 2022 13:03:18 +0000
+Message-ID: <177516.patch.fba622c8a27e@nixpkgs.nixlore.dev>
+In-Reply-To: <177516@nixpkgs.nixlore.dev>
+References: <177516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177516/commits/fba622c8a27e2fc81d148c6d80becb19f90b7bbe
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Package `cargo-vet` at `0.1.0` **(draft waiting for a release https://github.com/mozilla/cargo-vet/issues/148)**
-
-https://mozilla.github.io/cargo-vet/
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177516
-base-commit: e1a1cfb56504d1b82a3953bfb0632b37a1ca8d30
+ .../tools/rust/cargo-vet/default.nix          | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  3 ++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/tools/rust/cargo-vet/default.nix
+
+diff --git a/pkgs/development/tools/rust/cargo-vet/default.nix b/pkgs/development/tools/rust/cargo-vet/default.nix
+new file mode 100644
+index 000000000000..44b79258e436
+--- /dev/null
++++ b/pkgs/development/tools/rust/cargo-vet/default.nix
+@@ -0,0 +1,39 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, rustPlatform
++, pkg-config
++, openssl
++, Security
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "cargo-vet";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "mozilla";
++    repo = pname;
++    rev = "56b7ce0286944207056435860bef4a67a8c8d881";
++    sha256 = "sha256-5zs+w9hnx+aQdBfuUJ/68feZoMAqBV84yFmOIsPim7c=";
++  };
++  cargoSha256 = "sha256-+PV2+hFIC5C2KrPYJ8zGZZk+yNPU5TByhyLU6cgoJQA=";
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ openssl ]
++    ++ lib.optionals stdenv.isDarwin [ Security ];
++
++  # the tests simply run the cli which requires a lot of networking
++  doCheck = false;
++
++  meta = with lib; {
++    homepage = "https://mozilla.github.io/cargo-vet/";
++    description = "Supply-chain security tool for rust";
++    longDescription = ''
++      cargo-vet allows that teams to perform relatively-cheap audits, document
++      them in a structured way, and make that information available to others.
++    '';
++    license = with licenses; [ asl20 /* or */ mit ];
++    maintainers = with maintainers; [ jk ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ed9894e4516b..2bb3d4442d7a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13896,6 +13896,9 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreServices Security SystemConfiguration;
+   };
+   cargo-valgrind = callPackage ../development/tools/rust/cargo-valgrind { };
++  cargo-vet = callPackage ../development/tools/rust/cargo-vet {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
+   cargo-watch = callPackage ../development/tools/rust/cargo-watch {
+     inherit (darwin.apple_sdk.frameworks) CoreServices Foundation;
+   };
