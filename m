@@ -1,41 +1,35 @@
-From: "Rotaerk" <Rotaerk@users.noreply.github.com>
+From: "rotaerk" <m.scott.stewart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] godot3: refactor, rename from godot, and add mono builds
-Date: Mon, 13 Jun 2022 22:59:55 +0000
-Message-ID: <177578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add rotaerk
+Date: Mon, 13 Jun 2022 22:59:56 +0000
+Message-ID: <177578.patch.07be8b4c3989@nixpkgs.nixlore.dev>
+In-Reply-To: <177578@nixpkgs.nixlore.dev>
+References: <177578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177578/commits/07be8b4c3989dd451c1a54dc8ae00dcee3b8785f
 X-GitHub-Login: Rotaerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Refactored to reduce repetition of common installation steps across the different derivation variations, improving the granularity of overridability.  This helped with the next step:  Adding new derivations for the Mono version of Godot.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177578
-base-commit: e21f35958ce715ed1aaefeb5e924cbf304bdef32
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b8ff798f2f3d..edcea68ea564 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14041,6 +14041,12 @@
+     github = "RossComputerGuy";
+     githubId = 19699320;
+   };
++  rotaerk = {
++    name = "Matthew Stewart";
++    email = "m.scott.stewart@gmail.com";
++    github = "rotaerk";
++    githubId = 17690823;
++  };
+   rowanG077 = {
+     email = "goemansrowan@gmail.com";
+     github = "rowanG077";
