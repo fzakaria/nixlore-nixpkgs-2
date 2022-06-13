@@ -1,37 +1,49 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] llvmPackages_11.compiler-rt: fix build with libxcrypt
-Date: Mon, 13 Jun 2022 18:35:26 +0000
-Message-ID: <177556.patch.495e6501b695@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] cpython: fix build with libxcrypt
+Date: Mon, 13 Jun 2022 18:35:27 +0000
+Message-ID: <177556.patch.194d85224292@nixpkgs.nixlore.dev>
 In-Reply-To: <177556@nixpkgs.nixlore.dev>
 References: <177556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/495e6501b6952a8c0d667f052459d61b70f26701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/194d852242928d46be6313dc82821ee13b25114f
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/11/compiler-rt/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/interpreters/python/cpython/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/llvm/11/compiler-rt/default.nix b/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
-index 74c566763f6a..6790910ee830 100644
---- a/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, llvm_meta, version, fetch, cmake, python3, xcbuild, libllvm, libcxxabi }:
-+{ lib, stdenv, llvm_meta, version, fetch, cmake, python3, xcbuild, libllvm, libcxxabi, libxcrypt }:
- 
- let
- 
-@@ -26,6 +26,8 @@ stdenv.mkDerivation {
-     "-DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON"
-     "-DCMAKE_C_COMPILER_TARGET=${stdenv.hostPlatform.config}"
-     "-DCMAKE_ASM_COMPILER_TARGET=${stdenv.hostPlatform.config}"
-+  ] ++ lib.optionals (haveLibc && !isMusl) [
-+    "-DSANITIZER_COMMON_CFLAGS=-I${libxcrypt}/include"
-   ] ++ lib.optionals (useLLVM || bareMetal || isMusl || isNewDarwinBootstrap) [
-     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
-     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index ddf0a5548475..424258167150 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -14,6 +14,7 @@
+ , bluez ? null, bluezSupport ? false
+ , zlib
+ , tzdata ? null
++, libxcrypt
+ , self
+ , configd
+ , autoreconfHook
+@@ -353,6 +354,9 @@ in with passthru; stdenv.mkDerivation {
+     # Never even try to use lchmod on linux,
+     # don't rely on detecting glibc-isms.
+     "ac_cv_func_lchmod=no"
++  ] ++ optionals (libxcrypt != null) [
++    "CFLAGS=-I${libxcrypt}/include"
++    "LIBS=-L${libxcrypt}/lib"
+   ] ++ optionals tzdataSupport [
+     "--with-tzpath=${tzdata}/share/zoneinfo"
+   ] ++ optional static "LDFLAGS=-static";
+@@ -388,7 +392,7 @@ in with passthru; stdenv.mkDerivation {
+   postInstall = let
+     # References *not* to nuke from (sys)config files
+     keep-references = concatMapStringsSep " " (val: "-e ${val}") ([
+-      (placeholder "out")
++      (placeholder "out") libxcrypt
+     ] ++ optionals tzdataSupport [
+       tzdata
+     ]);
