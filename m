@@ -1,22 +1,20 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests/terminal-emulators: comply with mypy typecheck
-Date: Mon, 13 Jun 2022 04:06:08 +0000
-Message-ID: <177461.c1153440136@nixpkgs.nixlore.dev>
-In-Reply-To: <177461@nixpkgs.nixlore.dev>
-References: <177461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] grafana: 8.5.3 -> 8.5.5
+Date: Mon, 13 Jun 2022 04:10:36 +0000
+Message-ID: <177464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177461#issuecomment-1153440136
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177464
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not too familiar with Python, so I'm not sure how best to write the following:
+Bot-based backport to `release-22.05`, triggered by a label in #177442.
 
-``` python3
-if machine.shell is None:
-    # throw, somehow
-else:
-    machine.shell.send(b"(run-in-this-term display-colour |& systemd-cat -t terminal) &\n")
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177464
+base-commit: a6879b20ec23566d33968cb00002861f9b9719f6
