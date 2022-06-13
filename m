@@ -1,15 +1,15 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinystatus: init at unstable-2021-07-09
-Date: Sat, 11 Jun 2022 04:15:37 +0000
-Message-ID: <172373.merged.1654920937@nixpkgs.nixlore.dev>
-In-Reply-To: <172373@nixpkgs.nixlore.dev>
-References: <172373@nixpkgs.nixlore.dev>
+Subject: Re: RStudio doesn't build anymore
+Date: Mon, 13 Jun 2022 08:25:05 +0000
+Message-ID: <172313.c1153625127@nixpkgs.nixlore.dev>
+In-Reply-To: <172313@nixpkgs.nixlore.dev>
+References: <172313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172373
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172313#issuecomment-1153625127
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as faa501304d0d4e7d1d6a5effac097720adfe7b5d.
+Ah, I think you mean this here: https://github.com/NixOS/nixpkgs/pull/177021 (Your link goes somewhere else) Great! Let's continue there.
