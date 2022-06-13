@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.unicrypto: 0.0.7 -> 0.0.8
-Date: Mon, 13 Jun 2022 07:08:38 +0000
-Message-ID: <177471.merged.1655104118@nixpkgs.nixlore.dev>
-In-Reply-To: <177471@nixpkgs.nixlore.dev>
-References: <177471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.bond-async: 0.1.20 -> 0.1.22
+Date: Mon, 13 Jun 2022 07:09:04 +0000
+Message-ID: <177474.r1003871724@nixpkgs.nixlore.dev>
+In-Reply-To: <177474@nixpkgs.nixlore.dev>
+References: <177474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177474#pullrequestreview-1003871724
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aef95971e1162000c01b0cb56e221558329eb33e.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
