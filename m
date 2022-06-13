@@ -1,19 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clair: 4.4.2 -> 4.4.4
-Date: Mon, 13 Jun 2022 10:19:08 +0000
-Message-ID: <177499.c1153738239@nixpkgs.nixlore.dev>
-In-Reply-To: <177499@nixpkgs.nixlore.dev>
-References: <177499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-convert: add a plugin for kubectl.
+Date: Mon, 13 Jun 2022 10:20:48 +0000
+Message-ID: <177498.c1153739747@nixpkgs.nixlore.dev>
+In-Reply-To: <177498@nixpkgs.nixlore.dev>
+References: <177498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177499#issuecomment-1153738239
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177498#issuecomment-1153739747
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 177499` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I'd just add this to `kubectl` rather than having a separate derivation. 
 
-  1 package built:
-
-- clair
+e.g.
+```diff
+diff --git a/pkgs/applications/networking/cluster/kubernetes/kubectl.nix b/pkgs/applications/networking/cluster/kubernetes/kubectl.nix
+index ae8db695b9f..ffdc40df310 100644
+--- a/pkgs/applications/networking/cluster/kubernetes/kubectl.nix
++++ b/pkgs/applications/networking/cluster/kubernetes/kubectl.nix
+@@ -15,11 +15,14 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "man" ];
+ 
+-  WHAT = "cmd/kubectl";
++  WHAT = lib.concatStringsSep " " [
++    "cmd/kubectl"
++    "cmd/kubectl-convert"
++  ];
+ 
+   installPhase = ''
+     runHook preInstall
+-    install -D _output/local/go/bin/kubectl -t $out/bin
++    install -D _output/local/go/bin/* -t $out/bin
+ 
+     installManPage docs/man/man1/kubectl*
+ 
+```
