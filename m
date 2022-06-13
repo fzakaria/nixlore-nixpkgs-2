@@ -1,39 +1,37 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] hiawatha: fix build with libxcrypt
-Date: Mon, 13 Jun 2022 18:35:52 +0000
-Message-ID: <177556.patch.c82e7ee61b6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] ircdHybrid: fix build with libxcrypt
+Date: Mon, 13 Jun 2022 18:35:53 +0000
+Message-ID: <177556.patch.5c34a5351a3a@nixpkgs.nixlore.dev>
 In-Reply-To: <177556@nixpkgs.nixlore.dev>
 References: <177556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/c82e7ee61b6bda4ab0cc0ffebf38ff599d65b671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/5c34a5351a3adbc3554ea3c77874109dab255777
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/hiawatha/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/servers/irc/ircd-hybrid/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/http/hiawatha/default.nix b/pkgs/servers/http/hiawatha/default.nix
-index 950faf89bedb..2ab0b12c483f 100644
---- a/pkgs/servers/http/hiawatha/default.nix
-+++ b/pkgs/servers/http/hiawatha/default.nix
-@@ -4,6 +4,7 @@
- , cmake
- , ninja
- , mbedtls
-+, libxcrypt
+diff --git a/pkgs/servers/irc/ircd-hybrid/default.nix b/pkgs/servers/irc/ircd-hybrid/default.nix
+index 346555cf5d7a..cda989b8bef9 100644
+--- a/pkgs/servers/irc/ircd-hybrid/default.nix
++++ b/pkgs/servers/irc/ircd-hybrid/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, openssl, zlib }:
++{ lib, stdenv, fetchurl, openssl, zlib, libxcrypt }:
  
- , enableCache     ? true     # Internal cache support.
- , enableIpV6      ? true
-@@ -27,7 +28,7 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+   pname = "ircd-hybrid";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-vQNzx4DjCMGm9piQFf8o4cIpme92S3toY2tihXPCUe8=";
    };
  
-   nativeBuildInputs = [ cmake ninja ];
--  buildInputs = [ mbedtls ] ++ lib.optionals enableXslt [ libxslt libxml2 ];
-+  buildInputs = [ mbedtls libxcrypt ] ++ lib.optionals enableXslt [ libxslt libxml2 ];
+-  buildInputs = [ openssl zlib ];
++  buildInputs = [ openssl zlib libxcrypt ];
  
-   prePatch = ''
-     substituteInPlace CMakeLists.txt --replace SETUID ""
+   configureFlags = [
+     "--with-nicklen=100"
