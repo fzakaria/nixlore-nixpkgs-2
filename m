@@ -1,37 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.azure-mgmt-logic: 9.0.0 -> 10.0.0
-Date: Mon, 13 Jun 2022 11:20:21 +0000
-Message-ID: <177506.patch.3cf3911f79ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.azure-mgmt-logic: disable on older Python releases
+Date: Mon, 13 Jun 2022 11:20:22 +0000
+Message-ID: <177506.patch.a6da7aad396e@nixpkgs.nixlore.dev>
 In-Reply-To: <177506@nixpkgs.nixlore.dev>
 References: <177506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177506/commits/3cf3911f79abb0c1db989f0c2d8da3b6cea57bc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177506/commits/a6da7aad396e24fc103f4d47ec0da5798d6e2463
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/azure-mgmt-logic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/azure-mgmt-logic/default.nix   | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/azure-mgmt-logic/default.nix b/pkgs/development/python-modules/azure-mgmt-logic/default.nix
-index bc63084410ce..27c97dbe7bb3 100644
+index 27c97dbe7bb3..fc22b57d98a8 100644
 --- a/pkgs/development/python-modules/azure-mgmt-logic/default.nix
 +++ b/pkgs/development/python-modules/azure-mgmt-logic/default.nix
-@@ -10,12 +10,12 @@
+@@ -5,17 +5,20 @@
+ , msrestazure
+ , azure-common
+ , azure-mgmt-core
+-, azure-mgmt-nspkg
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
    pname = "azure-mgmt-logic";
--  version = "9.0.0";
-+  version = "10.0.0";
+   version = "10.0.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
      extension = "zip";
--    sha256 = "d3a780d299c4db59134bd984c4c9281b9b6ae5d4ba185bcbae43f6c3af04f85a";
-+    sha256 = "sha256-s/pIZPFKqnr0HXeNkl8FHtKbYBb0Y0R2Xs0PSdDwTdY=";
+-    sha256 = "sha256-s/pIZPFKqnr0HXeNkl8FHtKbYBb0Y0R2Xs0PSdDwTdY=";
++    hash = "sha256-s/pIZPFKqnr0HXeNkl8FHtKbYBb0Y0R2Xs0PSdDwTdY=";
    };
  
    propagatedBuildInputs = [
+@@ -23,12 +26,14 @@ buildPythonPackage rec {
+     msrestazure
+     azure-common
+     azure-mgmt-core
+-    azure-mgmt-nspkg
+   ];
+ 
+-  # has no tests
++  # Module has no tests
+   doCheck = false;
+-  pythonImportsCheck = [ "azure.mgmt.logic" ];
++
++  pythonImportsCheck = [
++    "azure.mgmt.logic"
++  ];
+ 
+   meta = with lib; {
+     description = "This is the Microsoft Azure Logic Apps Management Client Library";
