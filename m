@@ -1,97 +1,28 @@
-From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <mcsinyx@disroot.org>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/sourcehut: config nginx for GraphQL API
-Date: Mon, 13 Jun 2022 17:09:56 +0000
-Message-ID: <177546.patch.dbb6fffdfa76@nixpkgs.nixlore.dev>
-In-Reply-To: <177546@nixpkgs.nixlore.dev>
-References: <177546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] various cross and gobject-introspection fixes
+Date: Mon, 13 Jun 2022 17:19:15 +0000
+Message-ID: <177538.rc895959726@nixpkgs.nixlore.dev>
+In-Reply-To: <177538.patch.20642e2ab0c2@nixpkgs.nixlore.dev>
+References: <177538@nixpkgs.nixlore.dev> <177538.patch.20642e2ab0c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177546/commits/dbb6fffdfa768b0dd3a0f5004314e0d157ccd48a
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177538#discussion_r895959726
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/misc/sourcehut/default.nix       | 23 -------------
- .../services/misc/sourcehut/service.nix       | 33 +++++++++++++++----
- 2 files changed, 27 insertions(+), 29 deletions(-)
+> diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
+> @@ -108,9 +107,9 @@ stdenv.mkDerivation rec {
+>            install_name_tool -change @rpath/libgdk_pixbuf-2.0.0.dylib $out/lib/libgdk_pixbuf-2.0.0.dylib $f
+>            mv $f ''${f%.dylib}.so
+>        done
+> -    '' + lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
+> +    '' + ''
+>        # We need to install 'loaders.cache' in lib/gdk-pixbuf-2.0/2.10.0/
+> -      $dev/bin/gdk-pixbuf-query-loaders --update-cache
+> +      ${stdenv.hostPlatform.emulator buildPackages} $dev/bin/gdk-pixbuf-query-loaders --update-cache
 
-diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
-index 3ff2837900ec..cb7fe7e39f99 100644
---- a/nixos/modules/services/misc/sourcehut/default.nix
-+++ b/nixos/modules/services/misc/sourcehut/default.nix
-@@ -1309,29 +1309,6 @@ in
-               fi
-             '');
-         }
--        (mkIf cfg.nginx.enable {
--          services.nginx.virtualHosts."meta.${domain}" = {
--            locations."/query" = {
--              proxyPass = cfg.settings."meta.sr.ht".api-origin;
--              extraConfig = ''
--                if ($request_method = 'OPTIONS') {
--                  add_header 'Access-Control-Allow-Origin' '*';
--                  add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS';
--                  add_header 'Access-Control-Allow-Headers' 'User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range';
--                  add_header 'Access-Control-Max-Age' 1728000;
--                  add_header 'Content-Type' 'text/plain; charset=utf-8';
--                  add_header 'Content-Length' 0;
--                  return 204;
--                }
--
--                add_header 'Access-Control-Allow-Origin' '*';
--                add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS';
--                add_header 'Access-Control-Allow-Headers' 'User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range';
--                add_header 'Access-Control-Expose-Headers' 'Content-Length,Content-Range';
--              '';
--            };
--          };
--        })
-       ];
-     })
- 
-diff --git a/nixos/modules/services/misc/sourcehut/service.nix b/nixos/modules/services/misc/sourcehut/service.nix
-index 4ecc7a726690..520b84dadd81 100644
---- a/nixos/modules/services/misc/sourcehut/service.nix
-+++ b/nixos/modules/services/misc/sourcehut/service.nix
-@@ -215,12 +215,33 @@ in
-     services.nginx = mkIf cfg.nginx.enable {
-       virtualHosts."${srv}.${cfg.settings."sr.ht".global-domain}" = mkMerge [ {
-         forceSSL = mkDefault true;
--        locations."/".proxyPass = "http://${cfg.listenAddress}:${toString srvCfg.port}";
--        locations."/static" = {
--          root = "${pkgs.sourcehut.${srvsrht}}/${pkgs.sourcehut.python.sitePackages}/${srvsrht}";
--          extraConfig = mkDefault ''
--            expires 30d;
--          '';
-+        locations = {
-+          "/".proxyPass = "http://${cfg.listenAddress}:${toString srvCfg.port}";
-+          "/query" = mkIf (hasAttr "api-origin" cfg.settings."${srv}.sr.ht") {
-+            proxyPass = cfg.settings."${srv}.sr.ht".api-origin;
-+            extraConfig = ''
-+              if ($request_method = 'OPTIONS') {
-+                add_header 'Access-Control-Allow-Origin' '*';
-+                add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS';
-+                add_header 'Access-Control-Allow-Headers' 'User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range';
-+                add_header 'Access-Control-Max-Age' 1728000;
-+                add_header 'Content-Type' 'text/plain; charset=utf-8';
-+                add_header 'Content-Length' 0;
-+                return 204;
-+              }
-+
-+              add_header 'Access-Control-Allow-Origin' '*';
-+              add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS';
-+              add_header 'Access-Control-Allow-Headers' 'User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range';
-+              add_header 'Access-Control-Expose-Headers' 'Content-Length,Content-Range';
-+            '';
-+          };
-+          "/static" = {
-+            root = "${pkgs.sourcehut.${srvsrht}}/${pkgs.sourcehut.python.sitePackages}/${srvsrht}";
-+            extraConfig = mkDefault ''
-+              expires 30d;
-+            '';
-+          };
-         };
-       } cfg.nginx.virtualHost ];
-     };
+this will be bash on build == host and a emulator otherwise
+
+gobject-introspection already brings in the emulator to the closure
