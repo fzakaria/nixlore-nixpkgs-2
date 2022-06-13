@@ -1,22 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] various cross and gobject-introspection fixes
-Date: Mon, 13 Jun 2022 19:01:22 +0000
-Message-ID: <177538.rc896041545@nixpkgs.nixlore.dev>
-In-Reply-To: <177538.rc896039444@nixpkgs.nixlore.dev>
-References: <177538@nixpkgs.nixlore.dev> <177538.rc896039444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.cry: 0.6.5 -> 0.6.7
+Date: Mon, 13 Jun 2022 19:04:48 +0000
+Message-ID: <177535.c1154275032@nixpkgs.nixlore.dev>
+In-Reply-To: <177535@nixpkgs.nixlore.dev>
+References: <177535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177538#discussion_r896041545
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177535#issuecomment-1154275032
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/atk/default.nix b/pkgs/development/libraries/atk/default.nix
-> @@ -39,15 +39,13 @@ stdenv.mkDerivation rec {
->      fixDarwinDylibNames
->    ];
->  
-> +  buildInputs = [ gobject-introspection ];
-
-Yes, but not by ATK.
+@GrahamcOfBorg build liquidsoap
