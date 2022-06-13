@@ -1,22 +1,30 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "jsimonetti" <jsimonetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] php: Drop PHP 7.4
-Date: Mon, 13 Jun 2022 07:39:47 +0000
-Message-ID: <174555.rc895415238@nixpkgs.nixlore.dev>
-In-Reply-To: <174555.rc895193243@nixpkgs.nixlore.dev>
-References: <174555@nixpkgs.nixlore.dev> <174555.rc895193243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] routedns: init at 0.1.5
+Date: Mon, 13 Jun 2022 08:41:21 +0000
+Message-ID: <174446.rc895469208@nixpkgs.nixlore.dev>
+In-Reply-To: <174446.rc895175664@nixpkgs.nixlore.dev>
+References: <174446@nixpkgs.nixlore.dev> <174446.rc895175664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174555#discussion_r895415238
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174446#discussion_r895469208
+X-GitHub-Login: jsimonetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/unit/default.nix b/pkgs/servers/http/unit/default.nix
-> @@ -1,7 +1,6 @@
->  { lib, stdenv, fetchFromGitHub, nixosTests, which
->  , pcre2
->  , withPython3 ? true, python3, ncurses
-> -, withPHP74 ? false, php74
+> diff --git a/nixos/modules/services/networking/routedns.nix b/nixos/modules/services/networking/routedns.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +      type = types.package;
+> +      description = "RouteDNS package to use.";
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    # Prefer the config file over settings if both are set.
+> +    services.routedns.configFile = mkDefault (settingsFormat.generate "routedns.toml" cfg.settings);
 
-Well, possibly, however I leave that up to the `unit` maintainers to decide what they want to support or not. I was just in there to not break evaluation :wink:
+I'm not familiar with that way. Do you mean this?
+`services.routedns.configFile.default =  settingsFormat.generate "routedns.toml" cfg.settings;`
+
+_I just realized the 2nd option I asked was identical :) The above question still stands though._
