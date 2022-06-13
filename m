@@ -1,45 +1,62 @@
-From: "eqyiel" <eqyiel@users.noreply.github.com>
+From: "Ruben Maher" <ruben@maher.fyi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] msmtp: 1.8.19 -> 1.8.20
-Date: Mon, 13 Jun 2022 01:24:39 +0000
-Message-ID: <177452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] msmtp: 1.8.19 -> 1.8.20
+Date: Mon, 13 Jun 2022 01:24:40 +0000
+Message-ID: <177452.patch.1a96f49e8df0@nixpkgs.nixlore.dev>
+In-Reply-To: <177452@nixpkgs.nixlore.dev>
+References: <177452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177452/commits/1a96f49e8df0345b8fa3364fa50397ddfa61020b
 X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bump `msmtp` version to 1.8.20.
-
-This version supports the new `allow_from_override` configuration option.
-
-I had to make a small change to the patch to get it to build, and I'm using this build to send mail successfully
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177452
-base-commit: 1b2beb2370901b55b34295a90d15382176836c96
+ pkgs/applications/networking/msmtp/default.nix | 4 ++--
+ pkgs/applications/networking/msmtp/paths.patch | 9 +++++----
+ 2 files changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/msmtp/default.nix b/pkgs/applications/networking/msmtp/default.nix
+index 3bcbdf0cf02b..418a74a62a37 100644
+--- a/pkgs/applications/networking/msmtp/default.nix
++++ b/pkgs/applications/networking/msmtp/default.nix
+@@ -9,11 +9,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "msmtp";
+-  version = "1.8.19";
++  version = "1.8.20";
+ 
+   src = fetchurl {
+     url = "https://marlam.de/${pname}/releases/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-NKHhmBF2h02+TuZu4NkQPJCYmqTc3Ehh5N4Fzn5EUms=";
++    sha256 = "sha256-2TriqvwPSK99ydCzlN8buABYi4tOjQltizzyJTROsRE=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/applications/networking/msmtp/paths.patch b/pkgs/applications/networking/msmtp/paths.patch
+index 707163bff0c9..26ee6976d505 100644
+--- a/pkgs/applications/networking/msmtp/paths.patch
++++ b/pkgs/applications/networking/msmtp/paths.patch
+@@ -21,15 +21,16 @@ index bdb4fb8..1363a67 100755
+  #[ -x "$MSMTP" ] || \
+  #  log -e 1 "msmtpq : can't find the msmtp executable [ $MSMTP ]"   # if not found - complain ; quit
+  ##
+-@@ -70,9 +70,8 @@ MSMTP=msmtp
++@@ -70,9 +70,9 @@ MSMTP=msmtp
+  ##            ( chmod 0700 msmtp.queue )
+  ##
+  ## the queue dir - modify this to reflect where you'd like it to be  (no quotes !!)
+ -Q=~/.msmtp.queue
+--[ -d "$Q" ] || \
+--  err '' "msmtpq : can't find msmtp queue directory [ $Q ]" ''     # if not present - complain ; quit
++-[ -d "$Q" ] || mkdir -m 0700 "$Q" || \
++-  err '' "msmtpq : can't find or create msmtp queue directory [ $Q ]" ''     # if not present - complain ; quit
+ +Q=${MSMTP_QUEUE:-~/.msmtp.queue}
+-+test -d "$Q" || mkdir -p "$Q"
+++[ -d "$Q" ] || mkdir -m 0700 -p "$Q" || \
+++   err '' "msmtpq : can't find or create msmtp queue directory [ $Q ]" ''     # if not present - complain ; quit
+  ##
+  ## set the queue log file var to the location of the msmtp queue log file
+  ##   where it is or where you'd like it to be
