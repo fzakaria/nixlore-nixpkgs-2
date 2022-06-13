@@ -1,38 +1,39 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] opensmtpd: fix build with libxcrypt
-Date: Mon, 13 Jun 2022 18:35:44 +0000
-Message-ID: <177556.patch.c1da1990ee06@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] llvmPackage_14.compiler-rt: fix build with libxcrypt
+Date: Mon, 13 Jun 2022 18:35:45 +0000
+Message-ID: <177556.patch.057ae3d0f141@nixpkgs.nixlore.dev>
 In-Reply-To: <177556@nixpkgs.nixlore.dev>
 References: <177556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/c1da1990ee0631b77f88fa60be293eee21ddf297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556/commits/057ae3d0f141bd8d86e5cfc7ef7650a65cda40f9
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mail/opensmtpd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/llvm/14/compiler-rt/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/mail/opensmtpd/default.nix b/pkgs/servers/mail/opensmtpd/default.nix
-index 5f36b139781b..3bac9e0c6ef6 100644
---- a/pkgs/servers/mail/opensmtpd/default.nix
-+++ b/pkgs/servers/mail/opensmtpd/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchurl, autoconf, automake, libtool, bison
--, libasr, libevent, zlib, libressl, db, pam, nixosTests
-+, libasr, libevent, zlib, libressl, db, pam, libxcrypt, nixosTests
+diff --git a/pkgs/development/compilers/llvm/14/compiler-rt/default.nix b/pkgs/development/compilers/llvm/14/compiler-rt/default.nix
+index 097410cd7981..ef2495714e45 100644
+--- a/pkgs/development/compilers/llvm/14/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/14/compiler-rt/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, llvm_meta, version
+ , monorepoSrc, runCommand
+-, cmake, python3, xcbuild, libllvm, libcxxabi
++, cmake, python3, xcbuild, libllvm, libcxxabi, libxcrypt
  }:
  
- stdenv.mkDerivation rec {
-@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
-   version = "6.8.0p2";
- 
-   nativeBuildInputs = [ autoconf automake libtool bison ];
--  buildInputs = [ libasr libevent zlib libressl db pam ];
-+  buildInputs = [ libasr libevent zlib libressl db pam libxcrypt ];
- 
-   src = fetchurl {
-     url = "https://www.opensmtpd.org/archives/${pname}-${version}.tar.gz";
+ let
+@@ -38,6 +38,8 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON"
+     "-DCMAKE_C_COMPILER_TARGET=${stdenv.hostPlatform.config}"
+     "-DCMAKE_ASM_COMPILER_TARGET=${stdenv.hostPlatform.config}"
++  ] ++ lib.optionals (haveLibc && !isMusl) [
++    "-DSANITIZER_COMMON_CFLAGS=-I${libxcrypt}/include"
+   ] ++ lib.optionals (useLLVM || bareMetal || isMusl) [
+     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
