@@ -1,25 +1,16 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-meta.nix: Add package warnings
-Date: Mon, 13 Jun 2022 18:00:29 +0000
-Message-ID: <177272.rc895993237@nixpkgs.nixlore.dev>
-In-Reply-To: <177272.rc895115121@nixpkgs.nixlore.dev>
-References: <177272@nixpkgs.nixlore.dev> <177272.rc895115121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cacert: Drop python3Minimal
+Date: Mon, 13 Jun 2022 18:03:18 +0000
+Message-ID: <177541.c1154220375@nixpkgs.nixlore.dev>
+In-Reply-To: <177541@nixpkgs.nixlore.dev>
+References: <177541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177272#discussion_r895993237
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177541#issuecomment-1154220375
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -117,6 +116,16 @@ let
->    showLicense = showLicenseOrSourceType;
->    showSourceType = showLicenseOrSourceType;
->  
-> +  hasWarning = attrs: (attrs.meta.issues or []) != [];
-> +
-> +  ignoreWarningsDefaultPredicate = x: builtins.elem (getName x) (config.ignoreWarningsPackages or []);
-> +  ignoreWarningsPredicate = x: (config.ignoreWarningsPredicate or ignoreWarningsDefaultPredicate) x;
-
-It somewhat new and not complete yet.
+Depends on bootstrapped-pip:
+@ofborg python39.pkgs.wheel python310.pkgs.wheel
