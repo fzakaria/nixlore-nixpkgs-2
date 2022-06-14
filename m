@@ -1,37 +1,35 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: =?utf-8?q?Andr=C3=A9_Vitor_de_Lima_Matos?= <andre.vmatos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_081/100]_gajim:_1.4.2_=E2=86=92_1.4.3?=
-Date: Tue, 14 Jun 2022 22:30:25 +0000
-Message-ID: <177690.patch.047fa3ed1d42@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] loki-lib: compile with c++11
+Date: Tue, 14 Jun 2022 22:30:26 +0000
+Message-ID: <177690.patch.c2ceee505a47@nixpkgs.nixlore.dev>
 In-Reply-To: <177690@nixpkgs.nixlore.dev>
 References: <177690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/047fa3ed1d425a1934a6f5fde52b39b8fb3ad8e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/c2ceee505a470d5f0b9740cea869701ffab5dade
 X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ae9f904eb26abb6b0ff871437bf8015a80f32e9f)
+(cherry picked from commit 4b6301d6564cde7509895a222e2eea8fe347029c)
+It wouldn't build otherwise.
 ---
- .../networking/instant-messengers/gajim/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/loki/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/networking/instant-messengers/gajim/default.nix b/pkgs/applications/networking/instant-messengers/gajim/default.nix
-index 3f26cfc4f6d3..7c18ebf763c8 100644
---- a/pkgs/applications/networking/instant-messengers/gajim/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/gajim/default.nix
-@@ -22,11 +22,11 @@
+diff --git a/pkgs/development/libraries/loki/default.nix b/pkgs/development/libraries/loki/default.nix
+index 49b850eae65b..d89df53907be 100644
+--- a/pkgs/development/libraries/loki/default.nix
++++ b/pkgs/development/libraries/loki/default.nix
+@@ -14,6 +14,10 @@ stdenv.mkDerivation rec {
+     make build-shared
+   '';
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "gajim";
--  version = "1.4.2";
-+  version = "1.4.3";
++  NIX_CFLAGS_COMPILE = [
++    "-std=c++11"
++  ];
++
+   enableParallelBuilding = true;
  
-   src = fetchurl {
-     url = "https://gajim.org/downloads/${lib.versions.majorMinor version}/gajim-${version}.tar.gz";
--    sha256 = "sha256:151lbz9092z8r2yva5039g867chcid3n804jk7hjawrd9vnw81az";
-+    sha256 = "sha256:0n6v96pwgds8655877fjgsphq4rd4gb9mz7cbqp4nkd4m7kvr3xv";
-   };
- 
-   buildInputs = [
+   meta = with lib; {
