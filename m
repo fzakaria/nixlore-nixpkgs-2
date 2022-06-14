@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_fetchurl_can=E2=80=98t_be_used_to_download_files_(like_the_?= =?utf-8?q?nix-index_database)_which_contain_hashes_in_the_closure_of_fetc?= =?utf-8?q?hurl?=
-Date: Tue, 14 Jun 2022 23:22:02 +0000
-Message-ID: <177660.c1155801079@nixpkgs.nixlore.dev>
-In-Reply-To: <177660@nixpkgs.nixlore.dev>
-References: <177660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hpccm: init at 22.5.0
+Date: Tue, 14 Jun 2022 23:22:47 +0000
+Message-ID: <177669.rc897396658@nixpkgs.nixlore.dev>
+In-Reply-To: <177669.patch.2aad2691bc10@nixpkgs.nixlore.dev>
+References: <177669@nixpkgs.nixlore.dev> <177669.patch.2aad2691bc10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177660#issuecomment-1155801079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177669#discussion_r897396658
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SuperSandro2000 are you sure? According to [nixpk.gs/pr-tracker.html?pr=172962](https://nixpk.gs/pr-tracker.html?pr=172962) the PR is already in unstable, which is not surprising since it’s twenty days old.
+> diff --git a/pkgs/development/python-modules/archspec/default.nix b/pkgs/development/python-modules/archspec/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  propagatedBuildInputs = [ click six ];
+> +  checkInputs = [ pytestCheckHook jsonschema ];
+> +
+> +  pythonImportsCheck = [ "archspec" ];
+> +
+> +  meta = with lib; {
+> +    description = "A library for detecting, labeling, and reasoning about microarchitectures";
+> +    homepage = "archspec.readthedocs.io/";
 
-Then GitHub fooled me.
+This must be a valid URL.
