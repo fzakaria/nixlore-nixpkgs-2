@@ -1,29 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-sh: init at unstable-2022-05-19
-Date: Tue, 14 Jun 2022 21:52:44 +0000
-Message-ID: <177673.rc897352371@nixpkgs.nixlore.dev>
-In-Reply-To: <177673.patch.b96b41d2a818@nixpkgs.nixlore.dev>
-References: <177673@nixpkgs.nixlore.dev> <177673.patch.b96b41d2a818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos-generate-config: Add nixpkgs.hostPlatform to hardware-configuration.nix
+Date: Tue, 14 Jun 2022 22:01:07 +0000
+Message-ID: <177672.rc897357384@nixpkgs.nixlore.dev>
+In-Reply-To: <177672.patch.c9fea8c03cd7@nixpkgs.nixlore.dev>
+References: <177672@nixpkgs.nixlore.dev> <177672.patch.c9fea8c03cd7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177673#discussion_r897352371
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177672#discussion_r897357384
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/discord-sh/default.nix b/pkgs/tools/networking/discord-sh/default.nix
-> @@ -0,0 +1,50 @@
+> diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+> @@ -157,6 +175,46 @@ in
 > [...]
-> +    repo = "discord.sh";
-> +    rev = "6aaea548f88eb48b7adeef824fbddac1c4749447";
-> +    sha256 = "sha256-RoPhn/Ot4ID1nEbZEz1bd2iq8g7mU2e7kwNRvZOD/pc=";
-> +  };
+> +        Ignored when `nixpkgs.pkgs` is set.
+> +      '';
+> +    };
 > +
-> +  # The Makefile supplied by upstream wants to contact the internet, but
-> +  # mkDerivation wants to use it in the buildPhase by default. so we disable the
-> +  # buildPhase to ignore the makeFile.
+> +    buildSystem = mkOption {
+> +      type = types.either types.str types.attrs; # TODO utilize lib.systems.parsedPlatform
+> +      default = cfg.hostSystem;
+> +      example = "x86_64-linux";
 
 ```suggestion
-  # makefile tries to download binaries from the internet for linting
+      example = { system = "aarch64-linux"; config = "aarch64-unknown-linux-gnu"; };
 ```
