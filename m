@@ -1,45 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mickours" <mickours@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] fluxcd: 0.30.2 -> 0.31.0
-Date: Tue, 14 Jun 2022 22:30:11 +0000
-Message-ID: <177690.patch.ba83087f6fdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] Merge pull request #176686 from NixOS/backport-176660-to-release-22.05
+Date: Tue, 14 Jun 2022 22:30:12 +0000
+Message-ID: <177690.patch.484b9212d916@nixpkgs.nixlore.dev>
 In-Reply-To: <177690@nixpkgs.nixlore.dev>
 References: <177690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/ba83087f6fdc92fa6e535b0449d6b2a0e89688d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/484b9212d9161a49692fbedcee3dad0c85123d0a
 X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 17b53760f61e2f158024aef79d9aa29e65986301)
----
- pkgs/applications/networking/cluster/fluxcd/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/fluxcd/default.nix b/pkgs/applications/networking/cluster/fluxcd/default.nix
-index 21e2f00c3e2f..abe12ffff1a9 100644
---- a/pkgs/applications/networking/cluster/fluxcd/default.nix
-+++ b/pkgs/applications/networking/cluster/fluxcd/default.nix
-@@ -1,9 +1,9 @@
- { lib, buildGoModule, fetchFromGitHub, fetchzip, installShellFiles }:
- 
- let
--  version = "0.30.2";
--  sha256 = "0z4f0vf2n7vfp6ff0lxcl5qyl65ihd4absad8cd16hncz15nyjgl";
--  manifestsSha256 = "04dlxzlrhggq54nkywn9nwdagdn43f0rb7cjkqdn3hlm4hwd07pb";
-+  version = "0.31.0";
-+  sha256 = "073ij9mllxvw6rg8nm8pj6b8m5jzgbiihr9kknhhpp788wya155d";
-+  manifestsSha256 = "0kp75h119l9051p2xcjfwcllk4hilmq25fcrx86bm0646krvk0pk";
- 
-   manifests = fetchzip {
-     url =
-@@ -23,7 +23,7 @@ in buildGoModule rec {
-     inherit sha256;
-   };
- 
--  vendorSha256 = "sha256-POziJtCdD4klu23WuGmWdt72Ugr4KwCAjXRTCuzikSk=";
-+  vendorSha256 = "sha256-XTtVSSqU2jWRZvudE6G5QaNaZxw3oESiMPnnQzDs/1w=";
- 
-   postUnpack = ''
-     cp -r ${manifests} source/cmd/flux/manifests
+[nixlore: commit 484b9212d9161a49692fbedcee3dad0c85123d0a is a merge and has no patch of its own.]
