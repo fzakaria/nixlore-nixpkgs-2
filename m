@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] discord-sh: init at unstable-2022-05-19
-Date: Tue, 14 Jun 2022 21:51:23 +0000
-Message-ID: <177673.rc897351648@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jun 2022 21:52:44 +0000
+Message-ID: <177673.rc897352371@nixpkgs.nixlore.dev>
 In-Reply-To: <177673.patch.b96b41d2a818@nixpkgs.nixlore.dev>
 References: <177673@nixpkgs.nixlore.dev> <177673.patch.b96b41d2a818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177673#discussion_r897351648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177673#discussion_r897352371
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/networking/discord-sh/default.nix b/pkgs/tools/networking/discord-sh/default.nix
 > @@ -0,0 +1,50 @@
 > [...]
+> +    repo = "discord.sh";
 > +    rev = "6aaea548f88eb48b7adeef824fbddac1c4749447";
 > +    sha256 = "sha256-RoPhn/Ot4ID1nEbZEz1bd2iq8g7mU2e7kwNRvZOD/pc=";
 > +  };
@@ -22,8 +23,7 @@ Content-Transfer-Encoding: 8bit
 > +  # The Makefile supplied by upstream wants to contact the internet, but
 > +  # mkDerivation wants to use it in the buildPhase by default. so we disable the
 > +  # buildPhase to ignore the makeFile.
-> +  dontBuild = "true";
 
 ```suggestion
-  dontBuild = true;
+  # makefile tries to download binaries from the internet for linting
 ```
