@@ -1,15 +1,32 @@
-From: "mickours" <mickours@users.noreply.github.com>
+From: "Brian McKenna" <brian@brianmckenna.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] Merge pull request #176639 from NixOS/backport-176629-to-release-22.05
-Date: Tue, 14 Jun 2022 22:30:09 +0000
-Message-ID: <177690.patch.51ec056092c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] jpegexiforient: fix cross-compilation
+Date: Tue, 14 Jun 2022 22:30:10 +0000
+Message-ID: <177690.patch.ee4e81123144@nixpkgs.nixlore.dev>
 In-Reply-To: <177690@nixpkgs.nixlore.dev>
 References: <177690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/51ec056092c0f6455aeacc669b33d98fbc0bd431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/ee4e811231449c254115cca4dd68fb2feabfeca3
 X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 51ec056092c0f6455aeacc669b33d98fbc0bd431 is a merge and has no patch of its own.]
+(cherry picked from commit 535900e91dab642100660cdecc966dd164b134e3)
+---
+ pkgs/tools/graphics/jpegexiforient/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/graphics/jpegexiforient/default.nix b/pkgs/tools/graphics/jpegexiforient/default.nix
+index 9397f46fd2c5..09d096e7b687 100644
+--- a/pkgs/tools/graphics/jpegexiforient/default.nix
++++ b/pkgs/tools/graphics/jpegexiforient/default.nix
+@@ -10,7 +10,7 @@ stdenv.mkDerivation {
+     cp $src jpegexiforient.c
+   '';
+   buildPhase = ''
+-    cc -o jpegexiforient jpegexiforient.c
++    $CC -o jpegexiforient jpegexiforient.c
+   '';
+   installPhase = ''
+     install -Dt $out/bin jpegexiforient
