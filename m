@@ -1,167 +1,133 @@
 From: "Jules Aguillon" <jules@j3s.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] ocamlPackages.cmdliner_1_1: init at 1.1.1
-Date: Tue, 14 Jun 2022 22:30:34 +0000
-Message-ID: <177690.patch.3d35c9ebec7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] ocamlformat: 0.20.1 -> 0.21.0
+Date: Tue, 14 Jun 2022 22:30:35 +0000
+Message-ID: <177690.patch.ffd6285801e6@nixpkgs.nixlore.dev>
 In-Reply-To: <177690@nixpkgs.nixlore.dev>
 References: <177690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/3d35c9ebec7a629c36d30d7866448d41d54d2535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/ffd6285801e6ad29d80ef06400279b96f6cd3602
 X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the latest version of cmdliner. This release broke many packages and
-have more constraining dependencies so the previous version cannot be
-removed from nixpkgs for now.
+The cmdliner dependency changed.
+Update older version to use cmdliner_1_0 explicitly to be ready when it
+changes.
 
-The previous version is still available as ocamlPackages.cmdliner_1_0
-and ocamlPackages.cmdliner points to it for now.
-
-(cherry picked from commit 5a61d189974198bcf61b494f11aabb65a77cb03e)
+(cherry picked from commit 29750d369c0a6bbce1b4f57b4a6f63da06a31390)
 ---
- .../ocaml-modules/cmdliner/1_0.nix            | 33 +++++++++++++++++++
- .../ocaml-modules/cmdliner/1_1.nix            | 32 ++++++++++++++++++
- .../ocaml-modules/cmdliner/default.nix        | 33 -------------------
- pkgs/top-level/ocaml-packages.nix             |  8 ++++-
- 4 files changed, 72 insertions(+), 34 deletions(-)
- create mode 100644 pkgs/development/ocaml-modules/cmdliner/1_0.nix
- create mode 100644 pkgs/development/ocaml-modules/cmdliner/1_1.nix
- delete mode 100644 pkgs/development/ocaml-modules/cmdliner/default.nix
+ .../tools/ocaml/ocamlformat/default.nix          |  6 +++++-
+ .../tools/ocaml/ocamlformat/generic.nix          | 16 ++++++++--------
+ pkgs/top-level/all-packages.nix                  |  2 +-
+ 3 files changed, 14 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/cmdliner/1_0.nix b/pkgs/development/ocaml-modules/cmdliner/1_0.nix
-new file mode 100644
-index 000000000000..ed96b1b61553
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/cmdliner/1_0.nix
-@@ -0,0 +1,33 @@
-+{ lib, stdenv, fetchurl, ocaml, findlib, ocamlbuild, topkg, result }:
-+
-+assert (lib.versionAtLeast ocaml.version "4.03");
-+
-+stdenv.mkDerivation rec {
-+  pname = "cmdliner";
-+  version = "1.0.4";
-+
-+  src = fetchurl {
-+    url = "https://erratique.ch/software/${pname}/releases/${pname}-${version}.tbz";
-+    sha256 = "1h04q0zkasd0mw64ggh4y58lgzkhg6yhzy60lab8k8zq9ba96ajw";
-+  };
-+
-+  nativeBuildInputs = [ ocaml ];
-+
-+  makeFlags = [ "PREFIX=$(out)" ];
-+  installTargets = "install install-doc";
-+  installFlags = [
-+    "LIBDIR=$(out)/lib/ocaml/${ocaml.version}/site-lib/${pname}"
-+    "DOCDIR=$(out)/share/doc/${pname}"
-+  ];
-+  postInstall = ''
-+    mv $out/lib/ocaml/${ocaml.version}/site-lib/${pname}/{opam,${pname}.opam}
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://erratique.ch/software/cmdliner";
-+    description = "An OCaml module for the declarative definition of command line interfaces";
-+    license = licenses.bsd3;
-+    inherit (ocaml.meta) platforms;
-+    maintainers = [ maintainers.vbgl ];
-+  };
-+}
-diff --git a/pkgs/development/ocaml-modules/cmdliner/1_1.nix b/pkgs/development/ocaml-modules/cmdliner/1_1.nix
-new file mode 100644
-index 000000000000..001d967fca1b
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/cmdliner/1_1.nix
-@@ -0,0 +1,32 @@
-+{ lib, stdenv, fetchurl, ocaml, findlib, ocamlbuild, topkg, result }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "cmdliner";
-+  version = "1.1.1";
-+
-+  src = fetchurl {
-+    url = "https://erratique.ch/software/${pname}/releases/${pname}-${version}.tbz";
-+    sha256 = "sha256-oa6Hw6eZQO+NHdWfdED3dtHckm4BmEbdMiAuRkYntfs=";
-+  };
-+
-+  minimalOCamlVersion = "4.08";
-+  nativeBuildInputs = [ ocaml ];
-+
-+  makeFlags = [ "PREFIX=$(out)" ];
-+  installTargets = "install install-doc";
-+  installFlags = [
-+    "LIBDIR=$(out)/lib/ocaml/${ocaml.version}/site-lib/${pname}"
-+    "DOCDIR=$(out)/share/doc/${pname}"
-+  ];
-+  postInstall = ''
-+    mv $out/lib/ocaml/${ocaml.version}/site-lib/${pname}/{opam,${pname}.opam}
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://erratique.ch/software/cmdliner";
-+    description = "An OCaml module for the declarative definition of command line interfaces";
-+    license = licenses.isc;
-+    inherit (ocaml.meta) platforms;
-+    maintainers = [ maintainers.vbgl ];
-+  };
-+}
-diff --git a/pkgs/development/ocaml-modules/cmdliner/default.nix b/pkgs/development/ocaml-modules/cmdliner/default.nix
-deleted file mode 100644
-index ed96b1b61553..000000000000
---- a/pkgs/development/ocaml-modules/cmdliner/default.nix
-+++ /dev/null
-@@ -1,33 +0,0 @@
--{ lib, stdenv, fetchurl, ocaml, findlib, ocamlbuild, topkg, result }:
--
--assert (lib.versionAtLeast ocaml.version "4.03");
--
--stdenv.mkDerivation rec {
--  pname = "cmdliner";
--  version = "1.0.4";
--
--  src = fetchurl {
--    url = "https://erratique.ch/software/${pname}/releases/${pname}-${version}.tbz";
--    sha256 = "1h04q0zkasd0mw64ggh4y58lgzkhg6yhzy60lab8k8zq9ba96ajw";
--  };
--
--  nativeBuildInputs = [ ocaml ];
--
--  makeFlags = [ "PREFIX=$(out)" ];
--  installTargets = "install install-doc";
--  installFlags = [
--    "LIBDIR=$(out)/lib/ocaml/${ocaml.version}/site-lib/${pname}"
--    "DOCDIR=$(out)/share/doc/${pname}"
--  ];
--  postInstall = ''
--    mv $out/lib/ocaml/${ocaml.version}/site-lib/${pname}/{opam,${pname}.opam}
--  '';
--
--  meta = with lib; {
--    homepage = "https://erratique.ch/software/cmdliner";
--    description = "An OCaml module for the declarative definition of command line interfaces";
--    license = licenses.bsd3;
--    inherit (ocaml.meta) platforms;
--    maintainers = [ maintainers.vbgl ];
--  };
--}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 406cfe25225d..afa2c06d9e2f 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -177,7 +177,13 @@ let
+diff --git a/pkgs/development/tools/ocaml/ocamlformat/default.nix b/pkgs/development/tools/ocaml/ocamlformat/default.nix
+index 096fe1b4324a..5847f18ba3d9 100644
+--- a/pkgs/development/tools/ocaml/ocamlformat/default.nix
++++ b/pkgs/development/tools/ocaml/ocamlformat/default.nix
+@@ -68,5 +68,9 @@ rec {
+     version = "0.20.1";
+   };
  
-     cil = callPackage ../development/ocaml-modules/cil { };
- 
--    cmdliner = callPackage ../development/ocaml-modules/cmdliner { };
-+    cmdliner_1_0 = callPackage ../development/ocaml-modules/cmdliner/1_0.nix { };
+-  ocamlformat = ocamlformat_0_20_1;
++  ocamlformat_0_21_0 = mkOCamlformat {
++    version = "0.21.0";
++  };
 +
-+    cmdliner_1_1 = callPackage ../development/ocaml-modules/cmdliner/1_1.nix { };
-+
-+    # The 1.1.0 release broke a lot of packages and is not compatible with
-+    # OCaml < 4.08.
-+    cmdliner = cmdliner_1_0;
++  ocamlformat = ocamlformat_0_21_0;
+ }
+diff --git a/pkgs/development/tools/ocaml/ocamlformat/generic.nix b/pkgs/development/tools/ocaml/ocamlformat/generic.nix
+index 517ca6585fe1..7eee57e9abcc 100644
+--- a/pkgs/development/tools/ocaml/ocamlformat/generic.nix
++++ b/pkgs/development/tools/ocaml/ocamlformat/generic.nix
+@@ -25,6 +25,7 @@ let src =
+       "0.19.0" = "0ihgwl7d489g938m1jvgx8azdgq9f5np5mzqwwya797hx2m4dz32";
+       "0.20.0" = "sha256-JtmNCgwjbCyUE4bWqdH5Nc2YSit+rekwS43DcviIfgk=";
+       "0.20.1" = "sha256-fTpRZFQW+ngoc0T6A69reEUAZ6GmHkeQvxspd5zRAjU=";
++      "0.21.0" = "sha256-KhgX9rxYH/DM6fCqloe4l7AnJuKrdXSe6Y1XY3BXMy0=";
+     }."${version}";
+   };
+   ocamlPackages =
+@@ -60,7 +61,7 @@ buildDunePackage {
+     if lib.versionAtLeast version "0.20.0"
+     then [
+       base
+-      cmdliner
++      (if lib.versionAtLeast version "0.21.0" then cmdliner_1_1 else cmdliner_1_0)
+       dune-build-info
+       either
+       fix
+@@ -78,7 +79,7 @@ buildDunePackage {
+     else if lib.versionAtLeast version "0.19.0"
+     then [
+       base
+-      cmdliner
++      cmdliner_1_0
+       fpath
+       re
+       stdio
+@@ -94,7 +95,7 @@ buildDunePackage {
+     else if lib.versionAtLeast version "0.18.0"
+     then [
+       base
+-      cmdliner
++      cmdliner_1_0
+       fpath
+       odoc
+       re
+@@ -112,7 +113,7 @@ buildDunePackage {
+     else if lib.versionAtLeast version "0.17.0"
+     then [
+       base
+-      cmdliner
++      cmdliner_1_0
+       fpath
+       odoc
+       re
+@@ -131,7 +132,7 @@ buildDunePackage {
+     else if lib.versionAtLeast version "0.15.1"
+     then [
+       base
+-      cmdliner
++      cmdliner_1_0
+       fpath
+       odoc
+       re
+@@ -148,7 +149,7 @@ buildDunePackage {
+     else if lib.versionAtLeast version "0.14"
+     then [
+       base
+-      cmdliner
++      cmdliner_1_0
+       fpath
+       ocaml-migrate-parsetree
+       odoc
+@@ -161,7 +162,7 @@ buildDunePackage {
+       menhirSdk
+     ] else [
+       base
+-      cmdliner
++      cmdliner_1_0
+       fpath
+       ocaml-migrate-parsetree
+       odoc
+@@ -178,4 +179,3 @@ buildDunePackage {
+     license = lib.licenses.mit;
+   };
+ }
+-
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4ba565762d90..d06442a453ca 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13572,7 +13572,7 @@ with pkgs;
+     ocamlformat_0_11_0 ocamlformat_0_12 ocamlformat_0_13_0 ocamlformat_0_14_0
+     ocamlformat_0_14_1 ocamlformat_0_14_2 ocamlformat_0_14_3 ocamlformat_0_15_0
+     ocamlformat_0_15_1 ocamlformat_0_16_0 ocamlformat_0_17_0 ocamlformat_0_18_0
+-    ocamlformat_0_19_0 ocamlformat_0_20_0 ocamlformat_0_20_1;
++    ocamlformat_0_19_0 ocamlformat_0_20_0 ocamlformat_0_20_1 ocamlformat_0_21_0;
  
-     cohttp = callPackage ../development/ocaml-modules/cohttp { };
+   orc = callPackage ../development/compilers/orc { };
  
