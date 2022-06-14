@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-wlr: 0.5.0 -> 0.6.0
-Date: Tue, 14 Jun 2022 14:55:03 +0000
-Message-ID: <177522.merged.1655218503@nixpkgs.nixlore.dev>
-In-Reply-To: <177522@nixpkgs.nixlore.dev>
-References: <177522@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_haskell.packages.ghcjs.ghcjs-base:_0.2.0.3_?= =?utf-8?q?=E2=86=92_0.2.1.0?=
+Date: Tue, 14 Jun 2022 15:44:28 +0000
+Message-ID: <177489.c1155378079@nixpkgs.nixlore.dev>
+In-Reply-To: <177489@nixpkgs.nixlore.dev>
+References: <177489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177522
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177489#issuecomment-1155378079
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61f6379f622597b36ab71089d405b1c833c1f68a.
+Did you give up building it yourself? :-)
