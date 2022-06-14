@@ -1,39 +1,48 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Ram Kromberg" <ramkromberg@mail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] imagemagick: 7.1.0-36 -> 7.1.0-37
-Date: Tue, 14 Jun 2022 22:29:46 +0000
-Message-ID: <177690.patch.33736f6dbb43@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] pyasn: add missing databases
+Date: Tue, 14 Jun 2022 22:29:47 +0000
+Message-ID: <177690.patch.fff418b182ef@nixpkgs.nixlore.dev>
 In-Reply-To: <177690@nixpkgs.nixlore.dev>
 References: <177690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/33736f6dbb43fde9179deef03672e7b9d0826641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/fff418b182efa0869cffe0c8bf1c3df0fac86346
 X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2badffbd9983350effe3a5fae7e46f2644e26d3d)
+(cherry picked from commit 9644cda0a03a49777815ed4b6de41fe4eeb73a3b)
 ---
- pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyasn/default.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
-index c7385a3452fc..c63d9d982a0f 100644
---- a/pkgs/applications/graphics/ImageMagick/7.0.nix
-+++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
-@@ -45,13 +45,13 @@ in
+diff --git a/pkgs/development/python-modules/pyasn/default.nix b/pkgs/development/python-modules/pyasn/default.nix
+index b180226ec46c..3054af1b4e09 100644
+--- a/pkgs/development/python-modules/pyasn/default.nix
++++ b/pkgs/development/python-modules/pyasn/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchPypi, }:
++{ lib, buildPythonPackage, fetchPypi, fetchFromGitHub, python, }:
  
- stdenv.mkDerivation rec {
-   pname = "imagemagick";
--  version = "7.1.0-36";
-+  version = "7.1.0-37";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = version;
--    hash = "sha256-fl83O3vVHp12+Vj3WT0NOWe5a6ufmtFlxVlbUhIzfB0=";
-+    hash = "sha256-Okp3oPIAEXl+fTnEw0jufSxcRU6ip+on5/IyGEjzx2E=";
+ buildPythonPackage rec {
+   pname = "pyasn";
+@@ -9,6 +9,18 @@ buildPythonPackage rec {
+     sha256 = "sha256-6UK1SRY2Pse4tw6urs0OtOQe8bz0ojl7KabXFfzN+SU=";
    };
  
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
++  datasrc = fetchFromGitHub {
++    owner = "hadiasghari";
++    repo = "pyasn";
++    rev = "${version}";
++    sha256 = "sha256-R7Vi1Mn44Mg3HQLDk9O43MkXXwbLRr/jjVKSHJvgYj0";
++  };
++
++  postInstall = ''
++    install -dm755 $out/${python.sitePackages}/pyasn/data
++    cp $datasrc/data/* $out/${python.sitePackages}/pyasn/data
++  '';
++
+   doCheck = false; # Tests require internet connection which wont work
+ 
+   pythonImportsCheck = [ "pyasn" ];
