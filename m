@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/ipfs: Only set ReadWritePaths when hardened
-Date: Tue, 14 Jun 2022 13:03:50 +0000
-Message-ID: <166340.c1155157896@nixpkgs.nixlore.dev>
-In-Reply-To: <166340@nixpkgs.nixlore.dev>
-References: <166340@nixpkgs.nixlore.dev>
+Subject: Re: Veloren Vulkan launch error
+Date: Tue, 14 Jun 2022 15:09:29 +0000
+Message-ID: <166101.c1155324433@nixpkgs.nixlore.dev>
+In-Reply-To: <166101@nixpkgs.nixlore.dev>
+References: <166101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166340#issuecomment-1155157896
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166101#issuecomment-1155324433
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/923
+@JustinLovinger: are you running a [GCN 1](https://en.wikipedia.org/wiki/Graphics_Core_Next#Graphics_Core_Next_1) card too?
