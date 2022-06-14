@@ -1,82 +1,41 @@
-From: =?utf-8?q?Jakub_Koz=C5=82owski?= <kubukoz@gmail.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scala-cli: 0.1.7 -> 0.1.8
-Date: Tue, 14 Jun 2022 16:20:55 +0000
-Message-ID: <177661.patch.6b0f4f603c16@nixpkgs.nixlore.dev>
-In-Reply-To: <177661@nixpkgs.nixlore.dev>
-References: <177661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qremotecontrol-server: 2.4.1 -> unstable-2014-11-05, use Qt5
+Date: Tue, 14 Jun 2022 16:21:38 +0000
+Message-ID: <177662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177661/commits/6b0f4f603c16a15f33566ce4bc3512e9b85159d3
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177662
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../build-managers/scala-cli/default.nix      | 19 ++++++++++++++++---
- .../build-managers/scala-cli/sources.json     |  6 +++---
- 2 files changed, 19 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/build-managers/scala-cli/default.nix b/pkgs/development/tools/build-managers/scala-cli/default.nix
-index 1eb6b92cbd44..314acfe71ffd 100644
---- a/pkgs/development/tools/build-managers/scala-cli/default.nix
-+++ b/pkgs/development/tools/build-managers/scala-cli/default.nix
-@@ -1,5 +1,16 @@
--{ stdenv, coreutils, lib, installShellFiles, zlib, autoPatchelfHook, fetchurl, callPackage }:
-+{ stdenv
-+, coreutils
-+, lib
-+, installShellFiles
-+, zlib
-+, autoPatchelfHook
-+, fetchurl
-+, makeWrapper
-+, callPackage
-+, jre
-+}:
- 
-+assert lib.versionAtLeast jre.version "17.0.0";
- let
-   pname = "scala-cli";
-   sources = builtins.fromJSON (builtins.readFile ./sources.json);
-@@ -9,7 +20,7 @@ let
- in
- stdenv.mkDerivation {
-   inherit pname version;
--  nativeBuildInputs = [ installShellFiles ]
-+  nativeBuildInputs = [ installShellFiles makeWrapper ]
-     ++ lib.optional stdenv.isLinux autoPatchelfHook;
-   buildInputs = [ coreutils zlib stdenv.cc.cc ];
-   src =
-@@ -28,7 +39,9 @@ stdenv.mkDerivation {
- 
-   installPhase = ''
-     runHook preInstall
--    install -Dm755 scala-cli $out/bin/scala-cli
-+    install -Dm755 scala-cli $out/bin/.scala-cli-wrapped
-+    makeWrapper $out/bin/.scala-cli-wrapped $out/bin/scala-cli \
-+      --set JAVA_HOME ${jre.home}
-     runHook postInstall
-   '';
- 
-diff --git a/pkgs/development/tools/build-managers/scala-cli/sources.json b/pkgs/development/tools/build-managers/scala-cli/sources.json
-index 464675569fd7..5bf6e5f3e2fd 100644
---- a/pkgs/development/tools/build-managers/scala-cli/sources.json
-+++ b/pkgs/development/tools/build-managers/scala-cli/sources.json
-@@ -1,13 +1,13 @@
- {
--  "version": "0.1.7",
-+  "version": "0.1.8",
-   "assets": {
-     "x86_64-darwin": {
-       "asset": "scala-cli-x86_64-apple-darwin.gz",
--      "sha256": "1sly3s9y742nms8kqwh2cikjkcnbkkafsql8sw2w2zr53z28g10v"
-+      "sha256": "1dxhwhdk7kflzn4ckqxfxkz4v26l39ki6ykpml6k6kvy3nn0wwz3"
-     },
-     "x86_64-linux": {
-       "asset": "scala-cli-x86_64-pc-linux.gz",
--      "sha256": "1lgcbxzhwqfnj6n81w1ssdcrn1j0c93chqgh0zzqi08w8wk3x4j5"
-+      "sha256": "0hj22lcmbbfgv69k778myb0kp79gbg7xx9a3b66g3svxmanlbvxf"
-     }
-   }
- }
+Qt4 is going to be removed: https://github.com/NixOS/nixpkgs/pull/174634
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177662
+base-commit: 47f09a22851fde43c3b690d220449b0dac2935a5
