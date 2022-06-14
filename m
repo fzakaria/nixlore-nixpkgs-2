@@ -1,17 +1,17 @@
-From: "pgarrison" <pgarrison@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us does not scale window properly (sway)
-Date: Tue, 14 Jun 2022 02:34:05 +0000
-Message-ID: <176218.c1154642687@nixpkgs.nixlore.dev>
-In-Reply-To: <176218@nixpkgs.nixlore.dev>
-References: <176218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-appraise: 2018-02-26 -> unstable-2022-04-13
+Date: Tue, 14 Jun 2022 10:25:40 +0000
+Message-ID: <176441.c1155001525@nixpkgs.nixlore.dev>
+In-Reply-To: <176441@nixpkgs.nixlore.dev>
+References: <176441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176218#issuecomment-1154642687
-X-GitHub-Login: pgarrison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176441#issuecomment-1155001525
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have run into the same issue with FoxitReader, so perhaps this is a configuration issue on my end?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-![06-13-2022_18-51-48](https://user-images.githubusercontent.com/5379348/173481212-dd9515de-aea9-48ff-866a-b3c377efab9d.jpg)
+https://discourse.nixos.org/t/prs-already-reviewed/2617/525
