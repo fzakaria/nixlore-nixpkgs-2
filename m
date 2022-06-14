@@ -1,48 +1,54 @@
 From: "Ram Kromberg" <ramkromberg@mail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] pyasn: add missing databases
-Date: Tue, 14 Jun 2022 22:29:47 +0000
-Message-ID: <177690.patch.fff418b182ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] opensnitch-ui: fix events table and notifications
+Date: Tue, 14 Jun 2022 22:29:48 +0000
+Message-ID: <177690.patch.d00911b913d9@nixpkgs.nixlore.dev>
 In-Reply-To: <177690@nixpkgs.nixlore.dev>
 References: <177690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/fff418b182efa0869cffe0c8bf1c3df0fac86346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/d00911b913d9b0fad827217e912ddf0b23c8d7b8
 X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9644cda0a03a49777815ed4b6de41fe4eeb73a3b)
+(cherry picked from commit c49b3af8b4989c9839015961fc4d8f4a0acc5075)
 ---
- pkgs/development/python-modules/pyasn/default.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ pkgs/tools/networking/opensnitch/ui.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyasn/default.nix b/pkgs/development/python-modules/pyasn/default.nix
-index b180226ec46c..3054af1b4e09 100644
---- a/pkgs/development/python-modules/pyasn/default.nix
-+++ b/pkgs/development/python-modules/pyasn/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, fetchPypi, }:
-+{ lib, buildPythonPackage, fetchPypi, fetchFromGitHub, python, }:
- 
- buildPythonPackage rec {
-   pname = "pyasn";
-@@ -9,6 +9,18 @@ buildPythonPackage rec {
-     sha256 = "sha256-6UK1SRY2Pse4tw6urs0OtOQe8bz0ojl7KabXFfzN+SU=";
+diff --git a/pkgs/tools/networking/opensnitch/ui.nix b/pkgs/tools/networking/opensnitch/ui.nix
+index 6d3d7fd3058e..3650792e1819 100644
+--- a/pkgs/tools/networking/opensnitch/ui.nix
++++ b/pkgs/tools/networking/opensnitch/ui.nix
+@@ -15,6 +15,11 @@ python3Packages.buildPythonApplication rec {
+     sha256 = "sha256-8IfupmQb1romGEvv/xqFkYhp0gGoY4ZEllX6rZYIkqw=";
    };
  
-+  datasrc = fetchFromGitHub {
-+    owner = "hadiasghari";
-+    repo = "pyasn";
-+    rev = "${version}";
-+    sha256 = "sha256-R7Vi1Mn44Mg3HQLDk9O43MkXXwbLRr/jjVKSHJvgYj0";
-+  };
-+
-+  postInstall = ''
-+    install -dm755 $out/${python.sitePackages}/pyasn/data
-+    cp $datasrc/data/* $out/${python.sitePackages}/pyasn/data
++  postPatch = ''
++    substituteInPlace ui/opensnitch/utils.py \
++      --replace /usr/lib/python3/dist-packages/data ${python3Packages.pyasn}/${python3Packages.python.sitePackages}/pyasn/data
 +  '';
 +
-   doCheck = false; # Tests require internet connection which wont work
+   nativeBuildInputs = [
+     python3Packages.pyqt5
+     wrapQtAppsHook
+@@ -32,7 +37,9 @@ python3Packages.buildPythonApplication rec {
  
-   pythonImportsCheck = [ "pyasn" ];
+   preBuild = ''
+     make -C ../proto ../ui/opensnitch/ui_pb2.py
++    # sourced from ui/Makefile
+     pyrcc5 -o opensnitch/resources_rc.py opensnitch/res/resources.qrc
++    sed -i 's/^import ui_pb2/from . import ui_pb2/' opensnitch/ui_pb2*
+   '';
+ 
+   preConfigure = ''
+@@ -44,7 +51,7 @@ python3Packages.buildPythonApplication rec {
+   '';
+ 
+   postInstall = ''
+-    mv $out/lib/python3.9/site-packages/usr/* $out/
++    mv $out/${python3Packages.python.sitePackages}/usr/* $out/
+   '';
+ 
+   dontWrapQtApps = true;
