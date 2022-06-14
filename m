@@ -1,43 +1,62 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_086/100]_qarte:_4.15.1_=E2=86=92_4.17.1?=
-Date: Tue, 14 Jun 2022 22:30:30 +0000
-Message-ID: <177690.patch.0421607badf8@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_087/100]_deja-dup:_43.2_=E2=86=92_43.3?=
+Date: Tue, 14 Jun 2022 22:30:31 +0000
+Message-ID: <177690.patch.3ce27780ae77@nixpkgs.nixlore.dev>
 In-Reply-To: <177690@nixpkgs.nixlore.dev>
 References: <177690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/0421607badf81b7169c622f6bc48b556893df9e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/3ce27780ae777e9a212d112c133b83c8c361f21d
 X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a6494aad0bddfb46e3d5ac6be37408bdbdbea3e0)
----
- pkgs/applications/video/qarte/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Now requires desktop file installation for adding Google & Microsoft accounts
+to register URI handler – running in nix-shell not sufficient for initial authentication.
 
-diff --git a/pkgs/applications/video/qarte/default.nix b/pkgs/applications/video/qarte/default.nix
-index 5fc62912c24a..dd2a7dadc2f7 100644
---- a/pkgs/applications/video/qarte/default.nix
-+++ b/pkgs/applications/video/qarte/default.nix
-@@ -1,15 +1,15 @@
- { mkDerivation, lib, fetchbzr, python3, rtmpdump }:
+https://gitlab.gnome.org/World/deja-dup/-/compare/43.2...43.3
+
+Fixes: https://github.com/NixOS/nixpkgs/issues/173780
+(cherry picked from commit 56e4006b111ada81f51b5b906ff6d50e1e373ff1)
+---
+ pkgs/applications/backup/deja-dup/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/backup/deja-dup/default.nix b/pkgs/applications/backup/deja-dup/default.nix
+index aca5e867d6c9..6770f1201d68 100644
+--- a/pkgs/applications/backup/deja-dup/default.nix
++++ b/pkgs/applications/backup/deja-dup/default.nix
+@@ -7,6 +7,7 @@
+ , vala
+ , gettext
+ , itstool
++, desktop-file-utils
+ , glib
+ , gtk4
+ , coreutils
+@@ -21,14 +22,14 @@
  
- let
--  pythonEnv = python3.withPackages (ps: with ps; [ pyqt5_with_qtmultimedia ]);
-+  pythonEnv = python3.withPackages (ps: with ps; [ m3u8 pyqt5_with_qtmultimedia ]);
- in mkDerivation {
-   pname = "qarte";
--  version = "4.15.1";
-+  version = "4.17.1";
+ stdenv.mkDerivation rec {
+   pname = "deja-dup";
+-  version = "43.2";
++  version = "43.3";
  
-   src = fetchbzr {
-     url = "http://bazaar.launchpad.net/~vincent-vandevyvre/qarte/qarte-4";
--    rev = "67";
--    sha256 = "sha256:0ajvrvpyqyyxnq9nv69p3sr6c1kplphvrpph75k76yl0av94j2s3";
-+    rev = "74";
-+    sha256 = "sha256:18ky9qwfvbifd0xrbmnfm3cm2vyy5jgf9rrca2hby46sjf2745h4";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "World";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-iFrPx/m/nTdm7xVVd1SZh5QNpSqI+TCbMfx0/jLgc1c=";
++    sha256 = "sha256-HOIBAzR+7OZ1RO+MSpCQKShcikdtWCjdMUO2rE2TxiM=";
    };
  
-   buildInputs = [ pythonEnv ];
+   patches = [
+@@ -45,6 +46,7 @@ stdenv.mkDerivation rec {
+     vala
+     gettext
+     itstool
++    desktop-file-utils
+     wrapGAppsHook4
+   ];
+ 
