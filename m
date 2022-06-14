@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: timeshift (System restore tool for Linux)
-Date: Sat, 11 Jun 2022 13:01:50 +0000
-Message-ID: <89348.closed.1654952510@nixpkgs.nixlore.dev>
-In-Reply-To: <89348@nixpkgs.nixlore.dev>
-References: <89348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cryptpad: allow config with attrset
+Date: Tue, 14 Jun 2022 05:02:13 +0000
+Message-ID: <89384.c1154713964@nixpkgs.nixlore.dev>
+In-Reply-To: <89384@nixpkgs.nixlore.dev>
+References: <89384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89348
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89384#issuecomment-1154713964
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I am also interested, since this would allow more programmatic nginx configuration.
