@@ -1,41 +1,49 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firejail: Remove unused patches
-Date: Tue, 14 Jun 2022 14:32:57 +0000
-Message-ID: <177646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firejail: Remove unused patches
+Date: Tue, 14 Jun 2022 14:32:58 +0000
+Message-ID: <177646.patch.cddf5092be3e@nixpkgs.nixlore.dev>
+In-Reply-To: <177646@nixpkgs.nixlore.dev>
+References: <177646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177646/commits/cddf5092be3eb656f64a3011d958c4d0d050b87e
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Remove unused patches which are already included upstream.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177646
-base-commit: ddfe9aa6f00e1631677b0a0dea28f156373bb775
+ pkgs/os-specific/linux/firejail/fix-opengl-support.patch | 7 -------
+ .../linux/firejail/whitelist-nix-profile.patch           | 9 ---------
+ 2 files changed, 16 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/firejail/fix-opengl-support.patch
+ delete mode 100644 pkgs/os-specific/linux/firejail/whitelist-nix-profile.patch
+
+diff --git a/pkgs/os-specific/linux/firejail/fix-opengl-support.patch b/pkgs/os-specific/linux/firejail/fix-opengl-support.patch
+deleted file mode 100644
+index 9fd18aad3fd9..000000000000
+--- a/pkgs/os-specific/linux/firejail/fix-opengl-support.patch
++++ /dev/null
+@@ -1,7 +0,0 @@
+---- a/etc/inc/whitelist-run-common.inc.org	2022-05-07 11:27:32.264849186 +0200
+-+++ b/etc/inc/whitelist-run-common.inc	2022-05-07 11:27:55.577778211 +0200
+-@@ -13,3 +13,4 @@
+- whitelist /run/systemd/resolve/resolv.conf
+- whitelist /run/systemd/resolve/stub-resolv.conf
+- whitelist /run/udev/data
+-+whitelist /run/opengl-driver	# NixOS
+diff --git a/pkgs/os-specific/linux/firejail/whitelist-nix-profile.patch b/pkgs/os-specific/linux/firejail/whitelist-nix-profile.patch
+deleted file mode 100644
+index 227d28846ea5..000000000000
+--- a/pkgs/os-specific/linux/firejail/whitelist-nix-profile.patch
++++ /dev/null
+@@ -1,9 +0,0 @@
+---- a/etc/inc/whitelist-common.inc.org	2022-05-06 13:57:17.294206339 +0200
+-+++ b/etc/inc/whitelist-common.inc	2022-05-06 13:58:00.108655548 +0200
+-@@ -83,3 +83,6 @@
+- whitelist ${HOME}/.kde4/share/config/oxygenrc
+- whitelist ${HOME}/.kde4/share/icons
+- whitelist ${HOME}/.local/share/qt5ct
+-+
+-+# NixOS specific to resolve binary paths
+-+whitelist ${HOME}/.nix-profile
