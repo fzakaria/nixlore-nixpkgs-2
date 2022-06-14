@@ -1,66 +1,25 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.cssutils: 2.4.0 -> 2.4.2
-Date: Tue, 14 Jun 2022 21:29:00 +0000
-Message-ID: <177684.patch.48088fb21bf4@nixpkgs.nixlore.dev>
-In-Reply-To: <177684@nixpkgs.nixlore.dev>
-References: <177684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abuild: put findutils in nativeBuildInputs explicitly
+Date: Tue, 14 Jun 2022 21:30:07 +0000
+Message-ID: <177682.c1155730371@nixpkgs.nixlore.dev>
+In-Reply-To: <177682@nixpkgs.nixlore.dev>
+References: <177682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177684/commits/48088fb21bf45c88516a052ed58063272e2894f8
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177682#issuecomment-1155730371
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jaraco/cssutils/blob/v2.4.2/CHANGES.rst
----
- pkgs/development/python-modules/cssutils/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> Seems sensible to me. Other packages may run into this as well, maybe.
 
-diff --git a/pkgs/development/python-modules/cssutils/default.nix b/pkgs/development/python-modules/cssutils/default.nix
-index 265504938df9..e313b6f5f06b 100644
---- a/pkgs/development/python-modules/cssutils/default.nix
-+++ b/pkgs/development/python-modules/cssutils/default.nix
-@@ -6,9 +6,9 @@
- , fetchPypi
- , setuptools
- , setuptools-scm
--, toml
- , importlib-metadata
- , cssselect
-+, jaraco-test
- , lxml
- , mock
- , pytestCheckHook
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "cssutils";
--  version = "2.4.0";
-+  version = "2.4.2";
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -25,13 +25,12 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-LZchCoOwo/4eRGn1/5pkILB4VyA1GIsbq3EDw6NtyJs=";
-+    sha256 = "877818bfa9668cc535773f46e6b6a46de28436191211741b3f7b4aaa64d9afbb";
-   };
- 
-   nativeBuildInputs = [
-     setuptools
-     setuptools-scm
--    toml
-   ];
- 
-   propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
-@@ -40,6 +39,7 @@ buildPythonPackage rec {
- 
-   checkInputs = [
-     cssselect
-+    jaraco-test
-     lxml
-     mock
-     pytestCheckHook
+This is a general gripe that I have with nixpkgs' busybox expression.  It is the reason why I submitted #161007.
+
+A long-term fix would be to have busybox's symlinks moved to a separate derivation.  So the outpath of `busybox` would contain only `bin/busybox` and the outpath of `busybox-symlinks` would have all the `bin/find -> $busybox/bin/busybox` stuff.
+
+The idea here is:
+
+* You don't put `busybox-symlinks` into `nativeBuildInputs` unless you really want it to clobber coreutils/findutils/etc, which I'm pretty sure is never what you want.
+* You can add `busybox-symlinks` to `buildInputs` if the software being built expects to find `busybox`-provided utilities (e.g. `sh`) at runtime (for example, recent versions of `nix`).
+* You can also add `busybox-symlinks` to your `$PATH` if you want busybox to be your  shell/coreutils/findutils/etc -- for example when building initrds, or in the "nixpkgs bootloader" I write into my SPI flash along with coreboot.
