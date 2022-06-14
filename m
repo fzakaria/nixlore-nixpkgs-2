@@ -1,43 +1,30 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rnix-lsp: 0.2.4 -> 0.2.5
-Date: Tue, 14 Jun 2022 13:03:30 +0000
-Message-ID: <177635.patch.6813740dc74c@nixpkgs.nixlore.dev>
-In-Reply-To: <177635@nixpkgs.nixlore.dev>
-References: <177635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libbluedevil: Remove (Qt4)
+Date: Tue, 14 Jun 2022 13:04:42 +0000
+Message-ID: <177636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177635/commits/6813740dc74cdc8bdf0d819d4df794428bf9c239
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177636
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/nix-community/rnix-lsp/blob/v0.2.5/CHANGELOG.md#v025---2022-06-14
----
- pkgs/development/tools/rnix-lsp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Unused since
 
-diff --git a/pkgs/development/tools/rnix-lsp/default.nix b/pkgs/development/tools/rnix-lsp/default.nix
-index ccc8e88dec8b..a587f87b3da7 100644
---- a/pkgs/development/tools/rnix-lsp/default.nix
-+++ b/pkgs/development/tools/rnix-lsp/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rnix-lsp";
--  version = "0.2.4";
-+  version = "0.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "rnix-lsp";
-     rev = "v${version}";
--    sha256 = "sha256-MfD07ugYYbcRaNoLxOcH9+SPbRewNxbHJA5blCSb4EM=";
-+    sha256 = "sha256-WXpj2fgduYlF4t0QEvdfV1Eft8/nFXWF2zyEBKMUEIk=";
-   };
- 
--  cargoSha256 = "sha256-23TJrJyfCuoOOOjZeWQnF/Ac0Xv2k6tZduuzapKvsgg=";
-+  cargoSha256 = "sha256-LfbmOhZJVthsLm8lnzHvEt7Vy27y4w4wpPfrf/s3s84=";
- 
-   checkInputs = lib.optional (!stdenv.isDarwin) nix;
- 
+	commit d237f44928e8e7a6bec3d6efca0cd36de7870c9f
+	Author: Thomas Tuegel <ttuegel@mailbox.org>
+	Date:   Sat Feb 18 12:53:53 2017 -0600
+
+	    Remove kde4.bluedevil
+
+	    - Already updated to KDE 5 in Nixpkgs
+	    - Not useful without the KDE 4 desktop
+
+See #174634.
+
+@ttuegel @nyanloutre
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177636
+base-commit: 1712ecaa5118815292f57d6669c3c81d84d842b3
