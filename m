@@ -1,15 +1,17 @@
-From: "hamburger1984" <hamburger1984@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Plasma 5.25
-Date: Tue, 14 Jun 2022 14:52:31 +0000
-Message-ID: <173794.c1155302631@nixpkgs.nixlore.dev>
-In-Reply-To: <173794@nixpkgs.nixlore.dev>
-References: <173794@nixpkgs.nixlore.dev>
+Subject: Re: Google API key used in Chromium (and Firefox) does not work
+Date: Tue, 14 Jun 2022 15:01:52 +0000
+Message-ID: <173758.c1155314360@nixpkgs.nixlore.dev>
+In-Reply-To: <173758@nixpkgs.nixlore.dev>
+References: <173758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173794#issuecomment-1155302631
-X-GitHub-Login: hamburger1984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173758#issuecomment-1155314360
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will update tonight. (If no one else is faster 😉)
+>"message": "Geolocation API has not been used in project 404761575300 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/geolocation.googleapis.com/overview?project=404761575300 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+
+Which is part of the response in https://github.com/NixOS/nixpkgs/issues/173758#issuecomment-1132856489
