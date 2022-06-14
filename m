@@ -1,15 +1,42 @@
-From: "mickours" <mickours@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] Merge release-22.05 into staging-next-22.05
-Date: Tue, 14 Jun 2022 22:29:50 +0000
-Message-ID: <177690.patch.991b652b2d1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] libadwaita: 1.1.1 -> 1.1.2
+Date: Tue, 14 Jun 2022 22:29:51 +0000
+Message-ID: <177690.patch.c3d24a1a1b61@nixpkgs.nixlore.dev>
 In-Reply-To: <177690@nixpkgs.nixlore.dev>
 References: <177690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/991b652b2d1d6b658d4617c3754ca1506b0c9b1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/c3d24a1a1b616dffae14e6dd21056497ed381ecc
 X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 991b652b2d1d6b658d4617c3754ca1506b0c9b1a is a merge and has no patch of its own.]
+https://gitlab.gnome.org/GNOME/libadwaita/-/blob/1.1.2/NEWS
+(cherry picked from commit c2cc778be6712901486d195c2095fc6f1532f286)
+---
+ pkgs/development/libraries/libadwaita/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libadwaita/default.nix b/pkgs/development/libraries/libadwaita/default.nix
+index f7bef8af2e4a..0ea75e2a2529 100644
+--- a/pkgs/development/libraries/libadwaita/default.nix
++++ b/pkgs/development/libraries/libadwaita/default.nix
+@@ -21,7 +21,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libadwaita";
+-  version = "1.1.1";
++  version = "1.1.2";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+   outputBin = "devdoc"; # demo app
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+     owner = "GNOME";
+     repo = "libadwaita";
+     rev = version;
+-    hash = "sha256-iCMCQyhCUhp1f20+Qost9nnmfIUFE0iLKMKT/PfwOd4=";
++    hash = "sha256-OyjuUWfKE8GoGFCmaCS7YAf5GAS0VwMPht7cvFtkA/Y=";
+   };
+ 
+   nativeBuildInputs = [
