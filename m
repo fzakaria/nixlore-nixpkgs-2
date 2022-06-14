@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mojave-gtk-theme: 2022-05-12 -> 2022-06-07
+Subject: Re: [PATCH 0/1] vivaldi: 5.3.2679.38-1 -> 5.3.2679.55-1
 Date: Tue, 14 Jun 2022 11:21:11 +0000
-Message-ID: <177337.c1155051917@nixpkgs.nixlore.dev>
-In-Reply-To: <177337@nixpkgs.nixlore.dev>
-References: <177337@nixpkgs.nixlore.dev>
+Message-ID: <177402.c1155051932@nixpkgs.nixlore.dev>
+In-Reply-To: <177402@nixpkgs.nixlore.dev>
+References: <177402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177337#issuecomment-1155051917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177402#issuecomment-1155051932
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
