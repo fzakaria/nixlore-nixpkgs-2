@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "kciredor" <kciredor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311: 3.11.0a7 -> 3.11.0b3
-Date: Tue, 14 Jun 2022 15:29:08 +0000
-Message-ID: <173998.c1155355226@nixpkgs.nixlore.dev>
-In-Reply-To: <173998@nixpkgs.nixlore.dev>
-References: <173998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] ferdium: init at 6.0.0-nightly.40
+Date: Tue, 14 Jun 2022 15:29:31 +0000
+Message-ID: <173582.c1155355683@nixpkgs.nixlore.dev>
+In-Reply-To: <173582@nixpkgs.nixlore.dev>
+References: <173582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173998#issuecomment-1155355226
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173582#issuecomment-1155355683
+X-GitHub-Login: kciredor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think, since this is only a beta, we should merge and file an issue for darwin maintainers to figure things out.
+Now that Ferdi is dead this could really use a merge :100:
