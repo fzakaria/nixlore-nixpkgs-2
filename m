@@ -1,90 +1,42 @@
-From: "matthewcroughan" <matt@croughan.sh>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-sh: init at unstable-2022-05-19
-Date: Tue, 14 Jun 2022 19:49:39 +0000
-Message-ID: <177673.patch.b96b41d2a818@nixpkgs.nixlore.dev>
-In-Reply-To: <177673@nixpkgs.nixlore.dev>
-References: <177673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] authenticator: 4.1.4 -> 4.1.6
+Date: Tue, 14 Jun 2022 20:04:10 +0000
+Message-ID: <177674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177673/commits/b96b41d2a818c4b997b8e6a647b960a01c7f046c
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177674
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/tools/networking/discord-sh/default.nix | 50 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/tools/networking/discord-sh/default.nix
+###### Description of changes
+https://gitlab.gnome.org/World/Authenticator/-/compare/4.1.4...4.1.6
 
-diff --git a/pkgs/tools/networking/discord-sh/default.nix b/pkgs/tools/networking/discord-sh/default.nix
-new file mode 100644
-index 000000000000..98696fad0780
---- /dev/null
-+++ b/pkgs/tools/networking/discord-sh/default.nix
-@@ -0,0 +1,50 @@
-+{ lib, stdenvNoCC, fetchFromGitHub, makeWrapper, curl, jq, coreutils }:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "discord-sh";
-+  version = "unstable-2022-05-19";
-+
-+  src = fetchFromGitHub {
-+    owner = "ChaoticWeg";
-+    repo = "discord.sh";
-+    rev = "6aaea548f88eb48b7adeef824fbddac1c4749447";
-+    sha256 = "sha256-RoPhn/Ot4ID1nEbZEz1bd2iq8g7mU2e7kwNRvZOD/pc=";
-+  };
-+
-+  # ignore Makefile by disabling buildPhase. Upstream Makefile tries to download
-+  # binaries from the internet for linting
-+  dontBuild = true;
-+
-+  # discord.sh looks for the .webhook file in the source code directory, which
-+  # isn't mutable on Nix
-+  postPatch = ''
-+    substituteInPlace discord.sh \
-+      --replace 'thisdir="$(cd "$(dirname "$(readlink -f "''${BASH_SOURCE[0]}")")" && pwd)"' 'thisdir="$(pwd)"'
-+  '';
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  doInstallCheck = true;
-+
-+  installCheckPhase = ''
-+    runHook preCheck
-+    $out/bin/discord.sh --help
-+    runHook postCheck
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm555 discord.sh $out/bin/discord.sh
-+    wrapProgram $out/bin/discord.sh \
-+      --set PATH "${lib.makeBinPath [ curl jq coreutils ]}"
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Write-only command-line Discord webhook integration written in 100% Bash script";
-+    homepage = "https://github.com/ChaoticWeg/discord.sh";
-+    license = licenses.gpl3;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ matthewcroughan ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e53048ee6ad2..0a2dbe8bbc61 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17089,6 +17089,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) AppKit;
-   };
- 
-+  discord-sh = callPackage ../tools/networking/discord-sh { };
-+
-   dlib = callPackage ../development/libraries/dlib { };
- 
-   doctest = callPackage ../development/libraries/doctest { };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc @nesnera
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177674
+base-commit: 6a88e9a3448760ca16cf99f642b8e3c0cd76c0fb
