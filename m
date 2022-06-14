@@ -1,24 +1,19 @@
-From: "ciferkey" <ciferkey@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: adw-gtk3
-Date: Tue, 14 Jun 2022 20:29:21 +0000
-Message-ID: <177675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyspcwebgw: 0.5.0 -> 0.6.0
+Date: Tue, 14 Jun 2022 20:29:26 +0000
+Message-ID: <177659.r1006532719@nixpkgs.nixlore.dev>
+In-Reply-To: <177659@nixpkgs.nixlore.dev>
+References: <177659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177675
-X-GitHub-Login: ciferkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177659#pullrequestreview-1006532719
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-This theme is the default theme from libadwaita ported to GTK-3.
+Approved.
 
-**Metadata**
+Change looks good to me.
 
-* homepage URL: https://github.com/lassekongo83/adw-gtk3
-* source URL: https://github.com/lassekongo83/adw-gtk3
-* license: gpl2+
-* platforms: inux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/177675
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
