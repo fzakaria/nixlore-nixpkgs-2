@@ -1,70 +1,39 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pacman: 5.2.2 -> 6.0.1
-Date: Tue, 14 Jun 2022 10:51:11 +0000
-Message-ID: <177630.patch.86e6bcbb141a@nixpkgs.nixlore.dev>
-In-Reply-To: <177630@nixpkgs.nixlore.dev>
-References: <177630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dovecot: 2.3.19 -> 2.3.19.1
+Date: Tue, 14 Jun 2022 10:52:10 +0000
+Message-ID: <177631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177630/commits/86e6bcbb141a3a4f84e3288c29e62e1f96452d66
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177631
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../package-management/pacman/default.nix     | 29 +++++++++----------
- 1 file changed, 13 insertions(+), 16 deletions(-)
+###### Description of changes
+https://www.mail-archive.com/dovecot-news@dovecot.org/msg00431.html
 
-diff --git a/pkgs/tools/package-management/pacman/default.nix b/pkgs/tools/package-management/pacman/default.nix
-index 48fa91c7966b..814907c823d9 100644
---- a/pkgs/tools/package-management/pacman/default.nix
-+++ b/pkgs/tools/package-management/pacman/default.nix
-@@ -1,34 +1,31 @@
--{ stdenv, lib, fetchurl, pkg-config, m4, perl, libarchive, openssl, zlib, bzip2,
--xz, curl, runtimeShell }:
-+{ stdenv, lib, fetchurl, pkg-config, libarchive, openssl, bash,
-+curl, runtimeShell, meson, python3, gpgme, asciidoc, coreutils, ninja, perl}:
- 
- stdenv.mkDerivation rec {
-   pname = "pacman";
--  version = "5.2.2";
-+  version = "6.0.1";
- 
-   src = fetchurl {
--    url = "https://sources.archlinux.org/other/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "1829jcc300fxidr3cahx5kpnxkpg500daqgn2782hg5m5ygil85v";
-+    url = "https://sources.archlinux.org/other/${pname}/${pname}-${version}.tar.xz";
-+    sha256 = "sha256-DbYUVuVqpJ4mDokcCwJb4hAxnmKxVSHynT6TsA079zE=";
-   };
- 
-   enableParallelBuilding = true;
- 
--  configureFlags = [
--    # trying to build docs fails with a2x errors, unable to fix through asciidoc
--    "--disable-doc"
--
--    "--sysconfdir=/etc"
--    "--localstatedir=/var"
--    "--with-scriptlet-shell=${runtimeShell}"
--  ];
-+  postPatch = ''
-+    substituteInPlace doc/meson.build --replace "/bin/true" "${coreutils}/bin/true"
-+    sed -i '/add_install_script.*mkdir.*DESTDIR/d' meson.build
-+  '';
- 
--  installFlags = [ "sysconfdir=${placeholder "out"}/etc" ];
-+  mesonFlags = ["-Dsysconfdir=${placeholder "out"}/etc" "-Dscriptlet-shell=${bash}/bin/bash"];
- 
--  nativeBuildInputs = [ pkg-config m4 ];
--  buildInputs = [ curl perl libarchive openssl zlib bzip2 xz ];
-+  nativeBuildInputs = [ pkg-config meson python3 asciidoc ninja ];
-+  buildInputs = [ curl libarchive openssl gpgme perl ];
- 
-   postFixup = ''
-     substituteInPlace $out/bin/repo-add \
-       --replace bsdtar "${libarchive}/bin/bsdtar"
-+    patchShebangs $out/share/makepkg/* $out/bin/makepkg
-   '';
- 
-   meta = with lib; {
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177631
+base-commit: ea8ca72ec533ebc0790ef30b9add3f56abffb068
