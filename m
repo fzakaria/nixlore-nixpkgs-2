@@ -1,41 +1,49 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qremotecontrol-server: 2.4.1 -> unstable-2014-11-05, use Qt5
-Date: Tue, 14 Jun 2022 16:21:38 +0000
-Message-ID: <177662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qremotecontrol-server: 2.4.1 -> 2.4.2
+Date: Tue, 14 Jun 2022 16:21:39 +0000
+Message-ID: <177662.patch.969f5256830f@nixpkgs.nixlore.dev>
+In-Reply-To: <177662@nixpkgs.nixlore.dev>
+References: <177662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177662/commits/969f5256830f1397a7894e36add77681240306c5
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Qt4 is going to be removed: https://github.com/NixOS/nixpkgs/pull/174634
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177662
-base-commit: 47f09a22851fde43c3b690d220449b0dac2935a5
+ .../misc/qremotecontrol-server/default.nix        | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/misc/qremotecontrol-server/default.nix b/pkgs/servers/misc/qremotecontrol-server/default.nix
+index 4e752a0e2841..301b217c5fca 100644
+--- a/pkgs/servers/misc/qremotecontrol-server/default.nix
++++ b/pkgs/servers/misc/qremotecontrol-server/default.nix
+@@ -1,5 +1,6 @@
+-{ lib, stdenv
+-, fetchurl
++{ lib
++, stdenv
++, fetchgit
+ , qmake4Hook
+ , qt4
+ , xorg
+@@ -7,11 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "qremotecontrol-server";
+-  version = "2.4.1";
++  version = "2.4.2";
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/project/qrc/${version}/qremotecontrol-${version}.tar.bz2";
+-    sha256 = "07hzc9959a56b49jgmcv8ry8b9sppklvqs9kns3qjj3v9d22nbrp";
++  # There is no 2.4.2 release tarball, but there is a git tag
++  src = fetchgit {
++    url = "https://git.code.sf.net/p/qrc/gitcode";
++    rev = version;
++    sha256 = "sha256-i3X575SbrWV8kWWHAhXvKl5aSKFZm0VyrJOiL7eYrCo=";
+   };
+ 
+   nativeBuildInputs = [ qmake4Hook ];
