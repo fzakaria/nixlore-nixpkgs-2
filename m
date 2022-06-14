@@ -1,36 +1,63 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Bryan A. S" <bryanasdev000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python3.pkgs.manticore: mark as broken only once
-Date: Tue, 14 Jun 2022 22:29:36 +0000
-Message-ID: <177690.patch.9094beb05452@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] argocd: 2.3.3 -> 2.3.4
+Date: Tue, 14 Jun 2022 22:29:37 +0000
+Message-ID: <177690.patch.f0a7f2ef8b5b@nixpkgs.nixlore.dev>
 In-Reply-To: <177690@nixpkgs.nixlore.dev>
 References: <177690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/9094beb05452d3bbfc2bdcfc91ae8a0064454ec0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/f0a7f2ef8b5ba9f421f65aea62632740abcf1e23
 X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix ofborg's evaluation on the release-22.05 branch. It's hard to blame
-anyone for causing this evaluation error. Both commits
-43072cd01766eb7270f121a5c6c90f4d74c2ea48 and
-c5b2704fcd097d9dca601eccb8888a2c32c38706 created the `meta.broken`
-attribute. The diff of both commits doesn't indicate either had the
-other `broken` attribute written.
----
- pkgs/development/python-modules/manticore/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+- bump version
 
-diff --git a/pkgs/development/python-modules/manticore/default.nix b/pkgs/development/python-modules/manticore/default.nix
-index 1fe290d47e9d..c645a070e4b1 100644
---- a/pkgs/development/python-modules/manticore/default.nix
-+++ b/pkgs/development/python-modules/manticore/default.nix
-@@ -132,7 +132,5 @@ buildPythonPackage rec {
-     license = licenses.agpl3Only;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ arturcygan ];
--    # m.c.manticore:WARNING: Manticore is only supported on Linux. Proceed at your own risk!
--    broken = stdenv.isDarwin;
+- add ldflag kubectlVersion, this introduces a new thing to change when upgrading this package
+
+(cherry picked from commit 5f45f1cd289f0219642ae0f43f55996fdb6e246d)
+---
+ .../networking/cluster/argocd/default.nix           | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
+index 9ce9286e610c..3500b1b75542 100644
+--- a/pkgs/applications/networking/cluster/argocd/default.nix
++++ b/pkgs/applications/networking/cluster/argocd/default.nix
+@@ -2,19 +2,19 @@
+ 
+ buildGoModule rec {
+   pname = "argocd";
+-  version = "2.3.3";
++  version = "2.3.4";
+ 
+   src = fetchFromGitHub {
+     owner = "argoproj";
+     repo = "argo-cd";
+     rev = "v${version}";
+-    sha256 = "sha256-ChgWqhkzVKhbyEA+g2flWK/WMxur7UHWXJUcLzp9RTE=";
++    sha256 = "sha256-pWDwmsLCXoK8EzipOPXUdYu75hPm5AIExXmgoA102Dg=";
    };
- }
+ 
+   vendorSha256 = "sha256-XrIIMnn65Y10KnVTsmw6vLE53Zra1lWNFgklmaj3gF8=";
+ 
+-  # Set target as ./cmd per release-cli
+-  # https://github.com/argoproj/argo-cd/blob/master/Makefile#L222
++  # Set target as ./cmd per cli-local
++  # https://github.com/argoproj/argo-cd/blob/master/Makefile#L227
+   subPackages = [ "cmd" ];
+ 
+   ldflags =
+@@ -26,6 +26,11 @@ buildGoModule rec {
+       "-X ${package_url}.gitCommit=${src.rev}"
+       "-X ${package_url}.gitTag=${src.rev}"
+       "-X ${package_url}.gitTreeState=clean"
++      "-X ${package_url}.kubectlVersion=v0.23.1"
++      # NOTE: Update kubectlVersion when upgrading this package with
++      # go list -m k8s.io/client-go | head -n 1 | rev | cut -d' ' -f1 | rev
++      # Per https://github.com/argoproj/argo-cd/blob/master/Makefile#L18
++      # Will need a way to automate it :P
+     ];
+ 
+   nativeBuildInputs = [ installShellFiles ];
