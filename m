@@ -1,15 +1,15 @@
-From: "wlcx" <wlcx@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pngpaste: init at 0.2.3
-Date: Sun, 12 Jun 2022 20:49:56 +0000
-Message-ID: <161288.c1153289339@nixpkgs.nixlore.dev>
-In-Reply-To: <161288@nixpkgs.nixlore.dev>
-References: <161288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocurl: 0.9.1 -> 0.9.2
+Date: Tue, 14 Jun 2022 11:54:53 +0000
+Message-ID: <161312.closed.1655207693@nixpkgs.nixlore.dev>
+In-Reply-To: <161312@nixpkgs.nixlore.dev>
+References: <161312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161288#issuecomment-1153289339
-X-GitHub-Login: wlcx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161312
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @SuperSandro2000! Have made the suggested amendments. Looks like ofborg is generally unhappy, not specific to this PR
+Closed without merging.
