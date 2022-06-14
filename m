@@ -1,15 +1,20 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/globalprotect: add settings option for service configuration
-Date: Mon, 13 Jun 2022 23:48:40 +0000
-Message-ID: <177577.c1154557666@nixpkgs.nixlore.dev>
-In-Reply-To: <177577@nixpkgs.nixlore.dev>
-References: <177577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] stdenv/adapters.nix: Fix for overlay style arguments
+Date: Tue, 14 Jun 2022 00:04:48 +0000
+Message-ID: <177587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177577#issuecomment-1154557666
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177587
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dropping off as a reviewer until this moves out of draft stage -- please re-add me at that time.
+Bot-based backport to `release-22.05`, triggered by a label in #176385.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177587
+base-commit: 041ac28bb534c30e4502cb4bbe0d403a834e586e
