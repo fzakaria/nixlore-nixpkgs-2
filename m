@@ -1,26 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] vimPlugins.cmp-*: Init
-Date: Mon, 13 Jun 2022 21:38:47 +0000
-Message-ID: <172862.c1154465310@nixpkgs.nixlore.dev>
-In-Reply-To: <172862@nixpkgs.nixlore.dev>
-References: <172862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] element-{web,desktop}: compile from source
+Date: Tue, 14 Jun 2022 10:55:05 +0000
+Message-ID: <172928.c1155027675@nixpkgs.nixlore.dev>
+In-Reply-To: <172928@nixpkgs.nixlore.dev>
+References: <172928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172862#issuecomment-1154465310
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172928#issuecomment-1155027675
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran `nixpkgs-review pr 172862` and hit:
-```
-error: undefined variable 'neosnippet'
+It seems that after this PR the jitsi_external_api.min.js is removed. Jitsi doesn't work anymore due to missing files.
 
-       at /home/teto/.cache/nixpkgs-review/pr-172862/nixpkgs/pkgs/applications/editors/vim/plugins/overrides.nix:187:42:
+https://github.com/vector-im/element-web/blob/2ea12ea68d35dcbe1a415970bde802be06ce9c60/src/vector/jitsi/index.html#L21
 
-          186|   cmp-neosnippet = super.cmp-neosnippet.overrideAttrs (old: {
-          187|     dependencies = with self; [ nvim-cmp neosnippet ];
-             |                                          ^
-          188|   });
-(use '--show-trace' to show detailed location information)
-```
+https://github.com/vector-im/element-web/blob/d7813c09d95e3a142f4e09a57483a39f8d1aa8c1/scripts/build-jitsi.js#L24
