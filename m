@@ -1,19 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appimageTools.wrapAppImage: default produced derivations to `sourceProvenance` `binaryNativeCode`
-Date: Tue, 14 Jun 2022 19:55:12 +0000
-Message-ID: <177308.r1006491392@nixpkgs.nixlore.dev>
-In-Reply-To: <177308@nixpkgs.nixlore.dev>
-References: <177308@nixpkgs.nixlore.dev>
+Subject: Re: Add nvngx.dll and _nvngx.dll to Nvidia proprietary driver package
+Date: Tue, 14 Jun 2022 20:19:03 +0000
+Message-ID: <177533.c1155672615@nixpkgs.nixlore.dev>
+In-Reply-To: <177533@nixpkgs.nixlore.dev>
+References: <177533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177308#pullrequestreview-1006491392
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177533#issuecomment-1155672615
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I'm ok with this. But please give a week or so for objections.
-
-Reviewed-by: kevincox <kevincox@users.noreply.github.com>
+For reference, they need to be in the directory `./nvidia/wine` relative to the `libGLX_nvidia.so` shared library. Proton uses `dlopen` and `readlink` to locate the DLLs.
