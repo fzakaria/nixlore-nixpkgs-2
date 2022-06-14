@@ -1,19 +1,19 @@
 From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rbspy: 0.11.1 -> 0.12.1
-Date: Tue, 14 Jun 2022 16:38:57 +0000
-Message-ID: <172166.c1155439278@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jun 2022 16:39:35 +0000
+Message-ID: <172166.r1006194688@nixpkgs.nixlore.dev>
 In-Reply-To: <172166@nixpkgs.nixlore.dev>
 References: <172166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172166#issuecomment-1155439278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172166#pullrequestreview-1006194688
 X-GitHub-Login: MoritzBoehme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 172166` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+LGTM :+1:
 
-- rbspy
+Reviewed-by: MoritzBoehme <MoritzBoehme@users.noreply.github.com>
