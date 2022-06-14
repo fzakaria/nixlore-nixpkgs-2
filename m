@@ -1,44 +1,64 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gowitness: init at 2.4.0
-Date: Tue, 14 Jun 2022 08:53:56 +0000
-Message-ID: <177617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gowitness: init at 2.4.0
+Date: Tue, 14 Jun 2022 08:53:57 +0000
+Message-ID: <177617.patch.54d4a1db73d1@nixpkgs.nixlore.dev>
+In-Reply-To: <177617@nixpkgs.nixlore.dev>
+References: <177617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177617/commits/54d4a1db73d19985c128005ca472c1edb56a429a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Web screenshot utility
-
-https://github.com/sensepost/gowitness
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177617
-base-commit: 6e030d41bb67b47488936b6789e1284be80b9442
+ pkgs/tools/security/gowitness/default.nix | 25 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/security/gowitness/default.nix
+
+diff --git a/pkgs/tools/security/gowitness/default.nix b/pkgs/tools/security/gowitness/default.nix
+new file mode 100644
+index 000000000000..ef0d25783c09
+--- /dev/null
++++ b/pkgs/tools/security/gowitness/default.nix
+@@ -0,0 +1,25 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "gowitness";
++  version = "2.4.0";
++
++  src = fetchFromGitHub {
++    owner = "sensepost";
++    repo = pname;
++    rev = version;
++    hash = "sha256-6O4pGsUu9tG3VAIGaD9aauXaVMhvK+HpEjByE0AwVnE=";
++  };
++
++  vendorSha256 = "sha256-6FgYDiz050ZlC1XBz7dKkVFKY7gkGhIm0ND23tMwxC8=";
++
++  meta = with lib; {
++    description = "Web screenshot utility";
++    homepage = "https://github.com/sensepost/gowitness";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 280a79821a39..172e824b55af 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34099,6 +34099,8 @@ with pkgs;
+ 
+   gotestwaf = callPackage ../tools/security/gotestwaf { };
+ 
++  gowitness = callPackage ../tools/security/gowitness { };
++
+   guetzli = callPackage ../applications/graphics/guetzli { };
+ 
+   gummi = callPackage ../applications/misc/gummi { };
