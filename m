@@ -1,15 +1,52 @@
-From: "mickours" <mickours@users.noreply.github.com>
+From: "Paul S" <pshirshov@eml.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] Merge pull request #176365 from NixOS/backport-175226-to-release-22.05
-Date: Tue, 14 Jun 2022 22:29:43 +0000
-Message-ID: <177690.patch.ca2629644d4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] vivaldi-widevine: switch to fetchzip
+Date: Tue, 14 Jun 2022 22:29:44 +0000
+Message-ID: <177690.patch.3c7761046e1f@nixpkgs.nixlore.dev>
 In-Reply-To: <177690@nixpkgs.nixlore.dev>
 References: <177690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/ca2629644d4a5098004e20cb9ca179345f2acd8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/3c7761046e1f47098b41b34bd79ccb497a0ddb37
 X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ca2629644d4a5098004e20cb9ca179345f2acd8e is a merge and has no patch of its own.]
+hopefully it makes the hash not change sometimes
+
+(cherry picked from commit 208a03de9303819907556e3ac0866a449af9dcbe)
+---
+ .../networking/browsers/vivaldi/widevine.nix       | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/vivaldi/widevine.nix b/pkgs/applications/networking/browsers/vivaldi/widevine.nix
+index 23205aa6846e..740e325fca4e 100644
+--- a/pkgs/applications/networking/browsers/vivaldi/widevine.nix
++++ b/pkgs/applications/networking/browsers/vivaldi/widevine.nix
+@@ -1,22 +1,16 @@
+-{ lib, stdenv, fetchurl
+-, unzip
++{ lib, stdenv, fetchzip
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "widevine";
+   version = "4.10.2449.0";
+ 
+-  src = fetchurl {
++  src = fetchzip {
+     url = "https://dl.google.com/widevine-cdm/${version}-linux-x64.zip";
+-    sha256 = "sha256-XZuXK3NCfqbaQ1tuMOXj/U4yJC18futqo1WjuMqMrRA=";
++    sha256 = "sha256-f2kAkP+s3fB+krEZsiujEoI4oznkzSyaIB/CRJZWlXE=";
++    stripRoot = false;
+   };
+ 
+-  nativeBuildInputs = [ unzip ];
+-
+-  unpackPhase = ''
+-    unzip $src
+-  '';
+-
+   installPhase = ''
+     install -vD manifest.json $out/share/google/chrome/WidevineCdm/manifest.json
+     install -vD LICENSE.txt $out/share/google/chrome/WidevineCdm/LICENSE.txt
