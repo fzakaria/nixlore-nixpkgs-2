@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minica: use buildGoModule
-Date: Tue, 14 Jun 2022 10:25:42 +0000
-Message-ID: <177408.c1155001545@nixpkgs.nixlore.dev>
-In-Reply-To: <177408@nixpkgs.nixlore.dev>
-References: <177408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cacert: Drop python3Minimal
+Date: Tue, 14 Jun 2022 10:26:20 +0000
+Message-ID: <177541.c1155002153@nixpkgs.nixlore.dev>
+In-Reply-To: <177541@nixpkgs.nixlore.dev>
+References: <177541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177408#issuecomment-1155001545
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177541#issuecomment-1155002153
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> I'm also a bit confused about the hash thing... as "infinite recursion" hints at eval-time cycle, and hashes shouldn't matter for that AFAIK.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/525
+The infinite recursion previously occured when updating the hash for the mailcap source.
