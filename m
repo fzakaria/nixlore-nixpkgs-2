@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lens: 5.3.4 -> 5.5.3
-Date: Tue, 14 Jun 2022 14:18:09 +0000
-Message-ID: <176564.c1155254119@nixpkgs.nixlore.dev>
-In-Reply-To: <176564@nixpkgs.nixlore.dev>
-References: <176564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] drawio: 18.1.3 -> 19.0.2
+Date: Tue, 14 Jun 2022 14:19:03 +0000
+Message-ID: <176764.c1155256495@nixpkgs.nixlore.dev>
+In-Reply-To: <176764@nixpkgs.nixlore.dev>
+References: <176764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176564#issuecomment-1155254119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176764#issuecomment-1155256495
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/924
+https://discourse.nixos.org/t/prs-ready-for-review/3032/925
