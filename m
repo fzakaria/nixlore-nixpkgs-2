@@ -1,17 +1,15 @@
-From: "milibopp" <milibopp@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.schwifty: init at 2022.6.0
-Date: Tue, 14 Jun 2022 11:38:41 +0000
-Message-ID: <177025.c1155068767@nixpkgs.nixlore.dev>
-In-Reply-To: <177025@nixpkgs.nixlore.dev>
-References: <177025@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mlton:_20180207_=E2=86=92_20210107?=
+Date: Tue, 14 Jun 2022 12:05:51 +0000
+Message-ID: <176677.c1155094495@nixpkgs.nixlore.dev>
+In-Reply-To: <176677@nixpkgs.nixlore.dev>
+References: <176677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177025#issuecomment-1155068767
-X-GitHub-Login: milibopp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176677#issuecomment-1155094495
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Included comments by @fabaff, fixed build and rebased on master again.
-
-I decided to just include pytest-cov under `checkInputs` instead of patching its usage, as feels easier to maintain this way. Hope that makes sense.
+Metis builds as well.
