@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde-frameworks: 5.94 -> 5.95
-Date: Tue, 14 Jun 2022 23:29:01 +0000
-Message-ID: <177475.c1155804843@nixpkgs.nixlore.dev>
-In-Reply-To: <177475@nixpkgs.nixlore.dev>
-References: <177475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sil-q: init at 1.5.0
+Date: Tue, 14 Jun 2022 23:32:21 +0000
+Message-ID: <177331.merged.1655249541@nixpkgs.nixlore.dev>
+In-Reply-To: <177331@nixpkgs.nixlore.dev>
+References: <177331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177475#issuecomment-1155804843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177331
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don’t understand what you are trying to say here. Do you mean that PR 173794 is still not yet complete and additional changes are required for it to work?
-
-The other PR had 7 commits and touched 11 files. I am assuming we still need those changes.
+Merged into master as f600a0dfd8eefac533ef5ef4b99e70f29dd02da5.
