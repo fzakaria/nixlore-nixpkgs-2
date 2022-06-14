@@ -1,41 +1,29 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vtm: 0.6.0 -> 0.7.6
-Date: Tue, 14 Jun 2022 22:36:05 +0000
-Message-ID: <177695.patch.90d960c1b4f4@nixpkgs.nixlore.dev>
-In-Reply-To: <177695@nixpkgs.nixlore.dev>
-References: <177695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] setup.sh: verify that `find` is from findutils
+Date: Tue, 14 Jun 2022 22:43:58 +0000
+Message-ID: <177693.rc897380035@nixpkgs.nixlore.dev>
+In-Reply-To: <177693.patch.3bee12d2d2e5@nixpkgs.nixlore.dev>
+References: <177693@nixpkgs.nixlore.dev> <177693.patch.3bee12d2d2e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177695/commits/90d960c1b4f4ecffbc368030c85ebffe82eb547b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177693#discussion_r897380035
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/vtm/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -1022,6 +1022,15 @@ configurePhase() {
+> [...]
+>  
+> +        # Make sure `find` is the full `find` from findutils, rather
+> +        # than from busybox or some other implementation.  This is
+> +        # analogous to `shellcheck shell=bash` at the top of this
+> +        # file.
+> +        if (( $(find --version | grep -q 'GNU findutils') != 0 )); then
+> +            echo 'the find in $PATH is not findutils'
+> +            exit -1
 
-diff --git a/pkgs/tools/misc/vtm/default.nix b/pkgs/tools/misc/vtm/default.nix
-index 5066145b72af..a2a52a260b60 100644
---- a/pkgs/tools/misc/vtm/default.nix
-+++ b/pkgs/tools/misc/vtm/default.nix
-@@ -3,15 +3,16 @@
- , fetchFromGitHub
- , cmake
- }:
-+
- stdenv.mkDerivation rec {
-   pname = "vtm";
--  version = "0.6.0";
-+  version = "0.7.6";
- 
-   src = fetchFromGitHub {
-     owner = "netxs-group";
-     repo = "vtm";
-     rev = "v${version}";
--    sha256 = "sha256-Z6PSx7TwarQx0Mc3fSRPwV7yIPJK3xtW4k0LJ6RPYRY=";
-+    sha256 = "sha256-YAS/HcgtA4Ms8EB7RRCg6ElBL4aI/FqXjqymHy/voRs=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+```suggestion
+            exit 1
+```
