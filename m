@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "milibopp" <milibopp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] nixosTest matrix (prev also modularity, option docs)
-Date: Tue, 14 Jun 2022 09:28:24 +0000
-Message-ID: <176557.c1154942269@nixpkgs.nixlore.dev>
-In-Reply-To: <176557@nixpkgs.nixlore.dev>
-References: <176557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.schwifty: init at 2022.6.0
+Date: Tue, 14 Jun 2022 09:35:59 +0000
+Message-ID: <177025.c1154950497@nixpkgs.nixlore.dev>
+In-Reply-To: <177025@nixpkgs.nixlore.dev>
+References: <177025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557#issuecomment-1154942269
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177025#issuecomment-1154950497
+X-GitHub-Login: milibopp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/specialargs-in-tests/19689/5
+Thanks for your feedback, @fabaff. I'm looking into it.
