@@ -1,47 +1,176 @@
-From: "milogert" <milogert@users.noreply.github.com>
+From: "Milo Gertjejansen" <milo@milogert.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] beekeeper-studio: 3.3.8 -> 3.4.3, cross platform
-Date: Tue, 14 Jun 2022 15:11:46 +0000
-Message-ID: <177655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] beekeeper-studio: 3.3.38 -> 3.4.3, cross platform
+Date: Tue, 14 Jun 2022 15:11:47 +0000
+Message-ID: <177655.patch.61575997626b@nixpkgs.nixlore.dev>
+In-Reply-To: <177655@nixpkgs.nixlore.dev>
+References: <177655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177655/commits/61575997626b8c09b97a745a6fbc14b4380411bc
 X-GitHub-Login: milogert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bumped version from 3.3.8 to 3.4.3 and also made it cross platform. I don't have access to an M1 Mac, so I can't test out the darwin-aarch64 changes that are commented out. If nobody can/wants to test them I'll just remove the comments.
-
-Changelog list since last version:
-
-- https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v3.4.3
-- https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v3.4.2
-- https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v3.4.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177655
-base-commit: 61f6379f622597b36ab71089d405b1c833c1f68a
+ .../database/beekeeper-studio/appimage.nix    | 33 ++++++++++
+ .../database/beekeeper-studio/default.nix     | 60 +++++++++----------
+ .../tools/database/beekeeper-studio/dmg.nix   | 34 +++++++++++
+ 3 files changed, 96 insertions(+), 31 deletions(-)
+ create mode 100644 pkgs/development/tools/database/beekeeper-studio/appimage.nix
+ create mode 100644 pkgs/development/tools/database/beekeeper-studio/dmg.nix
+
+diff --git a/pkgs/development/tools/database/beekeeper-studio/appimage.nix b/pkgs/development/tools/database/beekeeper-studio/appimage.nix
+new file mode 100644
+index 000000000000..131d9b659015
+--- /dev/null
++++ b/pkgs/development/tools/database/beekeeper-studio/appimage.nix
+@@ -0,0 +1,33 @@
++{ appimageTools, lib, fetchurl, version, sha256 }:
++
++let
++  pname = "beekeeper-studio";
++  name = "${pname}-${version}";
++
++  src = fetchurl {
++    inherit sha256;
++    url = "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v${version}/Beekeeper-Studio-${version}.AppImage";
++    name = "${pname}-${version}.AppImage";
++  };
++
++  appimageContents = appimageTools.extractType2 {
++    inherit name src;
++  };
++in
++appimageTools.wrapType2 {
++  inherit name src;
++
++  multiPkgs = null; # no 32bit needed
++  extraPkgs = pkgs: appimageTools.defaultFhsEnvArgs.multiPkgs pkgs ++ [ pkgs.bash ];
++
++  extraInstallCommands = ''
++    ln -s $out/bin/${name} $out/bin/${pname}
++    install -m 444 -D ${appimageContents}/${pname}.desktop $out/share/applications/${pname}.desktop
++    install -m 444 -D ${appimageContents}/${pname}.png \
++      $out/share/icons/hicolor/512x512/apps/${pname}.png
++    substituteInPlace $out/share/applications/${pname}.desktop \
++      --replace 'Exec=AppRun' 'Exec=${pname}'
++  '';
++
++  meta.platforms = with lib.platforms; [ "x86_64-linux" ];
++}
+diff --git a/pkgs/development/tools/database/beekeeper-studio/default.nix b/pkgs/development/tools/database/beekeeper-studio/default.nix
+index c112fc3f773f..add576b1505a 100644
+--- a/pkgs/development/tools/database/beekeeper-studio/default.nix
++++ b/pkgs/development/tools/database/beekeeper-studio/default.nix
+@@ -1,41 +1,39 @@
+-{ lib, fetchurl, appimageTools, pkgs }:
+-
++{ callPackage, stdenvNoCC, lib }:
+ let
+-  pname = "beekeeper-studio";
+-  version = "3.3.8";
+-  name = "${pname}-${version}";
+-
+-  src = fetchurl {
+-    url = "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v${version}/Beekeeper-Studio-${version}.AppImage";
+-    name = "${pname}-${version}.AppImage";
+-    sha512 = "sha512-riBKlvOzBovJhXUf7YX6SJKshxwGiQR0jyWHfJRkq9+WMspPkpXg4sJMXziARHaa6durXZtqCfzQ08HrfqA4Qg==";
++  version = "3.4.3";
++  appimage = callPackage ./appimage.nix {
++    inherit version;
++    sha256 = "1xfr3i4gsi13wj374yr5idhgs0q71s4h33yxdr7b7xjdg2gb8lp1";
+   };
+-
+-  appimageContents = appimageTools.extractType2 {
+-    inherit name src;
++  dmg-x86_64 = callPackage ./dmg.nix {
++    inherit version;
++    sha256 = "sha256-EzqVQemNVitgprN2o/0+BBPEundNACIl2Y2izAKbuEw=";
++    isArm = false;
+   };
+-in
+-appimageTools.wrapType2 {
+-  inherit name src;
+-
+-  multiPkgs = null; # no 32bit needed
+-  extraPkgs = pkgs: appimageTools.defaultFhsEnvArgs.multiPkgs pkgs ++ [ pkgs.bash ];
+-
+-  extraInstallCommands = ''
+-    ln -s $out/bin/${name} $out/bin/${pname}
+-    install -m 444 -D ${appimageContents}/${pname}.desktop $out/share/applications/${pname}.desktop
+-    install -m 444 -D ${appimageContents}/${pname}.png \
+-      $out/share/icons/hicolor/512x512/apps/${pname}.png
+-    substituteInPlace $out/share/applications/${pname}.desktop \
+-      --replace 'Exec=AppRun' 'Exec=${pname}'
+-  '';
+-
++  dmg-aarch64 = callPackage ./dmg.nix {
++    inherit version;
++    sha256 = "1axki47hrxx5m0hrmjpxcya091lahqfnh2pd3zhn5dd496slq8an";
++    isArm = true;
++  };
++in (
++  if stdenvNoCC.isDarwin && stdenvNoCC.hostPlatform.isAarch64 then
++    dmg-aarch64
++  else if stdenvNoCC.isDarwin then
++    dmg-x86_64
++  else
++    appimage
++).overrideAttrs
++(oldAttrs: {
+   meta = with lib; {
+     description = "Modern and easy to use SQL client for MySQL, Postgres, SQLite, SQL Server, and more. Linux, MacOS, and Windows";
+     homepage = "https://www.beekeeperstudio.io";
+     changelog = "https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ milogert alexnortung ];
+-    platforms = [ "x86_64-linux" ];
++  } // oldAttrs.meta // {
++    platforms =
++      appimage.meta.platforms
++      ++ dmg-x86_64.meta.platforms
++      ++ dmg-aarch64.meta.platforms;
+   };
+-}
++})
+diff --git a/pkgs/development/tools/database/beekeeper-studio/dmg.nix b/pkgs/development/tools/database/beekeeper-studio/dmg.nix
+new file mode 100644
+index 000000000000..e8428e465ef2
+--- /dev/null
++++ b/pkgs/development/tools/database/beekeeper-studio/dmg.nix
+@@ -0,0 +1,34 @@
++{ stdenvNoCC, lib, fetchurl, undmg, version, sha256, isArm }:
++
++let
++  pname = "beekeeper-studio";
++  name = "${pname}-${version}";
++  appName = "Beekeeper\\ Studio.app";
++
++  armPostfix = if isArm then "-arm64" else "";
++
++  src = fetchurl {
++    inherit sha256;
++    url = "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v${version}/Beekeeper-Studio-${version}${armPostfix}.dmg";
++    name = "${pname}-${version}.dmg";
++  };
++in
++stdenvNoCC.mkDerivation {
++  inherit pname version src;
++
++  nativeBuildInputs = [ undmg ];
++
++  unpackPhase = ''
++    undmg ${src}
++  '';
++
++  installPhase = ''
++    set -x
++    mkdir -p $out/Applications/
++    #echo COPYING DATA TO $out
++    cp -R . $out/Applications/
++    set +x
++  '';
++
++  meta.platforms = lib.platforms.darwin;
++}
