@@ -1,32 +1,45 @@
-From: "Brian McKenna" <brian@brianmckenna.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] jpegexiforient: fix cross-compilation
-Date: Tue, 14 Jun 2022 22:30:10 +0000
-Message-ID: <177690.patch.ee4e81123144@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] fluxcd: 0.30.2 -> 0.31.0
+Date: Tue, 14 Jun 2022 22:30:11 +0000
+Message-ID: <177690.patch.ba83087f6fdc@nixpkgs.nixlore.dev>
 In-Reply-To: <177690@nixpkgs.nixlore.dev>
 References: <177690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/ee4e811231449c254115cca4dd68fb2feabfeca3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/ba83087f6fdc92fa6e535b0449d6b2a0e89688d6
 X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 535900e91dab642100660cdecc966dd164b134e3)
+(cherry picked from commit 17b53760f61e2f158024aef79d9aa29e65986301)
 ---
- pkgs/tools/graphics/jpegexiforient/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/cluster/fluxcd/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/graphics/jpegexiforient/default.nix b/pkgs/tools/graphics/jpegexiforient/default.nix
-index 9397f46fd2c5..09d096e7b687 100644
---- a/pkgs/tools/graphics/jpegexiforient/default.nix
-+++ b/pkgs/tools/graphics/jpegexiforient/default.nix
-@@ -10,7 +10,7 @@ stdenv.mkDerivation {
-     cp $src jpegexiforient.c
-   '';
-   buildPhase = ''
--    cc -o jpegexiforient jpegexiforient.c
-+    $CC -o jpegexiforient jpegexiforient.c
-   '';
-   installPhase = ''
-     install -Dt $out/bin jpegexiforient
+diff --git a/pkgs/applications/networking/cluster/fluxcd/default.nix b/pkgs/applications/networking/cluster/fluxcd/default.nix
+index 21e2f00c3e2f..abe12ffff1a9 100644
+--- a/pkgs/applications/networking/cluster/fluxcd/default.nix
++++ b/pkgs/applications/networking/cluster/fluxcd/default.nix
+@@ -1,9 +1,9 @@
+ { lib, buildGoModule, fetchFromGitHub, fetchzip, installShellFiles }:
+ 
+ let
+-  version = "0.30.2";
+-  sha256 = "0z4f0vf2n7vfp6ff0lxcl5qyl65ihd4absad8cd16hncz15nyjgl";
+-  manifestsSha256 = "04dlxzlrhggq54nkywn9nwdagdn43f0rb7cjkqdn3hlm4hwd07pb";
++  version = "0.31.0";
++  sha256 = "073ij9mllxvw6rg8nm8pj6b8m5jzgbiihr9kknhhpp788wya155d";
++  manifestsSha256 = "0kp75h119l9051p2xcjfwcllk4hilmq25fcrx86bm0646krvk0pk";
+ 
+   manifests = fetchzip {
+     url =
+@@ -23,7 +23,7 @@ in buildGoModule rec {
+     inherit sha256;
+   };
+ 
+-  vendorSha256 = "sha256-POziJtCdD4klu23WuGmWdt72Ugr4KwCAjXRTCuzikSk=";
++  vendorSha256 = "sha256-XTtVSSqU2jWRZvudE6G5QaNaZxw3oESiMPnnQzDs/1w=";
+ 
+   postUnpack = ''
+     cp -r ${manifests} source/cmd/flux/manifests
