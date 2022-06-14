@@ -1,40 +1,59 @@
-From: "ajs124" <git@ajs124.de>
+From: "WhyNotHugo" <WhyNotHugo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dovecot: 2.3.19 -> 2.3.19.1
-Date: Tue, 14 Jun 2022 10:52:11 +0000
-Message-ID: <177631.patch.7aaf277a47ed@nixpkgs.nixlore.dev>
-In-Reply-To: <177631@nixpkgs.nixlore.dev>
-References: <177631@nixpkgs.nixlore.dev>
+Subject: gopls fails due to `GOPROXY=off`
+Date: Tue, 14 Jun 2022 11:03:32 +0000
+Message-ID: <177632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177631/commits/7aaf277a47ed51f1c55232eb152e92a524d9288a
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177632
+X-GitHub-Login: WhyNotHugo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/dovecot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
-index da4c2b04eb4c..834844f96741 100644
---- a/pkgs/servers/mail/dovecot/default.nix
-+++ b/pkgs/servers/mail/dovecot/default.nix
-@@ -11,7 +11,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dovecot";
--  version = "2.3.19";
-+  version = "2.3.19.1";
- 
-   nativeBuildInputs = [ perl pkg-config ];
-   buildInputs =
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://dovecot.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.gz";
--    hash = "sha256:0ys3zq9b1rgj1cz6a0i9l421y6h2j3b5zak2ia5j9dj1sj9zcwq1";
-+    hash = "sha256-21q82H1zCWWeprRbLLbunF+XSGsrcZpd0Fp1nh9qXFE=";
-   };
- 
-   enableParallelBuilding = true;
+`GOPROXY=off` is set when building nix packages to avoid `go` itself from performing any network access to fetch new versions and alike.
+
+gopls seems to somehow "retain" this value; even when using `GOPROXY=direct gopls`, it still uses value `off`. I think maybe this value is baked into the binary at build time...?
+
+When trying to perform code navigations, it errors:
+
+```
+gopls: 0: err: exit status 1: stderr: go: github.com/adrg/xdg@v0.3.3: module lookup disabled by GOPROXY=off                  
+go: github.com/adrg/xdg@v0.3.3: module lookup disabled by GOPROXY=off
+```
+
+Note that this affects `gopls` at runtime; module resolution is necessary for things like code navigation.
+
+### Steps To Reproduce
+
+- Set up any code editor (e.g.: neovim) to run `gopls` for go code.
+- Open a codebase which uses _any_ external module.
+- Try to execute a "go to definition".
+
+### Expected behavior
+
+Should work.
+
+### Additional context
+
+### Notify maintainers
+
+@mic92 @rski @SuperSandro2000 @zimbatm
+
+### Metadata
+
+```console
+> nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.18.2-arch1-1, Arch Linux, noversion, rolling`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.9.1`
+ - channels(hugo): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/hugo/channels/nixpkgs`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/177632
