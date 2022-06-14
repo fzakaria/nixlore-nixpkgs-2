@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: 2.292.0 -> 2.293.0
-Date: Tue, 14 Jun 2022 21:19:15 +0000
-Message-ID: <177180.c1155722621@nixpkgs.nixlore.dev>
-In-Reply-To: <177180@nixpkgs.nixlore.dev>
-References: <177180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appimageTools.wrapAppImage: default produced derivations to `sourceProvenance` `binaryNativeCode`
+Date: Tue, 14 Jun 2022 21:19:17 +0000
+Message-ID: <177308.rc897331708@nixpkgs.nixlore.dev>
+In-Reply-To: <177308.rc897265071@nixpkgs.nixlore.dev>
+References: <177308@nixpkgs.nixlore.dev> <177308.rc897265071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177180#issuecomment-1155722621
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177308#discussion_r897331708
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
+> @@ -37,14 +37,24 @@ rec {
+>    extractType2 = extract;
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/526
+I'm really hoping this is all just a first pass and maintainers will continually refine things. But I've left in the possibility of override so they can.
