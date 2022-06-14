@@ -1,31 +1,36 @@
-From: "Brian Leung" <leungbk@posteo.net>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] universal-ctags: set meta.mainProgram
-Date: Tue, 14 Jun 2022 22:29:35 +0000
-Message-ID: <177690.patch.3e7031b70f8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python3.pkgs.manticore: mark as broken only once
+Date: Tue, 14 Jun 2022 22:29:36 +0000
+Message-ID: <177690.patch.9094beb05452@nixpkgs.nixlore.dev>
 In-Reply-To: <177690@nixpkgs.nixlore.dev>
 References: <177690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/3e7031b70f8ff76a24c781691665056a367011ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/9094beb05452d3bbfc2bdcfc91ae8a0064454ec0
 X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 58fabf558bf98a6436674ba75aaaa2b98684c78d)
+Fix ofborg's evaluation on the release-22.05 branch. It's hard to blame
+anyone for causing this evaluation error. Both commits
+43072cd01766eb7270f121a5c6c90f4d74c2ea48 and
+c5b2704fcd097d9dca601eccb8888a2c32c38706 created the `meta.broken`
+attribute. The diff of both commits doesn't indicate either had the
+other `broken` attribute written.
 ---
- pkgs/development/tools/misc/universal-ctags/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/manticore/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/universal-ctags/default.nix b/pkgs/development/tools/misc/universal-ctags/default.nix
-index 7b097d221262..c3bf856bc9bc 100644
---- a/pkgs/development/tools/misc/universal-ctags/default.nix
-+++ b/pkgs/development/tools/misc/universal-ctags/default.nix
-@@ -49,6 +49,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/python-modules/manticore/default.nix b/pkgs/development/python-modules/manticore/default.nix
+index 1fe290d47e9d..c645a070e4b1 100644
+--- a/pkgs/development/python-modules/manticore/default.nix
++++ b/pkgs/development/python-modules/manticore/default.nix
+@@ -132,7 +132,5 @@ buildPythonPackage rec {
+     license = licenses.agpl3Only;
      platforms = platforms.unix;
-     # universal-ctags is preferred over emacs's ctags
-     priority = 1;
-+    mainProgram = "ctags";
-     maintainers = [ maintainers.mimame ];
+     maintainers = with maintainers; [ arturcygan ];
+-    # m.c.manticore:WARNING: Manticore is only supported on Linux. Proceed at your own risk!
+-    broken = stdenv.isDarwin;
    };
  }
