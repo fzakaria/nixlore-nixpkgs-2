@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.unifi-discovery: 1.1.3 -> 1.1.4
-Date: Tue, 14 Jun 2022 20:30:52 +0000
-Message-ID: <177619.merged.1655238652@nixpkgs.nixlore.dev>
-In-Reply-To: <177619@nixpkgs.nixlore.dev>
-References: <177619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qremotecontrol-server: 2.4.1 -> unstable-2014-11-05, use Qt5
+Date: Tue, 14 Jun 2022 20:33:29 +0000
+Message-ID: <177662.rc897294684@nixpkgs.nixlore.dev>
+In-Reply-To: <177662.rc897073236@nixpkgs.nixlore.dev>
+References: <177662@nixpkgs.nixlore.dev> <177662.rc897073236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177619
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177662#discussion_r897294684
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e896caeb9796d24c16d38f76bd05b3262605813.
+> diff --git a/pkgs/servers/misc/qremotecontrol-server/default.nix b/pkgs/servers/misc/qremotecontrol-server/default.nix
+> @@ -1,21 +1,35 @@
+> [...]
+> +    rev = "8f1c55eac10ac8af974c3c20157d90ef57f7308a";
+> +    sha256 = "sha256-AfFScec5/emG/f+yc5Zn37USIEWzGP/sBifE6Kx8d0E=";
+>    };
+>  
+> -  nativeBuildInputs = [ qmake4Hook ];
+> -  buildInputs = [ qt4 xorg.libXtst ];
+> +  patches = [
+> +    ./0001-Another-Qt5-fix.patch
+
+oops, added
