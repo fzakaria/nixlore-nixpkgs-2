@@ -1,44 +1,90 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update modsecurity packages
-Date: Tue, 14 Jun 2022 21:31:15 +0000
-Message-ID: <177685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libmodsecurity: 3.0.6 -> 3.0.7
+Date: Tue, 14 Jun 2022 21:31:16 +0000
+Message-ID: <177685.patch.c64d9a23c7e5@nixpkgs.nixlore.dev>
+In-Reply-To: <177685@nixpkgs.nixlore.dev>
+References: <177685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177685/commits/c64d9a23c7e5dd5dc34b5ddd39d73e47089de283
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-- libmodsecurity: 3.0.6 -> 3.0.7
-- nginxModules.modsecurity-nginx: 1.0.2 -> 1.0.3
-
-cc @ajs124 @dasJ @Mic92 @stigtsp
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177685
-base-commit: 9ef09e06806e79e32e30d17aee6879d69c011037
+ pkgs/tools/security/libmodsecurity/default.nix | 15 ++++++++++-----
+ pkgs/top-level/all-packages.nix                |  4 +++-
+ 2 files changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/security/libmodsecurity/default.nix b/pkgs/tools/security/libmodsecurity/default.nix
+index 531f88333d05..177b7574f63a 100644
+--- a/pkgs/tools/security/libmodsecurity/default.nix
++++ b/pkgs/tools/security/libmodsecurity/default.nix
+@@ -1,34 +1,35 @@
+ { lib, stdenv, fetchFromGitHub
+ , autoreconfHook, bison, flex, pkg-config
+-, curl, geoip, libmaxminddb, libxml2, lmdb, lua, pcre
+-, ssdeep, yajl
++, curl, geoip, libmaxminddb, libxml2, lmdb, lua, pcre, pcre2, ssdeep, yajl
+ , nixosTests
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libmodsecurity";
+-  version = "3.0.6";
++  version = "3.0.7";
+ 
+   src = fetchFromGitHub {
+     owner = "SpiderLabs";
+     repo = "ModSecurity";
+     rev = "v${version}";
+-    sha256 = "sha256-V+NBT2YN8qO3Px8zEzSA2ZsjSf1pv8+VlLxYlrpqfGg=";
++    sha256 = "sha256-Xf+wtYg0ZKgP5qo891fCMML/7tgSM/fvBdrmsgJixY4=";
+     fetchSubmodules = true;
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook bison flex pkg-config ];
+-  buildInputs = [ curl geoip libmaxminddb libxml2 lmdb lua pcre ssdeep yajl ];
++  buildInputs = [ curl geoip libmaxminddb libxml2 lmdb lua pcre pcre2 ssdeep yajl ];
+ 
+   outputs = [ "out" "dev" ];
+ 
+   configureFlags = [
+     "--enable-parser-generation"
++    "--disable-doxygen-doc"
+     "--with-curl=${curl.dev}"
+     "--with-libxml=${libxml2.dev}"
+     "--with-lmdb=${lmdb.out}"
+     "--with-maxmind=${libmaxminddb}"
+     "--with-pcre=${pcre.dev}"
++    "--with-pcre2=${pcre2.out}"
+     "--with-ssdeep=${ssdeep}"
+   ];
+ 
+@@ -36,6 +37,10 @@ stdenv.mkDerivation rec {
+     substituteInPlace build/lmdb.m4 \
+       --replace "\''${path}/include/lmdb.h" "${lmdb.dev}/include/lmdb.h" \
+       --replace "lmdb_inc_path=\"\''${path}/include\"" "lmdb_inc_path=\"${lmdb.dev}/include\""
++    substituteInPlace build/pcre2.m4 \
++      --replace "/usr/local/pcre2" "${pcre2.out}/lib" \
++      --replace "\''${path}/include/pcre2.h" "${pcre2.dev}/include/pcre2.h" \
++      --replace "pcre2_inc_path=\"\''${path}/include\"" "pcre2_inc_path=\"${pcre2.dev}/include\""
+     substituteInPlace build/ssdeep.m4 \
+       --replace "/usr/local/libfuzzy" "${ssdeep}/lib" \
+       --replace "\''${path}/include/fuzzy.h" "${ssdeep}/include/fuzzy.h" \
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 618c7c1fcc24..0e4277535663 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22157,7 +22157,9 @@ with pkgs;
+     modules = [ nginxModules.rtmp nginxModules.dav nginxModules.moreheaders nginxModules.shibboleth ];
+   };
+ 
+-  libmodsecurity = callPackage ../tools/security/libmodsecurity { };
++  libmodsecurity = callPackage ../tools/security/libmodsecurity {
++    autoreconfHook = buildPackages.autoreconfHook269;
++  };
+ 
+   ngircd = callPackage ../servers/irc/ngircd { };
+ 
