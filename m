@@ -1,15 +1,26 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "meolar" <meolar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vale: 2.17.0 -> 2.18.0
-Date: Tue, 14 Jun 2022 14:54:33 +0000
-Message-ID: <177645.merged.1655218473@nixpkgs.nixlore.dev>
-In-Reply-To: <177645@nixpkgs.nixlore.dev>
-References: <177645@nixpkgs.nixlore.dev>
+Subject: groff-install-font
+Date: Tue, 14 Jun 2022 14:59:10 +0000
+Message-ID: <177653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177645
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177653
+X-GitHub-Login: meolar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d26949db6361b31428fda8b686a3200b05a4a91.
+Install additional fonts for groff
+
+The groff-install-font script on Github (see link below) allows using system fonts in groff documents
+
+> "groff-install-ttf converts a TrueType (ttf) or OpenType (otf) font to a Printer Font ASCII (pfa) font and a groff font (ditroff) and installs them to groff's site-font directory."
+
+
+* homepage URL:  https://gist.github.com/torbiak/3352fe1f559dbfbf99d6f5704adf442e
+* source URL:   https://gist.github.com/torbiak/3352fe1f559dbfbf99d6f5704adf442e
+* license:  I do not see one listed, but I suspect the implementation will be different in NixOS
+* platforms:  linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/177653
