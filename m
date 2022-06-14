@@ -1,44 +1,102 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] jwm: add update script
-Date: Tue, 14 Jun 2022 22:30:00 +0000
-Message-ID: <177690.patch.83c1b0533219@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] jwm: reformat
+Date: Tue, 14 Jun 2022 22:30:01 +0000
+Message-ID: <177690.patch.33052fc8e083@nixpkgs.nixlore.dev>
 In-Reply-To: <177690@nixpkgs.nixlore.dev>
 References: <177690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/83c1b0533219834d30179529620bf3790fb3e884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/33052fc8e083cadfa30610808effe2102ef53dc9
 X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ea4692000b1dbb96a6d4ccac296a5c53c5f9bb67)
+(cherry picked from commit 02aa3bff8c65e7f42326c4a7977708764208c5f1)
 ---
- pkgs/applications/window-managers/jwm/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ .../window-managers/jwm/default.nix           | 59 ++++++++++++++-----
+ 1 file changed, 44 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/applications/window-managers/jwm/default.nix b/pkgs/applications/window-managers/jwm/default.nix
-index d4271f4f6e39..3f3cfd045bb6 100644
+index 3f3cfd045bb6..49894bd0daa2 100644
 --- a/pkgs/applications/window-managers/jwm/default.nix
 +++ b/pkgs/applications/window-managers/jwm/default.nix
-@@ -1,6 +1,7 @@
- { lib, stdenv, fetchFromGitHub, pkg-config, automake, autoconf, gettext
- , which, xorg, libX11, libXext, libXinerama, libXpm, libXft, libXau, libXdmcp
--, libXmu, libpng, libjpeg, expat, xorgproto, librsvg, freetype, fontconfig, pango }:
-+, libXmu, libpng, libjpeg, expat, xorgproto, librsvg, freetype, fontconfig, pango
-+, gitUpdater }:
+@@ -1,7 +1,30 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, automake, autoconf, gettext
+-, which, xorg, libX11, libXext, libXinerama, libXpm, libXft, libXau, libXdmcp
+-, libXmu, libpng, libjpeg, expat, xorgproto, librsvg, freetype, fontconfig, pango
+-, gitUpdater }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoconf
++, automake
++, expat
++, fontconfig
++, freetype
++, gettext
++, libX11
++, libXau
++, libXdmcp
++, libXext
++, libXft
++, libXinerama
++, libXmu
++, libXpm
++, libjpeg
++, libpng
++, librsvg
++, pango
++, pkg-config
++, which
++, xorg
++, xorgproto
++, gitUpdater
++}:
  
  stdenv.mkDerivation rec {
    pname = "jwm";
-@@ -39,6 +40,11 @@ stdenv.mkDerivation rec {
+@@ -14,26 +37,32 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-rvuz2Pmon3XBqRMgDwZNrQlWDyLNSK30JPmmQTlN+Rs=";
+   };
  
-   enableParallelBuilding = true;
+-  nativeBuildInputs = [ pkg-config gettext which automake autoconf ];
++  nativeBuildInputs = [
++    autoconf
++    automake
++    gettext
++    pkg-config
++    which
++  ];
  
-+  passthru.updateScript = gitUpdater {
-+    inherit pname version;
-+    rev-prefix = "v";
-+  };
-+
-   meta = {
-     homepage = "http://joewing.net/projects/jwm/";
-     description = "Joe's Window Manager is a light-weight X11 window manager";
+   buildInputs = [
++    expat
++    fontconfig
++    freetype
+     libX11
+-    libXext
+-    libXinerama
+-    libXpm
+-    libXft
+-    xorg.libXrender
+     libXau
+     libXdmcp
++    libXext
++    libXft
++    libXinerama
+     libXmu
+-    libpng
++    libXpm
+     libjpeg
+-    expat
+-    xorgproto
++    libpng
+     librsvg
+-    freetype
+-    fontconfig
+     pango
++    xorg.libXrender
++    xorgproto
+   ];
+ 
+   preConfigure = "NOCONFIGURE=1 ./autogen.sh";
