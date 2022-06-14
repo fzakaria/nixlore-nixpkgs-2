@@ -1,32 +1,51 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "Eliza" <4576666+elizagamedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/tools/golangci-lint-langserver/default.nix
-Date: Tue, 14 Jun 2022 22:30:28 +0000
-Message-ID: <177692.patch.2a06684b9f77@nixpkgs.nixlore.dev>
-In-Reply-To: <177692@nixpkgs.nixlore.dev>
-References: <177692@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] mujmap: 0.1.1 -> 0.2.0 (#176833)
+Date: Tue, 14 Jun 2022 22:30:29 +0000
+Message-ID: <177690.patch.60eee107fac5@nixpkgs.nixlore.dev>
+In-Reply-To: <177690@nixpkgs.nixlore.dev>
+References: <177690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177692/commits/2a06684b9f77dbf62b69e9b5505e84074cc253d0
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/60eee107fac5fa5d4644f046de1aefbc56c89ca3
+X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
+(cherry picked from commit a93aa04c4cfb5f44d4bda3a3bb3ee47d2fea180b)
 ---
- pkgs/development/tools/golangci-lint-langserver/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/mujmap/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/golangci-lint-langserver/default.nix b/pkgs/development/tools/golangci-lint-langserver/default.nix
-index ddd3225c512c..0da4498bd9b0 100644
---- a/pkgs/development/tools/golangci-lint-langserver/default.nix
-+++ b/pkgs/development/tools/golangci-lint-langserver/default.nix
-@@ -19,7 +19,7 @@ buildGoModule rec {
-   subPackages = [ "." ];
+diff --git a/pkgs/applications/networking/mujmap/default.nix b/pkgs/applications/networking/mujmap/default.nix
+index 247a8d589547..60f49163be73 100644
+--- a/pkgs/applications/networking/mujmap/default.nix
++++ b/pkgs/applications/networking/mujmap/default.nix
+@@ -8,23 +8,23 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "mujmap";
+-  version = "0.1.1";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elizagamedev";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-O5CbLgs+MkATPtess0gocgPB9kwD8FMR/urwm6jo2rA=";
++    sha256 = "sha256-Qb9fEPQrdn+Ek9bdOMfaPIxlGGpQ9RfQZOeeqoOf17E=";
+   };
+ 
+-  cargoSha256 = "sha256-nOZ+HnzXhVp+tLrNMZO1NmZIhIqlWz0fRMbHVIQkOxI=";
++  cargoSha256 = "sha256-nnAYjutjxtEpDNoWTnlESDO4Haz14wZxY4gdyzdLgBU=";
+ 
+   buildInputs = [
+     notmuch
+   ] ++ lib.optional stdenv.isDarwin Security;
  
    meta = with lib; {
--    description = "golangci-lint language server";
-+    description = "Language server for golangci-lint";
-     homepage = "https://github.com/nametake/golangci-lint-langserver";
-     license = licenses.mit;
-     maintainers = with maintainers; [ SuperSandro2000 ];
+-    description = "Bridge for synchronizing email and tags between JMAP and notmuch";
++    description = "JMAP integration for notmuch mail";
+     homepage = "https://github.com/elizagamedev/mujmap/";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ elizagamedev ];
