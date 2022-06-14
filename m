@@ -1,102 +1,81 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "Yaya" <mak@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] jwm: reformat
-Date: Tue, 14 Jun 2022 22:30:01 +0000
-Message-ID: <177690.patch.33052fc8e083@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] gitlab: 15.0.1 -> 15.0.2
+Date: Tue, 14 Jun 2022 22:30:02 +0000
+Message-ID: <177690.patch.0f5afc8b3ae4@nixpkgs.nixlore.dev>
 In-Reply-To: <177690@nixpkgs.nixlore.dev>
 References: <177690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/33052fc8e083cadfa30610808effe2102ef53dc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/0f5afc8b3ae414bc7520504d7f6a3c551e9e8078
 X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 02aa3bff8c65e7f42326c4a7977708764208c5f1)
+https://about.gitlab.com/releases/2022/06/06/gitlab-15-0-2-released/
+(cherry picked from commit b1e63fdb4073bfee8833902ce43293b256a88adb)
 ---
- .../window-managers/jwm/default.nix           | 59 ++++++++++++++-----
- 1 file changed, 44 insertions(+), 15 deletions(-)
+ pkgs/applications/version-management/gitlab/data.json  | 10 +++++-----
+ .../version-management/gitlab/gitaly/default.nix       |  4 ++--
+ .../gitlab/gitlab-workhorse/default.nix                |  2 +-
+ 3 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/jwm/default.nix b/pkgs/applications/window-managers/jwm/default.nix
-index 3f3cfd045bb6..49894bd0daa2 100644
---- a/pkgs/applications/window-managers/jwm/default.nix
-+++ b/pkgs/applications/window-managers/jwm/default.nix
-@@ -1,7 +1,30 @@
--{ lib, stdenv, fetchFromGitHub, pkg-config, automake, autoconf, gettext
--, which, xorg, libX11, libXext, libXinerama, libXpm, libXft, libXau, libXdmcp
--, libXmu, libpng, libjpeg, expat, xorgproto, librsvg, freetype, fontconfig, pango
--, gitUpdater }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, autoconf
-+, automake
-+, expat
-+, fontconfig
-+, freetype
-+, gettext
-+, libX11
-+, libXau
-+, libXdmcp
-+, libXext
-+, libXft
-+, libXinerama
-+, libXmu
-+, libXpm
-+, libjpeg
-+, libpng
-+, librsvg
-+, pango
-+, pkg-config
-+, which
-+, xorg
-+, xorgproto
-+, gitUpdater
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "jwm";
-@@ -14,26 +37,32 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-rvuz2Pmon3XBqRMgDwZNrQlWDyLNSK30JPmmQTlN+Rs=";
+diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
+index 5b3a10786fe9..c2f3092a7fab 100644
+--- a/pkgs/applications/version-management/gitlab/data.json
++++ b/pkgs/applications/version-management/gitlab/data.json
+@@ -1,14 +1,14 @@
+ {
+-  "version": "15.0.1",
+-  "repo_hash": "sha256-GMdR8drmnLR5KH/N0iyLmPi2sggeQX7PT2KP3QO5+/Y=",
++  "version": "15.0.2",
++  "repo_hash": "sha256-B5zD8yBY6d+jkIghuxShsR73+2X7Jd9mai1ouraEM44=",
+   "yarn_hash": "1a8k3x3b9sirzicqkwmr10m27n593iljfh8awdc9700akbj155lr",
+   "owner": "gitlab-org",
+   "repo": "gitlab",
+-  "rev": "v15.0.1-ee",
++  "rev": "v15.0.2-ee",
+   "passthru": {
+-    "GITALY_SERVER_VERSION": "15.0.1",
++    "GITALY_SERVER_VERSION": "15.0.2",
+     "GITLAB_PAGES_VERSION": "1.58.0",
+     "GITLAB_SHELL_VERSION": "14.3.0",
+-    "GITLAB_WORKHORSE_VERSION": "15.0.1"
++    "GITLAB_WORKHORSE_VERSION": "15.0.2"
+   }
+ }
+diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+index afaf446c10f9..e38a24213b0e 100644
+--- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+@@ -11,7 +11,7 @@ let
+     gemdir = ./.;
    };
  
--  nativeBuildInputs = [ pkg-config gettext which automake autoconf ];
-+  nativeBuildInputs = [
-+    autoconf
-+    automake
-+    gettext
-+    pkg-config
-+    which
-+  ];
+-  version = "15.0.1";
++  version = "15.0.2";
+   package_version = "v14";
+   gitaly_package = "gitlab.com/gitlab-org/gitaly/${package_version}";
+ in
+@@ -24,7 +24,7 @@ buildGoModule {
+     owner = "gitlab-org";
+     repo = "gitaly";
+     rev = "v${version}";
+-    sha256 = "sha256-pNVeXB2A8jYUVir6t8jz6ifBksWucZjUn6RIszXdwJY=";
++    sha256 = "sha256-jwPXar16FOq0xCg3xUXH72YPmoVa91ae3bgz95ZmYo4=";
+   };
  
-   buildInputs = [
-+    expat
-+    fontconfig
-+    freetype
-     libX11
--    libXext
--    libXinerama
--    libXpm
--    libXft
--    xorg.libXrender
-     libXau
-     libXdmcp
-+    libXext
-+    libXft
-+    libXinerama
-     libXmu
--    libpng
-+    libXpm
-     libjpeg
--    expat
--    xorgproto
-+    libpng
-     librsvg
--    freetype
--    fontconfig
-     pango
-+    xorg.libXrender
-+    xorgproto
-   ];
+   vendorSha256 = "sha256-/tHKWo09ZV31TSIqlOk36V3y7gNikziUJHf+nS1gHEw=";
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
+index 26ab78bd27d6..89d82cc8dd56 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
+@@ -5,7 +5,7 @@ in
+ buildGoModule rec {
+   pname = "gitlab-workhorse";
  
-   preConfigure = "NOCONFIGURE=1 ./autogen.sh";
+-  version = "15.0.1";
++  version = "15.0.2";
+ 
+   src = fetchFromGitLab {
+     owner = data.owner;
