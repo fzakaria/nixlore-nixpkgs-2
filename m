@@ -1,39 +1,32 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] cloud-init: fix missing pyserial dependency
+Subject: [PATCH 2/2] Update pkgs/development/tools/golangci-lint-langserver/default.nix
 Date: Tue, 14 Jun 2022 22:30:28 +0000
-Message-ID: <177690.patch.deb8c7da8a9d@nixpkgs.nixlore.dev>
-In-Reply-To: <177690@nixpkgs.nixlore.dev>
-References: <177690@nixpkgs.nixlore.dev>
+Message-ID: <177692.patch.2a06684b9f77@nixpkgs.nixlore.dev>
+In-Reply-To: <177692@nixpkgs.nixlore.dev>
+References: <177692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/deb8c7da8a9d4b5675c0155b925730aeab2e150a
-X-GitHub-Login: mickours
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177692/commits/2a06684b9f77dbf62b69e9b5505e84074cc253d0
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and check for all required imports as per requirements.txt
-
-While debugging missing metadata in the cloud-init boot local phase
-in a NixOS VM on SmartOS, the following error was observed:
-SystemError: Unable to open /dev/ttyS1
-Adding the missing pyserial dependency fixes the above error and
-cloud-init metadata detection now works in NixOS VMs on SmartOS
-
-(cherry picked from commit cf594d1f6e2dc1beea416d007b70c38a5e54ba7f)
+Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
 ---
- pkgs/tools/virtualization/cloud-init/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/tools/golangci-lint-langserver/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/virtualization/cloud-init/default.nix b/pkgs/tools/virtualization/cloud-init/default.nix
-index 9da4290dadde..a2e156f2a10b 100644
---- a/pkgs/tools/virtualization/cloud-init/default.nix
-+++ b/pkgs/tools/virtualization/cloud-init/default.nix
-@@ -51,6 +51,7 @@ python3.pkgs.buildPythonApplication rec {
-     jsonschema
-     netifaces
-     oauthlib
-+    pyserial
-     pyyaml
-     requests
-   ];
+diff --git a/pkgs/development/tools/golangci-lint-langserver/default.nix b/pkgs/development/tools/golangci-lint-langserver/default.nix
+index ddd3225c512c..0da4498bd9b0 100644
+--- a/pkgs/development/tools/golangci-lint-langserver/default.nix
++++ b/pkgs/development/tools/golangci-lint-langserver/default.nix
+@@ -19,7 +19,7 @@ buildGoModule rec {
+   subPackages = [ "." ];
+ 
+   meta = with lib; {
+-    description = "golangci-lint language server";
++    description = "Language server for golangci-lint";
+     homepage = "https://github.com/nametake/golangci-lint-langserver";
+     license = licenses.mit;
+     maintainers = with maintainers; [ SuperSandro2000 ];
