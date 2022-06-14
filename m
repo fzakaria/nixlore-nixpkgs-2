@@ -1,37 +1,21 @@
-From: "legendofa" <legendofa@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unityhub projects do not start properly, reoccuring bug
-Date: Tue, 14 Jun 2022 13:31:52 +0000
-Message-ID: <177641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.enaml: 0.15.0 -> 0.15.1
+Date: Tue, 14 Jun 2022 13:32:43 +0000
+Message-ID: <177638.c1155193461@nixpkgs.nixlore.dev>
+In-Reply-To: <177638@nixpkgs.nixlore.dev>
+References: <177638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177641
-X-GitHub-Login: legendofa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177638#issuecomment-1155193461
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The bug, steps to reproduce and behavior exactly matches the description in issue:  #109354
-
-`icu clang` are included as dependencies in unityhub version `2.3.2` of most current one on the nix 22.05 unstable branch.
-
-### Notify maintainers
-@tesq0
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-- system: `"x86_64-linux"`
- - host os: `Linux 5.18.0, NixOS, 22.05 (Quokka), 22.05.851.dab6df51387`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"nixos-22.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+oh, it's mixing python 3.9 and 3.10 stuff... somebody please review #173143?
 ```
-
-If there is any information that would help resolving this let me know.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/177641
+File "/nix/store/3zgxps5m1xg3l3wp1kvs4i2nn8vk70dp-inkcut-2.1.3/lib/python3.9/site-packages/inkcut/core/workbench.py", line 20, in <module>
+    from atom.api import Str, Instance
+  File "/nix/store/1xz9fqvpvmdvzjmddc0pvd5hidpz75ip-python3.10-atom-0.8.1/lib/python3.10/site-packages/atom/api.py", line 11, in <module>
+    from .atom import Atom, AtomMeta, MissingMemberWarning, observe, set_default
+```
