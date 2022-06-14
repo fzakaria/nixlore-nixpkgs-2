@@ -1,51 +1,43 @@
-From: "Eliza" <4576666+elizagamedev@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] mujmap: 0.1.1 -> 0.2.0 (#176833)
-Date: Tue, 14 Jun 2022 22:30:29 +0000
-Message-ID: <177690.patch.60eee107fac5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_086/100]_qarte:_4.15.1_=E2=86=92_4.17.1?=
+Date: Tue, 14 Jun 2022 22:30:30 +0000
+Message-ID: <177690.patch.0421607badf8@nixpkgs.nixlore.dev>
 In-Reply-To: <177690@nixpkgs.nixlore.dev>
 References: <177690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/60eee107fac5fa5d4644f046de1aefbc56c89ca3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/0421607badf81b7169c622f6bc48b556893df9e6
 X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a93aa04c4cfb5f44d4bda3a3bb3ee47d2fea180b)
+(cherry picked from commit a6494aad0bddfb46e3d5ac6be37408bdbdbea3e0)
 ---
- pkgs/applications/networking/mujmap/default.nix | 8 ++++----
+ pkgs/applications/video/qarte/default.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/mujmap/default.nix b/pkgs/applications/networking/mujmap/default.nix
-index 247a8d589547..60f49163be73 100644
---- a/pkgs/applications/networking/mujmap/default.nix
-+++ b/pkgs/applications/networking/mujmap/default.nix
-@@ -8,23 +8,23 @@
+diff --git a/pkgs/applications/video/qarte/default.nix b/pkgs/applications/video/qarte/default.nix
+index 5fc62912c24a..dd2a7dadc2f7 100644
+--- a/pkgs/applications/video/qarte/default.nix
++++ b/pkgs/applications/video/qarte/default.nix
+@@ -1,15 +1,15 @@
+ { mkDerivation, lib, fetchbzr, python3, rtmpdump }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "mujmap";
--  version = "0.1.1";
-+  version = "0.2.0";
+ let
+-  pythonEnv = python3.withPackages (ps: with ps; [ pyqt5_with_qtmultimedia ]);
++  pythonEnv = python3.withPackages (ps: with ps; [ m3u8 pyqt5_with_qtmultimedia ]);
+ in mkDerivation {
+   pname = "qarte";
+-  version = "4.15.1";
++  version = "4.17.1";
  
-   src = fetchFromGitHub {
-     owner = "elizagamedev";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-O5CbLgs+MkATPtess0gocgPB9kwD8FMR/urwm6jo2rA=";
-+    sha256 = "sha256-Qb9fEPQrdn+Ek9bdOMfaPIxlGGpQ9RfQZOeeqoOf17E=";
+   src = fetchbzr {
+     url = "http://bazaar.launchpad.net/~vincent-vandevyvre/qarte/qarte-4";
+-    rev = "67";
+-    sha256 = "sha256:0ajvrvpyqyyxnq9nv69p3sr6c1kplphvrpph75k76yl0av94j2s3";
++    rev = "74";
++    sha256 = "sha256:18ky9qwfvbifd0xrbmnfm3cm2vyy5jgf9rrca2hby46sjf2745h4";
    };
  
--  cargoSha256 = "sha256-nOZ+HnzXhVp+tLrNMZO1NmZIhIqlWz0fRMbHVIQkOxI=";
-+  cargoSha256 = "sha256-nnAYjutjxtEpDNoWTnlESDO4Haz14wZxY4gdyzdLgBU=";
- 
-   buildInputs = [
-     notmuch
-   ] ++ lib.optional stdenv.isDarwin Security;
- 
-   meta = with lib; {
--    description = "Bridge for synchronizing email and tags between JMAP and notmuch";
-+    description = "JMAP integration for notmuch mail";
-     homepage = "https://github.com/elizagamedev/mujmap/";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ elizagamedev ];
+   buildInputs = [ pythonEnv ];
