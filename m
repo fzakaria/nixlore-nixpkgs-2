@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Elinvention" <Elinvention@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Google API key used in Chromium (and Firefox) does not work
-Date: Mon, 13 Jun 2022 19:27:32 +0000
-Message-ID: <173758.c1154345032@nixpkgs.nixlore.dev>
-In-Reply-To: <173758@nixpkgs.nixlore.dev>
-References: <173758@nixpkgs.nixlore.dev>
+Subject: Re: Seahub fails to start
+Date: Tue, 14 Jun 2022 08:16:48 +0000
+Message-ID: <173825.c1154865048@nixpkgs.nixlore.dev>
+In-Reply-To: <173825@nixpkgs.nixlore.dev>
+References: <173825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173758#issuecomment-1154345032
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173825#issuecomment-1154865048
+X-GitHub-Login: Elinvention
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @edolstra, who is supposed to have access to these API keys.
+I can reproduce this issue. It looks like an error with django configuration, but I don't know what to do about it. Probably the issue comes from https://github.com/NixOS/nixpkgs/blob/05eb51e69c993596401d0bc58ceedb5f46de40b4/nixos/modules/services/networking/seafile.nix#L273
