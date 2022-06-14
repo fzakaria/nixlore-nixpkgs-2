@@ -1,23 +1,17 @@
-From: "edrex" <edrex@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] keyd: init at 2.2.5-beta and Keyd module
-Date: Mon, 13 Jun 2022 05:11:52 +0000
-Message-ID: <158793.r1003781726@nixpkgs.nixlore.dev>
-In-Reply-To: <158793@nixpkgs.nixlore.dev>
-References: <158793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskell-language-server: make linking configureable in wrapper
+Date: Tue, 14 Jun 2022 12:47:26 +0000
+Message-ID: <158669.c1155140114@nixpkgs.nixlore.dev>
+In-Reply-To: <158669@nixpkgs.nixlore.dev>
+References: <158669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158793#pullrequestreview-1003781726
-X-GitHub-Login: edrex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158669#issuecomment-1155140114
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Overall looks good. 
-
-I tested with the changes below and it works for me.
-
-I wish upstream didn't take a hard line about restricting config paths to /etc/keyd (https://github.com/rvaiya/keyd/pull/70); that is rather idiosyncratic. Ah well.
-
-Let's get this merged!
+https://discourse.nixos.org/t/haskell-language-server-packages-messes-with-hlint-provided-in-dev-shell/19583/6
