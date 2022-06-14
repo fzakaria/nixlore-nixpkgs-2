@@ -1,24 +1,19 @@
-From: "mickours" <mickours@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nextcloud (23+) config is broken when using objectstore because of a missing comma
-Date: Tue, 14 Jun 2022 21:22:34 +0000
-Message-ID: <177683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abuild: put findutils in nativeBuildInputs explicitly
+Date: Tue, 14 Jun 2022 21:24:46 +0000
+Message-ID: <177682.r1006599732@nixpkgs.nixlore.dev>
+In-Reply-To: <177682@nixpkgs.nixlore.dev>
+References: <177682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177683
-X-GitHub-Login: mickours
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177682#pullrequestreview-1006599732
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a missing comma at the end of this line:
-https://github.com/NixOS/nixpkgs/blob/9ff91ce2e4c5d70551d4c8fd8830931c6c6b26b8/nixos/modules/services/web-apps/nextcloud.nix#L736
+Approved.
 
-Because the opbjectstore config in injected after this line, It make the config parsing fails with this error:
-```
-Jun 13 10:30:48 nixos nextcloud-setup-start[2012374]: ParseError: syntax error, unexpected single-quoted string "objectstore", expecting "]" in /nix/store/7jvy28bxljxjc2xdy1zzf6xq0dd20xcj-nextcloud-config.php:39
-```
+Seems sensible to me. Other packages may run into this as well, maybe. But in general I'd expect (hope?) build scripts to be somewhat conservative in what tooling features they expect.
 
-Happen on Nixos 22.05 with nextcloud 24
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/177683
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
