@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot: 2.3.19 -> 2.3.19.1
-Date: Tue, 14 Jun 2022 22:09:12 +0000
-Message-ID: <177631.merged.1655244552@nixpkgs.nixlore.dev>
-In-Reply-To: <177631@nixpkgs.nixlore.dev>
-References: <177631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] dovecot: 2.3.19 -> 2.3.19.1
+Date: Tue, 14 Jun 2022 22:14:03 +0000
+Message-ID: <177689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177631
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177689
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80118cbaf6fcc05e72a23630d887319844ec832a.
+Bot-based backport to `release-22.05`, triggered by a label in #177631.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177689
+base-commit: 5aca9964ecbc7be5b6cd68628cc5c8e5f5c2e83f
