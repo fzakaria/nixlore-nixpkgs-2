@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "hamburger1984" <hamburger1984@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Google API key used in Chromium (and Firefox) does not work
-Date: Tue, 14 Jun 2022 14:44:54 +0000
-Message-ID: <173758.c1155293058@nixpkgs.nixlore.dev>
-In-Reply-To: <173758@nixpkgs.nixlore.dev>
-References: <173758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Plasma 5.25
+Date: Tue, 14 Jun 2022 14:52:31 +0000
+Message-ID: <173794.c1155302631@nixpkgs.nixlore.dev>
+In-Reply-To: <173794@nixpkgs.nixlore.dev>
+References: <173794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173758#issuecomment-1155293058
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173794#issuecomment-1155302631
+X-GitHub-Login: hamburger1984
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the GCP console I don't see anything wrong with the key. But I do vaguely remember that Google was going to deprecate this stuff.
+Will update tonight. (If no one else is faster 😉)
