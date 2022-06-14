@@ -1,15 +1,34 @@
-From: "mickours" <mickours@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] Merge #174753: Revert "noto-fonts-cjk: switch back to variable font"
-Date: Tue, 14 Jun 2022 22:29:28 +0000
-Message-ID: <177690.patch.f5bb8b9125a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] gstreamer plugins good: fix qt support
+Date: Tue, 14 Jun 2022 22:29:29 +0000
+Message-ID: <177690.patch.eb3a8dfa8385@nixpkgs.nixlore.dev>
 In-Reply-To: <177690@nixpkgs.nixlore.dev>
 References: <177690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/f5bb8b9125a110016048056d09b5072aa12a81fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/eb3a8dfa83851057eccdcac6d5b74e99c2d7d8bf
 X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f5bb8b9125a110016048056d09b5072aa12a81fb is a merge and has no patch of its own.]
+(cherry picked from commit 985adfdd50ef7cb18b20c5a1cdb20e851fb9f56d)
+---
+ pkgs/development/libraries/gstreamer/good/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
+index 2d1144810b3a..18361f15ae80 100644
+--- a/pkgs/development/libraries/gstreamer/good/default.nix
++++ b/pkgs/development/libraries/gstreamer/good/default.nix
+@@ -72,7 +72,9 @@ stdenv.mkDerivation rec {
+     orc
+     libshout
+     glib
+-  ] ++ lib.optionals stdenv.isLinux [
++  ] ++ lib.optionals qt5Support (with qt5; [
++    qtbase
++  ]) ++ lib.optionals stdenv.isLinux [
+     wayland-protocols
+   ];
+ 
