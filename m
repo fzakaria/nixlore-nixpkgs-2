@@ -1,64 +1,15 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "mickours" <mickours@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] qt6: remove all references to aliases
-Date: Tue, 14 Jun 2022 22:29:32 +0000
-Message-ID: <177690.patch.f3d83a189961@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] Merge #176347: qt6: remove all references to aliases
+Date: Tue, 14 Jun 2022 22:29:33 +0000
+Message-ID: <177690.patch.6cc0f84bce5b@nixpkgs.nixlore.dev>
 In-Reply-To: <177690@nixpkgs.nixlore.dev>
 References: <177690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/f3d83a18996193e9bb13cb9ec5caf89484bd54ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177690/commits/6cc0f84bce5b6d2d73dda26c36a779d0d0e2d5a8
 X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3688fe70f4ddece54a8a468fa90209066675f0e0)
----
- pkgs/development/libraries/qt-6/modules/qtbase.nix      | 4 ++--
- pkgs/development/libraries/qt-6/modules/qtwebengine.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
-index f5ca3497a242..bf210633fc4f 100644
---- a/pkgs/development/libraries/qt-6/modules/qtbase.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtbase.nix
-@@ -37,7 +37,7 @@
- , libdrm
- , libdatrie
- , lttng-ust
--, epoxy
-+, libepoxy
- , libiconv
- , dbus
- , fontconfig
-@@ -152,7 +152,7 @@ stdenv.mkDerivation rec {
-     xorg.libXdmcp
-     xorg.libXtst
-     xorg.xcbutilcursor
--    epoxy
-+    libepoxy
-   ] ++ (with unixODBCDrivers; [
-     psql
-     sqlite
-diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-index 88254ab15890..400fe6aba125 100644
---- a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-@@ -63,7 +63,7 @@
- , libxslt
- , lcms2
- , re2
--, kerberos
-+, libkrb5
- , enableProprietaryCodecs ? true
- }:
- 
-@@ -215,7 +215,7 @@ qtModule rec {
-     # Pipewire
-     pipewire
- 
--    kerberos
-+    libkrb5
-   ];
- 
-   buildInputs = [
+[nixlore: commit 6cc0f84bce5b6d2d73dda26c36a779d0d0e2d5a8 is a merge and has no patch of its own.]
