@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.igraph: 0.9.10 -> 0.9.11
-Date: Tue, 14 Jun 2022 21:47:54 +0000
-Message-ID: <176968.merged.1655243274@nixpkgs.nixlore.dev>
-In-Reply-To: <176968@nixpkgs.nixlore.dev>
-References: <176968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pkg-config: fixes for prefixed pkg-config
+Date: Tue, 14 Jun 2022 22:51:30 +0000
+Message-ID: <176952.c1155784501@nixpkgs.nixlore.dev>
+In-Reply-To: <176952@nixpkgs.nixlore.dev>
+References: <176952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176968
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176952#issuecomment-1155784501
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dae85d6fbc8275ff58aca1ce4fa9507d8bd5657c.
+> But, I think this needs some consideration indeed, and there's definitely packages out there that don't do the right thing with pkg-config. So some fixes here and there are inevitable if we push this through.
+
+There will be a bigger amount of packages which just use ``pkg-config`` in some form or another and fixing those won't be a good usage of our time. Sure this would aid cross compiling but the price we pay for it is to high IMO.
