@@ -1,93 +1,66 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.jaraco-test: init at 5.1.0
-Date: Tue, 14 Jun 2022 21:28:59 +0000
-Message-ID: <177684.patch.47e2550ee69d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.cssutils: 2.4.0 -> 2.4.2
+Date: Tue, 14 Jun 2022 21:29:00 +0000
+Message-ID: <177684.patch.48088fb21bf4@nixpkgs.nixlore.dev>
 In-Reply-To: <177684@nixpkgs.nixlore.dev>
 References: <177684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177684/commits/47e2550ee69de3d64016c0007bc7d7fcc57074ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177684/commits/48088fb21bf45c88516a052ed58063272e2894f8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/jaraco/cssutils/blob/v2.4.2/CHANGES.rst
 ---
- .../python-modules/jaraco-test/default.nix    | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/jaraco-test/default.nix
+ pkgs/development/python-modules/cssutils/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jaraco-test/default.nix b/pkgs/development/python-modules/jaraco-test/default.nix
-new file mode 100644
-index 000000000000..3f3f9d54f87f
---- /dev/null
-+++ b/pkgs/development/python-modules/jaraco-test/default.nix
-@@ -0,0 +1,54 @@
-+{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, fetchPypi
-+, setuptools
-+, setuptools-scm
-+, toml
-+, jaraco_functools
-+, jaraco-context
-+, more-itertools
-+, jaraco_collections
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "jaraco-test";
-+  version = "5.1.0";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  format = "pyproject";
-+
-+  src = fetchPypi {
-+    pname = "jaraco.test";
-+    inherit version;
-+    sha256 = "04a7503c0c78cd057bd6b5f16ad1e3379b911b619df6694480a564ebc214c0a8";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  propagatedBuildInputs = [
-+    toml
-+    jaraco_functools
-+    jaraco-context
-+    more-itertools
-+    jaraco_collections
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "jaraco.test" ];
-+
-+  meta = {
-+    description = "Testing support by jaraco";
-+    homepage = "https://github.com/jaraco/jaraco.test";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 47d7a2f9d0c5..85c7624b70fd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4427,6 +4427,8 @@ in {
+diff --git a/pkgs/development/python-modules/cssutils/default.nix b/pkgs/development/python-modules/cssutils/default.nix
+index 265504938df9..e313b6f5f06b 100644
+--- a/pkgs/development/python-modules/cssutils/default.nix
++++ b/pkgs/development/python-modules/cssutils/default.nix
+@@ -6,9 +6,9 @@
+ , fetchPypi
+ , setuptools
+ , setuptools-scm
+-, toml
+ , importlib-metadata
+ , cssselect
++, jaraco-test
+ , lxml
+ , mock
+ , pytestCheckHook
+@@ -17,7 +17,7 @@
  
-   jaraco_stream = callPackage ../development/python-modules/jaraco_stream { };
+ buildPythonPackage rec {
+   pname = "cssutils";
+-  version = "2.4.0";
++  version = "2.4.2";
  
-+  jaraco-test = callPackage ../development/python-modules/jaraco-test { };
-+
-   jaraco_text = callPackage ../development/python-modules/jaraco_text { };
+   disabled = pythonOlder "3.7";
  
-   jarowinkler = callPackage ../development/python-modules/jarowinkler { };
+@@ -25,13 +25,12 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-LZchCoOwo/4eRGn1/5pkILB4VyA1GIsbq3EDw6NtyJs=";
++    sha256 = "877818bfa9668cc535773f46e6b6a46de28436191211741b3f7b4aaa64d9afbb";
+   };
+ 
+   nativeBuildInputs = [
+     setuptools
+     setuptools-scm
+-    toml
+   ];
+ 
+   propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
+@@ -40,6 +39,7 @@ buildPythonPackage rec {
+ 
+   checkInputs = [
+     cssselect
++    jaraco-test
+     lxml
+     mock
+     pytestCheckHook
