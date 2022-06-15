@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.cssutils: 2.4.0 -> 2.4.2
-Date: Wed, 15 Jun 2022 04:50:18 +0000
-Message-ID: <177684.r1006861521@nixpkgs.nixlore.dev>
-In-Reply-To: <177684@nixpkgs.nixlore.dev>
-References: <177684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sabnzbd: 3.5.3 -> 3.6.0
+Date: Wed, 15 Jun 2022 04:51:10 +0000
+Message-ID: <177618.r1006861996@nixpkgs.nixlore.dev>
+In-Reply-To: <177618@nixpkgs.nixlore.dev>
+References: <177618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177684#pullrequestreview-1006861521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177618#pullrequestreview-1006861996
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,35 +15,13 @@ Content-Transfer-Encoding: 8bit
 Approved.
 
 LGTM
+shows usage
 
-Result of nixpkgs-review pr 177684 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  27 packages built:
+```
+https://github.com/NixOS/nixpkgs/pull/177618
 
-- gnomecast
-- python310Packages.Nikola
-- python310Packages.cssutils
-- python310Packages.dnachisel
-- python310Packages.flametree
-- python310Packages.jaraco-test
-- python310Packages.premailer
-- python310Packages.pycaption
-- python310Packages.pygal
-- python310Packages.tinycss
-- python310Packages.trytond
-- python310Packages.weasyprint
-- python310Packages.xml2rfc
-- python39Packages.Nikola
-- python39Packages.cssutils
-- python39Packages.dnachisel
-- python39Packages.flametree
-- python39Packages.jaraco-test
-- python39Packages.premailer
-- python39Packages.pycaption
-- python39Packages.pygal
-- python39Packages.tinycss
-- trytond (python39Packages.trytond)
-- python39Packages.weasyprint
-- xml2rfc (python39Packages.xml2rfc)
-- skytemple
-- sourcehut.metasrht
+3 packages built:
+python310Packages.sabyenc3 python39Packages.sabyenc3 sabnzbd
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
