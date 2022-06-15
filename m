@@ -1,39 +1,17 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman: 4.1.0 -> 4.1.1
-Date: Wed, 15 Jun 2022 20:51:17 +0000
-Message-ID: <177800.patch.75d21e713116@nixpkgs.nixlore.dev>
-In-Reply-To: <177800@nixpkgs.nixlore.dev>
-References: <177800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-lfs: fix cross compile
+Date: Wed, 15 Jun 2022 20:55:59 +0000
+Message-ID: <177799.r1008121295@nixpkgs.nixlore.dev>
+In-Reply-To: <177799@nixpkgs.nixlore.dev>
+References: <177799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177800/commits/75d21e713116dd1beac0c3c315f78a54a877f474
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177799#pullrequestreview-1008121295
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/podman/releases/tag/v4.1.1
----
- pkgs/applications/virtualization/podman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index 0c9ecf7e4d8f..d663d0ec8b7b 100644
---- a/pkgs/applications/virtualization/podman/default.nix
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -17,13 +17,13 @@
- 
- buildGoModule rec {
-   pname = "podman";
--  version = "4.1.0";
-+  version = "4.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "podman";
-     rev = "v${version}";
--    sha256 = "sha256-3MR4ZhkhMLAK3KHu7JEV9z1/wlyCkxfx1i267TGxwt8=";
-+    sha256 = "sha256-+lwq4WTPeELjugTg9l1wvoe0VTqRK2lC1jaFIwXMrL0=";
-   };
- 
-   vendorSha256 = null;
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
