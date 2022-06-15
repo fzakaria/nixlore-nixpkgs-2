@@ -1,25 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_liblouis:_3.21.0_=E2=86=92_3.22.0?=
-Date: Wed, 15 Jun 2022 11:09:16 +0000
-Message-ID: <177570.c1156335133@nixpkgs.nixlore.dev>
-In-Reply-To: <177570@nixpkgs.nixlore.dev>
-References: <177570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sweep-visualizer: Remove
+Date: Wed, 15 Jun 2022 11:10:02 +0000
+Message-ID: <177749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177570#issuecomment-1156335133
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177749
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
+`meta.homepage` links to a nonexistent subdomain and
+https://scanse.io/downloads still only has instructions for ancient
+Ubuntu 14.04.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-177570-to-release-22.05 origin/release-22.05
-cd .worktree/backport-177570-to-release-22.05
-git checkout -b backport-177570-to-release-22.05
-ancref=$(git merge-base 0d27868e91f821111be5cacfdc3166e932cfd429 0631bf9509f1afcf02edba3ef51326093229ee23)
-git cherry-pick -x $ancref..0631bf9509f1afcf02edba3ef51326093229ee23
+This package has not seen updates in years and likely never will.
+
+It depends on GNOME2/GTK2 which will go eventually.
+
+It is also marked as unfree, so there's even less incentive to keep
+such dead software around.
+
+It crashes on start:
 ```
+$ NIXPKGS_ALLOW_UNFREE=1 nix-shell -p sweep-visualizer
+...
+$ sweep_visualizer
+Segmentation fault (core dumped)
+```
+
+See #39976.
+
+@mt-caret
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177749
+base-commit: ce3e219fd6e6d596043d4625d68b92cc0602f5bd
