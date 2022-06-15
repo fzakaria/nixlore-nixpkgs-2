@@ -1,15 +1,25 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscodium: 1.67.2 -> 1.68.0
-Date: Wed, 15 Jun 2022 14:19:47 +0000
-Message-ID: <177111.c1156536205@nixpkgs.nixlore.dev>
-In-Reply-To: <177111@nixpkgs.nixlore.dev>
-References: <177111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] virtualbox: 6.1.30 -> 6.1.34
+Date: Wed, 15 Jun 2022 14:27:53 +0000
+Message-ID: <177413.c1156546064@nixpkgs.nixlore.dev>
+In-Reply-To: <177413@nixpkgs.nixlore.dev>
+References: <177413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177111#issuecomment-1156536205
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177413#issuecomment-1156546064
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #177766 for `release-22.05`.
+I ran nixpkgs-review and it reports:
+
+```
+17 packages marked as broken and skipped:
+linuxKernel.packages.hardkernel_4_14.virtualbox linuxKernel.packages.hardkernel_4_14.virtualboxGuestAdditions linuxKernel.packages.linux_5_17.virtualboxGuestAdditions linuxKernel.packages.linux_5_17_hardened.virtualboxGuestAdditions linuxKernel.packages.linux_5_18.virtualboxGuestAdditions linuxKernel.packages.linux_latest_libre.virtualboxGuestAdditions linuxKernel.packages.linux_testing_bcachefs.virtualboxGuestAdditions linuxKernel.packages.linux_xanmod_latest.virtualboxGuestAdditions linuxKernel.packages.linux_zen.virtualboxGuestAdditions linuxPackages_5_17_hardened.virtualboxGuestAdditions linuxPackages_hardkernel_latest.virtualbox linuxPackages_hardkernel_latest.virtualboxGuestAdditions linuxPackages_latest-libre.virtualboxGuestAdditions linuxPackages_latest.virtualboxGuestAdditions linuxPackages_testing_bcachefs.virtualboxGuestAdditions linuxPackages_xanmod_latest.virtualboxGuestAdditions linuxPackages_zen.virtualboxGuestAdditions
+
+40 packages built:
+linuxKernel.packages.linux_4_14.virtualbox linuxKernel.packages.linux_4_14.virtualboxGuestAdditions linuxPackages_4_14_hardened.virtualbox linuxPackages_4_14_hardened.virtualboxGuestAdditions linuxKernel.packages.linux_4_19.virtualbox linuxKernel.packages.linux_4_19.virtualboxGuestAdditions linuxPackages_4_19_hardened.virtualbox linuxPackages_4_19_hardened.virtualboxGuestAdditions linuxKernel.packages.linux_4_9.virtualbox linuxKernel.packages.linux_4_9.virtualboxGuestAdditions linuxKernel.packages.linux_5_10.virtualbox linuxKernel.packages.linux_5_10.virtualboxGuestAdditions linuxPackages_5_10_hardened.virtualbox linuxPackages_5_10_hardened.virtualboxGuestAdditions linuxPackages.virtualbox linuxPackages.virtualboxGuestAdditions linuxPackages_hardened.virtualbox linuxPackages_hardened.virtualboxGuestAdditions linuxKernel.packages.linux_5_17.virtualbox linuxPackages_5_17_hardened.virtualbox linuxPackages_latest.virtualbox linuxKernel.packages.linux_5_4.virtualbox linuxKernel.packages.linux_5_4.virtualboxGuestAdditions linuxPackages_5_4_hardened.virtualbox linuxPackages_5_4_hardened.virtualboxGuestAdditions linuxPackages_latest-libre.virtualbox linuxPackages-libre.virtualbox linuxPackages-libre.virtualboxGuestAdditions linuxPackages_lqx.virtualbox linuxPackages_lqx.virtualboxGuestAdditions linuxPackages_testing_bcachefs.virtualbox linuxPackages_xanmod.virtualbox linuxPackages_xanmod.virtualboxGuestAdditions linuxPackages_xanmod_latest.virtualbox linuxPackages_zen.virtualbox virtualbox virtualboxExtpack virtualboxHardened virtualboxHeadless virtualboxWithExtpack
+```
+
+Which leads me to think this has 0 regressions.
