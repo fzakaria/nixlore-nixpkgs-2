@@ -1,32 +1,22 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "mariatsji" <mariatsji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: some gtk3 programs crash when using file picker component when on plasma desktop
-Date: Thu, 02 Jun 2022 00:32:51 +0000
-Message-ID: <149812.c1144285380@nixpkgs.nixlore.dev>
-In-Reply-To: <149812@nixpkgs.nixlore.dev>
-References: <149812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix GHC loadArchive clang++ error on macOS
+Date: Wed, 15 Jun 2022 11:56:03 +0000
+Message-ID: <149942.c1156378788@nixpkgs.nixlore.dev>
+In-Reply-To: <149942@nixpkgs.nixlore.dev>
+References: <149942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149812#issuecomment-1144285380
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149942#issuecomment-1156378788
+X-GitHub-Login: mariatsji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed this issue with Qt application by applying this hack to NixOS configuration:
+Thanks, this patch solved the problem I was having with `cabal build` in a nix-shell using GHC 8.10.7 on darwin:
 
-``` nix
-{ pkgs, lib, ...  }:
-let
-  missing-gsettings-schemas-fix = builtins.readFile "${pkgs.stdenv.mkDerivation {
-    name = "missing-gsettings-schemas-fix";
-    dontUnpack = true; # Make it buildable without “src” attribute
-    buildInputs = [ pkgs.gtk3 ];
-    installPhase = '' printf %s "$GSETTINGS_SCHEMAS_PATH" > "$out" '';
-  }}";
-in
-{
-  # Fix for “No GSettings schemas are installed on the system” error
-  # that causes Qt application to crash when opening file picker dialog window.
-  environment.sessionVariables.XDG_DATA_DIRS = lib.mkAfter [ "${missing-gsettings-schemas-fix}" ];
-}
+```
+ghc: loadArchive: Neither an archive, nor a fat archive: `/nix/store/cvz17hkb0wpbsyx58l4zcaamqs2bhlmz-clang-wrapper-11.1.0/bin/clang++'
+ghc: panic! (the 'impossible' happened)
+  (GHC version 8.10.7:
+        loadArchive "/nix/store/cvz17hkb0wpbsyx58l4zcaamqs2bhlmz-clang-wrapper-11.1.0/bin/clang++": failed
 ```
