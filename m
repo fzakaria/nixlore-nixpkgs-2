@@ -1,19 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsdist: 1.7.1 -> 1.7.2
-Date: Wed, 15 Jun 2022 21:41:31 +0000
-Message-ID: <177778.c1156974483@nixpkgs.nixlore.dev>
-In-Reply-To: <177778@nixpkgs.nixlore.dev>
-References: <177778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] scala-cli: 0.1.6 -> 0.1.7
+Date: Wed, 15 Jun 2022 21:45:01 +0000
+Message-ID: <177803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177778#issuecomment-1156974483
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177803
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 177778` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.05`, triggered by a label in #176651.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- dnsdist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177803
+base-commit: 8b3c33e3202f6649774f7d3f94d092b5897d2155
