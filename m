@@ -1,50 +1,48 @@
 From: "Mr Hedgehog" <hedgehog@mrhedgehog.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] zellij: 0.29.1 -> 0.30.0
-Date: Wed, 15 Jun 2022 14:19:36 +0000
-Message-ID: <177765.patch.a2e09a870383@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] mprocs: 0.2.2 -> 0.4.0
+Date: Wed, 15 Jun 2022 14:19:37 +0000
+Message-ID: <177765.patch.b54c34e4584a@nixpkgs.nixlore.dev>
 In-Reply-To: <177765@nixpkgs.nixlore.dev>
 References: <177765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177765/commits/a2e09a870383da5109f1d8b09c12031abc1a041c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177765/commits/b54c34e4584a6605dc96d89af438a137108ef40d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/zellij/default.nix | 8 ++++----
+ pkgs/tools/misc/mprocs/default.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/misc/zellij/default.nix b/pkgs/tools/misc/zellij/default.nix
-index 421c7d21d305..a97402e7ba90 100644
---- a/pkgs/tools/misc/zellij/default.nix
-+++ b/pkgs/tools/misc/zellij/default.nix
-@@ -15,16 +15,16 @@
+diff --git a/pkgs/tools/misc/mprocs/default.nix b/pkgs/tools/misc/mprocs/default.nix
+index 2a14f252f4ad..a91b2a4d6acb 100644
+--- a/pkgs/tools/misc/mprocs/default.nix
++++ b/pkgs/tools/misc/mprocs/default.nix
+@@ -2,21 +2,21 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "zellij";
--  version = "0.29.1";
-+  version = "0.30.0";
+   pname = "mprocs";
+-  version = "0.2.2";
++  version = "0.4.0";
  
    src = fetchFromGitHub {
-     owner = "zellij-org";
-     repo = "zellij";
+     owner = "pvolok";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-KuelmMQdCazwTlolH5xvvNXZfzHQDUV6rrlk037GFb8=";
-+    sha256 = "sha256-T2mkkE7z6AhHnn/77HcrvbY+32EOwE8jjh+veVOE1CY=";
+-    sha256 = "sha256-9wac2jlh8MLggcYuEHVUPYPjhfzGN+4o1XT8B9pj4f8=";
++    sha256 = "sha256-IzaXcEm4eUpLWsn59ZSiIJ0mCegLhBiA3ONKI1Djemk=";
    };
  
--  cargoSha256 = "sha256-He8rMY8n15ZSF/GcbuYTx2JfZgqQnsZLfqP+lUYxnzw=";
-+  cargoSha256 = "sha256-XTaQbMK7R43CE03niUaBzlYN4xRo7pUFdNYvUeA+MwA=";
+-  cargoSha256 = "sha256-vGhoM5VMJO+ppLk8DetNZ8UteU6ifdtRe1HNJ0dSB+0=";
++  cargoSha256 = "sha256-nTFCFmmS3IIm+D2PjvDxUKQGTn2h0ajXtxLuosa9rRY=";
  
-   nativeBuildInputs = [
-     mandown
-@@ -61,6 +61,6 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://zellij.dev/";
-     changelog = "https://github.com/zellij-org/zellij/blob/v${version}/Changelog.md";
-     license = with licenses; [ mit ];
--    maintainers = with maintainers; [ therealansh _0x4A6F abbe ];
-+    maintainers = with maintainers; [ therealansh _0x4A6F abbe thehedgeh0g ];
+   meta = with lib; {
+     description = "A TUI tool to run multiple commands in parallel and show the output of each command separately";
+     homepage = "https://github.com/pvolok/mprocs";
+     license = licenses.mit;
+-    maintainers = [ maintainers.GaetanLepage ];
++    maintainers = with maintainers; [ GaetanLepage thehedgeh0g ];
    };
  }
