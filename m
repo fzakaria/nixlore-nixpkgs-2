@@ -1,27 +1,29 @@
-From: "seberm" <seberm@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whoogle-search: create new package
-Date: Tue, 14 Jun 2022 14:26:58 +0000
-Message-ID: <167249.rc896896971@nixpkgs.nixlore.dev>
-In-Reply-To: <167249.rc895671410@nixpkgs.nixlore.dev>
-References: <167249@nixpkgs.nixlore.dev> <167249.rc895671410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/networkd: reimplement useDHCP in a sensible way
+Date: Wed, 15 Jun 2022 15:35:39 +0000
+Message-ID: <167327.rc898135214@nixpkgs.nixlore.dev>
+In-Reply-To: <167327.patch.aa849e147859@nixpkgs.nixlore.dev>
+References: <167327@nixpkgs.nixlore.dev> <167327.patch.aa849e147859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167249#discussion_r896896971
-X-GitHub-Login: seberm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167327#discussion_r898135214
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/whoogle-search/default.nix b/pkgs/applications/networking/whoogle-search/default.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
+> @@ -80,6 +74,42 @@ in
 > [...]
-> +    requests
-> +    stem
-> +    waitress
-> +  ];
+> +          # more likely to result in interfaces being configured to
+> +          # use DHCP when they shouldn't.
 > +
-> +  # Disable tests because they require network connection
-> +  doCheck = false;
-> +
+> +          # We set RequiredForOnline to false, because it's fairly
+> +          # common for such devices to have multiple interfaces and
+> +          # only one of them to be connected (e.g. a laptop with
+> +          # ethernet and WiFi interfaces). Maybe one day networkd will
+> +          # support "any"-style RequiredForOnline...
 
-Ok, great :). Thank you for the review!
+It does now! `systemd.network.wait-online.anyInterface = true;`
+
+https://github.com/NixOS/nixpkgs/pull/178046
