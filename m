@@ -1,42 +1,103 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitlab: Use Git 2.35.x to avoid bug in 2.36.1
-Date: Wed, 15 Jun 2022 15:48:31 +0000
-Message-ID: <177776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitlab: Use Git 2.35.x to work around git bug
+Date: Wed, 15 Jun 2022 15:48:32 +0000
+Message-ID: <177776.patch.f94d14899d70@nixpkgs.nixlore.dev>
+In-Reply-To: <177776@nixpkgs.nixlore.dev>
+References: <177776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177776/commits/f94d14899d70150abcf2823e243524397b0c1806
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Git 2.36.1 seemingly contains a commit-graph related bug which is easily triggered through GitLab, so let's downgrade it to 2.35.x until this issue is solved. See https://gitlab.com/gitlab-org/gitlab/-/issues/360783#note_992870101.
-
-###### Things done
-
-Manually tested and deployed to our production instance.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Git 2.36.1 seemingly contains a commit-graph related bug which is
+easily triggered through GitLab, so let's downgrade it to 2.35.x until
+this issue is solved. See
+https://gitlab.com/gitlab-org/gitlab/-/issues/360783#note_992870101.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177776
-base-commit: e2709efa1c56f551605be192dc91db4fca8e823e
+ nixos/modules/services/misc/gitlab.nix | 28 ++++++++++++++++++++------
+ 1 file changed, 22 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index 24eefb7bf302..0b8bd08a22bc 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -13,6 +13,22 @@ let
+                       else
+                         pkgs.postgresql_12;
+ 
++  # Git 2.36.1 seemingly contains a commit-graph related bug which is
++  # easily triggered through GitLab, so we downgrade it to 2.35.x
++  # until this issue is solved. See
++  # https://gitlab.com/gitlab-org/gitlab/-/issues/360783#note_992870101.
++  gitPackage =
++    let
++      version = "2.35.3";
++    in
++      pkgs.git.overrideAttrs (oldAttrs: rec {
++        inherit version;
++        src = pkgs.fetchurl {
++          url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
++          sha256 = "sha256-FenbT5vy7Z//MMtioAxcfAkBAV9asEjNtOiwTd7gD6I=";
++        };
++      });
++
+   gitlabSocket = "${cfg.statePath}/tmp/sockets/gitlab.socket";
+   gitalySocket = "${cfg.statePath}/tmp/sockets/gitaly.socket";
+   pathUrlQuote = url: replaceStrings ["/"] ["%2F"] url;
+@@ -41,7 +57,7 @@ let
+     prometheus_listen_addr = "localhost:9236"
+ 
+     [git]
+-    bin_path = "${pkgs.git}/bin/git"
++    bin_path = "${gitPackage}/bin/git"
+ 
+     [gitaly-ruby]
+     dir = "${cfg.packages.gitaly.ruby}"
+@@ -137,7 +153,7 @@ let
+       };
+       workhorse.secret_file = "${cfg.statePath}/.gitlab_workhorse_secret";
+       gitlab_kas.secret_file = "${cfg.statePath}/.gitlab_kas_secret";
+-      git.bin_path = "git";
++      git.bin_path = "${gitPackage}/bin/git";
+       monitoring = {
+         ip_whitelist = [ "127.0.0.0/8" "::1/128" ];
+         sidekiq_exporter = {
+@@ -1275,7 +1291,7 @@ in {
+       });
+       path = with pkgs; [
+         postgresqlPackage
+-        git
++        gitPackage
+         ruby
+         openssh
+         nodejs
+@@ -1306,7 +1322,7 @@ in {
+       path = with pkgs; [
+         openssh
+         procps  # See https://gitlab.com/gitlab-org/gitaly/issues/1562
+-        git
++        gitPackage
+         cfg.packages.gitaly.rubyEnv
+         cfg.packages.gitaly.rubyEnv.wrappedRuby
+         gzip
+@@ -1351,7 +1367,7 @@ in {
+       partOf = [ "gitlab.target" ];
+       path = with pkgs; [
+         exiftool
+-        git
++        gitPackage
+         gnutar
+         gzip
+         openssh
+@@ -1412,7 +1428,7 @@ in {
+       environment = gitlabEnv;
+       path = with pkgs; [
+         postgresqlPackage
+-        git
++        gitPackage
+         openssh
+         nodejs
+         procps
