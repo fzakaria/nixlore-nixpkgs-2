@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hedgedoc: Do not set StateDirectory to an absolute path
-Date: Wed, 15 Jun 2022 09:25:04 +0000
-Message-ID: <177536.merged.1655285104@nixpkgs.nixlore.dev>
-In-Reply-To: <177536@nixpkgs.nixlore.dev>
-References: <177536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kde-frameworks: 5.94 -> 5.95
+Date: Wed, 15 Jun 2022 12:29:29 +0000
+Message-ID: <177475.c1156410506@nixpkgs.nixlore.dev>
+In-Reply-To: <177475@nixpkgs.nixlore.dev>
+References: <177475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177536
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177475#issuecomment-1156410506
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a632afba6d85d58314704b218f312a369ebcaf04.
+🤦🏼 oh, yeah. I thought we updated the same program group here. Sorry!
