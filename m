@@ -1,38 +1,61 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/46] cacert: use buildcatrust build with python3Minimal
-Date: Wed, 15 Jun 2022 05:43:34 +0000
-Message-ID: <177716.patch.526a0b8047a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/46] mailcap: fix build
+Date: Wed, 15 Jun 2022 05:43:35 +0000
+Message-ID: <177716.patch.61bde9b86110@nixpkgs.nixlore.dev>
 In-Reply-To: <177716@nixpkgs.nixlore.dev>
 References: <177716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177716/commits/526a0b8047a18e8e2b3cfb309408b2b83ccb7a89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177716/commits/61bde9b8611040886ee96a09eaa7da99db565dc7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to avoid inifinite recursion with mailcap
+and prevent future inf rec issues
 
-Co-authored-by: Artturi <Artturin@artturin.com>
-(cherry picked from commit 81c57a8407e943526cc5ba445ed2b65c87038b2d)
+(cherry picked from commit 80f9a78c01df1fafc4e0743a8ca763018bc0ff45)
 ---
- pkgs/top-level/all-packages.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/data/misc/mailcap/default.nix | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4ba565762d90..f338d7180461 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24076,7 +24076,10 @@ with pkgs;
+diff --git a/pkgs/data/misc/mailcap/default.nix b/pkgs/data/misc/mailcap/default.nix
+index 3519b01f54ba..06c8047e1cab 100644
+--- a/pkgs/data/misc/mailcap/default.nix
++++ b/pkgs/data/misc/mailcap/default.nix
+@@ -1,23 +1,25 @@
+-{ lib, fetchzip }:
++{ lib, stdenv, fetchurl }:
  
-   brise = callPackage ../data/misc/brise { };
+-let
++stdenv.mkDerivation rec {
++  pname = "mailcap";
+   version = "2.1.53";
  
--  cacert = callPackage ../data/misc/cacert { };
-+  cacert = callPackage ../data/misc/cacert {
-+    # avoid an infinite recursion through mailcap
-+    buildcatrust = with python3Minimal.pkgs; toPythonApplication buildcatrust;
+-in fetchzip {
+-  name = "mailcap-${version}";
++  src = fetchurl {
++    url = "https://releases.pagure.org/mailcap/mailcap-${version}.tar.xz";
++    sha256 = "sha256-Xuou8XswSXe6PsuHr61DGfoEQPgl5Pb7puj6L/64h4U=";
 +  };
  
-   caladea = callPackage ../data/fonts/caladea {};
+-  url = "https://releases.pagure.org/mailcap/mailcap-${version}.tar.xz";
+-  sha256 = "sha256-6JPj2tZgoTEZ8hNEi9ZZhElBNm9SRTSXifMmCicwiLo=";
++  installPhase = ''
++    runHook preInstall
  
+-  postFetch = ''
+-    tar -xavf $downloadedFile --strip-components=1
+     substituteInPlace mailcap --replace "/usr/bin/" ""
+-    gzip mailcap.5
+     sh generate-nginx-mimetypes.sh < mime.types > nginx-mime.types
+ 
+     install -D -m0644 nginx-mime.types $out/etc/nginx/mime.types
+     install -D -m0644 -t $out/etc mailcap mime.types
+-    install -D -m0644 -t $out/share/man/man5 mailcap.5.gz
++    install -D -m0644 -t $out/share/man/man5 mailcap.5
++
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
