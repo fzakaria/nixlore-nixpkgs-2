@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anime-downloader: init at 5.0.14
-Date: Wed, 15 Jun 2022 00:29:06 +0000
-Message-ID: <176331.r1006715179@nixpkgs.nixlore.dev>
-In-Reply-To: <176331@nixpkgs.nixlore.dev>
-References: <176331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cc-wrapper: Allow user to override -target for clang
+Date: Wed, 15 Jun 2022 05:18:23 +0000
+Message-ID: <176152.c1155998937@nixpkgs.nixlore.dev>
+In-Reply-To: <176152@nixpkgs.nixlore.dev>
+References: <176152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176331#pullrequestreview-1006715179
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176152#issuecomment-1155998937
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Now squash all commits into only one.
+Does this file already exist or is it missing: add-local-cflags-before.sh?
