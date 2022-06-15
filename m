@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/multiple-output: codify convention co-installable doc outputs
-Date: Wed, 15 Jun 2022 00:16:00 +0000
-Message-ID: <175650.c1155831078@nixpkgs.nixlore.dev>
-In-Reply-To: <175650@nixpkgs.nixlore.dev>
-References: <175650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/pantheon: make it possible to remove core packages
+Date: Wed, 15 Jun 2022 10:49:37 +0000
+Message-ID: <175620.merged.1655290177@nixpkgs.nixlore.dev>
+In-Reply-To: <175620@nixpkgs.nixlore.dev>
+References: <175620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175650#issuecomment-1155831078
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175620
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think I can be the one to take a decision on this, I do not feel strongly enough, one way or the other.
+Merged into master as 6d1779c567758091acce3869289832aadce056b2.
