@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] virtualbox: 6.1.30 -> 6.1.34
-Date: Wed, 15 Jun 2022 14:32:08 +0000
-Message-ID: <177413.c1156551521@nixpkgs.nixlore.dev>
-In-Reply-To: <177413@nixpkgs.nixlore.dev>
-References: <177413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscodium: 1.67.2 -> 1.68.0
+Date: Wed, 15 Jun 2022 14:32:52 +0000
+Message-ID: <177111.c1156552477@nixpkgs.nixlore.dev>
+In-Reply-To: <177111@nixpkgs.nixlore.dev>
+References: <177111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177413#issuecomment-1156551521
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177111#issuecomment-1156552477
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Which leads me to think this has 0 regressions.
-
-Hm, shouldn't there be at least +1 successes since this unbreaks linux-5.18?
+Successfully created backport PR #177771 for `release-21.11`.
