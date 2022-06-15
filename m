@@ -1,60 +1,40 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxHeaders: backport fix to restore __bitwise__ define
-Date: Wed, 15 Jun 2022 22:35:06 +0000
-Message-ID: <177807.patch.912eb001da85@nixpkgs.nixlore.dev>
-In-Reply-To: <177807@nixpkgs.nixlore.dev>
-References: <177807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.pyupgrade: 2.32.1 -> 2.34.0
+Date: Wed, 15 Jun 2022 22:39:56 +0000
+Message-ID: <177808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177807/commits/912eb001da85949daa4371729c1e75b56be1fff3
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177808
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without it openiscsi build fails in staging-next as:
+###### Description of changes
+Update to latest upstream release 2.34.0
 
-    ../../include/iscsi_proto.h:550:9: error: unknown type name 'itt_t'
-       550 |         itt_t    itt;   /* Initiator Task Tag */
-           |         ^~~~~
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/kernel-headers/default.nix |  3 +++
- .../kernel-headers/restore-__bitwise__.patch      | 15 +++++++++++++++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/os-specific/linux/kernel-headers/restore-__bitwise__.patch
-
-diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
-index d07c9073e6a1..5b2fb62cb95e 100644
---- a/pkgs/os-specific/linux/kernel-headers/default.nix
-+++ b/pkgs/os-specific/linux/kernel-headers/default.nix
-@@ -93,6 +93,9 @@ in {
-       };
-       patches = [
-          ./no-relocs.patch # for building x86 kernel headers on non-ELF platforms
-+
-+         # 5.19 backport. Can be removed on update.
-+         ./restore-__bitwise__.patch
-       ];
-     };
- }
-diff --git a/pkgs/os-specific/linux/kernel-headers/restore-__bitwise__.patch b/pkgs/os-specific/linux/kernel-headers/restore-__bitwise__.patch
-new file mode 100644
-index 000000000000..67d2af8fc3bb
---- /dev/null
-+++ b/pkgs/os-specific/linux/kernel-headers/restore-__bitwise__.patch
-@@ -0,0 +1,15 @@
-+https://github.com/torvalds/linux/commit/caa28984163cb63ea0be4cb8dbf05defdc7303f9
-+
-+Fixes openiscsi build.
-+--- a/include/uapi/linux/types.h
-++++ b/include/uapi/linux/types.h
-+@@ -26,6 +26,9 @@
-+ #define __bitwise
-+ #endif
-+ 
-++/* The kernel doesn't use this legacy form, but user space does */
-++#define __bitwise__ __bitwise
-++
-+ typedef __u16 __bitwise __le16;
-+ typedef __u16 __bitwise __be16;
-+ typedef __u32 __bitwise __le32;
+GitHub: https://github.com/NixOS/nixpkgs/pull/177808
+base-commit: f649383c5a34f3599f1142f0756535dceed2eb31
