@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Magdto" <Magdto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Outline
-Date: Wed, 15 Jun 2022 08:34:34 +0000
-Message-ID: <133145.closed.1655282074@nixpkgs.nixlore.dev>
-In-Reply-To: <133145@nixpkgs.nixlore.dev>
-References: <133145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sherlock: init at 0.14.0
+Date: Wed, 15 Jun 2022 12:11:53 +0000
+Message-ID: <133224.r1007390616@nixpkgs.nixlore.dev>
+In-Reply-To: <133224@nixpkgs.nixlore.dev>
+References: <133224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133145
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133224#pullrequestreview-1007390616
+X-GitHub-Login: Magdto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Magdto <Magdto@users.noreply.github.com>
