@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/64] qt4: remove
-Date: Tue, 14 Jun 2022 15:58:09 +0000
-Message-ID: <174634.c1155394089@nixpkgs.nixlore.dev>
-In-Reply-To: <174634@nixpkgs.nixlore.dev>
-References: <174634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: remove broken configure flags
+Date: Wed, 15 Jun 2022 18:55:30 +0000
+Message-ID: <174755.merged.1655319330@nixpkgs.nixlore.dev>
+In-Reply-To: <174755@nixpkgs.nixlore.dev>
+References: <174755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634#issuecomment-1155394089
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174755
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh... looks like there's a tagged but unreleased `qremotecontrol-server` 2.4.2 where most of the porting work is done that only needs minor patching. I'll open a pr.
+Merged into staging as bb52e84b69bbf4035ca5e8bd020eb754a511e119.
