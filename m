@@ -1,15 +1,20 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydrus: 487 -> 488d
-Date: Wed, 15 Jun 2022 12:52:10 +0000
-Message-ID: <177634.merged.1655297530@nixpkgs.nixlore.dev>
-In-Reply-To: <177634@nixpkgs.nixlore.dev>
-References: <177634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] ft2-clone: 1.54 -> 1.55
+Date: Wed, 15 Jun 2022 12:54:13 +0000
+Message-ID: <177756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177634
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177756
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2e30dfe9f072fa8b8f2fbf440ca888432c609db.
+Bot-based backport to `release-22.05`, triggered by a label in #177680.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177756
+base-commit: 8b538fcb329a7bc3d153962f17c509ee49166973
