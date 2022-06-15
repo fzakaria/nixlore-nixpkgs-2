@@ -1,25 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala-cli: 0.1.7 -> 0.1.8
-Date: Wed, 15 Jun 2022 20:04:33 +0000
-Message-ID: <177661.c1156879421@nixpkgs.nixlore.dev>
-In-Reply-To: <177661@nixpkgs.nixlore.dev>
-References: <177661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiscamera: fix build, binaries and udev rules
+Date: Wed, 15 Jun 2022 20:04:47 +0000
+Message-ID: <177658.rc898371523@nixpkgs.nixlore.dev>
+In-Reply-To: <177658.rc897226689@nixpkgs.nixlore.dev>
+References: <177658@nixpkgs.nixlore.dev> <177658.rc897226689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177661#issuecomment-1156879421
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177658#discussion_r898371523
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/os-specific/linux/tiscamera/default.nix b/pkgs/os-specific/linux/tiscamera/default.nix
+> @@ -65,12 +76,12 @@ stdenv.mkDerivation rec {
+> [...]
+>    cmakeFlags = [
+> -    "-DBUILD_ARAVIS=OFF" # For GigE support. Won't need it as our camera is usb.
+> -    "-DBUILD_GST_1_0=ON"
+> -    "-DBUILD_TOOLS=ON"
+> -    "-DBUILD_V4L2=ON"
+> -    "-DBUILD_LIBUSB=ON"
+> -    "-DBUILD_TESTS=ON"
+> +    "-DTCAM_BUILD_ARAVIS=OFF" # For GigE support. Won't need it as our camera is usb.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-177661-to-release-22.05 origin/release-22.05
-cd .worktree/backport-177661-to-release-22.05
-git checkout -b backport-177661-to-release-22.05
-ancref=$(git merge-base b1957596ff1c7aa8c55c4512b7ad1c9672502e8e 6b0f4f603c16a15f33566ce4bc3512e9b85159d3)
-git cherry-pick -x $ancref..6b0f4f603c16a15f33566ce4bc3512e9b85159d3
-```
+I own GigE TIS cameras, but they're somewhere in the middle of my ongoing move
