@@ -1,27 +1,15 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hpccm: init at 22.5.0
-Date: Wed, 15 Jun 2022 13:59:10 +0000
-Message-ID: <177669.rc898020629@nixpkgs.nixlore.dev>
-In-Reply-To: <177669.rc897430883@nixpkgs.nixlore.dev>
-References: <177669@nixpkgs.nixlore.dev> <177669.rc897430883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tdesktop: build with vendored xxhash for now
+Date: Wed, 15 Jun 2022 14:00:06 +0000
+Message-ID: <177750.c1156512825@nixpkgs.nixlore.dev>
+In-Reply-To: <177750@nixpkgs.nixlore.dev>
+References: <177750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177669#discussion_r898020629
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177750#issuecomment-1156512825
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/archspec/default.nix b/pkgs/development/python-modules/archspec/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  propagatedBuildInputs = [ click six ];
-> +  checkInputs = [ pytestCheckHook jsonschema ];
-> +
-> +  pythonImportsCheck = [ "archspec" ];
-> +
-> +  meta = with lib; {
-> +    description = "A library for detecting, labeling, and reasoning about microarchitectures";
-> +    homepage = "archspec.readthedocs.io/";
-
-Thanks for the review Anderson! Done.
+Other things seems to have built fine, but it looks like the installer tests are broken on staging-next so it can't go in as is anyway. Going to close this then and let's get xxhash fixed.
