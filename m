@@ -1,42 +1,51 @@
-From: "Sciencentistguy" <Sciencentistguy@users.noreply.github.com>
+From: "Jamie Quigley" <jamie@quigley.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xow_dongle-firmware: don't perform unpack & installation in buildPhase
-Date: Wed, 15 Jun 2022 18:48:53 +0000
-Message-ID: <177786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xow_dongle-firmware: don't perform unpack & installation in buildPhase
+Date: Wed, 15 Jun 2022 18:48:54 +0000
+Message-ID: <177786.patch.18a60d21caac@nixpkgs.nixlore.dev>
+In-Reply-To: <177786@nixpkgs.nixlore.dev>
+References: <177786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177786/commits/18a60d21caac32d0c606309d0bef0d4c19409365
 X-GitHub-Login: Sciencentistguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Previously, `buildPhase` performed unpacking and installing.
-
-Moved this behaviour to `unpackCmd` and `installPhase`
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177786
-base-commit: abb346a417c334bb093ac77e907a2920f8e3289d
+ .../linux/firmware/xow_dongle-firmware/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/firmware/xow_dongle-firmware/default.nix b/pkgs/os-specific/linux/firmware/xow_dongle-firmware/default.nix
+index 0375eb0eead8..72e3817f2aa2 100644
+--- a/pkgs/os-specific/linux/firmware/xow_dongle-firmware/default.nix
++++ b/pkgs/os-specific/linux/firmware/xow_dongle-firmware/default.nix
+@@ -4,8 +4,8 @@ stdenv.mkDerivation rec {
+   pname = "xow_dongle-firmware";
+   version = "2017-07";
+ 
+-  dontUnpack = true;
+-  dontInstall = true;
++  dontConfigure = true;
++  dontBuild = true;
+ 
+   src = fetchurl {
+     url = "http://download.windowsupdate.com/c/msdownload/update/driver/drvs/2017/07/1cd6a87c-623f-4407-a52d-c31be49e925c_e19f60808bdcbfbd3c3df6be3e71ffc52e43261e.cab";
+@@ -14,10 +14,14 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cabextract ];
+ 
+-  buildPhase = ''
++  sourceRoot = "./.";
++
++  unpackCmd = ''
+     cabextract -F FW_ACC_00U.bin ${src}
+-    mkdir -p $out/lib/firmware
+-    cp -a FW_ACC_00U.bin $out/lib/firmware/xow_dongle.bin
++  '';
++
++  installPhase = ''
++    install -Dm644 FW_ACC_00U.bin ${placeholder "out"}/lib/firmware/xow_dongle.bin
+   '';
+ 
+   meta = with lib; {
