@@ -1,39 +1,33 @@
-From: =?utf-8?q?=C3=81tila_Saraiva?= <atilasaraiva@gmail.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.rtw88: 2022-05-08 to 2022-06-03
-Date: Wed, 15 Jun 2022 15:02:45 +0000
-Message-ID: <177773.patch.2457c2ab9a72@nixpkgs.nixlore.dev>
-In-Reply-To: <177773@nixpkgs.nixlore.dev>
-References: <177773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos-generate-config: Add nixpkgs.hostPlatform to hardware-configuration.nix
+Date: Wed, 15 Jun 2022 15:03:41 +0000
+Message-ID: <177672.rc898098807@nixpkgs.nixlore.dev>
+In-Reply-To: <177672.rc897225412@nixpkgs.nixlore.dev>
+References: <177672@nixpkgs.nixlore.dev> <177672.rc897225412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177773/commits/2457c2ab9a725ee319317b434ea2d3449f8c6e08
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177672#discussion_r898098807
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/rtw88/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
+> @@ -84,6 +84,15 @@ sub debug {
+> [...]
+>  
+> +# nixpkgs.system
+> +my ($status, @systemLines) = runCommand("nix-instantiate --impure --eval --expr builtins.currentSystem");
+> +if ($status != 0 || join("", @systemLines) =~ /error/) {
+> +    die "Failed to retrieve current system type from nix.\n";
+> +}
+> +my $system = substr(@systemLines[0], 0, -1);
+> +push @attrs, "nixpkgs.system = lib.mkDefault $system;";
 
-diff --git a/pkgs/os-specific/linux/rtw88/default.nix b/pkgs/os-specific/linux/rtw88/default.nix
-index 06fd2786c7cf..bbff4f6e4a71 100644
---- a/pkgs/os-specific/linux/rtw88/default.nix
-+++ b/pkgs/os-specific/linux/rtw88/default.nix
-@@ -5,13 +5,13 @@ let
- in
- stdenv.mkDerivation {
-   pname = "rtw88";
--  version = "unstable-2022-05-08";
-+  version = "unstable-2022-06-03";
- 
-   src = fetchFromGitHub {
-     owner = "lwfinger";
-     repo = "rtw88";
--    rev = "dbcc43c31a4576f90e1e468d3a85c2dfdb25ec42";
--    hash = "sha256-IDHolspYtwjV5r5WArWl1g4zgKLvPd4ydKKH/aE5NSg=";
-+    rev = "03da251c76ea1005b42625825c39181e12d75693";
-+    sha256 = "0l5ysp4x5wzrn48sfjv3rciqhq5ldcmk86b9x6j9775zjj7yw8hw";
-   };
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
+> I appreciate that you try to reduce scope creep, but in this case doing half the work results in the generation of half-assed config state that resides on user machines. hardware-configuration.nix should either be a legacy one without any nixpkgs.* options, or one with nixpkgs.hostPlatform. Supporting a third variation would be painful.
+
+I was mostly trying to unblock you, without asking you to do a bunch of extra work :)
+
+> The existing options are too complicated and less meaningful than the general / Nixpkgs terminology. We ought to fix that.
+
+I agree, excited about the changes you made!
