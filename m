@@ -1,16 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "yusefnapora" <yusefnapora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonImportsCheck fails to detect missing runtime setuptools dependency
-Date: Fri, 10 Jun 2022 01:06:15 +0000
-Message-ID: <133032.c1151771857@nixpkgs.nixlore.dev>
-In-Reply-To: <133032@nixpkgs.nixlore.dev>
-References: <133032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plex: allow use on non-x86 platforms
+Date: Wed, 15 Jun 2022 01:54:10 +0000
+Message-ID: <132963.c1155887982@nixpkgs.nixlore.dev>
+In-Reply-To: <132963@nixpkgs.nixlore.dev>
+References: <132963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133032#issuecomment-1151771857
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132963#issuecomment-1155887982
+X-GitHub-Login: yusefnapora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to look into this: it looks like all inputs (including setuptools) are put onto the PYTHONPATH from the beginning of the build; I don't know of a way to distinguish dependencies based on where they came from or what phase needs them.
-If someone picks this up: I do have some suggestions for cleanup/consistency in https://github.com/SFrijters/nixpkgs/commit/b8d0bdbca3c1ac60814d84b2f4ae5e6ee6e18c9a .
+Just registering interest in this, since I've been trying to use `appimageTools` to wrap [WebCatalog](https://webcatalog.io) for aarch64, and it's giving a similar build error (''i686 Linux package set can only be used with the x86 family.").
