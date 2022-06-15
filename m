@@ -1,15 +1,20 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-ethereum: 1.10.17 -> 1.10.18
-Date: Wed, 15 Jun 2022 07:06:55 +0000
-Message-ID: <177709.merged.1655276815@nixpkgs.nixlore.dev>
-In-Reply-To: <177709@nixpkgs.nixlore.dev>
-References: <177709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] go-ethereum: 1.10.17 -> 1.10.18
+Date: Wed, 15 Jun 2022 07:12:45 +0000
+Message-ID: <177723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177709
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177723
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 328b83653f1f22aa2d2fa52e5d555bcc23ad6a0d.
+Bot-based backport to `release-22.05`, triggered by a label in #177709.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177723
+base-commit: 598e9baf7d86ed582e67075c6f201ce4d6d866bd
