@@ -1,86 +1,85 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python310Packages.django-celery-email: init at 3.0.0
-Date: Wed, 15 Jun 2022 09:06:26 +0000
-Message-ID: <177735.patch.cd40c17a41c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python310Packages.celery-redbeat: init at 2.0.0
+Date: Wed, 15 Jun 2022 09:06:27 +0000
+Message-ID: <177735.patch.4da34be5f4dd@nixpkgs.nixlore.dev>
 In-Reply-To: <177735@nixpkgs.nixlore.dev>
 References: <177735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177735/commits/cd40c17a41c106afe9c868c13247caf15b799ccf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177735/commits/4da34be5f4dde273998770625cac7d7a63b1991c
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-celery-email/default.nix           | 47 +++++++++++++++++++
+ .../python-modules/celery-redbeat/default.nix | 46 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-celery-email/default.nix
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/celery-redbeat/default.nix
 
-diff --git a/pkgs/development/python-modules/django-celery-email/default.nix b/pkgs/development/python-modules/django-celery-email/default.nix
+diff --git a/pkgs/development/python-modules/celery-redbeat/default.nix b/pkgs/development/python-modules/celery-redbeat/default.nix
 new file mode 100644
-index 000000000000..950fb4f75e93
+index 000000000000..a1be0b95826d
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-celery-email/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
++++ b/pkgs/development/python-modules/celery-redbeat/default.nix
+@@ -0,0 +1,46 @@
++{ stdenv
++, lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, django
-+, django-appconf
++, python-dateutil
 +, celery
-+, pytest-django
++, redis
++, tenacity
 +, pytestCheckHook
-+, python }:
++, fakeredis
++, mock
++}:
 +
 +buildPythonPackage rec {
-+  pname = "django-celery-email";
-+  version = "3.0.0";
++  pname = "celery-redbeat";
++  version = "2.0.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "pmclanahan";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-LBavz5Nh2ObmIwLCem8nHvsuKgPwkzbS/OzFPmSje/M=";
++    owner = "sibson";
++    repo = "redbeat";
++    rev = "v${version}";
++    hash = "sha256-pu4umhfNFZ30bQu5PcT2LYN4WGzFj4p4/qHm3pVIV+c=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    django
-+    django-appconf
++    python-dateutil
 +    celery
++    redis
++    tenacity
 +  ];
-+
-+  DJANGO_SETTINGS_MODULE = "tests.settings";
 +
 +  checkInputs = [
-+    pytest-django
 +    pytestCheckHook
++    fakeredis
++    mock
 +  ];
 +
-+  checkPhase = ''
-+    ${python.executable} runtests.py
-+  '';
-+
-+  pythonImportsCheck = [ "djcelery_email" ];
++  pythonImportsCheck = [ "redbeat" ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/pmclanahan/django-celery-email";
-+    description = "Django email backend that uses a celery task for sending the email";
++    description = "Database-backed Periodic Tasks";
++    homepage = "https://github.com/celery/django-celery-beat";
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ onny ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 34cced4ec221..5aa7a2e9c338 100644
+index 5aa7a2e9c338..df23974029ee 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2342,6 +2342,8 @@ in {
+@@ -1564,6 +1564,8 @@ in {
  
-   django-cacheops = callPackage ../development/python-modules/django-cacheops { };
+   celery = callPackage ../development/python-modules/celery { };
  
-+  django-celery-email = callPackage ../development/python-modules/django-celery-email { };
++  celery-redbeat = callPackage ../development/python-modules/celery-redbeat { };
 +
-   django_classytags = callPackage ../development/python-modules/django_classytags { };
+   cement = callPackage ../development/python-modules/cement { };
  
-   django-cleanup = callPackage ../development/python-modules/django-cleanup { };
+   censys = callPackage ../development/python-modules/censys { };
