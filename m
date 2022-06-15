@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.appthreat-vulnerability-db: 2.0.2 -> 2.0.5
+Subject: Re: [PATCH 0/1] nixos/doc: mention nix-channel --update after changing a channel
 Date: Wed, 15 Jun 2022 12:02:18 +0000
-Message-ID: <177738.r1007378373@nixpkgs.nixlore.dev>
-In-Reply-To: <177738@nixpkgs.nixlore.dev>
-References: <177738@nixpkgs.nixlore.dev>
+Message-ID: <177753.closed.1655294538@nixpkgs.nixlore.dev>
+In-Reply-To: <177753@nixpkgs.nixlore.dev>
+References: <177753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177738#pullrequestreview-1007378373
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177753
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Closed without merging.
