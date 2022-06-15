@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitsign: 0.1.0 -> 0.1.1
-Date: Wed, 15 Jun 2022 10:46:16 +0000
-Message-ID: <177721.merged.1655289976@nixpkgs.nixlore.dev>
-In-Reply-To: <177721@nixpkgs.nixlore.dev>
-References: <177721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abuild: put findutils in nativeBuildInputs explicitly
+Date: Wed, 15 Jun 2022 10:46:35 +0000
+Message-ID: <177682.c1156313896@nixpkgs.nixlore.dev>
+In-Reply-To: <177682@nixpkgs.nixlore.dev>
+References: <177682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177721
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177682#issuecomment-1156313896
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b11e09c95a0e1e5b20ad583d42b4721948924be.
+Should target `staging-next` if this issue is in fact already present in `staging-next`.
