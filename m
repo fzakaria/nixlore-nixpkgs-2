@@ -1,15 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.ghex: 42.2 -> 42.3
-Date: Wed, 15 Jun 2022 20:16:04 +0000
-Message-ID: <177593.c1156888918@nixpkgs.nixlore.dev>
-In-Reply-To: <177593@nixpkgs.nixlore.dev>
-References: <177593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] gtksourceview5: 5.4.1 -> 5.4.2
+Date: Wed, 15 Jun 2022 20:16:46 +0000
+Message-ID: <177796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177593#issuecomment-1156888918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177796
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #177795 for `release-22.05`.
+Bot-based backport to `release-22.05`, triggered by a label in #177473.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177796
+base-commit: 9e74ccc250321dea913219f9ce4ed2cdbdeecfde
