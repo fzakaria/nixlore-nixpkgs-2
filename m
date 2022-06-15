@@ -1,41 +1,32 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] home-assistant: fix parse-requirements.py
-Date: Wed, 15 Jun 2022 07:36:39 +0000
-Message-ID: <177725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant: fix parse-requirements.py
+Date: Wed, 15 Jun 2022 07:36:40 +0000
+Message-ID: <177725.patch.b9feda3c0bc5@nixpkgs.nixlore.dev>
+In-Reply-To: <177725@nixpkgs.nixlore.dev>
+References: <177725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177725/commits/b9feda3c0bc5c0226ac6c3e22333f07799d79772
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-A regex failed to match `python3.10`.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+A regex failed to match python3.10.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177725
-base-commit: 4e74812c3a21428f0719dcdd393d8d07811238ae
+ pkgs/servers/home-assistant/parse-requirements.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/home-assistant/parse-requirements.py b/pkgs/servers/home-assistant/parse-requirements.py
+index e2ac808b33b4..b7bf2937a297 100755
+--- a/pkgs/servers/home-assistant/parse-requirements.py
++++ b/pkgs/servers/home-assistant/parse-requirements.py
+@@ -155,7 +155,7 @@ def name_to_attr_path(req: str, packages: Dict[str, Dict[str, str]]) -> Optional
+         # python(minor).(major)-(pname)-(version or unstable-date)
+         # we need the version qualifier, or we'll have multiple matches
+         # (e.g. pyserial and pyserial-asyncio when looking for pyserial)
+-        pattern = re.compile(f"^python\\d\\.\\d-{name}-(?:\\d|unstable-.*)", re.I)
++        pattern = re.compile(f"^python\\d+\\.\\d+-{name}-(?:\\d|unstable-.*)", re.I)
+         for attr_path, package in packages.items():
+             if pattern.match(package["name"]):
+                 attr_paths.append(attr_path)
