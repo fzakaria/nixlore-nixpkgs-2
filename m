@@ -1,34 +1,29 @@
-From: "ciferkey" <ciferkey@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ytmdesktop: 1.13.0 -> v1.17.0
-Date: Wed, 15 Jun 2022 20:03:41 +0000
-Message-ID: <177793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiscamera: fix build, binaries and udev rules
+Date: Wed, 15 Jun 2022 20:04:17 +0000
+Message-ID: <177658.rc898371147@nixpkgs.nixlore.dev>
+In-Reply-To: <177658.rc897226689@nixpkgs.nixlore.dev>
+References: <177658@nixpkgs.nixlore.dev> <177658.rc897226689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177793
-X-GitHub-Login: ciferkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177658#discussion_r898371147
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+> diff --git a/pkgs/os-specific/linux/tiscamera/default.nix b/pkgs/os-specific/linux/tiscamera/default.nix
+> @@ -65,12 +76,12 @@ stdenv.mkDerivation rec {
+> [...]
+>    cmakeFlags = [
+> -    "-DBUILD_ARAVIS=OFF" # For GigE support. Won't need it as our camera is usb.
+> -    "-DBUILD_GST_1_0=ON"
+> -    "-DBUILD_TOOLS=ON"
+> -    "-DBUILD_V4L2=ON"
+> -    "-DBUILD_LIBUSB=ON"
+> -    "-DBUILD_TESTS=ON"
+> +    "-DTCAM_BUILD_ARAVIS=OFF" # For GigE support. Won't need it as our camera is usb.
 
-- [X] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+> or even better just wait until I get a fully working and tested tiscamera v1
 
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: ytmdesktop
-
-current version: 1.13.0
-desired version: [v1.17.0](https://github.com/th-ch/youtube-music/releases/tag/v1.17.0) note it seems they added a "v" to the front of the version
-
-###### Notify maintainers
-
-maintainers: @LogicalOverflow
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/177793
+I'm fine with that option, thank you for the explanation!
