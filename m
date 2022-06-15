@@ -1,45 +1,103 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chain-bench: init at 0.0.2
-Date: Wed, 15 Jun 2022 16:02:15 +0000
-Message-ID: <177777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chain-bench: init at 0.0.2
+Date: Wed, 15 Jun 2022 16:02:16 +0000
+Message-ID: <177777.patch.2205b906994c@nixpkgs.nixlore.dev>
+In-Reply-To: <177777@nixpkgs.nixlore.dev>
+References: <177777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177777/commits/2205b906994c94c88290555829f98227b52c76c8
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-~**Wait for x86_64-darwin build**~ built fine on ofborg, removed broken line
-
-Package `chain-bench` for nixpkgs
-
-https://github.com/aquasecurity/chain-bench
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177777
-base-commit: b1957596ff1c7aa8c55c4512b7ad1c9672502e8e
+ pkgs/tools/security/chain-bench/default.nix | 62 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  4 ++
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/tools/security/chain-bench/default.nix
+
+diff --git a/pkgs/tools/security/chain-bench/default.nix b/pkgs/tools/security/chain-bench/default.nix
+new file mode 100644
+index 000000000000..43e1ecd0894c
+--- /dev/null
++++ b/pkgs/tools/security/chain-bench/default.nix
+@@ -0,0 +1,62 @@
++{ lib
++, stdenv
++, buildGoModule
++, fetchFromGitHub
++, installShellFiles
++}:
++
++buildGoModule rec {
++  pname = "chain-bench";
++  version = "0.0.2";
++
++  src = fetchFromGitHub {
++    owner = "aquasecurity";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-aoqkCaMEFTmaV9ewSZW6iy5Uc+riha8ecOECVccb9MM=";
++  };
++  vendorSha256 = "sha256-MTWXDIHVdgqdRO0ZoXzUPeTZ6Y19TjFQSvrhKP35BuM=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=v${version}"
++  ];
++
++  postInstall = ''
++    installShellCompletion --cmd chain-bench \
++      --bash <($out/bin/chain-bench completion bash) \
++      --fish <($out/bin/chain-bench completion fish) \
++      --zsh <($out/bin/chain-bench completion zsh)
++  '';
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    $out/bin/chain-bench --help
++    $out/bin/chain-bench --version | grep "v${version}"
++    runHook postInstallCheck
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/aquasecurity/chain-bench";
++    changelog = "https://github.com/aquasecurity/chain-bench/releases/tag/v${version}";
++    description = "An open-source tool for auditing your software supply chain stack for security compliance based on a new CIS Software Supply Chain benchmark";
++    longDescription = ''
++      Chain-bench is an open-source tool for auditing your software supply chain
++      stack for security compliance based on a new CIS Software Supply Chain
++      benchmark. The auditing focuses on the entire SDLC process, where it can
++      reveal risks from code time into deploy time. To win the race against
++      hackers and protect your sensitive data and customer trust, you need to
++      ensure your code is compliant with your organization's policies.
++    '';
++    license = licenses.asl20;
++    maintainers = with maintainers; [ jk ];
++    # TODO: see if this is an issue
++    # # Need updated macOS SDK
++    # # https://github.com/NixOS/nixpkgs/issues/101229
++    # broken = (stdenv.isDarwin && stdenv.isx86_64);
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3f7b1251e0a5..807f8ec3ea46 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4631,6 +4631,10 @@ with pkgs;
+ 
+   cgreen = callPackage ../development/libraries/cgreen { };
+ 
++  chain-bench = callPackage ../tools/security/chain-bench {
++    buildGoModule = buildGo118Module;
++  };
++
+   checkinstall = callPackage ../tools/package-management/checkinstall { };
+ 
+   checkmake = callPackage ../development/tools/checkmake { };
