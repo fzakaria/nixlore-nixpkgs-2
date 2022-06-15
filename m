@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ayman El Didi" <ayman@eldidi.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python310Packages.pyshark: 0.4.5 -> 0.4.6
-Date: Wed, 15 Jun 2022 14:20:26 +0000
-Message-ID: <177765.patch.59746e221b72@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] discord: 0.0.17 -> 0.0.18
+Date: Wed, 15 Jun 2022 14:20:27 +0000
+Message-ID: <177765.patch.808aad6ceec1@nixpkgs.nixlore.dev>
 In-Reply-To: <177765@nixpkgs.nixlore.dev>
 References: <177765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177765/commits/59746e221b7203c8f4835f8720048580d1f2cfa4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177765/commits/808aad6ceec1647edc14d1a8f901b9cf7a6fda17
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyshark/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/instant-messengers/discord/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyshark/default.nix b/pkgs/development/python-modules/pyshark/default.nix
-index ded9bcbbc4ed..a0ba11a4a370 100644
---- a/pkgs/development/python-modules/pyshark/default.nix
-+++ b/pkgs/development/python-modules/pyshark/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyshark";
--  version = "0.4.5";
-+  version = "0.4.6";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,8 +21,8 @@ buildPythonPackage rec {
-     repo = pname;
-     # 0.4.5 was the last release which was tagged
-     # https://github.com/KimiNewt/pyshark/issues/541
--    rev = "8f8f13aba6ae716aa0a48175255063fe542fdc3b";
--    hash = "sha256-v9CC9hgTABAiJ0qiFZ/9/zMmHzJXKq3neGtTq/ucnT4=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-yEpUFihETKta3+Xb8eSyTZ1uSi7ao4OqWzsCgDLLhe8=";
-   };
- 
-   sourceRoot = "${src.name}/src";
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index 287c23401e06..ab471ef47fb7 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -2,7 +2,7 @@
+ let
+   inherit (pkgs) callPackage fetchurl;
+   versions = if stdenv.isLinux then {
+-    stable = "0.0.17";
++    stable = "0.0.18";
+     ptb = "0.0.29";
+     canary = "0.0.135";
+   } else {
+@@ -21,7 +21,7 @@ let
+       stable = fetchurl {
+         url =
+           "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
+-        sha256 = "058k0cmbm4y572jqw83bayb2zzl2fw2aaz0zj1gvg6sxblp76qil";
++        sha256 = "1hl01rf3l6kblx5v7rwnwms30iz8zw6dwlkjsx2f1iipljgkh5q4";
+       };
+       ptb = fetchurl {
+         url =
