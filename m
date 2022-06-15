@@ -1,35 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.gnureadline: 8.0.0 -> 8.1.2
-Date: Wed, 15 Jun 2022 04:45:08 +0000
-Message-ID: <177650.r1006858621@nixpkgs.nixlore.dev>
-In-Reply-To: <177650@nixpkgs.nixlore.dev>
-References: <177650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sx: migrate to resholve.mkDerivation
+Date: Wed, 15 Jun 2022 04:45:26 +0000
+Message-ID: <177697.rc897529250@nixpkgs.nixlore.dev>
+In-Reply-To: <177697.rc897411038@nixpkgs.nixlore.dev>
+References: <177697@nixpkgs.nixlore.dev> <177697.rc897411038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177650#pullrequestreview-1006858621
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177697#discussion_r897529250
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/X11/sx/default.nix b/pkgs/tools/X11/sx/default.nix
+> @@ -11,20 +18,28 @@ stdenv.mkDerivation rec {
+> [...]
+> -  postInstall = ''
+> -    wrapProgram $out/bin/sx \
+> -      --prefix PATH : ${lib.makeBinPath [ coreutils util-linux xorgserver xauth ]}
+> -  '';
+> +  solutions = {
+> +    sx = {
+> +      scripts = [ "bin/sx" ];
+> +      interpreter = "${bash}/bin/sh";
 
-LGTM
+Justification? We haven't really haggled this out yet.
 
-Result of nixpkgs-review pr 177650 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  13 packages built:
+I don't think I've ever seen any lucid documentation on the intended purpose of `runtimeShell` that would clarify whether it's appropriate here. 
 
-- certbot (python39Packages.certbot)
-- certbot-full
-- python310Packages.certbot
-- python310Packages.certbot-dns-cloudflare
-- python310Packages.certbot-dns-google
-- python310Packages.certbot-dns-rfc2136
-- python310Packages.certbot-dns-route53
-- python310Packages.gnureadline
-- python39Packages.certbot-dns-cloudflare
-- python39Packages.certbot-dns-google
-- python39Packages.certbot-dns-rfc2136
-- python39Packages.certbot-dns-route53
-- python39Packages.gnureadline
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+The [upstream uses `/bin/sh`](https://github.com/Earnestly/sx/blob/2.1.7/sx#L1), so it seems odd to me to intentionally use `bin/bash` regardless of whether it's direct or through the `runtimeShell` abstraction.
