@@ -1,10 +1,12 @@
-From: "posch" <posch@users.noreply.github.com>
+From: "Tobias Poschwatta" <poschwatta@zib.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slurm: 22.05.0.1 -> 22.05.1.1
-Date: Wed, 15 Jun 2022 10:10:58 +0000
-Message-ID: <177741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slurm: 22.05.0.1 -> 22.05.1.1
+Date: Wed, 15 Jun 2022 10:10:59 +0000
+Message-ID: <177741.patch.6c23535be768@nixpkgs.nixlore.dev>
+In-Reply-To: <177741@nixpkgs.nixlore.dev>
+References: <177741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177741/commits/6c23535be76829370f8a6b175c067e26fce695f2
 X-GitHub-Login: posch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,49 @@ Content-Transfer-Encoding: 8bit
 Release notes: https://github.com/SchedMD/slurm/blob/slurm-22-05-1-1/NEWS
 
 Also adds http-parser so that slurmrestd is built.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177741
-base-commit: 57fae918194334ded62689ee84aca8eecb8ab232
+ pkgs/servers/computing/slurm/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
+index 1a9d2d53a1b2..fc33df8ad4ba 100644
+--- a/pkgs/servers/computing/slurm/default.nix
++++ b/pkgs/servers/computing/slurm/default.nix
+@@ -6,13 +6,14 @@
+ , libjwt
+ , libyaml
+ , json_c
++, http-parser
+ # enable internal X11 support via libssh2
+ , enableX11 ? true
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "slurm";
+-  version = "22.05.0.1";
++  version = "22.05.1.1";
+ 
+   # N.B. We use github release tags instead of https://www.schedmd.com/downloads.php
+   # because the latter does not keep older releases.
+@@ -21,7 +22,7 @@ stdenv.mkDerivation rec {
+     repo = "slurm";
+     # The release tags use - instead of .
+     rev = "${pname}-${builtins.replaceStrings ["."] ["-"] version}";
+-    sha256 = "0bc8kycrc5a8kqffbd03k22z38f7z8fj725iniq8hz6srhf5nxgs";
++    sha256 = "034qnqvamb7v8gimybjr579442c37qwdq8i2kip6c0zhcl42bvaf";
+   };
+ 
+   outputs = [ "out" "dev" ];
+@@ -53,10 +54,12 @@ stdenv.mkDerivation rec {
+       libmysqlclient ncurses gtk2 lz4 rdma-core
+       lua hwloc numactl readline freeipmi shadow.su
+       pmix json_c libjwt libyaml dbus libbpf
++      http-parser
+   ] ++ lib.optionals enableX11 [ xorg.xauth ];
+ 
+   configureFlags = with lib;
+     [ "--with-freeipmi=${freeipmi}"
++      "--with-http-parser=${http-parser}"
+       "--with-hwloc=${hwloc.dev}"
+       "--with-json=${json_c.dev}"
+       "--with-jwt=${libjwt}"
