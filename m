@@ -1,61 +1,53 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/46] mailcap: fix build
-Date: Wed, 15 Jun 2022 05:43:35 +0000
-Message-ID: <177716.patch.61bde9b86110@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/46] jansson: 2.13.1 -> 2.14
+Date: Wed, 15 Jun 2022 05:43:36 +0000
+Message-ID: <177716.patch.a648088048a7@nixpkgs.nixlore.dev>
 In-Reply-To: <177716@nixpkgs.nixlore.dev>
 References: <177716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177716/commits/61bde9b8611040886ee96a09eaa7da99db565dc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177716/commits/a648088048a75c2be79a3affb5e42ba9baa2a0e0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and prevent future inf rec issues
-
-(cherry picked from commit 80f9a78c01df1fafc4e0743a8ca763018bc0ff45)
+https://github.com/akheron/jansson/raw/v2.14/CHANGES
+(cherry picked from commit 9ac2a6f064700a75dbd674b2706a22fe00f95c78)
 ---
- pkgs/data/misc/mailcap/default.nix | 22 ++++++++++++----------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ pkgs/development/libraries/jansson/default.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/data/misc/mailcap/default.nix b/pkgs/data/misc/mailcap/default.nix
-index 3519b01f54ba..06c8047e1cab 100644
---- a/pkgs/data/misc/mailcap/default.nix
-+++ b/pkgs/data/misc/mailcap/default.nix
-@@ -1,23 +1,25 @@
--{ lib, fetchzip }:
-+{ lib, stdenv, fetchurl }:
+diff --git a/pkgs/development/libraries/jansson/default.nix b/pkgs/development/libraries/jansson/default.nix
+index 21a697f1e3ab..04921e5d0a50 100644
+--- a/pkgs/development/libraries/jansson/default.nix
++++ b/pkgs/development/libraries/jansson/default.nix
+@@ -1,17 +1,22 @@
+-{lib, stdenv, fetchurl}:
++{ lib, stdenv, fetchFromGitHub, cmake }:
  
--let
-+stdenv.mkDerivation rec {
-+  pname = "mailcap";
-   version = "2.1.53";
+ stdenv.mkDerivation rec {
+   pname = "jansson";
+-  version = "2.13.1";
++  version = "2.14";
  
--in fetchzip {
--  name = "mailcap-${version}";
-+  src = fetchurl {
-+    url = "https://releases.pagure.org/mailcap/mailcap-${version}.tar.xz";
-+    sha256 = "sha256-Xuou8XswSXe6PsuHr61DGfoEQPgl5Pb7puj6L/64h4U=";
-+  };
+-  src = fetchurl {
+-    url = "https://digip.org/jansson/releases/${pname}-${version}.tar.gz";
+-    sha256 = "0ks7gbs0j8p4dmmi2sq129mxy5gfg0z6220i1jk020mi2zd7gwzl";
++  src = fetchFromGitHub {
++    owner = "akheron";
++    repo = "jansson";
++    rev = "v${version}";
++    sha256 = "sha256-FQgy2+g3AyRVJeniqPQj0KNeHgPdza2pmEIXqSyYry4=";
+   };
  
--  url = "https://releases.pagure.org/mailcap/mailcap-${version}.tar.xz";
--  sha256 = "sha256-6JPj2tZgoTEZ8hNEi9ZZhElBNm9SRTSXifMmCicwiLo=";
-+  installPhase = ''
-+    runHook preInstall
- 
--  postFetch = ''
--    tar -xavf $downloadedFile --strip-components=1
-     substituteInPlace mailcap --replace "/usr/bin/" ""
--    gzip mailcap.5
-     sh generate-nginx-mimetypes.sh < mime.types > nginx-mime.types
- 
-     install -D -m0644 nginx-mime.types $out/etc/nginx/mime.types
-     install -D -m0644 -t $out/etc mailcap mime.types
--    install -D -m0644 -t $out/share/man/man5 mailcap.5.gz
-+    install -D -m0644 -t $out/share/man/man5 mailcap.5
++  nativeBuildInputs = [ cmake ];
 +
-+    runHook postInstall
-   '';
- 
    meta = with lib; {
+-    homepage = "http://www.digip.org/jansson/";
++    homepage = "https://github.com/akheron/jansson";
+     description = "C library for encoding, decoding and manipulating JSON data";
++    changelog = "https://github.com/akheron/jansson/raw/v${version}/CHANGES";
+     license = licenses.mit;
+     platforms = platforms.all;
+   };
