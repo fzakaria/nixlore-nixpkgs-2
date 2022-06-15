@@ -1,42 +1,47 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "CrystalGamma" <dev@crystalgamma.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] dendrite: 0.8.5 -> 0.8.7
-Date: Wed, 15 Jun 2022 14:20:24 +0000
-Message-ID: <177765.patch.e9853a32926c@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] libqalculate: add build C/C++ compiler to depsBuildBuild
+Date: Wed, 15 Jun 2022 14:20:25 +0000
+Message-ID: <177765.patch.375997ae2de5@nixpkgs.nixlore.dev>
 In-Reply-To: <177765@nixpkgs.nixlore.dev>
 References: <177765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177765/commits/e9853a32926c20acaf9194cc8325e2c6916895b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177765/commits/375997ae2de5164c9d77590d48f909cae6a010e1
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Between 4.1.1 and 4.2.0, the autconf-archive scripts
+ax_prog_{cc,cxx}_for_build.m4 were updated to a newer version. This broke the
+build (even native) on at least aarch64 and powerpc64le (but curiously not x86).
+Adding this dependency allows the package to build again on these platforms.
 ---
- pkgs/servers/dendrite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libqalculate/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/dendrite/default.nix b/pkgs/servers/dendrite/default.nix
-index 71843ee8c763..9a8a1a369843 100644
---- a/pkgs/servers/dendrite/default.nix
-+++ b/pkgs/servers/dendrite/default.nix
-@@ -3,16 +3,16 @@
+diff --git a/pkgs/development/libraries/libqalculate/default.nix b/pkgs/development/libraries/libqalculate/default.nix
+index d83a4e0a707a..da3bc925c820 100644
+--- a/pkgs/development/libraries/libqalculate/default.nix
++++ b/pkgs/development/libraries/libqalculate/default.nix
+@@ -1,5 +1,10 @@
+-{ lib, stdenv, fetchFromGitHub, mpfr, libxml2, intltool, pkg-config, doxygen,
+-  autoreconfHook, readline, libiconv, icu, curl, gnuplot, gettext }:
++{ lib, stdenv, fetchFromGitHub
++, mpfr, gnuplot
++, readline
++, libxml2, curl
++, intltool, libiconv, icu, gettext
++, pkg-config, doxygen, autoreconfHook, buildPackages
++}:
  
- buildGoModule rec {
-   pname = "matrix-dendrite";
--  version = "0.8.5";
-+  version = "0.8.7";
+ stdenv.mkDerivation rec {
+   pname = "libqalculate";
+@@ -16,6 +21,7 @@ stdenv.mkDerivation rec {
  
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "dendrite";
-     rev = "v${version}";
--    sha256 = "sha256-MPWvBUI6Mqt3f5UY6lpTBwPpihW+QSNq1M3FnIff+mM=";
-+    sha256 = "sha256-grMMD85hiJ6Ka8KU0fIAcpflFyZrPEZSZxFsGls5NEI=";
-   };
+   nativeBuildInputs = [ intltool pkg-config autoreconfHook doxygen ];
+   buildInputs = [ curl gettext libiconv readline ];
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
+   propagatedBuildInputs = [ libxml2 mpfr icu ];
+   enableParallelBuilding = true;
  
--  vendorSha256 = "sha256-OXy2xuwTLPNvBnVB6wj/YRW/XMiekjTubRRPVX9bxdQ=";
-+  vendorSha256 = "sha256-yTlg1K0Pf1AmF227ca73gLDx12ea5yMamnOUksKGN4U=";
- 
-   checkInputs = [
-     postgresqlTestHook
