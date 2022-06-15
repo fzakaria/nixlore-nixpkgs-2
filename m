@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngrok: 2.3.40 -> 3.0.4
-Date: Tue, 14 Jun 2022 23:30:17 +0000
-Message-ID: <168505.merged.1655249417@nixpkgs.nixlore.dev>
-In-Reply-To: <168505@nixpkgs.nixlore.dev>
-References: <168505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pygmt: 0.6.0 -> 0.6.1
+Date: Wed, 15 Jun 2022 08:56:24 +0000
+Message-ID: <168359.r1007123040@nixpkgs.nixlore.dev>
+In-Reply-To: <168359@nixpkgs.nixlore.dev>
+References: <168359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168505
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168359#pullrequestreview-1007123040
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7251ca210593cbd2299581975128af6ef9a4e40.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
