@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vvvvvv: init at 2.3.6
-Date: Wed, 15 Jun 2022 18:40:53 +0000
-Message-ID: <176140.c1156805288@nixpkgs.nixlore.dev>
-In-Reply-To: <176140@nixpkgs.nixlore.dev>
-References: <176140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] dotnet: mark dotnet unbroken on Darwin
+Date: Wed, 15 Jun 2022 18:44:37 +0000
+Message-ID: <176277.c1156808365@nixpkgs.nixlore.dev>
+In-Reply-To: <176277@nixpkgs.nixlore.dev>
+References: <176277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176140#issuecomment-1156805288
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176277#issuecomment-1156808365
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry! I think `vvvvvv-makeandplay` would be fine.
+@ofborg build dotnet-sdk_3 dotnet-sdk_5 dotnet-sdk_6 dotnet-aspnetcore dotnet-runtime
