@@ -1,19 +1,15 @@
-From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
+From: "tusing" <tusing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: remove dependence on git
-Date: Wed, 15 Jun 2022 01:52:14 +0000
-Message-ID: <174070.c1155886947@nixpkgs.nixlore.dev>
-In-Reply-To: <174070@nixpkgs.nixlore.dev>
-References: <174070@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Package_=E2=80=98python3.9-pyopenssl-22.0.0=E2=80=99_is_mar?= =?utf-8?q?ked_as_broken,_refusing_to_evaluate?=
+Date: Wed, 15 Jun 2022 05:54:39 +0000
+Message-ID: <174457.c1156018857@nixpkgs.nixlore.dev>
+In-Reply-To: <174457@nixpkgs.nixlore.dev>
+References: <174457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174070#issuecomment-1155886947
-X-GitHub-Login: SaltyKitkat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174457#issuecomment-1156018857
+X-GitHub-Login: tusing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe its because of the change of `zlib` in nixpkgs or the `git` version in `dugite`...
-
-And maybe we can try to set the `env` to make `dugite` use the `git` in `nixpkgs`
-
-I don't know if this will cause more problems. Let's have a try!
+New to Nix - could someone help me understand how I can find the package that is causing pyOpenSSL to be installed (since I did not manually add it myself)?
