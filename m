@@ -1,68 +1,78 @@
 From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xorg-autoconf: init at 1.19.3
-Date: Wed, 15 Jun 2022 10:40:53 +0000
-Message-ID: <177746.patch.347f24aa43db@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xlogo: init at 1.0.5
+Date: Wed, 15 Jun 2022 10:40:54 +0000
+Message-ID: <177746.patch.c07011d3c01a@nixpkgs.nixlore.dev>
 In-Reply-To: <177746@nixpkgs.nixlore.dev>
 References: <177746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177746/commits/347f24aa43dbb1a43d9ce43a418d8fd13b951aa9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177746/commits/c07011d3c01acbc3a0459af6ff05c29347e604e2
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/misc/xorg-autoconf/default.nix      | 29 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/tools/misc/xorg-autoconf/default.nix
+Show a window with the X11 logo.
 
-diff --git a/pkgs/development/tools/misc/xorg-autoconf/default.nix b/pkgs/development/tools/misc/xorg-autoconf/default.nix
+Not a very useful application in itself, but helpful to test X11-related things.
+---
+ pkgs/tools/X11/xlogo/default.nix | 36 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/tools/X11/xlogo/default.nix
+
+diff --git a/pkgs/tools/X11/xlogo/default.nix b/pkgs/tools/X11/xlogo/default.nix
 new file mode 100644
-index 000000000000..34aa363550ae
+index 000000000000..c1eef3842f3f
 --- /dev/null
-+++ b/pkgs/development/tools/misc/xorg-autoconf/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/tools/X11/xlogo/default.nix
+@@ -0,0 +1,36 @@
 +{ lib
 +, stdenv
-+, autoreconfHook
 +, fetchFromGitLab
++, xorg
++, autoreconfHook
++, pkg-config
++, xorg-autoconf
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "xorg-autoconf";
-+  version = "1.19.3";
++  pname = "xlogo";
++  version = "1.0.5";
 +
 +  src = fetchFromGitLab {
 +    domain = "gitlab.freedesktop.org";
 +    group = "xorg";
-+    owner = "util";
-+    repo = "macros";
-+    rev = "util-macros-${version}";
-+    sha256 = "sha256-+yEMCjLztdY5LKTNjfhudDS0fdaOj4LKZ3YL5witFR4=";
++    owner = "app";
++    repo = "xlogo";
++    rev = "refs/tags/xlogo-${version}";
++    hash = "sha256-AyNFzRZtbCKkGacBCaGZZkLRTAGq5TrA2OXGqwoKq24=";
 +  };
 +
-+  nativeBuildInputs = [ autoreconfHook ];
++  nativeBuildInputs = [ xorg-autoconf autoreconfHook pkg-config ];
++
++  configureFlags = [ "--with-appdefaultdir=$out/share/X11/app-defaults" ];
++
++  buildInputs = [ xorg.libX11 xorg.libXext xorg.libSM xorg.libXmu xorg.libXaw xorg.libXt ];
 +
 +  meta = with lib; {
-+    description = "GNU autoconf macros shared across X.Org projects";
-+    homepage = "https://gitlab.freedesktop.org/xorg/util/macros";
++    description = "X Window System logo display demo";
++    homepage = "https://gitlab.freedesktop.org/xorg/app/xlogo";
 +    maintainers = with maintainers; [ raboof ];
-+    license = licenses.mit;
 +    platforms = platforms.unix;
++    license = licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a3f93bdfe181..675f61751d6f 100644
+index 675f61751d6f..6db53ea7faa3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22756,6 +22756,8 @@ with pkgs;
-       or (if stdenv.isDarwin then "1.18" else null); # 1.19 needs fixing on Darwin
-   }) // { inherit xlibsWrapper; } );
+@@ -4345,6 +4345,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
  
-+  xorg-autoconf = callPackage ../development/tools/misc/xorg-autoconf { };
++  xlogo = callPackage ../tools/X11/xlogo { };
 +
-   xwayland = callPackage ../servers/x11/xorg/xwayland.nix { };
+   xmlbeans = callPackage ../tools/misc/xmlbeans { };
  
-   yaws = callPackage ../servers/http/yaws {
+   xmlsort = perlPackages.XMLFilterSort;
