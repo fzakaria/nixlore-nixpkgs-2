@@ -1,44 +1,30 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosmopolitan: unstable-2022-03-22 -> unstable-2022-06-15
-Date: Wed, 15 Jun 2022 10:27:15 +0000
-Message-ID: <177744.c1156295771@nixpkgs.nixlore.dev>
-In-Reply-To: <177744@nixpkgs.nixlore.dev>
-References: <177744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lighttable: Remove
+Date: Wed, 15 Jun 2022 10:37:39 +0000
+Message-ID: <177745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177744#issuecomment-1156295771
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177745
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right now, seccomp tests fail. Probably simplest to just disable them
-
-
+Last updated in 2016, depends on deprecated gnome2 and fails to start
+without warning/error:
 
 ```
-error:test/libc/calls/seccomp_test.c:46: seccompStrictMode_evilProcess_getsKill9d() on localhost pid 91842 tid 91842
-        EXPECT_EQ(0, seccomp(SECCOMP_SET_MODE_STRICT, 0, 0))
-                need 0  (or 0 or  =
-                 got -1 (or 0xffffffffffffffff)
-        EINVAL/22/Invalid argument
-        o//test/libc/calls/seccomp_test.com @ localhost
-error:test/libc/calls/seccomp_test.c:51: EXPECT_TRUE() in seccompStrictMode_evilProcess_getsKill9d() on localhost pid 91838 tid 91838
-        WIFSIGNALED(ws)
-                need 1  (or 0x1 or '☺') 
-                 got 0  (or 0 or 
-        EUNKNOWN/0/No error information
-        /build/source/o//test/libc/calls/seccomp_test.com
-error:test/libc/calls/seccomp_test.c:52: seccompStrictMode_evilProcess_getsKill9d() on localhost pid 91838 tid 91838
-        EXPECT_EQ(SIGKILL, WTERMSIG(ws))
-                need 9  (or 0x9 or '○') =
-                 got 0  (or 0 or 
-        EUNKNOWN/0/No error information
-        o//test/libc/calls/seccomp_test.com @ localhost
-error:test/libc/calls/seccomp_test.c:62: seccompStrictMode_goodProcess_isAuthorized() on localhost pid 91843 tid 91843
-        EXPECT_EQ(0, seccomp(SECCOMP_SET_MODE_STRICT, 0, 0))
-                need 0  (or 0 or  =
-                 got -1 (or 0xffffffffffffffff)
-        EINVAL/22/Invalid argument
-        o//test/libc/calls/seccomp_test.com @ localhost
-2 / 27 tests failed
+$ lighttable ; echo $?
+0
+$ coredumpctl list -1
+TIME                           PID  UID GID SIG     COREFILE EXE                                                                                       SIZE
+Wed 2022-06-15 12:24:50 EET 501223 1000 100 SIGSEGV present  /nix/store/9kk7yx3n7a896x40ypr7w4kzya8b0mc9-lighttable-0.8.1/share/LightTable/LightTable 71.4M
+```
+
+See #39976.
+
+@matejc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177745
+base-commit: 068011475527fe8a211f2515ba4bf2b76ca74a73
