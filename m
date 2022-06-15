@@ -1,17 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.rplcd: init at 1.3.0
-Date: Wed, 15 Jun 2022 16:35:25 +0000
-Message-ID: <177521.c1156691339@nixpkgs.nixlore.dev>
-In-Reply-To: <177521@nixpkgs.nixlore.dev>
-References: <177521@nixpkgs.nixlore.dev>
+Subject: Re: NixOs: Can't connect to a WEP network: failure to add network: invalid message format
+Date: Wed, 15 Jun 2022 17:15:48 +0000
+Message-ID: <177501.c1156732191@nixpkgs.nixlore.dev>
+In-Reply-To: <177501@nixpkgs.nixlore.dev>
+References: <177501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177521#issuecomment-1156691339
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177501#issuecomment-1156732191
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ah, you are in for the dance one more time. When you get around to fixing the new merge conflict, this should be the last time.
+Oh, thanks a lot for pointing this! That's a bit strange to remove WEP, is there any reasons for that? In particular, shouldn't NixOs enable this by default? Is it to force people to update their internet Box to the secure WPA? Unless Windows is doing the same, I guess it will only cause issues to linux users.
 
-Done ;)
+Also, shall I play with overrideAttrs to set `CONFIG_WEP=y`, or is there a more modern approach?
