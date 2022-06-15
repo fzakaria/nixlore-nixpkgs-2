@@ -1,39 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] arcanist: 20220425 -> 20220517
-Date: Wed, 15 Jun 2022 22:46:06 +0000
-Message-ID: <177810.patch.e2128e7b9701@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] arcanist: use php80
+Date: Wed, 15 Jun 2022 22:46:07 +0000
+Message-ID: <177810.patch.cdbaea72b0c1@nixpkgs.nixlore.dev>
 In-Reply-To: <177810@nixpkgs.nixlore.dev>
 References: <177810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177810/commits/e2128e7b9701bff5a452ec44d77b25f4d67d8a76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177810/commits/cdbaea72b0c1f0a0485b7f5a477feea44a6a55f3
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/arcanist/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+PHP8 is still an ongoing effort.
+See https://secure.phabricator.com/T13588
 
-diff --git a/pkgs/development/tools/misc/arcanist/default.nix b/pkgs/development/tools/misc/arcanist/default.nix
-index 16c056bc3ff0..20d626c57e2f 100644
---- a/pkgs/development/tools/misc/arcanist/default.nix
-+++ b/pkgs/development/tools/misc/arcanist/default.nix
-@@ -25,13 +25,13 @@ let makeArcWrapper = toolset: ''
- in
- stdenv.mkDerivation {
-   pname = "arcanist";
--  version = "20220425";
-+  version = "20220517";
+PHP 8.1 will crash the build where 8.0 would just emit warnings
+---
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1271dded51a3..3cfa0875a4b3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1796,7 +1796,9 @@ with pkgs;
+   }) arangodb_3_3 arangodb_3_4 arangodb_3_5;
+   arangodb = arangodb_3_4;
  
-   src = fetchFromGitHub {
-     owner = "phacility";
-     repo = "arcanist";
--    rev = "da206314cf59f71334b187283e18823bddc16ddd";
--    sha256 = "sha256-6VVUjFMwPQvk22Ni1YUSgks4ZM0j1JP+71VnYKD8onM=";
-+    rev = "85c953ebe4a6fef332158fd757d97c5a58682d3a";
-+    sha256 = "sha256-h65OhXXoxL50O+Aox7cmTjej98ORsHc/XPlXcrg7BHU=";
-   };
+-  arcanist = callPackage ../development/tools/misc/arcanist { php = php81; };
++  arcanist = callPackage ../development/tools/misc/arcanist {
++    php = php80;
++  };
  
-   patches = [ ./dont-require-python3-in-path.patch ];
+   arduino = arduino-core.override { withGui = true; };
+ 
