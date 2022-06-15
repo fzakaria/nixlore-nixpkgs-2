@@ -1,42 +1,25 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virtiofsd: 1.2.0 -> 1.3.0
-Date: Wed, 15 Jun 2022 04:33:45 +0000
-Message-ID: <177712.patch.b0ff226b679b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtiofsd: 1.2.0 -> 1.3.0
+Date: Wed, 15 Jun 2022 04:37:09 +0000
+Message-ID: <177712.c1155976935@nixpkgs.nixlore.dev>
 In-Reply-To: <177712@nixpkgs.nixlore.dev>
 References: <177712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177712/commits/b0ff226b679b4f91017676dfe55f48629bef7342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177712#issuecomment-1155976935
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/misc/virtiofsd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@alyssais I noticed that both 1.2.0 and 1.3.0 is having some trouble working with qemu, but they works well with cloud-hypervisor. Is this a known issue or am I using it wrong?
+```bash
+virtiofsd --socket-path /tmp/foo.sock --shared-dir /tmp/foo
+qemu-system-x86_64 ... -chardev socket,id=char0,path=/tmp/foo.sock -device vhost-user-fs-pci,queue-size=1024,chardev=char0,tag=share
+```
+then virtiofsd bails out saying
+```
+[2022-06-15T04:32:19Z ERROR virtiofsd] Waiting for daemon failed: HandleRequest(InvalidParam)
+```
 
-diff --git a/pkgs/servers/misc/virtiofsd/default.nix b/pkgs/servers/misc/virtiofsd/default.nix
-index 0c60281b0d76..68f60792c21d 100644
---- a/pkgs/servers/misc/virtiofsd/default.nix
-+++ b/pkgs/servers/misc/virtiofsd/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "virtiofsd";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   src = fetchFromGitLab {
-     owner = "virtio-fs";
-     repo = "virtiofsd";
-     rev = "v${version}";
--    sha256 = "161z88nx2x2j4q8fbxryv7v63f9aw7wpvl6vg6x4xzllnrw6p607";
-+    sha256 = "sha256-pLlO9M2r80/t7gGpIk+b1pEuSK2g8HxamaaotOmJxXo=";
-   };
- 
--  cargoSha256 = "0ma3kaaa4bl11015gxijwzyxhixz947k8byaypmmw0dj9m1vhv77";
-+  cargoSha256 = "sha256-03LnZdtbejkrjnuwCDaeAPVJrLY+4fmt7YOJpBemaVc=";
- 
-   LIBCAPNG_LIB_PATH = "${lib.getLib libcap_ng}/lib";
-   LIBCAPNG_LINK_TYPE =
+Edit: turned out it was me using it wrong, after following the example from qemu documentations it works fine now.
