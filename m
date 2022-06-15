@@ -1,49 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.zeroconf: 0.38.6 -> 0.38.7
-Date: Wed, 15 Jun 2022 08:07:00 +0000
-Message-ID: <177728.patch.7a2896459ab6@nixpkgs.nixlore.dev>
-In-Reply-To: <177728@nixpkgs.nixlore.dev>
-References: <177728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kstars: 3.5.8 -> 3.5.9
+Date: Wed, 15 Jun 2022 08:09:03 +0000
+Message-ID: <177729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177728/commits/7a2896459ab63c77af7ff7e7faa27235031e865a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177729
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zeroconf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
+Release Notes: https://knro.blogspot.com/2022/05/kstars-v359-released.html
 
-diff --git a/pkgs/development/python-modules/zeroconf/default.nix b/pkgs/development/python-modules/zeroconf/default.nix
-index 5fa96494cc16..7c87b09c3bf4 100644
---- a/pkgs/development/python-modules/zeroconf/default.nix
-+++ b/pkgs/development/python-modules/zeroconf/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "zeroconf";
--  version = "0.38.6";
-+  version = "0.38.7";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "jstasiak";
-     repo = "python-zeroconf";
-     rev = version;
--    hash = "sha256-P5yAXh/5J5/giOZTOuk9ay3PF8MNxPOJgtoWeX7xxFk=";
-+    hash = "sha256-Q/rrN7xzbehwMa3yFVP5F9ztUcJCDsfBIGf0b/GPzLM=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-     "test_launch_and_close_v4_v6"
-     "test_launch_and_close_v6_only"
-     "test_integration_with_listener_ipv6"
--    # Starting with 0.38.6: AssertionError: assert [('add', '_ht..._tcp.local.')]
-+    # Starting with 0.38.7: AssertionError: assert [('add', '_ht..._tcp.local.')]
-     "test_service_browser_expire_callbacks"
-   ] ++ lib.optionals stdenv.isDarwin [
-     "test_lots_of_names"
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177729
+base-commit: 69443b19b8aa329b7f415e2ed6254c1c916254f3
