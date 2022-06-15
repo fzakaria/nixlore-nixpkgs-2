@@ -1,31 +1,43 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "mickours" <mickours@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/modules: add `attrArgName`
-Date: Wed, 15 Jun 2022 12:13:27 +0000
-Message-ID: <177576.c1156394683@nixpkgs.nixlore.dev>
-In-Reply-To: <177576@nixpkgs.nixlore.dev>
-References: <177576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nextcloud: fix missing comma in config
+Date: Wed, 15 Jun 2022 12:25:22 +0000
+Message-ID: <177754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177576#issuecomment-1156394683
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177754
+X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The fact that a duplicate definition error occurs is an implementation detail, so it shouldn't have a user-facing fix.
+###### Description of changes
 
-I think I framed this solution wrong. The root of the problem is that it's currently impossible to differentiate the `name` arguments that are set at two different levels when `type = moduleType` or `type = (extendModules f).type`.
-Modules defined in such options are merged with their parent module, causing a _correct_ message about the duplicate `name` argument.
+Fix the module config that breaks because of a missing comma
 
-This PR isn't so much about solving the error message, as it is about being able to differentiate those names and use both their values in the resulting nested submodules.
+###### Things done
 
-> However, the capability of being able to specify the attribute name for "name" seems useful in itself.
-> In fact, this is very similar to this PR and relates to that discussion: [#97378 (comment)](https://github.com/NixOS/nixpkgs/pull/97378#issuecomment-832355903)
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I agree. Renaming or qualifying the `name` always felt like fighting the module system, while using multiple names is a perfectly valid thing to do.
+Related to https://github.com/NixOS/nixpkgs/issues/177683
 
-I did think about your `nameStack` solution when I encountered the problem, and I saw the following challenges:
-
- - The `nameStack` value would have to correspond to the innermost set of modules in case of `extendModules`/`moduleType`. Otherwise, some names will be lost. This can not be achieved with a regular type, unless we use some sort of counter to set priorities. A special `specialArgs` might be an easier solution, but no less ugly imo.
- - Having a `extendModules` always cause the `nameStack` parameter to be overridden breaks the unwritten rule that an option with `type = moduleType` and no definitions is a clone of its parent module (modulo `prefix`).
- - Reconstructing the names from `nameStack` is finicky, having to track the order in which names were set, and through which options, so the correct number of pops can be determined.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177754
+base-commit: 706a2a6ecde4157fc10f62407b0666edcf12c311
