@@ -1,36 +1,24 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.60.0 -> 1.61.0
-Date: Wed, 15 Jun 2022 05:06:19 +0000
-Message-ID: <177714.patch.402807041adc@nixpkgs.nixlore.dev>
-In-Reply-To: <177714@nixpkgs.nixlore.dev>
-References: <177714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] setup.sh: verify that `find` is from findutils
+Date: Wed, 15 Jun 2022 05:09:38 +0000
+Message-ID: <177693.rc897540277@nixpkgs.nixlore.dev>
+In-Reply-To: <177693.patch.3bee12d2d2e5@nixpkgs.nixlore.dev>
+References: <177693@nixpkgs.nixlore.dev> <177693.patch.3bee12d2d2e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177714/commits/402807041adc40950854a38ee6a850f5812ee7ad
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177693#discussion_r897540277
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -1022,6 +1022,15 @@ configurePhase() {
+>              fixLibtool "$i"
+>          done
+>  
+> +        # Make sure `find` is the full `find` from findutils, rather
+> +        # than from busybox or some other implementation.  This is
+> +        # analogous to `shellcheck shell=bash` at the top of this
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 7a0297757bae..0cc0a570118a 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -11,11 +11,11 @@ in
- with python3.pkgs;
- buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.60.0";
-+  version = "1.61.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-sR+DZhpAkPpurPs6jSBVphYp12z8qulcQSl3ngcCrcs=";
-+    sha256 = "sha256-tEYvbR7uQe7WLtkYt0xXFGLu8w4q8bhf9HqDbGXF+T8=";
-   };
- 
-   buildInputs = [ openssl ];
+shellcheck is a tool to verify if shell scripts are valid, it's unrelated to checking if the correct shell is used.
