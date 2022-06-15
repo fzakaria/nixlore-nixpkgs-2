@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.rpi-gpio2: init at 0.3.0a3
-Date: Wed, 15 Jun 2022 05:45:42 +0000
-Message-ID: <177524.c1156014032@nixpkgs.nixlore.dev>
-In-Reply-To: <177524@nixpkgs.nixlore.dev>
-References: <177524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kde-frameworks: 5.94 -> 5.95
+Date: Wed, 15 Jun 2022 06:53:15 +0000
+Message-ID: <177475.merged.1655275995@nixpkgs.nixlore.dev>
+In-Reply-To: <177475@nixpkgs.nixlore.dev>
+References: <177475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177524#issuecomment-1156014032
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177475
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada Thank you for checking, should be fixed now :)
+Merged into master as e1de560f7ae93979ab3a19377ebb48c6ba166fc4.
