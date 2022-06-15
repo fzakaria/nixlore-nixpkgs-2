@@ -1,28 +1,26 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pytorch: add pybind11 to buildInputs
-Date: Wed, 15 Jun 2022 22:08:03 +0000
-Message-ID: <175962.c1157000469@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jun 2022 22:26:23 +0000
+Message-ID: <175962.c1157011755@nixpkgs.nixlore.dev>
 In-Reply-To: <175962@nixpkgs.nixlore.dev>
 References: <175962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175962#issuecomment-1157000469
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175962#issuecomment-1157011755
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the pymc failures are not related
-
+Yeah, those seem to be caused by
 ```
-https://github.com/NixOS/nixpkgs/pull/175962
-
-8 packages marked as broken and skipped:
-python310Packages.pytorch-metric-learning python310Packages.pywick python310Packages.shap python310Packages.skorch python39Packages.pytorch-metric-learning python39Packages.pywick python39Packages.shap python39Packages.skorch
-
-2 packages failed to build:
-python310Packages.pymc python39Packages.pymc
-
-62 packages built:
-openai python310Packages.arviz python310Packages.boxx python310Packages.bpycv python310Packages.ffcv python310Packages.functorch python310Packages.ignite python310Packages.openai python310Packages.pyro-ppl python310Packages.pytorch python310Packages.pytorch-lightning python310Packages.pytorch-pfn-extras python310Packages.pytorchWithCuda python310Packages.qiskit python310Packages.qiskit-machine-learning python310Packages.rising python310Packages.slicer python310Packages.spacy python310Packages.spacy-loggers python310Packages.spacy-transformers python310Packages.stanza python310Packages.tensorboardx python310Packages.test-tube python310Packages.textacy python310Packages.torch-tb-profiler python310Packages.torchgpipe python310Packages.torchinfo python310Packages.torchmetrics python310Packages.torchvision python310Packages.wandb python310Packages.zcs python39Packages.arviz python39Packages.boxx python39Packages.bpycv python39Packages.dalle-mini python39Packages.elegy python39Packages.ffcv python39Packages.functorch python39Packages.ignite python39Packages.pyro-ppl python39Packages.pytorch python39Packages.pytorch-lightning python39Packages.pytorch-pfn-extras python39Packages.pytorchWithCuda python39Packages.qiskit python39Packages.qiskit-machine-learning python39Packages.rising python39Packages.slicer python39Packages.spacy python39Packages.spacy-loggers python39Packages.spacy-transformers python39Packages.stanza python39Packages.tensorboardx python39Packages.test-tube python39Packages.textacy python39Packages.torch-tb-profiler python39Packages.torchgpipe python39Packages.torchinfo python39Packages.torchmetrics python39Packages.torchvision python39Packages.wandb python39Packages.zcs
+error: hash mismatch in fixed-output derivation '/nix/store/m604ai7h3qn0f973drm3bjkpl0d1122k-source.drv':
+         specified: sha256-NJxklOpIbSbi/SB/rafBNllpnNb1yWLVpyB2f/U0i78=
+            got:    sha256-vIDyqYj9HuH5gVcc6KPkB2NNTAggiPHyAR2fCXOQzsE=
+error: 1 dependencies of derivation '/nix/store/whd26jmzyy9pp21pf2ar0zm89v068f9g-python3.10-aesara-2.7.2.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/ix2a43rb86bqpmmy3wvx2kf12lgj72fx-python3.9-aesara-2.7.2.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/h0cmjf5ai4xjicw65injlf9aa62zibpz-python3.10-aeppl-0.0.31.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/7n45ig3jsyh57l09zdrd2y4scigh80p6-python3.9-aeppl-0.0.31.drv' failed to build
+error: 2 dependencies of derivation '/nix/store/241ym0x696c5djb6g32j5w3ss2d0i369-python3.10-pymc-4.0.0.drv' failed to build
+error: 2 dependencies of derivation '/nix/store/mghlxad1xcwli8jjpk16i5al351r39gl-python3.9-pymc-4.0.0.drv' failed to build
 ```
