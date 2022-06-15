@@ -1,44 +1,39 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [22.05] hydrus: 483-> 488d
-Date: Wed, 15 Jun 2022 14:28:03 +0000
-Message-ID: <177770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hydrus: 483-> 488d
+Date: Wed, 15 Jun 2022 14:28:04 +0000
+Message-ID: <177770.patch.44695a78767c@nixpkgs.nixlore.dev>
+In-Reply-To: <177770@nixpkgs.nixlore.dev>
+References: <177770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177770/commits/44695a78767c3eb7a2a383e2e01d98a191f49c08
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Weekly update of hydrus,
-Backported due to hydrus not supporting big leaps of upgrades and to maintain api compatability with the Public Tag Repository
-
-I'm surprised the version was this old in stable
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177770
-base-commit: 8b538fcb329a7bc3d153962f17c509ee49166973
+ pkgs/applications/graphics/hydrus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/hydrus/default.nix b/pkgs/applications/graphics/hydrus/default.nix
+index 39eefb003452..dcebff3fcf3a 100644
+--- a/pkgs/applications/graphics/hydrus/default.nix
++++ b/pkgs/applications/graphics/hydrus/default.nix
+@@ -10,14 +10,14 @@
+ 
+ python3Packages.buildPythonPackage rec {
+   pname = "hydrus";
+-  version = "483";
++  version = "488d";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "hydrusnetwork";
+     repo = "hydrus";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-UU3XQ0NC/apJ0S/uDDNG+8DOD+sRyX98yMcjtL2Htig=";
++    sha256 = "sha256-FWiopOf+eabiWAfjQW83V7I/e5lOLUVW3djoQePHPRs=";
+   };
+ 
+   nativeBuildInputs = [
