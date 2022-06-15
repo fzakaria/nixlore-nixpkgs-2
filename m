@@ -1,17 +1,27 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt/KDE applications segfault on start due to stale qmlcache
-Date: Wed, 15 Jun 2022 06:58:45 +0000
-Message-ID: <177720.c1156063398@nixpkgs.nixlore.dev>
-In-Reply-To: <177720@nixpkgs.nixlore.dev>
-References: <177720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-sh: init at unstable-2022-05-19
+Date: Wed, 15 Jun 2022 06:58:46 +0000
+Message-ID: <177673.rc897604029@nixpkgs.nixlore.dev>
+In-Reply-To: <177673.rc897351555@nixpkgs.nixlore.dev>
+References: <177673@nixpkgs.nixlore.dev> <177673.rc897351555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177720#issuecomment-1156063398
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177673#discussion_r897604029
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this might be a valid fix? https://github.com/mozilla-mobile/mozilla-vpn-client/issues/2487#issuecomment-999784529
+> diff --git a/pkgs/tools/networking/discord-sh/default.nix b/pkgs/tools/networking/discord-sh/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  runtimeInputs = [
+> +    curl
+> +    jq
+> +    coreutils
+> +  ];
 
-It seems to have issues on macOS and Windows but they should not be a problem for NixOS
+Technically, but this is still an impurity that is dependent on the consumer's $PATH, which we are bypassing here. The way it is now, with `coreutils` specified means that even if the user has screwed with their $PATH, this script will continue to work. It's better to specify it like this. I also did it here github.com/NixOS/nixpkgs/pull/172373.
