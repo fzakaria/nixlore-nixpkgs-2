@@ -1,85 +1,100 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python310Packages.celery-redbeat: init at 2.0.0
-Date: Wed, 15 Jun 2022 09:06:27 +0000
-Message-ID: <177735.patch.4da34be5f4dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python310Packages.django-health-check: init at 3.16.5
+Date: Wed, 15 Jun 2022 09:06:28 +0000
+Message-ID: <177735.patch.970fd4de3c0b@nixpkgs.nixlore.dev>
 In-Reply-To: <177735@nixpkgs.nixlore.dev>
 References: <177735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177735/commits/4da34be5f4dde273998770625cac7d7a63b1991c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177735/commits/970fd4de3c0bbd95c78caab91ca387954e247049
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/celery-redbeat/default.nix | 46 +++++++++++++++++++
+ .../django-health-check/default.nix           | 61 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/celery-redbeat/default.nix
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-health-check/default.nix
 
-diff --git a/pkgs/development/python-modules/celery-redbeat/default.nix b/pkgs/development/python-modules/celery-redbeat/default.nix
+diff --git a/pkgs/development/python-modules/django-health-check/default.nix b/pkgs/development/python-modules/django-health-check/default.nix
 new file mode 100644
-index 000000000000..a1be0b95826d
+index 000000000000..6f38ae77e16a
 --- /dev/null
-+++ b/pkgs/development/python-modules/celery-redbeat/default.nix
-@@ -0,0 +1,46 @@
-+{ stdenv
-+, lib
-+, buildPythonPackage
++++ b/pkgs/development/python-modules/django-health-check/default.nix
+@@ -0,0 +1,61 @@
++{ lib
 +, fetchFromGitHub
-+, python-dateutil
-+, celery
++, buildPythonPackage
++, sphinx
++, setuptools-scm
++, django
 +, redis
-+, tenacity
++, celery
++, pytest-django
 +, pytestCheckHook
-+, fakeredis
 +, mock
-+}:
++, gitMinimal }:
 +
 +buildPythonPackage rec {
-+  pname = "celery-redbeat";
-+  version = "2.0.0";
++  pname = "django-health-check";
++  version = "3.16.5";
 +
 +  src = fetchFromGitHub {
-+    owner = "sibson";
-+    repo = "redbeat";
-+    rev = "v${version}";
-+    hash = "sha256-pu4umhfNFZ30bQu5PcT2LYN4WGzFj4p4/qHm3pVIV+c=";
++    owner = "KristianOellegaard";
++    repo = pname;
++    rev = version;
++    hash = "sha256-Jfzi+o4ja2sNCSPfX9eRq3WGid1gcfehhayAD1L4f2U=";
++    leaveDotGit = true;
 +  };
 +
-+  propagatedBuildInputs = [
-+    python-dateutil
-+    celery
-+    redis
-+    tenacity
++  buildInputs = [
++    sphinx
++    django
++  ];
++
++  nativeBuildInputs = [
++    setuptools-scm
++    gitMinimal
 +  ];
 +
 +  checkInputs = [
++    pytest-django
 +    pytestCheckHook
-+    fakeredis
 +    mock
++    celery
++    redis
 +  ];
 +
-+  pythonImportsCheck = [ "redbeat" ];
++  postPatch = ''
++    # We don't want to generate coverage
++    substituteInPlace setup.cfg \
++      --replace "pytest-runner" "" \
++      --replace "--cov=health_check" "" \
++      --replace "--cov-report=term" "" \
++      --replace "--cov-report=xml" ""
++  '';
++
++  pythonImportsCheck = [ "health_check" ];
 +
 +  meta = with lib; {
-+    description = "Database-backed Periodic Tasks";
-+    homepage = "https://github.com/celery/django-celery-beat";
-+    license = licenses.bsd3;
++    description = "Pluggable app that runs a full check on the deployment";
++    homepage = "https://github.com/KristianOellegaard/django-health-check";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ onny ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5aa7a2e9c338..df23974029ee 100644
+index df23974029ee..96b390a83b72 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1564,6 +1564,8 @@ in {
+@@ -2386,6 +2386,8 @@ in {
  
-   celery = callPackage ../development/python-modules/celery { };
+   django-haystack = callPackage ../development/python-modules/django-haystack { };
  
-+  celery-redbeat = callPackage ../development/python-modules/celery-redbeat { };
++  django-health-check = callPackage ../development/python-modules/django-health-check { };
 +
-   cement = callPackage ../development/python-modules/cement { };
+   django_hijack_admin = callPackage ../development/python-modules/django-hijack-admin { };
  
-   censys = callPackage ../development/python-modules/censys { };
+   django_hijack = callPackage ../development/python-modules/django-hijack { };
