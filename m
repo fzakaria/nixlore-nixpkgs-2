@@ -1,19 +1,20 @@
-From: "alesya-h" <alesya-h@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtm: 0.6.0 -> 0.7.6
-Date: Wed, 15 Jun 2022 23:27:08 +0000
-Message-ID: <177695.r1008316224@nixpkgs.nixlore.dev>
-In-Reply-To: <177695@nixpkgs.nixlore.dev>
-References: <177695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] podman: 4.1.0 -> 4.1.1
+Date: Wed, 15 Jun 2022 23:28:04 +0000
+Message-ID: <177814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177695#pullrequestreview-1008316224
-X-GitHub-Login: alesya-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177814
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.05`, triggered by a label in #177800.
 
-👍
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: alesya-h <alesya-h@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177814
+base-commit: 8b3c33e3202f6649774f7d3f94d092b5897d2155
