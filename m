@@ -1,40 +1,85 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python310Packages.pre-commit-hooks: 4.2.0 -> 4.3.0
-Date: Wed, 15 Jun 2022 14:20:13 +0000
-Message-ID: <177765.patch.1c8f27c9339d@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] ibus-with-plugins: switch to buildEnv
+Date: Wed, 15 Jun 2022 14:20:14 +0000
+Message-ID: <177765.patch.987ab3eff1cc@nixpkgs.nixlore.dev>
 In-Reply-To: <177765@nixpkgs.nixlore.dev>
 References: <177765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177765/commits/1c8f27c9339db47a88b8efbf9e542ae5f179933b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177765/commits/987ab3eff1cc8b60edb521ed212ac3eacf15d10d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+No need to call lndir manually.
 ---
- pkgs/development/python-modules/pre-commit-hooks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/inputmethods/ibus/wrapper.nix | 50 ++++++++++++++----------
+ 1 file changed, 29 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pre-commit-hooks/default.nix b/pkgs/development/python-modules/pre-commit-hooks/default.nix
-index db598b368c5b..acf827903774 100644
---- a/pkgs/development/python-modules/pre-commit-hooks/default.nix
-+++ b/pkgs/development/python-modules/pre-commit-hooks/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/tools/inputmethods/ibus/wrapper.nix b/pkgs/tools/inputmethods/ibus/wrapper.nix
+index 93078325a0d2..d05fdfd5bd7d 100644
+--- a/pkgs/tools/inputmethods/ibus/wrapper.nix
++++ b/pkgs/tools/inputmethods/ibus/wrapper.nix
+@@ -1,26 +1,33 @@
+-{ lib, runCommand, makeWrapper, lndir
+-, dconf, hicolor-icon-theme, ibus, librsvg, plugins ? []
++{ lib
++, buildEnv
++, makeWrapper
++, dconf
++, hicolor-icon-theme
++, ibus
++, librsvg
++, plugins ? [ ]
+ }:
  
- buildPythonPackage rec {
-   pname = "pre-commit-hooks";
--  version = "4.2.0";
-+  version = "4.3.0";
-   format = "setuptools";
+-let
++buildEnv {
+   name = "ibus-with-plugins-" + lib.getVersion ibus;
+-  env = {
+-    buildInputs = [ ibus ] ++ plugins;
+-    nativeBuildInputs = [ lndir makeWrapper ];
+-    propagatedUserEnvPackages = [ hicolor-icon-theme ];
+-    paths = [ ibus ] ++ plugins;
+-    inherit (ibus) meta;
+-  };
+-  command = ''
+-    for dir in bin etc lib libexec share; do
+-        mkdir -p "$out/$dir"
+-        for pkg in $paths; do
+-            if [ -d "$pkg/$dir" ]; then
+-                lndir -silent "$pkg/$dir" "$out/$dir"
+-            fi
+-        done
+-    done
  
-   disabled = pythonOlder "3.6";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "pre-commit";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-jSu4LutEgpeAbCgSHgk6VXQKLZo00T3TrQVZxsNU1co=";
-+    sha256 = "sha256-qdsSM+7ScSfxhmLAqwi1iraGHrhb5NBee/j+TKr2WUA=";
-   };
- 
-   propagatedBuildInputs = [
++  paths = [ ibus ] ++ plugins;
++
++  pathsToLink = [
++    "/bin"
++    "/etc"
++    "/lib"
++    "/libexec"
++    "/share"
++  ];
++
++  nativeBuildInputs = [
++    makeWrapper
++  ];
++
++  buildInputs = [ ibus ] ++ plugins;
++
++  postBuild = ''
+     for prog in ibus; do
+         wrapProgram "$out/bin/$prog" \
+           --set GDK_PIXBUF_MODULE_FILE ${librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache \
+@@ -60,5 +67,6 @@ let
+           --add-flags "--cache=refresh"
+     done
+   '';
+-in
+-  runCommand name env command
++
++  inherit (ibus) meta;
++}
