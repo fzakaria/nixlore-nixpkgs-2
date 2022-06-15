@@ -1,41 +1,168 @@
-From: "tljuniper" <tljuniper@users.noreply.github.com>
+From: "tljuniper" <48209000+tljuniper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] doc/languages-frameworks: Fix typos
-Date: Wed, 15 Jun 2022 08:41:03 +0000
-Message-ID: <177732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] doc/languages-frameworks: typos
+Date: Wed, 15 Jun 2022 08:41:04 +0000
+Message-ID: <177732.patch.ddb0914a7d2f@nixpkgs.nixlore.dev>
+In-Reply-To: <177732@nixpkgs.nixlore.dev>
+References: <177732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177732/commits/ddb0914a7d2f438c3e12804edc407368be144fc7
 X-GitHub-Login: tljuniper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fix some small typos in the python language docs and add a note on now in the test-driver, `skipTypeCheck = true` is currently needed for `extraPythonPackages` to work.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177732
-base-commit: f0db300ceb72f40dd48e0687f985dfd9040ad9f7
+ doc/languages-frameworks/python.section.md | 43 ++++++++++++----------
+ 1 file changed, 24 insertions(+), 19 deletions(-)
+
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 09e177c7a482..7df8464917cf 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -602,10 +602,10 @@ been removed, in this case, it's recommended to use `pytestCheckHook`.
+ #### Using pytestCheckHook {#using-pytestcheckhook}
+ 
+ `pytestCheckHook` is a convenient hook which will substitute the setuptools
+-`test` command for a checkPhase which runs `pytest`. This is also beneficial
++`test` command for a `checkPhase` which runs `pytest`. This is also beneficial
+ when a package may need many items disabled to run the test suite.
+ 
+-Using the example above, the analagous pytestCheckHook usage would be:
++Using the example above, the analagous `pytestCheckHook` usage would be:
+ 
+ ```
+   checkInputs = [ pytestCheckHook ];
+@@ -624,7 +624,7 @@ Using the example above, the analagous pytestCheckHook usage would be:
+   ];
+ ```
+ 
+-This is expecially useful when tests need to be conditionallydisabled,
++This is expecially useful when tests need to be conditionally disabled,
+ for example:
+ 
+ ```
+@@ -640,31 +640,35 @@ for example:
+     "socket"
+   ];
+ ```
+-Trying to concatenate the related strings to disable tests in a regular checkPhase
+-would be much harder to read. This also enables us to comment on why specific tests
+-are disabled.
++
++Trying to concatenate the related strings to disable tests in a regular
++`checkPhase` would be much harder to read. This also enables us to comment on
++why specific tests are disabled.
+ 
+ #### Using pythonImportsCheck {#using-pythonimportscheck}
+ 
+-Although unit tests are highly prefered to validate correctness of a package, not
+-all packages have test suites that can be ran easily, and some have none at all.
++Although unit tests are highly preferred to validate correctness of a package, not
++all packages have test suites that can be run easily, and some have none at all.
+ To help ensure the package still works, `pythonImportsCheck` can attempt to import
+ the listed modules.
+ 
+ ```
+   pythonImportsCheck = [ "requests" "urllib" ];
+ ```
++
+ roughly translates to:
++
+ ```
+   postCheck = ''
+     PYTHONPATH=$out/${python.sitePackages}:$PYTHONPATH
+     python -c "import requests; import urllib"
+   '';
+ ```
+-However, this is done in it's own phase, and not dependent on whether `doCheck = true;`
++
++However, this is done in its own phase, and not dependent on whether `doCheck = true;`.
+ 
+ This can also be useful in verifying that the package doesn't assume commonly
+-present packages (e.g. `setuptools`)
++present packages (e.g. `setuptools`).
+ 
+ #### Using pythonRelaxDepsHook {#using-pythonrelaxdepshook}
+ 
+@@ -719,7 +723,7 @@ pkg3
+ ```
+ 
+ In general you should always use `pythonRelaxDeps`, because `pythonRemoveDeps`
+-will convert build errors in runtime errors. However `pythonRemoveDeps` may
++will convert build errors into runtime errors. However `pythonRemoveDeps` may
+ still be useful in exceptional cases, and also to remove dependencies wrongly
+ declared by upstream (for example, declaring `black` as a runtime dependency
+ instead of a dev dependency).
+@@ -738,14 +742,14 @@ creates a special link to the project code. That way, you can run updated code
+ without having to reinstall after each and every change you make. Development
+ mode is also available. Let's see how you can use it.
+ 
+-In the previous Nix expression the source was fetched from an url. We can also
++In the previous Nix expression the source was fetched from a url. We can also
+ refer to a local source instead using `src = ./path/to/source/tree;`
+ 
+ If we create a `shell.nix` file which calls `buildPythonPackage`, and if `src`
+ is a local source, and if the local source has a `setup.py`, then development
+ mode is activated.
+ 
+-In the following example we create a simple environment that has a Python 3.9
++In the following example, we create a simple environment that has a Python 3.9
+ version of our package in it, as well as its dependencies and other packages we
+ like to have in the environment, all specified with `propagatedBuildInputs`.
+ Indeed, we can just add any package we like to have in our environment to
+@@ -862,7 +866,7 @@ Each interpreter has the following attributes:
+ 
+ ### Optimizations {#optimizations}
+ 
+-The Python interpreters are by default not build with optimizations enabled, because
++The Python interpreters are by default not built with optimizations enabled, because
+ the builds are in that case not reproducible. To enable optimizations, override the
+ interpreter of interest, e.g using
+ 
+@@ -913,7 +917,7 @@ and the aliases
+ #### `buildPythonPackage` function {#buildpythonpackage-function}
+ 
+ The `buildPythonPackage` function is implemented in
+-`pkgs/development/interpreters/python/mk-python-derivation`
++`pkgs/development/interpreters/python/mk-python-derivation.nix`
+ using setup hooks.
+ 
+ The following is an example:
+@@ -954,7 +958,7 @@ The `buildPythonPackage` mainly does four things:
+ * In the `postFixup` phase, the `wrapPythonPrograms` bash function is called to
+   wrap all programs in the `$out/bin/*` directory to include `$PATH`
+   environment variable and add dependent libraries to script's `sys.path`.
+-* In the `installCheck` phase, `${python.interpreter} setup.py test` is ran.
++* In the `installCheck` phase, `${python.interpreter} setup.py test` is run.
+ 
+ By default tests are run because `doCheck = true`. Test dependencies, like
+ e.g. the test runner, should be added to `checkInputs`.
+@@ -969,7 +973,7 @@ following are specific to `buildPythonPackage`:
+ 
+ * `catchConflicts ? true`: If `true`, abort package build if a package name
+   appears more than once in dependency tree. Default is `true`.
+-* `disabled` ? false: If `true`, package is not built for the particular Python
++* `disabled ? false`: If `true`, package is not built for the particular Python
+   interpreter version.
+ * `dontWrapPythonPrograms ? false`: Skip wrapping of Python programs.
+ * `permitUserSite ? false`: Skip setting the `PYTHONNOUSERSITE` environment
+@@ -1421,7 +1425,8 @@ in newpkgs.inkscape
+ 
+ ### `python setup.py bdist_wheel` cannot create .whl {#python-setup.py-bdist_wheel-cannot-create-.whl}
+ 
+-Executing `python setup.py bdist_wheel` in a `nix-shell `fails with
++Executing `python setup.py bdist_wheel` in a `nix-shell`fails with
++
+ ```
+ ValueError: ZIP does not support timestamps before 1980
+ ```
+@@ -1513,7 +1518,7 @@ in pkgs.mkShell rec {
+     # the environment.
+     pythonPackages.python
+ 
+-    # This execute some shell code to initialize a venv in $venvDir before
++    # This executes some shell code to initialize a venv in $venvDir before
+     # dropping into the shell
+     pythonPackages.venvShellHook
+ 
