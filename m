@@ -1,15 +1,15 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Allowing NixOS VM's to be run on macOS
-Date: Tue, 14 Jun 2022 21:23:17 +0000
-Message-ID: <108984.c1155725462@nixpkgs.nixlore.dev>
-In-Reply-To: <108984@nixpkgs.nixlore.dev>
-References: <108984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: add option `--use-remote-sudo-activate`
+Date: Wed, 15 Jun 2022 08:24:51 +0000
+Message-ID: <109046.c1156155505@nixpkgs.nixlore.dev>
+In-Reply-To: <109046@nixpkgs.nixlore.dev>
+References: <109046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108984#issuecomment-1155725462
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109046#issuecomment-1156155505
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ElvishJerricco I've fixed the hash and rebased the branch on the current master. Please check again, don't forget to update flake inputs.
+I think the old option needs to be changed to this. As mentioned, the old behavior is insecure, so that is enough reason to change it's behavior.
