@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-22.05] libusb1: 1.0.25 -> 1.0.26
-Date: Wed, 15 Jun 2022 18:41:29 +0000
-Message-ID: <177097.merged.1655318489@nixpkgs.nixlore.dev>
-In-Reply-To: <177097@nixpkgs.nixlore.dev>
-References: <177097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 67.0.0 -> 68.0.0
+Date: Wed, 15 Jun 2022 18:56:03 +0000
+Message-ID: <177299.merged.1655319363@nixpkgs.nixlore.dev>
+In-Reply-To: <177299@nixpkgs.nixlore.dev>
+References: <177299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177097
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177299
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-22.05 as c13277c2aafce50d12242a81f02151a25a97d929.
+Merged into master as 4019eadd581eeb60b5c7460446cdfe10325baf15.
