@@ -1,39 +1,47 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/doc: mention nix-channel --update after changing a channel
-Date: Wed, 15 Jun 2022 11:58:34 +0000
-Message-ID: <177753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/doc: mention nix-channel --update after changing a channel
+Date: Wed, 15 Jun 2022 11:58:35 +0000
+Message-ID: <177753.patch.81eb2f96101b@nixpkgs.nixlore.dev>
+In-Reply-To: <177753@nixpkgs.nixlore.dev>
+References: <177753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177753/commits/81eb2f96101b54d59eaa7f17a576491634b1cfb2
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177753
-base-commit: 8f8db59c0ef1b600234207c4e77d9fd0e8560fcc
+ nixos/doc/manual/from_md/installation/upgrading.chapter.xml | 4 ++++
+ nixos/doc/manual/installation/upgrading.chapter.md          | 2 ++
+ 2 files changed, 6 insertions(+)
+
+diff --git a/nixos/doc/manual/from_md/installation/upgrading.chapter.xml b/nixos/doc/manual/from_md/installation/upgrading.chapter.xml
+index 11fe1d317ccd..8cd233e8dac2 100644
+--- a/nixos/doc/manual/from_md/installation/upgrading.chapter.xml
++++ b/nixos/doc/manual/from_md/installation/upgrading.chapter.xml
+@@ -94,6 +94,10 @@ nixos https://nixos.org/channels/nixos-unstable
+   <programlisting>
+ # nix-channel --add https://nixos.org/channels/nixos-unstable nixos
+ </programlisting>
++  <para>
++    After you have changed a channel, run
++    <literal>nix-channel --update</literal> to download it.
++  </para>
+   <para>
+     You can then upgrade NixOS to the latest version in your chosen
+     channel by running
+diff --git a/nixos/doc/manual/installation/upgrading.chapter.md b/nixos/doc/manual/installation/upgrading.chapter.md
+index 2644979bc9db..02a5c27dc00b 100644
+--- a/nixos/doc/manual/installation/upgrading.chapter.md
++++ b/nixos/doc/manual/installation/upgrading.chapter.md
+@@ -72,6 +72,8 @@ And if you want to live on the bleeding edge:
+ # nix-channel --add https://nixos.org/channels/nixos-unstable nixos
+ ```
+ 
++After you have changed a channel, run `nix-channel --update` to download it.
++
+ You can then upgrade NixOS to the latest version in your chosen channel
+ by running
+ 
