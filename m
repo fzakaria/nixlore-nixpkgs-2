@@ -1,43 +1,49 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "RRvW" <RRvW@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Pantheon 7 updates 2022-06-14
-Date: Wed, 15 Jun 2022 10:53:44 +0000
-Message-ID: <177710.c1156320249@nixpkgs.nixlore.dev>
-In-Reply-To: <177710@nixpkgs.nixlore.dev>
-References: <177710@nixpkgs.nixlore.dev>
+Subject: ghdl-llvm fails to build due to LLVM update
+Date: Wed, 15 Jun 2022 10:54:10 +0000
+Message-ID: <177748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177710#issuecomment-1156320249
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177748
+X-GitHub-Login: RRvW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 177710` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build ghdl-llvm on unstable or 22.05: `NIX_PATH=nixpkgs=channel:nixpkgs-unstable nix-build '<nixpkgs>' -A ghdl-llvm`
+2. Failure in configurePhase
 
-  25 packages built:
+### Build log
+```
+configuring
+configure flags: --prefix=/nix/store/rnpf4d7alf10x76b9bwsr11a3l3sbh26-ghdl-llvm-1.0.0 --enable-synth --with-llvm-config=/nix/store/hiaiw25qdb0sn3sj453885hqxhh0c4ql-llvm-11.1.0-dev/bin/llvm-config
+Use full IEEE library
+Build machine is: x86_64-unknown-linux-gnu
+Unhandled version llvm 11.1.0
+```
+### Additional context
+The current GHDL version in nixpkgs is 1.0.0, which handles LLVM upto version 11.0, but not 11.1. After 21.11, LLVM version 11.1 is the default, so the configure script fails. It can be solved by either:
+ - Updating GHDL to 2.0
+ - Using LLVM 11.0 or lower as build input
 
-- pantheon-tweaks
-- pantheon.elementary-greeter
-- pantheon.elementary-tasks
-- pantheon.switchboard
-- pantheon.switchboard-plug-a11y
-- pantheon.switchboard-plug-about
-- pantheon.switchboard-plug-applications
-- pantheon.switchboard-plug-bluetooth
-- pantheon.switchboard-plug-datetime
-- pantheon.switchboard-plug-display
-- pantheon.switchboard-plug-keyboard
-- pantheon.switchboard-plug-mouse-touchpad
-- pantheon.switchboard-plug-network
-- pantheon.switchboard-plug-notifications
-- pantheon.switchboard-plug-onlineaccounts
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-printers
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-plug-sharing
-- pantheon.switchboard-plug-sound
-- pantheon.switchboard-plug-wacom
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-with-indicators
+### Notify maintainers
+@Lucus16 @thoughtpolice
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.17.3, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(rijk): `"home-manager-21.11"`
+ - channels(root): `"nixos-21.11.337846.2a9a64710a3, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/177748
