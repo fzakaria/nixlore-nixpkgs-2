@@ -1,37 +1,22 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] grafana-agent: add NixOS passthru test
-Date: Wed, 15 Jun 2022 10:12:03 +0000
-Message-ID: <177743.patch.1c7f2a67a034@nixpkgs.nixlore.dev>
-In-Reply-To: <177743@nixpkgs.nixlore.dev>
-References: <177743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: add grafana-agent module
+Date: Wed, 15 Jun 2022 10:22:38 +0000
+Message-ID: <177743.rc897805060@nixpkgs.nixlore.dev>
+In-Reply-To: <177743.patch.31b47913f37b@nixpkgs.nixlore.dev>
+References: <177743@nixpkgs.nixlore.dev> <177743.patch.31b47913f37b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177743/commits/1c7f2a67a0348517feb8b5d8557cfc225a9582c3
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177743#discussion_r897805060
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/grafana-agent/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -189,6 +189,7 @@ in {
+>    google-oslogin = handleTest ./google-oslogin {};
+>    gotify-server = handleTest ./gotify-server.nix {};
+>    grafana = handleTest ./grafana.nix {};
+> +  grafana-agent = handleTest ./grafana-agent.nix {};
 
-diff --git a/pkgs/servers/monitoring/grafana-agent/default.nix b/pkgs/servers/monitoring/grafana-agent/default.nix
-index ab342acb258d..f549d3ece33f 100644
---- a/pkgs/servers/monitoring/grafana-agent/default.nix
-+++ b/pkgs/servers/monitoring/grafana-agent/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub, systemd }:
-+{ lib, buildGoModule, fetchFromGitHub, systemd, nixosTests }:
- 
- buildGoModule rec {
-   pname = "grafana-agent";
-@@ -36,6 +36,8 @@ buildGoModule rec {
-       $out/bin/agent
-   '';
- 
-+  passthru.tests.grafana-agent = nixosTests.grafana-agent;
-+
-   meta = with lib; {
-     description = "A lightweight subset of Prometheus and more, optimized for Grafana Cloud";
-     license = licenses.asl20;
+Please also add a passthru.tests in the grafana-agent package so that ofBorg is picking this up.
