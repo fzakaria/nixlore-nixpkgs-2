@@ -1,25 +1,15 @@
-From: "tervis-unikie" <tervis-unikie@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dtc: fix static building on aarch64
-Date: Wed, 15 Jun 2022 18:18:17 +0000
-Message-ID: <174266.c1156786617@nixpkgs.nixlore.dev>
-In-Reply-To: <174266@nixpkgs.nixlore.dev>
-References: <174266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxHeaders: 5.17 -> 5.18
+Date: Wed, 15 Jun 2022 22:05:57 +0000
+Message-ID: <174187.c1156998536@nixpkgs.nixlore.dev>
+In-Reply-To: <174187@nixpkgs.nixlore.dev>
+References: <174187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174266#issuecomment-1156786617
-X-GitHub-Login: tervis-unikie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174187#issuecomment-1156998536
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this work for you? 
-I added STATIC_BUILD environment variable to control this feature instead of scanning for the -static in CFLAGS.
-Probably this broke earlier because of version change, earlier patch wouldn't apply on version 1.6.1.
-
-Successfully built:
-nix-build https://github.com/NixOS/nixpkgs/tarball/pull/174266/head -A pkgsCross.aarch64-multiplatform-musl.pkgsStatic.dtc
-nix-build https://github.com/NixOS/nixpkgs/tarball/pull/174266/head -A pkgsCross.aarch64-multiplatform-musl.dtc
-nix-build https://github.com/NixOS/nixpkgs/tarball/pull/174266/head -A pkgs.dtc
-on a x86_64
-
-Note that static building on x86 will fail for some other reason, not because of this patch.
+Noticed `openiscsi` failure in `staging-next`. Proposed fix as https://github.com/NixOS/nixpkgs/pull/177804
