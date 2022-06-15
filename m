@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde-frameworks: 5.94 -> 5.95
-Date: Wed, 15 Jun 2022 12:29:29 +0000
-Message-ID: <177475.c1156410506@nixpkgs.nixlore.dev>
-In-Reply-To: <177475@nixpkgs.nixlore.dev>
-References: <177475@nixpkgs.nixlore.dev>
+Subject: Re: Terraform B2 provider is broken: malformed module path "command-line-arguments": missing dot in first path element
+Date: Wed, 15 Jun 2022 13:07:45 +0000
+Message-ID: <177432.c1156449860@nixpkgs.nixlore.dev>
+In-Reply-To: <177432@nixpkgs.nixlore.dev>
+References: <177432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177475#issuecomment-1156410506
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177432#issuecomment-1156449860
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-🤦🏼 oh, yeah. I thought we updated the same program group here. Sorry!
+agreed, let's remove it
