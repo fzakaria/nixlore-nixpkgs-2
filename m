@@ -1,43 +1,97 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytorch: unbreak on Darwin
-Date: Wed, 15 Jun 2022 23:06:45 +0000
-Message-ID: <177812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytorch: unbreak on Darwin
+Date: Wed, 15 Jun 2022 23:06:46 +0000
+Message-ID: <177812.patch.c1d5efbee20e@nixpkgs.nixlore.dev>
+In-Reply-To: <177812@nixpkgs.nixlore.dev>
+References: <177812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177812/commits/c1d5efbee20eaf5a2748dbb5e08eaf304b7b3f34
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-* Added missing `buildInputs`.
-* Enabled Grand Central Dispatch support for `aarch64-darwin`.
-* Removed `postFixup` steps for .dylib files that aren't present.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+* Add missing `buildInputs`.
+* Enable Grand Central Dispatch support for `aarch64-darwin`.
+* Remove `postFixup` steps for .dylib files that aren't present.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177812
-base-commit: 249a7736f54c5ec9c3e29c9ee55360a8b4f72d2f
+ .../python-modules/pytorch/default.nix        | 20 ++++++-------------
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 8 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
+index d6e78c31d753..699b135bd7b6 100644
+--- a/pkgs/development/python-modules/pytorch/default.nix
++++ b/pkgs/development/python-modules/pytorch/default.nix
+@@ -10,6 +10,7 @@
+ 
+   # Build inputs
+   numactl,
++  CoreServices, libobjc,
+ 
+   # Propagated build inputs
+   numpy, pyyaml, cffi, click, typing-extensions,
+@@ -145,7 +146,7 @@ in buildPythonPackage rec {
+     # https://github.com/pytorch/pytorch/issues/70297
+     # https://github.com/google/breakpad/commit/605c51ed96ad44b34c457bbca320e74e194c317e
+     ./breakpad-sigstksz.patch
+-  ] ++ lib.optionals stdenv.isDarwin [
++  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
+     # pthreadpool added support for Grand Central Dispatch in April
+     # 2020. However, this relies on functionality (DISPATCH_APPLY_AUTO)
+     # that is available starting with macOS 10.13. However, our current
+@@ -225,7 +226,8 @@ in buildPythonPackage rec {
+ 
+   buildInputs = [ blas blas.provider ]
+     ++ lib.optionals cudaSupport [ cudnn magma nccl ]
+-    ++ lib.optionals stdenv.isLinux [ numactl ];
++    ++ lib.optionals stdenv.isLinux [ numactl ]
++    ++ lib.optionals stdenv.isDarwin [ CoreServices libobjc ];
+ 
+   propagatedBuildInputs = [
+     cffi
+@@ -291,15 +293,6 @@ in buildPythonPackage rec {
+ 
+     install_name_tool -change @rpath/libc10.dylib $lib/lib/libc10.dylib $lib/lib/libtorch.dylib
+ 
+-    install_name_tool -change @rpath/libtorch.dylib $lib/lib/libtorch.dylib $lib/lib/libcaffe2_observers.dylib
+-    install_name_tool -change @rpath/libc10.dylib $lib/lib/libc10.dylib $lib/lib/libcaffe2_observers.dylib
+-
+-    install_name_tool -change @rpath/libtorch.dylib $lib/lib/libtorch.dylib $lib/lib/libcaffe2_module_test_dynamic.dylib
+-    install_name_tool -change @rpath/libc10.dylib $lib/lib/libc10.dylib $lib/lib/libcaffe2_module_test_dynamic.dylib
+-
+-    install_name_tool -change @rpath/libtorch.dylib $lib/lib/libtorch.dylib $lib/lib/libcaffe2_detectron_ops.dylib
+-    install_name_tool -change @rpath/libc10.dylib $lib/lib/libc10.dylib $lib/lib/libcaffe2_detectron_ops.dylib
+-
+     install_name_tool -change @rpath/libtorch.dylib $lib/lib/libtorch.dylib $lib/lib/libshm.dylib
+     install_name_tool -change @rpath/libc10.dylib $lib/lib/libc10.dylib $lib/lib/libshm.dylib
+   '';
+@@ -315,12 +308,11 @@ in buildPythonPackage rec {
+   };
+ 
+   meta = with lib; {
+-    # darwin: error: use of undeclared identifier 'noU'; did you mean 'no'?
+-    broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
+     description = "Open source, prototype-to-production deep learning platform";
+     homepage    = "https://pytorch.org/";
+     license     = licenses.bsd3;
+-    platforms   = with platforms; linux ++ lib.optionals (!cudaSupport) darwin;
+     maintainers = with maintainers; [ teh thoughtpolice tscholak ]; # tscholak esp. for darwin-related builds
++    platforms   = with platforms; linux ++ lib.optionals (!cudaSupport) darwin;
++    broken = stdenv.isLinux && stdenv.isAarch64;
+   };
+ }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 872a35c0d357..8fd60352dbeb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8760,6 +8760,8 @@ in {
+ 
+   pytorch = callPackage ../development/python-modules/pytorch {
+     cudaSupport = pkgs.config.cudaSupport or false;
++    inherit (pkgs.darwin.apple_sdk.frameworks) CoreServices;
++    inherit (pkgs.darwin) libobjc;
+   };
+ 
+   pytorch-bin = callPackage ../development/python-modules/pytorch/bin.nix { };
