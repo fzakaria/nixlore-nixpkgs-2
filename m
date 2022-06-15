@@ -1,42 +1,53 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] peertube: 4.1.1 -> 4.2.0
-Date: Wed, 15 Jun 2022 14:10:49 +0000
-Message-ID: <177764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] peertube: 4.1.1 -> 4.2.0
+Date: Wed, 15 Jun 2022 14:10:50 +0000
+Message-ID: <177764.patch.3b48948616ca@nixpkgs.nixlore.dev>
+In-Reply-To: <177764@nixpkgs.nixlore.dev>
+References: <177764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177764/commits/3b48948616caa466bb800a529d59ad56f15c68ab
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update PeerTube to version 4.2.0
-
-cc @immae @matthiasbeyer @mohe2015 @stigtsp
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177764
-base-commit: 943bde57e249a31af779ef51c60cf1af50309948
+ pkgs/servers/peertube/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/peertube/default.nix b/pkgs/servers/peertube/default.nix
+index 558c21c6cd15..1a8253d51d4a 100644
+--- a/pkgs/servers/peertube/default.nix
++++ b/pkgs/servers/peertube/default.nix
+@@ -6,18 +6,18 @@ let
+     if stdenv.hostPlatform.system == "x86_64-linux" then "linux-x64"
+     else throw "Unsupported architecture: ${stdenv.hostPlatform.system}";
+ 
+-  version = "4.1.1";
++  version = "4.2.0";
+ 
+   source = fetchFromGitHub {
+     owner = "Chocobozzz";
+     repo = "PeerTube";
+     rev = "v${version}";
+-    sha256 = "sha256-yBRontvkcVU3BNUIB6WfH2a5blU9u3CNyHrou16h42s=";
++    sha256 = "sha256-U/QJqYw1fFmUvtPDZ1VcYe1+clLj/I0Lkhhu8+FuK2U=";
+   };
+ 
+   yarnOfflineCacheServer = fetchYarnDeps {
+     yarnLock = "${source}/yarn.lock";
+-    sha256 = "sha256-L1Nr6sGjYVm42OyeFOQeQ6WEXjmNkngWilBtfQJ6bPE=";
++    sha256 = "sha256-7fYQ4YS92XbzeI7nwpQfI2reDp6EiDgncK5YGSWzHF0=";
+   };
+ 
+   yarnOfflineCacheTools = fetchYarnDeps {
+@@ -27,7 +27,7 @@ let
+ 
+   yarnOfflineCacheClient = fetchYarnDeps {
+     yarnLock = "${source}/client/yarn.lock";
+-    sha256 = "sha256-cBa0lNq9JsYi34EJzl0pPbDXSYL9a8g6MmiL6Ge65ms=";
++    sha256 = "sha256-6Snx1OwEndGrkMZbAEsoNRUQnZcwH+pwSDZW8igCzXA=";
+   };
+ 
+   bcrypt_version = "5.0.1";
