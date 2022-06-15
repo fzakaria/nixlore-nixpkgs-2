@@ -1,13 +1,13 @@
-From: "wozeparrot" <wozeparrot@users.noreply.github.com>
+From: "dmadisetti" <dmadisetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] hyprland: init at 0.6.0beta
-Date: Wed, 15 Jun 2022 14:10:33 +0000
-Message-ID: <169960.rc898034387@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jun 2022 17:13:06 +0000
+Message-ID: <169960.rc898227281@nixpkgs.nixlore.dev>
 In-Reply-To: <169960.rc898021759@nixpkgs.nixlore.dev>
 References: <169960@nixpkgs.nixlore.dev> <169960.rc898021759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169960#discussion_r898034387
-X-GitHub-Login: wozeparrot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169960#discussion_r898227281
+X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    rev = "v${version}";
 > +    fetchSubmodules = true;
 
-Hyprland requires a very specific, usually HEAD, version of wlroots to build, the version packaged in nixpkgs doesn't work with it.
+It might be worth leaving that as a comment? In addition, is there a place where future maintainers can determine the required wlroots?
