@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aesara: 2.7.1 -> 2.7.2
-Date: Wed, 15 Jun 2022 09:14:44 +0000
-Message-ID: <177736.patch.540e2e03037a@nixpkgs.nixlore.dev>
-In-Reply-To: <177736@nixpkgs.nixlore.dev>
-References: <177736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firejail: Remove unused patches
+Date: Wed, 15 Jun 2022 09:18:02 +0000
+Message-ID: <177646.c1156219577@nixpkgs.nixlore.dev>
+In-Reply-To: <177646@nixpkgs.nixlore.dev>
+References: <177646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177736/commits/540e2e03037acfc9e33b98731cea0b731c33766f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177646#issuecomment-1156219577
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aesara/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aesara/default.nix b/pkgs/development/python-modules/aesara/default.nix
-index 56d298f6ed11..7f7007ff0e93 100644
---- a/pkgs/development/python-modules/aesara/default.nix
-+++ b/pkgs/development/python-modules/aesara/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "aesara";
--  version = "2.7.1";
-+  version = "2.7.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "aesara-devs";
-     repo = "aesara";
-     rev = "refs/tags/rel-${version}";
--    hash = "sha256-qjAaW7YYmzGBNpc8T5RyOdP5evkKOdzUGzQ9JXKioxw=";
-+    hash = "sha256-NJxklOpIbSbi/SB/rafBNllpnNb1yWLVpyB2f/U0i78=";
-   };
- 
-   nativeBuildInputs = [
+
+Edit: I made the mistake and checked whether any firejail branch contained the upstream commits (`git branch --contains ...`) making our patches obsolete.
+But upstream uses tags not branches so my check made me think we'd still be packaging a version that does not contain those changes, i.e. `git tag --contains ...` showed that the current version `0.9.70` indeed contains both fixes.
+
+That was an error on my side, but still, it could've easily been avoided by providing more details/commentary in your initial PR.
