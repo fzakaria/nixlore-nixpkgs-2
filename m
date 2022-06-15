@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-agent: 0.1.5 -> unstable-2022-03-17
-Date: Wed, 15 Jun 2022 10:23:37 +0000
-Message-ID: <176281.merged.1655288617@nixpkgs.nixlore.dev>
-In-Reply-To: <176281@nixpkgs.nixlore.dev>
-References: <176281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cc-wrapper: Allow user to override -target for clang
+Date: Wed, 15 Jun 2022 13:31:52 +0000
+Message-ID: <176152.c1156478338@nixpkgs.nixlore.dev>
+In-Reply-To: <176152@nixpkgs.nixlore.dev>
+References: <176152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176281
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176152#issuecomment-1156478338
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 068011475527fe8a211f2515ba4bf2b76ca74a73.
+> @mmlb I don't know why bintools wrapper uses two different names either. Do you, @thefloweringash?
+
+Are we looking at extra "ld" in "add-local-**ld**flags-before.sh" that's not in "add-flags.sh"? If I was the one that introduced those (and history seems to indicate it was), then it was just an oversight.
