@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: 4.1.0 -> 4.1.1
-Date: Wed, 15 Jun 2022 23:29:04 +0000
-Message-ID: <177800.c1157071850@nixpkgs.nixlore.dev>
-In-Reply-To: <177800@nixpkgs.nixlore.dev>
-References: <177800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] scala-cli: 0.1.6 -> 0.1.7
+Date: Wed, 15 Jun 2022 23:37:36 +0000
+Message-ID: <177803.merged.1655336256@nixpkgs.nixlore.dev>
+In-Reply-To: <177803@nixpkgs.nixlore.dev>
+References: <177803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177800#issuecomment-1157071850
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177803
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+Merged into release-22.05 as 4cbeb21f1695d1b82e21f7053c7e6300cba28ef4.
