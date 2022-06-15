@@ -1,25 +1,42 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos-generate-config: Add nixpkgs.hostPlatform to hardware-configuration.nix
+Subject: [PATCH 1/1] python310Packages.duckdb-engine: 0.1.8 -> 0.1.9
 Date: Wed, 15 Jun 2022 11:28:30 +0000
-Message-ID: <177672.rc897863084@nixpkgs.nixlore.dev>
-In-Reply-To: <177672.rc897549683@nixpkgs.nixlore.dev>
-References: <177672@nixpkgs.nixlore.dev> <177672.rc897549683@nixpkgs.nixlore.dev>
+Message-ID: <177751.patch.d2fba257b5bc@nixpkgs.nixlore.dev>
+In-Reply-To: <177751@nixpkgs.nixlore.dev>
+References: <177751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177672#discussion_r897863084
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177751/commits/d2fba257b5bcaf447ecef895103f6534796d8163
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-> @@ -244,6 +304,21 @@ in
->            message = "The NixOS nixpkgs.pkgs option was set to a Nixpkgs invocation that compiles to target system ${pkgsSystem} but NixOS was configured for system ${nixosExpectedSystem} via NixOS option ${nixosOption}. The NixOS system settings must match the Nixpkgs target system.";
->          }
->        )
-> +      {
-> +        # soft deprecate crossSystem when hostPlatform is set
-> +        assertion = opt.hostPlatform.isDefined -> !opt.crossSystem.isDefined;
-> +        message = "If you set hostPlatform, you must only define hostPlatform and/or buildPlatform, but none of the legacy options such as crossSystem.";
+---
+ pkgs/development/python-modules/duckdb-engine/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Done. It's a single assertion message now. See `test.nix`.
+diff --git a/pkgs/development/python-modules/duckdb-engine/default.nix b/pkgs/development/python-modules/duckdb-engine/default.nix
+index fe7a95aba9bf..60819c86d44d 100644
+--- a/pkgs/development/python-modules/duckdb-engine/default.nix
++++ b/pkgs/development/python-modules/duckdb-engine/default.nix
+@@ -11,7 +11,7 @@
+ }:
+ buildPythonPackage rec {
+   pname = "duckdb-engine";
+-  version = "0.1.8";
++  version = "0.1.9";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -19,8 +19,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     repo = "duckdb_engine";
+     owner = "Mause";
+-    rev = version;
+-    hash = "sha256-dnm1nveCjrXFjDRykHp39AeVx7sk7Q/XwGn6hxdydT4=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-/apM2lQtYsRFRqyreW/vju9nN1K6AtkR7LVsAHSGXHo=";
+   };
+ 
+   nativeBuildInputs = [ poetry-core ];
