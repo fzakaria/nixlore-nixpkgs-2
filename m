@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lostnet" <lostnet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Linux kernel updates 2022-06-16
-Date: Thu, 16 Jun 2022 22:22:37 +0000
-Message-ID: <177867.merged.1655418157@nixpkgs.nixlore.dev>
-In-Reply-To: <177867@nixpkgs.nixlore.dev>
-References: <177867@nixpkgs.nixlore.dev>
+Subject: Re: spidermonkey_91 can't be built on i686
+Date: Thu, 16 Jun 2022 22:25:24 +0000
+Message-ID: <177923.c1158190674@nixpkgs.nixlore.dev>
+In-Reply-To: <177923@nixpkgs.nixlore.dev>
+References: <177923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177867
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177923#issuecomment-1158190674
+X-GitHub-Login: lostnet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a01e4875e271b18e84e2b3c5299c410f768cc61.
+@Birdthatcantfly Can you check if [this pr](https://github.com/NixOS/nixpkgs/pull/172376) has an effect?
