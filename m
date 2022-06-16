@@ -1,48 +1,48 @@
-From: "Birdthatcantfly" <Birdthatcantfly@users.noreply.github.com>
+From: "alpha-bit" <alpha-bit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: spidermonkey_91 can't be built on i686
-Date: Thu, 16 Jun 2022 20:27:11 +0000
-Message-ID: <177923@nixpkgs.nixlore.dev>
+Subject: startx display manager does not support autoLogin.
+Date: Thu, 16 Jun 2022 20:37:12 +0000
+Message-ID: <177924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177923
-X-GitHub-Login: Birdthatcantfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177924
+X-GitHub-Login: alpha-bit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+### Describe the bug
+
+In options at "services.xserver.displayManager", when i "startx.enable=true;" and "autologin.enable=true;" ... nothing happens... :(
+
+Previously tried to (wrongly) post this to nixos-search,
+so there is already some comments over this here:
+
+  https://github.com/NixOS/nixos-search/issues/492
+
 ### Steps To Reproduce
 Steps to reproduce the behavior:
-1. ``` nix-build '<nixpkgs>' -A pkgsi686Linux.spidermonkey_91 ```
-### Build log
-```
-In file included from Unified_cpp_js_src_jit9.cpp:11:
-/build/firefox-91.10.0/js/src/jit/Recover.cpp:312:11: note: 'result' was declared here
-  312 |   int32_t result;
-      |           ^~~~~~
-make[3]: Leaving directory '/build/firefox-91.10.0/obj/js/src'
-make[3]: Leaving directory '/build/firefox-91.10.0/obj/js/src/jit'
-    Finished release [optimized] target(s) in 2m 25s
-/build/firefox-91.10.0/obj/_virtualenvs/common/bin/python -m mozbuild.action.check_binary --target --networking /build/firefox-91.10.0/obj/i686-unknown-linux-gnu/release/libjsrust.a
-BUILDTASK {"argv": ["/build/firefox-91.10.0/python/mozbuild/mozbuild/action/check_binary.py", "--target", "--networking", "/build/firefox-91.10.0/obj/i686-unknown-linux-gnu/release/libjsrust.a"], "start": 1655410272.4902613, "end": 1655410272.5648446, "context": null}
-make[3]: Leaving directory '/build/firefox-91.10.0/obj/js/src/rust'
-make[2]: Leaving directory '/build/firefox-91.10.0/obj'
-make[1]: *** [/build/firefox-91.10.0/config/recurse.mk:34: compile] Error 2
-make[1]: Leaving directory '/build/firefox-91.10.0/obj'
-make: *** [/build/firefox-91.10.0/config/rules.mk:355: default] Error 2
-```
+1. as explained above
+
+### Expected behavior
+
+I expected the startx would be started, and restarted when ever exited the window manager.
+
+Also would be nice to have a ...displayManager.startx.xinitrc option.
+
+### Screenshots
+no applicable.
+
+### Additional context
+no context.
+
 ### Notify maintainers
-@lostnet
 
 ### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 ```console
- - system: `"i686-linux"`
- - host os: `Linux 5.15.16-lqx2, NixOS, 22.11 (Raccoon), 22.11pre385606.01e4d1a67f6`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.9.1`
- - channels(root): `"nixos-stable-22.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/177923
+GitHub: https://github.com/NixOS/nixpkgs/issues/177924
