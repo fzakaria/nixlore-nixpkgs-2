@@ -1,37 +1,40 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Beat singularity-tools up to shape
-Date: Thu, 16 Jun 2022 17:58:48 +0000
-Message-ID: <177908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] live555: 2022.02.07 -> 2022.06.16
+Date: Thu, 16 Jun 2022 18:02:37 +0000
+Message-ID: <177909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177908
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177909
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Description of changes
+Also install binaries to `bin` and fix `aarch64-linux` build.
 
-I intend to start using nixpkgs' `singularity-tools` for hpc applications.
-What follows is a list of hindrances and minor annoyances that I've immediately encountered.
-The list is mostly for myself: I'm opening the issue to make this visible and maybe motivate people to voice ideas and comments.
-Cf. this read on [singularity with Nix](https://discourse.nixos.org/t/nice-read-about-nix-being-used-with-singularity-containers/8973) for more inspiration
+###### Things done
 
-- [ ] VM-free image builds: https://github.com/NixOS/nixpkgs/issues/177908#issuecomment-2263349565
-- [ ] Singularity needs patching to make images reproducible: https://github.com/NixOS/nixpkgs/issues/279250
-  - [ ] `mkfs` generates random `UUID`s
-  - [ ] SIF metadata (information about the builder, timestamps)
-- [ ] Give users control over `contents`, in particular allow to remove `bash`: currently including `bash` manually results in  `singularity-tools.buildImage` throwing [obscure errors](https://github.com/NixOS/nixpkgs/issues/78743)
-
-- [ ] Annoyance: we can compute `diskSize` from the built `contents` instead of choosing an arbitrary constant
-- [ ] Hindrance: failing to pack any cuda-enabled dependencies. The error says: `... Cannot allocate memory`. My `/tmp` is on disk, and I don't seem to be running out of RAM, so this message might be just another version of "not enough space left on (squashfs) device"
-- [ ] Hindrance: `buildImage` interface doesn't expose
-  - Environment variables (or any other metadata, like `apphelp`)
-  - Services ("container instances")
-- [ ] ...
-- [x] Get this merged: https://github.com/NixOS/nixpkgs/pull/158486
-
-CC (possibly interested) @ShamrockLee @jbedo
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/177908
+GitHub: https://github.com/NixOS/nixpkgs/pull/177909
+base-commit: 3d7435c638baffaa826b85459df0fff47f12317d
