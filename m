@@ -1,39 +1,35 @@
-From: "yangqihuang" <yangqihuang@moonton.com>
+From: "Yangqi Huang" <huangyangqi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] rkdeveloptool: unstable-2021-02-03 -> unstable-2021-04-08
-Date: Thu, 16 Jun 2022 13:03:56 +0000
-Message-ID: <177879.patch.114cd74fe804@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] maintainers: add hyqhyq3
+Date: Thu, 16 Jun 2022 13:03:57 +0000
+Message-ID: <177879.patch.37a3d5ee639a@nixpkgs.nixlore.dev>
 In-Reply-To: <177879@nixpkgs.nixlore.dev>
 References: <177879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177879/commits/114cd74fe80493c7e0488caa9254683c5e7d5360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177879/commits/37a3d5ee639a66d171925506e7489d97d0b0b8b2
 X-GitHub-Login: hyqhyq3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/rkdeveloptool/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/misc/rkdeveloptool/default.nix b/pkgs/misc/rkdeveloptool/default.nix
-index ca7ab220ec7a..7737fd52436c 100644
---- a/pkgs/misc/rkdeveloptool/default.nix
-+++ b/pkgs/misc/rkdeveloptool/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation {
-   pname = "rkdeveloptool";
--  version = "unstable-2021-02-03";
-+  version = "unstable-2021-04-08";
- 
-   src = fetchFromGitHub {
-     owner = "rockchip-linux";
-     repo = "rkdeveloptool";
--    rev = "e607a5d6ad3f6af66d3daf3f6370e6dc9763a20d";
--    sha256 = "08m0yfds5rpr5l0s75ynfarq3hrv94l3aadld17cz5gqapqcfs2n";
-+    rev = "46bb4c073624226c3f05b37b9ecc50bbcf543f5a";
-+    sha256 = "eIFzyoY6l3pdfCN0uS16hbVp0qzdG3MtcS1jnDX1Yk0=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 534405fdfc8d..919cce772135 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5332,6 +5332,12 @@
+     githubId = 12491746;
+     name = "Masato Yonekawa";
    };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
++  hyqhyq3 = {
++    email = "huangyangqi@gmail.com";
++    github = "hyqhyq3";
++    githubId = 1583343;
++    name = "Yangqi Huang";
++  };
+   hyshka = {
+     name = "Bryan Hyshka";
+     email = "bryan@hyshka.com";
