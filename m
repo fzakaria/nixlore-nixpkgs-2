@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "jcdickinson" <jcdickinson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimUtils: deprecate configure.pathogen
-Date: Mon, 13 Jun 2022 13:25:46 +0000
-Message-ID: <154814.merged.1655126746@nixpkgs.nixlore.dev>
-In-Reply-To: <154814@nixpkgs.nixlore.dev>
-References: <154814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waterfox: init at G4.0.6
+Date: Thu, 16 Jun 2022 18:33:33 +0000
+Message-ID: <154972.closed.1655404413@nixpkgs.nixlore.dev>
+In-Reply-To: <154972@nixpkgs.nixlore.dev>
+References: <154972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154814
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154972
+X-GitHub-Login: jcdickinson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1ad23574310f0ca7aedd916192855a3e2a46729.
+Closed without merging.
