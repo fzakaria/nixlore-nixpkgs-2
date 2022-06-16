@@ -1,17 +1,19 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/stdenv/linux: add powerpc64 bootstrap files
-Date: Thu, 16 Jun 2022 08:26:12 +0000
-Message-ID: <177001.c1157380158@nixpkgs.nixlore.dev>
-In-Reply-To: <177001@nixpkgs.nixlore.dev>
-References: <177001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-22.05] jansson: 2.13.1 -> 2.14
+Date: Thu, 16 Jun 2022 09:06:32 +0000
+Message-ID: <176663.c1157418484@nixpkgs.nixlore.dev>
+In-Reply-To: <176663@nixpkgs.nixlore.dev>
+References: <176663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177001#issuecomment-1157380158
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176663#issuecomment-1157418484
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so after 12h of compilation, Nix started to compile the "real" gcc, but it failed with [this output](https://gist.github.com/minijackson/e75be44665a681d811b4c4eb8ba62645), apparently because the C preprocessor isn't there/detected? But it succeeded in compiling bison, gettext, perl, and other things, so it could be a bug elsewhere, but I'm not sure where.
-
-On another note, would it be possible to replace the value of `system` by the config `config` on in nixpkgs systems attrset? Right now cross-compiling for `powerpc64-linux` and `powerpc64-unknown-linux-gnu` leads to two different builds of gcc and the rest, to my knowledge only because the name differs.
+This [broke](https://hydra.nixos.org/build/180440744) `networkmanager`:
+```
+meson.build:269:2: ERROR: Assert failed: Unable to determine Jansson SONAME
+```
+I [can't see](https://hydra.nixos.org/job/nixpkgs/staging-next/networkmanager.x86_64-linux) the error on `staging-next` though.
