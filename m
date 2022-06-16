@@ -1,27 +1,27 @@
 From: "90-008" <90-008@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] godot3: refactor, rename from godot, and add mono builds
-Date: Thu, 16 Jun 2022 11:59:42 +0000
-Message-ID: <177578.rc899005984@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jun 2022 11:59:52 +0000
+Message-ID: <177578.rc899006120@nixpkgs.nixlore.dev>
 In-Reply-To: <177578.r1008927507@nixpkgs.nixlore.dev>
 References: <177578@nixpkgs.nixlore.dev> <177578.r1008927507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177578#discussion_r899005984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177578#discussion_r899006120
 X-GitHub-Login: 90-008
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/godot/mono/server.nix b/pkgs/development/tools/godot/mono/server.nix
-> @@ -0,0 +1,17 @@
+> diff --git a/pkgs/development/tools/godot/server.nix b/pkgs/development/tools/godot/server.nix
+> @@ -1,18 +1,17 @@
 > [...]
-> +    sconsFlagSet = bp.sconsFlagSet // {
-> +      tools = false;
-> +    };
-> +
-> +    buildDescription = "mono server build";
-> +  };
-> +
+>  
+> -    mkdir -p "$man/share/man/man6"
+> -    cp misc/dist/linux/godot.6 "$man/share/man/man6/"
+> -  '';
+> -  meta.description =
+> -    "Free and Open Source 2D and 3D game engine (server build)";
+> -  meta.maintainers = with lib.maintainers; [ twey yusdacra ];
 > +  meta = let bm = base.meta; in bm // {
 
 ```suggestion
