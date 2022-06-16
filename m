@@ -1,17 +1,25 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] [22.05] Update terraform providers based on updates from unstable
-Date: Thu, 16 Jun 2022 18:15:35 +0000
-Message-ID: <177910.c1157992304@nixpkgs.nixlore.dev>
-In-Reply-To: <177910@nixpkgs.nixlore.dev>
-References: <177910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerdevil: fix brightness wonkiness on some laptops
+Date: Thu, 16 Jun 2022 18:17:00 +0000
+Message-ID: <177852.rc899396139@nixpkgs.nixlore.dev>
+In-Reply-To: <177852.rc898827440@nixpkgs.nixlore.dev>
+References: <177852@nixpkgs.nixlore.dev> <177852.rc898827440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177910#issuecomment-1157992304
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177852#discussion_r899396139
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Considering the providers have been getting updates, it might be good to backport them to 22.05 as those are needed for a few use cases. 
+> diff --git a/pkgs/desktops/plasma-5/powerdevil.nix b/pkgs/desktops/plasma-5/powerdevil.nix
+> @@ -9,6 +9,13 @@
+>  mkDerivation {
+>    pname = "powerdevil";
+>    nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+> +  patches = [
+> +    # Fix https://bugs.kde.org/show_bug.cgi?id=454161
+> +    (fetchpatch {
+> +      url = "https://invent.kde.org/plasma/powerdevil/-/merge_requests/94.patch";
 
-@zowoq, please let me know your thoughts on this.
+Upstream merged, updated to point to the right commit.
