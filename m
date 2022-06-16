@@ -1,15 +1,15 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beam-book: init at 0.0.14.fix
-Date: Wed, 11 May 2022 21:49:48 +0000
-Message-ID: <129176.c1124326029@nixpkgs.nixlore.dev>
-In-Reply-To: <129176@nixpkgs.nixlore.dev>
-References: <129176@nixpkgs.nixlore.dev>
+Subject: Re: mariadb has gcc in runtime closure
+Date: Thu, 16 Jun 2022 23:49:28 +0000
+Message-ID: <129236.c1158285746@nixpkgs.nixlore.dev>
+In-Reply-To: <129236@nixpkgs.nixlore.dev>
+References: <129236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129176#issuecomment-1124326029
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129236#issuecomment-1158285746
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It currently fails on `asciidoctor: FAILED: 'asciidoctor-diagram' could not be loaded`. I know it used to be included in nixpkgs, because I managed to get this to compile previously.
+For what it worth, it is still true. It actually also depends on `less(1)`, which also looks out-of-place.
