@@ -1,41 +1,63 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pokete: init at 0.7.2
-Date: Thu, 16 Jun 2022 15:19:16 +0000
-Message-ID: <177894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python310Packages.scrap-engine: init at 1.2.0
+Date: Thu, 16 Jun 2022 15:19:17 +0000
+Message-ID: <177894.patch.e36d99a5df9e@nixpkgs.nixlore.dev>
+In-Reply-To: <177894@nixpkgs.nixlore.dev>
+References: <177894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177894/commits/e36d99a5df9e4d0a706ca28d7c0ca10a1cc57537
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-pokemon-like terminal game https://lxgr-linux.github.io/pokete
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177894
-base-commit: 3c0f4b900f3f0cefc2805c966aba6240ffc99e2f
+ .../python-modules/scrap-engine/default.nix   | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/scrap-engine/default.nix
+
+diff --git a/pkgs/development/python-modules/scrap-engine/default.nix b/pkgs/development/python-modules/scrap-engine/default.nix
+new file mode 100644
+index 000000000000..07d942f01099
+--- /dev/null
++++ b/pkgs/development/python-modules/scrap-engine/default.nix
+@@ -0,0 +1,24 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, setuptools-scm
++}:
++
++buildPythonPackage rec {
++  pname = "scrap_engine";
++  version = "1.2.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-dn/9wxK1UHd3cc3Jo1Cp9tynOFUlndH+cZfIc244ysE=";
++  };
++
++  nativeBuildInputs = [ setuptools-scm ];
++
++  meta = with lib; {
++    maintainers = with maintainers; [ fgaz ];
++    description = "A 2D ascii game engine for the terminal";
++    homepage = "https://github.com/lxgr-linux/scrap_engine";
++    license = licenses.gpl3Only;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 47d7a2f9d0c5..b9ae2bd13ed6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9502,6 +9502,8 @@ in {
+ 
+   scramp = callPackage ../development/python-modules/scramp { };
+ 
++  scrap-engine = callPackage ../development/python-modules/scrap-engine { };
++
+   scrapy = callPackage ../development/python-modules/scrapy { };
+ 
+   scrapy-deltafetch = callPackage ../development/python-modules/scrapy-deltafetch { };
