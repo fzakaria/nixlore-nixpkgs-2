@@ -1,17 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetch: init at 1.5.6
-Date: Thu, 16 Jun 2022 09:41:49 +0000
-Message-ID: <176819.c1157452941@nixpkgs.nixlore.dev>
-In-Reply-To: <176819@nixpkgs.nixlore.dev>
-References: <176819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonRelaxDepsHook: fix usage in packages with `-` in pname
+Date: Thu, 16 Jun 2022 09:43:59 +0000
+Message-ID: <176721.merged.1655372639@nixpkgs.nixlore.dev>
+In-Reply-To: <176721@nixpkgs.nixlore.dev>
+References: <176721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176819#issuecomment-1157452941
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176721
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Fastfetch dynamically loads needed libraries if they are available.
-
-These extra modules will likely not work. Have you tested any of these extra modules? Is the plan to just not provide these modules and leave it up to people to override fastfetch as necessary?
+Merged into staging as 5f51c12a3825a2838bbf121a874635fc6ceb0120.
