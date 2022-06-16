@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python39Packages.ansible-lint: 5.3.2 -> 6.0.2
-Date: Thu, 16 Jun 2022 15:36:10 +0000
-Message-ID: <166283.rc899221964@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jun 2022 16:24:48 +0000
+Message-ID: <166283.rc899283248@nixpkgs.nixlore.dev>
 In-Reply-To: <166283.rc897522802@nixpkgs.nixlore.dev>
 References: <166283@nixpkgs.nixlore.dev> <166283.rc897522802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166283#discussion_r899221964
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166283#discussion_r899283248
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ ansible-base ]}" ];
 > +  makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ ansible-core ]}" ];
 
-Is that something people actually do?
-
-Maybe I just step down from ansible-lint maintenance since I haven't used it for almost a year by now.
+I don't know if people use it that way. But it is in `pythonPackages` and some package depends on it.
