@@ -1,31 +1,40 @@
-From: "squalus" <squalus@squalus.net>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/24] git-lfs: fix cross compile
-Date: Thu, 16 Jun 2022 08:42:42 +0000
-Message-ID: <177853.patch.b90e11441e2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/24] arm-trusted-firmware: 2.6 -> 2.7
+Date: Thu, 16 Jun 2022 08:42:43 +0000
+Message-ID: <177853.patch.a525e6ffbfed@nixpkgs.nixlore.dev>
 In-Reply-To: <177853@nixpkgs.nixlore.dev>
 References: <177853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177853/commits/b90e11441e2b0c24c7a338862b7954fcf66ef231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177853/commits/a525e6ffbfed91882efd6ad503c514e0c497827c
 X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/git-lfs/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/misc/arm-trusted-firmware/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-lfs/default.nix b/pkgs/applications/version-management/git-lfs/default.nix
-index b4f5a9e5287b..6740cb713f86 100644
---- a/pkgs/applications/version-management/git-lfs/default.nix
-+++ b/pkgs/applications/version-management/git-lfs/default.nix
-@@ -25,7 +25,7 @@ buildGoModule rec {
-   subPackages = [ "." ];
+diff --git a/pkgs/misc/arm-trusted-firmware/default.nix b/pkgs/misc/arm-trusted-firmware/default.nix
+index 4145e2f43f0a..f523727d0211 100644
+--- a/pkgs/misc/arm-trusted-firmware/default.nix
++++ b/pkgs/misc/arm-trusted-firmware/default.nix
+@@ -17,7 +17,7 @@ let
+             , platformCanUseHDCPBlob ? false  # set this to true if the platform is able to use hdcp.bin
+             , extraMakeFlags ? []
+             , extraMeta ? {}
+-            , version ? "2.6"
++            , version ? "2.7"
+             , ... } @ args:
  
-   preBuild = ''
--    go generate ./commands
-+    GOARCH= go generate ./commands
-   '';
+            # delete hdcp.bin if either: the platform is thought to
+@@ -33,7 +33,7 @@ let
+       owner = "ARM-software";
+       repo = "arm-trusted-firmware";
+       rev = "v${version}";
+-      sha256 = "sha256-qT9DdTvMcUrvRzgmVf2qmKB+Rb1WOB4p1rM+fsewGcg=";
++      sha256 = "sha256-WDJMMIWZHNqxxAKeHiZDxtPjfsfQAWsbYv+0o0PiJQs=";
+     };
  
-   postBuild = ''
+     patches = lib.optionals deleteHDCPBlobBeforeBuild [
