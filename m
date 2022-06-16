@@ -1,63 +1,94 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.scrap-engine: init at 1.2.0
-Date: Thu, 16 Jun 2022 15:19:17 +0000
-Message-ID: <177894.patch.e36d99a5df9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pokete: init at 0.7.2
+Date: Thu, 16 Jun 2022 15:19:18 +0000
+Message-ID: <177894.patch.11c5f738289e@nixpkgs.nixlore.dev>
 In-Reply-To: <177894@nixpkgs.nixlore.dev>
 References: <177894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177894/commits/e36d99a5df9e4d0a706ca28d7c0ca10a1cc57537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177894/commits/11c5f738289e335e72aa5d206a67fc6d15739e5e
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/scrap-engine/default.nix   | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/scrap-engine/default.nix
+ pkgs/games/pokete/default.nix   | 55 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/games/pokete/default.nix
 
-diff --git a/pkgs/development/python-modules/scrap-engine/default.nix b/pkgs/development/python-modules/scrap-engine/default.nix
+diff --git a/pkgs/games/pokete/default.nix b/pkgs/games/pokete/default.nix
 new file mode 100644
-index 000000000000..07d942f01099
+index 000000000000..8ddea5cbbcea
 --- /dev/null
-+++ b/pkgs/development/python-modules/scrap-engine/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/games/pokete/default.nix
+@@ -0,0 +1,55 @@
 +{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, setuptools-scm
++, python3
++, fetchFromGitHub
++, testers
++, pokete
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "scrap_engine";
-+  version = "1.2.0";
++python3.pkgs.buildPythonApplication rec {
++  pname = "pokete";
++  version = "0.7.2";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-dn/9wxK1UHd3cc3Jo1Cp9tynOFUlndH+cZfIc244ysE=";
++  format = "other";
++
++  src = fetchFromGitHub {
++    owner = "lxgr-linux";
++    repo = "pokete";
++    rev = version;
++    sha256 = "sha256-P6007qY6MsnQH4LGiNPoKCUt3+YI0OinKFdosaj3Wrc=";
 +  };
 +
-+  nativeBuildInputs = [ setuptools-scm ];
++  pythonPath = with python3.pkgs; [
++    scrap-engine
++    pynput
++  ];
++
++  buildPhase = ''
++    ${python3.interpreter} -O -m compileall .
++  '';
++
++  installPhase = ''
++    mkdir -p $out/share/pokete
++    cp -r assets pokete_classes pokete_data mods *.py $out/share/pokete/
++    mkdir -p $out/bin
++    ln -s $out/share/pokete/pokete.py $out/bin/pokete
++  '';
++
++  postFixup = ''
++    wrapPythonProgramsIn $out/share/pokete "$pythonPath"
++  '';
++
++  passthru.tests = {
++    pokete-version = testers.testVersion {
++      package = pokete;
++      command = "pokete --help";
++    };
++  };
 +
 +  meta = with lib; {
-+    maintainers = with maintainers; [ fgaz ];
-+    description = "A 2D ascii game engine for the terminal";
-+    homepage = "https://github.com/lxgr-linux/scrap_engine";
++    description = "A terminal based Pokemon like game";
++    homepage = "https://lxgr-linux.github.io/pokete";
 +    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ fgaz ];
++    platforms = platforms.unix;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 47d7a2f9d0c5..b9ae2bd13ed6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9502,6 +9502,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e53048ee6ad2..916a6e70934f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32189,6 +32189,8 @@ with pkgs;
+     target = "server";
+   };
  
-   scramp = callPackage ../development/python-modules/scramp { };
- 
-+  scrap-engine = callPackage ../development/python-modules/scrap-engine { };
++  pokete = callPackage ../games/pokete { };
 +
-   scrapy = callPackage ../development/python-modules/scrapy { };
+   powermanga = callPackage ../games/powermanga { };
  
-   scrapy-deltafetch = callPackage ../development/python-modules/scrapy-deltafetch { };
+   prboom-plus = callPackage ../games/prboom-plus { };
