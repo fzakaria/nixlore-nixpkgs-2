@@ -1,40 +1,38 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] terraform-providers.hetznerdns: init at 2.1.0
-Date: Thu, 16 Jun 2022 18:12:49 +0000
-Message-ID: <177910.patch.a4510bad2353@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] terraform-providers.opennebula: 0.4.3 -> 0.5.0
+Date: Thu, 16 Jun 2022 18:12:50 +0000
+Message-ID: <177910.patch.2ae098190532@nixpkgs.nixlore.dev>
 In-Reply-To: <177910@nixpkgs.nixlore.dev>
 References: <177910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177910/commits/a4510bad23538bcf86d6375198fa3178cfb5a29a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177910/commits/2ae0981905329a625ae26ce6df39cc4c7e751e7b
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
-(cherry picked from commit cf68deab17fde49169ff8d8217d936f7d235385d)
+(cherry picked from commit 07da52796aa8428b24677fcbfb423868018d5691)
 ---
- .../cluster/terraform-providers/providers.json           | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../networking/cluster/terraform-providers/providers.json | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index b8b6b6c8ce06..418424125579 100644
+index 418424125579..17e853c87692 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -518,6 +518,15 @@
-     "vendorSha256": "sha256-HrsjhaMlzs+uel5tBlxJD69Kkjl+4qVisWWREANBx40=",
-     "version": "5.0.2"
+@@ -883,10 +883,10 @@
+     "owner": "OpenNebula",
+     "provider-source-address": "registry.terraform.io/OpenNebula/opennebula",
+     "repo": "terraform-provider-opennebula",
+-    "rev": "v0.4.3",
+-    "sha256": "sha256-mnRRMubaz5hin4kG5NK+GMtTPcsIJu6GS8PKDitNszg=",
+-    "vendorSha256": null,
+-    "version": "0.4.3"
++    "rev": "v0.5.0",
++    "sha256": "sha256-MJQQyU+NmLbIWSQY1BqWKY7q9RrF+HAFIr8AFNg2dWc=",
++    "vendorSha256": "sha256-NOIXn4RWMUz0invWRqAHxVWez7MD0DyWccwcKYz8jTY=",
++    "version": "0.5.0"
    },
-+  "hetznerdns": {
-+    "owner": "timohirt",
-+    "provider-source-address": "registry.terraform.io/timohirt/hetznerdns",
-+    "repo": "terraform-provider-hetznerdns",
-+    "rev": "v2.1.0",
-+    "sha256": "sha256-QmD9UlQpyvEz4in1I960J0eC6xNtgk5z8tZUxaApOwE=",
-+    "vendorSha256": "sha256-Bat/S4e5vzT0/XOhJ9zCWLa4IE4owLC6ec1yvEh+c0Y=",
-+    "version": "2.1.0"
-+  },
-   "htpasswd": {
-     "owner": "loafoe",
-     "provider-source-address": "registry.terraform.io/loafoe/htpasswd",
+   "openstack": {
+     "owner": "terraform-provider-openstack",
