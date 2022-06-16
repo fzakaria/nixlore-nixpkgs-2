@@ -1,86 +1,41 @@
-From: "Simone Ruffini" <simone.ruffini@tutanota.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/24] way-displays: init at 1.5.3
-Date: Thu, 16 Jun 2022 08:42:31 +0000
-Message-ID: <177853.patch.75b6c2334434@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/24] vtm: 0.6.0 -> 0.7.6
+Date: Thu, 16 Jun 2022 08:42:32 +0000
+Message-ID: <177853.patch.ace542507b59@nixpkgs.nixlore.dev>
 In-Reply-To: <177853@nixpkgs.nixlore.dev>
 References: <177853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177853/commits/75b6c233443428d8dcdcb65c46e629b7e239a37e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177853/commits/ace542507b598b7d220e66dd806865fec81eb0fb
 X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/wayland/way-displays/default.nix | 47 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/tools/wayland/way-displays/default.nix
+ pkgs/tools/misc/vtm/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/wayland/way-displays/default.nix b/pkgs/tools/wayland/way-displays/default.nix
-new file mode 100644
-index 000000000000..77b97563d524
---- /dev/null
-+++ b/pkgs/tools/wayland/way-displays/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, pkg-config
-+, wayland
-+, libinput
-+, libyamlcpp
-+}:
+diff --git a/pkgs/tools/misc/vtm/default.nix b/pkgs/tools/misc/vtm/default.nix
+index 5066145b72af..a2a52a260b60 100644
+--- a/pkgs/tools/misc/vtm/default.nix
++++ b/pkgs/tools/misc/vtm/default.nix
+@@ -3,15 +3,16 @@
+ , fetchFromGitHub
+ , cmake
+ }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "way-displays";
-+  version = "1.5.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "alex-courtis";
-+    repo = "way-displays";
-+    rev = "${version}";
-+    sha256 = "sha256-5A0qZRpWw3Deo9cGqGULpQMoPCVh85cWE/wJ5XSbVJk=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace src/cfg.cpp --replace "\"/etc" "\"$out/etc"
-+  '';
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    wayland
-+  ];
-+
-+  buildInputs = [
-+    wayland
-+    libyamlcpp
-+    libinput
-+  ];
-+
-+  makeFlags = [ "DESTDIR=$(out) PREFIX= PREFIX_ETC="];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/alex-courtis/way-displays";
-+    description = "Auto Manage Your Wayland Displays";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ simoneruffini ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1271dded51a3..353b65663413 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3135,6 +3135,8 @@ with pkgs;
+ stdenv.mkDerivation rec {
+   pname = "vtm";
+-  version = "0.6.0";
++  version = "0.7.6";
  
-   wayland-proxy-virtwl = callPackage ../tools/wayland/wayland-proxy-virtwl { };
+   src = fetchFromGitHub {
+     owner = "netxs-group";
+     repo = "vtm";
+     rev = "v${version}";
+-    sha256 = "sha256-Z6PSx7TwarQx0Mc3fSRPwV7yIPJK3xtW4k0LJ6RPYRY=";
++    sha256 = "sha256-YAS/HcgtA4Ms8EB7RRCg6ElBL4aI/FqXjqymHy/voRs=";
+   };
  
-+  way-displays = callPackage ../tools/wayland/way-displays { };
-+
-   wev = callPackage ../tools/wayland/wev { };
- 
-   wdomirror = callPackage ../tools/wayland/wdomirror { };
+   nativeBuildInputs = [ cmake ];
