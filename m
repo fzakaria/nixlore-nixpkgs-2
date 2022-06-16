@@ -1,41 +1,61 @@
-From: "m1-s" <m1-s@users.noreply.github.com>
+From: "Michael Schneider" <michael.schneider@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages: unbreak autodocodec, validity-aeson
-Date: Thu, 16 Jun 2022 13:41:10 +0000
-Message-ID: <177887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages: unbreak autodocoded, validity-aeson
+Date: Thu, 16 Jun 2022 13:41:11 +0000
+Message-ID: <177887.patch.7bdd443f38c4@nixpkgs.nixlore.dev>
+In-Reply-To: <177887@nixpkgs.nixlore.dev>
+References: <177887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177887/commits/7bdd443f38c4112efcc197e75ea8747a30e490c0
 X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Unbreak the packages autodocodec and validity-aeson as they build without problems.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177887
-base-commit: 2533b1a2a6244d63b7e39505befb275338fae9c7
+ .../haskell-modules/configuration-hackage2nix/broken.yaml     | 2 --
+ pkgs/development/haskell-modules/hackage-packages.nix         | 4 ----
+ 2 files changed, 6 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 3be430fd48c9..304d38230e30 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -262,7 +262,6 @@ broken-packages:
+   - authenticate-ldap
+   - authinfo-hs
+   - auto
+-  - autodocodec
+   - autom
+   - autonix-deps
+   - autopack
+@@ -5428,7 +5427,6 @@ broken-packages:
+   - validated-types
+   - Validation
+   - validations
+-  - validity-aeson
+   - valid-names
+   - value-supply
+   - vampire
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index c686ac6f2c56..6ca496e70a19 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -36738,8 +36738,6 @@ self: {
+        testHaskellDepends = [ base doctest ];
+        description = "Self-documenting encoder and decoder";
+        license = lib.licenses.mit;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "autodocodec-openapi3" = callPackage
+@@ -289287,8 +289285,6 @@ self: {
+        testHaskellDepends = [ aeson base hspec validity ];
+        description = "Validity instances for aeson";
+        license = lib.licenses.mit;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "validity-bytestring" = callPackage
