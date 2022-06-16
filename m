@@ -1,60 +1,58 @@
 From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] perccli: init at 7.1910.00
-Date: Thu, 16 Jun 2022 15:47:53 +0000
-Message-ID: <177896.patch.8290d2f8b881@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] storcli: init at 7.2106.00
+Date: Thu, 16 Jun 2022 15:47:54 +0000
+Message-ID: <177896.patch.574611ad4fc4@nixpkgs.nixlore.dev>
 In-Reply-To: <177896@nixpkgs.nixlore.dev>
 References: <177896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177896/commits/8290d2f8b88109379d31fd76456598454db38f2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177896/commits/574611ad4fc4c47f86d52532bff38601a1bdf500
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/perccli/default.nix | 37 +++++++++++++++++++++++++++++
+ pkgs/tools/misc/storcli/default.nix | 35 +++++++++++++++++++++++++++++
  pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/tools/misc/perccli/default.nix
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/tools/misc/storcli/default.nix
 
-diff --git a/pkgs/tools/misc/perccli/default.nix b/pkgs/tools/misc/perccli/default.nix
+diff --git a/pkgs/tools/misc/storcli/default.nix b/pkgs/tools/misc/storcli/default.nix
 new file mode 100644
-index 000000000000..517fffead533
+index 000000000000..03300f46f8c0
 --- /dev/null
-+++ b/pkgs/tools/misc/perccli/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/tools/misc/storcli/default.nix
+@@ -0,0 +1,35 @@
 +{ lib
 +, stdenvNoCC
 +, fetchurl
 +, rpmextract
++, unzip
 +}:
 +stdenvNoCC.mkDerivation rec {
-+  pname = "perccli";
-+  version = "7.1910.00";
++  pname = "storcli";
++  version = "7.2106.00";
 +
 +  src = fetchurl {
-+    url = "https://dl.dell.com/FOLDER07815522M/1/PERCCLI_${version}_A12_Linux.tar.gz";
-+    sha256 = "sha256-Gt/kr5schR/IzFmnhXO57gjZpOJ9NSnPX/Sj7zo8Qjk=";
-+    # Dell seems to block "uncommon" user-agents, such as Nixpkgs's custom one.
-+    # Sending no user-agent at all seems to be fine though.
-+    curlOptsList = [ "--user-agent" "" ];
++    url = "https://docs.broadcom.com/docs-and-downloads/raid-controllers/raid-controllers-common-files/00${version}00.0000_Unified_StorCLI.zip";
++    sha256 = "sha256-sRMpNXCdcysliVQwRE/1yAeU/cp+y0f2F8BPiWyotxQ=";
 +  };
 +
-+  nativeBuildInputs = [ rpmextract ];
++  nativeBuildInputs = [ rpmextract unzip ];
 +
 +  buildCommand = ''
-+    tar xf $src
-+    rpmextract PERCCLI_*_Linux/perccli-*.noarch.rpm
-+    install -D ./opt/MegaRAID/perccli/perccli64 $out/bin/perccli64
-+    ln -s perccli64 $out/bin/perccli
++    unzip $src
++    rpmextract Unified_storcli_all_os/Linux/storcli-*.noarch.rpm
++    install -D ./opt/MegaRAID/storcli/storcli64 $out/bin/storcli64
++    ln -s storcli64 $out/bin/storcli
 +
 +    # Not needed because the binary is statically linked
 +    #eval fixupPhase
 +  '';
 +
 +  meta = with lib; {
-+    description = "Perccli Support for PERC RAID controllers";
++    description = "Storage Command Line Tool";
 +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
 +    license = licenses.unfree;
 +    maintainers = with maintainers; [ panicgh ];
@@ -62,15 +60,15 @@ index 000000000000..517fffead533
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b946c253ce79..20e3bcfcd317 100644
+index 20e3bcfcd317..11d8c6ec1e2a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9531,6 +9531,8 @@ with pkgs;
+@@ -10831,6 +10831,8 @@ with pkgs;
  
-   pell = callPackage ../applications/misc/pell { };
+   stm32loader = with python3Packages; toPythonApplication stm32loader;
  
-+  perccli = callPackage ../tools/misc/perccli { };
++  storcli = callPackage ../tools/misc/storcli { };
 +
-   perceptualdiff = callPackage ../tools/graphics/perceptualdiff { };
+   stremio = qt5.callPackage ../applications/video/stremio { };
  
-   percona-xtrabackup = percona-xtrabackup_8_0;
+   sunwait = callPackage ../applications/misc/sunwait { };
