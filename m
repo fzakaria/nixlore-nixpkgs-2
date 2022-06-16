@@ -1,43 +1,38 @@
 From: "rembo10" <rembo10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sickgear: 0.25.31 -> 0.25.35
-Date: Thu, 16 Jun 2022 10:13:39 +0000
-Message-ID: <177861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sickgear: 0.25.31 -> 0.25.35
+Date: Thu, 16 Jun 2022 10:13:40 +0000
+Message-ID: <177861.patch.bd3e62e1c49c@nixpkgs.nixlore.dev>
+In-Reply-To: <177861@nixpkgs.nixlore.dev>
+References: <177861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177861/commits/bd3e62e1c49cb819e675d53ecc0022d9398a7a27
 X-GitHub-Login: rembo10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Basic version bump. [Changelog](https://github.com/SickGear/SickGear/releases)
-
-Tested working on NixOS 21.11
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177861
-base-commit: af97e1313dc3d05c22faa9b541e69c6bff02becb
+ pkgs/servers/sickbeard/sickgear.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sickbeard/sickgear.nix b/pkgs/servers/sickbeard/sickgear.nix
+index 4c2048000a64..c1c3c6dc05bf 100644
+--- a/pkgs/servers/sickbeard/sickgear.nix
++++ b/pkgs/servers/sickbeard/sickgear.nix
+@@ -4,13 +4,13 @@ let
+   pythonEnv = python3.withPackages(ps: with ps; [ cheetah3 ]);
+ in stdenv.mkDerivation rec {
+   pname = "sickgear";
+-  version = "0.25.31";
++  version = "0.25.35";
+ 
+   src = fetchFromGitHub {
+     owner = "SickGear";
+     repo = "SickGear";
+     rev = "release_${version}";
+-    sha256 = "11l537c7d6mrbvn24bfkzydb96mwzhr8z5rl6imiphjzr0f8qyyp";
++    sha256 = "0hc43wfa256nkjm7bvsr6b7xsyilm1ks4x16kvpprqmj1symlkz3";
+   };
+ 
+   dontBuild = true;
