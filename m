@@ -1,39 +1,30 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] flam3, qosmic: enable on darwin
-Date: Thu, 16 Jun 2022 15:08:24 +0000
-Message-ID: <177892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] flam3: enable on darwin
+Date: Thu, 16 Jun 2022 15:08:25 +0000
+Message-ID: <177892.patch.f9763428b4d7@nixpkgs.nixlore.dev>
+In-Reply-To: <177892@nixpkgs.nixlore.dev>
+References: <177892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177892/commits/f9763428b4d7fe379a5d6b5fa81ca84cec392291
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Enable on darwin.
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177892
-base-commit: 29769d2a1390d294469bcc6518f17931953545e1
+ pkgs/tools/graphics/flam3/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/graphics/flam3/default.nix b/pkgs/tools/graphics/flam3/default.nix
+index 01e3693259a5..4eb0bc67c3f0 100644
+--- a/pkgs/tools/graphics/flam3/default.nix
++++ b/pkgs/tools/graphics/flam3/default.nix
+@@ -37,6 +37,6 @@ stdenv.mkDerivation rec {
+     '';
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ AndersonTorres ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
