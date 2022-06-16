@@ -1,15 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] perlPackages: add meta.mainProgram to many packages
-Date: Wed, 15 Jun 2022 18:17:48 +0000
-Message-ID: <172413.c1156786192@nixpkgs.nixlore.dev>
-In-Reply-To: <172413@nixpkgs.nixlore.dev>
-References: <172413@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 114: ncurses-6.3: 1 advisory [7.1]
+Date: Thu, 16 Jun 2022 15:40:19 +0000
+Message-ID: <172513.c1157811097@nixpkgs.nixlore.dev>
+In-Reply-To: <172513@nixpkgs.nixlore.dev>
+References: <172513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172413#issuecomment-1156786192
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172513#issuecomment-1157811097
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*Politely poking @stigtsp and/or @SuperSandro2000*
+Fix is on master
