@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] powerdevil: fix brightness wonkiness on some laptops
-Date: Thu, 16 Jun 2022 08:22:59 +0000
-Message-ID: <177852.rc898827440@nixpkgs.nixlore.dev>
-In-Reply-To: <177852.patch.a29f64c22f33@nixpkgs.nixlore.dev>
-References: <177852@nixpkgs.nixlore.dev> <177852.patch.a29f64c22f33@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jun 2022 08:28:13 +0000
+Message-ID: <177852.rc898832467@nixpkgs.nixlore.dev>
+In-Reply-To: <177852.rc898827440@nixpkgs.nixlore.dev>
+References: <177852@nixpkgs.nixlore.dev> <177852.rc898827440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177852#discussion_r898827440
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177852#discussion_r898832467
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,8 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://invent.kde.org/plasma/powerdevil/-/merge_requests/94.patch";
 
-generally I get asked to use the specific commit rather than the PR that can change underneath us
-
-```suggestion
-      url = "https://invent.kde.org/plasma/powerdevil/-/commit/2ebe655d220c9167b66893a823b2fff2e2b8a531.patch";
-```
+Agreed, though I'm hoping upstream will merge the change soon.
