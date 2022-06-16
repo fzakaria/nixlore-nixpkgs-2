@@ -1,40 +1,30 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] geant4: enable on darwin
-Date: Thu, 16 Jun 2022 21:04:46 +0000
-Message-ID: <177929.patch.d5fccdcd49dd@nixpkgs.nixlore.dev>
-In-Reply-To: <177929@nixpkgs.nixlore.dev>
-References: <177929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos-generate-config: Add nixpkgs.hostPlatform to hardware-configuration.nix
+Date: Thu, 16 Jun 2022 21:06:16 +0000
+Message-ID: <177672.c1158130836@nixpkgs.nixlore.dev>
+In-Reply-To: <177672@nixpkgs.nixlore.dev>
+References: <177672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177929/commits/d5fccdcd49dd80ba764bf4351b111ec988179027
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177672#issuecomment-1158130836
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/physics/geant4/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/physics/geant4/default.nix b/pkgs/development/libraries/physics/geant4/default.nix
-index 26363f9d497d..5fb220580655 100644
---- a/pkgs/development/libraries/physics/geant4/default.nix
-+++ b/pkgs/development/libraries/physics/geant4/default.nix
-@@ -71,6 +71,9 @@ stdenv.mkDerivation rec {
-     "-DGEANT4_USE_SYSTEM_EXPAT=${if expat != null then "ON" else "OFF"}"
-     "-DGEANT4_USE_SYSTEM_ZLIB=${if zlib != null then "ON" else "OFF"}"
-     "-DGEANT4_BUILD_MULTITHREADED=${if enableMultiThreading then "ON" else "OFF"}"
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    "-DXQuartzGL_INCLUDE_DIR=${libGL.dev}/include"
-+    "-DXQuartzGL_gl_LIBRARY=${libGL}/lib/libGL.dylib"
-   ] ++ lib.optionals (enableMultiThreading && enablePython) [
-     "-DGEANT4_BUILD_TLS_MODEL=global-dynamic"
-   ] ++ lib.optionals enableInventor [
-@@ -129,6 +132,6 @@ stdenv.mkDerivation rec {
-     homepage = "http://www.geant4.org";
-     license = licenses.g4sl;
-     maintainers = with maintainers; [ omnipotententity veprbl ];
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-   };
- }
+> 1. Shouldn't `localSystem` get deprecated too?
+
+Kind of. It's bunched in with the other "legacy" options in the assertion the enforces the mutual exclusion of the old and new options.
+
+> 2. Add a `lib.warn` to the deprecated items?
+
+Not yet. The new options need to exist for some time to make it feasible for the ecosystem to start a migration. For now it's only a preview for flakes users and "typical" NixOS users. Deployment tools like NixOps and the numerous other ones can only switch when the new options are supported in all releases. Adding warnings will only upset people.
+
+> 3. Add something to the release notes?
+
+Ah yes, of course. Done.
+
+-----
+
+The manual does not need changes yet, because the old way is fully supported. Changes can be made if and when it is decided later that this becomes the blessed way.
