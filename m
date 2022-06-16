@@ -1,38 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/prometheus-postfix-exporter: fixes for systemd integration
-Date: Thu, 16 Jun 2022 21:39:27 +0000
-Message-ID: <177935.patch.1f9375b92e82@nixpkgs.nixlore.dev>
-In-Reply-To: <177935@nixpkgs.nixlore.dev>
-References: <177935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.05] grafana: 8.5.5 -> 8.5.6
+Date: Thu, 16 Jun 2022 21:40:21 +0000
+Message-ID: <177905.merged.1655415621@nixpkgs.nixlore.dev>
+In-Reply-To: <177905@nixpkgs.nixlore.dev>
+References: <177905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177935/commits/1f9375b92e8236b4881f080e3b43d8db8db2dc68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177905
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Allow the service to read from the journal w/systemd.enable
-* Ensure that the service is started after postfix.service
----
- .../services/monitoring/prometheus/exporters/postfix.nix        | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix b/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix
-index 4d3c1fa267e5..53509b7a385b 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix
-@@ -74,11 +74,13 @@ in
-     };
-   };
-   serviceOpts = {
-+    after = mkIf cfg.systemd.enable [ cfg.systemd.unit ];
-     serviceConfig = {
-       DynamicUser = false;
-       # By default, each prometheus exporter only gets AF_INET & AF_INET6,
-       # but AF_UNIX is needed to read from the `showq`-socket.
-       RestrictAddressFamilies = [ "AF_UNIX" ];
-+      SupplementaryGroups = mkIf cfg.systemd.enable [ "systemd-journal" ];
-       ExecStart = ''
-         ${pkgs.prometheus-postfix-exporter}/bin/postfix_exporter \
-           --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
+Merged into release-22.05 as 091f72367a8ce1be8b619bbd559df7582cb70125.
