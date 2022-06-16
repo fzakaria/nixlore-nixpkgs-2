@@ -1,66 +1,30 @@
 From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] wxSVG: unbreak on Darwin
-Date: Thu, 16 Jun 2022 01:51:30 +0000
-Message-ID: <177827.patch.0b06db69f50d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] amule,amule-gui: mark as broken on Darwin
+Date: Thu, 16 Jun 2022 01:51:31 +0000
+Message-ID: <177827.patch.9590fedbf932@nixpkgs.nixlore.dev>
 In-Reply-To: <177827@nixpkgs.nixlore.dev>
 References: <177827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177827/commits/0b06db69f50d1d0dace7566c3511225fb494ea50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177827/commits/9590fedbf932773b3b40ef8647a1e63b3342acd3
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/wxSVG/default.nix | 11 ++++++-----
- pkgs/top-level/all-packages.nix              |  1 +
- 2 files changed, 7 insertions(+), 5 deletions(-)
+ pkgs/tools/networking/p2p/amule/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/wxSVG/default.nix b/pkgs/development/libraries/wxSVG/default.nix
-index 05a4655b800f..a8c97bb5b49b 100644
---- a/pkgs/development/libraries/wxSVG/default.nix
-+++ b/pkgs/development/libraries/wxSVG/default.nix
-@@ -7,6 +7,8 @@
- , pango
- , pkg-config
- , wxGTK
-+# darwin deps
-+, Cocoa
- }:
- 
- stdenv.mkDerivation rec {
-@@ -28,7 +30,7 @@ stdenv.mkDerivation rec {
-     libexif
-     pango
-     wxGTK
--  ];
-+  ] ++ lib.optional stdenv.isDarwin Cocoa;
- 
-   meta = with lib; {
-     homepage = "http://wxsvg.sourceforge.net/";
-@@ -37,9 +39,8 @@ stdenv.mkDerivation rec {
-       wxSVG is C++ library to create, manipulate and render Scalable Vector
-       Graphics (SVG) files with the wxWidgets toolkit.
-     '';
--    license = with licenses; gpl2Plus;
--    maintainers = with maintainers; [ AndersonTorres ];
--    platforms = wxGTK.meta.platforms;
--    broken = stdenv.isDarwin;
-+    license = licenses.gpl2Plus;
-+    maintainers = [ maintainers.AndersonTorres ];
-+    inherit (wxGTK.meta) platforms;
+diff --git a/pkgs/tools/networking/p2p/amule/default.nix b/pkgs/tools/networking/p2p/amule/default.nix
+index fc389f2c4dc4..9431da7cf468 100644
+--- a/pkgs/tools/networking/p2p/amule/default.nix
++++ b/pkgs/tools/networking/p2p/amule/default.nix
+@@ -80,6 +80,6 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ ];
+     platforms = platforms.unix;
+     # cmake fails: Cannot specify link libraries for target "wxWidgets::ADV" which is not built by this project.
+-    broken = enableDaemon;
++    broken = enableDaemon || stdenv.isDarwin;
    };
  }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bee9a08873a2..5f7116ed3fc7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21231,6 +21231,7 @@ with pkgs;
- 
-   wxSVG = callPackage ../development/libraries/wxSVG {
-     wxGTK = wxGTK30-gtk3;
-+    inherit (darwin.apple_sdk.frameworks) Cocoa;
-   };
- 
-   wtk = callPackage ../development/libraries/wtk { };
