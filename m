@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager: 1.38.0 -> 1.38.2
-Date: Thu, 16 Jun 2022 22:21:03 +0000
-Message-ID: <177932.c1158188357@nixpkgs.nixlore.dev>
-In-Reply-To: <177932@nixpkgs.nixlore.dev>
-References: <177932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Linux kernel updates 2022-06-16
+Date: Thu, 16 Jun 2022 22:22:37 +0000
+Message-ID: <177867.merged.1655418157@nixpkgs.nixlore.dev>
+In-Reply-To: <177867@nixpkgs.nixlore.dev>
+References: <177867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177932#issuecomment-1158188357
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177867
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #177942 for `release-22.05`.
+Merged into master as 2a01e4875e271b18e84e2b3c5299c410f768cc61.
