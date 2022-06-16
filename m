@@ -1,24 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.dropbox: 11.31.0 -> 11.32.0
-Date: Thu, 16 Jun 2022 07:39:50 +0000
-Message-ID: <177824.c1157338593@nixpkgs.nixlore.dev>
-In-Reply-To: <177824@nixpkgs.nixlore.dev>
-References: <177824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] witness: 0.1.8 -> 0.1.10
+Date: Thu, 16 Jun 2022 08:00:24 +0000
+Message-ID: <177837.rc898807591@nixpkgs.nixlore.dev>
+In-Reply-To: <177837.rc898743437@nixpkgs.nixlore.dev>
+References: <177837@nixpkgs.nixlore.dev> <177837.rc898743437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177824#issuecomment-1157338593
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177837#discussion_r898807591
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 177824` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/security/witness/default.nix b/pkgs/tools/security/witness/default.nix
+> @@ -2,25 +2,25 @@
+> [...]
+> -  vendorSha256 = "sha256-A3fnAWEJ7SeUnDfIIOkbHIhUBRB8INcqMleOLL3LHF0=";
+> +  vendorSha256 = "sha256-/NniYty50dO44VUTfVq9b8dbT3le4uZ2ZoDN4IjLBto=";
+>  
+>    nativeBuildInputs = [ installShellFiles ];
+>  
+>    # We only want the witness binary, not the helper utilities for generating docs.
+> -  subPackages = [ "cmd/witness" ];
+> +  # subPackages = [ "cmd/witness" ];
 
-  6 packages built:
-
-- git-annex-remote-dbx
-- maestral (python39Packages.maestral)
-- maestral-gui
-- python310Packages.dropbox
-- python310Packages.maestral
-- python39Packages.dropbox
+https://github.com/NixOS/nixpkgs/pull/177837#discussion_r898740100
