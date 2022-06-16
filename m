@@ -1,25 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Linux kernel updates 2022-06-16
+Subject: Re: [PATCH 0/1] python3: fix wrong platform libs when cross-compiling
 Date: Thu, 16 Jun 2022 22:28:02 +0000
-Message-ID: <177867.c1158192138@nixpkgs.nixlore.dev>
-In-Reply-To: <177867@nixpkgs.nixlore.dev>
-References: <177867@nixpkgs.nixlore.dev>
+Message-ID: <177888.rc899575869@nixpkgs.nixlore.dev>
+In-Reply-To: <177888.rc899574887@nixpkgs.nixlore.dev>
+References: <177888@nixpkgs.nixlore.dev> <177888.rc899574887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177867#issuecomment-1158192138
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177888#discussion_r899575869
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+> @@ -82,7 +82,7 @@ let
+>  
+>    passthru = let
+>      # When we override the interpreter we also need to override the spliced versions of the interpreter
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.11
-git worktree add -d .worktree/backport-177867-to-release-21.11 origin/release-21.11
-cd .worktree/backport-177867-to-release-21.11
-git checkout -b backport-177867-to-release-21.11
-ancref=$(git merge-base af97e1313dc3d05c22faa9b541e69c6bff02becb fb273f2144f75e0980bc3fd7253ea299eb836905)
-git cherry-pick -x $ancref..fb273f2144f75e0980bc3fd7253ea299eb836905
-```
+It is up to date and correct. The difference here is that `passthruFun` can carry derivations in the function closure too that are not filtered out.
