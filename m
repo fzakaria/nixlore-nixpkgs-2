@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dt-shell-color-scripts: init at unstable-2022-02-22
-Date: Thu, 16 Jun 2022 01:24:41 +0000
-Message-ID: <176756.merged.1655342681@nixpkgs.nixlore.dev>
-In-Reply-To: <176756@nixpkgs.nixlore.dev>
-References: <176756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fped: add -fcommon workaround
+Date: Thu, 16 Jun 2022 07:09:26 +0000
+Message-ID: <176852.c1157313607@nixpkgs.nixlore.dev>
+In-Reply-To: <176852@nixpkgs.nixlore.dev>
+References: <176852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176756
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176852#issuecomment-1157313607
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da427f42965ce448728866cb252b70779dc26156.
+Result of `nixpkgs-review pr 176852` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- fped
