@@ -1,49 +1,41 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.system76-io: Fix building on newer kernels.
-Date: Thu, 16 Jun 2022 14:27:00 +0000
-Message-ID: <177889.patch.76a936228ac9@nixpkgs.nixlore.dev>
-In-Reply-To: <177889@nixpkgs.nixlore.dev>
-References: <177889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 8.5.5 -> 9.0.0
+Date: Thu, 16 Jun 2022 14:29:51 +0000
+Message-ID: <177890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177889/commits/76a936228ac9ac60d727c80c90079eacc04f6124
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177890
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/pop-os/system76-io-dkms/issues/7
----
- pkgs/os-specific/linux/system76-io/default.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/system76-io/default.nix b/pkgs/os-specific/linux/system76-io/default.nix
-index fb697430f61c..ab8c422d2da3 100644
---- a/pkgs/os-specific/linux/system76-io/default.nix
-+++ b/pkgs/os-specific/linux/system76-io/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, kernel }:
-+{ lib, stdenv, fetchFromGitHub, kernel, fetchpatch }:
- let
-   version = "1.0.1";
-   sha256 = "0qkgkkjy1isv6ws6hrcal75dxjz98rpnvqbm7agdcc6yv0c17wwh";
-@@ -15,6 +15,19 @@ stdenv.mkDerivation {
-     inherit sha256;
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "Fix_GCC_declaration-after-statement_error.patch";
-+      url = "https://patch-diff.githubusercontent.com/raw/pop-os/system76-io-dkms/pull/5.patch";
-+      sha256 = "sha256-G8SM5tdNbeLuwigmo1HKLN9o16WPpowLXxfM7Xi4aRI=";
-+    })
-+    (fetchpatch {
-+      name = "Fix_GCC_unused-function_error.patch";
-+      url = "https://patch-diff.githubusercontent.com/raw/pop-os/system76-io-dkms/pull/6.patch";
-+      sha256 = "sha256-vCXEzszmXa+wmI84oR8WduN4WnLTZA3M4GX+Jc4p/5o=";
-+    })
-+  ];
-+
-   hardeningDisable = [ "pic" ];
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
+###### Description of changes
+ChangeLog: https://github.com/grafana/grafana/releases/tag/v9.0.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177890
+base-commit: fe306509ced63cdd09c958ba3edb3b3e40d53a09
