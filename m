@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "squalus" <squalus@squalus.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/24] internetarchive: 3.0.1 -> 3.0.2
-Date: Thu, 16 Jun 2022 08:42:41 +0000
-Message-ID: <177853.patch.00a586889211@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/24] git-lfs: fix cross compile
+Date: Thu, 16 Jun 2022 08:42:42 +0000
+Message-ID: <177853.patch.b90e11441e2b@nixpkgs.nixlore.dev>
 In-Reply-To: <177853@nixpkgs.nixlore.dev>
 References: <177853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177853/commits/00a586889211af0bbd80de2a113fab9146e4a43c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177853/commits/b90e11441e2b0c24c7a338862b7954fcf66ef231
 X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/internetarchive/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/version-management/git-lfs/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/internetarchive/default.nix b/pkgs/development/python-modules/internetarchive/default.nix
-index eb7d4de7db45..2ab3a3a51001 100644
---- a/pkgs/development/python-modules/internetarchive/default.nix
-+++ b/pkgs/development/python-modules/internetarchive/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/applications/version-management/git-lfs/default.nix b/pkgs/applications/version-management/git-lfs/default.nix
+index b4f5a9e5287b..6740cb713f86 100644
+--- a/pkgs/applications/version-management/git-lfs/default.nix
++++ b/pkgs/applications/version-management/git-lfs/default.nix
+@@ -25,7 +25,7 @@ buildGoModule rec {
+   subPackages = [ "." ];
  
- buildPythonPackage rec {
-   pname = "internetarchive";
--  version = "3.0.1";
-+  version = "3.0.2";
+   preBuild = ''
+-    go generate ./commands
++    GOARCH= go generate ./commands
+   '';
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-0DcX2w2omPdOmBD6WpG2Li1ERPSI0i9qOINdO/kVrUI=";
-+    sha256 = "sha256-3oVkZcLvaFIYTQi/1ZwMoBkEhls3OiezgwNKxrQSjrY=";
-   };
- 
-   propagatedBuildInputs = [
+   postBuild = ''
