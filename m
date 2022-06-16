@@ -1,27 +1,24 @@
-From: "kenranunderscore" <kenranunderscore@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adenum: init at unstable-2022-04-01
-Date: Thu, 16 Jun 2022 19:41:17 +0000
-Message-ID: <177914.rc899463609@nixpkgs.nixlore.dev>
-In-Reply-To: <177914.patch.6d1ce6d1fdc5@nixpkgs.nixlore.dev>
-References: <177914@nixpkgs.nixlore.dev> <177914.patch.6d1ce6d1fdc5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unity3d: Remove
+Date: Thu, 16 Jun 2022 19:49:21 +0000
+Message-ID: <177918.rc899469032@nixpkgs.nixlore.dev>
+In-Reply-To: <177918.patch.4161b3d11f17@nixpkgs.nixlore.dev>
+References: <177918@nixpkgs.nixlore.dev> <177918.patch.4161b3d11f17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177914#discussion_r899463609
-X-GitHub-Login: kenranunderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177918#discussion_r899469032
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/adenum/default.nix b/pkgs/tools/security/adenum/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +  propagatedBuildInputs = with python3.pkgs; [
-> +    impacket
-> +    pwntools
-> +    ldap
-> +  ] ++ [
-> +    john
-> +  ];
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1412,6 +1412,7 @@ mapAliases ({
+>    ultrastardx-beta = throw "'ultrastardx-beta' has been renamed to/replaced by 'ultrastardx'"; # Converted to throw 2022-02-22
+>    unicorn-emu = unicorn; # Added 2020-10-29
+>    unifiStable = unifi6; # Added 2020-12-28
+> +  unity3d = throw "'unity3d' is unmaintained, has seen no updates in years and depends on deprecated GTK2"; # Added 2022-06-16
 
-Just out of curiosity: is this separation because `john` is not in `python3.pkgs`?
+```suggestion
+  unity3d = throw "'unity3d' is unmaintained and has seen no updates in years, it also depends on GTK2 which is now deprecated"; # Added 2022-06-16
+```
