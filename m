@@ -1,39 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] linux/hardened/patches/5.4: 5.4.197-hardened1 -> 5.4.198-hardened1
-Date: Thu, 16 Jun 2022 10:34:48 +0000
-Message-ID: <177867.patch.fb273f2144f7@nixpkgs.nixlore.dev>
-In-Reply-To: <177867@nixpkgs.nixlore.dev>
-References: <177867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] rnix-lsp: 0.2.4 -> 0.2.5
+Date: Thu, 16 Jun 2022 10:55:30 +0000
+Message-ID: <177652.merged.1655376930@nixpkgs.nixlore.dev>
+In-Reply-To: <177652@nixpkgs.nixlore.dev>
+References: <177652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177867/commits/fb273f2144f75e0980bc3fd7253ea299eb836905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177652
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index e8956ac6607e..d1ad7f5b74a1 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -62,11 +62,11 @@
-     "5.4": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-5.4.197-hardened1.patch",
--            "sha256": "0kqfviyx5aigadm051y9xkbyscnn9f92zwqxkjkxhpn0y684i7n5",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.197-hardened1/linux-hardened-5.4.197-hardened1.patch"
-+            "name": "linux-hardened-5.4.198-hardened1.patch",
-+            "sha256": "0srx8kfapa8ahbqajwd8dir49l4rs0ijz3k3nrgvb2jjlrg1m4dd",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.198-hardened1/linux-hardened-5.4.198-hardened1.patch"
-         },
--        "sha256": "1a1nzrx873vwlpm018l6rk19yh59badvwsknw3chbkbhzjrigbf2",
--        "version": "5.4.197"
-+        "sha256": "0wvscr5wia2xdiqfxxdwl8kxf1s085qdj5h4423mraj7dh6l0ihh",
-+        "version": "5.4.198"
-     }
- }
+Merged into release-22.05 as b0cde25a2e98aa6dda78b14f96c5f544fb039e97.
