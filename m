@@ -1,26 +1,26 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pantheon.elementary-notifications: add updateScript
-Date: Thu, 16 Jun 2022 05:13:56 +0000
-Message-ID: <177841.patch.42035d4f46f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pantheon.elementary-settings-daemon: add updateScript
+Date: Thu, 16 Jun 2022 05:13:57 +0000
+Message-ID: <177841.patch.53625a5a9133@nixpkgs.nixlore.dev>
 In-Reply-To: <177841@nixpkgs.nixlore.dev>
 References: <177841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177841/commits/42035d4f46f56a74d9a64c81d0e126e3c7b059b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177841/commits/53625a5a9133e6d1ea5e27b5ae2077665a90c477
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 859f3ff6644b479c53e4ff7448297123423dbf83)
+(cherry picked from commit 099300771f20ac4ee1f3f01a832cfb438a63c9b2)
 ---
- .../pantheon/services/elementary-notifications/default.nix | 7 +++++++
+ .../services/elementary-settings-daemon/default.nix        | 7 +++++++
  1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/desktops/pantheon/services/elementary-notifications/default.nix b/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
-index afde58c5f509..98fda866d6ca 100644
---- a/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
-+++ b/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
+diff --git a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
+index a57d14d2f40c..04dc119c52e9 100644
+--- a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
++++ b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
 @@ -1,6 +1,7 @@
  { lib
  , stdenv
@@ -29,7 +29,7 @@ index afde58c5f509..98fda866d6ca 100644
  , meson
  , ninja
  , pkg-config
-@@ -50,6 +51,12 @@ stdenv.mkDerivation rec {
+@@ -57,6 +58,12 @@ stdenv.mkDerivation rec {
      patchShebangs meson/post_install.py
    '';
  
@@ -40,5 +40,5 @@ index afde58c5f509..98fda866d6ca 100644
 +  };
 +
    meta = with lib; {
-     description = "GTK notification server for Pantheon";
-     homepage = "https://github.com/elementary/notifications";
+     description = "Settings daemon for Pantheon";
+     homepage = "https://github.com/elementary/settings-daemon";
