@@ -1,44 +1,76 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graphw00f: init at 1.1.2
-Date: Thu, 16 Jun 2022 22:29:33 +0000
-Message-ID: <177944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graphw00f: init at 1.1.2
+Date: Thu, 16 Jun 2022 22:29:34 +0000
+Message-ID: <177944.patch.f34a05d96f09@nixpkgs.nixlore.dev>
+In-Reply-To: <177944@nixpkgs.nixlore.dev>
+References: <177944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177944/commits/f34a05d96f09e55dd6f483a2aa1acb6663866a2a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-GraphQL Server Engine Fingerprinting utility
-
-https://github.com/dolevf/graphw00f
-
-Related to #81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177944
-base-commit: 6ac66ecd718c5685cd49f1b7f15f74bacdae4b35
+ pkgs/tools/security/graphw00f/default.nix | 37 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/tools/security/graphw00f/default.nix
+
+diff --git a/pkgs/tools/security/graphw00f/default.nix b/pkgs/tools/security/graphw00f/default.nix
+new file mode 100644
+index 000000000000..ef8147ed24cd
+--- /dev/null
++++ b/pkgs/tools/security/graphw00f/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, fetchFromGitHub
++, python3
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "graphw00f";
++  version = "1.1.2";
++  format = "other";
++
++  src = fetchFromGitHub {
++    owner = "dolevf";
++    repo = pname;
++    rev = version;
++    hash = "sha256-DzpSbaGYtRXtRjZBn9rgZumuCqdZ/auKiWO5/TYIE34=";
++  };
++
++  propagatedBuildInputs = with python3.pkgs; [
++    requests
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -vD main.py $out/bin/graphw00f
++    install -vD {conf,version}.py -t $out/${python3.sitePackages}/
++    install -vD graphw00f/* -t $out/${python3.sitePackages}/graphw00f
++
++    runHook postInstall
++  '';
++  meta = with lib; {
++    description = "GraphQL Server Engine Fingerprinting utility";
++    homepage = "https://github.com/dolevf/graphw00f";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1271dded51a3..70fbbb901eff 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -624,6 +624,8 @@ with pkgs;
+ 
+   graph-easy = callPackage ../tools/graphics/graph-easy { };
+ 
++  graphw00f = callPackage ../tools/security/graphw00f { };
++
+   opendrop = python3Packages.callPackage ../tools/networking/opendrop { };
+ 
+   owl = callPackage ../tools/networking/owl { };
