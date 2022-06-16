@@ -1,40 +1,86 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] live555: 2022.02.07 -> 2022.06.16
-Date: Thu, 16 Jun 2022 18:02:37 +0000
-Message-ID: <177909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] live555: 2022.02.07 -> 2022.06.16
+Date: Thu, 16 Jun 2022 18:02:38 +0000
+Message-ID: <177909.patch.4c031799bfc6@nixpkgs.nixlore.dev>
+In-Reply-To: <177909@nixpkgs.nixlore.dev>
+References: <177909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177909/commits/4c031799bfc6ce97837c307ccbda3ff5aa6efc70
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Also install binaries to `bin` and fix `aarch64-linux` build.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177909
-base-commit: 3d7435c638baffaa826b85459df0fff47f12317d
+ .../development/libraries/live555/default.nix | 33 ++++++++-----------
+ 1 file changed, 13 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/development/libraries/live555/default.nix b/pkgs/development/libraries/live555/default.nix
+index 851f52fe4ab2..f212adb03beb 100644
+--- a/pkgs/development/libraries/live555/default.nix
++++ b/pkgs/development/libraries/live555/default.nix
+@@ -10,7 +10,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "live555";
+-  version = "2022.02.07";
++  version = "2022.06.16";
+ 
+   src = fetchurl {
+     urls = [
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+       "https://download.videolan.org/contrib/live555/live.${version}.tar.gz"
+       "mirror://sourceforge/slackbuildsdirectlinks/live.${version}.tar.gz"
+     ];
+-    sha256 = "sha256-bwwfinHOtQa8v5abArSww2l7ThXa623LqYcsh0XOksY=";
++    sha256 = "sha256-84OUQw++RNqH3sAY4S6yXRJXZY+5T0VdTIUqELuVdV0=";
+   };
+ 
+   nativeBuildInputs = lib.optional stdenv.isDarwin darwin.cctools;
+@@ -42,27 +42,21 @@ stdenv.mkDerivation rec {
+   configurePhase = ''
+     runHook preConfigure
+ 
+-    ./genMakefiles ${{
+-      x86_64-darwin = "macosx-catalina";
+-      i686-linux = "linux";
+-      x86_64-linux = "linux-64bit";
+-      aarch64-linux = "linux-64bit";
+-    }.${stdenv.hostPlatform.system} or (throw "Unsupported platform ${stdenv.hostPlatform.system}")}
++    ./genMakefiles ${
++      if stdenv.isLinux then
++        "linux"
++      else if stdenv.isDarwin then
++        "macosx-catalina"
++      else
++        throw "Unsupported platform ${stdenv.hostPlatform.system}"}
+ 
+     runHook postConfigure
+   '';
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    for dir in BasicUsageEnvironment groupsock liveMedia UsageEnvironment; do
+-      install -dm755 $out/{bin,lib,include/$dir}
+-      install -m644 $dir/*.a "$out/lib"
+-      install -m644 $dir/include/*.h* "$out/include/$dir"
+-    done
+-
+-    runHook postInstall
+-  '';
++  makeFlags = [
++    "DESTDIR=${placeholder "out"}"
++    "PREFIX="
++  ];
+ 
+   enableParallelBuilding = true;
+ 
+@@ -77,6 +71,5 @@ stdenv.mkDerivation rec {
+     license = licenses.lgpl21Plus;
+     maintainers = with maintainers; [ AndersonTorres ];
+     platforms = platforms.unix;
+-    broken = stdenv.hostPlatform.isAarch64;
+   };
+ }
