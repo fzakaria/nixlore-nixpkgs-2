@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxHeaders: 5.17 -> 5.18
-Date: Wed, 15 Jun 2022 22:35:46 +0000
-Message-ID: <174187.c1157016878@nixpkgs.nixlore.dev>
-In-Reply-To: <174187@nixpkgs.nixlore.dev>
-References: <174187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: remove dependence on git
+Date: Thu, 16 Jun 2022 06:01:09 +0000
+Message-ID: <174070.c1157265456@nixpkgs.nixlore.dev>
+In-Reply-To: <174070@nixpkgs.nixlore.dev>
+References: <174070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174187#issuecomment-1157016878
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174070#issuecomment-1157265456
+X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed `lihuxHeaders` for for `openiscsi` build failure as: https://github.com/NixOS/nixpkgs/pull/177807
+This should be closed due to #177704.
