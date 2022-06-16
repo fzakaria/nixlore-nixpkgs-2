@@ -1,39 +1,40 @@
-From: "YisuiDenghua" <YisuiDenghua@users.noreply.github.com>
+From: "Yisuia" <102890144+YisuiDenghua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Added adw-gtk3 gtk theme
-Date: Thu, 16 Jun 2022 00:45:13 +0000
-Message-ID: <177821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Create default.nix
+Date: Thu, 16 Jun 2022 00:45:14 +0000
+Message-ID: <177821.patch.2c0379f774fd@nixpkgs.nixlore.dev>
+In-Reply-To: <177821@nixpkgs.nixlore.dev>
+References: <177821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177821/commits/2c0379f774fd2d51d49949b6fafb354115f1ceac
 X-GitHub-Login: YisuiDenghua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177821
-base-commit: 9ff91ce2e4c5d70551d4c8fd8830931c6c6b26b8
+ pkgs/data/themes/adw-gtk3/default.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+ create mode 100644 pkgs/data/themes/adw-gtk3/default.nix
+
+diff --git a/pkgs/data/themes/adw-gtk3/default.nix b/pkgs/data/themes/adw-gtk3/default.nix
+new file mode 100644
+index 000000000000..36a2fc94e402
+--- /dev/null
++++ b/pkgs/data/themes/adw-gtk3/default.nix
+@@ -0,0 +1,15 @@
++{ stdenv, fetchgit, update-nix-fetchgit }:
++stdenv.mkDerivation {
++  name = "adw-gtk3";
++  src = fetchgit {
++    url = "https://github.com/lassekongo83/adw-gtk3.git";
++    rev = "2578cc2570ca000b238376f1370417dc746488a2";
++    sha256 = "1wv86w9vvrdzppiy5isbd38h6xbs5h5ibjagwxkx0yj3iyvz5qd0";
++  };
++
++  installPhase = ''
++    mkdir -p $out/share/themes/adw-gtk3
++    cp -r * $out/share/themes/adw-gtk3
++  '';
++  passthru.updateAction = "${update-nix-fetchgit}/bin/update-nix-fetchgit *";
++}
