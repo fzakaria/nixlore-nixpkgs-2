@@ -1,55 +1,41 @@
-From: "Dmitry Bogatov" <git#v1@kaction.cc>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texlive.combined.basic-scheme: fix $PATH of wrapped scripts
-Date: Thu, 16 Jun 2022 01:48:56 +0000
-Message-ID: <177826.patch.5bed3511c63a@nixpkgs.nixlore.dev>
-In-Reply-To: <177826@nixpkgs.nixlore.dev>
-References: <177826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] wxGTK30-gtk2,wxGTK30-gtk3: add missing buildInput on Darwin
+Date: Thu, 16 Jun 2022 01:51:28 +0000
+Message-ID: <177827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177826/commits/5bed3511c63aaa6d929154fab45b8778ec70dca9
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177827
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix missing sed, grep and coreutils in $PATH. Closes: #150620
----
- pkgs/tools/typesetting/tex/texlive/combine.nix | 2 +-
- pkgs/tools/typesetting/tex/texlive/default.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-index 8686502a1345..c18b7a011a86 100644
---- a/pkgs/tools/typesetting/tex/texlive/combine.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
-@@ -180,7 +180,7 @@ in (buildEnv {
-       echo -n "Wrapping '$link'"
-       rm "$link"
-       makeWrapper "$target" "$link" \
--        --prefix PATH : "$out/bin:${perl}/bin" \
-+        --prefix PATH : "${gnused}/bin:${gnugrep}/bin:${coreutils}/bin:$out/bin:${perl}/bin" \
-         --prefix PERL5LIB : "$PERL5LIB" \
-         --set-default TEXMFCNF "$TEXMFCNF"
- 
-diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index 0cdf0f397677..27db30593e88 100644
---- a/pkgs/tools/typesetting/tex/texlive/default.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -4,7 +4,7 @@
- */
- { stdenv, lib, fetchurl, runCommand, writeText, buildEnv
- , callPackage, ghostscriptX, harfbuzz
--, makeWrapper, python3, ruby, perl
-+, makeWrapper, python3, ruby, perl, gnused, gnugrep, coreutils
- , useFixedHashes ? true
- , recurseIntoAttrs
- }:
-@@ -23,7 +23,7 @@ let
-   # function for creating a working environment from a set of TL packages
-   combine = import ./combine.nix {
-     inherit bin combinePkgs buildEnv lib makeWrapper writeText
--      stdenv python3 ruby perl;
-+      stdenv python3 ruby perl gnused gnugrep coreutils;
-     ghostscript = ghostscriptX; # could be without X, probably, but we use X above
-   };
- 
+Add `AVFoundation` to `buildInputs` to get package building on Darwin, and fix packages that depend on `wxGTK30-gtk{2,3}` or mark then as broken if fix isn't obvious.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177827
+base-commit: af456a8793e74a99c73fa9e85f6c02e52c935d2b
