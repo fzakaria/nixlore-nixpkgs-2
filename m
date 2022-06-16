@@ -1,77 +1,45 @@
-From: "takagiy" <takagiy.4dev@gmail.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasma-overdose-kde-theme: init at unstable-2022-05-30
-Date: Thu, 16 Jun 2022 18:49:38 +0000
-Message-ID: <177912.patch.0157a871033e@nixpkgs.nixlore.dev>
-In-Reply-To: <177912@nixpkgs.nixlore.dev>
-References: <177912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] {nixos/,}clickshare-csc1: remove (qt4)
+Date: Thu, 16 Jun 2022 18:58:31 +0000
+Message-ID: <177913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177912/commits/0157a871033eb0227ac1ef6803f3ae99a5bdef0d
-X-GitHub-Login: takagiy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177913
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../plasma-overdose-kde-theme/default.nix     | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/data/themes/plasma-overdose-kde-theme/default.nix
+###### Description of changes
 
-diff --git a/pkgs/data/themes/plasma-overdose-kde-theme/default.nix b/pkgs/data/themes/plasma-overdose-kde-theme/default.nix
-new file mode 100644
-index 000000000000..dc80c669804a
---- /dev/null
-+++ b/pkgs/data/themes/plasma-overdose-kde-theme/default.nix
-@@ -0,0 +1,38 @@
-+{ lib, stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation {
-+  pname = "plasma-overdose-kde-theme";
-+  version = "unstable-2022-05-30";
-+
-+  src = fetchFromGitHub {
-+    owner = "Notify-ctrl";
-+    repo = "Plasma-Overdose";
-+    rev = "d8bf078b4819885d590db27cd1d25d8f4f08fe4c";
-+    sha256 = "187f6rlvb2wf5sj3mgr69mfwh9fpqchw4yg6nzv54l98msmxc4h0";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share
-+    mv colorschemes $out/share/color-schemes
-+    mv plasma $out/share/plasma
-+
-+    mkdir -p $out/share/aurorae
-+    mv aurorae $out/share/aurorae/themes
-+
-+    mkdir -p $out/share/icons/Plasma-Overdose
-+    mv cursors/index.theme $out/share/icons/Plasma-Overdose/cursor.theme
-+    mv cursors/cursors $out/share/icons/Plasma-Overdose/cursors
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Cute KDE theme inspired by the game Needy Girl Overdose";
-+    homepage = "https://github.com/Notify-ctrl/Plasma-Overdose";
-+    license = licenses.gpl3;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ takagiy ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5f605f09da90..c1313c9810e3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24793,6 +24793,8 @@ with pkgs;
-     inherit (plasma5Packages) breeze-icons;
-   };
- 
-+  plasma-overdose-kde-theme = callPackage ../data/themes/plasma-overdose-kde-theme { };
-+
-   papis = with python3Packages; toPythonApplication papis;
- 
-   paperlike-go = callPackage ../tools/misc/paperlike-go { };
+Qt4 is on it's way out, according to https://github.com/NixOS/nixpkgs/pull/174634 .
+
+There is already a commit dropping ClickShare in the pull request mentioned above, but we also need to drop the module, and -- as a courtesy to users -- should point to possible alternatives.
+
+The pull request at hand removes ClickShare completely and appends the release notes with a link to a Barco (ClickShare producer) support page where they describe alternatives for newer clickshare base units.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177913
+base-commit: cb058dc7ea65b3f853672386433ca628a1fced1f
