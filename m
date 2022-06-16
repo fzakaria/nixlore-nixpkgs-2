@@ -1,17 +1,17 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "guserav" <guserav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercurial: 6.1.3 -> 6.1.4
-Date: Thu, 16 Jun 2022 21:53:06 +0000
-Message-ID: <177922.r1009739053@nixpkgs.nixlore.dev>
-In-Reply-To: <177922@nixpkgs.nixlore.dev>
-References: <177922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] horizon-eda: 2.3.0 -> 2.3.1
+Date: Thu, 16 Jun 2022 21:53:30 +0000
+Message-ID: <177930.r1009739332@nixpkgs.nixlore.dev>
+In-Reply-To: <177930@nixpkgs.nixlore.dev>
+References: <177930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177922#pullrequestreview-1009739053
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177930#pullrequestreview-1009739332
+X-GitHub-Login: guserav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+Reviewed-by: guserav <guserav@users.noreply.github.com>
