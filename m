@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphw00f: init at 1.1.2
-Date: Thu, 16 Jun 2022 22:51:40 +0000
-Message-ID: <177944.c1158238013@nixpkgs.nixlore.dev>
-In-Reply-To: <177944@nixpkgs.nixlore.dev>
-References: <177944@nixpkgs.nixlore.dev>
+Subject: Re: PackageKit remounts /nix/store rw
+Date: Thu, 16 Jun 2022 22:52:26 +0000
+Message-ID: <177946.c1158238349@nixpkgs.nixlore.dev>
+In-Reply-To: <177946@nixpkgs.nixlore.dev>
+References: <177946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177944#issuecomment-1158238013
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177946#issuecomment-1158238349
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 177944` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I started looking at what units get started when you start `graphical.target`, and found a suspiciously named one `packagekit.service`. https://www.freedesktop.org/software/PackageKit/pk-intro.html
 
-  1 package built:
-
-- graphw00f
+Adding `systemd.services.packagekit.enable = false;` to my config has stopped it from remounting the store `rw`.
