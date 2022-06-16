@@ -1,62 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dramaturg" <dramaturg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.growattserver: 1.2.0 -> 1.2.2
-Date: Thu, 16 Jun 2022 06:48:14 +0000
-Message-ID: <177845.patch.2b615cea4aee@nixpkgs.nixlore.dev>
-In-Reply-To: <177845@nixpkgs.nixlore.dev>
-References: <177845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exoscale-cli: 1.56.0 -> 1.57.0
+Date: Thu, 16 Jun 2022 06:56:21 +0000
+Message-ID: <177846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177845/commits/2b615cea4aee276303be75c47f06f4ba8a39e7a9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177846
+X-GitHub-Login: dramaturg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/growattserver/default.nix  | 19 ++++++++-----------
- 1 file changed, 8 insertions(+), 11 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/growattserver/default.nix b/pkgs/development/python-modules/growattserver/default.nix
-index 6347d9f55b8e..a10b1d709a2e 100644
---- a/pkgs/development/python-modules/growattserver/default.nix
-+++ b/pkgs/development/python-modules/growattserver/default.nix
-@@ -7,31 +7,28 @@
- 
- buildPythonPackage rec {
-   pname = "growattserver";
--  version = "1.2.0";
--  disabled = pythonOlder "3.6";
-+  version = "1.2.2";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "indykoning";
-     repo = "PyPi_GrowattServer";
-     rev = version;
--    sha256 = "0v9clmz4qg6krmbsbfsrhsan824y2mqvwxsxb0fzfgaszxwkpm30";
-+    hash = "sha256-dS5Ng89aYzfegdFlyt1eo7vhva2ME77pQV2hkd/iNq8=";
-   };
- 
-   propagatedBuildInputs = [
-     requests
-   ];
- 
--  postPatch = ''
--    # https://github.com/indykoning/PyPi_GrowattServer/issues/2
--    substituteInPlace setup.py \
--      --replace "tag = os.environ['LATEST_TAG']" "" \
--      --replace "version=tag," 'version="${version}",'
--  '';
--
-   # Project has no tests
-   doCheck = false;
- 
--  pythonImportsCheck = [ "growattServer" ];
-+  pythonImportsCheck = [
-+    "growattServer"
-+  ];
- 
-   meta = with lib; {
-     description = "Python package to retrieve information from Growatt units";
+Bump the version.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177846
+base-commit: 0b59d075675dc28bf9ebab466033280096c8d4fe
