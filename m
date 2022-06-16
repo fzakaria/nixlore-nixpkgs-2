@@ -1,17 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xxHash: add pkg-config file fix, clean up a bit
-Date: Thu, 16 Jun 2022 09:21:53 +0000
-Message-ID: <177851.r1008754842@nixpkgs.nixlore.dev>
-In-Reply-To: <177851@nixpkgs.nixlore.dev>
-References: <177851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] haskellPackages: unbreak autodocodec, validity-aeson
+Date: Thu, 16 Jun 2022 09:24:29 +0000
+Message-ID: <177853.c1157435136@nixpkgs.nixlore.dev>
+In-Reply-To: <177853@nixpkgs.nixlore.dev>
+References: <177853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177851#pullrequestreview-1008754842
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177853#issuecomment-1157435136
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@m1-s Thanks!  Could you rebase on `haskell-updates` and change the base branch here on GitHub?
 
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Other than that, this looks good!
