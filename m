@@ -1,12 +1,12 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Added adw-gtk3 gtk theme
-Date: Thu, 16 Jun 2022 01:28:27 +0000
-Message-ID: <177821.rc898613746@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jun 2022 01:28:45 +0000
+Message-ID: <177821.rc898613848@nixpkgs.nixlore.dev>
 In-Reply-To: <177821.patch.2c0379f774fd@nixpkgs.nixlore.dev>
 References: <177821@nixpkgs.nixlore.dev> <177821.patch.2c0379f774fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177821#discussion_r898613746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177821#discussion_r898613848
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,8 +17,5 @@ Content-Transfer-Encoding: 8bit
 > +{ stdenv, fetchgit, update-nix-fetchgit }:
 > +stdenv.mkDerivation {
 > +  name = "adw-gtk3";
-> +  src = fetchgit {
-> +    url = "https://github.com/lassekongo83/adw-gtk3.git";
-> +    rev = "2578cc2570ca000b238376f1370417dc746488a2";
 
-Upstream tags releases, shall we just use tagged versions?
+We recommend pname + version.
