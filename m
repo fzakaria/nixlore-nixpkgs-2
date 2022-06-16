@@ -1,13 +1,13 @@
-From: "klemensn" <klemensn@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unity3d: Remove
-Date: Thu, 16 Jun 2022 19:56:38 +0000
-Message-ID: <177918.rc899473873@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jun 2022 20:04:12 +0000
+Message-ID: <177918.rc899479225@nixpkgs.nixlore.dev>
 In-Reply-To: <177918.rc899469032@nixpkgs.nixlore.dev>
 References: <177918@nixpkgs.nixlore.dev> <177918.rc899469032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177918#discussion_r899473873
-X-GitHub-Login: klemensn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177918#discussion_r899479225
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    unifiStable = unifi6; # Added 2020-12-28
 > +  unity3d = throw "'unity3d' is unmaintained, has seen no updates in years and depends on deprecated GTK2"; # Added 2022-06-16
 
-This does not read like an improvement to me.
+It does to me, it's up to you.
