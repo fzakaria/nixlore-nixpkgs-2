@@ -1,41 +1,80 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Jakob Neufeld" <jakob.n.neufeld@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/24] vtm: 0.6.0 -> 0.7.6
-Date: Thu, 16 Jun 2022 08:42:32 +0000
-Message-ID: <177853.patch.ace542507b59@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/24] dt-shell-color-scripts: init at unstable-2022-02-22
+Date: Thu, 16 Jun 2022 08:42:33 +0000
+Message-ID: <177853.patch.28ed160b7645@nixpkgs.nixlore.dev>
 In-Reply-To: <177853@nixpkgs.nixlore.dev>
 References: <177853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177853/commits/ace542507b598b7d220e66dd806865fec81eb0fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177853/commits/28ed160b7645fb26a074889679dd9462e43c7cee
 X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/vtm/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../misc/dt-shell-color-scripts/default.nix   | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/tools/misc/dt-shell-color-scripts/default.nix
 
-diff --git a/pkgs/tools/misc/vtm/default.nix b/pkgs/tools/misc/vtm/default.nix
-index 5066145b72af..a2a52a260b60 100644
---- a/pkgs/tools/misc/vtm/default.nix
-+++ b/pkgs/tools/misc/vtm/default.nix
-@@ -3,15 +3,16 @@
- , fetchFromGitHub
- , cmake
- }:
+diff --git a/pkgs/tools/misc/dt-shell-color-scripts/default.nix b/pkgs/tools/misc/dt-shell-color-scripts/default.nix
+new file mode 100644
+index 000000000000..6a0b3da4410f
+--- /dev/null
++++ b/pkgs/tools/misc/dt-shell-color-scripts/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv
++, lib
++, fetchFromGitLab
++, runtimeShell
++, makeWrapper
++}:
 +
- stdenv.mkDerivation rec {
-   pname = "vtm";
--  version = "0.6.0";
-+  version = "0.7.6";
++stdenv.mkDerivation {
++  pname = "dt-shell-color-scripts";
++  version = "unstable-2022-02-22";
++
++  src = fetchFromGitLab {
++    owner = "dwt1";
++    repo = "shell-color-scripts";
++    rev = "fcd013ea2e1ff80e01adbcea9d0eaf9c73db94c0";
++    sha256 = "sha256-bd3NBf99rCiADUKQb6fzCBDaKBmYaZHcO4qokm/39do=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++    patchShebangs ./colorscript.sh
++    patchShebangs ./colorscripts
++    mkdir -p $out/bin
++    mkdir -p $out/opt/shell-color-scripts/
++    cp -r colorscripts $out/opt/shell-color-scripts/colorscripts
++    chmod +x colorscript.sh
++    cp colorscript.sh $out/bin/colorscript
++    substituteInPlace $out/bin/colorscript \
++      --replace "/opt/shell-color-scripts/colorscripts" "$out/opt/shell-color-scripts/colorscripts"
++    runHook postInstall
++  '';
++
++    meta = with lib; {
++      description = "A collection of shell color scripts collected by dt (Derek Taylor)";
++      homepage = "https://gitlab.com/dwt1/shell-color-scripts";
++      license = with licenses; [ mit ];
++      maintainers = with maintainers; [ drzoidberg ];
++    };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 353b65663413..09faa28ac730 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3408,6 +3408,8 @@ with pkgs;
  
-   src = fetchFromGitHub {
-     owner = "netxs-group";
-     repo = "vtm";
-     rev = "v${version}";
--    sha256 = "sha256-Z6PSx7TwarQx0Mc3fSRPwV7yIPJK3xtW4k0LJ6RPYRY=";
-+    sha256 = "sha256-YAS/HcgtA4Ms8EB7RRCg6ElBL4aI/FqXjqymHy/voRs=";
-   };
+   dtools = callPackage ../development/tools/dtools { };
  
-   nativeBuildInputs = [ cmake ];
++  dt-shell-color-scripts = callPackage ../tools/misc/dt-shell-color-scripts { };
++
+   dtrx = callPackage ../tools/compression/dtrx { };
+ 
+   dua = callPackage ../tools/misc/dua {
