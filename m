@@ -1,43 +1,38 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/24] pantheon.elementary-settings-daemon: add updateScript
-Date: Thu, 16 Jun 2022 08:42:40 +0000
-Message-ID: <177853.patch.657a71264404@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/24] internetarchive: 3.0.1 -> 3.0.2
+Date: Thu, 16 Jun 2022 08:42:41 +0000
+Message-ID: <177853.patch.00a586889211@nixpkgs.nixlore.dev>
 In-Reply-To: <177853@nixpkgs.nixlore.dev>
 References: <177853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177853/commits/657a71264404f6a38a985680f6b4eb7897602345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177853/commits/00a586889211af0bbd80de2a113fab9146e4a43c
 X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/elementary-settings-daemon/default.nix        | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/python-modules/internetarchive/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-index a57d14d2f40c..04dc119c52e9 100644
---- a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-+++ b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, nix-update-script
- , meson
- , ninja
- , pkg-config
-@@ -57,6 +58,12 @@ stdenv.mkDerivation rec {
-     patchShebangs meson/post_install.py
-   '';
+diff --git a/pkgs/development/python-modules/internetarchive/default.nix b/pkgs/development/python-modules/internetarchive/default.nix
+index eb7d4de7db45..2ab3a3a51001 100644
+--- a/pkgs/development/python-modules/internetarchive/default.nix
++++ b/pkgs/development/python-modules/internetarchive/default.nix
+@@ -16,13 +16,13 @@
  
-+  passthru = {
-+    updateScript = nix-update-script {
-+      attrPath = "pantheon.${pname}";
-+    };
-+  };
-+
-   meta = with lib; {
-     description = "Settings daemon for Pantheon";
-     homepage = "https://github.com/elementary/settings-daemon";
+ buildPythonPackage rec {
+   pname = "internetarchive";
+-  version = "3.0.1";
++  version = "3.0.2";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-0DcX2w2omPdOmBD6WpG2Li1ERPSI0i9qOINdO/kVrUI=";
++    sha256 = "sha256-3oVkZcLvaFIYTQi/1ZwMoBkEhls3OiezgwNKxrQSjrY=";
+   };
+ 
+   propagatedBuildInputs = [
