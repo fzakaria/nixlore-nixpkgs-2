@@ -1,26 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytorch: add pybind11 to buildInputs
-Date: Thu, 16 Jun 2022 16:30:20 +0000
-Message-ID: <175962.rc899288210@nixpkgs.nixlore.dev>
-In-Reply-To: <175962.rc898489921@nixpkgs.nixlore.dev>
-References: <175962@nixpkgs.nixlore.dev> <175962.rc898489921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] healthchecks: init at 2.2.1
+Date: Thu, 16 Jun 2022 18:56:24 +0000
+Message-ID: <175919.rc899426373@nixpkgs.nixlore.dev>
+In-Reply-To: <175919.rc895173381@nixpkgs.nixlore.dev>
+References: <175919@nixpkgs.nixlore.dev> <175919.rc895173381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175962#discussion_r899288210
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175919#discussion_r899426373
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/functorch/default.nix b/pkgs/development/python-modules/functorch/default.nix
-> @@ -29,6 +30,10 @@ buildPythonPackage rec {
->      which
->    ];
->  
-> +  buildInputs = [
-> +    pybind11
-> +  ];
+> diff --git a/nixos/modules/services/web-apps/healthchecks.nix b/nixos/modules/services/web-apps/healthchecks.nix
+> @@ -0,0 +1,185 @@
+> [...]
+> +    PYTHONPATH = pkg.pythonPath;
+> +    STATIC_ROOT = cfg.dataDir + "/static";
+> +    SECRET_KEY_FILE = cfg.secretKeyFile;
+> +    DB_NAME = "${cfg.dataDir}/healthchecks.sqlite";
+> +    ALLOWED_HOSTS = lib.concatStringsSep "," cfg.allowedHosts;
+> +    DEBUG = boolToPython cfg.debug;
+> +    REGISTRATION_OPEN = boolToPython cfg.registrationOpen;
+> +  } // cfg.settings;
 
-correct, it was able to find pybind headers through pytorch
-
-This seems to be the only package which had this behavior
+I did not know about them, thanks!
