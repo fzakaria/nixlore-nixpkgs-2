@@ -1,70 +1,42 @@
-From: "Jade Lovelace" <jadel@mercury.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghc8.10.7-ghc9.2.3: hyperlink sources in base lib haddocks
-Date: Thu, 16 Jun 2022 22:08:24 +0000
-Message-ID: <177938.patch.fc1548e59750@nixpkgs.nixlore.dev>
-In-Reply-To: <177938@nixpkgs.nixlore.dev>
-References: <177938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] element-{web,desktop}: 1.10.14 -> 1.10.15
+Date: Thu, 16 Jun 2022 22:10:06 +0000
+Message-ID: <177939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177938/commits/fc1548e5975096996dd253b2e3f368a2ddb7326d
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177939
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was disabled basically by accident before.
 
-The links are jacked, but that was is true for every package; it is not
-unique to this PR. I fixed it upstream here:
-https://github.com/haskell/haddock/pull/1482
-but it's not in any release distributions yet I don't think.
+###### Description of changes
+ChangeLog web: https://github.com/vector-im/element-web/releases/tag/v1.10.15
+ChangeLog desktop: https://github.com/vector-im/element-desktop/releases/tag/v1.10.15
 
-Fixes #171841
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/compilers/ghc/8.10.7.nix | 3 +++
- pkgs/development/compilers/ghc/9.0.2.nix  | 3 +++
- pkgs/development/compilers/ghc/9.2.3.nix  | 3 +++
- 3 files changed, 9 insertions(+)
-
-diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
-index 981dfee88b86..e2cd496640f1 100644
---- a/pkgs/development/compilers/ghc/8.10.7.nix
-+++ b/pkgs/development/compilers/ghc/8.10.7.nix
-@@ -96,6 +96,9 @@ let
-   # build the haddock program (removing the `enableHaddockProgram` option).
-   ''
-     HADDOCK_DOCS = ${if enableHaddockProgram then "YES" else "NO"}
-+    # Build haddocks for boot packages with hyperlinking
-+    EXTRA_HADDOCK_OPTS += --hyperlinked-source --quickjump
-+
-     DYNAMIC_GHC_PROGRAMS = ${if enableShared then "YES" else "NO"}
-     INTEGER_LIBRARY = ${if enableIntegerSimple then "integer-simple" else "integer-gmp"}
-   '' + lib.optionalString (targetPlatform != hostPlatform) ''
-diff --git a/pkgs/development/compilers/ghc/9.0.2.nix b/pkgs/development/compilers/ghc/9.0.2.nix
-index 7b3f213ed333..b998176af974 100644
---- a/pkgs/development/compilers/ghc/9.0.2.nix
-+++ b/pkgs/development/compilers/ghc/9.0.2.nix
-@@ -99,6 +99,9 @@ let
-   # build the haddock program (removing the `enableHaddockProgram` option).
-   ''
-     HADDOCK_DOCS = ${if enableHaddockProgram then "YES" else "NO"}
-+    # Build haddocks for boot packages with hyperlinking
-+    EXTRA_HADDOCK_OPTS += --hyperlinked-source --quickjump
-+
-     DYNAMIC_GHC_PROGRAMS = ${if enableShared then "YES" else "NO"}
-     BIGNUM_BACKEND = ${if enableNativeBignum then "native" else "gmp"}
-   '' + lib.optionalString (targetPlatform != hostPlatform) ''
-diff --git a/pkgs/development/compilers/ghc/9.2.3.nix b/pkgs/development/compilers/ghc/9.2.3.nix
-index 016b7df90ce1..7803a5052559 100644
---- a/pkgs/development/compilers/ghc/9.2.3.nix
-+++ b/pkgs/development/compilers/ghc/9.2.3.nix
-@@ -101,6 +101,9 @@ let
-   # build the haddock program (removing the `enableHaddockProgram` option).
-   ''
-     HADDOCK_DOCS = ${if enableHaddockProgram then "YES" else "NO"}
-+    # Build haddocks for boot packages with hyperlinking
-+    EXTRA_HADDOCK_OPTS += --hyperlinked-source --quickjump
-+
-     DYNAMIC_GHC_PROGRAMS = ${if enableShared then "YES" else "NO"}
-     BIGNUM_BACKEND = ${if enableNativeBignum then "native" else "gmp"}
-   '' + lib.optionalString (targetPlatform != hostPlatform) ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/177939
+base-commit: 6b1f99bf02578fbf8776588b46a107db0b88820e
