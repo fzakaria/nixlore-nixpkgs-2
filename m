@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.system76-io: Fix building on newer kernels.
-Date: Thu, 16 Jun 2022 16:10:29 +0000
-Message-ID: <177889.c1157857350@nixpkgs.nixlore.dev>
-In-Reply-To: <177889@nixpkgs.nixlore.dev>
-References: <177889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flam3, qosmic: enable on darwin
+Date: Thu, 16 Jun 2022 16:17:49 +0000
+Message-ID: <177892.r1009329045@nixpkgs.nixlore.dev>
+In-Reply-To: <177892@nixpkgs.nixlore.dev>
+References: <177892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177889#issuecomment-1157857350
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177892#pullrequestreview-1009329045
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #177898 for `release-22.05`.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
