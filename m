@@ -1,15 +1,27 @@
-From: "klemensn" <klemensn@users.noreply.github.com>
+From: "kenranunderscore" <kenranunderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {nixos/,}clickshare-csc1: remove (qt4)
-Date: Thu, 16 Jun 2022 19:40:59 +0000
-Message-ID: <177913.r1009603435@nixpkgs.nixlore.dev>
-In-Reply-To: <177913@nixpkgs.nixlore.dev>
-References: <177913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adenum: init at unstable-2022-04-01
+Date: Thu, 16 Jun 2022 19:41:17 +0000
+Message-ID: <177914.rc899463609@nixpkgs.nixlore.dev>
+In-Reply-To: <177914.patch.6d1ce6d1fdc5@nixpkgs.nixlore.dev>
+References: <177914@nixpkgs.nixlore.dev> <177914.patch.6d1ce6d1fdc5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177913#pullrequestreview-1009603435
-X-GitHub-Login: klemensn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177914#discussion_r899463609
+X-GitHub-Login: kenranunderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/security/adenum/default.nix b/pkgs/tools/security/adenum/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +  propagatedBuildInputs = with python3.pkgs; [
+> +    impacket
+> +    pwntools
+> +    ldap
+> +  ] ++ [
+> +    john
+> +  ];
+
+Just out of curiosity: is this separation because `john` is not in `python3.pkgs`?
