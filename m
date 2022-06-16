@@ -1,65 +1,47 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.equinix: init at 1.5.0
-Date: Thu, 16 Jun 2022 23:36:08 +0000
-Message-ID: <177947.patch.41f054ec4575@nixpkgs.nixlore.dev>
-In-Reply-To: <177947@nixpkgs.nixlore.dev>
-References: <177947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghc8107-ghc923: patch haddock to generate correct source links
+Date: Thu, 16 Jun 2022 23:44:19 +0000
+Message-ID: <177948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177947/commits/41f054ec457569f047fc34b398ba620e230ee9fe
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177948
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/default.nix | 10 ++++++++++
- .../cluster/terraform-providers/providers.json         |  9 +++++++++
- 2 files changed, 19 insertions(+)
+Previously links to external modules were jacked because haddock was
+doing them wrong. I fixed this upstream in early May 2022 but it's not
+out yet.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index 9ed67b6969fc..3bcd6aeca63e 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , buildGoModule
- , buildGo118Module
- , fetchFromGitHub
-@@ -59,6 +60,15 @@ let
-   special-providers =
-     {
-       brightbox = automated-providers.brightbox.override { mkProviderGoModule = buildGo118Module; };
-+      # remove with >= 1.6.0
-+      # https://github.com/equinix/terraform-provider-equinix/commit/5b4d6415d23dc2ee56988c4b1458fbb51c8cc750
-+      equinix = automated-providers.equinix.overrideAttrs (a: {
-+        src = a.src.overrideAttrs (a: {
-+          postFetch = (a.postFetch or "") + lib.optionalString (!stdenv.isDarwin) ''
-+            rm $out/cmd/migration-tool/README.md
-+          '';
-+        });
-+      });
-       # mkisofs needed to create ISOs holding cloud-init data,
-       # and wrapped to terraform via deecb4c1aab780047d79978c636eeb879dd68630
-       libvirt = automated-providers.libvirt.overrideAttrs (_: { propagatedBuildInputs = [ cdrtools ]; });
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 2fc7918e7b0a..257bfb9e7163 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -363,6 +363,15 @@
-     "vendorSha256": "sha256-oVTanZpCWs05HwyIKW2ajiBPz1HXOFzBAt5Us+EtTRw=",
-     "version": "2.0.2"
-   },
-+  "equinix": {
-+    "owner": "equinix",
-+    "provider-source-address": "registry.terraform.io/equinix/equinix",
-+    "repo": "terraform-provider-equinix",
-+    "rev": "v1.5.0",
-+    "sha256": "sha256-+NrEP5x9/ymNb2qSdMyHNu7rjUtYxDT5Nv70vMxfTJw=",
-+    "vendorSha256": "sha256-5MSZ4Mw6P5cI+COOq5SLTXqaVTr+zOix+w983rgcS+g=",
-+    "version": "1.5.0"
-+  },
-   "exoscale": {
-     "owner": "exoscale",
-     "provider-source-address": "registry.terraform.io/exoscale/exoscale",
+PR link https://github.com/haskell/haddock/pull/1482
+
+This would go very nicely with #177938, as the hyperlinked sources are much more useful when the hyperlinks work.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`) **I tested ghc923 and it works great but didn't have time to test the others**
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177948
+base-commit: 2a95e0e86cd5bd04d0afa41ddbcf69b1385d956a
