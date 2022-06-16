@@ -1,15 +1,23 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] perccli, storcli: init proprietary HW RAID configuration tools
-Date: Thu, 16 Jun 2022 16:04:25 +0000
-Message-ID: <177896.c1157847892@nixpkgs.nixlore.dev>
-In-Reply-To: <177896@nixpkgs.nixlore.dev>
-References: <177896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flam3, qosmic: enable on darwin
+Date: Thu, 16 Jun 2022 16:07:55 +0000
+Message-ID: <177892.rc899262873@nixpkgs.nixlore.dev>
+In-Reply-To: <177892.rc899200347@nixpkgs.nixlore.dev>
+References: <177892@nixpkgs.nixlore.dev> <177892.rc899200347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177896#issuecomment-1157847892
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177892#discussion_r899262873
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the spelling of `meta.platforms` that was spotted by the bot.
+> diff --git a/pkgs/applications/graphics/qosmic/default.nix b/pkgs/applications/graphics/qosmic/default.nix
+> @@ -1,4 +1,4 @@
+> -{ mkDerivation
+> +{ stdenv
+
+Oh man. Every single day a new recommendation...
+Can you cite an example? Just out of curiousity.
+
+Usually QT apps are packaged by using `libsForQt.callPackage`, and because of it they use `mkDerivation` instead of `stdenv.mkDerivation`.
