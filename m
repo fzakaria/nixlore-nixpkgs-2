@@ -1,40 +1,63 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/24] arm-trusted-firmware: 2.6 -> 2.7
-Date: Thu, 16 Jun 2022 08:42:43 +0000
-Message-ID: <177853.patch.a525e6ffbfed@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/24] deno: 1.22.3 -> 1.23.0
+Date: Thu, 16 Jun 2022 08:42:44 +0000
+Message-ID: <177853.patch.9515c275b3e7@nixpkgs.nixlore.dev>
 In-Reply-To: <177853@nixpkgs.nixlore.dev>
 References: <177853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177853/commits/a525e6ffbfed91882efd6ad503c514e0c497827c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177853/commits/9515c275b3e7066a57fb6d947cd70aeed1f3d10d
 X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/arm-trusted-firmware/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/web/deno/default.nix     |  6 +++---
+ pkgs/development/web/deno/librusty_v8.nix | 10 +++++-----
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/misc/arm-trusted-firmware/default.nix b/pkgs/misc/arm-trusted-firmware/default.nix
-index 4145e2f43f0a..f523727d0211 100644
---- a/pkgs/misc/arm-trusted-firmware/default.nix
-+++ b/pkgs/misc/arm-trusted-firmware/default.nix
-@@ -17,7 +17,7 @@ let
-             , platformCanUseHDCPBlob ? false  # set this to true if the platform is able to use hdcp.bin
-             , extraMakeFlags ? []
-             , extraMeta ? {}
--            , version ? "2.6"
-+            , version ? "2.7"
-             , ... } @ args:
+diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
+index c8d5cc2cac3c..3a62b1802b74 100644
+--- a/pkgs/development/web/deno/default.nix
++++ b/pkgs/development/web/deno/default.nix
+@@ -16,15 +16,15 @@
  
-            # delete hdcp.bin if either: the platform is thought to
-@@ -33,7 +33,7 @@ let
-       owner = "ARM-software";
-       repo = "arm-trusted-firmware";
-       rev = "v${version}";
--      sha256 = "sha256-qT9DdTvMcUrvRzgmVf2qmKB+Rb1WOB4p1rM+fsewGcg=";
-+      sha256 = "sha256-WDJMMIWZHNqxxAKeHiZDxtPjfsfQAWsbYv+0o0PiJQs=";
-     };
+ rustPlatform.buildRustPackage rec {
+   pname = "deno";
+-  version = "1.22.3";
++  version = "1.23.0";
  
-     patches = lib.optionals deleteHDCPBlobBeforeBuild [
+   src = fetchFromGitHub {
+     owner = "denoland";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-Ode/kbf2aHgSh+k7ZK0aoVqUTPzfLtWkSF2saP/DG0k=";
++    sha256 = "sha256-nPVghkLtXhd2/TeBeNDtA1ucgiqzZWmtxXf9bCrFh44=";
+   };
+-  cargoSha256 = "sha256-YNJbT+88YDWDv/ydz9sZQ/QddjB+ggK57/6LzKN+zNE=";
++  cargoSha256 = "sha256-bCk6zgsfyI5Nk0AHPyr29KzgltobxfD6b72N0ZaQyOU=";
+ 
+   postPatch = ''
+     # upstream uses lld on aarch64-darwin for faster builds
+diff --git a/pkgs/development/web/deno/librusty_v8.nix b/pkgs/development/web/deno/librusty_v8.nix
+index 9011ee18046f..581c2e88d9ca 100644
+--- a/pkgs/development/web/deno/librusty_v8.nix
++++ b/pkgs/development/web/deno/librusty_v8.nix
+@@ -11,11 +11,11 @@ let
+   };
+ in
+ fetch_librusty_v8 {
+-  version = "0.43.1";
++  version = "0.44.1";
+   shas = {
+-    x86_64-linux = "sha256-xsKV3/MXwQExON5Bq1qRUShPV0wXEtUHB/DTVjVyWfQ=";
+-    aarch64-linux = "sha256-wBtpDG4GxSR4jeAZjclNqVDankWBmxf0cH0LKM4smjM=";
+-    x86_64-darwin = "sha256-BGrbwRoPUcSIW4Q3PF8p6vjkTKGLISBxLjOXDWcSjag=";
+-    aarch64-darwin = "sha256-4OyQPQPIQ94TanY1hxRTdcWZi5didvyLupLfQ516YL4=";
++    x86_64-linux = "sha256-8aBjN9ukbH+lr3YPdngXxSjPjutBgWv4hEdhYmcvtO4=";
++    aarch64-linux = "sha256-h0mxzeA/wB+/zNz0ZKjSBH7lpYrCLRdTgeDGwZypuXE=";
++    x86_64-darwin = "sha256-4YXYHhYwCBnb1clxW1ziccHMWsUcGz8Rr8/anCvI1lY=";
++    aarch64-darwin = "sha256-3sBeL+YJB1HaEhM76GfABvN/6iWeST7Z6lVu3X8sRjk=";
+   };
+ }
