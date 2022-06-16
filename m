@@ -1,48 +1,31 @@
-From: "alpha-bit" <alpha-bit@users.noreply.github.com>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: startx display manager does not support autoLogin.
-Date: Thu, 16 Jun 2022 20:37:12 +0000
-Message-ID: <177924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-play-music-desktop-player: Remove
+Date: Thu, 16 Jun 2022 20:39:43 +0000
+Message-ID: <177925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177924
-X-GitHub-Login: alpha-bit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177925
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+`meta.homepage` is unreachable and starting GPMDP eventually just shows
+a black screen as described in
 
-In options at "services.xserver.displayManager", when i "startx.enable=true;" and "autologin.enable=true;" ... nothing happens... :(
+https://github.com/MarshallOfSound/Google-Play-Music-Desktop-Player-UNOFFICIAL-/issues/3942
 
-Previously tried to (wrongly) post this to nixos-search,
-so there is already some comments over this here:
+It also depends on deprecated GNOME2/GTK2.
 
-  https://github.com/NixOS/nixos-search/issues/492
+Google Play Music has been discontinued but this program also supported
+YouTube Music, for which also `pkgs.ytmdesktop` exists.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. as explained above
+See #39976.
+See #115239.
+See #115907.
 
-### Expected behavior
-
-I expected the startx would be started, and restarted when ever exited the window manager.
-
-Also would be nice to have a ...displayManager.startx.xinitrc option.
-
-### Screenshots
-no applicable.
-
-### Additional context
-no context.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
+@anna328p @SuprDewd
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/177924
+GitHub: https://github.com/NixOS/nixpkgs/pull/177925
+base-commit: 1829c5b002d128c9c94f43d8b11c0added3863eb
