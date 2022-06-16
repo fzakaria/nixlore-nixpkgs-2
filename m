@@ -1,47 +1,25 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtl8188eus-aircrack: fix build for newer kernels
-Date: Thu, 16 Jun 2022 09:47:56 +0000
-Message-ID: <177858.c1157459357@nixpkgs.nixlore.dev>
-In-Reply-To: <177858@nixpkgs.nixlore.dev>
-References: <177858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerdevil: fix brightness wonkiness on some laptops
+Date: Thu, 16 Jun 2022 09:49:12 +0000
+Message-ID: <177852.rc898906270@nixpkgs.nixlore.dev>
+In-Reply-To: <177852.rc898827440@nixpkgs.nixlore.dev>
+References: <177852@nixpkgs.nixlore.dev> <177852.rc898827440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177858#issuecomment-1157459357
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177852#discussion_r898906270
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 177858` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/desktops/plasma-5/powerdevil.nix b/pkgs/desktops/plasma-5/powerdevil.nix
+> @@ -9,6 +9,13 @@
+>  mkDerivation {
+>    pname = "powerdevil";
+>    nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+> +  patches = [
+> +    # Fix https://bugs.kde.org/show_bug.cgi?id=454161
+> +    (fetchpatch {
+> +      url = "https://invent.kde.org/plasma/powerdevil/-/merge_requests/94.patch";
 
-  8 packages marked as broken and skipped:
-
-- linuxKernel.packages.linux_4_14_hardened.rtl8188eus-aircrack
-- linuxKernel.packages.linux_4_19_hardened.rtl8188eus-aircrack
-- linuxKernel.packages.linux_5_10_hardened.rtl8188eus-aircrack
-- linuxKernel.packages.linux_5_15_hardened.rtl8188eus-aircrack
-- linuxKernel.packages.linux_5_17_hardened.rtl8188eus-aircrack
-- linuxKernel.packages.linux_5_18_hardened.rtl8188eus-aircrack
-- linuxKernel.packages.linux_5_4_hardened.rtl8188eus-aircrack
-- linuxKernel.packages.linux_hardened.rtl8188eus-aircrack
-
-  13 packages failed to build:
-
-- linuxKernel.packages.linux_4_14.rtl8188eus-aircrack
-- linuxKernel.packages.linux_4_19.rtl8188eus-aircrack
-- linuxKernel.packages.linux_4_9.rtl8188eus-aircrack
-- linuxKernel.packages.linux_5_10.rtl8188eus-aircrack
-- linuxKernel.packages.linux_5_15.rtl8188eus-aircrack
-- linuxKernel.packages.linux_5_17.rtl8188eus-aircrack
-- linuxKernel.packages.linux_5_18.rtl8188eus-aircrack
-- linuxKernel.packages.linux_5_4.rtl8188eus-aircrack
-- linuxKernel.packages.linux_latest_libre.rtl8188eus-aircrack
-- linuxKernel.packages.linux_libre.rtl8188eus-aircrack
-- linuxKernel.packages.linux_lqx.rtl8188eus-aircrack
-- linuxKernel.packages.linux_testing_bcachefs.rtl8188eus-aircrack
-- linuxKernel.packages.linux_xanmod.rtl8188eus-aircrack
-
-  2 packages built:
-
-- linuxKernel.packages.linux_xanmod_latest.rtl8188eus-aircrack
-- linuxKernel.packages.linux_zen.rtl8188eus-aircrack
+If we want to merge this before upstream does then we must track a commit.
