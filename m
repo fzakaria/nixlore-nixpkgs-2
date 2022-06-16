@@ -1,27 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "RasmusRendal" <RasmusRendal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] witness: 0.1.8 -> 0.1.10
-Date: Thu, 16 Jun 2022 08:00:24 +0000
-Message-ID: <177837.rc898807591@nixpkgs.nixlore.dev>
-In-Reply-To: <177837.rc898743437@nixpkgs.nixlore.dev>
-References: <177837@nixpkgs.nixlore.dev> <177837.rc898743437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xxHash: add pkg-config file fix, clean up a bit
+Date: Thu, 16 Jun 2022 08:16:22 +0000
+Message-ID: <177851.r1008671328@nixpkgs.nixlore.dev>
+In-Reply-To: <177851@nixpkgs.nixlore.dev>
+References: <177851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177837#discussion_r898807591
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177851#pullrequestreview-1008671328
+X-GitHub-Login: RasmusRendal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/witness/default.nix b/pkgs/tools/security/witness/default.nix
-> @@ -2,25 +2,25 @@
-> [...]
-> -  vendorSha256 = "sha256-A3fnAWEJ7SeUnDfIIOkbHIhUBRB8INcqMleOLL3LHF0=";
-> +  vendorSha256 = "sha256-/NniYty50dO44VUTfVq9b8dbT3le4uZ2ZoDN4IjLBto=";
->  
->    nativeBuildInputs = [ installShellFiles ];
->  
->    # We only want the witness binary, not the helper utilities for generating docs.
-> -  subPackages = [ "cmd/witness" ];
-> +  # subPackages = [ "cmd/witness" ];
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/177837#discussion_r898740100
+Reviewed-by: RasmusRendal <RasmusRendal@users.noreply.github.com>
