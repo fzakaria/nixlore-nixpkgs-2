@@ -1,15 +1,22 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {nixos/,}clickshare-csc1: remove (qt4)
-Date: Thu, 16 Jun 2022 19:55:06 +0000
-Message-ID: <177913.c1158075048@nixpkgs.nixlore.dev>
-In-Reply-To: <177913@nixpkgs.nixlore.dev>
-References: <177913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unity3d: Remove
+Date: Thu, 16 Jun 2022 19:56:38 +0000
+Message-ID: <177918.rc899473873@nixpkgs.nixlore.dev>
+In-Reply-To: <177918.rc899469032@nixpkgs.nixlore.dev>
+References: <177918@nixpkgs.nixlore.dev> <177918.rc899469032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177913#issuecomment-1158075048
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177918#discussion_r899473873
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, @klemensn , I pushed an updated commit.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1412,6 +1412,7 @@ mapAliases ({
+>    ultrastardx-beta = throw "'ultrastardx-beta' has been renamed to/replaced by 'ultrastardx'"; # Converted to throw 2022-02-22
+>    unicorn-emu = unicorn; # Added 2020-10-29
+>    unifiStable = unifi6; # Added 2020-12-28
+> +  unity3d = throw "'unity3d' is unmaintained, has seen no updates in years and depends on deprecated GTK2"; # Added 2022-06-16
+
+This does not read like an improvement to me.
