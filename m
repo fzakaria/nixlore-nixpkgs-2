@@ -1,61 +1,17 @@
-From: "Michael Schneider" <michael.schneider@cyberus-technology.de>
+From: "m1-s" <m1-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages: unbreak autodocoded, validity-aeson
-Date: Thu, 16 Jun 2022 13:41:11 +0000
-Message-ID: <177887.patch.7bdd443f38c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: unbreak autodocodec, validity-aeson
+Date: Thu, 16 Jun 2022 13:42:08 +0000
+Message-ID: <177887.c1157677048@nixpkgs.nixlore.dev>
 In-Reply-To: <177887@nixpkgs.nixlore.dev>
 References: <177887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177887/commits/7bdd443f38c4112efcc197e75ea8747a30e490c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177887#issuecomment-1157677048
 X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml     | 2 --
- pkgs/development/haskell-modules/hackage-packages.nix         | 4 ----
- 2 files changed, 6 deletions(-)
+follow up to #177853 because I somehow messed that one up
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 3be430fd48c9..304d38230e30 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -262,7 +262,6 @@ broken-packages:
-   - authenticate-ldap
-   - authinfo-hs
-   - auto
--  - autodocodec
-   - autom
-   - autonix-deps
-   - autopack
-@@ -5428,7 +5427,6 @@ broken-packages:
-   - validated-types
-   - Validation
-   - validations
--  - validity-aeson
-   - valid-names
-   - value-supply
-   - vampire
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index c686ac6f2c56..6ca496e70a19 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -36738,8 +36738,6 @@ self: {
-        testHaskellDepends = [ base doctest ];
-        description = "Self-documenting encoder and decoder";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "autodocodec-openapi3" = callPackage
-@@ -289287,8 +289285,6 @@ self: {
-        testHaskellDepends = [ aeson base hspec validity ];
-        description = "Validity instances for aeson";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "validity-bytestring" = callPackage
+@cdepillabout
