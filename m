@@ -1,41 +1,66 @@
-From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
+From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix CHM format support in Calibre
-Date: Fri, 17 Jun 2022 14:22:21 +0000
-Message-ID: <178028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.pychm,python3Packages.pychm: init at 0.8.6
+Date: Fri, 17 Jun 2022 14:22:22 +0000
+Message-ID: <178028.patch.a07a60834239@nixpkgs.nixlore.dev>
+In-Reply-To: <178028@nixpkgs.nixlore.dev>
+References: <178028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178028/commits/a07a6083423962a27c936940e6f6c75be9fac469
 X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The `calibre` package mistakenly included a dependency on the (native) library `chmlib`, whereas in reality Calibre uses a Python wrapper for it, called `pychm` (and imported in Python code as `chm`), which was not previously packaged in Nixpkgs. That wrapper is declared to be in maintenance mode by its developer, but Calibre’s CHM support depends on it unconditionally.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178028
-base-commit: 1f95c49331340a06553ff78a12031a291113a23c
+ .../python-modules/pychm/default.nix          | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pychm/default.nix
+
+diff --git a/pkgs/development/python-modules/pychm/default.nix b/pkgs/development/python-modules/pychm/default.nix
+new file mode 100644
+index 000000000000..e9cc2c319fff
+--- /dev/null
++++ b/pkgs/development/python-modules/pychm/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, chmlib
++}:
++
++buildPythonPackage rec {
++  pname = "pychm";
++  version = "0.8.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0wpn9ijlsmrpyiwg3drmgz4dms1i1i347adgqw37bkrh3vn6yq16";
++  };
++
++  buildInputs = [ chmlib ];
++
++  pythonImportsCheck = [ "chm" ];
++
++  meta = with lib; {
++    description = "Library to manipulate Microsoft HTML Help (CHM) files";
++    homepage = "https://github.com/dottedmag/pychm";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ alexshpilkin ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4e4ab0660afb..d6108a7ffa29 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7084,6 +7084,8 @@ in {
+ 
+   pychef = callPackage ../development/python-modules/pychef { };
+ 
++  pychm = callPackage ../development/python-modules/pychm { };
++
+   PyChromecast = callPackage ../development/python-modules/pychromecast { };
+ 
+   pyclimacell = callPackage ../development/python-modules/pyclimacell { };
