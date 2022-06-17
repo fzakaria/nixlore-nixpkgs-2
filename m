@@ -1,49 +1,20 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] networkmanager: Apply several fixes for OWE
-Date: Fri, 17 Jun 2022 20:44:06 +0000
-Message-ID: <178071.patch.010c4593c7f1@nixpkgs.nixlore.dev>
-In-Reply-To: <178071@nixpkgs.nixlore.dev>
-References: <178071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] mailmanPackages.hyperkitty: fix build
+Date: Fri, 17 Jun 2022 21:00:06 +0000
+Message-ID: <178072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178071/commits/010c4593c7f1b94d0c95f2446f3f15b0f9f79e2c
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178072
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patches have already landed on main and are considered for
-backporting to 1.38.x.
+Bot-based backport to `release-22.05`, triggered by a label in #178025.
 
-https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/merge_requests/1259
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- pkgs/tools/networking/networkmanager/default.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
-
-diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
-index 5dc59f9590f5..a811d08b352a 100644
---- a/pkgs/tools/networking/networkmanager/default.nix
-+++ b/pkgs/tools/networking/networkmanager/default.nix
-@@ -119,6 +119,22 @@ stdenv.mkDerivation rec {
-     # Meson does not support using different directories during build and
-     # for installation like Autotools did with flags passed to make install.
-     ./fix-install-paths.patch
-+
-+    (fetchpatch {
-+      # Prevent downgrade to plain network on Enhanced Open profiles
-+      url = "https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/commit/b7946e50acc0d20d31b0c1098fdadc2f105ba799.patch";
-+      hash = "sha256-CdZiubfqhJQ5w4+s9O8C5WI9Ls/paONzDX4rX6yEmS0=";
-+    })
-+    (fetchpatch {
-+      # Treat OWE BSSIDs as valid candidates for open profiles
-+      url = "https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/commit/dd80cdcc1bd5e2535b8e4a1d1d0c62f1d3328a7c.patch";
-+      hash = "sha256-QMZvWN3g8K+UH6y05+RkCmF+gHHU4pB+UXfU770AUis=";
-+    })
-+    (fetchpatch {
-+      # Allow distinguishing pure OWE networks from those with transition mode enabled
-+      url = "https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/commit/13ea8d2e7dddd8279c82230594cea533ca349dd3.patch";
-+      hash = "sha256-BiINGzX/Zp8pwdbMiDScrZvrHtH7coXkZm1HScFuFWA=";
-+    })
-   ];
- 
-   buildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/178072
+base-commit: 10065cfbfc17b4e78affa14a53210d7890a4c1f7
