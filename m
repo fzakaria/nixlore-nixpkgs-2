@@ -1,15 +1,22 @@
-From: "alpha-bit" <alpha-bit@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: startx display manager does not support autoLogin.
-Date: Fri, 17 Jun 2022 11:56:02 +0000
-Message-ID: <177924.c1158798248@nixpkgs.nixlore.dev>
-In-Reply-To: <177924@nixpkgs.nixlore.dev>
-References: <177924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hpccm: init at 22.5.0
+Date: Fri, 17 Jun 2022 11:57:27 +0000
+Message-ID: <177669.rc900049028@nixpkgs.nixlore.dev>
+In-Reply-To: <177669.patch.e731ced862f0@nixpkgs.nixlore.dev>
+References: <177669@nixpkgs.nixlore.dev> <177669.patch.e731ced862f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177924#issuecomment-1158798248
-X-GitHub-Login: alpha-bit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177669#discussion_r900049028
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-O.o ... hoops # comment turned into bold... O.o?... lolz... i'm so noob at this.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4009,6 +4011,8 @@ in {
+>  
+>    hpack = callPackage ../development/python-modules/hpack { };
+>  
+> +  hpccm = callPackage ../development/python-modules/hpccm { };
+
+If this is an application, not a python library please remove this entry.
