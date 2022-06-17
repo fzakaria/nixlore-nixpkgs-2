@@ -1,53 +1,43 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.system76-io: 1.0.1 -> 1.0.2
-Date: Fri, 17 Jun 2022 18:47:42 +0000
-Message-ID: <178056.patch.bce0ac2d3586@nixpkgs.nixlore.dev>
-In-Reply-To: <178056@nixpkgs.nixlore.dev>
-References: <178056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide/servers,shells,tools: add `sourceType` for more packages
+Date: Fri, 17 Jun 2022 18:56:51 +0000
+Message-ID: <178057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178056/commits/bce0ac2d35868933232196308e5d5425672dfbb9
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178057
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../os-specific/linux/system76-io/default.nix | 19 +++----------------
- 1 file changed, 3 insertions(+), 16 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/os-specific/linux/system76-io/default.nix b/pkgs/os-specific/linux/system76-io/default.nix
-index ab8c422d2da3..54af222bc7d8 100644
---- a/pkgs/os-specific/linux/system76-io/default.nix
-+++ b/pkgs/os-specific/linux/system76-io/default.nix
-@@ -1,7 +1,7 @@
--{ lib, stdenv, fetchFromGitHub, kernel, fetchpatch }:
-+{ lib, stdenv, fetchFromGitHub, kernel }:
- let
--  version = "1.0.1";
--  sha256 = "0qkgkkjy1isv6ws6hrcal75dxjz98rpnvqbm7agdcc6yv0c17wwh";
-+  version = "1.0.2";
-+  sha256 = "sha256-DWUjQmoojkzFv1p4Xyt0kOwwqQ216ocO5yR/ujhhMPA=";
- in
- stdenv.mkDerivation {
-   name = "system76-io-module-${version}-${kernel.version}";
-@@ -15,19 +15,6 @@ stdenv.mkDerivation {
-     inherit sha256;
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "Fix_GCC_declaration-after-statement_error.patch";
--      url = "https://patch-diff.githubusercontent.com/raw/pop-os/system76-io-dkms/pull/5.patch";
--      sha256 = "sha256-G8SM5tdNbeLuwigmo1HKLN9o16WPpowLXxfM7Xi4aRI=";
--    })
--    (fetchpatch {
--      name = "Fix_GCC_unused-function_error.patch";
--      url = "https://patch-diff.githubusercontent.com/raw/pop-os/system76-io-dkms/pull/6.patch";
--      sha256 = "sha256-vCXEzszmXa+wmI84oR8WduN4WnLTZA3M4GX+Jc4p/5o=";
--    })
--  ];
--
-   hardeningDisable = [ "pic" ];
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
+This catches more packages missed by #177280.
+
+See also #176823
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178057
+base-commit: 2de1b09bf049a4a838f95e7ae0fcd99be0a3a36e
