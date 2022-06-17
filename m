@@ -1,44 +1,48 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [22.05] element-{web,desktop}: 1.10.14 -> 1.10.15
-Date: Fri, 17 Jun 2022 08:00:03 +0000
-Message-ID: <177990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] element-{web,desktop}: 1.10.14 -> 1.10.15
+Date: Fri, 17 Jun 2022 08:00:04 +0000
+Message-ID: <177990.patch.26f77c9cf77c@nixpkgs.nixlore.dev>
+In-Reply-To: <177990@nixpkgs.nixlore.dev>
+References: <177990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177990/commits/26f77c9cf77c6b9e3ae29902fc30af4275b615cb
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
 ChangeLog web: https://github.com/vector-im/element-web/releases/tag/v1.10.15
 ChangeLog desktop: https://github.com/vector-im/element-desktop/releases/tag/v1.10.15
-
-Backport of #177939.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177990
-base-commit: 0dc2b8cd11d24340ca573892801ee3fc27936e06
+ .../instant-messengers/element/element-desktop-package.json | 2 +-
+ .../networking/instant-messengers/element/pin.json          | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
+index ac17d6d44591..269d928f4366 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
++++ b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
+@@ -2,7 +2,7 @@
+   "name": "element-desktop",
+   "productName": "Element",
+   "main": "lib/electron-main.js",
+-  "version": "1.10.14",
++  "version": "1.10.15",
+   "description": "A feature-rich client for Matrix.org",
+   "author": "Element",
+   "repository": {
+diff --git a/pkgs/applications/networking/instant-messengers/element/pin.json b/pkgs/applications/networking/instant-messengers/element/pin.json
+index 87e3937787c8..0bc7c18a497f 100644
+--- a/pkgs/applications/networking/instant-messengers/element/pin.json
++++ b/pkgs/applications/networking/instant-messengers/element/pin.json
+@@ -1,6 +1,6 @@
+ {
+-  "version": "1.10.14",
+-  "desktopSrcHash": "/y4pJSNQrN0Ksc+yjB3Xl6t8AZLNtZ/Rm0UoAhwlgp8=",
++  "version": "1.10.15",
++  "desktopSrcHash": "2XSTE6NbhWYAH3tr1Kd16vEAGn3ApZ0a9PdpoHJn3uE=",
+   "desktopYarnHash": "1rnzaxy7l7912j6df8w2kw66pqwrs7kg7hd0680i38c1db5f4y6n",
+-  "webHash": "0l6nss7iscqlgmp9s48kpgnpnyiyr6f0ngi8ybzgk5b1bk9b4l8j"
++  "webHash": "05nlpzfqd67918292fppgnr59kci83fkxy4b096kzb1nvff9phx2"
+ }
