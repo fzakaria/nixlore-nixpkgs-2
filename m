@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adenum: init at unstable-2022-04-01
-Date: Fri, 17 Jun 2022 18:41:22 +0000
-Message-ID: <177914.merged.1655491282@nixpkgs.nixlore.dev>
-In-Reply-To: <177914@nixpkgs.nixlore.dev>
-References: <177914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcre2: enable jit on aarch64-darwin
+Date: Fri, 17 Jun 2022 18:42:11 +0000
+Message-ID: <177981.c1159142705@nixpkgs.nixlore.dev>
+In-Reply-To: <177981@nixpkgs.nixlore.dev>
+References: <177981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177981#issuecomment-1159142705
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a9d978c347c79898f26282124527c25395269c7.
+This probably triggers a mass rebuild but ofborg can't currently check it...
