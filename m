@@ -1,35 +1,41 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: the old sdl 1.2.15 needs updating to 1.2.16
-Date: Fri, 17 Jun 2022 08:47:55 +0000
-Message-ID: <177997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linkerd_{stable,edge}: 2.11.1 -> 2.11.2 / 22.2.4 -> 22.6.1
+Date: Fri, 17 Jun 2022 08:48:44 +0000
+Message-ID: <177998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177997
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177998
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure how many packages actually use the old 1.2.x sdl instead of the current 2.x sdl2 package, but the [1.2.15 tarball nixpkgs is pulling](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/SDL/default.nix) is 9 years behind upstream rolling release 1.2.16 and is missing multiple backported fixes, including CVE-related patches: https://github.com/libsdl-org/SDL-1.2/blob/main/WhatsNew
+###### Description of changes
 
-The CVEs:
+Bump version of stable and edge.
 
-```
-- Audio, wav loader: security fixes for ADPCM decoding (CVE-2019-7572,
-  CVE-2019-7573, CVE-2019-7574, CVE-2019-7575, CVE-2019-7576,
-  CVE-2019-7577, CVE-2019-7578 -- bugs 4490, 4491, 4492, 4493, 4494,
-  4495, 4496, and 4522.)
-```
+###### Things done
 
-```
-- Video, bmp loader:  security fixes for CVE-2019-7635, CVE-2019-7636,
-  CVE-2019-7638, CVE-2019-13616 (bugs 4498, 4499, 4500, 4517 and 4538.)
-```
-
-```
-- Video: fix integer overflow in SDL_CalculatePitch (CVE-2019-7637,
-  bug 4497.)
-```
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/177997
+GitHub: https://github.com/NixOS/nixpkgs/pull/177998
+base-commit: a0d62e8d2bdc13f8fb9397e17528856910ae370d
