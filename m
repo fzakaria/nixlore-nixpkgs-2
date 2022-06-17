@@ -1,39 +1,31 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fix some NixOS tests
-Date: Fri, 17 Jun 2022 10:27:03 +0000
-Message-ID: <178005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixosTests.acme: Fix typechecking, avoiding type reassignment
+Date: Fri, 17 Jun 2022 10:27:04 +0000
+Message-ID: <178005.patch.152736d39eee@nixpkgs.nixlore.dev>
+In-Reply-To: <178005@nixpkgs.nixlore.dev>
+References: <178005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178005/commits/152736d39eeee7ff91274cb3cfe506b4611a37ac
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178005
-base-commit: 4c935ca233df465d535dfb7a4bf0dcb8c9ec9116
+ nixos/tests/acme.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/acme.nix b/nixos/tests/acme.nix
+index 2dd06a50f40b..c07f99c5db3a 100644
+--- a/nixos/tests/acme.nix
++++ b/nixos/tests/acme.nix
+@@ -578,7 +578,7 @@ in {
+               webserver.wait_for_unit(f"acme-finished-{test_domain}.target")
+               wait_for_server()
+               check_connection(client, test_domain)
+-              rc, _ = client.execute(
++              rc, _s = client.execute(
+                   f"openssl s_client -CAfile /tmp/ca.crt -connect {test_alias}:443"
+                   " </dev/null 2>/dev/null | openssl x509 -noout -text"
+                   f" | grep DNS: | grep {test_alias}"
