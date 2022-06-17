@@ -1,17 +1,20 @@
-From: "equirosa" <equirosa@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] signal-desktop: 5.45.1 -> 5.46.0
-Date: Fri, 17 Jun 2022 21:20:01 +0000
-Message-ID: <177984.r1011023064@nixpkgs.nixlore.dev>
-In-Reply-To: <177984@nixpkgs.nixlore.dev>
-References: <177984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ipfs: do not leak config to journal on startup
+Date: Fri, 17 Jun 2022 21:24:11 +0000
+Message-ID: <177561.rc900509196@nixpkgs.nixlore.dev>
+In-Reply-To: <177561.patch.2a8bf9777d79@nixpkgs.nixlore.dev>
+References: <177561@nixpkgs.nixlore.dev> <177561.patch.2a8bf9777d79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177984#pullrequestreview-1011023064
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177561#discussion_r900509196
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
+> @@ -257,7 +257,7 @@ in
+>        '' + optionalString cfg.autoMigrate ''
+>          ${pkgs.ipfs-migrator}/bin/fs-repo-migrations -to '${cfg.package.repoVersion}' -y
 
-Reviewed-by: equirosa <equirosa@users.noreply.github.com>
+Can you put the nice description you gave this PR into the actual commit message so that it isn't lost?
