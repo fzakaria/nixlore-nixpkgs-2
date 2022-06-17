@@ -1,15 +1,15 @@
-From: "jcs090218" <jcs090218@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] Merge branch 'eask' of https://github.com/jcs-PR/nixpkgs into eask
-Date: Fri, 17 Jun 2022 18:20:32 +0000
-Message-ID: <178053.patch.a7eeb42bb2f6@nixpkgs.nixlore.dev>
-In-Reply-To: <178053@nixpkgs.nixlore.dev>
-References: <178053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/fcitx: disable
+Date: Fri, 17 Jun 2022 18:20:47 +0000
+Message-ID: <178041.c1159127827@nixpkgs.nixlore.dev>
+In-Reply-To: <178041@nixpkgs.nixlore.dev>
+References: <178041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178053/commits/a7eeb42bb2f6e00eeb976928203a4eb82f541079
-X-GitHub-Login: jcs090218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178041#issuecomment-1159127827
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a7eeb42bb2f6e00eeb976928203a4eb82f541079 is a merge and has no patch of its own.]
+If it is broken since months and no one noticed then it will be fine to disable it until someone fixed it.
