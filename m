@@ -1,45 +1,70 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "mdarocha" <git@mdarocha.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] omnisharp-roslyn: use buildDotnetModules
-Date: Fri, 17 Jun 2022 10:18:58 +0000
-Message-ID: <178004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nuget-to-nix: support custom package sources If the package was not restored from nuget.org (determinted by checking the "source" field of ".nupkg.metadata"), query the custom source for the package endpoint (the way nuget api is built we can't determine it without an API query) and build a custom package URL to save in the generated deps file.
+Date: Fri, 17 Jun 2022 10:18:59 +0000
+Message-ID: <178004.patch.2f07f578b264@nixpkgs.nixlore.dev>
+In-Reply-To: <178004@nixpkgs.nixlore.dev>
+References: <178004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178004/commits/2f07f578b264bd90fb16d58744016d92ef3e412b
 X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This refactors the omnisharp-roslyn package to use the `buildDotnetModules` pattern.
-
-Since this package uses non-nuget package sources, I needed to update the `nuget-to-nix` and `make-nuget-deps` to support this.
-
-This change also causes a small breaking change, since the name of the resulted binary changed from `omnisharp` to `OmniSharp`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178004
-base-commit: b404c4ae49b0707a55e9afdeb3653cc2487d69cc
+ pkgs/build-support/dotnet/nuget-to-nix/default.nix    |  4 ++++
+ .../build-support/dotnet/nuget-to-nix/nuget-to-nix.sh | 11 ++++++++++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/dotnet/nuget-to-nix/default.nix b/pkgs/build-support/dotnet/nuget-to-nix/default.nix
+index 5267bc24a764..18757692e92d 100644
+--- a/pkgs/build-support/dotnet/nuget-to-nix/default.nix
++++ b/pkgs/build-support/dotnet/nuget-to-nix/default.nix
+@@ -6,6 +6,8 @@
+ , coreutils
+ , findutils
+ , gnused
++, jq
++, curl
+ }:
+ 
+ runCommandLocal "nuget-to-nix" {
+@@ -18,6 +20,8 @@ runCommandLocal "nuget-to-nix" {
+       coreutils
+       findutils
+       gnused
++      jq
++      curl
+     ];
+   };
+ 
+diff --git a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
+index d9eaa041754f..879a87b3341c 100755
+--- a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
++++ b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
+@@ -13,6 +13,8 @@ pkgs=$1
+ tmpfile=$(mktemp /tmp/nuget-to-nix.XXXXXX)
+ trap "rm -f ${tmpfile}" EXIT
+ 
++declare -A nuget_sources_cache
++
+ echo "{ fetchNuGet }: ["
+ 
+ while read pkg_spec; do
+@@ -21,7 +23,14 @@ while read pkg_spec; do
+     sed -nE 's/.*<id>([^<]*).*/\1/p; s/.*<version>([^<+]*).*/\1/p' "$pkg_spec")
+   pkg_sha256="$(nix-hash --type sha256 --flat --base32 "$(dirname "$pkg_spec")"/*.nupkg)"
+ 
+-  echo "  (fetchNuGet { pname = \"$pkg_name\"; version = \"$pkg_version\"; sha256 = \"$pkg_sha256\"; })" >> ${tmpfile}
++  pkg_src="$(jq --raw-output '.source' "$(dirname "$pkg_spec")/.nupkg.metadata")"
++  if [[ $pkg_src != https://api.nuget.org/* ]]; then
++    pkg_source_url="${nuget_sources_cache[$pkg_src]:=$(curl --fail "$pkg_src" | jq --raw-output '.resources[] | select(."@type" == "PackageBaseAddress/3.0.0")."@id"')}"
++    pkg_url="$pkg_source_url${pkg_name,,}/${pkg_version,,}/${pkg_name,,}.${pkg_version,,}.nupkg"
++    echo "  (fetchNuGet { pname = \"$pkg_name\"; version = \"$pkg_version\"; sha256 = \"$pkg_sha256\"; url = \"$pkg_url\"; })" >> ${tmpfile}
++  else
++    echo "  (fetchNuGet { pname = \"$pkg_name\"; version = \"$pkg_version\"; sha256 = \"$pkg_sha256\"; })" >> ${tmpfile}
++  fi
+ done < <(find $1 -name '*.nuspec')
+ 
+ LC_ALL=C sort --ignore-case ${tmpfile}
