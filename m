@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ddelabru" <ddelabru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conftest: 0.32.0 -> 0.32.1
-Date: Fri, 17 Jun 2022 18:23:12 +0000
-Message-ID: <178018.merged.1655490192@nixpkgs.nixlore.dev>
-In-Reply-To: <178018@nixpkgs.nixlore.dev>
-References: <178018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcv-rack: 1.1.6 -> 2.0.6
+Date: Fri, 17 Jun 2022 18:24:34 +0000
+Message-ID: <177819.rc900413702@nixpkgs.nixlore.dev>
+In-Reply-To: <177819.rc900373335@nixpkgs.nixlore.dev>
+References: <177819@nixpkgs.nixlore.dev> <177819.rc900373335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178018
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177819#discussion_r900413702
+X-GitHub-Login: ddelabru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33fb2b571155b5664852d65b540483ed619f95db.
+> diff --git a/pkgs/applications/audio/vcv-rack/default.nix b/pkgs/applications/audio/vcv-rack/default.nix
+> @@ -56,46 +112,96 @@ with lib; stdenv.mkDerivation rec {
+> [...]
+> 
+>      mkdir -p $out/share/vcv-rack
+> -    cp -r res Core.json template.vcv LICENSE* cacert.pem $out/share/vcv-rack
+> +    cp -r res cacert.pem Core.json template.vcv LICENSE-GPLv3.txt $out/share/vcv-rack
+> +    cp -r plugins/Fundamental/dist/Fundamental-*.vcvplugin $out/share/vcv-rack/Fundamental.vcvplugin
+> 
+>      # Override the default global resource file directory
+>      wrapProgram $out/bin/Rack --add-flags "-s $out/share/vcv-rack"
+
+I've been reading a little bit about this topic and it looks like i can use something like `makeWrapperArgs+=("''${gappsWrapperArgs[@]}")` combined with `dontWrapGApps = true;`, then also incoroporate the arguments from this `wrapProgram` directive. I'll try this but if I'm not on the right track, let me know.
