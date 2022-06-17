@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pipewire: add pkgs.pulseaudio to pipewire-pulse user unit path
-Date: Wed, 15 Jun 2022 22:06:05 +0000
-Message-ID: <173160.c1156998728@nixpkgs.nixlore.dev>
-In-Reply-To: <173160@nixpkgs.nixlore.dev>
-References: <173160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phraseapp-client: remove
+Date: Fri, 17 Jun 2022 07:29:12 +0000
+Message-ID: <173130.r1010108369@nixpkgs.nixlore.dev>
+In-Reply-To: <173130@nixpkgs.nixlore.dev>
+References: <173130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173160#issuecomment-1156998728
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173130#pullrequestreview-1010108369
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-much better than trying to solve it at the package level
+Approved.
+
+Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
