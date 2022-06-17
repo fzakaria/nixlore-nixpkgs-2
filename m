@@ -1,43 +1,50 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "Bryan A. S" <bryanasdev000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jd-diff-patch: 1.5.1 -> 1.5.2
-Date: Fri, 17 Jun 2022 08:36:49 +0000
-Message-ID: <177995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jd-diff-patch: 1.5.1 -> 1.5.2
+Date: Fri, 17 Jun 2022 08:36:50 +0000
+Message-ID: <177995.patch.904d737dafed@nixpkgs.nixlore.dev>
+In-Reply-To: <177995@nixpkgs.nixlore.dev>
+References: <177995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177995/commits/904d737dafed3812b36786f7d26210c9c5755b0c
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+- bump version
 
-- Bump version
-
-- Drop explicit doCheck
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- drop explicit docheck
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177995
-base-commit: a0d62e8d2bdc13f8fb9397e17528856910ae370d
+ pkgs/development/tools/jd-diff-patch/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/jd-diff-patch/default.nix b/pkgs/development/tools/jd-diff-patch/default.nix
+index 26c9eeedacd7..6977049ed946 100644
+--- a/pkgs/development/tools/jd-diff-patch/default.nix
++++ b/pkgs/development/tools/jd-diff-patch/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "jd-diff-patch";
+-  version = "1.5.1";
++  version = "1.5.2";
+ 
+   src = fetchFromGitHub {
+     owner  = "josephburnett";
+     repo   = "jd";
+     rev    = "v${version}";
+-    sha256 = "sha256-nYV72EgYgXWyGp2s09BlaRmOy6aSMtmrTvWCxk9znp0=";
++    sha256 = "sha256-NUga7Rxh/hCEw6bZvbxsqBoIKdG2TTfEXdwHY42cgxE=";
+   };
+ 
+   # not including web ui
+@@ -16,8 +16,6 @@ buildGoModule rec {
+ 
+   vendorSha256 = "sha256-uoMOkCmJY417zxkTsXHGy+BZ/BH29nH4MhFaIKofh4k=";
+ 
+-  doCheck = true;
+-
+   meta = with lib; {
+     description = "Commandline utility and Go library for diffing and patching JSON values";
+     homepage = "https://github.com/josephburnett/jd";
