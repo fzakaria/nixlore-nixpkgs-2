@@ -1,15 +1,15 @@
 From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] RStudio: 1.4.1717 -> 2022.02.3+492
-Date: Fri, 17 Jun 2022 10:28:35 +0000
-Message-ID: <177021.c1158735290@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jun 2022 10:29:05 +0000
+Message-ID: <177021.c1158735647@nixpkgs.nixlore.dev>
 In-Reply-To: <177021@nixpkgs.nixlore.dev>
 References: <177021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177021#issuecomment-1158735290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177021#issuecomment-1158735647
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test rstudio
+@ofborg build rstudio.tests
