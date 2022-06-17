@@ -1,28 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.apycula: 0.3.1 -> 0.4
-Date: Fri, 17 Jun 2022 16:33:44 +0000
-Message-ID: <178011.r1010770437@nixpkgs.nixlore.dev>
-In-Reply-To: <178011@nixpkgs.nixlore.dev>
-References: <178011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wxGTK30-gtk2,wxGTK30-gtk3: add missing buildInput on Darwin
+Date: Fri, 17 Jun 2022 16:34:43 +0000
+Message-ID: <177827.rc900310956@nixpkgs.nixlore.dev>
+In-Reply-To: <177827.rc900050332@nixpkgs.nixlore.dev>
+References: <177827@nixpkgs.nixlore.dev> <177827.rc900050332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178011#pullrequestreview-1010770437
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177827#discussion_r900310956
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/wxSVG/default.nix b/pkgs/development/libraries/wxSVG/default.nix
+> @@ -7,6 +7,8 @@
+>  , pango
+>  , pkg-config
+>  , wxGTK
+> +# darwin deps
 
-LGTM
-
-Result of nixpkgs-review pr 178011 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
-
-- glasgow (python39Packages.glasgow)
-- nextpnr
-- nextpnrWithGui
-- python310Packages.apycula
-- python310Packages.glasgow
-- python39Packages.apycula
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Noted.
