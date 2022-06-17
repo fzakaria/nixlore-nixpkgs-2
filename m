@@ -1,42 +1,134 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] image_optim: 0.26.3 -> 0.31.1
-Date: Fri, 17 Jun 2022 07:04:32 +0000
-Message-ID: <177983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] image_optim: 0.26.3 -> 0.31.1
+Date: Fri, 17 Jun 2022 07:04:33 +0000
+Message-ID: <177983.patch.72d13e648d37@nixpkgs.nixlore.dev>
+In-Reply-To: <177983@nixpkgs.nixlore.dev>
+References: <177983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177983/commits/72d13e648d37ef23e3855daa49bd53304cef26e0
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updated with `passthru.updateScript`.
-- [Commits](https://github.com/toy/image_optim/compare/v0.26.3...v0.31.1)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/177983
-base-commit: 6ca47ccb0b0fa25afcaad83396e308d35accdec1
+ .../graphics/image_optim/Gemfile.lock         | 16 ++++-----
+ .../graphics/image_optim/gemset.nix           | 36 ++++++++++++-------
+ 2 files changed, 32 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/applications/graphics/image_optim/Gemfile.lock b/pkgs/applications/graphics/image_optim/Gemfile.lock
+index 3ffadb5acbe3..db55fa8be3ee 100644
+--- a/pkgs/applications/graphics/image_optim/Gemfile.lock
++++ b/pkgs/applications/graphics/image_optim/Gemfile.lock
+@@ -1,17 +1,17 @@
+ GEM
+   remote: https://rubygems.org/
+   specs:
+-    exifr (1.3.6)
+-    fspath (3.1.0)
+-    image_optim (0.26.3)
++    exifr (1.3.9)
++    fspath (3.1.2)
++    image_optim (0.31.1)
+       exifr (~> 1.2, >= 1.2.2)
+       fspath (~> 3.0)
+-      image_size (>= 1.5, < 3)
++      image_size (>= 1.5, < 4)
+       in_threads (~> 1.3)
+       progress (~> 3.0, >= 3.0.1)
+-    image_size (2.0.0)
+-    in_threads (1.5.1)
+-    progress (3.5.0)
++    image_size (3.0.2)
++    in_threads (1.6.0)
++    progress (3.6.0)
+ 
+ PLATFORMS
+   ruby
+@@ -20,4 +20,4 @@ DEPENDENCIES
+   image_optim
+ 
+ BUNDLED WITH
+-   2.1.4
++   2.3.9
+diff --git a/pkgs/applications/graphics/image_optim/gemset.nix b/pkgs/applications/graphics/image_optim/gemset.nix
+index 08e7f5c78ef9..b9ea65e55224 100644
+--- a/pkgs/applications/graphics/image_optim/gemset.nix
++++ b/pkgs/applications/graphics/image_optim/gemset.nix
+@@ -1,51 +1,63 @@
+ {
+   exifr = {
++    groups = ["default"];
++    platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0q2abhiyvgfv23i0izbskjxcqaxiw9bfg6s57qgn4li4yxqpwpfg";
++      sha256 = "0mylhwmh6n4xihxr9s3zj0lc286f5maxbqd4dgk3paqnd7afz88s";
+       type = "gem";
+     };
+-    version = "1.3.6";
++    version = "1.3.9";
+   };
+   fspath = {
++    groups = ["default"];
++    platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "1vjn9sy4hklr2d5wxmj5x1ry31dfq3sjp779wyprb3nbbdmra1sc";
++      sha256 = "0xcxikkrjv8ws328nn5ax5pyfjs8pn7djg1hks7qyb3yp6prpb5m";
+       type = "gem";
+     };
+-    version = "3.1.0";
++    version = "3.1.2";
+   };
+   image_optim = {
+     dependencies = ["exifr" "fspath" "image_size" "in_threads" "progress"];
++    groups = ["default"];
++    platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "082w9qcyy9j6m6s2pknfdcik7l2qch4j48axs13m06l4s1hz0dmg";
++      sha256 = "1l3n59w1cbvfg2srfa14g3jdqwbkf7l86g4qrgfz3qps7zi0drg7";
+       type = "gem";
+     };
+-    version = "0.26.3";
++    version = "0.31.1";
+   };
+   image_size = {
++    groups = ["default"];
++    platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0bcn7nc6qix3w4sf7xd557lnsgjniqa7qvz7nnznx70m8qfbc7ig";
++      sha256 = "033k72f8n28psm89wv1qwsrnqyzz57ihyivyi442wha6vr9iyjz3";
+       type = "gem";
+     };
+-    version = "2.0.0";
++    version = "3.0.2";
+   };
+   in_threads = {
++    groups = ["default"];
++    platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "14hqm59sgqi91ag187zwpgwi58xckjkk58m031ghkp0csl8l9mkx";
++      sha256 = "0j9132d4g8prjafgdh4pw948j527kr09m2lvylrcd797il9yd9wi";
+       type = "gem";
+     };
+-    version = "1.5.1";
++    version = "1.6.0";
+   };
+   progress = {
++    groups = ["default"];
++    platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "1yrzq4v5sp7cg4nbgqh11k3d1czcllfz98dcdrxrsjxwq5ziiw0p";
++      sha256 = "0wymdk40cwrqn32gwg1kw94s5p1n0z3n7ma7x1s62gd4vw3d63in";
+       type = "gem";
+     };
+-    version = "3.5.0";
++    version = "3.6.0";
+   };
+ }
