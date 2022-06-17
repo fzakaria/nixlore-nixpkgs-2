@@ -1,15 +1,15 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] emscripten: 3.0.0 -> 3.1.12
-Date: Fri, 17 Jun 2022 12:44:28 +0000
-Message-ID: <175358.c1158835276@nixpkgs.nixlore.dev>
-In-Reply-To: <175358@nixpkgs.nixlore.dev>
-References: <175358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awless: remove
+Date: Fri, 17 Jun 2022 19:07:39 +0000
+Message-ID: <175447.merged.1655492859@nixpkgs.nixlore.dev>
+In-Reply-To: <175447@nixpkgs.nixlore.dev>
+References: <175447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175358#issuecomment-1158835276
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175447
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Now that we've determined that this PR should be okay, looks like this'll just require a rebase to bump from 3.1.10 and include the other `emscriptenStdenv` fixes, etc!
+Merged into master as e0befdf407e2ac5d0ebe26db062dcc763dcaa14e.
