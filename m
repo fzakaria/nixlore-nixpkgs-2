@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "timothyklim" <timothyklim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure: 1.11.1.1129 -> 1.11.1.1139
-Date: Fri, 17 Jun 2022 03:22:35 +0000
-Message-ID: <177958.merged.1655436155@nixpkgs.nixlore.dev>
-In-Reply-To: <177958@nixpkgs.nixlore.dev>
-References: <177958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: 14.3 -> 14.4
+Date: Fri, 17 Jun 2022 03:26:50 +0000
+Message-ID: <177903.c1158450975@nixpkgs.nixlore.dev>
+In-Reply-To: <177903@nixpkgs.nixlore.dev>
+References: <177903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177958
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177903#issuecomment-1158450975
+X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a7188ba06eca22c11a9acaf11dc03e77f65f34a.
+> please target it to `staging` https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging
+
+Done.
