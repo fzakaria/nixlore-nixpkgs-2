@@ -1,15 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_fontconfig:_2.13.94_=E2=86=92_2.14.0?=
-Date: Fri, 17 Jun 2022 13:55:52 +0000
-Message-ID: <177078.c1158897292@nixpkgs.nixlore.dev>
-In-Reply-To: <177078@nixpkgs.nixlore.dev>
-References: <177078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pyqt6: init at 6.3.1
+Date: Fri, 17 Jun 2022 18:25:09 +0000
+Message-ID: <177530.c1159130810@nixpkgs.nixlore.dev>
+In-Reply-To: <177530@nixpkgs.nixlore.dev>
+References: <177530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177078#issuecomment-1158897292
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177530#issuecomment-1159130810
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, this bumps the cache version so we will want to keep our eyes peeled for how it interacts with different Nixpkgs versions.
+fixed parallel configure
+with 32 cores, the build now takes 400 seconds instead of 500 seconds = 20% faster
+
+codegen must run serial
+QtCore codegen must run before QtOpenGL codegen
+because QtCore defines `%Feature PyQt_OpenGL_ES2`
