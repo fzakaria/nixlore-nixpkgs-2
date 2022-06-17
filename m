@@ -1,40 +1,53 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openmolcas: 22.02 -> 22.06
-Date: Fri, 17 Jun 2022 11:49:30 +0000
-Message-ID: <178013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openmolcas: 22.02 -> 22.06
+Date: Fri, 17 Jun 2022 11:49:31 +0000
+Message-ID: <178013.patch.432ddab26f54@nixpkgs.nixlore.dev>
+In-Reply-To: <178013@nixpkgs.nixlore.dev>
+References: <178013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178013/commits/432ddab26f5499b6fd6ac10bcaebbc0904d3ed4b
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-New release (No changelog available).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178013
-base-commit: 7b1e56acf0674cfc777f47386153e6f5ba9b34a8
+ .../science/chemistry/openmolcas/default.nix         | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/chemistry/openmolcas/default.nix b/pkgs/applications/science/chemistry/openmolcas/default.nix
+index c5f60c395ae2..52dd025bf027 100644
+--- a/pkgs/applications/science/chemistry/openmolcas/default.nix
++++ b/pkgs/applications/science/chemistry/openmolcas/default.nix
+@@ -15,14 +15,14 @@ let
+ 
+ in stdenv.mkDerivation {
+   pname = "openmolcas";
+-  version = "22.02";
++  version = "22.06";
+ 
+   src = fetchFromGitLab {
+     owner = "Molcas";
+     repo = "OpenMolcas";
+     # The tag keeps moving, fix a hash instead
+-    rev = "f8df69cf87b241a15ebc82d72a8f9a031a385dd4"; # 2022-02-10
+-    sha256 = "0p2xj8kgqdk5kb1jv5k77acbiqkbl2sh971jnz9p00cmbh556r6a";
++    rev = "17238da5c339c41ddf14ceb88f139d57143d7a14"; # 2022-06-17
++    sha256 = "0g17x5fp27b57f7j284xl3b3i9c4b909q504wpz0ipb0mrcvcpdp";
+   };
+ 
+   patches = [
+@@ -32,6 +32,12 @@ in stdenv.mkDerivation {
+     ./MKL-MPICH.patch
+   ];
+ 
++  postPatch = ''
++    # Using env fails in the sandbox
++    substituteInPlace Tools/pymolcas/export.py --replace \
++      "/usr/bin/env','python3" "python3"
++  '';
++
+   nativeBuildInputs = [
+     perl
+     gfortran
