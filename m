@@ -1,12 +1,12 @@
 From: "Jen-Chieh Shen" <jcs090218@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] rev
-Date: Fri, 17 Jun 2022 18:20:29 +0000
-Message-ID: <178053.patch.166838a3a9a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] use package instead
+Date: Fri, 17 Jun 2022 18:20:30 +0000
+Message-ID: <178053.patch.3b0955e97dc8@nixpkgs.nixlore.dev>
 In-Reply-To: <178053@nixpkgs.nixlore.dev>
 References: <178053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178053/commits/166838a3a9a190cdd55e8a71999342a2f20c7aad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178053/commits/3b0955e97dc83f3e9afc29b9ccc4f1ffaa59ce02
 X-GitHub-Login: jcs090218
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/eask/default.nix b/pkgs/development/tools/eask/default.nix
-index 8890a4e9e3d1..0632982390ff 100644
+index 0632982390ff..3aaf071610d9 100644
 --- a/pkgs/development/tools/eask/default.nix
 +++ b/pkgs/development/tools/eask/default.nix
 @@ -6,7 +6,7 @@ let
      inherit (stdenv.hostPlatform) system;
    };
  in
--nodePackages.@emacs-eask/eask.override {
-+nodePackages.eask.override {
+-nodePackages.eask.override {
++nodePackages.package.override {
    name = "eask";
    meta = with lib; {
      description = "Command-line tool for building and testing Emacs Lisp packages";
