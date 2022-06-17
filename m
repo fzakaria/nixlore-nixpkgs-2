@@ -1,15 +1,27 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: the old sdl 1.2.15 needs updating to 1.2.16
-Date: Fri, 17 Jun 2022 16:43:33 +0000
-Message-ID: <177997.c1159055466@nixpkgs.nixlore.dev>
-In-Reply-To: <177997@nixpkgs.nixlore.dev>
-References: <177997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] HentaiAtHome: use default JDK with ZGC support
+Date: Fri, 17 Jun 2022 16:54:09 +0000
+Message-ID: <178019.rc900335169@nixpkgs.nixlore.dev>
+In-Reply-To: <178019.patch.0ada41cd5266@nixpkgs.nixlore.dev>
+References: <178019@nixpkgs.nixlore.dev> <178019.patch.0ada41cd5266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177997#issuecomment-1159055466
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178019#discussion_r900335169
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg I'm not working on anything sdl1.2. It was purely a coincidental discovery as I was googling something like "sdl new version api breakage" over the [sdl2 pre-release](https://github.com/libsdl-org/SDL/releases/tag/prerelease-2.23.1) announcement of the new versioning scheme since I happen to be messing around with opengl+sdl2 at the moment.
+> diff --git a/pkgs/applications/misc/HentaiAtHome/default.nix b/pkgs/applications/misc/HentaiAtHome/default.nix
+> @@ -27,11 +46,12 @@ buildGraalvmNativeImage rec {
+> [...]
+>  
+> +  strictDeps = true;
+> +
+>    meta = with lib; {
+>      homepage = "https://ehwiki.org/wiki/Hentai@Home";
+>      description =
+>        "Hentai@Home is an open-source P2P gallery distribution system which reduces the load on the E-Hentai Galleries";
+> -    sourceProvenance = with sourceTypes; [ binaryBytecode ];
+
+Appears clean now by my estimation :+1:
