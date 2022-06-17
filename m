@@ -1,15 +1,18 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix some NixOS tests
-Date: Fri, 17 Jun 2022 16:27:24 +0000
-Message-ID: <178005.merged.1655483244@nixpkgs.nixlore.dev>
-In-Reply-To: <178005@nixpkgs.nixlore.dev>
-References: <178005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kn: 1.4.0 -> 1.5.0
+Date: Fri, 17 Jun 2022 16:30:19 +0000
+Message-ID: <177994.c1159042310@nixpkgs.nixlore.dev>
+In-Reply-To: <177994@nixpkgs.nixlore.dev>
+References: <177994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178005
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177994#issuecomment-1159042310
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42ea4e9727689f59c34580893892d76fbc8b9e0f.
+Hell!
+
+Wait at least one day before marking me!
+I don't need such a spam in my notification box.
