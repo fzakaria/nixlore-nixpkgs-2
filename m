@@ -1,27 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] HentaiAtHome: use default JDK with ZGC support
-Date: Fri, 17 Jun 2022 16:54:09 +0000
-Message-ID: <178019.rc900335169@nixpkgs.nixlore.dev>
-In-Reply-To: <178019.patch.0ada41cd5266@nixpkgs.nixlore.dev>
-References: <178019@nixpkgs.nixlore.dev> <178019.patch.0ada41cd5266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnisharp-roslyn-mono: init at 1.37.17
+Date: Fri, 17 Jun 2022 16:58:23 +0000
+Message-ID: <177962.c1159069011@nixpkgs.nixlore.dev>
+In-Reply-To: <177962@nixpkgs.nixlore.dev>
+References: <177962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178019#discussion_r900335169
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177962#issuecomment-1159069011
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/HentaiAtHome/default.nix b/pkgs/applications/misc/HentaiAtHome/default.nix
-> @@ -27,11 +46,12 @@ buildGraalvmNativeImage rec {
-> [...]
->  
-> +  strictDeps = true;
-> +
->    meta = with lib; {
->      homepage = "https://ehwiki.org/wiki/Hentai@Home";
->      description =
->        "Hentai@Home is an open-source P2P gallery distribution system which reduces the load on the E-Hentai Galleries";
-> -    sourceProvenance = with sourceTypes; [ binaryBytecode ];
-
-Appears clean now by my estimation :+1:
+Sorry @corngood I misread you comment, makes sense to me
