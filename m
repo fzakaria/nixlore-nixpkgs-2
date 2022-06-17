@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodiPackages.requests: 2.25.1+matrix.1 -> 2.27.1+matrix.1
-Date: Fri, 17 Jun 2022 06:04:59 +0000
-Message-ID: <177979.patch.9794e0c4e93f@nixpkgs.nixlore.dev>
-In-Reply-To: <177979@nixpkgs.nixlore.dev>
-References: <177979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] haskellPackages: use hnix-store 0.5 for hnix, update maintained packages
+Date: Fri, 17 Jun 2022 06:44:35 +0000
+Message-ID: <177980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177979/commits/9794e0c4e93f30678eaff4c627eb62a17b1270bc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177980
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/kodi/addons/requests/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Should help with broken `hnix` as it is not yet adapted to most recent `hnix-store` (and we still use older `hnix`).
 
-diff --git a/pkgs/applications/video/kodi/addons/requests/default.nix b/pkgs/applications/video/kodi/addons/requests/default.nix
-index c5759fcc325b..3361a03f5d28 100644
---- a/pkgs/applications/video/kodi/addons/requests/default.nix
-+++ b/pkgs/applications/video/kodi/addons/requests/default.nix
-@@ -2,11 +2,11 @@
- buildKodiAddon rec {
-   pname = "requests";
-   namespace = "script.module.requests";
--  version = "2.25.1+matrix.1";
-+  version = "2.27.1+matrix.1";
- 
-   src = fetchzip {
-     url = "https://mirrors.kodi.tv/addons/matrix/${namespace}/${namespace}-${version}.zip";
--    sha256 = "00qhykizvspzfwgl7qz9cyxrazs54jgin40g49v5nzmjq3qf62hb";
-+    sha256 = "QxxVT6XaEYQtAFkZde8EaTXzGO7cjG2pApQZcA32xA0=";
-   };
- 
-   propagatedBuildInputs = [
+Marking as draft since I'm not able to run `hackage2nix` and test it.
+
+```
+$ ./maintainers/scripts/haskell/regenerate-hackage-packages.sh
+Starting hackage2nix to regenerate pkgs/development/haskell-modules/hackage-packages.nix ...
+error: path '/nix/store/32d1h0bp55v57fwmydgvn5aszh9sa81v-source.drv' is not valid
+(use '--show-trace' to show detailed location information)
+hackage2nix: user error (Error in $: not enough input)
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/177980
+base-commit: f905e3999bb66121fadef4d09613a799f7468465
