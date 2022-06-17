@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_n8n:_0.181.2_=E2=86=92_0.182.1?=
-Date: Fri, 17 Jun 2022 19:40:31 +0000
-Message-ID: <178026.merged.1655494831@nixpkgs.nixlore.dev>
-In-Reply-To: <178026@nixpkgs.nixlore.dev>
-References: <178026@nixpkgs.nixlore.dev>
+Subject: Re: PackageKit remounts /nix/store rw
+Date: Fri, 17 Jun 2022 19:41:17 +0000
+Message-ID: <177946.c1159178427@nixpkgs.nixlore.dev>
+In-Reply-To: <177946@nixpkgs.nixlore.dev>
+References: <177946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178026
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177946#issuecomment-1159178427
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2c96540eefda6c0eb35c03d856e3b9df15ab80d.
+Totally unverified hypothesis: when running nix-shell as root, the store is remounted read only, because by default nix run as root does not go through the daemon. An explanation could be that this backend uses the same code path.
