@@ -1,27 +1,27 @@
-From: "ddelabru" <ddelabru@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcv-rack: 1.1.6 -> 2.0.6
-Date: Fri, 17 Jun 2022 18:10:24 +0000
-Message-ID: <177819.rc900404880@nixpkgs.nixlore.dev>
-In-Reply-To: <177819.rc900373335@nixpkgs.nixlore.dev>
-References: <177819@nixpkgs.nixlore.dev> <177819.rc900373335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] HentaiAtHome: use default JDK with ZGC support
+Date: Fri, 17 Jun 2022 18:11:04 +0000
+Message-ID: <178019.rc900405359@nixpkgs.nixlore.dev>
+In-Reply-To: <178019.patch.0ada41cd5266@nixpkgs.nixlore.dev>
+References: <178019@nixpkgs.nixlore.dev> <178019.patch.0ada41cd5266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177819#discussion_r900404880
-X-GitHub-Login: ddelabru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178019#discussion_r900405359
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/vcv-rack/default.nix b/pkgs/applications/audio/vcv-rack/default.nix
-> @@ -56,46 +112,96 @@ with lib; stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/misc/HentaiAtHome/default.nix b/pkgs/applications/misc/HentaiAtHome/default.nix
+> @@ -1,24 +1,43 @@
 > [...]
-> 
->      mkdir -p $out/share/vcv-rack
-> -    cp -r res Core.json template.vcv LICENSE* cacert.pem $out/share/vcv-rack
-> +    cp -r res cacert.pem Core.json template.vcv LICENSE-GPLv3.txt $out/share/vcv-rack
-> +    cp -r plugins/Fundamental/dist/Fundamental-*.vcvplugin $out/share/vcv-rack/Fundamental.vcvplugin
-> 
->      # Override the default global resource file directory
->      wrapProgram $out/bin/Rack --add-flags "-s $out/share/vcv-rack"
+> +
+> +  LANG = "en_US.UTF-8";
+> +  LOCALE_ARCHIVE = lib.optionalString (buildPlatform.libc == "glibc")
+> +    "${buildPackages.glibcLocales}/lib/locale/locale-archive";
+> +
+> +  buildPhase = ''
+> +    make all
+> +  '';
 
-I'm going to be honest here; I'm not very familiar with how this wrapping works and carried this line over from previous maintainers' work. What are the other two places where the wrapping occurs? If I know what they are I'll try to consolidate them down to one.
+We should use the default buildPhase and add makeFlags. Otherwise we miss things like -j$NIX_BUILD_CORES.
