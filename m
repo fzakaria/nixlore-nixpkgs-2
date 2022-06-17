@@ -1,15 +1,34 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "jacobtolar" <jacobtolar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-22.05] gollum: 5.2.3 -> 5.3.0
-Date: Fri, 17 Jun 2022 21:14:57 +0000
-Message-ID: <178060.merged.1655500497@nixpkgs.nixlore.dev>
-In-Reply-To: <178060@nixpkgs.nixlore.dev>
-References: <178060@nixpkgs.nixlore.dev>
+Subject: groovy: 3.0.7 => 3.0.11
+Date: Fri, 17 Jun 2022 21:21:43 +0000
+Message-ID: <178073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178060
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178073
+X-GitHub-Login: jacobtolar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 525b696376bbae00b8681c0e0bb1d0c8dd9ccfe9.
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: groovy
+
+current version: 3.0.7
+desired version: 3.0.11
+
+###### Notify maintainers
+
+maintainers: @pSub
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/178073
