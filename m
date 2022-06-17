@@ -1,37 +1,19 @@
-From: "jacobtolar" <accounts@sheckel.net>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] groovy: 3.0.7 -> 3.0.11
-Date: Fri, 17 Jun 2022 21:38:39 +0000
-Message-ID: <178075.patch.e449ba23baeb@nixpkgs.nixlore.dev>
-In-Reply-To: <178075@nixpkgs.nixlore.dev>
-References: <178075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager: Apply several fixes for OWE
+Date: Fri, 17 Jun 2022 21:55:03 +0000
+Message-ID: <178071.r1011091804@nixpkgs.nixlore.dev>
+In-Reply-To: <178071@nixpkgs.nixlore.dev>
+References: <178071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178075/commits/e449ba23baeb934a645fa1b791e704c0db0fc9db
-X-GitHub-Login: jacobtolar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178071#pullrequestreview-1011091804
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/groovy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/interpreters/groovy/default.nix b/pkgs/development/interpreters/groovy/default.nix
-index 9d2b9a8f0387..e4c8c6075442 100644
---- a/pkgs/development/interpreters/groovy/default.nix
-+++ b/pkgs/development/interpreters/groovy/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "groovy";
--  version = "3.0.7";
-+  version = "3.0.11";
- 
-   src = fetchurl {
--    url = "http://dl.bintray.com/groovy/maven/apache-groovy-binary-${version}.zip";
--    sha256 = "1xdpjqx7qaq0syw448b32q36g12pgh1hn6knyqi3k5isp0f09qmr";
-+    url = "mirror://apache/groovy/${version}/distribution/apache-groovy-binary-${version}.zip";
-+    sha256 = "85abb44e81f94d794230cf5c2c7f1003e598a5f8a6ae04322f28c6f9efe395f6";
-   };
- 
-   nativeBuildInputs = [ makeWrapper unzip ];
+Sounds good.
+
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>
