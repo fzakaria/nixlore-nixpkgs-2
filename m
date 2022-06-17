@@ -1,37 +1,27 @@
-From: "ddelabru" <ddelabru@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcv-rack: 1.1.6 -> 2.0.6
-Date: Fri, 17 Jun 2022 20:33:07 +0000
-Message-ID: <177819.rc900485805@nixpkgs.nixlore.dev>
-In-Reply-To: <177819.rc900373335@nixpkgs.nixlore.dev>
-References: <177819@nixpkgs.nixlore.dev> <177819.rc900373335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.duckdb-engine: 0.1.8 -> 0.1.9
+Date: Fri, 17 Jun 2022 20:34:26 +0000
+Message-ID: <177751.rc900486512@nixpkgs.nixlore.dev>
+In-Reply-To: <177751.rc897873455@nixpkgs.nixlore.dev>
+References: <177751@nixpkgs.nixlore.dev> <177751.rc897873455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177819#discussion_r900485805
-X-GitHub-Login: ddelabru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177751#discussion_r900486512
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/vcv-rack/default.nix b/pkgs/applications/audio/vcv-rack/default.nix
-> @@ -56,46 +112,96 @@ with lib; stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/python-modules/duckdb-engine/default.nix b/pkgs/development/python-modules/duckdb-engine/default.nix
+> @@ -11,16 +11,16 @@
 > [...]
-> 
->      mkdir -p $out/share/vcv-rack
-> -    cp -r res Core.json template.vcv LICENSE* cacert.pem $out/share/vcv-rack
-> +    cp -r res cacert.pem Core.json template.vcv LICENSE-GPLv3.txt $out/share/vcv-rack
-> +    cp -r plugins/Fundamental/dist/Fundamental-*.vcvplugin $out/share/vcv-rack/Fundamental.vcvplugin
-> 
->      # Override the default global resource file directory
->      wrapProgram $out/bin/Rack --add-flags "-s $out/share/vcv-rack"
+>    disabled = pythonOlder "3.7";
+>  
+>    src = fetchFromGitHub {
+>      repo = "duckdb_engine";
+>      owner = "Mause";
+> -    rev = version;
+> -    hash = "sha256-dnm1nveCjrXFjDRykHp39AeVx7sk7Q/XwGn6hxdydT4=";
+> +    rev = "refs/tags/${version}";
 
-I amended my commit. I had good luck building the derivation using this technique adapted from the bitwig Nix derivations:
-
-```nix
-  dontWrapGApps = true;
-  postFixup = ''
-    # Wrap gApp and override the default global resource file directory
-    wrapProgram $out/bin/Rack \
-        "''${gappsWrapperArgs[@]}" \
-        --add-flags "-s $out/share/vcv-rack"
-  '';
-```
+No, not really. The updater is just adding it. Normally it is not required.
