@@ -1,31 +1,44 @@
 From: "Benno Bielmeier" <nix@bbenno.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/gollum: improve description of user-icons option
-Date: Fri, 17 Jun 2022 11:19:27 +0000
-Message-ID: <178009.patch.9434ac09635c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/gollum: add option local-time
+Date: Fri, 17 Jun 2022 11:19:28 +0000
+Message-ID: <178009.patch.be0e2db8b977@nixpkgs.nixlore.dev>
 In-Reply-To: <178009@nixpkgs.nixlore.dev>
 References: <178009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178009/commits/9434ac09635cd569733f1320c287ff7371f5b2a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178009/commits/be0e2db8b9770f6fabdfca41eb9a0cd8b47b049d
 X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This feature was introduced in gollum v5.3.0
 ---
- nixos/modules/services/misc/gollum.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/misc/gollum.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/nixos/modules/services/misc/gollum.nix b/nixos/modules/services/misc/gollum.nix
-index 354278fad226..f6a5599419f3 100644
+index f6a5599419f3..5a5f488dc565 100644
 --- a/nixos/modules/services/misc/gollum.nix
 +++ b/nixos/modules/services/misc/gollum.nix
-@@ -47,7 +47,7 @@ in
-     user-icons = mkOption {
-       type = types.nullOr (types.enum [ "gravatar" "identicon" ]);
-       default = null;
--      description = "User icons for history view";
-+      description = "Enable specific user icons for history view";
+@@ -68,6 +68,12 @@ in
+       description = "Disable editing pages";
      };
  
-     emoji = mkOption {
++    local-time = mkOption {
++      type = types.bool;
++      default = false;
++      description = "Use the browser's local timezone instead of the server's for displaying dates.";
++    };
++
+     branch = mkOption {
+       type = types.str;
+       default = "master";
+@@ -123,6 +129,7 @@ in
+             ${optionalString cfg.emoji "--emoji"} \
+             ${optionalString cfg.h1-title "--h1-title"} \
+             ${optionalString cfg.no-edit "--no-edit"} \
++            ${optionalString cfg.local-time "--local-time"} \
+             ${optionalString (cfg.allowUploads != null) "--allow-uploads ${cfg.allowUploads}"} \
+             ${optionalString (cfg.user-icons != null) "--user-icons ${cfg.user-icons}"} \
+             ${cfg.stateDir}
