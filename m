@@ -1,41 +1,55 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_gimp:_2.10.30_=E2=86=92_2.10.32?=
-Date: Fri, 17 Jun 2022 13:46:58 +0000
-Message-ID: <178023@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gimp:_2.10.30_=E2=86=92_2.10.32?=
+Date: Fri, 17 Jun 2022 13:46:59 +0000
+Message-ID: <178023.patch.1bb020de588f@nixpkgs.nixlore.dev>
+In-Reply-To: <178023@nixpkgs.nixlore.dev>
+References: <178023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178023/commits/1bb020de588f9ec5697730178557f2ace73120b2
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 https://www.gimp.org/news/2022/06/14/gimp-2-10-32-released/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178023
-base-commit: 1216d8e7abdddb5adb0db5ceaeccff2eca49e51c
+ pkgs/applications/graphics/gimp/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
+index cefba7ff7747..ee733a0b1b0c 100644
+--- a/pkgs/applications/graphics/gimp/default.nix
++++ b/pkgs/applications/graphics/gimp/default.nix
+@@ -18,6 +18,7 @@
+ , lcms
+ , libpng
+ , libjpeg
++, libjxl
+ , poppler
+ , poppler_data
+ , libtiff
+@@ -53,13 +54,13 @@ let
+   python = python2.withPackages (pp: [ pp.pygtk ]);
+ in stdenv.mkDerivation rec {
+   pname = "gimp";
+-  version = "2.10.30";
++  version = "2.10.32";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "http://download.gimp.org/pub/gimp/v${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
+-    sha256 = "iIFdqnbtfUJ37rNTNYuvoRbNL80shh2VuVE1wdUrZ9w=";
++    sha256 = "PxXHBVSvXcwbRubcaPPY8KbMn+VrbXisCMD9hZq4miU=";
+   };
+ 
+   patches = [
+@@ -100,6 +101,7 @@ in stdenv.mkDerivation rec {
+     lcms
+     libpng
+     libjpeg
++    libjxl
+     poppler
+     poppler_data
+     libtiff
