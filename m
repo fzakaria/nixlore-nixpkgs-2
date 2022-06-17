@@ -1,43 +1,42 @@
-From: "S-NA" <S-NA@users.noreply.github.com>
+From: "NomisIV" <NomisIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: startx display manager does not support autoLogin.
-Date: Fri, 17 Jun 2022 13:14:16 +0000
-Message-ID: <177924.c1158859654@nixpkgs.nixlore.dev>
-In-Reply-To: <177924@nixpkgs.nixlore.dev>
-References: <177924@nixpkgs.nixlore.dev>
+Subject: Re: netdata: most plugins not working
+Date: Fri, 17 Jun 2022 13:33:55 +0000
+Message-ID: <177926.c1158877256@nixpkgs.nixlore.dev>
+In-Reply-To: <177926@nixpkgs.nixlore.dev>
+References: <177926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177924#issuecomment-1158859654
-X-GitHub-Login: S-NA
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177926#issuecomment-1158877256
+X-GitHub-Login: NomisIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> how can i just run my-startx under my user after booting?
+The issue (at least with the python plugin) seems to be that the bash header in the file `/nix/store/wzq6fzxc2s5rpcw1kfcgq1fim9zrbnq0-netdata-1.34.1/libexec/netdata/plugins.d/python.d.plugin` doesn't find a python executable:
 
-Are you dead set on running it on VT1? The first few VTs have a default getty running and would require some additional work to get X running with the method given below. If not you could use a modified version of the below systemd service.
-```nix
-  systemd.defaultUnit = "graphical.target";
-  systemd.services.autostartx = {
-    enable = true;
-    description = "X11 session for <user>";
-    after = [ "graphical.target" "systemd-user-sessions.service" ];
-    wantedBy = [ "graphical.target" ];
-    serviceConfig = {
-      User = "<user you want to run as>";
-      WorkingDirectory = "~";
-      PAMName = "login";
-      Environment = [ "XDG_SESSION_TYPE=x11" ];
-      TTYPath = "/dev/tty8";
-      StandardInput = "tty";
-      UnsetEnvironment = "TERM";
-      UtmpIdentifier = "tty8";
-      UtmpMode = "user";
-      StandardOutput = "journal";
-      ExecStartPre = "${pkgs.kbd}/bin/chvt 8";
-      ExecStart = "${pkgs.xorg.xinit}/bin/startx";
-      Restart = "always";
-      RestartSec = "3";
-    };
-  };
+```bash
+#!/usr/bin/env bash
+'''':;
+pybinary=$(which python3 || which python || which python2)
+filtered=()
+for arg in "$@"
+do
+    case $arg in
+        -p*) pybinary=${arg:2}
+              shift 1          ;;
+        *)  filtered+=("$arg") ;;
+    esac
+done
+if [ "$pybinary" = "" ]
+then
+    echo "ERROR python IS NOT AVAILABLE IN THIS SYSTEM"
+    exit 1
+fi
+exec "$pybinary"  "$0" "${filtered[@]}" # '''
 ```
-That being said not using a display manager is an esoteric thing to do and things tend to break see #94375 for example. You have to take care to ensure what is typically handled by the display-manger is done by your `.xinitrc`/setup.
+(the relevant line is `pybinary=$(which python3 || which python || which python2)`)
+
+However, I've tried replacing it with `pybinary="${python3}/bin/python3"`, by adding another `substituteInPlace` for `collectors/python.d.plugin/python.d.plugin.in` in the `preConfigure` hook, without it making a difference. Maybe I'm substituting the wrong file?
+
+The `node.d.plugin` seems to have a similar problem, that it's respective runtime is missing from the path.
+The `perf.plugin` and`freeipmi.plugin` plugins are outright missing when I try to edit them in a text editor.
