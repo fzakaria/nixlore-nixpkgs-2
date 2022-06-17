@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TerrorJack" <TerrorJack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swayidle: fix the path to `sh`
-Date: Fri, 17 Jun 2022 18:38:46 +0000
-Message-ID: <177961.merged.1655491126@nixpkgs.nixlore.dev>
-In-Reply-To: <177961@nixpkgs.nixlore.dev>
-References: <177961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] HentaiAtHome: use default JDK with ZGC support
+Date: Fri, 17 Jun 2022 18:39:23 +0000
+Message-ID: <178019.rc900422847@nixpkgs.nixlore.dev>
+In-Reply-To: <178019.rc900405359@nixpkgs.nixlore.dev>
+References: <178019@nixpkgs.nixlore.dev> <178019.rc900405359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177961
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178019#discussion_r900422847
+X-GitHub-Login: TerrorJack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2b7340300b1a52b0daa99a8e2479f870ecf7c33.
+> diff --git a/pkgs/applications/misc/HentaiAtHome/default.nix b/pkgs/applications/misc/HentaiAtHome/default.nix
+> @@ -1,24 +1,43 @@
+> [...]
+> +
+> +  LANG = "en_US.UTF-8";
+> +  LOCALE_ARCHIVE = lib.optionalString (buildPlatform.libc == "glibc")
+> +    "${buildPackages.glibcLocales}/lib/locale/locale-archive";
+> +
+> +  buildPhase = ''
+> +    make all
+> +  '';
+
+I agree this is the case for normal derivations; this one is a bit different, parallel building will introduce build errors, and this is a simpler way to enforce correct building behavior, compared to adding `enableParallelBuilding = false` and other `makeFlags`.
