@@ -1,39 +1,33 @@
-From: "rokk4" <rokk4@users.noreply.github.com>
+From: "jacobtolar" <jacobtolar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docker bypasses NixOS firewall exposing ports on the external interface
-Date: Sun, 22 May 2022 18:08:30 +0000
-Message-ID: <111852.c1133946222@nixpkgs.nixlore.dev>
-In-Reply-To: <111852@nixpkgs.nixlore.dev>
-References: <111852@nixpkgs.nixlore.dev>
+Subject: Re: Bintray/JCenter are going offline on 1st of May
+Date: Fri, 17 Jun 2022 22:17:40 +0000
+Message-ID: <111896.c1159274197@nixpkgs.nixlore.dev>
+In-Reply-To: <111896@nixpkgs.nixlore.dev>
+References: <111896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111852#issuecomment-1133946222
-X-GitHub-Login: rokk4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111896#issuecomment-1159274197
+X-GitHub-Login: jacobtolar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just want to add that I believe you can disable this behavior by instructing the docker daemon not to manage iptables.
-> 
-> This can be done by passing the following arguments to `dockerd`:
-> 
-> ```
->       --iptables                              Enable addition of iptables rules (default true)
->       --ip6tables                            Enable addition of ip6tables rules (default false)
-> ```
-> 
-> In a `configuration.nix` file it can be set as follows:
-> 
-> ```
-> virtualisation.docker.extraOptions = ''--iptables=false --ip6tables=false';
-> ```
-> 
-> You can verify the additional flags have been passed via `ssystemctl status docker | grep "libexec/docker/dockerd"`
-> 
-> You may need to flush iptables rules to see this take effect, I believe that can be achieved by restarting. There may be another way to flush the rules without restarting but I'm not sure how to do this in NixOS.
-> 
-> More info at:
-> 
-> https://docs.docker.com/network/iptables/#prevent-docker-from-manipulating-iptables
+I'm not sure this should have been resolved. I believe the update you've quoted ONLY is for JCenter, NOT for Bintray ( these were separate services). AFAIK Bintray doesn't work. Most of the references in the issue description are still on master and would presumably fail.
 
-No, this can fup container communcations, e.g. no internet/dns inside containers.
-@egasimus solution is correct.
+E.g. for groovy: 
+```
+$ wget 'http://dl.bintray.com/groovy/maven/apache-groovy-binary-3.0.7.zip'
+--2022-06-17 16:05:05--  http://dl.bintray.com/groovy/maven/apache-groovy-binary-3.0.7.zip
+Resolving dl.bintray.com (dl.bintray.com)... 52.37.4.56, 34.215.50.170
+Connecting to dl.bintray.com (dl.bintray.com)|52.37.4.56|:80... connected.
+HTTP request sent, awaiting response... 502 Bad Gateway
+2022-06-17 16:05:05 ERROR 502: Bad Gateway.
+```
+
+From: https://jfrog.com/blog/into-the-sunset-bintray-jcenter-gocenter-and-chartcenter/
+
+```
+What happens to my data after Bintray is sunset?
+
+All of the data on Bintray is available for download through May 1st and we encourage you to transfer it out. JFrog will begin deleting data several weeks after the official sunset date and will not retain any Bintray data after that.
+```
