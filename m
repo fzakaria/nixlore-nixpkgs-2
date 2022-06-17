@@ -1,38 +1,26 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] iwd: 1.27 -> 1.28
-Date: Fri, 17 Jun 2022 11:40:47 +0000
-Message-ID: <178012.patch.518f3eab1754@nixpkgs.nixlore.dev>
-In-Reply-To: <178012@nixpkgs.nixlore.dev>
-References: <178012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-datastore: 2.7.0 -> 2.7.1
+Date: Fri, 17 Jun 2022 11:41:33 +0000
+Message-ID: <177969.c1158787963@nixpkgs.nixlore.dev>
+In-Reply-To: <177969@nixpkgs.nixlore.dev>
+References: <177969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178012/commits/518f3eab1754f305101200f57fd00f254250256f
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177969#issuecomment-1158787963
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://git.kernel.org/pub/scm/network/wireless/iwd.git/tree/ChangeLog?h=1.28
----
- pkgs/os-specific/linux/iwd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > Result of `nixpkgs-review pr 177969` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> > 2 packages built:
+> 
+> Those builds where already done run by ofborg **and** r-ryantm.
 
-diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
-index 424a1d1a50e5..f83d96d787cf 100644
---- a/pkgs/os-specific/linux/iwd/default.nix
-+++ b/pkgs/os-specific/linux/iwd/default.nix
-@@ -12,12 +12,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "iwd";
--  version = "1.27";
-+  version = "1.28";
- 
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/network/wireless/iwd.git";
-     rev = version;
--    sha256 = "sha256-gN9+9Cc6zjZBXDhcHBH5wyucO5/vL7bKSLWM5laFqaA=";
-+    sha256 = "sha256-UAhgmXTbCgxja8nniexr6+jkzHIOMn9k1Cp8oMuskk0=";
-   };
- 
-   outputs = [ "out" "man" "doc" ]
+ofborg built `x86_64-linux` != `x86_64-darwin`.
+
+Apologies, I didn't spot the `Rebuild Report` section of the pull request.
+
+Can you clarify when it's desired (if at all?) to post `nix-review pr` reports on pull requests?
+
+The underlying desire is to try and contribute to clearing the >3.3k pull request backlog in my spare time. Any tips appreciated.
