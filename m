@@ -1,55 +1,37 @@
-From: "Richard Marko" <srk@48.io>
+From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] haskellPackages: use hnix-store 0.5 for hnix
-Date: Fri, 17 Jun 2022 06:44:37 +0000
-Message-ID: <177980.patch.31a2d6b55857@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] haskellPackages.hnix: small refactoring of overrides
+Date: Fri, 17 Jun 2022 06:44:38 +0000
+Message-ID: <177980.patch.58a089bf4a6b@nixpkgs.nixlore.dev>
 In-Reply-To: <177980@nixpkgs.nixlore.dev>
 References: <177980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177980/commits/31a2d6b55857e2904c6505bca5c2c94d1fc912f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177980/commits/58a089bf4a6bf9a3cdfff81092a8d0dd2b34334f
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix           | 10 ++++++++--
- .../configuration-hackage2nix/main.yaml                |  2 ++
- 2 files changed, 10 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index e02f38605a3d..9def0e4aece4 100644
+index 9def0e4aece4..397fbde6cbcb 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -238,10 +238,16 @@ self: super: {
-   digit = doJailbreak super.digit;
- 
+@@ -240,10 +240,10 @@ self: super: {
    # 2020-06-05: HACK: does not pass own build suite - `dontCheck`
--  hnix = generateOptparseApplicativeCompletion "hnix" (dontCheck super.hnix);
-+  # 2022-06-17: Use hnix-store 0.5 until hnix 0.17
-+  hnix = generateOptparseApplicativeCompletion "hnix" (dontCheck (
-+    super.hnix.override {
-+      hnix-store-core = hnix_store_core_0_5_0_0;
-+      hnix-store-remote = hnix_store_remote_0_5_0_0.override { hnix-store-core = hnix_store_core_0_5_0_0; };
-+    }
-+  ));
+   # 2022-06-17: Use hnix-store 0.5 until hnix 0.17
+   hnix = generateOptparseApplicativeCompletion "hnix" (dontCheck (
+-    super.hnix.override {
+-      hnix-store-core = hnix_store_core_0_5_0_0;
+-      hnix-store-remote = hnix_store_remote_0_5_0_0.override { hnix-store-core = hnix_store_core_0_5_0_0; };
+-    }
++    super.hnix.overrideScope (hself: hsuper: {
++      hnix-store-core = hself.hnix-store-core_0_5_0_0;
++      hnix-store-remote = hself.hnix-store-remote_0_5_0_0;
++    })
+   ));
    # Too strict bounds on algebraic-graphs
    # https://github.com/haskell-nix/hnix-store/issues/180
--  hnix-store-core = doJailbreak super.hnix-store-core;
-+  hnix-store-core_0_5_0_0 = doJailbreak super.hnix-store-core_0_5_0_0;
- 
-   # Fails for non-obvious reasons while attempting to use doctest.
-   focuslist = dontCheck super.focuslist;
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index f8e43a9a5aa7..a5bce3144304 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -135,6 +135,8 @@ extra-packages:
-   - hspec-discover < 2.8                # 2022-04-07: Needed for tasty-hspec 1.1.6
-   - bower-json == 1.0.0.1               # 2022-05-21: Needed for spago 0.20.9
-   - fourmolu == 0.6.0.0                 # 2022-06-05: Last fourmolu version compatible with hls 1.7/ hls-fourmolu-plugin 1.0.3.0
-+  - hnix-store-core == 0.5.0.0          # 2022-06-17: Until hnix 0.17
-+  - hnix-store-remote == 0.5.0.0        # 2022-06-17: Until hnix 0.17
- 
- package-maintainers:
-   abbradar:
