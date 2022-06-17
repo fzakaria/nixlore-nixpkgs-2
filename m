@@ -1,31 +1,57 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixosTests.acme: Fix typechecking, avoiding type reassignment
-Date: Fri, 17 Jun 2022 10:27:04 +0000
-Message-ID: <178005.patch.152736d39eee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/test-driver: Support mypy through regular mechanisms
+Date: Fri, 17 Jun 2022 10:27:05 +0000
+Message-ID: <178005.patch.2c8bbf33fd84@nixpkgs.nixlore.dev>
 In-Reply-To: <178005@nixpkgs.nixlore.dev>
 References: <178005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178005/commits/152736d39eeee7ff91274cb3cfe506b4611a37ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178005/commits/2c8bbf33fd84d2fd9de70d66c1f50ac1b6123dd8
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/acme.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/lib/test-driver/setup.py | 1 +
+ nixos/lib/testing-python.nix   | 4 +---
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/acme.nix b/nixos/tests/acme.nix
-index 2dd06a50f40b..c07f99c5db3a 100644
---- a/nixos/tests/acme.nix
-+++ b/nixos/tests/acme.nix
-@@ -578,7 +578,7 @@ in {
-               webserver.wait_for_unit(f"acme-finished-{test_domain}.target")
-               wait_for_server()
-               check_connection(client, test_domain)
--              rc, _ = client.execute(
-+              rc, _s = client.execute(
-                   f"openssl s_client -CAfile /tmp/ca.crt -connect {test_alias}:443"
-                   " </dev/null 2>/dev/null | openssl x509 -noout -text"
-                   f" | grep DNS: | grep {test_alias}"
+diff --git a/nixos/lib/test-driver/setup.py b/nixos/lib/test-driver/setup.py
+index 476c7b2dab2a..1719b988db68 100644
+--- a/nixos/lib/test-driver/setup.py
++++ b/nixos/lib/test-driver/setup.py
+@@ -4,6 +4,7 @@ setup(
+   name="nixos-test-driver",
+   version='1.1',
+   packages=find_packages(),
++  package_data={"test_driver": ["py.typed"]},
+   entry_points={
+     "console_scripts": [
+       "nixos-test-driver=test_driver:main",
+diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+index a6868a708aaf..4bb1689ffd78 100644
+--- a/nixos/lib/testing-python.nix
++++ b/nixos/lib/testing-python.nix
+@@ -119,6 +119,7 @@ rec {
+       {
+         inherit testName;
+         nativeBuildInputs = [ makeWrapper mypy ];
++        buildInputs = [ testDriver ];
+         testScript = testScript';
+         preferLocalBuild = true;
+         passthru = passthru // {
+@@ -138,13 +139,10 @@ rec {
+           echo "${builtins.toString vlanNames}" >> testScriptWithTypes
+           echo -n "$testScript" >> testScriptWithTypes
+ 
+-          # set pythonpath so mypy knows where to find the imports. this requires the py.typed file.
+-          export PYTHONPATH='${./test-driver}'
+           mypy  --no-implicit-optional \
+                 --pretty \
+                 --no-color-output \
+                 testScriptWithTypes
+-          unset PYTHONPATH
+         ''}
+ 
+         echo -n "$testScript" >> $out/test-script
