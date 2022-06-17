@@ -1,19 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nmap-formatter: 0.3.0 -> 1.0.2
-Date: Fri, 17 Jun 2022 16:10:59 +0000
-Message-ID: <178040.c1159027920@nixpkgs.nixlore.dev>
-In-Reply-To: <178040@nixpkgs.nixlore.dev>
-References: <178040@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/fcitx: disable
+Date: Fri, 17 Jun 2022 16:19:56 +0000
+Message-ID: <178041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178040#issuecomment-1159027920
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178041
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 178040` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+It never worked on 21.11 and still does not:
+https://hydra.nixos.org/job/nixos/release-21.11/nixos.tests.fcitx.x86_64-linux/all
+https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.fcitx.x86_64-linux/all
+and it frequently makes big channels wait (same on aarch64-linux).
 
-  1 package built:
-
-- nmap-formatter
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178041
+base-commit: 103a4c0ae46afa9cf008c30744175315ca38e9f9
