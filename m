@@ -1,40 +1,50 @@
-From: "dcarosone" <dcarosone@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: amazonImageZfs fails to build with memory exhaustion
-Date: Sat, 18 Jun 2022 04:06:51 +0000
-Message-ID: <178095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs-fmt: 1.2.0 -> 1.3.0
+Date: Sat, 18 Jun 2022 04:23:00 +0000
+Message-ID: <178096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178095
-X-GitHub-Login: dcarosone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178096
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Description of changes
+Bumped `nixpkgs-fmt` to the latest version.
 
-Building an Amazon AMI with zfs root fails with `nixos-install` inside the vm getting an error trying to allocate memory partway through building the new store.
+- [Commits](https://github.com/nix-community/nixpkgs-fmt/compare/v1.2.0...v1.3.0)
 
-It isn’t surprising that a zfs-using system needs more memory when doing intensive filesystem writes.  Unfortunately I don't know how to adjust the config (other than globally in a nixpkgs fork) for how much memory to give the vm.
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps to reproduce
+  3 packages built:
 
-    $ nix-build /data/foss/nixpkgs/nixos/release.nix -A amazonImageZfs.x86_64-linux
-    
-    …
-    error: reading directory '/nix/store/4l99mg8j2c3bqjlc10ncdfcq5vaazxb9-nixos-22.11pre130979.gfedcba/nixos/pkgs/tools/misc/tagref': Cannot allocate memory
+- nix-update
+- nixpkgs-fmt
+- vscode-extensions.b4dm4n.vscode-nixpkgs-fmt
 
-(the specific package or failure point varies a little on each run based on random timings and resource usage)
+###### Things done
 
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.46, NixOS, 22.11 (Raccoon), 22.11pre385637.3d7435c638b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.9.1`
- - channels(root): `"nixos"`
- - channels(dan): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/178095
+GitHub: https://github.com/NixOS/nixpkgs/pull/178096
+base-commit: 1a46618e1fedd0bbf6ac813b430ff64bcb070b0e
