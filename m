@@ -1,79 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osv-detector: init at 0.6.0
-Date: Sat, 18 Jun 2022 14:13:06 +0000
-Message-ID: <178153.patch.5ed5e3784dd5@nixpkgs.nixlore.dev>
-In-Reply-To: <178153@nixpkgs.nixlore.dev>
-References: <178153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/prosody: conditionally provision required directories with StateDirectory
+Date: Sat, 18 Jun 2022 14:13:17 +0000
+Message-ID: <178154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178153/commits/5ed5e3784dd54901cee7cdd11dcad74fa1335c3d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178154
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/osv-detector/default.nix | 40 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/tools/security/osv-detector/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/security/osv-detector/default.nix b/pkgs/tools/security/osv-detector/default.nix
-new file mode 100644
-index 000000000000..63d4e07a7b56
---- /dev/null
-+++ b/pkgs/tools/security/osv-detector/default.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, osv-detector
-+, testers
-+}:
-+
-+buildGoModule rec {
-+  pname = "osv-detector";
-+  version = "0.6.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "G-Rath";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-Y/9q4ZJ4vxDitqrM4hGe49iqLYk4ebhTs4jrD7P8fdw=";
-+  };
-+
-+  vendorSha256 = "sha256-KAxpDQIRrLZIOvfW8wf0CV4Fj6l3W6nNZNCH3ZE6yJc=";
-+
-+  ldflags = [
-+    "-w"
-+    "-s"
-+    "-X main.version=${version}"
-+  ];
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = osv-detector;
-+    command = "osv-detector -version";
-+    version = "osv-detector ${version} (unknown, commit none)";
-+  };
-+
-+  meta = with lib; {
-+    description = "Auditing tool for detecting vulnerabilities";
-+    homepage = "https://github.com/G-Rath/osv-detector";
-+    changelog = "https://github.com/G-Rath/osv-detector/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 76d16b9519df..4fd2d0408f9f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4139,6 +4139,8 @@ with pkgs;
- 
-   ossutil = callPackage ../tools/admin/ossutil {};
- 
-+  osv-detector = callPackage ../tools/security/osv-detector {};
-+
-   pastel = callPackage ../applications/misc/pastel {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+- using `createHome` is a bad way to provision data directories because we don't have the ability to understand what the filesystem looks in order to make the right choices
+  - maybe the user has network mounted drives we don't know about
+  - maybe the user requires different permissions on this directory
+  - maybe the user is using btrfs subvolumes
+  - maybe something else you never considered
+
+additionally, updated the `user` and `group` documentation to reflect the actual code and not mislead the user
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178154
+base-commit: 2fcac355f4df2504561674120716f3764542551e
