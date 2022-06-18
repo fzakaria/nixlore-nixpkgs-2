@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide/misc: add `sourceType` `binaryNativeCode` for more packages
-Date: Sat, 18 Jun 2022 04:51:34 +0000
-Message-ID: <178081.c1159361853@nixpkgs.nixlore.dev>
-In-Reply-To: <178081@nixpkgs.nixlore.dev>
-References: <178081@nixpkgs.nixlore.dev>
+Subject: Re: amazonImageZfs fails to build with memory exhaustion
+Date: Sat, 18 Jun 2022 04:58:54 +0000
+Message-ID: <178095.c1159362780@nixpkgs.nixlore.dev>
+In-Reply-To: <178095@nixpkgs.nixlore.dev>
+References: <178095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178081#issuecomment-1159361853
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178095#issuecomment-1159362780
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Spot checked a handful of packages and looks correct.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/building-and-customising-vm-images/19803/2
