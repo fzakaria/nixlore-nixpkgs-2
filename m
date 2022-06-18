@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pokete: init at 0.7.2
-Date: Sat, 18 Jun 2022 19:41:55 +0000
-Message-ID: <177894.rc901009278@nixpkgs.nixlore.dev>
-In-Reply-To: <177894.patch.42ff489d5393@nixpkgs.nixlore.dev>
-References: <177894@nixpkgs.nixlore.dev> <177894.patch.42ff489d5393@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jun 2022 19:49:48 +0000
+Message-ID: <177894.rc901009899@nixpkgs.nixlore.dev>
+In-Reply-To: <177894.rc901009278@nixpkgs.nixlore.dev>
+References: <177894@nixpkgs.nixlore.dev> <177894.rc901009278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177894#discussion_r901009278
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177894#discussion_r901009899
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with maintainers; [ fgaz ];
 > +    platforms = platforms.all;
 
-```suggestion
-    platforms = platforms.unix;
-```
-python is at most darwin+linux or for short unix.
+Isn''t that already expressed by `meta.platforms` in `python`? this package itself doesn't have anything unix-specific.
+Fixed anyway
