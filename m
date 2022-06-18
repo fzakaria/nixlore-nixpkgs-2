@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sacc: 1.05 -> 1.06
-Date: Sat, 18 Jun 2022 18:36:28 +0000
-Message-ID: <174044.merged.1655577388@nixpkgs.nixlore.dev>
-In-Reply-To: <174044@nixpkgs.nixlore.dev>
-References: <174044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] titanion: init at 0.3
+Date: Sat, 18 Jun 2022 19:10:03 +0000
+Message-ID: <173894.c1159540575@nixpkgs.nixlore.dev>
+In-Reply-To: <173894@nixpkgs.nixlore.dev>
+References: <173894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174044
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173894#issuecomment-1159540575
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3d7a0b67e721908c16352c4300faccf565e0f81.
+@necrophcodr @aidalgol if you think the package is ok could you approve the pr?
