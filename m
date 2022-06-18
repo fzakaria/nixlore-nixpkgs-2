@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: enable O3 optimization
-Date: Sat, 18 Jun 2022 05:14:50 +0000
-Message-ID: <175820.merged.1655529290@nixpkgs.nixlore.dev>
-In-Reply-To: <175820@nixpkgs.nixlore.dev>
-References: <175820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] execline-man-pages: 2.8.1.0.4 -> 2.8.3.0.2
+Date: Sat, 18 Jun 2022 12:55:07 +0000
+Message-ID: <175710.merged.1655556907@nixpkgs.nixlore.dev>
+In-Reply-To: <175710@nixpkgs.nixlore.dev>
+References: <175710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175820
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175710
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3364c7557498d81d02854e72640311d93da71ad7.
+Merged into master as fdb531e995876debe015712fe4b96464196def58.
