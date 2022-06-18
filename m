@@ -1,12 +1,12 @@
 From: "seppeljordan" <seppeljordan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pastel: 0.8.1 -> 0.9.0
-Date: Sat, 18 Jun 2022 08:52:44 +0000
-Message-ID: <178120.c1159400390@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jun 2022 08:54:18 +0000
+Message-ID: <178120.c1159400633@nixpkgs.nixlore.dev>
 In-Reply-To: <178120@nixpkgs.nixlore.dev>
 References: <178120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178120#issuecomment-1159400390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178120#issuecomment-1159400633
 X-GitHub-Login: seppeljordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
