@@ -1,39 +1,59 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chroma: 0.10.1 -> 2.2.0
-Date: Sat, 18 Jun 2022 18:35:34 +0000
-Message-ID: <178175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chroma: 0.10.1 -> 2.2.0
+Date: Sat, 18 Jun 2022 18:35:35 +0000
+Message-ID: <178175.patch.21d0133416bb@nixpkgs.nixlore.dev>
+In-Reply-To: <178175@nixpkgs.nixlore.dev>
+References: <178175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178175/commits/21d0133416bba05ecf07fae65a58e4ed33bd10a8
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178175
-base-commit: 3f4d525ef7848b626a3889115136d0c74db0caf5
+ pkgs/tools/text/chroma/default.nix | 4 ++--
+ pkgs/tools/text/chroma/src.json    | 8 ++++----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/text/chroma/default.nix b/pkgs/tools/text/chroma/default.nix
+index 8b8a8a7b7753..ef990a5b99d6 100644
+--- a/pkgs/tools/text/chroma/default.nix
++++ b/pkgs/tools/text/chroma/default.nix
+@@ -6,7 +6,7 @@ in
+ 
+ buildGoModule rec {
+   pname = "chroma";
+-  version = "0.10.0";
++  version = "2.2.0";
+ 
+   # To update:
+   # nix-prefetch-git --rev v${version} https://github.com/alecthomas/chroma.git > src.json
+@@ -17,7 +17,7 @@ buildGoModule rec {
+     inherit (srcInfo) sha256;
+   };
+ 
+-  vendorSha256 = "09b718vjd6npg850fr7z6srs2sc5vsr7byzlz5yb5qx0vm3ajxpf";
++  vendorSha256 = "1f5pv32vg0ci71kj5bbg24ymmm12yi6r07n8blj47qz8203l5yab";
+ 
+   modRoot = "./cmd/chroma";
+ 
+diff --git a/pkgs/tools/text/chroma/src.json b/pkgs/tools/text/chroma/src.json
+index 224bb4328d71..ed8d0b6c0e4f 100644
+--- a/pkgs/tools/text/chroma/src.json
++++ b/pkgs/tools/text/chroma/src.json
+@@ -1,9 +1,9 @@
+ {
+   "url": "https://github.com/alecthomas/chroma.git",
+-  "rev": "36bdd4b98823bd1d7be96767cde3dd575e60b406",
+-  "date": "2022-01-12T21:49:38+11:00",
+-  "path": "/nix/store/951ya4wlxp217a2j3qdni29zwqfq0z7v-chroma",
+-  "sha256": "0hjzb61m5lzx95xss82wil9s8f9hbw1zb3jj73ljfwkq5lqk76zq",
++  "rev": "d18e8a46f25ce0eb40f276410ab6cb3f2def9b7e",
++  "date": "2022-06-14T21:17:50+10:00",
++  "path": "/nix/store/mzph49sgiv5xfmpn6d6znlq483k4hyca-chroma",
++  "sha256": "0rxsi4kdf363p6ysvxvgndbvcb0a5zgm0iaxkkqllj3m8nfwmzlk",
+   "fetchLFS": false,
+   "fetchSubmodules": false,
+   "deepClone": false,
