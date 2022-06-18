@@ -1,15 +1,22 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swaysettings: init at 0.3.0
-Date: Sat, 18 Jun 2022 06:37:48 +0000
-Message-ID: <175197.c1159373995@nixpkgs.nixlore.dev>
-In-Reply-To: <175197@nixpkgs.nixlore.dev>
-References: <175197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/jellyfin: better defaults for hardware acceleration
+Date: Sat, 18 Jun 2022 15:08:43 +0000
+Message-ID: <175439.rc900958950@nixpkgs.nixlore.dev>
+In-Reply-To: <175439.rc884493604@nixpkgs.nixlore.dev>
+References: <175439@nixpkgs.nixlore.dev> <175439.rc884493604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175197#issuecomment-1159373995
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175439#discussion_r900958950
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did a fixup to see the difference from the original. When correction is confirm, I'll squash it and push a single commit.
+> diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
+> @@ -64,14 +64,16 @@ in
+>          AmbientCapabilities = "";
+>          CapabilityBoundingSet = "";
+>  
+> -        # ProtectClock= adds DeviceAllow=char-rtc r
+
+It cannot do this anyway because the system call filter below blocks such system calls. I don't think an unprivileged user could do this anyway and setuid is not allowed either.
