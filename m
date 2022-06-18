@@ -1,43 +1,59 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mkCoqDerivation: do not set DESTDIR
-Date: Sat, 18 Jun 2022 10:43:41 +0000
-Message-ID: <178131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkCoqDerivation: do not set DESTDIR
+Date: Sat, 18 Jun 2022 10:43:42 +0000
+Message-ID: <178131.patch.af888339b6c7@nixpkgs.nixlore.dev>
+In-Reply-To: <178131@nixpkgs.nixlore.dev>
+References: <178131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178131/commits/af888339b6c7d1c8c5b8857271d80a23dc849b39
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #178109
-
-###### Description of changes
-
-There is no reason to mess with `DESTDIR`…
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178131
-base-commit: cb058dc7ea65b3f853672386433ca628a1fced1f
+ doc/languages-frameworks/coq.section.md                    | 2 +-
+ pkgs/build-support/coq/default.nix                         | 2 +-
+ pkgs/development/coq-modules/hierarchy-builder/default.nix | 3 +++
+ 3 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/doc/languages-frameworks/coq.section.md b/doc/languages-frameworks/coq.section.md
+index 11777b5eef42..80d8566f804f 100644
+--- a/doc/languages-frameworks/coq.section.md
++++ b/doc/languages-frameworks/coq.section.md
+@@ -41,7 +41,7 @@ The recommended way of defining a derivation for a Coq library, is to use the `c
+ * `useDune2` (optional, defaults to `false`) uses Dune2 to build the package if set to true, the presence of this attribute overrides the behavior of the previous one.
+ * `opam-name` (optional, defaults to concatenating with a dash separator the components of `namePrefix` and `pname`), name of the Dune package to build.
+ * `enableParallelBuilding` (optional, defaults to `true`), since it is activated by default, we provide a way to disable it.
+-* `extraInstallFlags` (optional), allows to extend `installFlags` which initializes the variables `DESTDIR` and `COQMF_COQLIB` so as to install in the proper subdirectory. Indeed Coq libraries should be installed in `$(out)/lib/coq/${coq.coq-version}/user-contrib/`. Such directories are automatically added to the `$COQPATH` environment variable by the hook defined in the Coq derivation.
++* `extraInstallFlags` (optional), allows to extend `installFlags` which initializes the variable `COQMF_COQLIB` so as to install in the proper subdirectory. Indeed Coq libraries should be installed in `$(out)/lib/coq/${coq.coq-version}/user-contrib/`. Such directories are automatically added to the `$COQPATH` environment variable by the hook defined in the Coq derivation.
+ * `setCOQBIN` (optional, defaults to `true`), by default, the environment variable `$COQBIN` is set to the current Coq's binary, but one can disable this behavior by setting it to `false`,
+ * `useMelquiondRemake` (optional, default to `null`) is an attribute set, which, if given, overloads the `preConfigurePhases`, `configureFlags`, `buildPhase`, and `installPhase` attributes of the derivation for a specific use in libraries using `remake` as set up by Guillaume Melquiond for `flocq`, `gappalib`, `interval`, and `coquelicot` (see the corresponding derivation for concrete examples of use of this option). For backward compatibility, the attribute `useMelquiondRemake.logpath` must be set to the logical root of the library (otherwise, one can pass `useMelquiondRemake = {}` to activate this without backward compatibility).
+ * `dropAttrs`, `keepAttrs`, `dropDerivationAttrs` are all optional and allow to tune which attribute is added or removed from the final call to `mkDerivation`.
+diff --git a/pkgs/build-support/coq/default.nix b/pkgs/build-support/coq/default.nix
+index 52ef17f05c00..2a078a55d695 100644
+--- a/pkgs/build-support/coq/default.nix
++++ b/pkgs/build-support/coq/default.nix
+@@ -104,7 +104,7 @@ stdenv.mkDerivation (removeAttrs ({
+ // (optionalAttrs setCOQBIN { COQBIN = "${coq}/bin/"; })
+ // (optionalAttrs (!args?installPhase && !args?useMelquiondRemake) {
+   installFlags =
+-    [ "DESTDIR=$(out)" ] ++ coqlib-flags ++ docdir-flags ++
++    coqlib-flags ++ docdir-flags ++
+     extraInstallFlags;
+ })
+ // (optionalAttrs useDune2 {
+diff --git a/pkgs/development/coq-modules/hierarchy-builder/default.nix b/pkgs/development/coq-modules/hierarchy-builder/default.nix
+index fb7de66f16e6..3eb5b4d476f5 100644
+--- a/pkgs/development/coq-modules/hierarchy-builder/default.nix
++++ b/pkgs/development/coq-modules/hierarchy-builder/default.nix
+@@ -32,4 +32,7 @@ with lib; let hb = mkCoqDerivation {
+ hb.overrideAttrs (o:
+   optionalAttrs (versions.isGe "1.2.0" o.version || o.version == "dev")
+     { buildPhase = "make build"; }
++  //
++  optionalAttrs (versions.isGe "1.1.0" o.version || o.version == "dev")
++  { installFlags = [ "DESTDIR=$(out)" ] ++ o.installFlags; }
+ )
