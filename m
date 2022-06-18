@@ -1,15 +1,24 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking: fix v4+v6 default gateways with networkd
-Date: Sat, 18 Jun 2022 16:38:48 +0000
-Message-ID: <178110.c1159512494@nixpkgs.nixlore.dev>
-In-Reply-To: <178110@nixpkgs.nixlore.dev>
-References: <178110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xanmod-kernels: add TT variant as dev
+Date: Sat, 18 Jun 2022 16:52:53 +0000
+Message-ID: <178165.rc900995371@nixpkgs.nixlore.dev>
+In-Reply-To: <178165.patch.2922e8dcf843@nixpkgs.nixlore.dev>
+References: <178165@nixpkgs.nixlore.dev> <178165.patch.2922e8dcf843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178110#issuecomment-1159512494
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178165#discussion_r900995371
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll leave the discretion to merge to you then given you have merge conflicts
+> diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+> @@ -7,6 +7,12 @@ let
+>      hash = "sha256-MeH9RUPDiuN22eAZ18v+N3aIT18dQ3FnTkcQV0MjB4k=";
+>    };
+>  
+> +  stableTTVariant = {
+
+```suggestion
+  devVariant = {
+```
