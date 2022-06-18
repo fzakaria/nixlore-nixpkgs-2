@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: 0.39.0 -> 0.40.0
-Date: Sat, 18 Jun 2022 14:10:18 +0000
-Message-ID: <178132.merged.1655561418@nixpkgs.nixlore.dev>
-In-Reply-To: <178132@nixpkgs.nixlore.dev>
-References: <178132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gosca: init at 0.4.2
+Date: Sat, 18 Jun 2022 14:11:58 +0000
+Message-ID: <178144.c1159472209@nixpkgs.nixlore.dev>
+In-Reply-To: <178144@nixpkgs.nixlore.dev>
+References: <178144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178132
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178144#issuecomment-1159472209
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fcac355f4df2504561674120716f3764542551e.
+Result of `nixpkgs-review pr 178144` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gosca
