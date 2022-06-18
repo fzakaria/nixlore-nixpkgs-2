@@ -1,27 +1,27 @@
 From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tiscamera: fix build, binaries and udev rules
-Date: Sat, 18 Jun 2022 11:53:43 +0000
-Message-ID: <177658.rc900850732@nixpkgs.nixlore.dev>
-In-Reply-To: <177658.rc897226689@nixpkgs.nixlore.dev>
-References: <177658@nixpkgs.nixlore.dev> <177658.rc897226689@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jun 2022 11:54:03 +0000
+Message-ID: <177658.rc900850933@nixpkgs.nixlore.dev>
+In-Reply-To: <177658.rc900480930@nixpkgs.nixlore.dev>
+References: <177658@nixpkgs.nixlore.dev> <177658.rc900480930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177658#discussion_r900850732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177658#discussion_r900850933
 X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/os-specific/linux/tiscamera/default.nix b/pkgs/os-specific/linux/tiscamera/default.nix
-> @@ -65,12 +76,12 @@ stdenv.mkDerivation rec {
+> @@ -18,8 +20,12 @@
 > [...]
->    cmakeFlags = [
-> -    "-DBUILD_ARAVIS=OFF" # For GigE support. Won't need it as our camera is usb.
-> -    "-DBUILD_GST_1_0=ON"
-> -    "-DBUILD_TOOLS=ON"
-> -    "-DBUILD_V4L2=ON"
-> -    "-DBUILD_LIBUSB=ON"
-> -    "-DBUILD_TESTS=ON"
-> +    "-DTCAM_BUILD_ARAVIS=OFF" # For GigE support. Won't need it as our camera is usb.
+>  , wrapGAppsHook
+>  , catch2
+> +, withGui ? true
+> +, libsForQt5
+>  }:
+>  
+> +with lib;
+> +
 
-See #178139 for v1 PR.
+Fixed in #178139.
