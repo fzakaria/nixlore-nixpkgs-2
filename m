@@ -1,29 +1,27 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hedgedoc: add missing dependency in update script
-Date: Sat, 18 Jun 2022 10:33:40 +0000
-Message-ID: <178129.patch.b9eba586deca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hedgedoc: 1.9.0 -> 1.9.4
+Date: Sat, 18 Jun 2022 10:33:41 +0000
+Message-ID: <178129.patch.f95bc165c8e0@nixpkgs.nixlore.dev>
 In-Reply-To: <178129@nixpkgs.nixlore.dev>
 References: <178129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178129/commits/b9eba586deca48f6c1453956d46fc5f1f01e4c0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178129/commits/f95bc165c8e0aba534da844c1705bddb54b33b34
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/hedgedoc/update.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/web-apps/hedgedoc/package.json |   62 +-
+ pkgs/servers/web-apps/hedgedoc/pin.json     |    6 +-
+ pkgs/servers/web-apps/hedgedoc/yarn.lock    | 6161 ++++++++++---------
+ 3 files changed, 3181 insertions(+), 3048 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/hedgedoc/update.sh b/pkgs/servers/web-apps/hedgedoc/update.sh
-index e61101e4574b..2d7f9ca3b8ff 100755
---- a/pkgs/servers/web-apps/hedgedoc/update.sh
-+++ b/pkgs/servers/web-apps/hedgedoc/update.sh
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -I nixpkgs=../../../../ -i bash -p nix wget prefetch-yarn-deps nix-prefetch-github
-+#!nix-shell -I nixpkgs=../../../../ -i bash -p nix wget prefetch-yarn-deps nix-prefetch-github jq
- 
- if [ "$#" -gt 1 ] || [[ "$1" == -* ]]; then
-   echo "Regenerates packaging data for the element packages."
+[nixlore: this patch is 560994 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/servers/web-apps/hedgedoc/package.json b/pkgs/servers/web-apps/hedgedoc/package.json
+diff --git a/pkgs/servers/web-apps/hedgedoc/pin.json b/pkgs/servers/web-apps/hedgedoc/pin.json
+diff --git a/pkgs/servers/web-apps/hedgedoc/yarn.lock b/pkgs/servers/web-apps/hedgedoc/yarn.lock
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/f95bc165c8e0aba534da844c1705bddb54b33b34.patch
