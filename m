@@ -1,45 +1,19 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] release-lib.nix: make packagePlatforms respect badPlatforms
-Date: Sat, 18 Jun 2022 12:53:04 +0000
-Message-ID: <178143.patch.f4286483ee2a@nixpkgs.nixlore.dev>
-In-Reply-To: <178143@nixpkgs.nixlore.dev>
-References: <178143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitls: init at 1.0.3
+Date: Sat, 18 Jun 2022 12:53:16 +0000
+Message-ID: <178142.c1159459669@nixpkgs.nixlore.dev>
+In-Reply-To: <178142@nixpkgs.nixlore.dev>
+References: <178142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178143/commits/f4286483ee2aaa30eaf1ab8c04cebd5131738e6f
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178142#issuecomment-1159459669
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-packagePlatforms previously ignored badPlatforms, probably because it is
-a fairly [recent] addition. While check-meta.nix doesn't implement it
-using subtractLists, it is basically equivalent to the following logic:
+Result of `nixpkgs-review pr 178142` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  platformSet - badPlatformSet (= effectivePlatformSet)
+  1 package built:
 
-which we implement using subtractLists (which has somewhat confusing
-currying-optimized argument order).
-
-This flaw was discovered when testing #177901 which heavily uses
-badPlatforms.
-
-[recent]: https://github.com/NixOS/nixpkgs/commit/b0482248fefbf3b6cdd9c92053cfb49778a3a3a8
----
- pkgs/top-level/release-lib.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
-index e066d191ef2b..45874d33b0f2 100644
---- a/pkgs/top-level/release-lib.nix
-+++ b/pkgs/top-level/release-lib.nix
-@@ -146,7 +146,8 @@ rec {
-   packagePlatforms = mapAttrs (name: value:
-       if isDerivation value then
-         value.meta.hydraPlatforms
--          or (value.meta.platforms or [ "x86_64-linux" ])
-+          or (lib.subtractLists (value.meta.badPlatforms or [])
-+               (value.meta.platforms or [ "x86_64-linux" ]))
-       else if value.recurseForDerivations or false || value.recurseForRelease or false then
-         packagePlatforms value
-       else
+- gitls
