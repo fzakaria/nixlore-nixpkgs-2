@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fpm2: 0.79 -> 0.90
-Date: Sat, 18 Jun 2022 06:46:23 +0000
-Message-ID: <177287.merged.1655534783@nixpkgs.nixlore.dev>
-In-Reply-To: <177287@nixpkgs.nixlore.dev>
-References: <177287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2022-06-10
+Date: Sat, 18 Jun 2022 09:26:15 +0000
+Message-ID: <177171.c1159406513@nixpkgs.nixlore.dev>
+In-Reply-To: <177171@nixpkgs.nixlore.dev>
+References: <177171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177287
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177171#issuecomment-1159406513
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b99e9620ee37b55610c7f23d3e46f2baa108d23.
+- [x] fix [tests](https://hydra.nixos.org/eval/1767666) in the -small set, probably by PR https://github.com/NixOS/nixpkgs/pull/178124
