@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fpc: 3.2.0 -> 3.2.2
-Date: Sat, 18 Jun 2022 12:36:47 +0000
-Message-ID: <178133.merged.1655555807@nixpkgs.nixlore.dev>
-In-Reply-To: <178133@nixpkgs.nixlore.dev>
-References: <178133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sad: 0.4.21 -> 0.4.22
+Date: Sat, 18 Jun 2022 12:37:28 +0000
+Message-ID: <178135.c1159457467@nixpkgs.nixlore.dev>
+In-Reply-To: <178135@nixpkgs.nixlore.dev>
+References: <178135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178133
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178135#issuecomment-1159457467
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68d25dd68fb99e14bf56d9471ea9228a9657f698.
+Result of `nixpkgs-review pr 178135` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- sad
