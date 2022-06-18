@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] lowdown: 0.11.1 -> 1.0.0
-Date: Sat, 18 Jun 2022 18:40:13 +0000
-Message-ID: <178173.c1159534675@nixpkgs.nixlore.dev>
-In-Reply-To: <178173@nixpkgs.nixlore.dev>
-References: <178173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] confluencepot: init at 1.0.0
+Date: Sat, 18 Jun 2022 18:42:04 +0000
+Message-ID: <178170.c1159534941@nixpkgs.nixlore.dev>
+In-Reply-To: <178170@nixpkgs.nixlore.dev>
+References: <178170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178173#issuecomment-1159534675
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178170#issuecomment-1159534941
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nix nix_2_3
+Result of `nixpkgs-review pr 178170` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- confluencepot
