@@ -1,15 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/makeDesktopItem: make overridable
-Date: Sat, 18 Jun 2022 15:25:56 +0000
-Message-ID: <177039.c1159483402@nixpkgs.nixlore.dev>
-In-Reply-To: <177039@nixpkgs.nixlore.dev>
-References: <177039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/firefox-syncserver: init
+Date: Sat, 18 Jun 2022 20:30:45 +0000
+Message-ID: <176835.c1159556583@nixpkgs.nixlore.dev>
+In-Reply-To: <176835@nixpkgs.nixlore.dev>
+References: <176835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177039#issuecomment-1159483402
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176835#issuecomment-1159556583
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't the `makeOverridable` call be after `callPackage`, like in #158968? I know there were some subtle semantic differences between both, but I sadly don't remember any details.
+I intend to review this, I'm just a bit short on time right now, so I have to prioritize.
