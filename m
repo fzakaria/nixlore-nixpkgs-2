@@ -1,41 +1,62 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pantheon.elementary-files: 6.1.2 -> 6.1.3
-Date: Sat, 18 Jun 2022 02:20:06 +0000
-Message-ID: <178089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pantheon.elementary-files: 6.1.2 -> 6.1.3
+Date: Sat, 18 Jun 2022 02:20:07 +0000
+Message-ID: <178089.patch.3e550d5cd2bb@nixpkgs.nixlore.dev>
+In-Reply-To: <178089@nixpkgs.nixlore.dev>
+References: <178089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178089/commits/3e550d5cd2bb37062d8fa1dbb8a81de490553721
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-#170361
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178089
-base-commit: b2537dc4307c79b5ec21bf699a6892ba65057250
+ pkgs/desktops/pantheon/apps/elementary-files/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/elementary-files/default.nix b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
+index 9147324b8867..312be10811b1 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-files/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
+@@ -5,7 +5,6 @@
+ , pkg-config
+ , meson
+ , ninja
+-, gettext
+ , vala
+ , python3
+ , desktop-file-utils
+@@ -21,7 +20,6 @@
+ , bamf
+ , sqlite
+ , zeitgeist
+-, glib-networking
+ , libcloudproviders
+ , libgit2-glib
+ , wrapGAppsHook
+@@ -30,7 +28,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-files";
+-  version = "6.1.2";
++  version = "6.1.3";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -38,13 +36,11 @@ stdenv.mkDerivation rec {
+     owner = "elementary";
+     repo = "files";
+     rev = version;
+-    sha256 = "sha256-g9g4wJXjjudk4Qt96XGUiV/X86Ae2lqhM+psh9h+XFE=";
++    sha256 = "sha256-aA3cerBKvxrh5vmDrLeWyLfbz7YjeN0aoTCX9NnVWhQ=";
+   };
+ 
+   nativeBuildInputs = [
+     desktop-file-utils
+-    gettext
+-    glib-networking
+     meson
+     ninja
+     pkg-config
