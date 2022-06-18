@@ -1,19 +1,21 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {nixos/,}clickshare-csc1: remove (qt4)
-Date: Sat, 18 Jun 2022 09:48:18 +0000
-Message-ID: <177913.c1159412495@nixpkgs.nixlore.dev>
-In-Reply-To: <177913@nixpkgs.nixlore.dev>
-References: <177913@nixpkgs.nixlore.dev>
+Subject: Re: Beat singularity-tools up to shape
+Date: Sat, 18 Jun 2022 10:54:57 +0000
+Message-ID: <177908.c1159443858@nixpkgs.nixlore.dev>
+In-Reply-To: <177908@nixpkgs.nixlore.dev>
+References: <177908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177913#issuecomment-1159412495
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177908#issuecomment-1159443858
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @SuperSandro2000 , I just pushed a new commit which applies all of your suggestions.
+I would probably have more spare time after June 21.
 
-> Please add aliases.
+To speed up the merging of #158486, I would prefer limiting the scope of this PR to:
+1.  Support multiple sources and non-vendored source build while
+2.  Not to break the previous functionality of `singularity`, `singularity.nix` and `singularity-tools`.
 
-I'm not sure what you mean.  Does this refer to the `clickshare-csc1` alias in `aliases.nix` which throws an exception?  Should I add another alias?
+Further improvements can be done in successive PRs.
