@@ -1,16 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] various cross and gobject-introspection fixes
-Date: Sat, 18 Jun 2022 17:10:43 +0000
-Message-ID: <177538.c1159517270@nixpkgs.nixlore.dev>
-In-Reply-To: <177538@nixpkgs.nixlore.dev>
-References: <177538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zeronet-conservancy: 0.7.5 -> 0.7.6, add nixos test
+Date: Sat, 18 Jun 2022 19:08:18 +0000
+Message-ID: <177174.c1159540240@nixpkgs.nixlore.dev>
+In-Reply-To: <177174@nixpkgs.nixlore.dev>
+References: <177174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177538#issuecomment-1159517270
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177174#issuecomment-1159540240
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many meson projects are looking for gir, vapi, and gtk-doc wrong
-See https://gitlab.gnome.org/GNOME/libgudev/-/merge_requests/27 for how to fix it
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/930
