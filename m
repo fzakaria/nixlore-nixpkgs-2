@@ -1,29 +1,30 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixosTest: allow tests to customize partition layout
-Date: Sat, 18 Jun 2022 07:52:43 +0000
-Message-ID: <177963.c1159389802@nixpkgs.nixlore.dev>
-In-Reply-To: <177963@nixpkgs.nixlore.dev>
-References: <177963@nixpkgs.nixlore.dev>
+Subject: Re: systemd.services.caddy.serviceConfig.StateDirectory = "foobar"; - breaks nixos-rebuild
+Date: Sat, 18 Jun 2022 08:08:31 +0000
+Message-ID: <177870.c1159393194@nixpkgs.nixlore.dev>
+In-Reply-To: <177870@nixpkgs.nixlore.dev>
+References: <177870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177963#issuecomment-1159389802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177870#issuecomment-1159393194
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ephemeral rootfs
+https://github.com/NixOS/nixpkgs/pull/158602 improves the error message a bit:
 
-Awesome.
+```
+nix-repl> (nixos { services.caddy.enable = true; systemd.services.caddy.serviceConfig = {  StateDirectory = "caddy";  Environment = "HOME=%S/caddy";}; fileSystems."/".device = "x"; boot.loader.grub.enable = false; }).config.system.build.toplevel
 
-> un-overridable since it's imperative to the way nixosTest works (afaict).
+error: The definitions for systemd unit options should be either all lists, representing repeatable options, or all non-lists, but for the option systemd.services.caddy.serviceConfig.StateDirectory, the definitions are a mix of list and non-list
+       - In `nixpkgs/nixos/modules/services/web-servers/caddy/default.nix':
+           [
+             "caddy"
+           ]
+       - In `nixpkgs/pkgs/top-level/all-packages.nix': "caddy"
+```
 
-There's `virtualisation.useNixStoreImage`, which puts the relevant store paths in a disk image instead. I wouldn't recommend putting disk images in the store like that, but that's another option. Perhaps we could add an alternative to this. Variations on this could run the activation script as well, or build the image at the last minute, although both of those will be slower.
+To make this not an error, we should add proper NixOS options for all systemd settings, formalizing the knowledge that `StateDirectory` always behaves like a set.
 
-> I've hacked up a quick patch
-
-I don't think we can change the default to one that disappears when user modules set it at the default priority.
-It would break configurations like those in the `bees`, `ec2`, `glusterfs` and other tests.
-To discard the default in your own configuration, you could use `lib.mkForce` instead.
-Another small thing is to switch from `nixosTest` to the glue that the other tests use.
-Feel free to open that PR.
+cc @NixOS/systemd
