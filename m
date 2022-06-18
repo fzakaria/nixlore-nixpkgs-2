@@ -1,95 +1,42 @@
-From: "Parthiv Seetharaman" <pachum99@myrdd.info>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayfire: 0.7.2 -> 0.7.3
-Date: Sat, 18 Jun 2022 04:03:54 +0000
-Message-ID: <178093.patch.ac5778119d0d@nixpkgs.nixlore.dev>
-In-Reply-To: <178093@nixpkgs.nixlore.dev>
-References: <178093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wallutils: 5.10.0 -> 5.11.0
+Date: Sat, 18 Jun 2022 04:06:05 +0000
+Message-ID: <178094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178093/commits/ac5778119d0dc19e8aa12a0e6c18d9206a84a182
-X-GitHub-Login: Pacman99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178094
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/window-managers/wayfire/default.nix | 12 ++++++++----
- .../window-managers/wayfire/wf-shell.nix             |  3 ++-
- pkgs/top-level/all-packages.nix                      |  3 +--
- 3 files changed, 11 insertions(+), 7 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/window-managers/wayfire/default.nix b/pkgs/applications/window-managers/wayfire/default.nix
-index 120ff6cf6973..f5c5441d16e5 100644
---- a/pkgs/applications/window-managers/wayfire/default.nix
-+++ b/pkgs/applications/window-managers/wayfire/default.nix
-@@ -1,21 +1,21 @@
- { lib, stdenv, fetchurl, cmake, meson, ninja, pkg-config
- , cairo, doctest, libdrm, libexecinfo, libinput, libjpeg, libxkbcommon, wayland
--, wayland-protocols, wf-config, wlroots, mesa
-+, wayland-protocols, wf-config, wlroots, mesa, pango
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "wayfire";
--  version = "0.7.2";
-+  version = "0.7.3";
- 
-   src = fetchurl {
-     url = "https://github.com/WayfireWM/wayfire/releases/download/v${version}/wayfire-${version}.tar.xz";
--    sha256 = "1gasijjyfl00zpy6j9hh6qpwv0sw42h9irycbnm693j3vw9mcy66";
-+    sha256 = "sha256-mdHVGx24jDDeZIQJT9At85qCy7UDNh5Sq8HZT4NXy18=";
-   };
- 
-   nativeBuildInputs = [ cmake meson ninja pkg-config wayland ];
-   buildInputs = [
-     cairo doctest libdrm libexecinfo libinput libjpeg libxkbcommon wayland
--    wayland-protocols wf-config wlroots mesa
-+    wayland-protocols wf-config wlroots mesa pango
-   ];
- 
-   # CMake is just used for finding doctest.
-@@ -23,6 +23,10 @@ stdenv.mkDerivation rec {
- 
-   mesonFlags = [ "--sysconfdir" "/etc" ];
- 
-+  passthru = {
-+    providedSessions = [ "wayfire" ];
-+  };
-+
-   meta = with lib; {
-     homepage = "https://wayfire.org/";
-     description = "3D Wayland compositor";
-diff --git a/pkgs/applications/window-managers/wayfire/wf-shell.nix b/pkgs/applications/window-managers/wayfire/wf-shell.nix
-index bd9bcb30d107..27a239727230 100644
---- a/pkgs/applications/window-managers/wayfire/wf-shell.nix
-+++ b/pkgs/applications/window-managers/wayfire/wf-shell.nix
-@@ -1,5 +1,6 @@
- { stdenv, lib, fetchurl, meson, ninja, pkg-config, wayland, git
- , alsa-lib, gtkmm3, gtk-layer-shell, pulseaudio, wayfire, wf-config
-+, wlroots
- }:
- 
- stdenv.mkDerivation rec {
-@@ -15,7 +16,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ meson ninja pkg-config wayland ];
-   buildInputs = [
--    alsa-lib gtkmm3 gtk-layer-shell pulseaudio wayfire wf-config
-+    alsa-lib gtkmm3 gtk-layer-shell pulseaudio wayfire wf-config wlroots
-   ];
- 
-   mesonFlags = [ "--sysconfdir" "/etc" ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 76d16b9519df..49f75da0c1d2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30641,8 +30641,7 @@ with pkgs;
-   wayfireApplications = wayfireApplications-unwrapped.withPlugins (plugins: [ plugins.wf-shell ]);
-   inherit (wayfireApplications) wayfire wcm;
-   wayfireApplications-unwrapped = recurseIntoAttrs (
--    (callPackage ../applications/window-managers/wayfire/applications.nix { }).
--    extend (_: _: { wlroots = wlroots_0_14; })
-+    callPackage ../applications/window-managers/wayfire/applications.nix { }
-   );
-   wayfirePlugins = recurseIntoAttrs (
-     callPackage ../applications/window-managers/wayfire/plugins.nix {
+Bumped to the latest version.
+- [Commits](https://github.com/xyproto/wallutils/compare/5.10.0...5.11.0)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178094
+base-commit: 1a46618e1fedd0bbf6ac813b430ff64bcb070b0e
