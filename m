@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autoconf-archive: 2021.02.19 -> 2022.02.11
-Date: Sat, 18 Jun 2022 21:21:35 +0000
-Message-ID: <178184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autoconf-archive: 2021.02.19 -> 2022.02.11
+Date: Sat, 18 Jun 2022 21:21:36 +0000
+Message-ID: <178184.patch.c0bdaba6fde5@nixpkgs.nixlore.dev>
+In-Reply-To: <178184@nixpkgs.nixlore.dev>
+References: <178184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178184/commits/c0bdaba6fde5fcb7c36505a6a87ac801ed6fb254
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,41 @@ Content-Transfer-Encoding: 8bit
 While at it added trivial updater.
 
 Changelog: https://git.savannah.nongnu.org/cgit/autoconf-archive.git/tree/NEWS
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178184
-base-commit: 8c7f102a149fdfc707cdbe828e5f6d45b9aa3966
+ .../tools/misc/autoconf-archive/default.nix         | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/autoconf-archive/default.nix b/pkgs/development/tools/misc/autoconf-archive/default.nix
+index bde9db89434c..b30d0ab0dab9 100644
+--- a/pkgs/development/tools/misc/autoconf-archive/default.nix
++++ b/pkgs/development/tools/misc/autoconf-archive/default.nix
+@@ -1,12 +1,12 @@
+-{ lib, stdenv, fetchurl, xz }:
++{ lib, stdenv, fetchurl, xz, gitUpdater }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "autoconf-archive";
+-  version = "2021.02.19";
++  version = "2022.02.11";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/autoconf-archive/autoconf-archive-${version}.tar.xz";
+-    sha256 = "sha256-6KbrnSjdy6j/7z+iEWUyOem/I5q6agGmt8/Hzq7GnL0=";
++    sha256 = "sha256-eKYbYR4u61WongOY4M44e8r1f+LdU8b+QnEw93etHow=";
+   };
+ 
+   strictDeps = true;
+@@ -14,6 +14,13 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ xz ];
+ 
++  passthru.updateScript = gitUpdater {
++    inherit pname version;
++    # No nicer place to find latest release.
++    url = "https://git.savannah.gnu.org/git/autoconf-archive.git";
++    rev-prefix = "v";
++  };
++
+   meta = with lib; {
+     description = "Archive of autoconf m4 macros";
+     homepage = "https://www.gnu.org/software/autoconf-archive/";
