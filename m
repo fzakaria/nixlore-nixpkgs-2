@@ -1,19 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "lionello" <lionello@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyspark: 3.2.1 -> 3.3.0
-Date: Sat, 18 Jun 2022 21:16:49 +0000
-Message-ID: <177849.r1011451419@nixpkgs.nixlore.dev>
-In-Reply-To: <177849@nixpkgs.nixlore.dev>
-References: <177849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pulumi-bin: 3.31.0 -> 3.34.1
+Date: Sat, 18 Jun 2022 23:06:34 +0000
+Message-ID: <178006.r1011457352@nixpkgs.nixlore.dev>
+In-Reply-To: <178006@nixpkgs.nixlore.dev>
+References: <178006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177849#pullrequestreview-1011451419
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178006#pullrequestreview-1011457352
+X-GitHub-Login: lionello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-`nixpkgs-review` happy, macos 10.15 & nixos x86_64
+Tested on aarch64-darwin
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Reviewed-by: lionello <lionello@users.noreply.github.com>
