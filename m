@@ -1,41 +1,103 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sharpsat-td: init at unstable-2021-09-05
-Date: Sat, 18 Jun 2022 15:13:26 +0000
-Message-ID: <178159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sharpsat-td: init at unstable-2021-09-05
+Date: Sat, 18 Jun 2022 15:13:27 +0000
+Message-ID: <178159.patch.d66d778a2261@nixpkgs.nixlore.dev>
+In-Reply-To: <178159@nixpkgs.nixlore.dev>
+References: <178159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178159/commits/d66d778a2261e80a505910edb45965ec14e9a04c
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added `sharpSAT-td` including basic SMTLIB-based test
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178159
-base-commit: e0a42267f73ea52adc061a64650fddc59906fc99
+ .../science/logic/sharpsat-td/default.nix     | 64 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/applications/science/logic/sharpsat-td/default.nix
+
+diff --git a/pkgs/applications/science/logic/sharpsat-td/default.nix b/pkgs/applications/science/logic/sharpsat-td/default.nix
+new file mode 100644
+index 000000000000..de9e212d8cc8
+--- /dev/null
++++ b/pkgs/applications/science/logic/sharpsat-td/default.nix
+@@ -0,0 +1,64 @@
++{ lib, stdenv, fetchFromGitHub, fetchzip, cmake, gmp, mpfr }:
++
++let
++  satlib-bmc = fetchzip {
++    url = "https://www.cs.ubc.ca/~hoos/SATLIB/Benchmarks/SAT/BMC/bmc.tar.gz";
++    stripRoot = false;
++    sha256 = "sha256-F1Jfrj4iMMf/3LFCShIDMs4JfLkJ51Z4wkL1FDT9b/A=";
++  };
++
++in stdenv.mkDerivation rec {
++  pname = "sharpsat-td";
++  version = "unstable-2021-09-05";
++
++  src = fetchFromGitHub {
++    owner = "Laakeri";
++    repo = pname;
++    rev = "b9bb015305ea5d4e1ac7141691d0fe55ca983d31";
++    sha256 = "sha256-FE+DUd58eRr5w9RFw0fMHfjIiNDWIcG7XbyWJ/pI28U=";
++  };
++
++  postPatch = ''
++    # just say no to bundled binaries
++    rm bin/*
++
++    # ensure resultant build calls its own binaries
++    substituteInPlace src/decomposition.cpp \
++      --replace '"../../../flow-cutter-pace17/flow_cutter_pace17"' '"'"$out"'/bin/flow_cutter_pace17"'
++    substituteInPlace src/preprocessor/treewidth.cpp \
++      --replace '"./flow_cutter_pace17"' '"'"$out"'/bin/flow_cutter_pace17"'
++  '';
++
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ gmp mpfr ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    install -Dm755 sharpSAT $out/bin/sharpSAT-td
++    install -Dm755 flow_cutter_pace17 $out/bin/flow_cutter_pace17
++
++    runHook postInstall
++  '';
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    # "correct" answer from https://sites.google.com/site/marcthurley/sharpsat/benchmarks/collected-model-counts
++    $out/bin/sharpSAT-td -decot 1 -decow 100 -cs 3500 -tmpdir "$TMPDIR" \
++      ${satlib-bmc}/bmc-ibm-1.cnf | grep -F 'c s exact arb int 7333984412904350856728851870196181665291102236046537207120878033973328441091390427157620940515935993557837912658856672133150412904529478729364681871717139154252602322050981277183916105207406949425074710972297902317183503443350157267211568852295978718386711142950559533715161449971311118966214098944000'
++
++    runHook postInstallCheck
++  '';
++
++  meta = {
++    description = "A fast solver for the #SAT model counting problem";
++    homepage = "https://github.com/Laakeri/sharpsat-td";
++    license = with lib.licenses; [ mit asl20 ];
++    maintainers = with lib.maintainers; [ ris ];
++    # uses clhash, which is non-portable
++    platforms = [ "x86_64-linux" "x86_64-darwin" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d525f2e5da02..9be479d86117 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29813,6 +29813,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreServices CoreMIDI;
+   };
+ 
++  sharpsat-td = callPackage ../applications/science/logic/sharpsat-td { };
++
+   shntool = callPackage ../applications/audio/shntool { };
+ 
+   sipp = callPackage ../development/tools/misc/sipp { };
