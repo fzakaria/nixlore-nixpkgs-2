@@ -1,43 +1,65 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/networking: fix v4+v6 default gateways with networkd
-Date: Sat, 18 Jun 2022 07:36:19 +0000
-Message-ID: <178110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/networking: fix v4+v6 default gateways with networkd
+Date: Sat, 18 Jun 2022 07:36:20 +0000
+Message-ID: <178110.patch.da28b26d642e@nixpkgs.nixlore.dev>
+In-Reply-To: <178110@nixpkgs.nixlore.dev>
+References: <178110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178110/commits/da28b26d642ee9401eb1b16e2bc7989c058a0535
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-create one networkd route per default gateway instead of creating one route that lists all gateways.
-
 fixes #178078
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178110
-base-commit: a7a11f989d11b4258e474ebf052ff60b01a948b4
+ nixos/modules/tasks/network-interfaces-systemd.nix | 9 ++++-----
+ nixos/tests/networking.nix                         | 3 +++
+ 2 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
+index 80808e0c08fa..069116ff0a60 100644
+--- a/nixos/modules/tasks/network-interfaces-systemd.nix
++++ b/nixos/modules/tasks/network-interfaces-systemd.nix
+@@ -59,15 +59,14 @@ in
+         genericNetwork = override:
+           let gateway = optional (cfg.defaultGateway != null && (cfg.defaultGateway.address or "") != "") cfg.defaultGateway.address
+             ++ optional (cfg.defaultGateway6 != null && (cfg.defaultGateway6.address or "") != "") cfg.defaultGateway6.address;
+-          in optionalAttrs (gateway != [ ]) {
+-            routes = override [
+-              {
++              makeGateway = gateway: {
+                 routeConfig = {
+                   Gateway = gateway;
+                   GatewayOnLink = false;
+                 };
+-              }
+-            ];
++              };
++          in optionalAttrs (gateway != [ ]) {
++            routes = override (map makeGateway gateway);
+           } // optionalAttrs (domains != [ ]) {
+             domains = override domains;
+           };
+diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
+index 1fe1229f24a4..a00ff165d42f 100644
+--- a/nixos/tests/networking.nix
++++ b/nixos/tests/networking.nix
+@@ -98,6 +98,7 @@ let
+           useNetworkd = networkd;
+           useDHCP = false;
+           defaultGateway = "192.168.1.1";
++          defaultGateway6 = "fd00:1234:5678:1::1";
+           interfaces.eth1.ipv4.addresses = mkOverride 0 [
+             { address = "192.168.1.2"; prefixLength = 24; }
+             { address = "192.168.1.3"; prefixLength = 32; }
+@@ -139,6 +140,8 @@ let
+           with subtest("Test default gateway"):
+               router.wait_until_succeeds("ping -c 1 192.168.3.1")
+               client.wait_until_succeeds("ping -c 1 192.168.3.1")
++              router.wait_until_succeeds("ping -c 1 fd00:1234:5678:3::1")
++              client.wait_until_succeeds("ping -c 1 fd00:1234:5678:3::1")
+         '';
+     };
+     routeType = {
