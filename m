@@ -1,44 +1,64 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jsubfinder: init at unstable-2022-05-31
-Date: Sat, 18 Jun 2022 14:40:33 +0000
-Message-ID: <178157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jsubfinder: init at unstable-2022-05-31
+Date: Sat, 18 Jun 2022 14:40:34 +0000
+Message-ID: <178157.patch.a70d312b4413@nixpkgs.nixlore.dev>
+In-Reply-To: <178157@nixpkgs.nixlore.dev>
+References: <178157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178157/commits/a70d312b4413ea9efdc1332119c617a1fdadca1a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Tool to search for in Javascript hidden subdomains and secrets
-
-https://github.com/ThreatUnkown/jsubfinder
-
-Related to #81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178157
-base-commit: 1ab639dee66fcd4f511e2adcce062227530f28dc
+ pkgs/tools/security/jsubfinder/default.nix | 25 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/security/jsubfinder/default.nix
+
+diff --git a/pkgs/tools/security/jsubfinder/default.nix b/pkgs/tools/security/jsubfinder/default.nix
+new file mode 100644
+index 000000000000..e182af68b95e
+--- /dev/null
++++ b/pkgs/tools/security/jsubfinder/default.nix
+@@ -0,0 +1,25 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "jsubfinder";
++  version = "unstable-2022-05-31";
++
++  src = fetchFromGitHub {
++    owner = "ThreatUnkown";
++    repo = pname;
++    rev = "e21de1ebc174bb69485f1c224e8063c77d87e4ad";
++    hash = "sha256-QjRYJyk0uFGa6FCCYK9SIJhoyam4ALsQJ26DsmbNk8s=";
++  };
++
++  vendorSha256 = "sha256-pr4KkszyzEl+yLJousx29tr7UZDJf0arEfXBb7eumww=";
++
++  meta = with lib; {
++    description = "Tool to search for in Javascript hidden subdomains and secrets";
++    homepage = "https://github.com/ThreatUnkown/jsubfinder";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 76d16b9519df..6a12a55da850 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7424,6 +7424,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
++  jsubfinder = callPackage ../tools/security/jsubfinder { };
++
+   jtc = callPackage ../development/tools/jtc { };
+ 
+   jumpapp = callPackage ../tools/X11/jumpapp {};
