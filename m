@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cc-wrapper: Allow user to override -target for clang
-Date: Sat, 18 Jun 2022 15:33:06 +0000
-Message-ID: <176152.c1159484362@nixpkgs.nixlore.dev>
-In-Reply-To: <176152@nixpkgs.nixlore.dev>
-References: <176152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-appraise: 2018-02-26 -> unstable-2022-04-13
+Date: Sat, 18 Jun 2022 15:44:18 +0000
+Message-ID: <176441.merged.1655567058@nixpkgs.nixlore.dev>
+In-Reply-To: <176441@nixpkgs.nixlore.dev>
+References: <176441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176152#issuecomment-1159484362
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176441
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes exactly. Thanks.
+Merged into master as e0a42267f73ea52adc061a64650fddc59906fc99.
