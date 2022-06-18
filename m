@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvgm: unstable-2022-05-27 -> unstable-2022-06-17
-Date: Sat, 18 Jun 2022 14:13:39 +0000
-Message-ID: <178100.merged.1655561619@nixpkgs.nixlore.dev>
-In-Reply-To: <178100@nixpkgs.nixlore.dev>
-References: <178100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prosody: conditionally provision required directories with StateDirectory
+Date: Sat, 18 Jun 2022 14:13:53 +0000
+Message-ID: <178154.c1159472506@nixpkgs.nixlore.dev>
+In-Reply-To: <178154@nixpkgs.nixlore.dev>
+References: <178154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178100
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178154#issuecomment-1159472506
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01401e796fd2e253ec496220afa518426a5ca58a.
+@GrahamcOfBorg test prosody prosody-mysql
