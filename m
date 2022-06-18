@@ -1,15 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srb2: openmpt123 -> libopenmpt
-Date: Sat, 18 Jun 2022 09:27:29 +0000
-Message-ID: <177586.c1159406802@nixpkgs.nixlore.dev>
-In-Reply-To: <177586@nixpkgs.nixlore.dev>
-References: <177586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {nixos/,}clickshare-csc1: remove (qt4)
+Date: Sat, 18 Jun 2022 09:48:18 +0000
+Message-ID: <177913.c1159412495@nixpkgs.nixlore.dev>
+In-Reply-To: <177913@nixpkgs.nixlore.dev>
+References: <177913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177586#issuecomment-1159406802
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177913#issuecomment-1159412495
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Targeting staging, this change doesn't cause too many rebuilds but #177476 does and this is blocking a proper `nixpkgs-review` of the other PR.
+Thanks @SuperSandro2000 , I just pushed a new commit which applies all of your suggestions.
+
+> Please add aliases.
+
+I'm not sure what you mean.  Does this refer to the `clickshare-csc1` alias in `aliases.nix` which throws an exception?  Should I add another alias?
