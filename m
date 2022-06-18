@@ -1,15 +1,21 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coreutils: use SRI hash format, reformat the package, minor buildInputs changes
-Date: Fri, 17 Jun 2022 21:54:46 +0000
-Message-ID: <177349.c1159254468@nixpkgs.nixlore.dev>
-In-Reply-To: <177349@nixpkgs.nixlore.dev>
-References: <177349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keybase: 5.9.3 -> 6.0.2
+Date: Sat, 18 Jun 2022 04:59:45 +0000
+Message-ID: <177248.r1011254196@nixpkgs.nixlore.dev>
+In-Reply-To: <177248@nixpkgs.nixlore.dev>
+References: <177248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177349#issuecomment-1159254468
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177248#pullrequestreview-1011254196
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good to know. I will revert this.
+Approved.
+
+Built and ran 6.0.2, LGTM.
+
+NixOS x86_64
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
