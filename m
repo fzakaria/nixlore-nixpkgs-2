@@ -1,25 +1,26 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] singularity: fix defaultPath and reflect upstream changes
-Date: Sat, 18 Jun 2022 18:44:41 +0000
-Message-ID: <158486.c1159535334@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jun 2022 20:20:29 +0000
+Message-ID: <158486.rc901012352@nixpkgs.nixlore.dev>
 In-Reply-To: <158486@nixpkgs.nixlore.dev>
 References: <158486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#issuecomment-1159535334
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#discussion_r901012352
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Address the above issues, except
+> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+> @@ -21,6 +21,20 @@ In addition to numerous new and upgraded packages, this release has the followin
+>  
+>  - `hardware.nvidia` has a new option `open` that can be used to opt in the opensource version of NVIDIA kernel driver. Note that the driver's support for GeForce and Workstation GPUs is still alpha quality, see [NVIDIA Releases Open-Source GPU Kernel Modules](https://developer.nvidia.com/blog/nvidia-releases-open-source-gpu-kernel-modules/) for the official announcement.
+>  
+> +- As Singularity has renamed to Apptainer to distinguish from an un-renamed fork,
+> +  there is now three packages of Singularity/Apptainer:
+> +  * `singularity-legacy`: From `hpcng/singularity`, which is the original repo and is now redirected to `apptainer/singularity`. The import path is `github.com/hpcng/singularity`.
+> +  * `apptainer`: From `apptainer/apptainer`, which is the new repo after renaming. The import path is `github.com/apptainer/apptainer`
+> +  * `singularity-ce`: From `sylabs/singularity`, which is the fork by Sylabs Inc.. The import path is `github.com/sylabs/singularity`
 
-> On the other hand, I really think that with a NixOS module singularity _must_ know to look in `/run/opengl-driver/lib` (cf. the [proof of concept](https://gist.github.com/SomeoneSerge/cf1210bf2a3eb2d7ad8adb4dac1816e3) again)
-
-I would prefer making it another PR if nothing breaks.
-
-Things that I implemented but decided not to put in this PR:
-*   Singularity / Apptainer definition generator and definition-based image build. (A working one. It would be great if we also have a parser.)
-*   `enableExternalConfigDir` NixOS option. (Still buggy since I'm not sure how to make `environment.etc` copy the `"${cfg.packageOverriden}/etc.orig/${cfg.projectName}"` to `"/etc/${cfg.projectName}"` correctly.)
-
-@SomeoneSerge Could you help test the NixOS module against your Nvidia Singularity image build expression?
+Do we really need all of them or could we for example drop the legacy one without problems?
