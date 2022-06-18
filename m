@@ -1,19 +1,19 @@
-From: "lionello" <lionello@users.noreply.github.com>
+From: "alpha-bit" <alpha-bit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pulumi-bin: 3.31.0 -> 3.34.1
-Date: Sat, 18 Jun 2022 23:06:34 +0000
-Message-ID: <178006.r1011457352@nixpkgs.nixlore.dev>
-In-Reply-To: <178006@nixpkgs.nixlore.dev>
-References: <178006@nixpkgs.nixlore.dev>
+Subject: Re: startx display manager does not support autoLogin.
+Date: Sat, 18 Jun 2022 23:18:25 +0000
+Message-ID: <177924.c1159580584@nixpkgs.nixlore.dev>
+In-Reply-To: <177924@nixpkgs.nixlore.dev>
+References: <177924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178006#pullrequestreview-1011457352
-X-GitHub-Login: lionello
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177924#issuecomment-1159580584
+X-GitHub-Login: alpha-bit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Noticed that in the manual https://nixos.org/manual/nixos/stable/index.html#sec-x11-auto-login it says explicitly:
 
-Tested on aarch64-darwin
+  "Every display manager in NixOS supports auto-login."
 
-Reviewed-by: lionello <lionello@users.noreply.github.com>
+O.o ... While missing a ::: Except displayManager.startx, which does not yet support auto-login. :(
