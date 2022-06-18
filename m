@@ -1,39 +1,20 @@
-From: "David Wood" <david@davidtw.co>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jirafeau: 4.3.0 -> 4.4.0
-Date: Sat, 18 Jun 2022 08:15:32 +0000
-Message-ID: <178116.patch.62ac6fddd532@nixpkgs.nixlore.dev>
-In-Reply-To: <178116@nixpkgs.nixlore.dev>
-References: <178116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-22.05] calamares installer: quality of life improvements
+Date: Sat, 18 Jun 2022 08:16:53 +0000
+Message-ID: <178117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178116/commits/62ac6fddd532e2cf21697819cd6352de3a90ac24
-X-GitHub-Login: davidtwco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178117
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: David Wood <david@davidtw.co>
----
- pkgs/servers/web-apps/jirafeau/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #176475.
 
-diff --git a/pkgs/servers/web-apps/jirafeau/default.nix b/pkgs/servers/web-apps/jirafeau/default.nix
-index 6091eb498208..8001e5804970 100644
---- a/pkgs/servers/web-apps/jirafeau/default.nix
-+++ b/pkgs/servers/web-apps/jirafeau/default.nix
-@@ -8,13 +8,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "jirafeau";
--  version = "4.3.0";
-+  version = "4.4.0";
- 
-   src = fetchFromGitLab {
-     owner = "mojo42";
-     repo = "Jirafeau";
-     rev = version;
--    hash = "sha256-9v6rtxViXsolx5AKSp2HxcFyU1XJWFSiqzTBl+dQBD4=";
-+    hash = "sha256-jJ2r8XTtAzawTVo2A2pDwy7Z6KHeyBkgXXaCPY0w/rg=";
-   };
- 
-   installPhase = ''
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178117
+base-commit: fa233d368e75d7858912c64b77f85d28d3c90501
