@@ -1,105 +1,31 @@
-From: "Kirill qsimpleq Babikhin" <kirill.babikhin@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fpc: 3.2.0 -> 3.2.2
-Date: Sat, 18 Jun 2022 10:58:49 +0000
-Message-ID: <178133.patch.d7a3b9644063@nixpkgs.nixlore.dev>
-In-Reply-To: <178133@nixpkgs.nixlore.dev>
-References: <178133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeDBusConf: reduce build closure
+Date: Sat, 18 Jun 2022 11:01:43 +0000
+Message-ID: <178124.c1159444776@nixpkgs.nixlore.dev>
+In-Reply-To: <178124@nixpkgs.nixlore.dev>
+References: <178124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178133/commits/d7a3b9644063eb67a0ec267f51ccece0e1684e77
-X-GitHub-Login: qsimpleq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178124#issuecomment-1159444776
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/fpc/binary.nix       | 10 +++++-----
- pkgs/development/compilers/fpc/default.nix      |  4 ++--
- pkgs/development/compilers/fpc/mark-paths.patch |  8 ++++----
- 3 files changed, 11 insertions(+), 11 deletions(-)
+Looks like my mental model of `mkDerivation` was still off. I thought it worked similarly to `buildEnv` where it does not really matter what output is specified but it turns out (as I understand it now) that evaluation just runs `chooseDevOutputs` on inputs, and the other outputs are actually picked up at build time from `propagated-build-inputs` file, when present in the chosen (`dev`/`out`/primary) output.
 
-diff --git a/pkgs/development/compilers/fpc/binary.nix b/pkgs/development/compilers/fpc/binary.nix
-index c7e3ec30b49f..e7afa7c7698a 100644
---- a/pkgs/development/compilers/fpc/binary.nix
-+++ b/pkgs/development/compilers/fpc/binary.nix
-@@ -2,23 +2,23 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fpc-binary";
--  version = "3.2.0";
-+  version = "3.2.2";
- 
-   src =
-     if stdenv.hostPlatform.system == "i686-linux" then
-       fetchurl {
-         url = "mirror://sourceforge/project/freepascal/Linux/${version}/fpc-${version}.i386-linux.tar";
--        sha256 = "0y0510b2fbxbqz28967xx8b023k6q9fv5yclfrc1yc9mg8fyn411";
-+        sha256 = "f62980ac0b2861221f79fdbff67836aa6912a4256d4192cfa4dfa0ac5b419958";
-       }
-     else if stdenv.hostPlatform.system == "x86_64-linux" then
-       fetchurl {
--        url = "mirror://sourceforge/project/freepascal/Linux/${version}/fpc-${version}-x86_64-linux.tar";
--        sha256 = "0gfbwjvjqlx0562ayyl08khagslrws758al2yhbi4bz5rzk554ni";
-+        url = "mirror://sourceforge/project/freepascal/Linux/${version}/fpc-${version}.x86_64-linux.tar";
-+        sha256 = "5adac308a5534b6a76446d8311fc340747cbb7edeaacfe6b651493ff3fe31e83";
-       }
-     else if stdenv.hostPlatform.system == "aarch64-linux" then
-       fetchurl {
-         url = "mirror://sourceforge/project/freepascal/Linux/${version}/fpc-${version}.aarch64-linux.tar";
--        sha256 = "1h481ngg3m8nlsg9mw7rr1bn2c4sj4wzqny9bxyq3xvcral12r71";
-+        sha256 = "b39470f9b6b5b82f50fc8680a5da37d2834f2129c65c24c5628a80894d565451";
-       }
-     else throw "Not supported on ${stdenv.hostPlatform.system}.";
- 
-diff --git a/pkgs/development/compilers/fpc/default.nix b/pkgs/development/compilers/fpc/default.nix
-index b2c09d806826..2b14e48ba4b4 100644
---- a/pkgs/development/compilers/fpc/default.nix
-+++ b/pkgs/development/compilers/fpc/default.nix
-@@ -3,12 +3,12 @@
- let startFPC = import ./binary.nix { inherit stdenv fetchurl; }; in
- 
- stdenv.mkDerivation rec {
--  version = "3.2.0";
-+  version = "3.2.2";
-   pname = "fpc";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/freepascal/fpcbuild-${version}.tar.gz";
--    sha256 = "0f38glyn3ffmqww432snhx2b8wyrq0yj1njkp4zh56lqrvm19fgr";
-+    sha256 = "85ef993043bb83f999e2212f1bca766eb71f6f973d362e2290475dbaaf50161f";
-   };
- 
-   buildInputs = [ startFPC gawk ];
-diff --git a/pkgs/development/compilers/fpc/mark-paths.patch b/pkgs/development/compilers/fpc/mark-paths.patch
-index 707c5352de7f..145339fe41ce 100644
---- a/pkgs/development/compilers/fpc/mark-paths.patch
-+++ b/pkgs/development/compilers/fpc/mark-paths.patch
-@@ -19,16 +19,16 @@ index a7398fb9..8e46fec0 100644
-  {$else powerpc64}
-        LibrarySearchPath.AddLibraryPath(sysrootpath,'=/lib;=/usr/lib;=/usr/X11R6/lib',true);
-  {$endif powerpc64}
--@@ -164,7 +164,7 @@ begin
--       LibrarySearchPath.AddLibraryPath(sysrootpath,'=/usr/lib/i386-linux-gnu',true);
-+@@ -165,7 +165,7 @@ begin
-  {$endif i386}
-  {$ifdef aarch64}
-+       LibrarySearchPath.AddLibraryPath(sysrootpath,'=/usr/lib64',true);
- -      LibrarySearchPath.AddLibraryPath(sysrootpath,'=/usr/lib/aarch64-linux-gnu',true);
- +      LibrarySearchPath.AddLibraryPath(sysrootpath,'=@syslibpath@',true);
-  {$endif aarch64}
-  {$ifdef powerpc}
-        LibrarySearchPath.AddLibraryPath(sysrootpath,'=/usr/lib/powerpc-linux-gnu',true);
--@@ -185,53 +185,53 @@ begin
-+@@ -186,53 +186,53 @@ begin
-  end;
-  
-  {$ifdef m68k}
-@@ -95,7 +95,7 @@ index a7398fb9..8e46fec0 100644
-  {$endif sparc64}
-  
-  
--@@ -266,9 +266,9 @@ begin
-+@@ -267,9 +267,9 @@ begin
-        libctype:=uclibc;
-      end
-  {$ifdef i386}
+```diff
+- /nix/store/r9agajdjagf7vq640fql3j3sbhs588wh-dbus-1.drv:{out}
++ /nix/store/l777vhgbiw55iyac56vs2wjqm52n97z4-dbus-1.drv:{out}
+• The set of input derivations named `dbus-1.14.0` do not match
+• The set of input derivations named `libxslt-1.1.35` do not match
+• The environments do not match:
+    buildInputs=''
+-    /nix/store/f1vf3qp1pbjrrxnskkaxv4hhl7pqf01p-dbus-1.14.0-dev
++    /nix/store/rq558bchx7fscjzl111lwbfi2dlblhxq-dbus-1.14.0
+''
+    nativeBuildInputs=''
+-    /nix/store/xjvn8093khjzwjhn8ixgqjbiwwlpk6w6-libxslt-1.1.35-dev /nix/store/hgwlwph2989gwpzr4dn5qfql168ns194-hook
++    /nix/store/v9awz1pphpb1dbgc1h38i3mj2h3klvsf-libxslt-1.1.35-bin /nix/store/hgwlwph2989gwpzr4dn5qfql168ns194-hook
+''
+```
