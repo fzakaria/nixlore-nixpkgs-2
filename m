@@ -1,47 +1,104 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/prosody: conditionally provision required directories with StateDirectory
-Date: Sat, 18 Jun 2022 14:13:17 +0000
-Message-ID: <178154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/prosody: conditionally provision required directories with StateDirectory
+Date: Sat, 18 Jun 2022 14:13:18 +0000
+Message-ID: <178154.patch.79bfd3c0d09c@nixpkgs.nixlore.dev>
+In-Reply-To: <178154@nixpkgs.nixlore.dev>
+References: <178154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178154/commits/79bfd3c0d09c4c70618a787013d2f2afad1f4356
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- using `createHome` is a bad way to provision data directories because we don't have the ability to understand what the filesystem looks in order to make the right choices
-  - maybe the user has network mounted drives we don't know about
-  - maybe the user requires different permissions on this directory
-  - maybe the user is using btrfs subvolumes
-  - maybe something else you never considered
-
-additionally, updated the `user` and `group` documentation to reflect the actual code and not mislead the user
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178154
-base-commit: 2fcac355f4df2504561674120716f3764542551e
+ nixos/modules/services/networking/prosody.nix | 59 +++++++++++--------
+ 1 file changed, 34 insertions(+), 25 deletions(-)
+
+diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+index 7920e4b26345..5c128389732e 100644
+--- a/nixos/modules/services/networking/prosody.nix
++++ b/nixos/modules/services/networking/prosody.nix
+@@ -511,8 +511,13 @@ in
+ 
+       dataDir = mkOption {
+         type = types.path;
+-        description = "Directory where Prosody stores its data";
+         default = "/var/lib/prosody";
++        description = ''
++          The prosody home directory used to store all data. If left as the default value
++          this directory will automatically be created before the prosody server starts, otherwise
++          you are responsible for ensuring the directory exists with appropriate ownership
++          and permissions.
++        '';
+       };
+ 
+       disco_items = mkOption {
+@@ -839,9 +844,8 @@ in
+     users.users.prosody = mkIf (cfg.user == "prosody") {
+       uid = config.ids.uids.prosody;
+       description = "Prosody user";
+-      createHome = true;
+       inherit (cfg) group;
+-      home = "${cfg.dataDir}";
++      home = cfg.dataDir;
+     };
+ 
+     users.groups.prosody = mkIf (cfg.group == "prosody") {
+@@ -854,28 +858,33 @@ in
+       wants = [ "network-online.target" ];
+       wantedBy = [ "multi-user.target" ];
+       restartTriggers = [ config.environment.etc."prosody/prosody.cfg.lua".source ];
+-      serviceConfig = {
+-        User = cfg.user;
+-        Group = cfg.group;
+-        Type = "forking";
+-        RuntimeDirectory = [ "prosody" ];
+-        PIDFile = "/run/prosody/prosody.pid";
+-        ExecStart = "${cfg.package}/bin/prosodyctl start";
+-        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+-
+-        MemoryDenyWriteExecute = true;
+-        PrivateDevices = true;
+-        PrivateMounts = true;
+-        PrivateTmp = true;
+-        ProtectControlGroups = true;
+-        ProtectHome = true;
+-        ProtectHostname = true;
+-        ProtectKernelModules = true;
+-        ProtectKernelTunables = true;
+-        RestrictNamespaces = true;
+-        RestrictRealtime = true;
+-        RestrictSUIDSGID = true;
+-      };
++      serviceConfig = mkMerge [
++        {
++          User = cfg.user;
++          Group = cfg.group;
++          Type = "forking";
++          RuntimeDirectory = [ "prosody" ];
++          PIDFile = "/run/prosody/prosody.pid";
++          ExecStart = "${cfg.package}/bin/prosodyctl start";
++          ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
++
++          MemoryDenyWriteExecute = true;
++          PrivateDevices = true;
++          PrivateMounts = true;
++          PrivateTmp = true;
++          ProtectControlGroups = true;
++          ProtectHome = true;
++          ProtectHostname = true;
++          ProtectKernelModules = true;
++          ProtectKernelTunables = true;
++          RestrictNamespaces = true;
++          RestrictRealtime = true;
++          RestrictSUIDSGID = true;
++        }
++        (mkIf (cfg.dataDir == "/var/lib/prosody") {
++          StateDirectory = "prosody";
++        })
++      ];
+     };
+ 
+   };
