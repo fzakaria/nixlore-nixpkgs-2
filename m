@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "necessarily-equal" <necessarily-equal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mold: 1.2.1 -> 1.3.0
-Date: Sat, 18 Jun 2022 06:08:42 +0000
-Message-ID: <178105.patch.2f1be9af3e08@nixpkgs.nixlore.dev>
-In-Reply-To: <178105@nixpkgs.nixlore.dev>
-References: <178105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unvanquished: fix sdl event overflow
+Date: Sat, 18 Jun 2022 06:14:08 +0000
+Message-ID: <178106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178105/commits/2f1be9af3e08443614b56ee87230114f918ac47e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178106
+X-GitHub-Login: necessarily-equal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/mold/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes https://github.com/DaemonEngine/Daemon/issues/600
 
-diff --git a/pkgs/development/tools/mold/default.nix b/pkgs/development/tools/mold/default.nix
-index 514835e81e4c..c540aea300d0 100644
---- a/pkgs/development/tools/mold/default.nix
-+++ b/pkgs/development/tools/mold/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mold";
--  version = "1.2.1";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "rui314";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-qrIaHDjPiOzQ8Gi7aPT0BM9oIgWr1IdcT7vvYmsea7k=";
-+    sha256 = "sha256-vfSsK1ODspmpku2KykDkTXkuZjywb/trBQbSiWJgwy4=";
-   };
- 
-   buildInputs = [ zlib openssl ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux (the only supported platform)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178106
+base-commit: 5041c1bd4b505e6b55dd93e28afa2f2172eaa90c
