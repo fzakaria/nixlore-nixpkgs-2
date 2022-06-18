@@ -1,19 +1,38 @@
-From: "seppeljordan" <seppeljordan@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.2.2 -> 6.2.3
-Date: Sat, 18 Jun 2022 08:58:58 +0000
-Message-ID: <178118.c1159401563@nixpkgs.nixlore.dev>
-In-Reply-To: <178118@nixpkgs.nixlore.dev>
-References: <178118@nixpkgs.nixlore.dev>
+Subject: Steam client Asian fonts issue
+Date: Sat, 18 Jun 2022 08:59:14 +0000
+Message-ID: <178121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178118#issuecomment-1159401563
-X-GitHub-Login: seppeljordan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178121
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 178118` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Asian characters are all rendered as squares in client(not in games). Looks like steam client is not picking up system font configs?
 
-  1 package built:
+### Steps To Reproduce
+```
+ ;; with latest unstable branch
+  programs.steam.enable = true;
+```
+### Screenshots
+![image](https://user-images.githubusercontent.com/9002575/174430468-80c5d5ac-cef0-4dcb-993e-9cd61efc57cd.png)
+![image](https://user-images.githubusercontent.com/9002575/174430506-2d7a1846-4d05-4ace-b809-db8618d323d7.png)
 
-- metasploit
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.17.14, NixOS, 22.11 (Raccoon), 22.11.20220614.6616de3`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.9.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/178121
