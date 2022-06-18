@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alerque" <alerque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] confluencepot: init at 1.0.0
-Date: Sat, 18 Jun 2022 18:42:04 +0000
-Message-ID: <178170.c1159534941@nixpkgs.nixlore.dev>
-In-Reply-To: <178170@nixpkgs.nixlore.dev>
-References: <178170@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_sile:_0.13.0_=E2=86=92_0.13.1?=
+Date: Sat, 18 Jun 2022 18:42:26 +0000
+Message-ID: <178176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178170#issuecomment-1159534941
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178176
+X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 178170` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+No-frills patch release with no build changes relevant to Nix. Autotools stuff has been bumped in the libtexpdf module to support RISK-V plaforms but otherwise just a few extra files are being packaged. See [upstream release notes](https://github.com/sile-typesetter/sile/releases/tag/v0.13.1)
 
-  1 package built:
-
-- confluencepot
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178176
+base-commit: d3d7a0b67e721908c16352c4300faccf565e0f81
