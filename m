@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipget: 0.8.0 -> 0.8.1
-Date: Sat, 18 Jun 2022 17:34:14 +0000
-Message-ID: <178166.merged.1655573654@nixpkgs.nixlore.dev>
-In-Reply-To: <178166@nixpkgs.nixlore.dev>
-References: <178166@nixpkgs.nixlore.dev>
+Subject: Re: packagekit service crashes in nixos-22.05
+Date: Sat, 18 Jun 2022 17:36:16 +0000
+Message-ID: <178163.c1159521288@nixpkgs.nixlore.dev>
+In-Reply-To: <178163@nixpkgs.nixlore.dev>
+References: <178163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178166
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178163#issuecomment-1159521288
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ef251f480488b7db126d00712cb3502f39a6854.
+Summoning people that have touched packagekit lately: @bobby285271 @matthewbauer.
