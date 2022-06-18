@@ -1,22 +1,20 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.gifski: fix build
-Date: Sat, 18 Jun 2022 23:38:22 +0000
-Message-ID: <178147.rc901026846@nixpkgs.nixlore.dev>
-In-Reply-To: <178147.rc900894541@nixpkgs.nixlore.dev>
-References: <178147@nixpkgs.nixlore.dev> <178147.rc900894541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] zeronet-conservancy: 0.7.5 -> 0.7.6, add nixos test
+Date: Sat, 18 Jun 2022 23:39:36 +0000
+Message-ID: <178188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178147#discussion_r901026846
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178188
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-> @@ -938,6 +938,21 @@ let
->    ];
->  
->    otherOverrides = old: new: {
-> +    gifski = old.gifski.overrideDerivation( attrs: rec {
+Bot-based backport to `release-22.05`, triggered by a label in #177174.
 
-This is fine, it's unordered these days.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178188
+base-commit: 57622cb817210146b379adbbd036d3da0d1f367c
