@@ -1,17 +1,25 @@
-From: "elizagamedev" <elizagamedev@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnisharp-roslyn-mono: init at 1.37.17
-Date: Sat, 18 Jun 2022 00:06:24 +0000
-Message-ID: <177962.c1159312090@nixpkgs.nixlore.dev>
-In-Reply-To: <177962@nixpkgs.nixlore.dev>
-References: <177962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] polaris: init at 0.13.5
+Date: Sat, 18 Jun 2022 00:33:15 +0000
+Message-ID: <178052.c1159318699@nixpkgs.nixlore.dev>
+In-Reply-To: <178052@nixpkgs.nixlore.dev>
+References: <178052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177962#issuecomment-1159312090
-X-GitHub-Login: elizagamedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178052#issuecomment-1159318699
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Going to try with rider plugin-generated projects.
+Result of `nixpkgs-review pr 178052` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-No, this doesn't work either. I do suspect lsp-mode is either downloading and using a separate omnisharp binary for you, or otherwise changing your environment in some way.
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  2 packages built:
+
+- polaris
+- polaris-web
