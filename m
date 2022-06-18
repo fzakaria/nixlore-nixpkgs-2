@@ -1,22 +1,44 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.gifski: fix build
-Date: Sat, 18 Jun 2022 13:13:39 +0000
-Message-ID: <178147.rc900894541@nixpkgs.nixlore.dev>
-In-Reply-To: <178147.patch.1fc4712f15ea@nixpkgs.nixlore.dev>
-References: <178147@nixpkgs.nixlore.dev> <178147.patch.1fc4712f15ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zerotierone: 1.8.9 -> 1.10.0
+Date: Sat, 18 Jun 2022 13:43:28 +0000
+Message-ID: <178148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178147#discussion_r900894541
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178148
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-> @@ -938,6 +938,21 @@ let
->    ];
->  
->    otherOverrides = old: new: {
-> +    gifski = old.gifski.overrideDerivation( attrs: rec {
+###### Description of changes
+https://github.com/zerotier/ZeroTierOne/releases/tag/1.10.0
+https://github.com/zerotier/ZeroTierOne/compare/1.8.9...1.10.0
+https://github.com/zerotier/ZeroTierOne/blob/1.10.0/RELEASE-NOTES.md
+Also fix build on armv7l.
 
-I am not too sure about the order of these overrides. It does not appear to be alphabetical, so I temporarily placed it at the top
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [X] armv7l-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178148
+base-commit: fdb531e995876debe015712fe4b96464196def58
