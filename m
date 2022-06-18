@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aacebedo" <aacebedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awless: remove
-Date: Fri, 17 Jun 2022 19:07:39 +0000
-Message-ID: <175447.merged.1655492859@nixpkgs.nixlore.dev>
-In-Reply-To: <175447@nixpkgs.nixlore.dev>
-References: <175447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swaysettings: init at 0.3.0
+Date: Sat, 18 Jun 2022 06:34:35 +0000
+Message-ID: <175197.rc900705823@nixpkgs.nixlore.dev>
+In-Reply-To: <175197.rc889586966@nixpkgs.nixlore.dev>
+References: <175197@nixpkgs.nixlore.dev> <175197.rc889586966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175447
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175197#discussion_r900705823
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0befdf407e2ac5d0ebe26db062dcc763dcaa14e.
+> diff --git a/pkgs/tools/system/swaysettings/default.nix b/pkgs/tools/system/swaysettings/default.nix
+> @@ -0,0 +1,75 @@
+> +{
+> +  pkgs,
+
+Ok corrected
