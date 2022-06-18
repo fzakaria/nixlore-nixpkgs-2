@@ -1,39 +1,43 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] editorconfig-checker: 2.4.0 -> 2.5.0
-Date: Sat, 18 Jun 2022 10:39:28 +0000
-Message-ID: <178130.patch.c27dabfd2e33@nixpkgs.nixlore.dev>
-In-Reply-To: <178130@nixpkgs.nixlore.dev>
-References: <178130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mkCoqDerivation: do not set DESTDIR
+Date: Sat, 18 Jun 2022 10:43:41 +0000
+Message-ID: <178131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178130/commits/c27dabfd2e33de5da51ee8e6d85214305f3a5372
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178131
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/editorconfig-checker/editorconfig-checker/releases/tag/2.5.0
----
- pkgs/development/tools/misc/editorconfig-checker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes #178109
 
-diff --git a/pkgs/development/tools/misc/editorconfig-checker/default.nix b/pkgs/development/tools/misc/editorconfig-checker/default.nix
-index 13377334cce4..ff9593532642 100644
---- a/pkgs/development/tools/misc/editorconfig-checker/default.nix
-+++ b/pkgs/development/tools/misc/editorconfig-checker/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "editorconfig-checker";
--  version = "2.4.0";
-+  version = "2.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "editorconfig-checker";
-     repo = "editorconfig-checker";
-     rev = version;
--    sha256 = "sha256-uP+AgQO1k9fic7r0pOKqO5lUHKEf7Pwaw2U2a6ghzz0=";
-+    sha256 = "sha256-zbE/je5ZxCX83hxl88c8/FoZzOLatrSEjSAI+eIOVQQ=";
-   };
- 
-   vendorSha256 = "sha256-SrBrYyExeDHXhezvtfGLtm8NM1eX4/8kzwUICQLZDjo=";
+###### Description of changes
+
+There is no reason to mess with `DESTDIR`…
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178131
+base-commit: cb058dc7ea65b3f853672386433ca628a1fced1f
