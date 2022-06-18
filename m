@@ -1,15 +1,27 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "alpha-bit" <alpha-bit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: 1.34.1 -> 1.35.1
-Date: Sat, 18 Jun 2022 22:25:43 +0000
-Message-ID: <178182.c1159575256@nixpkgs.nixlore.dev>
-In-Reply-To: <178182@nixpkgs.nixlore.dev>
-References: <178182@nixpkgs.nixlore.dev>
+Subject: Double Commander
+Date: Sat, 18 Jun 2022 22:27:11 +0000
+Message-ID: <178186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178182#issuecomment-1159575256
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178186
+X-GitHub-Login: alpha-bit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+**Project description**
+
+GTK mc-like dual panel file browser ::: very nice for mc users... :)
+
+"Double Commander is a free cross platform open source file manager with two panels side by side. It is inspired by Total Commander and features some new ideas."
+
+**Metadata**
+
+* homepage URL: https://doublecmd.sourceforge.io/
+* source URL: https://github.com/doublecmd/doublecmd
+* license: https://www.gnu.org/philosophy/free-sw.html
+* platforms: linux, ???...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/178186
