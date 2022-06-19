@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] [21.11] Linux kernel updates 2022-06-16
-Date: Sun, 19 Jun 2022 08:41:32 +0000
-Message-ID: <178017.merged.1655628092@nixpkgs.nixlore.dev>
-In-Reply-To: <178017@nixpkgs.nixlore.dev>
-References: <178017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pulumi-bin: 3.31.0 -> 3.34.1
+Date: Sun, 19 Jun 2022 09:23:38 +0000
+Message-ID: <178006.merged.1655630618@nixpkgs.nixlore.dev>
+In-Reply-To: <178006@nixpkgs.nixlore.dev>
+References: <178006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178017
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178006
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 15463250cb412f95809f22c151725579904812a9.
+Merged into master as e85af7341a210f7cc301daa40d92c6ec98badb0f.
