@@ -1,15 +1,20 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-lib.nix: make packagePlatforms respect badPlatforms
-Date: Sun, 19 Jun 2022 12:05:50 +0000
-Message-ID: <178143.merged.1655640350@nixpkgs.nixlore.dev>
-In-Reply-To: <178143@nixpkgs.nixlore.dev>
-References: <178143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] archivebox: mark insecure
+Date: Sun, 19 Jun 2022 12:05:59 +0000
+Message-ID: <178232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178143
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178232
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 47d6b189102c7c3392fb9fbd8861dc2fc84e9f54.
+Bot-based backport to `release-22.05`, triggered by a label in #177365.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178232
+base-commit: 3b0a83ac96ea540a857197e5d7f933ffda909a16
