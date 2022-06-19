@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strace: 5.17 -> 5.18
-Date: Sun, 19 Jun 2022 10:20:13 +0000
-Message-ID: <178217.c1159680588@nixpkgs.nixlore.dev>
-In-Reply-To: <178217@nixpkgs.nixlore.dev>
-References: <178217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: reduce maintenance workload for ma27
+Date: Sun, 19 Jun 2022 10:26:02 +0000
+Message-ID: <178226.merged.1655634362@nixpkgs.nixlore.dev>
+In-Reply-To: <178226@nixpkgs.nixlore.dev>
+References: <178226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178217#issuecomment-1159680588
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178226
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #178228 for `release-22.05`.
+Merged into master as 9b24aab6a3f80cc4a73e680cbea77d383846ec41.
