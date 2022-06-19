@@ -1,46 +1,73 @@
-From: "vincentbernat" <vincentbernat@users.noreply.github.com>
+From: "Vincent Bernat" <vincent@bernat.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pipewire: 0.3.51 -> 0.3.52
-Date: Sun, 19 Jun 2022 08:03:59 +0000
-Message-ID: <178212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pipewire: 0.3.51 -> 0.3.52
+Date: Sun, 19 Jun 2022 08:04:00 +0000
+Message-ID: <178212.patch.11a818b7680e@nixpkgs.nixlore.dev>
+In-Reply-To: <178212@nixpkgs.nixlore.dev>
+References: <178212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178212/commits/11a818b7680eb0544ee860782c9c13c4204d2a56
 X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 New LC3plus codec is not enabled as it is not packaged in nixpkgs. The
 source is available from ETSI as a [ZIP file][].
 
 [ZIP file]: https://www.etsi.org/deliver/etsi_ts/103600_103699/103634/01.03.01_60/ts_103634v010301p0.zip
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Note that I have tested the result on a system running Debian unstable (through home-manager), not NixOS.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178212
-base-commit: 280d485b6f94d5ee8645aaf098c61a5def5df2be
+ pkgs/development/libraries/pipewire/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index 8d28ef5ad74f..c60787d5b622 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -2,6 +2,7 @@
+ , lib
+ , buildPackages
+ , fetchFromGitLab
++, fetchpatch
+ , removeReferencesTo
+ , python3
+ , meson
+@@ -69,7 +70,7 @@ let
+ 
+   self = stdenv.mkDerivation rec {
+     pname = "pipewire";
+-    version = "0.3.51";
++    version = "0.3.52";
+ 
+     outputs = [
+       "out"
+@@ -87,7 +88,7 @@ let
+       owner = "pipewire";
+       repo = "pipewire";
+       rev = version;
+-      sha256 = "sha256-k5OdKgkQUaelvrGS4KtO0MtSJg6cF2Nf8RrsR8Kf+C8=";
++      sha256 = "sha256-JWmO36+OF2O9sLB+Z0znwm3TH+O+pEv3cXnuwP6Wy1E=";
+     };
+ 
+     patches = [
+@@ -103,6 +104,12 @@ let
+       ./0090-pipewire-config-template-paths.patch
+       # Place SPA data files in lib output to avoid dependency cycles
+       ./0095-spa-data-dir.patch
++      # Remove 44.1KHz from allowed rates (multiple regressions reported)
++      # To be removed when 0.3.53 is released
++      (fetchpatch {
++        url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/16a7c274989f47b0c0d8ba192a30316b545bd26a.patch";
++        sha256 = "sha256-VZ7ChjcR/PGfmH2DmLxfIhd3mj9668l9zLO4k2KBoqg=";
++      })
+     ];
+ 
+     nativeBuildInputs = [
+@@ -164,6 +171,7 @@ let
+       "-Dbluez5-backend-hfp-native=${mesonEnableFeature nativeHfpSupport}"
+       "-Dbluez5-backend-ofono=${mesonEnableFeature ofonoSupport}"
+       "-Dbluez5-backend-hsphfpd=${mesonEnableFeature hsphfpdSupport}"
++      "-Dbluez5-codec-lc3plus=disabled"
+       "-Dsysconfdir=/etc"
+       "-Dpipewire_confdata_dir=${placeholder "lib"}/share/pipewire"
+       "-Draop=${mesonEnableFeature raopSupport}"
