@@ -1,48 +1,51 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "Justinas Stankevicius" <justinas@justinas.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg-full: add NVDEC support
-Date: Sun, 19 Jun 2022 22:42:16 +0000
-Message-ID: <178283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg-full: add nvdec/cuvid support
+Date: Sun, 19 Jun 2022 22:42:17 +0000
+Message-ID: <178283.patch.6338c61c2019@nixpkgs.nixlore.dev>
+In-Reply-To: <178283@nixpkgs.nixlore.dev>
+References: <178283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178283/commits/6338c61c2019baaab4ed6c54fcea06bacc0c7cc3
 X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds NVDEC (aka CUVID) support to `ffmpeg-full`, alongside the existing NVENC support.
-
-> NVENC and NVDEC are NVIDIA's hardware-accelerated encoding and decoding APIs. They used to be called CUVID.
-> <...>
-> Note that FFmpeg offers both NVDEC and CUVID hwaccels. They differ in how frames are decoded and forwarded in memory.
-> https://trac.ffmpeg.org/wiki/HWAccelIntro#NVDECCUVID
-
-Tested via Jellyfin and `jellyfin-ffmpeg`, HEVC HDR hardware decoding seems to work.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178283
-base-commit: 31f02117dac480c9c9b1899b1ed9fe879d2d1f17
+ pkgs/development/libraries/ffmpeg-full/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
+index 9d9a1a126cb2..ee3a6012f3ed 100644
+--- a/pkgs/development/libraries/ffmpeg-full/default.nix
++++ b/pkgs/development/libraries/ffmpeg-full/default.nix
+@@ -101,7 +101,9 @@
+ , libXext ? null # Xlib support
+ , libxml2 ? null # libxml2 support, for IMF and DASH demuxers
+ , xz ? null # xz-utils
+-, nvenc ? !stdenv.isDarwin && !stdenv.isAarch64, nv-codec-headers ? null # NVIDIA NVENC support
++, nv-codec-headers ? null
++, nvdec ? !stdenv.isDarwin && !stdenv.isAarch64 # NVIDIA NVDEC support
++, nvenc ? !stdenv.isDarwin && !stdenv.isAarch64 # NVIDIA NVENC support
+ , openal ? null # OpenAL 1.1 capture support
+ #, opencl ? null # OpenCL code
+ , opencore-amr ? null # AMR-NB de/encoder & AMR-WB decoder
+@@ -375,6 +377,8 @@ stdenv.mkDerivation rec {
+     (enableFeature libxcbshapeExtlib "libxcb-shape")
+     (enableFeature (libxml2 != null) "libxml2")
+     (enableFeature (xz != null) "lzma")
++    (enableFeature nvdec "cuvid")
++    (enableFeature nvdec "nvdec")
+     (enableFeature nvenc "nvenc")
+     (enableFeature (openal != null) "openal")
+     #(enableFeature opencl "opencl")
+@@ -441,7 +445,7 @@ stdenv.mkDerivation rec {
+     ++ optional (!isAarch64 && libvmaf != null && version3Licensing) libvmaf
+     ++ optionals isLinux [ alsa-lib libraw1394 libv4l vulkan-loader glslang ]
+     ++ optional (isLinux && !isAarch64 && libmfx != null) libmfx
+-    ++ optional nvenc nv-codec-headers
++    ++ optional (nvdec || nvenc) nv-codec-headers
+     ++ optionals stdenv.isDarwin [ Cocoa CoreServices CoreAudio AVFoundation
+                                    MediaToolbox VideoDecodeAcceleration
+                                    libiconv ];
