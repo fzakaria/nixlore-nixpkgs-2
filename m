@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pokete: init at 0.7.2
-Date: Sun, 19 Jun 2022 09:30:26 +0000
-Message-ID: <177894.rc901076101@nixpkgs.nixlore.dev>
-In-Reply-To: <177894.rc901009278@nixpkgs.nixlore.dev>
-References: <177894@nixpkgs.nixlore.dev> <177894.rc901009278@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jun 2022 09:30:35 +0000
+Message-ID: <177894.rc901076112@nixpkgs.nixlore.dev>
+In-Reply-To: <177894.patch.42ff489d5393@nixpkgs.nixlore.dev>
+References: <177894@nixpkgs.nixlore.dev> <177894.patch.42ff489d5393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177894#discussion_r901076101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177894#discussion_r901076112
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,6 +22,7 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://lxgr-linux.github.io/pokete";
 > +    license = licenses.gpl3Only;
 > +    maintainers = with maintainers; [ fgaz ];
-> +    platforms = platforms.all;
+> +    platforms = platforms.unix;
 
-Yeah, you're right
+```suggestion
+```
