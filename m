@@ -1,40 +1,45 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "Sophie Taylor" <sophie@spacekitteh.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xpra: Add the ability to perform a start-desktop
-Date: Sun, 19 Jun 2022 01:41:45 +0000
-Message-ID: <178194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xpra: Add the ability to perform a start-desktop
+Date: Sun, 19 Jun 2022 01:41:46 +0000
+Message-ID: <178194.patch.f13c61a3b9c9@nixpkgs.nixlore.dev>
+In-Reply-To: <178194@nixpkgs.nixlore.dev>
+References: <178194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178194/commits/f13c61a3b9c91c75e3dafaeb0c155f2b3da64c6d
 X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add the ability to perform a "start-desktop" instead of just a "start". For example, start `gnome-shell`.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178194
-base-commit: a19f2c688bcd06d89bdc8848918eaff0e0991aa4
+ nixos/modules/services/x11/display-managers/xpra.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/x11/display-managers/xpra.nix b/nixos/modules/services/x11/display-managers/xpra.nix
+index c23e479140f0..f4ab2b4bd682 100644
+--- a/nixos/modules/services/x11/display-managers/xpra.nix
++++ b/nixos/modules/services/x11/display-managers/xpra.nix
+@@ -25,6 +25,13 @@ in
+         type = types.nullOr types.str;
+         description = "Bind xpra to TCP";
+       };
++      
++      desktop = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        example = "gnome-shell";
++        description = "Start a desktop environment instead of seamless mode";
++      };
+ 
+       auth = mkOption {
+         type = types.str;
+@@ -222,7 +229,7 @@ in
+     services.xserver.displayManager.job.execCmd = ''
+       ${optionalString (cfg.pulseaudio)
+         "export PULSE_COOKIE=/run/pulse/.config/pulse/cookie"}
+-      exec ${pkgs.xpra}/bin/xpra start \
++      exec ${pkgs.xpra}/bin/xpra ${if cfg.desktop == null then "start" else "start-desktop --start=${cfg.desktop}"} \
+         --daemon=off \
+         --log-dir=/var/log \
+         --log-file=xpra.log \
