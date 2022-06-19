@@ -1,36 +1,27 @@
-From: "jhillyerd" <jhillyerd@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nomad module does not support systemd LoadCredential + CREDENTIALS_DIRECTORY
-Date: Sun, 19 Jun 2022 19:03:42 +0000
-Message-ID: <178269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wireless: replace environmentFile with environmentFiles
+Date: Sun, 19 Jun 2022 19:03:50 +0000
+Message-ID: <178202.c1159793622@nixpkgs.nixlore.dev>
+In-Reply-To: <178202@nixpkgs.nixlore.dev>
+References: <178202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178269
-X-GitHub-Login: jhillyerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178202#issuecomment-1159793622
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I currently generate an HCL file with my consul token and nomad server encryption key.  When dropping privileges, it requires me keeping this HCL file world readable.
+> That option can only be used with a single file, right? 
 
-Having support for `LoadCredentials` (easy to override as-is) and `$CREDENTIALS_DIRECTORY` (not overridable due to `path` type requirement on `services.nomad.extraSettingsPath`) would allow systemd to copy secrets somewhere readable by nomad.
+Correct.
 
-### Steps To Reproduce
-1. Set services.nomad.extraSettingsPaths to contain a root:root 0400 file.
-2. Set services.nomad.dropPrivileges = true
-3. Set services.nomad.enable = true
-4. (potentially more settings for a minimum viable nomad config)
+> Perhaps we could add a feature to merge multiple password files into one to pass to ext_password_backend. 
 
-### Expected behavior
-Nomad reads secrets from extra settings HCL file, starts successfully.
+It's shouldn't be too hard to write a patch for this: the code is strangely simple. It's just a matter of extending the `ext_password_file_data->path` to an array and iterating over the paths when looking for the password.
 
-### Additional context
-Add any other context about the problem here.
+> I think I could implement that feature within my config if you don't think it belongs in this module.
 
-### Notify maintainers
-No official maintainers, but @GTrunSec @nh2 may have ideas.
+To be honest, I've mixed feeling about this. Making the secrets composable is a good thing, on the other hand, though, `environmentFile` is a de-facto standard option in NixOS modules: there are 25 modules with this option vs 3 with `environmentFiles`.
 
-I spent some time experimenting, root of the problem is that we need to pass "-config ${CREDENTIALS_DIRECTORY}/somefile.hcl" in ExecStart, along with those files in the LoadCredentials systemd stanza.  I'm not sure if there is an idiomatic way to do this in Nix.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/178269
+I would try with the patch approach if it's not too much of a burden.
