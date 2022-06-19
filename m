@@ -1,43 +1,57 @@
-From: "dduan" <dduan@users.noreply.github.com>
+From: "Daniel Duan" <daniel@duan.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tre-command: 0.3.6 -> 0.4.0
-Date: Sun, 19 Jun 2022 21:46:36 +0000
-Message-ID: <178281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tre-command: 0.3.6 -> 0.4.0
+Date: Sun, 19 Jun 2022 21:46:37 +0000
+Message-ID: <178281.patch.14876befdadc@nixpkgs.nixlore.dev>
+In-Reply-To: <178281@nixpkgs.nixlore.dev>
+References: <178281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178281/commits/14876befdadc9d10c7ae3df6d8df4d46225eaa34
 X-GitHub-Login: dduan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 New features [release][1].
 
 [1]: https://github.com/dduan/tre/releases/tag/v0.4.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178281
-base-commit: 4d34139ab5e609bc2bd2dd2b891876d486df19bd
+ pkgs/tools/system/tre-command/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/system/tre-command/default.nix b/pkgs/tools/system/tre-command/default.nix
+index 8e8d5c120516..f79c1625fbf2 100644
+--- a/pkgs/tools/system/tre-command/default.nix
++++ b/pkgs/tools/system/tre-command/default.nix
+@@ -2,23 +2,28 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "tre-command";
+-  version = "0.3.6";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dduan";
+     repo = "tre";
+     rev = "v${version}";
+-    sha256 = "1r84xzv3p0ml3wac2j7j5fkm7i93v2xvadb8f8al5wi57q39irj7";
++    sha256 = "sha256-JlkONhXMWLzxAf3SYoLkSvXw4bFYBnsCyyj0TUsezwg=";
+   };
+ 
+-  cargoSha256 = "1f7yhnbgccqmz8hpc1xdv97j53far6d5p5gqvq6xxaqq9irf9bgj";
++  cargoSha256 = "sha256-b3fScJMG/CIkMrahbELLQp1otmT5En+p8kQsip05SOc=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   preFixup = ''
+     installManPage manual/tre.1
++    installShellCompletion scripts/completion/tre.{bash,fish}
++    installShellCompletion --zsh scripts/completion/_tre
+   '';
+ 
++  # this test requires package to be in a git repo to succeed
++  checkFlags = "--skip respect_git_ignore";
++
+   meta = with lib; {
+     description = "Tree command, improved";
+     homepage = "https://github.com/dduan/tre";
