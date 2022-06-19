@@ -1,15 +1,29 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yarn2nix: support yarn v2 and yarn v3
-Date: Sun, 19 Jun 2022 20:41:57 +0000
-Message-ID: <177762.c1159807597@nixpkgs.nixlore.dev>
-In-Reply-To: <177762@nixpkgs.nixlore.dev>
-References: <177762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] godot3: refactor, rename from godot, and add mono builds
+Date: Sun, 19 Jun 2022 20:58:08 +0000
+Message-ID: <177578.rc901156705@nixpkgs.nixlore.dev>
+In-Reply-To: <177578.r1011566964@nixpkgs.nixlore.dev>
+References: <177578@nixpkgs.nixlore.dev> <177578.r1011566964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177762#issuecomment-1159807597
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177578#discussion_r901156705
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also https://discourse.nixos.org/t/yarn-plugnplay-and-direnv-packaging/19759/2 :thinking:
+> diff --git a/pkgs/development/tools/godot/default.nix b/pkgs/development/tools/godot/default.nix
+> @@ -19,30 +19,48 @@
+> [...]
+> -    touch = libXi != null;
+> -    pulseaudio = false;
+> -    udev = withUdev;
+> -  };
+> -in
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation (self:
+> +{
+
+```suggestion
+stdenv.mkDerivation (self: {
+```
