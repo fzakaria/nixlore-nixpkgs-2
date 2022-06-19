@@ -1,15 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.05] liblouis: apply patch for CVE-2022-26981
-Date: Sun, 19 Jun 2022 15:17:16 +0000
-Message-ID: <178230.c1159753434@nixpkgs.nixlore.dev>
-In-Reply-To: <178230@nixpkgs.nixlore.dev>
-References: <178230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] strace: 5.17 -> 5.18
+Date: Sun, 19 Jun 2022 15:18:42 +0000
+Message-ID: <178228.c1159753772@nixpkgs.nixlore.dev>
+In-Reply-To: <178228@nixpkgs.nixlore.dev>
+References: <178228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178230#issuecomment-1159753434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178228#issuecomment-1159753772
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed this fixes the poc for me on linux x86_64.
+Um, why?
