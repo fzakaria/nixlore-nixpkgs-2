@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitls: init at 1.0.3
-Date: Sun, 19 Jun 2022 07:31:45 +0000
-Message-ID: <178142.merged.1655623905@nixpkgs.nixlore.dev>
-In-Reply-To: <178142@nixpkgs.nixlore.dev>
-References: <178142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] got: 0.69 -> 0.70
+Date: Sun, 19 Jun 2022 07:32:40 +0000
+Message-ID: <178181.merged.1655623960@nixpkgs.nixlore.dev>
+In-Reply-To: <178181@nixpkgs.nixlore.dev>
+References: <178181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178142
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178181
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a9c4efc3c4e412f3b7c1873554eb1e5384f7759.
+Merged into master as 10056ffc89a11d80130c754e1cd5f15fe313a51d.
