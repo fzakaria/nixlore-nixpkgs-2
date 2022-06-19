@@ -1,51 +1,78 @@
-From: "Justinas Stankevicius" <justinas@justinas.org>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg-full: add nvdec/cuvid support
-Date: Sun, 19 Jun 2022 22:42:17 +0000
-Message-ID: <178283.patch.6338c61c2019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg-full: add NVDEC support
+Date: Sun, 19 Jun 2022 22:43:16 +0000
+Message-ID: <178283.c1159823568@nixpkgs.nixlore.dev>
 In-Reply-To: <178283@nixpkgs.nixlore.dev>
 References: <178283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178283/commits/6338c61c2019baaab4ed6c54fcea06bacc0c7cc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178283#issuecomment-1159823568
 X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg-full/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
-index 9d9a1a126cb2..ee3a6012f3ed 100644
---- a/pkgs/development/libraries/ffmpeg-full/default.nix
-+++ b/pkgs/development/libraries/ffmpeg-full/default.nix
-@@ -101,7 +101,9 @@
- , libXext ? null # Xlib support
- , libxml2 ? null # libxml2 support, for IMF and DASH demuxers
- , xz ? null # xz-utils
--, nvenc ? !stdenv.isDarwin && !stdenv.isAarch64, nv-codec-headers ? null # NVIDIA NVENC support
-+, nv-codec-headers ? null
-+, nvdec ? !stdenv.isDarwin && !stdenv.isAarch64 # NVIDIA NVDEC support
-+, nvenc ? !stdenv.isDarwin && !stdenv.isAarch64 # NVIDIA NVENC support
- , openal ? null # OpenAL 1.1 capture support
- #, opencl ? null # OpenCL code
- , opencore-amr ? null # AMR-NB de/encoder & AMR-WB decoder
-@@ -375,6 +377,8 @@ stdenv.mkDerivation rec {
-     (enableFeature libxcbshapeExtlib "libxcb-shape")
-     (enableFeature (libxml2 != null) "libxml2")
-     (enableFeature (xz != null) "lzma")
-+    (enableFeature nvdec "cuvid")
-+    (enableFeature nvdec "nvdec")
-     (enableFeature nvenc "nvenc")
-     (enableFeature (openal != null) "openal")
-     #(enableFeature opencl "opencl")
-@@ -441,7 +445,7 @@ stdenv.mkDerivation rec {
-     ++ optional (!isAarch64 && libvmaf != null && version3Licensing) libvmaf
-     ++ optionals isLinux [ alsa-lib libraw1394 libv4l vulkan-loader glslang ]
-     ++ optional (isLinux && !isAarch64 && libmfx != null) libmfx
--    ++ optional nvenc nv-codec-headers
-+    ++ optional (nvdec || nvenc) nv-codec-headers
-     ++ optionals stdenv.isDarwin [ Cocoa CoreServices CoreAudio AVFoundation
-                                    MediaToolbox VideoDecodeAcceleration
-                                    libiconv ];
+  4 packages marked as broken and skipped:
+
+- libsForQt512.kdenlive
+- libsForQt512.soundkonverter
+- libsForQt514.kdenlive
+- libsForQt514.soundkonverter
+
+  5 packages failed to build:
+
+- liquidsoap
+- obs-studio-plugins.obs-ndi
+- olive-editor
+- python39Packages.elegy
+- python39Packages.treex
+
+  45 packages built:
+
+- MIDIVisualizer
+- arcanPackages.all-wrapped
+- arcanPackages.arcan
+- arcanPackages.arcan-wrapped
+- arcanPackages.durden-wrapped
+- arcanPackages.ffmpeg
+- arcanPackages.pipeworld-wrapped
+- arcanPackages.prio-wrapped
+- arcanPackages.xarcan
+- corrscope
+- ffmpeg_5-full
+- handbrake
+- haruna
+- imagination
+- jellyfin
+- jellyfin-ffmpeg
+- libsForQt5.kdenlive
+- libsForQt5.soundkonverter
+- manim
+- megasync
+- obs-studio
+- obs-studio-plugins.looking-glass-obs
+- obs-studio-plugins.obs-gstreamer
+- obs-studio-plugins.obs-move-transition
+- obs-studio-plugins.obs-multi-rtmp
+- obs-studio-plugins.obs-nvfbc
+- obs-studio-plugins.obs-vkcapture
+- obs-studio-plugins.obs-websocket
+- obs-studio-plugins.wlrobs
+- printrun
+- python310Packages.moderngl-window
+- python310Packages.pydub
+- python310Packages.pyglet
+- python310Packages.pytmx
+- python39Packages.dalle-mini
+- python39Packages.flax
+- python39Packages.moderngl-window
+- python39Packages.optax
+- python39Packages.pydub
+- python39Packages.pyglet
+- python39Packages.pytmx
+- python39Packages.tensorflow-datasets
+- python39Packages.vqgan-jax
+- restream
+- webcamoid
