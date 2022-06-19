@@ -1,41 +1,60 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.deal-solver: 0.1.0 -> 0.1.1
-Date: Sun, 19 Jun 2022 08:26:14 +0000
-Message-ID: <178216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.deal-solver: 0.1.0 -> 0.1.1
+Date: Sun, 19 Jun 2022 08:26:15 +0000
+Message-ID: <178216.patch.c192dd305200@nixpkgs.nixlore.dev>
+In-Reply-To: <178216@nixpkgs.nixlore.dev>
+References: <178216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178216/commits/c192dd305200cba292f7590a27c21ac10f02f948
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 upstream fixed failing tests
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178216
-base-commit: 0d68d7c857fe301d49cdcd56130e0beea4ecd5aa
+ .../python-modules/deal-solver/default.nix         | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/deal-solver/default.nix b/pkgs/development/python-modules/deal-solver/default.nix
+index d3101f73e540..cba2cf89d173 100644
+--- a/pkgs/development/python-modules/deal-solver/default.nix
++++ b/pkgs/development/python-modules/deal-solver/default.nix
+@@ -11,7 +11,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "deal-solver";
+-  version = "0.1.0";
++  version = "0.1.1";
+   format = "pyproject";
+   disabled = pythonOlder "3.6";
+ 
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "life4";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-eSSyLBwPc0rrfew91nLBagYDD6aJRyx0cE9YTTSODI8=";
++    hash = "sha256-LXBAWbm8fT/jYNbzB95YeBL9fEknMNJvkTRMbc+nf6c=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -47,16 +47,6 @@ buildPythonPackage rec {
+     hypothesis
+   ];
+ 
+-  disabledTests = [
+-    # z3 assertion error
+-    "test_expr_asserts_ok"
+-  ];
+-
+-  disabledTestPaths = [
+-    # regex matching seems flaky on tests
+-    "tests/test_stdlib/test_re.py"
+-  ];
+-
+   pythonImportsCheck = [ "deal_solver" ];
+ 
+   meta = with lib; {
