@@ -1,17 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Proposing another implementation of lisp-modules
-Date: Fri, 17 Jun 2022 04:14:25 +0000
-Message-ID: <155851.c1158472051@nixpkgs.nixlore.dev>
-In-Reply-To: <155851@nixpkgs.nixlore.dev>
-References: <155851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: Add mkTransform
+Date: Sun, 19 Jun 2022 21:58:45 +0000
+Message-ID: <155903.c1159817301@nixpkgs.nixlore.dev>
+In-Reply-To: <155903@nixpkgs.nixlore.dev>
+References: <155903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155851#issuecomment-1158472051
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155903#issuecomment-1159817301
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->It does, but it won't load cl-async even once unlike load-system
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Hm, strange indeed…
+https://discourse.nixos.org/t/scalpel-minimally-invasive-secrets-provisioning-to-generated-config-files/19845/2
