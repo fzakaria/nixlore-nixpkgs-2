@@ -1,15 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-files: 6.1.2 -> 6.1.3
+Subject: [PATCH 0/1] [Backport release-22.05] pantheon.elementary-files: 6.1.2 -> 6.1.3
 Date: Sun, 19 Jun 2022 05:12:25 +0000
-Message-ID: <178089.c1159618854@nixpkgs.nixlore.dev>
-In-Reply-To: <178089@nixpkgs.nixlore.dev>
-References: <178089@nixpkgs.nixlore.dev>
+Message-ID: <178205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178089#issuecomment-1159618854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178205
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+Bot-based backport to `release-22.05`, triggered by a label in #178089.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178205
+base-commit: 57622cb817210146b379adbbd036d3da0d1f367c
