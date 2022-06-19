@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jmgilman" <jmgilman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.gidgethub: 5.1.0 -> 5.2.0
-Date: Sun, 19 Jun 2022 19:26:17 +0000
-Message-ID: <178222.merged.1655666777@nixpkgs.nixlore.dev>
-In-Reply-To: <178222@nixpkgs.nixlore.dev>
-References: <178222@nixpkgs.nixlore.dev>
+Subject: Re: python3.9-treq-22.2.0 fails to build on aarch64-darwin
+Date: Sun, 19 Jun 2022 19:26:23 +0000
+Message-ID: <178274.c1159796873@nixpkgs.nixlore.dev>
+In-Reply-To: <178274@nixpkgs.nixlore.dev>
+References: <178274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178222
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178274#issuecomment-1159796873
+X-GitHub-Login: jmgilman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a954cc7d0fff7bdbb8bc6520223c366d50f84e9c.
+This is probably related to [outstanding pyopenssl failures](https://github.com/pyca/pyopenssl/issues/873)?
