@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.gcal-sync: 0.9.0 -> 0.9.1
-Date: Sun, 19 Jun 2022 15:11:48 +0000
-Message-ID: <178253.patch.7612e8128cd8@nixpkgs.nixlore.dev>
-In-Reply-To: <178253@nixpkgs.nixlore.dev>
-References: <178253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tempo: 1.1.0 -> 1.4.1, add NixOS module
+Date: Sun, 19 Jun 2022 15:12:05 +0000
+Message-ID: <178254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178253/commits/7612e8128cd8117047200691ae2e9df1930faf47
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178254
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gcal-sync/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/gcal-sync/default.nix b/pkgs/development/python-modules/gcal-sync/default.nix
-index 33a19779ba14..f65ab748e394 100644
---- a/pkgs/development/python-modules/gcal-sync/default.nix
-+++ b/pkgs/development/python-modules/gcal-sync/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "gcal-sync";
--  version = "0.9.0";
-+  version = "0.9.1";
- 
-   disabled = pythonOlder "3.9";
- 
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "allenporter";
-     repo = "gcal_sync";
-     rev = "refs/tags/${version}";
--    hash = "sha256-7XvwN1sShvmg7Co3FyzPYJFCe961Ly4/854A1po22ds=";
-+    hash = "sha256-VRJukssNZO+55wahqTJZMyHOBt3jdDyvF6FUAQ7Mspw=";
-   };
- 
-   propagatedBuildInputs = [
+Catching up on nearly a year of updates. Supersedes #178249 because I broke Github.
+Changelogs: https://github.com/grafana/tempo/releases
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178254
+base-commit: 23b48c638c3362b7a4fbaddd42296cd78878849c
