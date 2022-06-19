@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsStatic.wayland does not compile
-Date: Sat, 28 May 2022 06:40:27 +0000
-Message-ID: <103193.closed.1653720027@nixpkgs.nixlore.dev>
-In-Reply-To: <103193@nixpkgs.nixlore.dev>
-References: <103193@nixpkgs.nixlore.dev>
+Subject: Re: jellyfin: update breaking ffmpeg transcoding
+Date: Sun, 19 Jun 2022 21:47:20 +0000
+Message-ID: <103218.c1159816028@nixpkgs.nixlore.dev>
+In-Reply-To: <103218@nixpkgs.nixlore.dev>
+References: <103218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103193
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103218#issuecomment-1159816028
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This should be fixed in Jellyfin 10.8.0. See https://github.com/NixOS/nixpkgs/issues/178123#issuecomment-1159814884.
