@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hpccm: init at 22.5.0
-Date: Sun, 19 Jun 2022 09:26:30 +0000
-Message-ID: <177669.c1159666998@nixpkgs.nixlore.dev>
-In-Reply-To: <177669@nixpkgs.nixlore.dev>
-References: <177669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pokete: init at 0.7.2
+Date: Sun, 19 Jun 2022 09:30:26 +0000
+Message-ID: <177894.rc901076101@nixpkgs.nixlore.dev>
+In-Reply-To: <177894.rc901009278@nixpkgs.nixlore.dev>
+References: <177894@nixpkgs.nixlore.dev> <177894.rc901009278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177669#issuecomment-1159666998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177894#discussion_r901076101
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does not support arm:
+> diff --git a/pkgs/games/pokete/default.nix b/pkgs/games/pokete/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "A terminal based Pokemon like game";
+> +    homepage = "https://lxgr-linux.github.io/pokete";
+> +    license = licenses.gpl3Only;
+> +    maintainers = with maintainers; [ fgaz ];
+> +    platforms = platforms.all;
 
-```
-        if hpccm.config.g_cpu_arch == cpu_arch.PPC64LE:
-            self.__arch_directory = 'linuxpower'
-            self.__arch_pkg = 'openpower'
-        elif hpccm.config.g_cpu_arch == cpu_arch.X86_64:
-            self.__arch_directory = 'linux86-64'
-            self.__arch_pkg = 'x64'
-        else: # pragma: no cover
->           raise RuntimeError('Unknown CPU architecture')
-E           RuntimeError: Unknown CPU architectu
-```
+Yeah, you're right
