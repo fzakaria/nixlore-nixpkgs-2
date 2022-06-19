@@ -1,39 +1,110 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mongodb-tools: use buildGoModule
-Date: Sun, 19 Jun 2022 03:38:36 +0000
-Message-ID: <178199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mongodb-tools: use buildGoModule
+Date: Sun, 19 Jun 2022 03:38:37 +0000
+Message-ID: <178199.patch.fe5051474134@nixpkgs.nixlore.dev>
+In-Reply-To: <178199@nixpkgs.nixlore.dev>
+References: <178199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178199/commits/fe50514741341007e4f0f2a6699463f95e4284e3
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178199
-base-commit: a19f2c688bcd06d89bdc8848918eaff0e0991aa4
+ pkgs/tools/misc/mongodb-tools/default.nix | 66 ++++++++++-------------
+ 1 file changed, 29 insertions(+), 37 deletions(-)
+
+diff --git a/pkgs/tools/misc/mongodb-tools/default.nix b/pkgs/tools/misc/mongodb-tools/default.nix
+index 4ede64b83aa1..45e9a08a356f 100644
+--- a/pkgs/tools/misc/mongodb-tools/default.nix
++++ b/pkgs/tools/misc/mongodb-tools/default.nix
+@@ -1,58 +1,50 @@
+-{ lib
+-, buildGoPackage
+-, fetchFromGitHub
+-, openssl
+-, pkg-config
+-, libpcap
+-}:
+-
+-let
+-  tools = [
+-    "bsondump"
+-    "mongoimport"
+-    "mongoexport"
+-    "mongodump"
+-    "mongorestore"
+-    "mongostat"
+-    "mongofiles"
+-    "mongotop"
+-  ];
+-  version = "100.5.3";
++{ lib, buildGoModule, fetchFromGitHub, openssl, pkg-config, libpcap }:
+ 
+-in buildGoPackage {
++buildGoModule rec {
+   pname = "mongo-tools";
+-  inherit version;
+-
+-  goPackagePath = "github.com/mongodb/mongo-tools";
+-  subPackages = tools;
++  version = "100.5.3";
+ 
+   src = fetchFromGitHub {
+-    rev = version;
+     owner = "mongodb";
+     repo = "mongo-tools";
++    rev = version;
+     sha256 = "sha256-8RkpBCFVxKVsu4h2z+rhlwvYfbSDHZUg8erO4+2GRbw=";
+   };
+ 
++  vendorSha256 = null;
++
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl libpcap ];
+ 
+   # Mongodb incorrectly names all of their binaries main
+   # Let's work around this with our own installer
+-  buildPhase = ''
+-    # move vendored codes so nixpkgs go builder could find it
+-    runHook preBuild
+-
+-    ${lib.concatMapStrings (t: ''
+-      go build -o "$out/bin/${t}" -tags ssl -ldflags "-s -w" $goPackagePath/${t}/main
+-    '') tools}
+-
+-    runHook postBuild
+-  '';
++  buildPhase =
++    let
++      tools = [
++        "bsondump"
++        "mongodump"
++        "mongoexport"
++        "mongofiles"
++        "mongoimport"
++        "mongorestore"
++        "mongostat"
++        "mongotop"
++      ]; in
++    ''
++      # move vendored codes so nixpkgs go builder could find it
++      runHook preBuild
++
++      ${lib.concatMapStrings (t: ''
++        go build -o "$out/bin/${t}" -tags ssl -ldflags "-s -w" ./${t}/main
++      '') tools}
++
++      runHook postBuild
++    '';
+ 
+   meta = {
+     homepage = "https://github.com/mongodb/mongo-tools";
+     description = "Tools for the MongoDB";
+-    maintainers = with lib.maintainers; [ bryanasdev000 ];
+     license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ bryanasdev000 ];
+   };
+ }
