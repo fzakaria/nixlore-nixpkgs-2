@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.ibm-cloud-sdk-core: 3.15.1 -> 3.15.3
-Date: Sun, 19 Jun 2022 19:28:58 +0000
-Message-ID: <178264.merged.1655666938@nixpkgs.nixlore.dev>
-In-Reply-To: <178264@nixpkgs.nixlore.dev>
-References: <178264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] tor: 0.4.7.7 -> 0.4.7.8
+Date: Sun, 19 Jun 2022 19:34:53 +0000
+Message-ID: <178268.merged.1655667293@nixpkgs.nixlore.dev>
+In-Reply-To: <178268@nixpkgs.nixlore.dev>
+References: <178268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178264
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178268
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1464fb45f72cfda34b7227b807e4aae10f941df2.
+Merged into release-22.05 as e7902110a0e3b99101a3b4894d8dd721a4fd17d6.
