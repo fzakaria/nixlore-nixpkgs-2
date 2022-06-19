@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pydeconz: 92 -> 93
-Date: Sun, 19 Jun 2022 13:57:47 +0000
-Message-ID: <178248.patch.3b6ddc0d64e9@nixpkgs.nixlore.dev>
-In-Reply-To: <178248@nixpkgs.nixlore.dev>
-References: <178248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkCoqDerivation: do not set DESTDIR
+Date: Sun, 19 Jun 2022 13:59:48 +0000
+Message-ID: <178131.c1159734141@nixpkgs.nixlore.dev>
+In-Reply-To: <178131@nixpkgs.nixlore.dev>
+References: <178131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178248/commits/3b6ddc0d64e9782cc0e0b5979cda6d12571b120d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178131#issuecomment-1159734141
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydeconz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+>There is no reason to mess with DESTDIR…
 
-diff --git a/pkgs/development/python-modules/pydeconz/default.nix b/pkgs/development/python-modules/pydeconz/default.nix
-index 965b4ecf6202..02c3be075dd0 100644
---- a/pkgs/development/python-modules/pydeconz/default.nix
-+++ b/pkgs/development/python-modules/pydeconz/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "pydeconz";
--  version = "92";
-+  version = "93";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.9";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "Kane610";
-     repo = "deconz";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-qA7AgiiRBq1ekBcQDC8LlLnZLthA0QFZpxNUZdrMMIA=";
-+    hash = "sha256-2p1XjsjM5mNmYAI7JgDApn7tXabLVaZ9YguTufWViz8=";
-   };
- 
-   propagatedBuildInputs = [
+I'm pretty sure that there was a reason. And IIUC this was the conclusion of @CohenCyril's interactions with @gares on the proper way to set up where to install Coq libraries.
+
+This is a question that has been going on for years in nixpkgs with PRs going back and forth, from COQLIB to COQMF_COQLIB to DESTDIR, and back, and I still have no idea what is the proper Coq support for the type of installation method that Nix requires. But clearly, there is a lack of documentation and insufficient communication between all the actors involved.
