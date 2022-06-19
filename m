@@ -1,13 +1,13 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/pipewire: fix wireplumber with system-wide
-Date: Sun, 19 Jun 2022 10:52:40 +0000
-Message-ID: <178195.rc901085969@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jun 2022 10:55:32 +0000
+Message-ID: <178195.rc901086313@nixpkgs.nixlore.dev>
 In-Reply-To: <178195.rc901063751@nixpkgs.nixlore.dev>
 References: <178195@nixpkgs.nixlore.dev> <178195.rc901063751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178195#discussion_r901085969
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178195#discussion_r901086313
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -     text = ''
 > +      text = ''
 
-seems intentional and correct
+Indeed. Apparently this just looked weird in my browser. I've just checked it locally.
