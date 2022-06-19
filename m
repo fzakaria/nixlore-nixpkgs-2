@@ -1,45 +1,125 @@
-From: "Sciencentistguy" <Sciencentistguy@users.noreply.github.com>
+From: "Jamie Quigley" <jamie@quigley.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: move all cargo subcommands to pkgs/development/tools/rust/
-Date: Sun, 19 Jun 2022 16:47:22 +0000
-Message-ID: <178261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: move all cargo subcommands to `pkgs/development/tools/rust/`
+Date: Sun, 19 Jun 2022 16:47:23 +0000
+Message-ID: <178261.patch.6f7502f32508@nixpkgs.nixlore.dev>
+In-Reply-To: <178261@nixpkgs.nixlore.dev>
+References: <178261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178261/commits/6f7502f325084646dbc9b04fb7e2fd9cace7b25b
 X-GitHub-Login: Sciencentistguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Cargo subcommands (rust programs of the form `cargo-*`) were previously located in all of:
- - `pkgs/development/tools/`
- - `pkgs/tools/package-management/`
- - `pkgs/development/tools/rust`
-
-These should all be in the same place; I chose `pkgs/development/tools/rust` as the majority of them were already there, and (imo) makes the most sense as a location.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178261
-base-commit: e989490deecfa0319cb49953e81e69c19b9a9df2
+ .../tools/cargo-flamegraph/default.nix        |   40 -
+ pkgs/development/tools/cargo-web/default.nix  |   27 -
+ .../tools/rust/cargo-about/default.nix        |   31 +
+ .../rust/cargo-about/zstd-pkg-config.patch    |   39 +
+ .../tools/rust/cargo-audit/default.nix        |   46 +
+ .../tools/rust/cargo-deb/default.nix          |   49 +
+ .../tools/rust/cargo-deps/default.nix         |   20 +
+ .../tools/rust/cargo-download/Cargo.nix       |  675 +++
+ .../tools/rust/cargo-download/crates-io.nix   | 5289 +++++++++++++++++
+ .../tools/rust/cargo-download/default.nix     |   14 +
+ .../tools/rust/cargo-edit/default.nix         |   41 +
+ .../tools/rust/cargo-flamegraph/default.nix   |   40 +
+ .../tools/rust/cargo-graph/default.nix        |   22 +
+ .../tools/rust/cargo-kcov/default.nix         |   35 +
+ .../tools/rust/cargo-license/default.nix      |   20 +
+ .../tools/rust/cargo-outdated/default.nix     |   38 +
+ .../tools/rust/cargo-release/default.nix      |   27 +
+ .../tools/rust/cargo-update/default.nix       |   49 +
+ .../tools/rust/cargo-web/default.nix          |   27 +
+ .../cargo-about/default.nix                   |   31 -
+ .../cargo-about/zstd-pkg-config.patch         |   39 -
+ .../cargo-audit/default.nix                   |   46 -
+ .../package-management/cargo-deb/default.nix  |   49 -
+ .../package-management/cargo-deps/default.nix |   20 -
+ .../cargo-download/Cargo.nix                  |  675 ---
+ .../cargo-download/crates-io.nix              | 5289 -----------------
+ .../cargo-download/default.nix                |   14 -
+ .../package-management/cargo-edit/default.nix |   41 -
+ .../cargo-graph/default.nix                   |   22 -
+ .../package-management/cargo-kcov/default.nix |   35 -
+ .../cargo-license/default.nix                 |   20 -
+ .../cargo-outdated/default.nix                |   38 -
+ .../cargo-release/default.nix                 |   27 -
+ .../cargo-update/default.nix                  |   49 -
+ pkgs/top-level/all-packages.nix               |   28 +-
+ 35 files changed, 6476 insertions(+), 6476 deletions(-)
+ delete mode 100644 pkgs/development/tools/cargo-flamegraph/default.nix
+ delete mode 100644 pkgs/development/tools/cargo-web/default.nix
+ create mode 100644 pkgs/development/tools/rust/cargo-about/default.nix
+ create mode 100644 pkgs/development/tools/rust/cargo-about/zstd-pkg-config.patch
+ create mode 100644 pkgs/development/tools/rust/cargo-audit/default.nix
+ create mode 100644 pkgs/development/tools/rust/cargo-deb/default.nix
+ create mode 100644 pkgs/development/tools/rust/cargo-deps/default.nix
+ create mode 100644 pkgs/development/tools/rust/cargo-download/Cargo.nix
+ create mode 100644 pkgs/development/tools/rust/cargo-download/crates-io.nix
+ create mode 100644 pkgs/development/tools/rust/cargo-download/default.nix
+ create mode 100644 pkgs/development/tools/rust/cargo-edit/default.nix
+ create mode 100644 pkgs/development/tools/rust/cargo-flamegraph/default.nix
+ create mode 100644 pkgs/development/tools/rust/cargo-graph/default.nix
+ create mode 100644 pkgs/development/tools/rust/cargo-kcov/default.nix
+ create mode 100644 pkgs/development/tools/rust/cargo-license/default.nix
+ create mode 100644 pkgs/development/tools/rust/cargo-outdated/default.nix
+ create mode 100644 pkgs/development/tools/rust/cargo-release/default.nix
+ create mode 100644 pkgs/development/tools/rust/cargo-update/default.nix
+ create mode 100644 pkgs/development/tools/rust/cargo-web/default.nix
+ delete mode 100644 pkgs/tools/package-management/cargo-about/default.nix
+ delete mode 100644 pkgs/tools/package-management/cargo-about/zstd-pkg-config.patch
+ delete mode 100644 pkgs/tools/package-management/cargo-audit/default.nix
+ delete mode 100644 pkgs/tools/package-management/cargo-deb/default.nix
+ delete mode 100644 pkgs/tools/package-management/cargo-deps/default.nix
+ delete mode 100644 pkgs/tools/package-management/cargo-download/Cargo.nix
+ delete mode 100644 pkgs/tools/package-management/cargo-download/crates-io.nix
+ delete mode 100644 pkgs/tools/package-management/cargo-download/default.nix
+ delete mode 100644 pkgs/tools/package-management/cargo-edit/default.nix
+ delete mode 100644 pkgs/tools/package-management/cargo-graph/default.nix
+ delete mode 100644 pkgs/tools/package-management/cargo-kcov/default.nix
+ delete mode 100644 pkgs/tools/package-management/cargo-license/default.nix
+ delete mode 100644 pkgs/tools/package-management/cargo-outdated/default.nix
+ delete mode 100644 pkgs/tools/package-management/cargo-release/default.nix
+ delete mode 100644 pkgs/tools/package-management/cargo-update/default.nix
+
+[nixlore: this patch is 563944 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/tools/cargo-flamegraph/default.nix b/pkgs/development/tools/cargo-flamegraph/default.nix
+diff --git a/pkgs/development/tools/cargo-web/default.nix b/pkgs/development/tools/cargo-web/default.nix
+diff --git a/pkgs/development/tools/rust/cargo-about/default.nix b/pkgs/development/tools/rust/cargo-about/default.nix
+diff --git a/pkgs/development/tools/rust/cargo-about/zstd-pkg-config.patch b/pkgs/development/tools/rust/cargo-about/zstd-pkg-config.patch
+diff --git a/pkgs/development/tools/rust/cargo-audit/default.nix b/pkgs/development/tools/rust/cargo-audit/default.nix
+diff --git a/pkgs/development/tools/rust/cargo-deb/default.nix b/pkgs/development/tools/rust/cargo-deb/default.nix
+diff --git a/pkgs/development/tools/rust/cargo-deps/default.nix b/pkgs/development/tools/rust/cargo-deps/default.nix
+diff --git a/pkgs/development/tools/rust/cargo-download/Cargo.nix b/pkgs/development/tools/rust/cargo-download/Cargo.nix
+diff --git a/pkgs/development/tools/rust/cargo-download/crates-io.nix b/pkgs/development/tools/rust/cargo-download/crates-io.nix
+diff --git a/pkgs/development/tools/rust/cargo-download/default.nix b/pkgs/development/tools/rust/cargo-download/default.nix
+diff --git a/pkgs/development/tools/rust/cargo-edit/default.nix b/pkgs/development/tools/rust/cargo-edit/default.nix
+diff --git a/pkgs/development/tools/rust/cargo-flamegraph/default.nix b/pkgs/development/tools/rust/cargo-flamegraph/default.nix
+diff --git a/pkgs/development/tools/rust/cargo-graph/default.nix b/pkgs/development/tools/rust/cargo-graph/default.nix
+diff --git a/pkgs/development/tools/rust/cargo-kcov/default.nix b/pkgs/development/tools/rust/cargo-kcov/default.nix
+diff --git a/pkgs/development/tools/rust/cargo-license/default.nix b/pkgs/development/tools/rust/cargo-license/default.nix
+diff --git a/pkgs/development/tools/rust/cargo-outdated/default.nix b/pkgs/development/tools/rust/cargo-outdated/default.nix
+diff --git a/pkgs/development/tools/rust/cargo-release/default.nix b/pkgs/development/tools/rust/cargo-release/default.nix
+diff --git a/pkgs/development/tools/rust/cargo-update/default.nix b/pkgs/development/tools/rust/cargo-update/default.nix
+diff --git a/pkgs/development/tools/rust/cargo-web/default.nix b/pkgs/development/tools/rust/cargo-web/default.nix
+diff --git a/pkgs/tools/package-management/cargo-about/default.nix b/pkgs/tools/package-management/cargo-about/default.nix
+diff --git a/pkgs/tools/package-management/cargo-about/zstd-pkg-config.patch b/pkgs/tools/package-management/cargo-about/zstd-pkg-config.patch
+diff --git a/pkgs/tools/package-management/cargo-audit/default.nix b/pkgs/tools/package-management/cargo-audit/default.nix
+diff --git a/pkgs/tools/package-management/cargo-deb/default.nix b/pkgs/tools/package-management/cargo-deb/default.nix
+diff --git a/pkgs/tools/package-management/cargo-deps/default.nix b/pkgs/tools/package-management/cargo-deps/default.nix
+diff --git a/pkgs/tools/package-management/cargo-download/Cargo.nix b/pkgs/tools/package-management/cargo-download/Cargo.nix
+diff --git a/pkgs/tools/package-management/cargo-download/crates-io.nix b/pkgs/tools/package-management/cargo-download/crates-io.nix
+diff --git a/pkgs/tools/package-management/cargo-download/default.nix b/pkgs/tools/package-management/cargo-download/default.nix
+diff --git a/pkgs/tools/package-management/cargo-edit/default.nix b/pkgs/tools/package-management/cargo-edit/default.nix
+diff --git a/pkgs/tools/package-management/cargo-graph/default.nix b/pkgs/tools/package-management/cargo-graph/default.nix
+diff --git a/pkgs/tools/package-management/cargo-kcov/default.nix b/pkgs/tools/package-management/cargo-kcov/default.nix
+diff --git a/pkgs/tools/package-management/cargo-license/default.nix b/pkgs/tools/package-management/cargo-license/default.nix
+diff --git a/pkgs/tools/package-management/cargo-outdated/default.nix b/pkgs/tools/package-management/cargo-outdated/default.nix
+diff --git a/pkgs/tools/package-management/cargo-release/default.nix b/pkgs/tools/package-management/cargo-release/default.nix
+diff --git a/pkgs/tools/package-management/cargo-update/default.nix b/pkgs/tools/package-management/cargo-update/default.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/6f7502f325084646dbc9b04fb7e2fd9cace7b25b.patch
