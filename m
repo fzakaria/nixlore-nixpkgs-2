@@ -1,36 +1,43 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "jmgilman" <jmgilman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wordpress: 5.9.3 -> 6.0
-Date: Sun, 19 Jun 2022 19:18:38 +0000
-Message-ID: <178273.patch.3ac0963cb1fe@nixpkgs.nixlore.dev>
-In-Reply-To: <178273@nixpkgs.nixlore.dev>
-References: <178273@nixpkgs.nixlore.dev>
+Subject: python3.9-treq-22.2.0 fails to build on aarch64-darwin
+Date: Sun, 19 Jun 2022 19:20:42 +0000
+Message-ID: <178274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178273/commits/3ac0963cb1fe5eb0cf245df665f33ceea197d5bb
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178274
+X-GitHub-Login: jmgilman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/wordpress/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build python3.9-treq-22.2.0
 
-diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
-index f1c43bde3ce0..41b42f3762e7 100644
---- a/pkgs/servers/web-apps/wordpress/default.nix
-+++ b/pkgs/servers/web-apps/wordpress/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wordpress";
--  version = "5.9.3";
-+  version = "6.0";
- 
-   src = fetchurl {
-     url = "https://wordpress.org/${pname}-${version}.tar.gz";
--    sha256 = "sha256-cMvqXXLez7Ep9MyObD0BdepkvsaOl5YbbbA3cnilKlY=";
-+    sha256 = "sha256-GIfzIj2wHW2Ijfd+oLO43eTGJDlhprSG0b7hvpMkvwg=";
-   };
- 
-   installPhase = ''
+### Build log
+https://gist.github.com/jmgilman/9988e9fd2c299645c47173db12d4585d
+
+### Additional context
+This error occurred while attempting to build `python3.9-magic-wormhole-mailbox-server-0.4.1`.
+
+### Notify maintainers
+@SuperSandro2000 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 21.2.0, macOS 12.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.7.0`
+ - channels(root): `"nixpkgs"`
+ - channels(josh): `"darwin"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/178274
