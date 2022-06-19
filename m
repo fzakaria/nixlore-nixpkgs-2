@@ -1,38 +1,23 @@
-From: "Pascal Wittmann" <pascal.wittmann@red6-es.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asciidoctorj: 2.4.2 -> 2.5.4
-Date: Sun, 19 Jun 2022 19:16:53 +0000
-Message-ID: <178272.patch.ed05243918a3@nixpkgs.nixlore.dev>
-In-Reply-To: <178272@nixpkgs.nixlore.dev>
-References: <178272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.django-debug-toolbar: 3.2.4 -> 3.4
+Date: Sun, 19 Jun 2022 19:17:40 +0000
+Message-ID: <178240.c1159795566@nixpkgs.nixlore.dev>
+In-Reply-To: <178240@nixpkgs.nixlore.dev>
+References: <178240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178272/commits/ed05243918a36700a98f0c7e1032dfb0ff7cfbea
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178240#issuecomment-1159795566
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also addresses issue  #111896
----
- pkgs/tools/typesetting/asciidoctorj/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 178240` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/typesetting/asciidoctorj/default.nix b/pkgs/tools/typesetting/asciidoctorj/default.nix
-index 6a3b43dc8d18..7482930983c3 100644
---- a/pkgs/tools/typesetting/asciidoctorj/default.nix
-+++ b/pkgs/tools/typesetting/asciidoctorj/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "asciidoctorj";
--  version = "2.4.2";
-+  version = "2.5.4";
- 
-   src = fetchzip {
--    url = "http://dl.bintray.com/asciidoctor/maven/org/asciidoctor/${pname}/${version}/${pname}-${version}-bin.zip";
--    sha256 = "1b4ivyzpg9p3idk48nfvgpz18qlxyycswkaab31j3dp1mniwvjla";
-+    url = "mirror://maven/org/asciidoctor/${pname}/${version}/${pname}-${version}-bin.zip";
-+    sha256 = "DMP47YgGE8qQwS9kcS9lUg+2N7z9T+7joClqrgF055Q=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+  5 packages built:
+
+- netbox
+- python310Packages.django-debug-toolbar
+- python310Packages.django-graphiql-debug-toolbar
+- python39Packages.django-debug-toolbar
+- python39Packages.django-graphiql-debug-toolbar
