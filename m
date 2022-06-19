@@ -1,24 +1,39 @@
-From: "dnr" <dnr@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/generic-extlinux-compatible: don't copy to same fs
-Date: Sun, 19 Jun 2022 21:32:53 +0000
-Message-ID: <178191.rc901159952@nixpkgs.nixlore.dev>
-In-Reply-To: <178191.rc901143418@nixpkgs.nixlore.dev>
-References: <178191@nixpkgs.nixlore.dev> <178191.rc901143418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromiumDev: 104.0.5110.0 -> 104.0.5112.12
+Date: Sun, 19 Jun 2022 21:33:58 +0000
+Message-ID: <178279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178191#discussion_r901159952
-X-GitHub-Login: dnr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178279
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
-> @@ -52,7 +52,13 @@ declare -A filesCopied
->  
->  copyToKernelsDir() {
->      local src=$(readlink -f "$1")
-> -    local dst="$target/nixos/$(cleanName $src)"
-> +    # Don't copy if on same filesystem, just point to the original.
-> +    if [[ $(stat -f -c %i $src) = $(stat -f -c %i $target/nixos) ]]; then
+###### Description of changes
 
-Yeah, I actually had `%D` in my personal version but when I was cleaning up for PR, decided to go with the filesystem id since it seems to have a lot more bits. I'm not sure what the "best" answer is. To be truly accurate, maybe it should just attempt to make a hard-link and then remove it :)
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178279
+base-commit: 4d34139ab5e609bc2bd2dd2b891876d486df19bd
