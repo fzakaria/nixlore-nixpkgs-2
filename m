@@ -1,17 +1,48 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "winny-" <winny-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graalvmXX-ce: add sourcesPath parameter
-Date: Thu, 16 Jun 2022 08:51:22 +0000
-Message-ID: <168908.c1157404171@nixpkgs.nixlore.dev>
-In-Reply-To: <168908@nixpkgs.nixlore.dev>
-References: <168908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hw-probe: init at 1.6.4
+Date: Sun, 19 Jun 2022 02:29:06 +0000
+Message-ID: <168787.c1159603250@nixpkgs.nixlore.dev>
+In-Reply-To: <168787@nixpkgs.nixlore.dev>
+References: <168787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168908#issuecomment-1157404171
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168787#issuecomment-1159603250
+X-GitHub-Login: winny-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @thiagokokada As a followup, putting the same in environment.systemPackages on darwin fails as well. Is there a way I'm missing to bypass the installCheckPhase on darwin via a passed argument, or would that require actually modifying mkGraal itself? (I'm perhaps optimistically assuming it's building fine and just breaking on the check. If there's not a way, I can try adding that as a potential variable to see if that resolves the issue.)
+**EDIT: Added more missing packages.  For some reason `hdparm` results are not appearing yet.**
 
-You could probably do `graalvm17-ce-wasm.overrideAttrs (oldAttrs: { doInstallCheck = false; }` I think to skip the checks.
+Hello, I recently created a PR to also package hw-probe, however, decided to close it after realizing this one exists.
+
+hw-probe is a bit of a prickly package because it looks for several tools that are assumed to be installed and are not explicitly declared as dependencies by the project.  For this reason I suggest testing using a command like the following:
+
+```
+sudo -E env PATH= $(nix-build --pure -A hw-probe)/bin/hw-probe -all -upload
+```
+
+Did a little testing and found most of the perl packages needed:
+
+```
+LWPProtocolHttps
+HTTPMessage
+HTTPDate
+URI
+```
+
+hw-probe also needs the following if ran in a pure environment:
+
+```
+gnutar (omitting this will manifest in a failed tar invocation being silently ignored causing a more confusing error message)
+xz (or gzip)
+iproute2  (or inetutils - either ip or ifconfig is needed)
+coreutils (ls, sort)
+gnugrep (grep)
+kmod (lsmod)
+```
+
+Here's the branch comparison (diff) from this PR branch that includes the above changes: https://github.com/rehno-lindeque/nixpkgs/compare/hw-probe-1.6.4...winny-:hw-probeIsolatedBuildFixup
+
+
+Example probe using the above pure nix build incantation: https://linux-hardware.org/?probe=5f385cfbee
