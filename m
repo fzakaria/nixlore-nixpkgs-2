@@ -1,15 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-modules/sip: do not generate manylinux wheels on powerpc64le
-Date: Sun, 19 Jun 2022 05:53:13 +0000
-Message-ID: <168115.closed.1655617993@nixpkgs.nixlore.dev>
-In-Reply-To: <168115@nixpkgs.nixlore.dev>
-References: <168115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.compiler.ghc865Binary: add powerpc64le bootstrap
+Date: Sun, 19 Jun 2022 05:56:02 +0000
+Message-ID: <168213.c1159623415@nixpkgs.nixlore.dev>
+In-Reply-To: <168213@nixpkgs.nixlore.dev>
+References: <168213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168213#issuecomment-1159623415
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg eval
