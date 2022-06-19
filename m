@@ -1,43 +1,21 @@
-From: "jmgilman" <jmgilman@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3.9-treq-22.2.0 fails to build on aarch64-darwin
-Date: Sun, 19 Jun 2022 19:20:42 +0000
-Message-ID: <178274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.httpagentparser: 1.9.2 -> 1.9.3
+Date: Sun, 19 Jun 2022 19:24:07 +0000
+Message-ID: <178218.c1159796508@nixpkgs.nixlore.dev>
+In-Reply-To: <178218@nixpkgs.nixlore.dev>
+References: <178218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178274
-X-GitHub-Login: jmgilman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178218#issuecomment-1159796508
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. build python3.9-treq-22.2.0
+Result of `nixpkgs-review pr 178218` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Build log
-https://gist.github.com/jmgilman/9988e9fd2c299645c47173db12d4585d
+  3 packages built:
 
-### Additional context
-This error occurred while attempting to build `python3.9-magic-wormhole-mailbox-server-0.4.1`.
-
-### Notify maintainers
-@SuperSandro2000 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 21.2.0, macOS 12.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.7.0`
- - channels(root): `"nixpkgs"`
- - channels(josh): `"darwin"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/178274
+- pgadmin4
+- python310Packages.httpagentparser
+- python39Packages.httpagentparser
