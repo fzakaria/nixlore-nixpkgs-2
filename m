@@ -1,47 +1,42 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] archivebox: mark insecure
-Date: Sun, 19 Jun 2022 12:06:01 +0000
-Message-ID: <178232.patch.acf666619117@nixpkgs.nixlore.dev>
-In-Reply-To: <178232@nixpkgs.nixlore.dev>
-References: <178232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boost: use jfrog mirror instead of bintray
+Date: Sun, 19 Jun 2022 12:12:33 +0000
+Message-ID: <178233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178232/commits/acf666619117cebcb3c6fdfe114842d8e6610d1b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178233
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Django 3.1 has reached the end of extended support and all
-vulnerabilities listed on [1] as affecting Django 3.2 should be assumed
-to also affect Django 3.1.
 
-[1]: https://www.djangoproject.com/weblog/2022/apr/11/security-releases/
+###### Description of changes
 
-(cherry picked from commit 067314d87fef67f713a06b64042da4e7442c851f)
+See https://www.boost.org/users/news/boost_has_moved_downloads_to_jfr.html and https://github.com/NixOS/nixpkgs/issues/111896 for more info
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/misc/archivebox/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/pkgs/applications/misc/archivebox/default.nix b/pkgs/applications/misc/archivebox/default.nix
-index a59b3b8ef44c..2d0990bab434 100644
---- a/pkgs/applications/misc/archivebox/default.nix
-+++ b/pkgs/applications/misc/archivebox/default.nix
-@@ -11,6 +11,17 @@ let
-           inherit version;
-           sha256 = "72a4a5a136a214c39cf016ccdd6b69e2aa08c7479c66d93f3a9b5e4bb9d8a347";
-         };
-+        meta = old.meta // {
-+          knownVulnerabilities = [
-+            "CVE-2021-45115"
-+            "CVE-2021-45116"
-+            "CVE-2021-45452"
-+            "CVE-2022-23833"
-+            "CVE-2022-22818"
-+            "CVE-2022-28347"
-+            "CVE-2022-28346"
-+          ];
-+        };
-       });
-     };
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/178233
+base-commit: 849bf88af107eeb0135433fa6f577e6f4efe36a2
