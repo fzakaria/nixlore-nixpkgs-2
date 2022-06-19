@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] godot3: refactor, rename from godot, and add mono builds
-Date: Sun, 19 Jun 2022 21:01:08 +0000
-Message-ID: <177578.rc901156978@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jun 2022 21:01:26 +0000
+Message-ID: <177578.rc901157024@nixpkgs.nixlore.dev>
 In-Reply-To: <177578.r1011566964@nixpkgs.nixlore.dev>
 References: <177578@nixpkgs.nixlore.dev> <177578.r1011566964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177578#discussion_r901156978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177578#discussion_r901157024
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/godot/default.nix b/pkgs/development/tools/godot/default.nix
 > @@ -65,39 +83,76 @@ stdenv.mkDerivation rec {
 > [...]
+> +  '';
 > +
-> +  installBinStep = ''
-> +    runHook preInstallBin
+> +  installManStep = ''
+> +    runHook preInstallMan
 > +
-> +    bin="$out"/"$binInstallPath"
-> +    mkdir -p "$bin"
-> +    cp -R bin/. "$bin"
-> +    mv "$bin"/$builtGodotBinNamePattern "$bin/$installedGodotBinName"
+> +    godotman="$man"/share/man/man6
+> +    mkdir -p "$godotman"
+> +    cp misc/dist/linux/godot.6 "$godotman"
 
-This is defined in nix. We should use the nix variables.
+Please use installManPage
