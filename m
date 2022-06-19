@@ -1,23 +1,48 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wireless: replace environmentFile with environmentFiles
-Date: Sun, 19 Jun 2022 22:37:31 +0000
-Message-ID: <178202.c1159822933@nixpkgs.nixlore.dev>
-In-Reply-To: <178202@nixpkgs.nixlore.dev>
-References: <178202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpeg-full: add NVDEC support
+Date: Sun, 19 Jun 2022 22:42:16 +0000
+Message-ID: <178283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178202#issuecomment-1159822933
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178283
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Perhaps we could add a feature to merge multiple password files into one to pass to ext_password_backend.
-> 
-> It's shouldn't be too hard to write a patch for this: the code is strangely simple. It's just a matter of extending the `ext_password_file_data->path` to an array and iterating over the paths when looking for the password.
+###### Description of changes
 
-I meant implementing the merge in the NixOS module. Implementing it in wpa_supplicant is a bit more complicated, because I don't think the config format natively supports lists. The existing lists are all ad-hoc using some separator. Multiple files could be passed to the file backend separated with `|` like the test backend, but I think it would be more elegant (but more complicated) to support multiple backend instances.
+Adds NVDEC (aka CUVID) support to `ffmpeg-full`, alongside the existing NVENC support.
 
-For now, I'm just using `ext_password_backend` and implementing the merge in my config, see: https://github.com/lopsided98/nixos-config/blob/master/modules/local/networking/wireless/default.nix. 
+> NVENC and NVDEC are NVIDIA's hardware-accelerated encoding and decoding APIs. They used to be called CUVID.
+> <...>
+> Note that FFmpeg offers both NVDEC and CUVID hwaccels. They differ in how frames are decoded and forwarded in memory.
+> https://trac.ffmpeg.org/wiki/HWAccelIntro#NVDECCUVID
 
-#178282 is required to enable the file backend.
+Tested via Jellyfin and `jellyfin-ffmpeg`, HEVC HDR hardware decoding seems to work.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178283
+base-commit: 31f02117dac480c9c9b1899b1ed9fe879d2d1f17
