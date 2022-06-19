@@ -1,54 +1,15 @@
-From: "David Reiss" <dnr@dnr.im>
+From: "dnr" <dnr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pipewire: fix wireplumber with system-wide
-Date: Sun, 19 Jun 2022 01:42:20 +0000
-Message-ID: <178195.patch.33163bd0ef1a@nixpkgs.nixlore.dev>
-In-Reply-To: <178195@nixpkgs.nixlore.dev>
-References: <178195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerotierone: 1.8.9 -> 1.10.0
+Date: Sun, 19 Jun 2022 02:08:32 +0000
+Message-ID: <178148.c1159600532@nixpkgs.nixlore.dev>
+In-Reply-To: <178148@nixpkgs.nixlore.dev>
+References: <178148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178195/commits/33163bd0ef1a2c3338c9f55471609d8b93f806fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178148#issuecomment-1159600532
 X-GitHub-Login: dnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/desktops/pipewire/wireplumber.nix    | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/desktops/pipewire/wireplumber.nix b/nixos/modules/services/desktops/pipewire/wireplumber.nix
-index 1dbdd842c4a1..439a3ae68daa 100644
---- a/nixos/modules/services/desktops/pipewire/wireplumber.nix
-+++ b/nixos/modules/services/desktops/pipewire/wireplumber.nix
-@@ -37,11 +37,19 @@ in
-     environment.systemPackages = [ cfg.package ];
- 
-     environment.etc."wireplumber/main.lua.d/80-nixos.lua" = lib.mkIf (!pwUsedForAudio) {
--     text = ''
-+      text = ''
-         -- Pipewire is not used for audio, so prevent it from grabbing audio devices
-         alsa_monitor.enable = function() end
-       '';
-     };
-+    environment.etc."wireplumber/main.lua.d/80-systemwide.lua" = lib.mkIf config.services.pipewire.systemWide {
-+      text = ''
-+        -- When running system-wide, these settings need to be disabled (they
-+        -- use functions that aren't available on the system dbus).
-+        alsa_monitor.properties["alsa.reserve"] = false
-+        default_access.properties["enable-flatpak-portal"] = false
-+      '';
-+    };
- 
-     systemd.packages = [ cfg.package ];
- 
-@@ -50,5 +58,10 @@ in
- 
-     systemd.services.wireplumber.wantedBy = [ "pipewire.service" ];
-     systemd.user.services.wireplumber.wantedBy = [ "pipewire.service" ];
-+
-+    systemd.services.wireplumber.environment = lib.mkIf config.services.pipewire.systemWide {
-+      # Force wireplumber to use system dbus.
-+      DBUS_SESSION_BUS_ADDRESS = "unix:path=/run/dbus/system_bus_socket";
-+    };
-   };
- }
+I tested this (rebased on 22.05) and it seems to work for me.
