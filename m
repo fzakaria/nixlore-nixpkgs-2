@@ -1,27 +1,15 @@
 From: "miallo" <miallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos:nixos-rebuild: allow switching to a specific generation number
-Date: Mon, 20 Jun 2022 11:45:45 +0000
-Message-ID: <105910.rc901573252@nixpkgs.nixlore.dev>
-In-Reply-To: <105910.rc873193176@nixpkgs.nixlore.dev>
-References: <105910@nixpkgs.nixlore.dev> <105910.rc873193176@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jun 2022 11:47:25 +0000
+Message-ID: <105910.c1160345964@nixpkgs.nixlore.dev>
+In-Reply-To: <105910@nixpkgs.nixlore.dev>
+References: <105910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#discussion_r901573252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#issuecomment-1160345964
 X-GitHub-Login: miallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-> @@ -503,11 +516,85 @@ if [ "$action" = dry-build ]; then
-> [...]
-> +        if [ -z $json ]; then
-> +            echo "$generation_number,$build_date,$nixos_version,$kernel_version,$configurationRevision$current_generation_tag"
-> +        else
-> +            # Escape userdefined strings
-> +            nixos_version="$(jq -aR <<< "$nixos_version")"
-> +            kernel_version="$(jq -aR <<< "$kernel_version")"
-> +            configurationRevision="$(jq -aR <<< "$configurationRevision")"
-> +            echo "{ \"generation\": $generation_number, \"date\": $build_date, \"nixosVersion\": $nixos_version, \"kernelVersion\": $kernel_version, \"configurationRevision\": $configurationRevision, \"current\": $current_generation_tag}"
-
-I now put it in separate lines joined with backticks - what do you think about that?
+@SuperSandro2000 and @Mic92 Should I squash the commits into the three separate topics aka `nixos-version`, `list-generations` and 'switch --generation` or do you want to review them as they are?
