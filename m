@@ -1,27 +1,18 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deadbeefPlugins.musical-spectrum: init at unstable-2020-07-01
-Date: Mon, 20 Jun 2022 11:27:56 +0000
-Message-ID: <178292.rc901559283@nixpkgs.nixlore.dev>
-In-Reply-To: <178292.patch.13ba5dda40aa@nixpkgs.nixlore.dev>
-References: <178292@nixpkgs.nixlore.dev> <178292.patch.13ba5dda40aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xanmod-kernels: add TT variant as dev
+Date: Mon, 20 Jun 2022 11:29:03 +0000
+Message-ID: <178165.r1012123152@nixpkgs.nixlore.dev>
+In-Reply-To: <178165@nixpkgs.nixlore.dev>
+References: <178165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178292#discussion_r901559283
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178165#pullrequestreview-1012123152
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/deadbeef/plugins/musical-spectrum.nix b/pkgs/applications/audio/deadbeef/plugins/musical-spectrum.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    description = "Musical spectrum plugin for the DeaDBeeF music player";
-> +    homepage = "https://github.com/cboxdoerfer/ddb_musical_spectrum";
-> +    license = licenses.gpl2;
-> +    platforms = platforms.linux;
-> +    maintainers = [ maintainers.ddelabru ];
-> +  };
-> +
-> +  installPhase = ''
+Changes requested.
 
-When overriding `installPhase`, you should also provide `runHook preInstall` and `runHook postInstall`. Though, in this case, it is better to rely on the default `installPhase`. See <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md> for more info.
+IMO `dev` is ambiguous and sounds like a general development branch from which the regular xanmod kernels are later spun off of.   
+If the name changes later, we will simply follow that. Users would have to figure out that the name on the official site `_tt` somehow relates to our `_dev` otherwise.
