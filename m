@@ -1,41 +1,48 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "M. A" <mak@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab-runner: 15.0.0 -> 15.1.0
-Date: Mon, 20 Jun 2022 10:58:54 +0000
-Message-ID: <178317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab-runner: 15.0.0 -> 15.1.0
+Date: Mon, 20 Jun 2022 10:58:55 +0000
+Message-ID: <178317.patch.56f0c6eade0d@nixpkgs.nixlore.dev>
+In-Reply-To: <178317@nixpkgs.nixlore.dev>
+References: <178317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178317/commits/56f0c6eade0deaa1f7fba93ebc85ea11ee9e709b
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
 https://gitlab.com/gitlab-org/gitlab-runner/-/tags/v15.1.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178317
-base-commit: 855b8203bb8181b9f9e70c3345b7528e979cb1d5
+ .../tools/continuous-integration/gitlab-runner/default.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+index 039c54cf9df1..d5e4edb2abfe 100644
+--- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+@@ -1,7 +1,7 @@
+ { lib, buildGoModule, fetchFromGitLab, fetchurl }:
+ 
+ let
+-  version = "15.0.0";
++  version = "15.1.0";
+ in
+ buildGoModule rec {
+   inherit version;
+@@ -14,13 +14,13 @@ buildGoModule rec {
+     "-X ${commonPackagePath}.REVISION=v${version}"
+   ];
+ 
+-  vendorSha256 = "0ag3pmcrxksgikdcvl9rv2s3kn7l0dj41pf2m9dq0g2a1j45nydn";
++  vendorSha256 = "sha256-5MzhDBCsgcACzImnfvetr3Z6SO+fHozChIhvZG0JwBc=";
+ 
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "gitlab-runner";
+     rev = "v${version}";
+-    sha256 = "1s7jqhrwy5wl0db37d3pms499mmy7msx4ch46w5qa25nfbxcr07c";
++    sha256 = "sha256-G6V0l9kzbpl9XEYiiVBYjY7xOHemtOrb1xyB1HjhhTc=";
+   };
+ 
+   patches = [
