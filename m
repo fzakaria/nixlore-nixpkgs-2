@@ -1,15 +1,17 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnucash: Add me as maintainer
-Date: Mon, 20 Jun 2022 16:55:27 +0000
-Message-ID: <178342.merged.1655744127@nixpkgs.nixlore.dev>
-In-Reply-To: <178342@nixpkgs.nixlore.dev>
-References: <178342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grpc-gateway: init at 2.10.3
+Date: Mon, 20 Jun 2022 17:01:05 +0000
+Message-ID: <178250.r1012558062@nixpkgs.nixlore.dev>
+In-Reply-To: <178250@nixpkgs.nixlore.dev>
+References: <178250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178250#pullrequestreview-1012558062
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c954417b48e708f3f564ed6c556572ac2270072.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
