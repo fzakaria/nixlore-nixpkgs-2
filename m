@@ -1,68 +1,41 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnscontrol: 3.16.2 -> 3.17.0
-Date: Mon, 20 Jun 2022 15:07:25 +0000
-Message-ID: <178335.patch.ba1e8de5dad2@nixpkgs.nixlore.dev>
-In-Reply-To: <178335@nixpkgs.nixlore.dev>
-References: <178335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openwebrx: 1.1.0 -> 1.2.0
+Date: Mon, 20 Jun 2022 15:08:15 +0000
+Message-ID: <178336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178335/commits/ba1e8de5dad22a4985e7ff2e88d177c39ba09fbb
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178336
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/dnscontrol/default.nix | 13 ++++++++-----
- pkgs/top-level/all-packages.nix                     |  4 +++-
- 2 files changed, 11 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/dnscontrol/default.nix b/pkgs/applications/networking/dnscontrol/default.nix
-index da2104b649ab..88fe43884f87 100644
---- a/pkgs/applications/networking/dnscontrol/default.nix
-+++ b/pkgs/applications/networking/dnscontrol/default.nix
-@@ -2,21 +2,24 @@
- 
- buildGoModule rec {
-   pname = "dnscontrol";
--  version = "3.16.2";
-+  version = "3.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "StackExchange";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-lzE35PT0QLlZ2jftXpDDvr4S3zD1DOpZVXrGGnzvpc8=";
-+    sha256 = "sha256-eXm2oOHtNnDK4mikge8Ubjkg4b4mG7HMT17nL/CdU88=";
-   };
- 
--  vendorSha256 = "sha256-M+Kzw2ZmKV527rPUJ1codtXWN0/5tmph7GMBTze4C7c=";
--
--  subPackages = [ "." ];
-+  vendorSha256 = "sha256-14SnK5CeMTmt0ZQ+CI14FACcMaNNbBWvAYfbQoJ2K/A=";
- 
-   ldflags = [ "-s" "-w" ];
- 
-+  preCheck = ''
-+    # requires network
-+    rm pkg/spflib/flatten_test.go pkg/spflib/parse_test.go
-+  '';
-+
-   meta = with lib; {
-     description = "Synchronize your DNS to multiple providers from a simple DSL";
-     homepage = "https://stackexchange.github.io/dnscontrol/";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d204681cc223..31631d66c902 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5209,7 +5209,9 @@ with pkgs;
- 
-   dnscrypt-wrapper = callPackage ../tools/networking/dnscrypt-wrapper { };
- 
--  dnscontrol = callPackage ../applications/networking/dnscontrol { };
-+  dnscontrol = callPackage ../applications/networking/dnscontrol {
-+    buildGoModule = buildGo118Module;
-+  };
- 
-   dnsenum = callPackage ../tools/security/dnsenum { };
- 
+I was not able to test this yet.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178336
+base-commit: 6111acd7e64c8ad248f296db9ca778918299d728
