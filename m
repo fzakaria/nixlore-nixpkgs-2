@@ -1,15 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost: use jfrog mirror instead of bintray
-Date: Mon, 20 Jun 2022 17:10:11 +0000
-Message-ID: <178233.c1160677480@nixpkgs.nixlore.dev>
-In-Reply-To: <178233@nixpkgs.nixlore.dev>
-References: <178233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepwave: init at 0.0.11
+Date: Mon, 20 Jun 2022 17:10:52 +0000
+Message-ID: <178145.r1012570296@nixpkgs.nixlore.dev>
+In-Reply-To: <178145@nixpkgs.nixlore.dev>
+References: <178145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178233#issuecomment-1160677480
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178145#pullrequestreview-1012570296
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #178346 for `release-22.05`.
+Approved.
+
+Other than the one comment looks ok. Didn't test.
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
