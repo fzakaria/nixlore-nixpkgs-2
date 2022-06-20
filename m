@@ -1,27 +1,17 @@
-From: "Rotaerk" <Rotaerk@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] godot3: refactor, rename from godot, and add mono builds
-Date: Mon, 20 Jun 2022 19:27:03 +0000
-Message-ID: <177578.rc901954559@nixpkgs.nixlore.dev>
-In-Reply-To: <177578.rc901158704@nixpkgs.nixlore.dev>
-References: <177578@nixpkgs.nixlore.dev> <177578.rc901158704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hydra_unstable: 2022-05-03 -> 2022-06-16
+Date: Mon, 20 Jun 2022 19:50:35 +0000
+Message-ID: <177884.c1160795340@nixpkgs.nixlore.dev>
+In-Reply-To: <177884@nixpkgs.nixlore.dev>
+References: <177884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177578#discussion_r901954559
-X-GitHub-Login: Rotaerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177884#issuecomment-1160795340
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/godot/mono/make-deps.nix b/pkgs/development/tools/godot/mono/make-deps.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +      cd source
-> +
-> +      patchPhase
-> +      eval "$configurePhase"
-> +      eval "$buildPhase"
-> +
-> +      nuget-to-nix buildhome/.nuget/packages > "$outdir"/deps.nix
-> +    popd
+Trying to rebuild my system with this, but I keep getting this failure during the hydra tests: `Failure executing hydra-init.`
 
-Also, the reason I wrote the script as something that runs inside a nix-shell is so that it can use the unpack, configure, and build phases from the derivation.  This avoids the need to have a bash script that duplicates all the details of these steps.  It basically means we get a bash script that says "run these phases of this derivation in a non-sandboxed context, so that the build phase can access the internet".
+Edit: oh, that seems related to timeouts as well. My system is quite busy building other things so I might try again later.
