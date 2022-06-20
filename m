@@ -1,25 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Woodpecker CI server, runner, and CLI
-Date: Mon, 20 Jun 2022 14:13:07 +0000
-Message-ID: <178332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking: fix v4+v6 default gateways with networkd
+Date: Mon, 20 Jun 2022 14:17:41 +0000
+Message-ID: <178110.merged.1655734661@nixpkgs.nixlore.dev>
+In-Reply-To: <178110@nixpkgs.nixlore.dev>
+References: <178110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178332
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178110
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-[Woodpecker CI](https://woodpecker-ci.org) is a simple CI engine, [forked from Drone CI after their license change](https://woodpecker-ci.org/faq#why-is-woodpecker-a-fork-of-drone-version-08)
-
-**Metadata**
-
-* homepage URL: https://woodpecker-ci.org/
-* source URL: https://github.com/woodpecker-ci/woodpecker
-* license: apache 2.0
-* platforms: all (since it's written in Go), but the docker backend is linux-specific
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/178332
+Merged into master as 9e109ffdb566cd5f509b5e52ef89fe74af1dd96c.
