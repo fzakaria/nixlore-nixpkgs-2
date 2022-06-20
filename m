@@ -1,67 +1,41 @@
-From: "Michael Auchter" <a@phire.org>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dterm: init at 0.5
-Date: Mon, 20 Jun 2022 20:17:48 +0000
-Message-ID: <178361.patch.263ff104e5f1@nixpkgs.nixlore.dev>
-In-Reply-To: <178361@nixpkgs.nixlore.dev>
-References: <178361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnonograms: 2.0.0 -> 2.1.2
+Date: Mon, 20 Jun 2022 20:19:26 +0000
+Message-ID: <178362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178361/commits/263ff104e5f185774436b577f1b12b29d59666f5
-X-GitHub-Login: auchter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178362
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add dterm, a simple terminal emulator.
----
- pkgs/tools/misc/dterm/default.nix | 27 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/tools/misc/dterm/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/dterm/default.nix b/pkgs/tools/misc/dterm/default.nix
-new file mode 100644
-index 000000000000..48665751aeb3
---- /dev/null
-+++ b/pkgs/tools/misc/dterm/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, stdenv, fetchurl, readline }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "dterm";
-+  version = "0.5";
-+
-+  src = fetchurl {
-+    url = "http://www.knossos.net.nz/downloads/dterm-${version}.tgz";
-+    sha256 = "94533be79f1eec965e59886d5f00a35cb675c5db1d89419f253bb72f140abddb";
-+  };
-+
-+  buildInputs = [ readline ];
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace 'gcc' '${stdenv.cc.targetPrefix}cc'
-+  '';
-+  preInstall = "mkdir -p $out/bin";
-+  installFlags = [ "BIN=$(out)/bin/" ];
-+
-+  meta = with lib; {
-+    homepage = "http://www.knossos.net.nz/resources/free-software/dterm/";
-+    description = "A simple terminal program";
-+    license = licenses.gpl2Only;
-+    maintainers = with maintainers; [ auchter ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4574cbb72eac..47dbc24c3727 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1145,6 +1145,8 @@ with pkgs;
- 
-   cope = callPackage ../tools/misc/cope { };
- 
-+  dterm = callPackage ../tools/misc/dterm { };
-+
-   ejson2env = callPackage ../tools/admin/ejson2env { };
- 
-   davinci-resolve = callPackage ../applications/video/davinci-resolve { };
+https://github.com/jeremypw/gnonograms/releases/tag/v2.1.2
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178362
+base-commit: 0afc3c233b0f753a4022eccdb4e19609077e3b4b
