@@ -1,25 +1,19 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-mpv-shim: 2.1.0 -> 2.2.0
-Date: Mon, 20 Jun 2022 06:41:03 +0000
-Message-ID: <178297.r1011758878@nixpkgs.nixlore.dev>
-In-Reply-To: <178297@nixpkgs.nixlore.dev>
-References: <178297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pglast: 3.11 -> 3.12
+Date: Mon, 20 Jun 2022 06:43:06 +0000
+Message-ID: <178294.r1011760708@nixpkgs.nixlore.dev>
+In-Reply-To: <178294@nixpkgs.nixlore.dev>
+References: <178294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178297#pullrequestreview-1011758878
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178294#pullrequestreview-1011760708
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM. Builds and works fine.
+Change looks good to me.
 
-Result of `nixpkgs-review pr 178297` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- jellyfin-mpv-shim
-
-Reviewed-by: jojosch <jojosch@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
