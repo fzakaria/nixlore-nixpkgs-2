@@ -1,41 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] android tools: fix meta license
-Date: Mon, 20 Jun 2022 09:30:40 +0000
-Message-ID: <178311.patch.2d1147930bc4@nixpkgs.nixlore.dev>
-In-Reply-To: <178311@nixpkgs.nixlore.dev>
-References: <178311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/generic-extlinux-compatible: don't copy to same fs
+Date: Mon, 20 Jun 2022 09:32:53 +0000
+Message-ID: <178191.rc901456296@nixpkgs.nixlore.dev>
+In-Reply-To: <178191.patch.87763f281409@nixpkgs.nixlore.dev>
+References: <178191@nixpkgs.nixlore.dev> <178191.patch.87763f281409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178311/commits/2d1147930bc4d72b752890f21c9b71ca70d3fe5a
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178191#discussion_r901456296
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/mobile/androidenv/tools/25.nix | 2 +-
- pkgs/development/mobile/androidenv/tools/26.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
+> @@ -37,7 +37,9 @@ done
+>  
+>  [ "$timeout" = "" -o "$default" = "" ] && usage
+>  
+> -mkdir -p $target/nixos
+> +if [[ -n "@copyKernels@" ]]; then
 
-diff --git a/pkgs/development/mobile/androidenv/tools/25.nix b/pkgs/development/mobile/androidenv/tools/25.nix
-index 7489569d5071..5ce21a2fee3e 100644
---- a/pkgs/development/mobile/androidenv/tools/25.nix
-+++ b/pkgs/development/mobile/androidenv/tools/25.nix
-@@ -58,5 +58,5 @@ deployAndroidPackage {
-     ${postInstall}
-   '';
- 
--  meta.licenses = lib.licenses.unfree;
-+  meta.license = lib.licenses.unfree;
- }
-diff --git a/pkgs/development/mobile/androidenv/tools/26.nix b/pkgs/development/mobile/androidenv/tools/26.nix
-index 7a8f4cd660f1..361e02661f37 100644
---- a/pkgs/development/mobile/androidenv/tools/26.nix
-+++ b/pkgs/development/mobile/androidenv/tools/26.nix
-@@ -40,5 +40,5 @@ deployAndroidPackage {
-     ${postInstall}
-   '';
- 
--  meta.licenses = lib.licenses.unfree;
-+  meta.license = lib.licenses.unfree;
- }
+Are you sure `copyKernels = true` causes `@copyKernels` to be empty and `copyKernels = false` causes it to be empty?
+
+Pretty sure the boolean value is passed as string, so your check does not make sense to me.
+See
+https://github.com/NixOS/nixpkgs/blob/5823018b1b27b9675a51a84a7fc9cdd44327fa3e/nixos/modules/system/boot/loader/grub/install-grub.pl#L71
