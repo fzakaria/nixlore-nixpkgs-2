@@ -1,17 +1,17 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coreutils: use SRI hash format, reformat the package, minor buildInputs changes
-Date: Mon, 20 Jun 2022 06:33:54 +0000
-Message-ID: <177349.c1160031726@nixpkgs.nixlore.dev>
-In-Reply-To: <177349@nixpkgs.nixlore.dev>
-References: <177349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colorpanes: init at 3.0.1
+Date: Mon, 20 Jun 2022 12:54:58 +0000
+Message-ID: <177322.c1160413811@nixpkgs.nixlore.dev>
+In-Reply-To: <177322@nixpkgs.nixlore.dev>
+References: <177322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177349#issuecomment-1160031726
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177322#issuecomment-1160413811
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why the self merge? Was there anything urgent about this? If I see you self-merging similar things in the future on packages of magnitude or things quickly again (talking aliases.nix), I'll start asking for issues to retire existing committers. Have you ever merged something that wasn't yours?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Edit: why go through the PR trouble in the first place? Just push directly. You are clearly above this
+https://discourse.nixos.org/t/prs-already-reviewed/2617/529
