@@ -1,15 +1,20 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune_3: 3.2.0 -> 3.3.1
-Date: Mon, 20 Jun 2022 09:40:11 +0000
-Message-ID: <178151.merged.1655718011@nixpkgs.nixlore.dev>
-In-Reply-To: <178151@nixpkgs.nixlore.dev>
-References: <178151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/generic-extlinux-compatible: don't copy to same fs
+Date: Mon, 20 Jun 2022 09:45:36 +0000
+Message-ID: <178191.rc901468757@nixpkgs.nixlore.dev>
+In-Reply-To: <178191.rc901159715@nixpkgs.nixlore.dev>
+References: <178191@nixpkgs.nixlore.dev> <178191.rc901159715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178151
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178191#discussion_r901468757
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d6e2bde556f0ed4b946acb8358aa113a37f0446.
+> diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
+> @@ -1,4 +1,4 @@
+> -#! @bash@/bin/sh -e
+> +#! @bash@/bin/bash -e
+
+`@bash@` is obvious already but I think there can be differences in bash's behaviour if invoked as `sh` instead of `bash`, so yeah, that won't hurt.
