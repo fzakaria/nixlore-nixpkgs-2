@@ -1,21 +1,28 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keybase-gui doesn't start
-Date: Mon, 20 Jun 2022 03:23:11 +0000
-Message-ID: <177872.c1159925323@nixpkgs.nixlore.dev>
-In-Reply-To: <177872@nixpkgs.nixlore.dev>
-References: <177872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] haskellPackages: update stackage and hackage
+Date: Mon, 20 Jun 2022 04:06:30 +0000
+Message-ID: <178022.c1159944063@nixpkgs.nixlore.dev>
+In-Reply-To: <178022@nixpkgs.nixlore.dev>
+References: <178022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177872#issuecomment-1159925323
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178022#issuecomment-1159944063
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW @MichaelAkvo, to confirm some information:
+@sternenseemann 
 
-Are you running on x11 or wayland?
+> The incorrect platforms meta attribute on hfsevents is a bug in hackage2nix which atm uses platform settings from PostProcess.hs
 
-On wayland electron apps have to be run without sandboxing to avoid a known issue on NixOS: `keybase-gui --no-sandbox` would start if it is the case.
+Can you explain this better?  I see `hfsevents` is now showing up in `Evaluation Errors` with a message like
 
-From a terminal you could also check the output of `echo $XDG_SESSION_TYPE` (in my case `wayland`)
+```
+in job ‘haskellPackages.hfsevents.x86_64-linux’:
+error: Failed to evaluate apple-framework-Cocoa: «unsupported»: is not supported on ‘x86_64-linux’
+```
+
+It looks like `hfsevents` just no longer has the `platforms` settings it should?
+
+You're saying this shouldn't block merging `haskell-updates`?  How would I know which of the current evalutation errors are due to things like this, verses actual evaluation errors that need to be fixed?
