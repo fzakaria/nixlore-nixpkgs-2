@@ -1,15 +1,15 @@
-From: "messemar" <messemar@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] incremental builds: add derivation override functions
-Date: Mon, 20 Jun 2022 10:22:28 +0000
-Message-ID: <167670.c1160260491@nixpkgs.nixlore.dev>
-In-Reply-To: <167670@nixpkgs.nixlore.dev>
-References: <167670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pomodoro: init at 0.1.0
+Date: Mon, 20 Jun 2022 12:56:59 +0000
+Message-ID: <167569.c1160415710@nixpkgs.nixlore.dev>
+In-Reply-To: <167569@nixpkgs.nixlore.dev>
+References: <167569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#issuecomment-1160260491
-X-GitHub-Login: messemar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167569#issuecomment-1160415710
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Steps to un-draft: Add a section in the nixpkgs manual.
+Why don't we fork it to version it ourselves?
