@@ -1,53 +1,39 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vtk: switch to vtk_9
-Date: Mon, 20 Jun 2022 21:04:24 +0000
-Message-ID: <178367.patch.32c86e230003@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] csxcad: unstable-2020-02-08 -> unstable-2022-05-18
+Date: Mon, 20 Jun 2022 21:04:25 +0000
+Message-ID: <178367.patch.d0b860e18ad5@nixpkgs.nixlore.dev>
 In-Reply-To: <178367@nixpkgs.nixlore.dev>
 References: <178367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178367/commits/32c86e230003c9f7d98b6c405a247525f7214cd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178367/commits/d0b860e18ad5d09011d45cb52a5cd2e781f8c1e4
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/f3d/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix            | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/science/electronics/csxcad/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/graphics/f3d/default.nix b/pkgs/applications/graphics/f3d/default.nix
-index 9e3374064e6e..f056eb188659 100644
---- a/pkgs/applications/graphics/f3d/default.nix
-+++ b/pkgs/applications/graphics/f3d/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, vtk_9, libX11, libGL, Cocoa, OpenGL }:
-+{ lib, stdenv, fetchFromGitHub, cmake, vtk, libX11, libGL, Cocoa, OpenGL }:
+diff --git a/pkgs/applications/science/electronics/csxcad/default.nix b/pkgs/applications/science/electronics/csxcad/default.nix
+index d9953a785739..f6b0ff93fff5 100644
+--- a/pkgs/applications/science/electronics/csxcad/default.nix
++++ b/pkgs/applications/science/electronics/csxcad/default.nix
+@@ -13,13 +13,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "f3d";
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+   pname = "csxcad";
+-  version = "unstable-2020-02-08";
++  version = "unstable-2022-05-18";
  
-   nativeBuildInputs = [ cmake ];
+   src = fetchFromGitHub {
+     owner = "thliebig";
+     repo = "CSXCAD";
+-    rev = "ef6e40931dbd80e0959f37c8e9614c437bf7e518";
+-    sha256 = "072s765jyzpdq8qqysdy0dld17m6sr9zfcs0ip2zk8c4imxaysnb";
++    rev = "cd9decb4d9cebe3c8bf115e2c0ee73f730f22da1";
++    sha256 = "1604amhvp7dm8ych7gwzxwawqvb9hpjglk5ffd4qm0y3k6r89arn";
+   };
  
--  buildInputs = [ vtk_9 ]
-+  buildInputs = [ vtk ]
-     ++ lib.optionals stdenv.isLinux [ libGL libX11 ]
-     ++ lib.optionals stdenv.isDarwin [ Cocoa OpenGL ];
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 09faa28ac730..22618c9414e8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21136,8 +21136,8 @@ with pkgs;
- 
-   vtk_9_withQt5 = vtk_9.override { enableQt = true; };
- 
--  vtk = vtk_8;
--  vtkWithQt5 = vtk_8_withQt5;
-+  vtk = vtk_9;
-+  vtkWithQt5 = vtk_9_withQt5;
- 
-   vulkan-extension-layer = callPackage ../tools/graphics/vulkan-extension-layer { };
-   vulkan-headers = callPackage ../development/libraries/vulkan-headers { };
+   patches = [./searchPath.patch ];
