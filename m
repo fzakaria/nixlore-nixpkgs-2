@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [DO NOT MERGE] memtest86+: update to 6.0, build EFI executable
-Date: Sat, 18 Jun 2022 08:12:30 +0000
-Message-ID: <167680.closed.1655539950@nixpkgs.nixlore.dev>
-In-Reply-To: <167680@nixpkgs.nixlore.dev>
-References: <167680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pomodoro: init at 0.1.0
+Date: Mon, 20 Jun 2022 10:10:06 +0000
+Message-ID: <167569.c1160247194@nixpkgs.nixlore.dev>
+In-Reply-To: <167569@nixpkgs.nixlore.dev>
+References: <167569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167680
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167569#issuecomment-1160247194
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing this, as there is no response from upstream and I'm not fully happy with this.
