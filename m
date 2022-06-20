@@ -1,78 +1,74 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib.formats.keyValue: init
-Date: Mon, 20 Jun 2022 20:38:30 +0000
-Message-ID: <178365.patch.3ff9245301a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] formats.keyValue: add tests
+Date: Mon, 20 Jun 2022 20:38:31 +0000
+Message-ID: <178365.patch.0d2842a4353f@nixpkgs.nixlore.dev>
 In-Reply-To: <178365@nixpkgs.nixlore.dev>
 References: <178365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178365/commits/3ff9245301a38b3e2cd344e3296e724b9dc95e40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178365/commits/0d2842a4353f55eb2fc79ec7ad6490c1f5a2b88e
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/pkgs-lib/formats.nix | 49 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
+ pkgs/pkgs-lib/tests/formats.nix | 45 +++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
 
-diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-index fc52128a7e99..e67a9b6d2935 100644
---- a/pkgs/pkgs-lib/formats.nix
-+++ b/pkgs/pkgs-lib/formats.nix
-@@ -135,6 +135,55 @@ rec {
- 
+diff --git a/pkgs/pkgs-lib/tests/formats.nix b/pkgs/pkgs-lib/tests/formats.nix
+index dba7f981cbd9..80df247f7b6a 100644
+--- a/pkgs/pkgs-lib/tests/formats.nix
++++ b/pkgs/pkgs-lib/tests/formats.nix
+@@ -147,6 +147,51 @@ in runBuildTests {
+     '';
    };
  
-+  keyValue = {
-+    # Represents lists as duplicate keys
-+    listsAsDuplicateKeys ? false,
-+    # Alternative to listsAsDuplicateKeys, converts list to non-list
-+    # listToValue :: [Atom] -> Atom
-+    listToValue ? null,
-+    ...
-+    }@args:
-+    assert !listsAsDuplicateKeys || listToValue == null;
-+    {
-+
-+    type = with lib.types; let
-+
-+      singleAtom = nullOr (oneOf [
-+        bool
-+        int
-+        float
-+        str
-+      ]) // {
-+        description = "atom (null, bool, int, float or string)";
-+      };
-+
-+      atom =
-+        if listsAsDuplicateKeys then
-+          coercedTo singleAtom lib.singleton (listOf singleAtom) // {
-+            description = singleAtom.description + " or a list of them for duplicate keys";
-+          }
-+        else if listToValue != null then
-+          coercedTo singleAtom lib.singleton (nonEmptyListOf singleAtom) // {
-+            description = singleAtom.description + " or a non-empty list of them";
-+          }
-+        else
-+          singleAtom;
-+
-+    in attrsOf atom;
-+
-+    generate = name: value:
-+      let
-+        transformedValue =
-+          if listToValue != null
-+          then
-+            lib.mapAttrs (key: val:
-+              if lib.isList val then listToValue val else val
-+            ) value
-+          else value;
-+      in pkgs.writeText name (lib.generators.toKeyValue (removeAttrs args ["listToValue"]) transformedValue);
-+
++  testKeyValueAtoms = {
++    drv = evalFormat formats.keyValue {} {
++      bool = true;
++      int = 10;
++      float = 3.141;
++      str = "string";
++    };
++    expected = ''
++      bool=true
++      float=3.141000
++      int=10
++      str=string
++    '';
 +  };
 +
-   gitIni = { listsAsDuplicateKeys ? false, ... }@args: {
- 
-     type = with lib.types; let
++  testKeyValueDuplicateKeys = {
++    drv = evalFormat formats.keyValue { listsAsDuplicateKeys = true; } {
++      bar = [ null true "test" 1.2 10 ];
++      baz = false;
++      qux = "qux";
++    };
++    expected = ''
++      bar=null
++      bar=true
++      bar=test
++      bar=1.200000
++      bar=10
++      baz=false
++      qux=qux
++    '';
++  };
++
++  testKeyValueListToValue = {
++    drv = evalFormat formats.keyValue { listToValue = concatMapStringsSep ", " (generators.mkValueStringDefault {}); } {
++      bar = [ null true "test" 1.2 10 ];
++      baz = false;
++      qux = "qux";
++    };
++    expected = ''
++      bar=null, true, test, 1.200000, 10
++      baz=false
++      qux=qux
++    '';
++  };
++
+   testTomlAtoms = {
+     drv = evalFormat formats.toml {} {
+       false = false;
