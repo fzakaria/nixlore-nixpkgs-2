@@ -1,17 +1,17 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bookletimposer: add new package
-Date: Sun, 19 Jun 2022 21:19:24 +0000
-Message-ID: <176272.r1011568557@nixpkgs.nixlore.dev>
-In-Reply-To: <176272@nixpkgs.nixlore.dev>
-References: <176272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lc3tools: fix build on macOS
+Date: Mon, 20 Jun 2022 03:26:36 +0000
+Message-ID: <176514.r1011651716@nixpkgs.nixlore.dev>
+In-Reply-To: <176514@nixpkgs.nixlore.dev>
+References: <176514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176272#pullrequestreview-1011568557
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176514#pullrequestreview-1011651716
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: felschr <felschr@users.noreply.github.com>
+Reviewed-by: anna328p <anna328p@users.noreply.github.com>
