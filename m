@@ -1,29 +1,22 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] singularity: fix defaultPath and reflect upstream changes
-Date: Mon, 20 Jun 2022 09:03:44 +0000
-Message-ID: <158486.rc901427202@nixpkgs.nixlore.dev>
-In-Reply-To: <158486.rc901013045@nixpkgs.nixlore.dev>
-References: <158486@nixpkgs.nixlore.dev> <158486.rc901013045@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jun 2022 09:38:38 +0000
+Message-ID: <158486.c1160214376@nixpkgs.nixlore.dev>
+In-Reply-To: <158486@nixpkgs.nixlore.dev>
+References: <158486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#discussion_r901427202
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#issuecomment-1160214376
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/singularity/generic.nix b/pkgs/applications/virtualization/singularity/generic.nix
-> @@ -0,0 +1,199 @@
-> [...]
-> +, squashfsTools
-> +  # Configurations
-> +, pname
-> +, version
-> +, src
-> +, projectName # "apptainer" or "singularity"
-> +  # These cannot be correctly override with `overrideAttrs`
-> +, vendorSha256 ? null
+> "$out/bin/run-singularity"?
 
-It currently doesn't work, at least when `{ vendorSha256 = null; }` is specified. See #86349.
+Why, Upstream kept it, so should we I think.
+And I'm not really aware of a use-case to deploy both apptainer and singularity side by side either
 
-The injection here is a workaround of that issue.
+> Could you help test the NixOS module against your Nvidia Singularity image build expression?
+
+On it
