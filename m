@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin: fix arm{,64} compilation
-Date: Mon, 20 Jun 2022 17:15:22 +0000
-Message-ID: <177902.c1160682434@nixpkgs.nixlore.dev>
-In-Reply-To: <177902@nixpkgs.nixlore.dev>
-References: <177902@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_cudatext:_1.165.2_=E2=86=92_1.166.2?=
+Date: Mon, 20 Jun 2022 17:21:21 +0000
+Message-ID: <177734.r1012578149@nixpkgs.nixlore.dev>
+In-Reply-To: <177734@nixpkgs.nixlore.dev>
+References: <177734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177902#issuecomment-1160682434
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177734#pullrequestreview-1012578149
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be really great to have this fixed. I guess this is the best solution until it is fixed upstream somehow.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
