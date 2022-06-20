@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] strace: 5.17 -> 5.18
-Date: Mon, 20 Jun 2022 17:11:32 +0000
-Message-ID: <178228.merged.1655745092@nixpkgs.nixlore.dev>
-In-Reply-To: <178228@nixpkgs.nixlore.dev>
-References: <178228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmd: Fix grep in test after gdb bump
+Date: Mon, 20 Jun 2022 17:12:49 +0000
+Message-ID: <178128.c1160680591@nixpkgs.nixlore.dev>
+In-Reply-To: <178128@nixpkgs.nixlore.dev>
+References: <178128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178228
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178128#issuecomment-1160680591
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as c67f5e4e20e0f6623dfeac672e04bded1cc64965.
+Backport to 22.05: https://github.com/NixOS/nixpkgs/pull/178343
+
+@lionello, I've opened an issue about it upstream because I'm not sure how important supporting various gdb versions is to them: https://issues.dlang.org/show_bug.cgi?id=23198
