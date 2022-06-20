@@ -1,32 +1,43 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsStatic.libunwind: fix build
-Date: Mon, 20 Jun 2022 12:34:16 +0000
-Message-ID: <178321.patch.22f2f52ff691@nixpkgs.nixlore.dev>
-In-Reply-To: <178321@nixpkgs.nixlore.dev>
-References: <178321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] androidenv: Fix emulator
+Date: Mon, 20 Jun 2022 12:36:16 +0000
+Message-ID: <178322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178321/commits/22f2f52ff691bc1c4e791f580bf9ed7972a7079a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178322
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 596af32a582d81bf1731bc68940d914b322de3f8)
----
- pkgs/development/libraries/libunwind/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/libunwind/default.nix b/pkgs/development/libraries/libunwind/default.nix
-index bda9001f913f..89ca036eeed4 100644
---- a/pkgs/development/libraries/libunwind/default.nix
-+++ b/pkgs/development/libraries/libunwind/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
--  postPatch = if stdenv.cc.isClang then ''
-+  postPatch = if (stdenv.cc.isClang || stdenv.hostPlatform.isStatic) then ''
-     substituteInPlace configure.ac --replace "-lgcc_s" ""
-   '' else lib.optionalString stdenv.hostPlatform.isMusl ''
-     substituteInPlace configure.ac --replace "-lgcc_s" "-lgcc_eh"
+Fixes `androidenv.composeAndroidPackages { includeEmulator = true; }`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+CC @jakubgs I believe the bug was introduced in b0663a3dc3263f74a6967b39e975dae281d3d207
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178322
+base-commit: 7ebcc5e08d527ec51884653c53039e1c47f853a4
