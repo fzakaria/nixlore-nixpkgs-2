@@ -1,74 +1,64 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "mstone" <mstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] formats.keyValue: add tests
-Date: Mon, 20 Jun 2022 20:38:31 +0000
-Message-ID: <178365.patch.0d2842a4353f@nixpkgs.nixlore.dev>
-In-Reply-To: <178365@nixpkgs.nixlore.dev>
-References: <178365@nixpkgs.nixlore.dev>
+Subject: darwin stdenv's ld `-no_uuid` linker flag breaks normal symbolication for debugging + profiling
+Date: Mon, 20 Jun 2022 20:50:35 +0000
+Message-ID: <178366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178365/commits/0d2842a4353f55eb2fc79ec7ad6490c1f5a2b88e
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178366
+X-GitHub-Login: mstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/pkgs-lib/tests/formats.nix | 45 +++++++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
+### Describe the bug
 
-diff --git a/pkgs/pkgs-lib/tests/formats.nix b/pkgs/pkgs-lib/tests/formats.nix
-index dba7f981cbd9..80df247f7b6a 100644
---- a/pkgs/pkgs-lib/tests/formats.nix
-+++ b/pkgs/pkgs-lib/tests/formats.nix
-@@ -147,6 +147,51 @@ in runBuildTests {
-     '';
-   };
- 
-+  testKeyValueAtoms = {
-+    drv = evalFormat formats.keyValue {} {
-+      bool = true;
-+      int = 10;
-+      float = 3.141;
-+      str = "string";
-+    };
-+    expected = ''
-+      bool=true
-+      float=3.141000
-+      int=10
-+      str=string
-+    '';
-+  };
-+
-+  testKeyValueDuplicateKeys = {
-+    drv = evalFormat formats.keyValue { listsAsDuplicateKeys = true; } {
-+      bar = [ null true "test" 1.2 10 ];
-+      baz = false;
-+      qux = "qux";
-+    };
-+    expected = ''
-+      bar=null
-+      bar=true
-+      bar=test
-+      bar=1.200000
-+      bar=10
-+      baz=false
-+      qux=qux
-+    '';
-+  };
-+
-+  testKeyValueListToValue = {
-+    drv = evalFormat formats.keyValue { listToValue = concatMapStringsSep ", " (generators.mkValueStringDefault {}); } {
-+      bar = [ null true "test" 1.2 10 ];
-+      baz = false;
-+      qux = "qux";
-+    };
-+    expected = ''
-+      bar=null, true, test, 1.200000, 10
-+      baz=false
-+      qux=qux
-+    '';
-+  };
-+
-   testTomlAtoms = {
-     drv = evalFormat formats.toml {} {
-       false = false;
+#77632 made builds on darwin reproducible (yay!) in part by causing the darwin stdenv’s cc wrapper to set the `-no_uuid` linker flag so as to avoid random uuid build-ids being added to all compiled binaries and libraries.
+
+Unfortunately, while setting this flag was effective for improving reproducibility, I *think* (and will hopefully soon test) that setting it also had the side-effect of breaking symbolication of binaries built with the resulting toolchain, for example, interfering with profiling them with `Instruments` or debugging them with `lldb`.
+
+### Desired resolution
+
+Ideally, I imagine we’d find a way to set UUIDs deterministically, I suppose a little bit like how placeholder hash insertion works.
+
+Failing that, in the shorter term, I'd love for there to be a well-documented way to remove the `-no_uuid` flag so that users who want UUIDs can readily obtain them or, I suppose, to add new UUIDs after the fact?
+
+Anyway, what I've found so far is: in simple situations, overriding via an overlay can help, like so:
+```nix
+...
+      final: prev: rec {
+        bintools = prev.bintools.overrideAttrs (old: {
+          postFixup = builtins.replaceStrings ["-no_uuid"] [""] old.postFixup;
+        });
+        cc = prev.stdenv.cc.overrideAttrs (old: {
+          bintools = bintools;
+        });
+        stdenv = prev.overrideCC prev.stdenv cc;
+        sigtool = stdenv.mkDerivation {
+          inherit name;
+          src = self;
+          nativeBuildInputs = [ pkg-config meson ninja ];
+          buildInputs = [ openssl ];
+          dontStrip = true;
+          separateDebugInfo = true;
+          mesonBuildType = "debug";
+          ninjaFlags = "-v";
+        };
+     ...
+     }
+```
+however, I'm still struggling to make this approach work well with more complex situations, for example, using https://github.com/oxalica/rust-overlay.
+
+(There, trying to use this simple approach runs in to difficulty because it's not clear where and how to override the darwin stdenv: trying to do so alongside a new build isn't quite enough because (at least the way I'm loading it) the rust-overlay captures the wrong stdenv; however, trying to do so via an earlier overlay runs into challenges with the staged structure of the darwin stdenv, such that the `cc = prev.stdenv.cc.overrideAttrs` override can fail because `prev.stdenv.cc` is set to the string `"/dev/null"` in early stages, and hence has no `overrideAttrs` attr itself.)
+
+Note: you can test whether or not built binaries have uuids in a variety of ways, including
+```
+dwarfdump -u <path>
+```
+which exit with success and will print nothing when UUIDs are missing, or by using any of a variety of other DWARF tools, searching for the `LC_UUID` tag.
+
+### Notify maintainers
+
+cc: @thefloweringash @LnL7
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/178366
