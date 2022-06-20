@@ -1,24 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] imagemagick: 7.1.0-37 -> 7.1.0-39
-Date: Mon, 20 Jun 2022 22:10:58 +0000
-Message-ID: <178371.c1160887452@nixpkgs.nixlore.dev>
-In-Reply-To: <178371@nixpkgs.nixlore.dev>
-References: <178371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.05] liblouis: apply patch for CVE-2022-26981
+Date: Mon, 20 Jun 2022 22:11:49 +0000
+Message-ID: <178230.c1160888129@nixpkgs.nixlore.dev>
+In-Reply-To: <178230@nixpkgs.nixlore.dev>
+References: <178230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178371#issuecomment-1160887452
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178230#issuecomment-1160888129
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 178371` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- imagemagick
-- imagemagickBig
-- imagemagick_light
-- perlPackages.ImageMagick
-- python38.pkgs.Wand
-- python39.pkgs.Wand
+Hmmmmmm the commit right after it looks pretty critical too TBH https://github.com/liblouis/liblouis/commit/2e4772befb2b1c37cb4b9d6572945115ee28630a
