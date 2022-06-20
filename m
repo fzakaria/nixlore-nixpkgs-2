@@ -1,27 +1,27 @@
 From: "malbarbo" <malbarbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mozart2: use default jdk and add mozart2WithGui derivation.
-Date: Mon, 20 Jun 2022 11:55:23 +0000
-Message-ID: <176892.rc901581018@nixpkgs.nixlore.dev>
-In-Reply-To: <176892.rc897127072@nixpkgs.nixlore.dev>
-References: <176892@nixpkgs.nixlore.dev> <176892.rc897127072@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jun 2022 11:55:52 +0000
+Message-ID: <176892.rc901581467@nixpkgs.nixlore.dev>
+In-Reply-To: <176892.rc897117942@nixpkgs.nixlore.dev>
+References: <176892@nixpkgs.nixlore.dev> <176892.rc897117942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176892#discussion_r901581018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176892#discussion_r901581467
 X-GitHub-Login: malbarbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -13616,7 +13616,10 @@ with pkgs;
+> diff --git a/pkgs/development/compilers/mozart/unwrapped.nix b/pkgs/development/compilers/mozart/unwrapped.nix
+> @@ -0,0 +1,89 @@
 > [...]
->    mozart2 = callPackage ../development/compilers/mozart {
->      emacs = emacs-nox;
-> -    jre_headless = jre8_headless; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-> +  };
+> +, tcl
+> +, tk
+> +}:
 > +
-> +  mozart2WithGui = callPackage ../development/compilers/mozart {
-> +    installDesktop = true;
->    };
+> +let stdenv = llvmPackages.stdenv;
+> +
+> +in stdenv.mkDerivation rec {
+> +  pname = "mozart2";
 
 Ok.
