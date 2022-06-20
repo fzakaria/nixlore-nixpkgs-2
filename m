@@ -1,10 +1,12 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vtk: unbreak on darwin using VTK_VERSIONED_INSTALL
-Date: Mon, 20 Jun 2022 02:04:21 +0000
-Message-ID: <178291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vtk_9: unbreak on darwin using VTK_VERSIONED_INSTALL
+Date: Mon, 20 Jun 2022 02:04:22 +0000
+Message-ID: <178291.patch.59d4abf424c3@nixpkgs.nixlore.dev>
+In-Reply-To: <178291@nixpkgs.nixlore.dev>
+References: <178291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178291/commits/59d4abf424c3e3512c2b39ed12449ee33a172d70
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,31 +18,44 @@ list too long".
 Reverts: 16a1b346 ('vtk: create versionless symlinks in /lib')
 Reverts: 63599248 ('vtk: move headers out of /include/vtk-*')
 This partially reverts: 010f6ee3 ('treewide: mark broken for darwin')
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178291
-base-commit: bf97f8474aaf2fd8f00cdd48ac926e32970dace1
+ pkgs/development/libraries/vtk/generic.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
+index 92ed724bbdc7..eb58e0d54fdb 100644
+--- a/pkgs/development/libraries/vtk/generic.nix
++++ b/pkgs/development/libraries/vtk/generic.nix
+@@ -73,6 +73,7 @@ in stdenv.mkDerivation rec {
+     "-DCMAKE_INSTALL_LIBDIR=lib"
+     "-DCMAKE_INSTALL_INCLUDEDIR=include"
+     "-DCMAKE_INSTALL_BINDIR=bin"
++    "-DVTK_VERSIONED_INSTALL=OFF"
+   ] ++ optionals enableQt [
+     "-D${if lib.versionOlder version "9.0" then "VTK_Group_Qt:BOOL=ON" else "VTK_GROUP_ENABLE_Qt:STRING=YES"}"
+   ] ++ optionals (enableQt && lib.versionOlder version "8.0") [
+@@ -90,22 +91,13 @@ in stdenv.mkDerivation rec {
+     sed -i 's/fprintf(output, shift)/fprintf(output, "%s", shift)/g' ./ThirdParty/libxml2/vtklibxml2/xpath.c
+   '';
+ 
+-  preFixup = ''
+-    for lib in $out/lib/libvtk*.so; do
+-      ln -s $lib $out/lib/"$(basename "$lib" | sed -e 's/-[[:digit:]]*.[[:digit:]]*//g')"
+-    done
+-
+-    mv $out/include/vtk-${majorVersion}/* $out/include
+-    rmdir $out/include/vtk-${majorVersion}
+-    ln -s $out/include $out/include/vtk-${majorVersion}
+-  '';
+-
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
+     description = "Open source libraries for 3D computer graphics, image processing and visualization";
+     homepage = "https://www.vtk.org/";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ knedlsepp tfmoraes lheckemann ];
+     platforms = with platforms; unix;
++    # /nix/store/xxxxxxx-apple-framework-Security/Library/Frameworks/Security.framework/Headers/Authorization.h:192:7: error: variably modified 'bytes' at file scope
++    broken = stdenv.isDarwin && (lib.versions.major majorVersion == "7" || lib.versions.major majorVersion == "8");
+   };
+ }
