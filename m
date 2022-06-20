@@ -1,36 +1,30 @@
 From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pyside2: 5.15.2 -> 5.15.5
-Date: Mon, 20 Jun 2022 11:38:44 +0000
-Message-ID: <178318.patch.baf4c35b88a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] shiboken2: unmark broken for Python 3.10
+Date: Mon, 20 Jun 2022 11:38:45 +0000
+Message-ID: <178318.patch.1730a1e637a8@nixpkgs.nixlore.dev>
 In-Reply-To: <178318@nixpkgs.nixlore.dev>
 References: <178318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178318/commits/baf4c35b88a56e3eb55573558a4e9bd01af5331c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178318/commits/1730a1e637a88a810ea36c49ddc07390c6785827
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyside2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/shiboken2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyside2/default.nix b/pkgs/development/python-modules/pyside2/default.nix
-index bf16e1522dde..3be201d3c913 100644
---- a/pkgs/development/python-modules/pyside2/default.nix
-+++ b/pkgs/development/python-modules/pyside2/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pyside2";
--  version = "5.15.2";
-+  version = "5.15.5";
- 
-   src = fetchurl {
-     url = "https://download.qt.io/official_releases/QtForPython/pyside2/PySide2-${version}-src/pyside-setup-opensource-src-${version}.tar.xz";
--    sha256 = "060ljj1nzyp4zfz2vasbv2i7gs5rfkkjwxxbisd0fdw01d5m01mk";
-+    sha256 = "0cwvw6695215498rsbm2xzkwaxdr3w7zfvy4kc62c01k6pxs881r";
+diff --git a/pkgs/development/python-modules/shiboken2/default.nix b/pkgs/development/python-modules/shiboken2/default.nix
+index 2a7e7613dfb8..11461a9545cd 100644
+--- a/pkgs/development/python-modules/shiboken2/default.nix
++++ b/pkgs/development/python-modules/shiboken2/default.nix
+@@ -34,6 +34,6 @@ stdenv.mkDerivation {
+     license = with licenses; [ gpl2 lgpl21 ];
+     homepage = "https://wiki.qt.io/Qt_for_Python";
+     maintainers = with maintainers; [ gebner ];
+-    broken = stdenv.isDarwin || python.isPy310;
++    broken = stdenv.isDarwin;
    };
- 
-   patches = [
+ }
