@@ -1,38 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.0-37 -> 7.1.0-39
-Date: Mon, 20 Jun 2022 19:53:58 +0000
-Message-ID: <178356.patch.797824054687@nixpkgs.nixlore.dev>
-In-Reply-To: <178356@nixpkgs.nixlore.dev>
-References: <178356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ibis-framework: patch pyproject.toml to get tests working
+Date: Mon, 20 Jun 2022 19:54:43 +0000
+Message-ID: <178270.c1160798104@nixpkgs.nixlore.dev>
+In-Reply-To: <178270@nixpkgs.nixlore.dev>
+References: <178270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178356/commits/797824054687f57f9bd3352dbf759d03ae2dcbb8
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178270#issuecomment-1160798104
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
-index c63d9d982a0f..14525e6d5fcc 100644
---- a/pkgs/applications/graphics/ImageMagick/7.0.nix
-+++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
-@@ -45,13 +45,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "imagemagick";
--  version = "7.1.0-37";
-+  version = "7.1.0-39";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = version;
--    hash = "sha256-Okp3oPIAEXl+fTnEw0jufSxcRU6ip+on5/IyGEjzx2E=";
-+    hash = "sha256-2KSsRkzaC3muNwH4GJfIiMy4pnSjh8waDpYRTuu6GG0=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+@ofborg build python39Packages.ibis-framework python310Packages.ibis-framework
