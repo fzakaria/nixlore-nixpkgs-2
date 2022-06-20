@@ -1,15 +1,15 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "RasmusRendal" <RasmusRendal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krfb: add missing pipewire dependency
-Date: Sat, 18 Jun 2022 14:38:43 +0000
-Message-ID: <154723.c1159476104@nixpkgs.nixlore.dev>
-In-Reply-To: <154723@nixpkgs.nixlore.dev>
-References: <154723@nixpkgs.nixlore.dev>
+Subject: Re: xxHash derivation should include cmake support
+Date: Mon, 20 Jun 2022 07:08:50 +0000
+Message-ID: <155007.c1160058072@nixpkgs.nixlore.dev>
+In-Reply-To: <155007@nixpkgs.nixlore.dev>
+References: <155007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154723#issuecomment-1159476104
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155007#issuecomment-1160058072
+X-GitHub-Login: RasmusRendal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding plasma-wayland-protocols wayland makes it work for me
+This was fixed in https://github.com/NixOS/nixpkgs/pull/163279.
