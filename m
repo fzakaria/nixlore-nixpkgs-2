@@ -1,30 +1,29 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openalSoft: 1.21.1 -> 1.22.0
-Date: Fri, 17 Jun 2022 12:26:12 +0000
-Message-ID: <170535.c1158820981@nixpkgs.nixlore.dev>
-In-Reply-To: <170535@nixpkgs.nixlore.dev>
-References: <170535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] noto-fonts: 2020-01-23 -> unstable-2022-04-25 and other changes
+Date: Mon, 20 Jun 2022 11:34:18 +0000
+Message-ID: <170355.rc901564211@nixpkgs.nixlore.dev>
+In-Reply-To: <170355.rc873165626@nixpkgs.nixlore.dev>
+References: <170355@nixpkgs.nixlore.dev> <170355.rc873165626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170535#issuecomment-1158820981
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170355#discussion_r901564211
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh btw, this broke cross-compilation for openal-soft, possibly due to some issues in pipewire:
-> 
-> ```
-> /nix/store/npg4vm4f0fzpy1lj24ww2l6sqqksrk4r-pipewire-aarch64-unknown-linux-gnu-0.3.51-dev/include/spa-0.2/spa/utils/json.h: In function 'char* spa_json_format_float(char*, int, float)':
-> /nix/store/npg4vm4f0fzpy1lj24ww2l6sqqksrk4r-pipewire-aarch64-unknown-linux-gnu-0.3.51-dev/include/spa-0.2/spa/utils/json.h:263:20: error: 'isnormal' was not declared in this scope; did you mean 'std::isnormal'?
->   263 |  if (SPA_UNLIKELY(!isnormal(val))) {
->       |                    ^~~~~~~~
-> /nix/store/npg4vm4f0fzpy1lj24ww2l6sqqksrk4r-pipewire-aarch64-unknown-linux-gnu-0.3.51-dev/include/spa-0.2/spa/utils/defs.h:244:46: note: in definition of macro 'SPA_UNLIKELY'
->   244 | #define SPA_UNLIKELY(x) (__builtin_expect(!!(x),0))
-> ```
-> 
-> I'll probably look into this later, but just wanted to note it here. Not sure what the solution should be and why it's happening.
+> diff --git a/pkgs/data/fonts/noto-fonts/default.nix b/pkgs/data/fonts/noto-fonts/default.nix
+> @@ -11,32 +11,48 @@
+> [...]
+> -        local out_ttf=$out/share/fonts/truetype/noto
+> -        install -m444 -Dt $out_ttf phaseIII_only/unhinted/ttf/*/*-${weights}.ttf
+> -        install -m444 -Dt $out_ttf phaseIII_only/hinted/ttf/*/*-${weights}.ttf
+> -        install -m444 -Dt $out_ttf unhinted/*/*-${weights}.ttf
+> -        install -m444 -Dt $out_ttf hinted/*/*-${weights}.ttf
+> +        fc-scan ./unhinted -f '"%{fullname[0]}","%{file}"\n' > scan.csv
+> +        python $analyzeScan
+> +        local out_ttf=$out/share/fonts/google-noto
 
-the isnormal was added in https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/2b16df4e899d7faf7611e228a855dc62b5bdee83 and adding support for pipewire in openal-soft just exposed it
+> Unfortunately just convincing their CMake machinery to use pre-downloaded tarballs (instead of insisting on downloading them itself) has been so difficult
 
-let's continue in https://matrix.to/#/#cross-compiling:nixos.org
+I've finally made some real progress on this.  Hope to have a draft PR shortly.
