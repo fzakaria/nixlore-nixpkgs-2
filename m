@@ -1,17 +1,15 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_cudatext:_1.165.2_=E2=86=92_1.166.2?=
-Date: Mon, 20 Jun 2022 17:21:21 +0000
-Message-ID: <177734.r1012578149@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jun 2022 17:21:35 +0000
+Message-ID: <177734.merged.1655745695@nixpkgs.nixlore.dev>
 In-Reply-To: <177734@nixpkgs.nixlore.dev>
 References: <177734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177734#pullrequestreview-1012578149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177734
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Merged into master as 1dd527ad6cc5d6ec4d07e7a7c51b7e19e6734910.
