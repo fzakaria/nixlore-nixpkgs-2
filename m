@@ -1,69 +1,92 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] Revert "teams/maintainers list: show instructions for validating the contents"
-Date: Mon, 20 Jun 2022 23:27:19 +0000
-Message-ID: <178382.patch.0d54244c1703@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] Revert "maintainer teams: check them in lib tests"
+Date: Mon, 20 Jun 2022 23:27:20 +0000
+Message-ID: <178382.patch.971a8e42db29@nixpkgs.nixlore.dev>
 In-Reply-To: <178382@nixpkgs.nixlore.dev>
 References: <178382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178382/commits/0d54244c17030e4b506b57e9d10abdd68502dc23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178382/commits/971a8e42db29c5830e3fc26abbdfdbcf436a7872
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 9ed793229ca8a988f49b2001b13d33f0edc0790d.
+This reverts commit ff38ee15c2762ffeacbfe19a259101c685429060.
 ---
- lib/tests/maintainers.nix       | 4 ++--
- maintainers/maintainer-list.nix | 6 +-----
- maintainers/team-list.nix       | 5 +----
- 3 files changed, 4 insertions(+), 11 deletions(-)
+ lib/tests/release.nix |  4 ----
+ lib/tests/teams.nix   | 50 -------------------------------------------
+ 2 files changed, 54 deletions(-)
+ delete mode 100644 lib/tests/teams.nix
 
-diff --git a/lib/tests/maintainers.nix b/lib/tests/maintainers.nix
-index 935d256d218d..d9d21ea74fbe 100644
---- a/lib/tests/maintainers.nix
-+++ b/lib/tests/maintainers.nix
-@@ -1,8 +1,8 @@
- # to run these tests (and the others)
- # nix-build nixpkgs/lib/tests/release.nix
- { # The pkgs used for dependencies for the testing itself
--  pkgs ? import ../.. {}
--, lib ? pkgs.lib
-+  pkgs
-+, lib
- }:
- 
- let
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 689503eb7a55..5e8a93473213 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -45,11 +45,7 @@
- 
-     More fields may be added in the future, however, in order to comply with GDPR this file should stay as minimal as possible.
- 
--    When editing this file:
--     * keep the list alphabetically sorted
--     * test the validity of the format with:
--         nix-build lib/tests/maintainers.nix
+diff --git a/lib/tests/release.nix b/lib/tests/release.nix
+index b93a4236f91e..815841e0a8f3 100644
+--- a/lib/tests/release.nix
++++ b/lib/tests/release.nix
+@@ -11,10 +11,6 @@ pkgs.runCommand "nixpkgs-lib-tests" {
+       inherit pkgs;
+       lib = import ../.;
+     })
+-    (import ./teams.nix {
+-      inherit pkgs;
+-      lib = import ../.;
+-    })
+   ];
+ } ''
+     datadir="${pkgs.nix}/share"
+diff --git a/lib/tests/teams.nix b/lib/tests/teams.nix
+deleted file mode 100644
+index 8a0a5d272634..000000000000
+--- a/lib/tests/teams.nix
++++ /dev/null
+@@ -1,50 +0,0 @@
+-# to run these tests:
+-# nix-build nixpkgs/lib/tests/teams.nix
+-# If it builds, all tests passed
+-{ pkgs ? import ../.. {}, lib ? pkgs.lib }:
 -
-+    Please keep the list alphabetically sorted.
-     See `./scripts/check-maintainer-github-handles.sh` for an example on how to work with this data.
- */
- {
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 1b96dce645ef..2ea345a652d2 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -19,10 +19,7 @@
- 
-   More fields may be added in the future.
- 
--  When editing this file:
--   * keep the list alphabetically sorted
--   * test the validity of the format with:
--       nix-build lib/tests/teams.nix
-+  Please keep the list alphabetically sorted.
-   */
- 
- { lib }:
+-let
+-  inherit (lib) types;
+-
+-  teamModule = { config, ... }: {
+-    options = {
+-      shortName = lib.mkOption {
+-        type = types.str;
+-      };
+-      scope = lib.mkOption {
+-        type = types.str;
+-      };
+-      enableFeatureFreezePing = lib.mkOption {
+-        type = types.bool;
+-        default = false;
+-      };
+-      members = lib.mkOption {
+-        type = types.listOf (types.submodule
+-          (import ./maintainer-module.nix { inherit lib; })
+-        );
+-        default = [];
+-      };
+-      githubTeams = lib.mkOption {
+-        type = types.listOf types.str;
+-        default = [];
+-      };
+-    };
+-  };
+-
+-  checkTeam = team: uncheckedAttrs:
+-  let
+-      prefix = [ "lib" "maintainer-team" team ];
+-      checkedAttrs = (lib.modules.evalModules {
+-        inherit prefix;
+-        modules = [
+-          teamModule
+-          {
+-            _file = toString ../../maintainers/team-list.nix;
+-            config = uncheckedAttrs;
+-          }
+-        ];
+-      }).config;
+-  in checkedAttrs;
+-
+-  checkedTeams = lib.mapAttrs checkTeam lib.teams;
+-in pkgs.writeTextDir "maintainer-teams.json" (builtins.toJSON checkedTeams)
