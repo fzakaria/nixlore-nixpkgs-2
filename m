@@ -1,41 +1,33 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [22.05] dmd: Fix grep in test after gdb bump
-Date: Mon, 20 Jun 2022 16:21:24 +0000
-Message-ID: <178343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dmd: Fix grep in test after gdb bump
+Date: Mon, 20 Jun 2022 16:21:25 +0000
+Message-ID: <178343.patch.2a34450ea337@nixpkgs.nixlore.dev>
+In-Reply-To: <178343@nixpkgs.nixlore.dev>
+References: <178343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178343/commits/2a34450ea3374b7c75f8f12f426638ab14aa0ae9
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 1ff67969b50081ac47bb2ed75f453234f6167176)
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178343
-base-commit: 095de0a1d34972cbd13a2dc72a2be30a4a121dae
+ pkgs/development/compilers/dmd/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/compilers/dmd/default.nix b/pkgs/development/compilers/dmd/default.nix
+index 74bf64b2edbd..60cc460efc4b 100644
+--- a/pkgs/development/compilers/dmd/default.nix
++++ b/pkgs/development/compilers/dmd/default.nix
+@@ -88,6 +88,9 @@ stdenv.mkDerivation rec {
+     rm dmd/test/runnable/gdb4149.d
+     rm dmd/test/runnable/gdb4181.d
+ 
++    # Grep'd string changed with gdb 12
++    substituteInPlace druntime/test/exceptions/Makefile \
++      --replace 'in D main (' 'in _Dmain ('
+   '' + lib.optionalString stdenv.isLinux ''
+     substituteInPlace phobos/std/socket.d --replace "assert(ih.addrList[0] == 0x7F_00_00_01);" ""
+   '' + lib.optionalString stdenv.isDarwin ''
