@@ -1,13 +1,13 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dotnet ecosystem: fix cross compilation
-Date: Mon, 20 Jun 2022 18:32:53 +0000
-Message-ID: <173889.rc901928859@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jun 2022 19:58:19 +0000
+Message-ID: <173889.rc901968816@nixpkgs.nixlore.dev>
 In-Reply-To: <173889.rc900047938@nixpkgs.nixlore.dev>
 References: <173889@nixpkgs.nixlore.dev> <173889.rc900047938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173889#discussion_r901928859
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173889#discussion_r901968816
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,8 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +    if ! [ "${dontDotnetGlobalizationInvariantFlag}" ]; then
 > +        dotnetFlags+=("-p:InvariantGlobalization=true")
 
-Oh, right, I misunderstood that part.
+> Still, disabling globalization has some implications for application behaviour (https://github.com/dotnet/runtime/blob/main/docs/design/features/globalization-invariant-mode.md). I'm not sure enabling it globally is a good idea, since it may introduce application bugs specific to NixOS, that may be undetected if the application tests don't cover invariant mode cases.
 
-Still, disabling globalization has some implications for application behaviour (https://github.com/dotnet/runtime/blob/main/docs/design/features/globalization-invariant-mode.md). I'm not sure enabling it globally is a good idea, since it may introduce application bugs specific to NixOS, that may be undetected if the application tests don't cover invariant mode cases.
-
-I'm not sure what a better alternative is. Is there a way to add some sort of warning during the build or a documentation note? That way at least someone packaging a new application will have some information if they run into globalization-specific bugs.
+That's a good point, I hadn't considered that before. After looking into this further I found that we can just use the `icu` package used in `build-dotnet.nix` and wrap it into `LD_LIBRARY_PATH`, that works on both the natively and cross compiled binaries. With that we don't need this flag anymore, or the environment variables added to the sdk's setup hook :+1:
