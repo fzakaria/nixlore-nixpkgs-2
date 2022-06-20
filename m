@@ -1,18 +1,53 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Beat singularity-tools up to shape
-Date: Mon, 20 Jun 2022 17:45:30 +0000
-Message-ID: <177908.c1160704116@nixpkgs.nixlore.dev>
-In-Reply-To: <177908@nixpkgs.nixlore.dev>
-References: <177908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] dotnet-sdk: 6.0.300 -> 6.0.301
+Date: Mon, 20 Jun 2022 17:56:43 +0000
+Message-ID: <177991.r1012623948@nixpkgs.nixlore.dev>
+In-Reply-To: <177991@nixpkgs.nixlore.dev>
+References: <177991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177908#issuecomment-1160704116
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177991#pullrequestreview-1012623948
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I see now. It appears that `createEmptyImage` never uses `size` at eval time, so we could rewrite it to relax the constraint
-> https://github.com/NixOS/nixpkgs/blob/4b31cc7551cbc795e30670d09845acdeb0f41651/pkgs/build-support/vm/default.nix#L280
+Approved.
 
-Great! `dockerTools` would also benefits from that.
+Looks good to me, thanks!
+
+Result of `nixpkgs-review pr 177991` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package blacklisted:
+
+- tests.writers
+
+  25 packages built:
+
+- ArchiSteamFarm
+- alttpr-opentracker
+- btcpayserver
+- depotdownloader
+- discordchatexporter-cli
+- dotnet-aspnetcore (dotnetCorePackages.aspnetcore_6_0)
+- dotnet-runtime (dotnetCorePackages.runtime_6_0)
+- dotnet-sdk (dotnet-sdk_6 ,dotnetCorePackages.sdk_6_0)
+- formula
+- github-runner
+- inklecate
+- jackett
+- jellyfin
+- jetbrains.rider
+- nbxplorer
+- netcoredbg
+- omnisharp-roslyn
+- opentabletdriver
+- osu-lazer
+- pinta
+- pre-commit
+- prowlarr
+- radarr
+- ryujinx
+- xivlauncher
+
+Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
