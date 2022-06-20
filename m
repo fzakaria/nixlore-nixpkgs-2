@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keybase: 5.9.3 -> 6.0.2
-Date: Sun, 19 Jun 2022 23:26:31 +0000
-Message-ID: <177248.merged.1655681191@nixpkgs.nixlore.dev>
-In-Reply-To: <177248@nixpkgs.nixlore.dev>
-References: <177248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coreutils: use SRI hash format, reformat the package, minor buildInputs changes
+Date: Mon, 20 Jun 2022 01:13:26 +0000
+Message-ID: <177349.merged.1655687606@nixpkgs.nixlore.dev>
+In-Reply-To: <177349@nixpkgs.nixlore.dev>
+References: <177349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177248
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177349
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf97f8474aaf2fd8f00cdd48ac926e32970dace1.
+Merged into staging as db487935dd6436cc4b9f9ea6d3650201ddf7055c.
