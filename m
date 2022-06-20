@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh: split documentation into separate outputs
-Date: Sun, 19 Jun 2022 09:24:34 +0000
-Message-ID: <173325.merged.1655630674@nixpkgs.nixlore.dev>
-In-Reply-To: <173325@nixpkgs.nixlore.dev>
-References: <173325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stb: add pkgconfig file
+Date: Mon, 20 Jun 2022 13:21:09 +0000
+Message-ID: <173412.c1160442614@nixpkgs.nixlore.dev>
+In-Reply-To: <173412@nixpkgs.nixlore.dev>
+References: <173412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173325
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173412#issuecomment-1160442614
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as baac374635d18c960df37658b0f0b59d0767d468.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/tweag-nix-dev-update-32/19865/1
