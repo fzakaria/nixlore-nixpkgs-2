@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "tervis-unikie" <tervis-unikie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dtc: fix static building on aarch64
-Date: Mon, 20 Jun 2022 11:41:46 +0000
-Message-ID: <174266.rc901570100@nixpkgs.nixlore.dev>
-In-Reply-To: <174266.patch.504bdc955334@nixpkgs.nixlore.dev>
-References: <174266@nixpkgs.nixlore.dev> <174266.patch.504bdc955334@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jun 2022 12:37:39 +0000
+Message-ID: <174266.rc901616424@nixpkgs.nixlore.dev>
+In-Reply-To: <174266.rc901570100@nixpkgs.nixlore.dev>
+References: <174266@nixpkgs.nixlore.dev> <174266.rc901570100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174266#discussion_r901570100
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174266#discussion_r901616424
+X-GitHub-Login: tervis-unikie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++endif
 > ++
 
-I can still build `pkgsStatic.dtc` without this change.  Is it necessary?
+It's not absolutely necessary when -static is already given in EXTRA_CFLAGS, which seems to be the case when building pkgsStatic.dtc
