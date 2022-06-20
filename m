@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jami: 20211223.2.37be4c3 -> 20220503.1550.0f35faa
-Date: Sun, 19 Jun 2022 12:00:53 +0000
-Message-ID: <174275.merged.1655640053@nixpkgs.nixlore.dev>
-In-Reply-To: <174275@nixpkgs.nixlore.dev>
-References: <174275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtc: fix static building on aarch64
+Date: Mon, 20 Jun 2022 11:41:46 +0000
+Message-ID: <174266.rc901570100@nixpkgs.nixlore.dev>
+In-Reply-To: <174266.patch.504bdc955334@nixpkgs.nixlore.dev>
+References: <174266@nixpkgs.nixlore.dev> <174266.patch.504bdc955334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174275
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174266#discussion_r901570100
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 736a13b4fc7ea0de209cd900c69f94b2e8276556.
+> diff --git a/pkgs/development/compilers/dtc/0001-Depend-on-.a-instead-of-.so-when-building-static.patch b/pkgs/development/compilers/dtc/0001-Depend-on-.a-instead-of-.so-when-building-static.patch
+> @@ -0,0 +1,101 @@
+> [...]
+> +@@ -25,6 +25,10 @@ WARNINGS = -Wall -Wpointer-arith -Wcast-qual -Wnested-externs -Wsign-compare \
+> + 	-Wstrict-prototypes -Wmissing-prototypes -Wredundant-decls -Wshadow
+> + CFLAGS = -g -Os $(SHAREDLIB_CFLAGS) -Werror $(WARNINGS) $(EXTRA_CFLAGS)
+> +
+> ++ifeq ($(STATIC_BUILD),1)
+> ++	CFLAGS += -static
+> ++endif
+> ++
+
+I can still build `pkgsStatic.dtc` without this change.  Is it necessary?
