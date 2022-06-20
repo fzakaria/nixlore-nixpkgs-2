@@ -1,27 +1,27 @@
-From: "Rotaerk" <Rotaerk@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] godot3: refactor, rename from godot, and add mono builds
-Date: Mon, 20 Jun 2022 20:07:30 +0000
-Message-ID: <177578.rc901972928@nixpkgs.nixlore.dev>
-In-Reply-To: <177578.rc901158597@nixpkgs.nixlore.dev>
-References: <177578@nixpkgs.nixlore.dev> <177578.rc901158597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qremotecontrol-server: 2.4.1 -> unstable-2014-11-05, use Qt5
+Date: Mon, 20 Jun 2022 20:30:08 +0000
+Message-ID: <177662.rc901982289@nixpkgs.nixlore.dev>
+In-Reply-To: <177662.rc897073236@nixpkgs.nixlore.dev>
+References: <177662@nixpkgs.nixlore.dev> <177662.rc897073236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177578#discussion_r901972928
-X-GitHub-Login: Rotaerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177662#discussion_r901982289
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/godot/mono/make-deps.nix b/pkgs/development/tools/godot/mono/make-deps.nix
-> @@ -0,0 +1,71 @@
+> diff --git a/pkgs/servers/misc/qremotecontrol-server/default.nix b/pkgs/servers/misc/qremotecontrol-server/default.nix
+> @@ -1,21 +1,35 @@
 > [...]
-> +
-> +      if [ "$(ls -A "$1")" ]; then
-> +        echo "Directory \"$1\" is not empty!" 1>&2
-> +        exit 1
-> +      fi
-> +    fi
-> +
-> +    nix-shell ${path} -A godot-mono.make-deps --run 'outdir="'"$(readlink -f "$1")"'"; eval "$makeDepsPhase"'
+> +    rev = "8f1c55eac10ac8af974c3c20157d90ef57f7308a";
+> +    sha256 = "sha256-AfFScec5/emG/f+yc5Zn37USIEWzGP/sBifE6Kx8d0E=";
+>    };
+>  
+> -  nativeBuildInputs = [ qmake4Hook ];
+> -  buildInputs = [ qt4 xorg.libXtst ];
+> +  patches = [
+> +    ./0001-Another-Qt5-fix.patch
 
-Are you suggesting that instead of dropping a deps.nix somewhere and letting the user copy it into the right place in nixpkgs, it should directly update that file in nixpkgs?  I could modify the script to do that, but the user would need to supply the path of the deps.nix within nixpkgs, because I don't think it can figure that out.  Maybe it can just drop it in the current directory wherever you're running it from.
+done
