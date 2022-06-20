@@ -1,27 +1,25 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepwave: init at 0.0.11
-Date: Mon, 20 Jun 2022 17:10:01 +0000
-Message-ID: <178145.rc901870631@nixpkgs.nixlore.dev>
-In-Reply-To: <178145.patch.5489715475ab@nixpkgs.nixlore.dev>
-References: <178145@nixpkgs.nixlore.dev> <178145.patch.5489715475ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: use jfrog mirror instead of bintray
+Date: Mon, 20 Jun 2022 17:10:02 +0000
+Message-ID: <178233.c1160677374@nixpkgs.nixlore.dev>
+In-Reply-To: <178233@nixpkgs.nixlore.dev>
+References: <178233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178145#discussion_r901870631
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178233#issuecomment-1160677374
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/deepwave/default.nix b/pkgs/development/python-modules/deepwave/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  preBuild = ''
-> +    export HOME=$(mktemp -d)
-> +  '';
-> +
-> +  propagatedBuildInputs = [ pytorch ];
-> +
-> +  checkInputs = [
-> +    ninja
+Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
 
-Shouldn't this be in nativeBuildInputs? Then maybe the postPatch can be changed too.
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.11
+git worktree add -d .worktree/backport-178233-to-release-21.11 origin/release-21.11
+cd .worktree/backport-178233-to-release-21.11
+git checkout -b backport-178233-to-release-21.11
+ancref=$(git merge-base 849bf88af107eeb0135433fa6f577e6f4efe36a2 f806c5114c0385242e4e35e0f29cd87dd0127315)
+git cherry-pick -x $ancref..f806c5114c0385242e4e35e0f29cd87dd0127315
+```
