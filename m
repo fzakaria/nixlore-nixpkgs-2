@@ -1,15 +1,15 @@
-From: "klemensn" <klemensn@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rmview: fix missing wrapper
-Date: Mon, 13 Jun 2022 11:59:24 +0000
-Message-ID: <175589.r1004213143@nixpkgs.nixlore.dev>
-In-Reply-To: <175589@nixpkgs.nixlore.dev>
-References: <175589@nixpkgs.nixlore.dev>
+Subject: Re: Migrate modules docs to markdown
+Date: Mon, 20 Jun 2022 16:41:10 +0000
+Message-ID: <175586.c1160656463@nixpkgs.nixlore.dev>
+In-Reply-To: <175586@nixpkgs.nixlore.dev>
+References: <175586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175589#pullrequestreview-1004213143
-X-GitHub-Login: klemensn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175586#issuecomment-1160656463
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+interest seems low, but that might be a discoverability issue. perhaps a round through discourse would be useful, what do you think?
