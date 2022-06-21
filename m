@@ -1,35 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] flyway: 8.5.11 -> 8.5.13
-Date: Tue, 21 Jun 2022 04:26:58 +0000
-Message-ID: <178399.patch.9ebc1097aad0@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] fluxctl: 1.25.1 -> 1.25.2
+Date: Tue, 21 Jun 2022 04:26:59 +0000
+Message-ID: <178399.patch.3c38d1b016b4@nixpkgs.nixlore.dev>
 In-Reply-To: <178399@nixpkgs.nixlore.dev>
 References: <178399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178399/commits/9ebc1097aad0175ff04420969f2484deda6eea79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178399/commits/3c38d1b016b49572690086059e9b7e037dccd882
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/flyway/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/cluster/fluxctl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/flyway/default.nix b/pkgs/development/tools/flyway/default.nix
-index 02c6c6ae9437..4cf9efb964ab 100644
---- a/pkgs/development/tools/flyway/default.nix
-+++ b/pkgs/development/tools/flyway/default.nix
-@@ -1,10 +1,10 @@
- { lib, stdenv, fetchurl, jre_headless, makeWrapper }:
- stdenv.mkDerivation rec{
-   pname = "flyway";
--  version = "8.5.11";
-+  version = "8.5.13";
-   src = fetchurl {
-     url = "mirror://maven/org/flywaydb/flyway-commandline/${version}/flyway-commandline-${version}.tar.gz";
--    sha256 = "sha256-qmDvubyWWBRTbspVDSACiklC6a8l5n4y88vz3VZFnV0=";
-+    sha256 = "sha256-9MEsZ5lc9cF7MKD+dYdZGR9cnMHFxELACp4gsC0gzRc=";
+diff --git a/pkgs/applications/networking/cluster/fluxctl/default.nix b/pkgs/applications/networking/cluster/fluxctl/default.nix
+index d1f06ce333bc..dd9875929258 100644
+--- a/pkgs/applications/networking/cluster/fluxctl/default.nix
++++ b/pkgs/applications/networking/cluster/fluxctl/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "fluxctl";
+-  version = "1.25.1";
++  version = "1.25.2";
+ 
+   src = fetchFromGitHub {
+     owner = "weaveworks";
+     repo = "flux";
+     rev = version;
+-    sha256 = "sha256-l/BPnqa0j0yAdrl9BxFUKt94JwiNyPq1gKYuhGj/c8w=";
++    sha256 = "sha256-OZLTT54InDPF+m5e4xtuAL311wCD16Ne/T0PbgiSaN4=";
    };
-   nativeBuildInputs = [ makeWrapper ];
-   dontBuild = true;
+ 
+-  vendorSha256 = "sha256-PZriaKbgRKm7ssHOBmbzbma5LrRt0TsQiphSrtcT83k=";
++  vendorSha256 = "sha256-Q9THG76/B/gdfhf5wLxVXoAAzXeOjaaAyYaGKy9LeF0=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
