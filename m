@@ -1,46 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boundary: 0.8.1 -> 0.9.0
-Date: Tue, 21 Jun 2022 01:09:57 +0000
-Message-ID: <178391.patch.9da7487388b2@nixpkgs.nixlore.dev>
-In-Reply-To: <178391@nixpkgs.nixlore.dev>
-References: <178391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] koreader: build from source
+Date: Tue, 21 Jun 2022 01:15:14 +0000
+Message-ID: <178320.c1161032058@nixpkgs.nixlore.dev>
+In-Reply-To: <178320@nixpkgs.nixlore.dev>
+References: <178320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178391/commits/9da7487388b2e33915a780cc862c36d38485c363
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178320#issuecomment-1161032058
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/boundary/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+My two cents.
+You should keep this file, instead of "editing" it.
 
-diff --git a/pkgs/tools/networking/boundary/default.nix b/pkgs/tools/networking/boundary/default.nix
-index f653159c34d7..4a20273153b6 100644
---- a/pkgs/tools/networking/boundary/default.nix
-+++ b/pkgs/tools/networking/boundary/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "boundary";
--  version = "0.8.1";
-+  version = "0.9.0";
- 
-   src =
-     let
-@@ -15,10 +15,10 @@ stdenv.mkDerivation rec {
-         aarch64-darwin = "darwin_arm64";
-       };
-       sha256 = selectSystem {
--        x86_64-linux = "sha256-JvWzDdslO1S/nVsIwvFAEhLo/kkHIE1AVwoI980LV4Y=";
--        aarch64-linux = "sha256-IwD7iazbh94c9CZfFsg5t39D8oVWgpfXP1H0/GsTe3Y=";
--        x86_64-darwin = "sha256-SkNSZVdbR6KW/vChDdvHMP+fGQp+mPVxKpEHb7BR4+4=";
--        aarch64-darwin = "sha256-Mx9YhMk5eBgtDiYWPq7jfhrM3TjH0VCUE1QXycz5Cfc=";
-+        x86_64-linux = "sha256-+Ewk+tLLwp8xszDS3RadeAOpS261wSG5NC8Gk2OwHiY=";
-+        aarch64-linux = "sha256-knEI3a4xL+kAllNColEXBCKhnWoM3Fcso3cwFGaA1fQ=";
-+        x86_64-darwin = "sha256-jPdW3ovcb5yhQHJGUEBB2hou2og4tMIGtr5V+W6vNlc=";
-+        aarch64-darwin = "sha256-8Fx6lQUHna5J8M67wSzpRmAGZlZbQdpMxgSa6/07g/Y=";
-       };
-     in
-     fetchzip {
+First and foremost, correcting what you have said before in https://github.com/koreader/koreader-base/issues/1486, using precompiled packages is not frowned upon in Nixpkgs. Indeed it is sometimes a necessity (for closed source programs), or it is sometimes way easier to rely on a precompiled binary instead of a long and intricated process.
+
+Second, that being said, most of the time compiling from sources is slower and more tedious and error-prone than using a precompiled file. Nonetheless, many people prefer a compilation from sources.
+
+So, I believe the best course of action is to create two derivations: one for tracking the precompiled distribution provided by upstream (call it `koreader-bin`), and the other for tracking the human-readable source code.
+
+Third, you are thwarting the _raison d'étre_ here: the process to build from sources is completely different from the process to build from a precompiled. It is like to conflate apples with pears. You do not "patch an apple" in order to produce a pear.
