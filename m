@@ -1,50 +1,54 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] eclipse.plugins.anyedittools: 2.7.1.201709201439 -> 2.7.2.202006062100
-Date: Tue, 21 Jun 2022 13:21:11 +0000
-Message-ID: <178443.patch.1367f89a7332@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] eclipse.plugins.bytecode-outline: 2.5.0.201711011753-5a57fdf -> 1.0.1.202006062100
+Date: Tue, 21 Jun 2022 13:21:12 +0000
+Message-ID: <178443.patch.a40cc0e39991@nixpkgs.nixlore.dev>
 In-Reply-To: <178443@nixpkgs.nixlore.dev>
 References: <178443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178443/commits/1367f89a7332aa9ab52fe3307c3175056bfd6d60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178443/commits/a40cc0e39991003c0cf4e67be9fd48002cf6c301
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 fix dead upstream urls, replace with new upstream
+
+plugin has lower version because the versioning has been
+restarted when the plugin namespace was changed from de.loskutov.BytecodeOutline
+to org.eclipse.jdt.bcoview
 ---
  pkgs/applications/editors/eclipse/plugins.nix | 12 ++++++------
  1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
-index f81d439a3d25..cb9324ee158e 100644
+index cb9324ee158e..2571f4e0b495 100644
 --- a/pkgs/applications/editors/eclipse/plugins.nix
 +++ b/pkgs/applications/editors/eclipse/plugins.nix
-@@ -185,20 +185,20 @@ rec {
+@@ -231,20 +231,20 @@ rec {
  
-   anyedittools = buildEclipsePlugin rec {
-     name = "anyedit-${version}";
--    version = "2.7.1.201709201439";
-+    version = "2.7.2.202006062100";
+   bytecode-outline = buildEclipsePlugin rec {
+     name = "bytecode-outline-${version}";
+-    version = "2.5.0.201711011753-5a57fdf";
++    version = "1.0.1.202006062100";
  
      srcFeature = fetchurl {
--      url = "http://andrei.gmxhome.de/eclipse/features/AnyEditTools_${version}.jar";
--      sha256 = "1wqzl7wq85m9gil8rnvly45ps0a2m0svw613pg6djs5i7amhnayh";
-+      url = "https://github.com/iloveeclipse/plugins/blob/latest/features/AnyEditTools_${version}.jar";
-+      sha256 = "0dwwwvz8by10f5gnws1ahmg02g6v4xbaqcwc0cydvv1h52cyb40g";
+-      url = "http://andrei.gmxhome.de/eclipse/features/de.loskutov.BytecodeOutline.feature_${version}.jar";
+-      sha256 = "0yciqhcq0n5i326mwy57r4ywmkz2c2jky7r4pcmznmhvks3z65ps";
++      url = "https://github.com/iloveeclipse/plugins/blob/latest/features/org.eclipse.jdt.bcoview.feature_${version}.jar";
++      sha256 = "0zbcph72lgv8cb5n4phcl3qsybc5q5yviwbv8yjv4v12m4l15wpk";
      };
  
      srcPlugin = fetchurl {
--      url = "https://github.com/iloveeclipse/anyedittools/releases/download/2.7.1/de.loskutov.anyedit.AnyEditTools_${version}.jar";
--      sha256 = "03iyb6j2srq74iigmg7dk098c2svyv0ygdfql5jqr44a32n07k8q";
-+      url = "https://github.com/iloveeclipse/plugins/blob/latest/plugins/de.loskutov.anyedit.AnyEditTools_${version}.jar";
-+      sha256 = "1ip8dk92ka7bczw1bkbs3zkclmwr28ds5q1wrzh525wb70x8v6fi";
+-      url = "http://dl.bintray.com/iloveeclipse/plugins/de.loskutov.BytecodeOutline_${version}.jar";
+-      sha256 = "1vmsqv32jfl7anvdkw0vir342miv5sr9df7vd1w44lf1yf97vxlw";
++      url = "https://github.com/iloveeclipse/plugins/blob/latest/plugins/org.eclipse.jdt.bcoview_${version}.jar";
++      sha256 = "1bx860k4haqcnhy8825kn4df0pyzd680qbnvjmxfrlxrqhr66fbb";
      };
  
      meta = with lib; {
--      homepage = "http://andrei.gmxhome.de/anyedit/";
+-      homepage = "http://andrei.gmxhome.de/bytecode/";
 +      homepage = "https://github.com/iloveeclipse/plugins";
-       description = "Adds new tools to the context menu of text-based editors";
+       description = "Shows disassembled bytecode of current java editor or class file";
        sourceProvenance = with sourceTypes; [ binaryBytecode ];
-       license = licenses.epl10;
+       license = licenses.bsd2;
