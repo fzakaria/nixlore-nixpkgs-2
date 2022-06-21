@@ -1,40 +1,37 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] formula: update, add update script and unbreak darwin
-Date: Tue, 21 Jun 2022 20:21:39 +0000
-Message-ID: <178481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] formula: add update script
+Date: Tue, 21 Jun 2022 20:21:40 +0000
+Message-ID: <178481.patch.7071d43fd3d7@nixpkgs.nixlore.dev>
+In-Reply-To: <178481@nixpkgs.nixlore.dev>
+References: <178481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178481/commits/7071d43fd3d7c96ad22e3ea6891e7ab53ac64dd9
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-In response to #173115, and remove the broken label by @dasJ.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin (via Rosetta)
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178481
-base-commit: f1dd761ae8e02f8182832a73bee1c9d508c308bd
+ pkgs/applications/science/logic/formula/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/logic/formula/default.nix b/pkgs/applications/science/logic/formula/default.nix
+index 09c29d720a70..044ae0d994f8 100644
+--- a/pkgs/applications/science/logic/formula/default.nix
++++ b/pkgs/applications/science/logic/formula/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, buildDotnetModule, dotnetCorePackages }:
++{ lib, stdenv, fetchFromGitHub, buildDotnetModule, dotnetCorePackages, unstableGitUpdater }:
+ 
+ buildDotnetModule rec {
+   pname = "formula-dotnet";
+@@ -22,6 +22,8 @@ buildDotnetModule rec {
+       --prefix DYLD_LIBRARY_PATH : $out/lib/formula-dotnet/runtimes/macos/native
+   '';
+ 
++  passthru.updateScript = unstableGitUpdater { url = meta.homepage; };
++
+   meta = with lib; {
+     broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
+     description = "Formal Specifications for Verification and Synthesis";
