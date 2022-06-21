@@ -1,17 +1,45 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vtk: unbreak on darwin using VTK_VERSIONED_INSTALL
-Date: Tue, 21 Jun 2022 13:44:16 +0000
-Message-ID: <178291.c1161769691@nixpkgs.nixlore.dev>
-In-Reply-To: <178291@nixpkgs.nixlore.dev>
-References: <178291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildDotnetModule: allow passing derivations to nugetDeps
+Date: Tue, 21 Jun 2022 13:46:08 +0000
+Message-ID: <178446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178291#issuecomment-1161769691
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178446
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This changes behaviour (no more headers placed directly in `$out/include`, and the option doesn't even have an effect on vtk 8.x and 7.x), and may break rtabmap. cc @ckiee
+Sometimes I want to pass a different implementation of `mkNugetDeps`.
+For example in private repos, it can be handy to use `__noChroot = true`
+and bypass the deps.nix generation altogether. Or some Nuget packages
+ship with ELF binaries that need to be patched, and that's best done as
+soon as possible.
 
-Yes, it reverts the behavior of `vtk_7`, `vtk_8` and `vtk` back to its state from before four months ago. Indeed, `VTK_VERSIONED_INSTALL` is only supported by `vtk_9`, but, maybe, in conjunction with switch to it (#178367) it should be satisfactory? I'm not sure how apps are supposed to depend on this behaviour if they unless they don't use cmake and already rely on VTK_VERSIONED_INSTALL (e.g., I saw it's enabled in archlinux).
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178446
+base-commit: d6cc5370a20d086397bf8e80ad5ece64af563761
