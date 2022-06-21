@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hydra_unstable: 2022-05-03 -> 2022-06-16
-Date: Tue, 21 Jun 2022 16:00:01 +0000
-Message-ID: <177884.merged.1655827201@nixpkgs.nixlore.dev>
-In-Reply-To: <177884@nixpkgs.nixlore.dev>
-References: <177884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/networkd: default DHCP network improvements
+Date: Tue, 21 Jun 2022 16:07:16 +0000
+Message-ID: <178046.merged.1655827636@nixpkgs.nixlore.dev>
+In-Reply-To: <178046@nixpkgs.nixlore.dev>
+References: <178046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177884
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178046
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58070dad02d626d15f1cc0006f0b1c7157497b85.
+Merged into master as d427d9c8e40fcdae474bc91b7f6bed11c5db5a6c.
