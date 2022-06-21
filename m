@@ -1,54 +1,29 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] eclipse.plugins.bytecode-outline: 2.5.0.201711011753-5a57fdf -> 1.0.1.202006062100
-Date: Tue, 21 Jun 2022 13:21:12 +0000
-Message-ID: <178443.patch.a40cc0e39991@nixpkgs.nixlore.dev>
-In-Reply-To: <178443@nixpkgs.nixlore.dev>
-References: <178443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fbc: init at 1.09.0 & 1.06-darwin-wip20160505
+Date: Tue, 21 Jun 2022 13:22:47 +0000
+Message-ID: <178442.rc902613765@nixpkgs.nixlore.dev>
+In-Reply-To: <178442.patch.10e296561615@nixpkgs.nixlore.dev>
+References: <178442@nixpkgs.nixlore.dev> <178442.patch.10e296561615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178443/commits/a40cc0e39991003c0cf4e67be9fd48002cf6c301
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178442#discussion_r902613765
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix dead upstream urls, replace with new upstream
+> diff --git a/pkgs/development/compilers/fbc/mac-bin.nix b/pkgs/development/compilers/fbc/mac-bin.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +}:
+> +
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "fbc-mac-bin";
+> +  version = "1.06-darwin-wip20160505";
+> +
+> +  src = fetchzip {
+> +    url = "http://tmc.castleparadox.com/temp/fbc-${version}.tar.bz2";
 
-plugin has lower version because the versioning has been
-restarted when the plugin namespace was changed from de.loskutov.BytecodeOutline
-to org.eclipse.jdt.bcoview
----
- pkgs/applications/editors/eclipse/plugins.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Upstream Darwin support is still abit rough. Some stuff got merged so it can be built & used now but it didn't get bootstrapped by their scripts, so we need to rely on a foreign `fbc`.
 
-diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
-index cb9324ee158e..2571f4e0b495 100644
---- a/pkgs/applications/editors/eclipse/plugins.nix
-+++ b/pkgs/applications/editors/eclipse/plugins.nix
-@@ -231,20 +231,20 @@ rec {
- 
-   bytecode-outline = buildEclipsePlugin rec {
-     name = "bytecode-outline-${version}";
--    version = "2.5.0.201711011753-5a57fdf";
-+    version = "1.0.1.202006062100";
- 
-     srcFeature = fetchurl {
--      url = "http://andrei.gmxhome.de/eclipse/features/de.loskutov.BytecodeOutline.feature_${version}.jar";
--      sha256 = "0yciqhcq0n5i326mwy57r4ywmkz2c2jky7r4pcmznmhvks3z65ps";
-+      url = "https://github.com/iloveeclipse/plugins/blob/latest/features/org.eclipse.jdt.bcoview.feature_${version}.jar";
-+      sha256 = "0zbcph72lgv8cb5n4phcl3qsybc5q5yviwbv8yjv4v12m4l15wpk";
-     };
- 
-     srcPlugin = fetchurl {
--      url = "http://dl.bintray.com/iloveeclipse/plugins/de.loskutov.BytecodeOutline_${version}.jar";
--      sha256 = "1vmsqv32jfl7anvdkw0vir342miv5sr9df7vd1w44lf1yf97vxlw";
-+      url = "https://github.com/iloveeclipse/plugins/blob/latest/plugins/org.eclipse.jdt.bcoview_${version}.jar";
-+      sha256 = "1bx860k4haqcnhy8825kn4df0pyzd680qbnvjmxfrlxrqhr66fbb";
-     };
- 
-     meta = with lib; {
--      homepage = "http://andrei.gmxhome.de/bytecode/";
-+      homepage = "https://github.com/iloveeclipse/plugins";
-       description = "Shows disassembled bytecode of current java editor or class file";
-       sourceProvenance = with sourceTypes; [ binaryBytecode ];
-       license = licenses.bsd2;
+This build is from the team that's been working on Darwin support upstream. This should be an okay source IMO.
