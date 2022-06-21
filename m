@@ -1,60 +1,63 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] python310Packages.cookiecutter: 1.7.3 -> 2.1.1
-Date: Tue, 21 Jun 2022 01:57:10 +0000
-Message-ID: <178394.patch.68ead458d396@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] python310Packages.flask-caching: 1.10.1 -> 1.11.1
+Date: Tue, 21 Jun 2022 01:57:11 +0000
+Message-ID: <178394.patch.be19a33c51f0@nixpkgs.nixlore.dev>
 In-Reply-To: <178394@nixpkgs.nixlore.dev>
 References: <178394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178394/commits/68ead458d39660e346f05276c890184d4ec7ea68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178394/commits/be19a33c51f09b5bcad64554a64d51e3b5beea4b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes CVE-2022-24065
 ---
- .../python-modules/cookiecutter/default.nix    | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ .../python-modules/flask-caching/default.nix  | 28 +++++++++++++++----
+ 1 file changed, 22 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cookiecutter/default.nix b/pkgs/development/python-modules/cookiecutter/default.nix
-index de42f7284112..fdad4febcdaf 100644
---- a/pkgs/development/python-modules/cookiecutter/default.nix
-+++ b/pkgs/development/python-modules/cookiecutter/default.nix
-@@ -1,23 +1,31 @@
- { lib, buildPythonPackage, fetchPypi, isPyPy
- , pytest, pytest-cov, pytest-mock, freezegun
--, jinja2, future, binaryornot, click, whichcraft, poyo, jinja2_time, requests
--, python-slugify }:
-+, jinja2, future, binaryornot, click, jinja2_time, requests
-+, python-slugify
-+, pyyaml
+diff --git a/pkgs/development/python-modules/flask-caching/default.nix b/pkgs/development/python-modules/flask-caching/default.nix
+index 9fd80ac6d677..6e78841ab8c3 100644
+--- a/pkgs/development/python-modules/flask-caching/default.nix
++++ b/pkgs/development/python-modules/flask-caching/default.nix
+@@ -1,18 +1,34 @@
+-{ lib, buildPythonPackage, fetchPypi, isPy27, flask, pytestCheckHook, pytest-cov, pytest-xprocess, pytestcache }:
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchPypi
++, cachelib
++, flask
++, pytest-asyncio
++, pytest-xprocess
++, pytestCheckHook
 +}:
  
  buildPythonPackage rec {
-   pname = "cookiecutter";
--  version = "1.7.3";
-+  version = "2.1.1";
- 
-   # not sure why this is broken
-   disabled = isPyPy;
+   pname = "Flask-Caching";
+-  version = "1.10.1";
+-  disabled = isPy27; # invalid python2 syntax
++  version = "1.11.1";
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-a5pNcoguJDvgd6c5fQ8fdv5mzz35HzEV27UzDiFPpFc=";
-+    sha256 = "sha256-85gr6NnFPawSYYZAE/3sf4Ov0uQu3m9t0GnF4UnFQNU=";
+-    sha256 = "cf19b722fcebc2ba03e4ae7c55b532ed53f0cbf683ce36fafe5e881789a01c00";
++    sha256 = "28af189e97defb9e39b43ebe197b54a58aaee81bdeb759f46d969c26d7aa7810";
    };
  
-   checkInputs = [ pytest pytest-cov pytest-mock freezegun ];
-   propagatedBuildInputs = [
--    jinja2 future binaryornot click whichcraft poyo jinja2_time requests python-slugify
-+    binaryornot
-+    jinja2
-+    click
-+    pyyaml
-+    jinja2_time
-+    python-slugify
-+    requests
-   ];
+-  propagatedBuildInputs = [ flask ];
++  propagatedBuildInputs = [
++    cachelib
++    flask
++  ];
  
-   # requires network access for cloning git repos
+-  checkInputs = [ pytestCheckHook pytest-cov pytest-xprocess pytestcache ];
++  checkInputs = [
++    pytest-asyncio
++    pytest-xprocess
++    pytestCheckHook
++  ];
+ 
+   disabledTests = [
+     # backend_cache relies on pytest-cache, which is a stale package from 2013
