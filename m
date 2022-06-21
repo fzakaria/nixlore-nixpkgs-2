@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anime-downloader: init at 5.0.14
-Date: Tue, 21 Jun 2022 05:30:57 +0000
-Message-ID: <176331.merged.1655789457@nixpkgs.nixlore.dev>
-In-Reply-To: <176331@nixpkgs.nixlore.dev>
-References: <176331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: markdown option docs
+Date: Tue, 21 Jun 2022 11:16:02 +0000
+Message-ID: <176146.merged.1655810162@nixpkgs.nixlore.dev>
+In-Reply-To: <176146@nixpkgs.nixlore.dev>
+References: <176146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176331
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176146
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 787d449d664e26faf8936f552ccd16ba59ef86b5.
+Merged into master as e2c261f2c00464ef7cbb4d7ee7d274215160cd9c.
