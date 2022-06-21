@@ -1,39 +1,31 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] python310Packages.waitress: 2.1.1 -> 2.1.2
-Date: Tue, 21 Jun 2022 01:57:19 +0000
-Message-ID: <178394.patch.701b918dc3ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] python310Packages.vyper: mark insecure
+Date: Tue, 21 Jun 2022 01:57:20 +0000
+Message-ID: <178394.patch.587c6869266d@nixpkgs.nixlore.dev>
 In-Reply-To: <178394@nixpkgs.nixlore.dev>
 References: <178394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178394/commits/701b918dc3ce1565cb440ed792b0b8813c3576ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178394/commits/587c6869266d1e6b2471d50fa2cd7d2564a5835f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Pylons/waitress/blob/v2.1.2/HISTORY.txt
-
-fixes CVE-2022-31015
 ---
- pkgs/development/python-modules/waitress/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/vyper/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/waitress/default.nix b/pkgs/development/python-modules/waitress/default.nix
-index e2cbe59ab286..898b1093159d 100644
---- a/pkgs/development/python-modules/waitress/default.nix
-+++ b/pkgs/development/python-modules/waitress/default.nix
-@@ -5,11 +5,11 @@
- 
- buildPythonPackage rec {
-   pname = "waitress";
--  version = "2.1.1";
-+  version = "2.1.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-4uYFds8UoVOdp597fuHnmnHmTzZqC0fbVKFelx9XuxY=";
-+    sha256 = "780a4082c5fbc0fde6a2fcfe5e26e6efc1e8f425730863c04085769781f51eba";
+diff --git a/pkgs/development/compilers/vyper/default.nix b/pkgs/development/compilers/vyper/default.nix
+index ee24cc646e49..00d39d6f93e6 100644
+--- a/pkgs/development/compilers/vyper/default.nix
++++ b/pkgs/development/compilers/vyper/default.nix
+@@ -69,5 +69,8 @@ buildPythonPackage rec {
+     homepage = "https://github.com/vyperlang/vyper";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ siraben ];
++    knownVulnerabilities = [
++      "CVE-2022-29255"
++    ];
    };
- 
-   doCheck = false;
+ }
