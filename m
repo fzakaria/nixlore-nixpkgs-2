@@ -1,15 +1,19 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 102.0.5005.115 -> 103.0.5060.53
-Date: Tue, 21 Jun 2022 21:43:02 +0000
-Message-ID: <178489.merged.1655847782@nixpkgs.nixlore.dev>
-In-Reply-To: <178489@nixpkgs.nixlore.dev>
-References: <178489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snakemake: 7.8.2 -> 7.8.3
+Date: Tue, 21 Jun 2022 21:43:37 +0000
+Message-ID: <178474.r1014279822@nixpkgs.nixlore.dev>
+In-Reply-To: <178474@nixpkgs.nixlore.dev>
+References: <178474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178489
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178474#pullrequestreview-1014279822
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bee8177a51663c439be53026965ebf30ae701bfd.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
