@@ -1,27 +1,30 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "DJStompZone" <DJStompZone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hollywood: init at 1.22
-Date: Tue, 21 Jun 2022 10:59:23 +0000
-Message-ID: <178252.rc902470497@nixpkgs.nixlore.dev>
-In-Reply-To: <178252.rc902099679@nixpkgs.nixlore.dev>
-References: <178252@nixpkgs.nixlore.dev> <178252.rc902099679@nixpkgs.nixlore.dev>
+Subject: Python Package Request: Disnake
+Date: Tue, 21 Jun 2022 10:59:42 +0000
+Message-ID: <178427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178252#discussion_r902470497
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178427
+X-GitHub-Login: DJStompZone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/hollywood/default.nix b/pkgs/applications/misc/hollywood/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    man
-> +    mplayer
-> +    openssh
-> +    tree
-> +    findutils
-> +    ccze
-> +  ];
-> +in stdenv.mkDerivation {
+![disnake banner](https://raw.githubusercontent.com/DisnakeDev/disnake/master/assets/banner.png)
 
-Because I didn’t reference anything from the attrset.
+# Project description
+Disnake is an intuitive API wrapper for Discord written in Python. See [the readme](https://github.com/DisnakeDev/disnake) for more detailed info.
+
+## Metadata
+
+* [Homepage URL](https://docs.disnake.dev/)
+* [Source URL](https://github.com/DisnakeDev/disnake)
+* License: [MIT](https://raw.githubusercontent.com/DisnakeDev/disnake/master/LICENSE)
+
+##  Platforms: 
+- GNU/Linux ✔
+- Darwin ✔
+- WinNT ✔
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/178427
