@@ -1,15 +1,15 @@
-From: "klemensn" <klemensn@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/uboot-builder: allow setting specific dtb
-Date: Sun, 19 Jun 2022 19:20:18 +0000
-Message-ID: <169297.r1011558211@nixpkgs.nixlore.dev>
-In-Reply-To: <169297@nixpkgs.nixlore.dev>
-References: <169297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnet: package v7.0
+Date: Tue, 21 Jun 2022 00:01:42 +0000
+Message-ID: <169371.c1160969242@nixpkgs.nixlore.dev>
+In-Reply-To: <169371@nixpkgs.nixlore.dev>
+References: <169371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169297#pullrequestreview-1011558211
-X-GitHub-Login: klemensn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169371#issuecomment-1160969242
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Device-tree specifications and blobs are known to break on updates so being able to use your own (hopefully known-to-work) file is definitely useful.
+If anyone wants to use .NET 7.0 I've created an overlay based on this PR: https://gist.github.com/GGG-KILLER/8431c8fc9b0e57934c83990e5c922b8b
