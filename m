@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vultr: use buildGoModule
+Subject: Re: [PATCH 0/1] cayley: 0.7.5 -> 0.7.7
 Date: Tue, 21 Jun 2022 22:08:42 +0000
-Message-ID: <176619.c1162413972@nixpkgs.nixlore.dev>
-In-Reply-To: <176619@nixpkgs.nixlore.dev>
-References: <176619@nixpkgs.nixlore.dev>
+Message-ID: <176699.c1162413959@nixpkgs.nixlore.dev>
+In-Reply-To: <176699@nixpkgs.nixlore.dev>
+References: <176699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176619#issuecomment-1162413972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176699#issuecomment-1162413959
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
