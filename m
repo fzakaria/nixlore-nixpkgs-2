@@ -1,47 +1,77 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] jarowinkler-cpp: 1.0.1 -> 1.0.2
-Date: Tue, 21 Jun 2022 04:26:36 +0000
-Message-ID: <178399.patch.b86d7fc99b4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python310Packages.jarowinkler: 1.0.2 -> 1.0.4
+Date: Tue, 21 Jun 2022 04:26:37 +0000
+Message-ID: <178399.patch.a27fe8a92f62@nixpkgs.nixlore.dev>
 In-Reply-To: <178399@nixpkgs.nixlore.dev>
 References: <178399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178399/commits/b86d7fc99b4c6fde61e8c31f5ce9ef99c81ae40d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178399/commits/a27fe8a92f628e5cdc35375b8662df65ab71adb8
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/maxbachmann/jarowinkler-cpp/releases/tag/v1.0.2
+https://github.com/maxbachmann/JaroWinkler/blob/v1.0.4/CHANGELOG.md
 ---
- pkgs/development/libraries/jarowinkler-cpp/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/jarowinkler/default.nix      | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/jarowinkler-cpp/default.nix b/pkgs/development/libraries/jarowinkler-cpp/default.nix
-index 6ddb86299365..0cbfdcea6447 100644
---- a/pkgs/development/libraries/jarowinkler-cpp/default.nix
-+++ b/pkgs/development/libraries/jarowinkler-cpp/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/jarowinkler/default.nix b/pkgs/development/python-modules/jarowinkler/default.nix
+index 3985a22d5bcb..de20ac26550e 100644
+--- a/pkgs/development/python-modules/jarowinkler/default.nix
++++ b/pkgs/development/python-modules/jarowinkler/default.nix
+@@ -3,32 +3,42 @@
+ , pythonOlder
+ , fetchFromGitHub
+ , cmake
++, ninja
+ , cython
+ , rapidfuzz-capi
+ , scikit-build
++, setuptools
++, jarowinkler-cpp
+ , hypothesis
+ , pytestCheckHook
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "jarowinkler-cpp";
--  version = "1.0.1";
-+  version = "1.0.2";
+ buildPythonPackage rec {
+   pname = "jarowinkler";
+-  version = "1.0.2";
++  version = "1.0.4";
  
+   disabled = pythonOlder "3.6";
+ 
++  format = "pyproject";
++
    src = fetchFromGitHub {
      owner = "maxbachmann";
-     repo = "jarowinkler-cpp";
+     repo = "JaroWinkler";
      rev = "v${version}";
--    hash = "sha256-3/x0fyaDJTouBKbif0ALgMzht6HMEGHNw8g8zQlUcNk=";
-+    hash = "sha256-GuwDSCYTfSwqTnzZSft3ufVSKL7255lVvbJhBxKxjJw=";
+-    fetchSubmodules = true;
+-    hash = "sha256-zVAcV6xxqyfXRUcyWo9PcOdagcexJc/D5k4g5ag3hbY=";
++    hash = "sha256-2bhKl7l3ByfrtkXnXifQd/AhWVFGSMzULkzJftd1mVE=";
    };
  
    nativeBuildInputs = [
-@@ -33,6 +33,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "Fast Jaro and Jaro-Winkler distance";
-     homepage = "https://github.com/maxbachmann/jarowinkler-cpp";
-+    changelog = "https://github.com/maxbachmann/jarowinkler-cpp/blob/${src.rev}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
-     platforms = lib.platforms.unix;
+     cmake
+     cython
++    ninja
+     rapidfuzz-capi
+     scikit-build
++    setuptools
++  ];
++
++  buildInputs = [
++    jarowinkler-cpp
+   ];
+ 
+   dontUseCmakeConfigure = true;
+@@ -48,6 +58,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Library for fast approximate string matching using Jaro and Jaro-Winkler similarity";
+     homepage = "https://github.com/maxbachmann/JaroWinkler";
++    changelog = "https://github.com/maxbachmann/JaroWinkler/blob/${src.rev}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ dotlambda ];
+   };
