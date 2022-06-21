@@ -1,47 +1,38 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] zoxide: 0.8.1 -> 0.8.2
-Date: Tue, 21 Jun 2022 04:26:27 +0000
-Message-ID: <178399.patch.e64e386589c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] viddy: 0.3.4 -> 0.3.5
+Date: Tue, 21 Jun 2022 04:26:28 +0000
+Message-ID: <178399.patch.753deb182859@nixpkgs.nixlore.dev>
 In-Reply-To: <178399@nixpkgs.nixlore.dev>
 References: <178399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178399/commits/e64e386589c5e9b43f9c61e6feef0dcac5c24902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178399/commits/753deb1828596181997eb84233f6a44f21c54342
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/zoxide/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/viddy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/zoxide/default.nix b/pkgs/tools/misc/zoxide/default.nix
-index 96c7c29a2d90..c83a3e9a8068 100644
---- a/pkgs/tools/misc/zoxide/default.nix
-+++ b/pkgs/tools/misc/zoxide/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/tools/misc/viddy/default.nix b/pkgs/tools/misc/viddy/default.nix
+index f882ce4b5be3..dafb91b09f0d 100644
+--- a/pkgs/tools/misc/viddy/default.nix
++++ b/pkgs/tools/misc/viddy/default.nix
+@@ -2,13 +2,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "zoxide";
--  version = "0.8.1";
-+  version = "0.8.2";
+ buildGoModule rec {
+   pname = "viddy";
+-  version = "0.3.4";
++  version = "0.3.5";
  
    src = fetchFromGitHub {
-     owner = "ajeetdsouza";
-     repo = "zoxide";
+     owner = "sachaos";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-f6HzSnrOaAOnA9k6e3CnXioxCTOM0VSpTOpxnmz+Tyk=";
-+    sha256 = "sha256-yueUpOU28IzQA/SI8YB9Lo3J4fiKDXze0MGDCUv0+jI=";
+-    sha256 = "sha256-V/x969wi5u5ND9QgJfc4vtI2t1G1ETlATzeqnpHMncc=";
++    sha256 = "sha256-+0Twa9OYIuyt1+F/sLkQSOj0u04r7y/DqYd11buquow=";
    };
  
-   nativeBuildInputs = [ installShellFiles ];
-@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage rec {
-       --replace '"fzf"' '"${fzf}/bin/fzf"'
-   '';
- 
--  cargoSha256 = "sha256-OAvE/KFoS4+18J+kOZTYa9zgnkWh/0bgy9iglGyZ8PQ=";
-+  cargoSha256 = "sha256-toFfxDQcN6nSzSrvlW7aychikc6GeZ8eHjvH9e6dtHQ=";
- 
-   postInstall = ''
-     installManPage man/man*/*
+   vendorSha256 = "sha256-LtRHnZF0ynnIp77K9anljqq42BumXohDMwlU7hzSxZk=";
