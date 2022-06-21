@@ -1,58 +1,38 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] act: 0.2.26 -> 0.2.27
-Date: Tue, 21 Jun 2022 16:04:23 +0000
-Message-ID: <178461.patch.e1b9c01d0392@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] act: 0.2.27 -> 0.2.28
+Date: Tue, 21 Jun 2022 16:04:24 +0000
+Message-ID: <178461.patch.b4a12c2771f1@nixpkgs.nixlore.dev>
 In-Reply-To: <178461@nixpkgs.nixlore.dev>
 References: <178461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178461/commits/e1b9c01d0392464048f5f8a39ff319e94ae33ecc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178461/commits/b4a12c2771f14e5b7ac79726da549d76952f61f6
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/act/default.nix | 6 +++---
- pkgs/top-level/all-packages.nix             | 4 +++-
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/tools/misc/act/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/tools/misc/act/default.nix b/pkgs/development/tools/misc/act/default.nix
-index 10fc62fdeffa..c54ee8a9939c 100644
+index c54ee8a9939c..934f417b0745 100644
 --- a/pkgs/development/tools/misc/act/default.nix
 +++ b/pkgs/development/tools/misc/act/default.nix
-@@ -2,16 +2,16 @@
+@@ -2,13 +2,13 @@
  
  buildGoModule rec {
    pname = "act";
--  version = "0.2.26";
-+  version = "0.2.27";
+-  version = "0.2.27";
++  version = "0.2.28";
  
    src = fetchFromGitHub {
      owner = "nektos";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-DBiBJf4hEjn/sJXjAvsiARWz66sDBIz0hFEdCgS8D4g=";
-+    sha256 = "sha256-Hxd8qLmfYplcBF95q3q1c9Fzl+xBqKElsYQcjMkRYvM=";
+-    sha256 = "sha256-Hxd8qLmfYplcBF95q3q1c9Fzl+xBqKElsYQcjMkRYvM=";
++    sha256 = "sha256-wHBdmNFi//0nAgqRjTJYE3H+06HrW9l+xLVB97/XrnY=";
    };
  
--  vendorSha256 = "sha256-5RvFdtEZEQBWvkUKIcV/A+tCSy9V9DJj4HujGQgTxq0=";
-+  vendorSha256 = "sha256-bWNDBoLGiV/eSUW/AE/yzvJN7NYCnT1GjzP3VmDVAg8=";
- 
-   doCheck = false;
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4574cbb72eac..ebbad44bea81 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -997,7 +997,9 @@ with pkgs;
- 
-   acpica-tools = callPackage ../tools/system/acpica-tools { };
- 
--  act = callPackage ../development/tools/misc/act { };
-+  act = callPackage ../development/tools/misc/act {
-+    buildGoModule = buildGo118Module;
-+  };
- 
-   actdiag = with python3.pkgs; toPythonApplication actdiag;
- 
+   vendorSha256 = "sha256-bWNDBoLGiV/eSUW/AE/yzvJN7NYCnT1GjzP3VmDVAg8=";
