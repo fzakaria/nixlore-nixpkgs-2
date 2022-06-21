@@ -1,16 +1,17 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mu-editor: start at 1.1.0-alpha.2
-Date: Tue, 21 Jun 2022 19:53:29 +0000
-Message-ID: <177034.c1162266796@nixpkgs.nixlore.dev>
-In-Reply-To: <177034@nixpkgs.nixlore.dev>
-References: <177034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serfdom: 0.8.1 -> 0.9.8
+Date: Tue, 21 Jun 2022 22:08:40 +0000
+Message-ID: <176911.c1162413943@nixpkgs.nixlore.dev>
+In-Reply-To: <176911@nixpkgs.nixlore.dev>
+References: <176911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177034#issuecomment-1162266796
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176911#issuecomment-1162413943
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previous work had been done in https://github.com/prologin/nixpkgs/commits/mu-editor
-I'll review this when I have time.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/937
