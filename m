@@ -1,41 +1,65 @@
-From: "Gary-1010" <Gary-1010@users.noreply.github.com>
+From: "Gary Wan" <garywan666@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rt: 5.0.1 -> 5.0.2
-Date: Tue, 21 Jun 2022 05:24:34 +0000
-Message-ID: <178403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rt: 5.0.1 -> 5.0.2
+Date: Tue, 21 Jun 2022 05:24:35 +0000
+Message-ID: <178403.patch.5301f373925e@nixpkgs.nixlore.dev>
+In-Reply-To: <178403@nixpkgs.nixlore.dev>
+References: <178403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178403/commits/5301f373925eafde470cb148fe3b3f5fa86ced84
 X-GitHub-Login: Gary-1010
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-changelog: https://github.com/bestpractical/rt/releases/tag/rt-5.0.2
-https://github.com/bestpractical/rt/tree/rt-5.0.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178403
-base-commit: eeb31742a834af4bd62238d62ebbe72da7b1669a
+ pkgs/servers/rt/default.nix      | 5 +++--
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 2 files changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/rt/default.nix b/pkgs/servers/rt/default.nix
+index 2b5188f743ad..a113c25f396c 100644
+--- a/pkgs/servers/rt/default.nix
++++ b/pkgs/servers/rt/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rt";
+-  version = "5.0.1";
++  version = "5.0.2";
+ 
+   src = fetchFromGitHub {
+     repo = pname;
+     rev = "${pname}-${version}";
+     owner = "bestpractical";
+-    sha256 = "1qqh6w094x7dljz001va802v4s6mixs9lkhs2cs47lf5ph3vwq2q";
++    sha256 = "1qdvbsmdynjw2v0clnmhdmrky7w4dsiysv92n7d7jdbawnicqahn";
+   };
+ 
+   patches = [
+@@ -88,6 +88,7 @@ stdenv.mkDerivation rec {
+         MozillaCA
+         NetCIDR
+         NetIP
++        ParallelForkManager
+         PathDispatcher
+         PerlIOeol
+         Plack
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 94347ea4e8c6..0e519f92498c 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -9536,10 +9536,10 @@ let
+ 
+   GnuPGInterface = buildPerlPackage {
+     pname = "GnuPG-Interface";
+-    version = "1.00";
++    version = "1.02";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/J/JE/JESSE/GnuPG-Interface-1.00.tar.gz";
+-      sha256 = "97e9c809491a061b2e99fb4e50c7bf74eb42e1deb11c64b081b21b4dbe6aec2f";
++      url = "mirror://cpan/authors/id/B/BP/BPS/GnuPG-Interface-1.02.tar.gz";
++      sha256 = "c27a48c3d48e1a9205e362eeea66d46b032bd84637991fdf0b13828bcafdd3e6";
+     };
+     buildInputs = [ pkgs.which pkgs.gnupg1compat ];
+     propagatedBuildInputs = [ MooXHandlesVia MooXlate ];
