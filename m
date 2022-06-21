@@ -1,28 +1,24 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: FsAutoComplete
-Date: Tue, 21 Jun 2022 01:16:56 +0000
-Message-ID: <178386.c1161034376@nixpkgs.nixlore.dev>
-In-Reply-To: <178386@nixpkgs.nixlore.dev>
-References: <178386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add python oscpy
+Date: Tue, 21 Jun 2022 01:19:49 +0000
+Message-ID: <178312.rc902082719@nixpkgs.nixlore.dev>
+In-Reply-To: <178312.patch.6394fadb1da8@nixpkgs.nixlore.dev>
+References: <178312@nixpkgs.nixlore.dev> <178312.patch.6394fadb1da8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178386#issuecomment-1161034376
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178312#discussion_r902082719
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had an idea to put this to install Paket:
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -9522,6 +9522,16 @@
+>      githubId = 1866448;
+>      name = "Eric Bailey";
+>    };
+> +  setthemfree = {
 
-```nix
-preConfigure = ''
-  dotnet tool install --ignore-failed-sources --global --add-source ${dotnetPackages.Paket}/lib/dotnet/Paket Paket
-'';
-```
+Read the line 47:
 
-However this also fails at:
-
-```
-/build/wsg1k3sj.i2m/restore.csproj : warning NU1801: Unable to load the service index for source https://api.nuget.org/v3/index.json.
-/build/wsg1k3sj.i2m/restore.csproj : error NU1101: Unable to find package paket. No packages exist with this id in source(s): /nix/store/vlfd6x385x3wzlg341vmlxmyk9x5i2cy-Paket-7.1.5/lib/dotnet/Paket, nuget.org
-```
+https://github.com/NixOS/nixpkgs/blob/9fb2b1e17c900fb4014fa959d8c4dbe7ff3ea955/maintainers/maintainer-list.nix#L47
