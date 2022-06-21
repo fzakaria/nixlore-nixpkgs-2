@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "CollinDewey" <CollinDewey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fancy-motd: unstable-2021-07-15 -> unstable-2022-06-06
-Date: Tue, 21 Jun 2022 12:52:11 +0000
-Message-ID: <175497.merged.1655815931@nixpkgs.nixlore.dev>
-In-Reply-To: <175497@nixpkgs.nixlore.dev>
-References: <175497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] Cura 5.0
+Date: Tue, 21 Jun 2022 16:16:24 +0000
+Message-ID: <175191.c1161970926@nixpkgs.nixlore.dev>
+In-Reply-To: <175191@nixpkgs.nixlore.dev>
+References: <175191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175497
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175191#issuecomment-1161970926
+X-GitHub-Login: CollinDewey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad67dba950cb510001a2496a6509a652daa5cb51.
+Any update on this?
