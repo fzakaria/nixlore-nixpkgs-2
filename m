@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pkg-config: fixes for prefixed pkg-config
-Date: Tue, 21 Jun 2022 16:25:22 +0000
-Message-ID: <176952.c1161980187@nixpkgs.nixlore.dev>
-In-Reply-To: <176952@nixpkgs.nixlore.dev>
-References: <176952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildPerlPackage: don't mess with `pname` and phase out use of `name`
+Date: Tue, 21 Jun 2022 19:41:13 +0000
+Message-ID: <176792.r1014151002@nixpkgs.nixlore.dev>
+In-Reply-To: <176792@nixpkgs.nixlore.dev>
+References: <176792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176952#issuecomment-1161980187
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176792#pullrequestreview-1014151002
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We already have enough trouble with upstream pc and cmake files not using the correct variables. We don't need to add the configure/build system to it.
+Approved.
+
+Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
