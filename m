@@ -1,23 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cve-bin-tool: 3.0 -> 3.1.1
-Date: Tue, 21 Jun 2022 09:27:14 +0000
-Message-ID: <178406.rc902382778@nixpkgs.nixlore.dev>
-In-Reply-To: <178406.patch.d76ec3bf39a4@nixpkgs.nixlore.dev>
-References: <178406@nixpkgs.nixlore.dev> <178406.patch.d76ec3bf39a4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitleaks: 8.8.7 -> 8.8.8
+Date: Tue, 21 Jun 2022 09:30:54 +0000
+Message-ID: <178418.c1161499360@nixpkgs.nixlore.dev>
+In-Reply-To: <178418@nixpkgs.nixlore.dev>
+References: <178418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178406#discussion_r902382778
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178418#issuecomment-1161499360
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/cve-bin-tool/default.nix b/pkgs/tools/security/cve-bin-tool/default.nix
-> @@ -65,7 +67,11 @@ buildPythonApplication rec {
->      cchardet
->      # needed by brotlipy
->      pillow
-> -  ];
-> +  ] ++ (with pythonPackages; [
+Result of `nixpkgs-review pr 178418` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-pythonPackages shouldn't actually be necessary, just adding setuptools to the inputs will work
+  1 package built:
+
+- gitleaks
