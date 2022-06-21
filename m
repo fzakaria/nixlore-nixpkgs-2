@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] open-vm-tools: fix shared folders
-Date: Mon, 20 Jun 2022 20:02:27 +0000
-Message-ID: <177046.c1160803737@nixpkgs.nixlore.dev>
-In-Reply-To: <177046@nixpkgs.nixlore.dev>
-References: <177046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanagerapplet: 1.26.0 -> 1.28.0
+Date: Tue, 21 Jun 2022 13:05:44 +0000
+Message-ID: <176846.r1013567749@nixpkgs.nixlore.dev>
+In-Reply-To: <176846@nixpkgs.nixlore.dev>
+References: <176846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177046#issuecomment-1160803737
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176846#pullrequestreview-1013567749
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/934
+https://gitlab.gnome.org/GNOME/network-manager-applet/-/compare/1.26.0...1.28.0
+
+The only non-translation change is [Respect GTK font settings when rendering menu header text](https://gitlab.gnome.org/GNOME/network-manager-applet/-/commit/7d612fda9f125860e27a4297b43d6b562a87ea5c)
+
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
