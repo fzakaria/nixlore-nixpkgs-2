@@ -1,21 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cve-bin-tool: 3.0 -> 3.1.1
-Date: Tue, 21 Jun 2022 09:36:12 +0000
-Message-ID: <178406.r1013269122@nixpkgs.nixlore.dev>
-In-Reply-To: <178406@nixpkgs.nixlore.dev>
-References: <178406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsubfinder: init at unstable-2022-05-31
+Date: Tue, 21 Jun 2022 09:38:53 +0000
+Message-ID: <178157.merged.1655804333@nixpkgs.nixlore.dev>
+In-Reply-To: <178157@nixpkgs.nixlore.dev>
+References: <178157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178406#pullrequestreview-1013269122
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178157
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks for fixing this, minor suggestion
-
-Also while you're updating this package can you also change `gpl3Only` to `gpl3Plus` please
-
-https://github.com/intel/cve-bin-tool/blob/main/spdx_header.txt#L2
+Merged into master as bfc2e2bb96f3b14a8d86b1f758fad9f158f15f44.
