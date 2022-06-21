@@ -1,27 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.miniaudio: 1.46 -> 1.50
-Date: Tue, 21 Jun 2022 03:53:01 +0000
-Message-ID: <178339.r1012930999@nixpkgs.nixlore.dev>
-In-Reply-To: <178339@nixpkgs.nixlore.dev>
-References: <178339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dterm: init at 0.5
+Date: Tue, 21 Jun 2022 03:54:12 +0000
+Message-ID: <178361.c1161225855@nixpkgs.nixlore.dev>
+In-Reply-To: <178361@nixpkgs.nixlore.dev>
+References: <178361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178339#pullrequestreview-1012930999
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178361#issuecomment-1161225855
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Please patch the Makefile so it doesn't use a hardcoded `gcc` anymore, that should fix the Darwin failure.
 
-LGTM
-
-Result of nixpkgs-review pr 178339 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
-
-- home-assistant-component-tests.apple_tv
-- python310Packages.miniaudio
-- python310Packages.pyatv
-- python39Packages.miniaudio
-- python39Packages.pyatv
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+```nix
+postPatch = ''
+  substituteInPlace Makefile \
+    --replace 'gcc' '${stdenv.cc.targetPrefix}cc'
+'';
+```
