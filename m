@@ -1,12 +1,12 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] batsignal: 1.3.5 -> 1.5.0
-Date: Tue, 21 Jun 2022 00:19:23 +0000
-Message-ID: <178369.c1160981335@nixpkgs.nixlore.dev>
-In-Reply-To: <178369@nixpkgs.nixlore.dev>
-References: <178369@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vscode-extensions.ms-python.python:_pull_upstre?= =?utf-8?q?am_fix_for_-fno-common=E2=80=A6?=
+Date: Tue, 21 Jun 2022 00:19:26 +0000
+Message-ID: <178370.c1160981363@nixpkgs.nixlore.dev>
+In-Reply-To: <178370@nixpkgs.nixlore.dev>
+References: <178370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178369#issuecomment-1160981335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178370#issuecomment-1160981363
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
