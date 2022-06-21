@@ -1,17 +1,15 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DejaVu fonts take priority on Noto Color Emoji
-Date: Tue, 21 Jun 2022 18:30:45 +0000
-Message-ID: <172412.c1162163648@nixpkgs.nixlore.dev>
-In-Reply-To: <172412@nixpkgs.nixlore.dev>
-References: <172412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] perlPackages: add meta.mainProgram to many packages
+Date: Tue, 21 Jun 2022 19:40:16 +0000
+Message-ID: <172413.merged.1655840416@nixpkgs.nixlore.dev>
+In-Reply-To: <172413@nixpkgs.nixlore.dev>
+References: <172413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172412#issuecomment-1162163648
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172413
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For my part, I cannot reproduce with `pango-view --text="😏😇" --font=monospace`, but I cannot get it to display DejaVu with `pango-view --text="😏😇" --font='DejaVu Sans'` either, so it may not be a valid test.
-
-I have seen emoji issues in Firefox too, it usually does not fallback to DejaVu tho, but something the website defines (e.g. [emojipicker.com](https://emojipicker.com/))
+Merged into master as 7a66c1f6e1bbcb9c7beadbbf83bf64955554e595.
