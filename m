@@ -1,47 +1,50 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] eclipse.plugins: fix dead upstream urls
-Date: Tue, 21 Jun 2022 13:21:10 +0000
-Message-ID: <178443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] eclipse.plugins.anyedittools: 2.7.1.201709201439 -> 2.7.2.202006062100
+Date: Tue, 21 Jun 2022 13:21:11 +0000
+Message-ID: <178443.patch.1367f89a7332@nixpkgs.nixlore.dev>
+In-Reply-To: <178443@nixpkgs.nixlore.dev>
+References: <178443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178443/commits/1367f89a7332aa9ab52fe3307c3175056bfd6d60
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-... by providing new upstream urls
-
-bytecode-outline plugin has lower version because the versioning has been
-restarted when the plugin namespace was changed from de.loskutov.BytecodeOutline
-to org.eclipse.jdt.bcoview
-
-fixes https://github.com/NixOS/nixpkgs/issues/111896
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+fix dead upstream urls, replace with new upstream
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178443
-base-commit: d6cc5370a20d086397bf8e80ad5ece64af563761
+ pkgs/applications/editors/eclipse/plugins.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
+index f81d439a3d25..cb9324ee158e 100644
+--- a/pkgs/applications/editors/eclipse/plugins.nix
++++ b/pkgs/applications/editors/eclipse/plugins.nix
+@@ -185,20 +185,20 @@ rec {
+ 
+   anyedittools = buildEclipsePlugin rec {
+     name = "anyedit-${version}";
+-    version = "2.7.1.201709201439";
++    version = "2.7.2.202006062100";
+ 
+     srcFeature = fetchurl {
+-      url = "http://andrei.gmxhome.de/eclipse/features/AnyEditTools_${version}.jar";
+-      sha256 = "1wqzl7wq85m9gil8rnvly45ps0a2m0svw613pg6djs5i7amhnayh";
++      url = "https://github.com/iloveeclipse/plugins/blob/latest/features/AnyEditTools_${version}.jar";
++      sha256 = "0dwwwvz8by10f5gnws1ahmg02g6v4xbaqcwc0cydvv1h52cyb40g";
+     };
+ 
+     srcPlugin = fetchurl {
+-      url = "https://github.com/iloveeclipse/anyedittools/releases/download/2.7.1/de.loskutov.anyedit.AnyEditTools_${version}.jar";
+-      sha256 = "03iyb6j2srq74iigmg7dk098c2svyv0ygdfql5jqr44a32n07k8q";
++      url = "https://github.com/iloveeclipse/plugins/blob/latest/plugins/de.loskutov.anyedit.AnyEditTools_${version}.jar";
++      sha256 = "1ip8dk92ka7bczw1bkbs3zkclmwr28ds5q1wrzh525wb70x8v6fi";
+     };
+ 
+     meta = with lib; {
+-      homepage = "http://andrei.gmxhome.de/anyedit/";
++      homepage = "https://github.com/iloveeclipse/plugins";
+       description = "Adds new tools to the context menu of text-based editors";
+       sourceProvenance = with sourceTypes; [ binaryBytecode ];
+       license = licenses.epl10;
