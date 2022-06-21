@@ -1,101 +1,35 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] python310Packages.jupyter_server: 1.11.2 -> 1.17.1
-Date: Tue, 21 Jun 2022 01:57:14 +0000
-Message-ID: <178394.patch.b9f50b7803a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] python310Packages.kerberos: mark insecure
+Date: Tue, 21 Jun 2022 01:57:15 +0000
+Message-ID: <178394.patch.c8dbbe5c3236@nixpkgs.nixlore.dev>
 In-Reply-To: <178394@nixpkgs.nixlore.dev>
 References: <178394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178394/commits/b9f50b7803a0d85bea6ef51ab3a75ec43add7a57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178394/commits/c8dbbe5c3236dbc5445b31c69e5bf8251f172c0d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jupyter-server/jupyter_server/blob/v1.17.1/CHANGELOG.md
-
-fixes CVE-2022-24757 and CVE-2022-29241
 ---
- .../python-modules/jupyter_server/default.nix | 33 +++++++++----------
- 1 file changed, 15 insertions(+), 18 deletions(-)
+ pkgs/development/python-modules/kerberos/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter_server/default.nix b/pkgs/development/python-modules/jupyter_server/default.nix
-index 0001dd5e9373..a140e2930b31 100644
---- a/pkgs/development/python-modules/jupyter_server/default.nix
-+++ b/pkgs/development/python-modules/jupyter_server/default.nix
-@@ -1,10 +1,12 @@
- { lib
- , stdenv
- , buildPythonPackage
--, fetchpatch
- , fetchPypi
- , pythonOlder
-+, pandoc
- , pytestCheckHook
-+, pytest-console-scripts
-+, pytest-timeout
- , pytest-tornasync
- , argon2-cffi
- , jinja2
-@@ -28,21 +30,14 @@
- 
- buildPythonPackage rec {
-   pname = "jupyter_server";
--  version = "1.11.2";
--  disabled = pythonOlder "3.6";
-+  version = "1.17.1";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c1f32e0c1807ab2de37bf70af97a36b4436db0bc8af3124632b1f4441038bf95";
-+    sha256 = "a36781656645ae17b12819a49ace377c045bf633823b3e4cd4b0c88c01e7711b";
-   };
- 
--  patches = [ (fetchpatch
--    { name = "Normalize-file-name-and-path.patch";
--      url = "https://github.com/jupyter-server/jupyter_server/pull/608/commits/345e26cdfd78651954b68708fa44119c2ac0dbd5.patch";
--      sha256 = "1kqz3dyh2w0h1g1fbvqa13q17hb6y32694rlaasyg213mq6g4k32";
--    })
--  ];
--
-   propagatedBuildInputs = [
-     argon2-cffi
-     jinja2
-@@ -64,7 +59,10 @@ buildPythonPackage rec {
- 
-   checkInputs = [
-     ipykernel
-+    pandoc
-     pytestCheckHook
-+    pytest-console-scripts
-+    pytest-timeout
-     pytest-tornasync
-     requests
-   ];
-@@ -74,19 +72,18 @@ buildPythonPackage rec {
-     export PATH=$out/bin:$PATH
-   '';
- 
--  pytestFlagsArray = [ "jupyter_server" ];
--
--  # disabled failing tests
-   disabledTests = [
--    "test_server_extension_list"
--    "test_list_formats"
--    "test_base_url"
--    "test_culling"
-+    "test_cull_idle"
-   ] ++ lib.optionals stdenv.isDarwin [
-     # attempts to use trashcan, build env doesn't allow this
-     "test_delete"
-   ];
- 
-+  disabledTestPaths = [
-+    "tests/services/kernels/test_api.py"
-+    "tests/services/sessions/test_api.py"
-+  ];
-+
-   __darwinAllowLocalNetworking = true;
+diff --git a/pkgs/development/python-modules/kerberos/default.nix b/pkgs/development/python-modules/kerberos/default.nix
+index c4772d606518..a584e38810fc 100644
+--- a/pkgs/development/python-modules/kerberos/default.nix
++++ b/pkgs/development/python-modules/kerberos/default.nix
+@@ -20,8 +20,10 @@ buildPythonPackage rec {
  
    meta = with lib; {
+     description = "Kerberos high-level interface";
+-    homepage = "https://pypi.python.org/pypi/kerberos";
++    homepage = "https://pypi.org/project/kerberos/";
+     license = licenses.asl20;
++    knownVulnerabilities = [
++      "CVE-2015-3206"
++    ];
+   };
+-
+ }
