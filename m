@@ -1,15 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "sevenautumns" <sevenautumns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bikeshed: 3.5.2 -> 3.7.0
-Date: Tue, 21 Jun 2022 12:57:10 +0000
-Message-ID: <176170.merged.1655816230@nixpkgs.nixlore.dev>
-In-Reply-To: <176170@nixpkgs.nixlore.dev>
-References: <176170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pop-launcher: init at 1.2.1
+Date: Tue, 21 Jun 2022 13:48:16 +0000
+Message-ID: <176303.c1161774197@nixpkgs.nixlore.dev>
+In-Reply-To: <176303@nixpkgs.nixlore.dev>
+References: <176303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176170
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176303#issuecomment-1161774197
+X-GitHub-Login: sevenautumns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b346d2dabd033fa7a0b1e28d25ab24fc678e3e68.
+Works great, but why are you applying a patch?
+Wouldn't this suffice:
+```bash
+substituteInPlace src/lib.rs \
+    --replace '/usr/lib/pop-launcher' "$out/share/pop-launcher"
+substituteInPlace plugins/src/scripts/mod.rs \
+    --replace '/usr/lib/pop-launcher' "$out/share/pop-launcher"
+```
+As far as I know, the DISTRIBUTION constants used, are the locations where pop-launcher expects plugins and scripts within a distribution, and since we use nix as the packagemanager, these should be set to nix specific locations instead, hence `$out/share/pop-launcher`
