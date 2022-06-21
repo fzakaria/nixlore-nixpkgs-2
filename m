@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] unit: 1.26.1 -> 1.27.0
-Date: Tue, 21 Jun 2022 19:34:54 +0000
-Message-ID: <176063.c1162244665@nixpkgs.nixlore.dev>
-In-Reply-To: <176063@nixpkgs.nixlore.dev>
-References: <176063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brig: use buildGoModule
+Date: Tue, 21 Jun 2022 20:03:47 +0000
+Message-ID: <176407.merged.1655841827@nixpkgs.nixlore.dev>
+In-Reply-To: <176407@nixpkgs.nixlore.dev>
+References: <176407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176063#issuecomment-1162244665
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176407
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed.
+Merged into master as b0d428beb7856a03216f2e60299c3a8b08db3f33.
