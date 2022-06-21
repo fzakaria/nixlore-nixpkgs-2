@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] m4: build offline documentation
-Date: Tue, 21 Jun 2022 15:56:33 +0000
-Message-ID: <172225.c1161948876@nixpkgs.nixlore.dev>
-In-Reply-To: <172225@nixpkgs.nixlore.dev>
-References: <172225@nixpkgs.nixlore.dev>
+Subject: Re: DejaVu fonts take priority on Noto Color Emoji
+Date: Tue, 21 Jun 2022 18:30:45 +0000
+Message-ID: <172412.c1162163648@nixpkgs.nixlore.dev>
+In-Reply-To: <172412@nixpkgs.nixlore.dev>
+References: <172412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172225#issuecomment-1161948876
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172412#issuecomment-1162163648
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, ignore darwin for now. Building the docs should not break bison.
+For my part, I cannot reproduce with `pango-view --text="😏😇" --font=monospace`, but I cannot get it to display DejaVu with `pango-view --text="😏😇" --font='DejaVu Sans'` either, so it may not be a valid test.
+
+I have seen emoji issues in Firefox too, it usually does not fallback to DejaVu tho, but something the website defines (e.g. [emojipicker.com](https://emojipicker.com/))
