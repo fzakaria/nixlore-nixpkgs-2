@@ -1,39 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sciencentistguy" <Sciencentistguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.datashader: 0.14.0 -> 0.14.1
-Date: Tue, 21 Jun 2022 12:48:12 +0000
-Message-ID: <178437.patch.6b5f16d2f3fc@nixpkgs.nixlore.dev>
-In-Reply-To: <178437@nixpkgs.nixlore.dev>
-References: <178437@nixpkgs.nixlore.dev>
+Subject: build-support/substitute does not allow spaces in arguments
+Date: Tue, 21 Jun 2022 12:49:28 +0000
+Message-ID: <178438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178437/commits/6b5f16d2f3fcaa6f7cb4007b1028425819eee5f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178438
+X-GitHub-Login: Sciencentistguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datashader/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+The substitute in stdenv allows strings containing spaces to be substituted. The build-support wrapper does not.
 
-diff --git a/pkgs/development/python-modules/datashader/default.nix b/pkgs/development/python-modules/datashader/default.nix
-index e72d54cde4e3..cb93ceb2b204 100644
---- a/pkgs/development/python-modules/datashader/default.nix
-+++ b/pkgs/development/python-modules/datashader/default.nix
-@@ -25,14 +25,14 @@
- 
- buildPythonPackage rec {
-   pname = "datashader";
--  version = "0.14.0";
-+  version = "0.14.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-VKEDOJV2ITO1gxKLbFQbcem0gEd/fzTIo+QSmZVsMGI=";
-+    hash = "sha256-VGF6351lVCBat68EY9IY9lHk1hDMcjBcrVdPSliFq4Y=";
-   };
- 
-   propagatedBuildInputs = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+```
+jamie@chronos (zsh) in /dev/shm
+<I> ➜ echo "hello world" > file
+jamie@chronos (zsh) in /dev/shm
+<I> ➜ nix repl
+Welcome to Nix 2.9.1. Type :? for help.
+
+nix-repl> :l <nixpkgs>
+Added 16591 variables.
+
+nix-repl> :b substitute {src = /dev/shm/file; replacements = ["--replace" "hello" "goodbye"];}
+
+This derivation produced the following outputs:
+  out -> /nix/store/b2khfmbdvyihy6v872ifm1cfzvgakdh1-file
+
+nix-repl> :b substitute {src = /dev/shm/file; replacements = ["--replace" "hello world" "goodbye world"];}
+error: builder for '/nix/store/srxr4wxkmr6swi0fly7inip7l0y9cw3d-file.drv' failed with exit code 1;
+       last 1 log lines:
+       > substituteStream(): ERROR: Invalid command line argument: goodbye
+       For full logs, run 'nix log /nix/store/srxr4wxkmr6swi0fly7inip7l0y9cw3d-file.drv'.
+[0 built (1 failed)]
+```
+### Expected behavior
+It should produce the same result as the following derivation:
+```nix
+with import <nixpkgs> {};
+  stdenv.mkDerivation {
+    name = "file";
+    src = /dev/shm;
+    dontBuild = true;
+    patchPhase = ''
+      substituteInPlace file \
+        --replace "hello world" "goodbye world"
+    '';
+    installPhase = ''
+      install -Dm644 file $out
+    '';
+  }
+```
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+@virusdave (not listed as a maintainer, but wrote the code: #73712 )
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/178438
