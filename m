@@ -1,44 +1,92 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] salt: 3004.1 -> 3004.2
-Date: Tue, 21 Jun 2022 20:54:36 +0000
-Message-ID: <178487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] salt: 3004.1 -> 3004.2
+Date: Tue, 21 Jun 2022 20:54:37 +0000
+Message-ID: <178487.patch.c3cecf09fa21@nixpkgs.nixlore.dev>
+In-Reply-To: <178487@nixpkgs.nixlore.dev>
+References: <178487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178487/commits/c3cecf09fa2186bce9aeb9a8846d45e06d34df2e
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-3004.2 was published to fix CVE-2022-22967 (PAM auth fails to reject locked accounts): https://saltproject.io/security_announcements/salt-security-advisory-release-june-21st-2022/
-
-I shortly tested the client (`salt` executable).
-The jinja 3 compatibility fix is also part of this release.
-Fixes  #177668.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178487
-base-commit: ae130530ce28de0a1c5fba00a9b636772bb771f6
+ .../admin/salt/0001-Fix-Jinja2-3.1.0.patch    | 38 -------------------
+ pkgs/tools/admin/salt/default.nix             |  7 +---
+ 2 files changed, 2 insertions(+), 43 deletions(-)
+ delete mode 100644 pkgs/tools/admin/salt/0001-Fix-Jinja2-3.1.0.patch
+
+diff --git a/pkgs/tools/admin/salt/0001-Fix-Jinja2-3.1.0.patch b/pkgs/tools/admin/salt/0001-Fix-Jinja2-3.1.0.patch
+deleted file mode 100644
+index bdcc82c708df..000000000000
+--- a/pkgs/tools/admin/salt/0001-Fix-Jinja2-3.1.0.patch
++++ /dev/null
+@@ -1,38 +0,0 @@
+-From 0a763a13ef55964395dff60283ececc16f957792 Mon Sep 17 00:00:00 2001
+-From: Derek Kulinski <d@kulinski.us>
+-Date: Sun, 8 May 2022 01:30:39 -0700
+-Subject: [PATCH] Fix Jinja2 3.1.0
+-
+----
+- salt/utils/jinja.py | 5 +++--
+- 1 file changed, 3 insertions(+), 2 deletions(-)
+-
+-diff --git a/salt/utils/jinja.py b/salt/utils/jinja.py
+-index 0cb70bf64a..322c2f7f46 100644
+---- a/salt/utils/jinja.py
+-+++ b/salt/utils/jinja.py
+-@@ -25,10 +25,11 @@ import salt.utils.json
+- import salt.utils.stringutils
+- import salt.utils.url
+- import salt.utils.yaml
+--from jinja2 import BaseLoader, Markup, TemplateNotFound, nodes
+-+from jinja2 import BaseLoader, TemplateNotFound, nodes
+- from jinja2.environment import TemplateModule
+- from jinja2.exceptions import TemplateRuntimeError
+- from jinja2.ext import Extension
+-+from markupsafe import Markup
+- from salt.exceptions import TemplateError
+- from salt.utils.decorators.jinja import jinja_filter, jinja_global, jinja_test
+- from salt.utils.odict import OrderedDict
+-@@ -706,7 +707,7 @@ def method_call(obj, f_name, *f_args, **f_kwargs):
+-     return getattr(obj, f_name, lambda *args, **kwargs: None)(*f_args, **f_kwargs)
+- 
+- 
+--@jinja2.contextfunction
+-+@jinja2.pass_context
+- def show_full_context(ctx):
+-     return salt.utils.data.simple_types_filter(
+-         {key: value for key, value in ctx.items()}
+--- 
+-2.35.1
+-
+diff --git a/pkgs/tools/admin/salt/default.nix b/pkgs/tools/admin/salt/default.nix
+index b59bc46e9c2b..bac3bca4cc6b 100644
+--- a/pkgs/tools/admin/salt/default.nix
++++ b/pkgs/tools/admin/salt/default.nix
+@@ -8,11 +8,11 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "salt";
+-  version = "3004.1";
++  version = "3004.2";
+ 
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    hash = "sha256-fzRKJDJkik8HjapazMaNzf/hCVzqE+wh5QQTVg8Ewpg=";
++    hash = "sha256-L6ZE9iANTja1WEbLNytuZ7bKD77AaX8djXPncbZl7XA=";
+   };
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+@@ -29,9 +29,6 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   patches = [
+     ./fix-libcrypto-loading.patch
+-
+-    # Bug in 3004.1: https://github.com/saltstack/salt/pull/61856
+-    ./0001-Fix-Jinja2-3.1.0.patch
+   ];
+ 
+   postPatch = ''
