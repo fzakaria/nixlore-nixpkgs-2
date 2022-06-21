@@ -1,43 +1,47 @@
-From: "dlouzan" <dlouzan@users.noreply.github.com>
+From: =?utf-8?q?Diego_Louz=C3=A1n?= <diego.louzan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab-runner: 15.0.0 -> 15.1.0
-Date: Tue, 21 Jun 2022 11:53:12 +0000
-Message-ID: <178430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab-runner: 15.0.0 -> 15.1.0
+Date: Tue, 21 Jun 2022 11:53:13 +0000
+Message-ID: <178430.patch.7b87683c1c26@nixpkgs.nixlore.dev>
+In-Reply-To: <178430@nixpkgs.nixlore.dev>
+References: <178430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178430/commits/7b87683c1c2634792cace1ec0ad9da8b87b0097e
 X-GitHub-Login: dlouzan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://gitlab.com/gitlab-org/gitlab-runner/blob/v15.1.0/CHANGELOG.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-/cc @max-wittig
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178430
-base-commit: d520e52aa36d0c310a14a45fb7382dc60de43092
+ .../tools/continuous-integration/gitlab-runner/default.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+index 039c54cf9df1..8a4b0a32a7bd 100644
+--- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+@@ -1,7 +1,7 @@
+ { lib, buildGoModule, fetchFromGitLab, fetchurl }:
+ 
+ let
+-  version = "15.0.0";
++  version = "15.1.0";
+ in
+ buildGoModule rec {
+   inherit version;
+@@ -14,13 +14,13 @@ buildGoModule rec {
+     "-X ${commonPackagePath}.REVISION=v${version}"
+   ];
+ 
+-  vendorSha256 = "0ag3pmcrxksgikdcvl9rv2s3kn7l0dj41pf2m9dq0g2a1j45nydn";
++  vendorSha256 = "sha256-5MzhDBCsgcACzImnfvetr3Z6SO+fHozChIhvZG0JwBc=";
+ 
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "gitlab-runner";
+     rev = "v${version}";
+-    sha256 = "1s7jqhrwy5wl0db37d3pms499mmy7msx4ch46w5qa25nfbxcr07c";
++    sha256 = "0dw5w5wd908wszdymd56fwwg33ldb188j8j6biyrjvikv6bp998v";
+   };
+ 
+   patches = [
