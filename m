@@ -1,15 +1,19 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Google API key used in Chromium (and Firefox) does not work
-Date: Tue, 21 Jun 2022 00:41:18 +0000
-Message-ID: <173758.c1160994763@nixpkgs.nixlore.dev>
-In-Reply-To: <173758@nixpkgs.nixlore.dev>
-References: <173758@nixpkgs.nixlore.dev>
+Subject: Re: Seahub fails to start
+Date: Tue, 21 Jun 2022 04:00:46 +0000
+Message-ID: <173825.c1161232129@nixpkgs.nixlore.dev>
+In-Reply-To: <173825@nixpkgs.nixlore.dev>
+References: <173825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173758#issuecomment-1160994763
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173825#issuecomment-1161232129
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@antiagainst: Whoops, sorry for the noise, I didn't think that there would be another person with the exact same name at Google.
+You can indeed reproduce the issue with:
+```
+nix-build -A seahub
+CCNET_CONF_DIR=/var/lib/seafile/ccnet SEAFILE_CONF_DIR=/var/lib/seafile/data result/manage.py migrate
+```
