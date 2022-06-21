@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.0.1223 -> 2.0.1226
-Date: Tue, 21 Jun 2022 21:49:46 +0000
-Message-ID: <178498.c1162400939@nixpkgs.nixlore.dev>
-In-Reply-To: <178498@nixpkgs.nixlore.dev>
-References: <178498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notepad-next: 0.5.1 -> 0.5.2
+Date: Tue, 21 Jun 2022 21:49:51 +0000
+Message-ID: <178423.c1162401009@nixpkgs.nixlore.dev>
+In-Reply-To: <178423@nixpkgs.nixlore.dev>
+References: <178423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178498#issuecomment-1162400939
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178423#issuecomment-1162401009
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 178498` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- checkov
+Thanks for your support, looks/works fine for me :)👍🏻
