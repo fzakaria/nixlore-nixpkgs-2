@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vegeta: use buildGoModule
-Date: Tue, 21 Jun 2022 22:08:37 +0000
-Message-ID: <177403.c1162413896@nixpkgs.nixlore.dev>
-In-Reply-To: <177403@nixpkgs.nixlore.dev>
-References: <177403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfsbackup: unstable-2020-09-30 -> unstable-2021-05-26
+Date: Tue, 21 Jun 2022 22:08:38 +0000
+Message-ID: <177207.c1162413918@nixpkgs.nixlore.dev>
+In-Reply-To: <177207@nixpkgs.nixlore.dev>
+References: <177207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177403#issuecomment-1162413896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177207#issuecomment-1162413918
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
