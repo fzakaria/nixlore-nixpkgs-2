@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pyside2: 5.15.2 -> 5.15.5
-Date: Tue, 21 Jun 2022 09:51:43 +0000
-Message-ID: <178318.r1013305618@nixpkgs.nixlore.dev>
-In-Reply-To: <178318@nixpkgs.nixlore.dev>
-References: <178318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.42.0 -> 2.43.1
+Date: Tue, 21 Jun 2022 09:52:00 +0000
+Message-ID: <178316.merged.1655805120@nixpkgs.nixlore.dev>
+In-Reply-To: <178316@nixpkgs.nixlore.dev>
+References: <178316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178318#pullrequestreview-1013305618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178316
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-AFAIK we are not doing a python-updates run right now, so this must go to master.
+Merged into master as b404c4ae49b0707a55e9afdeb3653cc2487d69cc.
