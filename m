@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MGenerowicz" <MGenerowicz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.parts: 1.3.0 -> 1.4.0
-Date: Tue, 21 Jun 2022 07:56:00 +0000
-Message-ID: <178413.patch.878d736a9c45@nixpkgs.nixlore.dev>
-In-Reply-To: <178413@nixpkgs.nixlore.dev>
-References: <178413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.42.0 -> 2.43.1
+Date: Tue, 21 Jun 2022 07:56:01 +0000
+Message-ID: <178316.c1161393242@nixpkgs.nixlore.dev>
+In-Reply-To: <178316@nixpkgs.nixlore.dev>
+References: <178316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178413/commits/878d736a9c452cc223388761125647e7840e2473
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178316#issuecomment-1161393242
+X-GitHub-Login: MGenerowicz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/parts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> * ./result/bin/ledger-live-desktop
 
-diff --git a/pkgs/development/python-modules/parts/default.nix b/pkgs/development/python-modules/parts/default.nix
-index 65ebd1bf3a15..0b2d246056f0 100644
---- a/pkgs/development/python-modules/parts/default.nix
-+++ b/pkgs/development/python-modules/parts/default.nix
-@@ -6,14 +6,14 @@
- 
- buildPythonPackage rec {
-   pname = "parts";
--  version = "1.3.0";
-+  version = "1.4.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-NrhNpWyzqwn1bNnuqmcyKcUED0A4v7VJE4ZlTHFafJY=";
-+    sha256 = "sha256-Qs6+3dWG5sjSmeQiL/Q2evn5TImEX0Yk/nCIe5uIMp4=";
-   };
- 
-   # Project has no tests
+thanks for the clear steps, I have this working now.
+
+I was just thinking, would it not be possible to refer to the Ledger site directly 
+"https://download.live.ledger.com/ledger-live-desktop-2.43.1-linux-x86_64.AppImage"
