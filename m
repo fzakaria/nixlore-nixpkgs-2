@@ -1,19 +1,19 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: switch to buildGoModule
-Date: Tue, 21 Jun 2022 10:43:05 +0000
-Message-ID: <178424.r1013370359@nixpkgs.nixlore.dev>
-In-Reply-To: <178424@nixpkgs.nixlore.dev>
-References: <178424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] config.configurePlatformsByDefault: init option
+Date: Tue, 21 Jun 2022 10:49:10 +0000
+Message-ID: <178408.r1013380109@nixpkgs.nixlore.dev>
+In-Reply-To: <178408@nixpkgs.nixlore.dev>
+References: <178408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178424#pullrequestreview-1013370359
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178408#pullrequestreview-1013380109
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+And now let's try to solve all these enable*bydefault :)
 
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
