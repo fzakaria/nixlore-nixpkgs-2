@@ -1,31 +1,44 @@
 From: =?utf-8?q?Andr=C3=A9_Vitor_de_Lima_Matos?= <andre.vmatos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] plasma-mobile: add plasma-workspace to buildInputs
-Date: Tue, 21 Jun 2022 21:46:16 +0000
-Message-ID: <178500.patch.2bf8d8c01625@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] kf5/plasma-framework: backport patch to fix thumbnails in task manager
+Date: Tue, 21 Jun 2022 21:46:17 +0000
+Message-ID: <178500.patch.d6b20ea2cf21@nixpkgs.nixlore.dev>
 In-Reply-To: <178500@nixpkgs.nixlore.dev>
 References: <178500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178500/commits/2bf8d8c0162507d08f9fc48e36ce7225f4879bd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178500/commits/d6b20ea2cf2172eb72edb4f401929a2d7b7a7c14
 X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/plasma-mobile/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../libraries/kde-frameworks/plasma-framework.nix      | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/plasma-5/plasma-mobile/default.nix b/pkgs/desktops/plasma-5/plasma-mobile/default.nix
-index be628de65408..7ce5f827589a 100644
---- a/pkgs/desktops/plasma-5/plasma-mobile/default.nix
-+++ b/pkgs/desktops/plasma-5/plasma-mobile/default.nix
-@@ -23,7 +23,7 @@ mkDerivation {
-     appstream libdbusmenu pam wayland
-     kdeclarative kdelibs4support kpeople kconfig krunner kinit kwayland kwin
-     plasma-framework telepathy libphonenumber protobuf libqofono modemmanager-qt
--    networkmanager-qt maliit-framework maliit-keyboard
-+    networkmanager-qt maliit-framework maliit-keyboard plasma-workspace
-   ];
+diff --git a/pkgs/development/libraries/kde-frameworks/plasma-framework.nix b/pkgs/development/libraries/kde-frameworks/plasma-framework.nix
+index cf118beaabce..83a7cc2546d3 100644
+--- a/pkgs/development/libraries/kde-frameworks/plasma-framework.nix
++++ b/pkgs/development/libraries/kde-frameworks/plasma-framework.nix
+@@ -1,5 +1,5 @@
+ {
+-  mkDerivation,
++  mkDerivation, fetchpatch,
+   extra-cmake-modules, kdoctools,
+   kactivities, karchive, kconfig, kconfigwidgets, kcoreaddons, kdbusaddons,
+   kdeclarative, kglobalaccel, kguiaddons, ki18n, kiconthemes, kio,
+@@ -9,6 +9,14 @@
  
-   postPatch = ''
+ mkDerivation {
+   pname = "plasma-framework";
++  patches = [
++    # FIXME: remove on kf5.96
++    (fetchpatch {
++      name = "fix-thumbnails-task-manager.patch";
++      url = "https://invent.kde.org/frameworks/plasma-framework/-/commit/dff1b034c1162062aa2292099d3d01fc53dafdf6.patch";
++      sha256 = "sha256-0162bi3J5bl5BmmUSrhxxy8MpLtSXkdHGK8wMcS5BB8=";
++    })
++  ];
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+   buildInputs = [
+     kactivities karchive kconfig kconfigwidgets kcoreaddons kdbusaddons
