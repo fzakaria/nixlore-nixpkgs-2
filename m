@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] anime-downloader: init at 5.0.14
-Date: Tue, 21 Jun 2022 15:57:46 +0000
-Message-ID: <178432.merged.1655827066@nixpkgs.nixlore.dev>
-In-Reply-To: <178432@nixpkgs.nixlore.dev>
-References: <178432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mattermost: Refactoring and upgrades
+Date: Tue, 21 Jun 2022 15:58:24 +0000
+Message-ID: <178389.rc902799284@nixpkgs.nixlore.dev>
+In-Reply-To: <178389.rc902794071@nixpkgs.nixlore.dev>
+References: <178389@nixpkgs.nixlore.dev> <178389.rc902794071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178432
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178389#discussion_r902799284
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as bb5ff13d3ebe2aa3b8a74add8ae39c432d51cf9d.
+> diff --git a/pkgs/servers/mattermost/default.nix b/pkgs/servers/mattermost/default.nix
+> @@ -1,101 +1,55 @@
+> [...]
+> -    '';
+> +  meta = with lib; {
+> +    description = "Mattermost is an open source platform for secure collaboration across the entire software development lifecycle";
+> +    homepage = "https://www.mattermost.org";
+> +    license = with licenses; [ agpl3 asl20 ];
+> +    sourceProvenance = with sourceTypes; [
+> +      fromSource
+> +      binaryNativeCode # webapp
+
+I just kept this from the old default.nix.
