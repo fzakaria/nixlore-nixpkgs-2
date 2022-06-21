@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boulder: release-2019-10-13 -> release-2022-05-31
-Date: Tue, 21 Jun 2022 22:08:39 +0000
-Message-ID: <177105.c1162413928@nixpkgs.nixlore.dev>
-In-Reply-To: <177105@nixpkgs.nixlore.dev>
-References: <177105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pyqt6: init at 6.3.1
+Date: Tue, 21 Jun 2022 23:53:15 +0000
+Message-ID: <177530.c1162471404@nixpkgs.nixlore.dev>
+In-Reply-To: <177530@nixpkgs.nixlore.dev>
+References: <177530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177105#issuecomment-1162413928
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177530#issuecomment-1162471404
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/937
+Builds fine for me, good work. Did you attempt to package the webengine component?
