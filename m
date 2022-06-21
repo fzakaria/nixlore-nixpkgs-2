@@ -1,39 +1,67 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] python310Packages.pypdf2: 1.26.0 -> 1.28.4
-Date: Tue, 21 Jun 2022 01:57:17 +0000
-Message-ID: <178394.patch.a1b860e67a25@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] python310Packages.rencode: 1.0.6 -> unstable-2021-08-10
+Date: Tue, 21 Jun 2022 01:57:18 +0000
+Message-ID: <178394.patch.2447fc09ec68@nixpkgs.nixlore.dev>
 In-Reply-To: <178394@nixpkgs.nixlore.dev>
 References: <178394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178394/commits/a1b860e67a25f4609b2ab17dbb297cb74a323a73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178394/commits/2447fc09ec68ebfc6b1c1de9931ec8deffdabb68
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/py-pdf/PyPDF2/blob/1.28.4/CHANGELOG
-
-fixes CVE-2022-24859
+fixes CVE-2021-40839
 ---
- pkgs/development/python-modules/pypdf2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/rencode/default.nix        | 24 ++++++++++++++-----
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pypdf2/default.nix b/pkgs/development/python-modules/pypdf2/default.nix
-index 26d27f4455af..d147de042c9f 100644
---- a/pkgs/development/python-modules/pypdf2/default.nix
-+++ b/pkgs/development/python-modules/pypdf2/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/rencode/default.nix b/pkgs/development/python-modules/rencode/default.nix
+index 464bbd78515c..86192cbc29ca 100644
+--- a/pkgs/development/python-modules/rencode/default.nix
++++ b/pkgs/development/python-modules/rencode/default.nix
+@@ -2,25 +2,37 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , cython
++, pytestCheckHook
+ }:
  
  buildPythonPackage rec {
-   pname = "PyPDF2";
--  version = "1.26.0";
-+  version = "1.28.4";
+   pname = "rencode";
+-  version = "1.0.6";
++  version = "unstable-2021-08-10";
++
++  format = "setuptools";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "11a3aqljg4sawjijkvzhs3irpw0y67zivqpbjpm065ha5wpr13z2";
-+    sha256 = "sha256-BM5CzQVweIH+28oxZHRFEYBf6MMGGK5M+yuUDjNo1a0=";
+   src = fetchFromGitHub {
+     owner = "aresch";
+     repo = "rencode";
+-    rev = "v${version}";
+-    sha256 = "sha256-PGjjrZuoGYSPMNqXG1KXoZnOoWIe4g6s056jFhqrJ60=";
++    rev = "572ff74586d9b1daab904c6f7f7009ce0143bb75";
++    hash = "sha256-cL1hV3RMDuSdcjpPXXDYIEbzQrxiPeRs82PU8HTEQYk=";
    };
  
-   LC_ALL = "en_US.UTF-8";
+-  buildInputs = [ cython ];
++  nativeBuildInputs = [ cython ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  preCheck = ''
++    # import from $out
++    rm -r rencode
++  '';
+ 
+   meta = with lib; {
+     homepage = "https://github.com/aresch/rencode";
+     description = "Fast (basic) object serialization similar to bencode";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ ];
+   };
+-
+ }
