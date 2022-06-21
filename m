@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.jsbeautifier: 1.14.3 -> 1.14.4
-Date: Tue, 21 Jun 2022 19:06:10 +0000
-Message-ID: <178453.merged.1655838370@nixpkgs.nixlore.dev>
-In-Reply-To: <178453@nixpkgs.nixlore.dev>
-References: <178453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pysnmp-pysmi: 1.1.8 -> 1.1.10
+Date: Tue, 21 Jun 2022 19:06:25 +0000
+Message-ID: <178451.r1014111086@nixpkgs.nixlore.dev>
+In-Reply-To: <178451@nixpkgs.nixlore.dev>
+References: <178451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178451#pullrequestreview-1014111086
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7e22d979253d8da9aa1d00479418155e4aa5b72.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
