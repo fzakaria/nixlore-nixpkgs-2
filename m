@@ -1,28 +1,27 @@
-From: "samhug" <samhug@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pop-launcher: init at 1.2.1
-Date: Tue, 21 Jun 2022 18:34:12 +0000
-Message-ID: <176303.c1162167852@nixpkgs.nixlore.dev>
-In-Reply-To: <176303@nixpkgs.nixlore.dev>
-References: <176303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] unit: 1.26.1 -> 1.27.0
+Date: Tue, 21 Jun 2022 18:56:47 +0000
+Message-ID: <176063.c1162196716@nixpkgs.nixlore.dev>
+In-Reply-To: <176063@nixpkgs.nixlore.dev>
+References: <176063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176303#issuecomment-1162167852
-X-GitHub-Login: samhug
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176063#issuecomment-1162196716
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Works great, but why are you applying a patch? Wouldn't this suffice:
-> 
-> ```shell
-> substituteInPlace src/lib.rs \
->     --replace '/usr/lib/pop-launcher' "$out/share/pop-launcher"
-> substituteInPlace plugins/src/scripts/mod.rs \
->     --replace '/usr/lib/pop-launcher' "$out/share/pop-launcher"
-> ```
-> 
-> As far as I know, the DISTRIBUTION constants used, are the locations where pop-launcher expects plugins and scripts within a distribution, and since we use nix as the packagemanager, these should be set to nix specific locations instead, hence `$out/share/pop-launcher`
+This seems to break the test:
+```
+error: cannot coerce a list to a string
 
-Hi @Steav005, thanks for testing
+       at /home/andy/.cache/nixpkgs-review/pr-176063/nixpkgs/nixos/tests/web-servers/unit-php.nix:21:27:
 
-I left the DISTRIBUTION constants as is so that the package would still find plugins/scripts installed in those paths. I thought that might be useful on a non-NixOS system or if someone wanted to install additional plugins/scripts using a NixOS module
+           20|           index = "info.php";
+           21|           options.file = "${pkgs.unit.usedPhp80}/lib/php.ini";
+             |                           ^
+           22|         };
+(use '--show-trace' to show detailed location information)
+```
+not sure why, tbh. Works on master though.
