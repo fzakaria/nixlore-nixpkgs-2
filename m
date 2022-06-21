@@ -1,44 +1,38 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] mattermost: 7.0.0 -> 7.0.1
-Date: Tue, 21 Jun 2022 00:17:12 +0000
-Message-ID: <178389.patch.c750d488035c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] mmctl: 7.0.0 -> 7.0.1
+Date: Tue, 21 Jun 2022 00:17:13 +0000
+Message-ID: <178389.patch.09724b151700@nixpkgs.nixlore.dev>
 In-Reply-To: <178389@nixpkgs.nixlore.dev>
 References: <178389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178389/commits/c750d488035c9dc234523f3b5e62575cb784124c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178389/commits/09724b15170081415c1559dc4508584b4de61b42
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mattermost/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/mmctl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/mattermost/default.nix b/pkgs/servers/mattermost/default.nix
-index 444aed5a33f5..db01a48b61a3 100644
---- a/pkgs/servers/mattermost/default.nix
-+++ b/pkgs/servers/mattermost/default.nix
-@@ -7,18 +7,18 @@
+diff --git a/pkgs/tools/misc/mmctl/default.nix b/pkgs/tools/misc/mmctl/default.nix
+index 9c1fe59854f4..2040d18e5f69 100644
+--- a/pkgs/tools/misc/mmctl/default.nix
++++ b/pkgs/tools/misc/mmctl/default.nix
+@@ -5,13 +5,13 @@
  
- buildGo118Module rec {
-   pname = "mattermost";
+ buildGoModule rec {
+   pname = "mmctl";
 -  version = "7.0.0";
 +  version = "7.0.1";
  
    src = fetchFromGitHub {
      owner = "mattermost";
-     repo = "mattermost-server";
+     repo = "mmctl";
      rev = "v${version}";
--    sha256 = "sha256-0sjVlN+YZDhIXxch4DUkvBGDS0KUdGFflT87z1/udd4=";
-+    sha256 = "sha256-oxZaOOV5pkK9HAi/AQ+MLZgfwvF6d/ArzYrXzUQGTDA=";
+-    sha256 = "sha256-X9IvuH3LrysqcL0JZIchE9n51w7eQTFE2NWUTXMnRYs=";
++    sha256 = "sha256-xNj8aM3hpcvxwXCdFCfkXDBagIdCjcjWLGNp43KsV10=";
    };
  
-   webapp = fetchurl {
-     url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-amd64.tar.gz";
--    sha256 = "sha256-O2bJsj2YjeaRfqPrehgwn8bNHaYwqcrcU1htCYurPlw=";
-+    sha256 = "sha256-NWVDPDqdx7mdWCr/qBi8HsUsCJbT63x37UZGecHsZr4=";
-   };
- 
-   vendorSha256 = "sha256-0sKuk0klxeep8J96RntDP9DHsVM4vrOmsKXiaWurVis=";
+   vendorSha256 = null;
