@@ -1,39 +1,48 @@
-From: "twitchyliquid64" <twitchyliquid64@users.noreply.github.com>
+From: "Tom" <twitchyliquid64@ciphersink.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tailscale: ignore tailscale link when using networkd
-Date: Tue, 21 Jun 2022 20:24:55 +0000
-Message-ID: <178483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tailscale: ignore tailscale link when using networkd
+Date: Tue, 21 Jun 2022 20:24:56 +0000
+Message-ID: <178483.patch.3b8a1626800c@nixpkgs.nixlore.dev>
+In-Reply-To: <178483@nixpkgs.nixlore.dev>
+References: <178483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178483/commits/3b8a1626800c6ddf0cfc8fdf4b8acd34f4401224
 X-GitHub-Login: twitchyliquid64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178483
-base-commit: ae130530ce28de0a1c5fba00a9b636772bb771f6
+ nixos/modules/services/networking/tailscale.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+index 0133874d0e0d..f84252289abf 100644
+--- a/nixos/modules/services/networking/tailscale.nix
++++ b/nixos/modules/services/networking/tailscale.nix
+@@ -6,6 +6,7 @@ let
+   cfg = config.services.tailscale;
+   firewallOn = config.networking.firewall.enable;
+   rpfMode = config.networking.firewall.checkReversePath;
++  isNetworkd = config.networking.useNetworkd;
+   rpfIsStrict = rpfMode == true || rpfMode == "strict";
+ in {
+   meta.maintainers = with maintainers; [ danderson mbaillie twitchyliquid64 ];
+@@ -69,5 +70,17 @@ in {
+       # linux distros.
+       stopIfChanged = false;
+     };
++
++    networking.dhcpcd.denyInterfaces = [ cfg.interfaceName ];
++
++    systemd.network.networks."50-tailscale" = mkIf isNetworkd {
++      matchConfig = {
++        Name = cfg.interfaceName;
++      };
++      linkConfig = {
++        Unmanaged = true;
++        ActivationPolicy = "manual";
++      };
++    };
+   };
+ }
