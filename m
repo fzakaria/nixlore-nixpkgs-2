@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfs-cluster: 1.0.0 -> 1.0.1
-Date: Tue, 21 Jun 2022 19:56:16 +0000
-Message-ID: <177209.c1162270200@nixpkgs.nixlore.dev>
-In-Reply-To: <177209@nixpkgs.nixlore.dev>
-References: <177209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coreutils: use SRI hash format, reformat the package, minor buildInputs changes
+Date: Tue, 21 Jun 2022 20:50:56 +0000
+Message-ID: <177349.c1162340688@nixpkgs.nixlore.dev>
+In-Reply-To: <177349@nixpkgs.nixlore.dev>
+References: <177349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177209#issuecomment-1162270200
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177349#issuecomment-1162340688
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Edit: why go through the PR trouble in the first place?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/936
+Because the CI we have is tied to PRs.
