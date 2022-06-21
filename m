@@ -1,15 +1,20 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-cli: 0.10.2 -> 0.10.8
-Date: Tue, 21 Jun 2022 16:47:24 +0000
-Message-ID: <178464.merged.1655830044@nixpkgs.nixlore.dev>
-In-Reply-To: <178464@nixpkgs.nixlore.dev>
-References: <178464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rekor-cli, rekor-server: 0.8.1 -> 0.8.2
+Date: Tue, 21 Jun 2022 16:52:52 +0000
+Message-ID: <178463.c1162010435@nixpkgs.nixlore.dev>
+In-Reply-To: <178463@nixpkgs.nixlore.dev>
+References: <178463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178464
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178463#issuecomment-1162010435
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0105d573715355d46b8d65820c325f2968561778.
+Result of `nixpkgs-review pr 178463` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- rekor-cli
+- rekor-server
