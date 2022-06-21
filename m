@@ -1,19 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphwar: init at 1.0.0
-Date: Tue, 21 Jun 2022 21:57:02 +0000
-Message-ID: <178338.r1014290964@nixpkgs.nixlore.dev>
-In-Reply-To: <178338@nixpkgs.nixlore.dev>
-References: <178338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] salt: 3004.1 -> 3004.2
+Date: Tue, 21 Jun 2022 21:59:52 +0000
+Message-ID: <178495.merged.1655848792@nixpkgs.nixlore.dev>
+In-Reply-To: <178495@nixpkgs.nixlore.dev>
+References: <178495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178338#pullrequestreview-1014290964
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178495
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-the bots are brutal
-
-Reviewed-by: teto <teto@users.noreply.github.com>
+Merged into release-22.05 as f91f4c0fb60bb57f02de27d6328278f9831326c0.
