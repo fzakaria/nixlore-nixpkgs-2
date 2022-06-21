@@ -1,17 +1,20 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ffcast: fix cross-compilation
-Date: Tue, 21 Jun 2022 20:02:37 +0000
-Message-ID: <178351.r1014175903@nixpkgs.nixlore.dev>
-In-Reply-To: <178351@nixpkgs.nixlore.dev>
-References: <178351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] gnome.aisleriot: 3.22.23 -> 3.22.24
+Date: Tue, 21 Jun 2022 20:02:55 +0000
+Message-ID: <178480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178351#pullrequestreview-1014175903
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178480
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.05`, triggered by a label in #178396.
 
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178480
+base-commit: a9f6d7c87aef1e3b0a0e9eb38de604e2765b75be
