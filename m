@@ -1,15 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "messemar" <messemar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockerTools: Improve caching for multiLayered docker builds
-Date: Wed, 22 Jun 2022 09:13:13 +0000
-Message-ID: <178497.c1162852776@nixpkgs.nixlore.dev>
-In-Reply-To: <178497@nixpkgs.nixlore.dev>
-References: <178497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs: add ASIX ax99100 out of tree kernel module
+Date: Wed, 22 Jun 2022 09:14:19 +0000
+Message-ID: <178547.rc903492328@nixpkgs.nixlore.dev>
+In-Reply-To: <178547.rc903490340@nixpkgs.nixlore.dev>
+References: <178547@nixpkgs.nixlore.dev> <178547.rc903490340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178497#issuecomment-1162852776
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178547#discussion_r903492328
+X-GitHub-Login: messemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting. My understanding is that it is only the Dockerfile where the next layer inherently depends on the layers before it. Once built, the layers of an image are stored and fetched independently and with full sharing by content hash. I suppose a difference in performance might arise, depending on the container runtime's storage implementation, but I expect such difference to be minute if at all measurable. Did you measure a difference, and when/where?
+> diff --git a/pkgs/os-specific/linux/ax99100/default.nix b/pkgs/os-specific/linux/ax99100/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "ASIX AX99100 Serial and Parralel Port driver";
+> +    homepage = "https://www.asix.com.tw/en/product/Interface/PCIe_Bridge/AX99100";
+> +    # According to the source code in the tarball, the license is gpl2.
+> +    license = lib.licenses.gpl2;
+> +    platform = lib.platforms.linux;
+
+Thanks!
