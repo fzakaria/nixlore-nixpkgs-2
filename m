@@ -1,35 +1,62 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] python310Packages.beaker: mark insecure
-Date: Wed, 22 Jun 2022 20:25:13 +0000
-Message-ID: <178631.patch.b0df0f0fda4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python310Packages.cookiecutter: 1.7.3 -> 2.1.1
+Date: Wed, 22 Jun 2022 20:25:14 +0000
+Message-ID: <178631.patch.3bed190e69d6@nixpkgs.nixlore.dev>
 In-Reply-To: <178631@nixpkgs.nixlore.dev>
 References: <178631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178631/commits/b0df0f0fda4ac975861811e52201a900bd251455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178631/commits/3bed190e69d6b8814b949bea3b50ff44f978512c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 12fb03569f3ef59b627d9b03440809f0a97e759d)
----
- pkgs/development/python-modules/beaker/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+fixes CVE-2022-24065
 
-diff --git a/pkgs/development/python-modules/beaker/default.nix b/pkgs/development/python-modules/beaker/default.nix
-index 60823b4c077b..0c84a3c9e3f3 100644
---- a/pkgs/development/python-modules/beaker/default.nix
-+++ b/pkgs/development/python-modules/beaker/default.nix
-@@ -74,6 +74,11 @@ buildPythonPackage rec {
+(cherry picked from commit 68ead458d39660e346f05276c890184d4ec7ea68)
+---
+ .../python-modules/cookiecutter/default.nix    | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cookiecutter/default.nix b/pkgs/development/python-modules/cookiecutter/default.nix
+index de42f7284112..fdad4febcdaf 100644
+--- a/pkgs/development/python-modules/cookiecutter/default.nix
++++ b/pkgs/development/python-modules/cookiecutter/default.nix
+@@ -1,23 +1,31 @@
+ { lib, buildPythonPackage, fetchPypi, isPyPy
+ , pytest, pytest-cov, pytest-mock, freezegun
+-, jinja2, future, binaryornot, click, whichcraft, poyo, jinja2_time, requests
+-, python-slugify }:
++, jinja2, future, binaryornot, click, jinja2_time, requests
++, python-slugify
++, pyyaml
++}:
  
-   meta = {
-     description = "A Session and Caching library with WSGI Middleware";
-+    homepage = "https://github.com/bbangert/beaker";
-+    license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ domenkozar ];
-+    knownVulnerabilities = [
-+      "CVE-2013-7489"
-+    ];
+ buildPythonPackage rec {
+   pname = "cookiecutter";
+-  version = "1.7.3";
++  version = "2.1.1";
+ 
+   # not sure why this is broken
+   disabled = isPyPy;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-a5pNcoguJDvgd6c5fQ8fdv5mzz35HzEV27UzDiFPpFc=";
++    sha256 = "sha256-85gr6NnFPawSYYZAE/3sf4Ov0uQu3m9t0GnF4UnFQNU=";
    };
- }
+ 
+   checkInputs = [ pytest pytest-cov pytest-mock freezegun ];
+   propagatedBuildInputs = [
+-    jinja2 future binaryornot click whichcraft poyo jinja2_time requests python-slugify
++    binaryornot
++    jinja2
++    click
++    pyyaml
++    jinja2_time
++    python-slugify
++    requests
+   ];
+ 
+   # requires network access for cloning git repos
