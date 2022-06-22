@@ -1,15 +1,27 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vconsole setup fails in systemd initrd
-Date: Wed, 22 Jun 2022 02:48:33 +0000
-Message-ID: <178340.c1162572949@nixpkgs.nixlore.dev>
-In-Reply-To: <178340@nixpkgs.nixlore.dev>
-References: <178340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmcp: init at unstable-2020-10-10
+Date: Wed, 22 Jun 2022 02:50:11 +0000
+Message-ID: <178509.rc903233618@nixpkgs.nixlore.dev>
+In-Reply-To: <178509.patch.e9392c24b696@nixpkgs.nixlore.dev>
+References: <178509@nixpkgs.nixlore.dev> <178509.patch.e9392c24b696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178340#issuecomment-1162572949
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178509#discussion_r903233618
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dup of #172403
+> diff --git a/pkgs/tools/x11/xmcp/default.nix b/pkgs/tools/x11/xmcp/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    rev = "ee56225f1665f9edc04fe5c165809f2fe160a420";
+> +    sha256 = "sha256-B3YkYrVEg6UJ2ApaVook4N2XvrCboxDMUG5CN9I79Sg=";
+> +  };
+> +
+> +  buildInputs = [ libX11 ];
+> +
+> +  installPhase = ''
+> +    install -Dm755 xmcp $out/bin/xmcp
+
+Don't forget the `runHook`s
