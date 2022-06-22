@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beancount: 2.3.4 -> 2.3.5
-Date: Tue, 21 Jun 2022 14:36:47 +0000
-Message-ID: <175825.merged.1655822207@nixpkgs.nixlore.dev>
-In-Reply-To: <175825@nixpkgs.nixlore.dev>
-References: <175825@nixpkgs.nixlore.dev>
+Subject: Re: pyopenssl fails to build on aarch64-darwin
+Date: Wed, 22 Jun 2022 01:50:22 +0000
+Message-ID: <175875.c1162532465@nixpkgs.nixlore.dev>
+In-Reply-To: <175875@nixpkgs.nixlore.dev>
+References: <175875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175825
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175875#issuecomment-1162532465
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f1e2e36b38aa8cbf99e1b0bf6090608ec6009dc.
+YMMV, but I've built this package even though it's marked as broken, and everything that I use that at least depends on it works fine.
