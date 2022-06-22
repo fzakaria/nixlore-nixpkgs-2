@@ -1,34 +1,26 @@
-From: "robinp" <robinp@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hashlink: init at 1.11
-Date: Tue, 21 Jun 2022 21:53:25 +0000
-Message-ID: <168289.c1162403416@nixpkgs.nixlore.dev>
-In-Reply-To: <168289@nixpkgs.nixlore.dev>
-References: <168289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fixLibtool(): replace /usr/bin/file in ./configure, add file to common-path.nix
+Date: Wed, 22 Jun 2022 11:12:23 +0000
+Message-ID: <168413.c1162966092@nixpkgs.nixlore.dev>
+In-Reply-To: <168413@nixpkgs.nixlore.dev>
+References: <168413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168289#issuecomment-1162403416
-X-GitHub-Login: robinp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168413#issuecomment-1162966092
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/HeapsIO/heaps/issues/939#issuecomment-1162400706. Related nixy snippets to incorporate in this PR (actually againsh hashlink 1.12):
+Bisect claims `epson-escpr2` was broken by 97c43828fb7e016b4ee8fe434bc4d5e0b8a8b4be `fixLibtool(): patch ./configure, add file to common-path.nix`:
 
-hashlink.patch:
 ```
-*** a/Makefile  1970-01-01 01:00:01.000000000 +0100
---- b/Makefile  2022-06-21 23:36:10.023460654 +0200
-*************** endif
-*** 109,110 ****
---- 109,111 ----
-  LIBOPENAL = -lopenal
-+ LIBOPENGL = -lGL
-  RELEASE_NAME = linux
-```
-diff for `default.nix` (`pcre` needed for hashlink 1.12):
-```
--  buildInputs = [ libpng libjpeg_turbo libvorbis openal SDL2 mbedtls libuv libGLU pcre sqlite ];
-+  buildInputs = [ libpng libjpeg_turbo libvorbis openal SDL2 mbedtls libuv libGL libGLU pcre sqlite ];
-+
-+  patches = [ ./hashlink.patch ];
+$ nix build -f. -L epson-escpr2
+...
+epson-inkjet-printer-escpr2> patching sources
+epson-inkjet-printer-escpr2> applying patch /nix/store/ljqnzvnhv6v0c4pvwry3617fp8j7q3bv-cups-filter-ppd-dirs.patch
+epson-inkjet-printer-escpr2> patching file configure
+epson-inkjet-printer-escpr2> configuring
+epson-inkjet-printer-escpr2> fixing libtool script ./ltmain.sh
+epson-inkjet-printer-escpr2> mktemp: (null): Invalid argument
 ```
