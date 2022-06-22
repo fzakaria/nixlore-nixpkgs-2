@@ -1,27 +1,25 @@
-From: "messemar" <messemar@users.noreply.github.com>
+From: "cbourjau" <cbourjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs: add ASIX ax99100 out of tree kernel module
-Date: Wed, 22 Jun 2022 08:59:52 +0000
-Message-ID: <178547.rc903477930@nixpkgs.nixlore.dev>
-In-Reply-To: <178547.rc903466849@nixpkgs.nixlore.dev>
-References: <178547@nixpkgs.nixlore.dev> <178547.rc903466849@nixpkgs.nixlore.dev>
+Subject: Build micromamba for all darwin platforms, too
+Date: Wed, 22 Jun 2022 08:59:59 +0000
+Message-ID: <178549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178547#discussion_r903477930
-X-GitHub-Login: messemar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178549
+X-GitHub-Login: cbourjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/ax99100/default.nix b/pkgs/os-specific/linux/ax99100/default.nix
-> @@ -0,0 +1,28 @@
-> +{ kernel, stdenv, kmod, lib }:
-> +stdenv.mkDerivation
-> +{
-> +  pname = "ax99100";
-> +  version = "1.8.0";
-> +  nativeBuildInputs = [ kmod ] ++ kernel.moduleBuildDependencies;
-> +  src = builtins.fetchTarball {
+**Project description**
+Micromamba is a cross-platform package manager popular in data science circles. The [nixpkgs version](https://github.com/NixOS/nixpkgs/blob/nixos-22.05/pkgs/tools/package-management/micromamba/) is currently only available for Linux, though. I tried locally and it builds and works just fine on `apple_aarch64` by changing `platform.linux` to `platform.all`. I am not sure if this is the best way to go about this. In any case, it would be very nice to have `micromamba` available for darwin, too!
 
-Ah, nice!
+**Metadata**
 
-Thanks for the quick answer.
+* Current nixpkgs: https://github.com/NixOS/nixpkgs/blob/nixos-22.05/pkgs/tools/package-management/micromamba/
+* homepage URL: https://github.com/mamba-org/mamba
+* source URL: https://github.com/mamba-org/mamba
+* license: bsd3
+* platforms: unix, linux, darwin (?)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/178549
