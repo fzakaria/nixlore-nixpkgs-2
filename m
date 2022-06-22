@@ -1,15 +1,20 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: update
-Date: Wed, 22 Jun 2022 19:36:38 +0000
-Message-ID: <178520.c1163526372@nixpkgs.nixlore.dev>
-In-Reply-To: <178520@nixpkgs.nixlore.dev>
-References: <178520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uim: pull upstream fix for -fno-common toolchains
+Date: Wed, 22 Jun 2022 19:37:00 +0000
+Message-ID: <178538.c1163526682@nixpkgs.nixlore.dev>
+In-Reply-To: <178538@nixpkgs.nixlore.dev>
+References: <178538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178520#issuecomment-1163526372
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178538#issuecomment-1163526682
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've rebased atop of a72d7811be1162dd6804c4e36e5402d76fb6e921 and I now see the same behavior as you with fugitive marked as broken while it builds just fine.
+Result of `nixpkgs-review pr 178538` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- mlterm
+- uim
