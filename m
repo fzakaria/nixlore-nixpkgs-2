@@ -1,43 +1,149 @@
-From: "micaplush" <micaplush@users.noreply.github.com>
+From: "T0astBread" <tb@t0ast.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/qemu-vm: allow custom partition- and filesystem layouts
-Date: Wed, 22 Jun 2022 04:31:03 +0000
-Message-ID: <178531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/qemu-vm: allow custom partitions and filesystems in VM
+Date: Wed, 22 Jun 2022 04:31:04 +0000
+Message-ID: <178531.patch.87cd533a3287@nixpkgs.nixlore.dev>
+In-Reply-To: <178531@nixpkgs.nixlore.dev>
+References: <178531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178531/commits/87cd533a328750587e9545c12e4a81f7af67a8a4
 X-GitHub-Login: micaplush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Potential use cases for disabling `useDefaultFilesystems` include:
 
-Related issue: #177963
+  - Testing with uncommon filesystem layouts
+  - Testing scenarios where swapping occurs
+  - Testing with LUKS-encrypted disks
 
-This PR adds a new option to be used in test- and `build-vm` virtual machines to override the default filesystem layout (to some extent). It's useful for testing on "unusual" configurations such as an ephemeral rootfs (AKA "erase your darlings" setup).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Closes #177963
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178531
-base-commit: 904cf8a5eea78141dc2287cdf9a149ae7656706e
+ nixos/modules/virtualisation/qemu-vm.nix | 84 ++++++++++++++----------
+ 1 file changed, 51 insertions(+), 33 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index f622897aa620..e87f540fd57c 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -684,6 +684,21 @@ in
+           '';
+       };
+ 
++    virtualisation.useDefaultFilesystems =
++      mkOption {
++        type = types.bool;
++        default = true;
++        description =
++          ''
++            If enabled, the boot disk of the virtual machine will be
++            formatted and mounted with the default filesystems for
++            testing. Swap devices and LUKS will be disabled.
++
++            If disabled, a root filesystem has to be specified and
++            formatted (for example in the initial ramdisk).
++          '';
++      };
++
+     virtualisation.efiVars =
+       mkOption {
+         type = types.str;
+@@ -754,13 +769,13 @@ in
+     );
+     boot.loader.grub.gfxmodeBios = with cfg.resolution; "${toString x}x${toString y}";
+ 
+-    boot.initrd.extraUtilsCommands = lib.mkIf (!config.boot.initrd.systemd.enable)
++    boot.initrd.extraUtilsCommands = lib.mkIf (cfg.useDefaultFilesystems && !config.boot.initrd.systemd.enable)
+       ''
+         # We need mke2fs in the initrd.
+         copy_bin_and_libs ${pkgs.e2fsprogs}/bin/mke2fs
+       '';
+ 
+-    boot.initrd.postDeviceCommands = lib.mkIf (!config.boot.initrd.systemd.enable)
++    boot.initrd.postDeviceCommands = lib.mkIf (cfg.useDefaultFilesystems && !config.boot.initrd.systemd.enable)
+       ''
+         # If the disk image appears to be empty, run mke2fs to
+         # initialise.
+@@ -930,38 +945,41 @@ in
+         };
+     in
+       mkVMOverride (cfg.fileSystems //
+-      {
++      optionalAttrs cfg.useDefaultFilesystems {
+         "/".device = cfg.bootDevice;
+         "/".fsType = "ext4";
+         "/".autoFormat = true;
+-
+-        "/tmp" = mkIf config.boot.tmpOnTmpfs
+-          { device = "tmpfs";
+-            fsType = "tmpfs";
+-            neededForBoot = true;
+-            # Sync with systemd's tmp.mount;
+-            options = [ "mode=1777" "strictatime" "nosuid" "nodev" "size=${toString config.boot.tmpOnTmpfsSize}" ];
+-          };
+-
+-        "/nix/${if cfg.writableStore then ".ro-store" else "store"}" =
+-          mkIf cfg.useNixStoreImage
+-            { device = "${lookupDriveDeviceName "nix-store" cfg.qemu.drives}";
+-              neededForBoot = true;
+-              options = [ "ro" ];
+-            };
+-
+-        "/nix/.rw-store" = mkIf (cfg.writableStore && cfg.writableStoreUseTmpfs)
+-          { fsType = "tmpfs";
+-            options = [ "mode=0755" ];
+-            neededForBoot = true;
+-          };
+-
+-        "/boot" = mkIf cfg.useBootLoader
+-          # see note [Disk layout with `useBootLoader`]
+-          { device = "${lookupDriveDeviceName "boot" cfg.qemu.drives}2"; # 2 for e.g. `vdb2`, as created in `bootDisk`
+-            fsType = "vfat";
+-            noCheck = true; # fsck fails on a r/o filesystem
+-          };
++      } //
++      optionalAttrs config.boot.tmpOnTmpfs {
++        "/tmp" = {
++          device = "tmpfs";
++          fsType = "tmpfs";
++          neededForBoot = true;
++          # Sync with systemd's tmp.mount;
++          options = [ "mode=1777" "strictatime" "nosuid" "nodev" "size=${toString config.boot.tmpOnTmpfsSize}" ];
++        };
++      } //
++      optionalAttrs cfg.useNixStoreImage {
++        "/nix/${if cfg.writableStore then ".ro-store" else "store"}" = {
++          device = "${lookupDriveDeviceName "nix-store" cfg.qemu.drives}";
++          neededForBoot = true;
++          options = [ "ro" ];
++        };
++      } //
++      optionalAttrs (cfg.writableStore && cfg.writableStoreUseTmpfs) {
++        "/nix/.rw-store" = {
++          fsType = "tmpfs";
++          options = [ "mode=0755" ];
++          neededForBoot = true;
++        };
++      } //
++      optionalAttrs cfg.useBootLoader {
++        # see note [Disk layout with `useBootLoader`]
++        "/boot" = {
++          device = "${lookupDriveDeviceName "boot" cfg.qemu.drives}2"; # 2 for e.g. `vdb2`, as created in `bootDisk`
++          fsType = "vfat";
++          noCheck = true; # fsck fails on a r/o filesystem
++        };
+       } // lib.mapAttrs' mkSharedDir cfg.sharedDirectories);
+ 
+     boot.initrd.systemd = lib.mkIf (config.boot.initrd.systemd.enable && cfg.writableStore) {
+@@ -986,8 +1004,8 @@ in
+       };
+     };
+ 
+-    swapDevices = mkVMOverride [ ];
+-    boot.initrd.luks.devices = mkVMOverride {};
++    swapDevices = (if cfg.useDefaultFilesystems then mkVMOverride else mkDefault) [ ];
++    boot.initrd.luks.devices = (if cfg.useDefaultFilesystems then mkVMOverride else mkDefault) {};
+ 
+     # Don't run ntpd in the guest.  It should get the correct time from KVM.
+     services.timesyncd.enable = false;
