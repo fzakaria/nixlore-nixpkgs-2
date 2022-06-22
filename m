@@ -1,49 +1,39 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nkf: pull upstream fix for parallel build failure
-Date: Wed, 22 Jun 2022 18:48:06 +0000
-Message-ID: <178615.patch.8df67a3a89fe@nixpkgs.nixlore.dev>
-In-Reply-To: <178615@nixpkgs.nixlore.dev>
-References: <178615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitea: remove with lib over entire file, remove unused patchShebangs
+Date: Wed, 22 Jun 2022 19:04:46 +0000
+Message-ID: <178616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178615/commits/8df67a3a89fe29bb22725e71f7191f79647a57ca
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178616
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change parallel build fails as:
+###### Description of changes
 
-    cp -f nkf ...-nkf-2.1.5/bin/
-    mkdir ...-nkf-2.1.5/man/ja
-    mkdir: cannot create directory '...-nkf-2.1.5/man/ja': No such file or directory
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/text/nkf/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/text/nkf/default.nix b/pkgs/tools/text/nkf/default.nix
-index a2b5f66a6e91..9a70ea9461af 100644
---- a/pkgs/tools/text/nkf/default.nix
-+++ b/pkgs/tools/text/nkf/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl }:
-+{ lib, stdenv, fetchurl, fetchpatch }:
- 
- stdenv.mkDerivation rec {
-   pname = "nkf";
-@@ -9,6 +9,15 @@ stdenv.mkDerivation rec {
-     sha256 = "0i5dbcb9aipwr8ym4mhvgf1in3frl6y8h8x96cprz9s7b11xz9yi";
-   };
- 
-+  patches = [
-+    # Pull upstream fix for parllel build failures
-+    (fetchpatch {
-+      name = "parallel-install.patch";
-+      url = "http://git.osdn.net/view?p=nkf/nkf.git;a=patch;h=9ccff5975bec7963e591e042e1ab1139252a4dc9";
-+      sha256 = "00f0x414gfch650b20w0yj5x2bd67hchmadl7v54lk3vdgkc6jwj";
-+    })
-+  ];
-+
-   makeFlags = [ "prefix=$(out)" ];
- 
-   meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/178616
+base-commit: 8ea5f3c1333c26743fc852fd6e1241ed1cf1ae5f
