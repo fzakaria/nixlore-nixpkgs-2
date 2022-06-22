@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ineffassign: 2018-09-09 -> unstable-2021-09-04
-Date: Tue, 21 Jun 2022 22:08:45 +0000
-Message-ID: <176593.c1162414000@nixpkgs.nixlore.dev>
-In-Reply-To: <176593@nixpkgs.nixlore.dev>
-References: <176593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] revive: init at 1.2.1
+Date: Wed, 22 Jun 2022 05:34:59 +0000
+Message-ID: <176812.rc903298542@nixpkgs.nixlore.dev>
+In-Reply-To: <176812.rc895690936@nixpkgs.nixlore.dev>
+References: <176812@nixpkgs.nixlore.dev> <176812.rc895690936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176593#issuecomment-1162414000
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176812#discussion_r903298542
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/tools/revive/default.nix b/pkgs/development/tools/revive/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "mgechev";
+> +    repo = "revive";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-V0YWp4zQduW+cnuiVoEAPxDnsA4OR0TnJdoOF9TdRjw=";
+> +  };
+> +
+> +  doCheck = false;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/937
+@maaslalani the comment you added doesn't really explain anything
