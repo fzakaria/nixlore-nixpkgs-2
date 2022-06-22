@@ -1,32 +1,34 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] python310Packages.vyper: mark insecure
-Date: Wed, 22 Jun 2022 19:34:32 +0000
-Message-ID: <178621.patch.c4755db5fc22@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] offlineimap: remove optional insecure kerberos dependency
+Date: Wed, 22 Jun 2022 19:34:33 +0000
+Message-ID: <178621.patch.74b1228e61d4@nixpkgs.nixlore.dev>
 In-Reply-To: <178621@nixpkgs.nixlore.dev>
 References: <178621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178621/commits/c4755db5fc228125a8d9a009e44dca488d1604ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178621/commits/74b1228e61d4cf0ebc503fbf5adbdf352ac72aa4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 587c6869266d1e6b2471d50fa2cd7d2564a5835f)
----
- pkgs/development/compilers/vyper/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+was marked insecure in c8dbbe5c3236dbc5445b31c69e5bf8251f172c0d
+because of https://github.com/apple/ccs-pykerberos/issues/31
 
-diff --git a/pkgs/development/compilers/vyper/default.nix b/pkgs/development/compilers/vyper/default.nix
-index ee24cc646e49..00d39d6f93e6 100644
---- a/pkgs/development/compilers/vyper/default.nix
-+++ b/pkgs/development/compilers/vyper/default.nix
-@@ -69,5 +69,8 @@ buildPythonPackage rec {
-     homepage = "https://github.com/vyperlang/vyper";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ siraben ];
-+    knownVulnerabilities = [
-+      "CVE-2022-29255"
-+    ];
-   };
- }
+(cherry picked from commit 5fec5ebf378850c794ddc1406c8aa6bae39a9838)
+---
+ pkgs/tools/networking/offlineimap/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/offlineimap/default.nix b/pkgs/tools/networking/offlineimap/default.nix
+index 98aabadf6da3..aa9c588e2531 100644
+--- a/pkgs/tools/networking/offlineimap/default.nix
++++ b/pkgs/tools/networking/offlineimap/default.nix
+@@ -32,7 +32,6 @@ python3.pkgs.buildPythonApplication rec {
+     certifi
+     distro
+     imaplib2
+-    kerberos
+     pysocks
+     rfc6555
+     urllib3
