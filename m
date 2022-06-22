@@ -1,15 +1,16 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] nixos/peertube: use redis.servers
-Date: Wed, 22 Jun 2022 12:58:54 +0000
-Message-ID: <175975.c1163066268@nixpkgs.nixlore.dev>
-In-Reply-To: <175975@nixpkgs.nixlore.dev>
-References: <175975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add path to openSUSE certificate store
+Date: Wed, 22 Jun 2022 14:07:50 +0000
+Message-ID: <175925.c1163147834@nixpkgs.nixlore.dev>
+In-Reply-To: <175925@nixpkgs.nixlore.dev>
+References: <175925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175975#issuecomment-1163066268
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175925#issuecomment-1163147834
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lassulus thanks!
+No, I simply haven't been checking this PR. 
+Looks good to go now, thank you.
