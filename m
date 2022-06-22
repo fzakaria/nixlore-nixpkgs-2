@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "cidkidnix" <cidkidnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: Custom error when mixing list/non-list defs
-Date: Sun, 19 Jun 2022 06:05:38 +0000
-Message-ID: <158602.c1159624459@nixpkgs.nixlore.dev>
-In-Reply-To: <158602@nixpkgs.nixlore.dev>
-References: <158602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] keyd: init at 2.2.5-beta and Keyd module
+Date: Wed, 22 Jun 2022 09:36:00 +0000
+Message-ID: <158793.c1162875390@nixpkgs.nixlore.dev>
+In-Reply-To: <158793@nixpkgs.nixlore.dev>
+References: <158793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158602#issuecomment-1159624459
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158793#issuecomment-1162875390
+X-GitHub-Login: cidkidnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested locally and works as intended.
+Sorry about the long-wait on this, I've been busy!
