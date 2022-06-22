@@ -1,21 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discord: add openasar option
-Date: Wed, 22 Jun 2022 21:22:24 +0000
-Message-ID: <178507.rc904238212@nixpkgs.nixlore.dev>
-In-Reply-To: <178507.rc904200710@nixpkgs.nixlore.dev>
-References: <178507@nixpkgs.nixlore.dev> <178507.rc904200710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud: 23.0.5 -> 23.0.6, 24.0.1 -> 24.0.2
+Date: Wed, 22 Jun 2022 21:22:58 +0000
+Message-ID: <178404.c1163612602@nixpkgs.nixlore.dev>
+In-Reply-To: <178404@nixpkgs.nixlore.dev>
+References: <178404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178507#discussion_r904238212
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178404#issuecomment-1163612602
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/discord/openasar.nix b/pkgs/applications/networking/instant-messengers/discord/openasar.nix
-> @@ -0,0 +1,63 @@
-> +{ lib, stdenv, fetchFromGitHub, fetchYarnDeps, nodejs-16_x, yarn, bash, fixup_yarn_lock }:
-> +
-> +stdenv.mkDerivation rec {
-
-This is not an NPM package, it depends on one (`asar`) what I can do, is add `asar` to `nodePackages` and remove this dummy `package.json` that I've added.
+Successfully created backport PR #178639 for `release-21.11`.
