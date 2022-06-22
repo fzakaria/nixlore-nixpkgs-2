@@ -1,29 +1,29 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discord: add openasar option
-Date: Wed, 22 Jun 2022 18:53:39 +0000
-Message-ID: <178507.rc904125699@nixpkgs.nixlore.dev>
-In-Reply-To: <178507.patch.4ecf88be2dbb@nixpkgs.nixlore.dev>
-References: <178507@nixpkgs.nixlore.dev> <178507.patch.4ecf88be2dbb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] koreader: build from source
+Date: Wed, 22 Jun 2022 18:59:51 +0000
+Message-ID: <178320.rc904130699@nixpkgs.nixlore.dev>
+In-Reply-To: <178320.rc901628121@nixpkgs.nixlore.dev>
+References: <178320@nixpkgs.nixlore.dev> <178320.rc901628121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178507#discussion_r904125699
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178320#discussion_r904130699
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/discord/openasar.nix b/pkgs/applications/networking/instant-messengers/discord/openasar.nix
-> @@ -0,0 +1,63 @@
+> diff --git a/pkgs/applications/misc/koreader/default.nix b/pkgs/applications/misc/koreader/default.nix
+> @@ -1,50 +1,160 @@
 > [...]
-> +    runHook postConfigure
-> +  '';
+>  
+> -  dontConfigure = true;
+> -  dontBuild = true;
+> +  dontUseCmakeConfigure = true;
 > +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +
-> +    bash scripts/injectPolyfills.sh
-> +    sed -i -e "s/nightly/${version}/" src/index.js
+> +  # this prevents koreader from doing a "git reset --hard"
+> +  preBuild = ''
+> +    rm -rf .git
 
-```suggestion
-    substituteInPlace src/index.js --replace 'nightly' '${version}'
-```
+> https://github.com/koreader/koreader/blob/bd89ab30bd8de003f4c8e2434eb627762206887c/Makefile#L83
+
+Hey thanks for pointing this out!  The error message koreader provides when `git-rev` is an empty file is extremely cryptic (something about concatenating a `nil` string)... it would've taken me a lot longer to figure out what was going on there if you hadn't mentioned this.
