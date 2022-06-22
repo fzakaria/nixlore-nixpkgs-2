@@ -1,39 +1,20 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openssl_3_0: 3.0.3 -> 3.0.4
-Date: Wed, 22 Jun 2022 20:53:06 +0000
-Message-ID: <178635.patch.0a7e76c141c5@nixpkgs.nixlore.dev>
-In-Reply-To: <178635@nixpkgs.nixlore.dev>
-References: <178635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] veriT: Fix build on macos
+Date: Wed, 22 Jun 2022 20:53:07 +0000
+Message-ID: <178636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178635/commits/0a7e76c141c508af9182ccca883dfdfeb7aa537b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178636
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes additional sanitization issues in the c_rehash script.
+Bot-based backport to `release-22.05`, triggered by a label in #178627.
 
-https://mta.openssl.org/pipermail/openssl-announce/2022-June/000227.html
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Fixes: CVE-2022-2068
-(cherry picked from commit deb8ef11623db2127133293642a8719f71f76b82)
 ---
- pkgs/development/libraries/openssl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index a14615b878bf..8f940b69256e 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -201,8 +201,8 @@ in {
-   };
- 
-   openssl_3_0 = common {
--    version = "3.0.3";
--    sha256 = "sha256-7gB4rc7x3l8APGLIDMllJ3IWCcbzu0K3eV3zH4tVjAs=";
-+    version = "3.0.4";
-+    sha256 = "sha256-KDGEPppmigq0eOcCCtY9LWXlH3KXdHLcc+/O+6/AwA8=";
-     patches = [
-       ./3.0/nix-ssl-cert-file.patch
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/178636
+base-commit: 2ac30140a635509dcb8080e62caf70d620883b24
