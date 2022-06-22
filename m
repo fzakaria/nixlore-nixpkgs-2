@@ -1,29 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cmake: 3.22.3 -> 3.23.2
-Date: Wed, 22 Jun 2022 01:27:21 +0000
-Message-ID: <178206.rc903196914@nixpkgs.nixlore.dev>
-In-Reply-To: <178206.rc902222771@nixpkgs.nixlore.dev>
-References: <178206@nixpkgs.nixlore.dev> <178206.rc902222771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] kde/plasma: 5.25.0 -> 5.25.1
+Date: Wed, 22 Jun 2022 01:38:41 +0000
+Message-ID: <178500.c1162527185@nixpkgs.nixlore.dev>
+In-Reply-To: <178500@nixpkgs.nixlore.dev>
+References: <178500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178206#discussion_r903196914
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178500#issuecomment-1162527185
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
-> @@ -20,18 +20,21 @@
-> [...]
-> -, withQt5 ? false
-> -, buildDocs ? (!isBootstrap && (useNcurses || withQt5))
-> +, uiToolkits ? [] # can contain "ncurses" and/or "qt5"
-> +, buildDocs ? !(isBootstrap || (uiToolkits == []))
->  }:
->  
-> +let
-> +  cursesUI = lib.elem "ncurses" uiToolkits;
-
-My "strong feeling", to be honest, is the lack of consistency: `useNcurses` and `withQt` are completely differentm and it betrays completely the idea they should convey.
-
-Ok, I will implement this as an assertion.
+Hi, thanks. Would you also mind including [this patch](https://invent.kde.org/frameworks/plasma-framework/-/commit/dff1b034c1162062aa2292099d3d01fc53dafdf6) for `plasma-framework`. It fixes thumbnails on icon-only task manager on X11. (https://bugs.kde.org/show_bug.cgi?id=455231#c2)
