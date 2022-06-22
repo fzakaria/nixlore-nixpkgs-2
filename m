@@ -1,19 +1,21 @@
-From: "twitchyliquid64" <twitchyliquid64@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tailscaled: running out of file descriptors on NixOS
-Date: Wed, 22 Jun 2022 20:42:28 +0000
-Message-ID: <177511.c1163581141@nixpkgs.nixlore.dev>
-In-Reply-To: <177511@nixpkgs.nixlore.dev>
-References: <177511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: inherit allowedRequisites in mkDerivation
+Date: Wed, 22 Jun 2022 21:20:22 +0000
+Message-ID: <177326.c1163610762@nixpkgs.nixlore.dev>
+In-Reply-To: <177326@nixpkgs.nixlore.dev>
+References: <177326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177511#issuecomment-1163581141
-X-GitHub-Login: twitchyliquid64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177326#issuecomment-1163610762
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running the first command would allow us to be sure tailscaled is causing the issue and not something else.
+> separate PR
 
-If it is tailscaled, my thinking is that its caused by a socket leak on UDP DNS forwarding that was fixed here: https://github.com/tailscale/tailscale/pull/4690
+:+1: 
 
-Can you update to 1.26? If that hypothesis is correct, the issue should go away.
+> I think you need `SSL_CERT_FILE` as well to get `fetchurl`.
+
+Yeah, something like that, but `fetchurl` is not affected by this particular PR. The other fetchers should be done at some point, but let's start with only `fetchgit`.
