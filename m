@@ -1,17 +1,15 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update oracle clients
-Date: Wed, 22 Jun 2022 05:57:46 +0000
-Message-ID: <178076.c1162676492@nixpkgs.nixlore.dev>
-In-Reply-To: <178076@nixpkgs.nixlore.dev>
-References: <178076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colorls: 1.4.3 -> 1.4.6
+Date: Wed, 22 Jun 2022 06:01:21 +0000
+Message-ID: <178080.merged.1655877681@nixpkgs.nixlore.dev>
+In-Reply-To: <178080@nixpkgs.nixlore.dev>
+References: <178080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178076#issuecomment-1162676492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178080
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In general looks good, but please rewrite commit messages to adhere to contributing guidelines.
-
-Then ofborg should build the free package automatically too.
+Merged into master as 2544f741d57b3e2b850e073d69d7b07389522a2c.
