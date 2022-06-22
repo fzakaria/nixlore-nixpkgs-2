@@ -1,49 +1,32 @@
 From: "Michael Auchter" <a@phire.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] hare: add setupHook to configure HAREPATH
-Date: Wed, 22 Jun 2022 16:23:49 +0000
-Message-ID: <178594.patch.8ecf252eda03@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] hare: set HARECACHE in setupHook
+Date: Wed, 22 Jun 2022 16:23:50 +0000
+Message-ID: <178594.patch.5453969a2a1a@nixpkgs.nixlore.dev>
 In-Reply-To: <178594@nixpkgs.nixlore.dev>
 References: <178594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178594/commits/8ecf252eda03be8480a90d42829b352b3062da4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178594/commits/5453969a2a1aa738c2a2a6089b3aa8a83193d44c
 X-GitHub-Login: auchter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a setupHook so the HAREPATH environment variable is correctly set to
-point to the hare stdlib and any third-party libraries.
+If HARECACHE is unset, it hare will default to attempting to cache files
+relative to $HOME, which isn't writable during a build. Set HARECACHE to
+a suitable location so packages that are built with hare don't have to
+manually handle this.
 ---
- pkgs/development/compilers/hare/hare.nix      | 1 +
- pkgs/development/compilers/hare/setup-hook.sh | 9 +++++++++
- 2 files changed, 10 insertions(+)
- create mode 100644 pkgs/development/compilers/hare/setup-hook.sh
+ pkgs/development/compilers/hare/setup-hook.sh | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/compilers/hare/hare.nix b/pkgs/development/compilers/hare/hare.nix
-index fe0cc2872a11..e24fc68ab422 100644
---- a/pkgs/development/compilers/hare/hare.nix
-+++ b/pkgs/development/compilers/hare/hare.nix
-@@ -37,6 +37,7 @@ stdenv.mkDerivation rec {
-     qbe
-   ];
- 
-+  setupHook = ./setup-hook.sh;
-   strictDeps = true;
- 
-   configurePhase =
 diff --git a/pkgs/development/compilers/hare/setup-hook.sh b/pkgs/development/compilers/hare/setup-hook.sh
-new file mode 100644
-index 000000000000..d2d2c34354d6
---- /dev/null
+index d2d2c34354d6..999b91df122f 100644
+--- a/pkgs/development/compilers/hare/setup-hook.sh
 +++ b/pkgs/development/compilers/hare/setup-hook.sh
-@@ -0,0 +1,9 @@
-+addHarepath () {
-+    for haredir in third-party stdlib; do
-+        if [[ -d "$1/src/hare/$haredir" ]]; then
-+            addToSearchPath HAREPATH "$1/src/hare/$haredir"
-+        fi
-+    done
-+}
+@@ -1,3 +1,5 @@
++export HARECACHE="$NIX_BUILD_TOP/.harecache"
 +
-+addEnvHooks "$hostOffset" addHarepath
+ addHarepath () {
+     for haredir in third-party stdlib; do
+         if [[ -d "$1/src/hare/$haredir" ]]; then
