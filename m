@@ -1,19 +1,17 @@
-From: "chreekat" <chreekat@users.noreply.github.com>
+From: "elizagamedev" <elizagamedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab: Use Git 2.35.x to avoid bug in 2.36.1
-Date: Wed, 22 Jun 2022 06:47:24 +0000
-Message-ID: <177776.c1162712779@nixpkgs.nixlore.dev>
-In-Reply-To: <177776@nixpkgs.nixlore.dev>
-References: <177776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnisharp-roslyn-mono: init at 1.37.17
+Date: Wed, 22 Jun 2022 07:18:45 +0000
+Message-ID: <177962.c1162739862@nixpkgs.nixlore.dev>
+In-Reply-To: <177962@nixpkgs.nixlore.dev>
+References: <177962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177776#issuecomment-1162712779
-X-GitHub-Login: chreekat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177962#issuecomment-1162739862
+X-GitHub-Login: elizagamedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess this works if the gitaly patches are not required anyways. I haven't noticed a bug until now anyways, so maybe they aren't.
+Yep, the rider plugin actually does generate working projects. I did test it before, but that was on an older version of omnisharp. I guess my issue all along was that I was using an old broken version that didn't work with anything.
 
-GitLab docs specifically call out potential patches. Maybe there aren't any at the moment, but presumably there have been some in the past, and may be some in the future. #174393 seems better in that regard.
-
-But then #174393 unnecessarily changes other parts of the code, resulting in a messy diff. ;)
+Thank you for your help with figuring out this issue. It seems like most of the conventional wisdom I could find about this subject was just straight-up wrong. I'll close this issue now and incorporate the solution here into unity.el and probably write another blog post.
