@@ -1,40 +1,53 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [22.05] Unbreak conan (upgrade pyjwt, conan)
-Date: Wed, 22 Jun 2022 14:32:20 +0000
-Message-ID: <178579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Revert "python310Packages.pyjwt: fix CVE-2022-29217"
+Date: Wed, 22 Jun 2022 14:32:21 +0000
+Message-ID: <178579.patch.43d350b2712b@nixpkgs.nixlore.dev>
+In-Reply-To: <178579@nixpkgs.nixlore.dev>
+References: <178579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178579/commits/43d350b2712bf853d88f6b8c8392bf1e48d76872
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Conan doesn't build anymore on nixos-22.05 due to broken dependencies. This change backports fixes from nixpkgs-unstable to unbreak it.
+This reverts commit 764759283dde59447ddab13c855c63677d8390cb.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The next commit will upgrade to pyjwt-2.4, which is not affected by the
+CVE.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178579
-base-commit: a41e9792bbbfdccdea40123bd27699749bf32b04
+ pkgs/development/python-modules/pyjwt/default.nix | 13 -------------
+ 1 file changed, 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyjwt/default.nix b/pkgs/development/python-modules/pyjwt/default.nix
+index 748ae1457f41..8212d097aa80 100644
+--- a/pkgs/development/python-modules/pyjwt/default.nix
++++ b/pkgs/development/python-modules/pyjwt/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, fetchpatch
+ , cryptography
+ , ecdsa
+ , pytest-cov
+@@ -20,18 +19,6 @@ buildPythonPackage rec {
+     sha256 = "sha256-uIi01W8G9tzXdyEMM05pxze+dHVdPl6e4/5n3Big7kE=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2022-29217.patch";
+-      url = "https://github.com/jpadilla/pyjwt/commit/9c528670c455b8d948aff95ed50e22940d1ad3fc.patch";
+-      excludes = [
+-        ".gitignore"
+-        "jwt/__init__.py" # changes version
+-      ];
+-      hash = "sha256-9fgCn2Pb3q72c4w5utP16KhDsAe50EnHd7Z57Zrj7wA=";
+-    })
+-  ];
+-
+   propagatedBuildInputs = [
+     cryptography
+     ecdsa
