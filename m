@@ -1,25 +1,27 @@
-From: "cbourjau" <cbourjau@users.noreply.github.com>
+From: "hertrste" <hertrste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build micromamba for all darwin platforms, too
-Date: Wed, 22 Jun 2022 08:59:59 +0000
-Message-ID: <178549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs: add ASIX ax99100 out of tree kernel module
+Date: Wed, 22 Jun 2022 09:12:16 +0000
+Message-ID: <178547.rc903490340@nixpkgs.nixlore.dev>
+In-Reply-To: <178547.patch.6614cd8b2bac@nixpkgs.nixlore.dev>
+References: <178547@nixpkgs.nixlore.dev> <178547.patch.6614cd8b2bac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178549
-X-GitHub-Login: cbourjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178547#discussion_r903490340
+X-GitHub-Login: hertrste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Micromamba is a cross-platform package manager popular in data science circles. The [nixpkgs version](https://github.com/NixOS/nixpkgs/blob/nixos-22.05/pkgs/tools/package-management/micromamba/) is currently only available for Linux, though. I tried locally and it builds and works just fine on `apple_aarch64` by changing `platform.linux` to `platform.all`. I am not sure if this is the best way to go about this. In any case, it would be very nice to have `micromamba` available for darwin, too!
+> diff --git a/pkgs/os-specific/linux/ax99100/default.nix b/pkgs/os-specific/linux/ax99100/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "ASIX AX99100 Serial and Parralel Port driver";
+> +    homepage = "https://www.asix.com.tw/en/product/Interface/PCIe_Bridge/AX99100";
+> +    # According to the source code in the tarball, the license is gpl2.
+> +    license = lib.licenses.gpl2;
+> +    platform = lib.platforms.linux;
 
-**Metadata**
-
-* Current nixpkgs: https://github.com/NixOS/nixpkgs/blob/nixos-22.05/pkgs/tools/package-management/micromamba/
-* homepage URL: https://github.com/mamba-org/mamba
-* source URL: https://github.com/mamba-org/mamba
-* license: bsd3
-* platforms: unix, linux, darwin (?)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/178549
+The metadata check failed. It seems this needs to be `platforms`.
