@@ -1,17 +1,15 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs: add ASIX ax99100 out of tree kernel module
-Date: Wed, 22 Jun 2022 10:20:34 +0000
-Message-ID: <178547.r1014915764@nixpkgs.nixlore.dev>
-In-Reply-To: <178547@nixpkgs.nixlore.dev>
-References: <178547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cairo: add patch to fix crashes on darwin
+Date: Wed, 22 Jun 2022 10:23:02 +0000
+Message-ID: <178551.c1162921139@nixpkgs.nixlore.dev>
+In-Reply-To: <178551@nixpkgs.nixlore.dev>
+References: <178551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178547#pullrequestreview-1014915764
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178551#issuecomment-1162921139
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: blitz <blitz@users.noreply.github.com>
+Sorry for the noise changing from master to staging..
