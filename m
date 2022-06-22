@@ -1,22 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "notfed" <notfed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cacert: use buildcatrust build with python3Minimal
-Date: Wed, 22 Jun 2022 19:10:28 +0000
-Message-ID: <176291.c1163504188@nixpkgs.nixlore.dev>
-In-Reply-To: <176291@nixpkgs.nixlore.dev>
-References: <176291@nixpkgs.nixlore.dev>
+Subject: Re: wireplumber service fails to start (nixos-22.05)
+Date: Wed, 22 Jun 2022 21:48:51 +0000
+Message-ID: <176484.c1163641104@nixpkgs.nixlore.dev>
+In-Reply-To: <176484@nixpkgs.nixlore.dev>
+References: <176484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176291#issuecomment-1163504188
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176484#issuecomment-1163641104
+X-GitHub-Login: notfed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The issue was that postFetch overrode the fetcher postFetch phase and extraPostFetch had to be used
-> And fixing that broke some packages
+@K900 : I don't know how to cherry-pick from wireplumber; I only recently learned to cherry pick your pull request. I suppose I can wait until the next release. Maybe I should open this as an issue against wireplumber? 
 
-Oh, I see.
-
-I was actually wishing that FODs didn't allow any of the phases to be overridden at all.  When mantainers can do that it is way too easy for them to accidentally hardwire the current `stdenv` outpath hash into their expression (example: #171223).  Hydra never catches these mistakes because FODs are never rebuilt again.  So we end up with stuff in cachix that cannot be recreated after the next commit that changes `stdenv` or on non x86_64-linux platforms.
-
-I haven't yet seen a case where moving the code from `fetchXYZ.postABC` into a separate `mkDerivation { src = fetchXYZ; buildPhase = postABC; }` would cause problems.  Maybe there is some use case I'm missing here...
+Also, this crash only occurs with `systemWide = true`. Can you offer insight into what this means, so I can best phrase my question? I think the pipewire socket moves to a different location...but what else? Does pipewire and/or wireplumber run as a different user? Anything else?
