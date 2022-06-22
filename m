@@ -1,55 +1,61 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ajmasia" <ajmasia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: 2022.6.6 -> 2022.6.7
-Date: Wed, 22 Jun 2022 11:42:47 +0000
-Message-ID: <178562.patch.f3e7e834b3a7@nixpkgs.nixlore.dev>
-In-Reply-To: <178562@nixpkgs.nixlore.dev>
-References: <178562@nixpkgs.nixlore.dev>
+Subject: Protonvpn-cli don't connect
+Date: Wed, 22 Jun 2022 11:42:54 +0000
+Message-ID: <178563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178562/commits/f3e7e834b3a7eeb550be9d401ad7b5a9c2c562c7
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178563
+X-GitHub-Login: ajmasia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2022.6.7
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- pkgs/servers/home-assistant/default.nix            | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Imposible connect to vpn
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 4acf3aa87ad7..467c628c5666 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
- 
- {
--  version = "2022.6.6";
-+  version = "2022.6.7";
-   components = {
-     "abode" = ps: with ps; [
-       abodepy
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index fbfa29ff4bf1..b1b731642b8c 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -176,7 +176,7 @@ let
-   extraPackagesFile = writeText "home-assistant-packages" (lib.concatMapStringsSep "\n" (pkg: pkg.pname) extraBuildInputs);
- 
-   # Don't forget to run parse-requirements.py after updating
--  hassVersion = "2022.6.6";
-+  hassVersion = "2022.6.7";
- 
- in python.pkgs.buildPythonApplication rec {
-   pname = "homeassistant";
-@@ -194,7 +194,7 @@ in python.pkgs.buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
-     rev = version;
--    hash = "sha256-scwj3VrSoFk/pSVzfwvGFM5fRci3+7iqr7TAwLantFQ=";
-+    hash = "sha256-RR0CsPOzOdWRPSgmKGl3egrPXS1CDI+ODWZeLkVCSGQ=";
-   };
- 
-   # leave this in, so users don't have to constantly update their downstream patch handling
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install the package with home-manager 
+2. log in your proton account
+3. try to connect
+
+### Expected behavior
+Connect to a vpn 
+
+### Additional context
+Version: Proton VPN CLI v3.12.0 (protonvpn-nm-lib v3.10.0; proton-client v0.7.1)
+Log error:
+```python
+Traceback (most recent call last):
+  File "/nix/store/asmmczxwib8fkmnhyidrl7wfl0dzk57g-protonvpn-cli-3.12.0/lib/python3.9/site-packages/protonvpn_cli/cli_wrapper.py", line 277, in connect
+    self.protonvpn.setup_connection(
+  File "/nix/store/5scz60rbyq5zazgb8476wxvcw7s5q49i-python3.9-protonvpn-nm-lib-3.10.0/lib/python3.9/site-packages/protonvpn_nm_lib/api.py", line 158, in setup_connection
+    self._env.connection_backend.setup(**data)
+  File "/nix/store/5scz60rbyq5zazgb8476wxvcw7s5q49i-python3.9-protonvpn-nm-lib-3.10.0/lib/python3.9/site-packages/protonvpn_nm_lib/core/connection_backend/nm_client/nm_client.py", line 81, in setup
+    self._pre_setup_connection(kwargs.get("entry_ip"))
+  File "/nix/store/5scz60rbyq5zazgb8476wxvcw7s5q49i-python3.9-protonvpn-nm-lib-3.10.0/lib/python3.9/site-packages/protonvpn_nm_lib/core/connection_backend/nm_client/nm_client.py", line 233, in _pre_setup_connection
+    ipv6_lp.manage(KillSwitchActionEnum.ENABLE)
+  File "/nix/store/5scz60rbyq5zazgb8476wxvcw7s5q49i-python3.9-protonvpn-nm-lib-3.10.0/lib/python3.9/site-packages/protonvpn_nm_lib/core/killswitch/ipv6_leak_protection.py", line 62, in manage
+    self.add_leak_protection()
+  File "/nix/store/5scz60rbyq5zazgb8476wxvcw7s5q49i-python3.9-protonvpn-nm-lib-3.10.0/lib/python3.9/site-packages/protonvpn_nm_lib/core/killswitch/ipv6_leak_protection.py", line 100, in add_leak_protection
+    self.run_subprocess(
+  File "/nix/store/5scz60rbyq5zazgb8476wxvcw7s5q49i-python3.9-protonvpn-nm-lib-3.10.0/lib/python3.9/site-packages/protonvpn_nm_lib/core/killswitch/ipv6_leak_protection.py", line 178, in run_subprocess
+    raise exception(exception_msg)
+protonvpn_nm_lib.exceptions.EnableIPv6LeakProtectionError: Unable to add IPv6 leak protection connection/interface
+```
+### Notify maintainers
+@wolfangaukang
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.93, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(ajmasia): `"home-manager-21.11, unstable-22.11pre386147.e0a42267f73"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/178563
