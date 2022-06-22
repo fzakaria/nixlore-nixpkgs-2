@@ -1,43 +1,41 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "Jiajie Chen" <c@jia.je>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cairo: add patch to fix crashes on darwin
-Date: Wed, 22 Jun 2022 09:36:59 +0000
-Message-ID: <178551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cairo: add patch to fix crashes on darwin
+Date: Wed, 22 Jun 2022 09:37:00 +0000
+Message-ID: <178551.patch.5d3bef551c67@nixpkgs.nixlore.dev>
+In-Reply-To: <178551@nixpkgs.nixlore.dev>
+References: <178551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178551/commits/5d3bef551c671f75ed1eb1978d7fd1ee51cfa59d
 X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Apply fixes from https://gitlab.freedesktop.org/cairo/cairo/-/issues/420
-
-This patch is applied by [Homebrew](https://github.com/Homebrew/homebrew-core/pull/68105) and [MacPorts](https://github.com/macports/macports-ports/pull/9703) as well.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Apply patches regardless of os.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178551
-base-commit: 4195ac320b9420cad19c03fa4f70cf3737f1e9ee
+ pkgs/development/libraries/cairo/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
+index 8f65bd6c5cd7..9a18d173f1d3 100644
+--- a/pkgs/development/libraries/cairo/default.nix
++++ b/pkgs/development/libraries/cairo/default.nix
+@@ -52,9 +52,16 @@ in stdenv.mkDerivation rec {
+       url = "https://github.com/freedesktop/cairo/commit/78266cc8c0f7a595cfe8f3b694bfb9bcc3700b38.patch";
+       sha256 = "048nzfz7rkgqb9xs0dfs56qdw7ckkxr87nbj3p0qziqdq4nb6wki";
+     })
+-  ] ++ optionals stdenv.hostPlatform.isDarwin [
++
+     # Workaround https://gitlab.freedesktop.org/cairo/cairo/-/issues/121
+     ./skip-configure-stderr-check.patch
++
++    # Fixes cairo crash on macOS Big Sur
++    # Upstream PR: https://gitlab.freedesktop.org/cairo/cairo/-/issues/420
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/cairo/cairo/-/commit/e22d7212acb454daccc088619ee147af03883974.diff";
++      sha256 = "sha256-8G98nsPz3MLEWPDX9F0jKgXC4hC4NNdFQLSpmW3ay2s=";
++    })
+   ];
+ 
+   outputs = [ "out" "dev" "devdoc" ];
