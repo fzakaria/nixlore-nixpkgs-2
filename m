@@ -1,45 +1,124 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "Claudio Bley" <claudio.bley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lesspipe: 1.85 -> 2.05
-Date: Wed, 22 Jun 2022 14:40:49 +0000
-Message-ID: <178581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lesspipe: 1.85 -> 2.05
+Date: Wed, 22 Jun 2022 14:40:50 +0000
+Message-ID: <178581.patch.4197da81e881@nixpkgs.nixlore.dev>
+In-Reply-To: <178581@nixpkgs.nixlore.dev>
+References: <178581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178581/commits/4197da81e88186ceb63b682cb4fb371a457feb9e
 X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR upgrades lesspipe to the latest version.
-
-Note, this is a big upgrade in terms of (internal) file handling and brings syntax highlighting support with various tools (e.g. can use `bat`, `pygmentize`, or `source-highlight`).
-
-Also, completion (supporting looking into archive files) should work for bash and zsh now.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178581
-base-commit: 600d91671e514b9b9428411d7d456441f4d60d8c
+ pkgs/tools/misc/lesspipe/default.nix          | 32 +++++++++----------
+ pkgs/tools/misc/lesspipe/fix-paths.patch      | 22 -------------
+ .../lesspipe/override-shell-detection.patch   | 12 -------
+ 3 files changed, 16 insertions(+), 50 deletions(-)
+ delete mode 100644 pkgs/tools/misc/lesspipe/fix-paths.patch
+ delete mode 100644 pkgs/tools/misc/lesspipe/override-shell-detection.patch
+
+diff --git a/pkgs/tools/misc/lesspipe/default.nix b/pkgs/tools/misc/lesspipe/default.nix
+index 8977f9013959..e2cc956a3d4f 100644
+--- a/pkgs/tools/misc/lesspipe/default.nix
++++ b/pkgs/tools/misc/lesspipe/default.nix
+@@ -1,35 +1,35 @@
+-{ lib, stdenv, fetchFromGitHub, substituteAll, perl, file, ncurses, bash }:
++{ lib, stdenv, fetchFromGitHub, substituteAll, makeWrapper, perl, procps, file, gnused, bash }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "lesspipe";
+-  version = "1.85";
++  version = "2.05";
+ 
+-  nativeBuildInputs = [ perl ];
++  nativeBuildInputs = [ perl makeWrapper ];
+   buildInputs = [ perl bash ];
+   strictDeps = true;
+   preConfigure = ''
+     patchShebangs --build configure
++    substituteInPlace configure --replace '/etc/bash_completion.d' '/share/bash-completion/completions'
+   '';
+-  configureFlags = [ "--shell=${bash}/bin/bash" "--yes" ];
+-  configurePlatforms = [];
++  configureFlags = [ "--shell=${bash}/bin/bash" "--prefix=/" ];
++  configurePlatforms = [ ];
+   dontBuild = true;
+ 
++  installFlags = [ "DESTDIR=$(out)" ];
++
++  postInstall = ''
++    for f in lesspipe.sh lesscomplete; do
++      wrapProgram "$out/bin/$f" --prefix-each PATH : "${lib.makeBinPath [ file gnused procps ]}"
++    done
++  '';
++
+   src = fetchFromGitHub {
+     owner = "wofr06";
+     repo = "lesspipe";
+-    rev = version;
+-    sha256 = "1v1jdkdq1phc93gdr6mjlk98gipxrkkq4bj8kks0kfdvjgdwkdaa";
++    rev = "v${version}";
++    sha256 = "sha256-mRgOndoDpyMnlj/BIoqwpZzuth4eA6yoB2VFZOigRw4=";
+   };
+ 
+-  patches = [
+-    (substituteAll {
+-      src = ./fix-paths.patch;
+-      file = "${file}/bin/file";
+-      tput = "${ncurses}/bin/tput";
+-    })
+-    ./override-shell-detection.patch
+-  ];
+-
+   meta = with lib; {
+     description = "A preprocessor for less";
+     longDescription = ''
+diff --git a/pkgs/tools/misc/lesspipe/fix-paths.patch b/pkgs/tools/misc/lesspipe/fix-paths.patch
+deleted file mode 100644
+index 1bffcf53c827..000000000000
+--- a/pkgs/tools/misc/lesspipe/fix-paths.patch
++++ /dev/null
+@@ -1,22 +0,0 @@
+---- a/lesspipe.sh.in
+-+++ b/lesspipe.sh.in
+-@@ -48,8 +48,8 @@ if [[ "$LESS_ADVANCED_PREPROCESSOR" = '' ]]; then
+- fi
+- 
+- filecmd() {
+--  file -L -s "$@"
+--  file -L -s -i "$@" 2> /dev/null | sed -n 's/.*charset=/;/p' | tr a-z A-Z
+-+  @file@ -L -s "$@"
+-+  @file@ -L -s -i "$@" 2> /dev/null | sed -n 's/.*charset=/;/p' | tr a-z A-Z
+- }
+- 
+- sep=:						# file name separator
+-@@ -546,7 +546,7 @@ isfinal() {
+- 
+-   # color requires -r or -R when calling less
+-   typeset COLOR
+--  if [[ $(tput colors) -ge 8 && ("$LESS" = *-*r* || "$LESS" = *-*R*) ]]; then
+-+  if [[ $(@tput@ colors) -ge 8 && ("$LESS" = *-*r* || "$LESS" = *-*R*) ]]; then
+-     COLOR="--color=always"
+-   fi
+- 
+diff --git a/pkgs/tools/misc/lesspipe/override-shell-detection.patch b/pkgs/tools/misc/lesspipe/override-shell-detection.patch
+deleted file mode 100644
+index 08ef7e07b7cd..000000000000
+--- a/pkgs/tools/misc/lesspipe/override-shell-detection.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+---- a/configure
+-+++ b/configure
+-@@ -101,7 +101,8 @@
+- open OUT, ">lesspipe.sh.tmp";
+- my $in = 1;
+- my $anyin;
+--my $shell = check_shell_vers();
+-+my $shell = $opt_shell;
+-+print OUT "#!$shell\n";
+- # ask if syntax highlighting should be included
+- $ifsyntax = '';
+- if ($opt_yes) {
