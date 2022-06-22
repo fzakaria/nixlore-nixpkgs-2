@@ -1,46 +1,43 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "StarGate01" <StarGate01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] panotools: 2.9.20 -> 2.9.21
-Date: Wed, 22 Jun 2022 17:09:40 +0000
-Message-ID: <178602.patch.605a3a2ec26f@nixpkgs.nixlore.dev>
-In-Reply-To: <178602@nixpkgs.nixlore.dev>
-References: <178602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] segger-jlink: init at 7.66
+Date: Wed, 22 Jun 2022 17:11:23 +0000
+Message-ID: <178603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178602/commits/605a3a2ec26f94ae1d913b10ca841f03320b6bf6
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178603
+X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-33293
+###### Description of changes
 
-https://sourceforge.net/projects/panotools/files/libpano13/libpano13-2.9.21/
-(cherry picked from commit c3182eace3fe93b30e4e245254bd0503c6bd183f)
+This PR continues the stale / abandoned #121601 , and fixes the syntax error regarding the license file.
+
+Based on the work by @FlorianFranzen and @reardencode .
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/graphics/panotools/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/graphics/panotools/default.nix b/pkgs/applications/graphics/panotools/default.nix
-index 52351fab4ce5..dbc5b973fe9c 100644
---- a/pkgs/applications/graphics/panotools/default.nix
-+++ b/pkgs/applications/graphics/panotools/default.nix
-@@ -1,15 +1,16 @@
--{ fetchurl, lib, stdenv, libjpeg, libpng, libtiff, perl }:
-+{ fetchurl, lib, stdenv, libjpeg, libpng, libtiff, perl, cmake }:
- 
- stdenv.mkDerivation rec {
-   pname = "libpano13";
--  version = "2.9.20";
-+  version = "2.9.21";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/panotools/${pname}-${version}.tar.gz";
--    sha256 = "12cv4886l1czfjwy7k6ipgf3zjksgwhdjzr2s9fdg33vqcv2hlrv";
-+    sha256 = "sha256-eeWhRSGZMF4pYUYnIO9ZQRUnecEnxblvw0DSSS5jNZA=";
-   };
- 
-   buildInputs = [ perl libjpeg libpng libtiff ];
-+  nativeBuildInputs = [ cmake ];
- 
-   # one of the tests succeeds on my machine but fails on Hydra (no idea why)
-   #doCheck = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/178603
+base-commit: c8cab247587cdbacd79f71ff59e242e59b03684f
