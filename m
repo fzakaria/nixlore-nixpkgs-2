@@ -1,15 +1,15 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/globalprotect: add settings option for service configuration
-Date: Wed, 22 Jun 2022 01:21:36 +0000
-Message-ID: <177577.c1162518510@nixpkgs.nixlore.dev>
-In-Reply-To: <177577@nixpkgs.nixlore.dev>
-References: <177577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab: Use Git 2.35.x to avoid bug in 2.36.1
+Date: Wed, 22 Jun 2022 02:47:02 +0000
+Message-ID: <177776.c1162570153@nixpkgs.nixlore.dev>
+In-Reply-To: <177776@nixpkgs.nixlore.dev>
+References: <177776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177577#issuecomment-1162518510
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177776#issuecomment-1162570153
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is okay to merge as far as I'm concerned.  I also don't have permission to do the merge, though.
+I guess this works if the gitaly patches are not required anyways. I haven't noticed a bug until now anyways, so maybe they aren't.
