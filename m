@@ -1,32 +1,73 @@
 From: "Michael Auchter" <a@phire.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] hare: set HARECACHE in setupHook
-Date: Wed, 22 Jun 2022 16:23:50 +0000
-Message-ID: <178594.patch.5453969a2a1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] himitsu: init at 0.1
+Date: Wed, 22 Jun 2022 16:23:51 +0000
+Message-ID: <178594.patch.6a823d8f66d8@nixpkgs.nixlore.dev>
 In-Reply-To: <178594@nixpkgs.nixlore.dev>
 References: <178594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178594/commits/5453969a2a1aa738c2a2a6089b3aa8a83193d44c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178594/commits/6a823d8f66d83cfbeaf17ba98c9abe82956e3d43
 X-GitHub-Login: auchter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If HARECACHE is unset, it hare will default to attempting to cache files
-relative to $HOME, which isn't writable during a build. Set HARECACHE to
-a suitable location so packages that are built with hare don't have to
-manually handle this.
 ---
- pkgs/development/compilers/hare/setup-hook.sh | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/security/himitsu/default.nix | 34 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/tools/security/himitsu/default.nix
 
-diff --git a/pkgs/development/compilers/hare/setup-hook.sh b/pkgs/development/compilers/hare/setup-hook.sh
-index d2d2c34354d6..999b91df122f 100644
---- a/pkgs/development/compilers/hare/setup-hook.sh
-+++ b/pkgs/development/compilers/hare/setup-hook.sh
-@@ -1,3 +1,5 @@
-+export HARECACHE="$NIX_BUILD_TOP/.harecache"
+diff --git a/pkgs/tools/security/himitsu/default.nix b/pkgs/tools/security/himitsu/default.nix
+new file mode 100644
+index 000000000000..e48de780d72d
+--- /dev/null
++++ b/pkgs/tools/security/himitsu/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, stdenv
++, fetchFromSourcehut
++, hare
++, scdoc
++}:
 +
- addHarepath () {
-     for haredir in third-party stdlib; do
-         if [[ -d "$1/src/hare/$haredir" ]]; then
++stdenv.mkDerivation rec {
++  pname = "himitsu";
++  version = "0.1";
++
++  src = fetchFromSourcehut {
++    name = pname + "-src";
++    owner = "~sircmpwn";
++    repo = pname;
++    rev = "003c14747fcddceb5359c9503f20c44b15fea5fa";
++    hash = "sha256-tzBTDJKMuFh9anURy1aKQTmt77tI7wZDZQiOUowuomk=";
++  };
++
++  nativeBuildInputs = [
++    hare
++    scdoc
++  ];
++
++  installFlags = [ "PREFIX=" "DESTDIR=$(out)" ];
++
++  meta = with lib; {
++    homepage = "https://himitsustore.org/";
++    description = "A secret storage manager";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ auchter ];
++    inherit (hare.meta) platforms badPlatforms;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index daa41e5e4db1..f9afa12cd47d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2401,6 +2401,8 @@ with pkgs;
+ 
+   hime = callPackage ../tools/inputmethods/hime {};
+ 
++  himitsu = callPackage ../tools/security/himitsu { };
++
+   hinit = haskell.lib.compose.justStaticExecutables haskellPackages.hinit;
+ 
+   hostctl = callPackage ../tools/system/hostctl { };
