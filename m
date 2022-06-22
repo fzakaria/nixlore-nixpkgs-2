@@ -1,15 +1,15 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "yuuyins" <yuuyins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {teamviewer, pygtk}: set outputs to reduce runtime closure
-Date: Fri, 17 Jun 2022 16:21:19 +0000
-Message-ID: <171640.c1159035586@nixpkgs.nixlore.dev>
-In-Reply-To: <171640@nixpkgs.nixlore.dev>
-References: <171640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.django-debug-toolbar: 3.2.4 -> 3.4
+Date: Wed, 22 Jun 2022 14:46:35 +0000
+Message-ID: <171764.c1163200965@nixpkgs.nixlore.dev>
+In-Reply-To: <171764@nixpkgs.nixlore.dev>
+References: <171764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171640#issuecomment-1159035586
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171764#issuecomment-1163200965
+X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke `glimpse-with-plugins`
+https://github.com/NixOS/nixpkgs/pull/178240
