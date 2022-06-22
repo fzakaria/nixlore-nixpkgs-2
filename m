@@ -1,41 +1,46 @@
-From: "whiteley" <whiteley@users.noreply.github.com>
+From: "Matt Whiteley" <mattwhiteley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zoom.us (darwin): 5.10.4.6592 -> 5.11.0.8323
-Date: Wed, 22 Jun 2022 16:41:41 +0000
-Message-ID: <178597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zoom.us (darwin): 5.10.4.6592 -> 5.11.0.8323
+Date: Wed, 22 Jun 2022 16:41:42 +0000
+Message-ID: <178597.patch.7ecd95c35ed5@nixpkgs.nixlore.dev>
+In-Reply-To: <178597@nixpkgs.nixlore.dev>
+References: <178597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178597/commits/7ecd95c35ed55b2aa2652fc84c2d15387c05e747
 X-GitHub-Login: whiteley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://support.zoom.us/hc/en-us/articles/201361963
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178597
-base-commit: 82a3daee55f16cec4bd6011a03b3d5c332f0e84f
+ .../networking/instant-messengers/zoom-us/default.nix     | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+index 06f9a2d3e8ee..bee1cb6ee0c4 100644
+--- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+@@ -44,19 +44,19 @@ let
+ 
+   # Zoom versions are released at different times for each platform
+   version = {
+-    aarch64-darwin = "5.10.4.6592";
+-    x86_64-darwin = "5.10.4.6592";
++    aarch64-darwin = "5.11.0.8323";
++    x86_64-darwin = "5.11.0.8323";
+     x86_64-linux = "5.10.6.3192";
+    }.${system} or throwSystem;
+ 
+   srcs = {
+     aarch64-darwin = fetchurl {
+        url = "https://zoom.us/client/${version}/Zoom.pkg?archType=arm64";
+-       sha256 = "0jg5f9hvb67hhfnifpx5fzz65fcijldy1znlia6pqflxwci3m5rq";
++       sha256 = "0ncry393mw7cz123fbq4n41zlvdf6wp95a64vxh9kwwb6xhf6rp5";
+     };
+     x86_64-darwin = fetchurl {
+       url = "https://zoom.us/client/${version}/Zoom.pkg";
+-      sha256 = "1p83691bid8kz5mw09x6l9zvjglfszi5vbhfmbbpiqhiqcxlfz83";
++      sha256 = "06p2cycj7d5nlw634m90680qb0yvdbz23zgyr9d414zji9d6v994";
+     };
+     x86_64-linux = fetchurl {
+       url = "https://zoom.us/client/${version}/zoom_x86_64.pkg.tar.xz";
