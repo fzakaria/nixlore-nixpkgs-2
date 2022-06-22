@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.cloudflare: 2.9.10 -> 2.9.11
-Date: Wed, 22 Jun 2022 11:52:32 +0000
-Message-ID: <178564.patch.58f56f48f9ad@nixpkgs.nixlore.dev>
-In-Reply-To: <178564@nixpkgs.nixlore.dev>
-References: <178564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.adafruit-nrfutil: init at 0.5.3.post17
+Date: Wed, 22 Jun 2022 12:09:51 +0000
+Message-ID: <178558.rc903662551@nixpkgs.nixlore.dev>
+In-Reply-To: <178558.patch.057f09bd385e@nixpkgs.nixlore.dev>
+References: <178558@nixpkgs.nixlore.dev> <178558.patch.057f09bd385e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178564/commits/58f56f48f9ad0d6b5ae42d212c2c5007988300d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178558#discussion_r903662551
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cloudflare/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/adafruit-nrfutil/default.nix b/pkgs/development/python-modules/adafruit-nrfutil/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +, ecdsa
+> +, behave
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "adafruit-nrfutil";
+> +  version = "0.5.3.post16";
+> +
 
-diff --git a/pkgs/development/python-modules/cloudflare/default.nix b/pkgs/development/python-modules/cloudflare/default.nix
-index e6498216aa03..97c23c17dd35 100644
---- a/pkgs/development/python-modules/cloudflare/default.nix
-+++ b/pkgs/development/python-modules/cloudflare/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "cloudflare";
--  version = "2.9.10";
-+  version = "2.9.11";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-LsUMB0zqlelHqWsgdmJ8v+Qn/reYuxCTKTODBT9K0bg=";
-+    hash = "sha256-kvCSazLBU2sBzobdZrVXcdlEpMoAe5wb7rBWxzhDuus=";
-   };
- 
-   propagatedBuildInputs = [
+I suggest to disable the module on older Python releases which are EOL as the chance is very low that somebody will test the module.
+
+```suggestion
+  version = "0.5.3.post16";
+  format = "setuptools";
+
+  disabled = pythonOlder "3.7";
+```
