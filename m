@@ -1,25 +1,26 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs: add ASIX ax99100 out of tree kernel module
-Date: Wed, 22 Jun 2022 08:49:30 +0000
-Message-ID: <178547.rc903466849@nixpkgs.nixlore.dev>
-In-Reply-To: <178547.patch.6614cd8b2bac@nixpkgs.nixlore.dev>
-References: <178547@nixpkgs.nixlore.dev> <178547.patch.6614cd8b2bac@nixpkgs.nixlore.dev>
+Subject: Re: systemd initrd doesn't restore backlight levels
+Date: Wed, 22 Jun 2022 08:51:38 +0000
+Message-ID: <178345.c1162830734@nixpkgs.nixlore.dev>
+In-Reply-To: <178345@nixpkgs.nixlore.dev>
+References: <178345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178547#discussion_r903466849
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178345#issuecomment-1162830734
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/ax99100/default.nix b/pkgs/os-specific/linux/ax99100/default.nix
-> @@ -0,0 +1,28 @@
-> +{ kernel, stdenv, kmod, lib }:
-> +stdenv.mkDerivation
-> +{
-> +  pname = "ax99100";
-> +  version = "1.8.0";
-> +  nativeBuildInputs = [ kmod ] ++ kernel.moduleBuildDependencies;
-> +  src = builtins.fetchTarball {
+Interestingly I'm getting these errors in the log:
 
-use pkgs.fetchzip here instead. builtins.fetch* is disallowed on hydra/ofborg because it's IFD
+```
+ACPI: video: Video Device [VGA] (multi-head: yes  rom: no  post: no)
+input: Video Bus as /devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:17/LNXVIDEO:00/input/input16
+Serial bus multi instantiate pseudo device driver INT3515:00: error -ENXIO: IRQ index 1 not found
+Serial bus multi instantiate pseudo device driver INT3515:00: error -ENXIO: Error requesting irq at index 1: -6
+```
+
+which points me to https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1893624 with a similar issue.
+
+This looks like a hardware-specific problem so I'll close for now.
