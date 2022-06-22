@@ -1,17 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iproute: 5.17.0 -> 5.18.0
-Date: Wed, 22 Jun 2022 15:58:17 +0000
-Message-ID: <178211.r1015478994@nixpkgs.nixlore.dev>
-In-Reply-To: <178211@nixpkgs.nixlore.dev>
-References: <178211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildDhallUrl: fix impure proxy variable passing
+Date: Wed, 22 Jun 2022 16:06:47 +0000
+Message-ID: <178544.r1015495369@nixpkgs.nixlore.dev>
+In-Reply-To: <178544@nixpkgs.nixlore.dev>
+References: <178544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178211#pullrequestreview-1015478994
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178544#pullrequestreview-1015495369
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+Reviewed-by: Gabriella439 <Gabriella439@users.noreply.github.com>
