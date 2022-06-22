@@ -1,24 +1,15 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nkf: pull upstream fix for parallel build failure
-Date: Wed, 22 Jun 2022 19:09:08 +0000
-Message-ID: <178615.c1163503088@nixpkgs.nixlore.dev>
-In-Reply-To: <178615@nixpkgs.nixlore.dev>
-References: <178615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] ergochat: 2.9.1 -> 2.10.0
+Date: Wed, 22 Jun 2022 19:13:44 +0000
+Message-ID: <178604.merged.1655925224@nixpkgs.nixlore.dev>
+In-Reply-To: <178604@nixpkgs.nixlore.dev>
+References: <178604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178615#issuecomment-1163503088
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178604
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 178615` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- cmigemo
-- nkf
-- python310Packages.cmigemo
-- python310Packages.percol
-- python39Packages.cmigemo
-- python39Packages.percol
+Merged into release-22.05 as 13ef8a5a3623e4afabf1242528f6b53da0532cf7.
