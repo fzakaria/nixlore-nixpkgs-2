@@ -1,28 +1,41 @@
-From: "WillPower3309" <WillPower3309@users.noreply.github.com>
+From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: Buckets Budgeting Software
-Date: Wed, 22 Jun 2022 19:40:54 +0000
-Message-ID: <178623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-cloud-sdk: 387.0.0 -> 397.0.0
+Date: Wed, 22 Jun 2022 19:42:10 +0000
+Message-ID: <178624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178623
-X-GitHub-Login: WillPower3309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178624
+X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Buckets is a powerful cross platform budgeting software.
+###### Description of changes
 
-**Metadata**
+Package update: [Changelog v397.0.0](https://cloud.google.com/sdk/docs/release-notes#39700_2022-08-09)
 
-* homepage URL: https://www.budgetwithbuckets.com/
-* source URL: N/A
-* license: unfree
-* platforms: linux, darwin
+###### Things done
 
-If this is an acceptable package I can add it myself, otherwise I'll just add it to my NUR repo. They have a github repo that handles releases and issue tracking, but doesn't contain any source: https://github.com/buckets/application
-
-In the releases section of the repo, they provide .deb and .appimage files for packaging (as well as .exe and .dmg for windows and macOS respectively).
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/178623
+GitHub: https://github.com/NixOS/nixpkgs/pull/178624
+base-commit: eb642f80f9aecc19312909e08601a3c2020b5ce2
