@@ -1,44 +1,284 @@
-From: =?utf-8?q?Anselm_Sch=C3=BCler?= <mail@anselmschueler.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reanimate-svg: disable tests & unmark broken
-Date: Tue, 21 Jun 2022 23:59:14 +0000
-Message-ID: <178511.patch.2b7523ef4677@nixpkgs.nixlore.dev>
-In-Reply-To: <178511@nixpkgs.nixlore.dev>
-References: <178511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] kde/plasma: 5.25.0 -> 5.25.1
+Date: Wed, 22 Jun 2022 00:19:00 +0000
+Message-ID: <178500.c1162484940@nixpkgs.nixlore.dev>
+In-Reply-To: <178500@nixpkgs.nixlore.dev>
+References: <178500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178511/commits/2b7523ef4677c7fb734e073455320b752ee0de88
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178500#issuecomment-1162484940
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 +-
- 2 files changed, 1 insertion(+), 2 deletions(-)
+Result of `nixpkgs-review pr 178500` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index bd51b46abdd2..4377df0a05ca 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -4225,7 +4225,6 @@ broken-packages:
-   - readme-lhs
-   - readshp
-   - really-simple-xml-parser
--  - reanimate-svg
-   - reasonable-lens
-   - reason-export
-   - record
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index cae5f5c657df..da289db37737 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -229962,7 +229962,7 @@ self: {
-        description = "SVG file loader and serializer";
-        license = lib.licenses.bsd3;
-        hydraPlatforms = lib.platforms.none;
--       broken = true;
-+       doCheck = false;
-      }) {};
- 
-   "reason-export" = callPackage
+  181 packages marked as broken and skipped:
+
+- bluedevil
+- breeze-grub
+- breeze-gtk
+- breeze-plymouth
+- breeze-qt5
+- buho
+- clip
+- communicator
+- discover
+- kactivitymanagerd
+- kde-cli-tools
+- kde-gtk-config
+- kdenlive
+- kdeplasma-addons
+- kgamma5
+- kinfocenter
+- kmenuedit
+- krohnkite
+- kscreen
+- kscreenlocker
+- ksshaskpass
+- kwallet-pam
+- kwayland-integration
+- kwin
+- kwin-dynamic-workspaces
+- kwin-tiling
+- kwrited
+- libsForQt512.applet-window-buttons
+- libsForQt512.bismuth
+- libsForQt512.bluedevil
+- libsForQt512.breeze-grub
+- libsForQt512.breeze-gtk
+- libsForQt512.breeze-plymouth
+- libsForQt512.breeze-qt5
+- libsForQt512.buho
+- libsForQt512.clip
+- libsForQt512.communicator
+- libsForQt512.discover
+- libsForQt512.kactivitymanagerd
+- libsForQt512.kde-cli-tools
+- libsForQt512.kde-gtk-config
+- libsForQt512.kde2-decoration
+- libsForQt512.kdecoration
+- libsForQt512.kdenlive
+- libsForQt512.kdeplasma-addons
+- libsForQt512.kgamma5
+- libsForQt512.khotkeys
+- libsForQt512.kinfocenter
+- libsForQt512.kmenuedit
+- libsForQt512.krohnkite
+- libsForQt512.kscreen
+- libsForQt512.kscreenlocker
+- libsForQt512.ksshaskpass
+- libsForQt512.ksystemstats
+- libsForQt512.kwallet-pam
+- libsForQt512.kwayland-integration
+- libsForQt512.kwin
+- libsForQt512.kwin-dynamic-workspaces
+- libsForQt512.kwin-tiling
+- libsForQt512.kwrited
+- libsForQt512.layer-shell-qt
+- libsForQt512.libkscreen
+- libsForQt512.libksysguard
+- libsForQt512.lightly
+- libsForQt512.milou
+- libsForQt512.nota
+- libsForQt512.oxygen
+- libsForQt512.parachute
+- libsForQt512.pix
+- libsForQt512.plasma-browser-integration
+- libsForQt512.plasma-desktop
+- libsForQt512.plasma-disks
+- libsForQt512.plasma-integration
+- libsForQt512.plasma-mobile
+- libsForQt512.plasma-nano
+- libsForQt512.plasma-nm
+- libsForQt512.plasma-pa
+- libsForQt512.plasma-sdk
+- libsForQt512.plasma-systemmonitor
+- libsForQt512.plasma-thunderbolt
+- libsForQt512.plasma-vault
+- libsForQt512.plasma-workspace
+- libsForQt512.plasma-workspace-wallpapers
+- libsForQt512.polkit-kde-agent
+- libsForQt512.powerdevil
+- libsForQt512.qqc2-breeze-style
+- libsForQt512.sddm-kcm
+- libsForQt512.shelf
+- libsForQt512.spectacle
+- libsForQt512.systemsettings
+- libsForQt512.vvave
+- libsForQt512.xdg-desktop-portal-kde
+- libsForQt514.applet-window-buttons
+- libsForQt514.bismuth
+- libsForQt514.bluedevil
+- libsForQt514.breeze-grub
+- libsForQt514.breeze-gtk
+- libsForQt514.breeze-plymouth
+- libsForQt514.breeze-qt5
+- libsForQt514.buho
+- libsForQt514.clip
+- libsForQt514.communicator
+- libsForQt514.discover
+- libsForQt514.kactivitymanagerd
+- libsForQt514.kde-cli-tools
+- libsForQt514.kde-gtk-config
+- libsForQt514.kde2-decoration
+- libsForQt514.kdecoration
+- libsForQt514.kdenlive
+- libsForQt514.kdeplasma-addons
+- libsForQt514.kgamma5
+- libsForQt514.khotkeys
+- libsForQt514.kinfocenter
+- libsForQt514.kmenuedit
+- libsForQt514.krohnkite
+- libsForQt514.kscreen
+- libsForQt514.kscreenlocker
+- libsForQt514.ksshaskpass
+- libsForQt514.ksystemstats
+- libsForQt514.kwallet-pam
+- libsForQt514.kwayland-integration
+- libsForQt514.kwin
+- libsForQt514.kwin-dynamic-workspaces
+- libsForQt514.kwin-tiling
+- libsForQt514.kwrited
+- libsForQt514.layer-shell-qt
+- libsForQt514.libkscreen
+- libsForQt514.libksysguard
+- libsForQt514.lightly
+- libsForQt514.milou
+- libsForQt514.nota
+- libsForQt514.oxygen
+- libsForQt514.parachute
+- libsForQt514.pix
+- libsForQt514.plasma-browser-integration
+- libsForQt514.plasma-desktop
+- libsForQt514.plasma-disks
+- libsForQt514.plasma-integration
+- libsForQt514.plasma-mobile
+- libsForQt514.plasma-nano
+- libsForQt514.plasma-nm
+- libsForQt514.plasma-pa
+- libsForQt514.plasma-sdk
+- libsForQt514.plasma-systemmonitor
+- libsForQt514.plasma-thunderbolt
+- libsForQt514.plasma-vault
+- libsForQt514.plasma-workspace
+- libsForQt514.plasma-workspace-wallpapers
+- libsForQt514.polkit-kde-agent
+- libsForQt514.powerdevil
+- libsForQt514.qqc2-breeze-style
+- libsForQt514.sddm-kcm
+- libsForQt514.shelf
+- libsForQt514.spectacle
+- libsForQt514.systemsettings
+- libsForQt514.vvave
+- libsForQt514.xdg-desktop-portal-kde
+- maui-nota
+- milou
+- oxygen
+- plasma-browser-integration
+- plasma-desktop
+- plasma-integration
+- plasma-mobile
+- plasma-nano
+- plasma-nm
+- plasma-pa
+- plasma-systemmonitor
+- plasma-thunderbolt
+- plasma-vault
+- plasma-workspace
+- plasma-workspace-wallpapers
+- polkit-kde-agent
+- powerdevil
+- qqc2-breeze-style
+- sddm-kcm
+- shelf
+- spectacle
+- systemsettings
+- vvave
+- xdg-desktop-portal-kde
+
+  3 packages failed to build:
+
+- kde-rounded-corners
+- kdev-python
+- libsForQt5.plasma-mobile
+
+  76 packages built:
+
+- digikam
+- goverlay
+- haruna
+- kdev-php
+- kdevelop
+- kdevelop-unwrapped
+- libsForQt5.applet-window-buttons
+- libsForQt5.bismuth
+- libsForQt5.bluedevil
+- libsForQt5.breeze-grub
+- libsForQt5.breeze-gtk
+- libsForQt5.breeze-plymouth
+- libsForQt5.breeze-qt5
+- libsForQt5.buho
+- libsForQt5.clip
+- libsForQt5.communicator
+- libsForQt5.discover
+- libsForQt5.kactivitymanagerd
+- libsForQt5.kde-cli-tools
+- libsForQt5.kde-gtk-config
+- libsForQt5.kde2-decoration
+- libsForQt5.kdecoration
+- libsForQt5.kdenlive
+- libsForQt5.kdeplasma-addons
+- libsForQt5.kgamma5
+- libsForQt5.khotkeys
+- libsForQt5.kinfocenter
+- libsForQt5.kmenuedit
+- libsForQt5.krohnkite
+- libsForQt5.kscreen
+- libsForQt5.kscreenlocker
+- libsForQt5.ksshaskpass
+- libsForQt5.ksystemstats
+- libsForQt5.kwallet-pam
+- libsForQt5.kwayland-integration
+- libsForQt5.kwin
+- libsForQt5.kwin-dynamic-workspaces
+- libsForQt5.kwin-tiling
+- libsForQt5.kwrited
+- libsForQt5.layer-shell-qt
+- libsForQt5.libkscreen
+- libsForQt5.libksysguard
+- libsForQt5.lightly
+- libsForQt5.milou
+- libsForQt5.nota
+- libsForQt5.oxygen
+- libsForQt5.parachute
+- libsForQt5.pix
+- libsForQt5.plasma-browser-integration
+- libsForQt5.plasma-desktop
+- libsForQt5.plasma-disks
+- libsForQt5.plasma-integration
+- libsForQt5.plasma-nano
+- libsForQt5.plasma-nm
+- libsForQt5.plasma-pa
+- libsForQt5.plasma-sdk
+- libsForQt5.plasma-systemmonitor
+- libsForQt5.plasma-thunderbolt
+- libsForQt5.plasma-vault
+- libsForQt5.plasma-workspace
+- libsForQt5.plasma-workspace-wallpapers
+- libsForQt5.polkit-kde-agent
+- libsForQt5.powerdevil
+- libsForQt5.qqc2-breeze-style
+- libsForQt5.sddm-kcm
+- libsForQt5.shelf
+- libsForQt5.spectacle
+- libsForQt5.systemsettings
+- libsForQt5.vvave
+- libsForQt5.xdg-desktop-portal-kde
+- lightly-qt
+- lxqt.lxqt-config
+- material-kwin-decoration
+- plasma-applet-volumewin7mixer
+- sierra-breeze-enhanced
+- wacomtablet
