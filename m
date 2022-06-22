@@ -1,30 +1,27 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "messemar" <messemar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation Issue: How to rebuild a kernel with a custom kernel config
-Date: Wed, 22 Jun 2022 08:52:48 +0000
-Message-ID: <178476.c1162831818@nixpkgs.nixlore.dev>
-In-Reply-To: <178476@nixpkgs.nixlore.dev>
-References: <178476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs: add ASIX ax99100 out of tree kernel module
+Date: Wed, 22 Jun 2022 08:59:52 +0000
+Message-ID: <178547.rc903477930@nixpkgs.nixlore.dev>
+In-Reply-To: <178547.rc903466849@nixpkgs.nixlore.dev>
+References: <178547@nixpkgs.nixlore.dev> <178547.rc903466849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178476#issuecomment-1162831818
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178547#discussion_r903477930
+X-GitHub-Login: messemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe the error is because you are trying to use *just* a kernel for kernelPackages, while that includes other things as well (e.g. an nvidia driver).
+> diff --git a/pkgs/os-specific/linux/ax99100/default.nix b/pkgs/os-specific/linux/ax99100/default.nix
+> @@ -0,0 +1,28 @@
+> +{ kernel, stdenv, kmod, lib }:
+> +stdenv.mkDerivation
+> +{
+> +  pname = "ax99100";
+> +  version = "1.8.0";
+> +  nativeBuildInputs = [ kmod ] ++ kernel.moduleBuildDependencies;
+> +  src = builtins.fetchTarball {
 
-See e.g. `linuxPackages_custom_tinyconfig_kernel` in all-packages.nix for an example. Or the option description of boot.kernelPackages.
-```nix
-    base = linuxPackages.kernel;
-    tinyLinuxPackages = linuxKernel.customPackage {
-      inherit (base) version src;
-      allowImportFromDerivation = false;
-      configfile = linuxConfig {
-        makeTarget = "tinyconfig";
-        src = base.src;
-      };
-    };
+Ah, nice!
 
-
-```
+Thanks for the quick answer.
