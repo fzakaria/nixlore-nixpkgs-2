@@ -1,65 +1,38 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lexend: init at 0.pre+date=2022-01-27
-Date: Wed, 22 Jun 2022 16:39:13 +0000
-Message-ID: <178231.rc904002906@nixpkgs.nixlore.dev>
-In-Reply-To: <178231.rc903695919@nixpkgs.nixlore.dev>
-References: <178231@nixpkgs.nixlore.dev> <178231.rc903695919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uharfbuzz: fix on Darwin
+Date: Wed, 22 Jun 2022 17:09:28 +0000
+Message-ID: <178359.c1163395029@nixpkgs.nixlore.dev>
+In-Reply-To: <178359@nixpkgs.nixlore.dev>
+References: <178359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178231#discussion_r904002906
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178359#issuecomment-1163395029
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/lexend/default.nix b/pkgs/data/fonts/lexend/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    cd fonts
-> +    for f in *; do
-> +      mkdir -p $out/share/fonts/truetype/lexend/$f
-> +      install $f/ttf/* $out/share/fonts/truetype/lexend/$f/
-> +    done
+`ApplicationServices` seems to be invalid for `x86_64-linux`. Bisect says this commit broke `diffoscope` on `staging` as:
 
-I don't think it's working properly, or I'm missing something. This derivation copies everything from the unpack dir to `$out`
-```nix
-{ lib
-, fetchFromGitHub
-}:
-let
-  pname = "lexend";
-  version = "0.pre+date=2022-01-27";
-  rev = "57e6c14e2a9b457e8376044a31525c2100297e9c";
-in
-fetchFromGitHub {
-  name = "${pname}-${version}";
+```
+$ nix build -f. diffoscope
+error: Package ‘apple-framework-ApplicationServices’ in /tmp/d/nixpkgs/pkgs/os-specific/darwin/apple-sdk/default.nix:182 is not supported on ‘x86_64-linux’, refusing to evaluate.
 
-  owner = "googlefonts";
-  repo = pname;
-  inherit rev;
-  sha256 = "sha256-p1Yc+mM/felZuhpSrzltLdMcFG9ZP5riW3QmAYRFAf4=";
+       a) To temporarily allow packages that are unsupported for this system, you can use an environment variable
+          for a single invocation of the nix tools.
 
-  postFetch = ''
-    tar -xf $downloadedFile --strip=1
-    mkdir -p $out/share/{fonts/truetype,doc}/lexend
+            $ export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
 
-    for f in fonts/*; do
-      mkdir -p $out/share/fonts/truetype/lexend/$f
-      cp -r fonts/$f/ttf/* $out/share/fonts/truetype/lexend/$f/
-    done
+        Note: For `nix shell`, `nix build`, `nix develop` or any other Nix 2.4+
+        (Flake) command, `--impure` must be passed in order to read this
+        environment variable.
 
-    cp README.md documentation $out/share/doc/lexend
-  '';
+       b) For `nixos-rebuild` you can set
+         { nixpkgs.config.allowUnsupportedSystem = true; }
+       in configuration.nix to override this.
 
-  meta = with lib; {
-    homepage = "https://www.lexend.com";
-    description = "A variable font family designed to aid in reading proficiency";
-    license = licenses.ofl;
-    platforms = platforms.all;
-    maintainers = with maintainers; [ fufexan ];
-  };
-}
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+         { allowUnsupportedSystem = true; }
+       to ~/.config/nixpkgs/config.nix.
+(use '--show-trace' to show detailed location information)
 ```
