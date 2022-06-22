@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnu-efi: pull fix pending upstream inclusion for parallel build failures
-Date: Wed, 22 Jun 2022 22:09:43 +0000
-Message-ID: <178646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnu-efi: pull fix pending upstream inclusion for parallel build failures
+Date: Wed, 22 Jun 2022 22:09:44 +0000
+Message-ID: <178646.patch.131a97e8c879@nixpkgs.nixlore.dev>
+In-Reply-To: <178646@nixpkgs.nixlore.dev>
+References: <178646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178646/commits/131a97e8c8790621fde729335339668463a4604f
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,31 +17,28 @@ Without the change parallel build fails as:
     gcc -I/build/gnu-efi-code//lib ... -c lib/runtime/rtstr.c -o runtime/rtstr.o
     Assembler messages:
     Fatal error: can't create runtime/rtstr.o: No such file or directory
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178646
-base-commit: fbf7716fc18a2ff8d1a06fc870fa5c864acc83d2
+ pkgs/development/libraries/gnu-efi/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/libraries/gnu-efi/default.nix b/pkgs/development/libraries/gnu-efi/default.nix
+index f331a8f753b9..a49e0fad215c 100644
+--- a/pkgs/development/libraries/gnu-efi/default.nix
++++ b/pkgs/development/libraries/gnu-efi/default.nix
+@@ -12,6 +12,16 @@ stdenv.mkDerivation rec {
+     sha256 = "tztkOg1Wl9HzltdDFEjoht2AVmh4lXjj4aKCd8lShDU=";
+   };
+ 
++  patches = [
++    # Pull fix pending upstream inclusion for parallel builds
++    #  https://sourceforge.net/p/gnu-efi/patches/84/
++    (fetchurl {
++      name = "parallel-build.patch";
++      url = "https://sourceforge.net/p/gnu-efi/patches/84/attachment/0001-lib-Makefile-add-.o-file-dependency-on-libsubdirs-ta.patch";
++      sha256 = "sha256-+2UwV2lopdB/tazib1BLzO1E3GgB1L8dZsSQKWVoLwA=";
++    })
++  ];
++
+   buildInputs = [ pciutils ];
+ 
+   hardeningDisable = [ "stackprotector" ];
