@@ -1,15 +1,15 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] gnomeExtensions.freon: fix patch for v48, simplify
-Date: Wed, 22 Jun 2022 12:17:31 +0000
-Message-ID: <176032.c1163026011@nixpkgs.nixlore.dev>
-In-Reply-To: <176032@nixpkgs.nixlore.dev>
-References: <176032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] kitty: 0.25.0 -> 0.25.1
+Date: Wed, 22 Jun 2022 12:37:14 +0000
+Message-ID: <175757.merged.1655901434@nixpkgs.nixlore.dev>
+In-Reply-To: <175757@nixpkgs.nixlore.dev>
+References: <175757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176032#issuecomment-1163026011
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175757
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar could we merge this backport to unbreak Freon on 22.05?
+Merged into release-22.05 as bd82e26c07dcb9d9cce09dff4332e8ab24b692e9.
