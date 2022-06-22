@@ -1,75 +1,27 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "StarGate01" <StarGate01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: openalSoft: broken pkgconfig file
-Date: Wed, 22 Jun 2022 12:36:36 +0000
-Message-ID: <178570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.adafruit-nrfutil: init at 0.5.3.post17
+Date: Wed, 22 Jun 2022 13:13:29 +0000
+Message-ID: <178558.rc903726645@nixpkgs.nixlore.dev>
+In-Reply-To: <178558.rc903662728@nixpkgs.nixlore.dev>
+References: <178558@nixpkgs.nixlore.dev> <178558.rc903662728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178570
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178558#discussion_r903726645
+X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/development/python-modules/adafruit-nrfutil/default.nix b/pkgs/development/python-modules/adafruit-nrfutil/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    pyserial
+> +    click
+> +    ecdsa
+> +    behave
+> +  ];
+> +
+> +  # package does not include tests
+> +  doCheck = false;
 
-the pkgconfig file is invalid
-
-### Steps To Reproduce
-```
-$ nix-build -A openalSoft
-[...]
-$ cat result/lib/pkgconfig/openal.pc 
-prefix=/nix/store/1p2xn8rigpx45vm7jl7hdipyx4b4vymr-openal-soft-1.22.0
-exec_prefix=${prefix}
-libdir=${exec_prefix}//nix/store/1p2xn8rigpx45vm7jl7hdipyx4b4vymr-openal-soft-1.22.0/lib
-includedir=${prefix}//nix/store/1p2xn8rigpx45vm7jl7hdipyx4b4vymr-openal-soft-1.22.0/include
-
-Name: OpenAL
-Description: OpenAL is a cross-platform 3D audio API
-Requires: 
-Version: 1.22.0
-Libs: -L${libdir} -lopenal 
-Libs.private:
-Cflags: -I${includedir} -I${includedir}/AL
-```
-Note the extra `${prefix}/` and `${exec_prefix}/`
-
-### Expected behavior
-
-A valid pkgconfig file
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-
-While trying to build a package that depends on openal I got
-```
-CMake Error in CMakeLists.txt:
-  Imported target "PkgConfig::OPENAL" includes non-existent path                                                                        
-                                                                                                                                        
-    "/nix/store/1p2xn8rigpx45vm7jl7hdipyx4b4vymr-openal-soft-1.22.0//nix/store/1p2xn8rigpx45vm7jl7hdipyx4b4vymr-openal-soft-1.22.0/include"                                                                                                                                     
-                                                                                                                                        
-  in its INTERFACE_INCLUDE_DIRECTORIES.  Possible reasons include:                                                                      
-                                                                                                                                        
-  * The path was deleted, renamed, or moved to another location.                                                                        
-                                                                                                                                        
-  * An install or uninstall procedure did not complete successfully.                                                                    
-                                                                                                                                        
-  * The installation package was faulty and references files it does not                                                                
-  provide.                                                                                                                              
-```
-### Notify maintainers
-
-@ftrvxmtrx @fufexan
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.46, NixOS, 22.05 (Quokka), 22.05.908.a119e218ad2`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/178570
+Thanks for the tip. The tests are quite a few years old and need to be ported to Python 3. I'll report back when I finished that.
