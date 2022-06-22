@@ -1,27 +1,17 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "messemar" <messemar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmcp: init at unstable-2020-10-10
-Date: Wed, 22 Jun 2022 10:02:35 +0000
-Message-ID: <178509.rc903541451@nixpkgs.nixlore.dev>
-In-Reply-To: <178509.rc903233618@nixpkgs.nixlore.dev>
-References: <178509@nixpkgs.nixlore.dev> <178509.rc903233618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs: add ASIX ax99100 out of tree kernel module
+Date: Wed, 22 Jun 2022 10:04:09 +0000
+Message-ID: <178547.c1162903042@nixpkgs.nixlore.dev>
+In-Reply-To: <178547@nixpkgs.nixlore.dev>
+References: <178547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178509#discussion_r903541451
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178547#issuecomment-1162903042
+X-GitHub-Login: messemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/x11/xmcp/default.nix b/pkgs/tools/x11/xmcp/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    rev = "ee56225f1665f9edc04fe5c165809f2fe160a420";
-> +    sha256 = "sha256-B3YkYrVEg6UJ2ApaVook4N2XvrCboxDMUG5CN9I79Sg=";
-> +  };
-> +
-> +  buildInputs = [ libX11 ];
-> +
-> +  installPhase = ''
-> +    install -Dm755 xmcp $out/bin/xmcp
+> nit: The usual commit message for adding a kernel module is something like: "linuxPackages.vmware: init at 16.2.3" ([59e6af3](https://github.com/NixOS/nixpkgs/commit/59e6af3dc14f9dcc80eee84ff945db2734d2c547))
 
-Why is there a need to add hooks here if we override `installPhase` directly? Aren't hooks supposed to just add pre/post directives to the install phase without directly overriding it?
+fixed.
