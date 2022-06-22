@@ -1,23 +1,22 @@
 From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPlugins: update
-Date: Wed, 22 Jun 2022 01:47:50 +0000
-Message-ID: <178520.c1162531355@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jun 2022 01:50:00 +0000
+Message-ID: <178520.c1162532307@nixpkgs.nixlore.dev>
 In-Reply-To: <178520@nixpkgs.nixlore.dev>
 References: <178520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178520#issuecomment-1162531355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178520#issuecomment-1162532307
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 178520` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 178520` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  8 packages marked as broken and skipped:
+  7 packages marked as broken and skipped:
 
 - vimPlugins.The_NERD_tree
-- vimPlugins.cmp-pandoc-nvim
 - vimPlugins.command_T
 - vimPlugins.fugitive
 - vimPlugins.maktaba
@@ -25,7 +24,7 @@ Result of `nixpkgs-review pr 178520` run on aarch64-darwin [1](https://github.co
 - vimPlugins.snipmate
 - vimPlugins.tlib
 
-  180 packages built:
+  181 packages built:
 
 - spacevim
 - vimPlugins.SchemaStore-nvim
@@ -59,6 +58,7 @@ Result of `nixpkgs-review pr 178520` run on aarch64-darwin [1](https://github.co
 - vimPlugins.cmp-npm
 - vimPlugins.cmp-nvim-lsp-signature-help
 - vimPlugins.cmp-nvim-tags
+- vimPlugins.cmp-pandoc-nvim
 - vimPlugins.cmp-rg
 - vimPlugins.cmp-snippy
 - vimPlugins.cmp-tmux
