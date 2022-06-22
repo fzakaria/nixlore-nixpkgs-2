@@ -1,15 +1,15 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "jirutka" <jirutka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minecraft-servers: init snapshot at 22w15a
-Date: Sun, 12 Jun 2022 21:12:24 +0000
-Message-ID: <168712.closed.1655068344@nixpkgs.nixlore.dev>
-In-Reply-To: <168712@nixpkgs.nixlore.dev>
-References: <168712@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 113: swaylock-1.5: 1 advisory [9.1]
+Date: Wed, 22 Jun 2022 01:43:19 +0000
+Message-ID: <168688.c1162529346@nixpkgs.nixlore.dev>
+In-Reply-To: <168688@nixpkgs.nixlore.dev>
+References: <168688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168712
-X-GitHub-Login: typetetris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168688#issuecomment-1162529346
+X-GitHub-Login: jirutka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Before the ext-session-lock-v1 protocol is supported by Sway and other WMs, you can run swaylock via [swaylockd](https://github.com/jirutka/swaylockd).
