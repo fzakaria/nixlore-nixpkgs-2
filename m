@@ -1,72 +1,84 @@
 From: "Michael Auchter" <a@phire.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] himitsu: init at 0.1
-Date: Wed, 22 Jun 2022 16:23:51 +0000
-Message-ID: <178594.patch.6a823d8f66d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] himitsu-firefox: init at 0.3
+Date: Wed, 22 Jun 2022 16:23:52 +0000
+Message-ID: <178594.patch.eb04690de39d@nixpkgs.nixlore.dev>
 In-Reply-To: <178594@nixpkgs.nixlore.dev>
 References: <178594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178594/commits/6a823d8f66d83cfbeaf17ba98c9abe82956e3d43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178594/commits/eb04690de39d557e0050aa3927fb43713619a789
 X-GitHub-Login: auchter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/himitsu/default.nix | 34 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/tools/security/himitsu/default.nix
+ .../security/himitsu-firefox/default.nix      | 46 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/tools/security/himitsu-firefox/default.nix
 
-diff --git a/pkgs/tools/security/himitsu/default.nix b/pkgs/tools/security/himitsu/default.nix
+diff --git a/pkgs/tools/security/himitsu-firefox/default.nix b/pkgs/tools/security/himitsu-firefox/default.nix
 new file mode 100644
-index 000000000000..e48de780d72d
+index 000000000000..b46286301187
 --- /dev/null
-+++ b/pkgs/tools/security/himitsu/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/tools/security/himitsu-firefox/default.nix
+@@ -0,0 +1,46 @@
 +{ lib
 +, stdenv
 +, fetchFromSourcehut
 +, hare
-+, scdoc
++, himitsu
++, zip
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "himitsu";
-+  version = "0.1";
++  pname = "himitsu-firefox";
++  version = "0.3";
 +
 +  src = fetchFromSourcehut {
 +    name = pname + "-src";
 +    owner = "~sircmpwn";
 +    repo = pname;
-+    rev = "003c14747fcddceb5359c9503f20c44b15fea5fa";
-+    hash = "sha256-tzBTDJKMuFh9anURy1aKQTmt77tI7wZDZQiOUowuomk=";
++    rev = "d6d0fdb30aefc93f6ff7d48e5737557051f1ffea";
++    hash = "sha256-5RbNdEGPnfDt1KDeU2LnuRsqqqMRyV/Dh2cgEWkz4vQ=";
 +  };
 +
 +  nativeBuildInputs = [
 +    hare
-+    scdoc
++    zip
 +  ];
 +
++  buildInputs = [
++    himitsu
++  ];
++
++  buildFlags = [ "LIBEXECDIR=$(out)/libexec" ];
++
++  # Only install the native component; per the docs:
++  # > To install the add-on for Firefox ESR, run make install-xpi. Be advised
++  # > that this will probably not work. The recommended installation procedure
++  # > for the native extension is to install it from addons.mozilla.org instead.
++  installTargets = [ "install-native" ];
 +  installFlags = [ "PREFIX=" "DESTDIR=$(out)" ];
 +
 +  meta = with lib; {
-+    homepage = "https://himitsustore.org/";
-+    description = "A secret storage manager";
++    homepage = "https://git.sr.ht/~sircmpwn/himitsu-firefox";
++    description = "Himitsu integration for Firefox";
 +    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ auchter ];
 +    inherit (hare.meta) platforms badPlatforms;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index daa41e5e4db1..f9afa12cd47d 100644
+index f9afa12cd47d..ebb92bec0b7a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2401,6 +2401,8 @@ with pkgs;
+@@ -2403,6 +2403,8 @@ with pkgs;
  
-   hime = callPackage ../tools/inputmethods/hime {};
+   himitsu = callPackage ../tools/security/himitsu { };
  
-+  himitsu = callPackage ../tools/security/himitsu { };
++  himitsu-firefox = callPackage ../tools/security/himitsu-firefox { };
 +
    hinit = haskell.lib.compose.justStaticExecutables haskellPackages.hinit;
  
