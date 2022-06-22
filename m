@@ -1,15 +1,24 @@
-From: "Atry" <Atry@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libdwarf CVE-2022-32200
-Date: Wed, 22 Jun 2022 23:18:42 +0000
-Message-ID: <177227.c1163752700@nixpkgs.nixlore.dev>
-In-Reply-To: <177227@nixpkgs.nixlore.dev>
-References: <177227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] various cross and gobject-introspection fixes
+Date: Wed, 22 Jun 2022 23:39:06 +0000
+Message-ID: <177538.rc904394261@nixpkgs.nixlore.dev>
+In-Reply-To: <177538.patch.20642e2ab0c2@nixpkgs.nixlore.dev>
+References: <177538@nixpkgs.nixlore.dev> <177538.patch.20642e2ab0c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177227#issuecomment-1163752700
-X-GitHub-Login: Atry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177538#discussion_r904394261
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We cannot easily apply the patch provided by the upstream to the default version because the code base directory layout  changes
+> diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
+> @@ -61,7 +64,8 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-nP/SrcaGUTFt8tL4oJ4XF7sdDC6jic/HIaAQnbmzWCY=";
+>    };
+>  
+> -  outputs = [ "out" "dev" "devdoc" "man" "doc" ];
+> +  outputs = [ "out" "dev" ]
+> +    ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [ "devdoc" "man" "doc" ];
+
+Are the man pages not cross buildable either?
