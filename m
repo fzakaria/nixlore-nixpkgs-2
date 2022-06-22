@@ -1,17 +1,23 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pyqt6: init at 6.3.1
-Date: Wed, 22 Jun 2022 17:54:46 +0000
-Message-ID: <177530.c1163437495@nixpkgs.nixlore.dev>
-In-Reply-To: <177530@nixpkgs.nixlore.dev>
-References: <177530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hedgedoc: Do not set StateDirectory to an absolute path
+Date: Wed, 22 Jun 2022 17:55:18 +0000
+Message-ID: <177536.rc904076846@nixpkgs.nixlore.dev>
+In-Reply-To: <177536.patch.becff5857960@nixpkgs.nixlore.dev>
+References: <177536@nixpkgs.nixlore.dev> <177536.patch.becff5857960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177530#issuecomment-1163437495
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177536#discussion_r904076846
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well I had a working package for 6.3.0 using my [qmake hack](https://github.com/nrdxp/nixpkgs/blob/pyqt6-new/pkgs/development/python-modules/pyqtwebengine/6.x.nix). I'm typing from a qutebrowser build making use of it in fact.
+> diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
+> @@ -1031,7 +1031,8 @@ in
+>        '';
+>        serviceConfig = {
+>          WorkingDirectory = cfg.workDir;
+> -        StateDirectory = [ cfg.workDir cfg.configuration.uploadsPath ];
+> +        StateDirectory = [ (builtins.replaceStrings [ "/var/lib/"  ] [ "" ] cfg.workDir) ];
 
-I played around with your branch yesterday to see if I could maybe get a dependant PR going, but no luck so far.
+Why does this not use `removePrefix`? Now, if `/var/lib/` occurs twice in the string, that also gets removed.
