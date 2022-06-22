@@ -1,21 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glances: 3.2.4.2 -> 3.2.5
-Date: Tue, 21 Jun 2022 06:20:03 +0000
-Message-ID: <168911.c1161312784@nixpkgs.nixlore.dev>
-In-Reply-To: <168911@nixpkgs.nixlore.dev>
-References: <168911@nixpkgs.nixlore.dev>
+Subject: Re: btrfs-progs: doesn't cross compile to `armv6l-linux` (from `x86_64-linux`)
+Date: Wed, 22 Jun 2022 23:46:35 +0000
+Message-ID: <168861.closed.1655941595@nixpkgs.nixlore.dev>
+In-Reply-To: <168861@nixpkgs.nixlore.dev>
+References: <168861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168911#issuecomment-1161312784
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168861
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-  File "/private/tmp/nix-build-glances-3.2.5.drv-0/source/glances/programs.py", line 54, in processes_to_programs
-    programs_dict[p[key]]['num_threads'] += p['num_threads']
-TypeError: unsupported operand type(s) for +=: 'int' and 'NoneType'
-```
-
-psutil is returning a slightly different dictionary on mac than linux. Not related to NixOS
+Closed.
