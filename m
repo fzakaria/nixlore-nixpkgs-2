@@ -1,25 +1,17 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add TensorRT packages
-Date: Wed, 22 Jun 2022 22:10:49 +0000
-Message-ID: <178397.rc904280853@nixpkgs.nixlore.dev>
-In-Reply-To: <178397.rc904098983@nixpkgs.nixlore.dev>
-References: <178397@nixpkgs.nixlore.dev> <178397.rc904098983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] js8call: init at 2.2.0
+Date: Wed, 22 Jun 2022 22:22:03 +0000
+Message-ID: <178374.c1163673842@nixpkgs.nixlore.dev>
+In-Reply-To: <178374@nixpkgs.nixlore.dev>
+References: <178374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178397#discussion_r904280853
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178374#issuecomment-1163673842
+X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorrt/default.nix b/pkgs/development/python-modules/tensorrt/default.nix
-> @@ -0,0 +1,58 @@
-> +{ lib
-> +, python
-> +, buildPythonPackage
-> +, autoPatchelfHook
-> +, unzip
-> +, cudaPackages
-> +, cudatoolkit
+Thanks all for the feedback.
 
-Fixed.
+@legendofmiracles I was able to split out the buildInputs/nativeBuildInputs out properly, there was some confusion due to how cmake was set up to link to hamlib, which required an additional patch to CMakeLists.txt.
