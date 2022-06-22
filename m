@@ -1,18 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nodejs: support corepack
-Date: Wed, 22 Jun 2022 21:23:13 +0000
-Message-ID: <178640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] emscripten: 3.1.10 -> 3.1.14
+Date: Wed, 22 Jun 2022 21:28:59 +0000
+Message-ID: <178620.c1163621098@nixpkgs.nixlore.dev>
+In-Reply-To: <178620@nixpkgs.nixlore.dev>
+References: <178620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178640
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178620#issuecomment-1163621098
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NodeJS ships with corepack nowadays, and with `corepack enable` that installs a bunch of wrappers for npm, pnpm, yarn so that they honor the `packageManager` field in package.json.
-
-It's fairly trivial to ship these wrappers too. I wouldn't mind if they were part of the regular nodejs package, but perhaps they should be a separate corepack package?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/178640
+Per https://github.com/NixOS/nixpkgs/pull/175358/files#r889601098, with the latest force push, `filecheck` now uses poetry and fetches from github. @yorickvP @SuperSandro2000
