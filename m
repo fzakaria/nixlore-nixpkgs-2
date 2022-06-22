@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tanka: 0.20.0 -> 0.22.1
-Date: Wed, 22 Jun 2022 06:05:41 +0000
-Message-ID: <178082.merged.1655877941@nixpkgs.nixlore.dev>
-In-Reply-To: <178082@nixpkgs.nixlore.dev>
-References: <178082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.azure-mgmt-eventgrid: 10.1.0 -> 10.2.0
+Date: Wed, 22 Jun 2022 06:43:03 +0000
+Message-ID: <178422.merged.1655880183@nixpkgs.nixlore.dev>
+In-Reply-To: <178422@nixpkgs.nixlore.dev>
+References: <178422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178082
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178422
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7679bcc99944ac5362b667728cb73e3418b725c5.
+Merged into master as 577a318a7d13d1b6d5ff133b32c4c49d480e4b6e.
