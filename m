@@ -1,19 +1,19 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: update
-Date: Wed, 22 Jun 2022 17:33:16 +0000
-Message-ID: <178520.c1163418205@nixpkgs.nixlore.dev>
-In-Reply-To: <178520@nixpkgs.nixlore.dev>
-References: <178520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add TensorRT packages
+Date: Wed, 22 Jun 2022 17:47:13 +0000
+Message-ID: <178397.c1163430739@nixpkgs.nixlore.dev>
+In-Reply-To: <178397@nixpkgs.nixlore.dev>
+References: <178397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178520#issuecomment-1163418205
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178397#issuecomment-1163430739
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> why is vimPlugins.fugitive marked as broken ?
+@SuperSandro2000 thank you. It explicitly was my suggestion to @aidalgol that we move the discussion from matrix straight into a draft PR in nixpkgs that we can iterate faster. This is a messy non-redist package, which means there's some trivia about manually gluing pieces together to handle in the beginning
 
-@teto, I'm also confused by this, I think it's a quirk of `nixpkgs-review`, it's not broken, but for some reason it's skipping them.
+With that done, we'll mark the draft as "ready for review" and tag you
 
-I manually tested building all the plugins marked as broken or skipped, and they all build for me without issue except for `vimPlugins.cmp-pandoc-nvim` on `aarch64-darwin` (which makes sense since it depends on `python3Packages.pyopenssl` which is marked as broken on that system).
+Cheers
