@@ -1,37 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.iminuit: 2.11.2 -> 2.12.0
-Date: Wed, 22 Jun 2022 16:18:57 +0000
-Message-ID: <178593.patch.8a4eb39f1e60@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.iminuit: disable on older Python releases
+Date: Wed, 22 Jun 2022 16:18:58 +0000
+Message-ID: <178593.patch.e0614c01d8e9@nixpkgs.nixlore.dev>
 In-Reply-To: <178593@nixpkgs.nixlore.dev>
 References: <178593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178593/commits/8a4eb39f1e60281ca5c9c71abb8f72e8a3dc6d0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178593/commits/e0614c01d8e9b61883395ac79114f9494c5de611
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/iminuit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/iminuit/default.nix        | 28 +++++++++++++++----
+ 1 file changed, 22 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/iminuit/default.nix b/pkgs/development/python-modules/iminuit/default.nix
-index 37703a3150f4..77c2b8603a70 100644
+index 77c2b8603a70..7b45a8cac65c 100644
 --- a/pkgs/development/python-modules/iminuit/default.nix
 +++ b/pkgs/development/python-modules/iminuit/default.nix
-@@ -2,12 +2,12 @@
+@@ -1,21 +1,37 @@
+-{ lib, buildPythonPackage, isPy3k, fetchPypi, cmake, numpy, pytestCheckHook }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, cmake
++, numpy
++, pytestCheckHook
++, pythonOlder
++}:
  
  buildPythonPackage rec {
    pname = "iminuit";
--  version = "2.11.2";
-+  version = "2.12.0";
-   disabled = !isPy3k;
+   version = "2.12.0";
+-  disabled = !isPy3k;
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-jK55F8otIsaR4AeSv7u4ErhKxcdRIOsq6Hn7StpB7mw=";
-+    sha256 = "sha256-zQ48t1EwLAZphOqzBhLF0kGaVDF/6+UbUL4fohr8Uak=";
+-    sha256 = "sha256-zQ48t1EwLAZphOqzBhLF0kGaVDF/6+UbUL4fohr8Uak=";
++    hash = "sha256-zQ48t1EwLAZphOqzBhLF0kGaVDF/6+UbUL4fohr8Uak=";
    };
  
-   nativeBuildInputs = [ cmake ];
+-  nativeBuildInputs = [ cmake ];
+-  propagatedBuildInputs = [ numpy ];
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  propagatedBuildInputs = [
++    numpy
++  ];
+ 
+   dontUseCmakeConfigure = true;
+ 
+-  checkInputs = [ pytestCheckHook ];
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/scikit-hep/iminuit";
