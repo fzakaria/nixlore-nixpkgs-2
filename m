@@ -1,69 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] python310Packages.rencode: 1.0.6 -> unstable-2021-08-10
-Date: Wed, 22 Jun 2022 19:34:30 +0000
-Message-ID: <178621.patch.68d4d1f3994b@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] python310Packages.waitress: 2.1.1 -> 2.1.2
+Date: Wed, 22 Jun 2022 19:34:31 +0000
+Message-ID: <178621.patch.015e5b52f2cc@nixpkgs.nixlore.dev>
 In-Reply-To: <178621@nixpkgs.nixlore.dev>
 References: <178621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178621/commits/68d4d1f3994b8795dde63e64f2ecb3b915ccb963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178621/commits/015e5b52f2cc82cc6a2953725b04f5e2274e8efa
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes CVE-2021-40839
+https://github.com/Pylons/waitress/blob/v2.1.2/HISTORY.txt
 
-(cherry picked from commit 2447fc09ec68ebfc6b1c1de9931ec8deffdabb68)
+fixes CVE-2022-31015
+
+(cherry picked from commit 701b918dc3ce1565cb440ed792b0b8813c3576ea)
 ---
- .../python-modules/rencode/default.nix        | 24 ++++++++++++++-----
- 1 file changed, 18 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/waitress/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rencode/default.nix b/pkgs/development/python-modules/rencode/default.nix
-index 464bbd78515c..86192cbc29ca 100644
---- a/pkgs/development/python-modules/rencode/default.nix
-+++ b/pkgs/development/python-modules/rencode/default.nix
-@@ -2,25 +2,37 @@
- , buildPythonPackage
- , fetchFromGitHub
- , cython
-+, pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/waitress/default.nix b/pkgs/development/python-modules/waitress/default.nix
+index e2cbe59ab286..898b1093159d 100644
+--- a/pkgs/development/python-modules/waitress/default.nix
++++ b/pkgs/development/python-modules/waitress/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "rencode";
--  version = "1.0.6";
-+  version = "unstable-2021-08-10";
-+
-+  format = "setuptools";
+   pname = "waitress";
+-  version = "2.1.1";
++  version = "2.1.2";
  
-   src = fetchFromGitHub {
-     owner = "aresch";
-     repo = "rencode";
--    rev = "v${version}";
--    sha256 = "sha256-PGjjrZuoGYSPMNqXG1KXoZnOoWIe4g6s056jFhqrJ60=";
-+    rev = "572ff74586d9b1daab904c6f7f7009ce0143bb75";
-+    hash = "sha256-cL1hV3RMDuSdcjpPXXDYIEbzQrxiPeRs82PU8HTEQYk=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-4uYFds8UoVOdp597fuHnmnHmTzZqC0fbVKFelx9XuxY=";
++    sha256 = "780a4082c5fbc0fde6a2fcfe5e26e6efc1e8f425730863c04085769781f51eba";
    };
  
--  buildInputs = [ cython ];
-+  nativeBuildInputs = [ cython ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  preCheck = ''
-+    # import from $out
-+    rm -r rencode
-+  '';
- 
-   meta = with lib; {
-     homepage = "https://github.com/aresch/rencode";
-     description = "Fast (basic) object serialization similar to bencode";
--    license = licenses.gpl3;
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ ];
-   };
--
- }
+   doCheck = false;
