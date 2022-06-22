@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "maaslalani" <maaslalani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] revive: init at 1.2.1
-Date: Wed, 22 Jun 2022 05:34:59 +0000
-Message-ID: <176812.rc903298542@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jun 2022 13:25:56 +0000
+Message-ID: <176812.rc903741593@nixpkgs.nixlore.dev>
 In-Reply-To: <176812.rc895690936@nixpkgs.nixlore.dev>
 References: <176812@nixpkgs.nixlore.dev> <176812.rc895690936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176812#discussion_r903298542
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176812#discussion_r903741593
+X-GitHub-Login: maaslalani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false;
 
-@maaslalani the comment you added doesn't really explain anything
+Sorry about that, is the current comment more descriptive / acceptable?
