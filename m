@@ -1,44 +1,64 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] thunderbird-unwrapped: 91.9.1 -> 91.10.0
-Date: Wed, 22 Jun 2022 19:34:22 +0000
-Message-ID: <178622.patch.3a0fa6aabe1d@nixpkgs.nixlore.dev>
-In-Reply-To: <178622@nixpkgs.nixlore.dev>
-References: <178622@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] python310Packages.flask-caching: 1.10.1 -> 1.11.1
+Date: Wed, 22 Jun 2022 19:34:23 +0000
+Message-ID: <178621.patch.739240609488@nixpkgs.nixlore.dev>
+In-Reply-To: <178621@nixpkgs.nixlore.dev>
+References: <178621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178622/commits/3a0fa6aabe1d4f25d18d89c340e00792c87f71ee
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178621/commits/739240609488d546ebf27a637b7e6682fbddb1ab
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.thunderbird.net/en-US/thunderbird/91.10.0/releasenotes/
-https://www.mozilla.org/en-US/security/advisories/mfsa2022-22/
-
-Fixes: CVE-2022-31736, CVE-2022-31737, CVE-2022-31738, CVE-2022-31739,
-       CVE-2022-31740, CVE-2022-31741, CVE-2022-1834, CVE-2022-31742,
-       CVE-2022-31747
+(cherry picked from commit be19a33c51f09b5bcad64554a64d51e3b5beea4b)
 ---
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/flask-caching/default.nix  | 28 +++++++++++++++----
+ 1 file changed, 22 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 363b5863569a..ba52b66ef727 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -3,13 +3,13 @@
- rec {
-   thunderbird = (buildMozillaMach rec {
-     pname = "thunderbird";
--    version = "91.9.1";
-+    version = "91.10.0";
-     application = "comm/mail";
-     applicationName = "Mozilla Thunderbird";
-     binaryName = pname;
-     src = fetchurl {
-       url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--      sha512 = "997751056ad44367a128aef13ddd55f80798f262644253f814e6e607b3bfc3e33070ed072fa7062586378234cabc7ad106efa26befc3ecb843c5dd02c1498f0f";
-+      sha512 = "335d47e93d5fce4ff6e1ec0305cdaa86031f28289cc06f30ab3782bae484ad10ac4b9aa70911787627744277715edffd8ec8c3a2008f00b8b90ea02b0d79fcc8";
-     };
-     extraPatches = [
-       # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
+diff --git a/pkgs/development/python-modules/flask-caching/default.nix b/pkgs/development/python-modules/flask-caching/default.nix
+index 9fd80ac6d677..6e78841ab8c3 100644
+--- a/pkgs/development/python-modules/flask-caching/default.nix
++++ b/pkgs/development/python-modules/flask-caching/default.nix
+@@ -1,18 +1,34 @@
+-{ lib, buildPythonPackage, fetchPypi, isPy27, flask, pytestCheckHook, pytest-cov, pytest-xprocess, pytestcache }:
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchPypi
++, cachelib
++, flask
++, pytest-asyncio
++, pytest-xprocess
++, pytestCheckHook
++}:
+ 
+ buildPythonPackage rec {
+   pname = "Flask-Caching";
+-  version = "1.10.1";
+-  disabled = isPy27; # invalid python2 syntax
++  version = "1.11.1";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "cf19b722fcebc2ba03e4ae7c55b532ed53f0cbf683ce36fafe5e881789a01c00";
++    sha256 = "28af189e97defb9e39b43ebe197b54a58aaee81bdeb759f46d969c26d7aa7810";
+   };
+ 
+-  propagatedBuildInputs = [ flask ];
++  propagatedBuildInputs = [
++    cachelib
++    flask
++  ];
+ 
+-  checkInputs = [ pytestCheckHook pytest-cov pytest-xprocess pytestcache ];
++  checkInputs = [
++    pytest-asyncio
++    pytest-xprocess
++    pytestCheckHook
++  ];
+ 
+   disabledTests = [
+     # backend_cache relies on pytest-cache, which is a stale package from 2013
