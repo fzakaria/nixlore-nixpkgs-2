@@ -1,60 +1,82 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] stb: add pkgconfig file
-Date: Wed, 22 Jun 2022 12:26:40 +0000
-Message-ID: <178567.patch.0b7a3b24d606@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tinycc: use makePkgconfigItem
+Date: Wed, 22 Jun 2022 12:26:41 +0000
+Message-ID: <178567.patch.c6a9d069e938@nixpkgs.nixlore.dev>
 In-Reply-To: <178567@nixpkgs.nixlore.dev>
 References: <178567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178567/commits/0b7a3b24d606b794785e5d8a7b81138a9815d216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178567/commits/c6a9d069e938c3018d58ad2624cfd660e805841b
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/stb/default.nix | 21 +++++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/tinycc/default.nix | 34 +++++++++++++------
+ 1 file changed, 23 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/stb/default.nix b/pkgs/development/libraries/stb/default.nix
-index 22a97d890e56..fee0cb42164e 100644
---- a/pkgs/development/libraries/stb/default.nix
-+++ b/pkgs/development/libraries/stb/default.nix
-@@ -1,6 +1,6 @@
--{ lib, stdenv, fetchFromGitHub }:
-+{ lib, stdenv, fetchFromGitHub, copyPkgconfigItems, makePkgconfigItem }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "stb";
-   version = "unstable-2021-09-10";
- 
-@@ -11,11 +11,28 @@ stdenv.mkDerivation {
-     sha256 = "0qq35cd747lll4s7bmnxb3pqvyp2hgcr9kyf758fax9lx76iwjhr";
+diff --git a/pkgs/development/compilers/tinycc/default.nix b/pkgs/development/compilers/tinycc/default.nix
+index ced8312dbf5a..693326620530 100644
+--- a/pkgs/development/compilers/tinycc/default.nix
++++ b/pkgs/development/compilers/tinycc/default.nix
+@@ -1,6 +1,8 @@
+ { lib
+ , stdenv
+ , fetchFromRepoOrCz
++, copyPkgconfigItems
++, makePkgconfigItem
+ , perl
+ , texinfo
+ , which
+@@ -17,11 +19,32 @@ stdenv.mkDerivation rec {
    };
  
-+  nativeBuildInputs = [ copyPkgconfigItems ];
-+
+   nativeBuildInputs = [
++    copyPkgconfigItems
+     perl
+     texinfo
+     which
+   ];
+ 
 +  pkgconfigItems = [
 +    (makePkgconfigItem rec {
-+      name = "stb";
-+      version = "1";
-+      cflags = [ "-I${variables.includedir}/stb" ];
++      name = "libtcc";
++      inherit version;
++      cflags = [ "-I${variables.includedir}" ];
++      libs = [
++        "-L${variables.libdir}"
++        "-Wl,--rpath ${variables.libdir}"
++        "-ltcc"
++        "-ldl"
++      ];
 +      variables = rec {
 +        prefix = "${placeholder "out"}";
 +        includedir = "${prefix}/include";
++        libdir = "${prefix}/lib";
 +      };
-+      inherit (meta) description;
++      description = "Tiny C compiler backend";
 +    })
 +  ];
 +
-   dontBuild = true;
- 
-   installPhase = ''
-+    runHook preInstall
-     mkdir -p $out/include/stb
-     cp *.h $out/include/stb/
-+    runHook postInstall
+   postPatch = ''
+     patchShebangs texi2pod.pl
+   '';
+@@ -43,17 +66,6 @@ stdenv.mkDerivation rec {
+     configureFlagsArray+=("--elfinterp=$(< $NIX_CC/nix-support/dynamic-linker)")
    '';
  
-   meta = with lib; {
+-  postFixup = ''
+-    cat >libtcc.pc <<EOF
+-    Name: libtcc
+-    Description: Tiny C compiler backend
+-    Version: ${version}
+-    Libs: -L$out/lib -Wl,--rpath $out/lib -ltcc -ldl
+-    Cflags: -I$out/include
+-    EOF
+-    install -Dt $out/lib/pkgconfig libtcc.pc -m 444
+-  '';
+-
+   outputs = [ "out" "info" "man" ];
+ 
+   doCheck = true;
