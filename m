@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.timetagger: 22.6.2 -> 22.6.4
-Date: Wed, 22 Jun 2022 16:56:44 +0000
-Message-ID: <178600.patch.7154f28f3ce5@nixpkgs.nixlore.dev>
-In-Reply-To: <178600@nixpkgs.nixlore.dev>
-References: <178600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] panotools: 2.9.20 -> 2.9.21
+Date: Wed, 22 Jun 2022 17:09:29 +0000
+Message-ID: <178601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178600/commits/7154f28f3ce5a4d859efd600349711b8111b5b57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178601
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/timetagger/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #174022.
 
-diff --git a/pkgs/development/python-modules/timetagger/default.nix b/pkgs/development/python-modules/timetagger/default.nix
-index 6b99e9882c37..4ef436966988 100644
---- a/pkgs/development/python-modules/timetagger/default.nix
-+++ b/pkgs/development/python-modules/timetagger/default.nix
-@@ -15,13 +15,13 @@
- 
- buildPythonPackage rec {
-   pname = "timetagger";
--  version = "22.6.2";
-+  version = "22.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "almarklein";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-8Rl7g0OwjabBI9ekh3+vb+20KsqttvwwzZU0U1ee8dQ=";
-+    sha256 = "sha256-wLbC7NlDNgAyCnGjawfrnRPN/4DOcHVd93pIWrILs68=";
-   };
- 
-   propagatedBuildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178601
+base-commit: 6e7b3c83383b3d47727624a2d3f780b96519a3c8
