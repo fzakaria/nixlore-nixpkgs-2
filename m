@@ -1,15 +1,16 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx: Invalid `SystemCallFilter`
-Date: Thu, 09 Jun 2022 10:39:19 +0000
-Message-ID: <148009.closed.1654771159@nixpkgs.nixlore.dev>
-In-Reply-To: <148009@nixpkgs.nixlore.dev>
-References: <148009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] asusctl: init at 4.0.6
+Date: Wed, 22 Jun 2022 22:04:04 +0000
+Message-ID: <147786.c1163655630@nixpkgs.nixlore.dev>
+In-Reply-To: <147786@nixpkgs.nixlore.dev>
+References: <147786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148009
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147786#issuecomment-1163655630
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+cc @SuperSandro2000 
+Could we get this merged please?
