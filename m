@@ -1,41 +1,50 @@
-From: "Et7f3" <cadeaudeelie@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] headless: Don't use deprecated vesa.
-Date: Wed, 22 Jun 2022 17:45:35 +0000
-Message-ID: <178610.patch.81a8e123f617@nixpkgs.nixlore.dev>
-In-Reply-To: <178610@nixpkgs.nixlore.dev>
-References: <178610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: grub.efiInstallAsRemovable invert default
+Date: Wed, 22 Jun 2022 17:47:38 +0000
+Message-ID: <178611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178610/commits/81a8e123f61716058bdb125e72134636227b70a3
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178611
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This option is deprecated as per https://github.com/NixOS/nixpkgs/pull/76481
----
- nixos/modules/profiles/headless.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/modules/profiles/headless.nix b/nixos/modules/profiles/headless.nix
-index c17cb287b72b..eb29f3d65106 100644
---- a/nixos/modules/profiles/headless.nix
-+++ b/nixos/modules/profiles/headless.nix
-@@ -6,8 +6,6 @@
- with lib;
- 
- {
--  boot.vesa = false;
--
-   # Don't start a tty on the serial consoles.
-   systemd.services."serial-getty@ttyS0".enable = lib.mkDefault false;
-   systemd.services."serial-getty@hvc0".enable = false;
-@@ -15,7 +13,7 @@ with lib;
-   systemd.services."autovt@".enable = false;
- 
-   # Since we can't manually respond to a panic, just reboot.
--  boot.kernelParams = [ "panic=1" "boot.panic_on_fail" ];
-+  boot.kernelParams = [ "panic=1" "boot.panic_on_fail" "vga=0x317" "nomodeset" ];
- 
-   # Don't allow emergency mode, because we don't have a console.
-   systemd.enableEmergencyMode = false;
+Restore the traditional behavior of booting peripheral storage.
+Machines that cannot boot from removable drives are the special
+case, not the other way around. If this was not true then it would
+not be possible to use the standard installation media.
+
+---
+
+Installing "unremovable" is a bad-faith default, because as the current documentation shows, the default causes more problems then it solves.
+
+This does not effect systemd-boot.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178611
+base-commit: 6c189d264e232c76ab5d8a48d639e637ffd31fd7
