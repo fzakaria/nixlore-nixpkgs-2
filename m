@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] perlPackages: add meta.mainProgram to many packages
-Date: Tue, 21 Jun 2022 19:40:16 +0000
-Message-ID: <172413.merged.1655840416@nixpkgs.nixlore.dev>
-In-Reply-To: <172413@nixpkgs.nixlore.dev>
-References: <172413@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 114: htmldoc-1.9.15: 1 advisory [7.8]
+Date: Wed, 22 Jun 2022 16:36:05 +0000
+Message-ID: <172495.c1163350697@nixpkgs.nixlore.dev>
+In-Reply-To: <172495@nixpkgs.nixlore.dev>
+References: <172495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172413
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172495#issuecomment-1163350697
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a66c1f6e1bbcb9c7beadbbf83bf64955554e595.
+Updated in #174007
