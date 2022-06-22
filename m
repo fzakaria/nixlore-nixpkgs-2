@@ -1,19 +1,19 @@
-From: "wyndon" <wyndon@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fail2ban: Fix use of `MutableMapping` for Python >= 3.10
-Date: Wed, 22 Jun 2022 10:30:34 +0000
-Message-ID: <178508.c1162928897@nixpkgs.nixlore.dev>
-In-Reply-To: <178508@nixpkgs.nixlore.dev>
-References: <178508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] woodpecker-{agent,cli,server}: init at 0.15.3
+Date: Wed, 22 Jun 2022 10:46:06 +0000
+Message-ID: <178441.rc903583467@nixpkgs.nixlore.dev>
+In-Reply-To: <178441.rc903569380@nixpkgs.nixlore.dev>
+References: <178441@nixpkgs.nixlore.dev> <178441.rc903569380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178508#issuecomment-1162928897
-X-GitHub-Login: wyndon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178441#discussion_r903583467
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 178508` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/continuous-integration/woodpecker/agent.nix b/pkgs/development/tools/continuous-integration/woodpecker/agent.nix
+> @@ -0,0 +1,23 @@
+> +{ lib, buildGoModule, fetchFromGitHub, mkYarnPackage }:
 
-  1 package built:
-
-- fail2ban
+Ooops indeed.
