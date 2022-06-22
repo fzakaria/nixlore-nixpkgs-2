@@ -1,31 +1,29 @@
-From: "Timothy DeHerrera" <tim@nrdxp.dev>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib: add a short alias for cartesianProductOfSets
-Date: Wed, 22 Jun 2022 01:27:06 +0000
-Message-ID: <178519.patch.7cf59e361675@nixpkgs.nixlore.dev>
-In-Reply-To: <178519@nixpkgs.nixlore.dev>
-References: <178519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cmake: 3.22.3 -> 3.23.2
+Date: Wed, 22 Jun 2022 01:27:21 +0000
+Message-ID: <178206.rc903196914@nixpkgs.nixlore.dev>
+In-Reply-To: <178206.rc902222771@nixpkgs.nixlore.dev>
+References: <178206@nixpkgs.nixlore.dev> <178206.rc902222771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178519/commits/7cf59e361675b28f1bcab471420b3855e5de6967
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178206#discussion_r903196914
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/attrsets.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
+> @@ -20,18 +20,21 @@
+> [...]
+> -, withQt5 ? false
+> -, buildDocs ? (!isBootstrap && (useNcurses || withQt5))
+> +, uiToolkits ? [] # can contain "ncurses" and/or "qt5"
+> +, buildDocs ? !(isBootstrap || (uiToolkits == []))
+>  }:
+>  
+> +let
+> +  cursesUI = lib.elem "ncurses" uiToolkits;
 
-diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index 5575e9577029..ca2440fe53fa 100644
---- a/lib/attrsets.nix
-+++ b/lib/attrsets.nix
-@@ -301,6 +301,8 @@ rec {
-       ) listOfAttrs
-     ) [{}] (attrNames attrsOfLists);
- 
-+  /* Alias for `cartesianProductOfSets`. */
-+  X = cartesianProductOfSets;
- 
-   /* Utility function that creates a {name, value} pair as expected by
-      builtins.listToAttrs.
+My "strong feeling", to be honest, is the lack of consistency: `useNcurses` and `withQt` are completely differentm and it betrays completely the idea they should convey.
+
+Ok, I will implement this as an assertion.
