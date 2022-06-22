@@ -1,15 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reanimate-svg: disable tests & unmark broken
-Date: Wed, 22 Jun 2022 11:05:26 +0000
-Message-ID: <178511.c1162958760@nixpkgs.nixlore.dev>
-In-Reply-To: <178511@nixpkgs.nixlore.dev>
-References: <178511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hollywood: init at 1.22
+Date: Wed, 22 Jun 2022 11:08:16 +0000
+Message-ID: <178252.rc903602399@nixpkgs.nixlore.dev>
+In-Reply-To: <178252.rc903256499@nixpkgs.nixlore.dev>
+References: <178252@nixpkgs.nixlore.dev> <178252.rc903256499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178511#issuecomment-1162958760
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178252#discussion_r903602399
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It'd be preferable to keep tests enabled and provide the required executable which is contained in the `librsvg` package.
+> diff --git a/pkgs/applications/misc/hollywood/default.nix b/pkgs/applications/misc/hollywood/default.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +stdenv.mkDerivation {
+> +  pname = "hollywood";
+> +  version = "1.22";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "dustinkirkland";
+> +    repo = "hollywood";
+> +    rev = "35275a68c37bbc39d8b2b0e4664a0c2f5451e5f6";
+
+Yes, the GitHub repo doesn’t contain tags.
