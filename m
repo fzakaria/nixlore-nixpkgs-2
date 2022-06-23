@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-22.05] RStudio: 1.4.1717 -> 2022.02.3+492
-Date: Thu, 23 Jun 2022 02:57:48 +0000
-Message-ID: <178033.merged.1655953068@nixpkgs.nixlore.dev>
-In-Reply-To: <178033@nixpkgs.nixlore.dev>
-References: <178033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srb2: openmpt123 -> libopenmpt
+Date: Thu, 23 Jun 2022 03:13:00 +0000
+Message-ID: <177586.merged.1655953980@nixpkgs.nixlore.dev>
+In-Reply-To: <177586@nixpkgs.nixlore.dev>
+References: <177586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177586
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as f52ebe1bf0a3b58176abcde3dcd98fcf35a59db1.
+Merged into staging as bf550798ca6f3320ca76aff28451aef24949015a.
