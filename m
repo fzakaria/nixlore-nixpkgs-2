@@ -1,15 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-21.11] openssl_1_1: 1.1.1o -> 1.1.1p; openssl_3_0: 3.0.3 -> 3.0.4
-Date: Thu, 23 Jun 2022 13:21:43 +0000
-Message-ID: <178634.merged.1655990503@nixpkgs.nixlore.dev>
-In-Reply-To: <178634@nixpkgs.nixlore.dev>
-References: <178634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chkservice: init at 0.3
+Date: Thu, 23 Jun 2022 13:22:13 +0000
+Message-ID: <178727.rc905015933@nixpkgs.nixlore.dev>
+In-Reply-To: <178727.patch.83f0ce01044d@nixpkgs.nixlore.dev>
+References: <178727@nixpkgs.nixlore.dev> <178727.patch.83f0ce01044d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178634
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178727#discussion_r905015933
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.11 as 11f009e86d30929330fba2e3325b32b57bd5aa56.
+> diff --git a/pkgs/tools/admin/chkservice/default.nix b/pkgs/tools/admin/chkservice/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    hash = "sha256:0dfvm62h6dwg18f17fn58nr09mfh6kylm8wy88j00fiy13l4wnb6";
+> +  };
+> +
+> +  # Tools needed during build time
+> +  nativeBuildInputs = [
+> +    cmake
+> +    # Makes the build faster, adds less than half a megabyte to the build
+> +    # dependencies
+
+do we want to keep these comments?
