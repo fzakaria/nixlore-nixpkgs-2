@@ -1,27 +1,20 @@
-From: "StarGate01" <StarGate01@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nrf-command-line-tools: init at 10.16.0 , segger-jlink: init at 7.66
-Date: Thu, 23 Jun 2022 13:27:47 +0000
-Message-ID: <178667.rc905022326@nixpkgs.nixlore.dev>
-In-Reply-To: <178667.rc904926188@nixpkgs.nixlore.dev>
-References: <178667@nixpkgs.nixlore.dev> <178667.rc904926188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.connexion: 2.13.1 -> 2.14.0
+Date: Thu, 23 Jun 2022 13:27:50 +0000
+Message-ID: <178729.c1164408985@nixpkgs.nixlore.dev>
+In-Reply-To: <178729@nixpkgs.nixlore.dev>
+References: <178729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178667#discussion_r905022326
-X-GitHub-Login: StarGate01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178729#issuecomment-1164408985
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/segger-jlink/default.nix b/pkgs/development/tools/misc/segger-jlink/default.nix
-> @@ -0,0 +1,135 @@
-> [...]
-> +
-> +  dontConfigure = true;
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    # Install all files to JLink first
-> +    mkdir -p $out/JLink
-> +    cp -r * $out/JLink
+Result of `nixpkgs-review pr 178729` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-this was inherited from the PR I forked from. I agree with you, I will just put the binaries directly into /bin instead of symlinking.
+  2 packages built:
+
+- python310Packages.connexion
+- python39Packages.connexion
