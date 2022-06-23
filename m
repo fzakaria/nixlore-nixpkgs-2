@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-shell: 0.2.2 -> 1.0.0
-Date: Sun, 19 Jun 2022 12:37:26 +0000
-Message-ID: <167175.merged.1655642246@nixpkgs.nixlore.dev>
-In-Reply-To: <167175@nixpkgs.nixlore.dev>
-References: <167175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixel: init at 4.1.0
+Date: Thu, 23 Jun 2022 18:31:09 +0000
+Message-ID: <167246.c1164738642@nixpkgs.nixlore.dev>
+In-Reply-To: <167246@nixpkgs.nixlore.dev>
+References: <167246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167175
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167246#issuecomment-1164738642
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bd1025a28f7dddf18d1bc22ac3a185471ab1cd9.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/941
