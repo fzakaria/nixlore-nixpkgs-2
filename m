@@ -1,19 +1,21 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdvlk: 2022.Q2.2 -> 2022.Q2.3
-Date: Thu, 23 Jun 2022 08:07:32 +0000
-Message-ID: <178655.r1016566228@nixpkgs.nixlore.dev>
-In-Reply-To: <178655@nixpkgs.nixlore.dev>
-References: <178655@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2022-06-23
+Date: Thu, 23 Jun 2022 08:10:07 +0000
+Message-ID: <178690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178655#pullrequestreview-1016566228
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178690
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- workflow docs: [nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy](https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy)
+- important job(s): [hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents](https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents)
+- jobset: [hydra.nixos.org/jobset/nixpkgs/staging-next](https://hydra.nixos.org/jobset/nixpkgs/staging-next)
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/177171
 
-Tested vkcube and vulkaninfo and they’re working fine, so LGTM.
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178690
+base-commit: c2b34901cca8990982c2059d0bd99200d8828e43
