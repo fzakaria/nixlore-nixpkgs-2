@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] rclone: 1.59.0 -> 1.59.1
-Date: Thu, 23 Jun 2022 18:17:38 +0000
-Message-ID: <178780.patch.5c49de4bef27@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] python310Packages.datashader: 0.14.1 -> 0.14.2
+Date: Thu, 23 Jun 2022 18:17:39 +0000
+Message-ID: <178780.patch.76793268a000@nixpkgs.nixlore.dev>
 In-Reply-To: <178780@nixpkgs.nixlore.dev>
 References: <178780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178780/commits/5c49de4bef2715c2511ea2d891e4ec131954c8f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178780/commits/76793268a0001c26e8e50462d4872839a6fdb8b5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/sync/rclone/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/datashader/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
-index c93f35bff923..cdef1fdab518 100644
---- a/pkgs/applications/networking/sync/rclone/default.nix
-+++ b/pkgs/applications/networking/sync/rclone/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/development/python-modules/datashader/default.nix b/pkgs/development/python-modules/datashader/default.nix
+index cb93ceb2b204..82f0851b1ab3 100644
+--- a/pkgs/development/python-modules/datashader/default.nix
++++ b/pkgs/development/python-modules/datashader/default.nix
+@@ -25,14 +25,14 @@
  
- buildGoModule rec {
-   pname = "rclone";
--  version = "1.59.0";
-+  version = "1.59.1";
+ buildPythonPackage rec {
+   pname = "datashader";
+-  version = "0.14.1";
++  version = "0.14.2";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-SHUAEjdcqzNiIxSsmYb71JiOhWPoi8Z2nJAReRw2M5k=";
-+    sha256 = "sha256-eblCMe9ywJztjsWmngUkB/IE2ePI9Yin2jkxBW0tTbQ=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-VGF6351lVCBat68EY9IY9lHk1hDMcjBcrVdPSliFq4Y=";
++    hash = "sha256-q8aOpuJD6aX9m9jPm9PY5vZGBJL6Jpf+pPHbcQVOJLg=";
    };
  
--  vendorSha256 = "sha256-ajOUvZ/0D8QL4MY6xO+hZziyUtIB0WQERU6Ov06K9I8=";
-+  vendorSha256 = "sha256-MZ5RtB4UGHPlMxyQ0VbX5iPpZw98oUuEhuMBDZcYiw8=";
- 
-   subPackages = [ "." ];
- 
+   propagatedBuildInputs = [
