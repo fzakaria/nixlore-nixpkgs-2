@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages_8_16.paramcoq: init at 1.1.3+coq8.16
-Date: Thu, 23 Jun 2022 07:23:06 +0000
-Message-ID: <177857.merged.1655968986@nixpkgs.nixlore.dev>
-In-Reply-To: <177857@nixpkgs.nixlore.dev>
-References: <177857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] godot3: refactor, rename from godot, and add mono builds
+Date: Thu, 23 Jun 2022 09:46:33 +0000
+Message-ID: <177578.rc904815951@nixpkgs.nixlore.dev>
+In-Reply-To: <177578.rc901779462@nixpkgs.nixlore.dev>
+References: <177578@nixpkgs.nixlore.dev> <177578.rc901779462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177857
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177578#discussion_r904815951
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23127e71dab602a62c96ff0d47c8eff75ef0b547.
+> diff --git a/pkgs/development/tools/godot/mono/make-deps.nix b/pkgs/development/tools/godot/mono/make-deps.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +
+> +  outputs = [ "out" ];
+> +  phases = [ "installRunnerPhase" ];
+> +
+> +  installRunnerPhase = ''
+> +    mkdir -p "$out"
+> +    cp -R "$runner"/. "$out"
+> +  '';
+
+Why can't we make this in one derivation?
