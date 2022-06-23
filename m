@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai: 0.19.0 -> 0.20.0
-Date: Thu, 23 Jun 2022 09:50:09 +0000
-Message-ID: <177817.merged.1655977809@nixpkgs.nixlore.dev>
-In-Reply-To: <177817@nixpkgs.nixlore.dev>
-References: <177817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qgis, qgis-ltr: bump qgis to 3.26 feature release, ltr to 3.22.8 point release
+Date: Thu, 23 Jun 2022 10:40:50 +0000
+Message-ID: <178021.c1164252691@nixpkgs.nixlore.dev>
+In-Reply-To: <178021@nixpkgs.nixlore.dev>
+References: <178021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177817
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178021#issuecomment-1164252691
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ac7b45c43f3a3cbe0682e1c65359774607a5b4f.
+Now it went through, thanks :+1:
