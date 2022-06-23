@@ -1,40 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] lscolors: 0.11.1 -> 0.12.0
-Date: Thu, 23 Jun 2022 18:17:37 +0000
-Message-ID: <178780.patch.293c629bb29d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] rclone: 1.59.0 -> 1.59.1
+Date: Thu, 23 Jun 2022 18:17:38 +0000
+Message-ID: <178780.patch.5c49de4bef27@nixpkgs.nixlore.dev>
 In-Reply-To: <178780@nixpkgs.nixlore.dev>
 References: <178780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178780/commits/293c629bb29df754156a0df6a71f1dec6acf5fd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178780/commits/5c49de4bef2715c2511ea2d891e4ec131954c8f4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/lscolors/default.nix | 6 +++---
+ pkgs/applications/networking/sync/rclone/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/lscolors/default.nix b/pkgs/applications/misc/lscolors/default.nix
-index fcb1fc78c26a..e39ef723df8f 100644
---- a/pkgs/applications/misc/lscolors/default.nix
-+++ b/pkgs/applications/misc/lscolors/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
+index c93f35bff923..cdef1fdab518 100644
+--- a/pkgs/applications/networking/sync/rclone/default.nix
++++ b/pkgs/applications/networking/sync/rclone/default.nix
+@@ -5,16 +5,16 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "lscolors";
--  version = "0.11.1";
-+  version = "0.12.0";
+ buildGoModule rec {
+   pname = "rclone";
+-  version = "1.59.0";
++  version = "1.59.1";
  
-   src = fetchCrate {
-     inherit version pname;
--    sha256 = "sha256-RU5DhrfB4XlrI4fHUw0/88Ib6H6xvDlRwUNPPwgVKE0=";
-+    sha256 = "sha256-1tLI+M2hpXWsiO/x27ncs8zn8dBDx18AgsSbN/YE2Ic=";
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-SHUAEjdcqzNiIxSsmYb71JiOhWPoi8Z2nJAReRw2M5k=";
++    sha256 = "sha256-eblCMe9ywJztjsWmngUkB/IE2ePI9Yin2jkxBW0tTbQ=";
    };
  
--  cargoSha256 = "sha256-COWvR7B9tXGuPaD311bFzuoqkISDlIOD6GDQdFa6wT4=";
-+  cargoSha256 = "sha256-4bFzFztaD9jV3GXpZwCowAhvszedM5ion5/h3D26EY8=";
+-  vendorSha256 = "sha256-ajOUvZ/0D8QL4MY6xO+hZziyUtIB0WQERU6Ov06K9I8=";
++  vendorSha256 = "sha256-MZ5RtB4UGHPlMxyQ0VbX5iPpZw98oUuEhuMBDZcYiw8=";
  
-   # setid is not allowed in the sandbox
-   checkFlags = [ "--skip=tests::style_for_setid" ];
+   subPackages = [ "." ];
+ 
