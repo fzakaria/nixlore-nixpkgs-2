@@ -1,19 +1,15 @@
-From: "Maverickzero" <Maverickzero@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 5.10.{4,6} -> 5.11.1
-Date: Thu, 23 Jun 2022 09:15:10 +0000
-Message-ID: <178587.c1164159969@nixpkgs.nixlore.dev>
-In-Reply-To: <178587@nixpkgs.nixlore.dev>
-References: <178587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.kubernetes: 23.6.0 -> 24.2.0
+Date: Thu, 23 Jun 2022 09:19:11 +0000
+Message-ID: <178661.merged.1655975951@nixpkgs.nixlore.dev>
+In-Reply-To: <178661@nixpkgs.nixlore.dev>
+References: <178661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178587#issuecomment-1164159969
-X-GitHub-Login: Maverickzero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178661
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Can you do screen sharing on say, https://meet.webconf.ch/ ?
-> 
-> Screen sharing works fine if I use zoom on XWayland or in the browser. The issue with zoom wayland at this moment for me is that it still complains about the os. It is as if it does not honor the ~/.config/zoomus.conf
-
-It might be good to say that I'm on sway, not on Gnome, do you think that it might make a difference?
+Merged into master as 49ac1c55719ab369dd6559cd3286e9a66a76c79f.
