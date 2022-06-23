@@ -1,13 +1,13 @@
-From: "0xnook" <0xnook@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] framesh: init at 0.5.0-beta.20
-Date: Thu, 23 Jun 2022 16:10:47 +0000
-Message-ID: <175379.rc905218842@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jun 2022 16:11:34 +0000
+Message-ID: <175379.rc905219553@nixpkgs.nixlore.dev>
 In-Reply-To: <175379.rc905207307@nixpkgs.nixlore.dev>
 References: <175379@nixpkgs.nixlore.dev> <175379.rc905207307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175379#discussion_r905218842
-X-GitHub-Login: 0xnook
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175379#discussion_r905219553
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  appimageContents = appimageTools.extractType2 {
 > +    inherit name src;
 
-``appimageTools.extractType2 {} `` requires either name or pname and version.
+All right. Not too familiar with AppImage stuff myself.
