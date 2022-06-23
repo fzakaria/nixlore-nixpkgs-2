@@ -1,43 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] rust-cbindgen: 0.24.2 -> 0.24.3
-Date: Thu, 23 Jun 2022 08:11:02 +0000
-Message-ID: <178690.patch.49f69d198833@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] Merge pull request #177333 from mweinelt/rust-cbindgen
+Date: Thu, 23 Jun 2022 08:11:03 +0000
+Message-ID: <178690.patch.6e5275692afe@nixpkgs.nixlore.dev>
 In-Reply-To: <178690@nixpkgs.nixlore.dev>
 References: <178690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178690/commits/49f69d198833b2ad0f46d1c9a0ddba48f7df04f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178690/commits/6e5275692afe7695f01835b57b79e7403ff28db0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/eqrion/cbindgen/releases/tag/v0.24.3
----
- pkgs/development/tools/rust/cbindgen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cbindgen/default.nix b/pkgs/development/tools/rust/cbindgen/default.nix
-index 555ed3a080d9..61553ffad86f 100644
---- a/pkgs/development/tools/rust/cbindgen/default.nix
-+++ b/pkgs/development/tools/rust/cbindgen/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rust-cbindgen";
--  version = "0.24.2";
-+  version = "0.24.3";
- 
-   src = fetchFromGitHub {
-     owner = "eqrion";
-     repo = "cbindgen";
-     rev = "v${version}";
--    hash = "sha256-7nl2VHw4l0hUVLs4fAnmkVaxTFRe3OcUwHXMqf/cH40=";
-+    hash = "sha256-v5g6/ul6mJtzC4O4WlNopPtFUSbx2Jv79mZL72mucws=";
-   };
- 
--  cargoSha256 = "sha256:0q99vy5k57phi80viqhkw8cyw7kglap1yf6m8n25n4knf7z9l119";
-+  cargoSha256 = "sha256-j3/2cFjSDkx0TXCaxYSCLrBbAHrJfJ6hwBcXlDedwh8=";
- 
-   buildInputs = lib.optional stdenv.isDarwin Security;
- 
+[nixlore: commit 6e5275692afe7695f01835b57b79e7403ff28db0 is a merge and has no patch of its own.]
