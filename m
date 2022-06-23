@@ -1,15 +1,15 @@
 From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-generate-config` does not set `nixpkgs.system` (purity, flakes)
+Subject: Re: [PATCH 0/6] nixos-generate-config: Add nixpkgs.hostPlatform to hardware-configuration.nix
 Date: Thu, 23 Jun 2022 16:18:20 +0000
-Message-ID: <177664.closed.1656001100@nixpkgs.nixlore.dev>
-In-Reply-To: <177664@nixpkgs.nixlore.dev>
-References: <177664@nixpkgs.nixlore.dev>
+Message-ID: <177672.merged.1656001100@nixpkgs.nixlore.dev>
+In-Reply-To: <177672@nixpkgs.nixlore.dev>
+References: <177672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177672
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as c7eacbf87e61476b8ee6c12cca94b3d30e71aab4.
