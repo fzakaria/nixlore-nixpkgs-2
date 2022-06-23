@@ -1,70 +1,40 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: udocker: build failed on NixOS/nixpkgs/master
-Date: Thu, 23 Jun 2022 09:22:28 +0000
-Message-ID: <178697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.strenum: 0.4.7 -> 0.4.8
+Date: Thu, 23 Jun 2022 09:24:56 +0000
+Message-ID: <178698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178697
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178698
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Build *udocker* against the master branch of Nixpkgs (7ef251f480488b7db126d00712cb3502f39a6854)
+###### Description of changes
+https://github.com/irgeek/StrEnum/releases/tag/v0.4.7
 
-### Build log
-```
-Sourcing python-remove-tests-dir-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing python-remove-bin-bytecode-hook.sh
-Sourcing setuptools-build-hook
-Using setuptoolsBuildPhase
-Using setuptoolsShellHook
-Sourcing pip-install-hook
-Using pipInstallPhase
-Sourcing python-imports-check-hook.sh
-Using pythonImportsCheckPhase
-Sourcing python-namespaces-hook
-Sourcing setuptools-check-hook
-Using setuptoolsCheckPhase
-Sourcing pytest-check-hook
-Using pytestCheckPhase
-Removing setuptoolsCheckPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking sources
-unpacking source archive /nix/store/90lvhqjx3aki2jimrv26k61rjmaankli-source
-source root is source
-setting SOURCE_DATE_EPOCH to timestamp 315619200 of file source/utils/udocker_test.sh
-@nix { "action": "setPhase", "phase": "patchPhase" }
-patching sources
-@nix { "action": "setPhase", "phase": "configurePhase" }
-configuring
-no configure script, doing nothing
-@nix { "action": "setPhase", "phase": "buildPhase" }
-building
-Executing setuptoolsBuildPhase
-error in udocker setup command: use_2to3 is invalid.
-```
-### Additional context
-Add any other context about the problem here.
+###### Things done
 
-### Notify maintainers
-
-@bzizou
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.122, NixOS, 22.05 (Quokka), 22.05.20220619.5afb1b7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.9.1`
- - nixpkgs: `/nix/store/1554bc8x8qcppxl8g1airnz357fb7nhs-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/178697
+GitHub: https://github.com/NixOS/nixpkgs/pull/178698
+base-commit: 49ac1c55719ab369dd6559cd3286e9a66a76c79f
