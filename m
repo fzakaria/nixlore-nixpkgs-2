@@ -1,40 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pypoolstation: 0.4.5 -> 0.4.8
-Date: Thu, 23 Jun 2022 09:31:28 +0000
-Message-ID: <178701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pypoolstation: 0.4.5 -> 0.4.8
+Date: Thu, 23 Jun 2022 09:31:29 +0000
+Message-ID: <178701.patch.6b91a513d7c8@nixpkgs.nixlore.dev>
+In-Reply-To: <178701@nixpkgs.nixlore.dev>
+References: <178701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178701/commits/6b91a513d7c809a8b969f10bbccfd2b4bb1a1bb7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update to latest upstream release 0.4.8
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178701
-base-commit: 49ac1c55719ab369dd6559cd3286e9a66a76c79f
+ pkgs/development/python-modules/pypoolstation/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pypoolstation/default.nix b/pkgs/development/python-modules/pypoolstation/default.nix
+index 6ac92aeb6e9d..5607bc0926a9 100644
+--- a/pkgs/development/python-modules/pypoolstation/default.nix
++++ b/pkgs/development/python-modules/pypoolstation/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , aiohttp
++, backoff
+ , buildPythonPackage
+ , fetchPypi
+ , poetry-core
+@@ -8,7 +9,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pypoolstation";
+-  version = "0.4.5";
++  version = "0.4.8";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -16,7 +17,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "PyPoolstation";
+     inherit version;
+-    sha256 = "sha256-cf2KUdvsuC7fplg7O9Jqqb86rOjNicV+vGVBwWvvs90=";
++    sha256 = "sha256-6Fdam/LS3Nicrhe5jHHvaKCpE0HigfOVszjb5c1VM3Y=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -25,6 +26,7 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [
+     aiohttp
++    backoff
+   ];
+ 
+   # Project has no tests
