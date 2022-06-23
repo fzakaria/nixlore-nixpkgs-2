@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "seghers" <seghers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: use unix socket for redis
-Date: Sun, 22 May 2022 16:08:28 +0000
-Message-ID: <117501.c1133927131@nixpkgs.nixlore.dev>
-In-Reply-To: <117501@nixpkgs.nixlore.dev>
-References: <117501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.incapsula-cracker-py3: init at 0.1.8.1
+Date: Thu, 23 Jun 2022 21:28:02 +0000
+Message-ID: <117412.closed.1656019682@nixpkgs.nixlore.dev>
+In-Reply-To: <117412@nixpkgs.nixlore.dev>
+References: <117412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117501#issuecomment-1133927131
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117412
+X-GitHub-Login: seghers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test mastodon mastodon-ext
+Closed without merging.
