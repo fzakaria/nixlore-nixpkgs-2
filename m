@@ -1,58 +1,50 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] avahi: remove Qt 4 support
-Date: Thu, 23 Jun 2022 08:10:34 +0000
-Message-ID: <178690.patch.eb31cd04f1ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] lsof: pull fix pending upstream inclusion for -fno-common toolchains
+Date: Thu, 23 Jun 2022 08:10:35 +0000
+Message-ID: <178690.patch.701a79a798f9@nixpkgs.nixlore.dev>
 In-Reply-To: <178690@nixpkgs.nixlore.dev>
 References: <178690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178690/commits/eb31cd04f1ac7aaa7d0f95cad42d36e148ebec23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178690/commits/701a79a798f9f2e2ec66bdac53db6af0e4c162a2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/development/libraries/avahi/default.nix | 7 -------
- 1 file changed, 7 deletions(-)
+Without the change build fails on upstream llvm-11 as:
 
-diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
-index 7ab9220be71e..e24217434557 100644
---- a/pkgs/development/libraries/avahi/default.nix
-+++ b/pkgs/development/libraries/avahi/default.nix
-@@ -14,8 +14,6 @@
- , nixosTests
- , gtk3Support ? false
- , gtk3 ? null
--, qt4 ? null
--, qt4Support ? false
- , qt5 ? null
- , qt5Support ? false
- , withLibdnssdCompat ? false
-@@ -23,8 +21,6 @@
- , withPython ? false
- }:
+    duplicate symbol '_Cfp' in: ddev.o dfile.o
+---
+ pkgs/development/tools/misc/lsof/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/lsof/default.nix b/pkgs/development/tools/misc/lsof/default.nix
+index 94e3722598b0..f3f29cc1acd6 100644
+--- a/pkgs/development/tools/misc/lsof/default.nix
++++ b/pkgs/development/tools/misc/lsof/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, buildPackages, ncurses }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, buildPackages, ncurses }:
  
--assert qt4Support -> qt4 != null;
--
- stdenv.mkDerivation rec {
-   pname = "avahi${lib.optionalString withLibdnssdCompat "-compat"}";
-   version = "0.8";
-@@ -63,8 +59,6 @@ stdenv.mkDerivation rec {
-     XMLParser
-   ]) ++ lib.optionals gtk3Support [
-     gtk3
--  ] ++ lib.optionals qt4Support [
--    qt4
-   ] ++ lib.optionals qt5Support [
-     qt5
-   ];
-@@ -81,7 +75,6 @@ stdenv.mkDerivation rec {
-     # Use non-deprecated path https://github.com/lathiat/avahi/pull/376
-     "--with-dbus-sys=${placeholder "out"}/share/dbus-1/system.d"
-     (lib.enableFeature gtk3Support "gtk3")
--    (lib.enableFeature qt4Support "qt4")
-     (lib.enableFeature qt5Support "qt5")
-     (lib.enableFeature withPython "python")
-     "--localstatedir=/var"
+ let dialect = with lib; last (splitString "-" stdenv.hostPlatform.system); in
+ 
+@@ -16,7 +16,17 @@ stdenv.mkDerivation rec {
+     sha256 = "0yxv2jg6rnzys49lyrz9yjb4knamah4xvlqj596y6ix3vm4k3chp";
+   };
+ 
+-  patches = [ ./no-build-info.patch ];
++  patches = [
++    ./no-build-info.patch
++
++    # Pull upstream fix for -fno-common toolchains:
++    #   https://github.com/lsof-org/lsof/pull/221
++    (fetchpatch {
++      name = "fno-common.patch";
++      url = "https://github.com/lsof-org/lsof/commit/80e7c890585deec02c527dbcf42bc0e5d8d7c534.patch";
++      sha256 = "17xshi7j7af9nli1zjk1m5f4il2ajvvhw7lii8g8d27rkkgyb8g6";
++    })
++  ];
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isMusl ''
+     substituteInPlace dialects/linux/dlsof.h --replace "defined(__UCLIBC__)" 1
