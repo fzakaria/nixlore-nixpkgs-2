@@ -1,12 +1,12 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/53] maintainers: remove nfjinjing
-Date: Thu, 23 Jun 2022 00:44:06 +0000
-Message-ID: <178656.patch.e59cb525caf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/53] maintainers: remove willtim
+Date: Thu, 23 Jun 2022 00:44:07 +0000
+Message-ID: <178656.patch.4272b6439b87@nixpkgs.nixlore.dev>
 In-Reply-To: <178656@nixpkgs.nixlore.dev>
 References: <178656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178656/commits/e59cb525caf1aa7ebb712615d28f93d1f02e77e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178656/commits/4272b6439b874679fcc58fc3af9c58b9251eadc1
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,35 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 no github account linked
 ---
- maintainers/maintainer-list.nix                     | 4 ----
- pkgs/tools/networking/shadowsocks-libev/default.nix | 2 +-
+ maintainers/maintainer-list.nix          | 4 ----
+ pkgs/applications/misc/copyq/default.nix | 2 +-
  2 files changed, 1 insertion(+), 5 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2a2cae15ad0f..f8fbaf171453 100644
+index f8fbaf171453..cfe024e2b330 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -9064,10 +9064,6 @@
-     githubId = 6391776;
-     name = "Nikita Voloboev";
+@@ -13607,10 +13607,6 @@
+     githubId = 20464732;
+     name = "Willi Butz";
    };
--  nfjinjing = {
--    email = "nfjinjing@gmail.com";
--    name = "Jinjing Wang";
+-  willtim = {
+-    email = "tim.williams.public@gmail.com";
+-    name = "Tim Philip Williams";
 -  };
-   ngiger = {
-     email = "niklaus.giger@member.fsf.org";
-     github = "ngiger";
-diff --git a/pkgs/tools/networking/shadowsocks-libev/default.nix b/pkgs/tools/networking/shadowsocks-libev/default.nix
-index b0a24b539c2b..0584184a675e 100644
---- a/pkgs/tools/networking/shadowsocks-libev/default.nix
-+++ b/pkgs/tools/networking/shadowsocks-libev/default.nix
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = "https://github.com/shadowsocks/shadowsocks-libev";
-     license = licenses.gpl3Plus;
--    maintainers = [ maintainers.nfjinjing ];
-+    maintainers = [ ];
-     platforms = platforms.all;
-   };
- }
+   willcohen = {
+     email = "willcohen@users.noreply.github.com";
+     github = "willcohen";
+diff --git a/pkgs/applications/misc/copyq/default.nix b/pkgs/applications/misc/copyq/default.nix
+index 763b8bd34d11..d672df00d79f 100644
+--- a/pkgs/applications/misc/copyq/default.nix
++++ b/pkgs/applications/misc/copyq/default.nix
+@@ -51,7 +51,7 @@ mkDerivation rec {
+     homepage = "https://hluk.github.io/CopyQ";
+     description = "Clipboard Manager with Advanced Features";
+     license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ willtim artturin ];
++    maintainers = with maintainers; [ artturin ];
+     # NOTE: CopyQ supports windows and osx, but I cannot test these.
+     # OSX build requires QT5.
+     platforms = platforms.linux;
