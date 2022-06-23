@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] conmon: update git sha after upstream v2.1.2 retag
-Date: Thu, 23 Jun 2022 19:45:57 +0000
-Message-ID: <178786.c1164802869@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jun 2022 19:47:52 +0000
+Message-ID: <178786.c1164804543@nixpkgs.nixlore.dev>
 In-Reply-To: <178786@nixpkgs.nixlore.dev>
 References: <178786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178786#issuecomment-1164802869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178786#issuecomment-1164804543
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
