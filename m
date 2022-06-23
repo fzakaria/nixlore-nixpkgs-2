@@ -1,83 +1,60 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] iptables: 1.8.7 -> 1.8.8
-Date: Thu, 23 Jun 2022 08:10:28 +0000
-Message-ID: <178690.patch.131fce41a3b2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_022/100]_fontconfig:_2.13.94_=E2=86=92_2.14.0?=
+Date: Thu, 23 Jun 2022 08:10:29 +0000
+Message-ID: <178690.patch.6dd69475e244@nixpkgs.nixlore.dev>
 In-Reply-To: <178690@nixpkgs.nixlore.dev>
 References: <178690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178690/commits/131fce41a3b25eed5f0d7b16819f8811f5e26af9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178690/commits/6dd69475e244c6c47c6afd0d7a4d846b37147dd8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.freedesktop.org/fontconfig/fontconfig/-/compare/2.13.94...2.14.0
 ---
- pkgs/os-specific/linux/iptables/default.nix | 30 ++++++++++++++-------
- 1 file changed, 21 insertions(+), 9 deletions(-)
+ .../libraries/fontconfig/default.nix          | 21 ++++++-------------
+ 1 file changed, 6 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/iptables/default.nix b/pkgs/os-specific/linux/iptables/default.nix
-index c6dc10f32bac..d76bba1c37de 100644
---- a/pkgs/os-specific/linux/iptables/default.nix
-+++ b/pkgs/os-specific/linux/iptables/default.nix
-@@ -1,19 +1,33 @@
- { lib, stdenv, fetchurl, pkg-config, pruneLibtoolFiles, flex, bison
- , libmnl, libnetfilter_conntrack, libnfnetlink, libnftnl, libpcap
- , nftablesCompat ? true
-+, fetchpatch
- }:
+diff --git a/pkgs/development/libraries/fontconfig/default.nix b/pkgs/development/libraries/fontconfig/default.nix
+index 64e6f9a24767..6c0b8899a3f4 100644
+--- a/pkgs/development/libraries/fontconfig/default.nix
++++ b/pkgs/development/libraries/fontconfig/default.nix
+@@ -1,6 +1,5 @@
+-{ lib, stdenv
+-, fetchpatch
+-, substituteAll
++{ stdenv
++, lib
+ , fetchurl
+ , pkg-config
+ , python3
+@@ -15,23 +14,15 @@
  
--with lib;
--
  stdenv.mkDerivation rec {
--  version = "1.8.7";
-+  version = "1.8.8";
-   pname = "iptables";
+   pname = "fontconfig";
+-  version = "2.13.94";
++  version = "2.14.0";
++
++  outputs = [ "bin" "dev" "lib" "out" ]; # $out contains all the config
  
    src = fetchurl {
-     url = "https://www.netfilter.org/projects/${pname}/files/${pname}-${version}.tar.bz2";
--    sha256 = "1w6qx3sxzkv80shk21f63rq41c84irpx68k62m2cv629n1mwj2f1";
-+    sha256 = "sha256-ccdYidxxBnZjFVPrFRHaAXe7qvG1USZbkS0jbD9RhZ8=";
+     url = "https://www.freedesktop.org/software/fontconfig/release/${pname}-${version}.tar.xz";
+-    sha256 = "0g004r0bkkqz00mpm3svnnxn7d83158q0yb9ggxryizxfg5m5w55";
++    sha256 = "3L64TJx0u/2xM9U1/hx77cnyIhqNrzkUuYTETFIOm6w=";
    };
  
-+  patches = [
-+    # xshared: Fix build for -Werror=format-security
-+    (fetchpatch {
-+      url = "https://git.netfilter.org/iptables/patch/?id=b72eb12ea5a61df0655ad99d5048994e916be83a";
-+      sha256 = "sha256-pnamqOagwNWoiwlxPnKCqSc2N7MP/eZlT7JiE09c8OE=";
-+    })
-+    # treewide: use uint* instead of u_int*
-+    (fetchpatch {
-+      url = "https://git.netfilter.org/iptables/patch/?id=f319389525b066b7dc6d389c88f16a0df3b8f189";
-+      sha256 = "sha256-rOxCEWZoI8Ac5fQDp286YHAwvreUAoDVAbomboKrGyM=";
-+    })
-+  ];
-+
-+  outputs = [ "out" "dev" "man" ];
-+
-   nativeBuildInputs = [ pkg-config pruneLibtoolFiles flex bison ];
- 
-   buildInputs = [ libmnl libnetfilter_conntrack libnfnetlink libnftnl libpcap ];
-@@ -28,11 +42,9 @@ stdenv.mkDerivation rec {
-     "--enable-libipq"
-     "--enable-nfsynproxy"
-     "--enable-shared"
--  ] ++ optional (!nftablesCompat) "--disable-nftables";
+-  patches = [
+-    # Fix font style detection
+-    (fetchpatch {
+-      url = "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/commit/92fbf14b0d7c4737ffe1e8326b7ab8ffae5548c3.patch";
+-      sha256 = "1wmyax2151hg3m11q61mv25k45zk2w3xapb4p1r6wzk91zjlsgyr";
+-    })
+-  ];
 -
--  outputs = [ "out" "dev" ];
-+  ] ++ lib.optional (!nftablesCompat) "--disable-nftables";
- 
--  postInstall = optionalString nftablesCompat ''
-+  postInstall = lib.optionalString nftablesCompat ''
-     rm $out/sbin/{iptables,iptables-restore,iptables-save,ip6tables,ip6tables-restore,ip6tables-save}
-     ln -sv xtables-nft-multi $out/bin/iptables
-     ln -sv xtables-nft-multi $out/bin/iptables-restore
-@@ -42,7 +54,7 @@ stdenv.mkDerivation rec {
-     ln -sv xtables-nft-multi $out/bin/ip6tables-save
-   '';
- 
--  meta = {
-+  meta = with lib; {
-     description = "A program to configure the Linux IP packet filtering ruleset";
-     homepage = "https://www.netfilter.org/projects/iptables/index.html";
-     platforms = platforms.linux;
+-  outputs = [ "bin" "dev" "lib" "out" ]; # $out contains all the config
+-
+   nativeBuildInputs = [
+     autoreconfHook
+     gperf
