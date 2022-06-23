@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wedens" <wedens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fixLibtool(): replace /usr/bin/file in ./configure, add file to common-path.nix
-Date: Thu, 23 Jun 2022 03:55:33 +0000
-Message-ID: <168413.c1163896728@nixpkgs.nixlore.dev>
-In-Reply-To: <168413@nixpkgs.nixlore.dev>
-References: <168413@nixpkgs.nixlore.dev>
+Subject: Re: Wireplumber: Failed to set scheduler settings
+Date: Thu, 23 Jun 2022 16:42:52 +0000
+Message-ID: <168276.c1164639050@nixpkgs.nixlore.dev>
+In-Reply-To: <168276@nixpkgs.nixlore.dev>
+References: <168276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168413#issuecomment-1163896728
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168276#issuecomment-1164639050
+X-GitHub-Login: wedens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Fix: #178626
-
-Actually `epson-escpr2` needs both that and #177789.
+I think this is a related issue: https://gitlab.freedesktop.org/pipewire/wireplumber/-/issues/255
