@@ -1,31 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "cohei" <cohei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] koreader: init at 2022.05.1 (built from source)
-Date: Thu, 23 Jun 2022 04:27:23 +0000
-Message-ID: <178557.rc904506361@nixpkgs.nixlore.dev>
-In-Reply-To: <178557.rc904445183@nixpkgs.nixlore.dev>
-References: <178557@nixpkgs.nixlore.dev> <178557.rc904445183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmigemo: pull upstream fixes for parallel build
+Date: Thu, 23 Jun 2022 04:28:53 +0000
+Message-ID: <178642.rc904506911@nixpkgs.nixlore.dev>
+In-Reply-To: <178642.patch.94a7946082d2@nixpkgs.nixlore.dev>
+References: <178642@nixpkgs.nixlore.dev> <178642.patch.94a7946082d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178557#discussion_r904506361
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178642#discussion_r904506911
+X-GitHub-Login: cohei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/koreader/src.nix b/pkgs/applications/misc/koreader/src.nix
-> @@ -0,0 +1,243 @@
+> diff --git a/pkgs/tools/text/cmigemo/default.nix b/pkgs/tools/text/cmigemo/default.nix
+> @@ -23,7 +23,27 @@ stdenv.mkDerivation {
 > [...]
-> +      --replace \
-> +        ${vendored.sdcv.url} \
-> +        '${"$"}{CMAKE_BINARY_DIR}/../git_checkout/sdcv'
-> +    ''
-> +  ;
+>    '';
+>  
+> -  patches = [ ./no-http-tool-check.patch ];
+> +  patches = [
+> +    ./no-http-tool-check.patch
 > +
-> +  postPatch =
-> +    # For projects fetched by tag reference, koreader expects to find
+> +    # Pending upstream inclusion patches to support parallel build and install:
+> +    #   https://github.com/koron/cmigemo/pull/29
 
-> > put the comment before the phase - in other words, move postPatch after the comment.
-> 
-> Will do.
-
-e8a4e4e7541
+The pull request was merged. So updating rev of `fetchFromGitHub` is enough?
