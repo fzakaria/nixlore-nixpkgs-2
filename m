@@ -1,67 +1,160 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] trivial-builders: replace writeReferencesToFile with writeClosure
-Date: Thu, 23 Jun 2022 11:43:22 +0000
-Message-ID: <178717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] writeClosure: init, replacing writeReferencesToFile
+Date: Thu, 23 Jun 2022 11:43:23 +0000
+Message-ID: <178717.patch.e9fd4389d2cc@nixpkgs.nixlore.dev>
+In-Reply-To: <178717@nixpkgs.nixlore.dev>
+References: <178717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178717/commits/e9fd4389d2cc2289150d067623c908870ee556e3
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Replace writeReferencesToFile with writeClosure.
 
-The new builder takes a list `paths` instead of a single path, and print their closure to a file. It would be helpful when building a container image from a list of
-packages. See https://github.com/NixOS/nixpkgs/issues/177908#issuecomment-1160624616 .
+Make writeClosure accept a list of paths instead of a path.
 
-I have prepared two versions of implementation, both of which tries to merge the result of `writeReferencesToFile` on each derivation:
+Re-implement with JSON-based exportReferencesGraph interface provided by
+__structuredAttrs = true.
 
-1.  Merge into a Bash associative array with the out-path hashes as the keys, and sort the keys lexicographically with the `sort` command. Time complexity: $O(N \log N)$, I/O time complexity $O(N)$, where $N$ is the total number of references. (https://github.com/ShamrockLee/nixpkgs/blob/write-multiple-references-dict/pkgs/build-support/trivial-builders.nix#L671=)
-2.  Merge using the merge-sorted-arrays algorithm given that the results of `writeReferencesToFile` are sorted. Time complexity: $O(mN)$, I/O time complexity: $O(N)$, where $m$ is the length of `paths` and $N$ is the total number of references. (https://github.com/ShamrockLee/nixpkgs/blob/write-multiple-references-merge/pkgs/build-support/trivial-builders.nix#L671=)
+Reword the documentation.
 
-This PR adopts the first implementation, since the code is shorter and more understandable.
-
-Update:
-@SomeoneSerge proposed the third approach: Write the path list with `writeText`, get its list of dependencies with `writeReferencesToFile` and then remove the line containing the store path of the path list derivation. Just re-implement this PR following this approach.
-
-Update:
-Use the new `exportReferencesGraph` interface with `__structuredAttrs = true;` and parse `.attrs.json` with `jq`.
-
-~~The test cases of `writeReference*` builders doesn't run (#204456), blocking the test case adding for this new builder.~~
-
-Update:
-
-The test that makes sure the equivalence between the `writeMultipleReferencesToFile [ path1 path2 ... ]` and `nix-store --query --references outPath1 outPath2 ...` is added to the NixOS test `tests.trivial-builders.references`.
-
-Add two package tests:
-* `tests.trivial-builders.writeMultipleReferencesToFile-single` ensure the equivalence between `writeMultipleReferencesToFile [ path ]` and `writeReferencesToFile path`.
-* `tests.trivial-builders.writeMultipleReferencesToFile-mixed` ensures that the content of the result derivation of `writeMultipleReferencesToFile [ path1 path2 ... ]` is the unique collection of that of (`writeReferencesToFile path1`, `writeReferencesToFile path2`, ...).
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-  - Content of files produced by by `pkgs.writeMultipleReferencesToFile [ pkgs.jupyter ]` and `pkgs.writeReferencesToFile pkgs.jupyter` is the same.
-  - Content of files produced by by `pkgs.writeMultipleReferencesToFile [ pkgs.gcc pkgs.jupyter ]` and `pkgs.writeReferencesToFile [ pkgs.jupyter pkgs.gcc ]` is the same.
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Valentin Gagarin <valentin.gagarin@tweag.io>
+Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
+Co-authored-by: Someone Serge <sergei.kozlukov@aalto.fi>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178717
-base-commit: ca00bc5e9419b97c1a11210f08f9338e6ba7515c
+ .../trivial-build-helpers.chapter.md          | 10 +++++---
+ .../manual/release-notes/rl-2405.section.md   |  2 ++
+ .../trivial-builders/default.nix              | 24 +++++++++++--------
+ .../writeReferenceClosureToFile-mixed.nix     | 23 ++++++++++++++++++
+ pkgs/top-level/stage.nix                      |  3 ++-
+ 5 files changed, 48 insertions(+), 14 deletions(-)
+ create mode 100644 pkgs/build-support/trivial-builders/test/writeReferenceClosureToFile-mixed.nix
+
+diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
+index 02d0a8682bf7..0880fccadc1e 100644
+--- a/doc/build-helpers/trivial-build-helpers.chapter.md
++++ b/doc/build-helpers/trivial-build-helpers.chapter.md
+@@ -557,14 +557,18 @@ This creates a derivation with a directory structure like the following:
+ 
+ ## `writeReferencesToFile` {#trivial-builder-writeReferencesToFile}
+ 
+-Writes the closure of transitive dependencies to a file.
++Deprecated. Use [`writeClosure`](#trivial-builder-writeClosure) instead.
+ 
+-This produces the equivalent of `nix-store -q --requisites`.
++## `writeClosure` {#trivial-builder-writeClosure}
++
++Given a list of [store paths](https://nixos.org/manual/nix/stable/glossary#gloss-store-path) (or string-like expressions coercible to store paths), write their collective [closure](https://nixos.org/manual/nix/stable/glossary#gloss-closure) to a text file.
++
++The result is equivalent to the output of `nix-store -q --requisites`.
+ 
+ For example,
+ 
+ ```nix
+-writeReferencesToFile (writeScriptBin "hi" ''${hello}/bin/hello'')
++writeClosure [ (writeScriptBin "hi" ''${hello}/bin/hello'') ]
+ ```
+ 
+ produces an output path `/nix/store/<hash>-runtime-deps` containing
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index 22689868cf02..8bce8dcda737 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -167,6 +167,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+ 
+ - Invidious has changed its default database username from `kemal` to `invidious`. Setups involving an externally provisioned database (i.e. `services.invidious.database.createLocally == false`) should adjust their configuration accordingly. The old `kemal` user will not be removed automatically even when the database is provisioned automatically.(https://github.com/NixOS/nixpkgs/pull/265857)
+ 
++- `writeReferencesToFile` is deprecated in favour of the new trivial build helper `writeClosure`. The latter accepts a list of paths and has an unambiguous name and cleaner implementation.
++
+ - `inetutils` now has a lower priority to avoid shadowing the commonly used `util-linux`. If one wishes to restore the default priority, simply use `lib.setPrio 5 inetutils` or override with `meta.priority = 5`.
+ 
+ - `paperless`' `services.paperless.extraConfig` setting has been removed and converted to the freeform type and option named `services.paperless.settings`.
+diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+index df81d67d868d..d7438923a54b 100644
+--- a/pkgs/build-support/trivial-builders/default.nix
++++ b/pkgs/build-support/trivial-builders/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, stdenvNoCC, lndir, runtimeShell, shellcheck-minimal }:
++{ lib, config, stdenv, stdenvNoCC, jq, lndir, runtimeShell, shellcheck-minimal }:
+ 
+ let
+   inherit (lib)
+@@ -625,18 +625,22 @@ rec {
+ 
+   # Docs in doc/build-helpers/trivial-build-helpers.chapter.md
+   # See https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-writeReferencesToFile
+-  writeReferencesToFile = path: runCommand "runtime-deps"
++  # TODO: Convert to throw after Nixpkgs 24.05 branch-off.
++  writeReferencesToFile = (if config.allowAliases then lib.warn else throw)
++    "writeReferencesToFile is deprecated in favour of writeClosure"
++    (path: writeClosure [ path ]);
++
++  # Docs in doc/build-helpers/trivial-build-helpers.chapter.md
++  # See https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-writeClosure
++  writeClosure = paths: runCommand "runtime-deps"
+     {
+-      exportReferencesGraph = [ "graph" path ];
++      # Get the cleaner exportReferencesGraph interface
++      __structuredAttrs = true;
++      exportReferencesGraph.graph = paths;
++      nativeBuildInputs = [ jq ];
+     }
+     ''
+-      touch $out
+-      while read path; do
+-        echo $path >> $out
+-        read dummy
+-        read nrRefs
+-        for ((i = 0; i < nrRefs; i++)); do read ref; done
+-      done < graph
++      jq -r ".graph | map(.path) | sort | .[]" "$NIX_ATTRS_JSON_FILE" > "$out"
+     '';
+ 
+   # Docs in doc/build-helpers/trivial-build-helpers.chapter.md
+diff --git a/pkgs/build-support/trivial-builders/test/writeReferenceClosureToFile-mixed.nix b/pkgs/build-support/trivial-builders/test/writeReferenceClosureToFile-mixed.nix
+new file mode 100644
+index 000000000000..fed3a4f2adbc
+--- /dev/null
++++ b/pkgs/build-support/trivial-builders/test/writeReferenceClosureToFile-mixed.nix
+@@ -0,0 +1,23 @@
++{ lib
++, runCommandLocal
++  # Test targets
++, writeClosure
++, samples
++}:
++runCommandLocal "test-trivial-builders-writeClosure-mixed" {
++  __structuredAttrs = true;
++  references = lib.mapAttrs (n: v: writeClosure [ v ]) samples;
++  allRefs = writeClosure (lib.attrValues samples);
++  inherit samples;
++  meta.maintainers = with lib.maintainers; [
++    ShamrockLee
++  ];
++} ''
++  set -eu -o pipefail
++  echo >&2 Testing mixed closures...
++  echo >&2 Checking all samples "(''${samples[*]})" "$allRefs"
++  diff -U3 \
++    <(sort <"$allRefs") \
++    <(cat "''${references[@]}" | sort | uniq)
++  touch "$out"
++''
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index d8bf53af86aa..3b84026b4696 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -110,8 +110,9 @@ let
+   trivialBuilders = self: super:
+     import ../build-support/trivial-builders {
+       inherit lib;
++      inherit (self) config;
+       inherit (self) runtimeShell stdenv stdenvNoCC;
+-      inherit (self.pkgsBuildHost) shellcheck-minimal;
++      inherit (self.pkgsBuildHost) jq shellcheck-minimal;
+       inherit (self.pkgsBuildHost.xorg) lndir;
+     };
+ 
