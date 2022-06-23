@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pyside2: 5.15.2 -> 5.15.5
-Date: Thu, 23 Jun 2022 02:07:46 +0000
-Message-ID: <178318.merged.1655950066@nixpkgs.nixlore.dev>
-In-Reply-To: <178318@nixpkgs.nixlore.dev>
-References: <178318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] threema-desktop: 1.2.0 -> 1.2.13
+Date: Thu, 23 Jun 2022 02:38:39 +0000
+Message-ID: <178460.c1163858907@nixpkgs.nixlore.dev>
+In-Reply-To: <178460@nixpkgs.nixlore.dev>
+References: <178460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178318
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178460#issuecomment-1163858907
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 264c765c31ce3866b52d3aff0584a52fa4a04cb0.
+@GrahamcOfBorg eval
