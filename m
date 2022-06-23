@@ -1,36 +1,51 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] libdrm: 2.4.110 -> 2.4.111
-Date: Thu, 23 Jun 2022 08:10:22 +0000
-Message-ID: <178690.patch.295bb5dc03cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] libffi: Pass --build and --host to configure script
+Date: Thu, 23 Jun 2022 08:10:23 +0000
+Message-ID: <178690.patch.8807cab81b09@nixpkgs.nixlore.dev>
 In-Reply-To: <178690@nixpkgs.nixlore.dev>
 References: <178690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178690/commits/295bb5dc03cccc31bc4b03bc456b731a4aad78b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178690/commits/8807cab81b09fa3c1d611e44a3ba4ac446d09f08
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libdrm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Without this, building `libffi` would do something horrible when
+natively targeting `armv5tel-linux` on an `aarch64-linux` machine using the
+32-bit compatibility sub-mode:
 
-diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
-index e08a46732480..90963cf516b2 100644
---- a/pkgs/development/libraries/libdrm/default.nix
-+++ b/pkgs/development/libraries/libdrm/default.nix
-@@ -5,11 +5,11 @@
+```
+$ nix-build --system armv5tel-linux -A libffi --check
+[...]
+checking build system type... aarch64-unknown-linux-gnu
+checking host system type... aarch64-unknown-linux-gnu
+checking target system type... aarch64-unknown-linux-gnu
+[...]
+
+$ file result/lib/libffi.so.8.1.0
+result/lib/libffi.so.8.1.0: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, not stripped
+
+$ nm result/lib/libffi.so.8.1.0 | grep ffi_call
+         U ffi_call
+```
+
+Correct arch-specific code wouldn't be built at all, with the resulting binary subtly broken.
+---
+ pkgs/development/libraries/libffi/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/libffi/default.nix b/pkgs/development/libraries/libffi/default.nix
+index 7387a4a1f062..43661198b281 100644
+--- a/pkgs/development/libraries/libffi/default.nix
++++ b/pkgs/development/libraries/libffi/default.nix
+@@ -28,6 +28,8 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "libdrm";
--  version = "2.4.110";
-+  version = "2.4.111";
+   enableParallelBuilding = true;
  
-   src = fetchurl {
-     url = "https://dri.freedesktop.org/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "0dwpry9m5l27dlhq48j4bsiqwm0247cxdqwv3b7ddmkynk2f9kpf";
-+    sha256 = "1adjg96mz0ghjzsgp9hrdr622shrvqmjcz5sxksfcka2fx7idmqs";
-   };
- 
-   outputs = [ "out" "dev" "bin" ];
++  configurePlatforms = [ "build" "host" ];
++
+   configureFlags = [
+     "--with-gcc-arch=generic" # no detection of -march= or -mtune=
+     "--enable-pax_emutramp"
