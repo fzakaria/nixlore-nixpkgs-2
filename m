@@ -1,20 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "StarGate01" <StarGate01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix isabelle on darwin
-Date: Thu, 23 Jun 2022 23:07:03 +0000
-Message-ID: <178731.c1164996320@nixpkgs.nixlore.dev>
-In-Reply-To: <178731@nixpkgs.nixlore.dev>
-References: <178731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.adafruit-nrfutil: init at 0.5.3.post17
+Date: Thu, 23 Jun 2022 23:08:04 +0000
+Message-ID: <178558.rc905575197@nixpkgs.nixlore.dev>
+In-Reply-To: <178558.rc903662982@nixpkgs.nixlore.dev>
+References: <178558@nixpkgs.nixlore.dev> <178558.rc903662982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178731#issuecomment-1164996320
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178558#discussion_r905575197
+X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On master I also get the same error and:
-```
-# nix-instantiate . -A gcc49.cc
-warning: you did not specify '--add-root'; the result might be removed by the garbage collector
-/nix/store/dnlpjry9kag02ypb4pbp05r3xdqh4ar5-gcc-4.9.4.drv
-```
+> diff --git a/pkgs/development/python-modules/adafruit-nrfutil/default.nix b/pkgs/development/python-modules/adafruit-nrfutil/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    click
+> +    ecdsa
+> +    behave
+> +  ];
+> +
+> +  # package does not include tests
+> +  doCheck = false;
+> +
+
+Thank you for the explanation !
