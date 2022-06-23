@@ -1,17 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpm: pull patch pending upstream inclusion to fix parallel install
-Date: Thu, 23 Jun 2022 21:02:48 +0000
-Message-ID: <178380.c1164870293@nixpkgs.nixlore.dev>
-In-Reply-To: <178380@nixpkgs.nixlore.dev>
-References: <178380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] threema-desktop: 1.2.0 -> 1.2.13
+Date: Thu, 23 Jun 2022 21:09:35 +0000
+Message-ID: <178460.c1164875635@nixpkgs.nixlore.dev>
+In-Reply-To: <178460@nixpkgs.nixlore.dev>
+References: <178460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178380#issuecomment-1164870293
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178460#issuecomment-1164875635
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh, did you intend to target staging?
+Result of `nixpkgs-review pr 178460` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I somehow mis-remembered `gpm` to be a low-level depend used by `ncurses`. But it's guarded by `mouseSupport = false;`. `master` should be fine. Flipped.
+  1 package built:
+
+- threema-desktop
