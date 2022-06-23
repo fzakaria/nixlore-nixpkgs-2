@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "croissong" <croissong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freecad: 0.19.2 -> 0.20
-Date: Thu, 23 Jun 2022 15:33:57 +0000
-Message-ID: <178259.c1164563548@nixpkgs.nixlore.dev>
-In-Reply-To: <178259@nixpkgs.nixlore.dev>
-References: <178259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] batsignal: 1.3.5 -> 1.5.0
+Date: Thu, 23 Jun 2022 15:38:26 +0000
+Message-ID: <178369.c1164569065@nixpkgs.nixlore.dev>
+In-Reply-To: <178369@nixpkgs.nixlore.dev>
+References: <178369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178259#issuecomment-1164563548
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178369#issuecomment-1164569065
+X-GitHub-Login: croissong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #178752 for `release-22.05`.
+Ah sorry, my bad!
