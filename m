@@ -1,15 +1,55 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] Merge pull request #172769 from ncfavier/wrappers-append-args
-Date: Thu, 23 Jun 2022 08:11:11 +0000
-Message-ID: <178690.patch.299538e83461@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] pythonRelaxDepsHook: correct handles multiple wheels
+Date: Thu, 23 Jun 2022 08:11:12 +0000
+Message-ID: <178690.patch.15491e727dbd@nixpkgs.nixlore.dev>
 In-Reply-To: <178690@nixpkgs.nixlore.dev>
 References: <178690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178690/commits/299538e83461e18c83b24fd5c6aa98dacc5bf239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178690/commits/15491e727dbde6cd4d1c9b1579d64164dd8054df
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 299538e83461e18c83b24fd5c6aa98dacc5bf239 is a merge and has no patch of its own.]
+---
+ .../python/hooks/python-relax-deps-hook.sh    | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh b/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh
+index 1c515ea92139..82231ee3adc6 100644
+--- a/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh
+@@ -63,20 +63,22 @@ pythonRelaxDepsHook() {
+     local -r pkg_name="${pname//[^[:alnum:].]/_}-$version"
+     local -r unpack_dir="unpacked"
+     local -r metadata_file="$unpack_dir/$pkg_name/$pkg_name.dist-info/METADATA"
+-    local -r wheel=$(printf "$pkg_name"*".whl")
+ 
+-    @pythonInterpreter@ -m wheel unpack --dest "$unpack_dir" "$wheel"
+-    rm -rf "$wheel"
++    # We generally shouldn't have multiple wheel files, but let's be safer here
++    for wheel in "$pkg_name"*".whl"; do
++        @pythonInterpreter@ -m wheel unpack --dest "$unpack_dir" "$wheel"
++        rm -rf "$wheel"
+ 
+-    _pythonRelaxDeps "$metadata_file"
+-    _pythonRemoveDeps "$metadata_file"
++        _pythonRelaxDeps "$metadata_file"
++        _pythonRemoveDeps "$metadata_file"
+ 
+-    if (( "${NIX_DEBUG:-0}" >= 1 )); then
+-        echo "pythonRelaxDepsHook: resulting METADATA:"
+-        cat "$unpack_dir/$pkg_name/$pkg_name.dist-info/METADATA"
+-    fi
++        if (( "${NIX_DEBUG:-0}" >= 1 )); then
++            echo "pythonRelaxDepsHook: resulting METADATA for '$wheel':"
++            cat "$unpack_dir/$pkg_name/$pkg_name.dist-info/METADATA"
++        fi
+ 
+-    @pythonInterpreter@ -m wheel pack "$unpack_dir/$pkg_name"
++        @pythonInterpreter@ -m wheel pack "$unpack_dir/$pkg_name"
++    done
+ 
+     popd
+ }
