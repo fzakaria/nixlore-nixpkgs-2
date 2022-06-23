@@ -1,33 +1,51 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] referenceByPopularity: rename in comment writeReferencesToFile -> writeClosure
-Date: Thu, 23 Jun 2022 11:43:26 +0000
-Message-ID: <178717.patch.e28ad1a0a313@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] singularity-tools.buildImages: use writeClosure
+Date: Thu, 23 Jun 2022 11:43:27 +0000
+Message-ID: <178717.patch.5c1a3b619db5@nixpkgs.nixlore.dev>
 In-Reply-To: <178717@nixpkgs.nixlore.dev>
 References: <178717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178717/commits/e28ad1a0a31395783c5f813f52346b7405ae5d87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178717/commits/5c1a3b619db5a664977f60cddd3280355d3888a5
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/references-by-popularity/closure-graph.py | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/singularity-tools/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/build-support/references-by-popularity/closure-graph.py b/pkgs/build-support/references-by-popularity/closure-graph.py
-index 579f3b041fa8..4f8efd42ed81 100644
---- a/pkgs/build-support/references-by-popularity/closure-graph.py
-+++ b/pkgs/build-support/references-by-popularity/closure-graph.py
-@@ -8,8 +8,8 @@
- # and how deep in the tree they live. Equally-"popular" paths are then
- # sorted by name.
- #
--# The existing writeReferencesToFile prints the paths in a simple
--# ascii-based sorting of the paths.
-+# The existing writeClosure prints the paths in a simple ascii-based
-+# sorting of the paths.
- #
- # Sorting the paths by graph improves the chances that the difference
- # between two builds appear near the end of the list, instead of near
+diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
+index 8d7ad9e742a1..c9e53a4cb706 100644
+--- a/pkgs/build-support/singularity-tools/default.nix
++++ b/pkgs/build-support/singularity-tools/default.nix
+@@ -4,7 +4,7 @@
+ , storeDir ? builtins.storeDir
+ , writeScript
+ , singularity
+-, writeReferencesToFile
++, writeClosure
+ , bash
+ , vmTools
+ , gawk
+@@ -50,18 +50,13 @@ rec {
+     }:
+     let
+       projectName = singularity.projectName or "singularity";
+-      layer = mkLayer {
+-        inherit name;
+-        contents = contents ++ [ bash runScriptFile ];
+-        inherit projectName;
+-      };
+       runAsRootFile = shellScript "run-as-root.sh" runAsRoot;
+       runScriptFile = shellScript "run-script.sh" runScript;
+       result = vmTools.runInLinuxVM (
+         runCommand "${projectName}-image-${name}.img"
+           {
+             buildInputs = [ singularity e2fsprogs util-linux gawk ];
+-            layerClosure = writeReferencesToFile layer;
++            layerClosure = writeClosure contents;
+             preVM = vmTools.createEmptyImage {
+               size = diskSize;
+               fullName = "${projectName}-run-disk";
