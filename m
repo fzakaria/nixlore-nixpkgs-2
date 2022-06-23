@@ -1,15 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide/applications: add `sourceType` `binaryNativeCode` for many packages
-Date: Thu, 23 Jun 2022 18:55:29 +0000
-Message-ID: <176823.c1164759664@nixpkgs.nixlore.dev>
-In-Reply-To: <176823@nixpkgs.nixlore.dev>
-References: <176823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serfdom: 0.8.1 -> 0.9.8
+Date: Thu, 23 Jun 2022 20:25:29 +0000
+Message-ID: <176911.c1164841408@nixpkgs.nixlore.dev>
+In-Reply-To: <176911@nixpkgs.nixlore.dev>
+References: <176911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176823#issuecomment-1164759664
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176911#issuecomment-1164841408
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry picked some tens of packages and checked, all looked ok.
+Result of `nixpkgs-review pr 176911` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- serfdom
