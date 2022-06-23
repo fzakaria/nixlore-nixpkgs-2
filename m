@@ -1,51 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "StarGate01" <StarGate01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.aisleriot: update source sha256
-Date: Thu, 23 Jun 2022 01:57:48 +0000
-Message-ID: <178663.patch.4e82d3dc0702@nixpkgs.nixlore.dev>
-In-Reply-To: <178663@nixpkgs.nixlore.dev>
-References: <178663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mynewt-newt: 1.7.0 -> 1.10.0
+Date: Thu, 23 Jun 2022 01:57:56 +0000
+Message-ID: <178664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178663/commits/4e82d3dc0702d27ef1ce04c81046b2bdcf7eaf94
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178664
+X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream re-tagged 3.22.23 and 3.22.24:
+###### Description of changes
 
-- https://gitlab.gnome.org/GNOME/aisleriot/-/issues/937
+This PR updates the Apache MyNewt package (`newt`). The previously explicitly applied patches have since been upstreamed (https://github.com/apache/mynewt-newt/pull/312 , https://github.com/apache/mynewt-newt/pull/343) .
 
-A direct comparison:
+###### Things done
 
-- 3.22.23: https://github.com/GNOME/aisleriot/compare/730f7feb480e1b69cce0a7b333c998db6cf9b4c5..9c89b6866289e21d10e2cfe29ae958f25a5c0183
-- 3.22.24: https://github.com/GNOME/aisleriot/compare/21a6d3c8e60d05bc11b77e912db12966661bdc6b..b9cd13873bf8d203623d5a5f9f808c0f78c6df78
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-The following commits are no longer presented on 3.22.24:
-
-- https://gitlab.gnome.org/GNOME/aisleriot/-/compare/9c89b6866289e21d10e2cfe29ae958f25a5c0183...c18c1797d43353f5419448247b5a1a1177dabdce
-- https://gitlab.gnome.org/GNOME/aisleriot/-/compare/e4e55fd282a23f2093996cc5d906e85b190900e2...730f7feb480e1b69cce0a7b333c998db6cf9b4c5
-- https://gitlab.gnome.org/GNOME/aisleriot/-/compare/7ed4c8c9a371e2737f857f982acba1e8bf0bd354...21a6d3c8e60d05bc11b77e912db12966661bdc6b
-
-The following commits are no longer part of 3.22.23 but still part of 3.22.24:
-
-- https://gitlab.gnome.org/GNOME/aisleriot/-/compare/301fa2700dec22e725db41f4c91094265703be2a...78c53b7aeaf5ed7d2dfd9d44510a5acfac2cbabf
-
-(cherry picked from commit 2573b8bcc587eedc196d017bbf1d31acb66ee298)
 ---
- pkgs/desktops/gnome/games/aisleriot/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/desktops/gnome/games/aisleriot/default.nix b/pkgs/desktops/gnome/games/aisleriot/default.nix
-index efbb9451d7c2..d06761e66c5e 100644
---- a/pkgs/desktops/gnome/games/aisleriot/default.nix
-+++ b/pkgs/desktops/gnome/games/aisleriot/default.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-     owner = "GNOME";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-3pZYmYCqPULFP5Vi4anY4bnx6QMPstAOKgM1a5Kw/cc=";
-+    sha256 = "sha256-G3JSqrHc2ca32RZOO6gFY8iVlEFX+kukZDcTb8O5UHk=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/178664
+base-commit: 803f40827f843329de531373b9e3c33f6b039afc
