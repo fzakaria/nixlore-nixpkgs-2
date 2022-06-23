@@ -1,33 +1,38 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] koreader: init at 2022.05.1 (built from source)
-Date: Thu, 23 Jun 2022 04:00:22 +0000
-Message-ID: <178557.rc904495474@nixpkgs.nixlore.dev>
-In-Reply-To: <178557.rc904445183@nixpkgs.nixlore.dev>
-References: <178557@nixpkgs.nixlore.dev> <178557.rc904445183@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] haskellPackages: update stackage and hackage
+Date: Thu, 23 Jun 2022 04:17:58 +0000
+Message-ID: <178674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178557#discussion_r904495474
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178674
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/koreader/src.nix b/pkgs/applications/misc/koreader/src.nix
-> @@ -0,0 +1,243 @@
-> [...]
-> +      --replace \
-> +        ${vendored.sdcv.url} \
-> +        '${"$"}{CMAKE_BINARY_DIR}/../git_checkout/sdcv'
-> +    ''
-> +  ;
-> +
-> +  postPatch =
-> +    # For projects fetched by tag reference, koreader expects to find
+### This Merge
 
-> 80-char limit
+This PR is the regular merge of the `haskell-updates` branch into `master`.
 
-Could you please clarify?  That line is less than 80 characters long.  I `fill-paragraph` all of my comments to 80 characters (except when they are one-line comments on the same line as non-comment code).
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
 
-> put the comment before the phase - in other words, move postPatch after the comment.
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
 
-Will do.
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+---
+
+This is the follow-up to #178022. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178674
+base-commit: 9a17f325397d137ac4d219ecbd5c7f15154422f4
