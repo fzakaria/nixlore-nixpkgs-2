@@ -1,45 +1,60 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] z3_4_4_0: Fix build on darwin.
-Date: Thu, 23 Jun 2022 13:37:28 +0000
-Message-ID: <178731.patch.4d781f329ded@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] isabelle: Fix build on darwin
+Date: Thu, 23 Jun 2022 13:37:29 +0000
+Message-ID: <178731.patch.c4f2260cdbfd@nixpkgs.nixlore.dev>
 In-Reply-To: <178731@nixpkgs.nixlore.dev>
 References: <178731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178731/commits/4d781f329ded7a99d0225e4f01fc56303b1d18ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178731/commits/c4f2260cdbfdcedc57337821110eb6c1071a9b6d
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/logic/z3/4.4.0.nix | 2 ++
- pkgs/top-level/all-packages.nix              | 2 +-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+ .../science/logic/isabelle/default.nix           | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/z3/4.4.0.nix b/pkgs/applications/science/logic/z3/4.4.0.nix
-index a3d6c16fb7df..857bbbdee5d0 100644
---- a/pkgs/applications/science/logic/z3/4.4.0.nix
-+++ b/pkgs/applications/science/logic/z3/4.4.0.nix
-@@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
-   buildInputs = [ python ];
-   enableParallelBuilding = true;
+diff --git a/pkgs/applications/science/logic/isabelle/default.nix b/pkgs/applications/science/logic/isabelle/default.nix
+index 9e5d40be2c6d..0bdcd352051c 100644
+--- a/pkgs/applications/science/logic/isabelle/default.nix
++++ b/pkgs/applications/science/logic/isabelle/default.nix
+@@ -47,10 +47,15 @@ in stdenv.mkDerivation rec {
+         sha256 = "0jfaqckhg388jh9b4msrpkv6wrd6xzlw18m0bngbby8k8ywalp9i";
+       };
  
-+  CXXFLAGS = if stdenv.isDarwin then "-std=gnu++98" else null;
+-  buildInputs = [ polyml z3 veriT vampire eprover-ho ]
+-    ++ lib.optionals (!stdenv.isDarwin) [ nettools java ];
++  buildInputs = [ polyml z3 veriT vampire eprover-ho nettools ]
++    ++ lib.optionals (!stdenv.isDarwin) [ java ];
+ 
+-  sourceRoot = dirname;
++  sourceRoot = "${dirname}${lib.optionalString stdenv.isDarwin ".app"}";
 +
-   configurePhase = "python scripts/mk_make.py --prefix=$out && cd build";
++  postUnpack = if stdenv.isDarwin then ''
++    mv $sourceRoot ${dirname}
++    sourceRoot=${dirname}
++  '' else null;
  
-   # z3's install phase is stupid because it tries to calculate the
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f57ddc358582..be3369ee1e70 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33631,7 +33631,7 @@ with pkgs;
-   z3 = z3_4_8;
-   z3_4_4_0 = callPackage ../applications/science/logic/z3/4.4.0.nix {
-     python = python2;
--    stdenv = gcc49Stdenv;
-+    stdenv = if stdenv.isDarwin then stdenv else gcc49Stdenv;
+   postPatch = ''
+     patchShebangs .
+@@ -112,6 +117,9 @@ in stdenv.mkDerivation rec {
+       --replace '"$ML_HOME/" ^ (if ML_System.platform_is_windows then "sha1.dll" else "libsha1.so")' '"${sha1}/lib/libsha1.so"'
+ 
+     rm -r heaps
++  '' + lib.optionalString (stdenv.hostPlatform.system == "x86_64-darwin") ''
++    substituteInPlace lib/scripts/isabelle-platform \
++      --replace 'ISABELLE_APPLE_PLATFORM64=arm64-darwin' ""
+   '' + (if ! stdenv.isLinux then "" else ''
+     arch=${if stdenv.hostPlatform.system == "x86_64-linux" then "x86_64-linux" else "x86-linux"}
+     for f in contrib/*/$arch/{bash_process,epclextract,nunchaku,SPASS,zipperposition}; do
+@@ -180,7 +188,7 @@ in stdenv.mkDerivation rec {
+     homepage = "https://isabelle.in.tum.de/";
+     license = licenses.bsd3;
+     maintainers = [ maintainers.jwiegley maintainers.jvanbruegge ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
    };
-   z3-tptp = callPackage ../applications/science/logic/z3/tptp.nix {};
- 
+ } // {
+   withComponents = f:
