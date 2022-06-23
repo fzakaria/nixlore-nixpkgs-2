@@ -1,64 +1,45 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3.pkgs.systemd: clean up
-Date: Thu, 23 Jun 2022 18:00:06 +0000
-Message-ID: <178770.patch.e6eaafffffea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3.pkgs.systemd: Fix compatibility with Python 3.10
+Date: Thu, 23 Jun 2022 18:00:07 +0000
+Message-ID: <178770.patch.3f328a510874@nixpkgs.nixlore.dev>
 In-Reply-To: <178770@nixpkgs.nixlore.dev>
 References: <178770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178770/commits/e6eaafffffea036b31e427699c0edb7bc9393761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178770/commits/3f328a5108746708201815f6515d700dadc94f21
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/systemd/default.nix        | 26 ++++++++++++++++---
- 1 file changed, 22 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/systemd/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/development/python-modules/systemd/default.nix b/pkgs/development/python-modules/systemd/default.nix
-index 86c330bd1d88..7c6bb41cfdd3 100644
+index 7c6bb41cfdd3..b27af96edbd7 100644
 --- a/pkgs/development/python-modules/systemd/default.nix
 +++ b/pkgs/development/python-modules/systemd/default.nix
-@@ -1,4 +1,9 @@
--{ lib, buildPythonPackage, fetchFromGitHub, systemd, pkg-config }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, systemd
-+, pkg-config
-+}:
- 
- buildPythonPackage rec {
-   pname = "systemd";
-@@ -11,14 +16,27 @@ buildPythonPackage rec {
+@@ -1,5 +1,6 @@
+ { lib
+ , buildPythonPackage
++, fetchpatch
+ , fetchFromGitHub
+ , systemd
+ , pkg-config
+@@ -16,6 +17,15 @@ buildPythonPackage rec {
      sha256 = "1fakw7qln44mfd6pj4kqsgyrhkc6cyr653id34kv0rdnb1bvysrz";
    };
  
--  buildInputs = [ systemd ];
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
- 
-+  buildInputs = [
-+    systemd
-+  ];
-+
-+  # No module named 'systemd._journal
-   doCheck = false;
- 
-+  pythonImportsCheck = [
-+    "systemd.journal"
-+    "systemd.id128"
-+    "systemd.daemon"
-+    "systemd.login"
++  patches = [
++    # Fix runtime issues on Python 3.10
++    # https://github.com/systemd/python-systemd/issues/107
++    (fetchpatch {
++      url = "https://github.com/systemd/python-systemd/commit/c71bbac357f0ac722e1bcb2edfa925b68cca23c9.patch";
++      sha256 = "22s72Wa/BCwNNvwbxEUh58jhHlbA00SNwNVchVDovcc=";
++    })
 +  ];
 +
-   meta = with lib; {
-     description = "Python module for native access to the systemd facilities";
-     homepage = "http://www.freedesktop.org/software/systemd/python-systemd/";
--    license = licenses.lgpl21;
-+    license = licenses.lgpl21Plus;
-   };
- }
+   nativeBuildInputs = [
+     pkg-config
+   ];
