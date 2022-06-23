@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xplr: 0.18.0 -> 0.19.0
-Date: Thu, 23 Jun 2022 11:20:18 +0000
-Message-ID: <176896.merged.1655983218@nixpkgs.nixlore.dev>
-In-Reply-To: <176896@nixpkgs.nixlore.dev>
-References: <176896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildPerlPackage: don't mess with `pname` and phase out use of `name`
+Date: Thu, 23 Jun 2022 11:26:03 +0000
+Message-ID: <176792.merged.1655983563@nixpkgs.nixlore.dev>
+In-Reply-To: <176792@nixpkgs.nixlore.dev>
+References: <176792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176896
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176792
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 045b9096acef9e4df92ef74035646811ae9e3ed7.
+Merged into staging as fe72f925f57e4384f88c19d73b86f6d27ee755e6.
