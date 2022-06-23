@@ -1,13 +1,13 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chkservice: init at 0.3
-Date: Thu, 23 Jun 2022 13:42:59 +0000
-Message-ID: <178727.rc905039450@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jun 2022 13:43:28 +0000
+Message-ID: <178727.rc905040045@nixpkgs.nixlore.dev>
 In-Reply-To: <178727.rc905015933@nixpkgs.nixlore.dev>
 References: <178727@nixpkgs.nixlore.dev> <178727.rc905015933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178727#discussion_r905039450
-X-GitHub-Login: ners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178727#discussion_r905040045
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    # Makes the build faster, adds less than half a megabyte to the build
 > +    # dependencies
 
-I'd posit that specifying any build runner (e.g. GNU Make, Ninja) next to cmake is to be expected and does not warrant additional justification.
-I'd only be interested to know why if something exotic happened, e.g. more than one was specified.
+Yes ?
+It is the result of some exploration, and ninja is not technically needed to build the package. I would vote for keeping it.
