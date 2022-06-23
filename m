@@ -1,24 +1,27 @@
-From: "andrew-hoff" <andrew-hoff@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/virtualisation: add option for explicitly named network interfaces
-Date: Thu, 23 Jun 2022 19:57:20 +0000
-Message-ID: <178290.c1164812078@nixpkgs.nixlore.dev>
-In-Reply-To: <178290@nixpkgs.nixlore.dev>
-References: <178290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkwave: support darwin build
+Date: Thu, 23 Jun 2022 20:04:33 +0000
+Message-ID: <178552.rc905410337@nixpkgs.nixlore.dev>
+In-Reply-To: <178552.patch.0aec6813da2c@nixpkgs.nixlore.dev>
+References: <178552@nixpkgs.nixlore.dev> <178552.patch.0aec6813da2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178290#issuecomment-1164812078
-X-GitHub-Login: andrew-hoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178552#discussion_r905410337
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh, I'm actually replacing `build-vms.nix` by modules in
-> 
->     * [nixosTest: modularity and matrix #176557](https://github.com/NixOS/nixpkgs/pull/176557)
-> 
-> 
-> The changes in `build-vms.nix` can be applied to the `testing/network.nix` file instead.
-> 
-> I'm arranging to run aforementioned PR on Hydra. I think this PR can be the next one to run there.
+> diff --git a/pkgs/applications/science/electronics/gtkwave/default.nix b/pkgs/applications/science/electronics/gtkwave/default.nix
+> @@ -23,7 +24,13 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+>    nativeBuildInputs = [ pkg-config wrapGAppsHook ];
+> -  buildInputs = [ bzip2 glib gperf gtk3 judy tcl tk xz ];
+> +  buildInputs = [ bzip2 glib gperf gtk3 judy tcl tk xz ]
+> +    ++ lib.optional stdenv.isDarwin gtk-mac-integration;
+> +
+> +  patches = [ ] ++ lib.optional stdenv.isDarwin [
+> +    ./0001-Fix-detection-of-quartz-in-gdk-3.0-target.patch
 
-Got it. Should I wait until that gets merged and rebase? Or should I just cut a branch off of yours?
+Please use fetchpatch, and make the patches unconditional.
