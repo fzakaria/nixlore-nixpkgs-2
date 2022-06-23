@@ -1,12 +1,12 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/53] maintainers: remove willtim
-Date: Thu, 23 Jun 2022 00:44:07 +0000
-Message-ID: <178656.patch.4272b6439b87@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/53] maintainers: remove winden
+Date: Thu, 23 Jun 2022 00:44:08 +0000
+Message-ID: <178656.patch.0aac41a5d98e@nixpkgs.nixlore.dev>
 In-Reply-To: <178656@nixpkgs.nixlore.dev>
 References: <178656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178656/commits/4272b6439b874679fcc58fc3af9c58b9251eadc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178656/commits/0aac41a5d98ea1410f2039d6c8eabc70a8904e2a
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,35 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 no github account linked
 ---
- maintainers/maintainer-list.nix          | 4 ----
- pkgs/applications/misc/copyq/default.nix | 2 +-
+ maintainers/maintainer-list.nix                           | 4 ----
+ pkgs/applications/science/electronics/verilog/default.nix | 2 +-
  2 files changed, 1 insertion(+), 5 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f8fbaf171453..cfe024e2b330 100644
+index cfe024e2b330..5996c05b0b0c 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -13607,10 +13607,6 @@
-     githubId = 20464732;
-     name = "Willi Butz";
+@@ -13613,10 +13613,6 @@
+     githubId = 5185341;
+     name = "Will Cohen";
    };
--  willtim = {
--    email = "tim.williams.public@gmail.com";
--    name = "Tim Philip Williams";
+-  winden = {
+-    email = "windenntw@gmail.com";
+-    name = "Antonio Vargas Gonzalez";
 -  };
-   willcohen = {
-     email = "willcohen@users.noreply.github.com";
-     github = "willcohen";
-diff --git a/pkgs/applications/misc/copyq/default.nix b/pkgs/applications/misc/copyq/default.nix
-index 763b8bd34d11..d672df00d79f 100644
---- a/pkgs/applications/misc/copyq/default.nix
-+++ b/pkgs/applications/misc/copyq/default.nix
-@@ -51,7 +51,7 @@ mkDerivation rec {
-     homepage = "https://hluk.github.io/CopyQ";
-     description = "Clipboard Manager with Advanced Features";
-     license = licenses.gpl3Only;
--    maintainers = with maintainers; [ willtim artturin ];
-+    maintainers = with maintainers; [ artturin ];
-     # NOTE: CopyQ supports windows and osx, but I cannot test these.
-     # OSX build requires QT5.
-     platforms = platforms.linux;
+   winpat = {
+     email = "patrickwinter@posteo.ch";
+     github = "winpat";
+diff --git a/pkgs/applications/science/electronics/verilog/default.nix b/pkgs/applications/science/electronics/verilog/default.nix
+index 4cb8048df675..0aa9091a86d2 100644
+--- a/pkgs/applications/science/electronics/verilog/default.nix
++++ b/pkgs/applications/science/electronics/verilog/default.nix
+@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
+     description = "Icarus Verilog compiler";
+     homepage    = "http://iverilog.icarus.com/";  # https does not work
+     license     = with licenses; [ gpl2Plus lgpl21Plus ];
+-    maintainers = with maintainers; [ winden thoughtpolice ];
++    maintainers = with maintainers; [ thoughtpolice ];
+     platforms   = platforms.all;
+   };
+ }
