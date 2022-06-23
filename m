@@ -1,81 +1,69 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] avahi: simplify path handling
-Date: Thu, 23 Jun 2022 08:10:12 +0000
-Message-ID: <178690.patch.8fa4e66def1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] bind: remove broken configure flags
+Date: Thu, 23 Jun 2022 08:10:13 +0000
+Message-ID: <178690.patch.6a803b01aedd@nixpkgs.nixlore.dev>
 In-Reply-To: <178690@nixpkgs.nixlore.dev>
 References: <178690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178690/commits/8fa4e66def1aa4d465d6ab26d155074cf2ec4381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178690/commits/6a803b01aedd366a6a46eea6351cc91afb95de33
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+configure: WARNING: unrecognized options: --without-atf, --without-docbook-xsl, --without-idn, --without-idnlib, --with-randomdev, --with-ecdsa, --with-gost, --without-eddsa, --with-aes, --with-libcap
 ---
- pkgs/development/libraries/avahi/default.nix         | 12 +++++++++---
- .../libraries/avahi/no-mkdir-localstatedir.patch     | 12 ------------
- 2 files changed, 9 insertions(+), 15 deletions(-)
- delete mode 100644 pkgs/development/libraries/avahi/no-mkdir-localstatedir.patch
+ pkgs/servers/dns/bind/default.nix | 23 ++---------------------
+ 1 file changed, 2 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
-index d3e20b0422b5..7ab9220be71e 100644
---- a/pkgs/development/libraries/avahi/default.nix
-+++ b/pkgs/development/libraries/avahi/default.nix
-@@ -35,8 +35,6 @@ stdenv.mkDerivation rec {
-   };
+diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
+index 7b56061a4aa8..b078b1ae2a83 100644
+--- a/pkgs/servers/dns/bind/default.nix
++++ b/pkgs/servers/dns/bind/default.nix
+@@ -1,9 +1,8 @@
+ { config, stdenv, lib, fetchurl, fetchpatch
+ , perl, pkg-config
+ , libcap, libtool, libxml2, openssl, libuv, nghttp2, jemalloc
+-, enableGSSAPI ? true, libkrb5
+ , enablePython ? false, python3
+-, enableSeccomp ? false, libseccomp
++, enableGSSAPI ? true, libkrb5
+ , buildPackages, nixosTests
+ }:
  
-   patches = [
--    ./no-mkdir-localstatedir.patch
--
-     (fetchpatch {
-       url = "https://github.com/lathiat/avahi/commit/9d31939e55280a733d930b15ac9e4dda4497680c.patch";
-       sha256 = "sha256-BXWmrLWUvDxKPoIPRFBpMS3T4gijRw0J+rndp6iDybU=";
-@@ -80,12 +78,15 @@ stdenv.mkDerivation rec {
+@@ -25,7 +24,6 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ perl pkg-config ];
+   buildInputs = [ libtool libxml2 openssl libuv nghttp2 jemalloc ]
+     ++ lib.optional stdenv.isLinux libcap
+-    ++ lib.optional enableSeccomp libseccomp
+     ++ lib.optional enableGSSAPI libkrb5
+     ++ lib.optional enablePython (python3.withPackages (ps: with ps; [ ply ]));
+ 
+@@ -33,25 +31,8 @@ stdenv.mkDerivation rec {
+ 
    configureFlags = [
-     "--disable-gdbm"
-     "--disable-mono"
-+    # Use non-deprecated path https://github.com/lathiat/avahi/pull/376
-     "--with-dbus-sys=${placeholder "out"}/share/dbus-1/system.d"
-     (lib.enableFeature gtk3Support "gtk3")
-     (lib.enableFeature qt4Support "qt4")
-     (lib.enableFeature qt5Support "qt5")
-     (lib.enableFeature withPython "python")
      "--localstatedir=/var"
-+    "--runstatedir=/run"
-+    "--sysconfdir=/etc"
-     "--with-distro=none"
-     # A systemd unit is provided by the avahi-daemon NixOS module
-     "--with-systemdsystemunitdir=no"
-@@ -96,7 +97,12 @@ stdenv.mkDerivation rec {
-     "--disable-autoipd"
-   ];
+-    "--with-libtool"
+-    (if enablePython then "--with-python" else "--without-python")
+-    "--without-atf"
+-    "--without-dlopen"
+-    "--without-docbook-xsl"
+-    "--without-idn"
+-    "--without-idnlib"
+     "--without-lmdb"
+-    "--without-libjson"
+-    "--without-pkcs11"
+-    "--without-purify"
+-    "--with-randomdev=/dev/random"
+-    "--with-ecdsa"
+-    "--with-gost"
+-    "--without-eddsa"
+-    "--with-aes"
+-  ] ++ lib.optional stdenv.isLinux "--with-libcap=${libcap.dev}"
+-    ++ lib.optional enableSeccomp "--enable-seccomp"
+-    ++ lib.optional enableGSSAPI "--with-gssapi=${libkrb5.dev}/bin/krb5-config"
++  ] ++ lib.optional enableGSSAPI "--with-gssapi=${libkrb5.dev}/bin/krb5-config"
+     ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "BUILD_CC=$(CC_FOR_BUILD)";
  
--  NIX_CFLAGS_COMPILE = "-DAVAHI_SERVICE_DIR=\"/etc/avahi/services\"";
-+  installFlags = [
-+    # Override directories to install into the package.
-+    # Replace with runstatedir once is merged https://github.com/lathiat/avahi/pull/377
-+    "avahi_runtime_dir=${placeholder "out"}/run"
-+    "sysconfdir=${placeholder "out"}/etc"
-+  ];
- 
-   preBuild = lib.optionalString stdenv.isDarwin ''
-     sed -i '20 i\
-diff --git a/pkgs/development/libraries/avahi/no-mkdir-localstatedir.patch b/pkgs/development/libraries/avahi/no-mkdir-localstatedir.patch
-deleted file mode 100644
-index 72965c9f0282..000000000000
---- a/pkgs/development/libraries/avahi/no-mkdir-localstatedir.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--Don't "mkdir $(localstatedir)" since we can't do it (/var).
--
----- a/avahi-daemon/Makefile.in
--+++ b/avahi-daemon/Makefile.in
--@@ -1625,7 +1625,6 @@ xmllint:
-- 	done
-- 
-- install-data-local:
---	test -z "$(avahi_runtime_dir)" || $(MKDIR_P) "$(DESTDIR)$(avahi_runtime_dir)"
-- 
-- update-systemd:
-- 	curl http://cgit.freedesktop.org/systemd/plain/src/sd-daemon.c > sd-daemon.c
+   postInstall = ''
