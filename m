@@ -1,20 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.losant-rest: 1.16.2 -> 1.16.3
-Date: Thu, 23 Jun 2022 11:26:55 +0000
-Message-ID: <178706.c1164291976@nixpkgs.nixlore.dev>
-In-Reply-To: <178706@nixpkgs.nixlore.dev>
-References: <178706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.schwifty: 2022.6.1 -> 2022.6.2
+Date: Thu, 23 Jun 2022 11:27:21 +0000
+Message-ID: <178708.r1016838500@nixpkgs.nixlore.dev>
+In-Reply-To: <178708@nixpkgs.nixlore.dev>
+References: <178708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178706#issuecomment-1164291976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178708#pullrequestreview-1016838500
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 178706` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Change looks good to me.
 
-- python310Packages.losant-rest
-- python39Packages.losant-rest
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
