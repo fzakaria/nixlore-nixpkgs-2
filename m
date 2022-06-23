@@ -1,25 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnutar: make reproducible by default
-Date: Sat, 28 May 2022 15:44:55 +0000
-Message-ID: <107251.rc884149373@nixpkgs.nixlore.dev>
-In-Reply-To: <107251.rc873173027@nixpkgs.nixlore.dev>
-References: <107251@nixpkgs.nixlore.dev> <107251.rc873173027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lxi-tools: init at 1.21
+Date: Thu, 23 Jun 2022 00:04:22 +0000
+Message-ID: <107227.rc904408126@nixpkgs.nixlore.dev>
+In-Reply-To: <107227.patch.03a317d9625a@nixpkgs.nixlore.dev>
+References: <107227@nixpkgs.nixlore.dev> <107227.patch.03a317d9625a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107251#discussion_r884149373
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107227#discussion_r904408126
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/gnutar/default.nix b/pkgs/tools/archivers/gnutar/default.nix
-> @@ -44,6 +44,12 @@ stdenv.mkDerivation rec {
->    doCheck = false; # fails
->    doInstallCheck = false; # fails
->  
-> +  # set TAR_OPTIONS environment variable to make archives reproducible
-> +  # https://github.com/NixOS/nixpkgs/issues/106643
-> +  setupHook = writeText "setup-hook" ''
-> +    export TAR_OPTIONS="''${SOURCE_DATE_EPOCH:+--mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --numeric-owner} --sort=name ''${TAR_OPTIONS:-}"
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -9660,6 +9660,10 @@
+>      email = "oliver.huntuk@gmail.com";
+>      name = "Oliver Hunt";
+>    };
+> +  vq = {
+> +    email = "vq@erq.se";
+> +    name = "Daniel Nilsson";
 
-That's _the_ (only) way to anti-quote `${` inside "indented string" literals in nix expressions.  Docs: https://nixos.org/manual/nix/stable/expressions/language-values.html#simple-values
+this isn't actually a correct entry to maintainers-list, because it misses the github handle and id, but :ok:
