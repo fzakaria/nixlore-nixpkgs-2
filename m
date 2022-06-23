@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setup.sh: use -exec rather than -execdir
-Date: Thu, 23 Jun 2022 04:40:38 +0000
-Message-ID: <177789.merged.1655959238@nixpkgs.nixlore.dev>
-In-Reply-To: <177789@nixpkgs.nixlore.dev>
-References: <177789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peertube: 4.1.1 -> 4.2.0
+Date: Thu, 23 Jun 2022 04:56:45 +0000
+Message-ID: <177764.c1163928284@nixpkgs.nixlore.dev>
+In-Reply-To: <177764@nixpkgs.nixlore.dev>
+References: <177764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177789
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177764#issuecomment-1163928284
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f104ffc941bccc44c2024ec0714279dea9df8bfd.
+Successfully created backport PR #178677 for `release-22.05`.
