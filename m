@@ -1,17 +1,22 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/network-interfaces-scripted: remove network-setup unit if unused
-Date: Thu, 23 Jun 2022 13:56:13 +0000
-Message-ID: <176379.c1164440032@nixpkgs.nixlore.dev>
-In-Reply-To: <176379@nixpkgs.nixlore.dev>
-References: <176379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: Accept only one argument
+Date: Thu, 23 Jun 2022 17:28:30 +0000
+Message-ID: <176456.rc905289593@nixpkgs.nixlore.dev>
+In-Reply-To: <176456.rc891863929@nixpkgs.nixlore.dev>
+References: <176456@nixpkgs.nixlore.dev> <176456.rc891863929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176379#issuecomment-1164440032
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176456#discussion_r905289593
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot really say, except to note that my network setup is totally pedestrian (`config.networking.interfaces` is an empty list, no bridges or vlans or whatever fancy).  I do use zerotierone, but its module just adds a link under `system.network.links` and I don't see it influencing anything under `config.networking`, but of course I could be missing something here.
+> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+> @@ -49,6 +49,7 @@ while [ "$#" -gt 0 ]; do
+>          ;;
+>        switch|boot|test|build|edit|dry-build|dry-run|dry-activate|build-vm|build-vm-with-bootloader)
+>          if [ "$i" = dry-run ]; then i=dry-build; fi
+> +        if [ -n "$action" ]; then showSyntax; fi
 
-But if I understand https://github.com/NixOS/nixpkgs/blob/68c94a2786f071f7671cf86668954cfb57123b60/nixos/modules/tasks/network-interfaces-scripted.nix#L623 correctly, the two problematic services ("network-setup" and "network-local-commands") are always defined if systemd-networkd is not enabled (which it isn't in my case, because totally pedestrian).
+This explanation would be better made in a comment in the code itself, rather than a github comment that no one would ever see again.
