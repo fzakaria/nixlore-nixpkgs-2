@@ -1,80 +1,76 @@
-From: "Daniel Olsen" <daniel.olsen99@gmail.com>
+From: "Ofek Lev" <ofekmeister@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] libaom: Add support for butteraugli and vmaf tunes
-Date: Thu, 23 Jun 2022 08:10:37 +0000
-Message-ID: <178690.patch.397724176b47@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python310Packages.hatchling: 0.25.0 -> 1.0.0 (#173450)
+Date: Thu, 23 Jun 2022 08:10:38 +0000
+Message-ID: <178690.patch.7bb5b6ce9cbe@nixpkgs.nixlore.dev>
 In-Reply-To: <178690@nixpkgs.nixlore.dev>
 References: <178690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178690/commits/397724176b474080a09422fdc29d3fc85cd43f2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178690/commits/7bb5b6ce9cbeba2dabe7adf158d2280d4d880804
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Robert Schütz <github@dotlambda.de>
 ---
- pkgs/development/libraries/libaom/default.nix | 16 ++++++++++++++--
- pkgs/top-level/all-packages.nix               |  5 ++++-
- 2 files changed, 18 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/hatchling/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/libaom/default.nix b/pkgs/development/libraries/libaom/default.nix
-index 3a3866911b8d..bed7a33a39b4 100644
---- a/pkgs/development/libraries/libaom/default.nix
-+++ b/pkgs/development/libraries/libaom/default.nix
-@@ -1,4 +1,7 @@
--{ lib, stdenv, fetchzip, yasm, perl, cmake, pkg-config, python3 }:
-+{ lib, stdenv, fetchzip, yasm, perl, cmake, pkg-config, python3
-+, enableButteraugli ? false, libjxl, libhwy # Broken
-+, enableVmaf ? true, libvmaf
-+}:
+diff --git a/pkgs/development/python-modules/hatchling/default.nix b/pkgs/development/python-modules/hatchling/default.nix
+index 6385b32a48cf..d2d212f5417f 100644
+--- a/pkgs/development/python-modules/hatchling/default.nix
++++ b/pkgs/development/python-modules/hatchling/default.nix
+@@ -15,13 +15,12 @@
+ , build
+ , python
+ , requests
+-, toml
+ , virtualenv
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "libaom";
-@@ -16,6 +19,11 @@ stdenv.mkDerivation rec {
-     yasm perl cmake pkg-config python3
+ let
+   pname = "hatchling";
+-  version = "0.25.0";
++  version = "1.0.0";
+ in
+ buildPythonPackage {
+   inherit pname version;
+@@ -29,7 +28,7 @@ buildPythonPackage {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-k/bjZvGaOjZshVr6w3Jb7XaC1dAOlIaraFQKCth2ZII=";
++    sha256 = "d235a5fa8aff89e8d9d6d4033594aa4c3bc00ec5e31d3e80c153bfcf951b4f98";
+   };
+ 
+   # listed in backend/src/hatchling/ouroboros.py
+@@ -38,9 +37,10 @@ buildPythonPackage {
+     packaging
+     pathspec
+     pluggy
+-    tomli
+   ] ++ lib.optionals (pythonOlder "3.8") [
+     importlib-metadata
++  ] ++ lib.optionals (pythonOlder "3.11") [
++    tomli
    ];
  
-+  buildInputs = lib.optionals enableButteraugli [
-+    libjxl
-+    libhwy
-+  ] ++ lib.optional enableVmaf libvmaf;
-+
-   preConfigure = ''
-     # build uses `git describe` to set the build version
-     cat > $NIX_BUILD_TOP/git << "EOF"
-@@ -32,6 +40,10 @@ stdenv.mkDerivation rec {
-   cmakeFlags = [
-     "-DBUILD_SHARED_LIBS=ON"
-     "-DENABLE_TESTS=OFF"
-+  ] ++ lib.optionals enableButteraugli [
-+    "-DCONFIG_TUNE_BUTTERAUGLI=1"
-+  ] ++ lib.optionals enableVmaf [
-+    "-DCONFIG_TUNE_VMAF=1"
-   ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
-     # CPU detection isn't supported on Darwin and breaks the aarch64-darwin build:
-     "-DCONFIG_RUNTIME_CPU_DETECT=0"
-@@ -58,7 +70,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage    = "https://aomedia.org/av1-features/get-started/";
-     changelog   = "https://aomedia.googlesource.com/aom/+/refs/tags/v${version}/CHANGELOG";
--    maintainers = with maintainers; [ primeos kiloreux ];
-+    maintainers = with maintainers; [ primeos kiloreux dandellion ];
-     platforms   = platforms.all;
-     license = licenses.bsd2;
+   pythonImportsCheck = [
+@@ -56,7 +56,6 @@ buildPythonPackage {
+     build
+     packaging
+     requests
+-    toml
+     virtualenv
+   ];
+ 
+@@ -72,7 +71,7 @@ buildPythonPackage {
+ 
+   meta = with lib; {
+     description = "Modern, extensible Python build backend";
+-    homepage = "https://ofek.dev/hatch/latest/";
++    homepage = "https://hatch.pypa.io/latest/";
+     license = licenses.mit;
+     maintainers = with maintainers; [ hexa ofek ];
    };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c1a9f54b7aad..9d222b90341c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18185,7 +18185,10 @@ with pkgs;
- 
-   libantlr3c = callPackage ../development/libraries/libantlr3c {};
- 
--  libaom = callPackage ../development/libraries/libaom { };
-+  libaom = callPackage ../development/libraries/libaom {
-+    # Remove circular dependency for libavif
-+    libjxl = libjxl.override { buildDocs = false; };
-+  };
- 
-   libappindicator-gtk2 = libappindicator.override { gtkVersion = "2"; };
-   libappindicator-gtk3 = libappindicator.override { gtkVersion = "3"; };
