@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "imlonghao" <imlonghao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.types-redis: 4.3.0 -> 4.3.2
-Date: Thu, 23 Jun 2022 14:18:10 +0000
-Message-ID: <178734.c1164468102@nixpkgs.nixlore.dev>
-In-Reply-To: <178734@nixpkgs.nixlore.dev>
-References: <178734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgmatic: 1.5.18 -> 1.6.3
+Date: Thu, 23 Jun 2022 14:19:54 +0000
+Message-ID: <178710.r1017099304@nixpkgs.nixlore.dev>
+In-Reply-To: <178710@nixpkgs.nixlore.dev>
+References: <178710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178734#issuecomment-1164468102
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178710#pullrequestreview-1017099304
+X-GitHub-Login: imlonghao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 178734` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- python310Packages.types-redis
-- python39Packages.types-redis
+Reviewed-by: imlonghao <imlonghao@users.noreply.github.com>
