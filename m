@@ -1,38 +1,32 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] offlineimap: remove optional insecure kerberos dependency
-Date: Thu, 23 Jun 2022 13:19:24 +0000
-Message-ID: <178728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] offlineimap: remove optional insecure kerberos dependency
+Date: Thu, 23 Jun 2022 13:19:25 +0000
+Message-ID: <178728.patch.5fec5ebf3788@nixpkgs.nixlore.dev>
+In-Reply-To: <178728@nixpkgs.nixlore.dev>
+References: <178728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178728/commits/5fec5ebf378850c794ddc1406c8aa6bae39a9838
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+was marked insecure in c8dbbe5c3236dbc5445b31c69e5bf8251f172c0d
+because of https://github.com/apple/ccs-pykerberos/issues/31
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178728
-base-commit: 8642f38e0e0ab249e9920141b7ab4477eedae703
+ pkgs/tools/networking/offlineimap/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/offlineimap/default.nix b/pkgs/tools/networking/offlineimap/default.nix
+index 98aabadf6da3..aa9c588e2531 100644
+--- a/pkgs/tools/networking/offlineimap/default.nix
++++ b/pkgs/tools/networking/offlineimap/default.nix
+@@ -32,7 +32,6 @@ python3.pkgs.buildPythonApplication rec {
+     certifi
+     distro
+     imaplib2
+-    kerberos
+     pysocks
+     rfc6555
+     urllib3
