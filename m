@@ -1,62 +1,74 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/53] maintainers: remove Nate-Devv
-Date: Thu, 23 Jun 2022 00:43:56 +0000
-Message-ID: <178656.patch.59d8f2b1cd0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/53] maintainers: remove dasuxullebt
+Date: Thu, 23 Jun 2022 00:43:57 +0000
+Message-ID: <178656.patch.93039509cf31@nixpkgs.nixlore.dev>
 In-Reply-To: <178656@nixpkgs.nixlore.dev>
 References: <178656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178656/commits/59d8f2b1cd0c4a9cf1e68ab12d0624cba2b7b995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178656/commits/93039509cf31ee3ed70c0ac550b9430f36108805
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no github account + only two commits 251a1ccf55d34aa0da7ecc4ac96f9f741e343ceb and 09f366a360fee8fae4d0e1aa642725738094ea64
+no github handle linked. github account with same name has not had activity for years
 ---
- maintainers/maintainer-list.nix                         | 4 ----
- pkgs/development/tools/solarus-quest-editor/default.nix | 2 +-
- pkgs/games/solarus/default.nix                          | 2 +-
- 3 files changed, 2 insertions(+), 6 deletions(-)
+ maintainers/maintainer-list.nix                            | 4 ----
+ pkgs/applications/audio/gbsplay/default.nix                | 2 +-
+ pkgs/applications/networking/remote/teamviewer/default.nix | 2 +-
+ pkgs/tools/bluetooth/bluez-tools/default.nix               | 2 +-
+ 4 files changed, 3 insertions(+), 7 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4f56247878ce..72b3714a8a3a 100644
+index 72b3714a8a3a..90e528a42014 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -8941,10 +8941,6 @@
-       fingerprint = "7A10 AB8E 0BEC 566B 090C  9BE3 D812 6E55 9CE7 C35D";
-     }];
+@@ -2860,10 +2860,6 @@
+     githubId = 7589338;
+     name = "Daniel Șerbănescu";
    };
--  Nate-Devv = {
--    email = "natedevv@gmail.com";
--    name = "Nathan Moore";
+-  dasuxullebt = {
+-    email = "christoph.senjak@googlemail.com";
+-    name = "Christoph-Simon Senjak";
 -  };
-   nathanruiz = {
-     email = "nathanruiz@protonmail.com";
-     github = "nathanruiz";
-diff --git a/pkgs/development/tools/solarus-quest-editor/default.nix b/pkgs/development/tools/solarus-quest-editor/default.nix
-index 159fe3d99eb7..60c2bd188ded 100644
---- a/pkgs/development/tools/solarus-quest-editor/default.nix
-+++ b/pkgs/development/tools/solarus-quest-editor/default.nix
-@@ -35,7 +35,7 @@ mkDerivation rec {
-     '';
-     homepage = "http://www.solarus-games.org";
-     license = licenses.gpl3;
--    maintainers = [ maintainers.Nate-Devv ];
-+    maintainers = [ ];
-     platforms = platforms.linux;
+   datafoo = {
+     email = "34766150+datafoo@users.noreply.github.com";
+     github = "datafoo";
+diff --git a/pkgs/applications/audio/gbsplay/default.nix b/pkgs/applications/audio/gbsplay/default.nix
+index 3d280ca72abd..59253af2ad68 100644
+--- a/pkgs/applications/audio/gbsplay/default.nix
++++ b/pkgs/applications/audio/gbsplay/default.nix
+@@ -27,6 +27,6 @@ stdenv.mkDerivation rec {
+     description = "Gameboy sound player";
+     license = licenses.gpl1;
+     platforms = [ "i686-linux" "x86_64-linux" ];
+-    maintainers = with maintainers; [ dasuxullebt ];
++    maintainers = with maintainers; [ ];
    };
- 
-diff --git a/pkgs/games/solarus/default.nix b/pkgs/games/solarus/default.nix
-index c42464feaed2..9dc0e1863cfa 100644
---- a/pkgs/games/solarus/default.nix
-+++ b/pkgs/games/solarus/default.nix
-@@ -35,7 +35,7 @@ mkDerivation rec {
-     '';
-     homepage = "http://www.solarus-games.org";
-     license = licenses.gpl3;
--    maintainers = [ maintainers.Nate-Devv ];
+ }
+diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
+index 5aa6d6220957..44ce12aeeb48 100644
+--- a/pkgs/applications/networking/remote/teamviewer/default.nix
++++ b/pkgs/applications/networking/remote/teamviewer/default.nix
+@@ -100,6 +100,6 @@ mkDerivation rec {
+     license = licenses.unfree;
+     description = "Desktop sharing application, providing remote support and online meetings";
+     platforms = [ "x86_64-linux" ];
+-    maintainers = with maintainers; [ jagajaga dasuxullebt jraygauthier ];
++    maintainers = with maintainers; [ jagajaga jraygauthier ];
+   };
+ }
+diff --git a/pkgs/tools/bluetooth/bluez-tools/default.nix b/pkgs/tools/bluetooth/bluez-tools/default.nix
+index af76991436fd..271daed01653 100644
+--- a/pkgs/tools/bluetooth/bluez-tools/default.nix
++++ b/pkgs/tools/bluetooth/bluez-tools/default.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Command line bluetooth manager for Bluez5";
+     license = licenses.gpl2;
+-    maintainers = [ maintainers.dasuxullebt ];
 +    maintainers = [ ];
-     platforms = platforms.linux;
+     platforms = platforms.unix;
    };
  
