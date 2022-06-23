@@ -1,39 +1,98 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xnotify: init at unstable-2022-02-18
-Date: Thu, 23 Jun 2022 23:21:59 +0000
-Message-ID: <178814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xnotify: init at unstable-2022-02-18
+Date: Thu, 23 Jun 2022 23:22:00 +0000
+Message-ID: <178814.patch.5582379b29c9@nixpkgs.nixlore.dev>
+In-Reply-To: <178814@nixpkgs.nixlore.dev>
+References: <178814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178814/commits/5582379b29c9f7b215ab0e99f7432a67af126f40
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178814
-base-commit: 934a622f7ecf9bc18940e799bdc5f2b7c0c213a5
+ pkgs/tools/X11/xnotify/default.nix | 59 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/tools/X11/xnotify/default.nix
+
+diff --git a/pkgs/tools/X11/xnotify/default.nix b/pkgs/tools/X11/xnotify/default.nix
+new file mode 100644
+index 000000000000..8f93e1b1c9f9
+--- /dev/null
++++ b/pkgs/tools/X11/xnotify/default.nix
+@@ -0,0 +1,59 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, writeText
++, fontconfig
++, imlib2
++, libX11
++, libXft
++, libXinerama
++, conf ? null
++, nix-update-script
++}:
++
++stdenv.mkDerivation rec {
++  pname = "xnotify";
++  version = "unstable-2022-02-18";
++
++  src = fetchFromGitHub {
++    owner = "phillbush";
++    repo = "xnotify";
++    rev = "58c7d5763c3fb1c32a76560c85d20a25f59d4687";
++    sha256 = "sha256-BSZesuBGAWYp3IMiiZi6CAyZEiz3sBJLQe6/JnxviLs=";
++  };
++
++  buildInputs = [
++    fontconfig
++    imlib2
++    libX11
++    libXft
++    libXinerama
++  ];
++
++  postPatch = with lib;
++    let
++      configFile =
++        if isDerivation conf || builtins.isPath conf
++        then conf else writeText "config.h" conf;
++    in
++    optionalString (conf != null) "cp ${configFile} config.h";
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  passthru.updateScript = nix-update-script {
++    attrPath = pname;
++  };
++
++  meta = with lib; {
++    description = "A tool to read notifications from stdin and pop them up on the screen";
++    longDescription = ''
++      XNotify displays a notification on the screen. XNotify receives a
++      notification specification in stdin and shows a notification for the user
++      on the screen.
++    '';
++    homepage = "https://github.com/phillbush/xnotify";
++    license = licenses.mit;
++    maintainers = with maintainers; [ azahi ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 229a23d2349b..7306de40e603 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31099,6 +31099,8 @@ with pkgs;
+ 
+   xnee = callPackage ../tools/X11/xnee { };
+ 
++  xnotify = callPackage ../tools/X11/xnotify { };
++
+   xvidcap = callPackage ../applications/video/xvidcap {
+     inherit (gnome2) scrollkeeper libglade;
+   };
