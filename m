@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.flake8-bugbear: 22.4.25 -> 22.6.22
-Date: Thu, 23 Jun 2022 21:46:05 +0000
-Message-ID: <178744.closed.1656020765@nixpkgs.nixlore.dev>
-In-Reply-To: <178744@nixpkgs.nixlore.dev>
-References: <178744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose: 2.6.0 -> 2.6.1
+Date: Thu, 23 Jun 2022 21:47:58 +0000
+Message-ID: <178782.r1017693750@nixpkgs.nixlore.dev>
+In-Reply-To: <178782@nixpkgs.nixlore.dev>
+References: <178782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178744
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178782#pullrequestreview-1017693750
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+2 packages failed to build:
+python310Packages.jupyter-repo2docker python39Packages.jupyter-repo2docker
+
+9 packages built:
+charliecloud docker docker-client docker-compose docker-gc fn-cli nvidia-docker out-of-tree pipework
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
