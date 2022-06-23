@@ -1,15 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] Merge pull request #159461 from dali99/libaom-tunes
-Date: Thu, 23 Jun 2022 08:10:55 +0000
-Message-ID: <178690.patch.ce660322e320@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] f2fs-tools: 1.14.0 -> 1.15.0
+Date: Thu, 23 Jun 2022 08:10:56 +0000
+Message-ID: <178690.patch.6920e6d3474e@nixpkgs.nixlore.dev>
 In-Reply-To: <178690@nixpkgs.nixlore.dev>
 References: <178690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178690/commits/ce660322e3207c983f45908f443fbbfb040c42dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178690/commits/6920e6d3474e5751f8929f495d43d9a0800dca64
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ce660322e3207c983f45908f443fbbfb040c42dc is a merge and has no patch of its own.]
+---
+ pkgs/tools/filesystems/f2fs-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/f2fs-tools/default.nix b/pkgs/tools/filesystems/f2fs-tools/default.nix
+index df4d2e44e51b..f7de571dc099 100644
+--- a/pkgs/tools/filesystems/f2fs-tools/default.nix
++++ b/pkgs/tools/filesystems/f2fs-tools/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "f2fs-tools";
+-  version = "1.14.0";
++  version = "1.15.0";
+ 
+   src = fetchgit {
+     url = "https://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools.git";
+     rev = "refs/tags/v${version}";
+-    sha256 = "06ss05n87i1c3149qb3n7j1qp2scv3g2adx0v6ljkl59ab9b5saj";
++    sha256 = "sha256-RSWvdC6kV0KfyJefK9qyFCWjlezFc7DBOOn+uy7S3Lk=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
