@@ -1,17 +1,15 @@
-From: "cdstealer" <cdstealer@users.noreply.github.com>
+From: "sandikata" <sandikata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: libvirt: openGL does not work with Nvidia GPUs
-Date: Thu, 23 Jun 2022 06:01:17 +0000
-Message-ID: <164436.c1163985416@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jun 2022 06:06:40 +0000
+Message-ID: <164436.c1163989127@nixpkgs.nixlore.dev>
 In-Reply-To: <164436@nixpkgs.nixlore.dev>
 References: <164436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164436#issuecomment-1163985416
-X-GitHub-Login: cdstealer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164436#issuecomment-1163989127
+X-GitHub-Login: sandikata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hello, and have you got it to work with virtio-gpu ?
-> 
-I haven't.  I'll need to build with virtio support.  I'll give it a try and reply back.
+Try it, but Nvidia do not support it at all. Virtio works over mesa (i've read some persons were succeeded with nvidia + virtio-gpu) but no one of their solutions works at all. Cannot say if they're fake or not.
