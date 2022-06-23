@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Running a docker image built with nix gives "exec user process caused: no such file or directory"
-Date: Mon, 02 May 2022 07:24:33 +0000
-Message-ID: <99760.c1114571487@nixpkgs.nixlore.dev>
-In-Reply-To: <99760@nixpkgs.nixlore.dev>
-References: <99760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode.fhs: add buildFHSUserEnv wrapped version
+Date: Thu, 23 Jun 2022 04:21:24 +0000
+Message-ID: <99968.c1163911164@nixpkgs.nixlore.dev>
+In-Reply-To: <99968@nixpkgs.nixlore.dev>
+References: <99968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99760#issuecomment-1114571487
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99968#issuecomment-1163911164
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+If I install `vscode-fhsWithPackages` into my nix-env user profile, does that mean I can install extensions directly from the vscode IDE and not use nix to install extensions? That is, are extensions mutable?
