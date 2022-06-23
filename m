@@ -1,30 +1,28 @@
 From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tidal-hifi: init at 4.0.0
-Date: Thu, 23 Jun 2022 16:49:20 +0000
-Message-ID: <178758.rc905254820@nixpkgs.nixlore.dev>
-In-Reply-To: <178758.patch.269f5c7ea050@nixpkgs.nixlore.dev>
-References: <178758@nixpkgs.nixlore.dev> <178758.patch.269f5c7ea050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trino-cli: init at 387
+Date: Thu, 23 Jun 2022 16:53:54 +0000
+Message-ID: <178753.rc905258538@nixpkgs.nixlore.dev>
+In-Reply-To: <178753.patch.f66f16c103d7@nixpkgs.nixlore.dev>
+References: <178753@nixpkgs.nixlore.dev> <178753.patch.f66f16c103d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178758#discussion_r905254820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178753#discussion_r905258538
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/tidal-hifi/default.nix b/pkgs/applications/audio/tidal-hifi/default.nix
-> @@ -0,0 +1,90 @@
+> diff --git a/pkgs/development/tools/database/trino-cli/default.nix b/pkgs/development/tools/database/trino-cli/default.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> +    cp -R "usr/share" "$out/share"
-> +    chmod -R g-w "$out"
+> +        "The Trino CLI provides a terminal-based, interactive shell for running queries";
+> +      homepage = "https://github.com/trinodb/trino";
+> +      license = licenses.asl20;
+> +      maintainers = [ maintainers.regadas ];
+> +    };
 > +
-> +    runHook postInstall
-> +  '';
-> +
-> +  postFixup = ''
-> +    makeWrapper $out/opt/tidal-hifi/${pname} $out/bin/${pname} \
+> +  };
+> +in this
 
 ```suggestion
-    makeWrapper $out/opt/tidal-hifi/tidal-hifi $out/bin/tidal-hifi \
 ```
-Substituting pname here only makes the code harder to read and less accessible
