@@ -1,17 +1,20 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Make escapeSystemdPath implement the correct systemd escaping algorithm
-Date: Thu, 23 Jun 2022 20:53:17 +0000
-Message-ID: <177273.c1164863060@nixpkgs.nixlore.dev>
-In-Reply-To: <177273@nixpkgs.nixlore.dev>
-References: <177273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pyqt6: init at 6.3.1
+Date: Thu, 23 Jun 2022 23:07:18 +0000
+Message-ID: <177530.c1164996466@nixpkgs.nixlore.dev>
+In-Reply-To: <177530@nixpkgs.nixlore.dev>
+References: <177530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177273#issuecomment-1164863060
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177530#issuecomment-1164996466
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mindavi We don't seem to have any testing infrastructure for `nixos/lib` So I've only added tests for the new string functions (and only positive ones at that)
-
-I feel like the `escapeSystemdPath` is complicated enough to warrant some testing but I'm not sure if this PR is the right place to add tests to `nixos/lib`
+So your patch is very similar to what I tried yesterday. Both result in the same error:
+```
+python3.9-PyQt6-WebEngine>       if module is None:
+python3.9-PyQt6-WebEngine>   UnboundLocalError: local variable 'module' referenced before assignment
+python3.9-PyQt6-WebEngine>   error: subprocess-exited-with-error
+``
