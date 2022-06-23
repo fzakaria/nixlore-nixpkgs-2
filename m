@@ -1,48 +1,21 @@
-From: "talyz" <kim.lindberger@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomachine-client: 7.9.2 -> 7.10.1
-Date: Thu, 23 Jun 2022 09:36:59 +0000
-Message-ID: <178703.patch.9e57dde15b86@nixpkgs.nixlore.dev>
-In-Reply-To: <178703@nixpkgs.nixlore.dev>
-References: <178703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pymazda: 0.3.3 -> 0.3.4
+Date: Thu, 23 Jun 2022 09:37:18 +0000
+Message-ID: <178702.c1164181876@nixpkgs.nixlore.dev>
+In-Reply-To: <178702@nixpkgs.nixlore.dev>
+References: <178702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178703/commits/9e57dde15b86a9dd3069f9a90fd7be96b5352876
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178702#issuecomment-1164181876
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/nomachine-client/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 178702` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/admin/nomachine-client/default.nix b/pkgs/tools/admin/nomachine-client/default.nix
-index 7e8ff1d08757..d0ed40c7d059 100644
---- a/pkgs/tools/admin/nomachine-client/default.nix
-+++ b/pkgs/tools/admin/nomachine-client/default.nix
-@@ -1,8 +1,8 @@
- { lib, stdenv, file, fetchurl, makeWrapper,
-   autoPatchelfHook, jsoncpp, libpulseaudio }:
- let
--  versionMajor = "7.9";
--  versionMinor = "2";
-+  versionMajor = "7.10";
-+  versionMinor = "1";
-   versionBuild_x86_64 = "1";
-   versionBuild_i686 = "1";
- in
-@@ -14,12 +14,12 @@ in
-       if stdenv.hostPlatform.system == "x86_64-linux" then
-         fetchurl {
-           url = "https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_x86_64}_x86_64.tar.gz";
--          sha256 = "sha256-Gsi0Hj6cfpxzr0zbWfsq0ZJvCPATQn9YvHbx0Cziia4=";
-+          sha256 = "sha256-alClFaNbQ76r8LukbygesWWXA5rx6VEzxK+bY5tOfO0=";
-         }
-       else if stdenv.hostPlatform.system == "i686-linux" then
-         fetchurl {
-           url = "https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_i686}_i686.tar.gz";
--          sha256 = "sha256-zmXOLzFePAD+oH00bAkNsEFviQwkjjqC/gAv87E1qX4=";
-+          sha256 = "sha256-UDvrjb/2rXvSvpiA+UwiVi4YyXhFLNiEtrszqjAPGXc=";
-         }
-       else
-         throw "NoMachine client is not supported on ${stdenv.hostPlatform.system}";
+  3 packages built:
+
+- home-assistant-component-tests.mazda
+- python310Packages.pymazda
+- python39Packages.pymazda
