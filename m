@@ -1,17 +1,23 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepwave: init at 0.0.11
-Date: Thu, 23 Jun 2022 05:03:13 +0000
-Message-ID: <178145.c1163931872@nixpkgs.nixlore.dev>
-In-Reply-To: <178145@nixpkgs.nixlore.dev>
-References: <178145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texinfo: fix build references when cross-compiling
+Date: Thu, 23 Jun 2022 06:39:50 +0000
+Message-ID: <178352.rc904634269@nixpkgs.nixlore.dev>
+In-Reply-To: <178352.patch.350e8ad0e4fc@nixpkgs.nixlore.dev>
+References: <178352@nixpkgs.nixlore.dev> <178352.patch.350e8ad0e4fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178145#issuecomment-1163931872
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178352#discussion_r904634269
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building the C++ extension seems to fail on ofborg: https://logs.nix.ci/?key=nixos/nixpkgs.178145&attempt_id=9d749544-a827-427f-bfdf-495772d59ddc
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -23224,7 +23224,7 @@ with pkgs;
+>  
+>      # latest 6.8 mysteriously fails to parse '@headings single':
+>      #   https://lists.gnu.org/archive/html/bug-texinfo/2021-09/msg00011.html
+> -    texinfo = texinfo6_7;
+> +    texinfo = buildPackages.texinfo6_7;
 
-Also, I think it makes sense to restrict the supported platforms for this package (to x86_64-linux maybe)?
+I wonder why this is needed. `gpm` seems to put `texinfo` into `nativeBuildInputs`. I would expect it to be enough.
