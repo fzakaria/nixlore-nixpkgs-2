@@ -1,45 +1,39 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "nalves599" <nalves599@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] emscripten: 3.1.10 -> 3.1.14
-Date: Thu, 23 Jun 2022 14:38:28 +0000
-Message-ID: <178620.c1164492657@nixpkgs.nixlore.dev>
-In-Reply-To: <178620@nixpkgs.nixlore.dev>
-References: <178620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.emmet-ls: init at 0.3.0
+Date: Thu, 23 Jun 2022 14:39:14 +0000
+Message-ID: <178737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178620#issuecomment-1164492657
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178737
+X-GitHub-Login: nalves599
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On x86_darwin, `binaryen` fails with:
-```
-clang-11: warning: argument unused during compilation: '-L/private/tmp/nix-build-binaryen-109.drv-0/source/build/lib' [-Wunused-command-line-argument]
-/private/tmp/nix-build-binaryen-109.drv-0/source/test/example/c-api-relooper-unreachable-if.cpp:4:10: fatal error: 'cassert' file not found
-#include <cassert>
-         ^~~~~~~~~
-1 error generated.
-Traceback (most recent call last):
-  File "/private/tmp/nix-build-binaryen-109.drv-0/source/build/../check.py", line 416, in <module>
-    sys.exit(main())
-  File "/private/tmp/nix-build-binaryen-109.drv-0/source/build/../check.py", line 399, in main
-    TEST_SUITES[test]()
-  File "/private/tmp/nix-build-binaryen-109.drv-0/source/build/../check.py", line 301, in run_example_tests
-    subprocess.check_call(extra)
-  File "/nix/store/s3xwz0p7ng23dn2ixhksrdgs3gmq8fbg-python3-3.10.4/lib/python3.10/subprocess.py", line 369, in check_call
-    raise CalledProcessError(retcode, cmd)
-subprocess.CalledProcessError: Command '['clang', '/private/tmp/nix-build-binaryen-109.drv-0/source/test/example/c-api-relooper-unreachable-if.cpp', '-c', '-o', 'example.o', '-I/private/tmp/nix-build-binaryen-109.drv-0/source/src', '-g', '-L/private/tmp/nix-build-binaryen-109.drv-0/source/build/lib', '-pthread', '-std=c++17']' returned non-zero exit status 1.
-error: builder for '/nix/store/b8lb75mmf4vxdrk8718bxpvy10x84wna-binaryen-109.drv' failed with exit code 1;
-       last 10 log lines:
-       > Traceback (most recent call last):
-       >   File "/private/tmp/nix-build-binaryen-109.drv-0/source/build/../check.py", line 416, in <module>
-       >     sys.exit(main())
-       >   File "/private/tmp/nix-build-binaryen-109.drv-0/source/build/../check.py", line 399, in main
-       >     TEST_SUITES[test]()
-       >   File "/private/tmp/nix-build-binaryen-109.drv-0/source/build/../check.py", line 301, in run_example_tests
-       >     subprocess.check_call(extra)
-       >   File "/nix/store/s3xwz0p7ng23dn2ixhksrdgs3gmq8fbg-python3-3.10.4/lib/python3.10/subprocess.py", line 369, in check_call
-       >     raise CalledProcessError(retcode, cmd)
-       > subprocess.CalledProcessError: Command '['clang', '/private/tmp/nix-build-binaryen-109.drv-0/source/test/example/c-api-relooper-unreachable-if.cpp', '-c', '-o', 'example.o', '-I/private/tmp/nix-build-binaryen-109.drv-0/source/src', '-g', '-L/private/tmp/nix-build-binaryen-109.drv-0/source/build/lib', '-pthread', '-std=c++17']' returned non-zero exit status 1.
-       For full logs, run 'nix log /nix/store/b8lb75mmf4vxdrk8718bxpvy10x84wna-binaryen-109.drv'.
-```
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178737
+base-commit: af2cdca23b15199ce70c7cc285226eb87b337278
