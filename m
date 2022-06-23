@@ -1,23 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tidal-hifi: init at 4.0.0
-Date: Thu, 23 Jun 2022 17:40:12 +0000
-Message-ID: <178758.rc905298941@nixpkgs.nixlore.dev>
-In-Reply-To: <178758.rc905263212@nixpkgs.nixlore.dev>
-References: <178758@nixpkgs.nixlore.dev> <178758.rc905263212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix isabelle on darwin
+Date: Thu, 23 Jun 2022 17:40:19 +0000
+Message-ID: <178731.merged.1656006019@nixpkgs.nixlore.dev>
+In-Reply-To: <178731@nixpkgs.nixlore.dev>
+References: <178731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178758#discussion_r905298941
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178731
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/tidal-hifi/default.nix b/pkgs/applications/audio/tidal-hifi/default.nix
-> @@ -0,0 +1,90 @@
-> +{ stdenv, lib, fetchurl, autoPatchelfHook, dpkg, makeWrapper, alsa-lib, atk
-> +, at-spi2-atk, at-spi2-core, cairo, cups, dbus, expat, ffmpeg, fontconfig
-> +, freetype, gtk3, libdbusmenu, libuuid, libnotify, libsecret, libdrm, mesa, nss
-> +, libxkbcommon, libpulseaudio, gdk-pixbuf, glib, systemd, pango
-> +, libappindicator-gtk3, xorg, xdg-utils }:
-
-I believe that nixpkgs-fmt would do a better job with the formatting practices in nixpkgs
+Merged into master as e9e3a5af330530d2cc5f35a0ebbcd24d73685e26.
