@@ -1,42 +1,77 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/53] treewide: start cleaning up maintainer-list
-Date: Thu, 23 Jun 2022 00:43:37 +0000
-Message-ID: <178656@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/53] maintainers/fix-maintainers.pl: init
+Date: Thu, 23 Jun 2022 00:43:38 +0000
+Message-ID: <178656.patch.b22ac820c509@nixpkgs.nixlore.dev>
+In-Reply-To: <178656@nixpkgs.nixlore.dev>
+References: <178656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178656/commits/b22ac820c5092d0ec81d7a1f83aa96f943cbc479
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-This does a few things:
-1. It fixes the github handles and adds a script to do so again
-2. It adds github handles and ids to some maintainers that didn't have them for whatever reason
-3. It removes a bunch of maintainers, that don't seem to have a github account and don't appear to be active anymore
-
-###### Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178656
-base-commit: 8a8a0ad0aa31e09d129025be7b69525fbd7307b1
+ maintainers/scripts/fix-maintainers.pl | 52 ++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100755 maintainers/scripts/fix-maintainers.pl
+
+diff --git a/maintainers/scripts/fix-maintainers.pl b/maintainers/scripts/fix-maintainers.pl
+new file mode 100755
+index 000000000000..81f6450c5faf
+--- /dev/null
++++ b/maintainers/scripts/fix-maintainers.pl
+@@ -0,0 +1,52 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i perl -p perl -p perlPackages.LWP -p perlPackages.LWPProtocolHttps -p perlPackages.LWPUserAgent -p perlPackages.JSON -p perlPackages.PathTiny
++use LWP::UserAgent;
++use JSON;
++use Path::Tiny;
++use strict;
++use warnings;
++
++my $maintainers_list_nix = "../maintainer-list.nix";
++my $maintainers_json = from_json(`nix-instantiate --json --eval --expr 'builtins.fromJSON (builtins.toJSON (import $maintainers_list_nix))'`);
++
++STDOUT->autoflush(1);
++
++my $ua = LWP::UserAgent->new();
++
++keys %$maintainers_json; # reset the internal iterator so a prior each() doesn't affect the loop
++while(my($k, $v) = each %$maintainers_json) {
++    my $current_user = %$v{'github'};
++    if (!defined $current_user) {
++        print "$k has no github handle\n";
++        next;
++    }
++    my $github_id = %$v{'githubId'};
++    if (!defined $github_id) {
++        print "$k has no githubId\n";
++        next;
++    }
++    my $url = 'https://api.github.com/user/' . $github_id;
++    my $resp = $ua->get(
++        $url,
++        "Authorization" => "Token $ENV{GH_TOKEN}"
++    );
++
++    if ($resp->header("X-RateLimit-Remaining") == 0) {
++        my $ratelimit_reset = $resp->header("X-RateLimit-Reset");
++        print "Request limit exceeded, waiting until " . scalar localtime $ratelimit_reset . "\n";
++        sleep($ratelimit_reset - time() + 5);
++    }
++    if ($resp->code != 200) {
++        print $current_user . " likely deleted their github account\n";
++        next;
++    }
++    my $resp_json = from_json($resp->content);
++    my $api_user = %$resp_json{"login"};
++    if ($current_user ne $api_user) {
++        print $current_user . " is now known on github as " . $api_user . ". Editing maintainer-list.nix…\n";
++        my $file = path($maintainers_list_nix);
++        my $data = $file->slurp_utf8;
++        $data =~ s/github = "$current_user";$/github = "$api_user";/m;
++        $file->spew_utf8($data);
++    }
++}
