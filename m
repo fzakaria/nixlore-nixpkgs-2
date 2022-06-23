@@ -1,15 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] nbd: 3.21 -> 3.24
-Date: Wed, 22 Jun 2022 16:41:05 +0000
-Message-ID: <174243.merged.1655916065@nixpkgs.nixlore.dev>
-In-Reply-To: <174243@nixpkgs.nixlore.dev>
-References: <174243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duplicity: S3 backups fail with "boto" not being found.
+Date: Thu, 23 Jun 2022 01:05:20 +0000
+Message-ID: <174247.c1163813556@nixpkgs.nixlore.dev>
+In-Reply-To: <174247@nixpkgs.nixlore.dev>
+References: <174247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174243
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174247#issuecomment-1163813556
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 6e7b3c83383b3d47727624a2d3f780b96519a3c8.
+Boto2 is [EOL](https://github.com/boto/boto/#deprecation-notice) and currently broken:
+
+> error: boto-2.49.0 not supported for interpreter python3.10
