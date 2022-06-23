@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.ansible-doctor: 1.4.0 -> 1.4.1
-Date: Thu, 23 Jun 2022 12:04:34 +0000
-Message-ID: <178722.patch.4368ad3abe7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.ansible-later: 2.0.14 -> 2.0.16
+Date: Thu, 23 Jun 2022 12:04:35 +0000
+Message-ID: <178722.patch.bdcd09d88c9a@nixpkgs.nixlore.dev>
 In-Reply-To: <178722@nixpkgs.nixlore.dev>
 References: <178722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178722/commits/4368ad3abe7fc7c60a1fb0592c0642a6b6188be8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178722/commits/bdcd09d88c9a0283489b109236db737c3220b34a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ansible-doctor/default.nix | 4 ++--
+ pkgs/development/python-modules/ansible-later/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansible-doctor/default.nix b/pkgs/development/python-modules/ansible-doctor/default.nix
-index b70521d3d79c..428ed25f2040 100644
---- a/pkgs/development/python-modules/ansible-doctor/default.nix
-+++ b/pkgs/development/python-modules/ansible-doctor/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/ansible-later/default.nix b/pkgs/development/python-modules/ansible-later/default.nix
+index 5e7f717634a2..757289391ae9 100644
+--- a/pkgs/development/python-modules/ansible-later/default.nix
++++ b/pkgs/development/python-modules/ansible-later/default.nix
+@@ -21,7 +21,7 @@
  
  buildPythonPackage rec {
-   pname = "ansible-doctor";
--  version = "1.4.0";
-+  version = "1.4.1";
+   pname = "ansible-later";
+-  version = "2.0.14";
++  version = "2.0.16";
    format = "pyproject";
  
-   disabled = pythonOlder "3.7";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.8";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
      owner = "thegeeklab";
-     repo = "ansible-doctor";
-     rev = "v${version}";
--    hash = "sha256-onRur31Sa95nsXUYFJdAHySm4nIXqP01nT70IFPwLCo=";
-+    hash = "sha256-kfBEV3PXU+C7FD9xiBMvdamb3b2KXp+Qi23/xUnoXHM=";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-iY+5p6LNrlCTGi61cm2DJdyt8SmAwYqKmXNXescjAVQ=";
++    hash = "sha256-AlLy8rqqNrJtoI01OHq8W1Oi8iN8RiBdtq2sZ7zlTyM=";
    };
  
    nativeBuildInputs = [
