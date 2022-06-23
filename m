@@ -1,35 +1,15 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libzip: Fix static build
-Date: Thu, 23 Jun 2022 15:45:35 +0000
-Message-ID: <178755.patch.b97f46c807a4@nixpkgs.nixlore.dev>
-In-Reply-To: <178755@nixpkgs.nixlore.dev>
-References: <178755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: 0.61.2 -> 0.62.2
+Date: Thu, 23 Jun 2022 15:59:50 +0000
+Message-ID: <178748.c1164595274@nixpkgs.nixlore.dev>
+In-Reply-To: <178748@nixpkgs.nixlore.dev>
+References: <178748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178755/commits/b97f46c807a4fafab450be0384a866ccf243fe35
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178748#issuecomment-1164595274
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't build the regression tests because they don't build with
-pkgsStatic and are not executed anyway.
----
- pkgs/development/libraries/libzip/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/libraries/libzip/default.nix b/pkgs/development/libraries/libzip/default.nix
-index 3620943d6c53..f794868baf0d 100644
---- a/pkgs/development/libraries/libzip/default.nix
-+++ b/pkgs/development/libraries/libzip/default.nix
-@@ -32,6 +32,10 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals withOpenssl [ openssl ]
-     ++ lib.optionals withZstd [ zstd ];
- 
-+  # Don't build the regression tests because they don't build with
-+  # pkgsStatic and are not executed anyway.
-+  cmakeFlags = [ "-DBUILD_REGRESS=0" ];
-+
-   preCheck = ''
-     # regress/runtest is a generated file
-     patchShebangs regress
+This would need to go into staging and we already have https://github.com/NixOS/nixpkgs/pull/171069.
