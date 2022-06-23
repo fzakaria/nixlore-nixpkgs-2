@@ -1,35 +1,41 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "duplicity: S3 backups fail with "boto" not being found."
-Date: Thu, 23 Jun 2022 01:07:52 +0000
-Message-ID: <178658.patch.ab7a6a51e09f@nixpkgs.nixlore.dev>
-In-Reply-To: <178658@nixpkgs.nixlore.dev>
-References: <178658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radare2: 5.6.8 -> 5.7.2
+Date: Thu, 23 Jun 2022 01:22:51 +0000
+Message-ID: <178659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178658/commits/ab7a6a51e09fde777ac8ee1ec4576eda2a6dde17
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178659
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Boto2 is EOL and broken with recent Python versions:
+https://github.com/radareorg/radare2/releases/tag/5.7.2
 
-https://github.com/boto/boto/#deprecation-notice
+###### Description of changes
 
-This reverts commit ad13d56c999ba3d3b8c796b756b1c8b6127d1e85.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/backup/duplicity/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/tools/backup/duplicity/default.nix b/pkgs/tools/backup/duplicity/default.nix
-index 95e29686f24e..46f841c8f5b3 100644
---- a/pkgs/tools/backup/duplicity/default.nix
-+++ b/pkgs/tools/backup/duplicity/default.nix
-@@ -70,7 +70,6 @@ pythonPackages.buildPythonApplication rec {
- 
-   pythonPath = with pythonPackages; [
-     b2sdk
--    boto
-     boto3
-     cffi
-     cryptography
+GitHub: https://github.com/NixOS/nixpkgs/pull/178659
+base-commit: f1dd761ae8e02f8182832a73bee1c9d508c308bd
