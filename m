@@ -1,107 +1,77 @@
-From: "Florian Franzen" <Florian.Franzen@gmail.com>
+From: "Christoph Honal" <christoph.honal@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] segger-jlink: init at 7.66
-Date: Thu, 23 Jun 2022 02:09:16 +0000
-Message-ID: <178667.patch.c8db82b89cdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nrf-command-line-tools: init at 10.16.0
+Date: Thu, 23 Jun 2022 02:09:17 +0000
+Message-ID: <178667.patch.2c7830806174@nixpkgs.nixlore.dev>
 In-Reply-To: <178667@nixpkgs.nixlore.dev>
 References: <178667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178667/commits/c8db82b89cdfcd58baec571717b60c58e49bba6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178667/commits/2c7830806174a433e166796c1a89a87fb4d9acf2
 X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Brandon Black <freedom@reardencode.com>
-
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- .../tools/misc/segger-jlink/default.nix       | 120 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 +
- 2 files changed, 122 insertions(+)
- create mode 100755 pkgs/development/tools/misc/segger-jlink/default.nix
+ .../misc/nrf-command-line-tools/default.nix   | 72 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 74 insertions(+)
+ create mode 100755 pkgs/development/tools/misc/nrf-command-line-tools/default.nix
 
-diff --git a/pkgs/development/tools/misc/segger-jlink/default.nix b/pkgs/development/tools/misc/segger-jlink/default.nix
+diff --git a/pkgs/development/tools/misc/nrf-command-line-tools/default.nix b/pkgs/development/tools/misc/nrf-command-line-tools/default.nix
 new file mode 100755
-index 000000000000..15ddbbc88098
+index 000000000000..fec7caacce3a
 --- /dev/null
-+++ b/pkgs/development/tools/misc/segger-jlink/default.nix
-@@ -0,0 +1,120 @@
++++ b/pkgs/development/tools/misc/nrf-command-line-tools/default.nix
+@@ -0,0 +1,72 @@
 +{ lib
 +, stdenv
 +, fetchurl
 +, autoPatchelfHook
-+, qt4
 +, udev
-+, config
-+, acceptLicense ? config.segger-jlink.acceptLicense or false
++, libusb1
++, segger-jlink
 +}:
 +
 +let
 +  supported = {
 +    x86_64-linux = {
-+      name = "x86_64";
-+      sha256 = "90aa7e4f5eae6e60fd41978111b3ff124ba0269562d0d0ec3110d3cb4bb51fe2";
++      name = "linux-amd64";
++      sha256 = "0e036afa51c83de7824ef75d34e165ed55efc486697b8ff105639644bce988e5";
 +    };
 +    i686-linux = {
-+      name = "i386";
-+      sha256 = "18aea42cd17591cada78af7cba0f94a9d851e9d29995b6c8e1e7033d0af35d1c";
++      name = "linux-i386";
++      sha256 = "ba208559ae1195a0d4342374a0eb79697d31d6b848d180ac906494f17f56623b";
 +    };
 +    aarch64-linux = {
-+      name = "arm64";
-+      sha256 = "db410c1df80748827b4e25ff3abceee29e28305a0a7e30e4e39bb5c7e32f1aa2";
++      name = "linux-arm64";
++      sha256 = "cffa4b8becdb5545705fd138422c648d809b520b7bc6c77b8b50aa1f79ebe845";
 +    };
 +    armv7l-linux = {
-+      name = "arm";
-+      sha256 = "abcdaf44aeb2ad4e769709ec4fe971e259b23d297a98f58199c7bdf26db82e84";
++      name = "linux-armhf";
++      sha256 = "c58d330152ae1ef588a5ee1d93777e18b341d4f6a2754642b0ddd41821050a3a";
 +    };
 +  };
 +
 +  platform = supported.${stdenv.system} or (throw "unsupported platform ${stdenv.system}");
 +
-+  version = "766";
++  version = "10.16.0";
 +
-+  url = "https://www.segger.com/downloads/jlink/JLink_Linux_V${version}_${platform.name}.tgz";
++  url = "https://nsscprodmedia.blob.core.windows.net/prod/software-and-other-downloads/desktop-software/nrf-command-line-tools/sw/versions-${lib.versions.major version}-x-x/${lib.versions.major version}-${lib.versions.minor version}-${lib.versions.patch version}/nrf-command-line-tools-${lib.versions.major version}.${lib.versions.minor version}.${lib.versions.patch version}_${platform.name}.tar.gz";
 +
 +in stdenv.mkDerivation {
-+  pname = "segger-jlink";
++  pname = "nrf-command-line-tools";
 +  inherit version;
 +
-+  src =
-+    assert !acceptLicense -> throw ''
-+      Use of the "SEGGER JLink Software and Documentation pack" requires the
-+      acceptance of the following licenses:
++  src = fetchurl {
++    inherit url;
++    inherit (platform) sha256;
++  };
 +
-+        - SEGGER Downloads Terms of Use [1]
-+        - SEGGER Software Licensing [2]
-+
-+      You can express acceptance by setting acceptLicense to true in your
-+      configuration. Note that this is not a free license so it requires allowing
-+      unfree licenses as well.
-+
-+      configuration.nix:
-+        nixpkgs.config.allowUnfree = true;
-+        nixpkgs.config.segger-jlink.acceptLicense = true;
-+
-+      config.nix:
-+        allowUnfree = true;
-+        segger-jlink.acceptLicense = true;
-+
-+      [1]: ${url}
-+      [2]: https://www.segger.com/purchase/licensing/
-+    '';
-+      fetchurl {
-+        inherit url;
-+        inherit (platform) sha256;
-+        curlOpts = "--data accept_license_agreement=accepted";
-+      };
-+
-+  # Currently blocked by patchelf bug
-+  # https://github.com/NixOS/patchelf/pull/275
-+  #runtimeDependencies = [ udev ];
++  runtimeDependencies = [ segger-jlink ];
 +
 +  nativeBuildInputs = [ autoPatchelfHook ];
-+  buildInputs = [ qt4 udev ];
++  buildInputs = [ udev libusb1 ];
 +
 +  dontConfigure = true;
 +  dontBuild = true;
@@ -109,54 +79,33 @@ index 000000000000..15ddbbc88098
 +  installPhase = ''
 +    runHook preInstall
 +
-+    # Install binaries
-+    mkdir -p $out/bin
-+    mv J* $out/bin
++    rm -rf ./python
++    mkdir -p $out
++    cp -r * $out
 +
-+    # Install libraries
-+    mkdir -p $out/lib
-+    mv libjlinkarm.so* $out/lib
-+    # This library is opened via dlopen at runtime
-+    for libr in $out/lib/*; do
-+      ln -s $libr $out/bin
-+    done
-+
-+    # Install docs and examples
-+    mkdir -p $out/share/docs
-+    mv Doc/* $out/share/docs
-+    mkdir -p $out/share/examples
-+    mv Samples/* $out/share/examples
-+
-+    # Install udev rule
-+    mkdir -p $out/lib/udev/rules.d
-+    mv 99-jlink.rules $out/lib/udev/rules.d/
++    chmod +x $out/lib/*
 +
 +    runHook postInstall
 +  '';
 +
-+  preFixup = ''
-+    # Workaround to setting runtime dependecy
-+    patchelf --add-needed libudev.so.1 $out/lib/libjlinkarm.so
-+  '';
-+
 +  meta = with lib; {
-+    description = "J-Link Software and Documentation pack";
-+    homepage = "https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack";
++    description = "Nordic Semiconductor nRF Command Line Tools";
++    homepage = "https://www.nordicsemi.com/Products/Development-tools/nRF-Command-Line-Tools";
 +    license = licenses.unfree;
 +    platforms = attrNames supported;
-+    maintainers = with maintainers; [ FlorianFranzen stargate01 ];
++    maintainers = with maintainers; [ stargate01 ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 563b9c4a3dca..15d654fc7b19 100644
+index 15d654fc7b19..1be53fc8465a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16357,6 +16357,8 @@ with pkgs;
+@@ -16114,6 +16114,8 @@ with pkgs;
+     sdk = true;
+   };
  
-   scss-lint = callPackage ../development/tools/scss-lint { };
- 
-+  segger-jlink = callPackage ../development/tools/misc/segger-jlink { };
++  nrf-command-line-tools = callPackage ../development/tools/misc/nrf-command-line-tools { };
 +
-   segger-ozone = callPackage ../development/tools/misc/segger-ozone { };
+   nrf5-sdk = callPackage ../development/libraries/nrf5-sdk { };
  
-   selene = callPackage ../development/tools/selene {
+   nrfutil = callPackage ../development/tools/misc/nrfutil { };
