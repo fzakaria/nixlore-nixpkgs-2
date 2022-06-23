@@ -1,12 +1,12 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/53] maintainers: remove miltador
-Date: Thu, 23 Jun 2022 00:44:26 +0000
-Message-ID: <178656.patch.d26d95d39a99@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/53] maintainers: remove Esteth
+Date: Thu, 23 Jun 2022 00:44:27 +0000
+Message-ID: <178656.patch.1bce27ea1a12@nixpkgs.nixlore.dev>
 In-Reply-To: <178656@nixpkgs.nixlore.dev>
 References: <178656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178656/commits/d26d95d39a995798d1cf20c71b7af1a25e0a8b66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178656/commits/1bce27ea1a12303862d04e87c5c039d4e40cd6e8
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,44 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 no github account linked
 ---
- maintainers/maintainer-list.nix                 | 4 ----
- pkgs/applications/editors/jetbrains/default.nix | 4 ++--
- 2 files changed, 2 insertions(+), 6 deletions(-)
+ maintainers/maintainer-list.nix                    | 4 ----
+ pkgs/development/libraries/vo-amrwbenc/default.nix | 2 +-
+ 2 files changed, 1 insertion(+), 5 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 57af461f274d..2c72fee817ab 100644
+index 2c72fee817ab..2bd3fbe7f531 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -8358,10 +8358,6 @@
-     githubId = 5378535;
-     name = "Milo Gertjejansen";
+@@ -3900,10 +3900,6 @@
+     githubId = 2544204;
+     name = "Erik Skytthe";
    };
--  miltador = {
--    email = "miltador@yandex.ua";
--    name = "Vasiliy Solovey";
+-  Esteth = {
+-    email = "adam.copp@gmail.com";
+-    name = "Adam Copp";
 -  };
-   mimame = {
-     email = "miguel.madrid.mencia@gmail.com";
-     github = "mimame";
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 9f52eca2b358..394c668989a0 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -94,7 +94,7 @@ let
-           The new IDE extends the IntelliJ platform with the coding assistance
-           and tool integrations specific for the Go language
-         '';
--        maintainers = [ maintainers.miltador ];
-+        maintainers = [ ];
-       };
-     }).overrideAttrs (attrs: {
-       postFixup = (attrs.postFixup or "") + lib.optionalString stdenv.isLinux ''
-@@ -206,7 +206,7 @@ let
-           apps, services and libraries, Unity games, ASP.NET and
-           ASP.NET Core web applications.
-         '';
--        maintainers = [ maintainers.miltador ];
-+        maintainers = [ ];
-       };
-     }).overrideAttrs (attrs: {
-       postPatch = lib.optionalString (!stdenv.isDarwin) (attrs.postPatch + ''
+   ethancedwards8 = {
+     email = "ethan@ethancedwards.com";
+     github = "ethancedwards8";
+diff --git a/pkgs/development/libraries/vo-amrwbenc/default.nix b/pkgs/development/libraries/vo-amrwbenc/default.nix
+index 8ad78703d531..e07b8cb7688d 100644
+--- a/pkgs/development/libraries/vo-amrwbenc/default.nix
++++ b/pkgs/development/libraries/vo-amrwbenc/default.nix
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec{
+     homepage = "https://sourceforge.net/projects/opencore-amr/";
+     description = "VisualOn Adaptive Multi Rate Wideband (AMR-WB) encoder";
+     license = lib.licenses.asl20;
+-    maintainers = [ lib.maintainers.Esteth ];
++    maintainers = [ ];
+     platforms = lib.platforms.unix;
+   };
+ }
