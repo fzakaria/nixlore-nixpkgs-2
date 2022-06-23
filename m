@@ -1,56 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python310Packages.cle: 9.2.6 -> 9.2.7
-Date: Thu, 23 Jun 2022 09:44:59 +0000
-Message-ID: <178705.patch.a5aa9785e34d@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python310Packages.angrop: relax angr constraint
+Date: Thu, 23 Jun 2022 09:45:00 +0000
+Message-ID: <178705.patch.93c256b94d00@nixpkgs.nixlore.dev>
 In-Reply-To: <178705@nixpkgs.nixlore.dev>
 References: <178705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178705/commits/a5aa9785e34d41bc0134e3556c4395e5d9db3447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178705/commits/93c256b94d0052fc1257fbac9ed1935cd9b04140
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cle/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/angrop/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
-index 25765fc11d3d..db926aad32b4 100644
---- a/pkgs/development/python-modules/cle/default.nix
-+++ b/pkgs/development/python-modules/cle/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/angrop/default.nix b/pkgs/development/python-modules/angrop/default.nix
+index 63dce4bdbed7..cfd27ae4cbfe 100644
+--- a/pkgs/development/python-modules/angrop/default.nix
++++ b/pkgs/development/python-modules/angrop/default.nix
+@@ -4,6 +4,7 @@
+ , fetchFromGitHub
+ , progressbar
+ , pythonOlder
++, pythonRelaxDepsHook
+ , tqdm
+ }:
  
- let
-   # The binaries are following the argr projects release cycle
--  version = "9.2.6";
-+  version = "9.2.7";
- 
-   # Binary files from https://github.com/angr/binaries (only used for testing and only here)
-   binaries = fetchFromGitHub {
-     owner = "angr";
-     repo = "binaries";
-     rev = "v${version}";
--    sha256 = "1qlrxfj1n34xvwkac6mbcc7zmixxbp34fj7lkf0fvp7zcz1rpla1";
-+    hash = "sha256-LpYi5Ty6OBcW0zokCliMDhujJ7tPPl1XdPs5ad1tv5s=";
+@@ -21,12 +22,20 @@ buildPythonPackage rec {
+     hash = "sha256-qaDAicmYZxLPTl17il61ij01prRv2H4xxe07Xg4KWhI=";
    };
  
- in
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
-     owner = "angr";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-GOrjT5CM+yzboOTgkVriuf1UpNDVhDgGpS8vp4D39W0=";
-+    hash = "sha256-IQLtkS4LNyyEOwInd9A3pHGtj80yXARXcQKA3FonPUE=";
-   };
- 
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++  ];
++
    propagatedBuildInputs = [
-@@ -66,7 +66,6 @@ buildPythonPackage rec {
-     "test_ppc_rel24_relocation"
-     "test_ppc_addr16_ha_relocation"
-     "test_ppc_addr16_lo_relocation"
--    # Binary not found, seems to be missing in the current binaries release
-     "test_plt_full_relro"
-     # Test fails
-     "test_tls_pe_incorrect_tls_data_start"
+     angr
+     progressbar
+     tqdm
+   ];
+ 
++  pythonRelaxDeps = [
++    "angr"
++  ];
++
+   # Tests have additional requirements, e.g., angr binaries
+   # cle is executing the tests with the angr binaries already and is a requirement of angr
+   doCheck = false;
