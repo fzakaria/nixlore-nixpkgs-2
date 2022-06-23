@@ -1,74 +1,90 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/53] maintainers: remove piotr
-Date: Thu, 23 Jun 2022 00:43:53 +0000
-Message-ID: <178656.patch.ff2925fe6be2@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/53] maintainers: remove elyhaka
+Date: Thu, 23 Jun 2022 00:43:54 +0000
+Message-ID: <178656.patch.be1aefac05ef@nixpkgs.nixlore.dev>
 In-Reply-To: <178656@nixpkgs.nixlore.dev>
 References: <178656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178656/commits/ff2925fe6be230f18c0a7176579797ad0ea4f838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178656/commits/be1aefac05ef7d0bda4d69374edf4822ffa78d99
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-has not contributed since nixpkgs migrated to git
+github account deleted
 ---
- maintainers/maintainer-list.nix              | 4 ----
- pkgs/applications/misc/bibletime/default.nix | 2 +-
- pkgs/development/libraries/sword/default.nix | 2 +-
- pkgs/games/crack-attack/default.nix          | 2 +-
- 4 files changed, 3 insertions(+), 7 deletions(-)
+ maintainers/maintainer-list.nix                       | 6 ------
+ pkgs/applications/misc/wofi/default.nix               | 2 +-
+ pkgs/data/themes/pop-gtk/default.nix                  | 2 +-
+ pkgs/development/libraries/libpam-wrapper/default.nix | 2 +-
+ pkgs/tools/security/fprintd/default.nix               | 2 +-
+ 5 files changed, 4 insertions(+), 10 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 15f84eebc572..f6d7fd7304ca 100644
+index f6d7fd7304ca..b87fc7961192 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -10029,10 +10029,6 @@
-       fingerprint = "D03B 218C AE77 1F77 D7F9  20D9 823A 6154 4264 08D3";
-     }];
+@@ -3748,12 +3748,6 @@
+     githubId = 1365692;
+     name = "Will Fancher";
    };
--  piotr = {
--    email = "ppietrasa@gmail.com";
--    name = "Piotr Pietraszkiewicz";
+-  elyhaka = {
+-    email = "elyhaka@protonmail.com";
+-    github = "Elyhaka";
+-    githubId = 57923898;
+-    name = "Elyhaka";
 -  };
-   pjbarnoy = {
-     email = "pjbarnoy@gmail.com";
-     github = "pjbarnoy";
-diff --git a/pkgs/applications/misc/bibletime/default.nix b/pkgs/applications/misc/bibletime/default.nix
-index f55b6ef79143..b08c418e1e08 100644
---- a/pkgs/applications/misc/bibletime/default.nix
-+++ b/pkgs/applications/misc/bibletime/default.nix
-@@ -59,6 +59,6 @@ mkDerivation rec {
-     homepage = "http://www.bibletime.info/";
-     platforms = platforms.linux;
-     license = licenses.gpl2Plus;
--    maintainers = [ maintainers.piotr ];
-+    maintainers = [ ];
+   emmabastas = {
+     email = "emma.bastas@protonmail.com";
+     matrix = "@emmabastas:matrix.org";
+diff --git a/pkgs/applications/misc/wofi/default.nix b/pkgs/applications/misc/wofi/default.nix
+index d8af28093b9e..25cbac7d229b 100644
+--- a/pkgs/applications/misc/wofi/default.nix
++++ b/pkgs/applications/misc/wofi/default.nix
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+     description = "A launcher/menu program for wlroots based wayland compositors such as sway";
+     homepage = "https://hg.sr.ht/~scoopta/wofi";
+     license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ elyhaka ];
++    maintainers = with maintainers; [ ];
+     platforms = with platforms; linux;
    };
  }
-diff --git a/pkgs/development/libraries/sword/default.nix b/pkgs/development/libraries/sword/default.nix
-index 35c1e6e15e29..8871a66fd8c9 100644
---- a/pkgs/development/libraries/sword/default.nix
-+++ b/pkgs/development/libraries/sword/default.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-       texts in around 100 languages.
-     '';
-     license = licenses.gpl2;
--    maintainers = with maintainers; [ piotr AndersonTorres ];
-+    maintainers = with maintainers; [ AndersonTorres ];
-     platforms = platforms.unix;
+diff --git a/pkgs/data/themes/pop-gtk/default.nix b/pkgs/data/themes/pop-gtk/default.nix
+index 022e1dd81b2f..de2b92be05f2 100644
+--- a/pkgs/data/themes/pop-gtk/default.nix
++++ b/pkgs/data/themes/pop-gtk/default.nix
+@@ -60,6 +60,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/pop-os/gtk-theme";
+     license = with licenses; [ gpl3 lgpl21 cc-by-sa-40 ];
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ elyhaka ];
++    maintainers = with maintainers; [ ];
    };
- 
-diff --git a/pkgs/games/crack-attack/default.nix b/pkgs/games/crack-attack/default.nix
-index fb13ce8c1638..69395e1c44aa 100644
---- a/pkgs/games/crack-attack/default.nix
-+++ b/pkgs/games/crack-attack/default.nix
-@@ -31,6 +31,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.nongnu.org/crack-attack/";
-     license = lib.licenses.gpl2;
-     platforms = lib.platforms.linux;
--    maintainers = [ lib.maintainers.piotr ];
+ }
+diff --git a/pkgs/development/libraries/libpam-wrapper/default.nix b/pkgs/development/libraries/libpam-wrapper/default.nix
+index 7d026eb5a091..10d5c98b6687 100644
+--- a/pkgs/development/libraries/libpam-wrapper/default.nix
++++ b/pkgs/development/libraries/libpam-wrapper/default.nix
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+     description = "Wrapper for testing PAM modules";
+     homepage = "https://cwrap.org/pam_wrapper.html";
+     license = licenses.gpl3Plus;
+-    maintainers = [ maintainers.elyhaka ];
 +    maintainers = [ ];
+     platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/tools/security/fprintd/default.nix b/pkgs/tools/security/fprintd/default.nix
+index 501481957543..d3b1836c9400 100644
+--- a/pkgs/tools/security/fprintd/default.nix
++++ b/pkgs/tools/security/fprintd/default.nix
+@@ -96,6 +96,6 @@ stdenv.mkDerivation rec {
+     description = "D-Bus daemon that offers libfprint functionality over the D-Bus interprocess communication bus";
+     license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ abbradar elyhaka ];
++    maintainers = with maintainers; [ abbradar ];
    };
  }
