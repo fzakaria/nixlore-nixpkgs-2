@@ -1,32 +1,39 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] platformio: relax uvicorn
-Date: Thu, 23 Jun 2022 09:25:23 +0000
-Message-ID: <178699.patch.9f6b51688202@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.uvicorn: 0.18.1 -> 0.18.2
+Date: Thu, 23 Jun 2022 09:25:24 +0000
+Message-ID: <178699.patch.7fce8289f3fa@nixpkgs.nixlore.dev>
 In-Reply-To: <178699@nixpkgs.nixlore.dev>
 References: <178699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178699/commits/9f6b516882020e10306d030eb93f46b2b9d1d0e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178699/commits/7fce8289f3fa0f978ef8db117b1a492bd57b422c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/embedded/platformio/core.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/python-modules/uvicorn/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/embedded/platformio/core.nix b/pkgs/development/embedded/platformio/core.nix
-index f44ba4e95b8e..c97d5a83b6c1 100644
---- a/pkgs/development/embedded/platformio/core.nix
-+++ b/pkgs/development/embedded/platformio/core.nix
-@@ -143,8 +143,7 @@ with python.pkgs; buildPythonApplication rec {
-       --subst-var-by SPDX_LICENSE_LIST_DATA '${spdx-license-list-data.json}'
+diff --git a/pkgs/development/python-modules/uvicorn/default.nix b/pkgs/development/python-modules/uvicorn/default.nix
+index 84eb48e0f219..e8b2520393ca 100644
+--- a/pkgs/development/python-modules/uvicorn/default.nix
++++ b/pkgs/development/python-modules/uvicorn/default.nix
+@@ -17,14 +17,14 @@
  
-     substituteInPlace setup.py \
--      --replace "wsproto==1.0.*" "wsproto" \
--      --replace "zeroconf==0.38.*" "zeroconf"
-+      --replace 'uvicorn==%s" % ("0.17.*"' 'uvicorn==%s" % ("0.18.*"'
-   '';
+ buildPythonPackage rec {
+   pname = "uvicorn";
+-  version = "0.18.1";
++  version = "0.18.2";
+   disabled = pythonOlder "3.6";
  
-   meta = with lib; {
+   src = fetchFromGitHub {
+     owner = "encode";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-FvdrwBWlBcALiFFAQlsdf2EyExUqsRDER4a+eyVofN0=";
++    hash = "sha256-nxtDqYh2OmDtoV10CEBGYQrQBf+Xtuf5k9yR6UfCgYc=";
+   };
+ 
+   outputs = [
