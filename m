@@ -1,66 +1,39 @@
-From: "rewine" <1758075541@qq.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] qmarkdowntextedit: unstable-2022-06-30 -> unstable-2022-08-24
-Date: Thu, 23 Jun 2022 14:43:09 +0000
-Message-ID: <178740.patch.568a8c875d8c@nixpkgs.nixlore.dev>
-In-Reply-To: <178740@nixpkgs.nixlore.dev>
-References: <178740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oh: 0.8.0 -> 0.8.1
+Date: Thu, 23 Jun 2022 14:43:24 +0000
+Message-ID: <178742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178740/commits/568a8c875d8ccde539142c5c9500fcc1723a3c36
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178742
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/qmarkdowntextedit/default.nix   | 20 +++----------------
- 1 file changed, 3 insertions(+), 17 deletions(-)
+###### Description of changes
+Update to latest upstream release [0.8.1](https://github.com/michaelmacinnis/oh/releases/tag/v0.8.1).
 
-diff --git a/pkgs/development/libraries/qmarkdowntextedit/default.nix b/pkgs/development/libraries/qmarkdowntextedit/default.nix
-index aa56c105144a..23241502d183 100644
---- a/pkgs/development/libraries/qmarkdowntextedit/default.nix
-+++ b/pkgs/development/libraries/qmarkdowntextedit/default.nix
-@@ -1,20 +1,19 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, fetchpatch
- , qmake
- , wrapQtAppsHook
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "qmarkdowntextedit";
--  version = "unstable-2022-06-30";
-+  version = "unstable-2022-08-24";
- 
-   src = fetchFromGitHub {
-     owner = "pbek";
-     repo = pname;
--    rev = "3e52e20881d262c93b532641127c060267a500fe";
--    sha256 = "sha256-cvePq1X/Tq6ob762qjuYmoa8XNtVOiFTy/nbeXIih0w";
-+    rev = "f7ddc0d520407405b9b132ca239f4a927e3025e6";
-+    sha256 = "sha256-TEb2w48MZ8U1INVvUiS1XohdvnVLBCTba31AwATd/oE=";
-   };
- 
-   nativeBuildInputs = [ qmake wrapQtAppsHook ];
-@@ -25,19 +24,6 @@ stdenv.mkDerivation rec {
-     "LIBDIR=${placeholder "out"}/lib"
-   ];
- 
--  patches = [
--    (fetchpatch {
--      name = "install_trans_by_qmake";
--      url = "https://github.com/pbek/qmarkdowntextedit/commit/3e3992dcdc03a997dbb9b0634368c3feb7af0a17.patch";
--      sha256 = "sha256-6on53YnmUwoAAg48rwT64PCvvLo9ooU2Vlh9bOjvZzw";
--    })
--    (fetchpatch {
--      name = "Generate_pkgconfig_file_by_qmake";
--      url = "https://github.com/pbek/qmarkdowntextedit/commit/025153d3ab565ba071ffe79212d7befae3db2ba1.patch";
--      sha256 = "sha256-FfTmlQl1Hn8edtbaj8Gsu3hBRB4ebah6Z+YDZ0cwVac=";
--    })
--  ];
--
-   meta = with lib; {
-     description = "C++ Qt QPlainTextEdit widget with markdown highlighting and some other goodies";
-     homepage = "https://github.com/pbek/qmarkdowntextedit";
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178742
+base-commit: af2cdca23b15199ce70c7cc285226eb87b337278
