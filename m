@@ -1,15 +1,17 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongosh: init at 1.5.0
-Date: Thu, 23 Jun 2022 15:59:46 +0000
-Message-ID: <161942.c1164595197@nixpkgs.nixlore.dev>
-In-Reply-To: <161942@nixpkgs.nixlore.dev>
-References: <161942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: prepare tests for formatters
+Date: Thu, 23 Jun 2022 18:31:10 +0000
+Message-ID: <161703.c1164738653@nixpkgs.nixlore.dev>
+In-Reply-To: <161703@nixpkgs.nixlore.dev>
+References: <161703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161942#issuecomment-1164595197
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161703#issuecomment-1164738653
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, there is a blocking issue. See https://github.com/NixOS/nixpkgs/issues/132456.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/941
