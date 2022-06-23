@@ -1,21 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "phenax" <phenax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discord: add openasar option
-Date: Thu, 23 Jun 2022 14:08:31 +0000
-Message-ID: <178507.rc905069417@nixpkgs.nixlore.dev>
-In-Reply-To: <178507.rc904200710@nixpkgs.nixlore.dev>
-References: <178507@nixpkgs.nixlore.dev> <178507.rc904200710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bsp-layout: unstable-2021-05-10 -> unstable-2022-06-19
+Date: Thu, 23 Jun 2022 14:13:49 +0000
+Message-ID: <178242.c1164461355@nixpkgs.nixlore.dev>
+In-Reply-To: <178242@nixpkgs.nixlore.dev>
+References: <178242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178507#discussion_r905069417
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178242#issuecomment-1164461355
+X-GitHub-Login: phenax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/discord/openasar.nix b/pkgs/applications/networking/instant-messengers/discord/openasar.nix
-> @@ -0,0 +1,63 @@
-> +{ lib, stdenv, fetchFromGitHub, fetchYarnDeps, nodejs-16_x, yarn, bash, fixup_yarn_lock }:
-> +
-> +stdenv.mkDerivation rec {
-
-`asar` was already there, I should have searched it better...
+@totoroot, could you add me as a maintainer?
