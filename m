@@ -1,22 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.magicgui: 0.3.7 -> 0.5.1
-Date: Thu, 23 Jun 2022 13:20:18 +0000
-Message-ID: <178723.c1164400612@nixpkgs.nixlore.dev>
-In-Reply-To: <178723@nixpkgs.nixlore.dev>
-References: <178723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-21.11] openssl_1_1: 1.1.1o -> 1.1.1p; openssl_3_0: 3.0.3 -> 3.0.4
+Date: Thu, 23 Jun 2022 13:21:14 +0000
+Message-ID: <178634.c1164401655@nixpkgs.nixlore.dev>
+In-Reply-To: <178634@nixpkgs.nixlore.dev>
+References: <178634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178723#issuecomment-1164400612
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178634#issuecomment-1164401655
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-❯ ./results/napari/bin/napari
-...
-  File "/nix/store/h7vdsx59ilyfkjxipzysqv3vm2wx8a64-python3.9-pytomlpp-1.0.6/lib/python3.9/site-packages/pytomlpp/__init__.py", line 5, in <module>
-    from ._impl import DecodeError
-ModuleNotFoundError: No module named 'pytomlpp._imp
-```
-Arghh =\
+so I build systemd with this patch applied. Guess we are good to go then
