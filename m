@@ -1,17 +1,15 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-web: fix jitsi
-Date: Thu, 23 Jun 2022 15:09:20 +0000
-Message-ID: <177648.r1017194492@nixpkgs.nixlore.dev>
-In-Reply-To: <177648@nixpkgs.nixlore.dev>
-References: <177648@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-generate-config` does not set `nixpkgs.system` (purity, flakes)
+Date: Thu, 23 Jun 2022 16:18:20 +0000
+Message-ID: <177664.closed.1656001100@nixpkgs.nixlore.dev>
+In-Reply-To: <177664@nixpkgs.nixlore.dev>
+References: <177664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177648#pullrequestreview-1017194492
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177664
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sumnerevans <sumnerevans@users.noreply.github.com>
+Closed.
