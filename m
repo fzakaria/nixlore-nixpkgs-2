@@ -1,124 +1,159 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] writeClosure: init, replacing writeReferencesToFile
-Date: Thu, 23 Jun 2022 11:43:23 +0000
-Message-ID: <178717.patch.e9fd4389d2cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] tests.trivial-builders.references: test writeClosure
+Date: Thu, 23 Jun 2022 11:43:24 +0000
+Message-ID: <178717.patch.8a8d07bc1538@nixpkgs.nixlore.dev>
 In-Reply-To: <178717@nixpkgs.nixlore.dev>
 References: <178717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178717/commits/e9fd4389d2cc2289150d067623c908870ee556e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178717/commits/8a8d07bc15387c1789e1630e3c65da3258bad382
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace writeReferencesToFile with writeClosure.
+Test writeClosure instead of writeReferencesToFile.
 
-Make writeClosure accept a list of paths instead of a path.
+Add multiple-path test for writeReferenceClosureToFile.
 
-Re-implement with JSON-based exportReferencesGraph interface provided by
-__structuredAttrs = true.
-
-Reword the documentation.
-
-Co-authored-by: Valentin Gagarin <valentin.gagarin@tweag.io>
-Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
-Co-authored-by: Someone Serge <sergei.kozlukov@aalto.fi>
+Rename variables:
+- references -> closures (passthru affected)
+- REFERENCES -> CLOSURES
 ---
- .../trivial-build-helpers.chapter.md          | 10 +++++---
- .../manual/release-notes/rl-2405.section.md   |  2 ++
- .../trivial-builders/default.nix              | 24 +++++++++++--------
- .../writeReferenceClosureToFile-mixed.nix     | 23 ++++++++++++++++++
- pkgs/top-level/stage.nix                      |  3 ++-
- 5 files changed, 48 insertions(+), 14 deletions(-)
- create mode 100644 pkgs/build-support/trivial-builders/test/writeReferenceClosureToFile-mixed.nix
+ .../trivial-builders/test/default.nix         |  3 +++
+ .../test/references/default.nix               | 16 +++++++-----
+ .../test/references/references-test.sh        | 25 ++++++++++++-------
+ .../test/writeClosure-union.nix               | 23 +++++++++++++++++
+ .../writeReferenceClosureToFile-mixed.nix     | 23 -----------------
+ 5 files changed, 52 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/build-support/trivial-builders/test/writeClosure-union.nix
+ delete mode 100644 pkgs/build-support/trivial-builders/test/writeReferenceClosureToFile-mixed.nix
 
-diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
-index 02d0a8682bf7..0880fccadc1e 100644
---- a/doc/build-helpers/trivial-build-helpers.chapter.md
-+++ b/doc/build-helpers/trivial-build-helpers.chapter.md
-@@ -557,14 +557,18 @@ This creates a derivation with a directory structure like the following:
+diff --git a/pkgs/build-support/trivial-builders/test/default.nix b/pkgs/build-support/trivial-builders/test/default.nix
+index 59dbba3f1841..f41372d922bb 100644
+--- a/pkgs/build-support/trivial-builders/test/default.nix
++++ b/pkgs/build-support/trivial-builders/test/default.nix
+@@ -26,6 +26,9 @@ recurseIntoAttrs {
+     then references
+     else {};
+   writeCBin = callPackage ./writeCBin.nix {};
++  writeClosure-union = callPackage ./writeClosure-union.nix {
++    inherit (references) samples;
++  };
+   writeShellApplication = callPackage ./writeShellApplication.nix {};
+   writeScriptBin = callPackage ./writeScriptBin.nix {};
+   writeShellScript = callPackage ./write-shell-script.nix {};
+diff --git a/pkgs/build-support/trivial-builders/test/references/default.nix b/pkgs/build-support/trivial-builders/test/references/default.nix
+index 3e21c905321e..928cc1d9461f 100644
+--- a/pkgs/build-support/trivial-builders/test/references/default.nix
++++ b/pkgs/build-support/trivial-builders/test/references/default.nix
+@@ -12,7 +12,7 @@
+ , cleanSamples ? lib.filterAttrs (n: lib.isStringLike)
+   # Test targets
+ , writeDirectReferencesToFile
+-, writeReferencesToFile
++, writeClosure
+ }:
  
- ## `writeReferencesToFile` {#trivial-builder-writeReferencesToFile}
+ # -------------------------------------------------------------------------- #
+@@ -46,8 +46,9 @@ let
+   samplesToString = attrs:
+     lib.concatMapStringsSep " " (name: "[${name}]=${lib.escapeShellArg "${attrs.${name}}"}") (builtins.attrNames attrs);
  
--Writes the closure of transitive dependencies to a file.
-+Deprecated. Use [`writeClosure`](#trivial-builder-writeClosure) instead.
+-  references = lib.mapAttrs (n: v: writeReferencesToFile v) samples;
++  closures = lib.mapAttrs (n: v: writeClosure [ v ]) samples;
+   directReferences = lib.mapAttrs (n: v: writeDirectReferencesToFile v) samples;
++  collectiveClosure = writeClosure (lib.attrValues samples);
  
--This produces the equivalent of `nix-store -q --requisites`.
-+## `writeClosure` {#trivial-builder-writeClosure}
-+
-+Given a list of [store paths](https://nixos.org/manual/nix/stable/glossary#gloss-store-path) (or string-like expressions coercible to store paths), write their collective [closure](https://nixos.org/manual/nix/stable/glossary#gloss-closure) to a text file.
-+
-+The result is equivalent to the output of `nix-store -q --requisites`.
- 
- For example,
- 
- ```nix
--writeReferencesToFile (writeScriptBin "hi" ''${hello}/bin/hello'')
-+writeClosure [ (writeScriptBin "hi" ''${hello}/bin/hello'') ]
- ```
- 
- produces an output path `/nix/store/<hash>-runtime-deps` containing
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index 22689868cf02..8bce8dcda737 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -167,6 +167,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
- 
- - Invidious has changed its default database username from `kemal` to `invidious`. Setups involving an externally provisioned database (i.e. `services.invidious.database.createLocally == false`) should adjust their configuration accordingly. The old `kemal` user will not be removed automatically even when the database is provisioned automatically.(https://github.com/NixOS/nixpkgs/pull/265857)
- 
-+- `writeReferencesToFile` is deprecated in favour of the new trivial build helper `writeClosure`. The latter accepts a list of paths and has an unambiguous name and cleaner implementation.
-+
- - `inetutils` now has a lower priority to avoid shadowing the commonly used `util-linux`. If one wishes to restore the default priority, simply use `lib.setPrio 5 inetutils` or override with `meta.priority = 5`.
- 
- - `paperless`' `services.paperless.extraConfig` setting has been removed and converted to the freeform type and option named `services.paperless.settings`.
-diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index df81d67d868d..d7438923a54b 100644
---- a/pkgs/build-support/trivial-builders/default.nix
-+++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, stdenvNoCC, lndir, runtimeShell, shellcheck-minimal }:
-+{ lib, config, stdenv, stdenvNoCC, jq, lndir, runtimeShell, shellcheck-minimal }:
- 
- let
-   inherit (lib)
-@@ -625,18 +625,22 @@ rec {
- 
-   # Docs in doc/build-helpers/trivial-build-helpers.chapter.md
-   # See https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-writeReferencesToFile
--  writeReferencesToFile = path: runCommand "runtime-deps"
-+  # TODO: Convert to throw after Nixpkgs 24.05 branch-off.
-+  writeReferencesToFile = (if config.allowAliases then lib.warn else throw)
-+    "writeReferencesToFile is deprecated in favour of writeClosure"
-+    (path: writeClosure [ path ]);
-+
-+  # Docs in doc/build-helpers/trivial-build-helpers.chapter.md
-+  # See https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-writeClosure
-+  writeClosure = paths: runCommand "runtime-deps"
-     {
--      exportReferencesGraph = [ "graph" path ];
-+      # Get the cleaner exportReferencesGraph interface
-+      __structuredAttrs = true;
-+      exportReferencesGraph.graph = paths;
-+      nativeBuildInputs = [ jq ];
-     }
-     ''
--      touch $out
--      while read path; do
--        echo $path >> $out
--        read dummy
--        read nrRefs
--        for ((i = 0; i < nrRefs; i++)); do read ref; done
--      done < graph
-+      jq -r ".graph | map(.path) | sort | .[]" "$NIX_ATTRS_JSON_FILE" > "$out"
+   testScriptBin = stdenvNoCC.mkDerivation (finalAttrs: {
+     name = "references-test";
+@@ -61,8 +62,9 @@ let
+       mkdir -p "$out/bin"
+       substitute "$src" "$out/bin/${finalAttrs.meta.mainProgram}" \
+         --replace "@SAMPLES@" ${lib.escapeShellArg (samplesToString samples)} \
+-        --replace "@REFERENCES@" ${lib.escapeShellArg (samplesToString references)} \
+-        --replace "@DIRECT_REFS@" ${lib.escapeShellArg (samplesToString directReferences)}
++        --replace "@CLOSURES@" ${lib.escapeShellArg (samplesToString closures)} \
++        --replace "@DIRECT_REFS@" ${lib.escapeShellArg (samplesToString directReferences)} \
++        --replace "@COLLECTIVE_CLOSURE@" ${lib.escapeShellArg collectiveClosure}
+       runHook postInstall
+       chmod +x "$out/bin/${finalAttrs.meta.mainProgram}"
      '';
+@@ -79,8 +81,9 @@ let
  
-   # Docs in doc/build-helpers/trivial-build-helpers.chapter.md
-diff --git a/pkgs/build-support/trivial-builders/test/writeReferenceClosureToFile-mixed.nix b/pkgs/build-support/trivial-builders/test/writeReferenceClosureToFile-mixed.nix
+     passthru = {
+       inherit
++        collectiveClosure
+         directReferences
+-        references
++        closures
+         samples
+         ;
+     };
+@@ -109,8 +112,9 @@ testers.nixosTest {
+     '';
+   passthru = {
+     inherit
++      collectiveClosure
+       directReferences
+-      references
++      closures
+       samples
+       testScriptBin
+       ;
+diff --git a/pkgs/build-support/trivial-builders/test/references/references-test.sh b/pkgs/build-support/trivial-builders/test/references/references-test.sh
+index 1b8f8e1504ec..92e4467287ed 100755
+--- a/pkgs/build-support/trivial-builders/test/references/references-test.sh
++++ b/pkgs/build-support/trivial-builders/test/references/references-test.sh
+@@ -33,16 +33,17 @@ set -euo pipefail
+ 
+ cd "$(dirname "${BASH_SOURCE[0]}")"  # nixpkgs root
+ 
+-  # Injected by Nix (to avoid evaluating in a derivation)
+-  # turn them into arrays
+-  # shellcheck disable=SC2206 # deliberately unquoted
++  # Inject the path to compare from the Nix expression
++
++  # Associative Arrays
+   declare -A samples=( @SAMPLES@ )
+-  # shellcheck disable=SC2206 # deliberately unquoted
+   declare -A directRefs=( @DIRECT_REFS@ )
+-  # shellcheck disable=SC2206 # deliberately unquoted
+-  declare -A references=( @REFERENCES@ )
++  declare -A closures=( @CLOSURES@ )
++
++  # Path string
++  collectiveClosure=@COLLECTIVE_CLOSURE@
+ 
+-echo >&2 Testing direct references...
++echo >&2 Testing direct closures...
+ for i in "${!samples[@]}"; do
+   echo >&2 Checking "$i" "${samples[$i]}" "${directRefs[$i]}"
+   diff -U3 \
+@@ -52,10 +53,16 @@ done
+ 
+ echo >&2 Testing closure...
+ for i in "${!samples[@]}"; do
+-  echo >&2 Checking "$i" "${samples[$i]}" "${references[$i]}"
++  echo >&2 Checking "$i" "${samples[$i]}" "${closures[$i]}"
+   diff -U3 \
+-    <(sort <"${references[$i]}") \
++    <(sort <"${closures[$i]}") \
+     <(nix-store -q --requisites "${samples[$i]}" | sort)
+ done
+ 
++echo >&2 Testing mixed closures...
++echo >&2 Checking all samples "(${samples[*]})" "$collectiveClosure"
++diff -U3 \
++  <(sort <"$collectiveClosure") \
++  <(nix-store -q --requisites "${samples[@]}" | sort)
++
+ echo 'OK!'
+diff --git a/pkgs/build-support/trivial-builders/test/writeClosure-union.nix b/pkgs/build-support/trivial-builders/test/writeClosure-union.nix
 new file mode 100644
-index 000000000000..fed3a4f2adbc
+index 000000000000..92a2bf9f0988
 --- /dev/null
-+++ b/pkgs/build-support/trivial-builders/test/writeReferenceClosureToFile-mixed.nix
++++ b/pkgs/build-support/trivial-builders/test/writeClosure-union.nix
 @@ -0,0 +1,23 @@
 +{ lib
 +, runCommandLocal
@@ -126,10 +161,10 @@ index 000000000000..fed3a4f2adbc
 +, writeClosure
 +, samples
 +}:
-+runCommandLocal "test-trivial-builders-writeClosure-mixed" {
++runCommandLocal "test-trivial-builders-writeClosure-union" {
 +  __structuredAttrs = true;
-+  references = lib.mapAttrs (n: v: writeClosure [ v ]) samples;
-+  allRefs = writeClosure (lib.attrValues samples);
++  closures = lib.mapAttrs (n: v: writeClosure [ v ]) samples;
++  collectiveClosure = writeClosure (lib.attrValues samples);
 +  inherit samples;
 +  meta.maintainers = with lib.maintainers; [
 +    ShamrockLee
@@ -137,24 +172,38 @@ index 000000000000..fed3a4f2adbc
 +} ''
 +  set -eu -o pipefail
 +  echo >&2 Testing mixed closures...
-+  echo >&2 Checking all samples "(''${samples[*]})" "$allRefs"
++  echo >&2 Checking all samples "(''${samples[*]})" "$collectiveClosure"
 +  diff -U3 \
-+    <(sort <"$allRefs") \
-+    <(cat "''${references[@]}" | sort | uniq)
++    <(sort <"$collectiveClosure") \
++    <(cat "''${closures[@]}" | sort | uniq)
 +  touch "$out"
 +''
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index d8bf53af86aa..3b84026b4696 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -110,8 +110,9 @@ let
-   trivialBuilders = self: super:
-     import ../build-support/trivial-builders {
-       inherit lib;
-+      inherit (self) config;
-       inherit (self) runtimeShell stdenv stdenvNoCC;
--      inherit (self.pkgsBuildHost) shellcheck-minimal;
-+      inherit (self.pkgsBuildHost) jq shellcheck-minimal;
-       inherit (self.pkgsBuildHost.xorg) lndir;
-     };
- 
+diff --git a/pkgs/build-support/trivial-builders/test/writeReferenceClosureToFile-mixed.nix b/pkgs/build-support/trivial-builders/test/writeReferenceClosureToFile-mixed.nix
+deleted file mode 100644
+index fed3a4f2adbc..000000000000
+--- a/pkgs/build-support/trivial-builders/test/writeReferenceClosureToFile-mixed.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{ lib
+-, runCommandLocal
+-  # Test targets
+-, writeClosure
+-, samples
+-}:
+-runCommandLocal "test-trivial-builders-writeClosure-mixed" {
+-  __structuredAttrs = true;
+-  references = lib.mapAttrs (n: v: writeClosure [ v ]) samples;
+-  allRefs = writeClosure (lib.attrValues samples);
+-  inherit samples;
+-  meta.maintainers = with lib.maintainers; [
+-    ShamrockLee
+-  ];
+-} ''
+-  set -eu -o pipefail
+-  echo >&2 Testing mixed closures...
+-  echo >&2 Checking all samples "(''${samples[*]})" "$allRefs"
+-  diff -U3 \
+-    <(sort <"$allRefs") \
+-    <(cat "''${references[@]}" | sort | uniq)
+-  touch "$out"
+-''
