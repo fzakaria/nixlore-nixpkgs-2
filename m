@@ -1,27 +1,30 @@
 From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tidal-hifi: init at 4.0.0
-Date: Thu, 23 Jun 2022 16:48:41 +0000
-Message-ID: <178758.rc905254255@nixpkgs.nixlore.dev>
-In-Reply-To: <178758@nixpkgs.nixlore.dev>
-References: <178758@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jun 2022 16:49:20 +0000
+Message-ID: <178758.rc905254820@nixpkgs.nixlore.dev>
+In-Reply-To: <178758.patch.269f5c7ea050@nixpkgs.nixlore.dev>
+References: <178758@nixpkgs.nixlore.dev> <178758.patch.269f5c7ea050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178758#discussion_r905254255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178758#discussion_r905254820
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -596,6 +596,12 @@
+> diff --git a/pkgs/applications/audio/tidal-hifi/default.nix b/pkgs/applications/audio/tidal-hifi/default.nix
+> @@ -0,0 +1,90 @@
 > [...]
->      name = "Alma Cemerlic";
->    };
-> +  alternateved = {
-> +    email = "alternateved@pm.me";
-> +    github = "alternateved";
-> +    githubId = 45176912;
-> +    name = "Tomasz Hołubowicz";
-> +  };
+> +    cp -R "usr/share" "$out/share"
+> +    chmod -R g-w "$out"
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  postFixup = ''
+> +    makeWrapper $out/opt/tidal-hifi/${pname} $out/bin/${pname} \
 
-Different commit: `maintainers: add alternateved`
+```suggestion
+    makeWrapper $out/opt/tidal-hifi/tidal-hifi $out/bin/tidal-hifi \
+```
+Substituting pname here only makes the code harder to read and less accessible
