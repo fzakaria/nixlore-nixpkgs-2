@@ -1,15 +1,26 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cassandra: Convert option docs to markdown
-Date: Thu, 23 Jun 2022 08:43:35 +0000
-Message-ID: <177379.merged.1655973815@nixpkgs.nixlore.dev>
-In-Reply-To: <177379@nixpkgs.nixlore.dev>
-References: <177379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] various cross and gobject-introspection fixes
+Date: Thu, 23 Jun 2022 09:33:42 +0000
+Message-ID: <177538.rc904800783@nixpkgs.nixlore.dev>
+In-Reply-To: <177538.rc904394261@nixpkgs.nixlore.dev>
+References: <177538@nixpkgs.nixlore.dev> <177538.rc904394261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177379
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177538#discussion_r904800783
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db0dcf15c6acd86d1f6eff5dfe9614bb441b365b.
+> diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
+> @@ -61,7 +64,8 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-nP/SrcaGUTFt8tL4oJ4XF7sdDC6jic/HIaAQnbmzWCY=";
+>    };
+>  
+> -  outputs = [ "out" "dev" "devdoc" "man" "doc" ];
+> +  outputs = [ "out" "dev" ]
+> +    ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [ "devdoc" "man" "doc" ];
+
+This patch will be needed https://github.com/void-linux/void-packages/blob/master/srcpkgs/NetworkManager/patches/no-gtk-doc.patch
+
+Though I can just copy the outputs from the native package to the new one
