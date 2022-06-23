@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zchaff: 2004.5.13 -> 2007.3.12, fix coqPackages.smtcoq
-Date: Thu, 23 Jun 2022 02:56:19 +0000
-Message-ID: <176321.c1163867462@nixpkgs.nixlore.dev>
-In-Reply-To: <176321@nixpkgs.nixlore.dev>
-References: <176321@nixpkgs.nixlore.dev>
+Subject: Re: wireplumber service fails to start (nixos-22.05)
+Date: Thu, 23 Jun 2022 08:49:20 +0000
+Message-ID: <176484.c1164132732@nixpkgs.nixlore.dev>
+In-Reply-To: <176484@nixpkgs.nixlore.dev>
+References: <176484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176321#issuecomment-1163867462
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176484#issuecomment-1164132732
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `buildInputs`, `nativeBuildInputs` and cmake flags differed enough that copying the definition wholesale would be more maintainable.
+https://github.com/NixOS/nixpkgs/pull/178195 should get this fixed for good.
