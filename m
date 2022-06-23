@@ -1,40 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.connexion: 2.13.1 -> 2.14.0
-Date: Thu, 23 Jun 2022 13:23:48 +0000
-Message-ID: <178729.patch.b6446504e248@nixpkgs.nixlore.dev>
-In-Reply-To: <178729@nixpkgs.nixlore.dev>
-References: <178729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chkservice: init at 0.3
+Date: Thu, 23 Jun 2022 13:24:54 +0000
+Message-ID: <178727.rc905018987@nixpkgs.nixlore.dev>
+In-Reply-To: <178727.patch.83f0ce01044d@nixpkgs.nixlore.dev>
+References: <178727@nixpkgs.nixlore.dev> <178727.patch.83f0ce01044d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178729/commits/b6446504e248f1ec48249aa56e1af8ad69f564a2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178727#discussion_r905018987
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/connexion/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/admin/chkservice/default.nix b/pkgs/tools/admin/chkservice/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  ];
+> +
+> +  buildInputs = [
+> +    systemd
+> +    ncurses
+> +  ];
+> +
+> +  hardeningDisable = [ "format" ];
 
-diff --git a/pkgs/development/python-modules/connexion/default.nix b/pkgs/development/python-modules/connexion/default.nix
-index 2e36a1c45547..3bac60d0e7d7 100644
---- a/pkgs/development/python-modules/connexion/default.nix
-+++ b/pkgs/development/python-modules/connexion/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "connexion";
--  version = "2.13.1";
-+  version = "2.14.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "spec-first";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-nWhrb2oyBue/Q/dAdSgk3K/JXdgLg1xAEbOtCTRYs/M=";
-+    hash = "sha256-5+OZvJG68jZZsfOuOqsCUSPLV6vvjk9msJzjsCwo0jw=";
-   };
- 
-   propagatedBuildInputs = [
+Maybe it would be worth adding there is a build issue with this hardening feature enabled
