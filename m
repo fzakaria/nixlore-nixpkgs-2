@@ -1,17 +1,19 @@
 From: "Maverickzero" <Maverickzero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zoom-us: 5.10.{4,6} -> 5.11.1
-Date: Thu, 23 Jun 2022 09:12:42 +0000
-Message-ID: <178587.c1164157441@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jun 2022 09:15:10 +0000
+Message-ID: <178587.c1164159969@nixpkgs.nixlore.dev>
 In-Reply-To: <178587@nixpkgs.nixlore.dev>
 References: <178587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178587#issuecomment-1164157441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178587#issuecomment-1164159969
 X-GitHub-Login: Maverickzero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you do screen sharing on say, https://meet.webconf.ch/ ?
+> > Can you do screen sharing on say, https://meet.webconf.ch/ ?
+> 
+> Screen sharing works fine if I use zoom on XWayland or in the browser. The issue with zoom wayland at this moment for me is that it still complains about the os. It is as if it does not honor the ~/.config/zoomus.conf
 
-Screen sharing works fine if I use zoom on XWayland or in the browser. The issue with zoom wayland at this moment for me is that it still complains about the os. It is as if it does not honor the ~/.config/zoomus.conf
+It might be good to say that I'm on sway, not on Gnome, do you think that it might make a difference?
