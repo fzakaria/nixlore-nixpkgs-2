@@ -1,51 +1,50 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] libffi: Pass --build and --host to configure script
-Date: Thu, 23 Jun 2022 08:10:23 +0000
-Message-ID: <178690.patch.8807cab81b09@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] pythonRelaxDepsHook: fix usage in packages with `-` in pname
+Date: Thu, 23 Jun 2022 08:10:24 +0000
+Message-ID: <178690.patch.61223d51de58@nixpkgs.nixlore.dev>
 In-Reply-To: <178690@nixpkgs.nixlore.dev>
 References: <178690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178690/commits/8807cab81b09fa3c1d611e44a3ba4ac446d09f08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178690/commits/61223d51de5824c57754990c606f91aeae0fc730
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this, building `libffi` would do something horrible when
-natively targeting `armv5tel-linux` on an `aarch64-linux` machine using the
-32-bit compatibility sub-mode:
-
-```
-$ nix-build --system armv5tel-linux -A libffi --check
-[...]
-checking build system type... aarch64-unknown-linux-gnu
-checking host system type... aarch64-unknown-linux-gnu
-checking target system type... aarch64-unknown-linux-gnu
-[...]
-
-$ file result/lib/libffi.so.8.1.0
-result/lib/libffi.so.8.1.0: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, not stripped
-
-$ nm result/lib/libffi.so.8.1.0 | grep ffi_call
-         U ffi_call
-```
-
-Correct arch-specific code wouldn't be built at all, with the resulting binary subtly broken.
 ---
- pkgs/development/libraries/libffi/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python/hooks/python-relax-deps-hook.sh            | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/libffi/default.nix b/pkgs/development/libraries/libffi/default.nix
-index 7387a4a1f062..43661198b281 100644
---- a/pkgs/development/libraries/libffi/default.nix
-+++ b/pkgs/development/libraries/libffi/default.nix
-@@ -28,6 +28,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh b/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh
+index 7e1cfe51724b..1c515ea92139 100644
+--- a/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh
+@@ -59,10 +59,11 @@ _pythonRemoveDeps() {
+ pythonRelaxDepsHook() {
+     pushd dist
  
-   enableParallelBuilding = true;
+-    local -r package="$pname-$version"
++    # See https://peps.python.org/pep-0491/#escaping-and-unicode
++    local -r pkg_name="${pname//[^[:alnum:].]/_}-$version"
+     local -r unpack_dir="unpacked"
+-    local -r metadata_file="$unpack_dir/$package/$package.dist-info/METADATA"
+-    local -r wheel=$(echo "$package"*".whl")
++    local -r metadata_file="$unpack_dir/$pkg_name/$pkg_name.dist-info/METADATA"
++    local -r wheel=$(printf "$pkg_name"*".whl")
  
-+  configurePlatforms = [ "build" "host" ];
-+
-   configureFlags = [
-     "--with-gcc-arch=generic" # no detection of -march= or -mtune=
-     "--enable-pax_emutramp"
+     @pythonInterpreter@ -m wheel unpack --dest "$unpack_dir" "$wheel"
+     rm -rf "$wheel"
+@@ -72,10 +73,10 @@ pythonRelaxDepsHook() {
+ 
+     if (( "${NIX_DEBUG:-0}" >= 1 )); then
+         echo "pythonRelaxDepsHook: resulting METADATA:"
+-        cat "$unpack_dir/$package/$package.dist-info/METADATA"
++        cat "$unpack_dir/$pkg_name/$pkg_name.dist-info/METADATA"
+     fi
+ 
+-    @pythonInterpreter@ -m wheel pack "$unpack_dir/$package"
++    @pythonInterpreter@ -m wheel pack "$unpack_dir/$pkg_name"
+ 
+     popd
+ }
