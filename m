@@ -1,27 +1,15 @@
-From: "wozeparrot" <wozeparrot@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] hyprland: init at 0.6.0beta
-Date: Thu, 23 Jun 2022 13:41:52 +0000
-Message-ID: <169960.rc905038197@nixpkgs.nixlore.dev>
-In-Reply-To: <169960.rc898021759@nixpkgs.nixlore.dev>
-References: <169960@nixpkgs.nixlore.dev> <169960.rc898021759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vimPlugins: add onenord-nvim, lsp-format-nvim, legendary-nvim and fix lspkind url
+Date: Thu, 23 Jun 2022 16:35:37 +0000
+Message-ID: <169622.c1164632408@nixpkgs.nixlore.dev>
+In-Reply-To: <169622@nixpkgs.nixlore.dev>
+References: <169622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169960#discussion_r905038197
-X-GitHub-Login: wozeparrot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169622#issuecomment-1164632408
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/hyprland/default.nix b/pkgs/applications/window-managers/hyprland/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +  pname = "hyprland";
-> +  version = "0.5.0beta";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "vaxerski";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    fetchSubmodules = true;
-
-I'm already not fetching the submodule anymore and just patching hyprland to use headers from the wlroots we are providing.
+could you rebase ?
