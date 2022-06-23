@@ -1,40 +1,71 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.sentry-sdk: 1.5.12 -> 1.6.0
-Date: Thu, 23 Jun 2022 11:47:39 +0000
-Message-ID: <178718.patch.6a56e73a2904@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] skytemple: add missing runtime dependencies
+Date: Thu, 23 Jun 2022 11:47:40 +0000
+Message-ID: <178718.patch.c299e5c7da69@nixpkgs.nixlore.dev>
 In-Reply-To: <178718@nixpkgs.nixlore.dev>
 References: <178718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178718/commits/6a56e73a29049eba4fc2f1ea2de940b418af8502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178718/commits/c299e5c7da69f290cef6153122bcdd6e8e5704a3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sentry-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/skytemple/default.nix | 22 +++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
-index 542178a3cae3..e434310f56f0 100644
---- a/pkgs/development/python-modules/sentry-sdk/default.nix
-+++ b/pkgs/development/python-modules/sentry-sdk/default.nix
-@@ -46,7 +46,7 @@
+diff --git a/pkgs/applications/misc/skytemple/default.nix b/pkgs/applications/misc/skytemple/default.nix
+index 0f331ef6e2ce..2ec034e882e1 100644
+--- a/pkgs/applications/misc/skytemple/default.nix
++++ b/pkgs/applications/misc/skytemple/default.nix
+@@ -1,4 +1,12 @@
+-{ lib, fetchFromGitHub, gobject-introspection, gtk3, gtksourceview3, webkitgtk, wrapGAppsHook, python3Packages }:
++{ lib
++, fetchFromGitHub
++, gobject-introspection
++, gtk3
++, gtksourceview3
++, webkitgtk
++, wrapGAppsHook
++, python3Packages
++}:
  
- buildPythonPackage rec {
-   pname = "sentry-sdk";
--  version = "1.5.12";
-+  version = "1.6.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -55,7 +55,7 @@ buildPythonPackage rec {
-     owner = "getsentry";
-     repo = "sentry-python";
+ python3Packages.buildPythonApplication rec {
+   pname = "skytemple";
+@@ -8,7 +16,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "SkyTemple";
+     repo = pname;
      rev = version;
--    hash = "sha256-8M0FWfvaGp74Fb+qJlhyiJPUVHN2ZdEleZf27d+bftE=";
-+    hash = "sha256-X831uMlxvcgxQz8xWQZkJOp/fTmF62J95esJY23DZQw=";
+-    sha256 = "sha256-CyYGTXdQsGpDR/gpqViEQO1xUPHaXTES592nRJixa1o=";
++    hash = "sha256-CyYGTXdQsGpDR/gpqViEQO1xUPHaXTES592nRJixa1o=";
    };
  
-   propagatedBuildInputs = [
+   buildInputs = [
+@@ -20,9 +28,16 @@ python3Packages.buildPythonApplication rec {
+     # any Pokemon, and clicking Stats and Moves tab.
+     webkitgtk
+   ];
+-  nativeBuildInputs = [ gobject-introspection wrapGAppsHook ];
++
++  nativeBuildInputs = [
++    gobject-introspection
++    wrapGAppsHook
++  ];
++
+   propagatedBuildInputs = with python3Packages; [
++    cairosvg
+     natsort
++    ndspy
+     packaging
+     pycairo
+     pygal
+@@ -36,6 +51,7 @@ python3Packages.buildPythonApplication rec {
+     skytemple-files
+     skytemple-icons
+     skytemple-ssb-debugger
++    tilequant
+   ];
+ 
+   doCheck = false; # there are no tests
