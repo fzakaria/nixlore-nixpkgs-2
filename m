@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: Use schedutil by default
-Date: Thu, 23 Jun 2022 08:04:40 +0000
-Message-ID: <177022.c1164088043@nixpkgs.nixlore.dev>
-In-Reply-To: <177022@nixpkgs.nixlore.dev>
-References: <177022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packaged jonaburgs picom fork
+Date: Thu, 23 Jun 2022 10:39:49 +0000
+Message-ID: <176610.rc904867818@nixpkgs.nixlore.dev>
+In-Reply-To: <176610.rc894446519@nixpkgs.nixlore.dev>
+References: <176610@nixpkgs.nixlore.dev> <176610.rc894446519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177022#issuecomment-1164088043
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176610#discussion_r904867818
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the "default situation" is more complicated, as the generated `hardware-configuration.nix` [defaults](https://github.com/NixOS/nixpkgs/blob/f0bb39d4b7d0feacda4a763b85947c3caf73c6df/nixos/modules/installer/tools/nixos-generate-config.pl#L102) to `ondemand` (if supported) or `powersave` (otherwise; recent Intel).
+> diff --git a/pkgs/applications/window-managers/picom/picom-jonaburg.nix b/pkgs/applications/window-managers/picom/picom-jonaburg.nix
+> @@ -0,0 +1,13 @@
+> +{ picom, lib, fetchFromGitHub }:
+> +
+> +picom.overrideAttrs (oldAttrs: rec {
+
+Resolving since it turns out this is an older pattern that is just less commonly used, and we're overriding a lot of things and passing all of them through would be mostly counterproductive.
