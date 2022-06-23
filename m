@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyhiveapi: 0.5.10 -> 0.5.11
-Date: Thu, 23 Jun 2022 08:56:47 +0000
-Message-ID: <178672.merged.1655974607@nixpkgs.nixlore.dev>
-In-Reply-To: <178672@nixpkgs.nixlore.dev>
-References: <178672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.rns: 0.3.7 -> 0.3.8
+Date: Thu, 23 Jun 2022 08:58:13 +0000
+Message-ID: <178657.r1016642536@nixpkgs.nixlore.dev>
+In-Reply-To: <178657@nixpkgs.nixlore.dev>
+References: <178657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178657#pullrequestreview-1016642536
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5db9da6b91e5b1d2b3c537bd0b2b3d234209d8bd.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
