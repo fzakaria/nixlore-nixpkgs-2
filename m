@@ -1,25 +1,26 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: 2.1.4 -> 2.1.5
-Date: Fri, 24 Jun 2022 04:59:15 +0000
-Message-ID: <178632.c1165196717@nixpkgs.nixlore.dev>
-In-Reply-To: <178632@nixpkgs.nixlore.dev>
-References: <178632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] koreader: init at 2022.05.1 (built from source)
+Date: Fri, 24 Jun 2022 05:07:07 +0000
+Message-ID: <178557.rc905720124@nixpkgs.nixlore.dev>
+In-Reply-To: <178557.patch.1078d4693534@nixpkgs.nixlore.dev>
+References: <178557@nixpkgs.nixlore.dev> <178557.patch.1078d4693534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178632#issuecomment-1165196717
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178557#discussion_r905720124
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -24622,7 +24622,8 @@ with pkgs;
+>      inherit (libsForQt5.kdeFrameworks) breeze-icons;
+>    };
+>  
+> -  koreader = callPackage ../applications/misc/koreader {};
+> +  koreader = callPackage ../applications/misc/koreader/src.nix {};
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-178632-to-release-22.05 origin/release-22.05
-cd .worktree/backport-178632-to-release-22.05
-git checkout -b backport-178632-to-release-22.05
-ancref=$(git merge-base 0d959aa39fad8afe01931d0498c323b4b078419e 8cfcee74b1678205aa82af92f2daeec293d50ced)
-git cherry-pick -x $ancref..8cfcee74b1678205aa82af92f2daeec293d50ced
+Let's use `default.nix`.
+```suggestion
+  koreader = callPackage ../applications/misc/koreader {};
 ```
