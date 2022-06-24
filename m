@@ -1,15 +1,17 @@
-From: "regadas" <regadas@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trino-cli: init at 387
-Date: Fri, 24 Jun 2022 05:42:47 +0000
-Message-ID: <178753.c1165218697@nixpkgs.nixlore.dev>
-In-Reply-To: <178753@nixpkgs.nixlore.dev>
-References: <178753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.05] zfs: 2.1.4 -> 2.1.5
+Date: Fri, 24 Jun 2022 05:45:51 +0000
+Message-ID: <178830.c1165220300@nixpkgs.nixlore.dev>
+In-Reply-To: <178830@nixpkgs.nixlore.dev>
+References: <178830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178753#issuecomment-1165218697
-X-GitHub-Login: regadas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178830#issuecomment-1165220300
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@legendofmiracles I believe I addressed all of your comments. Please take a look when you get a chance. Thanks!
+Hmmh, this would mean we update ZFS to 2.1.5 in 22.05 already.
+
+Considering the stability of ZFS, I guess this is fine, but then we should have added the release notes to the 22.05 release notes, instead of 22.11?
