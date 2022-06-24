@@ -1,27 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.clash-prelude: fix build by disabling tests
-Date: Fri, 24 Jun 2022 14:15:25 +0000
-Message-ID: <178868.rc906109239@nixpkgs.nixlore.dev>
-In-Reply-To: <178868.patch.096ea49aa8b4@nixpkgs.nixlore.dev>
-References: <178868@nixpkgs.nixlore.dev> <178868.patch.096ea49aa8b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-synapse: update docs
+Date: Fri, 24 Jun 2022 14:15:39 +0000
+Message-ID: <178858.rc906109459@nixpkgs.nixlore.dev>
+In-Reply-To: <178858.patch.899a37d1909b@nixpkgs.nixlore.dev>
+References: <178858@nixpkgs.nixlore.dev> <178858.patch.899a37d1909b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178868#discussion_r906109239
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178858#discussion_r906109459
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2604,4 +2604,7 @@ in {
->    purescript-ast = purescriptBrokenFlag (super.purescript-ast.overrideScope purescriptOverlay);
->  
->    purenix = super.purenix.overrideScope purescriptOverlay;
-> +
-> +  # tests use doctest-parallel which produces some errors during testing
+> diff --git a/nixos/modules/services/matrix/synapse.xml b/nixos/modules/services/matrix/synapse.xml
+> @@ -33,18 +33,28 @@
+> [...]
+> +  '';
+>  in {
+>    networking = {
+>      <link linkend="opt-networking.hostName">hostName</link> = "myhostname";
+>      <link linkend="opt-networking.domain">domain</link> = "example.org";
+>    };
+> -  <link linkend="opt-networking.firewall.allowedTCPPorts">networking.firewall.allowedTCPPorts</link> = [ 80 443 ];
+> +  <link linkend="opt-networking.firewall.allowedTCPPorts">networking.firewall.allowedTCPPorts</link> = [ 80 443 8448 ];
 
-A couple things:
-
-- Could you rebase this on the `haskell-updates` branch?  We generally ask that all haskell-related PRs go to that branch.
-- Are you sure that these doctests are failing because of some Nix/sandbox related reason, and not because they are actually broken for some reason?  Do you know why they are broken?  Does it make sense to have an upstream issue tracking this?
-- It looks like `clash-prelude` is in `pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml`.  Could you remove it from that list and confirm that it no longer depends on any packages that are marked broken?
+Isn't it pretty common to use 443 and a reverse proxy? I think we should propose that in the docs.
