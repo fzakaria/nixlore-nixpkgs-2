@@ -1,89 +1,41 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] release: add tests.packageTestsForChannelBlockers.curl.withCheck as a channel blocker
-Date: Fri, 24 Jun 2022 14:03:52 +0000
-Message-ID: <178869.patch.7141ab0f0b40@nixpkgs.nixlore.dev>
-In-Reply-To: <178869@nixpkgs.nixlore.dev>
-References: <178869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.mldoc: init at 1.3.9
+Date: Fri, 24 Jun 2022 14:05:10 +0000
+Message-ID: <178870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178869/commits/7141ab0f0b404a95509503e7b16a7f0072a66902
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178870
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we can't add 'nixpkgs.curl.tests' to hydra jobs due to 'tests' (and 'passthru') being stripped
+###### Description of changes
 
-TODO: add a function in lib-release.nix to get derivations and add `.x86_64-linux` to them
-then we can just point release files to nixpkgs.tests.packageTestsForChannelBlockers instead of
-nixpkgs.tests.packageTestsForChannelBlockers.curl.withCheck
+Add https://github.com/logseq/mldoc
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/release-combined.nix | 1 +
- nixos/release-small.nix    | 1 +
- pkgs/test/default.nix      | 8 ++++++++
- pkgs/top-level/release.nix | 2 ++
- 4 files changed, 12 insertions(+)
-
-diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
-index 7f81ca1c69b8..626a16bd9e2d 100644
---- a/nixos/release-combined.nix
-+++ b/nixos/release-combined.nix
-@@ -156,6 +156,7 @@ in rec {
-         (onSystems ["i686-linux"] "nixos.tests.zfs.installer")
-         (onFullSupported "nixpkgs.emacs")
-         (onFullSupported "nixpkgs.jdk")
-+        (onFullSupported "nixpkgs.tests.packageTestsForChannelBlockers.curl.withCheck")
-         ["nixpkgs.tarball"]
-       ];
-     };
-diff --git a/nixos/release-small.nix b/nixos/release-small.nix
-index 1d51b4e7f28f..bd1e1b95d1fb 100644
---- a/nixos/release-small.nix
-+++ b/nixos/release-small.nix
-@@ -120,6 +120,7 @@ in rec {
-         "nixos.tests.proxy.x86_64-linux"
-         "nixos.tests.simple.x86_64-linux"
-         "nixpkgs.jdk.x86_64-linux"
-+        "nixpkgs.tests.packageTestsForChannelBlockers.curl.withCheck.x86_64-linux"
-         "nixpkgs.tarball"
-       ];
-   };
-diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
-index 48bd6ac77469..f78e8099e726 100644
---- a/pkgs/test/default.nix
-+++ b/pkgs/test/default.nix
-@@ -24,6 +24,14 @@ with pkgs;
- 
-   config = callPackage ./config.nix { };
- 
-+  # we can't add 'nixpkgs.curl.tests' to hydra jobs due to 'tests' (and 'passthru') being stripped
-+  # TODO: add a function in lib-release.nix to get derivations and add `.x86_64-linux` to them
-+  # then we can just point release files to nixpkgs.tests.packageTestsForChannelBlockers instead of
-+  # nixpkgs.tests.packageTestsForChannelBlockers.curl.withCheck
-+  packageTestsForChannelBlockers = recurseIntoAttrs {
-+    curl = recurseIntoAttrs pkgs.curl.tests;
-+  };
-+
-   haskell = callPackage ./haskell { };
- 
-   cc-multilib-gcc = callPackage ./cc-wrapper/multilib.nix { stdenv = gccMultiStdenv; };
-diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-index bac3d1b1171d..c2d21b196a8a 100644
---- a/pkgs/top-level/release.nix
-+++ b/pkgs/top-level/release.nix
-@@ -97,6 +97,7 @@ let
-               jobs.lib-tests
-               jobs.pkgs-lib-tests
-               jobs.stdenv.x86_64-linux
-+              jobs.tests.packageTestsForChannelBlockers.curl.withCheck.x86_64-linux
-               jobs.cargo.x86_64-linux
-               jobs.go.x86_64-linux
-               jobs.linux.x86_64-linux
-@@ -133,6 +134,7 @@ let
-             ++ lib.collect lib.isDerivation jobs.stdenvBootstrapTools
-             ++ lib.optionals supportDarwin.x86_64 [
-               jobs.stdenv.x86_64-darwin
-+              jobs.tests.packageTestsForChannelBlockers.curl.withCheck.x86_64-darwin
-               jobs.cargo.x86_64-darwin
-               jobs.cachix.x86_64-darwin
-               jobs.go.x86_64-darwin
+GitHub: https://github.com/NixOS/nixpkgs/pull/178870
+base-commit: a05fdcfd83e24853da11fd3903b1971b4e26caaa
