@@ -1,19 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] thunderbird-{,bin-}unwrapped: 91.9.1 -> 91.10.0
-Date: Fri, 24 Jun 2022 16:20:24 +0000
-Message-ID: <178681.r1018701436@nixpkgs.nixlore.dev>
-In-Reply-To: <178681@nixpkgs.nixlore.dev>
-References: <178681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepassxc: Avoid absolute path to fix autostart
+Date: Fri, 24 Jun 2022 16:22:23 +0000
+Message-ID: <178880.rc906216275@nixpkgs.nixlore.dev>
+In-Reply-To: <178880.patch.ccceb95030cb@nixpkgs.nixlore.dev>
+References: <178880@nixpkgs.nixlore.dev> <178880.patch.ccceb95030cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178681#pullrequestreview-1018701436
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178880#discussion_r906216275
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
+> @@ -57,6 +58,11 @@ stdenv.mkDerivation rec {
+>    NIX_LDFLAGS = optionalString stdenv.isDarwin "-rpath ${libargon2}/lib";
+>  
+>    patches = [
+> +    (fetchpatch {
+> +      # autostart: Linux: Exec= filename not absoloute path
 
-`thunderbird` seems to work.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+```suggestion
+      # autostart: Linux: Exec= filename not absolute path
+```
