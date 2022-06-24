@@ -1,52 +1,21 @@
-From: "Martino Fontana" <tinozzo123@tutanota.com>
+From: "Frenzie" <Frenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kinfocenter: add optional dependencies to path
-Date: Fri, 24 Jun 2022 17:20:20 +0000
-Message-ID: <178883.patch.04725d89d0a2@nixpkgs.nixlore.dev>
-In-Reply-To: <178883@nixpkgs.nixlore.dev>
-References: <178883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] koreader: init at 2022.05.1 (built from source)
+Date: Fri, 24 Jun 2022 17:23:13 +0000
+Message-ID: <178557.c1165779962@nixpkgs.nixlore.dev>
+In-Reply-To: <178557@nixpkgs.nixlore.dev>
+References: <178557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178883/commits/04725d89d0a2465d068c66caa9504d802ff3a6aa
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178557#issuecomment-1165779962
+X-GitHub-Login: Frenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/plasma-5/kinfocenter.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+The main reason we "vendor" e.g. zstd is because the primary target is embedded systems.
 
-diff --git a/pkgs/desktops/plasma-5/kinfocenter.nix b/pkgs/desktops/plasma-5/kinfocenter.nix
-index c63d22858a55..8b8cd0c71a28 100644
---- a/pkgs/desktops/plasma-5/kinfocenter.nix
-+++ b/pkgs/desktops/plasma-5/kinfocenter.nix
-@@ -24,6 +24,11 @@
- , libraw1394
- , libGLU
- , pciutils
-+, aha
-+, glxinfo
-+, vulkan-tools
-+, wayland-utils
-+, xdpyinfo
- }:
- 
- mkDerivation {
-@@ -53,10 +58,12 @@ mkDerivation {
-     libGLU
-     pciutils
-   ];
--  preFixup = ''
--    # fix wrong symlink of infocenter pointing to a 'systemsettings5' binary in
--    # the same directory, while it is actually located in a completely different
--    # store path
--    ln -sf ${lib.getBin systemsettings}/bin/systemsettings5 $out/bin/kinfocenter
-+  postFixup = ''
-+    rm $out/bin/kinfocenter
-+    # 'kinfocenter' simply opens 'systemsettings5', which checks
-+    # the executable name to see in which mode it should open
-+    makeWrapper ${lib.getBin systemsettings}/bin/systemsettings5 $out/bin/kinfocenter \
-+      --argv0 $pname \
-+      --prefix PATH : ${lib.makeBinPath [ aha glxinfo pciutils vulkan-tools wayland-utils xdpyinfo ]}
-   '';
- }
+It should be perfectly fine to use djvulibre, freetype2, fribidi, giflib, glib (or perhaps rather sdcv; that's just a dependency), harfbuzz, libffi, libiconv, libjpeg-turbo, libpng, libunibreak, possibly luajit (if sufficiently recent), luasec/luasocket (if sufficiently recent), minizip, **NOT MuPDF**, sdcv, sqlite, zlib, and zstd from the system, probably a few more. NB The *zmq stuff is mesozoic era and incompatible with recent versions.
+
+But yes, if you run the tests you should get a reasonably decent indication.
+
+Doing so would require some time investment in koreader-base. For example by introducing some kind of `MINIMAL_DESKTOP` variable to say that we're in some kind of Debubuntu/NixOS environment where we want to use the system libraries if available.
