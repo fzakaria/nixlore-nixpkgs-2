@@ -1,15 +1,15 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update cli11 and micromamba
-Date: Fri, 24 Jun 2022 14:16:42 +0000
-Message-ID: <178807.c1165620590@nixpkgs.nixlore.dev>
-In-Reply-To: <178807@nixpkgs.nixlore.dev>
-References: <178807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nar-serve: 0.4.0 -> 0.6.1
+Date: Fri, 24 Jun 2022 14:17:19 +0000
+Message-ID: <178851.merged.1656080239@nixpkgs.nixlore.dev>
+In-Reply-To: <178851@nixpkgs.nixlore.dev>
+References: <178851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178807#issuecomment-1165620590
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178851
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After https://github.com/NixOS/nixpkgs/pull/178807#discussion_r906109568 please squash and I think it'll be ready to be merged :+1:
+Merged into master as 1b4b52253f2739a667201b84a5f2f2bae2fdf50f.
