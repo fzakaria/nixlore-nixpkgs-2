@@ -1,46 +1,70 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maddy: 0.5.4 -> 0.6.2
-Date: Fri, 24 Jun 2022 09:27:30 +0000
-Message-ID: <178852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maddy: 0.5.4 -> 0.6.2
+Date: Fri, 24 Jun 2022 09:27:31 +0000
+Message-ID: <178852.patch.5aebd3c2f7fc@nixpkgs.nixlore.dev>
+In-Reply-To: <178852@nixpkgs.nixlore.dev>
+References: <178852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178852/commits/5aebd3c2f7fce801d36d5be0e17d8a43c6e0a6cb
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Glad we missed 0.6.0, nobody would be happy with a bad database migration.
-
-Release highlights:
-- schema migration
-- merging maddy and maddyctl
-
-Both are not visible to users.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178852
-base-commit: 9a4688e49056132aea36b577b9e33af2d8060566
+ nixos/tests/maddy.nix          |  2 +-
+ pkgs/servers/maddy/default.nix | 10 ++++++----
+ 2 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/tests/maddy.nix b/nixos/tests/maddy.nix
+index 581748c1fa59..b9d0416482da 100644
+--- a/nixos/tests/maddy.nix
++++ b/nixos/tests/maddy.nix
+@@ -49,7 +49,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+     server.wait_for_open_port(143)
+     server.wait_for_open_port(587)
+ 
+-    server.succeed("echo test | maddyctl creds create postmaster@server")
++    server.succeed("maddyctl creds create --password test postmaster@server")
+     server.succeed("maddyctl imap-acct create postmaster@server")
+ 
+     client.succeed("send-testmail")
+diff --git a/pkgs/servers/maddy/default.nix b/pkgs/servers/maddy/default.nix
+index 11da56c6eb99..6ea212840971 100644
+--- a/pkgs/servers/maddy/default.nix
++++ b/pkgs/servers/maddy/default.nix
+@@ -2,20 +2,20 @@
+ 
+ buildGoModule rec {
+   pname = "maddy";
+-  version = "0.5.4";
++  version = "0.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "foxcpp";
+     repo = "maddy";
+     rev = "v${version}";
+-    sha256 = "sha256-FWoPAb/aHaQLxT+UUUoViCmLvauVuAzUyOmRNB8F72U=";
++    sha256 = "sha256-DBSqC4EteESYb6RbC2xyS+6YczGviWYnyMz7QvCO3Uc=";
+   };
+ 
+-  vendorSha256 = "sha256-rcHboPfs2mWg3sgsLmN1IPoppmuDcsx0bQICp6EzYsQ=";
++  vendorSha256 = "sha256-10cLNl9jWYX8XIKQkCxJ+/ymZC1YJRHUJWZQhq7zeV4=";
+ 
+   ldflags = [ "-s" "-w" "-X github.com/foxcpp/maddy.Version=${version}" ];
+ 
+-  subPackages = [ "cmd/maddy" "cmd/maddyctl" ];
++  subPackages = [ "cmd/maddy" ];
+ 
+   nativeBuildInputs = [ installShellFiles scdoc ];
+ 
+@@ -26,6 +26,8 @@ buildGoModule rec {
+       installManPage "$page"
+     done
+ 
++    ln -s "$out/bin/maddy" "$out/bin/maddyctl"
++
+     mkdir -p $out/lib/systemd/system
+ 
+     substitute dist/systemd/maddy.service $out/lib/systemd/system/maddy.service \
