@@ -1,15 +1,15 @@
-From: "fx-chun" <fx-chun@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] weylus: Add GST plugins to GST_PLUGIN_PATH, weylus: 0.11.4 -> unstable-2022-06-07
-Date: Thu, 23 Jun 2022 23:13:58 +0000
-Message-ID: <174434.c1165000363@nixpkgs.nixlore.dev>
-In-Reply-To: <174434@nixpkgs.nixlore.dev>
-References: <174434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] octoprint: 1.8.0 -> 1.8.1
+Date: Fri, 24 Jun 2022 04:00:37 +0000
+Message-ID: <174326.merged.1656043237@nixpkgs.nixlore.dev>
+In-Reply-To: <174326@nixpkgs.nixlore.dev>
+References: <174326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174434#issuecomment-1165000363
-X-GitHub-Login: fx-chun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174326
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zhaofengli @legendofmiracles I think we should bump to latest master in this PR; looks like there hasn't been an official release in a while.
+Merged into release-22.05 as 08e00ab73869e0fa0019da0a61f093298f78fae8.
