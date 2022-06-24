@@ -1,102 +1,75 @@
 From: "Ryan Rix" <ryan@whatthefuck.computer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] init python3Packages.vpype at 1.10.0
-Date: Fri, 24 Jun 2022 23:39:27 +0000
-Message-ID: <178901.patch.86c135637390@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] init python3Packages.qasync at 0.23.0
+Date: Fri, 24 Jun 2022 23:39:28 +0000
+Message-ID: <178901.patch.a2b1e3cc6bfd@nixpkgs.nixlore.dev>
 In-Reply-To: <178901@nixpkgs.nixlore.dev>
 References: <178901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178901/commits/86c135637390841c389c2176e59ffdef8f853b14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178901/commits/a2b1e3cc6bfdd4a77dcdfd6e14c9c896978bc708
 X-GitHub-Login: rrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/vpype/default.nix          | 63 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/vpype/default.nix
+ .../python-modules/qasync/default.nix         | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/qasync/default.nix
 
-diff --git a/pkgs/development/python-modules/vpype/default.nix b/pkgs/development/python-modules/vpype/default.nix
+diff --git a/pkgs/development/python-modules/qasync/default.nix b/pkgs/development/python-modules/qasync/default.nix
 new file mode 100644
-index 000000000000..31da726db2f3
+index 000000000000..25d95156a5fb
 --- /dev/null
-+++ b/pkgs/development/python-modules/vpype/default.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/development/python-modules/qasync/default.nix
+@@ -0,0 +1,36 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+
-+, asteval
-+, cachetools
-+, click
-+, multiprocess
-+, numpy
-+, pnoise
-+, scipy
-+, setuptools
-+, shapely
-+, svgelements
-+, svgwrite
-+, tomli
-+
-+# gui dependencies
-+, glcontext
-+, matplotlib
-+, moderngl
-+, pillow
 +, pyside2
-+
-+, poetry-core
++, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "vpype";
-+  version = "1.10.0";
-+
++  version =  "0.23.0";
 +  src = fetchFromGitHub {
-+    # https://github.com/abey79/vpype
-+    owner = "abey79";
-+    repo = "vpype";
-+    rev = version;
-+    sha256 = "sha256-eecLBUVH4TCqaMPNvoMB7E6VNTtBLeoEcDsFEliv1Ig=";
++    owner = "CabbageDevelopment";
++    repo = "qasync";
++    rev = "58882735229b0d17836621d7d09ce02a6f80789d";
++    sha256 = "sha256-2wustBtShydCXM5L5IQbOaZ2BfGxbIPwLZ8sRfxFnM4=";
 +  };
 +
-+  format = "pyproject";
++  pname = "qasync";
 +
-+  propagatedBuildInputs = [
-+    cachetools click multiprocess numpy pnoise shapely scipy setuptools
-+    svgelements svgwrite tomli asteval
++  propagatedBuildInputs = [ pyside2 ];
 +
-+    matplotlib glcontext moderngl pillow pyside2 
++  # sigabrt
++  # checkInputs = [pytest];
++  # checkPhase = ''
++  #   pytest
++  # '';
 +
-+    poetry-core
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml --replace 'pnoise = "^0.1.0"' 'pnoise = "^0.2.0"'
-+    substituteInPlace pyproject.toml --replace 'setuptools = "^51.0.0"' 'setuptools = "^61.0.0"'
-+  '';
++  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "The Swiss Army knife of vector graphics for pen plotters";
-+    homepage = "https://github.com/abey79/vpype/";
++    description = "qasync allows coroutines to be used in PyQt/PySide applications by providing an implementation of the PEP 3156 event-loop.";
++    homepage = "https://github.com/CabbageDevelopment/qasync";
 +    platforms = platforms.unix;
 +    maintainers = with maintainers; [rrix];
-+    license = with licenses; [ mit ];
++    license = with licenses; [ lgpl21 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 68277dd6be7a..8ea4d0a3caf3 100644
+index 8ea4d0a3caf3..f359784aa041 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11099,6 +11099,8 @@ in {
+@@ -8966,6 +8966,8 @@ in {
  
-   vpk = callPackage ../development/python-modules/vpk { };
+   pyzufall = callPackage ../development/python-modules/pyzufall { };
  
-+  vpype = callPackage ../development/python-modules/vpype { };
++  qasync = callPackage ../development/python-modules/qasync { };
 +
-   vqgan-jax = callPackage ../development/python-modules/vqgan-jax { };
+   qcelemental = callPackage ../development/python-modules/qcelemental { };
  
-   vsts = callPackage ../development/python-modules/vsts { };
+   qcengine = callPackage ../development/python-modules/qcengine { };
