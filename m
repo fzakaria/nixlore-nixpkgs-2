@@ -1,17 +1,19 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] gnonograms: 2.0.0 -> 2.1.2
-Date: Fri, 24 Jun 2022 09:30:43 +0000
-Message-ID: <178849.r1018230279@nixpkgs.nixlore.dev>
-In-Reply-To: <178849@nixpkgs.nixlore.dev>
-References: <178849@nixpkgs.nixlore.dev>
+Subject: Re: [Packaging request] Speek
+Date: Fri, 24 Jun 2022 09:34:46 +0000
+Message-ID: <178848.c1165392540@nixpkgs.nixlore.dev>
+In-Reply-To: <178848@nixpkgs.nixlore.dev>
+References: <178848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178849#pullrequestreview-1018230279
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178848#issuecomment-1165392540
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Extra notes:
 
-Reviewed-by: fgaz <fgaz@users.noreply.github.com>
+https://github.com/Speek-App/Speek/blob/main/BUILDING.md
+
+qt c++ application
