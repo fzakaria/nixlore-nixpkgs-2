@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geos: backport patch to fix config paths
-Date: Fri, 24 Jun 2022 14:09:29 +0000
-Message-ID: <178815.merged.1656079769@nixpkgs.nixlore.dev>
-In-Reply-To: <178815@nixpkgs.nixlore.dev>
-References: <178815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sqlalchemy: 1.4.37 -> 1.4.38
+Date: Fri, 24 Jun 2022 14:11:47 +0000
+Message-ID: <178785.merged.1656079907@nixpkgs.nixlore.dev>
+In-Reply-To: <178785@nixpkgs.nixlore.dev>
+References: <178785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178815
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178785
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a2cb68e998c66b85a9b6233c497a5432064a782.
+Merged into staging as e37594e9dddca2234d356b8d90353d9562086f4a.
