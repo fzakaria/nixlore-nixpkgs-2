@@ -1,31 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] revive: init at 1.2.1
-Date: Fri, 24 Jun 2022 10:16:16 +0000
-Message-ID: <176812.rc905927538@nixpkgs.nixlore.dev>
-In-Reply-To: <176812.rc895690936@nixpkgs.nixlore.dev>
-References: <176812@nixpkgs.nixlore.dev> <176812.rc895690936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] apple_sdk_11_0: make available for use on x86_64-darwin
+Date: Fri, 24 Jun 2022 12:11:52 +0000
+Message-ID: <176661.c1165512664@nixpkgs.nixlore.dev>
+In-Reply-To: <176661@nixpkgs.nixlore.dev>
+References: <176661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176812#discussion_r905927538
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176661#issuecomment-1165512664
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/revive/default.nix b/pkgs/development/tools/revive/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "mgechev";
-> +    repo = "revive";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-V0YWp4zQduW+cnuiVoEAPxDnsA4OR0TnJdoOF9TdRjw=";
-> +  };
-> +
-> +  doCheck = false;
+> If this gets in, would we use that SDK for building go binaries on aarch64-darwin?
 
-Yeah that's better although typically I add a comment that explains what the specific issue is rather than which tests are broken e.g:
+This is the SDK used by aarch64-darwin being made available to x86_64-darwin. If go binaries are now failing to build on aarch64-darwin, then it may be necessary to make available newer SDKS, but that would be a separate PR.
 
-"several tests use networking" etc
-
-I've not ran the tests yet but looking at the code I'm a bit confused why there are issues :thinking:
+Edit: Maybe I am misunderstanding. If it’s that go binaries build on one platform but not the other due to the SDK, this PR should allow that to be fixed.
