@@ -1,75 +1,37 @@
 From: "Ryan Rix" <ryan@whatthefuck.computer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] init python3Packages.qasync at 0.23.0
-Date: Fri, 24 Jun 2022 23:39:28 +0000
-Message-ID: <178901.patch.a2b1e3cc6bfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] watchfiles: substitute version for distinfo
+Date: Fri, 24 Jun 2022 23:39:29 +0000
+Message-ID: <178901.patch.03376d122051@nixpkgs.nixlore.dev>
 In-Reply-To: <178901@nixpkgs.nixlore.dev>
 References: <178901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178901/commits/a2b1e3cc6bfdd4a77dcdfd6e14c9c896978bc708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178901/commits/03376d1220518777b536ac0609273b6188180f12
 X-GitHub-Login: rrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/qasync/default.nix         | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/qasync/default.nix
+Upstream uses github-actions to modify the file while building wheels
+for pypi. we blindly set it to ${version} here
 
-diff --git a/pkgs/development/python-modules/qasync/default.nix b/pkgs/development/python-modules/qasync/default.nix
-new file mode 100644
-index 000000000000..25d95156a5fb
---- /dev/null
-+++ b/pkgs/development/python-modules/qasync/default.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pyside2
-+, pytest
-+}:
-+
-+buildPythonPackage rec {
-+  version =  "0.23.0";
-+  src = fetchFromGitHub {
-+    owner = "CabbageDevelopment";
-+    repo = "qasync";
-+    rev = "58882735229b0d17836621d7d09ce02a6f80789d";
-+    sha256 = "sha256-2wustBtShydCXM5L5IQbOaZ2BfGxbIPwLZ8sRfxFnM4=";
-+  };
-+
-+  pname = "qasync";
-+
-+  propagatedBuildInputs = [ pyside2 ];
-+
-+  # sigabrt
-+  # checkInputs = [pytest];
-+  # checkPhase = ''
-+  #   pytest
-+  # '';
-+
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "qasync allows coroutines to be used in PyQt/PySide applications by providing an implementation of the PEP 3156 event-loop.";
-+    homepage = "https://github.com/CabbageDevelopment/qasync";
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [rrix];
-+    license = with licenses; [ lgpl21 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8ea4d0a3caf3..f359784aa041 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8966,6 +8966,8 @@ in {
+https://github.com/samuelcolvin/watchfiles/blob/16b6456fdbf5c838ebcadc23a41dd1346ccf4fc9/.github/workflows/ci.yml#L186-L192
+---
+ pkgs/development/python-modules/watchfiles/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/python-modules/watchfiles/default.nix b/pkgs/development/python-modules/watchfiles/default.nix
+index 49cbef94b88b..bc7b32a353be 100644
+--- a/pkgs/development/python-modules/watchfiles/default.nix
++++ b/pkgs/development/python-modules/watchfiles/default.nix
+@@ -60,6 +60,10 @@ buildPythonPackage rec {
+     cd tests
+   '';
  
-   pyzufall = callPackage ../development/python-modules/pyzufall { };
- 
-+  qasync = callPackage ../development/python-modules/qasync { };
++  postUnpack = ''
++    substituteInPlace source/watchfiles/version.py --replace "VERSION = '0.0.dev0'" "VERSION = '${version}'"
++  '';
 +
-   qcelemental = callPackage ../development/python-modules/qcelemental { };
- 
-   qcengine = callPackage ../development/python-modules/qcengine { };
+   meta = with lib; {
+     broken = stdenv.isDarwin;
+     description = "Simple, modern file watching and code reload";
