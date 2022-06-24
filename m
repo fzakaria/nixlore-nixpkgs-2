@@ -1,27 +1,25 @@
-From: "seqizz" <seqizz@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sheldon: init at 0.6.6
-Date: Fri, 24 Jun 2022 19:42:06 +0000
-Message-ID: <177024.rc906360289@nixpkgs.nixlore.dev>
-In-Reply-To: <177024.rc906356315@nixpkgs.nixlore.dev>
-References: <177024@nixpkgs.nixlore.dev> <177024.rc906356315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runitor: 0.10.0 -> 0.10.1
+Date: Fri, 24 Jun 2022 21:12:57 +0000
+Message-ID: <176647.c1165944814@nixpkgs.nixlore.dev>
+In-Reply-To: <176647@nixpkgs.nixlore.dev>
+References: <176647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177024#discussion_r906360289
-X-GitHub-Login: seqizz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176647#issuecomment-1165944814
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/sheldon/default.nix b/pkgs/tools/misc/sheldon/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A fast and configurable shell plugin manager";
-> +    homepage = "https://github.com/rossmacarthur/sheldon";
-> +    license = with licenses; [ mit ];
-> +    maintainers = with maintainers; [ seqizz ];
-> +    platforms = with platforms; (linux ++ darwin);
+Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
 
-Pushed
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.05
+git worktree add -d .worktree/backport-176647-to-release-22.05 origin/release-22.05
+cd .worktree/backport-176647-to-release-22.05
+git checkout -b backport-176647-to-release-22.05
+ancref=$(git merge-base 0396c6355900dc1645013d1576c6cff1737c85ae 1f9c7f33930a657c0c7b0500a097f8c38d474832)
+git cherry-pick -x $ancref..1f9c7f33930a657c0c7b0500a097f8c38d474832
+```
