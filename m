@@ -1,32 +1,27 @@
-From: "greizgh" <greizgh@ephax.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] seahub: build python path from overridden python
-Date: Fri, 24 Jun 2022 14:22:06 +0000
-Message-ID: <178873.patch.070ce98ddaa4@nixpkgs.nixlore.dev>
-In-Reply-To: <178873@nixpkgs.nixlore.dev>
-References: <178873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nrf-command-line-tools: init at 10.16.0 , segger-jlink: init at 7.66
+Date: Fri, 24 Jun 2022 14:22:07 +0000
+Message-ID: <178667.rc906115155@nixpkgs.nixlore.dev>
+In-Reply-To: <178667.rc904927827@nixpkgs.nixlore.dev>
+References: <178667@nixpkgs.nixlore.dev> <178667.rc904927827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178873/commits/070ce98ddaa40c86aa0d72f868b155a62bc2d360
-X-GitHub-Login: greizgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178667#discussion_r906115155
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Robert Schütz <github@dotlambda.de>
----
- pkgs/applications/networking/seahub/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/misc/nrf-command-line-tools/default.nix b/pkgs/development/tools/misc/nrf-command-line-tools/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +    aarch64-linux = {
+> +      name = "linux-arm64";
+> +      sha256 = "cffa4b8becdb5545705fd138422c648d809b520b7bc6c77b8b50aa1f79ebe845";
+> +    };
+> +    armv7l-linux = {
+> +      name = "linux-armhf";
+> +      sha256 = "c58d330152ae1ef588a5ee1d93777e18b341d4f6a2754642b0ddd41821050a3a";
+> +    };
 
-diff --git a/pkgs/applications/networking/seahub/default.nix b/pkgs/applications/networking/seahub/default.nix
-index 35e9d1d087ba..235b3026a6d2 100644
---- a/pkgs/applications/networking/seahub/default.nix
-+++ b/pkgs/applications/networking/seahub/default.nix
-@@ -70,7 +70,7 @@ python.pkgs.buildPythonApplication rec {
- 
-   passthru = {
-     inherit python;
--    pythonPath = python3.pkgs.makePythonPath propagatedBuildInputs;
-+    pythonPath = python.pkgs.makePythonPath propagatedBuildInputs;
-     tests = {
-       inherit (nixosTests) seafile;
-     };
+well, I don't know
