@@ -1,44 +1,30 @@
 From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.duckdb: use patches from `duckdb` package
-Date: Fri, 24 Jun 2022 18:19:41 +0000
-Message-ID: <178886.patch.6706d7aef0b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.duckdb: add cpcloud as maintainer
+Date: Fri, 24 Jun 2022 18:19:42 +0000
+Message-ID: <178886.patch.4f1f1686cd36@nixpkgs.nixlore.dev>
 In-Reply-To: <178886@nixpkgs.nixlore.dev>
 References: <178886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178886/commits/6706d7aef0b66f79fdf4927257b521d0c0ad9450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178886/commits/4f1f1686cd36af08aa2a1b4e545a674619b49be9
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/duckdb/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/duckdb/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/duckdb/default.nix b/pkgs/development/python-modules/duckdb/default.nix
-index dd7ad8737975..56390bbcccfb 100644
+index 56390bbcccfb..d7878bd6a44d 100644
 --- a/pkgs/development/python-modules/duckdb/default.nix
 +++ b/pkgs/development/python-modules/duckdb/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , buildPythonPackage
-+, fetchpatch
- , duckdb
- , google-cloud-storage
- , mypy
-@@ -13,10 +14,12 @@
- 
- buildPythonPackage rec {
-   pname = "duckdb";
--  inherit (duckdb) version src;
-+  inherit (duckdb) version src patches;
-   format = "setuptools";
- 
--  sourceRoot = "source/tools/pythonpkg";
-+  preConfigure = ''
-+    cd tools/pythonpkg
-+  '';
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
- 
+@@ -48,6 +48,6 @@ buildPythonPackage rec {
+     description = "Python binding for DuckDB";
+     homepage = "https://duckdb.org/";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ costrouc ];
++    maintainers = with maintainers; [ costrouc cpcloud ];
+   };
+ }
