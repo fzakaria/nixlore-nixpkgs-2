@@ -1,24 +1,20 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [Packaging request] Speek
-Date: Fri, 24 Jun 2022 08:44:28 +0000
-Message-ID: <178848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] gnonograms: 2.0.0 -> 2.1.2
+Date: Fri, 24 Jun 2022 08:50:14 +0000
+Message-ID: <178849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178848
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178849
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-[Speek](https://github.com/Speek-App/Speek) is an open source P2P anonymous messaging client
+Bot-based backport to `release-22.05`, triggered by a label in #178362.
 
-**Metadata**
-
-* homepage URL: https://github.com/Speek-App/Speek
-* source URL: https://github.com/Speek-App/Speek
-* license: custom (?)
-* platforms: unix, linux, darwin
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/178848
+GitHub: https://github.com/NixOS/nixpkgs/pull/178849
+base-commit: 8c8d8e9bc61f548d8d8e2a060259fced09cf00fd
