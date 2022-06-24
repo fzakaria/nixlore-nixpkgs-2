@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.django-oauth-toolkit: 1.7.0 -> 2.1.0
-Date: Fri, 24 Jun 2022 14:16:35 +0000
-Message-ID: <178855.merged.1656080195@nixpkgs.nixlore.dev>
-In-Reply-To: <178855@nixpkgs.nixlore.dev>
-References: <178855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update cli11 and micromamba
+Date: Fri, 24 Jun 2022 14:16:42 +0000
+Message-ID: <178807.c1165620590@nixpkgs.nixlore.dev>
+In-Reply-To: <178807@nixpkgs.nixlore.dev>
+References: <178807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178855
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178807#issuecomment-1165620590
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6dab7848b0c1672c1b850f44aed54e103ec407d5.
+After https://github.com/NixOS/nixpkgs/pull/178807#discussion_r906109568 please squash and I think it'll be ready to be merged :+1:
