@@ -1,22 +1,15 @@
-From: "stehessel" <stehessel@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] micromamba: build on all platforms
-Date: Fri, 24 Jun 2022 12:01:31 +0000
-Message-ID: <178801.rc905995635@nixpkgs.nixlore.dev>
-In-Reply-To: <178801.rc905766444@nixpkgs.nixlore.dev>
-References: <178801@nixpkgs.nixlore.dev> <178801.rc905766444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.railroad-diagrams: 1.1.1 -> 2.0.3
+Date: Fri, 24 Jun 2022 12:04:56 +0000
+Message-ID: <178845.merged.1656072296@nixpkgs.nixlore.dev>
+In-Reply-To: <178845@nixpkgs.nixlore.dev>
+References: <178845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178801#discussion_r905995635
-X-GitHub-Login: stehessel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178845
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/micromamba/default.nix b/pkgs/tools/package-management/micromamba/default.nix
-> @@ -63,7 +63,6 @@ stdenv.mkDerivation rec {
->      description = "Reimplementation of the conda package manager";
->      homepage = "https://github.com/mamba-org/mamba";
->      license = licenses.bsd3;
-> -    platforms = platforms.linux;
-
-TIL, thanks for the hint.
+Merged into master as 48c90a45d3bf67460553da970c03448b0d18b3c2.
