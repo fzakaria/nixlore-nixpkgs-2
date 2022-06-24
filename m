@@ -1,19 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] JabRef: build from source
-Date: Thu, 23 Jun 2022 11:06:25 +0000
-Message-ID: <162593.c1164274682@nixpkgs.nixlore.dev>
-In-Reply-To: <162593@nixpkgs.nixlore.dev>
-References: <162593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] schleuder: init
+Date: Fri, 24 Jun 2022 19:38:22 +0000
+Message-ID: <162808.merged.1656099502@nixpkgs.nixlore.dev>
+In-Reply-To: <162808@nixpkgs.nixlore.dev>
+References: <162808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162593#issuecomment-1164274682
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162808
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 162593` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- jabref
+Merged into master as a24431e56f3cd4b01db7d71086a782ba29ad87ab.
