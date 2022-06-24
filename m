@@ -1,15 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "psibi" <psibi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: btrfs-progs: doesn't cross compile to `armv6l-linux` (from `x86_64-linux`)
-Date: Wed, 22 Jun 2022 23:46:35 +0000
-Message-ID: <168861.closed.1655941595@nixpkgs.nixlore.dev>
-In-Reply-To: <168861@nixpkgs.nixlore.dev>
-References: <168861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-ls: 0.26.0 -> 0.27.0
+Date: Fri, 24 Jun 2022 05:26:43 +0000
+Message-ID: <168931.c1165209635@nixpkgs.nixlore.dev>
+In-Reply-To: <168931@nixpkgs.nixlore.dev>
+References: <168931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168861
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168931#issuecomment-1165209635
+X-GitHub-Login: psibi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I believe this MR can be closed since we have 0.28.1 in unstable currently: https://github.com/NixOS/nixpkgs/pull/178828
