@@ -1,55 +1,89 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] curl: put tests in tests.withCheck
-Date: Fri, 24 Jun 2022 14:03:51 +0000
-Message-ID: <178869.patch.47b58ff43eba@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] release: add tests.packageTestsForChannelBlockers.curl.withCheck as a channel blocker
+Date: Fri, 24 Jun 2022 14:03:52 +0000
+Message-ID: <178869.patch.7141ab0f0b40@nixpkgs.nixlore.dev>
 In-Reply-To: <178869@nixpkgs.nixlore.dev>
 References: <178869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178869/commits/47b58ff43ebaef0307f4ef2de4e760ced3066cbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178869/commits/7141ab0f0b404a95509503e7b16a7f0072a66902
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-curl is built many times during a stdenv rebuild
+we can't add 'nixpkgs.curl.tests' to hydra jobs due to 'tests' (and 'passthru') being stripped
 
-they are a bottleneck
+TODO: add a function in lib-release.nix to get derivations and add `.x86_64-linux` to them
+then we can just point release files to nixpkgs.tests.packageTestsForChannelBlockers instead of
+nixpkgs.tests.packageTestsForChannelBlockers.curl.withCheck
 ---
- pkgs/tools/networking/curl/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ nixos/release-combined.nix | 1 +
+ nixos/release-small.nix    | 1 +
+ pkgs/test/default.nix      | 8 ++++++++
+ pkgs/top-level/release.nix | 2 ++
+ 4 files changed, 12 insertions(+)
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index f07789cd730f..60b324d716c7 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -33,6 +33,8 @@
- , ocamlPackages
- , phpExtensions
- , python3
-+, tests
-+, fetchpatch
- }:
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index 7f81ca1c69b8..626a16bd9e2d 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -156,6 +156,7 @@ in rec {
+         (onSystems ["i686-linux"] "nixos.tests.zfs.installer")
+         (onFullSupported "nixpkgs.emacs")
+         (onFullSupported "nixpkgs.jdk")
++        (onFullSupported "nixpkgs.tests.packageTestsForChannelBlockers.curl.withCheck")
+         ["nixpkgs.tarball"]
+       ];
+     };
+diff --git a/nixos/release-small.nix b/nixos/release-small.nix
+index 1d51b4e7f28f..bd1e1b95d1fb 100644
+--- a/nixos/release-small.nix
++++ b/nixos/release-small.nix
+@@ -120,6 +120,7 @@ in rec {
+         "nixos.tests.proxy.x86_64-linux"
+         "nixos.tests.simple.x86_64-linux"
+         "nixpkgs.jdk.x86_64-linux"
++        "nixpkgs.tests.packageTestsForChannelBlockers.curl.withCheck.x86_64-linux"
+         "nixpkgs.tarball"
+       ];
+   };
+diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+index 48bd6ac77469..f78e8099e726 100644
+--- a/pkgs/test/default.nix
++++ b/pkgs/test/default.nix
+@@ -24,6 +24,14 @@ with pkgs;
  
- # Note: this package is used for bootstrapping fetchurl, and thus
-@@ -152,7 +154,10 @@ stdenv.mkDerivation (finalAttrs: {
-   CXX = "${stdenv.cc.targetPrefix}c++";
-   CXXCPP = "${stdenv.cc.targetPrefix}c++ -E";
+   config = callPackage ./config.nix { };
  
--  doCheck = true;
-+  # takes 14 minutes on a 24 core and because many other packages depend on curl
-+  # they cannot be run concurrently and are a bottleneck
-+  # tests are available in passthru.tests.withCheck
-+  doCheck = false;
-   preCheck = ''
-     patchShebangs tests/
-   '' + lib.optionalString stdenv.isDarwin ''
-@@ -182,6 +187,8 @@ stdenv.mkDerivation (finalAttrs: {
-   in {
-     inherit opensslSupport openssl;
-     tests = {
-+      withCheck = finalAttrs.finalPackage.overrideAttrs (_: { doCheck = true; });
-+      fetchpatch = tests.fetchpatch.simple.override { fetchpatch = fetchpatch.override { fetchurl = useThisCurl fetchurl; }; };
-       curlpp = useThisCurl curlpp;
-       coeurl = useThisCurl coeurl;
-       haskell-curl = useThisCurl haskellPackages.curl;
++  # we can't add 'nixpkgs.curl.tests' to hydra jobs due to 'tests' (and 'passthru') being stripped
++  # TODO: add a function in lib-release.nix to get derivations and add `.x86_64-linux` to them
++  # then we can just point release files to nixpkgs.tests.packageTestsForChannelBlockers instead of
++  # nixpkgs.tests.packageTestsForChannelBlockers.curl.withCheck
++  packageTestsForChannelBlockers = recurseIntoAttrs {
++    curl = recurseIntoAttrs pkgs.curl.tests;
++  };
++
+   haskell = callPackage ./haskell { };
+ 
+   cc-multilib-gcc = callPackage ./cc-wrapper/multilib.nix { stdenv = gccMultiStdenv; };
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index bac3d1b1171d..c2d21b196a8a 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -97,6 +97,7 @@ let
+               jobs.lib-tests
+               jobs.pkgs-lib-tests
+               jobs.stdenv.x86_64-linux
++              jobs.tests.packageTestsForChannelBlockers.curl.withCheck.x86_64-linux
+               jobs.cargo.x86_64-linux
+               jobs.go.x86_64-linux
+               jobs.linux.x86_64-linux
+@@ -133,6 +134,7 @@ let
+             ++ lib.collect lib.isDerivation jobs.stdenvBootstrapTools
+             ++ lib.optionals supportDarwin.x86_64 [
+               jobs.stdenv.x86_64-darwin
++              jobs.tests.packageTestsForChannelBlockers.curl.withCheck.x86_64-darwin
+               jobs.cargo.x86_64-darwin
+               jobs.cachix.x86_64-darwin
+               jobs.go.x86_64-darwin
