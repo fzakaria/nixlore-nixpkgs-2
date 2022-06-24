@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.equinix: init at 1.5.0
-Date: Thu, 23 Jun 2022 21:38:59 +0000
-Message-ID: <177947.c1164904848@nixpkgs.nixlore.dev>
-In-Reply-To: <177947@nixpkgs.nixlore.dev>
-References: <177947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] polaris: init at 0.13.5
+Date: Fri, 24 Jun 2022 03:40:44 +0000
+Message-ID: <178052.rc905691265@nixpkgs.nixlore.dev>
+In-Reply-To: <178052.patch.efafbef585de@nixpkgs.nixlore.dev>
+References: <178052@nixpkgs.nixlore.dev> <178052.patch.efafbef585de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177947#issuecomment-1164904848
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178052#discussion_r905691265
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`/nix/store/s9aadlk0hnnp211dps9wwyh7mr6dyx6c-source-v1.5.0.drv` doesn't have the overridden `postFetch`. Not sure why it doesn't work with `nixpkgs-review`?
+> diff --git a/pkgs/servers/polaris/default.nix b/pkgs/servers/polaris/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  };
+> +
+> +  #patches = [
+> +  #  (substituteAll {
+> +  #    src = ./fix-polaris-web-path.patch;
+> +  #    inherit polaris-web;
+> +  #  })
+> +  #];
+
+These comments should be removed
