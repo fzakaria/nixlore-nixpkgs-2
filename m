@@ -1,46 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.sentry-sdk: 1.5.12 -> 1.6.0
-Date: Fri, 24 Jun 2022 13:49:13 +0000
-Message-ID: <178718.c1165595359@nixpkgs.nixlore.dev>
-In-Reply-To: <178718@nixpkgs.nixlore.dev>
-References: <178718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] micromamba: build on all platforms
+Date: Fri, 24 Jun 2022 13:51:35 +0000
+Message-ID: <178801.merged.1656078695@nixpkgs.nixlore.dev>
+In-Reply-To: <178801@nixpkgs.nixlore.dev>
+References: <178801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178718#issuecomment-1165595359
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178801
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 178718` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  28 packages built:
-
-- alerta-server
-- cura
-- gns3-gui
-- gns3-server
-- home-assistant-component-tests.sentry
-- moodle-dl
-- moz-phab
-- netbox
-- octoprint
-- openai (python310Packages.openai)
-- python310Packages.django-rq
-- python310Packages.sentry-sdk
-- python310Packages.spacy
-- python310Packages.spacy-loggers
-- python310Packages.spacy-transformers
-- python310Packages.textacy
-- python310Packages.wandb
-- python39Packages.dalle-mini
-- python39Packages.django-rq
-- python39Packages.openai
-- python39Packages.sentry-sdk
-- python39Packages.spacy
-- python39Packages.spacy-loggers
-- python39Packages.spacy-transformers
-- python39Packages.textacy
-- python39Packages.wandb
-- skytemple
-- tribler
+Merged into master as a864b44b51ba791383ab28bbc482d0d9c571d911.
