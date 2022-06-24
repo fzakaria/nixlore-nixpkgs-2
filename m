@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asmfmt: use buildGoModule
-Date: Thu, 23 Jun 2022 21:06:44 +0000
-Message-ID: <176443.merged.1656018404@nixpkgs.nixlore.dev>
-In-Reply-To: <176443@nixpkgs.nixlore.dev>
-References: <176443@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-22.05]_mill:_0.10.3_=E2=86=92?= =?utf-8?q?_0.10.4?=
+Date: Fri, 24 Jun 2022 04:26:38 +0000
+Message-ID: <176488.merged.1656044798@nixpkgs.nixlore.dev>
+In-Reply-To: <176488@nixpkgs.nixlore.dev>
+References: <176488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176443
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176488
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df286a9e069a448e79ef79062e19d69a84009a3a.
+Merged into release-22.05 as 136d1f620ef5957256d7fa9888daa1d81477aa4f.
