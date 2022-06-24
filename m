@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vamega" <vamega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.django-debug-toolbar: 3.4 -> 3.5
-Date: Fri, 24 Jun 2022 01:58:00 +0000
-Message-ID: <178818.patch.f6770a9d96f0@nixpkgs.nixlore.dev>
-In-Reply-To: <178818@nixpkgs.nixlore.dev>
-References: <178818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {jesec,rakshasa}-rtorrent: allow passthrough of dependency.
+Date: Fri, 24 Jun 2022 02:56:52 +0000
+Message-ID: <178805.c1165141990@nixpkgs.nixlore.dev>
+In-Reply-To: <178805@nixpkgs.nixlore.dev>
+References: <178805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178818/commits/f6770a9d96f0efeb95fc30b60182af679c5e22cc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178805#issuecomment-1165141990
+X-GitHub-Login: vamega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-debug-toolbar/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Can absolutely drop the period from the commit message. I had read that in the contribution guidelines, but it seems my grammar kicked in subconsciously.
 
-diff --git a/pkgs/development/python-modules/django-debug-toolbar/default.nix b/pkgs/development/python-modules/django-debug-toolbar/default.nix
-index 871b8bb852e6..b4409dc04d4c 100644
---- a/pkgs/development/python-modules/django-debug-toolbar/default.nix
-+++ b/pkgs/development/python-modules/django-debug-toolbar/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "django-debug-toolbar";
--  version = "3.4";
-+  version = "3.5";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "jazzband";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-tXQZcQvdGEtcIAtER1s2HSVkGHW0sdrnC+i01+RuSXg=";
-+    hash = "sha256-OZWO3tXZ+p+zKtQHCkj0kGSXpDFHFV+HqSgiJvLmMTg=";
-   };
- 
-   propagatedBuildInputs = [
+I’m happy to add this in the same commit. What’s the correct format for the first line in the case of multiple packages being modified? I don’t think I was able to get an understanding of whether there is a structured format for a change like that.
