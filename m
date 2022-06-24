@@ -1,17 +1,27 @@
-From: "vamega" <vamega@users.noreply.github.com>
+From: "StarGate01" <StarGate01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {jesec,rakshasa}-rtorrent: allow passthrough of dependency.
-Date: Fri, 24 Jun 2022 02:56:52 +0000
-Message-ID: <178805.c1165141990@nixpkgs.nixlore.dev>
-In-Reply-To: <178805@nixpkgs.nixlore.dev>
-References: <178805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nrf-command-line-tools: init at 10.16.0 , segger-jlink: init at 7.66
+Date: Fri, 24 Jun 2022 03:09:58 +0000
+Message-ID: <178667.rc905681818@nixpkgs.nixlore.dev>
+In-Reply-To: <178667.rc904926188@nixpkgs.nixlore.dev>
+References: <178667@nixpkgs.nixlore.dev> <178667.rc904926188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178805#issuecomment-1165141990
-X-GitHub-Login: vamega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178667#discussion_r905681818
+X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can absolutely drop the period from the commit message. I had read that in the contribution guidelines, but it seems my grammar kicked in subconsciously.
+> diff --git a/pkgs/development/tools/misc/segger-jlink/default.nix b/pkgs/development/tools/misc/segger-jlink/default.nix
+> @@ -0,0 +1,135 @@
+> [...]
+> +
+> +  dontConfigure = true;
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +    # Install all files to JLink first
+> +    mkdir -p $out/JLink
+> +    cp -r * $out/JLink
 
-I’m happy to add this in the same commit. What’s the correct format for the first line in the case of multiple packages being modified? I don’t think I was able to get an understanding of whether there is a structured format for a change like that.
+Okay, I unpacked the package properly.
