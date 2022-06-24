@@ -1,45 +1,52 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Shamrock Lee" <44064051+ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wine64Packages: fix mainProgram
-Date: Fri, 24 Jun 2022 05:52:04 +0000
-Message-ID: <178832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wine64Packages: fix mainProgram
+Date: Fri, 24 Jun 2022 05:52:05 +0000
+Message-ID: <178832.patch.c2dbbe706b81@nixpkgs.nixlore.dev>
+In-Reply-To: <178832@nixpkgs.nixlore.dev>
+References: <178832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178832/commits/c2dbbe706b8199efbfefb4c835a1c4a572b1ee02
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This patch fixes the `meta.mainProgram` of packages in `wine64Packages` by adding `mainProgram` as an input parameter of `base.nix` default to `"wine"`, and specified as `"wine64"` for packages mentioned above.
-
-This change should be backward compatible and cause no rebuilds.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Cc package maintainers: @avnik @raskin @bendlas @jmc-figueira
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178832
-base-commit: bc01a2be500c10f1507dcc8e98c9f5bd72c02aa3
+ pkgs/applications/emulators/wine/base.nix     | 4 ++--
+ pkgs/applications/emulators/wine/packages.nix | 1 +
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
+index e3875e130a18..a280b9d3e3d6 100644
+--- a/pkgs/applications/emulators/wine/base.nix
++++ b/pkgs/applications/emulators/wine/base.nix
+@@ -6,7 +6,7 @@
+   patches,
+   vkd3dArches,
+   moltenvk,
+-  buildScript ? null, configureFlags ? []
++  buildScript ? null, configureFlags ? [], mainProgram ? "wine"
+ }:
+ 
+ with import ./util.nix { inherit lib; };
+@@ -198,6 +198,6 @@ stdenv.mkDerivation ((lib.optionalAttrs (buildScript != null) {
+     description = if supportFlags.waylandSupport then "An Open Source implementation of the Windows API on top of OpenGL and Unix (with experimental Wayland support)" else "An Open Source implementation of the Windows API on top of X, OpenGL, and Unix";
+     platforms = if supportFlags.waylandSupport then (lib.remove "x86_64-darwin" prevPlatforms) else prevPlatforms;
+     maintainers = with lib.maintainers; [ avnik raskin bendlas jmc-figueira ];
+-    mainProgram = "wine";
++    inherit mainProgram;
+   };
+ })
+diff --git a/pkgs/applications/emulators/wine/packages.nix b/pkgs/applications/emulators/wine/packages.nix
+index c119feb783d3..0af842ffc1b7 100644
+--- a/pkgs/applications/emulators/wine/packages.nix
++++ b/pkgs/applications/emulators/wine/packages.nix
+@@ -28,6 +28,7 @@ in with src; {
+     monos =  [ mono ];
+     configureFlags = [ "--enable-win64" ];
+     platforms = [ "x86_64-linux" "x86_64-darwin" ];
++    mainProgram = "wine64";
+   };
+   wineWow = callPackage ./base.nix {
+     pname = "wine-wow";
