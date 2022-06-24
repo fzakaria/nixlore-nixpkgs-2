@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.23.0 -> 1.23.1
-Date: Fri, 24 Jun 2022 05:20:37 +0000
-Message-ID: <178821.merged.1656048037@nixpkgs.nixlore.dev>
-In-Reply-To: <178821@nixpkgs.nixlore.dev>
-References: <178821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeciv: 3.0.1 -> 3.0.2
+Date: Fri, 24 Jun 2022 05:27:10 +0000
+Message-ID: <178762.merged.1656048430@nixpkgs.nixlore.dev>
+In-Reply-To: <178762@nixpkgs.nixlore.dev>
+References: <178762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178762
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96a2a4a0f95531fdadcc5710cb2d6bbc40808533.
+Merged into master as decc63096f473a9d9ce377351a89a82ad6863e9b.
