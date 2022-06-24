@@ -1,42 +1,96 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pixelorama: init at 0.10.1
-Date: Fri, 24 Jun 2022 22:03:07 +0000
-Message-ID: <178898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pixelorama: init at 0.10.1
+Date: Fri, 24 Jun 2022 22:03:08 +0000
+Message-ID: <178898.patch.53c202dc53b8@nixpkgs.nixlore.dev>
+In-Reply-To: <178898@nixpkgs.nixlore.dev>
+References: <178898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178898/commits/53c202dc53b81d88227ba2c60455c47a24dd24d2
 X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Adds Pixelorama: A free & open-source 2D sprite editor, made with the Godot Engine!
-
-Based on @jrobsonchase's [pixelorama derivation](https://github.com/jrobsonchase/nixos-config/blob/9c786901417c6aeee8690f9bf5a903fd2732c811/overlay/pixelorama.nix).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178898
-base-commit: 71a03e1e67a327f778a1ce1f672828b2b8c111f1
+ .../editors/pixelorama/default.nix            | 57 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/applications/editors/pixelorama/default.nix
+
+diff --git a/pkgs/applications/editors/pixelorama/default.nix b/pkgs/applications/editors/pixelorama/default.nix
+new file mode 100644
+index 000000000000..9846d10491c1
+--- /dev/null
++++ b/pkgs/applications/editors/pixelorama/default.nix
+@@ -0,0 +1,57 @@
++{ lib, stdenv, fetchFromGitHub, godot-headless, godot-export-templates }:
++
++let
++  preset =
++    if stdenv.isLinux then
++      if stdenv.is64bit then "Linux/X11 64-bit"
++      else "Linux/X11 32-bit"
++    else if stdenv.isDarwin then "Mac OSX"
++    else throw "unsupported platform";
++in stdenv.mkDerivation rec {
++  pname = "pixelorama";
++  version = "0.10.1";
++
++  src = fetchFromGitHub {
++    owner = "Orama-Interactive";
++    repo = "Pixelorama";
++    rev = "v${version}";
++    sha256 = "sha256-+Sfhv66skHawe6jzfzQyFxejN5TvTdmWunzl0/7yy4M=";
++  };
++
++  nativeBuildInputs = [
++    godot-headless
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    export HOME=$(mktemp -d)
++    mkdir -p $HOME/.local/share/godot/
++    ln -s "${godot-export-templates}/share/godot/templates" "$HOME/.local/share/godot/templates"
++    mkdir -p build
++    godot-headless -v --export "${preset}" ./build/pixelorama
++    godot-headless -v --export-pack "${preset}" ./build/pixelorama.pck
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D -m 755 -t $out/libexec ./build/pixelorama
++    install -D -m 644 -t $out/libexec ./build/pixelorama.pck
++    install -D -m 644 -t $out/share/applications ./Misc/Linux/com.orama_interactive.Pixelorama.desktop
++    install -d -m 755 $out/bin
++    ln -s $out/libexec/pixelorama $out/bin/pixelorama
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://orama-interactive.itch.io/pixelorama";
++    description = "A free & open-source 2D sprite editor, made with the Godot Engine!";
++    license = licenses.mit;
++    platforms = [ "i686-linux" "x86_64-linux" ];
++    maintainers = with maintainers; [ felschr ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index da373b207d7a..281811cc4598 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27321,6 +27321,8 @@ with pkgs;
+ 
+   pixelnuke = callPackage ../applications/graphics/pixelnuke { };
+ 
++  pixelorama = callPackage ../applications/editors/pixelorama { };
++
+   pixeluvo = callPackage ../applications/graphics/pixeluvo { };
+ 
+   pixinsight = libsForQt5.callPackage ../applications/graphics/pixinsight { };
