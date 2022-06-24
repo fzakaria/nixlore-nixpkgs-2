@@ -1,42 +1,27 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alejandra: 1.4.0 -> 1.5.0
-Date: Fri, 24 Jun 2022 06:07:18 +0000
-Message-ID: <178834.patch.ba29e6d5b4d6@nixpkgs.nixlore.dev>
-In-Reply-To: <178834@nixpkgs.nixlore.dev>
-References: <178834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] koreader: init at 2022.05.1 (built from source)
+Date: Fri, 24 Jun 2022 06:08:15 +0000
+Message-ID: <178557.rc905745307@nixpkgs.nixlore.dev>
+In-Reply-To: <178557.rc905720124@nixpkgs.nixlore.dev>
+References: <178557@nixpkgs.nixlore.dev> <178557.rc905720124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178834/commits/ba29e6d5b4d60ad407c24d10a62474ebfcd26202
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178557#discussion_r905745307
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/nix/alejandra/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -24622,7 +24622,8 @@ with pkgs;
+>      inherit (libsForQt5.kdeFrameworks) breeze-icons;
+>    };
+>  
+> -  koreader = callPackage ../applications/misc/koreader {};
+> +  koreader = callPackage ../applications/misc/koreader/src.nix {};
 
-diff --git a/pkgs/tools/nix/alejandra/default.nix b/pkgs/tools/nix/alejandra/default.nix
-index 0e7f5e133eaa..5cfacdb50bc0 100644
---- a/pkgs/tools/nix/alejandra/default.nix
-+++ b/pkgs/tools/nix/alejandra/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "alejandra";
--  version = "1.4.0";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "kamadorueda";
-     repo = "alejandra";
-     rev = version;
--    sha256 = "sha256-0AolxQtKj3Oek0WSbODDpPVO5Ih8PXHOA3qXEKPB4dQ=";
-+    sha256 = "sha256-A0ruEdPeKIzGYxyXNACnzaKtQUVc30s2ExTUzdFTcWM=";
-   };
- 
--  cargoSha256 = "sha256-USI98hozlTaTj07tMbCQEWDgRkHsd4PFW1HUpKsNZJA=";
-+  cargoSha256 = "sha256-BmpFyVF2fxV3rExI7rpOQlVwHEJNlof44dnUshaO/no=";
- 
-   passthru.tests = {
-     version = testers.testVersion { package = alejandra; };
+> Let's use `default.nix`.
+
+Thanks; I didn't want to presume permission to do that.
+
+@contrun and @neonfuz are you okay with me renaming `src.nix` to `default.nix`?
