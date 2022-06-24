@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cbourjau" <cbourjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.django-oauth-toolkit: 1.7.0 -> 2.1.0
-Date: Fri, 24 Jun 2022 09:49:44 +0000
-Message-ID: <178855.patch.a331014990a5@nixpkgs.nixlore.dev>
-In-Reply-To: <178855@nixpkgs.nixlore.dev>
-References: <178855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update cli11 and micromamba
+Date: Fri, 24 Jun 2022 09:50:22 +0000
+Message-ID: <178807.rc905907836@nixpkgs.nixlore.dev>
+In-Reply-To: <178807.rc905881951@nixpkgs.nixlore.dev>
+References: <178807@nixpkgs.nixlore.dev> <178807.rc905881951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178855/commits/a331014990a5bd08aae31caeab94dbafd13a5498
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178807#discussion_r905907836
+X-GitHub-Login: cbourjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-oauth-toolkit/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/package-management/micromamba/default.nix b/pkgs/tools/package-management/micromamba/default.nix
+> @@ -1,20 +1,12 @@
+> [...]
+> -
+> -    patches = [
+> -      # Patch added by the mamba team
+> -      (fetchpatch {
+> -        url = "https://raw.githubusercontent.com/mamba-org/boa-forge/20530f80e2e15012078d058803b6e2c75ed54224/libsolv/conda_variant_priorization.patch";
+> -        sha256 = "1iic0yx7h8s662hi2jqx68w5kpyrab4fr017vxd4wyxb6wyk35dd";
+> -      })
+> -    ];
 
-diff --git a/pkgs/development/python-modules/django-oauth-toolkit/default.nix b/pkgs/development/python-modules/django-oauth-toolkit/default.nix
-index eca67211671c..65bf5045a035 100644
---- a/pkgs/development/python-modules/django-oauth-toolkit/default.nix
-+++ b/pkgs/development/python-modules/django-oauth-toolkit/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-oauth-toolkit";
--  version = "1.7.0";
-+  version = "2.1.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "jazzband";
-     repo = pname;
--    rev = version;
--    sha256 = "0rp7pjif54yvdxfxn0pnf8ha3fjxspnx1ijyr1f8npwk2x5vnvhb";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-c78QYlU/gB4Lt04TlQFjtsS6pyjDm/fURBMa9hXLpLI=";
-   };
- 
-   postPatch = ''
+Sorry, I should have pointed that out: I did not find out what that patch did and everything seems to build and run fine without it. I can't remember now if it broke the build when using the patch. Do you remember what it does?
