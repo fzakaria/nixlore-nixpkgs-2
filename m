@@ -1,60 +1,17 @@
-From: "Jiajie Chen" <c@jia.je>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] darwin.iproute2mac: 1.2.1 -> 1.4.0
-Date: Fri, 24 Jun 2022 03:21:35 +0000
-Message-ID: <178822.patch.087eeea133e6@nixpkgs.nixlore.dev>
-In-Reply-To: <178822@nixpkgs.nixlore.dev>
-References: <178822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {jesec,rakshasa}-rtorrent: allow passthrough of dependency.
+Date: Fri, 24 Jun 2022 03:23:06 +0000
+Message-ID: <178805.c1165153699@nixpkgs.nixlore.dev>
+In-Reply-To: <178805@nixpkgs.nixlore.dev>
+References: <178805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178822/commits/087eeea133e681e33b02cce3e4f3f7d0b470cff8
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178805#issuecomment-1165153699
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/brona/iproute2mac/releases/tag/v1.4.0
+> I’m happy to add this in the same commit. What’s the correct format for the first line in the case of multiple packages being modified? I don’t think I was able to get an understanding of whether there is a structured format for a change like that.
 
-Add jiegec to maintaienr list.
----
- pkgs/os-specific/darwin/iproute2mac/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/os-specific/darwin/iproute2mac/default.nix b/pkgs/os-specific/darwin/iproute2mac/default.nix
-index 915ef7c91588..f542f2c5221b 100644
---- a/pkgs/os-specific/darwin/iproute2mac/default.nix
-+++ b/pkgs/os-specific/darwin/iproute2mac/default.nix
-@@ -1,21 +1,20 @@
--{ lib, stdenv, fetchFromGitHub, darwin, python2 }:
-+{ lib, stdenv, fetchFromGitHub, darwin, python3 }:
- 
- stdenv.mkDerivation rec {
--  version = "1.2.1";
-+  version = "1.4.0";
-   pname = "iproute2mac";
- 
-   src = fetchFromGitHub {
-     owner = "brona";
-     repo = "iproute2mac";
-     rev = "v${version}";
--    sha256 = "1n6la7blbxza2m79cpnywsavhzsdv4gzdxrkly4dppyidjg6jy1h";
-+    sha256 = "sha256-xakCNjmZpdVY7MMxk38EZatrakgkEeDhvljhl+aMmGg=";
-   };
- 
--  buildInputs = [ python2 ];
-+  buildInputs = [ python3 ];
- 
-   postPatch = ''
-     substituteInPlace src/ip.py \
--      --replace /usr/bin/python ${python2}/bin/python \
-       --replace /sbin/ifconfig ${darwin.network_cmds}/bin/ifconfig \
-       --replace /sbin/route ${darwin.network_cmds}/bin/route \
-       --replace /usr/sbin/netstat ${darwin.network_cmds}/bin/netstat \
-@@ -32,7 +31,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/brona/iproute2mac";
-     description = "CLI wrapper for basic network utilites on Mac OS X inspired with iproute2 on Linux systems - ip command.";
-     license = licenses.mit;
--    maintainers = with maintainers; [ flokli ];
-+    maintainers = with maintainers; [ jiegec ];
-     platforms = platforms.darwin;
-   };
- }
+What I've been using (see [here](https://github.com/NixOS/nixpkgs/pull/169236/commits/69e661230508bf2c4b7b8dbb0518de6c951986ce)) is shell expansion syntax, so `{jesec-,}rtorrent`.
