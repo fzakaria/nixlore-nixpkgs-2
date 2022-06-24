@@ -1,24 +1,21 @@
-From: "WeebNetsu" <WeebNetsu@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nimdow Window Manager Package Request
-Date: Fri, 24 Jun 2022 13:34:16 +0000
-Message-ID: <178866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-prometheus: fix 2.2.0 update
+Date: Fri, 24 Jun 2022 13:37:56 +0000
+Message-ID: <178865.c1165584719@nixpkgs.nixlore.dev>
+In-Reply-To: <178865@nixpkgs.nixlore.dev>
+References: <178865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178866
-X-GitHub-Login: WeebNetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178865#issuecomment-1165584719
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-The Nimdow Window Manager is a wm built in the Nim programming language. It is similar to DWM and i3. 
+Result of `nixpkgs-review pr 178865` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  3 packages built:
 
-* homepage URL: https://github.com/avahe-kellenberger/nimdow
-* source URL: https://github.com/avahe-kellenberger/nimdow
-* license: GPL-2.0
-* platforms: Linux (and possibly others?)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/178866
+- netbox
+- python310Packages.django-prometheus
+- python39Packages.django-prometheus
