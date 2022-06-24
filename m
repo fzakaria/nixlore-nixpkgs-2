@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-prometheus: fix 2.2.0 update
-Date: Fri, 24 Jun 2022 14:05:18 +0000
-Message-ID: <178865.c1165610303@nixpkgs.nixlore.dev>
-In-Reply-To: <178865@nixpkgs.nixlore.dev>
-References: <178865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cacert: 3.77 -> 3.80
+Date: Fri, 24 Jun 2022 14:08:23 +0000
+Message-ID: <178862.r1018538624@nixpkgs.nixlore.dev>
+In-Reply-To: <178862@nixpkgs.nixlore.dev>
+References: <178862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178865#issuecomment-1165610303
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178862#pullrequestreview-1018538624
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #178871 for `release-22.05`.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
