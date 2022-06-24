@@ -1,15 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: 2.1.4 -> 2.1.5
-Date: Fri, 24 Jun 2022 05:32:29 +0000
-Message-ID: <178632.c1165212949@nixpkgs.nixlore.dev>
-In-Reply-To: <178632@nixpkgs.nixlore.dev>
-References: <178632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mysqlclient: 2.1.0 -> 2.1.1
+Date: Fri, 24 Jun 2022 05:33:24 +0000
+Message-ID: <178694.merged.1656048804@nixpkgs.nixlore.dev>
+In-Reply-To: <178694@nixpkgs.nixlore.dev>
+References: <178694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178632#issuecomment-1165212949
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178694
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I must have ran a different test than ``nixosTests.zfs``. My bad.
+Merged into master as 09645045502a6fae93a7d91e21d3ecfdf5540099.
