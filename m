@@ -1,53 +1,34 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.shared-memory-ring:_3.1.0_=E2=86=92_3?= =?utf-8?q?.1.1?=
-Date: Fri, 24 Jun 2022 04:44:46 +0000
-Message-ID: <178829.patch.eac10891023e@nixpkgs.nixlore.dev>
-In-Reply-To: <178829@nixpkgs.nixlore.dev>
-References: <178829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: 2.1.4 -> 2.1.5
+Date: Fri, 24 Jun 2022 04:54:08 +0000
+Message-ID: <178632.c1165194627@nixpkgs.nixlore.dev>
+In-Reply-To: <178632@nixpkgs.nixlore.dev>
+References: <178632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178829/commits/eac10891023e8f59d88ff735ff2f7590aea39799
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178632#issuecomment-1165194627
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/shared-memory-ring/default.nix          | 8 +++-----
- pkgs/development/ocaml-modules/shared-memory-ring/lwt.nix | 2 +-
- 2 files changed, 4 insertions(+), 6 deletions(-)
+Unfortunately `nixosTests.zfs` (still is broken due to an unrelated issue):
 
-diff --git a/pkgs/development/ocaml-modules/shared-memory-ring/default.nix b/pkgs/development/ocaml-modules/shared-memory-ring/default.nix
-index 17dd6183c0da..baeda2d1b152 100644
---- a/pkgs/development/ocaml-modules/shared-memory-ring/default.nix
-+++ b/pkgs/development/ocaml-modules/shared-memory-ring/default.nix
-@@ -10,13 +10,11 @@
- 
- buildDunePackage rec {
-   pname = "shared-memory-ring";
--  version = "3.1.0";
--
--  useDune2 = true;
-+  version = "3.1.1";
- 
-   src = fetchurl {
--    url = "https://github.com/mirage/shared-memory-ring/releases/download/v${version}/shared-memory-ring-v${version}.tbz";
--    sha256 = "06350ph3rdfvybi0cgs3h3rdkmjspk3c4375rxvbdg0kza1w22x1";
-+    url = "https://github.com/mirage/shared-memory-ring/releases/download/v${version}/shared-memory-ring-${version}.tbz";
-+    sha256 = "sha256-KW8grij/OAnFkdUdRRZF21X39DvqayzkTWeRKwF8uoU=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/development/ocaml-modules/shared-memory-ring/lwt.nix b/pkgs/development/ocaml-modules/shared-memory-ring/lwt.nix
-index 8f41253bab8e..e3ae1ef2e3dc 100644
---- a/pkgs/development/ocaml-modules/shared-memory-ring/lwt.nix
-+++ b/pkgs/development/ocaml-modules/shared-memory-ring/lwt.nix
-@@ -12,7 +12,7 @@
- buildDunePackage {
-   pname = "shared-memory-ring-lwt";
- 
--  inherit (shared-memory-ring) version src useDune2;
-+  inherit (shared-memory-ring) version src;
- 
-   buildInputs = [
-     ppx_cstruct
+```
+machine # building the configuration in /mnt/etc/nixos/configuration.nix...
+machine # error:
+machine #        Failed assertions:
+machine #        - Your system configures nixpkgs with the platform parameter:
+machine #        nixpkgs.hostPlatform, with values defined in:
+machine #          - /mnt/etc/nixos/hardware-configuration.nix
+machine # 
+machine #        However, it also defines the legacy options:
+machine #        nixpkgs.system, with values defined in:
+machine #          - /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/lib/eval-config.nix
+machine # 
+machine #        For a future proof system configuration, we recommend to remove
+machine #        the legacy definitions.
+machine # (use '--show-trace' to show detailed location information)
+```
+
+I successfully ran `nixosTests.sanoid` though.
