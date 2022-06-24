@@ -1,31 +1,36 @@
 From: "Ryan Rix" <ryan@whatthefuck.computer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] add top-level for applications
-Date: Fri, 24 Jun 2022 23:39:32 +0000
-Message-ID: <178901.patch.58b0185d3106@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] fix build inputs for vsketch
+Date: Fri, 24 Jun 2022 23:39:33 +0000
+Message-ID: <178901.patch.83113107803b@nixpkgs.nixlore.dev>
 In-Reply-To: <178901@nixpkgs.nixlore.dev>
 References: <178901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178901/commits/58b0185d3106209e7ecb162138e5644b54837348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178901/commits/83113107803bdeea5f962dfc9b7ec6aaaf99f0e4
 X-GitHub-Login: rrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/applications/graphics/vsketch/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 238e2537d2bf..eebedfc7ea73 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35620,4 +35620,8 @@ with pkgs;
-   honeyvent = callPackage ../servers/tracing/honeycomb/honeyvent { };
+diff --git a/pkgs/applications/graphics/vsketch/default.nix b/pkgs/applications/graphics/vsketch/default.nix
+index a5de74a79dc4..f615a833d1e2 100644
+--- a/pkgs/applications/graphics/vsketch/default.nix
++++ b/pkgs/applications/graphics/vsketch/default.nix
+@@ -33,11 +33,9 @@ buildPythonPackage rec {
+   format = "pyproject";
  
-   mictray = callPackage ../tools/audio/mictray { };
-+
-+  vpype = python3Packages.callPackage ../applications/graphics/vpype { };
-+
-+  vsketch = python3Packages.callPackage ../applications/graphics/vsketch { };
- }
+   nativeBuildInputs = [ qt5.wrapQtAppsHook ];
+-  propagatedNativeBuildInputs = [
+-    shapely numpy pyside2 qasync watchfiles
+-  ];
+   propagatedBuildInputs = [
+-    vpype pnoise 
++    vpype pnoise qasync watchfiles
++    shapely numpy pyside2 
+     colorama cookiecutter matplotlib multiprocess 
+ 
+     poetry-core
