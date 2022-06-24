@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] koreader: init at 2022.05.1 (built from source)
-Date: Fri, 24 Jun 2022 00:14:07 +0000
-Message-ID: <178557.c1165034890@nixpkgs.nixlore.dev>
-In-Reply-To: <178557@nixpkgs.nixlore.dev>
-References: <178557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dterm: move to applications/terminal-emulators
+Date: Fri, 24 Jun 2022 00:53:55 +0000
+Message-ID: <178673.merged.1656032035@nixpkgs.nixlore.dev>
+In-Reply-To: <178673@nixpkgs.nixlore.dev>
+References: <178673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178557#issuecomment-1165034890
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178673
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Force-push is to resolve the merge conflict caused by 466c2e342a6887507fb5e58d8d29350a0c4b7488
+Merged into master as aaad8a6dc0726ee9ac7031e0f2308aac79a9728e.
