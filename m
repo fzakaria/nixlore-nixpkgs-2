@@ -1,57 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.railroad-diagrams: disable on older Python releases
-Date: Fri, 24 Jun 2022 08:35:34 +0000
-Message-ID: <178845.patch.78ede9c299d9@nixpkgs.nixlore.dev>
-In-Reply-To: <178845@nixpkgs.nixlore.dev>
-References: <178845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] v2ray-domain-list-community: 20220528180904 -> 20220624025859
+Date: Fri, 24 Jun 2022 08:35:42 +0000
+Message-ID: <178846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178845/commits/78ede9c299d9d8f3e437419bbdfb1bab452013ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178846
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/railroad-diagrams/default.nix   | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/railroad-diagrams/default.nix b/pkgs/development/python-modules/railroad-diagrams/default.nix
-index 6d1a9eea6140..1af5a196250f 100644
---- a/pkgs/development/python-modules/railroad-diagrams/default.nix
-+++ b/pkgs/development/python-modules/railroad-diagrams/default.nix
-@@ -1,24 +1,30 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "railroad-diagrams";
-   version = "2.0.3";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-wRClrA4I/DWNw/hL5rowQMn0R61c6qiNg9Ho6nXqi+4=";
-+    hash = "sha256-wRClrA4I/DWNw/hL5rowQMn0R61c6qiNg9Ho6nXqi+4=";
-   };
- 
--  # this is a dependency of pyparsing, which is a dependency of pytest
-+  # This is a dependency of pyparsing, which is a dependency of pytest
-   doCheck = false;
- 
--  pythonImportsCheck = [ "railroad" ];
-+  pythonImportsCheck = [
-+    "railroad"
-+  ];
- 
-   meta = with lib; {
--    description = "Generate SVG railroad syntax diagrams, like on JSON.org";
-+    description = "Module to generate SVG railroad syntax diagrams";
-     homepage = "https://github.com/tabatkins/railroad-diagrams";
-     license = licenses.cc0;
-     maintainers = with maintainers; [ jonringer ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178846
+base-commit: 1c2e7459230ff8ec96b00153c25cf82af05d6719
