@@ -1,40 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] python310Packages.pyroute2: 0.6.12 -> 0.6.13
-Date: Fri, 24 Jun 2022 08:16:01 +0000
-Message-ID: <178843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] python310Packages.pyroute2-core: 0.6.12 -> 0.6.13
+Date: Fri, 24 Jun 2022 08:16:02 +0000
+Message-ID: <178843.patch.d0fec03d31b5@nixpkgs.nixlore.dev>
+In-Reply-To: <178843@nixpkgs.nixlore.dev>
+References: <178843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178843/commits/d0fec03d31b5a7f9c81590928b2a44dea6e9801f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/svinota/pyroute2/blob/master/CHANGELOG.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178843
-base-commit: 1c2e7459230ff8ec96b00153c25cf82af05d6719
+ pkgs/development/python-modules/pyroute2-core/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyroute2-core/default.nix b/pkgs/development/python-modules/pyroute2-core/default.nix
+index 085e0059a9d5..76fb24044556 100644
+--- a/pkgs/development/python-modules/pyroute2-core/default.nix
++++ b/pkgs/development/python-modules/pyroute2-core/default.nix
+@@ -7,7 +7,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyroute2-core";
+-  version = "0.6.12";
++  version = "0.6.13";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "pyroute2.core";
+     inherit version;
+-    hash = "sha256-uzb8nlAOHNtNq205/sJPoJtvMoo7uCFfrRQas/rv8p8=";
++    hash = "sha256-In39nxmIjd0TQZZoIv/ViA2548iTdQlkGMZg/00aEdA=";
+   };
+ 
+   # pyroute2 sub-modules have no tests
