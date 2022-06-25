@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.miniaudio: 1.50 -> 1.51
-Date: Sat, 25 Jun 2022 01:38:30 +0000
-Message-ID: <178591.merged.1656121110@nixpkgs.nixlore.dev>
-In-Reply-To: <178591@nixpkgs.nixlore.dev>
-References: <178591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tflint: 0.37.0 -> 0.38.1
+Date: Sat, 25 Jun 2022 01:39:03 +0000
+Message-ID: <178910.merged.1656121143@nixpkgs.nixlore.dev>
+In-Reply-To: <178910@nixpkgs.nixlore.dev>
+References: <178910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178910
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fd9e17b65266235b2d626f81bd549f9ccfda843.
+Merged into master as f43ff7ef71ead37aebc362a7705236b5f2d2bdd7.
