@@ -1,54 +1,48 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] libhwy: fix tests when cross-compiling
-Date: Sat, 25 Jun 2022 21:47:13 +0000
-Message-ID: <179102.patch.7c86ef16ed76@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] libjxl: Fix static compilation
+Date: Sat, 25 Jun 2022 21:47:14 +0000
+Message-ID: <179102.patch.49cc0e1d03e6@nixpkgs.nixlore.dev>
 In-Reply-To: <179102@nixpkgs.nixlore.dev>
 References: <179102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179102/commits/7c86ef16ed7687f8f573d245f9d8aa3c83cd2c85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179102/commits/49cc0e1d03e631c7072008f8988a8ceb3902b435
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to need some help to find gtest when cross compiling.
-
-(Only applies when cross-compiling to compatible architectures where
-the tests are enabled, like pkgsStatic.)
-
-Co-authored-by: Daniel Olsen <daniel.olsen99@gmail.com>
+Co-authored-by: Alyssa Ross <hi@alyssa.is>
 ---
- pkgs/development/libraries/libhwy/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/libjxl/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libhwy/default.nix b/pkgs/development/libraries/libhwy/default.nix
-index 7656e063822d..43b2e93d8270 100644
---- a/pkgs/development/libraries/libhwy/default.nix
-+++ b/pkgs/development/libraries/libhwy/default.nix
-@@ -23,16 +23,21 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/libjxl/default.nix b/pkgs/development/libraries/libjxl/default.nix
+index 6eba2d0112ef..461a3579ddef 100644
+--- a/pkgs/development/libraries/libjxl/default.nix
++++ b/pkgs/development/libraries/libjxl/default.nix
+@@ -69,11 +69,14 @@ stdenv.mkDerivation rec {
+     pkg-config
+   ] ++ lib.optionals buildDocs [
+     asciidoc
+-    graphviz
+     doxygen
+     python3
+   ];
  
-   nativeBuildInputs = [ cmake ninja ];
- 
--  checkInputs = [ gtest ];
--
-   # Required for case-insensitive filesystems ("BUILD" exists)
-   dontUseCmakeBuildDir = true;
- 
--  cmakeFlags = [
-+  cmakeFlags = let
-+    libExt = stdenv.hostPlatform.extensions.library;
-+  in [
-     "-GNinja"
-     "-DCMAKE_INSTALL_LIBDIR=lib"
-     "-DCMAKE_INSTALL_INCLUDEDIR=include"
--  ] ++ lib.optional doCheck "-DHWY_SYSTEM_GTEST:BOOL=ON";
-+  ] ++ lib.optionals doCheck [
-+    "-DHWY_SYSTEM_GTEST:BOOL=ON"
-+    "-DGTEST_INCLUDE_DIR=${lib.getDev gtest}/include"
-+    "-DGTEST_LIBRARY=${lib.getLib gtest}/lib/libgtest${libExt}"
-+    "-DGTEST_MAIN_LIBRARY=${lib.getLib gtest}/lib/libgtest_main${libExt}"
++  depsBuildBuild = lib.optionals buildDocs [
++    graphviz
 +  ];
++
+   # Functionality not currently provided by this package
+   # that the cmake build can apparently use:
+   #     OpenGL/GLUT (for Examples -> comparison with sjpeg)
+@@ -125,6 +128,8 @@ stdenv.mkDerivation rec {
+     # * the `gdk-pixbuf` one, which allows applications like `eog` to load jpeg-xl files
+     # * the `gimp` one, which allows GIMP to load jpeg-xl files
+     # "-DJPEGXL_ENABLE_PLUGINS=ON"
++  ] ++ lib.optionals stdenv.hostPlatform.isStatic [
++   "-DJPEGXL_STATIC=ON"
+   ];
  
-   # hydra's darwin machines run into https://github.com/libjxl/libjxl/issues/408
-   doCheck = !stdenv.hostPlatform.isDarwin;
+   LDFLAGS = lib.optionalString stdenv.hostPlatform.isRiscV "-latomic";
