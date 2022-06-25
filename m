@@ -1,42 +1,344 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vim-utils: remove vim-addon-manager support
-Date: Sat, 25 Jun 2022 16:09:14 +0000
-Message-ID: <179039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimUtils: remove vam support
+Date: Sat, 25 Jun 2022 16:09:15 +0000
+Message-ID: <179039.patch.3ac9f8ac0133@nixpkgs.nixlore.dev>
+In-Reply-To: <179039@nixpkgs.nixlore.dev>
+References: <179039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179039/commits/3ac9f8ac013367928e486ad6d9b5e5cad5c6348b
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-It's hard to maintain this complex software and I dont see the advantages yet, now that vim supports "packages". Even if that were the case it could live somewhere else than nixpkgs, e.g., a vim-specific flake.
-https://github.com/NixOS/nixpkgs/issues/56338
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+having this many (complex) options not only is hard to maintain but I cant see the benefit of these options now that vim supports packages
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179039
-base-commit: 3137fb373e36e39f605d44f97cb0f7807deefd1c
+ doc/languages-frameworks/vim.section.md       |  98 +--------------
+ .../editors/vim/plugins/vim-utils.nix         | 114 ++----------------
+ pkgs/test/vim/default.nix                     |  32 -----
+ 3 files changed, 11 insertions(+), 233 deletions(-)
+
+diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
+index 98173d7b2afb..ec0e60389155 100644
+--- a/doc/languages-frameworks/vim.section.md
++++ b/doc/languages-frameworks/vim.section.md
+@@ -5,11 +5,9 @@ and additional libraries.
+ 
+ Loading can be deferred; see examples.
+ 
+-At the moment we support three different methods for managing plugins:
++At the moment we support two different methods for managing plugins:
+ 
+ - Vim packages (*recommended*)
+-- VAM (=vim-addon-manager)
+-- Pathogen
+ - vim-plug
+ 
+ ## Custom configuration {#custom-configuration}
+@@ -213,100 +211,6 @@ neovim.override {
+ }
+ ```
+ 
+-## Managing plugins with VAM {#managing-plugins-with-vam}
+-
+-### Handling dependencies of Vim plugins {#handling-dependencies-of-vim-plugins}
+-
+-VAM introduced .json files supporting dependencies without versioning
+-assuming that "using latest version" is ok most of the time.
+-
+-### Example {#example}
+-
+-First create a vim-scripts file having one plugin name per line. Example:
+-
+-```vim
+-"tlib"
+-{'name': 'vim-addon-sql'}
+-{'filetype_regex': '\%(vim)$', 'names': ['reload', 'vim-dev-plugin']}
+-```
+-
+-A discrete vim-scripts file can be read by VAM as well like this:
+-
+-```vim
+-call vam#Scripts(expand('~/.vim-scripts'), {})
+-```
+-
+-Create a default.nix file:
+-
+-```nix
+-{ nixpkgs ? import <nixpkgs> {}, compiler ? "ghc7102" }:
+-nixpkgs.vim_configurable.customize { name = "vim"; vimrcConfig.vam.pluginDictionaries = [ "vim-addon-vim2nix" ]; }
+-```
+-
+-Create a generate.vim file:
+-
+-```vim
+-ActivateAddons vim-addon-vim2nix
+-let vim_scripts = "vim-scripts"
+-call nix#ExportPluginsForNix({
+-\  'path_to_nixpkgs': eval('{"'.substitute(substitute(substitute($NIX_PATH, ':', ',', 'g'), '=',':', 'g'), '\([:,]\)', '"\1"',"g").'"}')["nixpkgs"],
+-\  'cache_file': '/tmp/vim2nix-cache',
+-\  'try_catch': 0,
+-\  'plugin_dictionaries': ["vim-addon-manager"]+map(readfile(vim_scripts), 'eval(v:val)')
+-\ })
+-```
+-
+-Then run
+-
+-```bash
+-nix-shell -p vimUtils.vim_with_vim2nix --command "vim -c 'source generate.vim'"
+-```
+-
+-You should get a Vim buffer with the nix derivations (output1) and vam.pluginDictionaries (output2).
+-You can add your Vim to your system's configuration file like this and start it by "vim-my":
+-
+-```nix
+-my-vim =
+-  let plugins = let inherit (vimUtils) buildVimPluginFrom2Nix; in {
+-    copy paste output1 here
+-  }; in vim_configurable.customize {
+-    name = "vim-my";
+-
+-    vimrcConfig.vam.knownPlugins = plugins; # optional
+-    vimrcConfig.vam.pluginDictionaries = [
+-       copy paste output2 here
+-    ];
+-
+-  };
+-```
+-
+-Sample output1:
+-
+-```nix
+-"reload" = buildVimPluginFrom2Nix { # created by nix#NixDerivation
+-  name = "reload";
+-  src = fetchgit {
+-    url = "https://github.com/xolox/vim-reload";
+-    rev = "0a601a668727f5b675cb1ddc19f6861f3f7ab9e1";
+-    sha256 = "0vb832l9yxj919f5hfg6qj6bn9ni57gnjd3bj7zpq7d4iv2s4wdh";
+-  };
+-  dependencies = ["nim-misc"];
+-
+-};
+-[...]
+-```
+-
+-Sample output2:
+-
+-```nix
+-[
+-  ''vim-addon-manager''
+-  ''tlib''
+-  { "name" = ''vim-addon-sql''; }
+-  { "filetype_regex" = ''\%(vim)$$''; "names" = [ ''reload'' ''vim-dev-plugin'' ]; }
+-]
+-```
+-
+ ## Adding new plugins to nixpkgs {#adding-new-plugins-to-nixpkgs}
+ 
+ Nix expressions for Vim plugins are stored in [pkgs/applications/editors/vim/plugins](https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/editors/vim/plugins). For the vast majority of plugins, Nix expressions are automatically generated by running [`./update.py`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vim/plugins/update.py). This creates a [generated.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vim/plugins/generated.nix) file based on the plugins listed in [vim-plugin-names](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vim/plugins/vim-plugin-names). Plugins are listed in alphabetical order in `vim-plugin-names` using the format `[github username]/[repository]@[gitref]`. For example https://github.com/scrooloose/nerdtree becomes `scrooloose/nerdtree`.
+diff --git a/pkgs/applications/editors/vim/plugins/vim-utils.nix b/pkgs/applications/editors/vim/plugins/vim-utils.nix
+index 4c6bb5d0da0f..60d4856cae6f 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-utils.nix
++++ b/pkgs/applications/editors/vim/plugins/vim-utils.nix
+@@ -33,24 +33,6 @@ vim-with-plugins in PATH:
+       # To automatically load a plugin when opening a filetype, add vimrc lines like:
+       # autocmd FileType php :packadd phpCompletion
+     };
+-
+-    # plugins can also be managed by VAM
+-    vimrcConfig.vam.knownPlugins = pkgs.vimPlugins; # optional
+-    vimrcConfig.vam.pluginDictionaries = [
+-      # load always
+-      { name = "youcompleteme"; }
+-      { names = ["youcompleteme" "foo"]; }
+-
+-      # only load when opening a .php file
+-      { name = "phpCompletion"; ft_regex = "^php\$"; }
+-      { name = "phpCompletion"; filename_regex = "^.php\$"; }
+-
+-      # provide plugin which can be loaded manually:
+-      { name = "phpCompletion"; tag = "lazy"; }
+-
+-      # full documentation at github.com/MarcWeber/vim-addon-manager
+-    ];
+-
+   };
+ 
+ WHAT IS A VIM PLUGIN?
+@@ -278,7 +260,7 @@ let
+ 
+         plugins = findDependenciesRecursively (map (pluginToDrv knownPlugins) pathogen.pluginNames);
+ 
+-        pathogenPackages.pathogen = lib.warn "'pathogen' attribute is deprecated. Use 'packages' instead in your vim configuration" {
++        pathogenPackages.pathogen = {
+           start = plugins;
+         };
+       in
+@@ -313,71 +295,26 @@ let
+          yet
+ 
+       */
+-      vamImpl = lib.optionalString (vam != null)
+-      (let
++      vamImpl =
++      let
+         knownPlugins = vam.knownPlugins or vimPlugins;
+ 
+         # plugins specified by the user
+         specifiedPlugins = map (pluginToDrv knownPlugins) (lib.concatMap vamDictToNames vam.pluginDictionaries);
+         # plugins with dependencies
+         plugins = findDependenciesRecursively specifiedPlugins;
+-
+-        # Convert scalars, lists, and attrs, to VimL equivalents
+-        toVimL = x:
+-          if builtins.isString x then "'${lib.replaceStrings [ "\n" "'" ] [ "\n\\ " "''" ] x}'"
+-          else if builtins.isAttrs x && builtins ? out then toVimL x # a derivation
+-          else if builtins.isAttrs x then "{${lib.concatStringsSep ", " (lib.mapAttrsToList (n: v: "${toVimL n}: ${toVimL v}") x)}}"
+-          else if builtins.isList x then "[${lib.concatMapStringsSep ", " toVimL x}]"
+-          else if builtins.isInt x || builtins.isFloat x then builtins.toString x
+-          else if builtins.isBool x then (if x then "1" else "0")
+-          else throw "turning ${lib.generators.toPretty {} x} into a VimL thing not implemented yet";
+-
+-      in assert builtins.hasAttr "vim-addon-manager" knownPlugins;
+-      ''
+-        filetype indent plugin on | syn on
+-
+-        let g:nix_plugin_locations = {}
+-        ${lib.concatMapStrings (plugin: ''
+-          let g:nix_plugin_locations['${plugin.pname}'] = "${plugin.rtp}"
+-        '') plugins}
+-        let g:nix_plugin_locations['vim-addon-manager'] = "${knownPlugins.vim-addon-manager.rtp}"
+-
+-        let g:vim_addon_manager = {}
+-
+-        if exists('g:nix_plugin_locations')
+-          " nix managed config
+-
+-          " override default function making VAM aware of plugin locations:
+-          fun! NixPluginLocation(name)
+-            let path = get(g:nix_plugin_locations, a:name, "")
+-            return path == "" ? vam#DefaultPluginDirFromName(a:name) : path
+-          endfun
+-          let g:vim_addon_manager.plugin_dir_by_name = 'NixPluginLocation'
+-          " tell Vim about VAM:
+-          let &rtp.=(empty(&rtp)?"":','). g:nix_plugin_locations['vim-addon-manager']
+-        else
+-          " standalone config
+-
+-          let &rtp.=(empty(&rtp)?"":',').c.plugin_root_dir.'/vim-addon-manager'
+-          if !isdirectory(c.plugin_root_dir.'/vim-addon-manager/autoload')
+-            " checkout VAM
+-            execute '!git clone --depth=1 https://github.com/MarcWeber/vim-addon-manager '
+-                \       shellescape(c.plugin_root_dir.'/vim-addon-manager', 1)
+-          endif
+-        endif
+-
+-        " tell vam which plugins to load, and when:
+-        let l = []
+-        ${lib.concatMapStrings (p: "call add(l, ${toVimL p})\n") vam.pluginDictionaries}
+-        call vam#Scripts(l, {})
+-      '');
++        vamPackages.vam =  {
++          start = plugins;
++        };
++      in
++        nativeImpl vamPackages;
+ 
+       entries = [
+         beforePlugins
+-        vamImpl
+       ]
++      ++ lib.optional (vam != null) (lib.warn "'vam' attribute is deprecated. Use 'packages' instead in your vim configuration" vamImpl)
+       ++ lib.optional (packages != null && packages != []) (nativeImpl packages)
+-      ++ lib.optional (pathogen != null) pathogenImpl
++      ++ lib.optional (pathogen != null) (lib.warn "'pathogen' attribute is deprecated. Use 'packages' instead in your vim configuration" pathogenImpl)
+       ++ lib.optional (plug != null) plugImpl
+       ++ [ customRC ];
+ 
+@@ -468,37 +405,6 @@ rec {
+ 
+   vimWithRC = throw "vimWithRC was removed, please use vim.customize instead";
+ 
+-  pluginnames2Nix = {name, namefiles} : vim_configurable.customize {
+-    inherit name;
+-    vimrcConfig.vam.knownPlugins = vimPlugins;
+-    vimrcConfig.vam.pluginDictionaries = ["vim2nix"];
+-    vimrcConfig.customRC = ''
+-      " Yes - this is impure and will create the cache file and checkout vim-pi
+-      " into ~/.vim/vim-addons
+-      let g:vim_addon_manager.plugin_root_dir = "/tmp/vim2nix-".$USER
+-      if !isdirectory(g:vim_addon_manager.plugin_root_dir)
+-        call mkdir(g:vim_addon_manager.plugin_root_dir)
+-      else
+-        echom repeat("=", 80)
+-        echom "WARNING: reusing cache directory :".g:vim_addon_manager.plugin_root_dir
+-        echom repeat("=", 80)
+-      endif
+-      let opts = {}
+-      let opts.nix_prefetch_git = "${nix-prefetch-git}/bin/nix-prefetch-git"
+-      let opts.nix_prefetch_hg  = "${nix-prefetch-hg}/bin/nix-prefetch-hg"
+-      let opts.cache_file = g:vim_addon_manager.plugin_root_dir.'/cache'
+-      let opts.plugin_dictionaries = []
+-      ${lib.concatMapStrings (file: "let opts.plugin_dictionaries += map(readfile(\"${file}\"), 'eval(v:val)')\n") namefiles }
+-
+-      " uncomment for debugging failures
+-      " let opts.try_catch = 0
+-
+-      " add more files
+-      " let opts.plugin_dictionaries += map(.. other file )
+-      call nix#ExportPluginsForNix(opts)
+-    '';
+-  };
+-
+   vimGenDocHook = callPackage ({ vim }:
+     makeSetupHook {
+       name = "vim-gen-doc-hook";
+diff --git a/pkgs/test/vim/default.nix b/pkgs/test/vim/default.nix
+index 73c25ae20cb8..488a2fe99c56 100644
+--- a/pkgs/test/vim/default.nix
++++ b/pkgs/test/vim/default.nix
+@@ -13,15 +13,6 @@ in
+ 
+   ### vim tests
+   ##################
+-  vim_with_vim2nix = vim_configurable.customize {
+-    name = "vim"; vimrcConfig.vam.pluginDictionaries = [ "vim2nix" ];
+-  };
+-
+-  # test cases:
+-  test_vim_with_vim_nix_using_vam = vim_configurable.customize {
+-   name = "vim-with-vim-addon-nix-using-vam";
+-    vimrcConfig.vam.pluginDictionaries = [{name = "vim-nix"; }];
+-  };
+ 
+   test_vim_with_vim_nix_using_plug = vim_configurable.customize {
+     name = "vim-with-vim-addon-nix-using-plug";
+@@ -32,27 +23,4 @@ in
+     name = "vim-with-vim-addon-nix";
+     vimrcConfig.packages.myVimPackage.start = with vimPlugins; [ vim-nix ];
+   };
+-
+-  # regression test for https://github.com/NixOS/nixpkgs/issues/53112
+-  # The user may have specified their own plugins which may not be formatted
+-  # exactly as the generated ones. In particular, they may not have the `pname`
+-  # attribute.
+-  test_vim_with_custom_plugin = vim_configurable.customize {
+-    name = "vim_with_custom_plugin";
+-    vimrcConfig.vam.knownPlugins =
+-      vimPlugins // ({
+-        vim-trailing-whitespace = buildVimPluginFrom2Nix {
+-          name = "vim-trailing-whitespace";
+-          src = fetchFromGitHub {
+-            owner = "bronson";
+-            repo = "vim-trailing-whitespace";
+-            rev = "4c596548216b7c19971f8fc94e38ef1a2b55fee6";
+-            sha256 = "0f1cpnp1nxb4i5hgymjn2yn3k1jwkqmlgw1g02sq270lavp2dzs9";
+-          };
+-          # make sure string dependencies are handled
+-          dependencies = [ "vim-nix" ];
+-        };
+-      });
+-    vimrcConfig.vam.pluginDictionaries = [ { names = [ "vim-trailing-whitespace" ]; } ];
+-  };
+ })
