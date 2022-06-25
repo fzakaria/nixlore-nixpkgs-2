@@ -1,17 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "shikanime" <shikanime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] apko: 0.3.3 -> 0.4.0
-Date: Sat, 25 Jun 2022 21:06:50 +0000
-Message-ID: <179031.r1019352379@nixpkgs.nixlore.dev>
-In-Reply-To: <179031@nixpkgs.nixlore.dev>
-References: <179031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] crc: init at 2.4.1 with aarch64-darwin support
+Date: Sat, 25 Jun 2022 21:08:36 +0000
+Message-ID: <179048.c1166361793@nixpkgs.nixlore.dev>
+In-Reply-To: <179048@nixpkgs.nixlore.dev>
+References: <179048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179031#pullrequestreview-1019352379
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179048#issuecomment-1166361793
+X-GitHub-Login: shikanime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+In the end I also found and fixed some test issues related to the fact that I'm using NixOS which is kind of the weird guy in the unix-like community (∩｀-´)⊃━☆ﾟ.*･｡ﾟ [github:shikanime/nixpkgs/crc](https://github.com/shikanime/nixpkgs/tree/crc)
