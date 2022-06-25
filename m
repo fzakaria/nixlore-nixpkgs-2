@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] vengi-tools: 0.0.18 -> 0.0.20
-Date: Sat, 25 Jun 2022 23:09:07 +0000
-Message-ID: <178890.merged.1656198547@nixpkgs.nixlore.dev>
-In-Reply-To: <178890@nixpkgs.nixlore.dev>
-References: <178890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] logseq: 0.7.0 -> 0.7.5
+Date: Sat, 25 Jun 2022 23:09:19 +0000
+Message-ID: <179013.merged.1656198559@nixpkgs.nixlore.dev>
+In-Reply-To: <179013@nixpkgs.nixlore.dev>
+References: <179013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179013
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 6a1b85f83fb344015d8f72851d01acf1bc78a873.
+Merged into master as 67e218e84321de6b193fd3d4eee8900aa303b16d.
