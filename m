@@ -1,72 +1,41 @@
-From: "happysalada" <raphael@megzari.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lnx: init at unstable 2022-06-25
+Subject: [PATCH 0/1] sqlite: 3.38.5 -> 3.39.0
 Date: Sat, 25 Jun 2022 21:44:52 +0000
-Message-ID: <179100.patch.d31e1d16c674@nixpkgs.nixlore.dev>
-In-Reply-To: <179100@nixpkgs.nixlore.dev>
-References: <179100@nixpkgs.nixlore.dev>
+Message-ID: <179101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179100/commits/d31e1d16c6741704839a55fc530cc74da0449824
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179101
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/search/lnx/default.nix | 31 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  4 ++++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/servers/search/lnx/default.nix
+https://sqlite.org/releaselog/3_39_0.html
 
-diff --git a/pkgs/servers/search/lnx/default.nix b/pkgs/servers/search/lnx/default.nix
-new file mode 100644
-index 000000000000..cda779ee2632
---- /dev/null
-+++ b/pkgs/servers/search/lnx/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv
-+, lib
-+, rustPlatform
-+, fetchFromGitHub
-+, DiskArbitration
-+, Foundation
-+}:
-+
-+# unstable was chosen because of an added Cargo.lock
-+# revert to stable for the version after 0.9.0
-+let version = "unstable-2022-06-25";
-+in
-+rustPlatform.buildRustPackage {
-+  pname = "lnx";
-+  inherit version;
-+  src = fetchFromGitHub {
-+    owner = "lnx-search";
-+    repo = "lnx";
-+    rev = "2cb80f344c558bfe37f21ccfb83265bf351419d9";
-+    sha256 = "sha256-iwoZ6xRzEDArmhWYxIrbIXRTQjOizyTsXCvMdnUrs2g=";
-+  };
-+  cargoSha256 = "sha256-JpsZ37u3+4+X8knTxoGmJisopTsPR221rv3Bu4DMZZI=";
-+  buildInputs = lib.optionals stdenv.isDarwin [ DiskArbitration Foundation ];
-+  meta = with lib; {
-+    description = "Insanely fast, Feature-rich searching. lnx is the adaptable, typo tollerant deployment of the tantivy search engine. Standing on the shoulders of giants. ";
-+    homepage = "https://lnx.rs/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ happysalada ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4694c54a65b9..4edf6634f8dd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7709,6 +7709,10 @@ with pkgs;
- 
-   lnch = callPackage ../tools/misc/lnch { };
- 
-+  lnx = callPackage ../servers/search/lnx {
-+    inherit (darwin.apple_sdk.frameworks) DiskArbitration Foundation;
-+  };
-+
-   loadlibrary = callPackage ../tools/misc/loadlibrary { };
- 
-   loc = callPackage ../development/misc/loc { };
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179101
+base-commit: 6cc6b907d55665b04cb23046c74f952e55e594c0
