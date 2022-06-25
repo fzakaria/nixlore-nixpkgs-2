@@ -1,34 +1,15 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] synfigstudio.synfig,synfigstudio.ETL: expose
-Date: Sat, 25 Jun 2022 13:49:01 +0000
-Message-ID: <179015.patch.8f2e02bee706@nixpkgs.nixlore.dev>
-In-Reply-To: <179015@nixpkgs.nixlore.dev>
-References: <179015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing-gtk: Remove leftovers
+Date: Sat, 25 Jun 2022 13:50:27 +0000
+Message-ID: <179011.merged.1656165027@nixpkgs.nixlore.dev>
+In-Reply-To: <179011@nixpkgs.nixlore.dev>
+References: <179011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179015/commits/8f2e02bee70660df0a1827cc4142502ab5a37fb8
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179011
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/synfigstudio/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/applications/graphics/synfigstudio/default.nix b/pkgs/applications/graphics/synfigstudio/default.nix
-index b239c907fbd9..a77a0313223b 100644
---- a/pkgs/applications/graphics/synfigstudio/default.nix
-+++ b/pkgs/applications/graphics/synfigstudio/default.nix
-@@ -126,6 +126,11 @@ stdenv.mkDerivation {
- 
-   enableParallelBuilding = true;
- 
-+  passthru = {
-+    # Expose libraries and cli tools
-+    inherit ETL synfig;
-+  };
-+
-   meta = with lib; {
-     description = "A 2D animation program";
-     homepage = "http://www.synfig.org";
+Merged into master as de84a9b4dbdeddc20f10313bcb652e137af87654.
