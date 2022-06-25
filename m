@@ -1,82 +1,39 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] speek: init at 1.6.0
-Date: Sat, 25 Jun 2022 08:52:38 +0000
-Message-ID: <178959.patch.a62260b22d6d@nixpkgs.nixlore.dev>
-In-Reply-To: <178959@nixpkgs.nixlore.dev>
-References: <178959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnuradio3_9: 3.9.6.0 -> 3.9.7.0, gnuradio: 3.10.2.0 -> 3.10.3.0
+Date: Sat, 25 Jun 2022 08:53:02 +0000
+Message-ID: <178960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178959/commits/a62260b22d6d70784ef59e0323972b8f6cca5343
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178960
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/speek/default.nix      | 43 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/speek/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/speek/default.nix b/pkgs/applications/networking/instant-messengers/speek/default.nix
-new file mode 100644
-index 000000000000..6372c7aa536c
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/speek/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, qmake
-+, pkg-config
-+, wrapQtAppsHook
-+, protobuf
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "speek";
-+  version = "1.6.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Speek-App";
-+    repo = "Speek";
-+    rev = "v${version}-release";
-+    sha256 = "sha256-j3PcWJEJgBuk1bYervdSi1iS+xT5pu/rfFw3QzI+VFs=";
-+  };
-+
-+  nativeBuildInputs = [
-+    qmake
-+    pkg-config
-+    wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    protobuf
-+  ];
-+
-+  sourceRoot = "source/src";
-+
-+  meta = with lib; {
-+    description = ''
-+      Privacy focused messenger that doesn't trust anyone with your identity,
-+      your contact list, or your communications
-+    '';
-+    homepage = "https://github.com/Speek-App/Speek";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ onny ];
-+  };
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3f7b1251e0a5..2c63daf8f6eb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10438,6 +10438,8 @@ with pkgs;
-     jdk = jdk11;
-   };
- 
-+  speek = libsForQt5.callPackage ../applications/networking/instant-messengers/speek { };
-+
-   spglib = callPackage ../development/libraries/spglib {
-     inherit (llvmPackages) openmp;
-   };
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178960
+base-commit: 1d43ea01dafcbce6ae97ccdfa0060bab02e70aff
