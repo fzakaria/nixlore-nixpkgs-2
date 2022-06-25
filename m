@@ -1,39 +1,96 @@
-From: "jacg" <jacg@users.noreply.github.com>
+From: "Jacek Generowicz" <jacg@my-post-office.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] banana-accounting: init at 10.0.12
-Date: Sat, 25 Jun 2022 22:39:21 +0000
-Message-ID: <179112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] banana-accounting: init at 10.0.12
+Date: Sat, 25 Jun 2022 22:39:22 +0000
+Message-ID: <179112.patch.2d14b908de18@nixpkgs.nixlore.dev>
+In-Reply-To: <179112@nixpkgs.nixlore.dev>
+References: <179112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179112/commits/2d14b908de18734700d05f236d46b8d323ae54c6
 X-GitHub-Login: jacg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179112
-base-commit: 3f13b3fb7ead04908cf40be976c91b9268c168d3
+ .../office/banana-accounting/default.nix      | 57 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/applications/office/banana-accounting/default.nix
+
+diff --git a/pkgs/applications/office/banana-accounting/default.nix b/pkgs/applications/office/banana-accounting/default.nix
+new file mode 100644
+index 000000000000..8cf061c8c33d
+--- /dev/null
++++ b/pkgs/applications/office/banana-accounting/default.nix
+@@ -0,0 +1,57 @@
++{ autoPatchelfHook
++, cairo
++, config
++, e2fsprogs
++, fetchurl
++, gmp
++, gtk3
++, libGL
++, libX11
++, lib
++, stdenv
++}:
++
++stdenv.mkDerivation {
++  pname = "banana-accounting";
++  version = "10.0.12";
++
++  srcs = fetchurl {
++    url = "https://www.banana.ch/accounting/files/bananaplus/exe/bananaplus.tgz";
++    hash = "sha256-Xs7K/Z6qM1fKKfYMkwAGznNR0Kt/gY7qTr8ZOriIdYw=";
++  };
++
++  sourceRoot = "./";
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  buildInputs = [
++    cairo
++    e2fsprogs
++    gmp
++    gtk3
++    stdenv.cc.cc.lib
++    libGL
++    libX11
++  ];
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin
++    mv ./* $out
++    ln -s $out/usr/bin/bananaplus $out/bin/
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Accounting Software for small companies, associations and individuals";
++    homepage = "https://www.banana.ch/";
++    license = licenses.unfree;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ jacg ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6b396cf56189..5900c4c09005 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -265,6 +265,8 @@ with pkgs;
+ 
+   bada-bib = callPackage ../applications/science/misc/bada-bib {};
+ 
++  banana-accounting = callPackage ../applications/office/banana-accounting {};
++
+   bakelite = callPackage ../tools/backup/bakelite { };
+ 
+   beyond-identity = callPackage ../tools/security/beyond-identity {};
