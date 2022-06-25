@@ -1,15 +1,15 @@
-From: "wyndon" <wyndon@users.noreply.github.com>
+From: "boozedog" <boozedog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lokinet: init at 0.9.9
-Date: Sat, 25 Jun 2022 12:02:21 +0000
-Message-ID: <175335.c1166268265@nixpkgs.nixlore.dev>
-In-Reply-To: <175335@nixpkgs.nixlore.dev>
-References: <175335@nixpkgs.nixlore.dev>
+Subject: Re: error: builder for '/nix/store/pbwah23n5vhb64bpdb39hb3hpv6v325f-fprintd-tod-1.90.9.drv' failed with exit code 1
+Date: Sat, 25 Jun 2022 18:13:29 +0000
+Message-ID: <175212.c1166337229@nixpkgs.nixlore.dev>
+In-Reply-To: <175212@nixpkgs.nixlore.dev>
+References: <175212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175335#issuecomment-1166268265
-X-GitHub-Login: wyndon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175212#issuecomment-1166337229
+X-GitHub-Login: boozedog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-clarified license
+@hmenke any update on this? It looks like https://github.com/NixOS/nixpkgs/pull/176672 merged 16 days ago but I'm still getting this same failure as above. I'm running nixos-unstable.
