@@ -1,48 +1,55 @@
 From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] openexr: 2.5.7 -> 2.5.8
-Date: Sat, 25 Jun 2022 21:47:06 +0000
-Message-ID: <179102.patch.a1442518972a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] openexr*: Fix statically building
+Date: Sat, 25 Jun 2022 21:47:07 +0000
+Message-ID: <179102.patch.28ced3657ee4@nixpkgs.nixlore.dev>
 In-Reply-To: <179102@nixpkgs.nixlore.dev>
 References: <179102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179102/commits/a1442518972ab81db4a34e1e42d917c500afe9ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179102/commits/28ced3657ee4b0f6d54d78a7dec807e0f0ada44e
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/openexr/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/openexr/3.nix       | 12 ++++--------
+ pkgs/development/libraries/openexr/default.nix |  2 ++
+ 2 files changed, 6 insertions(+), 8 deletions(-)
 
+diff --git a/pkgs/development/libraries/openexr/3.nix b/pkgs/development/libraries/openexr/3.nix
+index 17d4382d0b93..586bdb3af600 100644
+--- a/pkgs/development/libraries/openexr/3.nix
++++ b/pkgs/development/libraries/openexr/3.nix
+@@ -27,14 +27,10 @@ stdenv.mkDerivation rec {
+     done
+   '';
+ 
+-  nativeBuildInputs = [
+-    cmake
+-  ];
+-
+-  propagatedBuildInputs = [
+-    imath
+-    zlib
+-  ];
++  cmakeFlags = lib.optional stdenv.hostPlatform.isStatic "-DCMAKE_SKIP_RPATH=ON";
++
++  nativeBuildInputs = [ cmake ];
++  propagatedBuildInputs = [ imath zlib ];
+ 
+   doCheck = true;
+ 
 diff --git a/pkgs/development/libraries/openexr/default.nix b/pkgs/development/libraries/openexr/default.nix
-index 31ca48552755..a08c446821c2 100644
+index a08c446821c2..ba0263bcad13 100644
 --- a/pkgs/development/libraries/openexr/default.nix
 +++ b/pkgs/development/libraries/openexr/default.nix
-@@ -9,7 +9,7 @@
+@@ -30,6 +30,8 @@ stdenv.mkDerivation rec {
+     })
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "openexr";
--  version = "2.5.7";
-+  version = "2.5.8";
++  cmakeFlags = lib.optional stdenv.hostPlatform.isStatic "-DCMAKE_SKIP_RPATH=ON";
++
+   nativeBuildInputs = [ cmake ];
+   propagatedBuildInputs = [ ilmbase zlib ];
  
-   outputs = [ "bin" "dev" "out" "doc" ];
- 
-@@ -17,15 +17,10 @@ stdenv.mkDerivation rec {
-     owner = "AcademySoftwareFoundation";
-     repo = "openexr";
-     rev = "v${version}";
--    sha256 = "1vja0rbilcd1wn184w8nbcmck00n7bfwlddwiaxw8dhj64nx4468";
-+    sha256 = "sha256-N7XdDaDsYdx4TXvHplQDTvhHNUmW5rntdaTKua4C0es=";
-   };
- 
-   patches = [
--    # Fix pkg-config paths
--    (fetchpatch {
--      url = "https://github.com/AcademySoftwareFoundation/openexr/commit/2f19a01923885fda75ec9d19332de080ec7102bd.patch";
--      sha256 = "1yxmrdzq1x1911wdzwnzr29jmg2r4wd4yx3vhjn0y5dpny0ri5y5";
--    })
-     (fetchpatch {
-       name = "CVE-2021-45942.patch";
-       url = "https://github.com/AcademySoftwareFoundation/openexr/commit/11cad77da87c4fa2aab7d58dd5339e254db7937e.patch";
