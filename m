@@ -1,17 +1,33 @@
-From: "robinp" <robinp@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hashlink: init at 1.12
-Date: Sat, 25 Jun 2022 16:45:35 +0000
-Message-ID: <179019.c1166323374@nixpkgs.nixlore.dev>
-In-Reply-To: <179019@nixpkgs.nixlore.dev>
-References: <179019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] curl: run tests in passthru
+Date: Sat, 25 Jun 2022 16:46:54 +0000
+Message-ID: <178869.rc906702677@nixpkgs.nixlore.dev>
+In-Reply-To: <178869.patch.47b58ff43eba@nixpkgs.nixlore.dev>
+References: <178869@nixpkgs.nixlore.dev> <178869.patch.47b58ff43eba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179019#issuecomment-1166323374
-X-GitHub-Login: robinp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178869#discussion_r906702677
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI I tried this on a non-nixos machine as well - hashlink there starts at least (doesn't exit with unable to load hdll), but exits with couldn't create window. strace indicates it couldn't find some GLX libs. So there might be some setups still where this binary doesn't work as-is, but probably that's something to sort later.
+> diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+> @@ -177,16 +180,22 @@ stdenv.mkDerivation rec {
+> [...]
+>      inherit opensslSupport openssl;
+>      tests = {
+> -      inherit curlpp coeurl;
+> -      haskell-curl = haskellPackages.curl;
+> -      ocaml-curly = ocamlPackages.curly;
+> -      php-curl = phpExtensions.curl;
+> -      pycurl = python3.pkgs.pycurl;
+> +      curlWithTests = finalAttrs.finalPackage.overrideAttrs (_: { doCheck = true; });
 
-(Tried to get mesa built with hashlink if that would help, but that seems non-trivial, at least not just a simple make & go)
+```suggestion
+      withCheck = finalAttrs.finalPackage.overrideAttrs (_: { doCheck = true; });
+```
+
+So two things
+ - `curl` is a bit redundant. `withTests` might be more meaningful to other code.
+ - `tests` -> `check`, as we're setting `doCheck`
