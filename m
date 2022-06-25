@@ -1,27 +1,16 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] polaris: init at 0.13.5
-Date: Sat, 25 Jun 2022 20:13:51 +0000
-Message-ID: <178052.rc906720050@nixpkgs.nixlore.dev>
-In-Reply-To: <178052.rc905710086@nixpkgs.nixlore.dev>
-References: <178052@nixpkgs.nixlore.dev> <178052.rc905710086@nixpkgs.nixlore.dev>
+Subject: Re: borgbackup unit fails if borg issues any warnings
+Date: Sat, 25 Jun 2022 22:05:01 +0000
+Message-ID: <177733.c1166368954@nixpkgs.nixlore.dev>
+In-Reply-To: <177733@nixpkgs.nixlore.dev>
+References: <177733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178052#discussion_r906720050
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177733#issuecomment-1166368954
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/polaris/default.nix b/pkgs/servers/polaris/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
-> +  };
-> +
-> +  postPatch = ''
-> +    cp ${./Cargo.lock} Cargo.lock
-> +  '';
-
-the original repo includes a lockfile also, did the original lockfile give you any trouble ?
+I'm not sure what the best action would be. `SuccessExitStatus` is related but won't work around `set -e`.
+cc @ncfavier @Stunkymonkey @blargg @winterqt @erictapen @pennae @mweinelt
