@@ -1,17 +1,19 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netboot: use `makeInitrdNG` to shrink ramdisk size
-Date: Sat, 25 Jun 2022 06:27:06 +0000
-Message-ID: <176796.r1019273154@nixpkgs.nixlore.dev>
-In-Reply-To: <176796@nixpkgs.nixlore.dev>
-References: <176796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sheldon: init at 0.6.6
+Date: Sat, 25 Jun 2022 07:23:51 +0000
+Message-ID: <177024.c1166213807@nixpkgs.nixlore.dev>
+In-Reply-To: <177024@nixpkgs.nixlore.dev>
+References: <177024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176796#pullrequestreview-1019273154
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177024#issuecomment-1166213807
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 177024` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: lassulus <lassulus@users.noreply.github.com>
+  1 package failed to build:
+
+- sheldon
