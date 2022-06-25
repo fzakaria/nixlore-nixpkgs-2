@@ -1,53 +1,36 @@
-From: "happysalada" <raphael@megzari.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-nextest: fix darwin build
+Subject: [PATCH 1/1] fabric-installer: 0.10.2 -> 0.11.0
 Date: Sat, 25 Jun 2022 20:19:38 +0000
-Message-ID: <179076.patch.ceee51ed0e09@nixpkgs.nixlore.dev>
-In-Reply-To: <179076@nixpkgs.nixlore.dev>
-References: <179076@nixpkgs.nixlore.dev>
+Message-ID: <179077.patch.c9a997e632d1@nixpkgs.nixlore.dev>
+In-Reply-To: <179077@nixpkgs.nixlore.dev>
+References: <179077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179076/commits/ceee51ed0e0971dc70e5f91058dde406791910ba
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179077/commits/c9a997e632d1b1e10f77d7add1978e78a60bebb2
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/cargo-nextest/default.nix | 4 +++-
- pkgs/top-level/all-packages.nix                       | 4 +++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ pkgs/tools/games/minecraft/fabric-installer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-nextest/default.nix b/pkgs/development/tools/rust/cargo-nextest/default.nix
-index ff694cd25758..8220b8a72666 100644
---- a/pkgs/development/tools/rust/cargo-nextest/default.nix
-+++ b/pkgs/development/tools/rust/cargo-nextest/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, rustPlatform, stdenv, libiconv }:
-+{ lib, fetchFromGitHub, rustPlatform, stdenv, Security }:
+diff --git a/pkgs/tools/games/minecraft/fabric-installer/default.nix b/pkgs/tools/games/minecraft/fabric-installer/default.nix
+index 4ba2dc542aaf..f0068f5c829d 100644
+--- a/pkgs/tools/games/minecraft/fabric-installer/default.nix
++++ b/pkgs/tools/games/minecraft/fabric-installer/default.nix
+@@ -6,11 +6,11 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-nextest";
-@@ -13,6 +13,8 @@ rustPlatform.buildRustPackage rec {
+ stdenv.mkDerivation rec {
+   pname = "fabric-installer";
+-  version = "0.10.2";
++  version = "0.11.0";
  
-   cargoSha256 = "sha256-rbrJPEMOFq37U+0uL5NIqithQAdjO8J6TDwr5vdfT50=";
- 
-+  buildInputs = lib.optionals stdenv.isDarwin [ Security ];
-+
-   cargoTestFlags = [ # TODO: investigate some more why these tests fail in nix
-     "--"
-     "--skip=tests_integration::test_relocated_run"
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 75a5459f788a..4694c54a65b9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13961,7 +13961,9 @@ with pkgs;
-   cargo-msrv = callPackage ../development/tools/rust/cargo-msrv {
-     inherit (darwin.apple_sdk.frameworks) Security;
+   src = fetchurl {
+     url = "https://maven.fabricmc.net/net/fabricmc/fabric-installer/${version}/fabric-installer-${version}.jar";
+-    sha256 = "sha256-xjnL1nURAr4z2OZKEqiC/E6+rSvDpxrfGwm/5Bvxxno=";
++    sha256 = "sha256-aLpC6k+Cum0QfdIa1sUXS4BBKFTudJGbcjS1LSFP0Qo=";
    };
--  cargo-nextest = callPackage ../development/tools/rust/cargo-nextest { };
-+  cargo-nextest = callPackage ../development/tools/rust/cargo-nextest {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
-   cargo-play = callPackage ../development/tools/rust/cargo-play { };
-   cargo-raze = callPackage ../development/tools/rust/cargo-raze {
-     inherit (darwin.apple_sdk.frameworks) Security;
+ 
+   dontUnpack = true;
