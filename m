@@ -1,31 +1,40 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ts3: disable native wayland support
-Date: Sat, 25 Jun 2022 18:58:11 +0000
-Message-ID: <179061.patch.092994ab7287@nixpkgs.nixlore.dev>
-In-Reply-To: <179061@nixpkgs.nixlore.dev>
-References: <179061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plasma5Package.baloo: Unbreak kde-baloo.service startup
+Date: Sat, 25 Jun 2022 19:10:17 +0000
+Message-ID: <179062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179061/commits/092994ab7287233cef4e6f10dc175ebc95a520a3
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179062
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/teamspeak/client.nix          | 2 ++
- 1 file changed, 2 insertions(+)
+https://invent.kde.org/frameworks/baloo/-/blob/048edc5d/src/file/kde-baloo.service.in#L9
+expects the `kde-systemd-start-condition` executable to be in "baloo"s
+installation directory, but unique nixpkgs derivations break this
 
-diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-index 80d04eabc824..83139c30075d 100644
---- a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-+++ b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-@@ -93,6 +93,8 @@ stdenv.mkDerivation rec {
-       wrapProgram $out/bin/ts3client \
-         --set LD_PRELOAD "${libredirect}/lib/libredirect.so" \
-         --set QT_PLUGIN_PATH "${qtbase}/${qtbase.qtPluginPrefix}" \
-+    '' /* wayland is currently broken, remove when TS3 fixes that */ + ''
-+        --set QT_QPA_PLATFORM xcb \
-         --set NIX_REDIRECTS /usr/share/X11/xkb=${xkeyboard_config}/share/X11/xkb
-     '';
- 
+```
+$ journalctl --user -u kde-baloo -o cat
+Starting Baloo File Indexer Daemon...
+kde-baloo.service: Failed to locate executable /nix/store/74g3ahh0k0x6d5rj5rxs1lxhzx81vgdd-baloo-5.95.0/bin/kde-systemd-start-condition: No such file or directory
+kde-baloo.service: Failed at step EXEC spawning /nix/store/74g3ahh0k0x6d5rj5rxs1lxhzx81vgdd-baloo-5.95.0/bin/kde-systemd-start-condition: No such file or directory
+kde-baloo.service: Skipped due to 'exec-condition'.
+Condition check resulted in Baloo File Indexer Daemon being skipped.
+```
+```
+$ systemctl --user cat kde-baloo | grep kde-systemd-start-condition
+ExecCondition=/nix/store/74g3ahh0k0x6d5rj5rxs1lxhzx81vgdd-baloo-5.95.0/bin/kde-systemd-start-condition --condition "baloofilerc:Basic Settings:Indexing-Enabled:true"
+```
+    
+`kde-systemd-start-condition` is provided by the "plasma-workspace"
+derivation which depends on "baloo".
+    
+Replace the CMake macro with the generic current system's path to fix
+service startup and to avoid a recursive dependency.
+
+@ttuegel @nyanloutre
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179062
+base-commit: 5710bac2b4bfece46ac10f08ada69f08c3831cab
