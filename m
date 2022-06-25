@@ -1,34 +1,36 @@
 From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] libwebp: don't patch shebangs
-Date: Sat, 25 Jun 2022 21:47:10 +0000
-Message-ID: <179102.patch.f2afc6c9dae8@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] giflib: Remove xml dependencies
+Date: Sat, 25 Jun 2022 21:47:11 +0000
+Message-ID: <179102.patch.e468b319b73d@nixpkgs.nixlore.dev>
 In-Reply-To: <179102@nixpkgs.nixlore.dev>
 References: <179102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179102/commits/f2afc6c9dae86c0be6829a46d36aa7c188ab195c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179102/commits/e468b319b73db7bafc1022429f4a646da8979f23
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It isn't needed as none of the scripts are being ran during build.
+These should have been in nativeBuildInputs anyways.
+But it seems the docbook generation isn't needed when downloading the tarball
 
-See https://github.com/NixOS/nixpkgs/commit/2c7119de924feff4edd46da9b417fbf9ec0a97a2 for discussion
+It didn't change the output anyways.
+So if there are any docs that were supposed to be built that needs to be fixed somehow.
 ---
- pkgs/development/libraries/libwebp/default.nix | 2 --
+ pkgs/development/libraries/giflib/default.nix | 2 --
  1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libwebp/default.nix b/pkgs/development/libraries/libwebp/default.nix
-index ed4ccacb9ed5..13ad9eb29c2e 100644
---- a/pkgs/development/libraries/libwebp/default.nix
-+++ b/pkgs/development/libraries/libwebp/default.nix
-@@ -36,8 +36,6 @@ stdenv.mkDerivation rec {
-     hash   = "sha256-XX6qOWlIl8TqOQMiGpmmDVKwQnM1taG6lrqq1ZFVk5s=";
-   };
+diff --git a/pkgs/development/libraries/giflib/default.nix b/pkgs/development/libraries/giflib/default.nix
+index 2016742351cd..795aeb88440e 100644
+--- a/pkgs/development/libraries/giflib/default.nix
++++ b/pkgs/development/libraries/giflib/default.nix
+@@ -31,8 +31,6 @@ stdenv.mkDerivation rec {
  
--  prePatch = "patchShebangs .";
+   nativeBuildInputs = lib.optionals stdenv.isDarwin [ fixDarwinDylibNames ];
+ 
+-  buildInputs = [ xmlto docbook_xml_dtd_412 docbook_xsl libxml2 ];
 -
-   configureFlags = [
-     (lib.enableFeature threadingSupport "threading")
-     (lib.enableFeature openglSupport "gl")
+   passthru.tests.static = pkgsStatic.giflib;
+ 
+   meta = {
