@@ -1,54 +1,41 @@
-From: "Austin Seipp" <aseipp@pobox.com>
+From: "saggins" <saggins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liburing: 2.1 -> 2.2
-Date: Sat, 25 Jun 2022 22:44:10 +0000
-Message-ID: <179113.patch.d9a87d28965a@nixpkgs.nixlore.dev>
-In-Reply-To: <179113@nixpkgs.nixlore.dev>
-References: <179113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] tachidesk: init at 0.6.6
+Date: Sat, 25 Jun 2022 22:44:20 +0000
+Message-ID: <179114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179113/commits/d9a87d28965a6e167c3d7898c73754868c2aa538
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179114
+X-GitHub-Login: saggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Austin Seipp <aseipp@pobox.com>
----
- pkgs/development/libraries/liburing/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/liburing/default.nix b/pkgs/development/libraries/liburing/default.nix
-index 678fd0b3f734..c95ea31b3bfb 100644
---- a/pkgs/development/libraries/liburing/default.nix
-+++ b/pkgs/development/libraries/liburing/default.nix
-@@ -4,12 +4,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "liburing";
--  version = "2.1"; # remove patch when updating
-+  version = "2.2";
- 
-   src = fetchgit {
-     url    = "http://git.kernel.dk/${pname}";
-     rev    = "liburing-${version}";
--    sha256 = "sha256-7wSpKqjIdQeOdsQu4xN3kFHV49n6qQ3xVbjUcY1tmas=";
-+    sha256 = "sha256-M/jfxZ+5DmFvlAt8sbXrjBTPf2gLd9UyTNymtjD+55g";
-   };
- 
-   separateDebugInfo = true;
-@@ -43,15 +43,6 @@ stdenv.mkDerivation rec {
-     cp ./examples/ucontext-cp $bin/bin/io_uring-ucontext-cp
-   '';
- 
--  # fix for compilation on 32-bit ARM, merged by upstream but not released; remove when
--  # upstream releases an update
--  patches = lib.optional stdenv.isAarch32 [
--    (fetchpatch {
--      url = "https://github.com/axboe/liburing/commit/e75a6cfa085fc9b5dbf5140fc1efb5a07b6b829e.diff";
--      sha256 = "sha256-qQEQXYm5mkws2klLxwuuoPSPRkpP1s6tuylAAEp7+9E=";
--    })
--  ];
--
-   meta = with lib; {
-     description = "Userspace library for the Linux io_uring API";
-     homepage    = "https://git.kernel.dk/cgit/liburing/";
+Tachidesk enables non andoird users to use tachiyomi to read manga.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179114
+base-commit: dc46a8eb97fe3f3a4b83589c044636dfa4a62b97
