@@ -1,23 +1,15 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] kde/plasma: 5.25.0 -> 5.25.1
-Date: Sat, 25 Jun 2022 21:30:39 +0000
-Message-ID: <178500.rc906726041@nixpkgs.nixlore.dev>
-In-Reply-To: <178500.rc906723555@nixpkgs.nixlore.dev>
-References: <178500@nixpkgs.nixlore.dev> <178500.rc906723555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octoprint.python.pkgs.stlviewer: fix build
+Date: Sat, 25 Jun 2022 22:01:48 +0000
+Message-ID: <178486.c1166368496@nixpkgs.nixlore.dev>
+In-Reply-To: <178486@nixpkgs.nixlore.dev>
+References: <178486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178500#discussion_r906726041
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178486#issuecomment-1166368496
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/kwin-decorations/kde-rounded-corners/default.nix b/pkgs/data/themes/kwin-decorations/kde-rounded-corners/default.nix
-> @@ -12,13 +12,13 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "kde-rounded-corners";
-> -  version = "0.1.1";
-> +  version = "20220617-g015ef5c";
-
-Done and rebased PR on `master`
+There is branch named like the tag https://github.com/jneilliii/OctoPrint-STLViewer/tree/0.4.2
