@@ -1,32 +1,15 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mathematica: set QT_QPA_PLATFORM to xcb
-Date: Sat, 25 Jun 2022 11:22:51 +0000
-Message-ID: <178991.patch.8b5409f4de2c@nixpkgs.nixlore.dev>
-In-Reply-To: <178991@nixpkgs.nixlore.dev>
-References: <178991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xnotify: init at unstable-2022-02-18
+Date: Sat, 25 Jun 2022 11:29:45 +0000
+Message-ID: <178814.c1166262536@nixpkgs.nixlore.dev>
+In-Reply-To: <178814@nixpkgs.nixlore.dev>
+References: <178814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178991/commits/8b5409f4de2c919dcaadd1d39552441c7db4716a
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178814#issuecomment-1166262536
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it's set to wayland, mathematica won't launch.
----
- pkgs/applications/science/math/mathematica/generic.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/science/math/mathematica/generic.nix b/pkgs/applications/science/math/mathematica/generic.nix
-index 0f4819172cea..b081640c97d5 100644
---- a/pkgs/applications/science/math/mathematica/generic.nix
-+++ b/pkgs/applications/science/math/mathematica/generic.nix
-@@ -121,6 +121,8 @@ in stdenv.mkDerivation {
-     "--set USE_WOLFRAM_LD_LIBRARY_PATH 1"
-     # Fix xkeyboard config path for Qt
-     "--set QT_XKB_CONFIG_ROOT ${xkeyboard_config}/share/X11/xkb"
-+    # wayland isn't supported
-+    "--set QT_QPA_PLATFORM xcb"
-   ] ++ lib.optionals cudaSupport [
-     "--set CUDA_PATH ${cudaEnv}"
-     "--set NVIDIA_DRIVER_LIBRARY_PATH ${addOpenGLRunpath.driverLink}/lib/libnvidia-tls.so"
+@hqurve I've changed my mind. I think the we should keep the `conf` argument since not all configuration options can be specified during runtime (e.g. colors and etc) and I think it that was the author's intention to allow users to modify `config.h` before compiling the program. Also, I think that for the user, `postPatch` is a less intuitive and much more cumbersome (you need to devise a patch or write a convoluted `sed`) method compared to just replacing a `config.h` file.
