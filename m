@@ -1,20 +1,41 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] signal-desktop: 5.46.0 -> 5.47.0
-Date: Sat, 25 Jun 2022 10:28:54 +0000
-Message-ID: <178979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-desktop: 5.46.0 -> 5.47.0
+Date: Sat, 25 Jun 2022 10:28:55 +0000
+Message-ID: <178979.patch.9a80c3597f5f@nixpkgs.nixlore.dev>
+In-Reply-To: <178979@nixpkgs.nixlore.dev>
+References: <178979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178979/commits/9a80c3597f5f0b75c13362a5bcee67b217a14cb5
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #178797.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 956560470bb5c6a7e3ffaa45557092656726b7b4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178979
-base-commit: 4b97ab3fd84187e032ff8238f1a1a06c55d1d046
+ .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index fdce418a0b54..bd1d79fdaa1f 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -24,7 +24,7 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "signal-desktop";
+-  version = "5.46.0"; # Please backport all updates to the stable channel.
++  version = "5.47.0"; # Please backport all updates to the stable channel.
+   # All releases have a limited lifetime and "expire" 90 days after the release.
+   # When releases "expire" the application becomes unusable until an update is
+   # applied. The expiration date for the current release can be extracted with:
+@@ -34,7 +34,7 @@ in stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-    sha256 = "sha256-zy9nETD82KguML0MXe8hlB4m+fBCMmJ1z/2Neq6QvEU=";
++    sha256 = "sha256-aQpylo4/pbHP2an1w6DEhRmU3uvntN/tnYhvaWtNGGg=";
+   };
+ 
+   nativeBuildInputs = [
