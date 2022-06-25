@@ -1,41 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] grype: 0.40.0 -> 0.40.1, syft: 0.46.3 -> 0.49.0
-Date: Sat, 25 Jun 2022 09:38:57 +0000
-Message-ID: <178968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] grype: 0.40.0 -> 0.40.1
+Date: Sat, 25 Jun 2022 09:38:58 +0000
+Message-ID: <178968.patch.73d8f22fe778@nixpkgs.nixlore.dev>
+In-Reply-To: <178968@nixpkgs.nixlore.dev>
+References: <178968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178968/commits/73d8f22fe7785f588a8300225a9113a75c4b5f2f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-- https://github.com/anchore/grype/releases/tag/v0.40.1
-- https://github.com/anchore/syft/releases/tag/v0.49.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178968
-base-commit: fa288e60506565c472ec8b2c8df0b52342392cb3
+ pkgs/tools/security/grype/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/grype/default.nix b/pkgs/tools/security/grype/default.nix
+index e57ae69b1872..47aa65264ff4 100644
+--- a/pkgs/tools/security/grype/default.nix
++++ b/pkgs/tools/security/grype/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildGoModule rec {
+   pname = "grype";
+-  version = "0.40.0";
++  version = "0.40.1";
+ 
+   src = fetchFromGitHub {
+     owner = "anchore";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-Lpv4A8g/yfurma5NKQFWPy5vfuOyp/dSLf4pQCFOKLY=";
++    hash = "sha256-op0oNtHljAjEmWCjvWHk/jGf8De6IdX7Y0dfPl7dkN0=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -26,7 +26,7 @@ buildGoModule rec {
+     '';
+   };
+ 
+-  vendorSha256 = "sha256-4dw7OPrBwpMTHY6MpAJ1p9sEauBw+k3aYmoa0ezn9Rw=";
++  vendorSha256 = "sha256-5huViLIs6SZoO0cAIf2sI20qlQUsFi+Rv68PvfbVgBw=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
