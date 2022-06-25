@@ -1,59 +1,67 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] rapidfuzz-cpp: 1.0.2 -> 1.0.3
-Date: Sat, 25 Jun 2022 21:08:17 +0000
-Message-ID: <179093.patch.ade62d2d44d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python310Packages.rapidfuzz: 2.0.11 -> 2.0.15
+Date: Sat, 25 Jun 2022 21:08:18 +0000
+Message-ID: <179093.patch.b3449fddb39c@nixpkgs.nixlore.dev>
 In-Reply-To: <179093@nixpkgs.nixlore.dev>
 References: <179093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179093/commits/ade62d2d44d2d722f9cfdd5aa7ba4f253e372a82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179093/commits/b3449fddb39c39dcd96f9dc0235a344092bd6052
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/maxbachmann/rapidfuzz-cpp/releases/tag/v1.0.3
+https://github.com/maxbachmann/RapidFuzz/blob/v2.0.15/CHANGELOG.md
 ---
- pkgs/development/libraries/rapidfuzz-cpp/default.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/rapidfuzz/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/rapidfuzz-cpp/default.nix b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
-index 99c3059c7a51..0831539dd570 100644
---- a/pkgs/development/libraries/rapidfuzz-cpp/default.nix
-+++ b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
-@@ -7,24 +7,19 @@
+diff --git a/pkgs/development/python-modules/rapidfuzz/default.nix b/pkgs/development/python-modules/rapidfuzz/default.nix
+index 9012473f0645..f3c4b77a7095 100644
+--- a/pkgs/development/python-modules/rapidfuzz/default.nix
++++ b/pkgs/development/python-modules/rapidfuzz/default.nix
+@@ -7,6 +7,7 @@
+ , ninja
+ , rapidfuzz-capi
+ , scikit-build
++, setuptools
+ , jarowinkler
+ , numpy
+ , hypothesis
+@@ -19,15 +20,17 @@
  
- stdenv.mkDerivation rec {
-   pname = "rapidfuzz-cpp";
--  version = "1.0.2";
-+  version = "1.0.3";
+ buildPythonPackage rec {
+   pname = "rapidfuzz";
+-  version = "2.0.11";
++  version = "2.0.15";
  
+   disabled = pythonOlder "3.6";
+ 
++  format = "pyproject";
++
    src = fetchFromGitHub {
      owner = "maxbachmann";
-     repo = "rapidfuzz-cpp";
+     repo = "RapidFuzz";
      rev = "v${version}";
--    hash = "sha256-Tf7nEMXiem21cvQHPnYnCvOOLg0KBBnNQDaYIcHcm2g=";
-+    hash = "sha256-8SJU+ERFRGkbGBmGJa5Ypetc3LPeytg5pR4S29RkvR8=";
+-    hash = "sha256-npmdnUMrmbHgUgqMxKBytgtL1weWw6BjVNmBkYSKNMw=";
++    hash = "sha256-wn77gA6UCgsdDf3FZgjrA5gSWpWJg3YoUhx88X7aVcM=";
    };
  
--  patches = lib.optionals doCheck [
-+  patches = [
-     ./dont-fetch-project-options.patch
+   nativeBuildInputs = [
+@@ -36,6 +39,7 @@ buildPythonPackage rec {
+     ninja
+     rapidfuzz-capi
+     scikit-build
++    setuptools
    ];
  
--  postPatch = ''
--    substituteInPlace test/CMakeLists.txt \
--      --replace WARNINGS_AS_ERRORS ""
--  '';
--
-   nativeBuildInputs = [
-     cmake
-   ];
-@@ -42,6 +37,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "Rapid fuzzy string matching in C++ using the Levenshtein Distance";
-     homepage = "https://github.com/maxbachmann/rapidfuzz-cpp";
-+    changelog = "https://github.com/maxbachmann/rapidfuzz-cpp/blob/${src.rev}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
-     platforms = lib.platforms.unix;
+   dontUseCmakeConfigure = true;
+@@ -72,6 +76,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Rapid fuzzy string matching";
+     homepage = "https://github.com/maxbachmann/RapidFuzz";
++    changelog = "https://github.com/maxbachmann/RapidFuzz/blob/${src.rev}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ dotlambda ];
+   };
