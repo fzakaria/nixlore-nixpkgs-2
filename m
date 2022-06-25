@@ -1,12 +1,12 @@
 From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] regpg: init at 1.11
-Date: Sat, 25 Jun 2022 14:21:15 +0000
-Message-ID: <178526.rc906689623@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jun 2022 14:22:00 +0000
+Message-ID: <178526.rc906689665@nixpkgs.nixlore.dev>
 In-Reply-To: <178526.patch.5efa54db61ec@nixpkgs.nixlore.dev>
 References: <178526@nixpkgs.nixlore.dev> <178526.patch.5efa54db61ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178526#discussion_r906689623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178526#discussion_r906689665
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/security/regpg/default.nix b/pkgs/tools/security/regpg/default.nix
 > @@ -0,0 +1,46 @@
 > [...]
-> +, git
-> +, perl
-> +}:
+> +    rev = "regpg-${version}";
+> +    sha256 = "2ea99950804078190e1cc2a76d4740e3fdd5395a9043db3f3fe86bf2477d3a7d";
+> +  };
 > +
-> +let
-> +  perlEnv = perl.withPackages (p: [ p.TextMarkdown ]);
+> +  nativeBuildInputs = [ git perlEnv ];
 > +
-> +in
+> +  postPatch = ''
+> +    patchShebangs ./
 
-```suggestion
-  perlEnv = perl.withPackages (p: [ p.TextMarkdown ]);
-in
-
-```
+This is slow over the entire source tree, try to narrow it down more.
+(Also, no trailing `/` is needed)
