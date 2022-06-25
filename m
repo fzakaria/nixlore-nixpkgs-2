@@ -1,50 +1,20 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_latest: 13 -> 14
-Date: Mon, 20 Jun 2022 10:44:52 +0000
-Message-ID: <165701.c1160290328@nixpkgs.nixlore.dev>
-In-Reply-To: <165701@nixpkgs.nixlore.dev>
-References: <165701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.janeStreet: 0.14 -> 0.15
+Date: Sat, 25 Jun 2022 13:23:54 +0000
+Message-ID: <166033.c1166284434@nixpkgs.nixlore.dev>
+In-Reply-To: <166033@nixpkgs.nixlore.dev>
+References: <166033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165701#issuecomment-1160290328
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166033#issuecomment-1166284434
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ignoring mesa (by pinning it to `llvmPackages_13`), there is only a single regression: `ccls`
-I think we can just pin that to `llvmPackages_13`? cc @Mic92 @tobim
+there are some large committed patches. Did you consider submitting them upstream?
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+> The only error I ran into was the (already known and reported) https://github.com/janestreet/core_unix/issues/2.
 
-- python310Packages.tiledb
-- python39Packages.tiledb
-
-  1 package failed to build:
-
-- ccls
-
-  18 packages built:
-
-- bat-extras.prettybat
-- clang-analyzer
-- clang-tools
-- cloudcompare
-- cvise
-- grass
-- lldb
-- lldb_13
-- mold
-- nominatim
-- pdal
-- pdal_2_3
-- qgis
-- qgis-ltr
-- tiledb
-- txr
-- umr
-- vscode-extensions.ms-vscode.cpptools
-
-Mesa builds fine as well, I didn’t try using it.
+looks like it was fixed upstream by https://github.com/janestreet/jst-config/commit/e5fdac6e5df9ba93e014a4d2db841fdbf209446f
