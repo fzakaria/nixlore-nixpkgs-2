@@ -1,12 +1,12 @@
 From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] regpg: init at 1.11
-Date: Sat, 25 Jun 2022 13:12:28 +0000
-Message-ID: <178526.rc906680115@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jun 2022 13:12:56 +0000
+Message-ID: <178526.rc906680138@nixpkgs.nixlore.dev>
 In-Reply-To: <178526.patch.5efa54db61ec@nixpkgs.nixlore.dev>
 References: <178526@nixpkgs.nixlore.dev> <178526.patch.5efa54db61ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178526#discussion_r906680115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178526#discussion_r906680138
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/security/regpg/default.nix b/pkgs/tools/security/regpg/default.nix
 > @@ -0,0 +1,56 @@
 > [...]
-> +    sha256 = "9492edfa89d044c37a72f48e5753c0054fdf7f1100c834c8eadf518ce93d0d1c";
 > +    leaveDotGit = true;
 > +  };
 > +
@@ -23,5 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +    source $stdenv/setup
 > +
 > +    export PATH="$git/bin:$perl/bin:$PATH"
+> +    export PERL5LIB="$perlTextMarkdown/lib/perl5/site_perl"
 
-Use `lib.makeBinPath`
+.. and `makePerlPath`
