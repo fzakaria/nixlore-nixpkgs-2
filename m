@@ -1,15 +1,19 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blueman: 2.2.4 -> 2.2.5
-Date: Sat, 25 Jun 2022 14:49:40 +0000
-Message-ID: <179007.merged.1656168580@nixpkgs.nixlore.dev>
-In-Reply-To: <179007@nixpkgs.nixlore.dev>
-References: <179007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyeffects: 6.2.5 -> 6.2.6
+Date: Sat, 25 Jun 2022 14:51:02 +0000
+Message-ID: <179020.c1166304099@nixpkgs.nixlore.dev>
+In-Reply-To: <179020@nixpkgs.nixlore.dev>
+References: <179020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179020#issuecomment-1166304099
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc149f9f654da91048d4a7241de5aeb7c30a4639.
+Result of `nixpkgs-review pr 179020` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- easyeffects
