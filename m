@@ -1,71 +1,42 @@
-From: "Michael Auchter" <a@phire.org>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brutefir: init at 1.0o
-Date: Sat, 25 Jun 2022 16:08:51 +0000
-Message-ID: <179038.patch.7af30ade700b@nixpkgs.nixlore.dev>
-In-Reply-To: <179038@nixpkgs.nixlore.dev>
-References: <179038@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim-utils: remove vim-addon-manager support
+Date: Sat, 25 Jun 2022 16:09:14 +0000
+Message-ID: <179039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179038/commits/7af30ade700b87cdc6f75754faeb00f3c44a1bca
-X-GitHub-Login: auchter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179039
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/brutefir/default.nix | 32 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/applications/audio/brutefir/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/audio/brutefir/default.nix b/pkgs/applications/audio/brutefir/default.nix
-new file mode 100644
-index 000000000000..2aefa8bae08e
---- /dev/null
-+++ b/pkgs/applications/audio/brutefir/default.nix
-@@ -0,0 +1,32 @@
-+{ lib, stdenv, fetchurl, alsa-lib, fftw, fftwFloat, flex, libjack2 }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "brutefir";
-+  version = "1.0o";
-+
-+  src = fetchurl {
-+    url = "https://torger.se/anders/files/brutefir-${version}.tar.gz";
-+    sha256 = "caae4a933b53b55b29d6cb7e2803e20819f31def6d0e4e12f9a48351e6dbbe9f";
-+  };
-+
-+  nativeBuildInputs = [ flex ];
-+
-+  buildInputs = [
-+    alsa-lib
-+    fftw
-+    fftwFloat
-+    libjack2
-+  ];
-+
-+  postPatch = "substituteInPlace bfconf.c --replace /usr/local $out";
-+
-+  installFlags = [ "INSTALL_PREFIX=$(out)" ];
-+
-+  meta = with lib; {
-+    homepage = "https://torger.se/anders/brutefir.html";
-+    description = "A software convolution engine";
-+    license = licenses.gpl2Only;
-+    maintainers = with maintainers; [ auchter ];
-+    platforms = [ "x86_64-linux" "i686-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b7829b4c0156..82d62f926e75 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25502,6 +25502,8 @@ with pkgs;
- 
-   blocky = callPackage ../applications/networking/blocky { };
- 
-+  brutefir = callPackage ../applications/audio/brutefir { };
-+
-   cadence = libsForQt5.callPackage ../applications/audio/cadence { };
- 
-   cheesecutter = callPackage ../applications/audio/cheesecutter { };
+It's hard to maintain this complex software and I dont see the advantages yet, now that vim supports "packages". Even if that were the case it could live somewhere else than nixpkgs, e.g., a vim-specific flake.
+https://github.com/NixOS/nixpkgs/issues/56338
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179039
+base-commit: 3137fb373e36e39f605d44f97cb0f7807deefd1c
