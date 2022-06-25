@@ -1,77 +1,59 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python310Packages.jarowinkler: 1.0.2 -> 1.0.4
-Date: Sat, 25 Jun 2022 21:08:16 +0000
-Message-ID: <179093.patch.a27fe8a92f62@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] rapidfuzz-cpp: 1.0.2 -> 1.0.3
+Date: Sat, 25 Jun 2022 21:08:17 +0000
+Message-ID: <179093.patch.ade62d2d44d2@nixpkgs.nixlore.dev>
 In-Reply-To: <179093@nixpkgs.nixlore.dev>
 References: <179093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179093/commits/a27fe8a92f628e5cdc35375b8662df65ab71adb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179093/commits/ade62d2d44d2d722f9cfdd5aa7ba4f253e372a82
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/maxbachmann/JaroWinkler/blob/v1.0.4/CHANGELOG.md
+https://github.com/maxbachmann/rapidfuzz-cpp/releases/tag/v1.0.3
 ---
- .../python-modules/jarowinkler/default.nix      | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/rapidfuzz-cpp/default.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jarowinkler/default.nix b/pkgs/development/python-modules/jarowinkler/default.nix
-index 3985a22d5bcb..de20ac26550e 100644
---- a/pkgs/development/python-modules/jarowinkler/default.nix
-+++ b/pkgs/development/python-modules/jarowinkler/default.nix
-@@ -3,32 +3,42 @@
- , pythonOlder
- , fetchFromGitHub
- , cmake
-+, ninja
- , cython
- , rapidfuzz-capi
- , scikit-build
-+, setuptools
-+, jarowinkler-cpp
- , hypothesis
- , pytestCheckHook
- }:
+diff --git a/pkgs/development/libraries/rapidfuzz-cpp/default.nix b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
+index 99c3059c7a51..0831539dd570 100644
+--- a/pkgs/development/libraries/rapidfuzz-cpp/default.nix
++++ b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
+@@ -7,24 +7,19 @@
  
- buildPythonPackage rec {
-   pname = "jarowinkler";
+ stdenv.mkDerivation rec {
+   pname = "rapidfuzz-cpp";
 -  version = "1.0.2";
-+  version = "1.0.4";
++  version = "1.0.3";
  
-   disabled = pythonOlder "3.6";
- 
-+  format = "pyproject";
-+
    src = fetchFromGitHub {
      owner = "maxbachmann";
-     repo = "JaroWinkler";
+     repo = "rapidfuzz-cpp";
      rev = "v${version}";
--    fetchSubmodules = true;
--    hash = "sha256-zVAcV6xxqyfXRUcyWo9PcOdagcexJc/D5k4g5ag3hbY=";
-+    hash = "sha256-2bhKl7l3ByfrtkXnXifQd/AhWVFGSMzULkzJftd1mVE=";
+-    hash = "sha256-Tf7nEMXiem21cvQHPnYnCvOOLg0KBBnNQDaYIcHcm2g=";
++    hash = "sha256-8SJU+ERFRGkbGBmGJa5Ypetc3LPeytg5pR4S29RkvR8=";
    };
  
-   nativeBuildInputs = [
-     cmake
-     cython
-+    ninja
-     rapidfuzz-capi
-     scikit-build
-+    setuptools
-+  ];
-+
-+  buildInputs = [
-+    jarowinkler-cpp
+-  patches = lib.optionals doCheck [
++  patches = [
+     ./dont-fetch-project-options.patch
    ];
  
-   dontUseCmakeConfigure = true;
-@@ -48,6 +58,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Library for fast approximate string matching using Jaro and Jaro-Winkler similarity";
-     homepage = "https://github.com/maxbachmann/JaroWinkler";
-+    changelog = "https://github.com/maxbachmann/JaroWinkler/blob/${src.rev}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ dotlambda ];
-   };
+-  postPatch = ''
+-    substituteInPlace test/CMakeLists.txt \
+-      --replace WARNINGS_AS_ERRORS ""
+-  '';
+-
+   nativeBuildInputs = [
+     cmake
+   ];
+@@ -42,6 +37,7 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "Rapid fuzzy string matching in C++ using the Levenshtein Distance";
+     homepage = "https://github.com/maxbachmann/rapidfuzz-cpp";
++    changelog = "https://github.com/maxbachmann/rapidfuzz-cpp/blob/${src.rev}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ dotlambda ];
+     platforms = lib.platforms.unix;
