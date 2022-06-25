@@ -1,39 +1,29 @@
-From: "Sergey Lukjanov" <me@slukjanov.name>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-blackbox-exporter: 0.21.0 -> 0.21.1
-Date: Sat, 25 Jun 2022 18:03:58 +0000
-Message-ID: <179049.patch.e5d4319ab38e@nixpkgs.nixlore.dev>
-In-Reply-To: <179049@nixpkgs.nixlore.dev>
-References: <179049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixelorama: init at 0.10.1
+Date: Sat, 25 Jun 2022 18:04:17 +0000
+Message-ID: <178898.rc906709422@nixpkgs.nixlore.dev>
+In-Reply-To: <178898.patch.53c202dc53b8@nixpkgs.nixlore.dev>
+References: <178898@nixpkgs.nixlore.dev> <178898.patch.53c202dc53b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179049/commits/e5d4319ab38e1f29edbc2abef6ba8fcbe644c11d
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178898#discussion_r906709422
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/blackbox-exporter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/pixelorama/default.nix b/pkgs/applications/editors/pixelorama/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    repo = "Pixelorama";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-+Sfhv66skHawe6jzfzQyFxejN5TvTdmWunzl0/7yy4M=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    godot-headless
+> +    godot-export-templates
 
-diff --git a/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix b/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix
-index 1e2f0a472d32..f6cd44ca7b25 100644
---- a/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix
-@@ -2,14 +2,14 @@
- 
- buildGoModule rec {
-   pname = "blackbox_exporter";
--  version = "0.21.0";
-+  version = "0.21.1";
-   rev = "v${version}";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "prometheus";
-     repo = "blackbox_exporter";
--    sha256 = "sha256-u7MCZnzzEoPSk/SVlFRSc47YikQJ0lIxE4wchSN+aec=";
-+    sha256 = "sha256-57+bNoLUfB98WqDUe8ysRdoG87RhKXttmkA//ucSqbQ=";
-   };
- 
-   vendorSha256 = "sha256-7V5WEEy/Rz1QjscPD2Kz+viGkKQsWjs+8QN/3W7D+Ik=";
+```suggestion
+```
+This only adds things to PATH and does not make the copy below cross compile friendlier.
