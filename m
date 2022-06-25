@@ -1,15 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Migrate modules docs to markdown
-Date: Tue, 21 Jun 2022 07:01:21 +0000
-Message-ID: <175586.c1161340751@nixpkgs.nixlore.dev>
-In-Reply-To: <175586@nixpkgs.nixlore.dev>
-References: <175586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcsfuse: 0.41.1 -> 0.41.4
+Date: Sat, 25 Jun 2022 02:14:48 +0000
+Message-ID: <175599.c1166171674@nixpkgs.nixlore.dev>
+In-Reply-To: <175599@nixpkgs.nixlore.dev>
+References: <175599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175586#issuecomment-1161340751
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175599#issuecomment-1166171674
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-don't think there are any, especially since the scope is still rather limited and changes to the rendering tool are easy enough should problems pop up.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/945
