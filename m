@@ -1,25 +1,27 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improving NixOS support of flake
-Date: Sat, 25 Jun 2022 21:53:52 +0000
-Message-ID: <178837.c1166367483@nixpkgs.nixlore.dev>
-In-Reply-To: <178837@nixpkgs.nixlore.dev>
-References: <178837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jinja2-cli: init at 0.8.2
+Date: Sat, 25 Jun 2022 22:04:29 +0000
+Message-ID: <178911.rc906728525@nixpkgs.nixlore.dev>
+In-Reply-To: <178911.patch.7be0052e2883@nixpkgs.nixlore.dev>
+References: <178911@nixpkgs.nixlore.dev> <178911.patch.7be0052e2883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178837#issuecomment-1166367483
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178911#discussion_r906728525
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> nixosConfigurations.foo = nixpkgs.lib.nixosSystem {
->   modules = [ { system.nixos.configurationRevision = self.rev; } ./configuration.nix ];
-> }
-> ```
+> diff --git a/pkgs/development/tools/jinja2-cli/default.nix b/pkgs/development/tools/jinja2-cli/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  propagatedBuildInputs = with python3.pkgs; [
+> +    jinja2
+> +    pyyaml
+> +    toml
+> +    xmltodict
+> +  ];
+> +
+> +  doCheck = false; # no tests on PyPi
 
-I am using a similar approach, plus the `mkIf (self ? rev)` part, which avoids an error if the repo is dirty.
-
-While putting `configurationRevision` explicitly into `modules` makes debugging the potential issue of unnecessary redeployments more straightforward, it might also be viewed as leakage of an internal design: everyone has to write the same piece of code correctly, and compatibility issues might arise should something about the attribute `configurationRevision` be changed in the future.
-
-So, how about we provide a standard module for setting `configurationRevision`, and warn the possibility of unnecessary redeployments in its description? This should combine the advantages of both sides.
+but in git https://github.com/mattrobenolt/jinja2-cli/tree/main/tests
