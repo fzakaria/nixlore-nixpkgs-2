@@ -1,15 +1,27 @@
-From: "simoneruffini" <simoneruffini@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `.zshenv` not loaded in tty's when zsh is the default login shell
-Date: Sat, 25 Jun 2022 13:44:40 +0000
-Message-ID: <176105.closed.1656164680@nixpkgs.nixlore.dev>
-In-Reply-To: <176105@nixpkgs.nixlore.dev>
-References: <176105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cvehound: 1.0.9 -> 1.1.0
+Date: Sat, 25 Jun 2022 15:18:16 +0000
+Message-ID: <176322.rc906694804@nixpkgs.nixlore.dev>
+In-Reply-To: <176322.rc889675358@nixpkgs.nixlore.dev>
+References: <176322@nixpkgs.nixlore.dev> <176322.rc889675358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176105
-X-GitHub-Login: simoneruffini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176322#discussion_r906694804
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/tools/analysis/cvehound/default.nix b/pkgs/development/tools/analysis/cvehound/default.nix
+> @@ -7,13 +7,13 @@
+> [...]
+> +  version = "1.1.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "evdenis";
+>      repo = "cvehound";
+> -    rev = version;
+> -    hash = "sha256-qwQfpelY1Air3wVQ3RziM/+MNOR3jiKmLpO2w6kXZwM=";
+> +    rev = "refs/tags/${version}";
+
+Nope, LGTM.
