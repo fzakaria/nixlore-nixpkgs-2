@@ -1,27 +1,15 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-synapse: update docs
-Date: Sat, 25 Jun 2022 23:06:25 +0000
-Message-ID: <178858.rc906733174@nixpkgs.nixlore.dev>
-In-Reply-To: <178858.rc906733114@nixpkgs.nixlore.dev>
-References: <178858@nixpkgs.nixlore.dev> <178858.rc906733114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgmatic: 1.6.3 -> 1.6.4
+Date: Sat, 25 Jun 2022 23:07:47 +0000
+Message-ID: <179009.merged.1656198467@nixpkgs.nixlore.dev>
+In-Reply-To: <179009@nixpkgs.nixlore.dev>
+References: <179009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178858#discussion_r906733174
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179009
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/synapse.xml b/nixos/modules/services/matrix/synapse.xml
-> @@ -57,99 +62,95 @@ in {
-> [...]
-> +     Further reference can be found in the <link xlink:href="https://spec.matrix.org/latest/client-server-api/#getwell-knownmatrixclient">upstream docs</link>
-> +    </para>
-> +   </callout>
-> +   <callout arearefs='ex-matrix-synapse-rev-default'>
-> +    <para>
-> +     It's also possible to do a redirect here or something else, this vhost is not
-> +     needed for Matrix. It's recommended though to <emphasis>not put</emphasis> element
-> +     here, see also the <link linkend='ex-matrix-synapse-rev-default'>section about Element</link>.
-
-Oh you did never mind
+Merged into master as 789aad15844d56d4f51eb4b94460d8661d23cd5b.
