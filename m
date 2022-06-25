@@ -1,27 +1,27 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trillian-im: init at 6.3.0.1
-Date: Sat, 25 Jun 2022 20:59:17 +0000
-Message-ID: <178514.rc906723619@nixpkgs.nixlore.dev>
-In-Reply-To: <178514.rc906711855@nixpkgs.nixlore.dev>
-References: <178514@nixpkgs.nixlore.dev> <178514.rc906711855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] kde/plasma: 5.25.0 -> 5.25.1
+Date: Sat, 25 Jun 2022 20:59:47 +0000
+Message-ID: <178500.rc906723650@nixpkgs.nixlore.dev>
+In-Reply-To: <178500.patch.d6b20ea2cf21@nixpkgs.nixlore.dev>
+References: <178500@nixpkgs.nixlore.dev> <178500.patch.d6b20ea2cf21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178514#discussion_r906723619
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178500#discussion_r906723650
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/trillian-im/default.nix b/pkgs/applications/networking/instant-messengers/trillian-im/default.nix
-> @@ -0,0 +1,82 @@
+> diff --git a/pkgs/development/libraries/kde-frameworks/plasma-framework.nix b/pkgs/development/libraries/kde-frameworks/plasma-framework.nix
+> @@ -17,4 +17,12 @@ mkDerivation {
 > [...]
-> +  src =
-> +    if stdenv.hostPlatform.system == "x86_64-linux" then
-> +      fetchurl {
-> +        url = "https://www.trillian.im/get/linux/6.3/trillian_${version}_amd64.deb";
-> +        sha256 = "42e3466ee236ac2644907059f0961eba3a6ed6b6156afb2c57f54ebe6065ac6f";
-> +      }
-> +    else
-> +      throw "Trillian for Linux is not supported on ${stdenv.hostPlatform.system}";
+> +  patches = [
+> +    # FIXME: remove on kf5.96
+> +    (fetchpatch {
+> +      name = "fix-thumbnails-task-manager.patch";
+> +      url = "https://invent.kde.org/frameworks/plasma-framework/-/commit/dff1b034c1162062aa2292099d3d01fc53dafdf6.patch";
+> +      sha256 = "sha256-0162bi3J5bl5BmmUSrhxxy8MpLtSXkdHGK8wMcS5BB8=";
+> +    })
+> +  ];
 
-Thanks - I removed the check.
+patches should be between src and the inputs. Since we have no sources in this file I would put it between pname and nativeBuildInputs.
