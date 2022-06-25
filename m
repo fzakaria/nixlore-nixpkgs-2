@@ -1,58 +1,58 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/4]_git-credential-gopass:_1.12.0_=E2=86=92_1.14.3?=
-Date: Sat, 25 Jun 2022 15:03:50 +0000
-Message-ID: <179029.patch.48be43524e40@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/4]_gopass-jsonapi:_1.11.1_=E2=86=92_1.14.3?=
+Date: Sat, 25 Jun 2022 15:03:51 +0000
+Message-ID: <179029.patch.ee44dc024928@nixpkgs.nixlore.dev>
 In-Reply-To: <179029@nixpkgs.nixlore.dev>
 References: <179029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179029/commits/48be43524e40deb6bd40abd657e46f063651a18d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179029/commits/ee44dc0249285d6d7a4e69dd27344f6fbac3a48c
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/gopass/git-credential.nix | 6 +++---
- pkgs/top-level/all-packages.nix               | 4 +++-
+ pkgs/tools/security/gopass/jsonapi.nix | 6 +++---
+ pkgs/top-level/all-packages.nix        | 4 +++-
  2 files changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/security/gopass/git-credential.nix b/pkgs/tools/security/gopass/git-credential.nix
-index 0b15e9b02353..9877131d0a34 100644
---- a/pkgs/tools/security/gopass/git-credential.nix
-+++ b/pkgs/tools/security/gopass/git-credential.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/tools/security/gopass/jsonapi.nix b/pkgs/tools/security/gopass/jsonapi.nix
+index c138bde2cc3c..5f6dab2e9069 100644
+--- a/pkgs/tools/security/gopass/jsonapi.nix
++++ b/pkgs/tools/security/gopass/jsonapi.nix
+@@ -8,16 +8,16 @@
  
  buildGoModule rec {
-   pname = "git-credential-gopass";
--  version = "1.12.0";
+   pname = "gopass-jsonapi";
+-  version = "1.11.1";
 +  version = "1.14.3";
  
    src = fetchFromGitHub {
      owner = "gopasspw";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-IvYxpUMclDAKJ/EkRbNrX8eIFyhtY9Q0B0RipweieZA=";
-+    sha256 = "sha256-ggdQL8BU56zE5figmbfHKlZ7WGZ7z5nKunXTy3kn170=";
+-    sha256 = "03xhza7n92xg12z83as9qdvvc0yx1qy6q0c7i4njvng594f9a8x2";
++    sha256 = "sha256-uLsKxx2Yr0g3vf2AQqRqRzNsBX2D4+6wwxM+czthL+I=";
    };
  
--  vendorSha256 = "sha256-N6eU6KsnUrYBK90ydwUH8LNkR9KRjgc4ciGOGvy7pw8=";
-+  vendorSha256 = "sha256-fwqkiPzrfo83NweuGONRx8+MOE4wQxg2Xk4/1kZwnCM=";
+-  vendorSha256 = "0d4fyppsdfzvmjb0qvpnfnw0vl6z256bly7hfb0whk6rldks60wr";
++  vendorSha256 = "sha256-QEqtyHb+/tpbbHLCSBw7uafAtKzKkmxoFGqFVHSR03I=";
  
    subPackages = [ "." ];
  
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b7829b4c0156..19fe4f89f79a 100644
+index 19fe4f89f79a..fcb82455992d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2497,7 +2497,9 @@ with pkgs;
+@@ -2495,7 +2495,9 @@ with pkgs;
+     buildGoModule = buildGo118Module;
+   };
  
-   gopass-jsonapi = callPackage ../tools/security/gopass/jsonapi.nix { };
- 
--  git-credential-gopass = callPackage ../tools/security/gopass/git-credential.nix { };
-+  git-credential-gopass = callPackage ../tools/security/gopass/git-credential.nix {
+-  gopass-jsonapi = callPackage ../tools/security/gopass/jsonapi.nix { };
++  gopass-jsonapi = callPackage ../tools/security/gopass/jsonapi.nix {
 +    buildGoModule = buildGo118Module;
 +  };
  
-   gopass-summon-provider = callPackage ../tools/security/gopass/summon.nix { };
- 
+   git-credential-gopass = callPackage ../tools/security/gopass/git-credential.nix {
+     buildGoModule = buildGo118Module;
