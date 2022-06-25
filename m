@@ -1,17 +1,16 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab: use patched git version from gitaly
-Date: Sat, 25 Jun 2022 19:25:41 +0000
-Message-ID: <174393.c1166348250@nixpkgs.nixlore.dev>
-In-Reply-To: <174393@nixpkgs.nixlore.dev>
-References: <174393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: switch default from gcc10 to gcc11
+Date: Sat, 25 Jun 2022 20:35:03 +0000
+Message-ID: <174282.c1166357537@nixpkgs.nixlore.dev>
+In-Reply-To: <174282@nixpkgs.nixlore.dev>
+References: <174282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174393#issuecomment-1166348250
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174282#issuecomment-1166357537
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have any opinion on using the vendored / patched version of git vs our upstream git package.
-
-However if the vendored version is introduced, it should be integrated with the gitlab update scripts, since the entire rest of the gitlab updates are automated and updating the git version / hash / patches could easily be forgotten.
+boehm-gc tests are broken on armv7l with gcc11: https://gist.github.com/misuzu/46c4eb4387676124054f7e20a252554b
+Maybe related: https://github.com/ivmai/bdwgc/issues/428#issuecomment-1159126937
