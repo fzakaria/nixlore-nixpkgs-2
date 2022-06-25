@@ -1,20 +1,17 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cocotb: unbreak on Darwin
-Date: Sat, 25 Jun 2022 02:35:45 +0000
-Message-ID: <178918.c1166174846@nixpkgs.nixlore.dev>
-In-Reply-To: <178918@nixpkgs.nixlore.dev>
-References: <178918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jinja2-cli: init at 0.8.2
+Date: Sat, 25 Jun 2022 02:36:54 +0000
+Message-ID: <178911.r1019252072@nixpkgs.nixlore.dev>
+In-Reply-To: <178911@nixpkgs.nixlore.dev>
+References: <178911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178918#issuecomment-1166174846
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178911#pullrequestreview-1019252072
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 178918` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- python310Packages.cocotb
-- python39Packages.cocotb
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
