@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dyff: 1.5.3 -> 1.5.4
-Date: Sat, 25 Jun 2022 16:27:41 +0000
-Message-ID: <179041.patch.cc35c6523f84@nixpkgs.nixlore.dev>
-In-Reply-To: <179041@nixpkgs.nixlore.dev>
-References: <179041@nixpkgs.nixlore.dev>
+Subject: Re: Improving NixOS support of flake
+Date: Sat, 25 Jun 2022 16:29:11 +0000
+Message-ID: <178837.c1166320267@nixpkgs.nixlore.dev>
+In-Reply-To: <178837@nixpkgs.nixlore.dev>
+References: <178837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179041/commits/cc35c6523f8484f7d4b6e41d15498b4e43e20806
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178837#issuecomment-1166320267
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/dyff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is the least magical, and already supported:
+```
+nixosConfigurations.foo = nixpkgs.lib.nixosSystem {
+  modules = [ { system.nixos.configurationRevision = self.rev; } ./configuration.nix ];
+}
+```
+Every convenience steepens the far end of the learning curve.
+The code above is somewhat self-explanatory and it is somewhat clear how its behavior could be modified.
 
-diff --git a/pkgs/development/tools/dyff/default.nix b/pkgs/development/tools/dyff/default.nix
-index 33590f4a4e10..c2801422c0e0 100644
---- a/pkgs/development/tools/dyff/default.nix
-+++ b/pkgs/development/tools/dyff/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "dyff";
--  version = "1.5.3";
-+  version = "1.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "homeport";
-     repo = "dyff";
-     rev = "v${version}";
--    sha256 = "sha256-On3n4qJUcGhJfh0B1ESE5zl1fb/RW12eFPxx5sTqfpw=";
-+    sha256 = "sha256-6r7e35hJrrkBaDHMUJGVOP7b0OwekJzedTs/P5E8Ykc=";
-   };
- 
--  vendorSha256 = "sha256-eI3E83bYSMfi7fInBsPflE3zUGHF6diSkXDy04+CeqQ=";
-+  vendorSha256 = "sha256-nam/so7ylbGVhEjGKZzeYZyHz90rq5XEZelHkjcIeh8=";
- 
-   subPackages = [
-     "cmd/dyff"
+> My understanding of this case is when the repository changes while the specific output is not affected.
+
+I think this captures most if not all scenarios.
+
+Suppose you're troubleshooting the problem, then if you have a vague idea of why every rev causes a redeployment, or if you've done a `nix-diff` on the generations, then having an `<x>.rev` subexpression right in your flake is likely quite helpful.
+
+So I'd say the right solution is to document this, and perhaps to add it to `nixos-generate-config.pl` if that's going to generate a flake for you.
