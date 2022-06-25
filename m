@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] thunderbird-{,bin-}unwrapped: 91.9.1 -> 91.10.0
-Date: Sat, 25 Jun 2022 08:14:40 +0000
-Message-ID: <178681.merged.1656144880@nixpkgs.nixlore.dev>
-In-Reply-To: <178681@nixpkgs.nixlore.dev>
-References: <178681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anydesk: 6.1.1 -> 6.2.0
+Date: Sat, 25 Jun 2022 08:15:55 +0000
+Message-ID: <178905.r1019281436@nixpkgs.nixlore.dev>
+In-Reply-To: <178905@nixpkgs.nixlore.dev>
+References: <178905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178681
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178905#pullrequestreview-1019281436
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 4b97ab3fd84187e032ff8238f1a1a06c55d1d046.
+Approved.
+
+Reviewed-by: shyim <shyim@users.noreply.github.com>
