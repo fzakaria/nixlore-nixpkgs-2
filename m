@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] easyeffects: 6.2.5 -> 6.2.6
-Date: Sat, 25 Jun 2022 14:13:25 +0000
-Message-ID: <179020.patch.6f7bcb3671dc@nixpkgs.nixlore.dev>
-In-Reply-To: <179020@nixpkgs.nixlore.dev>
-References: <179020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hashlink: init at 1.12
+Date: Sat, 25 Jun 2022 14:14:27 +0000
+Message-ID: <179019.rc906689036@nixpkgs.nixlore.dev>
+In-Reply-To: <179019.patch.58f73da66884@nixpkgs.nixlore.dev>
+References: <179019@nixpkgs.nixlore.dev> <179019.patch.58f73da66884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179020/commits/6f7bcb3671dc1a08cc3e7c47388a08149e427449
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179019#discussion_r906689036
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/easyeffects/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/hashlink/default.nix b/pkgs/development/interpreters/hashlink/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "HaxeFoundation";
+> +    repo = "hashlink";
+> +    rev = version;
+> +    sha256 = "AiUGhTxz4Pkrks4oE+SAuAQPMuC5T2B6jo3Jd3sNrkQ=";
+> +  };
+> +
+> +  buildInputs = [ libpng libjpeg_turbo libvorbis openal SDL2 mbedtls libuv pcre libGL libGLU sqlite ];
 
-diff --git a/pkgs/applications/audio/easyeffects/default.nix b/pkgs/applications/audio/easyeffects/default.nix
-index ff7cce36712d..46b801bba331 100644
---- a/pkgs/applications/audio/easyeffects/default.nix
-+++ b/pkgs/applications/audio/easyeffects/default.nix
-@@ -35,13 +35,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "easyeffects";
--  version = "6.2.5";
-+  version = "6.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "wwmm";
-     repo = "easyeffects";
-     rev = "v${version}";
--    sha256 = "sha256-LvTvNBo3aUGUD4vA04YtINFBjTplhmkxj3FlbTZDTA0=";
-+    sha256 = "sha256-1kXYh2Qk0Wj0LgHTcRVAKro7LAPV/UM5i9VmHjmxTx0=";
-   };
- 
-   nativeBuildInputs = [
+Suggestion of formatting:
+1) list attributes in phases order (fetch => patch => configure => build => check => install)
+2) list values in alphabetical order.
+3) when a list has more than 3 items, list one item per line.
