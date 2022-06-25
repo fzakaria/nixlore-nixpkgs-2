@@ -1,15 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ninja: disable line-clearing with TERM=dumb
-Date: Sat, 25 Jun 2022 14:59:01 +0000
-Message-ID: <179027.c1166305479@nixpkgs.nixlore.dev>
-In-Reply-To: <179027@nixpkgs.nixlore.dev>
-References: <179027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdesktop: 4.0.0 -> 4.0.2
+Date: Sat, 25 Jun 2022 15:01:15 +0000
+Message-ID: <178946.r1019324797@nixpkgs.nixlore.dev>
+In-Reply-To: <178946@nixpkgs.nixlore.dev>
+References: <178946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179027#issuecomment-1166305479
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178946#pullrequestreview-1019324797
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if it works all the same then that's fine. should target staging though because it'll cause a mass rebuild.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
