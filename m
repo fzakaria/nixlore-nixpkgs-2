@@ -1,27 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] regpg: init at 1.11
-Date: Sat, 25 Jun 2022 13:18:52 +0000
-Message-ID: <178526.rc906680706@nixpkgs.nixlore.dev>
-In-Reply-To: <178526.rc906680115@nixpkgs.nixlore.dev>
-References: <178526@nixpkgs.nixlore.dev> <178526.rc906680115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] formula: update, add update script and unbreak darwin
+Date: Sat, 25 Jun 2022 14:10:33 +0000
+Message-ID: <178481.r1019321122@nixpkgs.nixlore.dev>
+In-Reply-To: <178481@nixpkgs.nixlore.dev>
+References: <178481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178526#discussion_r906680706
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178481#pullrequestreview-1019321122
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/regpg/default.nix b/pkgs/tools/security/regpg/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    sha256 = "9492edfa89d044c37a72f48e5753c0054fdf7f1100c834c8eadf518ce93d0d1c";
-> +    leaveDotGit = true;
-> +  };
-> +
-> +  builder = builtins.toFile "builder.sh" ''
-> +    source $stdenv/setup
-> +
-> +    export PATH="$git/bin:$perl/bin:$PATH"
+Approved.
 
-with the default builder this will be entirely redundant
+Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
