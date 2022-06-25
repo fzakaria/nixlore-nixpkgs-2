@@ -1,27 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-town: use buildGoModule
-Date: Fri, 24 Jun 2022 22:38:36 +0000
-Message-ID: <176200.rc906446057@nixpkgs.nixlore.dev>
-In-Reply-To: <176200.patch.2128994aaa9b@nixpkgs.nixlore.dev>
-References: <176200@nixpkgs.nixlore.dev> <176200.patch.2128994aaa9b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lc3tools: fix build on macOS
+Date: Sat, 25 Jun 2022 00:24:06 +0000
+Message-ID: <176514.merged.1656116646@nixpkgs.nixlore.dev>
+In-Reply-To: <176514@nixpkgs.nixlore.dev>
+References: <176514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176200#discussion_r906446057
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176514
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/git-town/default.nix b/pkgs/tools/misc/git-town/default.nix
-> @@ -1,23 +1,46 @@
-> [...]
-> +    "-s"
-> +    "-w"
-> +    "-X github.com/git-town/git-town/src/cmd.version=v${version}"
-> +    "-X github.com/git-town/git-town/src/cmd.buildDate=nix"
-> +  ];
-> +
-> +  checkInputs = [ git ];
-> +  preCheck =
-
-can't you use `checkFlags` for this?
+Merged into master as 11ef95c389c0d42d69c15381006df62bcbc6500c.
