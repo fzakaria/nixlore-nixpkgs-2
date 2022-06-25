@@ -1,19 +1,20 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] gitlab: 15.0.2 -> 15.1.0
-Date: Sat, 25 Jun 2022 19:25:31 +0000
-Message-ID: <179066.r1019346651@nixpkgs.nixlore.dev>
-In-Reply-To: <179066@nixpkgs.nixlore.dev>
-References: <179066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] nixos/gitlab: Use Git 2.35.x to avoid bug in 2.36.1
+Date: Sat, 25 Jun 2022 19:27:53 +0000
+Message-ID: <179067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179066#pullrequestreview-1019346651
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179067
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.05`, triggered by a label in #177776.
 
-Already using in production with NixOS 22.05. Can be merged.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179067
+base-commit: 5ec2af9f483a9acce9b5428b5f08363d60165c6d
