@@ -1,15 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lc3tools: fix build on macOS
-Date: Sat, 25 Jun 2022 00:24:06 +0000
-Message-ID: <176514.merged.1656116646@nixpkgs.nixlore.dev>
-In-Reply-To: <176514@nixpkgs.nixlore.dev>
-References: <176514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-town: use buildGoModule
+Date: Sat, 25 Jun 2022 01:47:00 +0000
+Message-ID: <176200.rc906618263@nixpkgs.nixlore.dev>
+In-Reply-To: <176200.rc906446057@nixpkgs.nixlore.dev>
+References: <176200@nixpkgs.nixlore.dev> <176200.rc906446057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176514
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176200#discussion_r906618263
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11ef95c389c0d42d69c15381006df62bcbc6500c.
+> diff --git a/pkgs/tools/misc/git-town/default.nix b/pkgs/tools/misc/git-town/default.nix
+> @@ -1,23 +1,46 @@
+> [...]
+> +    "-s"
+> +    "-w"
+> +    "-X github.com/git-town/git-town/src/cmd.version=v${version}"
+> +    "-X github.com/git-town/git-town/src/cmd.buildDate=nix"
+> +  ];
+> +
+> +  checkInputs = [ git ];
+> +  preCheck =
+
+Right now, `checkFlags` is not working. See https://github.com/NixOS/nixpkgs/pull/173702.
