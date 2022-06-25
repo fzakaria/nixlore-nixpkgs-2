@@ -1,37 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] extremetuxracer: 0.8.1 -> 0.8.2
-Date: Sat, 25 Jun 2022 21:31:46 +0000
-Message-ID: <179098.patch.ea78ceef64ef@nixpkgs.nixlore.dev>
-In-Reply-To: <179098@nixpkgs.nixlore.dev>
-References: <179098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.rapidfuzz: 2.0.11 -> 2.0.15
+Date: Sat, 25 Jun 2022 21:34:45 +0000
+Message-ID: <179093.rc906726335@nixpkgs.nixlore.dev>
+In-Reply-To: <179093.patch.ade62d2d44d2@nixpkgs.nixlore.dev>
+References: <179093@nixpkgs.nixlore.dev> <179093.patch.ade62d2d44d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179098/commits/ea78ceef64ef76bbe99922c9de429dc6604cfcc7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179093#discussion_r906726335
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/extremetuxracer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/rapidfuzz-cpp/default.nix b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
+> @@ -7,24 +7,19 @@
+> [...]
+>      owner = "maxbachmann";
+>      repo = "rapidfuzz-cpp";
+>      rev = "v${version}";
+> -    hash = "sha256-Tf7nEMXiem21cvQHPnYnCvOOLg0KBBnNQDaYIcHcm2g=";
+> +    hash = "sha256-8SJU+ERFRGkbGBmGJa5Ypetc3LPeytg5pR4S29RkvR8=";
+>    };
+>  
+>    patches = lib.optionals doCheck [
 
-diff --git a/pkgs/games/extremetuxracer/default.nix b/pkgs/games/extremetuxracer/default.nix
-index d114ed848000..416a3ac913ea 100644
---- a/pkgs/games/extremetuxracer/default.nix
-+++ b/pkgs/games/extremetuxracer/default.nix
-@@ -5,12 +5,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "0.8.1";
-+  version = "0.8.2";
-   pname = "extremetuxracer";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/extremetuxracer/etr-${version}.tar.xz";
--    sha256 = "sha256-ktqWPtMqub/xJjRu37lUnocdfDzsdT9KxQmODVPDg0E=";
-+    sha256 = "sha256-HIdJZeniSVM78VwI2rxh5gwFuz/VeJF4gBF/+KkQzU4=";
-   };
- 
-   buildInputs = [
+```suggestion
+  patches = [
+```
+
+doCheck is always true
