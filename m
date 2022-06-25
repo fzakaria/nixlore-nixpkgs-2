@@ -1,18 +1,25 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpsoffice: 11.1.0.9615 -> 11.1.0.11664
-Date: Sat, 25 Jun 2022 10:49:05 +0000
-Message-ID: <178289.c1166254817@nixpkgs.nixlore.dev>
-In-Reply-To: <178289@nixpkgs.nixlore.dev>
-References: <178289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add python oscpy
+Date: Sat, 25 Jun 2022 11:00:22 +0000
+Message-ID: <178312.rc906668645@nixpkgs.nixlore.dev>
+In-Reply-To: <178312.rc902083577@nixpkgs.nixlore.dev>
+References: <178312@nixpkgs.nixlore.dev> <178312.rc902083577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178289#issuecomment-1166254817
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178312#discussion_r906668645
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.  it seems not necessary to replace `unvendoredLibraries` if we use autoPatchelfHook
-    - if don‘t use  autoPatchelfHook， wps won't start
-2.  override steam-run doesn't seem to be needed
-    - libcef.so(SkinCenter in wps) will crash if don't use steam-run (buildFHSEnv also does not work)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4260,6 +4260,8 @@ in {
+>  
+>    oscrypto = callPackage ../development/python-modules/oscrypto { };
+>  
+> +  oscpy = callPackage ../development/python-modules/oscpy { };
+
+Well, maybe it is the case of "exporting" that CLI utility to `all-packages.nix`.
+Please verify if the documentation above applies, and change it accordingly if necessary.
+
+https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#topythonapplication-function-topythonapplication-function
