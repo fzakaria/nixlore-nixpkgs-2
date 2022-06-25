@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] kde/plasma: 5.25.0 -> 5.25.1
-Date: Sat, 25 Jun 2022 20:59:47 +0000
-Message-ID: <178500.rc906723650@nixpkgs.nixlore.dev>
-In-Reply-To: <178500.patch.d6b20ea2cf21@nixpkgs.nixlore.dev>
-References: <178500@nixpkgs.nixlore.dev> <178500.patch.d6b20ea2cf21@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jun 2022 21:01:32 +0000
+Message-ID: <178500.rc906723792@nixpkgs.nixlore.dev>
+In-Reply-To: <178500.patch.62a4d1276921@nixpkgs.nixlore.dev>
+References: <178500@nixpkgs.nixlore.dev> <178500.patch.62a4d1276921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178500#discussion_r906723650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178500#discussion_r906723792
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/kde-frameworks/plasma-framework.nix b/pkgs/development/libraries/kde-frameworks/plasma-framework.nix
-> @@ -17,4 +17,12 @@ mkDerivation {
+> diff --git a/pkgs/applications/kde/kdevelop/kdevelop.nix b/pkgs/applications/kde/kdevelop/kdevelop.nix
+> @@ -1,21 +1,18 @@
 > [...]
-> +  patches = [
-> +    # FIXME: remove on kf5.96
-> +    (fetchpatch {
-> +      name = "fix-thumbnails-task-manager.patch";
-> +      url = "https://invent.kde.org/frameworks/plasma-framework/-/commit/dff1b034c1162062aa2292099d3d01fc53dafdf6.patch";
-> +      sha256 = "sha256-0162bi3J5bl5BmmUSrhxxy8MpLtSXkdHGK8wMcS5BB8=";
-> +    })
-> +  ];
+> -, libksysguard, konsole, llvmPackages, makeWrapper, kpurpose, boost
+> +, libksysguard, konsole, llvmPackages_13, makeWrapper, kpurpose, boost
+> +, qtwebengine, cppcheck
+>  }:
+>  
+> +let
+> +  llvmPackages = llvmPackages_13;
+> +in
 
-patches should be between src and the inputs. Since we have no sources in this file I would put it between pname and nativeBuildInputs.
+can we do this where the callPackage for this is? If not easily then this is also fine.
