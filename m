@@ -1,41 +1,54 @@
-From: "Daniel Olsen" <daniel.olsen99@gmail.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] lib/systems: Add staticLibrary and library staticLibrary includes common extensions for static libraries library is a new common attribute that includes both shared and static extensions
-Date: Sat, 25 Jun 2022 21:47:12 +0000
-Message-ID: <179102.patch.de70971c90f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] libhwy: fix tests when cross-compiling
+Date: Sat, 25 Jun 2022 21:47:13 +0000
+Message-ID: <179102.patch.7c86ef16ed76@nixpkgs.nixlore.dev>
 In-Reply-To: <179102@nixpkgs.nixlore.dev>
 References: <179102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179102/commits/de70971c90f3e3161e94ace851b30474228a0861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179102/commits/7c86ef16ed7687f8f573d245f9d8aa3c83cd2c85
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/systems/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+It seems to need some help to find gtest when cross compiling.
 
-diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-index 2990afde3e9a..8f579368d6d3 100644
---- a/lib/systems/default.nix
-+++ b/lib/systems/default.nix
-@@ -65,11 +65,17 @@ rec {
-         # is why we use the more obscure "bfd" and not "binutils" for this
-         # choice.
-         else                                     "bfd";
--      extensions = {
-+      extensions = rec {
-         sharedLibrary =
-           /**/ if final.isDarwin  then ".dylib"
-           else if final.isWindows then ".dll"
-           else                         ".so";
-+        staticLibrary =
-+          /**/ if final.isWindows then ".lib"
-+          else                         ".a";
-+        library =
-+          /**/ if final.isStatic then staticLibrary
-+          else                        sharedLibrary;
-         executable =
-           /**/ if final.isWindows then ".exe"
-           else                         "";
+(Only applies when cross-compiling to compatible architectures where
+the tests are enabled, like pkgsStatic.)
+
+Co-authored-by: Daniel Olsen <daniel.olsen99@gmail.com>
+---
+ pkgs/development/libraries/libhwy/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/libhwy/default.nix b/pkgs/development/libraries/libhwy/default.nix
+index 7656e063822d..43b2e93d8270 100644
+--- a/pkgs/development/libraries/libhwy/default.nix
++++ b/pkgs/development/libraries/libhwy/default.nix
+@@ -23,16 +23,21 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake ninja ];
+ 
+-  checkInputs = [ gtest ];
+-
+   # Required for case-insensitive filesystems ("BUILD" exists)
+   dontUseCmakeBuildDir = true;
+ 
+-  cmakeFlags = [
++  cmakeFlags = let
++    libExt = stdenv.hostPlatform.extensions.library;
++  in [
+     "-GNinja"
+     "-DCMAKE_INSTALL_LIBDIR=lib"
+     "-DCMAKE_INSTALL_INCLUDEDIR=include"
+-  ] ++ lib.optional doCheck "-DHWY_SYSTEM_GTEST:BOOL=ON";
++  ] ++ lib.optionals doCheck [
++    "-DHWY_SYSTEM_GTEST:BOOL=ON"
++    "-DGTEST_INCLUDE_DIR=${lib.getDev gtest}/include"
++    "-DGTEST_LIBRARY=${lib.getLib gtest}/lib/libgtest${libExt}"
++    "-DGTEST_MAIN_LIBRARY=${lib.getLib gtest}/lib/libgtest_main${libExt}"
++  ];
+ 
+   # hydra's darwin machines run into https://github.com/libjxl/libjxl/issues/408
+   doCheck = !stdenv.hostPlatform.isDarwin;
