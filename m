@@ -1,53 +1,17 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qbe: unstable-2022-04-11 -> 1.0
-Date: Sat, 25 Jun 2022 13:59:43 +0000
-Message-ID: <179018.patch.7fa4799766fd@nixpkgs.nixlore.dev>
-In-Reply-To: <179018@nixpkgs.nixlore.dev>
-References: <179018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] vengi-tools: 0.0.18 -> 0.0.20
+Date: Sat, 25 Jun 2022 14:01:34 +0000
+Message-ID: <178890.r1019320381@nixpkgs.nixlore.dev>
+In-Reply-To: <178890@nixpkgs.nixlore.dev>
+References: <178890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179018/commits/7fa4799766fd7db58ea48470fabf71be534c694f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178890#pullrequestreview-1019320381
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/qbe/default.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/compilers/qbe/default.nix b/pkgs/development/compilers/qbe/default.nix
-index 2615a9406685..c9464813d3f2 100644
---- a/pkgs/development/compilers/qbe/default.nix
-+++ b/pkgs/development/compilers/qbe/default.nix
-@@ -1,17 +1,15 @@
- { lib, stdenv
--, fetchgit
--, unstableGitUpdater
-+, fetchzip
- , callPackage
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "qbe";
--  version = "unstable-2022-04-11";
-+  version = "1.0";
- 
--  src = fetchgit {
--    url = "git://c9x.me/qbe.git";
--    rev = "2caa26e388b1c904d2f12fb09f84df7e761d8331";
--    sha256 = "sha256-TNKHKX/PbrNIQJ+Q50KemfcigEBKe7gmJzTjB6ofYL8=";
-+  src = fetchzip {
-+    url = "https://c9x.me/compile/release/qbe-${version}.tar.xz";
-+    sha256 = "sha256-Or6m/y5hb9SlSToBevjhaSbk5Lo5BasbqeJmKd1QpGM=";
-   };
- 
-   makeFlags = [ "PREFIX=$(out)" ];
-@@ -20,7 +18,6 @@ stdenv.mkDerivation rec {
- 
-   passthru = {
-     tests.can-run-hello-world = callPackage ./test-can-run-hello-world.nix {};
--    updateScript = unstableGitUpdater { };
-   };
- 
-   meta = with lib; {
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
