@@ -1,20 +1,41 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] friture: pin Python to 3.9
+Subject: [PATCH 1/3] grpc: 1.46.3 -> 1.47.0
 Date: Sat, 25 Jun 2022 00:29:43 +0000
-Message-ID: <178854.c1166152326@nixpkgs.nixlore.dev>
-In-Reply-To: <178854@nixpkgs.nixlore.dev>
-References: <178854@nixpkgs.nixlore.dev>
+Message-ID: <178906.patch.4e03320ec514@nixpkgs.nixlore.dev>
+In-Reply-To: <178906@nixpkgs.nixlore.dev>
+References: <178906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178854#issuecomment-1166152326
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178906/commits/4e03320ec514e3150ea56df543035c8879604490
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wouldn't it be better to do this via an override in `packages-all.nix` so that we don't explicitly define a version inside a derivation? Something like:
-```nix
-  friture = libsForQt5.callPackage ../applications/audio/friture { 
-    python3Packages = python39Packages;
-  };
-```
+https://github.com/grpc/grpc/releases/tag/v1.47.0
+---
+ pkgs/development/libraries/grpc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
+index 0144cec39e93..bb98ca6eea15 100644
+--- a/pkgs/development/libraries/grpc/default.nix
++++ b/pkgs/development/libraries/grpc/default.nix
+@@ -20,7 +20,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "grpc";
+-  version = "1.46.3"; # N.B: if you change this, please update:
++  version = "1.47.0"; # N.B: if you change this, please update:
+     # pythonPackages.grpcio-tools
+     # pythonPackages.grpcio-status
+ 
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+     owner = "grpc";
+     repo = "grpc";
+     rev = "v${version}";
+-    sha256 = "sha256-RiXtKlRtlbqwrSxI904dgSu3da0A6Fwk+/hWHIG7A5E=";
++    sha256 = "sha256-fMYAos0gQelFMPkpR0DdKr4wPX+nhZSSqeaU4URqgto=";
+     fetchSubmodules = true;
+   };
+ 
