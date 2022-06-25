@@ -1,15 +1,15 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin-ffmpeg: 5.0.1-5 -> 5.0.1-6, bump nv-codec-headers to v11
-Date: Sat, 25 Jun 2022 10:01:43 +0000
-Message-ID: <178276.c1166246141@nixpkgs.nixlore.dev>
-In-Reply-To: <178276@nixpkgs.nixlore.dev>
-References: <178276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerdns-admin: 0.2.4 -> 0.3.0
+Date: Sat, 25 Jun 2022 10:06:57 +0000
+Message-ID: <178266.c1166247073@nixpkgs.nixlore.dev>
+In-Reply-To: <178266@nixpkgs.nixlore.dev>
+References: <178266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178276#issuecomment-1166246141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178266#issuecomment-1166247073
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any reason to not bump nv-codec-headers globally ?
+The changelog mentions no backward incompatibility and two security fixes, so I think we should backport it. But as I'm not familiar with powerdns-admin please speak up if it does not make sense.
