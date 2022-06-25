@@ -1,96 +1,39 @@
-From: "Mario Hros" <git@reversity.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openboardview: init at 9.0.3
-Date: Sat, 25 Jun 2022 20:30:09 +0000
-Message-ID: <179082.patch.0570ae054a7b@nixpkgs.nixlore.dev>
-In-Reply-To: <179082@nixpkgs.nixlore.dev>
-References: <179082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zoxide: 0.8.1 -> 0.8.2
+Date: Sat, 25 Jun 2022 20:30:39 +0000
+Message-ID: <179083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179082/commits/0570ae054a7b60f4572987f8db0718fa36d08050
-X-GitHub-Login: k3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179083
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../electronics/openboardview/default.nix     | 57 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/applications/science/electronics/openboardview/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/science/electronics/openboardview/default.nix b/pkgs/applications/science/electronics/openboardview/default.nix
-new file mode 100644
-index 000000000000..b2ae28baa92b
---- /dev/null
-+++ b/pkgs/applications/science/electronics/openboardview/default.nix
-@@ -0,0 +1,57 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, gitUpdater
-+, cmake
-+, pkg-config
-+, python3
-+, SDL2
-+, fontconfig
-+, gtk3
-+, wrapGAppsHook
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "openboardview";
-+  version = "9.0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "OpenBoardView";
-+    repo = "OpenBoardView";
-+    rev = version;
-+    sha256 = "sha256-0vxWFNM9KQ5zs+VDDV3mVMfHZau4pgNxQ1HhH2vktCM=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [ cmake pkg-config python3 wrapGAppsHook ];
-+  buildInputs = [ SDL2 fontconfig gtk3 ];
-+
-+  postPatch = ''
-+    substituteInPlace src/openboardview/CMakeLists.txt \
-+      --replace "SDL2::SDL2main" ""
-+  '';
-+
-+  cmakeFlags = [
-+    "-DCMAKE_BUILD_TYPE=Release"
-+    "-DGLAD_REPRODUCIBLE=On"
-+  ];
-+
-+  dontWrapGApps = true;
-+  postFixup = ''
-+    wrapGApp "$out/bin/${pname}" \
-+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ gtk3 ]}
-+  '';
-+
-+  passthru.updateScript = gitUpdater {
-+    inherit pname version;
-+    ignoredVersions = ''.*\.90\..*'';
-+  };
-+
-+  meta = with lib; {
-+    description = "Linux SDL/ImGui edition software for viewing .brd files";
-+    homepage = "https://github.com/OpenBoardView/OpenBoardView";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ k3a ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 75a5459f788a..94b16c7437dd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33774,6 +33774,8 @@ with pkgs;
- 
-   openroad = libsForQt5.callPackage ../applications/science/electronics/openroad { };
- 
-+  openboardview = callPackage ../applications/science/electronics/openboardview { };
-+
-   pcb = callPackage ../applications/science/electronics/pcb { };
- 
-   qucs = callPackage ../applications/science/electronics/qucs { };
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179083
+base-commit: 88843cd736a3a72dfd7505aee114a5832e172bd9
