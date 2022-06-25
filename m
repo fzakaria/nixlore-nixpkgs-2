@@ -1,17 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improving NixOS support of flake
-Date: Sat, 25 Jun 2022 09:12:03 +0000
-Message-ID: <178837.c1166235867@nixpkgs.nixlore.dev>
-In-Reply-To: <178837@nixpkgs.nixlore.dev>
-References: <178837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexRaw: 1.27.0.5897-3940636f2 -> 1.27.1.5916-6b0e31a64
+Date: Sat, 25 Jun 2022 09:13:00 +0000
+Message-ID: <178856.r1019289221@nixpkgs.nixlore.dev>
+In-Reply-To: <178856@nixpkgs.nixlore.dev>
+References: <178856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178837#issuecomment-1166235867
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178856#pullrequestreview-1019289221
+X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 3\. `nixosSystem` does not provide a default `system.configurationRevision` attribute, although `configurationRevision` is built-in (to `nixos-version`).
+Approved.
 
-This may not always be desirable, as it creates generations where the only change is the revision, creating more generations and more deployment operations than necessary.
+Worked great for me! 👍
+
+Reviewed-by: MayNiklas <MayNiklas@users.noreply.github.com>
