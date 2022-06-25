@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Manueljlin" <Manueljlin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doctest: 2.4.8 -> 2.4.9
-Date: Sat, 25 Jun 2022 18:11:35 +0000
-Message-ID: <179036.merged.1656180695@nixpkgs.nixlore.dev>
-In-Reply-To: <179036@nixpkgs.nixlore.dev>
-References: <179036@nixpkgs.nixlore.dev>
+Subject: Re: X.org no longer starts after installing the propietary Nvidia driver
+Date: Sat, 25 Jun 2022 18:11:47 +0000
+Message-ID: <179021.c1166336929@nixpkgs.nixlore.dev>
+In-Reply-To: <179021@nixpkgs.nixlore.dev>
+References: <179021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179036
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179021#issuecomment-1166336929
+X-GitHub-Login: Manueljlin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52f12a2461658c6320295d43af3729eb8959d3e6.
+possibly a duplicate of https://github.com/NixOS/nixpkgs/issues/177775
