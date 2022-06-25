@@ -1,41 +1,252 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] synfigstudio: 1.0.2 -> 1.5.1, unbreak, expose sub-packages
-Date: Sat, 25 Jun 2022 13:48:59 +0000
-Message-ID: <179015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] synfigstudio: 1.0.2 -> 1.5.1, unbreak
+Date: Sat, 25 Jun 2022 13:49:00 +0000
+Message-ID: <179015.patch.378a8a69065b@nixpkgs.nixlore.dev>
+In-Reply-To: <179015@nixpkgs.nixlore.dev>
+References: <179015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179015/commits/378a8a69065b029f0128ec86540d4de2ab5e4d5b
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I also exposed the subpackages because I'll need `synfig` to package other stuff
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179015
-base-commit: 56c32427a6fa7ea32c4da7d585018c432b471d02
+ .../graphics/synfigstudio/default.nix         | 177 +++++++++---------
+ pkgs/top-level/all-packages.nix               |   4 +-
+ 2 files changed, 94 insertions(+), 87 deletions(-)
+
+diff --git a/pkgs/applications/graphics/synfigstudio/default.nix b/pkgs/applications/graphics/synfigstudio/default.nix
+index 57f356023360..b239c907fbd9 100644
+--- a/pkgs/applications/graphics/synfigstudio/default.nix
++++ b/pkgs/applications/graphics/synfigstudio/default.nix
+@@ -1,120 +1,129 @@
+-{ lib, stdenv, fetchFromGitHub, boost, cairo, gettext, glibmm, gtk3, gtkmm3
+-, libjack2, libsigcxx, libxmlxx, makeWrapper, mlt-qt5, pango, pkg-config
+-, imagemagick, intltool, autoreconfHook, which, gnome
++{ lib
++, stdenv
++, fetchFromGitHub
++, pkg-config
++, autoreconfHook
++, wrapGAppsHook
++
++, boost
++, cairo
++, gettext
++, glibmm
++, gtk3
++, gtkmm3
++, libjack2
++, libsigcxx
++, libxmlxx
++, mlt
++, pango
++, imagemagick
++, intltool
++, gnome
++, harfbuzz
++, freetype
++, fribidi
++, openexr
++, fftw
+ }:
+ 
+ let
+-  version = "1.0.2";
++  version = "1.5.1";
++  src = fetchFromGitHub {
++    owner = "synfig";
++    repo = "synfig";
++    rev = "v${version}";
++    hash = "sha256-9vBYESaSgW/1FWH2uFBvPiYvxLlX0LLNnd4S7ACJcwI=";
++  };
+ 
+   ETL = stdenv.mkDerivation {
+-    name = "ETL-0.04.19";
++    pname = "ETL";
++    inherit version src;
+ 
+-    src = fetchFromGitHub {
+-       repo   = "synfig";
+-       owner  = "synfig";
+-       rev    = version;
+-       sha256 = "09ldkvzczqvb1yvlibd62y56dkyprxlr0w3rk38rcs7jnrhj2cqc";
+-    };
++    sourceRoot = "source/ETL";
+ 
+-    postUnpack = "sourceRoot=\${sourceRoot}/ETL/";
+-
+-    nativeBuildInputs = [ autoreconfHook ];
++    nativeBuildInputs = [
++      pkg-config
++      autoreconfHook
++    ];
++    buildInputs = [
++      glibmm
++    ];
+   };
+ 
+   synfig = stdenv.mkDerivation {
+     pname = "synfig";
+-    inherit version;
++    inherit version src;
+ 
+-    src = fetchFromGitHub {
+-       repo   = "synfig";
+-       owner  = "synfig";
+-       rev    = version;
+-       sha256 = "09ldkvzczqvb1yvlibd62y56dkyprxlr0w3rk38rcs7jnrhj2cqc";
+-    };
+-
+-    postUnpack = "sourceRoot=\${sourceRoot}/synfig-core/";
++    sourceRoot = "source/synfig-core";
+ 
+     configureFlags = [
+       "--with-boost=${boost.dev}"
+       "--with-boost-libdir=${boost.out}/lib"
+     ];
+ 
+-    nativeBuildInputs = [ pkg-config autoreconfHook gettext ];
++    nativeBuildInputs = [
++      pkg-config
++      autoreconfHook
++      gettext
++      intltool
++    ];
+     buildInputs = [
+-      ETL boost cairo glibmm mlt-qt5 libsigcxx libxmlxx pango
++      ETL
++      boost
++      cairo
++      glibmm
++      mlt
++      libsigcxx
++      libxmlxx
++      pango
++      imagemagick
++      harfbuzz
++      freetype
++      fribidi
++      openexr
++      fftw
+     ];
+-
+-    meta.broken = true;
+   };
+ in
+ stdenv.mkDerivation {
+   pname = "synfigstudio";
+-  inherit version;
+-
+-  src = fetchFromGitHub {
+-     repo   = "synfig";
+-     owner  = "synfig";
+-     rev    = version;
+-     sha256 = "09ldkvzczqvb1yvlibd62y56dkyprxlr0w3rk38rcs7jnrhj2cqc";
+-  };
++  inherit version src;
+ 
+-  postUnpack = "sourceRoot=\${sourceRoot}/synfig-studio/";
++  sourceRoot = "source/synfig-studio";
+ 
+   postPatch = ''
+-    for i in \
+-      brushlib/brushlib.hpp \
+-      gui/canvasview.cpp \
+-      gui/compview.cpp \
+-      gui/docks/dock_canvasspecific.cpp \
+-      gui/docks/dock_children.cpp \
+-      gui/docks/dock_curves.cpp \
+-      gui/docks/dock_history.cpp \
+-      gui/docks/dock_keyframes.cpp \
+-      gui/docks/dock_layergroups.cpp \
+-      gui/docks/dock_layers.cpp \
+-      gui/docks/dock_metadata.cpp \
+-      gui/docks/dock_params.cpp \
+-      gui/docks/dock_timetrack.cpp \
+-      gui/docks/dock_toolbox.cpp \
+-      gui/docks/dockable.cpp \
+-      gui/docks/dockdialog.cpp \
+-      gui/docks/dockmanager.h \
+-      gui/duck.h \
+-      gui/duckmatic.cpp \
+-      gui/duckmatic.h \
+-      gui/instance.cpp \
+-      gui/instance.h \
+-      gui/states/state_stroke.h \
+-      gui/states/state_zoom.cpp \
+-      gui/widgets/widget_curves.cpp \
+-      gui/workarea.cpp \
+-      gui/workarearenderer/workarearenderer.h \
+-      synfigapp/action_system.h \
+-      synfigapp/canvasinterface.h \
+-      synfigapp/instance.h \
+-      synfigapp/main.h \
+-      synfigapp/uimanager.h
+-    do
+-      substituteInPlace src/"$i" --replace '#include <sigc++/object.h>' '#include <sigc++/sigc++.h>'
+-      substituteInPlace src/"$i" --replace '#include <sigc++/hide.h>' '#include <sigc++/adaptors/hide.h>'
+-      substituteInPlace src/"$i" --replace '#include <sigc++/retype.h>' '#include <sigc++/adaptors/retype.h>'
+-    done
++    patchShebangs images/splash_screen_development.sh
+   '';
+ 
+-  preConfigure = "./bootstrap.sh";
++  preConfigure = ''
++    ./bootstrap.sh
++  '';
+ 
+-  nativeBuildInputs = [ pkg-config autoreconfHook gettext makeWrapper ];
++  nativeBuildInputs = [
++    pkg-config
++    autoreconfHook
++    gettext
++    wrapGAppsHook
++  ];
+   buildInputs = [
+-    ETL boost cairo glibmm gtk3 gtkmm3 imagemagick intltool
+-    libjack2 libsigcxx libxmlxx mlt-qt5
+-    synfig which gnome.adwaita-icon-theme
++    ETL
++    synfig
++    boost
++    cairo
++    glibmm
++    gtk3
++    gtkmm3
++    imagemagick
++    intltool
++    libjack2
++    libsigcxx
++    libxmlxx
++    mlt
++    gnome.adwaita-icon-theme
++    openexr
++    fftw
+   ];
+ 
+-  postInstall = ''
+-    wrapProgram "$out/bin/synfigstudio" \
+-      --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
+-  '';
+-
+   enableParallelBuilding = true;
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 43903c555e54..9e7548b2f305 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28738,9 +28738,7 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreServices Security;
+   };
+ 
+-  synfigstudio = callPackage ../applications/graphics/synfigstudio {
+-    mlt-qt5 = libsForQt514.mlt;
+-  };
++  synfigstudio = callPackage ../applications/graphics/synfigstudio { };
+ 
+   taxi = callPackage ../applications/networking/ftp/taxi { };
+ 
