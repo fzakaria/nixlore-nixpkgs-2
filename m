@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.param: 1.12.1 -> 1.12.2
-Date: Sat, 25 Jun 2022 22:48:42 +0000
-Message-ID: <179074.merged.1656197322@nixpkgs.nixlore.dev>
-In-Reply-To: <179074@nixpkgs.nixlore.dev>
-References: <179074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.rapidfuzz: 2.0.11 -> 2.0.15
+Date: Sat, 25 Jun 2022 22:49:33 +0000
+Message-ID: <179093.merged.1656197373@nixpkgs.nixlore.dev>
+In-Reply-To: <179093@nixpkgs.nixlore.dev>
+References: <179093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179074
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179093
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d067e16a8cebcce0518a99180753b9956e013a8a.
+Merged into master as 9ff2fab5b4a117d631efa0d30f2a9e94e9e4ec57.
