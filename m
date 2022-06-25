@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "locallycompact" <locallycompact@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dhewm3: 1.5.1 -> 1.5.2
-Date: Sat, 25 Jun 2022 16:11:10 +0000
-Message-ID: <179040.patch.cd67516dcf74@nixpkgs.nixlore.dev>
-In-Reply-To: <179040@nixpkgs.nixlore.dev>
-References: <179040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hashlink: init at 1.12
+Date: Sat, 25 Jun 2022 16:19:54 +0000
+Message-ID: <179019.rc906700378@nixpkgs.nixlore.dev>
+In-Reply-To: <179019.rc906689036@nixpkgs.nixlore.dev>
+References: <179019@nixpkgs.nixlore.dev> <179019.rc906689036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179040/commits/cd67516dcf747871b5bd384f15c7074289a6c8a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179019#discussion_r906700378
+X-GitHub-Login: locallycompact
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/dhewm3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/hashlink/default.nix b/pkgs/development/interpreters/hashlink/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "HaxeFoundation";
+> +    repo = "hashlink";
+> +    rev = version;
+> +    sha256 = "AiUGhTxz4Pkrks4oE+SAuAQPMuC5T2B6jo3Jd3sNrkQ=";
+> +  };
+> +
+> +  buildInputs = [ libpng libjpeg_turbo libvorbis openal SDL2 mbedtls libuv pcre libGL libGLU sqlite ];
 
-diff --git a/pkgs/games/dhewm3/default.nix b/pkgs/games/dhewm3/default.nix
-index da75f3fd5d1b..20e9f986f0c9 100644
---- a/pkgs/games/dhewm3/default.nix
-+++ b/pkgs/games/dhewm3/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dhewm3";
--  version = "1.5.1";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "dhewm";
-     repo = "dhewm3";
-     rev = version;
--    sha256 = "sha256-QI2INtNP+TSXdGSNxBcJ+lQK9dvDStrir20z3kCY8v4=";
-+    sha256 = "sha256-3ONOP/pRp04rxehXxgCCan1fPCqAs2bVDU/R4HPN1xQ=";
-   };
- 
-   # Add libGLU libGL linking
+Are attributes not in phase order here?
