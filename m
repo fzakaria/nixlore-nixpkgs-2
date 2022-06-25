@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.django-webpack-loader: 1.4.1 -> 1.5.0
-Date: Fri, 24 Jun 2022 15:27:26 +0000
-Message-ID: <167646.closed.1656084446@nixpkgs.nixlore.dev>
-In-Reply-To: <167646@nixpkgs.nixlore.dev>
-References: <167646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/argonone: init
+Date: Sat, 25 Jun 2022 00:21:56 +0000
+Message-ID: <167907.c1166150417@nixpkgs.nixlore.dev>
+In-Reply-To: <167907@nixpkgs.nixlore.dev>
+References: <167907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167646
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167907#issuecomment-1166150417
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Conflicts fixed!
