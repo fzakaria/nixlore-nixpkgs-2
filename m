@@ -1,41 +1,83 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_xanmod_tt: init at 5.15.43
-Date: Sat, 25 Jun 2022 18:39:55 +0000
-Message-ID: <179057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_xanmod_tt: init at 5.15.43
+Date: Sat, 25 Jun 2022 18:39:56 +0000
+Message-ID: <179057.patch.a2f7b7d7ae41@nixpkgs.nixlore.dev>
+In-Reply-To: <179057@nixpkgs.nixlore.dev>
+References: <179057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179057/commits/a2f7b7d7ae4125411cc2909d0201b8578efd37ac
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/pull/178165
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179057
-base-commit: 4e24b4d794b4455fba2d0d2711f1d8009c71caf0
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 7 +++++++
+ pkgs/top-level/all-packages.nix                  | 2 ++
+ pkgs/top-level/linux-kernels.nix                 | 8 ++++++++
+ 3 files changed, 17 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index 761426da865d..2dcf3f74f49c 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -7,6 +7,12 @@ let
+     hash = "sha256-MeH9RUPDiuN22eAZ18v+N3aIT18dQ3FnTkcQV0MjB4k=";
+   };
+ 
++  ttVariant = {
++    inherit (stableVariant) version;
++    suffix = "xanmod1-tt";
++    hash = "sha256-K1nAgYUlHMGUftb0YgCby/KItgweP2zvSKK476uHegk=";
++  };
++
+   edgeVariant = {
+     version = "5.18.1";
+     suffix = "xanmod1";
+@@ -83,5 +89,6 @@ let
+ in
+ {
+   stable = xanmodKernelFor stableVariant;
++  tt = xanmodKernelFor ttVariant;
+   edge = xanmodKernelFor edgeVariant;
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a3f93bdfe181..dd6e0e463736 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23305,6 +23305,8 @@ with pkgs;
+   # XanMod kernel
+   linuxPackages_xanmod = linuxKernel.packages.linux_xanmod;
+   linux_xanmod = linuxKernel.kernels.linux_xanmod;
++  linuxPackages_xanmod_tt = linuxKernel.packages.linux_xanmod_tt;
++  linux_xanmod_tt = linuxKernel.kernels.linux_xanmod_tt;
+   linuxPackages_xanmod_latest = linuxKernel.packages.linux_xanmod_latest;
+   linux_xanmod_latest = linuxKernel.kernels.linux_xanmod_latest;
+ 
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 2f53fc73874e..eaaab0c8c1dc 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -225,6 +225,13 @@ in {
+       ];
+     }).stable;
+ 
++    linux_xanmod_tt = (xanmodKernels {
++      kernelPatches = [
++        kernelPatches.bridge_stp_helper
++        kernelPatches.request_key_helper
++      ];
++    }).tt;
++
+     linux_xanmod_latest = (xanmodKernels {
+       kernelPatches = [
+         kernelPatches.bridge_stp_helper
+@@ -555,6 +562,7 @@ in {
+     linux_zen = recurseIntoAttrs (packagesFor kernels.linux_zen);
+     linux_lqx = recurseIntoAttrs (packagesFor kernels.linux_lqx);
+     linux_xanmod = recurseIntoAttrs (packagesFor kernels.linux_xanmod);
++    linux_xanmod_tt = recurseIntoAttrs (packagesFor kernels.linux_xanmod_tt);
+     linux_xanmod_latest = recurseIntoAttrs (packagesFor kernels.linux_xanmod_latest);
+ 
+     hardkernel_4_14 = recurseIntoAttrs (packagesFor kernels.linux_hardkernel_4_14);
