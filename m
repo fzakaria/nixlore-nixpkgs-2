@@ -1,41 +1,104 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.hacl_x25519: remove at 0.2.2
-Date: Sat, 25 Jun 2022 19:14:14 +0000
-Message-ID: <179063@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_ocamlPackages.awa:_0.0.5_=E2=86=92_0.1.0?=
+Date: Sat, 25 Jun 2022 19:14:15 +0000
+Message-ID: <179063.patch.903e5ce5a565@nixpkgs.nixlore.dev>
+In-Reply-To: <179063@nixpkgs.nixlore.dev>
+References: <179063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179063/commits/903e5ce5a5657a6564f50e2f8dff7dc9e5d84f79
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This package is no longer maintained and not used in `nixpkgs` (after the update of `awa` that drops this dependency).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179063
-base-commit: 061263a28a561ee6e7c7bd527e1e0d8e25852f40
+ pkgs/development/ocaml-modules/awa/default.nix | 15 +++++++--------
+ pkgs/development/ocaml-modules/awa/lwt.nix     |  7 +++++--
+ pkgs/development/ocaml-modules/awa/mirage.nix  |  4 +++-
+ 3 files changed, 15 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/awa/default.nix b/pkgs/development/ocaml-modules/awa/default.nix
+index 9795b24350c9..4ba54c48d2e3 100644
+--- a/pkgs/development/ocaml-modules/awa/default.nix
++++ b/pkgs/development/ocaml-modules/awa/default.nix
+@@ -1,29 +1,28 @@
+ { lib, buildDunePackage, fetchurl
+ , ppx_sexp_conv, ppx_cstruct
+-, mirage-crypto, mirage-crypto-rng, mirage-crypto-pk
++, mirage-crypto, mirage-crypto-ec, mirage-crypto-rng, mirage-crypto-pk
+ , x509, cstruct, cstruct-unix, cstruct-sexp, sexplib, eqaf
+-, rresult, mtime, logs, fmt, cmdliner, base64, hacl_x25519
++, rresult, mtime, logs, fmt, cmdliner, base64
+ , zarith
+ }:
+ 
+ buildDunePackage rec {
+   pname = "awa";
+-  version = "0.0.5";
++  version = "0.1.0";
+ 
+-  minimumOCamlVersion = "4.07";
+-  useDune2 = true;
++  minimalOCamlVersion = "4.08";
+ 
+   src = fetchurl {
+     url = "https://github.com/mirage/awa-ssh/releases/download/v${version}/awa-${version}.tbz";
+-    sha256 = "14hqzmikp3hlynhs0wnwj2491106if183swsl7ldk4215a0b7ms4";
++    sha256 = "sha256-aPnFDp52oYVHr/56lFw0gtVJ0KvHawyM5FGtpHPOVY8=";
+   };
+ 
+   nativeBuildInputs = [ ppx_cstruct ];
+ 
+   propagatedBuildInputs = [
+-    mirage-crypto mirage-crypto-rng mirage-crypto-pk x509
++    mirage-crypto mirage-crypto-ec mirage-crypto-rng mirage-crypto-pk x509
+     cstruct cstruct-sexp sexplib mtime
+-    logs base64 hacl_x25519 zarith
++    logs base64 zarith
+     ppx_sexp_conv eqaf
+   ];
+ 
+diff --git a/pkgs/development/ocaml-modules/awa/lwt.nix b/pkgs/development/ocaml-modules/awa/lwt.nix
+index 9f32d9571f73..57f4d5a23a09 100644
+--- a/pkgs/development/ocaml-modules/awa/lwt.nix
++++ b/pkgs/development/ocaml-modules/awa/lwt.nix
+@@ -5,11 +5,14 @@
+ buildDunePackage {
+   pname = "awa-lwt";
+ 
+-  inherit (awa) version src useDune2;
++  inherit (awa) version src;
+ 
+   propagatedBuildInputs = [
+-    awa cstruct mtime lwt cstruct-unix mirage-crypto-rng
++    awa cstruct mtime lwt mirage-crypto-rng
+   ];
+ 
++  doCheck = true;
++  checkInputs = [ cstruct-unix ];
++
+   meta = awa.meta // { mainProgram = "awa_lwt_server"; };
+ }
+diff --git a/pkgs/development/ocaml-modules/awa/mirage.nix b/pkgs/development/ocaml-modules/awa/mirage.nix
+index 4f9b425f8a01..8513e5741048 100644
+--- a/pkgs/development/ocaml-modules/awa/mirage.nix
++++ b/pkgs/development/ocaml-modules/awa/mirage.nix
+@@ -1,14 +1,16 @@
+ { buildDunePackage, awa
+ , cstruct, mtime, lwt, mirage-flow, mirage-clock, logs
++, duration, mirage-time
+ }:
+ 
+ buildDunePackage {
+   pname = "awa-mirage";
+ 
+-  inherit (awa) version src useDune2;
++  inherit (awa) version src;
+ 
+   propagatedBuildInputs = [
+     awa cstruct mtime lwt mirage-flow mirage-clock logs
++    duration mirage-time
+   ];
+ 
+   inherit (awa) meta;
