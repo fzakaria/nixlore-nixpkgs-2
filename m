@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clapper: 0.4.1 -> 0.5.1
-Date: Sat, 25 Jun 2022 10:51:03 +0000
-Message-ID: <178985.patch.1267c20698ac@nixpkgs.nixlore.dev>
-In-Reply-To: <178985@nixpkgs.nixlore.dev>
-References: <178985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmenu: init at 3.0.1
+Date: Sat, 25 Jun 2022 10:51:23 +0000
+Message-ID: <178812.rc906667836@nixpkgs.nixlore.dev>
+In-Reply-To: <178812.patch.6d877c3b43a7@nixpkgs.nixlore.dev>
+References: <178812@nixpkgs.nixlore.dev> <178812.patch.6d877c3b43a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178985/commits/1267c20698acf1a2739557c3371cf849a2cd1918
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178812#discussion_r906667836
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/clapper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/X11/pmenu/default.nix b/pkgs/tools/X11/pmenu/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    libX11
+> +    libXext
+> +    libXft
+> +    libXinerama
+> +    libXrender
+> +  ];
+> +
+> +  prePatch = ''
 
-diff --git a/pkgs/applications/video/clapper/default.nix b/pkgs/applications/video/clapper/default.nix
-index 0e97eab1773e..fa8dd2bd3900 100644
---- a/pkgs/applications/video/clapper/default.nix
-+++ b/pkgs/applications/video/clapper/default.nix
-@@ -24,13 +24,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clapper";
--  version = "0.4.1";
-+  version = "0.5.1";
- 
-   src = fetchFromGitHub {
-     owner  = "Rafostar";
-     repo   = pname;
-     rev    = version;
--    sha256 = "sha256-ccvg8yxPCN7OYmJvq0SPY6iyiuFuWJyiu+mRoykEzqI=";
-+    sha256 = "sha256-o68IdI20gSwWCPI0g/BhUGF5ro6srXMy0JD1EgmY5ck=";
-   };
- 
-   nativeBuildInputs = [
+It should be a `postPatch`.
+
+`pre<??>` phases are useful to prepare the `<??>` phase before it runs, whereas `post<??>` serve as a "fixup" for any thing the `<??>` phase left out.
