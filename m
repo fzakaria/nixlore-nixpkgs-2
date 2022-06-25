@@ -1,17 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] himitsu-keyring: init at 0.1.0
+Subject: Re: [PATCH 0/1] fluxcd: 0.31.1 -> 0.31.2
 Date: Sat, 25 Jun 2022 00:43:57 +0000
-Message-ID: <178747.r1019240434@nixpkgs.nixlore.dev>
-In-Reply-To: <178747@nixpkgs.nixlore.dev>
-References: <178747@nixpkgs.nixlore.dev>
+Message-ID: <178875.merged.1656117837@nixpkgs.nixlore.dev>
+In-Reply-To: <178875@nixpkgs.nixlore.dev>
+References: <178875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178747#pullrequestreview-1019240434
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178875
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: azahi <azahi@users.noreply.github.com>
+Merged into master as 98cc1244023a5c2a143a2e7b6d51577355a8fc53.
