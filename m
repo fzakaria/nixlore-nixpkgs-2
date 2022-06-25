@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-bloat: 0.11.0 -> 0.11.1
-Date: Sat, 25 Jun 2022 10:27:04 +0000
-Message-ID: <178978.patch.8650532598b7@nixpkgs.nixlore.dev>
-In-Reply-To: <178978@nixpkgs.nixlore.dev>
-References: <178978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] signal-desktop: 5.46.0 -> 5.47.0
+Date: Sat, 25 Jun 2022 10:28:54 +0000
+Message-ID: <178979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178978/commits/8650532598b77e3be4e287285862ef793aa526bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178979
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-bloat/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #178797.
 
-diff --git a/pkgs/development/tools/rust/cargo-bloat/default.nix b/pkgs/development/tools/rust/cargo-bloat/default.nix
-index 44e06696ae84..0742b6b904fb 100644
---- a/pkgs/development/tools/rust/cargo-bloat/default.nix
-+++ b/pkgs/development/tools/rust/cargo-bloat/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-bloat";
--  version = "0.11.0";
-+  version = "0.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "RazrFalcon";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-UzMo+IqoP3GpGu7tWlrkEU1YpVLgEL7UwIU1hPmoJNg=";
-+    sha256 = "sha256-lCA7C1G2xu65jn3/wzj6prWSrjQz3EqqJyMlPR/HRFs=";
-   };
- 
--  cargoSha256 = "sha256-w3+ypGuVRGwC94zj/OaDUUoUbBnepGHvqulY4IVIsfo=";
-+  cargoSha256 = "sha256-fOenXn5gagFss9DRDXXsGxQlDqVXZ5LZcdM4WsXAyUU=";
- 
-   meta = with lib; {
-     description = "A tool and Cargo subcommand that helps you find out what takes most of the space in your executable";
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/178979
+base-commit: 4b97ab3fd84187e032ff8238f1a1a06c55d1d046
