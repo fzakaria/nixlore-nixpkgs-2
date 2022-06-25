@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab: Use Git 2.35.x to avoid bug in 2.36.1
-Date: Sat, 25 Jun 2022 19:27:55 +0000
-Message-ID: <177776.c1166348571@nixpkgs.nixlore.dev>
-In-Reply-To: <177776@nixpkgs.nixlore.dev>
-References: <177776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] polaris: init at 0.13.5
+Date: Sat, 25 Jun 2022 20:13:51 +0000
+Message-ID: <178052.rc906720050@nixpkgs.nixlore.dev>
+In-Reply-To: <178052.rc905710086@nixpkgs.nixlore.dev>
+References: <178052@nixpkgs.nixlore.dev> <178052.rc905710086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177776#issuecomment-1166348571
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178052#discussion_r906720050
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #179067 for `release-22.05`.
+> diff --git a/pkgs/servers/polaris/default.nix b/pkgs/servers/polaris/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +
+> +  cargoLock = {
+> +    lockFile = ./Cargo.lock;
+> +  };
+> +
+> +  postPatch = ''
+> +    cp ${./Cargo.lock} Cargo.lock
+> +  '';
+
+the original repo includes a lockfile also, did the original lockfile give you any trouble ?
