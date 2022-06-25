@@ -1,28 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hashlink: init at 1.12
-Date: Sat, 25 Jun 2022 16:48:57 +0000
-Message-ID: <179019.rc906702834@nixpkgs.nixlore.dev>
-In-Reply-To: <179019.rc906689036@nixpkgs.nixlore.dev>
-References: <179019@nixpkgs.nixlore.dev> <179019.rc906689036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] curl: run tests in passthru
+Date: Sat, 25 Jun 2022 16:50:34 +0000
+Message-ID: <178869.rc906702980@nixpkgs.nixlore.dev>
+In-Reply-To: <178869.rc906701760@nixpkgs.nixlore.dev>
+References: <178869@nixpkgs.nixlore.dev> <178869.rc906701760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179019#discussion_r906702834
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178869#discussion_r906702980
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/hashlink/default.nix b/pkgs/development/interpreters/hashlink/default.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+> @@ -177,16 +180,22 @@ stdenv.mkDerivation rec {
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "HaxeFoundation";
-> +    repo = "hashlink";
-> +    rev = version;
-> +    sha256 = "AiUGhTxz4Pkrks4oE+SAuAQPMuC5T2B6jo3Jd3sNrkQ=";
-> +  };
-> +
-> +  buildInputs = [ libpng libjpeg_turbo libvorbis openal SDL2 mbedtls libuv pcre libGL libGLU sqlite ];
+> -      inherit curlpp coeurl;
+> -      haskell-curl = haskellPackages.curl;
+> -      ocaml-curly = ocamlPackages.curly;
+> -      php-curl = phpExtensions.curl;
+> -      pycurl = python3.pkgs.pycurl;
+> +      curlWithTests = finalAttrs.finalPackage.overrideAttrs (_: { doCheck = true; });
+> +      curlpp = useThisCurl curlpp;
+> +      coeurl = useThisCurl coeurl;
 
-`patches` is patchPhase.
-`makeFlags` is configurePhase.
+I didn't actually want to repeat `.simple` here, but I don't think we have an `overridePackages` to complement `callPackages` yet. That could use `recurseForDerivations` to do the right thing.
