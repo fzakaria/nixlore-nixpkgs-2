@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jinja2-cli: init at 0.8.2
-Date: Sat, 25 Jun 2022 22:04:33 +0000
-Message-ID: <178911.r1019355396@nixpkgs.nixlore.dev>
-In-Reply-To: <178911@nixpkgs.nixlore.dev>
-References: <178911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-synapse: update docs
+Date: Sat, 25 Jun 2022 22:24:50 +0000
+Message-ID: <178858.c1166371407@nixpkgs.nixlore.dev>
+In-Reply-To: <178858@nixpkgs.nixlore.dev>
+References: <178858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178911#pullrequestreview-1019355396
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178858#issuecomment-1166371407
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Updated accordingly.
+
+Also demonstrated how to not store the registration secret in the store and decided to use callout lists to explain parts of the synapse expression.
