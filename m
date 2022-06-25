@@ -1,17 +1,15 @@
-From: "klemensn" <klemensn@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: Avoid absolute path to fix autostart
-Date: Sat, 25 Jun 2022 10:22:37 +0000
-Message-ID: <178880.c1166249974@nixpkgs.nixlore.dev>
-In-Reply-To: <178880@nixpkgs.nixlore.dev>
-References: <178880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 5.46.0 -> 5.47.0
+Date: Sat, 25 Jun 2022 10:22:54 +0000
+Message-ID: <178797.merged.1656152574@nixpkgs.nixlore.dev>
+In-Reply-To: <178797@nixpkgs.nixlore.dev>
+References: <178797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178880#issuecomment-1166249974
-X-GitHub-Login: klemensn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178797
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems this broke the integration test? Can you have a quick look into that? I assume it works fine on your machine?
-
-It most certainly works for me under KDE/Plasma, but I'll check out the tests now.
+Merged into master as db9898e9fed261e1207561dcb8e1d6602484ccd3.
