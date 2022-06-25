@@ -1,58 +1,41 @@
-From: "Klemens Nanni" <klemens@posteo.de>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasma5Package.baloo: Unbreak kde-baloo.service startup
-Date: Sat, 25 Jun 2022 19:10:18 +0000
-Message-ID: <179062.patch.eaf4ec26347e@nixpkgs.nixlore.dev>
-In-Reply-To: <179062@nixpkgs.nixlore.dev>
-References: <179062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.hacl_x25519: remove at 0.2.2
+Date: Sat, 25 Jun 2022 19:14:14 +0000
+Message-ID: <179063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179062/commits/eaf4ec26347eb6fa4e55a933810967ab94cd8c03
-X-GitHub-Login: klemensn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179063
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://invent.kde.org/frameworks/baloo/-/blob/048edc5d/src/file/kde-baloo.service.in#L9
-expects the `kde-systemd-start-condition` executable to be in "baloo"s
-installation directory, but unique nixpkgs derivations break this
-assumption:
+###### Description of changes
 
-```
-$ journalctl --user -u kde-baloo -o cat
-Starting Baloo File Indexer Daemon...
-kde-baloo.service: Failed to locate executable /nix/store/74g3ahh0k0x6d5rj5rxs1lxhzx81vgdd-baloo-5.95.0/bin/kde-systemd-start-condition: No such file or directory
-kde-baloo.service: Failed at step EXEC spawning /nix/store/74g3ahh0k0x6d5rj5rxs1lxhzx81vgdd-baloo-5.95.0/bin/kde-systemd-start-condition: No such file or directory
-kde-baloo.service: Skipped due to 'exec-condition'.
-Condition check resulted in Baloo File Indexer Daemon being skipped.
-```
-```
-$ systemctl --user cat kde-baloo | grep kde-systemd-start-condition
-ExecCondition=/nix/store/74g3ahh0k0x6d5rj5rxs1lxhzx81vgdd-baloo-5.95.0/bin/kde-systemd-start-condition --condition "baloofilerc:Basic Settings:Indexing-Enabled:true"
-```
+This package is no longer maintained and not used in `nixpkgs` (after the update of `awa` that drops this dependency).
 
-`kde-systemd-start-condition` is provided by the "plasma-workspace"
-derivation which depends on "baloo".
+###### Things done
 
-Replace the CMake macro with the generic current system's path to fix
-service startup and to avoid a recursive dependency.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/kde-frameworks/baloo.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/development/libraries/kde-frameworks/baloo.nix b/pkgs/development/libraries/kde-frameworks/baloo.nix
-index d608785027e8..73df056516e8 100644
---- a/pkgs/development/libraries/kde-frameworks/baloo.nix
-+++ b/pkgs/development/libraries/kde-frameworks/baloo.nix
-@@ -14,4 +14,12 @@ mkDerivation {
-   ];
-   outputs = [ "out" "dev" ];
-   propagatedBuildInputs = [ kcoreaddons kfilemetadata qtbase ];
-+
-+  # kde-baloo.service uses `ExecCondition=@KDE_INSTALL_FULL_BINDIR@/kde-systemd-start-condition ...`
-+  # which comes from the "plasma-workspace" derivation, but KDE_INSTALL_* all point at the "baloo" one
-+  # (`${lib.getBin pkgs.plasma-workspace}` would cause infinite recursion)
-+  postUnpack = ''
-+    substituteInPlace "$sourceRoot"/src/file/kde-baloo.service.in \
-+      --replace @KDE_INSTALL_FULL_BINDIR@ /run/current-system/sw/bin
-+  '';
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/179063
+base-commit: 061263a28a561ee6e7c7bd527e1e0d8e25852f40
