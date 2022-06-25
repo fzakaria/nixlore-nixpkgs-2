@@ -1,15 +1,15 @@
-From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Flutter: 2.10.1->3.0.4
-Date: Fri, 24 Jun 2022 15:40:07 +0000
-Message-ID: <173200.c1165695778@nixpkgs.nixlore.dev>
-In-Reply-To: <173200@nixpkgs.nixlore.dev>
-References: <173200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] alfis: 0.7.0 -> 0.7.3
+Date: Sat, 25 Jun 2022 02:07:31 +0000
+Message-ID: <173546.merged.1656122851@nixpkgs.nixlore.dev>
+In-Reply-To: <173546@nixpkgs.nixlore.dev>
+References: <173546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173200#issuecomment-1165695778
-X-GitHub-Login: NANASHI0X74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173546
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok, I've understood the issue- I installed the android sdk via a shell.nix and its nixpkgs input was outdated. Now flutter run works for me :D
+Merged into release-21.11 as 891016b5cf1998ea84852adac52c65c5ccd3e802.
