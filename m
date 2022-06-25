@@ -1,27 +1,23 @@
 From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] regpg: init at 1.11
-Date: Sat, 25 Jun 2022 13:12:56 +0000
-Message-ID: <178526.rc906680138@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jun 2022 13:13:30 +0000
+Message-ID: <178526.rc906680205@nixpkgs.nixlore.dev>
 In-Reply-To: <178526.patch.5efa54db61ec@nixpkgs.nixlore.dev>
 References: <178526@nixpkgs.nixlore.dev> <178526.patch.5efa54db61ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178526#discussion_r906680138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178526#discussion_r906680205
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/regpg/default.nix b/pkgs/tools/security/regpg/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    leaveDotGit = true;
-> +  };
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -21627,6 +21629,8 @@ with pkgs;
+>  
+>    perlcritic = perlPackages.PerlCritic;
+>  
+> +  perlTextMarkdown = perlPackages.TextMarkdown;
 > +
-> +  builder = builtins.toFile "builder.sh" ''
-> +    source $stdenv/setup
-> +
-> +    export PATH="$git/bin:$perl/bin:$PATH"
-> +    export PERL5LIB="$perlTextMarkdown/lib/perl5/site_perl"
 
-.. and `makePerlPath`
+Now redundant
