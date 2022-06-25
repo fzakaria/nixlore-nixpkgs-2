@@ -1,41 +1,51 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fetch-cargo-tarball: allow use index mirror
-Date: Sat, 25 Jun 2022 09:15:21 +0000
-Message-ID: <178964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] fetch-cargo-tarball: allow use index mirror
+Date: Sat, 25 Jun 2022 09:15:22 +0000
+Message-ID: <178964.patch.656e3022f4ca@nixpkgs.nixlore.dev>
+In-Reply-To: <178964@nixpkgs.nixlore.dev>
+References: <178964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178964/commits/656e3022f4caa11905bad996866bf07b848afc0b
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Allow to use a mirror when fetch the crates index. Since GitHub is blocked in mainland China this would be convenient.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/178964
-base-commit: ecf48ab40297dcb6e38f52c9e27c67eff6d5c0cc
+ .../rust/fetch-cargo-tarball/default.nix            | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/rust/fetch-cargo-tarball/default.nix b/pkgs/build-support/rust/fetch-cargo-tarball/default.nix
+index 2f1f3547dbb0..e2ee870f22a3 100644
+--- a/pkgs/build-support/rust/fetch-cargo-tarball/default.nix
++++ b/pkgs/build-support/rust/fetch-cargo-tarball/default.nix
+@@ -58,9 +58,18 @@ in stdenv.mkDerivation ({
+     export CARGO_HOME=$(mktemp -d cargo-home.XXX)
+     CARGO_CONFIG=$(mktemp cargo-config.XXXX)
+ 
++    if [[ -n "$NIX_CRATES_INDEX" ]]; then
++    cat >$CARGO_HOME/config.toml <<EOF
++    [source.crates-io]
++    replace-with = 'mirror'
++    [source.mirror]
++    registry = "$NIX_CRATES_INDEX"
++    EOF
++    fi
++
+     ${cargoUpdateHook}
+ 
+-    cargo vendor $name | cargo-vendor-normalise > $CARGO_CONFIG
++    cargo vendor $name --respect-source-config | cargo-vendor-normalise > $CARGO_CONFIG
+ 
+     # Add the Cargo.lock to allow hash invalidation
+     cp Cargo.lock.orig $name/Cargo.lock
+@@ -81,7 +90,7 @@ in stdenv.mkDerivation ({
+ 
+   inherit (hash_) outputHashAlgo outputHash;
+ 
+-  impureEnvVars = lib.fetchers.proxyImpureEnvVars;
++  impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [ "NIX_CRATES_INDEX" ];
+ } // (builtins.removeAttrs args [
+   "name" "sha256" "cargoUpdateHook" "nativeBuildInputs"
+ ]))
