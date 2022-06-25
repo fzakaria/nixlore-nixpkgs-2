@@ -1,23 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpsoffice: 11.1.0.9615 -> 11.1.0.11664
-Date: Sat, 25 Jun 2022 18:42:33 +0000
-Message-ID: <178289.rc906712786@nixpkgs.nixlore.dev>
-In-Reply-To: <178289.rc906107746@nixpkgs.nixlore.dev>
-References: <178289@nixpkgs.nixlore.dev> <178289.rc906107746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hollywood: init at 1.22
+Date: Sat, 25 Jun 2022 19:04:25 +0000
+Message-ID: <178252.rc906714504@nixpkgs.nixlore.dev>
+In-Reply-To: <178252.rc906612271@nixpkgs.nixlore.dev>
+References: <178252@nixpkgs.nixlore.dev> <178252.rc906612271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178289#discussion_r906712786
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178252#discussion_r906714504
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/wpsoffice/default.nix b/pkgs/applications/office/wpsoffice/default.nix
-> @@ -129,10 +119,11 @@ stdenv.mkDerivation rec {
->      "swresample"
->      "swscale"
->      "jpeg"
-> -    "png"
-> +    # "png"
+> diff --git a/pkgs/applications/misc/hollywood/default.nix b/pkgs/applications/misc/hollywood/default.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +, libcaca
+> +, newsboat
+> +, rsstail
+> +, w3m
+> +, ticker
+> +, tmux
+> +}:
+> +stdenv.mkDerivation {
 
-Then we can delete that line
+Done
