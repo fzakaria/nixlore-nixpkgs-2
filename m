@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.timetagger: 22.6.2 -> 22.6.4
-Date: Sat, 25 Jun 2022 02:04:53 +0000
-Message-ID: <178600.merged.1656122693@nixpkgs.nixlore.dev>
-In-Reply-To: <178600@nixpkgs.nixlore.dev>
-References: <178600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal-cli: 1.16.1 -> 1.16.2
+Date: Sat, 25 Jun 2022 02:05:40 +0000
+Message-ID: <178914.r1019249667@nixpkgs.nixlore.dev>
+In-Reply-To: <178914@nixpkgs.nixlore.dev>
+References: <178914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178600
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178914#pullrequestreview-1019249667
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5421e2ed361311d41a2b7b1b112402e2744a3a8.
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
