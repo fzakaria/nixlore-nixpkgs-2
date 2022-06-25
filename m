@@ -1,14 +1,27 @@
-From: "rowanG077" <rowanG077@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Consider replacing mumps with a different solver
-Date: Sat, 25 Jun 2022 00:14:47 +0000
-Message-ID: <178904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gam: init at 6.22
+Date: Sat, 25 Jun 2022 00:17:10 +0000
+Message-ID: <178893.rc906607063@nixpkgs.nixlore.dev>
+In-Reply-To: <178893.patch.59990a614f9a@nixpkgs.nixlore.dev>
+References: <178893@nixpkgs.nixlore.dev> <178893.patch.59990a614f9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178904
-X-GitHub-Login: rowanG077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178893#discussion_r906607063
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/178904
+> diff --git a/pkgs/tools/admin/gam/default.nix b/pkgs/tools/admin/gam/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  makeWrapperArgs = [
+> +      "--set GAMUSERCONFIGDIR '~/.config/gam'"
+> +      "--set GAMCACHEDIR '~/.cache/gam'"
+> +      "--set GAMDRIVEDIR '~/'"
+> +      "--set GAMNOUPDATECHECK '~/'"
+> +    ];
+> +
+> +  installPhase = ''
+
+Please add pre/post `runHook`s.
