@@ -1,104 +1,40 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] chain-bench: init at 0.0.2
-Date: Sun, 26 Jun 2022 18:03:52 +0000
-Message-ID: <179230.patch.6eacd249e683@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] podman: 4.1.0 -> 4.1.1
+Date: Sun, 26 Jun 2022 18:03:53 +0000
+Message-ID: <179230.patch.803e6c05eee6@nixpkgs.nixlore.dev>
 In-Reply-To: <179230@nixpkgs.nixlore.dev>
 References: <179230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/6eacd249e683396a505a1def5117f086802a4fc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/803e6c05eee6831097ed0741505ebb079a954161
 X-GitHub-Login: garritfra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2205b906994c94c88290555829f98227b52c76c8)
+https://github.com/containers/podman/releases/tag/v4.1.1
+(cherry picked from commit 75d21e713116dd1beac0c3c315f78a54a877f474)
 ---
- pkgs/tools/security/chain-bench/default.nix | 62 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  4 ++
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/tools/security/chain-bench/default.nix
+ pkgs/applications/virtualization/podman/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/chain-bench/default.nix b/pkgs/tools/security/chain-bench/default.nix
-new file mode 100644
-index 000000000000..43e1ecd0894c
---- /dev/null
-+++ b/pkgs/tools/security/chain-bench/default.nix
-@@ -0,0 +1,62 @@
-+{ lib
-+, stdenv
-+, buildGoModule
-+, fetchFromGitHub
-+, installShellFiles
-+}:
-+
-+buildGoModule rec {
-+  pname = "chain-bench";
-+  version = "0.0.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "aquasecurity";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-aoqkCaMEFTmaV9ewSZW6iy5Uc+riha8ecOECVccb9MM=";
-+  };
-+  vendorSha256 = "sha256-MTWXDIHVdgqdRO0ZoXzUPeTZ6Y19TjFQSvrhKP35BuM=";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=v${version}"
-+  ];
-+
-+  postInstall = ''
-+    installShellCompletion --cmd chain-bench \
-+      --bash <($out/bin/chain-bench completion bash) \
-+      --fish <($out/bin/chain-bench completion fish) \
-+      --zsh <($out/bin/chain-bench completion zsh)
-+  '';
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    $out/bin/chain-bench --help
-+    $out/bin/chain-bench --version | grep "v${version}"
-+    runHook postInstallCheck
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/aquasecurity/chain-bench";
-+    changelog = "https://github.com/aquasecurity/chain-bench/releases/tag/v${version}";
-+    description = "An open-source tool for auditing your software supply chain stack for security compliance based on a new CIS Software Supply Chain benchmark";
-+    longDescription = ''
-+      Chain-bench is an open-source tool for auditing your software supply chain
-+      stack for security compliance based on a new CIS Software Supply Chain
-+      benchmark. The auditing focuses on the entire SDLC process, where it can
-+      reveal risks from code time into deploy time. To win the race against
-+      hackers and protect your sensitive data and customer trust, you need to
-+      ensure your code is compliant with your organization's policies.
-+    '';
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ jk ];
-+    # TODO: see if this is an issue
-+    # # Need updated macOS SDK
-+    # # https://github.com/NixOS/nixpkgs/issues/101229
-+    # broken = (stdenv.isDarwin && stdenv.isx86_64);
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0cefa1d65a98..689fd8ffb8f7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4566,6 +4566,10 @@ with pkgs;
+diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
+index 0c9ecf7e4d8f..d663d0ec8b7b 100644
+--- a/pkgs/applications/virtualization/podman/default.nix
++++ b/pkgs/applications/virtualization/podman/default.nix
+@@ -17,13 +17,13 @@
  
-   cgreen = callPackage ../development/libraries/cgreen { };
+ buildGoModule rec {
+   pname = "podman";
+-  version = "4.1.0";
++  version = "4.1.1";
  
-+  chain-bench = callPackage ../tools/security/chain-bench {
-+    buildGoModule = buildGo118Module;
-+  };
-+
-   checkinstall = callPackage ../tools/package-management/checkinstall { };
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = "podman";
+     rev = "v${version}";
+-    sha256 = "sha256-3MR4ZhkhMLAK3KHu7JEV9z1/wlyCkxfx1i267TGxwt8=";
++    sha256 = "sha256-+lwq4WTPeELjugTg9l1wvoe0VTqRK2lC1jaFIwXMrL0=";
+   };
  
-   checkmake = callPackage ../development/tools/checkmake { };
+   vendorSha256 = null;
