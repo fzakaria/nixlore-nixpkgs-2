@@ -1,13 +1,13 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "zopieux" <zopieux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pykms: switch to maintained fork, fix PYTHONPATH, add test
-Date: Sun, 26 Jun 2022 22:18:54 +0000
-Message-ID: <179247.rc906877857@nixpkgs.nixlore.dev>
-In-Reply-To: <179247.patch.7fcd31777a0e@nixpkgs.nixlore.dev>
-References: <179247@nixpkgs.nixlore.dev> <179247.patch.7fcd31777a0e@nixpkgs.nixlore.dev>
+Date: Sun, 26 Jun 2022 22:20:12 +0000
+Message-ID: <179247.rc906877988@nixpkgs.nixlore.dev>
+In-Reply-To: <179247.rc906877857@nixpkgs.nixlore.dev>
+References: <179247@nixpkgs.nixlore.dev> <179247.rc906877857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179247#discussion_r906877857
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179247#discussion_r906877988
+X-GitHub-Login: zopieux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,4 +17,4 @@ Content-Transfer-Encoding: 8bit
 >      description = "Windows KMS (Key Management Service) server written in Python";
 >      homepage = "https://github.com/SystemRage/py-kms";
 
-Update the homepage.
+Done, thanks.
