@@ -1,25 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-meta.nix: Add package warnings
-Date: Sat, 25 Jun 2022 21:08:14 +0000
-Message-ID: <177272.rc906724310@nixpkgs.nixlore.dev>
-In-Reply-To: <177272.rc895115121@nixpkgs.nixlore.dev>
-References: <177272@nixpkgs.nixlore.dev> <177272.rc895115121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Make escapeSystemdPath implement the correct systemd escaping algorithm
+Date: Sun, 26 Jun 2022 01:12:44 +0000
+Message-ID: <177273.c1166390856@nixpkgs.nixlore.dev>
+In-Reply-To: <177273@nixpkgs.nixlore.dev>
+References: <177273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177272#discussion_r906724310
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177273#issuecomment-1166390856
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -117,6 +116,16 @@ let
->    showLicense = showLicenseOrSourceType;
->    showSourceType = showLicenseOrSourceType;
->  
-> +  hasWarning = attrs: (attrs.meta.issues or []) != [];
-> +
-> +  ignoreWarningsDefaultPredicate = x: builtins.elem (getName x) (config.ignoreWarningsPackages or []);
-> +  ignoreWarningsPredicate = x: (config.ignoreWarningsPredicate or ignoreWarningsDefaultPredicate) x;
-
-The problem is that the default value references the `getName` helper function from `check-meta.nix`. Of course I could duplicate/inline it there, but that would be kind of ugly.
+An issue should be opened in nix to provide a built-in for string formatting. So much of this would be a simple `printf` in C, even codepoint conversion.
