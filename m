@@ -1,41 +1,48 @@
-From: "ajs124" <git@ajs124.de>
+From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] dovecot: 2.3.19 -> 2.3.19.1
-Date: Sun, 26 Jun 2022 18:03:31 +0000
-Message-ID: <179230.patch.598e9baf7d86@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] cacert: Drop python3Minimal
+Date: Sun, 26 Jun 2022 18:03:32 +0000
+Message-ID: <179230.patch.ba1d9379179e@nixpkgs.nixlore.dev>
 In-Reply-To: <179230@nixpkgs.nixlore.dev>
 References: <179230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/598e9baf7d86ed582e67075c6f201ce4d6d866bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/ba1d9379179e204e025490669c230f46bef5aacf
 X-GitHub-Login: garritfra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7aaf277a47ed51f1c55232eb152e92a524d9288a)
----
- pkgs/servers/mail/dovecot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This PR, https://github.com/NixOS/nixpkgs/pull/176291, started building
+`cacert` with `python3Minimal` to work around an infinite recursion
+problem with the `mailcap` build.
 
-diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
-index da4c2b04eb4c..834844f96741 100644
---- a/pkgs/servers/mail/dovecot/default.nix
-+++ b/pkgs/servers/mail/dovecot/default.nix
-@@ -11,7 +11,7 @@
+This causes problems now because `buildcatrust` requires the `_scproxy`
+module and that's not built for `python3Minimal` on Darwin. This causes
+many transitive failures. Simply building `cacert` with `python3` seems
+to work fine.
+
+The `mailcap` expression has since been altered and this infinite
+recursion issue doesn't reappear.
+
+(cherry picked from commit 1e1539c281879fa7ac4b1e2ad5cfba42a78963f9)
+(effectively a revert of 526a0b8047a18e8e2b3cfb309408b2b83ccb7a89)
+---
+ pkgs/top-level/all-packages.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bc05e05c77ae..0cefa1d65a98 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24076,10 +24076,7 @@ with pkgs;
  
- stdenv.mkDerivation rec {
-   pname = "dovecot";
--  version = "2.3.19";
-+  version = "2.3.19.1";
+   brise = callPackage ../data/misc/brise { };
  
-   nativeBuildInputs = [ perl pkg-config ];
-   buildInputs =
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+-  cacert = callPackage ../data/misc/cacert {
+-    # avoid an infinite recursion through mailcap
+-    buildcatrust = with python3Minimal.pkgs; toPythonApplication buildcatrust;
+-  };
++  cacert = callPackage ../data/misc/cacert { };
  
-   src = fetchurl {
-     url = "https://dovecot.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.gz";
--    hash = "sha256:0ys3zq9b1rgj1cz6a0i9l421y6h2j3b5zak2ia5j9dj1sj9zcwq1";
-+    hash = "sha256-21q82H1zCWWeprRbLLbunF+XSGsrcZpd0Fp1nh9qXFE=";
-   };
+   caladea = callPackage ../data/fonts/caladea {};
  
-   enableParallelBuilding = true;
