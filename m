@@ -1,37 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cbourjau" <cbourjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/go-camo: init
-Date: Sun, 26 Jun 2022 16:24:03 +0000
-Message-ID: <179034.rc906842177@nixpkgs.nixlore.dev>
-In-Reply-To: <179034.patch.2eed715fbfd0@nixpkgs.nixlore.dev>
-References: <179034@nixpkgs.nixlore.dev> <179034.patch.2eed715fbfd0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update cli11 and micromamba
+Date: Sun, 26 Jun 2022 16:24:49 +0000
+Message-ID: <178807.rc906842242@nixpkgs.nixlore.dev>
+In-Reply-To: <178807.rc906712701@nixpkgs.nixlore.dev>
+References: <178807@nixpkgs.nixlore.dev> <178807.rc906712701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179034#discussion_r906842177
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178807#discussion_r906842242
+X-GitHub-Login: cbourjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/go-camo.nix b/nixos/modules/services/networking/go-camo.nix
-> @@ -0,0 +1,60 @@
+> diff --git a/pkgs/development/tools/misc/cli11/default.nix b/pkgs/development/tools/misc/cli11/default.nix
+> @@ -9,27 +10,21 @@
 > [...]
-> +    systemd.services.go-camo = {
-> +      wantedBy = [ "multi-user.target" ];
-> +      serviceConfig.ExecStart = "${pkgs.go-camo}/bin/go-camo ${cfg.addressPort} ${cfg.key} ${cfg.sslListen} ${cfg.sslKey} ${cfg.sslCert} ${cfg.extraOptions}";
-> +      serviceConfig.NoNewPrivileges = true;
-> +      serviceConfig.ProtectSystem = "strict";
-> +      serviceConfig.DynamicUser = true;
-> +      serviceConfig.User = "gocamo";
-> +      serviceConfig.Group = "gocamo";
+>      repo = "CLI11";
+>      rev = "v${version}";
+> -    sha256 = "0hbch0vk8irgmiaxnfqlqys65v1770rxxdfn3d23m2vqyjh0j9l6";
+> +    sha256 = "sha256-emTIaoUyTINbAAn9tw1r3zLTQt58N8A1zoP+0y41yKo=";
+>    };
+>  
+> -  nativeBuildInputs = [ cmake ];
+> +  nativeBuildInputs = [ cmake catch2 ];
 
-```suggestion
-      serviceConfig = {
-        ExecStart = "${pkgs.go-camo}/bin/go-camo ${cfg.addressPort} ${cfg.key} ${cfg.sslListen} ${cfg.sslKey} ${cfg.sslCert} ${cfg.extraOptions}";
-        NoNewPrivileges = true;
-        ProtectSystem = "strict";
-        DynamicUser = true;
-        User = "gocamo";
-        Group = "gocamo";
-      };
-```
-less repetition
+I moved `catch2` into `checkInputs` which seems to be the correct place?
