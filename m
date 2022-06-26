@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "wyndon" <wyndon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lokinet: init at 0.9.9
-Date: Sun, 26 Jun 2022 21:43:10 +0000
-Message-ID: <175335.rc906874194@nixpkgs.nixlore.dev>
+Date: Sun, 26 Jun 2022 21:46:35 +0000
+Message-ID: <175335.rc906874495@nixpkgs.nixlore.dev>
 In-Reply-To: <175335.rc906807045@nixpkgs.nixlore.dev>
 References: <175335@nixpkgs.nixlore.dev> <175335.rc906807045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175335#discussion_r906874194
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175335#discussion_r906874495
+X-GitHub-Login: wyndon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +              keyfile = mkOption {
 
-You understand correctly it is just that generally it is more flexible to put secrets elsewhere. The idea is that maybe you have a mechanism of retrieving secrets that is unable to write to that directory, etc...
-
-At this point I think you should abandon my comments and do what you were doing, though :laughing: Sorry for the hassle, I didn't realize it would require more insight/work to provide a complete solution.
+No problem! I appreciate you giving your time. :heart:
