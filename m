@@ -1,51 +1,38 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] grafana: 8.5.3 -> 8.5.5
-Date: Sun, 26 Jun 2022 18:03:01 +0000
-Message-ID: <179230.patch.b0e21410e147@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] wiki-js: 2.5.283 -> 2.5.284
+Date: Sun, 26 Jun 2022 18:03:02 +0000
+Message-ID: <179230.patch.5a01011e2741@nixpkgs.nixlore.dev>
 In-Reply-To: <179230@nixpkgs.nixlore.dev>
 References: <179230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/b0e21410e147c026c8220b75594db8e6365f7a72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/5a01011e2741fab84ad0952ee77e6d33b8c6eb7a
 X-GitHub-Login: garritfra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLogs:
-* https://github.com/grafana/grafana/releases/tag/v8.5.4
-* https://github.com/grafana/grafana/releases/tag/v8.5.5
-
-(cherry picked from commit df0b326d754b4385eaea9e470da19ac603754200)
+ChangeLog: https://github.com/requarks/wiki/releases/tag/v2.5.284
+(cherry picked from commit 186ba212b5ca0eddf74571b72abf2033c1bd4fbd)
 ---
- pkgs/servers/monitoring/grafana/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/web-apps/wiki-js/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 9e2769d51ca2..1f3989ada498 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/servers/web-apps/wiki-js/default.nix b/pkgs/servers/web-apps/wiki-js/default.nix
+index 75ee013971de..b805afa84e65 100644
+--- a/pkgs/servers/web-apps/wiki-js/default.nix
++++ b/pkgs/servers/web-apps/wiki-js/default.nix
+@@ -2,11 +2,11 @@
  
- buildGoModule rec {
-   pname = "grafana";
--  version = "8.5.3";
-+  version = "8.5.5";
+ stdenv.mkDerivation rec {
+   pname = "wiki-js";
+-  version = "2.5.283";
++  version = "2.5.284";
  
-   excludedPackages = [ "alert_webhook_listener" "clean-swagger" "release_publisher" "slow_proxy" "slow_proxy_mac" "macaron" ];
- 
-@@ -10,12 +10,12 @@ buildGoModule rec {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "sha256-O0R+FsZC//Kj9FBb7Xg2fKxn60h/4ATJiropltGM9EI";
-+    sha256 = "sha256-ixqvBwwnkdEb3dFFw+I3XUksf2uMezbwcyyhmLTqh2M=";
+   src = fetchurl {
+     url = "https://github.com/Requarks/wiki/releases/download/v${version}/${pname}.tar.gz";
+-    sha256 = "sha256-dQ1FWZ+WysdsRkbNapKm1psZx35biKrRvTfNklC89e8=";
++    sha256 = "sha256-1kwC9wfx/8yKociV4wqrXRisgp/Ix5F4Iro6dQs1xG0=";
    };
  
-   srcStatic = fetchurl {
-     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
--    sha256 = "0812lvcdibviy23y61z9ljy1j5d55ziyvf1y69kxmds2hwsj7iwl";
-+    sha256 = "0mqzrzi21qi3m4wm7q18i3n7cg8nwzlc3nw1axgmp7vs1bh5vs0l";
-   };
- 
-   vendorSha256 = "sha256-ZL+A6Sz0uHg7ZzYHmA4EU5ZxfRXBLyKglk135iQT600=";
+   sourceRoot = ".";
