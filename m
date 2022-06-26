@@ -1,55 +1,15 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "garritfra" <garritfra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] matcha-gtk-theme: 2021-12-25 -> 2022-06-07
-Date: Sun, 26 Jun 2022 18:03:26 +0000
-Message-ID: <179230.patch.a02bbf01ecd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] Merge pull request #177676 from NixOS/backport-176703-to-release-22.05
+Date: Sun, 26 Jun 2022 18:03:27 +0000
+Message-ID: <179230.patch.4f1d3ca7ec00@nixpkgs.nixlore.dev>
 In-Reply-To: <179230@nixpkgs.nixlore.dev>
 References: <179230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/a02bbf01ecd3a75738746ef09d94178857014e33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/4f1d3ca7ec00efac7f6472ae6c141afb7dd1b034
 X-GitHub-Login: garritfra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 025ddc1ec3e247c7e488177153b2c8157ebe5521)
----
- pkgs/data/themes/matcha/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/data/themes/matcha/default.nix b/pkgs/data/themes/matcha/default.nix
-index 9c5f84403181..dcf6988f5939 100644
---- a/pkgs/data/themes/matcha/default.nix
-+++ b/pkgs/data/themes/matcha/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "matcha-gtk-theme";
--  version = "2021-12-25";
-+  version = "2022-06-07";
- 
-   src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = pname;
-     rev = version;
--    sha256 = "1wgq1aypm4cjv7yavlfmqcwahlddvh2gbg2f5ca0djgnpy9vha1g";
-+    sha256 = "26xa9EGo2hci08Zw+X/A0Pn0VHxU8yfvRMiRusml+tc=";
-   };
- 
-   buildInputs = [
-@@ -28,13 +28,13 @@ stdenv.mkDerivation rec {
-   ];
- 
-   postPatch = ''
--    patchShebangs .
-+    patchShebangs install.sh
-   '';
- 
-   installPhase = ''
-     runHook preInstall
-     mkdir -p $out/share/themes
--    name= ./install.sh -d $out/share/themes
-+    name= ./install.sh --dest $out/share/themes
-     install -D -t $out/share/gtksourceview-3.0/styles src/extra/gedit/matcha.xml
-     mkdir -p $out/share/doc/${pname}
-     cp -a src/extra/firefox $out/share/doc/${pname}
+[nixlore: commit 4f1d3ca7ec00efac7f6472ae6c141afb7dd1b034 is a merge and has no patch of its own.]
