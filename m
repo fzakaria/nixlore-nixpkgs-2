@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "Ashe" <Ashe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: Avoid absolute path to fix autostart
-Date: Sun, 26 Jun 2022 15:55:11 +0000
-Message-ID: <178880.c1166571385@nixpkgs.nixlore.dev>
-In-Reply-To: <178880@nixpkgs.nixlore.dev>
-References: <178880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldtk: init at 1.1.3
+Date: Sun, 26 Jun 2022 16:06:18 +0000
+Message-ID: <178896.c1166574201@nixpkgs.nixlore.dev>
+In-Reply-To: <178896@nixpkgs.nixlore.dev>
+References: <178896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178880#issuecomment-1166571385
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178896#issuecomment-1166574201
+X-GitHub-Login: Ashe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agree, it's really not your burden to fix a test you didn't break. Thanks for checking that you in fact didn't. I'll have a look into the integration test.
+Thank you for this! :)
