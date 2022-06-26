@@ -1,13 +1,13 @@
-From: "wyndon" <wyndon@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lokinet: init at 0.9.9
-Date: Sun, 26 Jun 2022 12:49:05 +0000
-Message-ID: <175335.rc906810159@nixpkgs.nixlore.dev>
+Date: Sun, 26 Jun 2022 12:50:40 +0000
+Message-ID: <175335.rc906810376@nixpkgs.nixlore.dev>
 In-Reply-To: <175335.rc906806186@nixpkgs.nixlore.dev>
 References: <175335@nixpkgs.nixlore.dev> <175335.rc906806186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175335#discussion_r906810159
-X-GitHub-Login: wyndon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175335#discussion_r906810376
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    pkg-config
 > +    systemd
 
-`systemd` integration allows for lokinet to setup DNS automatically, if you use `networkd`.
+Cool! So this belongs in `buildInputs` then.
