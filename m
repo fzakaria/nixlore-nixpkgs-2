@@ -1,40 +1,37 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] linux/hardened/patches/5.4: 5.4.197-hardened1 -> 5.4.198-hardened1
-Date: Sun, 26 Jun 2022 18:04:35 +0000
-Message-ID: <179230.patch.f649e1670413@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python3: fix wrong platform libs when cross-compiling
+Date: Sun, 26 Jun 2022 18:04:36 +0000
+Message-ID: <179230.patch.8eca77048d95@nixpkgs.nixlore.dev>
 In-Reply-To: <179230@nixpkgs.nixlore.dev>
 References: <179230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/f649e16704137339fdb0626d3091f4ac78362a6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/8eca77048d95c0289447f210ac591254da24a1fa
 X-GitHub-Login: garritfra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fb273f2144f75e0980bc3fd7253ea299eb836905)
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+see https://github.com/NixOS/nixpkgs/pull/169475#issuecomment-1129517328
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index e8956ac6607e..d1ad7f5b74a1 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -62,11 +62,11 @@
-     "5.4": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-5.4.197-hardened1.patch",
--            "sha256": "0kqfviyx5aigadm051y9xkbyscnn9f92zwqxkjkxhpn0y684i7n5",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.197-hardened1/linux-hardened-5.4.197-hardened1.patch"
-+            "name": "linux-hardened-5.4.198-hardened1.patch",
-+            "sha256": "0srx8kfapa8ahbqajwd8dir49l4rs0ijz3k3nrgvb2jjlrg1m4dd",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.198-hardened1/linux-hardened-5.4.198-hardened1.patch"
-         },
--        "sha256": "1a1nzrx873vwlpm018l6rk19yh59badvwsknw3chbkbhzjrigbf2",
--        "version": "5.4.197"
-+        "sha256": "0wvscr5wia2xdiqfxxdwl8kxf1s085qdj5h4423mraj7dh6l0ihh",
-+        "version": "5.4.198"
-     }
- }
+patch by adisbladis
+
+Co-authored-by: adisbladis <adisbladis@gmail.com>
+(cherry picked from commit 843b9886800a8e78aaaa01989f1d03cdbf907b88)
+---
+ pkgs/development/interpreters/python/cpython/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 1900296abb7f..d79c685414df 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -85,7 +85,7 @@ let
+ 
+   passthru = let
+     # When we override the interpreter we also need to override the spliced versions of the interpreter
+-    inputs' = lib.filterAttrs (_: v: ! lib.isDerivation v) inputs;
++    inputs' = lib.filterAttrs (n: v: ! lib.isDerivation v && n != "passthruFun") inputs;
+     override = attr: let python = attr.override (inputs' // { self = python; }); in python;
+   in passthruFun rec {
+     inherit self sourceVersion packageOverrides;
