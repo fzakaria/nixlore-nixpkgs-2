@@ -1,39 +1,53 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pytest-mock: 3.7.0 -> 3.8.1
-Date: Sun, 26 Jun 2022 20:32:50 +0000
-Message-ID: <179248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pytest-mock: 3.7.0 -> 3.8.1
+Date: Sun, 26 Jun 2022 20:32:51 +0000
+Message-ID: <179248.patch.98800aebedda@nixpkgs.nixlore.dev>
+In-Reply-To: <179248@nixpkgs.nixlore.dev>
+References: <179248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179248/commits/98800aebedda00890d918a5380470e80bdc3b161
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179248
-base-commit: f3b81e322917818cd31a58f64596cb583da67664
+ .../python-modules/pytest-mock/default.nix          | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-mock/default.nix b/pkgs/development/python-modules/pytest-mock/default.nix
+index 837dec7c96d6..5314652d9faa 100644
+--- a/pkgs/development/python-modules/pytest-mock/default.nix
++++ b/pkgs/development/python-modules/pytest-mock/default.nix
+@@ -1,6 +1,5 @@
+ { lib
+ , buildPythonPackage
+-, fetchpatch
+ , fetchPypi
+ , pytest
+ , pytest-asyncio
+@@ -10,21 +9,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytest-mock";
+-  version = "3.7.0";
++  version = "3.8.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-URK9ksyfGG7pbhqS78hJaepJSTnDrq05xQ9CHEzGlTQ=";
++    hash = "sha256-LG11bV07+Y4ugHl6lZyn+B9Hnn0fX1cWEbD91tF0UkA=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # pytest7 compatbilitya
+-      url = "https://github.com/pytest-dev/pytest-mock/commit/0577f1ad051fb8d0da94ea22dcb02346d74064b2.patch";
+-      hash = "sha256-eim4v7U8Mjigr462bXI0pKH/M0ANBzSRc0lT4RpbZ0w=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ setuptools-scm ];
+ 
+   propagatedBuildInputs = [
