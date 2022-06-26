@@ -1,10 +1,12 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] weechat-matrix: fix startup crash
-Date: Sun, 26 Jun 2022 14:52:02 +0000
-Message-ID: <179196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weechat-matrix: fix startup crash
+Date: Sun, 26 Jun 2022 14:52:03 +0000
+Message-ID: <179196.patch.5de5245031f1@nixpkgs.nixlore.dev>
+In-Reply-To: <179196@nixpkgs.nixlore.dev>
+References: <179196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179196/commits/5de5245031f15319431f6d9f7d57843d17daae3c
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,33 +15,31 @@ Content-Transfer-Encoding: 8bit
 Python 3.10 has a bug in its SSL module.
 
 Fixes: https://github.com/NixOS/nixpkgs/issues/178540
-
-Works again on my machine (lol)
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179196
-base-commit: ec996b2d0ce827fe4f046a9c29401092767f62ba
+ .../irc/weechat/scripts/weechat-matrix/default.nix          | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix/default.nix b/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix/default.nix
+index 2dc167012221..601cb127ff1f 100644
+--- a/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix/default.nix
++++ b/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix/default.nix
+@@ -2,6 +2,7 @@
+ , lib
+ , python
+ , fetchFromGitHub
++, fetchpatch
+ , pyopenssl
+ , webcolors
+ , future
+@@ -33,6 +34,11 @@ in buildPythonPackage {
+     hash = "sha256-o4kgneszVLENG167nWnk2FxM+PsMzi+PSyMUMIktZcc=";
+   };
+ 
++  patches = fetchpatch {
++    url = "https://patch-diff.githubusercontent.com/raw/poljar/weechat-matrix/pull/309.patch";
++    sha256 = "sha256-Grdht+TOFvCYRpL7uhPivqL7YzLoNVF3iQNHgbv1Te0=";
++  };
++
+   propagatedBuildInputs = [
+     pyopenssl
+     webcolors
