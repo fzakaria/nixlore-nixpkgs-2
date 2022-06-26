@@ -1,15 +1,20 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] extra-container: 0.8 -> 0.10
-Date: Sun, 26 Jun 2022 15:47:49 +0000
-Message-ID: <179198.merged.1656258469@nixpkgs.nixlore.dev>
-In-Reply-To: <179198@nixpkgs.nixlore.dev>
-References: <179198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] extra-container: 0.8 -> 0.10
+Date: Sun, 26 Jun 2022 15:52:49 +0000
+Message-ID: <179202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179198
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179202
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca34286f16c6c77082df8bcd3dd77c7c5755b8e7.
+Bot-based backport to `release-22.05`, triggered by a label in #179198.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179202
+base-commit: c0c86bc4c738e473a29d8cfbfa2304f138c023a9
