@@ -1,17 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grafana-agent: update example to merge with defaults
-Date: Sun, 26 Jun 2022 11:57:29 +0000
-Message-ID: <178298.c1166509144@nixpkgs.nixlore.dev>
-In-Reply-To: <178298@nixpkgs.nixlore.dev>
-References: <178298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bsp-layout: unstable-2021-05-10 -> unstable-2022-06-19
+Date: Sun, 26 Jun 2022 11:59:33 +0000
+Message-ID: <178242.c1166509709@nixpkgs.nixlore.dev>
+In-Reply-To: <178242@nixpkgs.nixlore.dev>
+References: <178242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178298#issuecomment-1166509144
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178242#issuecomment-1166509709
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think for most people, the assumption would be that new config values would get merged into the default. And they would have to use something like mkForce to explicitly replace the default value.
+> Don't use bspwm anymore but lgtm, could you remove myself and add yourself to the maintainers list.
 
-How can we change the option so it would work that way?
+@devins2518 I removed you as a maintainer.
