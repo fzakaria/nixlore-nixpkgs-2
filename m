@@ -1,42 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/36] Merge #179882: thrift: fix expired certs in tests
-Date: Sun, 26 Jun 2022 20:52:51 +0000
-Message-ID: <179251.patch.a95caee27ff2@nixpkgs.nixlore.dev>
-In-Reply-To: <179251@nixpkgs.nixlore.dev>
-References: <179251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boulder: release-2022-05-31 -> release-2022-06-21
+Date: Sun, 26 Jun 2022 20:52:52 +0000
+Message-ID: <179162.c1166642421@nixpkgs.nixlore.dev>
+In-Reply-To: <179162@nixpkgs.nixlore.dev>
+References: <179162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179251/commits/a95caee27ff290a377e220acc643ba5081a7010c
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179162#issuecomment-1166642421
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 36888aa839276fb1fa3d1c41ff5d882435f487c0)
----
- pkgs/development/libraries/thrift/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/libraries/thrift/default.nix b/pkgs/development/libraries/thrift/default.nix
-index f85e56578bbe..468c26ed345a 100644
---- a/pkgs/development/libraries/thrift/default.nix
-+++ b/pkgs/development/libraries/thrift/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv, fetchurl, boost, zlib, libevent, openssl, python3, cmake, pkg-config
- , bison, flex
-+, fetchpatch
- , static ? stdenv.hostPlatform.isStatic
- }:
- 
-@@ -26,6 +27,11 @@ stdenv.mkDerivation rec {
-     # ToStringTest.cpp is failing from some reason due to locale issue, this
-     # doesn't disable all UnitTests as in Darwin.
-     ./disable-failing-test.patch
-+    (fetchpatch {
-+      name = "tests-expired-certs.diff"; # https://github.com/apache/thrift/pull/2629
-+      url = "https://github.com/apache/thrift/commit/54765854873e19b8ba50a0ec8080dd92d8323851.diff";
-+      sha256 = "wnG2MjY0DtAhVcEdcxu77tDa4T9Xm2pMYZU2wXLx2OA=";
-+    })
-   ];
- 
-   cmakeFlags = [
+Thanks for catching the failure. I'm not able to test on Darwin therefore I would just add `meta.broken = stdenv.isDarwin;` if no other solution is proposed.
