@@ -1,15 +1,39 @@
-From: "garritfra" <garritfra@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] Merge pull request #176277 from NixOS/backport-176000-to-release-22.05
-Date: Sun, 26 Jun 2022 18:03:40 +0000
-Message-ID: <179230.patch.21d6cc8f9c80@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] mkvtoolnix: 67.0.0 -> 68.0.0
+Date: Sun, 26 Jun 2022 18:03:41 +0000
+Message-ID: <179230.patch.99236dc3f92d@nixpkgs.nixlore.dev>
 In-Reply-To: <179230@nixpkgs.nixlore.dev>
 References: <179230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/21d6cc8f9c80eee13350055b9587436f6fa774e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/99236dc3f92db9d61f411ff3aa058233f84b9310
 X-GitHub-Login: garritfra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 21d6cc8f9c80eee13350055b9587436f6fa774e1 is a merge and has no patch of its own.]
+(cherry picked from commit 9a41cd6236b46ec45670b6c905fc9ebb0b265547)
+---
+ pkgs/applications/video/mkvtoolnix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
+index d9a8a8436936..7bd010cff152 100644
+--- a/pkgs/applications/video/mkvtoolnix/default.nix
++++ b/pkgs/applications/video/mkvtoolnix/default.nix
+@@ -47,13 +47,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "mkvtoolnix";
+-  version = "67.0.0";
++  version = "68.0.0";
+ 
+   src = fetchFromGitLab {
+     owner = "mbunkus";
+     repo = "mkvtoolnix";
+     rev = "release-${version}";
+-    sha256 = "0gyjgp5iyr9kvgpgl064w025ji1w8dy0cnw4fmbp71wis7qp7yl1";
++    sha256 = "0m09r0w98dja9y1yp1vq5hdh46lw0k60aa0xfkdy5zlva568cb7c";
+   };
+ 
+   nativeBuildInputs = [
