@@ -1,40 +1,104 @@
-From: =?utf-8?q?Jakub_Koz=C5=82owski?= <kubukoz@gmail.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] scala-cli: 0.1.6 -> 0.1.7
-Date: Sun, 26 Jun 2022 18:03:51 +0000
-Message-ID: <179230.patch.761b73755042@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] chain-bench: init at 0.0.2
+Date: Sun, 26 Jun 2022 18:03:52 +0000
+Message-ID: <179230.patch.6eacd249e683@nixpkgs.nixlore.dev>
 In-Reply-To: <179230@nixpkgs.nixlore.dev>
 References: <179230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/761b7375504200c0f08e065d59f6ebbbb3ca425b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/6eacd249e683396a505a1def5117f086802a4fc4
 X-GitHub-Login: garritfra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 22f30538f29181226cfd6e90cb1b75fd73f95c9b)
+(cherry picked from commit 2205b906994c94c88290555829f98227b52c76c8)
 ---
- .../development/tools/build-managers/scala-cli/sources.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/chain-bench/default.nix | 62 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  4 ++
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/tools/security/chain-bench/default.nix
 
-diff --git a/pkgs/development/tools/build-managers/scala-cli/sources.json b/pkgs/development/tools/build-managers/scala-cli/sources.json
-index eaa53705260a..464675569fd7 100644
---- a/pkgs/development/tools/build-managers/scala-cli/sources.json
-+++ b/pkgs/development/tools/build-managers/scala-cli/sources.json
-@@ -1,13 +1,13 @@
- {
--  "version": "0.1.6",
-+  "version": "0.1.7",
-   "assets": {
-     "x86_64-darwin": {
-       "asset": "scala-cli-x86_64-apple-darwin.gz",
--      "sha256": "1wcm47x0w4gdhkqrqjn0qvgnn36c707mz9m260pdnnffja203vyr"
-+      "sha256": "1sly3s9y742nms8kqwh2cikjkcnbkkafsql8sw2w2zr53z28g10v"
-     },
-     "x86_64-linux": {
-       "asset": "scala-cli-x86_64-pc-linux.gz",
--      "sha256": "1jwv67p2r6kxqlz8p2zvk5g5jdswl8cymj822b88lbp78a497kc6"
-+      "sha256": "1lgcbxzhwqfnj6n81w1ssdcrn1j0c93chqgh0zzqi08w8wk3x4j5"
-     }
-   }
- }
+diff --git a/pkgs/tools/security/chain-bench/default.nix b/pkgs/tools/security/chain-bench/default.nix
+new file mode 100644
+index 000000000000..43e1ecd0894c
+--- /dev/null
++++ b/pkgs/tools/security/chain-bench/default.nix
+@@ -0,0 +1,62 @@
++{ lib
++, stdenv
++, buildGoModule
++, fetchFromGitHub
++, installShellFiles
++}:
++
++buildGoModule rec {
++  pname = "chain-bench";
++  version = "0.0.2";
++
++  src = fetchFromGitHub {
++    owner = "aquasecurity";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-aoqkCaMEFTmaV9ewSZW6iy5Uc+riha8ecOECVccb9MM=";
++  };
++  vendorSha256 = "sha256-MTWXDIHVdgqdRO0ZoXzUPeTZ6Y19TjFQSvrhKP35BuM=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=v${version}"
++  ];
++
++  postInstall = ''
++    installShellCompletion --cmd chain-bench \
++      --bash <($out/bin/chain-bench completion bash) \
++      --fish <($out/bin/chain-bench completion fish) \
++      --zsh <($out/bin/chain-bench completion zsh)
++  '';
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    $out/bin/chain-bench --help
++    $out/bin/chain-bench --version | grep "v${version}"
++    runHook postInstallCheck
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/aquasecurity/chain-bench";
++    changelog = "https://github.com/aquasecurity/chain-bench/releases/tag/v${version}";
++    description = "An open-source tool for auditing your software supply chain stack for security compliance based on a new CIS Software Supply Chain benchmark";
++    longDescription = ''
++      Chain-bench is an open-source tool for auditing your software supply chain
++      stack for security compliance based on a new CIS Software Supply Chain
++      benchmark. The auditing focuses on the entire SDLC process, where it can
++      reveal risks from code time into deploy time. To win the race against
++      hackers and protect your sensitive data and customer trust, you need to
++      ensure your code is compliant with your organization's policies.
++    '';
++    license = licenses.asl20;
++    maintainers = with maintainers; [ jk ];
++    # TODO: see if this is an issue
++    # # Need updated macOS SDK
++    # # https://github.com/NixOS/nixpkgs/issues/101229
++    # broken = (stdenv.isDarwin && stdenv.isx86_64);
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0cefa1d65a98..689fd8ffb8f7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4566,6 +4566,10 @@ with pkgs;
+ 
+   cgreen = callPackage ../development/libraries/cgreen { };
+ 
++  chain-bench = callPackage ../tools/security/chain-bench {
++    buildGoModule = buildGo118Module;
++  };
++
+   checkinstall = callPackage ../tools/package-management/checkinstall { };
+ 
+   checkmake = callPackage ../development/tools/checkmake { };
