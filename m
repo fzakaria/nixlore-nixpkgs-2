@@ -1,17 +1,17 @@
 From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.hacl_x25519: remove at 0.2.2
-Date: Sun, 26 Jun 2022 02:45:53 +0000
-Message-ID: <179063.r1019367853@nixpkgs.nixlore.dev>
-In-Reply-To: <179063@nixpkgs.nixlore.dev>
-References: <179063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use system Freetype and Harfbuzz for OpenJDK 11-17
+Date: Sun, 26 Jun 2022 02:55:03 +0000
+Message-ID: <179058.r1019368209@nixpkgs.nixlore.dev>
+In-Reply-To: <179058@nixpkgs.nixlore.dev>
+References: <179058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179063#pullrequestreview-1019367853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179058#pullrequestreview-1019368209
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Diff looks good.
 
-Reviewed-by: D4ndellion <D4ndellion@users.noreply.github.com>
+It's a lot of rebuilds so might need to be retargeted to staging. (I'm not sure what our policy is on this in regards to java)
