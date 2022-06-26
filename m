@@ -1,17 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metal-cli: 0.7.4 -> 0.9.0
-Date: Sun, 26 Jun 2022 23:26:18 +0000
-Message-ID: <179145.r1019490738@nixpkgs.nixlore.dev>
-In-Reply-To: <179145@nixpkgs.nixlore.dev>
-References: <179145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bs-platform: workaround -fno-common build failure on aarch64
+Date: Sun, 26 Jun 2022 23:30:50 +0000
+Message-ID: <179253.merged.1656286250@nixpkgs.nixlore.dev>
+In-Reply-To: <179253@nixpkgs.nixlore.dev>
+References: <179253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179145#pullrequestreview-1019490738
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179253
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Merged into master as 8a87aa2284bbae7deae85b39934830f6057e9e01.
