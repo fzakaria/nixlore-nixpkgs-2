@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] healthchecks: init at 2.2.1
-Date: Sun, 26 Jun 2022 15:59:02 +0000
-Message-ID: <175919.rc906839050@nixpkgs.nixlore.dev>
-In-Reply-To: <175919.rc906713137@nixpkgs.nixlore.dev>
-References: <175919@nixpkgs.nixlore.dev> <175919.rc906713137@nixpkgs.nixlore.dev>
+Subject: Re: pyopenssl fails to build on aarch64-darwin
+Date: Sun, 26 Jun 2022 17:31:35 +0000
+Message-ID: <175875.c1166595934@nixpkgs.nixlore.dev>
+In-Reply-To: <175875@nixpkgs.nixlore.dev>
+References: <175875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175919#discussion_r906839050
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175875#issuecomment-1166595934
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/healthchecks/default.nix b/pkgs/servers/web-apps/healthchecks/default.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +      django = super.django_4;
-> +      fido2 = let
-> +        version = "0.9.3";
-> +      in super.fido2.overridePythonAttrs(old: {
-> +        inherit version;
-> +        src = super.fetchPypi {
-> +          pname = "fido2";
-> +          inherit version;
+@SuperSandro2000 both `python310Packages.pyopenssl` and `python39Packages.pyopenssl` build on my macOS m1 machine. Can we remove the broken again?
 
-Its fine to use rec here.
+Edit: Just read your comment above. Makes sense. According to the discussion https://github.com/pyca/pyopenssl/issues/873 it is not yet quite clear what the root problem is.
