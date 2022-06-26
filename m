@@ -1,17 +1,15 @@
-From: "rickhull" <rickhull@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adguardhome: Add schema_version
-Date: Sun, 26 Jun 2022 04:50:41 +0000
-Message-ID: <176701.c1166417321@nixpkgs.nixlore.dev>
-In-Reply-To: <176701@nixpkgs.nixlore.dev>
-References: <176701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: allow recommended proxy settings to be enabled per location
+Date: Sun, 26 Jun 2022 06:48:29 +0000
+Message-ID: <176979.merged.1656226109@nixpkgs.nixlore.dev>
+In-Reply-To: <176979@nixpkgs.nixlore.dev>
+References: <176979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176701#issuecomment-1166417321
-X-GitHub-Login: rickhull
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176979
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am 90% sure, yes.  But let me confirm.
-
-EDIT: may not get to this for a few days
+Merged into master as 83801da137050a7c1b0242976c06a4d5e36f4402.
