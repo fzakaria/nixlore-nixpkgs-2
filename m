@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "cassandracomar" <cassandracomar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin-ffmpeg: 5.0.1-5 -> 5.0.1-6, bump nv-codec-headers to v11
-Date: Sat, 25 Jun 2022 23:38:27 +0000
-Message-ID: <178276.c1166379187@nixpkgs.nixlore.dev>
-In-Reply-To: <178276@nixpkgs.nixlore.dev>
-References: <178276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xanmod-kernels: add TT variant as dev
+Date: Sun, 26 Jun 2022 00:25:29 +0000
+Message-ID: <178165.c1166385770@nixpkgs.nixlore.dev>
+In-Reply-To: <178165@nixpkgs.nixlore.dev>
+References: <178165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178276#issuecomment-1166379187
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178165#issuecomment-1166385770
+X-GitHub-Login: cassandracomar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jellyfin/jellyfin-ffmpeg/releases/tag/v5.0.1-7
+sorry was out of commission for a while. will update this PR this evening.
