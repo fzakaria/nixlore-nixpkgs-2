@@ -1,15 +1,20 @@
-From: "chrbauer" <chrbauer@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: fix build for cross-ghc (target aarch64-android) for 8.10.7
-Date: Sun, 26 Jun 2022 19:43:47 +0000
-Message-ID: <179006.c1166626883@nixpkgs.nixlore.dev>
-In-Reply-To: <179006@nixpkgs.nixlore.dev>
-References: <179006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wine64Packages: fix mainProgram
+Date: Sun, 26 Jun 2022 20:15:06 +0000
+Message-ID: <178832.r1019474149@nixpkgs.nixlore.dev>
+In-Reply-To: <178832@nixpkgs.nixlore.dev>
+References: <178832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179006#issuecomment-1166626883
-X-GitHub-Login: chrbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178832#pullrequestreview-1019474149
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[https://github.com/NixOS/nixpkgs/issues/179244](Issue created)
+Approved.
+
+Looks sensible to me.
+For `wineWow` do we still want the 32-bit `wine` to be default?
+
+Reviewed-by: SFrijters <SFrijters@users.noreply.github.com>
