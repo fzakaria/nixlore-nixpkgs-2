@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "exarkun" <exarkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boulder: release-2022-05-31 -> release-2022-06-21
-Date: Sun, 26 Jun 2022 22:32:03 +0000
-Message-ID: <179162.merged.1656282723@nixpkgs.nixlore.dev>
-In-Reply-To: <179162@nixpkgs.nixlore.dev>
-References: <179162@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.klein` is broken (test failure) due to incompatibility with werkzeug `2.1.2`
+Date: Sun, 26 Jun 2022 22:34:05 +0000
+Message-ID: <179216.c1166665155@nixpkgs.nixlore.dev>
+In-Reply-To: <179216@nixpkgs.nixlore.dev>
+References: <179216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179162
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179216#issuecomment-1166665155
+X-GitHub-Login: exarkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 251f166d7ebb30bbd40461385f4fc39701a05333.
+Shouldn't this be a bug report against werkzeug, which was updated without consideration of what dependencies might be broken?
