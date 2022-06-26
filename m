@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gravndal" <gravndal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.urllib3: remove pyopenssl as it is no longer recommended
-Date: Sun, 26 Jun 2022 14:27:28 +0000
-Message-ID: <179159.r1019440966@nixpkgs.nixlore.dev>
-In-Reply-To: <179159@nixpkgs.nixlore.dev>
-References: <179159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/i18n: include locales from extraLocaleSettings in supportedLocales
+Date: Sun, 26 Jun 2022 14:27:36 +0000
+Message-ID: <179194.c1166549480@nixpkgs.nixlore.dev>
+In-Reply-To: <179194@nixpkgs.nixlore.dev>
+References: <179194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179159#pullrequestreview-1019440966
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179194#issuecomment-1166549480
+X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+The commit summary got a bit long, have a suggestion for a better wording?
