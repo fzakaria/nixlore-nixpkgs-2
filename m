@@ -1,37 +1,15 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/36] libzip: Fix static build
-Date: Sun, 26 Jun 2022 20:52:36 +0000
-Message-ID: <179251.patch.0d9095e4c792@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/36] Merge pull request #178765 from NixOS/backport-178755-to-staging-22.05
+Date: Sun, 26 Jun 2022 20:52:37 +0000
+Message-ID: <179251.patch.822504c5cacd@nixpkgs.nixlore.dev>
 In-Reply-To: <179251@nixpkgs.nixlore.dev>
 References: <179251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179251/commits/0d9095e4c7921468255e9c26fc893884f67f056c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179251/commits/822504c5cacddb19ed67402aeed019c690307bf9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't build the regression tests because they don't build with
-pkgsStatic and are not executed anyway.
-
-(cherry picked from commit b97f46c807a4fafab450be0384a866ccf243fe35)
----
- pkgs/development/libraries/libzip/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/libraries/libzip/default.nix b/pkgs/development/libraries/libzip/default.nix
-index 3620943d6c53..f794868baf0d 100644
---- a/pkgs/development/libraries/libzip/default.nix
-+++ b/pkgs/development/libraries/libzip/default.nix
-@@ -32,6 +32,10 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals withOpenssl [ openssl ]
-     ++ lib.optionals withZstd [ zstd ];
- 
-+  # Don't build the regression tests because they don't build with
-+  # pkgsStatic and are not executed anyway.
-+  cmakeFlags = [ "-DBUILD_REGRESS=0" ];
-+
-   preCheck = ''
-     # regress/runtest is a generated file
-     patchShebangs regress
+[nixlore: commit 822504c5cacddb19ed67402aeed019c690307bf9 is a merge and has no patch of its own.]
