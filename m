@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: epson-escpr2 fails to build on nixos-unstable 0d68d7c857f
-Date: Sun, 26 Jun 2022 05:51:09 +0000
-Message-ID: <178452.c1166423652@nixpkgs.nixlore.dev>
-In-Reply-To: <178452@nixpkgs.nixlore.dev>
-References: <178452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpsoffice: 11.1.0.9615 -> 11.1.0.11664
+Date: Sun, 26 Jun 2022 06:31:37 +0000
+Message-ID: <178289.rc906763487@nixpkgs.nixlore.dev>
+In-Reply-To: <178289.rc906107746@nixpkgs.nixlore.dev>
+References: <178289@nixpkgs.nixlore.dev> <178289.rc906107746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178452#issuecomment-1166423652
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178289#discussion_r906763487
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does build on current staging-next: https://hydra.nixos.org/job/nixpkgs/staging-next/epson-escpr2.x86_64-linux
+> diff --git a/pkgs/applications/office/wpsoffice/default.nix b/pkgs/applications/office/wpsoffice/default.nix
+> @@ -129,10 +119,11 @@ stdenv.mkDerivation rec {
+>      "swresample"
+>      "swscale"
+>      "jpeg"
+> -    "png"
+> +    # "png"
+
+Should I  delete all `unvendoredLibraries` ？
