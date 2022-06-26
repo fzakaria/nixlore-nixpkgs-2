@@ -1,40 +1,46 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] liblouis: apply patch for CVE-2022-26981
-Date: Sun, 26 Jun 2022 18:04:05 +0000
-Message-ID: <179230.patch.a4f5b169f1e4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_070/100]_ocamlPackages.wasm:_1.1.1_=E2=86=92_2.0.0?=
+Date: Sun, 26 Jun 2022 18:04:06 +0000
+Message-ID: <179230.patch.713b7b040452@nixpkgs.nixlore.dev>
 In-Reply-To: <179230@nixpkgs.nixlore.dev>
 References: <179230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/a4f5b169f1e40aba9fd2eedcc6ebba3e9f90645e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/713b7b04045268f155dc27b3a5e42ec3fef09104
 X-GitHub-Login: garritfra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2022-26981
-
-Refs:
-https://github.com/liblouis/liblouis/pull/1185
-https://github.com/advisories/GHSA-xrp8-mw8v-p6mq
-https://nvd.nist.gov/vuln/detail/CVE-2022-26981
+(cherry picked from commit 6c36c16a81b03f73a4ab91a83588a05b72341b54)
 ---
- pkgs/development/libraries/liblouis/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/ocaml-modules/wasm/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/liblouis/default.nix b/pkgs/development/libraries/liblouis/default.nix
-index 262bae7154b3..5db6bf2ef35b 100644
---- a/pkgs/development/libraries/liblouis/default.nix
-+++ b/pkgs/development/libraries/liblouis/default.nix
-@@ -29,6 +29,11 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/liblouis/liblouis/commit/528f38938e9f539a251d9de92ad1c1b90401c4d0.patch";
-       sha256 = "0hlhqsvd5wflg70bd7bmssnchk8znzbr93in0zpspzbyap6xz112";
-     })
-+    (fetchpatch {
-+      name = "CVE-2022-26981.patch";
-+      url = "https://github.com/liblouis/liblouis/commit/73751be7a5617bfff4a735ae095203a2d3ec50ef.patch";
-+      sha256 = "sha256-PvGG62QHVslrClZP903AYCBof6jDzNe4L8eFU8X0vF4=";
-+    })
-   ];
+diff --git a/pkgs/development/ocaml-modules/wasm/default.nix b/pkgs/development/ocaml-modules/wasm/default.nix
+index 5d53d6db4186..3af1bd00a19b 100644
+--- a/pkgs/development/ocaml-modules/wasm/default.nix
++++ b/pkgs/development/ocaml-modules/wasm/default.nix
+@@ -1,19 +1,18 @@
+ { stdenv, lib, fetchFromGitHub, ocaml, findlib, ocamlbuild }:
  
-   outputs = [ "out" "dev" "man" "info" "doc" ];
+-if lib.versionOlder ocaml.version "4.03"
+-|| lib.versionOlder "4.13" ocaml.version
++if lib.versionOlder ocaml.version "4.08"
+ then throw "wasm is not available for OCaml ${ocaml.version}"
+ else
+ 
+ stdenv.mkDerivation rec {
+   pname = "ocaml${ocaml.version}-wasm";
+-  version = "1.1.1";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "WebAssembly";
+     repo = "spec";
+     rev = "opam-${version}";
+-    sha256 = "1kp72yv4k176i94np0m09g10cviqp2pnpm7jmiq6ik7fmmbknk7c";
++    sha256 = "sha256:09s0v79x0ymzcp2114zkm3phxavdfnkkq67qz1ndnknbkziwqf3v";
+   };
+ 
+   nativeBuildInputs = [ ocaml findlib ocamlbuild ];
