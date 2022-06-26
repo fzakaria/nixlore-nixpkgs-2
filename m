@@ -1,101 +1,41 @@
-From: "Maxim Schuwalow" <maxim.schuwalow@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] async-profiler: 2.0 -> 2.8.1
-Date: Sun, 26 Jun 2022 10:49:43 +0000
-Message-ID: <179174.patch.5d6372d13ec4@nixpkgs.nixlore.dev>
-In-Reply-To: <179174@nixpkgs.nixlore.dev>
-References: <179174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/fontconfig: add fonts.fontconfig.hinting.style option
+Date: Sun, 26 Jun 2022 11:05:06 +0000
+Message-ID: <179175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179174/commits/5d6372d13ec405b973f9adfd70d9116f192ba181
-X-GitHub-Login: mschuwalow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179175
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../0001-Fix-darwin-build.patch               | 27 -------------------
- .../tools/async-profiler/default.nix          | 17 ++++++------
- 2 files changed, 8 insertions(+), 36 deletions(-)
- delete mode 100644 pkgs/development/tools/async-profiler/0001-Fix-darwin-build.patch
+###### Description of changes
 
-diff --git a/pkgs/development/tools/async-profiler/0001-Fix-darwin-build.patch b/pkgs/development/tools/async-profiler/0001-Fix-darwin-build.patch
-deleted file mode 100644
-index bfb636bf562a..000000000000
---- a/pkgs/development/tools/async-profiler/0001-Fix-darwin-build.patch
-+++ /dev/null
-@@ -1,27 +0,0 @@
--From e54c17899118ea940c36bc17a48d8ff759243f16 Mon Sep 17 00:00:00 2001
--From: Uri Baghin <uri@canva.com>
--Date: Sat, 8 May 2021 09:49:18 +1000
--Subject: [PATCH] Fix darwin build.
--
-----
-- src/itimer.cpp | 4 ++--
-- 1 file changed, 2 insertions(+), 2 deletions(-)
--
--diff --git a/src/itimer.cpp b/src/itimer.cpp
--index 08c46d1..52628ef 100644
----- a/src/itimer.cpp
--+++ b/src/itimer.cpp
--@@ -52,8 +52,8 @@ Error ITimer::start(Arguments& args) {
-- 
--     OS::installSignalHandler(SIGPROF, signalHandler);
-- 
---    long sec = _interval / 1000000000;
---    long usec = (_interval % 1000000000) / 1000;
--+    time_t sec = _interval / 1000000000;
--+    suseconds_t usec = (_interval % 1000000000) / 1000;
--     struct itimerval tv = {{sec, usec}, {sec, usec}};
--     
--     if (setitimer(ITIMER_PROF, &tv, NULL) != 0) {
---- 
--2.31.1
--
-diff --git a/pkgs/development/tools/async-profiler/default.nix b/pkgs/development/tools/async-profiler/default.nix
-index 8db41ce8bd73..f2671bdf6157 100644
---- a/pkgs/development/tools/async-profiler/default.nix
-+++ b/pkgs/development/tools/async-profiler/default.nix
-@@ -1,17 +1,19 @@
--{ lib, stdenv, fetchFromGitHub, jdk8 }:
-+{ lib, stdenv, fetchFromGitHub, jdk, makeWrapper }:
- 
- stdenv.mkDerivation rec {
-   pname = "async-profiler";
--  version = "2.0";
-+  version = "2.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "jvm-profiling-tools";
-     repo = "async-profiler";
-     rev = "v${version}";
--    sha256 = "sha256-vSBueRNraMgLcaprPsBUriX3WZ7N0UrllnSVLL2F738=";
-+    sha256 = "sha256-TbsLYPAaL2nzzRxvCD+7oaIf0s9X2s6BHIT/KD6CN74=";
-   };
- 
--  buildInputs = [ jdk8 ];
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  buildInputs = [ jdk ];
- 
-   installPhase = ''
-     runHook preInstall
-@@ -22,17 +24,14 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
--  patches = [
--    # https://github.com/jvm-profiling-tools/async-profiler/pull/428
--    ./0001-Fix-darwin-build.patch
--  ];
--
-   fixupPhase = ''
-     substituteInPlace $out/bin/async-profiler \
-       --replace 'JATTACH=$SCRIPT_DIR/build/jattach' \
-                 'JATTACH=${placeholder "out"}/bin/jattach' \
-       --replace 'PROFILER=$SCRIPT_DIR/build/libasyncProfiler.so' \
-                 'PROFILER=${placeholder "out"}/lib/libasyncProfiler.so'
-+
-+    wrapProgram $out/bin/async-profiler --prefix PATH : ${lib.makeBinPath [ jdk ]}
-   '';
- 
-   meta = with lib; {
+Just adding an option for something that right now is hardcoded, since all other hinting options are already exposed for the module.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179175
+base-commit: f2537a505d45c31fe5d9c27ea9829b6f4c4e6ac5
