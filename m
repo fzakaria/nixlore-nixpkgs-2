@@ -1,17 +1,25 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] nixosTest matrix (prev also modularity, option docs)
-Date: Sun, 26 Jun 2022 18:48:54 +0000
-Message-ID: <176557.c1166614123@nixpkgs.nixlore.dev>
-In-Reply-To: <176557@nixpkgs.nixlore.dev>
-References: <176557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka-comfy: init at 0.1.0
+Date: Sun, 26 Jun 2022 19:54:05 +0000
+Message-ID: <176580.c1166628985@nixpkgs.nixlore.dev>
+In-Reply-To: <176580@nixpkgs.nixlore.dev>
+References: <176580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557#issuecomment-1166614123
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176580#issuecomment-1166628985
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All tests now pass, except for a handful of flaky ones: https://hydra.nixos.org/eval/1768916?compare=1768212&full=1
-Note that some tests have been renamed. These can be found in the "Removed Jobs" and "New Jobs" tabs.
-Some other tests haven't themselves been renamed, but are now instantiated correctly for both supported linux architectures and therefore have gained a suffix.
+Result of `nixpkgs-review pr 176580` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- iosevka-comfy.comfy-duo-wide
+- iosevka-comfy.comfy-duo-wide-fixed
+
+  2 packages built:
+
+- iosevka-comfy.comfy
+- iosevka-comfy.comfy-duo
