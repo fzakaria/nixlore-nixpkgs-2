@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "wyndon" <wyndon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lokinet: init at 0.9.9
-Date: Sun, 26 Jun 2022 21:20:59 +0000
-Message-ID: <175335.rc906872114@nixpkgs.nixlore.dev>
+Date: Sun, 26 Jun 2022 21:31:26 +0000
+Message-ID: <175335.rc906873152@nixpkgs.nixlore.dev>
 In-Reply-To: <175335.rc906807045@nixpkgs.nixlore.dev>
 References: <175335@nixpkgs.nixlore.dev> <175335.rc906807045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175335#discussion_r906872114
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175335#discussion_r906873152
+X-GitHub-Login: wyndon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +
 > +              keyfile = mkOption {
 
-Oh... Maybe you need an option outside the `settings` then. Something like "generateKeyOnFirstRun" or... I don't know :man_shrugging:
+> If it is a **private** key then `DynamicUser` shouldn't (directly) have access to it because that means world readable - hence `LoadCredential`.
 
-I feel like I'd need to know more about the application to add any value to this conversation at this point... so I'll humbly bow out :bowing_man:
+I just have a little question regarding this. In my experience, I can't see the content of `/var/lib/lokinet` (with DynamicUser) at all except if I'm the root user. How is that "world readable" ?
+If I can't see at all any content in `/var/lib/lokinet` without being root, I don't understand the point in using `LoadCredential`. Maybe I'm misunderstanding something.
