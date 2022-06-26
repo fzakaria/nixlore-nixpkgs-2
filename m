@@ -1,43 +1,33 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] nixosTests.virtualbox: fix
-Date: Sun, 26 Jun 2022 18:38:21 +0000
-Message-ID: <179235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] pkgsi686Linux.linuxPackages.virtualboxGuestAdditions: mark broken
+Date: Sun, 26 Jun 2022 18:38:22 +0000
+Message-ID: <179235.patch.943fd5ea4b17@nixpkgs.nixlore.dev>
+In-Reply-To: <179235@nixpkgs.nixlore.dev>
+References: <179235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179235/commits/943fd5ea4b17b9d7d2be3b2ff9316858fde61270
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Hasn't built since the upgrade to Linux 5.10.
 
-This test has been lacking in maintenance, and hasn't worked at all for some time.  These changes bring it to the point where all the tests work, but only on Intel CPUs.  There's a [longstanding bug](https://github.com/NixOS/nixpkgs/pull/94858#issuecomment-680228645) making it not work properly on AMD, which I have not been able to fix as part of this work.
-
-Details in commit messages.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://forums.virtualbox.org/viewtopic.php?t=104819
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179235
-base-commit: b9460c15f51d323ddf489af6643f574fe1dbd33f
+ .../virtualization/virtualbox/guest-additions/default.nix       | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
+index da9f32b9c685..0168b46f47e5 100644
+--- a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
+@@ -159,6 +159,6 @@ in stdenv.mkDerivation rec {
+     license = "GPL";
+     maintainers = [ lib.maintainers.sander ];
+     platforms = lib.platforms.linux;
+-    broken = kernel.kernelAtLeast "5.17";
++    broken = kernel.kernelAtLeast (if stdenv.hostPlatform.is32bit then "5.10" else "5.17");
+   };
+ }
