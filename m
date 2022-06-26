@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frp: 0.42.0 -> 0.43.0
-Date: Sun, 26 Jun 2022 00:13:32 +0000
-Message-ID: <179124.patch.2043ed7a986b@nixpkgs.nixlore.dev>
-In-Reply-To: <179124@nixpkgs.nixlore.dev>
-References: <179124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update libjxl dependencies, fix static compilation
+Date: Sun, 26 Jun 2022 00:16:40 +0000
+Message-ID: <179102.rc906737777@nixpkgs.nixlore.dev>
+In-Reply-To: <179102.rc906728766@nixpkgs.nixlore.dev>
+References: <179102@nixpkgs.nixlore.dev> <179102.rc906728766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179124/commits/2043ed7a986befeee213a701bbf3047f159c619f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179102#discussion_r906737777
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/frp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/libwebp/default.nix b/pkgs/development/libraries/libwebp/default.nix
+> @@ -21,13 +21,13 @@ in
+> [...]
+>      owner  = "webmproject";
+>      repo   = pname;
+>      rev    = "v${version}";
+> -    hash   = "sha256-KrvB5d3KNmujbfekWaevz2JZrWtK3PjEG9NEzRBYIDw=";
+> +    hash   = "sha256-WF2HZPS7mbotk+d1oLM/JC5l/FWfkrk+T3Z6EW9oYEI=";
+>    };
+>  
+>    prePatch = "patchShebangs .";
 
-diff --git a/pkgs/tools/networking/frp/default.nix b/pkgs/tools/networking/frp/default.nix
-index 5e39491096f2..864893b1467a 100644
---- a/pkgs/tools/networking/frp/default.nix
-+++ b/pkgs/tools/networking/frp/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "frp";
--  version = "0.42.0";
-+  version = "0.43.0";
- 
-   src = fetchFromGitHub {
-     owner = "fatedier";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Ubc9jRZ+rkJ5TelizP6z9Hef6TkypfGMhZN+H4Awdqc=";
-+    sha256 = "sha256-ked1emPx9pOz54s4ViutY41s7sQG+IjX/eZJkX15IGo=";
-   };
- 
-   vendorSha256 = "sha256-5ljUbEvynNo1AxGpJq9B0bTFgzVfgVZbsqXcPBERLMI=";
+It seems it could be completely removed
