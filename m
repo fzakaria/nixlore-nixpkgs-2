@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "rickhull" <rickhull@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ansible: 5.8.0 -> 5.9.0
-Date: Sun, 26 Jun 2022 04:08:00 +0000
-Message-ID: <176869.closed.1656216480@nixpkgs.nixlore.dev>
-In-Reply-To: <176869@nixpkgs.nixlore.dev>
-References: <176869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adguardhome: Add schema_version
+Date: Sun, 26 Jun 2022 04:50:41 +0000
+Message-ID: <176701.c1166417321@nixpkgs.nixlore.dev>
+In-Reply-To: <176701@nixpkgs.nixlore.dev>
+References: <176701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176869
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176701#issuecomment-1166417321
+X-GitHub-Login: rickhull
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I am 90% sure, yes.  But let me confirm.
+
+EDIT: may not get to this for a few days
