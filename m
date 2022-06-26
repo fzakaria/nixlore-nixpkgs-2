@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LDtk - 2D level editor
-Date: Sun, 26 Jun 2022 15:53:05 +0000
-Message-ID: <168277.closed.1656258785@nixpkgs.nixlore.dev>
-In-Reply-To: <168277@nixpkgs.nixlore.dev>
-References: <168277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datadog-agent: make systemd optional
+Date: Sun, 26 Jun 2022 22:44:13 +0000
+Message-ID: <168453.c1166667176@nixpkgs.nixlore.dev>
+In-Reply-To: <168453@nixpkgs.nixlore.dev>
+References: <168453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168277
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168453#issuecomment-1166667176
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/947
