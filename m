@@ -1,15 +1,42 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/36] Merge release-22.05 into staging-next-22.05
-Date: Sun, 26 Jun 2022 20:52:50 +0000
-Message-ID: <179251.patch.a87b23628041@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/36] Merge #179882: thrift: fix expired certs in tests
+Date: Sun, 26 Jun 2022 20:52:51 +0000
+Message-ID: <179251.patch.a95caee27ff2@nixpkgs.nixlore.dev>
 In-Reply-To: <179251@nixpkgs.nixlore.dev>
 References: <179251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179251/commits/a87b2362804138742b67370c9ccbc3075a0c256f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179251/commits/a95caee27ff290a377e220acc643ba5081a7010c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a87b2362804138742b67370c9ccbc3075a0c256f is a merge and has no patch of its own.]
+(cherry picked from commit 36888aa839276fb1fa3d1c41ff5d882435f487c0)
+---
+ pkgs/development/libraries/thrift/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/libraries/thrift/default.nix b/pkgs/development/libraries/thrift/default.nix
+index f85e56578bbe..468c26ed345a 100644
+--- a/pkgs/development/libraries/thrift/default.nix
++++ b/pkgs/development/libraries/thrift/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv, fetchurl, boost, zlib, libevent, openssl, python3, cmake, pkg-config
+ , bison, flex
++, fetchpatch
+ , static ? stdenv.hostPlatform.isStatic
+ }:
+ 
+@@ -26,6 +27,11 @@ stdenv.mkDerivation rec {
+     # ToStringTest.cpp is failing from some reason due to locale issue, this
+     # doesn't disable all UnitTests as in Darwin.
+     ./disable-failing-test.patch
++    (fetchpatch {
++      name = "tests-expired-certs.diff"; # https://github.com/apache/thrift/pull/2629
++      url = "https://github.com/apache/thrift/commit/54765854873e19b8ba50a0ec8080dd92d8323851.diff";
++      sha256 = "wnG2MjY0DtAhVcEdcxu77tDa4T9Xm2pMYZU2wXLx2OA=";
++    })
+   ];
+ 
+   cmakeFlags = [
