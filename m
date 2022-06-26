@@ -1,10 +1,12 @@
-From: "mrbitt" <mrbitt@users.noreply.github.com>
+From: "Giacomo" <giacomogiorgianni@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Update perseus
-Date: Sun, 26 Jun 2022 21:41:56 +0000
-Message-ID: <179257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Update perseus
+Date: Sun, 26 Jun 2022 21:41:57 +0000
+Message-ID: <179257.patch.1639e10d340d@nixpkgs.nixlore.dev>
+In-Reply-To: <179257@nixpkgs.nixlore.dev>
+References: <179257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179257/commits/1639e10d340d638bda0f14dd69060d8470c4da02
 X-GitHub-Login: mrbitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,31 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 new   url --> http://people.maths.ox.ac.uk/nanda/perseus/index.html
 add   NIX_CFLAGS_COMPILE = [ "-std=c++14" ];  # Otherwise it does not compile
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179257
-base-commit: de3a07bf85153116f82b432863db1fc5cec9cf34
+ pkgs/applications/science/math/perseus/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/science/math/perseus/default.nix b/pkgs/applications/science/math/perseus/default.nix
+index 4545203dacca..a9cf6e1b018d 100644
+--- a/pkgs/applications/science/math/perseus/default.nix
++++ b/pkgs/applications/science/math/perseus/default.nix
+@@ -8,12 +8,12 @@ stdenv.mkDerivation {
+   hardeningDisable = [ "stackprotector" ];
+ 
+   src = fetchurl {
+-    url = "http://www.sas.upenn.edu/~vnanda/source/perseus_4_beta.zip";
+-    sha256 = "09brijnqabhgfjlj5wny0bqm5dwqcfkp1x5wif6yzdmqh080jybj";
++    url = "http://people.maths.ox.ac.uk/nanda/source/perseus_4_beta.zip";
++    sha256 = "sha256-cnkJEIC4tu+Ni7z0cKdjmLdS8QLe8iKpdA8uha2MeSU=";
+   };
+ 
+   sourceRoot = ".";
+-
++  NIX_CFLAGS_COMPILE = [ "-std=c++14" ];  # Otherwise it does not compile 
+   buildPhase = ''
+     g++ Pers.cpp -O3 -fpermissive -o perseus
+   '';
+@@ -32,9 +32,9 @@ stdenv.mkDerivation {
+       around datasets arising from point samples, images, distance
+       matrices and so forth.
+     '';
+-    homepage = "http://www.sas.upenn.edu/~vnanda/perseus/index.html";
++    homepage = "http://people.maths.ox.ac.uk/nanda/perseus/index.html";
+     license = lib.licenses.gpl3;
+-    maintainers = with lib.maintainers; [ erikryb ];
++    maintainers = with lib.maintainers; [ erikryb mrbitt ];
+     platforms = lib.platforms.linux;
+   };
+ }
