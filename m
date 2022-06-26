@@ -1,13 +1,13 @@
-From: "wyndon" <wyndon@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lokinet: init at 0.9.9
-Date: Sun, 26 Jun 2022 21:14:47 +0000
-Message-ID: <175335.rc906871535@nixpkgs.nixlore.dev>
+Date: Sun, 26 Jun 2022 21:20:59 +0000
+Message-ID: <175335.rc906872114@nixpkgs.nixlore.dev>
 In-Reply-To: <175335.rc906807045@nixpkgs.nixlore.dev>
 References: <175335@nixpkgs.nixlore.dev> <175335.rc906807045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175335#discussion_r906871535
-X-GitHub-Login: wyndon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175335#discussion_r906872114
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +              keyfile = mkOption {
 
-> My _suggestion_ would be to generate the secret if `keyPath` remains `null`
+Oh... Maybe you need an option outside the `settings` then. Something like "generateKeyOnFirstRun" or... I don't know :man_shrugging:
 
-Oh, but a keyfile isn't *necessary* for Lokinet to work. It just basically allows Lokinet to keep the same .loki address each time Lokinet is restarted. It's useful e.g. when you're hosting a hidden service.
+I feel like I'd need to know more about the application to add any value to this conversation at this point... so I'll humbly bow out :bowing_man:
