@@ -1,23 +1,19 @@
-From: "dbarrosop" <dbarrosop@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: urllib3 broken in darwin-aarch64
-Date: Sun, 26 Jun 2022 05:44:50 +0000
-Message-ID: <178954.c1166423002@nixpkgs.nixlore.dev>
-In-Reply-To: <178954@nixpkgs.nixlore.dev>
-References: <178954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clapper: 0.4.1 -> 0.5.1
+Date: Sun, 26 Jun 2022 05:47:39 +0000
+Message-ID: <178985.c1166423305@nixpkgs.nixlore.dev>
+In-Reply-To: <178985@nixpkgs.nixlore.dev>
+References: <178985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178954#issuecomment-1166423002
-X-GitHub-Login: dbarrosop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178985#issuecomment-1166423305
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don’t think this is a dupe. I understand the issue with pyoopenssl but urllib3 worked completely fine until the aforementioned commit was introduced, hence breaking urllib3. Now thousands of apps that worked completely fine are no longer available for M1.
+> By the way the missing gio-unix-2.0 dep has been re-added in 0.4.1 so maybe we can clean up the mesonFlags, just feel free to do that on the next bump :-)
 
-> but one of its dependencies, pyopenssl, has no upstream support for m1 macs
+Good spot!
 
-That is not accurate, pyopenssl is an OPTIONAL dependency that isn’t part of the standard installation:
-
-https://github.com/urllib3/urllib3/blob/main/pyproject.toml#L40
-
-So the introduction of the dependency is artificial and broke urllib3 for M1 users.
+I've removed that workaround in https://github.com/NixOS/nixpkgs/pull/179154
