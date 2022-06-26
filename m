@@ -1,39 +1,15 @@
-From: "Henri Menke" <henri@henrimenke.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/36] libusb1: 1.0.25 -> 1.0.26
-Date: Sun, 26 Jun 2022 20:52:16 +0000
-Message-ID: <179251.patch.e5584bc53df5@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/36] Merge pull request #177097 from NixOS/backport-176672-to-staging-22.05
+Date: Sun, 26 Jun 2022 20:52:17 +0000
+Message-ID: <179251.patch.c13277c2aafc@nixpkgs.nixlore.dev>
 In-Reply-To: <179251@nixpkgs.nixlore.dev>
 References: <179251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179251/commits/e5584bc53df565158182415a8afe6911ef80dea8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179251/commits/c13277c2aafce50d12242a81f02151a25a97d929
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7f8d28e99bb43316e8b8d57edb02bd84ac3e2376)
----
- pkgs/development/libraries/libusb1/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
-index 24b147d142d7..3b23402fe33c 100644
---- a/pkgs/development/libraries/libusb1/default.nix
-+++ b/pkgs/development/libraries/libusb1/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libusb";
--  version = "1.0.25";
-+  version = "1.0.26";
- 
-   src = fetchFromGitHub {
-     owner = "libusb";
-     repo = "libusb";
-     rev = "v${version}";
--    sha256 = "141wygijjcgka0h31504cdlvih4l2j02j67pcbb2l527p7dbc5pn";
-+    sha256 = "sha256-LEy45YiFbueCCi8d2hguujMsxBezaTUERHUpFsTKGZQ=";
-   };
- 
-   outputs = [ "out" "dev" ];
+[nixlore: commit c13277c2aafce50d12242a81f02151a25a97d929 is a merge and has no patch of its own.]
