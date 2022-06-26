@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fontconfig: add fonts.fontconfig.hinting.style option
-Date: Sun, 26 Jun 2022 15:16:28 +0000
-Message-ID: <179175.c1166561819@nixpkgs.nixlore.dev>
-In-Reply-To: <179175@nixpkgs.nixlore.dev>
-References: <179175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] extra-container: 0.8 -> 0.10
+Date: Sun, 26 Jun 2022 15:17:00 +0000
+Message-ID: <179198.c1166561977@nixpkgs.nixlore.dev>
+In-Reply-To: <179198@nixpkgs.nixlore.dev>
+References: <179198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179175#issuecomment-1166561819
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179198#issuecomment-1166561977
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The best I can tell, the option has been removed because it used bad default: https://github.com/NixOS/nixpkgs/commit/65592837b6e62fb555d6e8c891f347428886c4f2#diff-2cc1ebec924ee6b2fd4ce58e247e7cefd9b2b2fa3d3ded59c4f0c01bdb5cc023L305
+So I guess we want to backport this to 22.05?
