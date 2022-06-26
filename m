@@ -1,173 +1,41 @@
-From: "rrrnld" <rrrnld@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Lua modules are broken
-Date: Sun, 26 Jun 2022 11:36:57 +0000
-Message-ID: <179180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ghc: Work around broken pyopenssl on aarch64-darwin
+Date: Sun, 26 Jun 2022 11:42:20 +0000
+Message-ID: <179181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179180
-X-GitHub-Login: rrrnld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179181
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-i have tried setting up a lua environment and realized that using the built-in luaModules are currently broken. This is a separate issue for tracking the progress of https://github.com/NixOS/nixpkgs/issues/169229#issuecomment-1159545834 .
+###### Description of changes
 
-### Steps To Reproduce
+Avoid https://github.com/NixOS/nixpkgs/issues/175875, build ghc on m1 again.
 
-Create a `flake.nix` with the following contents:
-```
-{
-  description = "A very basic flake";
+###### Things done
 
-  inputs = {
-    nixpkgs.url = github:NixOS/nixpkgs;
-    utils.url = github:numtide/flake-utils;
-  };
-
-  outputs = { self, nixpkgs, utils }: utils.lib.eachDefaultSystem(system:
-  let
-    pkgs = nixpkgs.legacyPackages.${system};
-    lib = pkgs.lib;
-    lua = pkgs.lua5_3.withPackages(ps: with ps; [
-      cjson
-      http
-    ]);
-  in {
-    devShells.default = pkgs.mkShell rec {
-      buildInputs = [
-        lua
-      ];
-    };
-  });
-}
-```
-My `flake.lock` looks like this:
-```
-{
-  "nodes": {
-    "nixpkgs": {
-      "locked": {
-        "lastModified": 1654931879,
-        "narHash": "sha256-OyKm0DPMaHdRcZ8c+jaXmecEeSe3Fd1K+yirg7zDsys=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "c0d782e7b7b81174e056f7dbc991e82314488239",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "root": {
-      "inputs": {
-        "nixpkgs": "nixpkgs",
-        "utils": "utils"
-      }
-    },
-    "utils": {
-      "locked": {
-        "lastModified": 1653893745,
-        "narHash": "sha256-0jntwV3Z8//YwuOjzhV2sgJJPt+HY6KhU7VZUL0fKZQ=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "1ed9fb1935d260de5fe1c2f7ee0ebaae17ed2fa1",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "type": "github"
-      }
-    }
-  },
-  "root": "root",
-  "version": 7
-}
-```
-Try verifying whether the [lua-http](https://daurnimator.github.io/lua-http/0.3/) as well as the [cjson](https://kyne.com.au/~mark/software/lua-cjson-manual.html) would are available in a Lua REPL (example copied from the lua-http docs):
-```
-Lua 5.3.6  Copyright (C) 1994-2020 Lua.org, PUC-Rio
-> local http_request = require "http.request"
-> local headers, stream = assert(http_request.new_from_uri("http://example.com"):go())
-stdin:1: attempt to index a nil value (global 'http_request')
-stack traceback:
-	stdin:1: in main chunk
-	[C]: in ?
-> local body = assert(stream:get_body_as_string())
-stdin:1: attempt to index a nil value (global 'stream')
-stack traceback:
-	stdin:1: in main chunk
-	[C]: in ?
-> if headers:get ":status" ~= "200" then
->>     error(body)
->> end
-stdin:1: attempt to index a nil value (global 'headers')
-stack traceback:
-	stdin:1: in main chunk
-	[C]: in ?
-> print(body)
-nil
-```
-The error raised by cjson is different, and I don't know if it's directly related:
-```
-Lua 5.3.6  Copyright (C) 1994-2020 Lua.org, PUC-Rio
-> local json = require "cjson"
-error loading module 'cjson' from file '/nix/store/f392f68bh95j6mz8hz2lx91jd6sf6cfh-lua-5.3.6-env/lib/lua/5.3/cjson.so':
-	/nix/store/f392f68bh95j6mz8hz2lx91jd6sf6cfh-lua-5.3.6-env/lib/lua/5.3/cjson.so: undefined symbol: lua_objlen
-stack traceback:
-	[C]: in ?
-	[C]: in function 'require'
-	stdin:1: in main chunk
-	[C]: in ?
-```
-This behavior is consistent across different versions of the lua as well as the luajit packages. The modules seem to be installed fine:
-``` bash
-which lua 
-# /nix/store/f392f68bh95j6mz8hz2lx91jd6sf6cfh-lua-5.3.6-env/bin/lua
-fd http /nix/store/f392f68bh95j6mz8hz2lx91jd6sf6cfh-lua-5.3.6-env/
-# /nix/store/f392f68bh95j6mz8hz2lx91jd6sf6cfh-lua-5.3.6-env/http-0.3-0-rocks
-# /nix/store/f392f68bh95j6mz8hz2lx91jd6sf6cfh-lua-5.3.6-env/share/lua/5.3/http
-fd cjson /nix/store/f392f68bh95j6mz8hz2lx91jd6sf6cfh-lua-5.3.6-env/
-# /nix/store/f392f68bh95j6mz8hz2lx91jd6sf6cfh-lua-5.3.6-env/lib/lua/5.3/cjson.so
-# /nix/store/f392f68bh95j6mz8hz2lx91jd6sf6cfh-lua-5.3.6-env/lua-cjson-2.1.0.6-1-rocks
-# /nix/store/f392f68bh95j6mz8hz2lx91jd6sf6cfh-lua-5.3.6-env/share/lua/5.3/cjson
-```
-### Additional context
-
-Related issue: https://github.com/NixOS/nixpkgs/issues/169229
-
-`$LUA_PATH` setup:
-```
-# ------------------------------------------------------------------------------------
-# The C-code for this binary wrapper has been generated using the following command:
-makeCWrapper '/nix/store/lxgpjadlaimcbc4i4sz5806z132dqg8j-lua-5.3.6/bin/lua' \
-    --set-default 'LUA_PATH' ';;' \
-    --suffix 'LUA_PATH' ';' '/nix/store/f392f68bh95j6mz8hz2lx91jd6sf6cfh-lua-5.3.6-env
-/share/lua/5.3/?.lua;/nix/store/f392f68bh95j6mz8hz2lx91jd6sf6cfh-lua-5.3.6-env/share/l
-ua/5.3/?/init.lua' \
-    --set-default 'LUA_CPATH' ';;' \
-    --suffix 'LUA_CPATH' ';' '/nix/store/f392f68bh95j6mz8hz2lx91jd6sf6cfh-lua-5.3.6-en
-v/lib/lua/5.3/?.so'
-# (Use `nix-shell -p makeBinaryWrapper` to get access to makeCWrapper in your shell)
-# ------------------------------------------------------------------------------------
-```
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.43, NixOS, 22.11 (Raccoon), 22.11.20220531.692517b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"nixos-21.05"`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
-```
+- Evaluated on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/179180
+GitHub: https://github.com/NixOS/nixpkgs/pull/179181
+base-commit: f721eb736c3b78a6809c80985955caac228e65b4
