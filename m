@@ -1,15 +1,53 @@
-From: "garritfra" <garritfra@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] Merge pull request #177814 from NixOS/backport-177800-to-release-22.05
-Date: Sun, 26 Jun 2022 18:03:59 +0000
-Message-ID: <179230.patch.e1d121b97d80@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] pantheon.elementary-tasks: 6.2.0 -> 6.3.0
+Date: Sun, 26 Jun 2022 18:04:00 +0000
+Message-ID: <179230.patch.edfe3cca1687@nixpkgs.nixlore.dev>
 In-Reply-To: <179230@nixpkgs.nixlore.dev>
 References: <179230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/e1d121b97d80126f4150476f2551928bfdeaa5d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/edfe3cca168743b76cbc9b10fad8782018211e18
 X-GitHub-Login: garritfra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e1d121b97d80126f4150476f2551928bfdeaa5d3 is a merge and has no patch of its own.]
+(cherry picked from commit afbe75751bcf83917e27474c50b41eaa558f4541)
+---
+ pkgs/desktops/pantheon/apps/elementary-tasks/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix b/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix
+index c101e57e1ace..7efd7e99da28 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix
+@@ -2,8 +2,6 @@
+ , stdenv
+ , fetchFromGitHub
+ , nix-update-script
+-, appstream
+-, desktop-file-utils
+ , meson
+ , ninja
+ , pkg-config
+@@ -25,18 +23,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-tasks";
+-  version = "6.2.0";
++  version = "6.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "tasks";
+     rev = version;
+-    sha256 = "sha256-eHaWXntLkk5G+cR5uFwWsIvbSPsbrvpglYBh91ta/M0=";
++    sha256 = "sha256-kW36bKA0uzW98Xl2bjbTkcfLm4SeQR8VB2FyKOqfPnM=";
+   };
+ 
+   nativeBuildInputs = [
+-    appstream
+-    desktop-file-utils
+     meson
+     ninja
+     pkg-config
