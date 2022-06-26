@@ -1,15 +1,29 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostunnel: 1.6.0 -> 1.6.1
-Date: Sun, 26 Jun 2022 10:26:21 +0000
-Message-ID: <179119.merged.1656239181@nixpkgs.nixlore.dev>
-In-Reply-To: <179119@nixpkgs.nixlore.dev>
-References: <179119@nixpkgs.nixlore.dev>
+Subject: `gitignoreSource` fails with `nix/master` with flakes due to "The path ~/.gitconfig can not be resolved in pure mode"
+Date: Sun, 26 Jun 2022 10:26:57 +0000
+Message-ID: <179172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179119
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179172
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2537a505d45c31fe5d9c27ea9829b6f4c4e6ac5.
+### Describe the bug
+
+When using `gitignoreSource` in a flake with a very recent nix built from `master` it fails with an error:
+
+> error: the path '~/.gitconfig' can not be resolved in pure mode
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix run github:nixos/nix/49c4a37 -- build github:nerdypepper/statix/v0.5.6`
+2. see it fail
+
+### Expected behavior
+
+No failure
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/179172
