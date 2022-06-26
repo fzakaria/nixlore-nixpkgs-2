@@ -1,73 +1,39 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_endeavour:_unstable-2022-06-12_=E2=86=92_42.0?=
-Date: Sun, 26 Jun 2022 03:39:50 +0000
-Message-ID: <179141.patch.c5af063dd264@nixpkgs.nixlore.dev>
-In-Reply-To: <179141@nixpkgs.nixlore.dev>
-References: <179141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jsonnet-bundler: 0.4.0 -> 0.5.1
+Date: Sun, 26 Jun 2022 03:44:50 +0000
+Message-ID: <179142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179141/commits/c5af063dd264296dbb43e83580db503e0e969037
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179142
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/World/Endeavour/-/compare/f50c981b4d6875d5...v42.0
----
- pkgs/applications/misc/endeavour/default.nix | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/endeavour/default.nix b/pkgs/applications/misc/endeavour/default.nix
-index 1643cafabd3e..d2d825f72176 100644
---- a/pkgs/applications/misc/endeavour/default.nix
-+++ b/pkgs/applications/misc/endeavour/default.nix
-@@ -22,19 +22,19 @@
- , librest
- , json-glib
- , itstool
--, unstableGitUpdater
-+, gitUpdater
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "endeavour";
--  version = "unstable-2022-06-12";
-+  version = "42.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "Endeavour";
--    rev = "ad4e15f0b58860caf8c6d497795b83b594a9c3e5";
--    sha256 = "HRufLoZou9ssQ/qoDG8anhOAtl8IYvFpyjq/XJlsotQ=";
-+    rev = "v${version}";
-+    sha256 = "U91WAoyIeQ0WbFbOCrbFJjbWe2eT7b/VL2M1hNXxyzQ=";
-   };
- 
-   patches = [
-@@ -45,6 +45,13 @@ stdenv.mkDerivation rec {
-       extraPrefix = "";
-       name = "gnome-todo_meson-build.patch";
-     })
-+
-+    # build: Fix building with -Werror=format-security
-+    # https://gitlab.gnome.org/World/Endeavour/-/merge_requests/132
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/World/Endeavour/-/commit/3bad03e90fcc28f6e3f87f2c90df5984dbeb0791.patch";
-+      sha256 = "sha256-HRkNfhn+EH0Fc+KBDdX1Q+T9QWSctTOn1cvecP2N0zo=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
-@@ -81,8 +88,9 @@ stdenv.mkDerivation rec {
-   '';
- 
-   passthru = {
--    updateScript = unstableGitUpdater {
--      url = "https://gitlab.gnome.org/World/Endeavour.git";
-+    updateScript = gitUpdater {
-+      inherit pname version;
-+      rev-prefix = "v";
-     };
-   };
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179142
+base-commit: 2a04d4cb5e053569e3b901178bf2c30c0f36e7ca
