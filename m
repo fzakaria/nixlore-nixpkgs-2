@@ -1,25 +1,19 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatty: 0.6.6 -> 0.6.7
-Date: Sun, 26 Jun 2022 23:22:46 +0000
-Message-ID: <179240.r1019490316@nixpkgs.nixlore.dev>
-In-Reply-To: <179240@nixpkgs.nixlore.dev>
-References: <179240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xfconf: init
+Date: Sun, 26 Jun 2022 23:24:28 +0000
+Message-ID: <179220.r1019490275@nixpkgs.nixlore.dev>
+In-Reply-To: <179220@nixpkgs.nixlore.dev>
+References: <179220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179240#pullrequestreview-1019490316
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179220#pullrequestreview-1019490275
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Result of `nixpkgs-review pr 179240` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Just one concern, the rest LGTM
 
-  1 package built:
-
-- chatty
-
-works
-
-Reviewed-by: viraptor <viraptor@users.noreply.github.com>
+Didn't test locally though
