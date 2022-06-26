@@ -1,41 +1,51 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "Bryan A. S" <bryanasdev000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cilium-cli: enable shell completion
-Date: Sun, 26 Jun 2022 00:36:14 +0000
-Message-ID: <179130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cilium-cli: enable shell completion
+Date: Sun, 26 Jun 2022 00:36:15 +0000
+Message-ID: <179130.patch.7a242c5d029f@nixpkgs.nixlore.dev>
+In-Reply-To: <179130@nixpkgs.nixlore.dev>
+References: <179130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179130/commits/7a242c5d029f129b4c1ecff3836d8e382825501d
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- enable shell completion
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179130
-base-commit: 4c6b6482f916088c38a0ca67bf66ff60e06d402b
+ .../networking/cluster/cilium/default.nix             | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/cilium/default.nix b/pkgs/applications/networking/cluster/cilium/default.nix
+index 076b7f2a94c7..74bba4b13c2f 100644
+--- a/pkgs/applications/networking/cluster/cilium/default.nix
++++ b/pkgs/applications/networking/cluster/cilium/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
+ 
+ buildGoModule rec {
+   pname = "cilium-cli";
+@@ -20,7 +20,6 @@ buildGoModule rec {
+     "-X github.com/cilium/cilium-cli/internal/cli/cmd.Version=${version}"
+   ];
+ 
+-
+   # Required to workaround install check error:
+   # 2022/06/25 10:36:22 Unable to start gops: mkdir /homeless-shelter: permission denied
+   HOME = "$TMPDIR";
+@@ -30,6 +29,14 @@ buildGoModule rec {
+     $out/bin/cilium version | grep ${version} > /dev/null
+   '';
+ 
++  nativeBuildInputs = [ installShellFiles ];
++  postInstall = ''
++    installShellCompletion --cmd cilium \
++      --bash <($out/bin/cilium completion bash) \
++      --fish <($out/bin/cilium completion fish) \
++      --zsh <($out/bin/cilium completion zsh)
++  '';
++
+   meta = with lib; {
+     description = "CLI to install, manage & troubleshoot Kubernetes clusters running Cilium";
+     license = licenses.asl20;
