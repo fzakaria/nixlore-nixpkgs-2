@@ -1,35 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: fix build for cross-ghc (target aarch64-android) for 8.10.7
-Date: Sun, 26 Jun 2022 17:51:08 +0000
-Message-ID: <179006.c1166600186@nixpkgs.nixlore.dev>
-In-Reply-To: <179006@nixpkgs.nixlore.dev>
-References: <179006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nrf-command-line-tools: init at 10.16.0 , segger-jlink: init at 7.66
+Date: Sun, 26 Jun 2022 17:55:40 +0000
+Message-ID: <178667.rc906852257@nixpkgs.nixlore.dev>
+In-Reply-To: <178667.patch.2c7830806174@nixpkgs.nixlore.dev>
+References: <178667@nixpkgs.nixlore.dev> <178667.patch.2c7830806174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179006#issuecomment-1166600186
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178667#discussion_r906852257
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The correct fix is to make the `pkgsCross.aarch64-android-prebuilt.stdenv.cc.bintools.bintools` have the proper `passthru` attributes:
+> diff --git a/pkgs/development/tools/misc/nrf-command-line-tools/default.nix b/pkgs/development/tools/misc/nrf-command-line-tools/default.nix
+> @@ -0,0 +1,71 @@
+> +{ lib
+> +, stdenv
+> +, fetchurl
+> +, autoPatchelfHook
+> +, system
+> +, udev
+> +, libusb
 
-```diff
-diff --git a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
-index 04dfbcbedf0..736e088454e 100644
---- a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
-+++ b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
-@@ -56,9 +56,12 @@ rec {
-   binaries = runCommand "ndk-toolchain-binutils" {
-     pname = "ndk-toolchain-binutils";
-     inherit (androidndk) version;
--    isClang = true; # clang based cc, but bintools ld
-     nativeBuildInputs = [ makeWrapper ];
-     propagatedBuildInputs = [ androidndk ];
-+    passthru = {
-+      targetPrefix = prefix;
-+      isClang = true; # clang based cc, but bintools ld
-+    };
-   } ''
-     mkdir -p $out/bin
+```suggestion
+, libusb1
 ```
