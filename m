@@ -1,13 +1,13 @@
-From: "wyndon" <wyndon@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lokinet: init at 0.9.9
-Date: Sun, 26 Jun 2022 14:00:11 +0000
-Message-ID: <175335.rc906823126@nixpkgs.nixlore.dev>
+Date: Sun, 26 Jun 2022 20:22:22 +0000
+Message-ID: <175335.rc906866720@nixpkgs.nixlore.dev>
 In-Reply-To: <175335.rc906807045@nixpkgs.nixlore.dev>
 References: <175335@nixpkgs.nixlore.dev> <175335.rc906807045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175335#discussion_r906823126
-X-GitHub-Login: wyndon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175335#discussion_r906866720
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +
 > +              keyfile = mkOption {
 
-Eventually, what I can do is :
-  - change the option's type to str (since the path will always be in dataDir anyway)
-  - append dataDir to the value supplied by the user (with something like `crudini`) in `preStart`
+> (it should be fine being read only as long as it has a valid private key in it)
+
+If it is a **private** key then `DynamicUser` shouldn't (directly) have access to it because that means world readable - hence `LoadCredential`.
+
+> change the option's type to str (since the path will always be in dataDir anyway)
+
+When you say `dataDir` you mean the hard coded string `/var/lib/loki`, right? Remember, with `DynamicUser` you can't arbitrarily choose any directory you want. You need to remove the `dataDir` option. Just checking :+1:
