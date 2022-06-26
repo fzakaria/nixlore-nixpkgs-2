@@ -1,15 +1,39 @@
-From: "garritfra" <garritfra@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] Merge pull request #177464 from NixOS/backport-177442-to-release-22.05
-Date: Sun, 26 Jun 2022 18:03:07 +0000
-Message-ID: <179230.patch.a119e218ad27@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] apache-jena: 4.4.0 -> 4.5.0
+Date: Sun, 26 Jun 2022 18:03:08 +0000
+Message-ID: <179230.patch.2524e4f964cc@nixpkgs.nixlore.dev>
 In-Reply-To: <179230@nixpkgs.nixlore.dev>
 References: <179230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/a119e218ad27bea32057a3463e3694a61c9e3802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/2524e4f964cc1fc9b3cc8a5f5fc0577e045eb2de
 X-GitHub-Login: garritfra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a119e218ad27bea32057a3463e3694a61c9e3802 is a merge and has no patch of its own.]
+Fixes CVE-2022-28890.
+https://www.mail-archive.com/users@jena.apache.org/msg19632.html
+
+(cherry picked from commit 1d903862719750fec47cf7bcd2b2f16bf38b5316)
+---
+ pkgs/servers/nosql/apache-jena/binary.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nosql/apache-jena/binary.nix b/pkgs/servers/nosql/apache-jena/binary.nix
+index 983ff0e8be7d..0c7e2e76b963 100644
+--- a/pkgs/servers/nosql/apache-jena/binary.nix
++++ b/pkgs/servers/nosql/apache-jena/binary.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "apache-jena";
+-  version = "4.4.0";
++  version = "4.5.0";
+   src = fetchurl {
+     url = "https://dlcdn.apache.org/jena/binaries/apache-jena-${version}.tar.gz";
+-    sha256 = "sha256-/+F7wKklFiJ3dTHd650IBSnAYOAx/ZLbk9ofoZF9E8k=";
++    sha256 = "sha256-/KHjhMNnqac2HG/yvHJa0MwdReX6XuexojaMgRFdaWo=";
+   };
+   buildInputs = [
+     makeWrapper
