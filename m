@@ -1,12 +1,12 @@
 From: "Daniel Firth" <dan.firth@homotopic.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] haxePackages.hlsdl: init at 1.10.0
-Date: Sun, 26 Jun 2022 13:37:58 +0000
-Message-ID: <179191.patch.b1987d775203@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] haxePackages.heaps: init at 1.9.1
+Date: Sun, 26 Jun 2022 13:37:59 +0000
+Message-ID: <179191.patch.411074a6ef78@nixpkgs.nixlore.dev>
 In-Reply-To: <179191@nixpkgs.nixlore.dev>
 References: <179191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179191/commits/b1987d775203691b820f8c4bc793fb6dc0111f24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179191/commits/411074a6ef78e464609f0fcd591a15aa972711a1
 X-GitHub-Login: locallycompact
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/top-level/haxe-packages.nix b/pkgs/top-level/haxe-packages.nix
-index 1f102a470fd3..24ecc6362a39 100644
+index 24ecc6362a39..bda390e255d8 100644
 --- a/pkgs/top-level/haxe-packages.nix
 +++ b/pkgs/top-level/haxe-packages.nix
-@@ -73,6 +73,13 @@ let
-       meta.description = "OpenAL support for Haxe/HL";
+@@ -66,6 +66,13 @@ let
+       meta.description = "A Haxe Library for supporting different file formats";
      };
  
-+    hlsdl = buildHaxeLib {
-+      libname = "hlsdl";
-+      version = "1.10.0";
-+      sha256 = "sha256-kmC2EMDy1mv0jFjwDj+m0CUvKal3V7uIGnMxJBRYGms=";
-+      meta.description = "SDL/GL support for Haxe/HL";
++    heaps = buildHaxeLib {
++      libname = "heaps";
++      version = "1.9.1";
++      sha256 = "sha256-i5EIKnph80eEEHvGXDXhIL4t4+RW7OcUV5zb2f3ItlI=";
++      meta.description = "The GPU Game Framework";
 +    };
 +
-     hxcpp = buildHaxeLib rec {
-       libname = "hxcpp";
-       version = "4.1.15";
+     hlopenal = buildHaxeLib {
+       libname = "hlopenal";
+       version = "1.5.0";
