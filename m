@@ -1,19 +1,15 @@
-From: "dbarrosop" <dbarrosop@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: urllib3 broken in darwin-aarch64
-Date: Sun, 26 Jun 2022 06:48:38 +0000
-Message-ID: <178954.c1166432016@nixpkgs.nixlore.dev>
-In-Reply-To: <178954@nixpkgs.nixlore.dev>
-References: <178954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: 3.7.3 -> 3.7.6
+Date: Sun, 26 Jun 2022 06:56:56 +0000
+Message-ID: <178687.c1166433163@nixpkgs.nixlore.dev>
+In-Reply-To: <178687@nixpkgs.nixlore.dev>
+References: <178687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178954#issuecomment-1166432016
-X-GitHub-Login: dbarrosop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178687#issuecomment-1166433163
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I opened the following PR to address this issue:
-
-https://github.com/NixOS/nixpkgs/pull/179159
-
-Thanks!
+Darwin fixed in https://github.com/NixOS/nixpkgs/pull/179078
