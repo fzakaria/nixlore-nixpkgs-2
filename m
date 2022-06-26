@@ -1,47 +1,37 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] grafana: 8.5.5 -> 8.5.6
-Date: Sun, 26 Jun 2022 18:04:16 +0000
-Message-ID: <179230.patch.be6bb5e5d372@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] pdns-recursor: 4.6.2 -> 4.7.0
+Date: Sun, 26 Jun 2022 18:04:17 +0000
+Message-ID: <179230.patch.9fb4d4874b32@nixpkgs.nixlore.dev>
 In-Reply-To: <179230@nixpkgs.nixlore.dev>
 References: <179230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/be6bb5e5d37259963f7f07005df18b079bd210e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/9fb4d4874b32f580b1e76593b53a14fe0575cd41
 X-GitHub-Login: garritfra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/grafana/grafana/releases/tag/v8.5.6
+(cherry picked from commit b0b2bad54154436d67d1ad909b9bbc10e78e8dc0)
 ---
- pkgs/servers/monitoring/grafana/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/dns/pdns-recursor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 1f3989ada498..6db73cc347b0 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
+index d244b2920ba8..fedec6213f04 100644
+--- a/pkgs/servers/dns/pdns-recursor/default.nix
++++ b/pkgs/servers/dns/pdns-recursor/default.nix
+@@ -5,11 +5,11 @@
  
- buildGoModule rec {
-   pname = "grafana";
--  version = "8.5.5";
-+  version = "8.5.6";
+ stdenv.mkDerivation rec {
+   pname = "pdns-recursor";
+-  version = "4.6.2";
++  version = "4.7.0";
  
-   excludedPackages = [ "alert_webhook_listener" "clean-swagger" "release_publisher" "slow_proxy" "slow_proxy_mac" "macaron" ];
- 
-@@ -10,12 +10,12 @@ buildGoModule rec {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "sha256-ixqvBwwnkdEb3dFFw+I3XUksf2uMezbwcyyhmLTqh2M=";
-+    sha256 = "sha256-9yqckm8JkuW9BSFtjL6mxNEuPRNO8eZzjXCzoyfeeKo=";
+   src = fetchurl {
+     url = "https://downloads.powerdns.com/releases/pdns-recursor-${version}.tar.bz2";
+-    sha256 = "sha256-2mSYUHOf3XuvLfZFrMl3UszTkJc7VrjiUXHqew0lrSA=";
++    sha256 = "1329ycxavhkx963q0c6rqyzlg0689v5rrmjlydiw6px324djm1z4";
    };
  
-   srcStatic = fetchurl {
-     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
--    sha256 = "0mqzrzi21qi3m4wm7q18i3n7cg8nwzlc3nw1axgmp7vs1bh5vs0l";
-+    sha256 = "0y0rs0g9fwlscmbvbbjaq04009lyks0kn7g5w1y3r2zwhqhmm88m";
-   };
- 
-   vendorSha256 = "sha256-ZL+A6Sz0uHg7ZzYHmA4EU5ZxfRXBLyKglk135iQT600=";
+   nativeBuildInputs = [ pkg-config ];
