@@ -1,15 +1,69 @@
-From: "garritfra" <garritfra@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] Merge pull request #176777 from DarkOnion0/drawio-backport-22.05
-Date: Sun, 26 Jun 2022 18:03:23 +0000
-Message-ID: <179230.patch.5aca9964ecbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] matcha-gtk-theme: reformat nix expression
+Date: Sun, 26 Jun 2022 18:03:24 +0000
+Message-ID: <179230.patch.95264632ae8e@nixpkgs.nixlore.dev>
 In-Reply-To: <179230@nixpkgs.nixlore.dev>
 References: <179230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/5aca9964ecbc7be5b6cd68628cc5c8e5f5c2e83f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/95264632ae8e3f5dac6ef101386f9de618413db5
 X-GitHub-Login: garritfra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5aca9964ecbc7be5b6cd68628cc5c8e5f5c2e83f is a merge and has no patch of its own.]
+(cherry picked from commit f88c65a5db54b9553cb6c3452093d1d194da06ea)
+---
+ pkgs/data/themes/matcha/default.nix | 24 +++++++++++++++++++-----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/data/themes/matcha/default.nix b/pkgs/data/themes/matcha/default.nix
+index 4d59a03313a4..20d5a3db8719 100644
+--- a/pkgs/data/themes/matcha/default.nix
++++ b/pkgs/data/themes/matcha/default.nix
+@@ -1,4 +1,10 @@
+-{ lib, stdenv, fetchFromGitHub, gdk-pixbuf, librsvg, gtk-engine-murrine }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, gdk-pixbuf
++, gtk-engine-murrine
++, librsvg
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "matcha-gtk-theme";
+@@ -11,13 +17,21 @@ stdenv.mkDerivation rec {
+     sha256 = "1wgq1aypm4cjv7yavlfmqcwahlddvh2gbg2f5ca0djgnpy9vha1g";
+   };
+ 
+-  buildInputs = [ gdk-pixbuf librsvg ];
++  buildInputs = [
++    gdk-pixbuf
++    librsvg
++  ];
+ 
+-  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
++  propagatedUserEnvPkgs = [
++    gtk-engine-murrine
++  ];
++
++  postPatch = ''
++    patchShebangs .
++  '';
+ 
+   installPhase = ''
+     runHook preInstall
+-    patchShebangs .
+     mkdir -p $out/share/themes
+     name= ./install.sh -d $out/share/themes
+     install -D -t $out/share/gtksourceview-3.0/styles src/extra/gedit/matcha.xml
+@@ -27,7 +41,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "A stylish flat design theme for GTK based desktop environments";
++    description = "A stylish flat Design theme for GTK based desktop environments";
+     homepage = "https://vinceliuice.github.io/theme-matcha";
+     license = licenses.gpl3Only;
+     platforms = platforms.unix;
