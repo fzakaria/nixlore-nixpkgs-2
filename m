@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldtk: init at 1.1.3
-Date: Sun, 26 Jun 2022 15:53:04 +0000
-Message-ID: <178896.merged.1656258784@nixpkgs.nixlore.dev>
-In-Reply-To: <178896@nixpkgs.nixlore.dev>
-References: <178896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepassxc: Avoid absolute path to fix autostart
+Date: Sun, 26 Jun 2022 15:53:14 +0000
+Message-ID: <178880.rc906838352@nixpkgs.nixlore.dev>
+In-Reply-To: <178880.rc906712523@nixpkgs.nixlore.dev>
+References: <178880@nixpkgs.nixlore.dev> <178880.rc906712523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178896
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178880#discussion_r906838352
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 148a3d98c4d05c5a6d348446b82725f2075c0722.
+> diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
+> @@ -57,6 +58,11 @@ stdenv.mkDerivation rec {
+>    NIX_LDFLAGS = optionalString stdenv.isDarwin "-rpath ${libargon2}/lib";
+>  
+>    patches = [
+> +    (fetchpatch {
+> +      # autostart: Linux: Exec= filename not absolute path
+> +      url = "https://github.com/keepassxreboot/keepassxc/pull/8191.patch";
+
+> I like the pull/.../commit/... link. thanks.
+
+Yes, that's a good solution.
