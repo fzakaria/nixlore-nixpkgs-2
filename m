@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "RudraveerMandal" <RudraveerMandal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] extra-container: 0.8 -> 0.10
-Date: Sun, 26 Jun 2022 15:18:17 +0000
-Message-ID: <179198.c1166562310@nixpkgs.nixlore.dev>
-In-Reply-To: <179198@nixpkgs.nixlore.dev>
-References: <179198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Tried to fix hspec dependency hell
+Date: Sun, 26 Jun 2022 15:21:59 +0000
+Message-ID: <179164.c1166563173@nixpkgs.nixlore.dev>
+In-Reply-To: <179164@nixpkgs.nixlore.dev>
+References: <179164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179198#issuecomment-1166562310
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179164#issuecomment-1166563173
+X-GitHub-Login: RudraveerMandal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we can add a label to automate this! :)
+Alright I will try to fix haddock-api and hspec later
