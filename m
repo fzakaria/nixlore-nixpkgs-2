@@ -1,15 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] curl: run tests in passthru
-Date: Sun, 26 Jun 2022 17:45:15 +0000
-Message-ID: <178869.c1166599020@nixpkgs.nixlore.dev>
-In-Reply-To: <178869@nixpkgs.nixlore.dev>
-References: <178869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: fix build for cross-ghc (target aarch64-android) for 8.10.7
+Date: Sun, 26 Jun 2022 17:51:08 +0000
+Message-ID: <179006.c1166600186@nixpkgs.nixlore.dev>
+In-Reply-To: <179006@nixpkgs.nixlore.dev>
+References: <179006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178869#issuecomment-1166599020
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179006#issuecomment-1166600186
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofborg is failing for some reason but I cannot look it up because the log is not loading.
+The correct fix is to make the `pkgsCross.aarch64-android-prebuilt.stdenv.cc.bintools.bintools` have the proper `passthru` attributes:
+
+```diff
+diff --git a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
+index 04dfbcbedf0..736e088454e 100644
+--- a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
++++ b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
+@@ -56,9 +56,12 @@ rec {
+   binaries = runCommand "ndk-toolchain-binutils" {
+     pname = "ndk-toolchain-binutils";
+     inherit (androidndk) version;
+-    isClang = true; # clang based cc, but bintools ld
+     nativeBuildInputs = [ makeWrapper ];
+     propagatedBuildInputs = [ androidndk ];
++    passthru = {
++      targetPrefix = prefix;
++      isClang = true; # clang based cc, but bintools ld
++    };
+   } ''
+     mkdir -p $out/bin
+```
