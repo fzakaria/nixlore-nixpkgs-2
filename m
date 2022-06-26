@@ -1,51 +1,70 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/caddy: improve security about acme certs
-Date: Sun, 26 Jun 2022 06:01:58 +0000
-Message-ID: <179155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/caddy: improve security about acme certs
+Date: Sun, 26 Jun 2022 06:01:59 +0000
+Message-ID: <179155.patch.f7baa65db75b@nixpkgs.nixlore.dev>
+In-Reply-To: <179155@nixpkgs.nixlore.dev>
+References: <179155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179155/commits/f7baa65db75b32db49894296646a1b9b74115482
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Before this patch, the caddy process has acme in its supplementary
+group because of the SupplementaryGroups in its service config, which
+may give it more permission than needed, is inconsistent with the
+documentation of services.caddy.virtualHosts.<name>.useACMEHost and is
+redundant since we have mkCertOwnershipAssertion in assertions.
 
-Before this patch, the caddy user will be added to the acme group if
-acme is used, which may give caddy more permission than needed and is
-inconsistent with the documentation.
-
-This patch improves this to only give caddy the needed permission by
-suggesting setting the group of needed certs to caddy, which is what
-other web servers, e.g. nginx, do.
-
-It also suggests the old way in case needed.
-
-@m1cr0man @aanderse
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This patch fixes these problems by defaulting the group of needed
+certs to caddy, which is what other web servers like nginx do and
+deleting SupplementaryGroups config.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179155
-base-commit: 2e8ca091a61506205a54e00292932b68782c83e5
+ nixos/modules/services/web-servers/caddy/default.nix      | 8 +++++---
+ .../modules/services/web-servers/caddy/vhost-options.nix  | 4 +---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
+index 2b8c6f2e308b..bcf90e30fe88 100644
+--- a/nixos/modules/services/web-servers/caddy/default.nix
++++ b/nixos/modules/services/web-servers/caddy/default.nix
+@@ -308,7 +308,6 @@ in
+         StateDirectory = mkIf (cfg.dataDir == "/var/lib/caddy") [ "caddy" ];
+         LogsDirectory = mkIf (cfg.logDir == "/var/log/caddy") [ "caddy" ];
+         Restart = "on-abnormal";
+-        SupplementaryGroups = mkIf (length acmeVHosts != 0) [ "acme" ];
+ 
+         # TODO: attempt to upstream these options
+         NoNewPrivileges = true;
+@@ -331,9 +330,12 @@ in
+ 
+     security.acme.certs =
+       let
+-        reloads = map (useACMEHost: nameValuePair useACMEHost { reloadServices = [ "caddy.service" ]; }) acmeHosts;
++        certCfg = map (useACMEHost: nameValuePair useACMEHost {
++          group = mkDefault cfg.group;
++          reloadServices = [ "caddy.service" ];
++        }) acmeHosts;
+       in
+-        listToAttrs reloads;
++        listToAttrs certCfg;
+ 
+   };
+ }
+diff --git a/nixos/modules/services/web-servers/caddy/vhost-options.nix b/nixos/modules/services/web-servers/caddy/vhost-options.nix
+index f240ec605c29..668f17ea3403 100644
+--- a/nixos/modules/services/web-servers/caddy/vhost-options.nix
++++ b/nixos/modules/services/web-servers/caddy/vhost-options.nix
+@@ -40,9 +40,7 @@ in
+ 
+         <emphasis>Note that this option does not create any certificates, nor
+         does it add subdomains to existing ones – you will need to create them
+-        manually using <xref linkend="opt-security.acme.certs"/>. Additionally,
+-        you should probably add the <literal>caddy</literal> user to the
+-        <literal>acme</literal> group to grant access to the certificates.</emphasis>
++        manually using <xref linkend="opt-security.acme.certs"/>.</emphasis>
+       '';
+     };
+ 
