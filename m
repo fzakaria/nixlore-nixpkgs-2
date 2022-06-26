@@ -1,44 +1,49 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] rnix-lsp: 0.2.4 -> 0.2.5
-Date: Sun, 26 Jun 2022 18:03:20 +0000
-Message-ID: <179230.patch.d7b4ced4b65c@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] submitting-changes.chapter.md: explain that purple arrows are manual
+Date: Sun, 26 Jun 2022 18:03:21 +0000
+Message-ID: <179230.patch.463675efd78b@nixpkgs.nixlore.dev>
 In-Reply-To: <179230@nixpkgs.nixlore.dev>
 References: <179230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/d7b4ced4b65cb686c5b93680adbb4bed9b8ea547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/463675efd78bf9cc03ab1bf7b1f56dfa687f6e40
 X-GitHub-Login: garritfra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/nix-community/rnix-lsp/blob/v0.2.5/CHANGELOG.md#v025---2022-06-14
-(cherry picked from commit 6813740dc74cdc8bdf0d819d4df794428bf9c239)
----
- pkgs/development/tools/rnix-lsp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The documentation for this diagram explains that the blue arrows are
+automatic processes which happen every six hours.  There is no
+explanation about how the purple arrows happen or how often.
 
-diff --git a/pkgs/development/tools/rnix-lsp/default.nix b/pkgs/development/tools/rnix-lsp/default.nix
-index ccc8e88dec8b..a587f87b3da7 100644
---- a/pkgs/development/tools/rnix-lsp/default.nix
-+++ b/pkgs/development/tools/rnix-lsp/default.nix
-@@ -2,16 +2,16 @@
+As a new contributor to nixpkgs, I incorrectly assumed that the purple
+arrows were also automatic processes (they aren't), which left me sort
+of confused about what the whole scheme was accomplishing.
+
+Recently I went through the github history to see how often these
+events happen, and realized that the purple arrows are (a) triggered
+manually by a nixpkgs project member and (b) happen much, much, much
+less frequently than every six hours.
+
+Now everything makes a lot more sense.  I suggest the wording change
+in this commit, or something similar, to save future contributors the
+same confusion that I experienced.
+
+(cherry picked from commit 94c0e08808ce3529e4ace6584626d94ca07f21ee)
+---
+ doc/contributing/submitting-changes.chapter.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
+index 6f87e015b9cf..f3c6d172ae34 100644
+--- a/doc/contributing/submitting-changes.chapter.md
++++ b/doc/contributing/submitting-changes.chapter.md
+@@ -227,7 +227,7 @@ digraph {
+ }
+ ```
  
- rustPlatform.buildRustPackage rec {
-   pname = "rnix-lsp";
--  version = "0.2.4";
-+  version = "0.2.5";
+-[This GitHub Action](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/periodic-merge-6h.yml) brings changes from `master` to `staging-next` and from `staging-next` to `staging` every 6 hours.
++[This GitHub Action](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/periodic-merge-6h.yml) brings changes from `master` to `staging-next` and from `staging-next` to `staging` every 6 hours; these are the blue arrows in the diagram above.  The purple arrows in the diagram above are done manually and much less frequently.  You can get an idea of how often these merges occur by looking at the `git-log` for `master` and searching for `from NixOS/staging-next` (for the upper purple arrow) or `staging-next into staging` (for the lower arrow).
  
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "rnix-lsp";
-     rev = "v${version}";
--    sha256 = "sha256-MfD07ugYYbcRaNoLxOcH9+SPbRewNxbHJA5blCSb4EM=";
-+    sha256 = "sha256-WXpj2fgduYlF4t0QEvdfV1Eft8/nFXWF2zyEBKMUEIk=";
-   };
  
--  cargoSha256 = "sha256-23TJrJyfCuoOOOjZeWQnF/Ac0Xv2k6tZduuzapKvsgg=";
-+  cargoSha256 = "sha256-LfbmOhZJVthsLm8lnzHvEt7Vy27y4w4wpPfrf/s3s84=";
- 
-   checkInputs = lib.optional (!stdenv.isDarwin) nix;
- 
+ ### Master branch {#submitting-changes-master-branch}
