@@ -1,24 +1,17 @@
-From: "gravndal" <gravndal@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/i18n: don't build all supportedLocales by default
-Date: Sun, 26 Jun 2022 13:56:55 +0000
-Message-ID: <177318.c1166541099@nixpkgs.nixlore.dev>
-In-Reply-To: <177318@nixpkgs.nixlore.dev>
-References: <177318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etebase-server: 0.8.3 -> 0.9.1
+Date: Sun, 26 Jun 2022 14:01:05 +0000
+Message-ID: <177545.c1166542201@nixpkgs.nixlore.dev>
+In-Reply-To: <177545@nixpkgs.nixlore.dev>
+References: <177545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177318#issuecomment-1166541099
-X-GitHub-Login: gravndal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177545#issuecomment-1166542201
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't this have been announced here: https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574?
-
-Either way, wouldn't it make more sense to default to something like:
-```
-    supportedLocales = with config.i18n; lib.unique (
-      (lib.mapAttrsToList (n: v: v + "/UTF-8")
-        (lib.filterAttrs (n: v: n != "LANGUAGE") extraLocaleSettings)
-      ) ++ [ (defaultLocale + "/UTF-8") ]
-    );
-```
+@SuperSandro2000, well, one could save on the `pythonPackages.ldap` dependency.
+It's also an optional dependency in the AUR package:
+https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=etebase-server#n29
