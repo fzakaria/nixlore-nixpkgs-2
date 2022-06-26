@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infra-arcana: init at 21.0.1
-Date: Sun, 26 Jun 2022 18:07:24 +0000
-Message-ID: <178069.merged.1656266844@nixpkgs.nixlore.dev>
-In-Reply-To: <178069@nixpkgs.nixlore.dev>
-References: <178069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] formula: update, add update script and unbreak darwin
+Date: Sun, 26 Jun 2022 19:10:27 +0000
+Message-ID: <178481.r1019468942@nixpkgs.nixlore.dev>
+In-Reply-To: <178481@nixpkgs.nixlore.dev>
+References: <178481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178069
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178481#pullrequestreview-1019468942
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09b3a4e4cbf7e5fec78c57be2011eb933ec68dc9.
+Approved.
+
+LGTM, thanks :)
+
+Result of `nixpkgs-review pr 178481` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- formula
+
+Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
