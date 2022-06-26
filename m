@@ -1,39 +1,42 @@
 From: "Garrit Franke" <32395585+garritfra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qbe: unstable-2022-04-11 -> 1.0
-Date: Sun, 26 Jun 2022 18:09:48 +0000
-Message-ID: <179231.patch.ef495cf0c7eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qbe: remove unstable artifacts
+Date: Sun, 26 Jun 2022 18:09:49 +0000
+Message-ID: <179231.patch.886c3e2ba03d@nixpkgs.nixlore.dev>
 In-Reply-To: <179231@nixpkgs.nixlore.dev>
 References: <179231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179231/commits/ef495cf0c7eb44bae8c38fa67257e6d8b3edc6c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179231/commits/886c3e2ba03daf2398b103535eee518dfe2fa8b3
 X-GitHub-Login: garritfra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/qbe/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/development/compilers/qbe/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/compilers/qbe/default.nix b/pkgs/development/compilers/qbe/default.nix
-index 2615a9406685..a67dec59a2bc 100644
+index a67dec59a2bc..56b2f64de678 100644
 --- a/pkgs/development/compilers/qbe/default.nix
 +++ b/pkgs/development/compilers/qbe/default.nix
-@@ -6,12 +6,11 @@
+@@ -1,6 +1,5 @@
+ { lib, stdenv
+-, fetchgit
+-, unstableGitUpdater
++, fetchurl
+ , callPackage
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "qbe";
--  version = "unstable-2022-04-11";
-+  version = "1.0";
+@@ -17,10 +16,7 @@ stdenv.mkDerivation rec {
  
--  src = fetchgit {
--    url = "git://c9x.me/qbe.git";
--    rev = "2caa26e388b1c904d2f12fb09f84df7e761d8331";
--    sha256 = "sha256-TNKHKX/PbrNIQJ+Q50KemfcigEBKe7gmJzTjB6ofYL8=";
-+  src = fetchurl {
-+    url = "https://c9x.me/compile/release/qbe-${version}.tar.xz";
-+    sha256 = "257ef3727c462795f8e599771f18272b772beb854aacab97e0fda70c13745e0c";
-   };
+   doCheck = true;
  
-   makeFlags = [ "PREFIX=$(out)" ];
+-  passthru = {
+-    tests.can-run-hello-world = callPackage ./test-can-run-hello-world.nix {};
+-    updateScript = unstableGitUpdater { };
+-  };
++  passthru.tests.can-run-hello-world = callPackage ./test-can-run-hello-world.nix {};
+ 
+   meta = with lib; {
+     homepage = "https://c9x.me/compile/";
