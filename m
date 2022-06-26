@@ -1,15 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/36] Merge staging-next-22.05 into staging-22.05
-Date: Sun, 26 Jun 2022 20:52:29 +0000
-Message-ID: <179251.patch.00fdf0263f65@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/36] openssl_1_1: 1.1.1o -> 1.1.1p
+Date: Sun, 26 Jun 2022 20:52:30 +0000
+Message-ID: <179251.patch.591e1fd4466c@nixpkgs.nixlore.dev>
 In-Reply-To: <179251@nixpkgs.nixlore.dev>
 References: <179251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179251/commits/00fdf0263f6540544694831b540216278881b974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179251/commits/591e1fd4466c049dd0828144b610c640d5048567
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 00fdf0263f6540544694831b540216278881b974 is a merge and has no patch of its own.]
+Fixes additional sanitization issues in the c_rehash script.
+
+https://mta.openssl.org/pipermail/openssl-announce/2022-June/000226.html
+
+Fixes: CVE-2022-2068
+(cherry picked from commit 0c213829222e20c83eb2044c36ff205854a583b9)
+---
+ pkgs/development/libraries/openssl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index a0506dda1f69..a14615b878bf 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -186,8 +186,8 @@ in {
+ 
+ 
+   openssl_1_1 = common rec {
+-    version = "1.1.1o";
+-    sha256 = "sha256-k4SisFcN2ANYhBRkZ3EV33he25QccSEfdQdtcv5rQ48=";
++    version = "1.1.1p";
++    sha256 = "sha256-v2G2Kqpmx8djmUKpTeTJroKAwI8X1OrC5EZE2fyKzm8=";
+     patches = [
+       ./1.1/nix-ssl-cert-file.patch
+ 
