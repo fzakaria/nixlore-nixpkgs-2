@@ -1,32 +1,50 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] nixosTests.virtualbox: fix for blocking stdout
-Date: Sun, 26 Jun 2022 18:38:28 +0000
-Message-ID: <179235.patch.34ec11729e4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] nixosTests.virtualbox.net-hostonlyif: use dhcpcd
+Date: Sun, 26 Jun 2022 18:38:29 +0000
+Message-ID: <179235.patch.253fa03ea935@nixpkgs.nixlore.dev>
 In-Reply-To: <179235@nixpkgs.nixlore.dev>
 References: <179235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179235/commits/34ec11729e4a5a415c10785b79ed1a651a710857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179235/commits/253fa03ea93550f2c8659cdfcd436e089d8fd78b
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: 1640359f333 ("nixos/test-runner: Fix execute() flakiness")
+dhclient is no longer built by default in the dhcp package, so this
+test has been broken since that change was made.  To fix, switch to
+dhcpcd.  dhcpcd insists on writing into /var/run, so we need to ensure
+that exists.
+
+Fixes: a2c379d4b6d ("dhcp: make client and relay component optional")
 ---
- nixos/tests/virtualbox.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/virtualbox.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
 diff --git a/nixos/tests/virtualbox.nix b/nixos/tests/virtualbox.nix
-index ad8819562a2f..1fd2f23b3691 100644
+index 1fd2f23b3691..08a26a2f0d3d 100644
 --- a/nixos/tests/virtualbox.nix
 +++ b/nixos/tests/virtualbox.nix
-@@ -459,7 +459,7 @@ in mapAttrs (mkVBoxTest false vboxVMs) {
+@@ -17,7 +17,8 @@ let
+       #!${pkgs.runtimeShell} -xe
+       export PATH="${lib.makeBinPath [ pkgs.coreutils pkgs.util-linux ]}"
  
-   headless = ''
-     create_vm_headless()
--    machine.succeed(ru("VBoxHeadless --startvm headless & disown %1"))
-+    machine.succeed(ru("VBoxHeadless --startvm headless >&2 & disown %1"))
-     wait_for_startup_headless()
-     wait_for_vm_boot_headless()
-     shutdown_vm_headless()
+-      mkdir -p /run/dbus
++      mkdir -p /run/dbus /var
++      ln -s /run /var
+       cat > /etc/passwd <<EOF
+       root:x:0:0::/root:/bin/false
+       messagebus:x:1:1::/run/dbus:/bin/false
+@@ -309,10 +310,7 @@ let
+   ];
+ 
+   dhcpScript = pkgs: ''
+-    ${pkgs.dhcp}/bin/dhclient \
+-      -lf /run/dhcp.leases \
+-      -pf /run/dhclient.pid \
+-      -v eth0 eth1
++    ${pkgs.dhcpcd}/bin/dhcpcd eth0 eth1
+ 
+     otherIP="$(${pkgs.netcat}/bin/nc -l 1234 || :)"
+     ${pkgs.iputils}/bin/ping -I eth1 -c1 "$otherIP"
