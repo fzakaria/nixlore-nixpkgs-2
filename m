@@ -1,40 +1,55 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "wyndon" <wyndon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_ocamlPackages.io-page:_2.4.0_=E2=86=92_3.0.0?=
-Date: Sun, 26 Jun 2022 19:26:23 +0000
-Message-ID: <179241.patch.0f091d012f34@nixpkgs.nixlore.dev>
-In-Reply-To: <179241@nixpkgs.nixlore.dev>
-References: <179241@nixpkgs.nixlore.dev>
+Subject: Rustc broken on musl
+Date: Sun, 26 Jun 2022 19:27:44 +0000
+Message-ID: <179242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179241/commits/0f091d012f34985298c63351f520043842087cda
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179242
+X-GitHub-Login: wyndon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/io-page/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Describe the bug
+Rustc doesn't build on musl
 
-diff --git a/pkgs/development/ocaml-modules/io-page/default.nix b/pkgs/development/ocaml-modules/io-page/default.nix
-index 97c941c89183..eeb92c3eb28e 100644
---- a/pkgs/development/ocaml-modules/io-page/default.nix
-+++ b/pkgs/development/ocaml-modules/io-page/default.nix
-@@ -2,13 +2,13 @@
- 
- buildDunePackage rec {
-   pname = "io-page";
--  version = "2.4.0";
-+  version = "3.0.0";
- 
--  minimalOCamlVersion = "4.02.3";
-+  minimalOCamlVersion = "4.08";
- 
-   src = fetchurl {
--    url = "https://github.com/mirage/${pname}/releases/download/v${version}/${pname}-v${version}.tbz";
--    sha256 = "sha256-gMr0AfnDifHM912TstgkI+Q0FxB1rAyb0Abfospt9EI=";
-+    url = "https://github.com/mirage/${pname}/releases/download/v${version}/${pname}-${version}.tbz";
-+    sha256 = "sha256-DjbKdNkFa6YQgJDLmLsuvyrweb4/TNvqAiggcj/3hu4=";
-   };
- 
-   propagatedBuildInputs = [ cstruct bigarray-compat ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. nix build nixpkgs#pkgsMusl.rustc
+
+### Additional context
+```console
+error: builder for '/nix/store/m2yscndj8c3z3c4ni12glqkl4x8s7xv4-rustc-1.61.0.drv' failed with exit code 2;
+       last 10 log lines:
+       > Error relocating /nix/store/yr7ad24lix8ffnm1h9w6pfc7h704m4cr-cargo-bootstrap-1.60.0/bin/.cargo-wrapped: _Unwind_DeleteException: symbol not found
+       > Error relocating /nix/store/yr7ad24lix8ffnm1h9w6pfc7h704m4cr-cargo-bootstrap-1.60.0/bin/.cargo-wrapped: _Unwind_RaiseException: symbol not found
+       > Error relocating /nix/store/yr7ad24lix8ffnm1h9w6pfc7h704m4cr-cargo-bootstrap-1.60.0/bin/.cargo-wrapped: _Unwind_GetIP: symbol not found
+       > Error relocating /nix/store/yr7ad24lix8ffnm1h9w6pfc7h704m4cr-cargo-bootstrap-1.60.0/bin/.cargo-wrapped: _Unwind_Backtrace: symbol not found
+       > Error relocating /nix/store/yr7ad24lix8ffnm1h9w6pfc7h704m4cr-cargo-bootstrap-1.60.0/bin/.cargo-wrapped: _Unwind_GetCFA: symbol not found
+       > Error relocating /nix/store/yr7ad24lix8ffnm1h9w6pfc7h704m4cr-cargo-bootstrap-1.60.0/bin/.cargo-wrapped: _Unwind_GetLanguageSpecificData: symbol not found
+       > Error relocating /nix/store/yr7ad24lix8ffnm1h9w6pfc7h704m4cr-cargo-bootstrap-1.60.0/bin/.cargo-wrapped: _Unwind_SetIP: symbol not found
+       > failed to run: /nix/store/yr7ad24lix8ffnm1h9w6pfc7h704m4cr-cargo-bootstrap-1.60.0/bin/cargo build --manifest-path /build/rustc-1.61.0-src/src/bootstrap/Cargo.toml --frozen
+       > Build completed unsuccessfully in 0:00:00
+       > make: *** [Makefile:12: all] Error 1
+       For full logs, run 'nix log /nix/store/m2yscndj8c3z3c4ni12glqkl4x8s7xv4-rustc-1.61.0.drv'.
+```
+### Notify maintainers
+
+@madjar @cstrahan @globin @havvy
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.18.1-xanmod1, NixOS, 22.11 (Raccoon), 22.11.20220625.66e8dce`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.9.1`
+ - channels(root): `"nixos"`
+ - channels(wyndon): `""`
+ - nixpkgs: `/nix/store/4ax73lz8i9v7jl6llsaqb1lnwal3w1qr-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/179242
