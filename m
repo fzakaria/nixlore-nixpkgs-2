@@ -1,27 +1,25 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yamlpath: init at 3.6.3
-Date: Mon, 20 Jun 2022 13:45:19 +0000
-Message-ID: <147378.rc901679156@nixpkgs.nixlore.dev>
-In-Reply-To: <147378.rc759561532@nixpkgs.nixlore.dev>
-References: <147378@nixpkgs.nixlore.dev> <147378.rc759561532@nixpkgs.nixlore.dev>
+Date: Sun, 26 Jun 2022 18:12:52 +0000
+Message-ID: <147378.rc906854002@nixpkgs.nixlore.dev>
+In-Reply-To: <147378.patch.304f58d0926d@nixpkgs.nixlore.dev>
+References: <147378@nixpkgs.nixlore.dev> <147378.patch.304f58d0926d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147378#discussion_r901679156
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147378#discussion_r906854002
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/yamlpath/default.nix b/pkgs/development/python-modules/yamlpath/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +, buildPythonPackage
+> diff --git a/pkgs/development/tools/yamlpath/default.nix b/pkgs/development/tools/yamlpath/default.nix
+> @@ -0,0 +1,45 @@
+> +{ lib
+> +, python3Packages
 > +, fetchFromGitHub
-> +, fetchPypi
-> +, isPy3k
-> +, ruamel-yaml
+> +, hiera-eyaml
 > +}:
 > +let
-> +  pinned-ruamel-yaml = ruamel-yaml.overridePythonAttrs (
+> +  pinned-ruamel-yaml = python3Packages.ruamel-yaml.overridePythonAttrs (
 
-Thanks for the review, I moved the package out of python-modules.
+Please use https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#overriding-python-packages-overriding-python-packages
