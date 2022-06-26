@@ -1,15 +1,22 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform: remove 0_13, 0_14, 0_15
-Date: Sun, 26 Jun 2022 11:36:07 +0000
-Message-ID: <179152.merged.1656243367@nixpkgs.nixlore.dev>
-In-Reply-To: <179152@nixpkgs.nixlore.dev>
-References: <179152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper: add support for pipewire-jack
+Date: Sun, 26 Jun 2022 11:36:23 +0000
+Message-ID: <179179.rc906800302@nixpkgs.nixlore.dev>
+In-Reply-To: <179179.patch.134c7be40b47@nixpkgs.nixlore.dev>
+References: <179179@nixpkgs.nixlore.dev> <179179.patch.134c7be40b47@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179152
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179179#discussion_r906800302
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3d95a02e904e1ef9bb78c59d36eadc15e3428b7.
+> diff --git a/pkgs/applications/audio/reaper/default.nix b/pkgs/applications/audio/reaper/default.nix
+> @@ -12,6 +12,7 @@
+>  , which
+>  
+>  , jackSupport ? true, libjack2
+> +, pipewireJackSupport ? false, pipewire
+
+There doesn't seem to be an equivalent of `config.pulseaudio` for enabling pipewire, but maybe I'm missing something?
