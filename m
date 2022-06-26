@@ -1,27 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "majestrate" <majestrate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lokinet: init at 0.9.9
-Date: Sun, 26 Jun 2022 12:50:40 +0000
-Message-ID: <175335.rc906810376@nixpkgs.nixlore.dev>
-In-Reply-To: <175335.rc906806186@nixpkgs.nixlore.dev>
-References: <175335@nixpkgs.nixlore.dev> <175335.rc906806186@nixpkgs.nixlore.dev>
+Date: Sun, 26 Jun 2022 13:36:54 +0000
+Message-ID: <175335.rc906816743@nixpkgs.nixlore.dev>
+In-Reply-To: <175335.rc906807045@nixpkgs.nixlore.dev>
+References: <175335@nixpkgs.nixlore.dev> <175335.rc906807045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175335#discussion_r906810376
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175335#discussion_r906816743
+X-GitHub-Login: majestrate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/lokinet/default.nix b/pkgs/applications/networking/p2p/lokinet/default.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/nixos/modules/services/networking/lokinet.nix b/nixos/modules/services/networking/lokinet.nix
+> @@ -0,0 +1,161 @@
 > [...]
-> +    sha256 = "AaGsRg9S9Cng9emI/mN09QSOIRbE+x3916clWAwLnRs=";
-> +    fetchSubmodules = true;
-> +  };
+> +                description = ''
+> +                  Specify a `.loki` address and an optional ip range to use as an exit broker.
+> +                  See <link xlink:href="http://probably.loki/wiki/index.php?title=Exit_Nodes"/> for
+> +                  a list of exit nodes.
+> +                '';
+> +              };
 > +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    pkg-config
-> +    systemd
+> +              keyfile = mkOption {
 
-Cool! So this belongs in `buildInputs` then.
+right now that file needs to be read/write so it can be written to with a key if the file does not exist. the key is just a 64 byte bencoded ed25519 secret key, encoded as `64:insert_64_bytes_binary_secret_here`. i didn't know about this featue in systemd, i think i will use this in the future and try to play nice with it.
