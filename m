@@ -1,15 +1,29 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bsp-layout: unstable-2021-05-10 -> unstable-2022-06-19
-Date: Sun, 26 Jun 2022 12:53:38 +0000
-Message-ID: <178242.merged.1656248018@nixpkgs.nixlore.dev>
-In-Reply-To: <178242@nixpkgs.nixlore.dev>
-References: <178242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trillian-im: init at 6.3.0.1
+Date: Sun, 26 Jun 2022 13:14:31 +0000
+Message-ID: <178514.rc906813742@nixpkgs.nixlore.dev>
+In-Reply-To: <178514.patch.0efd060f08c3@nixpkgs.nixlore.dev>
+References: <178514@nixpkgs.nixlore.dev> <178514.patch.0efd060f08c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178242
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178514#discussion_r906813742
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e31351a7b6637c3fe1fee59419ec07b4d1417ad.
+> diff --git a/pkgs/applications/networking/instant-messengers/trillian-im/default.nix b/pkgs/applications/networking/instant-messengers/trillian-im/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +    cairo
+> +    cairomm
+> +    gtk3
+> +    gtkmm3
+> +    libnotify
+> +    libsecret
+> +    pangomm
+> +    xorg.libXScrnSaver
+
+```suggestion
+    libXScrnSaver
+```
