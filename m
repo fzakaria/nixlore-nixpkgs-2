@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cython: 0.29.28 -> 0.29.30
-Date: Sun, 26 Jun 2022 21:37:37 +0000
-Message-ID: <179249.r1019480570@nixpkgs.nixlore.dev>
-In-Reply-To: <179249@nixpkgs.nixlore.dev>
-References: <179249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diffuse: init at 0.7.5
+Date: Sun, 26 Jun 2022 21:38:57 +0000
+Message-ID: <179079.merged.1656279537@nixpkgs.nixlore.dev>
+In-Reply-To: <179079@nixpkgs.nixlore.dev>
+References: <179079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179249#pullrequestreview-1019480570
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179079
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`glibcLocales` shouldn't be in `buildInputs`.
+Merged into master as b861459f18c500f735dd1150f0b1eb504c877faa.
