@@ -1,38 +1,33 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcotp: 1.2.4 -> 1.2.6
-Date: Sun, 26 Jun 2022 23:06:57 +0000
-Message-ID: <179263.patch.e4749a8bd249@nixpkgs.nixlore.dev>
-In-Reply-To: <179263@nixpkgs.nixlore.dev>
-References: <179263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbaseencode: 1.0.12 -> 1.0.14
+Date: Sun, 26 Jun 2022 23:07:48 +0000
+Message-ID: <179250.r1019488468@nixpkgs.nixlore.dev>
+In-Reply-To: <179250@nixpkgs.nixlore.dev>
+References: <179250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179263/commits/e4749a8bd249bc8a86e39ec26beebe467f1363bb
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179250#pullrequestreview-1019488468
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libcotp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/libcotp/default.nix b/pkgs/development/libraries/libcotp/default.nix
-index bd555bdbc364..6fb7b3879c20 100644
---- a/pkgs/development/libraries/libcotp/default.nix
-+++ b/pkgs/development/libraries/libcotp/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libcotp";
--  version = "1.2.4";
-+  version = "1.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "paolostivanin";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-PN0kd0CP2zrkuPTdaS3TdsdEl+Gy6CecrDSh0Bd7mRk=";
-+    sha256 = "sha256-AMLnUFLDL592zcbVN8yaQeOJQWDLUUG+6aKh4paPGlE=";
-   };
- 
-   buildInputs = [ libbaseencode libgcrypt ];
+Result of `nixpkgs-review pr 179250` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- libbaseencode
+- libcotp
+- otpclient
+
+pkgconfig is indeed fixed:
+```
+prefix=/nix/store/10k26cih6n7wd9ijd15j1j59674g89y3-libbaseencode-1.0.14
+exec_prefix=${prefix}
+libdir=/nix/store/10k26cih6n7wd9ijd15j1j59674g89y3-libbaseencode-1.0.14/lib
+includedir=/nix/store/10k26cih6n7wd9ijd15j1j59674g89y3-libbaseencode-1.0.14/include
+```
+
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
