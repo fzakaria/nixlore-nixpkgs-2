@@ -1,20 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mu: 1.8.0 -> 1.8.1
+Subject: Re: [PATCH 0/2] ghc: Work around broken pyopenssl on aarch64-darwin
 Date: Sun, 26 Jun 2022 11:59:59 +0000
-Message-ID: <179166.c1166509792@nixpkgs.nixlore.dev>
-In-Reply-To: <179166@nixpkgs.nixlore.dev>
-References: <179166@nixpkgs.nixlore.dev>
+Message-ID: <179181.r1019413968@nixpkgs.nixlore.dev>
+In-Reply-To: <179181@nixpkgs.nixlore.dev>
+References: <179181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179166#issuecomment-1166509792
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179181#pullrequestreview-1019413968
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 179166` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  2 packages built:
-
-- lbdb
-- mu
+IMO this workaround should live in the pyopenssl or sphinx derivation itself, I don't see why this fix should be private to the GHC derivation (and only the 9.0.2 one at that).
