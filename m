@@ -1,37 +1,25 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sudo: 1.9.11p1 -> 1.9.11p3
-Date: Sun, 26 Jun 2022 22:51:42 +0000
-Message-ID: <179261.patch.1349b184baee@nixpkgs.nixlore.dev>
-In-Reply-To: <179261@nixpkgs.nixlore.dev>
-References: <179261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.urllib3: remove pyopenssl as it is no longer recommended
+Date: Sun, 26 Jun 2022 22:54:15 +0000
+Message-ID: <179159.rc906881734@nixpkgs.nixlore.dev>
+In-Reply-To: <179159.patch.fb7630915784@nixpkgs.nixlore.dev>
+References: <179159@nixpkgs.nixlore.dev> <179159.patch.fb7630915784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179261/commits/1349b184baee960fa36b82ab8f5dc585881f3963
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179159#discussion_r906881734
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.sudo.ws/releases/stable/#1.9.11p3
----
- pkgs/tools/security/sudo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/urllib3/default.nix b/pkgs/development/python-modules/urllib3/default.nix
+> @@ -65,7 +64,7 @@ buildPythonPackage rec {
+>  
+>    passthru.optional-dependencies = {
+>      brotli = if isPyPy then [ brotlicffi ] else [ brotli ];
+> -    secure = [ certifi cryptography idna pyopenssl ];
+> +    secure = [ certifi cryptography idna ];
 
-diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
-index 269bb1ccc124..429027df872d 100644
---- a/pkgs/tools/security/sudo/default.nix
-+++ b/pkgs/tools/security/sudo/default.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sudo";
--  version = "1.9.11p1";
-+  version = "1.9.11p3";
- 
-   src = fetchurl {
-     url = "https://www.sudo.ws/dist/${pname}-${version}.tar.gz";
--    sha256 = "sha256-64tsGmmprfS4IDC2bZnXkhTXy6UDGgvkMQOmF2sWJUs=";
-+    sha256 = "4687e7d2f56721708f59cca2e1352c056cb23de526c22725615a42bb094f1f70";
-   };
- 
-   prePatch = ''
+Do we have any we can link in urllib3 that mentions that pyopenssl is not required? If so we should link that here that pyopenssl is not added back later.
+
+Would https://urllib3.readthedocs.io/en/stable/reference/contrib/pyopenssl.html be a good link?
