@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 5.3.2679.58-1 -> 5.3.2679.61-1
-Date: Sun, 26 Jun 2022 12:02:06 +0000
-Message-ID: <179161.merged.1656244926@nixpkgs.nixlore.dev>
-In-Reply-To: <179161@nixpkgs.nixlore.dev>
-References: <179161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wasynth: new package
+Date: Sun, 26 Jun 2022 12:03:07 +0000
+Message-ID: <179094.rc906803887@nixpkgs.nixlore.dev>
+In-Reply-To: <179094.patch.85ab32d794ce@nixpkgs.nixlore.dev>
+References: <179094@nixpkgs.nixlore.dev> <179094.patch.85ab32d794ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179161
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179094#discussion_r906803887
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52f168d53fc6e1a1d251bb36d1bc54df91f36d41.
+> diff --git a/pkgs/development/tools/wasynth/default.nix b/pkgs/development/tools/wasynth/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    description = "WebAssembly translation tools for various languages";
+> +    longDescription = ''
+> +      Wasynth provides the following WebAssembly translation tools:
+> +       * wasm2luajit: translate WebAssembly to LuaJIT source code
+> +       * wasm2luau: translate WebAssembly Luau source code
+> +    '';
+> +    homepage = "https://github.com/Rerumu/Wasynth";
+> +    license = with licenses; [ gpl3 ];
+
+gpl3Only or gpl3Plus?
