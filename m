@@ -1,38 +1,37 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] nixVersions.nix_2_9: pull patch to add missing git-dir flags
-Date: Sun, 26 Jun 2022 18:04:08 +0000
-Message-ID: <179230.patch.f27eb9dba1b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] matrix-synapse: 1.60.0 -> 1.61.0
+Date: Sun, 26 Jun 2022 18:04:09 +0000
+Message-ID: <179230.patch.f3b2cf835ed6@nixpkgs.nixlore.dev>
 In-Reply-To: <179230@nixpkgs.nixlore.dev>
 References: <179230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/f27eb9dba1b25d54b09b130739cabebced4351c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/f3b2cf835ed64b26d3e7bb0524d2f06915682fc5
 X-GitHub-Login: garritfra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9d84f435e351dfe89f5e7b1c7ca6f4cdb3fe06aa)
+(cherry picked from commit 402807041adc40950854a38ee6a850f5812ee7ad)
 ---
- pkgs/tools/package-management/nix/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/servers/matrix-synapse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 4b810f188e50..f47551172648 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -89,6 +89,14 @@ in lib.makeExtensible (self: {
-   nix_2_9 = common {
-     version = "2.9.1";
-     sha256 = "sha256-qNL3lQPBsnStkru3j1ajN/H+knXI+X3dku8/dBfSw3g=";
-+    patches = [
-+      # add missing --git-dir flags
-+      # remove once 2.9.2 is out
-+      (fetchpatch {
-+        url = "https://github.com/NixOS/nix/commit/1a994cc35b33dcfd484e7a96be0e76e23bfb9029.patch";
-+        sha256 = "sha256-7rDlqWRSVPijbvrTm4P+YykbMWyJryorXqGLEgg8/Wo=";
-+      })
-+    ];
-   };
-   unstable = self.nix_2_9;
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index 7a0297757bae..0cc0a570118a 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -11,11 +11,11 @@ in
+ with python3.pkgs;
+ buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.60.0";
++  version = "1.61.0";
  
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-sR+DZhpAkPpurPs6jSBVphYp12z8qulcQSl3ngcCrcs=";
++    sha256 = "sha256-tEYvbR7uQe7WLtkYt0xXFGLu8w4q8bhf9HqDbGXF+T8=";
+   };
+ 
+   buildInputs = [ openssl ];
