@@ -1,38 +1,41 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] wiki-js: 2.5.283 -> 2.5.284
-Date: Sun, 26 Jun 2022 18:03:02 +0000
-Message-ID: <179230.patch.5a01011e2741@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] nixos/prometheus-wireguard-exporter: fix broken options
+Date: Sun, 26 Jun 2022 18:03:03 +0000
+Message-ID: <179230.patch.177585e063cc@nixpkgs.nixlore.dev>
 In-Reply-To: <179230@nixpkgs.nixlore.dev>
 References: <179230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/5a01011e2741fab84ad0952ee77e6d33b8c6eb7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/177585e063ccc62408898fb098bcbdc29fa92639
 X-GitHub-Login: garritfra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/requarks/wiki/releases/tag/v2.5.284
-(cherry picked from commit 186ba212b5ca0eddf74571b72abf2033c1bd4fbd)
----
- pkgs/servers/web-apps/wiki-js/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is apparently a breaking change in a patch-level release[1] where
+it's now necessary to specify values for each CLI argument.
 
-diff --git a/pkgs/servers/web-apps/wiki-js/default.nix b/pkgs/servers/web-apps/wiki-js/default.nix
-index 75ee013971de..b805afa84e65 100644
---- a/pkgs/servers/web-apps/wiki-js/default.nix
-+++ b/pkgs/servers/web-apps/wiki-js/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wiki-js";
--  version = "2.5.283";
-+  version = "2.5.284";
- 
-   src = fetchurl {
-     url = "https://github.com/Requarks/wiki/releases/download/v${version}/${pname}.tar.gz";
--    sha256 = "sha256-dQ1FWZ+WysdsRkbNapKm1psZx35biKrRvTfNklC89e8=";
-+    sha256 = "sha256-1kwC9wfx/8yKociV4wqrXRisgp/Ix5F4Iro6dQs1xG0=";
-   };
- 
-   sourceRoot = ".";
+[1] https://github.com/MindFlavor/prometheus_wireguard_exporter/releases/tag/3.6.1
+
+(cherry picked from commit e03d41fb6bb3076a4a868f173cb4019e4e92a816)
+---
+ .../services/monitoring/prometheus/exporters/wireguard.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/wireguard.nix b/nixos/modules/services/monitoring/prometheus/exporters/wireguard.nix
+index d4aa69629ec8..2d329a1af1cb 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/wireguard.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/wireguard.nix
+@@ -57,9 +57,9 @@ in {
+         ${pkgs.prometheus-wireguard-exporter}/bin/prometheus_wireguard_exporter \
+           -p ${toString cfg.port} \
+           -l ${cfg.listenAddress} \
+-          ${optionalString cfg.verbose "-v"} \
+-          ${optionalString cfg.singleSubnetPerField "-s"} \
+-          ${optionalString cfg.withRemoteIp "-r"} \
++          ${optionalString cfg.verbose "-v true"} \
++          ${optionalString cfg.singleSubnetPerField "-s true"} \
++          ${optionalString cfg.withRemoteIp "-r true"} \
+           ${optionalString (cfg.wireguardConfig != null) "-n ${escapeShellArg cfg.wireguardConfig}"}
+       '';
+       RestrictAddressFamilies = [
