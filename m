@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "wyndon" <wyndon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lokinet: init at 0.9.9
-Date: Sun, 26 Jun 2022 21:10:59 +0000
-Message-ID: <175335.rc906871217@nixpkgs.nixlore.dev>
+Date: Sun, 26 Jun 2022 21:14:47 +0000
+Message-ID: <175335.rc906871535@nixpkgs.nixlore.dev>
 In-Reply-To: <175335.rc906807045@nixpkgs.nixlore.dev>
 References: <175335@nixpkgs.nixlore.dev> <175335.rc906807045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175335#discussion_r906871217
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175335#discussion_r906871535
+X-GitHub-Login: wyndon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +              keyfile = mkOption {
 
-My *suggestion* would be to generate the secret if `keyPath` remains `null`, storing the key in the `StateDirectory` which your `DynamicUser` has access to. If the configuration specifies a `keyFile` then you could use `LoadCredential` to access the file... though the exact details of that I can't speak to because I'm not familiar with `loki`. Note that `LoadCredential` will pass you the new path of the secret via environment variable, something like `${CREDENTIALS_DIRECTORY}/keyfile`, which is determined at **runtime**. You would need to understand what `loki` is capable of to determine the best way to integrate `LoadCredential`.
+> My _suggestion_ would be to generate the secret if `keyPath` remains `null`
 
-Keep in mind this is just my suggestion. :smile:
+Oh, but a keyfile isn't *necessary* for Lokinet to work. It just basically allows Lokinet to keep the same .loki address each time Lokinet is restarted. It's useful e.g. when you're hosting a hidden service.
