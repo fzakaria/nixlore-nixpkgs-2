@@ -1,155 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] asciidoc: get rid of `? null`
-Date: Sun, 26 Jun 2022 21:30:01 +0000
-Message-ID: <179254.patch.601d9db27f32@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libjxl: fix build with asciidoc wrapped in shell script
+Date: Sun, 26 Jun 2022 21:30:02 +0000
+Message-ID: <179254.patch.77454bd32bcf@nixpkgs.nixlore.dev>
 In-Reply-To: <179254@nixpkgs.nixlore.dev>
 References: <179254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179254/commits/601d9db27f32df51461627b0fc8099ea80c98e23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179254/commits/77454bd32bcf84ba38c4b6e0f460a3e83ffbcfdb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/asciidoc/default.nix | 83 +++++++--------------
- pkgs/top-level/all-packages.nix             | 10 +--
- 2 files changed, 29 insertions(+), 64 deletions(-)
+ pkgs/development/libraries/libjxl/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/tools/typesetting/asciidoc/default.nix b/pkgs/tools/typesetting/asciidoc/default.nix
-index 4c3fe2918313..64061c84183a 100644
---- a/pkgs/tools/typesetting/asciidoc/default.nix
-+++ b/pkgs/tools/typesetting/asciidoc/default.nix
-@@ -2,38 +2,38 @@
- , fetchFromGitHub, autoreconfHook
- , installShellFiles
- , enableStandardFeatures ? false
--, sourceHighlight ? null
--, highlight ? null
--, pygments ? null
--, graphviz ? null
--, texlive ? null
--, dblatexFull ? null
--, libxslt ? null
--, w3m ? null
--, lynx ? null
--, imagemagick ? null
--, lilypond ? null
--, libxml2 ? null
--, docbook_xml_dtd_45 ? null
--, docbook_xsl_ns ? null
--, docbook_xsl ? null
--, fop ? null
--, epubcheck ? null
--, gnused ? null
--, coreutils ? null
-+, sourceHighlight
-+, highlight
-+, pygments
-+, graphviz
-+, texlive
-+, dblatexFull
-+, libxslt
-+, w3m
-+, lynx
-+, imagemagick
-+, lilypond
-+, libxml2
-+, docbook_xml_dtd_45
-+, docbook_xsl_ns
-+, docbook_xsl
-+, fop
-+, epubcheck
-+, gnused
-+, coreutils
+diff --git a/pkgs/development/libraries/libjxl/default.nix b/pkgs/development/libraries/libjxl/default.nix
+index 049d79c7025e..89cab8740900 100644
+--- a/pkgs/development/libraries/libjxl/default.nix
++++ b/pkgs/development/libraries/libjxl/default.nix
+@@ -47,6 +47,17 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/libjxl/libjxl/commit/204f87a5e4d684544b13900109abf040dc0b402b.patch";
+       sha256 = "sha256-DoAaYWLmQ+R9GZbHMTYGe0gBL9ZesgtB+2WhmbARna8=";
+     })
++
++    # fix build with asciidoc wrapped in shell script
++    (fetchpatch {
++      url = "https://github.com/libjxl/libjxl/commit/b8ec58c58c6281987f42ebec892f513824c0cc0e.patch";
++      hash = "sha256-g8U+YVhLfgSHJ+PWJgvVOI66+FElJSC8IgSRodNnsMw=";
++    })
++    (fetchpatch {
++      url = "https://github.com/libjxl/libjxl/commit/ca8e276aacf63a752346a6a44ba673b0af993237.patch";
++      excludes = [ "AUTHORS" ];
++      hash = "sha256-9VXy1LdJ0JhYbCGPNMySpnGLBxUrr8BYzE+oU3LnUGw=";
++    })
+   ];
  
- # if true, enable all the below filters and backends
- , enableExtraPlugins ? false
- 
- # unzip is needed to extract filter and backend plugins
--, unzip ? null
-+, unzip
- # filters
--, enableDitaaFilter ? false, jre ? null
--, enableMscgenFilter ? false, mscgen ? null
--, enableDiagFilter ? false, blockdiag ? null, seqdiag ? null, actdiag ? null, nwdiag ? null
--, enableQrcodeFilter ? false, qrencode ? null
--, enableMatplotlibFilter ? false, matplotlib ? null, numpy ? null
--, enableAafigureFilter ? false, aafigure ? null, recursivePthLoader ? null
-+, enableDitaaFilter ? false, jre
-+, enableMscgenFilter ? false, mscgen
-+, enableDiagFilter ? false, blockdiag, seqdiag, actdiag, nwdiag
-+, enableQrcodeFilter ? false, qrencode
-+, enableMatplotlibFilter ? false, matplotlib, numpy
-+, enableAafigureFilter ? false, aafigure, recursivePthLoader
- # backends
- , enableDeckjsBackend ? false
- , enableOdfBackend ? false
-@@ -44,37 +44,6 @@
- , buildPackages
- }:
- 
--assert enableStandardFeatures ->
--  sourceHighlight != null &&
--  highlight != null &&
--  pygments != null &&
--  graphviz != null &&
--  texlive != null &&
--  dblatexFull != null &&
--  libxslt != null &&
--  w3m != null &&
--  lynx != null &&
--  imagemagick != null &&
--  lilypond != null &&
--  libxml2 != null &&
--  docbook_xml_dtd_45 != null &&
--  docbook_xsl_ns != null &&
--  docbook_xsl != null &&
--  (fop != null || !enableJava) &&
--  epubcheck != null &&
--  gnused != null &&
--  coreutils != null;
--
--# filters
--assert enableExtraPlugins || enableDitaaFilter || enableMscgenFilter || enableDiagFilter || enableQrcodeFilter || enableAafigureFilter -> unzip != null;
--assert (enableExtraPlugins && enableJava) || enableDitaaFilter -> jre != null;
--assert enableExtraPlugins || enableMscgenFilter -> mscgen != null;
--assert enableExtraPlugins || enableDiagFilter -> blockdiag != null && seqdiag != null && actdiag != null && nwdiag != null;
--assert enableExtraPlugins || enableMatplotlibFilter -> matplotlib != null && numpy != null;
--assert enableExtraPlugins || enableAafigureFilter -> aafigure != null && recursivePthLoader != null;
--# backends
--assert enableExtraPlugins || enableDeckjsBackend || enableOdfBackend -> unzip != null;
--
- let
- 
-   _enableDitaaFilter = (enableExtraPlugins && enableJava) || enableDitaaFilter;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 94027a050a88..9617aa4bac50 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4470,21 +4470,17 @@ with pkgs;
-   arpoison = callPackage ../tools/networking/arpoison { };
- 
-   asciidoc = callPackage ../tools/typesetting/asciidoc {
--    inherit (python3.pkgs) matplotlib numpy aafigure recursivePthLoader;
-+    inherit (python3.pkgs) pygments matplotlib numpy aafigure recursivePthLoader;
-+    texlive = texlive.combine { inherit (texlive) scheme-minimal dvipng; };
-+    w3m = w3m-batch;
-     enableStandardFeatures = false;
-   };
- 
-   asciidoc-full = asciidoc.override {
--    inherit (python3.pkgs) pygments;
--    texlive = texlive.combine { inherit (texlive) scheme-minimal dvipng; };
--    w3m = w3m-batch;
-     enableStandardFeatures = true;
-   };
- 
-   asciidoc-full-with-plugins = asciidoc.override {
--    inherit (python3.pkgs) pygments;
--    texlive = texlive.combine { inherit (texlive) scheme-minimal dvipng; };
--    w3m = w3m-batch;
-     enableStandardFeatures = true;
-     enableExtraPlugins = true;
-   };
+   nativeBuildInputs = [
