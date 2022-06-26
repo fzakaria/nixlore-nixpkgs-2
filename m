@@ -1,40 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "garritfra" <garritfra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] podman: 4.1.0 -> 4.1.1
-Date: Sun, 26 Jun 2022 18:03:53 +0000
-Message-ID: <179230.patch.803e6c05eee6@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] Merge pull request #177803 from NixOS/backport-176651-to-release-22.05
+Date: Sun, 26 Jun 2022 18:03:54 +0000
+Message-ID: <179230.patch.4cbeb21f1695@nixpkgs.nixlore.dev>
 In-Reply-To: <179230@nixpkgs.nixlore.dev>
 References: <179230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/803e6c05eee6831097ed0741505ebb079a954161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179230/commits/4cbeb21f1695d1b82e21f7053c7e6300cba28ef4
 X-GitHub-Login: garritfra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/podman/releases/tag/v4.1.1
-(cherry picked from commit 75d21e713116dd1beac0c3c315f78a54a877f474)
----
- pkgs/applications/virtualization/podman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index 0c9ecf7e4d8f..d663d0ec8b7b 100644
---- a/pkgs/applications/virtualization/podman/default.nix
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -17,13 +17,13 @@
- 
- buildGoModule rec {
-   pname = "podman";
--  version = "4.1.0";
-+  version = "4.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "podman";
-     rev = "v${version}";
--    sha256 = "sha256-3MR4ZhkhMLAK3KHu7JEV9z1/wlyCkxfx1i267TGxwt8=";
-+    sha256 = "sha256-+lwq4WTPeELjugTg9l1wvoe0VTqRK2lC1jaFIwXMrL0=";
-   };
- 
-   vendorSha256 = null;
+[nixlore: commit 4cbeb21f1695d1b82e21f7053c7e6300cba28ef4 is a merge and has no patch of its own.]
