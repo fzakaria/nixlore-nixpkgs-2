@@ -1,85 +1,19 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pytest-mock: 3.7.0 -> 3.8.1
-Date: Sun, 26 Jun 2022 06:56:42 +0000
-Message-ID: <179160.patch.e838f7e117c5@nixpkgs.nixlore.dev>
-In-Reply-To: <179160@nixpkgs.nixlore.dev>
-References: <179160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pika-backup: 0.4.0 -> 0.4.1
+Date: Sun, 26 Jun 2022 07:28:12 +0000
+Message-ID: <179104.r1019384838@nixpkgs.nixlore.dev>
+In-Reply-To: <179104@nixpkgs.nixlore.dev>
+References: <179104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179160/commits/e838f7e117c5b448a6983d07535c8107c5b35bd7
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179104#pullrequestreview-1019384838
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pytest-dev/pytest-mock/blob/v3.8.1/CHANGELOG.rst
----
- .../python-modules/pytest-mock/default.nix    | 31 +++++++------------
- 1 file changed, 11 insertions(+), 20 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pytest-mock/default.nix b/pkgs/development/python-modules/pytest-mock/default.nix
-index 837dec7c96d6..8992694dca15 100644
---- a/pkgs/development/python-modules/pytest-mock/default.nix
-+++ b/pkgs/development/python-modules/pytest-mock/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , buildPythonPackage
--, fetchpatch
-+, pythonOlder
- , fetchPypi
- , pytest
- , pytest-asyncio
-@@ -10,24 +10,20 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-mock";
--  version = "3.7.0";
-+  version = "3.8.1";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-URK9ksyfGG7pbhqS78hJaepJSTnDrq05xQ9CHEzGlTQ=";
-+    hash = "sha256-LG11bV07+Y4ugHl6lZyn+B9Hnn0fX1cWEbD91tF0UkA=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      # pytest7 compatbilitya
--      url = "https://github.com/pytest-dev/pytest-mock/commit/0577f1ad051fb8d0da94ea22dcb02346d74064b2.patch";
--      hash = "sha256-eim4v7U8Mjigr462bXI0pKH/M0ANBzSRc0lT4RpbZ0w=";
--    })
--  ];
--
-   nativeBuildInputs = [ setuptools-scm ];
- 
--  propagatedBuildInputs = [
-+  buildInputs = [
-     pytest
-   ];
- 
-@@ -36,18 +32,13 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  disabledTests = [
--    # output of pytest has changed
--    "test_used_with_"
--    "test_plain_stopall"
--  ];
--
-   pythonImportsCheck = [ "pytest_mock" ];
- 
-   meta = with lib; {
--    description = "Thin-wrapper around the mock package for easier use with pytest";
-+    description = "Thin wrapper around the mock package for easier use with pytest";
-     homepage = "https://github.com/pytest-dev/pytest-mock";
--    license = with licenses; [ mit ];
-+    changelog = "https://github.com/pytest-dev/pytest-mock/blob/v${version}/CHANGELOG.rst";
-+    license = licenses.mit;
-     maintainers = with maintainers; [ dotlambda ];
-   };
- }
+[Change](https://gitlab.gnome.org/World/pika-backup/-/compare/v0.4.0...v0.4.1) looks okay, briefly tested on x86_64-linux
+
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
