@@ -1,17 +1,29 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] revive: init at 1.2.1
-Date: Mon, 27 Jun 2022 15:21:44 +0000
-Message-ID: <176812.r1020370477@nixpkgs.nixlore.dev>
-In-Reply-To: <176812@nixpkgs.nixlore.dev>
-References: <176812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] nixosTest matrix (prev also modularity, option docs)
+Date: Mon, 27 Jun 2022 18:33:46 +0000
+Message-ID: <176557.rc907683267@nixpkgs.nixlore.dev>
+In-Reply-To: <176557.rc901223670@nixpkgs.nixlore.dev>
+References: <176557@nixpkgs.nixlore.dev> <176557.rc901223670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176812#pullrequestreview-1020370477
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557#discussion_r907683267
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/lib/testing/name.nix b/nixos/lib/testing/name.nix
+> @@ -0,0 +1,7 @@
+> +{ lib, ... }:
+> +{
+> +  options.name = lib.mkOption {
+> +    description = "The name of the test.";
 
-Very nice, only change is the date format as mentioned in the big comment
+New doc:
+
+> The name of the test.
+>
+> This is used in the derivation names of the [`driver`](#opt-driver) and [`test`](#opt-test) runner.
+
+Seems like I've kept the period. Might make sense, depending on whether it's more of a sentence or more of a title. I think it's neither :shrug:.
+I'll happily change it either way if it's the only thing this merge will depend on. I think we ought to fry bigger fish though.
