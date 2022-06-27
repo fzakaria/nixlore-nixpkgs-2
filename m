@@ -1,36 +1,18 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] spidermonkey_91: 91.10.0 -> 91.11.0
-Date: Mon, 27 Jun 2022 10:51:37 +0000
-Message-ID: <179322.patch.d3d7ea1acea7@nixpkgs.nixlore.dev>
-In-Reply-To: <179322@nixpkgs.nixlore.dev>
-References: <179322@nixpkgs.nixlore.dev>
+Subject: Minecraft client no longer works on NixOS
+Date: Mon, 27 Jun 2022 10:56:54 +0000
+Message-ID: <179323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179322/commits/d3d7ea1acea73cd70aa89f9c04ecc7cbf4ac1643
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179323
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/spidermonkey/91.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I used to play Minecraft on NixOS just fine, but ever since the game switched from Mojang IDs to Microsoft IDs, the Linux client no longer works. If I attempt to log in with Mojang, the software says that I am not online, which means that the server it's trying to talk to has disappeared I guess. If I attempt to log in with the Microsoft ID, it does work initially, but then the game won't start saying it experienced an unexpected crash.
 
-diff --git a/pkgs/development/interpreters/spidermonkey/91.nix b/pkgs/development/interpreters/spidermonkey/91.nix
-index b78fcc39b1a8..125c60f23724 100644
---- a/pkgs/development/interpreters/spidermonkey/91.nix
-+++ b/pkgs/development/interpreters/spidermonkey/91.nix
-@@ -23,11 +23,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "spidermonkey";
--  version = "91.10.0";
-+  version = "91.11.0";
- 
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}esr/source/firefox-${version}esr.source.tar.xz";
--    sha512 = "8344b829d7bd86250afdd4cb582e27ed5705b3ef48aec50b9a39abc17deba86c9fd721f4667f5c2155e3d7cd1d6e1f82ff8e218ced3a16a4e06bb414ee0690f8";
-+    sha512 = "bff3a399c03bd1cdaaec0b6963b1558aa35b6338b6c02042ffd65fec0aedd344d01718692e881332f5f352c32da15ba09a20a09ee072200b47ae840bc0585a96";
-   };
- 
-   outputs = [ "out" "dev" ];
+![error](https://user-images.githubusercontent.com/28323/175926012-98cc26de-dc4d-4332-a437-61a9a75f0c25.jpg)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/179323
