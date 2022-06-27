@@ -1,41 +1,106 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] curl: 7.83.1 -> 7.84.0
-Date: Mon, 27 Jun 2022 09:10:36 +0000
-Message-ID: <179314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] curl: 7.83.1 -> 7.84.0
+Date: Mon, 27 Jun 2022 09:10:37 +0000
+Message-ID: <179314.patch.9b776f103922@nixpkgs.nixlore.dev>
+In-Reply-To: <179314@nixpkgs.nixlore.dev>
+References: <179314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179314/commits/9b776f103922955a33492d5cf350c26a304521db
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://curl.se/changes.html#7_84_0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179314
-base-commit: 58eb7f7381b9363aeaa4a4afe22fde0c07626b99
+ .../7.83.1-quiche-support-ca-fallback.patch   | 51 -------------------
+ pkgs/tools/networking/curl/default.nix        |  7 +--
+ 2 files changed, 2 insertions(+), 56 deletions(-)
+ delete mode 100644 pkgs/tools/networking/curl/7.83.1-quiche-support-ca-fallback.patch
+
+diff --git a/pkgs/tools/networking/curl/7.83.1-quiche-support-ca-fallback.patch b/pkgs/tools/networking/curl/7.83.1-quiche-support-ca-fallback.patch
+deleted file mode 100644
+index c68f9f1d84df..000000000000
+--- a/pkgs/tools/networking/curl/7.83.1-quiche-support-ca-fallback.patch
++++ /dev/null
+@@ -1,51 +0,0 @@
+-diff --git a/lib/vquic/quiche.c b/lib/vquic/quiche.c
+-index bfdc966a85ea..e4bea4d677be 100644
+---- a/lib/vquic/quiche.c
+-+++ b/lib/vquic/quiche.c
+-@@ -201,23 +201,31 @@ static SSL_CTX *quic_ssl_ctx(struct Curl_easy *data)
+- 
+-   {
+-     struct connectdata *conn = data->conn;
+--    const char * const ssl_cafile = conn->ssl_config.CAfile;
+--    const char * const ssl_capath = conn->ssl_config.CApath;
+--
+-     if(conn->ssl_config.verifypeer) {
+--      SSL_CTX_set_verify(ssl_ctx, SSL_VERIFY_PEER, NULL);
+--      /* tell OpenSSL where to find CA certificates that are used to verify
+--         the server's certificate. */
+--      if(!SSL_CTX_load_verify_locations(ssl_ctx, ssl_cafile, ssl_capath)) {
+--        /* Fail if we insist on successfully verifying the server. */
+--        failf(data, "error setting certificate verify locations:"
+--              "  CAfile: %s CApath: %s",
+--              ssl_cafile ? ssl_cafile : "none",
+--              ssl_capath ? ssl_capath : "none");
+--        return NULL;
+-+      const char * const ssl_cafile = conn->ssl_config.CAfile;
+-+      const char * const ssl_capath = conn->ssl_config.CApath;
+-+      if(ssl_cafile || ssl_capath) {
+-+        SSL_CTX_set_verify(ssl_ctx, SSL_VERIFY_PEER, NULL);
+-+        /* tell OpenSSL where to find CA certificates that are used to verify
+-+           the server's certificate. */
+-+        if(!SSL_CTX_load_verify_locations(ssl_ctx, ssl_cafile, ssl_capath)) {
+-+          /* Fail if we insist on successfully verifying the server. */
+-+          failf(data, "error setting certificate verify locations:"
+-+                "  CAfile: %s CApath: %s",
+-+                ssl_cafile ? ssl_cafile : "none",
+-+                ssl_capath ? ssl_capath : "none");
+-+          return NULL;
+-+        }
+-+        infof(data, " CAfile: %s", ssl_cafile ? ssl_cafile : "none");
+-+        infof(data, " CApath: %s", ssl_capath ? ssl_capath : "none");
+-       }
+--      infof(data, " CAfile: %s", ssl_cafile ? ssl_cafile : "none");
+--      infof(data, " CApath: %s", ssl_capath ? ssl_capath : "none");
+-+#ifdef CURL_CA_FALLBACK
+-+      else {
+-+        /* verifying the peer without any CA certificates won't work so
+-+           use openssl's built-in default as fallback */
+-+        SSL_CTX_set_default_verify_paths(ssl_ctx);
+-+      }
+-+#endif
+-     }
+-   }
+-   return ssl_ctx;
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index d0e3e7a61a64..05e59029f133 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -63,21 +63,18 @@ assert zstdSupport -> zstd != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "curl";
+-  version = "7.83.1";
++  version = "7.84.0";
+ 
+   src = fetchurl {
+     urls = [
+       "https://curl.haxx.se/download/${pname}-${version}.tar.bz2"
+       "https://github.com/curl/curl/releases/download/${lib.replaceStrings ["."] ["_"] pname}-${version}/${pname}-${version}.tar.bz2"
+     ];
+-    sha256 = "sha256-9Tmjb7RKgmDsXZd+Tg290u7intkPztqpvDyfeKETv/A=";
++    sha256 = "sha256-cC+ybnMZCjvXcHGqFG9Qe5gXzE384hjSq4fwDNO8BZ0=";
+   };
+ 
+   patches = [
+     ./7.79.1-darwin-no-systemconfiguration.patch
+-    # quiche: support ca-fallback
+-    # https://github.com/curl/curl/commit/fdb5e21b4dd171a96cf7c002ee77bb08f8e58021
+-    ./7.83.1-quiche-support-ca-fallback.patch
+   ] ++ lib.optional patchNetrcRegression ./netrc-regression.patch;
+ 
+   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
