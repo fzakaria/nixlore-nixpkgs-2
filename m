@@ -1,47 +1,46 @@
 From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] libjxl: Move brotli and libhwy to propagatedBuildInputs
-Date: Mon, 27 Jun 2022 06:36:35 +0000
-Message-ID: <179297.patch.9228c0a2d2f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] libaom: move libvmaf and libjxl to propagatedBuildInputs
+Date: Mon, 27 Jun 2022 06:36:36 +0000
+Message-ID: <179297.patch.826794479e93@nixpkgs.nixlore.dev>
 In-Reply-To: <179297@nixpkgs.nixlore.dev>
 References: <179297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179297/commits/9228c0a2d2f69b2f6c31fd2f2d326571dc191775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179297/commits/826794479e937f70ee2dad3d5cac38d3a0a5cb45
 X-GitHub-Login: vulpes2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkg-config dependencies aren't specified using store paths so
-they need to be propagated manually
----
- pkgs/development/libraries/libjxl/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+pkg-config doesn't have absolute store paths so propogating the dependencies was required
+Fixes the build for gst_all_1.gst-plugins-bad
 
-diff --git a/pkgs/development/libraries/libjxl/default.nix b/pkgs/development/libraries/libjxl/default.nix
-index c7ff1d0c5512..2017fc66d703 100644
---- a/pkgs/development/libraries/libjxl/default.nix
-+++ b/pkgs/development/libraries/libjxl/default.nix
-@@ -78,10 +78,8 @@ stdenv.mkDerivation rec {
-   # conclusively in its README or otherwise; they can best be determined
-   # by checking the CMake output for "Could NOT find".
-   buildInputs = [
--    brotli
-     giflib
-     gperftools # provides `libtcmalloc`
--    libhwy
-     libjpeg
-     libpng
-     libwebp
-@@ -89,6 +87,11 @@ stdenv.mkDerivation rec {
-     zlib
+Co-authored-by: Sergei Trofimovich <slyich@gmail.com>
+---
+ pkgs/development/libraries/libaom/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/libaom/default.nix b/pkgs/development/libraries/libaom/default.nix
+index bed7a33a39b4..f6921091bea8 100644
+--- a/pkgs/development/libraries/libaom/default.nix
++++ b/pkgs/development/libraries/libaom/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchzip, yasm, perl, cmake, pkg-config, python3
+-, enableButteraugli ? false, libjxl, libhwy # Broken
++, enableButteraugli ? false, libjxl # Broken
+ , enableVmaf ? true, libvmaf
+ }:
+ 
+@@ -19,10 +19,8 @@ stdenv.mkDerivation rec {
+     yasm perl cmake pkg-config python3
    ];
  
-+  propagatedBuildInputs = [
-+    brotli
-+    libhwy
-+  ];
-+
-   cmakeFlags = [
-     # For C dependencies like brotli, which are dynamically linked,
-     # we want to use the system libraries, so that we don't have to care about
+-  buildInputs = lib.optionals enableButteraugli [
+-    libjxl
+-    libhwy
+-  ] ++ lib.optional enableVmaf libvmaf;
++  propagatedBuildInputs = lib.optional enableButteraugli libjxl
++    ++ lib.optional enableVmaf libvmaf;
+ 
+   preConfigure = ''
+     # build uses `git describe` to set the build version
