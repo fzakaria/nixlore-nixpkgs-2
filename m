@@ -1,90 +1,44 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pngloss: init at unstable-2020-11-25
-Date: Mon, 27 Jun 2022 15:26:09 +0000
-Message-ID: <179345.rc907513972@nixpkgs.nixlore.dev>
-In-Reply-To: <179345.patch.47d35130e118@nixpkgs.nixlore.dev>
-References: <179345@nixpkgs.nixlore.dev> <179345.patch.47d35130e118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neomutt: fix sendmail default value
+Date: Mon, 27 Jun 2022 15:34:15 +0000
+Message-ID: <179350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179345#discussion_r907513972
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179350
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/pngloss/default.nix b/pkgs/tools/graphics/pngloss/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  
-> +  meta = with lib;{
-> +    description = "Lossy compression of PNG images";
-> +    homepage = "https://github.com/foobaz/pngloss";
-> +    license = licenses.mit;
-> +    platforms = platforms.all;
-> +  };
-> +}
+###### Description of changes
 
-```suggestion
-{ lib, stdenv, fetchFromGitHub, pkg-config, libpng, zlib }:
+NeoMutt doesn't use autoconf any more, so the autoconf variable in
+configureFlags wasn't doing anything.  With the new autosetup build
+system, there doesn't seem to be a way to override the default
+sendmail location, so we have to patch it.
 
-stdenv.mkDerivation rec {
-  pname = "pngloss";
-  version = "unstable-25-11-2020";
+###### Things done
 
-  src = fetchFromGitHub {
-    owner = "foobaz";
-    repo = pname;
-    rev = "559f09437e1c797a1eaf08dfdcddd9b082f0e09c";
-    sha256 = "sha256-dqrrzbLu4znyWOlTDIf56O3efxszetiP+CdFiy2PBd4=";
-  };
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  nativeBuildInputs = [ pkg-config ];
-  buildInputs = [
-    libpng
-    zlib
-  ];
-	
-  installPhase = ''
-    runHook preInstall
-
-    install -D ./src/pngloss $out/bin/pngloss
-
-    runHook postInstall
-  '';
-
-  meta = with lib; {
-    description = "Lossy compression of PNG images";
-    homepage = "https://github.com/foobaz/pngloss";
-    license = licenses.mit;
-    platforms = platforms.all;
-  };
-}
-```
-Welcome to nixpkgs! As this is normal for anyone's first PR there's quite a few things here. I've taken the liberty to make some adjustments in this review and I'll try to explain my reasoning as best as I can here.
-
-
-The first thing is that you should not use pkgs in the passed attributes on the first line. It is preferred to pass all dependencies one by one.
-
-
-Then, `name`, in nixpkgs, is not an attribute that you should set. It's canonical definition is `pname-version`. So you should always set those. In this case version is a date because you aren't referencing an exact version.
-
-
-When you are fetching code from github, it is preferred to use `fetchFromGitHub` instead of `fetchzip`. It has an easier and more native interface.
-
-
-Putting all dependencies into buildInputs might look like it works. But there's a differentiation to make between libraries that are linked and tools that are used in build time.
-The programs/tools go into nativeBuildInputs, because when you cross compile they still have to be native to your own architecture, not the one you're compiling to.
-
-
-Then a bigger mistake, instead of supplying your own build script `mkDerivation` can do all of it for you already.
-In your build script you still seem to copy the binary over manually, so I included that in the idiomatic way by using the `installPhase`.
-
-
-An entry in pkgs/top-level/all-packages.nix is missing. See here on how to add one: https://github.com/NixOS/nixpkgs/pull/178888/files#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22. You just need to change the name, the path and the location in the file (roughly alphabetically) 
-
-
-Now at last, in the `meta` attribute you need to add yourself as a maintainer. You can do that as described here: https://nixos.org/manual/nixpkgs/stable/#var-meta-maintainers. You should add your entry somewhat alphabetically sorted though.
-
-
-
-If you have any questions, please ask them. We all start somewhere :sweat_smile:
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179350
+base-commit: 819e4d63fc7f337a822a049fd055cd7615a5e0d6
