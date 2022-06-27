@@ -1,45 +1,104 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openssl_3: rename from openssl_3_0
-Date: Mon, 27 Jun 2022 13:41:19 +0000
-Message-ID: <179341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openssl_3: rename from openssl_3_0
+Date: Mon, 27 Jun 2022 13:41:20 +0000
+Message-ID: <179341.patch.fd6a8fb8942c@nixpkgs.nixlore.dev>
+In-Reply-To: <179341@nixpkgs.nixlore.dev>
+References: <179341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179341/commits/fd6a8fb8942cc81f39fe6fcfdc404ff4535c7c57
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-With their new versioning scheme, OpenSSL have [committed][1] to API and
+With their new versioning scheme, OpenSSL have committed[1] to API and
 ABI compatibility for the whole 3.x.x release series, so we shouldn't
 be overly specific in our attribute name.
 
 [1]: https://www.openssl.org/blog/blog/2018/11/28/version/
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179341
-base-commit: 8b404a16175b3f7119803e5bd0fdad0819990788
+ pkgs/development/libraries/openssl/default.nix  | 2 +-
+ pkgs/servers/misc/oven-media-engine/default.nix | 4 ++--
+ pkgs/top-level/aliases.nix                      | 1 +
+ pkgs/top-level/all-packages.nix                 | 6 +++---
+ 4 files changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index a0506dda1f69..39d5ace0d91a 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -200,7 +200,7 @@ in {
+     withDocs = true;
+   };
+ 
+-  openssl_3_0 = common {
++  openssl_3 = common {
+     version = "3.0.3";
+     sha256 = "sha256-7gB4rc7x3l8APGLIDMllJ3IWCcbzu0K3eV3zH4tVjAs=";
+     patches = [
+diff --git a/pkgs/servers/misc/oven-media-engine/default.nix b/pkgs/servers/misc/oven-media-engine/default.nix
+index 655da606ef06..02e904fa98e6 100644
+--- a/pkgs/servers/misc/oven-media-engine/default.nix
++++ b/pkgs/servers/misc/oven-media-engine/default.nix
+@@ -5,7 +5,7 @@
+ , bc
+ , pkg-config
+ , perl
+-, openssl_3_0
++, openssl_3
+ , zlib
+ , ffmpeg
+ , libvpx
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   nativeBuildInputs = [ bc pkg-config perl ];
+-  buildInputs = [ openssl_3_0 srt zlib ffmpeg libvpx libopus srtp jemalloc pcre2 libuuid ];
++  buildInputs = [ openssl_3 srt zlib ffmpeg libvpx libopus srtp jemalloc pcre2 libuuid ];
+ 
+   preBuild = ''
+     patchShebangs core/colorg++
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 6b17ea7fcfa2..1e59dbddefc5 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -990,6 +990,7 @@ mapAliases ({
+   openmpt123 = libopenmpt; # Added 2021-09-05
+   opensans-ttf = throw "'opensans-ttf' has been renamed to/replaced by 'open-sans'"; # Converted to throw 2022-02-22
+   openssh_with_kerberos = throw "'openssh_with_kerberos' has been renamed to/replaced by 'openssh'"; # Converted to throw 2022-02-22
++  openssl_3_0 = openssl_3; # Added 2022-06-27
+   orchis = orchis-theme; # Added 2021-06-09
+   osxfuse = macfuse-stubs; # Added 2021-03-20
+   otter-browser = throw "otter-browser has been removed from nixpkgs, as it was unmaintained"; # Added 2020-02-02
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c31c566a76b3..7ab7c8b524cb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20179,7 +20179,7 @@ with pkgs;
+ 
+   inherit (callPackages ../development/libraries/openssl { })
+     openssl_1_1
+-    openssl_3_0;
++    openssl_3;
+ 
+   opensubdiv = callPackage ../development/libraries/opensubdiv { };
+ 
+@@ -22253,7 +22253,7 @@ with pkgs;
+ 
+   nginxStable = callPackage ../servers/http/nginx/stable.nix {
+     zlib = zlib-ng.override { withZlibCompat = true; };
+-    openssl = openssl_3_0;
++    openssl = openssl_3;
+     pcre = pcre2;
+     withPerl = false;
+     # We don't use `with` statement here on purpose!
+@@ -22263,7 +22263,7 @@ with pkgs;
+ 
+   nginxMainline = callPackage ../servers/http/nginx/mainline.nix {
+     zlib = zlib-ng.override { withZlibCompat = true; };
+-    openssl = openssl_3_0;
++    openssl = openssl_3;
+     pcre = pcre2;
+     withKTLS = true;
+     withPerl = false;
