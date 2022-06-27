@@ -1,22 +1,19 @@
-From: "ken-matsui" <ken-matsui@users.noreply.github.com>
+From: "nthorne" <nthorne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poac: init at 0.4.1
-Date: Mon, 27 Jun 2022 03:07:34 +0000
-Message-ID: <178258.rc906936108@nixpkgs.nixlore.dev>
-In-Reply-To: <178258.rc902063222@nixpkgs.nixlore.dev>
-References: <178258@nixpkgs.nixlore.dev> <178258.rc902063222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.05] conan: mark insecure
+Date: Mon, 27 Jun 2022 06:03:44 +0000
+Message-ID: <178400.r1019647206@nixpkgs.nixlore.dev>
+In-Reply-To: <178400@nixpkgs.nixlore.dev>
+References: <178400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178258#discussion_r906936108
-X-GitHub-Login: ken-matsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178400#pullrequestreview-1019647206
+X-GitHub-Login: nthorne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9524,6 +9524,8 @@ with pkgs;
->  
->    pngquant = callPackage ../tools/graphics/pngquant { };
->  
-> +  poac = callPackage ../development/tools/poac { };
+Approved.
 
-I see. Thank you :)
+This is fine as there are no vulnerabilities already set on pyjwt. If it were, I think you'd have to append this CVE to the attribute's list and then replace the attribute.
+
+Reviewed-by: nthorne <nthorne@users.noreply.github.com>
