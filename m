@@ -1,41 +1,19 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "arcuru" <arcuru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git: 2.36.1 -> 2.37.0
-Date: Mon, 27 Jun 2022 21:21:59 +0000
-Message-ID: <179382.patch.616f603a4bd8@nixpkgs.nixlore.dev>
-In-Reply-To: <179382@nixpkgs.nixlore.dev>
-References: <179382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigal: add `setuptools` to deps
+Date: Mon, 27 Jun 2022 21:22:00 +0000
+Message-ID: <179366.r1020797054@nixpkgs.nixlore.dev>
+In-Reply-To: <179366@nixpkgs.nixlore.dev>
+References: <179366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179382/commits/616f603a4bd8491159bc7bcffc7ec5650a7dacc0
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179366#pullrequestreview-1020797054
+X-GitHub-Login: arcuru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lore.kernel.org/git/xmqqy1xinf00.fsf@gitster.g/T/#u
----
- .../version-management/git-and-tools/git/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index 6e33c013dc92..afd960f0364f 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -26,7 +26,7 @@ assert sendEmailSupport -> perlSupport;
- assert svnSupport -> perlSupport;
- 
- let
--  version = "2.36.1";
-+  version = "2.37.0";
-   svn = subversionClient.override { perlBindings = perlSupport; };
-   gitwebPerlLibs = with perlPackages; [ CGI HTMLParser CGIFast FCGI FCGIProcManager HTMLTagCloud ];
- in
-@@ -39,7 +39,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
--    sha256 = "0w43a35mhc2qf2gjkxjlnkf2lq8g0snf34iy5gqx2678yq7llpa0";
-+    sha256 = "sha256-n3+hcRvQDE7D3eL+REB9wT8S5HcrXjxypY20wHSVQR8=";
-   };
- 
-   outputs = [ "out" ] ++ lib.optional withManual "doc";
+LGTM. I confirmed this fixes the problem, and is the appropriate fix recommended on the wiki - https://nixos.wiki/wiki/Packaging/Python
+
+Reviewed-by: arcuru <arcuru@users.noreply.github.com>
