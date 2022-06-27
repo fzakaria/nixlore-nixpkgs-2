@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.nodeenv: 1.6.0 -> 1.7.0
-Date: Mon, 27 Jun 2022 07:00:24 +0000
-Message-ID: <179208.c1166956345@nixpkgs.nixlore.dev>
-In-Reply-To: <179208@nixpkgs.nixlore.dev>
-References: <179208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: [darwin] propagate the security framework
+Date: Mon, 27 Jun 2022 07:08:28 +0000
+Message-ID: <179298.c1166964921@nixpkgs.nixlore.dev>
+In-Reply-To: <179298@nixpkgs.nixlore.dev>
+References: <179298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179208#issuecomment-1166956345
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179298#issuecomment-1166964921
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 179208` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- pre-commit
-- python310Packages.nodeenv
-- python39Packages.nodeenv
+@ofBorg build stdenvBootstrapTools.test
