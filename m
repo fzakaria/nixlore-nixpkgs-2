@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "k3a" <k3a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Option docs improvements
-Date: Mon, 27 Jun 2022 20:51:23 +0000
-Message-ID: <179351.merged.1656363083@nixpkgs.nixlore.dev>
-In-Reply-To: <179351@nixpkgs.nixlore.dev>
-References: <179351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spr: 1.3.2 -> 1.3.3
+Date: Mon, 27 Jun 2022 20:51:25 +0000
+Message-ID: <179332.r1020767308@nixpkgs.nixlore.dev>
+In-Reply-To: <179332@nixpkgs.nixlore.dev>
+References: <179332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179351
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179332#pullrequestreview-1020767308
+X-GitHub-Login: k3a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47dd5d15c12aa31dfdbdde155d9edba80e56c83c.
+Approved.
+
+Reviewed-by: k3a <k3a@users.noreply.github.com>
