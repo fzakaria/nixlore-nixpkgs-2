@@ -1,39 +1,50 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/foliate: add ebook reader module
-Date: Mon, 27 Jun 2022 21:43:28 +0000
-Message-ID: <179387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.types: add floats.between
+Date: Mon, 27 Jun 2022 21:43:29 +0000
+Message-ID: <179387.patch.327ee1a87a7f@nixpkgs.nixlore.dev>
+In-Reply-To: <179387@nixpkgs.nixlore.dev>
+References: <179387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179387/commits/327ee1a87a7f19528682069e1aeb5806a4700c36
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179387
-base-commit: 5dec280130a28fd14a638f1673823d54cebcaf7c
+ lib/types.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/lib/types.nix b/lib/types.nix
+index 354714b28733..75147e6fcd0d 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -297,6 +297,27 @@ rec {
+         merge = mergeEqualOption;
+     };
+ 
++    # Specialized subdomains of float
++    floats = {
++      /* A float with a fixed range.
++       *
++       * Example:
++       *   (floats.between 0.0 100.0).check (-0.1)
++       *   => false
++       *   (floats.between 0.0 100.0).check (101.0)
++       *   => false
++       *   (floats.between 0.0 1.0).check 0.5
++       *   => true
++       */
++      between = lowest: highest:
++        assert lib.assertMsg (lowest <= highest)
++          "floats.between: lowest must be smaller than highest";
++        addCheck float (x: x >= lowest && x <= highest) // {
++          name = "floatBetween";
++          description = "float between ${toString lowest} and ${toString highest}";
++        };
++    };
++
+     str = mkOptionType {
+       name = "str";
+       description = "string";
