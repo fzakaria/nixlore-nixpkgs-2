@@ -1,19 +1,23 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darwin.iproute2mac: 1.2.1 -> 1.4.0
-Date: Mon, 27 Jun 2022 03:20:43 +0000
-Message-ID: <178822.c1166790842@nixpkgs.nixlore.dev>
-In-Reply-To: <178822@nixpkgs.nixlore.dev>
-References: <178822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kmscon: unstable-2018-09-07 -> 9.0.0
+Date: Mon, 27 Jun 2022 03:20:46 +0000
+Message-ID: <178749.rc906939864@nixpkgs.nixlore.dev>
+In-Reply-To: <178749.rc906934443@nixpkgs.nixlore.dev>
+References: <178749@nixpkgs.nixlore.dev> <178749.rc906934443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178822#issuecomment-1166790842
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178749#discussion_r906939864
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Yes! I have an Intel Macbook Pro and a M1 Macbook Air.
-> 
-> Thanks! Can you add yourself to `maintainers/maintainer-list.nix` and `meta.maintainers` (and drop me from there)?
+> diff --git a/pkgs/os-specific/linux/kmscon/default.nix b/pkgs/os-specific/linux/kmscon/default.nix
+> @@ -33,14 +36,21 @@ stdenv.mkDerivation rec {
+>      pango
+>      pixman
+>      systemd
+> +    mesa
+> +    cmake
 
-Done!
+Ahhh, I see now. Removing it now and force-pushing.
