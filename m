@@ -1,17 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] asciidoc: 9.1.0 -> 10.2.0
-Date: Mon, 27 Jun 2022 19:38:49 +0000
-Message-ID: <179254.r1020691191@nixpkgs.nixlore.dev>
-In-Reply-To: <179254@nixpkgs.nixlore.dev>
-References: <179254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ormar: 0.11.1 -> 0.11.2
+Date: Mon, 27 Jun 2022 19:38:50 +0000
+Message-ID: <179363.r1020691202@nixpkgs.nixlore.dev>
+In-Reply-To: <179363@nixpkgs.nixlore.dev>
+References: <179363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179254#pullrequestreview-1020691191
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179363#pullrequestreview-1020691202
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
