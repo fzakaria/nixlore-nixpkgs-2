@@ -1,15 +1,20 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armadillo: 11.1.1 -> 11.2.0
-Date: Mon, 27 Jun 2022 12:50:49 +0000
-Message-ID: <178936.merged.1656334249@nixpkgs.nixlore.dev>
-In-Reply-To: <178936@nixpkgs.nixlore.dev>
-References: <178936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: clean up the kernel building section a bit
+Date: Mon, 27 Jun 2022 13:00:53 +0000
+Message-ID: <178565.r1020159168@nixpkgs.nixlore.dev>
+In-Reply-To: <178565@nixpkgs.nixlore.dev>
+References: <178565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178936
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178565#pullrequestreview-1020159168
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bb43e0ef1a17e91ff7c09a11e2aa11cd77e29b5.
+Approved.
+
+i like the changes. 
+it helped me to figure out what i did wrong when trying to build my own kernel config whilst getting not understandable nix errors as there was no real example available what really is needed.
+
+Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
