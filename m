@@ -1,29 +1,15 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-web: 10.8.0 -> 10.8.1
-Date: Mon, 27 Jun 2022 07:44:58 +0000
-Message-ID: <179289.r1019747332@nixpkgs.nixlore.dev>
-In-Reply-To: <179289@nixpkgs.nixlore.dev>
-References: <179289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixosTests.virtualbox: fix
+Date: Mon, 27 Jun 2022 07:48:01 +0000
+Message-ID: <179235.c1167004104@nixpkgs.nixlore.dev>
+In-Reply-To: <179235@nixpkgs.nixlore.dev>
+References: <179235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179289#pullrequestreview-1019747332
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179235#issuecomment-1167004104
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Tested together with #179287.
-
-The nixos/jellyfin-tests pass.
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- jellyfin
-- jellyfin-media-player
-- jellyfin-web
-
-Reviewed-by: jojosch <jojosch@users.noreply.github.com>
+On the AMD machine I tried it on, it just times out.  But that machine is stuck on an ancient kernel, and I'm not able to update it, so plausibly it's just some old kernel bug that was since fixed.  I'll update the QEMU options.
