@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `weechat-matrix` fails on `nixpkgs-unstable` (Python 3.10)
-Date: Mon, 27 Jun 2022 12:35:25 +0000
-Message-ID: <178540.closed.1656333325@nixpkgs.nixlore.dev>
-In-Reply-To: <178540@nixpkgs.nixlore.dev>
-References: <178540@nixpkgs.nixlore.dev>
+Subject: Re: Python Package Request: Disnake
+Date: Mon, 27 Jun 2022 16:21:27 +0000
+Message-ID: <178427.c1167568111@nixpkgs.nixlore.dev>
+In-Reply-To: <178427@nixpkgs.nixlore.dev>
+References: <178427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178540
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178427#issuecomment-1167568111
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+You should be able to copy the expression for nextcord.
