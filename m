@@ -1,51 +1,17 @@
-From: "Nitish Kumar" <snapdgn@proton.me>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add snapdgn
-Date: Mon, 27 Jun 2022 19:03:07 +0000
-Message-ID: <179364.patch.546489d01756@nixpkgs.nixlore.dev>
-In-Reply-To: <179364@nixpkgs.nixlore.dev>
-References: <179364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPythonPackage: document why we always propagate python
+Date: Mon, 27 Jun 2022 19:03:21 +0000
+Message-ID: <179318.c1167763989@nixpkgs.nixlore.dev>
+In-Reply-To: <179318@nixpkgs.nixlore.dev>
+References: <179318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179364/commits/546489d01756f83bf085396a9ef728accaa4fa2b
-X-GitHub-Login: snapdgn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179318#issuecomment-1167763989
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- pkgs/top-level/all-packages.nix | 4 ++++
- 2 files changed, 10 insertions(+)
+> I don't think that few extra rebuilds is such a big issue here. What's probably is a real issue is that those rebuilds might require the applications to stop providing the python modules and vice versa. Otherwise we may get double references if both the pythonPackage and its tooling are pulled in by a derivation.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3dc92ba645e6..4d7f171a6eb0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11928,6 +11928,12 @@
-     githubId = 602439;
-     name = "Serguei Narojnyi";
-   };
-+  snapdgn = {
-+    email = "snapdgn@proton.me";
-+    name = "Nitish Kumar";
-+    github = "snapdgn";
-+    githubId = 85608760;
-+  };
-   snicket2100 = {
-     email = "57048005+snicket2100@users.noreply.github.com";
-     github = "snicket2100";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c79af200a9c5..b1755f3a60e3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -275,6 +275,10 @@ with pkgs;
- 
-   bingo = callPackage ../development/tools/bingo {};
- 
-+  binserve = callPackage ../servers/binserve {
-+    inherit (darwin.apple_sdk.frameworks) CoreServices;
-+  };
-+
-   bootstrap-studio = callPackage ../development/web/bootstrap-studio {};
- 
-   breakpad = callPackage ../development/misc/breakpad { };
+Simply wrapping applications with another derivation would mean a tiny additional derivation instead of a larger rebuild.
