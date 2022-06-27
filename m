@@ -1,19 +1,19 @@
-From: "arcuru" <arcuru@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sigal: add `setuptools` to deps
-Date: Mon, 27 Jun 2022 21:22:00 +0000
-Message-ID: <179366.r1020797054@nixpkgs.nixlore.dev>
-In-Reply-To: <179366@nixpkgs.nixlore.dev>
-References: <179366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chain-bench: 0.0.2 -> 0.0.3
+Date: Mon, 27 Jun 2022 21:22:23 +0000
+Message-ID: <179327.r1020797419@nixpkgs.nixlore.dev>
+In-Reply-To: <179327@nixpkgs.nixlore.dev>
+References: <179327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179366#pullrequestreview-1020797054
-X-GitHub-Login: arcuru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179327#pullrequestreview-1020797419
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM. I confirmed this fixes the problem, and is the appropriate fix recommended on the wiki - https://nixos.wiki/wiki/Packaging/Python
+Change looks good to me.
 
-Reviewed-by: arcuru <arcuru@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
