@@ -1,41 +1,83 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] Merge master
-Date: Mon, 27 Jun 2022 05:19:28 +0000
-Message-ID: <179293@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] release-notes: move zfs update from 22.11 to 22.05
+Date: Mon, 27 Jun 2022 05:19:29 +0000
+Message-ID: <179293.patch.93b55ffb0064@nixpkgs.nixlore.dev>
+In-Reply-To: <179293@nixpkgs.nixlore.dev>
+References: <179293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179293/commits/93b55ffb0064f2cdcdf5bab034f17f8848d0626d
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-To fix eval in https://github.com/NixOS/nixpkgs/pull/173702
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179293
-base-commit: c364b662ed6ede51cb5c4d705e4dac4173d4407d
+ nixos/doc/manual/from_md/release-notes/rl-2205.section.xml | 6 ++++++
+ nixos/doc/manual/from_md/release-notes/rl-2211.section.xml | 6 ------
+ nixos/doc/manual/release-notes/rl-2205.section.md          | 4 +++-
+ nixos/doc/manual/release-notes/rl-2211.section.md          | 2 --
+ 4 files changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index 5208671e4dab..678c73bcb412 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -2776,6 +2776,12 @@ sudo cp /var/lib/redis/dump.rdb /var/lib/redis-peertube/dump.rdb
+           runs a PostgreSQL server for the duration of package checks.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <literal>zfs</literal> was updated from 2.1.4 to 2.1.5,
++          enabling it to be used with Linux kernel 5.18.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           <literal>stdenv.mkDerivation</literal> now supports a
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index 8b1e402fc6f4..c62efadbbf1a 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -262,12 +262,6 @@
+           and require manual remediation.
+         </para>
+       </listitem>
+-      <listitem>
+-        <para>
+-          <literal>zfs</literal> was updated from 2.1.4 to 2.1.5,
+-          enabling it to be used with Linux kernel 5.18.
+-        </para>
+-      </listitem>
+       <listitem>
+         <para>
+           memtest86+ was updated from 5.00-coreboot-002 to 6.00-beta2.
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index faf941f56996..9c2f9bcff572 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -971,7 +971,9 @@ In addition to numerous new and upgraded packages, this release has the followin
+   was changed.
+   
+ - The new [`postgresqlTestHook`](https://nixos.org/manual/nixpkgs/stable/#sec-postgresqlTestHook) runs a PostgreSQL server for the duration of package checks.
+-  
++
++- `zfs` was updated from 2.1.4 to 2.1.5, enabling it to be used with Linux kernel 5.18.
++
+ - `stdenv.mkDerivation` now supports a self-referencing `finalAttrs:` parameter
+   containing the final `mkDerivation` arguments including overrides.
+   `drv.overrideAttrs` now supports two parameters `finalAttrs: previousAttrs:`.
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index c2626998843b..f6366c14cf48 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -102,8 +102,6 @@ Use `configure.packages` instead.
+ 
+ - Matrix Synapse now requires entries in the `state_group_edges` table to be unique, in order to prevent accidentally introducing duplicate information (for example, because a database backup was restored multiple times). If your Synapse database already has duplicate rows in this table, this could fail with an error and require manual remediation.
+ 
+-- `zfs` was updated from 2.1.4 to 2.1.5, enabling it to be used with Linux kernel 5.18.
+-
+ - memtest86+ was updated from 5.00-coreboot-002 to 6.00-beta2. It is now the upstream version from https://www.memtest.org/, as coreboot's fork is no longer available.
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
