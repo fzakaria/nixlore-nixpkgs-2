@@ -1,121 +1,123 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/24] noice: move to applications/file-managers
-Date: Mon, 27 Jun 2022 03:18:03 +0000
-Message-ID: <179279.patch.77f472a4cf6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/24] shfm: move to applications/file-managers
+Date: Mon, 27 Jun 2022 03:18:04 +0000
+Message-ID: <179279.patch.d2c526c2e6a8@nixpkgs.nixlore.dev>
 In-Reply-To: <179279@nixpkgs.nixlore.dev>
 References: <179279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179279/commits/77f472a4cf6edee31175f6afe110a10b69a5b9d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179279/commits/d2c526c2e6a866f62245f54e9522893d62ed9966
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../file-managers/noice/default.nix           | 37 +++++++++++++++++++
- pkgs/applications/misc/noice/default.nix      | 37 -------------------
+ .../file-managers/shfm/default.nix            | 38 +++++++++++++++++++
+ pkgs/applications/misc/shfm/default.nix       | 38 -------------------
  pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 38 insertions(+), 38 deletions(-)
- create mode 100644 pkgs/applications/file-managers/noice/default.nix
- delete mode 100644 pkgs/applications/misc/noice/default.nix
+ 3 files changed, 39 insertions(+), 39 deletions(-)
+ create mode 100644 pkgs/applications/file-managers/shfm/default.nix
+ delete mode 100644 pkgs/applications/misc/shfm/default.nix
 
-diff --git a/pkgs/applications/file-managers/noice/default.nix b/pkgs/applications/file-managers/noice/default.nix
+diff --git a/pkgs/applications/file-managers/shfm/default.nix b/pkgs/applications/file-managers/shfm/default.nix
 new file mode 100644
-index 000000000000..e67346c51715
+index 000000000000..602151075fc7
 --- /dev/null
-+++ b/pkgs/applications/file-managers/noice/default.nix
-@@ -0,0 +1,37 @@
-+{ lib, stdenv, fetchgit, ncurses, conf ? null }:
-+
-+with lib;
++++ b/pkgs/applications/file-managers/shfm/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "noice";
-+  version = "0.8";
++  pname = "shfm";
++  version = "0.4.2";
 +
-+  src = fetchgit {
-+    url = "git://git.2f30.org/noice.git";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "0975j4m93s9a21pazwdzn4gqhkngwq7q6ghp0q8a75r6c4fb7aar";
++  src = fetchFromGitHub {
++    owner = "dylanaraps";
++    repo = pname;
++    rev = version;
++    hash = "sha256-ilVrUFfyzOZgjbBTqlHA9hLaTHw1xHFo1Y/tjXygNEs=";
 +  };
 +
 +  postPatch = ''
-+    # Add support for ncurses-6.3. Can be dropped with 0.9 release.
-+    # Fixed upstream at: https://git.2f30.org/noice/commit/53c35e6b340b7c135038e00057a198f03cb7d7cf.html
-+    substituteInPlace noice.c --replace 'printw(str);' 'printw("%s", str);'
++    patchShebangs ./shfm
 +  '';
 +
-+  configFile = optionalString (conf!=null) (builtins.toFile "config.def.h" conf);
-+  preBuild = optionalString (conf!=null) "cp ${configFile} config.def.h";
++  dontConfigure = true;
++  dontBuild = true;
 +
-+  buildInputs = [ ncurses ];
++  installPhase = ''
++    runHook preInstall
++    install -D shfm --target-directory $out/bin/
++    install -D README --target-directory $out/share/doc/${pname}/
++    runHook postInstall
++  '';
 +
-+  buildFlags = [ "LDLIBS=-lncurses" ];
-+
-+  installFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
-+
-+  meta = {
-+    description = "Small ncurses-based file browser";
-+    homepage = "https://git.2f30.org/noice/";
-+    license = licenses.bsd2;
++  meta = with lib; {
++    homepage = "https://github.com/dylanaraps/shfm";
++    description = "POSIX-shell based file manager";
++    license = licenses.mit;
++    maintainers = with maintainers; [ AndersonTorres ];
 +    platforms = platforms.all;
-+    maintainers = with maintainers; [ jfrankenau ];
 +  };
 +}
-diff --git a/pkgs/applications/misc/noice/default.nix b/pkgs/applications/misc/noice/default.nix
+diff --git a/pkgs/applications/misc/shfm/default.nix b/pkgs/applications/misc/shfm/default.nix
 deleted file mode 100644
-index e67346c51715..000000000000
---- a/pkgs/applications/misc/noice/default.nix
+index 602151075fc7..000000000000
+--- a/pkgs/applications/misc/shfm/default.nix
 +++ /dev/null
-@@ -1,37 +0,0 @@
--{ lib, stdenv, fetchgit, ncurses, conf ? null }:
--
--with lib;
+@@ -1,38 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-}:
 -
 -stdenv.mkDerivation rec {
--  pname = "noice";
--  version = "0.8";
+-  pname = "shfm";
+-  version = "0.4.2";
 -
--  src = fetchgit {
--    url = "git://git.2f30.org/noice.git";
--    rev = "refs/tags/v${version}";
--    sha256 = "0975j4m93s9a21pazwdzn4gqhkngwq7q6ghp0q8a75r6c4fb7aar";
+-  src = fetchFromGitHub {
+-    owner = "dylanaraps";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-ilVrUFfyzOZgjbBTqlHA9hLaTHw1xHFo1Y/tjXygNEs=";
 -  };
 -
 -  postPatch = ''
--    # Add support for ncurses-6.3. Can be dropped with 0.9 release.
--    # Fixed upstream at: https://git.2f30.org/noice/commit/53c35e6b340b7c135038e00057a198f03cb7d7cf.html
--    substituteInPlace noice.c --replace 'printw(str);' 'printw("%s", str);'
+-    patchShebangs ./shfm
 -  '';
 -
--  configFile = optionalString (conf!=null) (builtins.toFile "config.def.h" conf);
--  preBuild = optionalString (conf!=null) "cp ${configFile} config.def.h";
+-  dontConfigure = true;
+-  dontBuild = true;
 -
--  buildInputs = [ ncurses ];
+-  installPhase = ''
+-    runHook preInstall
+-    install -D shfm --target-directory $out/bin/
+-    install -D README --target-directory $out/share/doc/${pname}/
+-    runHook postInstall
+-  '';
 -
--  buildFlags = [ "LDLIBS=-lncurses" ];
--
--  installFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
--
--  meta = {
--    description = "Small ncurses-based file browser";
--    homepage = "https://git.2f30.org/noice/";
--    license = licenses.bsd2;
+-  meta = with lib; {
+-    homepage = "https://github.com/dylanaraps/shfm";
+-    description = "POSIX-shell based file manager";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ AndersonTorres ];
 -    platforms = platforms.all;
--    maintainers = with maintainers; [ jfrankenau ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d05f62a1de60..9c2053ec1cc0 100644
+index 9c2053ec1cc0..8e0e78c446a8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8774,7 +8774,7 @@ with pkgs;
+@@ -8904,7 +8904,7 @@ with pkgs;
  
-   nitter = callPackage ../servers/nitter { };
+   sfm = callPackage ../applications/file-managers/sfm { };
  
--  noice = callPackage ../applications/misc/noice { };
-+  noice = callPackage ../applications/file-managers/noice { };
+-  shfm = callPackage ../applications/misc/shfm { };
++  shfm = callPackage ../applications/file-managers/shfm { };
  
-   noip = callPackage ../tools/networking/noip { };
+   noise-repellent = callPackage ../applications/audio/noise-repellent { };
  
