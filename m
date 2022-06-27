@@ -1,57 +1,39 @@
-From: "Ivar Scholten" <ivar.scholten@protonmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.rtl8821ce: unstable-2021-11-19 -> unstable-2022-06-01
-Date: Mon, 27 Jun 2022 21:11:50 +0000
-Message-ID: <179380.patch.2cf54b92dd8a@nixpkgs.nixlore.dev>
-In-Reply-To: <179380@nixpkgs.nixlore.dev>
-References: <179380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] tts: 0.6.2 -> 0.7.1
+Date: Mon, 27 Jun 2022 21:19:09 +0000
+Message-ID: <179381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179380/commits/2cf54b92dd8a4c75517ad213044f5ca161148be8
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179381
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This unbreaks the build for kernel 5.18
----
- pkgs/os-specific/linux/rtl8821ce/default.nix | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/os-specific/linux/rtl8821ce/default.nix b/pkgs/os-specific/linux/rtl8821ce/default.nix
-index 7a6171841f95..f841ba471a42 100644
---- a/pkgs/os-specific/linux/rtl8821ce/default.nix
-+++ b/pkgs/os-specific/linux/rtl8821ce/default.nix
-@@ -8,21 +8,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rtl8821ce";
--  version = "${kernel.version}-unstable-2021-11-19";
-+  version = "${kernel.version}-unstable-2022-06-01";
- 
-   src = fetchFromGitHub {
-     owner = "tomaspinho";
-     repo = "rtl8821ce";
--    rev = "ca204c60724d23ab10244f920d4e50759ed1affb";
--    sha256 = "18ma8a8h1l90dss0k6al7q6plwr57jc9g67p22g9917k1jfbhm97";
-+    rev = "be733dc86781c68571650b395dd0fa6b53c0a039";
-+    sha256 = "sha256-4PgISOjCSSGymz96VwE4jzcUiOEO+Ocuk2kJVIA+TQM=";
-   };
- 
--  # Fixes the build on kernel >= 5.17. Can be removed once https://github.com/tomaspinho/rtl8821ce/pull/267 is merged
--  patches = [(fetchpatch {
--    url = "https://github.com/tomaspinho/rtl8821ce/commit/7b9e55df64b10fed785f22df9f36ed4a30b59d0e.patch";
--    sha256 = "sha256-mpAWOG1aXsklGuDbrRB9Vd36mgeCdctKQaWuuoqEEp0=";
--  })];
--
-   hardeningDisable = [ "pic" ];
- 
-   nativeBuildInputs = [ bc ] ++ kernel.moduleBuildDependencies;
-@@ -47,7 +41,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/tomaspinho/rtl8821ce";
-     license = licenses.gpl2Only;
-     platforms = platforms.linux;
--    broken = stdenv.isAarch64 || kernel.kernelAtLeast "5.18";
-+    broken = stdenv.isAarch64;
-     maintainers = with maintainers; [ hhm ivar ];
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179381
+base-commit: 16de63fcc54e88b9a106a603038dd5dd2feb21eb
