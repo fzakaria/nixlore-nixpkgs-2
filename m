@@ -1,23 +1,21 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kmscon: unstable-2018-09-07 -> 9.0.0
-Date: Mon, 27 Jun 2022 03:20:46 +0000
-Message-ID: <178749.rc906939864@nixpkgs.nixlore.dev>
-In-Reply-To: <178749.rc906934443@nixpkgs.nixlore.dev>
-References: <178749@nixpkgs.nixlore.dev> <178749.rc906934443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin.iproute2mac: 1.2.1 -> 1.4.0
+Date: Mon, 27 Jun 2022 03:39:45 +0000
+Message-ID: <178822.c1166801747@nixpkgs.nixlore.dev>
+In-Reply-To: <178822@nixpkgs.nixlore.dev>
+References: <178822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178749#discussion_r906939864
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178822#issuecomment-1166801747
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kmscon/default.nix b/pkgs/os-specific/linux/kmscon/default.nix
-> @@ -33,14 +36,21 @@ stdenv.mkDerivation rec {
->      pango
->      pixman
->      systemd
-> +    mesa
-> +    cmake
+Typo in the commit message:
 
-Ahhh, I see now. Removing it now and force-pushing.
+> maintiners: …
+
+should probably be
+
+> nixos/maintainers: …
