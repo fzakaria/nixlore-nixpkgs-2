@@ -1,29 +1,32 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Option docs improvements
-Date: Mon, 27 Jun 2022 18:30:05 +0000
-Message-ID: <179351.rc907680326@nixpkgs.nixlore.dev>
-In-Reply-To: <179351.patch.7c81905344bd@nixpkgs.nixlore.dev>
-References: <179351@nixpkgs.nixlore.dev> <179351.patch.7c81905344bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] asciidoc: 9.1.0 -> 10.2.0
+Date: Mon, 27 Jun 2022 18:30:42 +0000
+Message-ID: <179254.rc907680818@nixpkgs.nixlore.dev>
+In-Reply-To: <179254.patch.601d9db27f32@nixpkgs.nixlore.dev>
+References: <179254@nixpkgs.nixlore.dev> <179254.patch.601d9db27f32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179351#discussion_r907680326
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179254#discussion_r907680818
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-options-doc/mergeJSON.py b/nixos/lib/make-options-doc/mergeJSON.py
-> @@ -57,19 +57,24 @@ def _get_method(self, name):
+> diff --git a/pkgs/tools/typesetting/asciidoc/default.nix b/pkgs/tools/typesetting/asciidoc/default.nix
+> @@ -260,55 +254,58 @@ stdenv.mkDerivation rec {
 > [...]
-> +            return "<literallayout>\n</literallayout>"
->          def codespan(self, text):
-> -            return f"<literal>{text}</literal>"
-> +            return f"<literal>{escape(text)}</literal>"
->          def block_code(self, text, info=None):
-> -            info = f" language={quoteattr(info)}" if info is not None else ""
-> -            return f"<programlisting{info}>\n{text}</programlisting>"
-> +            if info == "{=docbook}":
+>          -e "s|^XMLLINT =.*|XMLLINT = '${libxml2.bin}/bin/xmllint'|" \
+> -        -i a2x.py
+> +        -i asciidoc/a2x.py
+>    '') + ''
+>      patchShebangs --host \
+> -      asciidoc.py \
+> -      a2x.py \
+> +      asciidoc/asciidoc.py \
 
-not sure having that hatch is such a great thing. we'll have to make some adjustment to the documentation to get it to work as markdown anyway, and if we have a hatch we have one more place to keep in mind when we finally axe docbook.
+Hmm, somehow I still see this in the installed files:
 
-do you have a special use in mind where this is necessary? maybe a few more extension to the renderer would be better.
+```
+lib/python3.10/site-packages/asciidoc/asciidoc.py
+1:#!/usr/bin/env python3
+```
