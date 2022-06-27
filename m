@@ -1,87 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] firefox-esr-102-unwrapped: init at 102.0esr
-Date: Mon, 27 Jun 2022 19:26:56 +0000
-Message-ID: <179367.patch.32b0554add00@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] firefox-esr-91-unwrapped: 91.10.0esr -> 91.11.0esr
+Date: Mon, 27 Jun 2022 19:26:57 +0000
+Message-ID: <179367.patch.71e855844cac@nixpkgs.nixlore.dev>
 In-Reply-To: <179367@nixpkgs.nixlore.dev>
 References: <179367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179367/commits/32b0554add004e142bd7a6a5e5369a6f5471e3b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179367/commits/71e855844cacc8dde732db023e99cd36888a76a6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/102.0/releasenotes/
-(cherry picked from commit 18323645997925e0b9aa49ad06532e8a8b85549c)
+https://www.mozilla.org/en-US/firefox/91.11.0/releasenotes/
+(cherry picked from commit ddc17118f07f32a967f7deb0a6468a2192df80a1)
 ---
- nixos/tests/all-tests.nix                     |  1 +
- .../networking/browsers/firefox/packages.nix  | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 29 insertions(+)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index f4b6ee73562e..9d796b1b8f83 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -159,6 +159,7 @@ in
-   firefox = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox; };
-   firefox-esr    = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-esr; }; # used in `tested` job
-   firefox-esr-91 = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-esr-91; };
-+  firefox-esr-102 = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-esr-102; };
-   firejail = handleTest ./firejail.nix {};
-   firewall = handleTest ./firewall.nix {};
-   fish = handleTest ./fish.nix {};
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 68df56d637ab..f8dd0f6ffdee 100644
+index f8dd0f6ffdee..fbf7ee1e1116 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -26,6 +26,32 @@ rec {
-     };
-   };
+@@ -54,11 +54,11 @@ rec {
  
-+  firefox-esr-102 = buildMozillaMach rec {
-+    pname = "firefox-esr";
-+    version = "102.0esr";
-+    applicationName = "Mozilla Firefox ESR";
-+    src = fetchurl {
-+      url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
-+      sha512 = "76494363ffdbd33b61912ac72b5cc15450e4b2936898c84fcf3980ccfa6d7ecc05524a63a60827d6caba999ada5cfd6f121e893ba0587778ce11654d0daf21d7";
-+    };
-+
-+    meta = {
-+      description = "A web browser built from Firefox Extended Support Release source tree";
-+      homepage = "http://www.mozilla.com/en-US/firefox/";
-+      maintainers = with lib.maintainers; [ hexa ];
-+      platforms = lib.platforms.unix;
-+      badPlatforms = lib.platforms.darwin;
-+      broken = stdenv.buildPlatform.is32bit; # since Firefox 60, build on 32-bit platforms fails with "out of memory".
-+                                             # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
-+      license = lib.licenses.mpl20;
-+    };
-+    tests = [ nixosTests.firefox-esr-102 ];
-+    updateScript = callPackage ./update.nix {
-+      attrPath = "firefox-esr-102-unwrapped";
-+      versionSuffix = "esr";
-+    };
-+  };
-+
    firefox-esr-91 = buildMozillaMach rec {
      pname = "firefox-esr";
-     version = "91.10.0esr";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dcb2ce627f8d..6d85a4ebf608 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26519,9 +26519,11 @@ with pkgs;
-   firefoxPackages = recurseIntoAttrs (callPackage ../applications/networking/browsers/firefox/packages.nix {});
+-    version = "91.10.0esr";
++    version = "91.11.0esr";
+     applicationName = "Mozilla Firefox ESR";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "8344b829d7bd86250afdd4cb582e27ed5705b3ef48aec50b9a39abc17deba86c9fd721f4667f5c2155e3d7cd1d6e1f82ff8e218ced3a16a4e06bb414ee0690f8";
++      sha512 = "bff3a399c03bd1cdaaec0b6963b1558aa35b6338b6c02042ffd65fec0aedd344d01718692e881332f5f352c32da15ba09a20a09ee072200b47ae840bc0585a96";
+     };
  
-   firefox-unwrapped = firefoxPackages.firefox;
-+  firefox-esr-102-unwrapped = firefoxPackages.firefox-esr-102;
-   firefox-esr-91-unwrapped = firefoxPackages.firefox-esr-91;
-   firefox = wrapFirefox firefox-unwrapped { };
-   firefox-wayland = wrapFirefox firefox-unwrapped { forceWayland = true; };
-+  firefox-esr-102 = wrapFirefox firefox-esr-102-unwrapped { };
-   firefox-esr-91 = wrapFirefox firefox-esr-91-unwrapped { };
- 
-   firefox-esr = firefox-esr-91;
+     meta = {
