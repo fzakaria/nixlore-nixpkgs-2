@@ -1,15 +1,15 @@
 From: "vulpes2" <vulpes2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] Merge pull request #177078 from jtojnar/fc
-Date: Mon, 27 Jun 2022 06:37:35 +0000
-Message-ID: <179297.patch.db6071802781@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] Merge #175785: libidn2: hack to avoid referencing bootstrap tools
+Date: Mon, 27 Jun 2022 06:37:36 +0000
+Message-ID: <179297.patch.5ffd19ddbfdb@nixpkgs.nixlore.dev>
 In-Reply-To: <179297@nixpkgs.nixlore.dev>
 References: <179297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179297/commits/db6071802781e8fcf7a70b84a65698f0655d60e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179297/commits/5ffd19ddbfdb7e04b3e0cebc8aad56153bedf2d0
 X-GitHub-Login: vulpes2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit db6071802781e8fcf7a70b84a65698f0655d60e2 is a merge and has no patch of its own.]
+[nixlore: commit 5ffd19ddbfdb7e04b3e0cebc8aad56153bedf2d0 is a merge and has no patch of its own.]
