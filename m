@@ -1,15 +1,20 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-ocl: add web archive link since other links 404
-Date: Mon, 27 Jun 2022 17:34:26 +0000
-Message-ID: <179342.merged.1656351266@nixpkgs.nixlore.dev>
-In-Reply-To: <179342@nixpkgs.nixlore.dev>
-References: <179342@nixpkgs.nixlore.dev>
+Subject: logseq added support for the logseq protocol (`logseq://`), we don't have a handler for it
+Date: Mon, 27 Jun 2022 17:49:21 +0000
+Message-ID: <179359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179342
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179359
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89c333f759dc290fcfd477b1bc34672dae276faf.
+Around this version logseq added support for the [logseq protocol](https://docs.logseq.com/#/page/Logseq%20Protocol) (`logseq://`), shouldn't we have a handler for it?
+Something like:
+`xdg.mime.defaultApplications."x-scheme-handler/logseq" = "logseq.desktop"`
+
+_Originally posted by @necauqua in https://github.com/NixOS/nixpkgs/issues/179013#issuecomment-1167341924_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/179359
