@@ -1,36 +1,40 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] libxkbcommon: 1.4.0 -> 1.4.1
-Date: Mon, 27 Jun 2022 06:36:41 +0000
-Message-ID: <179297.patch.1a11501d85df@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] file: 5.41 -> 5.42 (#177347)
+Date: Mon, 27 Jun 2022 06:36:42 +0000
+Message-ID: <179297.patch.6adaaf8d8ef2@nixpkgs.nixlore.dev>
 In-Reply-To: <179297@nixpkgs.nixlore.dev>
 References: <179297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179297/commits/1a11501d85df154135c5168cbad3f54349556b91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179297/commits/6adaaf8d8ef21a9a51517ce5adec8279dbe00c0d
 X-GitHub-Login: vulpes2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libxkbcommon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/file/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libxkbcommon/default.nix b/pkgs/development/libraries/libxkbcommon/default.nix
-index 5c632009beef..ca7feb996f7e 100644
---- a/pkgs/development/libraries/libxkbcommon/default.nix
-+++ b/pkgs/development/libraries/libxkbcommon/default.nix
-@@ -21,11 +21,11 @@
+diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
+index 9b982f2c2eac..eb14a4a71424 100644
+--- a/pkgs/tools/misc/file/default.nix
++++ b/pkgs/tools/misc/file/default.nix
+@@ -7,14 +7,14 @@
  
  stdenv.mkDerivation rec {
-   pname = "libxkbcommon";
--  version = "1.4.0";
-+  version = "1.4.1";
+   pname = "file";
+-  version = "5.41";
++  version = "5.42";
  
    src = fetchurl {
-     url = "https://xkbcommon.org/download/${pname}-${version}.tar.xz";
--    sha256 = "0ca00awfzvxiznvd4mgwgxyqxiwvi07j5xxmg5z0l47rcd9fqv0h";
-+    sha256 = "0fbb2dyjvf71p42y2jmwdcylsvj03w52f5rb23c2d00rwahhfg4l";
+     urls = [
+-      "ftp://ftp.astron.com/pub/file/${pname}-${version}.tar.gz"
++      "https://astron.com/pub/file/${pname}-${version}.tar.gz"
+       "https://distfiles.macports.org/file/${pname}-${version}.tar.gz"
+     ];
+-    sha256 = "sha256-E+Uyx7Nk99V+I9/uoxRxAxUMuQWTpXr4bBDk9uQRYD8=";
++    sha256 = "sha256-wHb7TQKcdAc/FcQzYe9XLPuGhAfTRxkLqDSvOxY5sOQ=";
    };
  
-   outputs = [ "out" "dev" "doc" ];
+   strictDeps = true;
