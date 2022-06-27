@@ -1,38 +1,28 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cutter: 2.0.5 -> 2.1.0
-Date: Mon, 27 Jun 2022 18:44:10 +0000
-Message-ID: <179362.patch.236877bbaa62@nixpkgs.nixlore.dev>
-In-Reply-To: <179362@nixpkgs.nixlore.dev>
-References: <179362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] asciidoc: 9.1.0 -> 10.2.0
+Date: Mon, 27 Jun 2022 18:49:49 +0000
+Message-ID: <179254.rc907696404@nixpkgs.nixlore.dev>
+In-Reply-To: <179254.rc907680818@nixpkgs.nixlore.dev>
+References: <179254@nixpkgs.nixlore.dev> <179254.rc907680818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179362/commits/236877bbaa620c252db0678c6054467fecf16ed5
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179254#discussion_r907696404
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/rizin/cutter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/typesetting/asciidoc/default.nix b/pkgs/tools/typesetting/asciidoc/default.nix
+> @@ -260,55 +254,58 @@ stdenv.mkDerivation rec {
+> [...]
+>          -e "s|^XMLLINT =.*|XMLLINT = '${libxml2.bin}/bin/xmllint'|" \
+> -        -i a2x.py
+> +        -i asciidoc/a2x.py
+>    '') + ''
+>      patchShebangs --host \
+> -      asciidoc.py \
+> -      a2x.py \
+> +      asciidoc/asciidoc.py \
 
-diff --git a/pkgs/development/tools/analysis/rizin/cutter.nix b/pkgs/development/tools/analysis/rizin/cutter.nix
-index a6ac4fbce12f..f7c5eae72a84 100644
---- a/pkgs/development/tools/analysis/rizin/cutter.nix
-+++ b/pkgs/development/tools/analysis/rizin/cutter.nix
-@@ -11,13 +11,13 @@
- 
- mkDerivation rec {
-   pname = "cutter";
--  version = "2.0.5";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "rizinorg";
-     repo = "cutter";
-     rev = "v${version}";
--    sha256 = "sha256-ljws9S7ZxZK/Ou8jgGSoR++vtzFTEBywHMhCC/UOLEs=";
-+    sha256 = "sha256-JfJQuEUeLXCjzm4d0ZNHRVazF0Bk6fVAsNvBb+okoXs=";
-     fetchSubmodules = true;
-   };
- 
+I removed `patchShebangs` cause it wasn't necessary.
+Files in `lib/python3.10/site-packages/asciidoc` aren't marked executable anyway, so the shebang shouldn't matter.
