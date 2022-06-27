@@ -1,44 +1,54 @@
-From: "5aaee9" <5aaee9@users.noreply.github.com>
+From: "Indexyz" <jiduye@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libguestfish: 1.48.0 -> 1.48.3
-Date: Mon, 27 Jun 2022 06:49:55 +0000
-Message-ID: <179299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libguestfish: bump to 1.48.3, fix ocaml lib
+Date: Mon, 27 Jun 2022 06:49:56 +0000
+Message-ID: <179299.patch.aa1beb1a72ff@nixpkgs.nixlore.dev>
+In-Reply-To: <179299@nixpkgs.nixlore.dev>
+References: <179299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179299/commits/aa1beb1a72ff358f89255288102ff35abefea908
 X-GitHub-Login: 5aaee9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Bump version: 1.48.0 -> 1.48.3
-Fix ocaml lib output path
-
-[doc/languages-frameworks/ocaml.section.md](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/ocaml.section.md#packaging-guide-sec-language-ocaml-packaging)
-> OCaml libraries should be installed in `$(out)/lib/ocaml/${ocaml.version}/site-lib/`. Such directories are automatically added to the `$OCAMLPATH` environment variable when building another package that depends on them or when opening a `nix-shell`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179299
-base-commit: 4287cc71bef469c280416e4dd0459c1941e5e049
+ pkgs/development/libraries/libguestfs/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/libguestfs/default.nix b/pkgs/development/libraries/libguestfs/default.nix
+index d65ead78624c..8eef91f807e1 100644
+--- a/pkgs/development/libraries/libguestfs/default.nix
++++ b/pkgs/development/libraries/libguestfs/default.nix
+@@ -10,13 +10,16 @@
+ assert appliance == null || lib.isDerivation appliance;
+ assert javaSupport -> jdk != null;
+ 
++let
++  ocaml = ocamlPackages.ocaml;
++in
+ stdenv.mkDerivation rec {
+   pname = "libguestfs";
+-  version = "1.48.0";
++  version = "1.48.3";
+ 
+   src = fetchurl {
+     url = "https://libguestfs.org/download/${lib.versions.majorMinor version}-stable/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-FoH93t/PSEym3uxUIwMwoy3vvTDCqx+BeI4lLLXQSCk=";
++    sha256 = "sha256-vSb7QOsSvrn932nDJo3U23p8x3g26uhSkgPUdlMUxqk=";
+   };
+ 
+   strictDeps = true;
+@@ -38,9 +41,9 @@ stdenv.mkDerivation rec {
+     substituteInPlace run.in        --replace '#!/bin/bash' '#!${stdenv.shell}'
+     substituteInPlace ocaml-link.sh.in --replace '#!/bin/bash' '#!${stdenv.shell}'
+ 
+-    # $(OCAMLLIB) is read-only "${ocamlPackages.ocaml}/lib/ocaml"
+-    substituteInPlace ocaml/Makefile.am            --replace '$(DESTDIR)$(OCAMLLIB)' '$(out)/lib/ocaml'
+-    substituteInPlace ocaml/Makefile.in            --replace '$(DESTDIR)$(OCAMLLIB)' '$(out)/lib/ocaml'
++    # $(OCAMLLIB) is read-only "${ocaml}/lib/ocaml/${ocaml.version}/site-lib"
++    substituteInPlace ocaml/Makefile.am            --replace '$(DESTDIR)$(OCAMLLIB)' '$(out)/lib/ocaml/${ocaml.version}/site-lib'
++    substituteInPlace ocaml/Makefile.in            --replace '$(DESTDIR)$(OCAMLLIB)' '$(out)/lib/ocaml/${ocaml.version}/site-lib'
+ 
+     # some scripts hardcore /usr/bin/env which is not available in the build env
+     patchShebangs .
