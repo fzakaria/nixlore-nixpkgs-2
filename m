@@ -1,16 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ysangkok" <ysangkok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: markdown option docs
-Date: Mon, 27 Jun 2022 15:48:16 +0000
-Message-ID: <176146.c1167521056@nixpkgs.nixlore.dev>
-In-Reply-To: <176146@nixpkgs.nixlore.dev>
-References: <176146@nixpkgs.nixlore.dev>
+Subject: Re: haskell.packages.ghc922.servant-server fails to build
+Date: Mon, 27 Jun 2022 18:30:27 +0000
+Message-ID: <176423.c1167726876@nixpkgs.nixlore.dev>
+In-Reply-To: <176423@nixpkgs.nixlore.dev>
+References: <176423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176146#issuecomment-1167521056
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176423#issuecomment-1167726876
+X-GitHub-Login: ysangkok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pennae, found some improvements #179351
-(not related to the previous two messages)
+No patches should be necessary at all, Servant 0.19.1 is compatible with GHC 9.2.3. What happens if you just remove the patch @GoldsteinE ?
