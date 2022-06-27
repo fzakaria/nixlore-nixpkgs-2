@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.dracula-theme.theme-dracula: 2.22.3 -> 2.24.2
-Date: Mon, 27 Jun 2022 17:21:42 +0000
-Message-ID: <179336.r1020529875@nixpkgs.nixlore.dev>
-In-Reply-To: <179336@nixpkgs.nixlore.dev>
-References: <179336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-ocl: add web archive link since other links 404
+Date: Mon, 27 Jun 2022 17:34:26 +0000
+Message-ID: <179342.merged.1656351266@nixpkgs.nixlore.dev>
+In-Reply-To: <179342@nixpkgs.nixlore.dev>
+References: <179342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179336#pullrequestreview-1020529875
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179342
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 179336 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- vscode-extensions.dracula-theme.theme-dracula
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 89c333f759dc290fcfd477b1bc34672dae276faf.
