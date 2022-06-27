@@ -1,37 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] spidermonkey_91: 91.10.0 -> 91.11.0
-Date: Mon, 27 Jun 2022 19:27:01 +0000
-Message-ID: <179367.patch.133fdc6d6214@nixpkgs.nixlore.dev>
-In-Reply-To: <179367@nixpkgs.nixlore.dev>
-References: <179367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] asciidoc: 9.1.0 -> 10.2.0
+Date: Mon, 27 Jun 2022 19:32:10 +0000
+Message-ID: <179254.c1167793596@nixpkgs.nixlore.dev>
+In-Reply-To: <179254@nixpkgs.nixlore.dev>
+References: <179254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179367/commits/133fdc6d6214a5fdc4b913fc89fc8f9a340d30e4
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179254#issuecomment-1167793596
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d3d7ea1acea73cd70aa89f9c04ecc7cbf4ac1643)
----
- pkgs/development/interpreters/spidermonkey/91.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/spidermonkey/91.nix b/pkgs/development/interpreters/spidermonkey/91.nix
-index b78fcc39b1a8..125c60f23724 100644
---- a/pkgs/development/interpreters/spidermonkey/91.nix
-+++ b/pkgs/development/interpreters/spidermonkey/91.nix
-@@ -23,11 +23,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "spidermonkey";
--  version = "91.10.0";
-+  version = "91.11.0";
- 
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}esr/source/firefox-${version}esr.source.tar.xz";
--    sha512 = "8344b829d7bd86250afdd4cb582e27ed5705b3ef48aec50b9a39abc17deba86c9fd721f4667f5c2155e3d7cd1d6e1f82ff8e218ced3a16a4e06bb414ee0690f8";
-+    sha512 = "bff3a399c03bd1cdaaec0b6963b1558aa35b6338b6c02042ffd65fec0aedd344d01718692e881332f5f352c32da15ba09a20a09ee072200b47ae840bc0585a96";
-   };
- 
-   outputs = [ "out" "dev" ];
+I solved it by using `buildPackages.asciidoc`, as was the case before this change.
