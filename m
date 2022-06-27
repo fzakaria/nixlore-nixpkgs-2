@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bird: 2.0.9 -> 2.0.10
-Date: Mon, 27 Jun 2022 10:31:29 +0000
-Message-ID: <179316.merged.1656325889@nixpkgs.nixlore.dev>
-In-Reply-To: <179316@nixpkgs.nixlore.dev>
-References: <179316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] busybox: patch CVE-2022-30065
+Date: Mon, 27 Jun 2022 10:44:11 +0000
+Message-ID: <179321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179316
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179321
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b213d85cedbad4b1aec3e910814196a500b853d2.
+Bot-based backport to `release-22.05`, triggered by a label in #178736.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179321
+base-commit: 621a3f9aafc25c6e7b4cf8f6a1870aa63f832885
