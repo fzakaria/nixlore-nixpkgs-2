@@ -1,49 +1,104 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] buildRustPackage: fix overrideAttrs
-Date: Mon, 27 Jun 2022 22:42:36 +0000
-Message-ID: <179392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] buildRustPackage: minimally invasive way to fix overriding cargoSha256
+Date: Mon, 27 Jun 2022 22:42:37 +0000
+Message-ID: <179392.patch.2539c7df614b@nixpkgs.nixlore.dev>
+In-Reply-To: <179392@nixpkgs.nixlore.dev>
+References: <179392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179392/commits/2539c7df614b00c9dbe25e2afbc02cf0d1987b01
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this commit doesn't change any hashes yet
-
-this fixes overriding cargoSha256 and other attrs
-
-so no need to overriding cargoDeps anymore
-
-will drop the first 2 commits before merge
-
-Closes https://github.com/NixOS/nixpkgs/issues/107070
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179392
-base-commit: 6111acd7e64c8ad248f296db9ca778918299d728
+ .../rust/build-rust-package/default.nix       | 22 ++++++++++---------
+ pkgs/top-level/all-packages.nix               | 18 +++++++++++++++
+ 2 files changed, 30 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+index 95b6f357e56a..b2342296456d 100644
+--- a/pkgs/build-support/rust/build-rust-package/default.nix
++++ b/pkgs/build-support/rust/build-rust-package/default.nix
+@@ -58,17 +58,18 @@ assert buildType == "release" || buildType == "debug";
+ 
+ let
+ 
+-  cargoDeps =
++  cargoDeps = finalAttrs:
+     if cargoVendorDir != null then null
+     else if cargoLock != null then importCargoLock cargoLock
+     else fetchCargoTarball ({
+-      inherit src srcs sourceRoot unpackPhase cargoUpdateHook;
++      inherit (finalAttrs) src;
++      inherit srcs sourceRoot unpackPhase cargoUpdateHook;
+       name = cargoDepsName;
+       patches = cargoPatches;
+-    } // lib.optionalAttrs (args ? cargoHash) {
+-      hash = args.cargoHash;
+-    } // lib.optionalAttrs (args ? cargoSha256) {
+-      sha256 = args.cargoSha256;
++    } // lib.optionalAttrs (finalAttrs ? cargoHash) {
++      hash = finalAttrs.cargoHash;
++    } // lib.optionalAttrs (finalAttrs ? cargoSha256) {
++      sha256 = finalAttrs.cargoSha256;
+     } // depsExtraArgs);
+ 
+   # If we have a cargoSha256 fixed-output derivation, validate it at build time
+@@ -97,10 +98,11 @@ in
+ # See https://os.phil-opp.com/testing/ for more information.
+ assert useSysroot -> !(args.doCheck or true);
+ 
+-stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "cargoLock" ]) // lib.optionalAttrs useSysroot {
++stdenv.mkDerivation (finalAttrs: ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "cargoLock" ]) // lib.optionalAttrs useSysroot {
+   RUSTFLAGS = "--sysroot ${sysroot} " + (args.RUSTFLAGS or "");
+ } // {
+-  inherit buildAndTestSubdir cargoDeps;
++  inherit buildAndTestSubdir;
++  cargoDeps = cargoDeps finalAttrs;
+ 
+   cargoBuildType = buildType;
+ 
+@@ -150,10 +152,10 @@ stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "carg
+ 
+   strictDeps = true;
+ 
+-  passthru = { inherit cargoDeps; } // (args.passthru or {});
++  passthru = { cargoDeps = cargoDeps finalAttrs; } // (args.passthru or {});
+ 
+   meta = {
+     # default to Rust's platforms
+     platforms = rustc.meta.platforms;
+   } // meta;
+-})
++}))
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c31c566a76b3..86a0d9eded14 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -394,6 +394,24 @@ with pkgs;
+ 
+   deadnix = callPackage ../development/tools/deadnix { };
+ 
++  deadnix1 = (deadnix.overrideAttrs (finalAttrs: previousAttrs: {
++    version = finalAttrs.src.rev;
++    src = fetchFromGitHub {
++      owner = "astro";
++      repo = "deadnix";
++      rev = "83c42cc64d190ecb72f5929eab0f64fe88e25dc4";
++      sha256 = "sha256-npyHYIJW7HyGIFpCZZK+t5JM/v2LsyFhAGJxX1DXO7E=";
++    };
++
++    cargoSha256 = "sha256-kZ4Bd0ba63QBHLAy7WwaR6KCZ3RwuPgp3h8+PKF9LQQ=";
++    # no longer necessary to override cargoDeps
++    #cargoDeps = previousAttrs.cargoDeps.overrideAttrs (lib.const {
++    #  name = "deadnix-vendor.tar.gz";
++    #  inherit (finalAttrs) src;
++    #  outputHash = "sha256-9U8cZ8+oa9n1kP3WgYSpk9deC3zBECH/YSTNA9e4jsc=";
++    #});
++  }));
++
+   dsq = callPackage ../tools/misc/dsq { buildGoModule = buildGo118Module; };
+ 
+   each = callPackage ../tools/text/each { };
