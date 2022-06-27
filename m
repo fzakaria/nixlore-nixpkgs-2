@@ -1,28 +1,27 @@
-From: "maaslalani" <maaslalani@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] revive: init at 1.2.1
-Date: Mon, 27 Jun 2022 22:45:24 +0000
-Message-ID: <176812.rc907858818@nixpkgs.nixlore.dev>
-In-Reply-To: <176812.rc907509284@nixpkgs.nixlore.dev>
-References: <176812@nixpkgs.nixlore.dev> <176812.rc907509284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] release-cross.nix: fix cross bootstrap tools eval
+Date: Mon, 27 Jun 2022 23:25:30 +0000
+Message-ID: <176901.c1168031239@nixpkgs.nixlore.dev>
+In-Reply-To: <176901@nixpkgs.nixlore.dev>
+References: <176901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176812#discussion_r907858818
-X-GitHub-Login: maaslalani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176901#issuecomment-1168031239
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/revive/default.nix b/pkgs/development/tools/revive/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    sha256 = "sha256-0kHO5/vZ+EfkeJ+BtA7N9mLwU0BFp1xfGv5ZuQByfzY=";
-> +    # populate values that require us to use git. By doing this in postFetch we
-> +    # can delete .git afterwards and maintain better reproducibility of the src.
-> +    leaveDotGit = true;
-> +    postFetch = ''
-> +      git rev-parse HEAD > $out/COMMIT
-> +      # 0000-00-00T00:00:00Z
-> +      date -u -d "@$(git log -1 --pretty=%ct)" "+%Y-%m-%dT%H:%M:%SZ" > $out/SOURCE_DATE_EPOCH
+I'm a bit late to the discussion here, but...
 
-Hey @06kellyjac, I have tried many methods of escaping the spaces but the `ldflags` was causing issues when building. I think the date format in the latest commit should be okay (it replaces the spaces with `T` and `Z` so that there are no spaces).
-Do you know of a way to escape the spaces when building?
+> I don't really like `pkgsCross` in general -- it is very gross it is _part_ of the package set and not some out of band convenience.
+
+Does this dislike extend to `pkgs.buildPackages`?
+
+I always thought of `pkgs: pkgs.pkgsCross._` as the [right inverses](https://en.wikipedia.org/wiki/Left_inverse_function#Right_inverses) of `pkgs: pkgs.buildPackages`.
+
+> I get very nervous about platform enumeration happening for no good reason
+
+Manually-coded enumeration bothers me too.  Unfortunately because so much software needs [Rosetta Stones](https://github.com/NixOS/nixpkgs/commit/9e4ba681fddd06b0d84048e3b512f86ce9f8131d) we can't really avoid having a manual enumeration for each of the four non-vendor components of a multiarch tuple: cpu-and-mode, kernel, libc, abi.  Would it still make you nervous if `lib.getAttrs (pkgs.pkgsCross)` were defined as the product of those lists (possibly filtered to remove nonsense combinations)?
+
+Unfortunately nix doesn't have a [high-precedence postfix function application operator](https://gitlab.haskell.org/ghc/ghc/-/wikis/records/declared-overloaded-record-fields/dot-postfix).  If people have to write `(pkgsCross "awesome-platform").myPackage` they may resort to torches and pitchforks... so it might be hard to avoid some kind of enumeration since the set of attributes in an attrset must be finite.
