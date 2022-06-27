@@ -1,25 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "k3a" <k3a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo: 1.9.11p1 -> 1.9.11p3
-Date: Mon, 27 Jun 2022 20:36:47 +0000
-Message-ID: <179261.c1167861991@nixpkgs.nixlore.dev>
-In-Reply-To: <179261@nixpkgs.nixlore.dev>
-References: <179261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spr: 1.3.2 -> 1.3.3
+Date: Mon, 27 Jun 2022 20:37:07 +0000
+Message-ID: <179332.c1167862362@nixpkgs.nixlore.dev>
+In-Reply-To: <179332@nixpkgs.nixlore.dev>
+References: <179332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179261#issuecomment-1167861991
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179332#issuecomment-1167862362
+X-GitHub-Login: k3a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
+Result of `nixpkgs-review pr 179332` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-179261-to-release-22.05 origin/release-22.05
-cd .worktree/backport-179261-to-release-22.05
-git checkout -b backport-179261-to-release-22.05
-ancref=$(git merge-base 251f166d7ebb30bbd40461385f4fc39701a05333 1349b184baee960fa36b82ab8f5dc585881f3963)
-git cherry-pick -x $ancref..1349b184baee960fa36b82ab8f5dc585881f3963
-```
+  1 package built:
+
+- spr
