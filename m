@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-web: fix jitsi
-Date: Mon, 27 Jun 2022 14:07:51 +0000
-Message-ID: <177648.merged.1656338871@nixpkgs.nixlore.dev>
-In-Reply-To: <177648@nixpkgs.nixlore.dev>
-References: <177648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] polaris: init at 0.13.5
+Date: Mon, 27 Jun 2022 16:40:06 +0000
+Message-ID: <178052.rc907584494@nixpkgs.nixlore.dev>
+In-Reply-To: <178052.rc905712599@nixpkgs.nixlore.dev>
+References: <178052@nixpkgs.nixlore.dev> <178052.rc905712599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177648
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178052#discussion_r907584494
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 819e4d63fc7f337a822a049fd055cd7615a5e0d6.
+> diff --git a/pkgs/servers/polaris/default.nix b/pkgs/servers/polaris/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +
+> +  # compile-time environment variables
+> +  POLARIS_WEB_DIR = "${polaris-web}/share/polaris-web";
+> +  POLARIS_SWAGGER_DIR = "${placeholder "out"}/swagger";
+> +
+> +  postInstall = ''
+> +    cp -r docs/swagger $out/
+> +  '';
+
+I see, they should still go to somewhere else than in the raw out
