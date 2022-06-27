@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc922Binary: init at 9.2.2
-Date: Sun, 26 Jun 2022 11:50:16 +0000
-Message-ID: <168003.merged.1656244216@nixpkgs.nixlore.dev>
-In-Reply-To: <168003@nixpkgs.nixlore.dev>
-References: <168003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: provide path to UEFI firmware
+Date: Mon, 27 Jun 2022 03:37:22 +0000
+Message-ID: <167836.c1166800424@nixpkgs.nixlore.dev>
+In-Reply-To: <167836@nixpkgs.nixlore.dev>
+References: <167836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168003
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167836#issuecomment-1166800424
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 1216772f5da8c6d6efaecb798f92f035a8d93cf1.
+@zowoq I don't see `QEMU_EFI.fd` in the qemu default output. How would this work?
