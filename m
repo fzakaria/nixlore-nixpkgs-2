@@ -1,17 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] healthchecks: init at 2.2.1
-Date: Sun, 26 Jun 2022 21:03:35 +0000
-Message-ID: <175919.c1166644742@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jun 2022 09:55:46 +0000
+Message-ID: <175919.c1167142716@nixpkgs.nixlore.dev>
 In-Reply-To: <175919@nixpkgs.nixlore.dev>
 References: <175919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175919#issuecomment-1166644742
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175919#issuecomment-1167142716
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I took a look at your code and made a few commits so you could follow what I did and why: https://github.com/phaer/nixpkgs/compare/phaer-healthchecks...aanderse:nixos/healthchecks?expand=1
+@aanderse Thanks for your work, really appreciated!
 
-Please feel free to `cherry-pick` this directly into your branch and then `squash` - no need to attribute me on any of this. Note that I didn't try to build any of this... so I apologize in advance if anything doesn't work :sweat_smile:
+I didn't know about RFC052, going to drop the static UIDs. Will also pick your fixed user check in the manage script as well as the StateDirectory stuff.
+
+Regarding configuration, I don't really see the benefit in this case, but I might be missing something? You can already override STATIC_ROOT or PYTHON_PATH by just setting settings.PYTHON_PATH to whatever, no mkForce needed.
