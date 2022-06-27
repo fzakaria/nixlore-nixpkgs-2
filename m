@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yq-go: 4.25.2 -> 4.25.3
-Date: Mon, 27 Jun 2022 06:19:49 +0000
-Message-ID: <179227.merged.1656310789@nixpkgs.nixlore.dev>
-In-Reply-To: <179227@nixpkgs.nixlore.dev>
-References: <179227@nixpkgs.nixlore.dev>
+Subject: Re: Parallels guest doesn't work
+Date: Mon, 27 Jun 2022 06:23:37 +0000
+Message-ID: <179117.c1166925914@nixpkgs.nixlore.dev>
+In-Reply-To: <179117@nixpkgs.nixlore.dev>
+References: <179117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179227
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179117#issuecomment-1166925914
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98fce5235a6cf22b9242420e0ebf7028d22d4011.
+Duplicate of #31882
