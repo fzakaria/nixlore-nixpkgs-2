@@ -1,17 +1,17 @@
-From: "k3a" <k3a@users.noreply.github.com>
+From: "necauqua" <necauqua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluejeans-gui: 2.27.0.130 -> 2.29.1.3
-Date: Mon, 27 Jun 2022 13:05:56 +0000
-Message-ID: <178993.r1020166551@nixpkgs.nixlore.dev>
-In-Reply-To: <178993@nixpkgs.nixlore.dev>
-References: <178993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] logseq: 0.7.0 -> 0.7.5
+Date: Mon, 27 Jun 2022 13:17:30 +0000
+Message-ID: <179013.c1167341924@nixpkgs.nixlore.dev>
+In-Reply-To: <179013@nixpkgs.nixlore.dev>
+References: <179013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178993#pullrequestreview-1020166551
-X-GitHub-Login: k3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179013#issuecomment-1167341924
+X-GitHub-Login: necauqua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: k3a <k3a@users.noreply.github.com>
+Around this version logseq added support for the [logseq protocol](https://docs.logseq.com/#/page/Logseq%20Protocol) (`logseq://`), shouldn't we have a handler for it?
+Something like:
+`xdg.mime.defaultApplications."x-scheme-handler/logseq" = "logseq.desktop"`
