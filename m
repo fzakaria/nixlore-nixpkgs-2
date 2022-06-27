@@ -1,15 +1,15 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: fix missing tray icon
-Date: Mon, 27 Jun 2022 11:06:38 +0000
-Message-ID: <179264.c1167214028@nixpkgs.nixlore.dev>
-In-Reply-To: <179264@nixpkgs.nixlore.dev>
-References: <179264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.awesomeversion: 22.5.2 -> 22.6.0
+Date: Mon, 27 Jun 2022 11:10:14 +0000
+Message-ID: <179305.merged.1656328214@nixpkgs.nixlore.dev>
+In-Reply-To: <179305@nixpkgs.nixlore.dev>
+References: <179305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179264#issuecomment-1167214028
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179305
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tray icon works fine also on kde after that change.
+Merged into master as bf95af906df77b196c8868a802efe37a7145667e.
