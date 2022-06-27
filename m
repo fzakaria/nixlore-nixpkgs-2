@@ -1,12 +1,12 @@
 From: "Martino Fontana" <tinozzo123@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] github.vscode-pull-request-github: 0.37.2022030309 -> 0.45.2022062709
-Date: Mon, 27 Jun 2022 13:09:20 +0000
-Message-ID: <179337.patch.84272acac288@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] llvm-vs-code-extensions.vscode-clangd -> 0.1.15 -> 0.1.17
+Date: Mon, 27 Jun 2022 13:09:21 +0000
+Message-ID: <179337.patch.81c27ba26056@nixpkgs.nixlore.dev>
 In-Reply-To: <179337@nixpkgs.nixlore.dev>
 References: <179337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179337/commits/84272acac28848498149fd2611c08ed26068feb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179337/commits/81c27ba26056ff61ae2df33530ed576946504f9b
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index c09573937b85..9260c22d31a4 100644
+index 9260c22d31a4..ee6bf3908325 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1126,8 +1126,8 @@ let
-           mktplcRef = {
-             name = "vscode-pull-request-github";
-             publisher = "github";
--            version = "0.37.2022030309";
--            sha256 = "1icmg2ssdkxvwp8mn8zzakwn42hrdglsdgfnaf8va4vd9mqixl1v";
-+            version = "0.45.2022062709";
-+            sha256 = "119dz79vl2pngf6327zbfw97qnci8xg14d23wdd4n75jmra2wrbz";
-           };
-           meta = { license = lib.licenses.mit; };
+@@ -1478,8 +1478,8 @@ let
+         mktplcRef = {
+           name = "vscode-clangd";
+           publisher = "llvm-vs-code-extensions";
+-          version = "0.1.15";
+-          sha256 = "0skasnc490wp0l5xzpdmwdzjr4qiy63kg2qi27060m5yqkq3h8xn";
++          version = "0.1.17";
++          sha256 = "1vgk4xsdbx0v6sy09wkb63qz6i64n6qcmpiy49qgh2xybskrrzvf";
          };
+         meta = {
+           license = lib.licenses.mit;
