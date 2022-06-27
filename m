@@ -1,26 +1,24 @@
-From: "Strum355" <Strum355@users.noreply.github.com>
+From: "catap" <catap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] parallels: update support for Parallels Tools
-Date: Thu, 23 Jun 2022 22:05:54 +0000
-Message-ID: <153665.c1164926729@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jun 2022 12:58:47 +0000
+Message-ID: <153665.c1167321416@nixpkgs.nixlore.dev>
 In-Reply-To: <153665@nixpkgs.nixlore.dev>
 References: <153665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153665#issuecomment-1164926729
-X-GitHub-Login: Strum355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153665#issuecomment-1167321416
+X-GitHub-Login: catap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With wegank's 17.1.4 prl-tools (not tested 17.1.3), Im getting the following output from the `prltoolsd` service, along with missing functionality such as no dynamic resolution scaling:
-```
-Jun 23 07:40:53 dev systemd[1]: Started Parallels Tools' service.
-Jun 23 07:40:53 dev prltoolsd[715]: sh: line 1: awk: command not found
-Jun 23 07:40:53 dev prltoolsd[737]: sh: line 1: /usr/bin/prlfsmountd: No such file or directory
-Jun 23 07:40:53 dev prltoolsd[752]: sh: line 1: /usr/bin/prlfsmountd: No such file or directory
-Jun 23 08:22:34 dev prltoolsd[9848]: sh: line 1: /usr/bin/prlfsmountd: No such file or directory
-```
+I've created a PR: https://github.com/paulsmith/nixpkgs/pull/1 which
+ - incorporated @wegank 's changes from https://github.com/wegank/nixos-config/tree/main/hardware/parallels-unfree
+ - fixed a few remaining issues that @Strum355 mentored
+ - updated parallels tools to the last version 17.1.4 (51567)
 
-Adding `gawk` to the `prltoolsd` service's path only addresses the second log line, but functionality seems to be the same as before.
+I just tested it on Version 17.1.4 (51567) with on Intel mac and it works fine with OpenGL (see screenshot).
 
-kernel 5.18
+Can it be merged? I feel that it makes life of a lot of people much easy.
+
+https://user-images.githubusercontent.com/37775/175924398-c050a9cd-ab93-4ba4-a48c-9d365830a925.png
