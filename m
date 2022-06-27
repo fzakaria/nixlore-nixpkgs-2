@@ -1,17 +1,15 @@
-From: "rski" <rski@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnucash: 4.10 -> 4.11
-Date: Mon, 27 Jun 2022 14:31:52 +0000
-Message-ID: <179306.r1020298190@nixpkgs.nixlore.dev>
-In-Reply-To: <179306@nixpkgs.nixlore.dev>
-References: <179306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] haskellPackages: update stackage and hackage
+Date: Mon, 27 Jun 2022 14:34:02 +0000
+Message-ID: <179211.c1167432567@nixpkgs.nixlore.dev>
+In-Reply-To: <179211@nixpkgs.nixlore.dev>
+References: <179211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179306#pullrequestreview-1020298190
-X-GitHub-Login: rski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179211#issuecomment-1167432567
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rski <rski@users.noreply.github.com>
+Released `rhine` and `rhine-gloss` which should be fixed.
