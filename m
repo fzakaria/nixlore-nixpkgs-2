@@ -1,15 +1,15 @@
-From: "gracicot" <gracicot@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Google dawn
-Date: Mon, 27 Jun 2022 15:48:44 +0000
-Message-ID: <179352.c1167521597@nixpkgs.nixlore.dev>
-In-Reply-To: <179352@nixpkgs.nixlore.dev>
-References: <179352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pngloss: init at unstable-2020-11-25
+Date: Mon, 27 Jun 2022 16:00:57 +0000
+Message-ID: <179345.r1020377196@nixpkgs.nixlore.dev>
+In-Reply-To: <179345@nixpkgs.nixlore.dev>
+References: <179345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179352#issuecomment-1167521597
-X-GitHub-Login: gracicot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179345#pullrequestreview-1020377196
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see that skia was [packaged here inside of aseprite](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/aseprite/skia.nix), maybe we can do something similar?
+Changes requested.
