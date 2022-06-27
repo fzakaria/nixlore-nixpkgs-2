@@ -1,15 +1,37 @@
-From: "vulpes2" <vulpes2@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] Merge pull request #177386 from primeos/libxkbcommon
-Date: Mon, 27 Jun 2022 06:36:54 +0000
-Message-ID: <179297.patch.afbc154a2159@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] libseccomp: 2.5.3 -> 2.5.4
+Date: Mon, 27 Jun 2022 06:36:55 +0000
+Message-ID: <179297.patch.52e36bc559b7@nixpkgs.nixlore.dev>
 In-Reply-To: <179297@nixpkgs.nixlore.dev>
 References: <179297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179297/commits/afbc154a2159868ffc726d7d1ef562f6de27bae2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179297/commits/52e36bc559b7d48dece68ff5c6390bf8b1577721
 X-GitHub-Login: vulpes2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit afbc154a2159868ffc726d7d1ef562f6de27bae2 is a merge and has no patch of its own.]
+https://github.com/seccomp/libseccomp/releases/tag/v2.5.4
+---
+ pkgs/development/libraries/libseccomp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libseccomp/default.nix b/pkgs/development/libraries/libseccomp/default.nix
+index fbc8a026af59..7cea80696a92 100644
+--- a/pkgs/development/libraries/libseccomp/default.nix
++++ b/pkgs/development/libraries/libseccomp/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libseccomp";
+-  version = "2.5.3";
++  version = "2.5.4";
+ 
+   src = fetchurl {
+     url = "https://github.com/seccomp/libseccomp/releases/download/v${version}/libseccomp-${version}.tar.gz";
+-    sha256 = "sha256-WQZchzM2RyXpchukjDqZu8Uq+SHa9I30seAS+8exCnY=";
++    sha256 = "sha256-2CkCQAQFzwBoV07z3B/l9ZJiB1Q7oa5vjnoVdjUdy9s=";
+   };
+ 
+   outputs = [ "out" "lib" "dev" "man" "pythonsrc" ];
