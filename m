@@ -1,113 +1,29 @@
-From: "dguibert" <dguibert@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fix replaceStdenv evaluation: avoid infinite recursion
-Date: Sun, 26 Jun 2022 19:10:06 +0000
-Message-ID: <144747.c1166619129@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jun 2022 17:42:35 +0000
+Message-ID: <144747.c1167667609@nixpkgs.nixlore.dev>
 In-Reply-To: <144747@nixpkgs.nixlore.dev>
 References: <144747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144747#issuecomment-1166619129
-X-GitHub-Login: dguibert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144747#issuecomment-1167667609
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I cannot reproduce, can you post a (minimal) example?
+I'm not really sure about this, hopefully someone else can weigh in.
 
-Here is an example called `replaceStdenv.nix`:
-````nix
+I tried to make a more minimal example like this:
+
+```
 import ./. {
   config = {
-    replaceStdenv = { pkgs }: let
-      # Bootstrap a new stdenv that includes our nss_sss in glibc
-      glibc = pkgs.glibc.overrideDerivation (old: {
-        postInstall = old.postInstall + ''
-          ln -s ${pkgs.nss_sss}/lib/*.so.* $out/lib
-        '';
-      });
-      binutils = pkgs.binutils.override {
-        libc = glibc;
-      };
-      gcc = pkgs.gcc.override {
-        bintools = binutils;
-        libc = glibc;
-      };
-    in
-     builtins.trace "Enabling Custom Stdenv" pkgs.stdenv.override {
-      cc = gcc;
-      overrides = self: super: {
-        inherit glibc binutils gcc;
-      };
-      allowedRequisites = pkgs.stdenv.allowedRequisites ++
-        [ glibc.out glibc.dev glibc.bin binutils pkgs.nss_sss ];
-    };
+    replaceStdenv = { pkgs }: pkgs.clang11Stdenv;
   };
-  overlays = [
-    (final: prev: {
-      nss_sss = prev.callPackage (
-        { stdenv
-        , fetchurl
-        , pkgconfig
-        , glibc, pam, openldap, kerberos, dnsutils, cyrus_sasl, nss
-        , popt, talloc, tdb, tevent, ldb, ding-libs, pcre, c-ares
-        , glib, dbus
-      }:
-
-      let
-        version = "1.16.5";
-      in
-
-      stdenv.mkDerivation rec {
-        name = "sssd-nss-client-${version}";
-
-        src = fetchurl {
-          url = "https://fedorahosted.org/released/sssd/sssd-${version}.tar.gz";
-          sha256 = "0ngr7cgimyjc6flqkm7psxagp1m4jlzpqkn28pliifbmdg6i5ckb";
-        };
-
-        # libnss_sss.so does not in fact use any of these -- they're just needed for configure
-        nativeBuildInputs = [ pkgconfig
-          pam openldap kerberos dnsutils cyrus_sasl nss
-          popt talloc tdb tevent ldb ding-libs pcre c-ares
-          glib dbus
-        ];
-
-        configureFlags = [
-            # connect and use to system sssd:
-            "--localstatedir=/var"
-            "--sysconfdir=/etc"
-            "--with-os=redhat"
-
-            "--with-nscd=${glibc.bin}/sbin/nscd"
-            "--with-ldb-lib-dir=$(out)/modules/ldb"
-            "--disable-cifs-idmap-plugin"
-            "--without-autofs"
-            "--without-kcm"
-            "--without-libnl"
-            "--without-libwbclient"
-            "--without-manpages"
-            "--without-nfsv4-idmapd-plugin"
-            "--without-python2-bindings"
-            "--without-python3-bindings"
-            "--without-samba"
-            "--without-secrets"
-            "--without-selinux"
-            "--without-semanage"
-            "--without-ssh"
-            "--without-sudo"
-          ];
-
-          enableParallelBuilding = true;
-
-          buildFlags = [ "libnss_sss.la" ];
-          installTargets = [ "install-nsslibLTLIBRARIES" ];
-
-        }      ) {};
-    })
-  ];
 }
-````
+```
 
-And try with
-`nix-build ./replaceStdenv.nix -A zlib`
-on top of either master or the PR
+and building with `nix-build ./replaceStdenv.nix -A zlib`, but that just works fine (no infinite recursion). Same with gcc6Stdenv, clang6Stdenv.
+
+I'm assuming that you can resolve the infinite recursion inside your own built stdenv rather than have to rely on the changes you made. But I might be totally off here.
