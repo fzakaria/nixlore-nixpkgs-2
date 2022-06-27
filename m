@@ -1,27 +1,41 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "l0go" <l0go@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dgraph: add module
-Date: Mon, 27 Jun 2022 16:49:31 +0000
-Message-ID: <179186.rc907593039@nixpkgs.nixlore.dev>
-In-Reply-To: <179186.rc907269202@nixpkgs.nixlore.dev>
-References: <179186@nixpkgs.nixlore.dev> <179186.rc907269202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Updated Haxe 4.2.1 -> 4.2.5
+Date: Mon, 27 Jun 2022 16:50:57 +0000
+Message-ID: <179356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179186#discussion_r907593039
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179356
+X-GitHub-Login: l0go
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/dgraph.nix b/nixos/modules/services/databases/dgraph.nix
-> @@ -0,0 +1,148 @@
-> [...]
-> +
-> +      serviceConfig = {
-> +        StateDirectory = "dgraph-alpha";
-> +        WorkingDirectory = "/var/lib/dgraph-alpha";
-> +        DynamicUser = true;
-> +        ExecStart = "${dgraphWithNode}/bin/dgraph alpha --config ${configFile} --my ${cfg.alpha.host}:${toString cfg.alpha.port} --zero ${cfg.zero.host}:${toString cfg.zero.port}";
-> +        ExecStop = ''
-> +          ${pkgs.curl} --data "mutation { shutdown { response { message code } } }" \
+###### Description of changes
 
-you're right here, thank you!
+I have updated Haxe 4.2.1 to the newer [Haxe 4.2.5](https://github.com/HaxeFoundation/haxe/compare/4.2.1...4.2.5). Since Haxe uses Semantic Versioning everything which worked with the old version should work with this new one.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179356
+base-commit: a0aea1e6c34f47d74f0c1bf0c8d23f911bf9561e
