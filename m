@@ -1,20 +1,19 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.blinkpy: 0.19.0 -> 0.19.1
-Date: Mon, 27 Jun 2022 06:34:32 +0000
-Message-ID: <179294.c1166935486@nixpkgs.nixlore.dev>
-In-Reply-To: <179294@nixpkgs.nixlore.dev>
-References: <179294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytibber: 0.22.3 -> 0.23.0
+Date: Mon, 27 Jun 2022 06:35:00 +0000
+Message-ID: <179239.r1019671600@nixpkgs.nixlore.dev>
+In-Reply-To: <179239@nixpkgs.nixlore.dev>
+References: <179239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179294#issuecomment-1166935486
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179239#pullrequestreview-1019671600
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 179294` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Change looks good to me.
 
-- python310Packages.blinkpy
-- python39Packages.blinkpy
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
