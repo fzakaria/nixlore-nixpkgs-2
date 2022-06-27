@@ -1,47 +1,173 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "Wout Mertens" <Wout.Mertens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodePackages: add corepack-wrappers
-Date: Mon, 27 Jun 2022 20:17:19 +0000
-Message-ID: <179376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodePackages: add corepack-wrappers
+Date: Mon, 27 Jun 2022 20:17:20 +0000
+Message-ID: <179376.patch.2f5bc57cb282@nixpkgs.nixlore.dev>
+In-Reply-To: <179376@nixpkgs.nixlore.dev>
+References: <179376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179376/commits/2f5bc57cb282e6872504079662b4a592d4d6babf
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes #178640
-
-Not sure if this is the right approach. Users will have to add `nodejs.pkgs.corepack-wrappers` to their path, is that intuitive?
-
-I could also add some documentation and a changelog entry.
-
-Thoughts appreciated.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179376
-base-commit: 8c972668313c6e61a39671efbe48bce148918aa5
+ pkgs/development/node-packages/overrides.nix | 101 ++++++++++++-------
+ 1 file changed, 64 insertions(+), 37 deletions(-)
+
+diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
+index e18421048590..453181ecd492 100644
+--- a/pkgs/development/node-packages/overrides.nix
++++ b/pkgs/development/node-packages/overrides.nix
+@@ -98,6 +98,30 @@ final: prev: {
+     '';
+   };
+ 
++  corepack-wrappers = stdenv.mkDerivation {
++    pname = "corepack-wrappers";
++    inherit (nodejs) version;
++
++    nativeBuildInputs = [ nodejs ];
++
++    # No source needed
++    unpackPhase = "true";
++
++    installPhase = ''
++      mkdir -p $out/bin
++      corepack enable --install-directory $out/bin
++    '';
++
++    meta = {
++      description = "Wrappers for npm, pnpm and yarn via corepack";
++      homepage = "https://nodejs.org";
++      changelog = "https://github.com/nodejs/node/releases/tag/v${nodejs.version}";
++      license = lib.licenses.mit;
++      maintainers = with lib.maintainers; [ wmertens ];
++      platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    };
++  };
++
+   carbon-now-cli = prev.carbon-now-cli.override {
+     nativeBuildInputs = [ pkgs.makeWrapper ];
+     prePatch = ''
+@@ -180,7 +204,7 @@ final: prev: {
+   });
+ 
+   insect = prev.insect.override (oldAttrs: {
+-    nativeBuildInputs = oldAttrs.nativeBuildInputs or [] ++ [ pkgs.psc-package final.pulp ];
++    nativeBuildInputs = oldAttrs.nativeBuildInputs or [ ] ++ [ pkgs.psc-package final.pulp ];
+   });
+ 
+   intelephense = prev.intelephense.override (oldAttrs: {
+@@ -216,7 +240,7 @@ final: prev: {
+     '';
+   };
+ 
+-  makam =  prev.makam.override {
++  makam = prev.makam.override {
+     nativeBuildInputs = [ pkgs.makeWrapper ];
+     postFixup = ''
+       wrapProgram "$out/bin/makam" --prefix PATH : ${lib.makeBinPath [ nodejs ]}
+@@ -242,18 +266,19 @@ final: prev: {
+   };
+ 
+   mermaid-cli = prev."@mermaid-js/mermaid-cli".override (
+-  if stdenv.isDarwin
+-  then {}
+-  else {
+-    nativeBuildInputs = [ pkgs.makeWrapper ];
+-    prePatch = ''
+-      export PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=1
+-    '';
+-    postInstall = ''
+-      wrapProgram $out/bin/mmdc \
+-      --set PUPPETEER_EXECUTABLE_PATH ${pkgs.chromium.outPath}/bin/chromium
+-    '';
+-  });
++    if stdenv.isDarwin
++    then { }
++    else {
++      nativeBuildInputs = [ pkgs.makeWrapper ];
++      prePatch = ''
++        export PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=1
++      '';
++      postInstall = ''
++        wrapProgram $out/bin/mmdc \
++        --set PUPPETEER_EXECUTABLE_PATH ${pkgs.chromium.outPath}/bin/chromium
++      '';
++    }
++  );
+ 
+   near-cli = prev.near-cli.override {
+     nativeBuildInputs = with pkgs; [
+@@ -312,16 +337,18 @@ final: prev: {
+       sed 's/"link:/"file:/g' --in-place package.json
+     '';
+ 
+-    postInstall = let
+-      pnpmLibPath = lib.makeBinPath [
+-        nodejs.passthru.python
+-        nodejs
+-      ];
+-    in ''
+-      for prog in $out/bin/*; do
+-        wrapProgram "$prog" --prefix PATH : ${pnpmLibPath}
+-      done
+-    '';
++    postInstall =
++      let
++        pnpmLibPath = lib.makeBinPath [
++          nodejs.passthru.python
++          nodejs
++        ];
++      in
++      ''
++        for prog in $out/bin/*; do
++          wrapProgram "$prog" --prefix PATH : ${pnpmLibPath}
++        done
++      '';
+   };
+ 
+   postcss-cli = prev.postcss-cli.override (oldAttrs: {
+@@ -373,7 +400,7 @@ final: prev: {
+     npmFlags = "--ignore-scripts";
+ 
+     nativeBuildInputs = [ pkgs.makeWrapper ];
+-    postInstall =  ''
++    postInstall = ''
+       wrapProgram "$out/bin/pulp" --suffix PATH : ${lib.makeBinPath [
+         pkgs.purescript
+       ]}
+@@ -511,19 +538,19 @@ final: prev: {
+   };
+ 
+   vega-lite = prev.vega-lite.override {
+-      postInstall = ''
+-        cd node_modules
+-        for dep in ${final.vega-cli}/lib/node_modules/vega-cli/node_modules/*; do
+-          if [[ ! -d $dep ]]; then
+-            ln -s "${final.vega-cli}/lib/node_modules/vega-cli/node_modules/$dep"
+-          fi
+-        done
+-      '';
+-      passthru.tests = {
+-        simple-execution = callPackage ./package-tests/vega-lite.nix {
+-          inherit (final) vega-lite;
+-        };
++    postInstall = ''
++      cd node_modules
++      for dep in ${final.vega-cli}/lib/node_modules/vega-cli/node_modules/*; do
++        if [[ ! -d $dep ]]; then
++          ln -s "${final.vega-cli}/lib/node_modules/vega-cli/node_modules/$dep"
++        fi
++      done
++    '';
++    passthru.tests = {
++      simple-execution = callPackage ./package-tests/vega-lite.nix {
++        inherit (final) vega-lite;
+       };
++    };
+   };
+ 
+   wavedrom-cli = prev.wavedrom-cli.override {
