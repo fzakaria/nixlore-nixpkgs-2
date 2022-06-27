@@ -1,39 +1,36 @@
-From: "kilianar" <mail@kilianar.de>
+From: =?utf-8?q?Tomasz_Ho=C5=82ubowicz?= <alternateved@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] oniguruma: 6.9.7.1 -> 6.9.8
-Date: Mon, 27 Jun 2022 06:37:18 +0000
-Message-ID: <179297.patch.e04ac131cfdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] p11-kit: add path to openSUSE certificate store
+Date: Mon, 27 Jun 2022 06:37:19 +0000
+Message-ID: <179297.patch.d9775e93ec48@nixpkgs.nixlore.dev>
 In-Reply-To: <179297@nixpkgs.nixlore.dev>
 References: <179297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179297/commits/e04ac131cfdc58c654e093795ba949018d862834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179297/commits/d9775e93ec48769d2d9d19abed0b4f13e6b3907f
 X-GitHub-Login: vulpes2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kkos/oniguruma/releases/tag/v6.9.8
 ---
- pkgs/development/libraries/oniguruma/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/p11-kit/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/oniguruma/default.nix b/pkgs/development/libraries/oniguruma/default.nix
-index e50750d58ec0..bc084829e7bb 100644
---- a/pkgs/development/libraries/oniguruma/default.nix
-+++ b/pkgs/development/libraries/oniguruma/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/libraries/p11-kit/default.nix b/pkgs/development/libraries/p11-kit/default.nix
+index df6e364d2e9a..fee4a2e8259f 100644
+--- a/pkgs/development/libraries/p11-kit/default.nix
++++ b/pkgs/development/libraries/p11-kit/default.nix
+@@ -59,9 +59,10 @@ stdenv.mkDerivation rec {
+     "--sysconfdir=/etc"
+     "--localstatedir=/var"
+     "--with-trust-paths=${lib.concatStringsSep ":" [
+-      "/etc/ssl/trust-source"               # p11-kit trust source
+-      "/etc/ssl/certs/ca-certificates.crt"  # NixOS + Debian/Ubuntu/Arch/Gentoo...
+-      "/etc/pki/tls/certs/ca-bundle.crt"    # Fedora/CentOS
++      "/etc/ssl/trust-source"                  # p11-kit trust source
++      "/etc/ssl/certs/ca-certificates.crt"     # NixOS + Debian/Ubuntu/Arch/Gentoo...
++      "/etc/pki/tls/certs/ca-bundle.crt"       # Fedora/CentOS
++      "/var/lib/ca-certificates/ca-bundle.pem" # openSUSE
+     ]}"
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "onig";
--  version = "6.9.7.1";
-+  version = "6.9.8";
- 
-   src = fetchFromGitHub {
-     owner = "kkos";
-     repo = "oniguruma";
-     rev = "v${version}";
--    sha256 = "sha256-IBWxmzmVdKTkHbfy7V8ejpeIdfOU/adGwpUTCMdLU3w=";
-+    sha256 = "sha256-8aFZdhh6ovLCR0A17rvWq/Oif66rSMnHcCYHjClNElw=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
