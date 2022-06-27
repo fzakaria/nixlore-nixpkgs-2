@@ -1,39 +1,29 @@
-From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pywlroots: 0.15.17 -> 0.15.18
-Date: Mon, 27 Jun 2022 07:44:29 +0000
-Message-ID: <179307.patch.de90786542ac@nixpkgs.nixlore.dev>
-In-Reply-To: <179307@nixpkgs.nixlore.dev>
-References: <179307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin: 10.8.0 -> 10.8.1
+Date: Mon, 27 Jun 2022 07:44:56 +0000
+Message-ID: <179287.r1019747304@nixpkgs.nixlore.dev>
+In-Reply-To: <179287@nixpkgs.nixlore.dev>
+References: <179287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179307/commits/de90786542ac717bcb65dc2b40e8d52867fc5d9f
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179287#pullrequestreview-1019747304
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pywlroots/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pywlroots/default.nix b/pkgs/development/python-modules/pywlroots/default.nix
-index 83a4e876e340..0a75f6236221 100644
---- a/pkgs/development/python-modules/pywlroots/default.nix
-+++ b/pkgs/development/python-modules/pywlroots/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "pywlroots";
--  version = "0.15.17";
-+  version = "0.15.18";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "mDD2PLlq1rVlgYrLIN88MwAEVE/hU/K0mrTszpXQ30g=";
-+    sha256 = "ZKWA0pRrh/nP1D8wUHNhM+R53l5PCKO1tnqbMfMd2WE=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+LGTM. Tested together with #179289.
+
+The nixos/jellyfin-tests pass.
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- jellyfin
+- jellyfin-media-player
+- jellyfin-web
+
+Reviewed-by: jojosch <jojosch@users.noreply.github.com>
