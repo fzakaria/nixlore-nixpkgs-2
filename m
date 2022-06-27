@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl_1_1: 1.1.1o -> 1.1.1p; openssl_3_0: 3.0.3 -> 3.0.4
-Date: Mon, 27 Jun 2022 12:03:27 +0000
-Message-ID: <178462.c1167266265@nixpkgs.nixlore.dev>
-In-Reply-To: <178462@nixpkgs.nixlore.dev>
-References: <178462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libaom: 3.3.0 -> 3.4.0
+Date: Mon, 27 Jun 2022 12:25:49 +0000
+Message-ID: <178260.c1167289233@nixpkgs.nixlore.dev>
+In-Reply-To: <178260@nixpkgs.nixlore.dev>
+References: <178260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178462#issuecomment-1167266265
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178260#issuecomment-1167289233
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, we've been discussing that blog post over on Matrix and @alyssais is looking into it.
+ok then lgtm
