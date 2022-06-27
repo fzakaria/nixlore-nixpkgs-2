@@ -1,19 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] webkitgtk: set -DENABLE_JOURNALD_LOG=OFF if !systemdSupport
-Date: Mon, 27 Jun 2022 22:32:37 +0000
-Message-ID: <179391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] webkitgtk: set -DENABLE_JOURNALD_LOG=OFF if !systemdSupport
+Date: Mon, 27 Jun 2022 22:32:38 +0000
+Message-ID: <179391.patch.a000ed3521d9@nixpkgs.nixlore.dev>
+In-Reply-To: <179391@nixpkgs.nixlore.dev>
+References: <179391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179391/commits/a000ed3521d988823c042d9b32e4d76b530e7032
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Otherwise we get this build failure:
 
-When `webkitgtk` is built with `systemdSupport=false` the following build failure occurs:
-```
 -- Could NOT find Journald (missing: Journald_LIBRARY Journald_INCLUDE_DIR)
 CMake Error at Source/cmake/OptionsGTK.cmake:486 (message):
   libsystemd or libelogind are needed for ENABLE_JOURNALD_LOG
@@ -24,19 +24,19 @@ Call Stack (most recent call first):
 -- Configuring incomplete, errors occurred!
 See also "/build/webkitgtk-2.36.0/build/CMakeFiles/CMakeOutput.log".
 See also "/build/webkitgtk-2.36.0/build/CMakeFiles/CMakeError.log".
-```
-Let's add `-DENABLE_JOURNALD_LOG=OFF` if `!systemdSupport` in order to fix this.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] powerpc64le-linux
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179391
-base-commit: 6111acd7e64c8ad248f296db9ca778918299d728
+ pkgs/development/libraries/webkitgtk/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+index 3e2146899913..93bbca9de9a4 100644
+--- a/pkgs/development/libraries/webkitgtk/default.nix
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -208,6 +208,7 @@ stdenv.mkDerivation rec {
+     "-DUSE_SYSTEM_MALLOC=ON"
+   ] ++ lib.optionals (!systemdSupport) [
+     "-DUSE_SYSTEMD=OFF"
++    "-DENABLE_JOURNALD_LOG=OFF"
+   ] ++ lib.optionals (stdenv.isLinux && enableGLES) [
+     "-DENABLE_GLES2=ON"
+   ];
