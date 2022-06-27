@@ -1,43 +1,38 @@
-From: "hazel-ocean" <hazel-ocean@users.noreply.github.com>
+From: "David Armstrong Lewis" <6754950+davidarmstronglewis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zenith: re-enable aarch64-darwin
-Date: Mon, 27 Jun 2022 01:12:53 +0000
-Message-ID: <179269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zenith: re-enable aarch64-darwin
+Date: Mon, 27 Jun 2022 01:12:54 +0000
+Message-ID: <179269.patch.419bf8606a21@nixpkgs.nixlore.dev>
+In-Reply-To: <179269@nixpkgs.nixlore.dev>
+References: <179269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179269/commits/419bf8606a21c623c5376961d3afed8a64971326
 X-GitHub-Login: hazel-ocean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Re-enables `zenith` to build on Darwin and aarch64 targets. It does build, run, and operate just fine on my machine; so perhaps whatever was breaking this package in the past was a bug in the Nix platform and no causes build errors.
-
-I am not sure.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179269
-base-commit: 37f4b6bc1c1f0f1bb5dec1a0bd8084dface512df
+ pkgs/tools/system/zenith/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/system/zenith/default.nix b/pkgs/tools/system/zenith/default.nix
+index 78091d2d4ab0..ede5bcfb9226 100644
+--- a/pkgs/tools/system/zenith/default.nix
++++ b/pkgs/tools/system/zenith/default.nix
+@@ -34,14 +34,11 @@ rustPlatform.buildRustPackage rec {
+   '';
+ 
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
+     description = "Sort of like top or htop but with zoom-able charts, network, and disk usage"
+       + lib.optionalString nvidiaSupport ", and NVIDIA GPU usage";
+     homepage = "https://github.com/bvaisvil/zenith";
+     license = licenses.mit;
+     maintainers = with maintainers; [ bbigras ];
+-    # doesn't build on aarch64 https://github.com/bvaisvil/zenith/issues/19
+-    # see https://github.com/NixOS/nixpkgs/pull/88616
+-    platforms = platforms.x86;
++    platforms = platforms.all;
+   };
+ }
