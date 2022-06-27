@@ -1,39 +1,54 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.satellite-nvim: init at 2022-06-26
-Date: Mon, 27 Jun 2022 22:00:00 +0000
-Message-ID: <179388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.satellite-nvim: init at 2022-06-26
+Date: Mon, 27 Jun 2022 22:00:01 +0000
+Message-ID: <179388.patch.9d113561525c@nixpkgs.nixlore.dev>
+In-Reply-To: <179388@nixpkgs.nixlore.dev>
+References: <179388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179388/commits/9d113561525c26c648faf0abb1778ee0b39c3106
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179388
-base-commit: 89e1ee9fb35b69b141f5d2381fe158e38c2167f2
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index f96dba825a6c..06be5e03f7fa 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -6516,6 +6516,18 @@ final: prev:
+     meta.homepage = "https://github.com/vmware-archive/salt-vim/";
+   };
+ 
++  satellite-nvim = buildVimPluginFrom2Nix {
++    pname = "satellite.nvim";
++    version = "2022-06-26";
++    src = fetchFromGitHub {
++      owner = "lewis6991";
++      repo = "satellite.nvim";
++      rev = "320e3c54b507486e3ed0c9dacc656fdf54b40057";
++      sha256 = "1qkx0mcrmqgvpx9gmncblkm7km4ap3hvkcp65dqc9nn2h4w63hvy";
++    };
++    meta.homepage = "https://github.com/lewis6991/satellite.nvim/";
++  };
++
+   scrollbar-nvim = buildVimPluginFrom2Nix {
+     pname = "scrollbar.nvim";
+     version = "2022-06-16";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index b540180d123d..a79fb1848a3d 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -547,6 +547,7 @@ https://github.com/simrat39/rust-tools.nvim/,,
+ https://github.com/rust-lang/rust.vim/,,
+ https://github.com/hauleth/sad.vim/,,
+ https://github.com/vmware-archive/salt-vim/,,
++https://github.com/lewis6991/satellite.nvim/,HEAD,
+ https://github.com/Xuyuanp/scrollbar.nvim/,,
+ https://github.com/cakebaker/scss-syntax.vim/,,
+ https://github.com/RobertAudi/securemodelines/,,
