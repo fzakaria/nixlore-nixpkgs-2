@@ -1,19 +1,20 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rustc broken on musl
-Date: Mon, 27 Jun 2022 07:56:38 +0000
-Message-ID: <179242.c1167011682@nixpkgs.nixlore.dev>
-In-Reply-To: <179242@nixpkgs.nixlore.dev>
-References: <179242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] pkgsStatic.jansson: fix build
+Date: Mon, 27 Jun 2022 07:58:11 +0000
+Message-ID: <179308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179242#issuecomment-1167011682
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179308
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related:
+Bot-based backport to `release-22.05`, triggered by a label in #179302.
 
-https://github.com/rust-lang/compiler-team/issues/422
-https://github.com/rust-lang/rust/issues/34987
-https://github.com/rust-lang/rust/pull/40113
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179308
+base-commit: 621a3f9aafc25c6e7b4cf8f6a1870aa63f832885
