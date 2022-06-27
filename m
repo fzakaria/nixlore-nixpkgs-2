@@ -1,150 +1,42 @@
-From: "Jamie Quigley" <jamie@quigley.xyz>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord: enable aarch64-darwin support for discord-canary
-Date: Mon, 27 Jun 2022 21:05:06 +0000
-Message-ID: <179379.patch.b86abe5cf424@nixpkgs.nixlore.dev>
-In-Reply-To: <179379@nixpkgs.nixlore.dev>
-References: <179379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.rtl8821ce: unstable-2021-11-19 -> unstable-2022-06-01
+Date: Mon, 27 Jun 2022 21:11:49 +0000
+Message-ID: <179380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179379/commits/b86abe5cf424b9ea6ae5a550489b17e6cc42a06e
-X-GitHub-Login: Sciencentistguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179380
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/discord/default.nix    | 95 ++++++++++---------
- 1 file changed, 49 insertions(+), 46 deletions(-)
+###### Description of changes
+This unbreaks the build on kernel 5.18, works perfectly on my laptop.
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 8407927d8189..f3af6d9e8bf1 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -10,21 +10,14 @@ let
-     canary = "0.0.283";
-   };
-   version = versions.${branch};
--  srcs = let
--    darwin-ptb = fetchurl {
--      url = "https://dl-ptb.discordapp.net/apps/osx/${version}/DiscordPTB.dmg";
--      sha256 = "sha256-LS7KExVXkOv8O/GrisPMbBxg/pwoDXIOo1dK9wk1yB8=";
--    };
--  in {
-+  srcs = rec {
-     x86_64-linux = {
-       stable = fetchurl {
--        url =
--          "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
-+        url = "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
-         sha256 = "1hl01rf3l6kblx5v7rwnwms30iz8zw6dwlkjsx2f1iipljgkh5q4";
-       };
-       ptb = fetchurl {
--        url =
--          "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
-+        url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
-         sha256 = "d78NnQZ3MkLje8mHrI6noH2iD2oEvSJ3cDnsmzQsUYc=";
-       };
-       canary = fetchurl {
-@@ -32,20 +25,25 @@ let
-         sha256 = "sha256-OrGg4jXziesHBhQORxREN/wq776RgNGaTyjJNV4pSAU=";
-       };
-     };
--    x86_64-darwin = {
--      stable = fetchurl {
--        url = "https://dl.discordapp.net/apps/osx/${version}/Discord.dmg";
--        sha256 = "1jvlxmbfqhslsr16prsgbki77kq7i3ipbkbn67pnwlnis40y9s7p";
-+    aarch64-darwin = {
-+      ptb = fetchurl {
-+        url = "https://dl-ptb.discordapp.net/apps/osx/${version}/DiscordPTB.dmg";
-+        sha256 = "sha256-LS7KExVXkOv8O/GrisPMbBxg/pwoDXIOo1dK9wk1yB8=";
-       };
--      ptb = darwin-ptb;
-       canary = fetchurl {
--        url =
--          "https://dl-canary.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
-+        url = "https://dl-canary.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
-         sha256 = "0mqpk1szp46mih95x42ld32rrspc6jx1j7qdaxf01whzb3d4pi9l";
-       };
-     };
--    # Only PTB bundles a MachO Universal binary with ARM support.
--    aarch64-darwin = { ptb = darwin-ptb; };
-+    # Stable does not (yet) provide aarch64-darwin support. PTB and Canary, however, do.
-+    x86_64-darwin =
-+      aarch64-darwin
-+      // {
-+        stable = fetchurl {
-+          url = "https://dl.discordapp.net/apps/osx/${version}/Discord.dmg";
-+          sha256 = "1jvlxmbfqhslsr16prsgbki77kq7i3ipbkbn67pnwlnis40y9s7p";
-+        };
-+      };
-   };
-   src = srcs.${stdenv.hostPlatform.system}.${branch};
- 
-@@ -57,35 +55,40 @@ let
-     license = licenses.unfree;
-     maintainers = with maintainers; [ ldesgoui MP2E devins2518 ];
-     platforms = [ "x86_64-linux" "x86_64-darwin" ]
--      ++ lib.optionals (branch == "ptb") [ "aarch64-darwin" ];
-+      ++ lib.optionals (branch != "stable") [ "aarch64-darwin" ];
-   };
--  package = if stdenv.isLinux then ./linux.nix else ./darwin.nix;
-+  package =
-+    if stdenv.isLinux
-+    then ./linux.nix
-+    else ./darwin.nix;
- 
-   openasar = callPackage ./openasar.nix { };
- 
--  packages = (builtins.mapAttrs
--    (_: value: callPackage package
--      (value // {
--        inherit src version openasar;
--        meta = meta // { mainProgram = value.binaryName; };
--      })
--    )
--    {
--      stable = rec {
--        pname = "discord";
--        binaryName = "Discord";
--        desktopName = "Discord";
--      };
--      ptb = rec {
--        pname = "discord-ptb";
--        binaryName = "DiscordPTB";
--        desktopName = "Discord PTB";
--      };
--      canary = rec {
--        pname = "discord-canary";
--        binaryName = "DiscordCanary";
--        desktopName = "Discord Canary";
--      };
--    }
-+  packages = (
-+    builtins.mapAttrs
-+      (_: value:
-+        callPackage package (value
-+          // {
-+          inherit src version openasar;
-+          meta = meta // { mainProgram = value.binaryName; };
-+        }))
-+      {
-+        stable = rec {
-+          pname = "discord";
-+          binaryName = "Discord";
-+          desktopName = "Discord";
-+        };
-+        ptb = rec {
-+          pname = "discord-ptb";
-+          binaryName = "DiscordPTB";
-+          desktopName = "Discord PTB";
-+        };
-+        canary = rec {
-+          pname = "discord-canary";
-+          binaryName = "DiscordCanary";
-+          desktopName = "Discord Canary";
-+        };
-+      }
-   );
--in packages.${branch}
-+in
-+packages.${branch}
+cc @hhm0
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and “core” functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179380
+base-commit: b7d2ead5e00263d2a1f7496f65c1d98bc20cebef
