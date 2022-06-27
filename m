@@ -1,43 +1,38 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jellyfin-media-player: 1.7.0 -> 1.7.1
-Date: Mon, 27 Jun 2022 08:14:41 +0000
-Message-ID: <179309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jellyfin-media-player: 1.7.0 -> 1.7.1
+Date: Mon, 27 Jun 2022 08:14:42 +0000
+Message-ID: <179309.patch.5c21665ba8c0@nixpkgs.nixlore.dev>
+In-Reply-To: <179309@nixpkgs.nixlore.dev>
+References: <179309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179309/commits/5c21665ba8c0546bf0fdabd9da368f5e9f91c344
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/jellyfin/jellyfin-media-player/releases/tag/v1.7.1
-
-Tested with current `jellyfin-web`@10.8.0 and together with #179289.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179309
-base-commit: 4d52e5e8118175113a1279d64a9f15ddb21cb784
+ pkgs/applications/video/jellyfin-media-player/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/jellyfin-media-player/default.nix b/pkgs/applications/video/jellyfin-media-player/default.nix
+index 224d2d934d95..0afd173debdb 100644
+--- a/pkgs/applications/video/jellyfin-media-player/default.nix
++++ b/pkgs/applications/video/jellyfin-media-player/default.nix
+@@ -27,13 +27,13 @@
+ 
+ mkDerivation rec {
+   pname = "jellyfin-media-player";
+-  version = "1.7.0";
++  version = "1.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "jellyfin";
+     repo = "jellyfin-media-player";
+     rev = "v${version}";
+-    sha256 = "sha256-eDCfqSNkKVm8MC4XA1NhQSByy9zhfyQRPM8OlSKcIvc=";
++    sha256 = "sha256-piMqI4qxcNUSNC+0JE2KZ/cvlNgtxUOnSfrcWnBVzC0=";
+   };
+ 
+   patches = [
