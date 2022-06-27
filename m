@@ -1,42 +1,75 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.tesla-powerwall: 0.3.17 -> 0.3.18
-Date: Mon, 27 Jun 2022 07:23:57 +0000
-Message-ID: <179303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.tesla-powerwall: 0.3.17 -> 0.3.18
+Date: Mon, 27 Jun 2022 07:23:58 +0000
+Message-ID: <179303.patch.8699200898db@nixpkgs.nixlore.dev>
+In-Reply-To: <179303@nixpkgs.nixlore.dev>
+References: <179303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179303/commits/8699200898db42053fbf9f8312bccd35bd3ea021
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/jrester/tesla_powerwall/releases/tag/v0.3.18
-
 - use GitHub as source (on PyPI is now only wheel available)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179303
-base-commit: 3f4f1357369af397ca7fc4cd94dff2022164b12b
+ .../tesla-powerwall/default.nix               | 29 +++++++++++--------
+ 1 file changed, 17 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tesla-powerwall/default.nix b/pkgs/development/python-modules/tesla-powerwall/default.nix
+index a2a7b4893745..d879d9302eb0 100644
+--- a/pkgs/development/python-modules/tesla-powerwall/default.nix
++++ b/pkgs/development/python-modules/tesla-powerwall/default.nix
+@@ -1,21 +1,24 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
+-, requests
++, fetchFromGitHub
+ , pytestCheckHook
++, pythonOlder
++, requests
+ , responses
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "tesla-powerwall";
+-  version = "0.3.17";
+-
++  version = "0.3.18";
+   format = "setuptools";
+ 
+-  src = fetchPypi {
+-    pname = "tesla_powerwall";
+-    inherit version;
+-    sha256 = "09351e408e8e3cc03414944c1a487ef2178300829559e80835026acb84330cfd";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "jrester";
++    repo = "tesla_powerwall";
++    rev = "v${version}";
++    hash = "sha256-Z+axzTiKDgJqGhl2c6g7N1AbmXO46lbaHVOXhMstoCY=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -31,12 +34,14 @@ buildPythonPackage rec {
+     "tests/unit"
+   ];
+ 
+-  pythonImportsCheck = [ "tesla_powerwall" ];
++  pythonImportsCheck = [
++    "tesla_powerwall"
++  ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "API for Tesla Powerwall";
+     homepage = "https://github.com/jrester/tesla_powerwall";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ dotlambda ];
++    license = licenses.mit;
++    maintainers = with maintainers; [ dotlambda ];
+   };
+ }
