@@ -1,24 +1,17 @@
 From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] mongodb: fixes build and sanitize package
-Date: Mon, 27 Jun 2022 00:06:12 +0000
-Message-ID: <172009.rc906890805@nixpkgs.nixlore.dev>
-In-Reply-To: <172009.patch.b2a54e1d52f1@nixpkgs.nixlore.dev>
-References: <172009@nixpkgs.nixlore.dev> <172009.patch.b2a54e1d52f1@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jun 2022 00:07:08 +0000
+Message-ID: <172009.r1019495913@nixpkgs.nixlore.dev>
+In-Reply-To: <172009@nixpkgs.nixlore.dev>
+References: <172009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172009#discussion_r906890805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172009#pullrequestreview-1019495913
 X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/mongodb/v4_4.nix b/pkgs/servers/nosql/mongodb/v4_4.nix
-> @@ -10,5 +10,10 @@ buildMongoDB {
->    sha256 = "sha256-ebg3R6P+tjRvizDzsl7mZzhTfqIaRJPfHBu0IfRvtS8=";
->    patches = [
->      ./forget-build-dependencies-4-4.patch
-> +   (fetchpatch {
-> +      name = "mongodb-4.4.1-gcc11.patch";
-> +      url = "https://raw.githubusercontent.com/gentoo/gentoo/7168257cad6ea7c4856b01c5703d0ed5b764367c/dev-db/mongodb/files/mongodb-4.4.1-gcc11.patch";
+Approved.
 
-Do you prefer this commit from MongoDB dev ? [https://github.com/mongodb/mongo/commit/e78b2bf6eaa0c43bd76dbb841add167b443d2bb0](https://github.com/mongodb/mongo/commit/e78b2bf6eaa0c43bd76dbb841add167b443d2bb0.patch) same for 4.2 and 4.0
+Reviewed-by: Et7f3 <Et7f3@users.noreply.github.com>
