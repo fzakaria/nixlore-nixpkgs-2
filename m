@@ -1,32 +1,41 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] fuse3: 3.10.5 -> 3.11.0
-Date: Mon, 27 Jun 2022 06:36:18 +0000
-Message-ID: <179297.patch.8e73fa158789@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] glibcLocalesUtf8: init at 2.34
+Date: Mon, 27 Jun 2022 06:36:19 +0000
+Message-ID: <179297.patch.0da898ca39a9@nixpkgs.nixlore.dev>
 In-Reply-To: <179297@nixpkgs.nixlore.dev>
 References: <179297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179297/commits/8e73fa158789b1df09f073152e923958732eb0fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179297/commits/0da898ca39a9b860fbd50cdde781286ec52f4194
 X-GitHub-Login: vulpes2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+glibcLocalesUtf8 is a trimmed down version of glibcLocales that provides
+UTF-8 locale. It is useful to use in derivations that need some UTF-8
+lcoale, like unzip in https://github.com/NixOS/nixpkgs/pull/176253.
 ---
- pkgs/os-specific/linux/fuse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/fuse/default.nix b/pkgs/os-specific/linux/fuse/default.nix
-index b1d9d3dc41ef..6aa3e46d4e1a 100644
---- a/pkgs/os-specific/linux/fuse/default.nix
-+++ b/pkgs/os-specific/linux/fuse/default.nix
-@@ -11,7 +11,7 @@ in {
-   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 17fd806562a0..b7fb0707b6c0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17505,7 +17505,14 @@ with pkgs;
+   relibc = callPackage ../development/libraries/relibc { };
  
-   fuse_3 = mkFuse {
--    version = "3.10.5";
--    sha256Hash = "1yxh85m8fnn3w21f6g6vza7k2giizmyhcbkms4rmkcd2dd2rzk3y";
-+    version = "3.11.0";
-+    sha256Hash = "1wx80xxlvjn0wxhmkr1g91vwrgxssyzds1hizzxc2xrd4kjh9dfb";
-   };
- }
+   # Only supported on Linux
+-  glibcLocales = if stdenv.hostPlatform.isLinux then callPackage ../development/libraries/glibc/locales.nix { } else null;
++  glibcLocales =
++    if stdenv.hostPlatform.isLinux
++    then callPackage ../development/libraries/glibc/locales.nix { }
++    else null;
++  glibcLocalesUtf8 =
++    if stdenv.hostPlatform.isLinux
++    then callPackage ../development/libraries/glibc/locales.nix { allLocales = false; }
++    else null;
+ 
+   glibcInfo = callPackage ../development/libraries/glibc/info.nix { };
+ 
