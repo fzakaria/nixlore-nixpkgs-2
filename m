@@ -1,28 +1,20 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker-tools.buildImage contents attribute is assumed to be a string
-Date: Mon, 27 Jun 2022 20:05:44 +0000
-Message-ID: <179371.c1167828253@nixpkgs.nixlore.dev>
-In-Reply-To: <179371@nixpkgs.nixlore.dev>
-References: <179371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] wiki-js: 2.5.284 -> 2.5.285
+Date: Mon, 27 Jun 2022 20:06:02 +0000
+Message-ID: <179373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179371#issuecomment-1167828253
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179373
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does not seem to me that they are "assumed" to be strings, but that they are converted to strings. Are you aware that a derivation is coerced to a string of its store path when interpolated into string?
-```
-$ nix repl
-Welcome to Nix 2.8.1. Type :? for help.
+Bot-based backport to `release-22.05`, triggered by a label in #179237.
 
-nix-repl> :l <nixpkgs>
-Added 16471 variables.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-nix-repl> pkgs.hello
-«derivation /nix/store/c5z17mzh3rawxypqs8jd2xcazhysrinh-hello-2.12.drv»
-
-nix-repl> "${pkgs.hello}"
-"/nix/store/4fy9jnx6s5n0j9yyg38ldv2z8i9cmrix-hello-2.12"
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179373
+base-commit: 62de360d75419386b69ea4af4a8ce104949a8242
