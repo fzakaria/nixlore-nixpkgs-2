@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ormar: 0.11.1 -> 0.11.2
-Date: Mon, 27 Jun 2022 19:38:57 +0000
-Message-ID: <179363.merged.1656358737@nixpkgs.nixlore.dev>
-In-Reply-To: <179363@nixpkgs.nixlore.dev>
-References: <179363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] asciidoc: 9.1.0 -> 10.2.0
+Date: Mon, 27 Jun 2022 19:39:19 +0000
+Message-ID: <179254.c1167801747@nixpkgs.nixlore.dev>
+In-Reply-To: <179254@nixpkgs.nixlore.dev>
+References: <179254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179363
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179254#issuecomment-1167801747
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d824d1837a2821a7d61e6feb265740694645e6dd.
+> I solved it by using `buildPackages.asciidoc`, as was the case before this change.
+
+Thanks, yeah that makes most sense indeed :)
