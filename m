@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/21] python310Packages.pubnub: 6.3.2 -> 6.3.3
-Date: Mon, 27 Jun 2022 05:19:33 +0000
-Message-ID: <179293.patch.1b891603df9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/21] Merge pull request #179126 from r-ryantm/auto-update/mariadb-galera
+Date: Mon, 27 Jun 2022 05:19:34 +0000
+Message-ID: <179293.patch.37f4b6bc1c1f@nixpkgs.nixlore.dev>
 In-Reply-To: <179293@nixpkgs.nixlore.dev>
 References: <179293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179293/commits/1b891603df9a1b971ac9df53150a89b60912c827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179293/commits/37f4b6bc1c1f0f1bb5dec1a0bd8084dface512df
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pubnub/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pubnub/default.nix b/pkgs/development/python-modules/pubnub/default.nix
-index 0f4cb78e8fef..88fb56750aae 100644
---- a/pkgs/development/python-modules/pubnub/default.nix
-+++ b/pkgs/development/python-modules/pubnub/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "pubnub";
--  version = "6.3.2";
-+  version = "6.3.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = "python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-xSPsBcbttADgaetkTIFSYSoEl3lWfdhechpkzQEmcag=";
-+    hash = "sha256-OVciXd1u112h9tPNW5XpT7aDknpMGEYroe4m7HxBqaw=";
-   };
- 
-   propagatedBuildInputs = [
+[nixlore: commit 37f4b6bc1c1f0f1bb5dec1a0bd8084dface512df is a merge and has no patch of its own.]
