@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] {id3lib,game-music-emu,mpd,a52dec,yabai,handbrake,cmus}: fix on aarch64-darwin
-Date: Thu, 23 Jun 2022 11:30:52 +0000
-Message-ID: <137942.closed.1655983852@nixpkgs.nixlore.dev>
-In-Reply-To: <137942@nixpkgs.nixlore.dev>
-References: <137942@nixpkgs.nixlore.dev>
+Subject: Re: semgrep
+Date: Mon, 27 Jun 2022 14:35:55 +0000
+Message-ID: <138018.c1167434722@nixpkgs.nixlore.dev>
+In-Reply-To: <138018@nixpkgs.nixlore.dev>
+References: <138018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137942
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138018#issuecomment-1167434722
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I tried building semgrep_core from src and the first level works ok with the dune builder but pfff needed opam packgemanager and also there's copious amounts of git submodules that cause issues with purity
