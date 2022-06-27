@@ -1,91 +1,127 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/24] llama: move to applications/file-managers
-Date: Mon, 27 Jun 2022 03:17:53 +0000
-Message-ID: <179279.patch.6c8b81b0f1d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/24] lf: move to applications/file-managers
+Date: Mon, 27 Jun 2022 03:17:54 +0000
+Message-ID: <179279.patch.aa1742748425@nixpkgs.nixlore.dev>
 In-Reply-To: <179279@nixpkgs.nixlore.dev>
 References: <179279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179279/commits/6c8b81b0f1d593fba35ee40b30aaa9d3e9d54e38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179279/commits/aa1742748425e3988717ce0e562232139881d506
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../file-managers/llama/default.nix           | 22 +++++++++++++++++++
- pkgs/applications/misc/llama/default.nix      | 22 -------------------
+ .../applications/file-managers/lf/default.nix | 40 +++++++++++++++++++
+ pkgs/tools/misc/lf/default.nix                | 40 -------------------
  pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 23 insertions(+), 23 deletions(-)
- create mode 100644 pkgs/applications/file-managers/llama/default.nix
- delete mode 100644 pkgs/applications/misc/llama/default.nix
+ 3 files changed, 41 insertions(+), 41 deletions(-)
+ create mode 100644 pkgs/applications/file-managers/lf/default.nix
+ delete mode 100644 pkgs/tools/misc/lf/default.nix
 
-diff --git a/pkgs/applications/file-managers/llama/default.nix b/pkgs/applications/file-managers/llama/default.nix
+diff --git a/pkgs/applications/file-managers/lf/default.nix b/pkgs/applications/file-managers/lf/default.nix
 new file mode 100644
-index 000000000000..f1822c674116
+index 000000000000..dd267e7ce4d0
 --- /dev/null
-+++ b/pkgs/applications/file-managers/llama/default.nix
-@@ -0,0 +1,22 @@
-+{ buildGoModule, fetchFromGitHub, lib }:
++++ b/pkgs/applications/file-managers/lf/default.nix
+@@ -0,0 +1,40 @@
++{ buildGoModule, fetchFromGitHub, lib, installShellFiles }:
 +
 +buildGoModule rec {
-+  pname = "llama";
-+  version = "1.0.2";
++  pname = "lf";
++  version = "27";
 +
 +  src = fetchFromGitHub {
-+    owner = "antonmedv";
-+    repo = "llama";
-+    rev = "v${version}";
-+    sha256 = "sha256-6Xuwl4IpzbVfJ2MhHeImPFWxL/Y6rhnBExlh64PeGdk=";
++    owner = "gokcehan";
++    repo = "lf";
++    rev = "r${version}";
++    hash = "sha256-CrtVw3HhrC+D3c4ltHX8FSQnDvBpQJ890oJHoD6qPt4=";
 +  };
 +
-+  vendorSha256 = "sha256-zbfQtTDbVWFVGQyjqlkv3mTvEPkKImzXAIXcmkh4wqk=";
++  vendorSha256 = "sha256-evkQT624EGj6MUwx3/ajdIbUMYjA1QyOnIQFtTLt0Yo=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  ldflags = [ "-s" "-w" "-X main.gVersion=r${version}" ];
++
++  postInstall = ''
++    install -D --mode=444 lf.desktop $out/share/applications/lf.desktop
++    installManPage lf.1
++    installShellCompletion etc/lf.{bash,zsh,fish}
++  '';
 +
 +  meta = with lib; {
-+    description = "Terminal file manager";
-+    homepage = "https://github.com/antonmedv/llama";
++    description = "A terminal file manager written in Go and heavily inspired by ranger";
++    longDescription = ''
++      lf (as in "list files") is a terminal file manager written in Go. It is
++      heavily inspired by ranger with some missing and extra features. Some of
++      the missing features are deliberately omitted since it is better if they
++      are handled by external tools.
++    '';
++    homepage = "https://godoc.org/github.com/gokcehan/lf";
++    changelog = "https://github.com/gokcehan/lf/releases/tag/r${version}";
 +    license = licenses.mit;
-+    maintainers = with maintainers; [ portothree ];
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ dotlambda ];
 +  };
 +}
-diff --git a/pkgs/applications/misc/llama/default.nix b/pkgs/applications/misc/llama/default.nix
+diff --git a/pkgs/tools/misc/lf/default.nix b/pkgs/tools/misc/lf/default.nix
 deleted file mode 100644
-index f1822c674116..000000000000
---- a/pkgs/applications/misc/llama/default.nix
+index dd267e7ce4d0..000000000000
+--- a/pkgs/tools/misc/lf/default.nix
 +++ /dev/null
-@@ -1,22 +0,0 @@
--{ buildGoModule, fetchFromGitHub, lib }:
+@@ -1,40 +0,0 @@
+-{ buildGoModule, fetchFromGitHub, lib, installShellFiles }:
 -
 -buildGoModule rec {
--  pname = "llama";
--  version = "1.0.2";
+-  pname = "lf";
+-  version = "27";
 -
 -  src = fetchFromGitHub {
--    owner = "antonmedv";
--    repo = "llama";
--    rev = "v${version}";
--    sha256 = "sha256-6Xuwl4IpzbVfJ2MhHeImPFWxL/Y6rhnBExlh64PeGdk=";
+-    owner = "gokcehan";
+-    repo = "lf";
+-    rev = "r${version}";
+-    hash = "sha256-CrtVw3HhrC+D3c4ltHX8FSQnDvBpQJ890oJHoD6qPt4=";
 -  };
 -
--  vendorSha256 = "sha256-zbfQtTDbVWFVGQyjqlkv3mTvEPkKImzXAIXcmkh4wqk=";
+-  vendorSha256 = "sha256-evkQT624EGj6MUwx3/ajdIbUMYjA1QyOnIQFtTLt0Yo=";
+-
+-  nativeBuildInputs = [ installShellFiles ];
+-
+-  ldflags = [ "-s" "-w" "-X main.gVersion=r${version}" ];
+-
+-  postInstall = ''
+-    install -D --mode=444 lf.desktop $out/share/applications/lf.desktop
+-    installManPage lf.1
+-    installShellCompletion etc/lf.{bash,zsh,fish}
+-  '';
 -
 -  meta = with lib; {
--    description = "Terminal file manager";
--    homepage = "https://github.com/antonmedv/llama";
+-    description = "A terminal file manager written in Go and heavily inspired by ranger";
+-    longDescription = ''
+-      lf (as in "list files") is a terminal file manager written in Go. It is
+-      heavily inspired by ranger with some missing and extra features. Some of
+-      the missing features are deliberately omitted since it is better if they
+-      are handled by external tools.
+-    '';
+-    homepage = "https://godoc.org/github.com/gokcehan/lf";
+-    changelog = "https://github.com/gokcehan/lf/releases/tag/r${version}";
 -    license = licenses.mit;
--    maintainers = with maintainers; [ portothree ];
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ dotlambda ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3f37bd8f38ec..14a7e65fc1f6 100644
+index 14a7e65fc1f6..24ff767786b1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19108,7 +19108,7 @@ with pkgs;
+@@ -7670,7 +7670,7 @@ with pkgs;
  
-   libmad = callPackage ../development/libraries/libmad { };
+   less = callPackage ../tools/misc/less { };
  
--  llama = callPackage ../applications/misc/llama { };
-+  llama = callPackage ../applications/file-managers/llama { };
+-  lf = callPackage ../tools/misc/lf {};
++  lf = callPackage ../applications/file-managers/lf { };
  
-   malcontent = callPackage ../development/libraries/malcontent { };
+   lha = callPackage ../tools/archivers/lha { };
  
