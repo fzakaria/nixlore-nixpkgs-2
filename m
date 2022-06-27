@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awsrm: init at 0.4.0
-Date: Sun, 26 Jun 2022 20:37:13 +0000
-Message-ID: <173742.merged.1656275833@nixpkgs.nixlore.dev>
-In-Reply-To: <173742@nixpkgs.nixlore.dev>
-References: <173742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] profiles/minimal: reduce size
+Date: Mon, 27 Jun 2022 18:37:31 +0000
+Message-ID: <173661.c1167735135@nixpkgs.nixlore.dev>
+In-Reply-To: <173661@nixpkgs.nixlore.dev>
+References: <173661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173742
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173661#issuecomment-1167735135
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50fdd2d827a416068196141dd8237ff422886f19.
+What does it take for this PR to be merged?
