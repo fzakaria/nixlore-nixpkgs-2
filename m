@@ -1,23 +1,44 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mu: no relation to mesa so set platforms directly
-Date: Mon, 27 Jun 2022 07:38:58 +0000
-Message-ID: <179283.rc907069101@nixpkgs.nixlore.dev>
-In-Reply-To: <179283.patch.99cf9296092b@nixpkgs.nixlore.dev>
-References: <179283@nixpkgs.nixlore.dev> <179283.patch.99cf9296092b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.geoip2: 4.5.0 -> 4.6.0
+Date: Mon, 27 Jun 2022 07:39:12 +0000
+Message-ID: <179221.c1166995301@nixpkgs.nixlore.dev>
+In-Reply-To: <179221@nixpkgs.nixlore.dev>
+References: <179221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179283#discussion_r907069101
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179221#issuecomment-1166995301
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/mu/default.nix b/pkgs/tools/networking/mu/default.nix
-> @@ -50,6 +50,6 @@ stdenv.mkDerivation rec {
->      homepage = "https://www.djcbsoftware.nl/code/mu/";
->      changelog = "https://github.com/djcb/mu/releases/tag/v${version}";
->      maintainers = with maintainers; [ antono chvp peterhoeg ];
-> -    platforms = platforms.mesaPlatforms;
-> +    platforms = [ "i686-linux" "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+Result of `nixpkgs-review pr 179221` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't think it's very common to list specific platforms here. The `platforms.unix` list makes more sense here I think?
+  2 packages marked as broken and skipped:
+
+- python310Packages.pytest-ansible
+- python39Packages.pytest-ansible
+
+  21 packages built:
+
+- ansible (ansible_2_12)
+- ansible-lint (python310Packages.ansible-lint)
+- ansible_2_13 (python310Packages.ansible-core)
+- python310Packages.ansible
+- python310Packages.ansible-compat
+- python310Packages.ansible-kernel
+- python310Packages.ansible-runner
+- python310Packages.geoip2
+- python310Packages.parsedmarc
+- python310Packages.sopel
+- ttp (python310Packages.ttp)
+- python39Packages.ansible
+- python39Packages.ansible-compat
+- python39Packages.ansible-core
+- python39Packages.ansible-kernel
+- python39Packages.ansible-lint
+- python39Packages.ansible-runner
+- python39Packages.geoip2
+- python39Packages.parsedmarc
+- python39Packages.sopel
+- python39Packages.ttp
