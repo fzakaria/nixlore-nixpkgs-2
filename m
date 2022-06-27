@@ -1,43 +1,62 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mu: no relation to mesa so set platforms directly
-Date: Mon, 27 Jun 2022 04:11:50 +0000
-Message-ID: <179283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mu: no relation to mesa so set platforms directly
+Date: Mon, 27 Jun 2022 04:11:51 +0000
+Message-ID: <179283.patch.99cf9296092b@nixpkgs.nixlore.dev>
+In-Reply-To: <179283@nixpkgs.nixlore.dev>
+References: <179283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179283/commits/99cf9296092b2b2381058ca855cd435bcba6150d
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 For reasons unknown, the list of support platforms tracked that of mesa.
 That makes no sense whatsoever, so set it to a list of platforms that
 actually should be supported.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179283
-base-commit: ec5b885d953af00dbae3ef90114f8f47fdb4b968
+ pkgs/tools/networking/mu/default.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/tools/networking/mu/default.nix b/pkgs/tools/networking/mu/default.nix
+index ec5b13b34f26..98dd7d1a8789 100644
+--- a/pkgs/tools/networking/mu/default.nix
++++ b/pkgs/tools/networking/mu/default.nix
+@@ -17,19 +17,19 @@ stdenv.mkDerivation rec {
+   version = "1.8.1";
+ 
+   src = fetchFromGitHub {
+-    owner  = "djcb";
+-    repo   = "mu";
+-    rev    = "v${version}";
++    owner = "djcb";
++    repo = "mu";
++    rev = "v${version}";
+     sha256 = "dFYITyO9znocf9fv3eh2h83NM3RDYcpDV/uxOISChZo=";
+   };
+ 
+   postPatch = ''
+-      # Fix mu4e-builddir (set it to $out)
+-      substituteInPlace mu4e/mu4e-config.el.in \
+-        --replace "@abs_top_builddir@" "$out"
+-      substituteInPlace lib/utils/mu-utils.cc \
+-        --replace "/bin/rm" "${coreutils}/bin/rm"
+-    '';
++    # Fix mu4e-builddir (set it to $out)
++    substituteInPlace mu4e/mu4e-config.el.in \
++      --replace "@abs_top_builddir@" "$out"
++    substituteInPlace lib/utils/mu-utils.cc \
++      --replace "/bin/rm" "${coreutils}/bin/rm"
++  '';
+ 
+   buildInputs = [ emacs glib gmime3 texinfo xapian ];
+ 
+@@ -50,6 +50,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.djcbsoftware.nl/code/mu/";
+     changelog = "https://github.com/djcb/mu/releases/tag/v${version}";
+     maintainers = with maintainers; [ antono chvp peterhoeg ];
+-    platforms = platforms.mesaPlatforms;
++    platforms = platforms.unix;
+   };
+ }
