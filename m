@@ -1,41 +1,68 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: don't use utillinux alias
-Date: Mon, 27 Jun 2022 05:10:04 +0000
-Message-ID: <179291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: don't use utillinux alias
+Date: Mon, 27 Jun 2022 05:10:05 +0000
+Message-ID: <179291.patch.40990c35863d@nixpkgs.nixlore.dev>
+In-Reply-To: <179291@nixpkgs.nixlore.dev>
+References: <179291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179291/commits/40990c35863d38ca49e5d3b136fdc33525699165
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we remove the alias completely?
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179291
-base-commit: 6c0aa0083cb1be43b31862d00847d0e49210eb63
+ nixos/lib/make-multi-disk-zfs-image.nix          | 2 +-
+ nixos/lib/make-single-disk-zfs-image.nix         | 2 +-
+ pkgs/applications/backup/timeshift/unwrapped.nix | 4 ++--
+ 3 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/lib/make-multi-disk-zfs-image.nix b/nixos/lib/make-multi-disk-zfs-image.nix
+index a84732aa1171..0a894c8b9888 100644
+--- a/nixos/lib/make-multi-disk-zfs-image.nix
++++ b/nixos/lib/make-multi-disk-zfs-image.nix
+@@ -128,7 +128,7 @@ let
+       gptfdisk
+       nix
+       parted
+-      utillinux
++      util-linux
+       zfs
+     ]
+   );
+diff --git a/nixos/lib/make-single-disk-zfs-image.nix b/nixos/lib/make-single-disk-zfs-image.nix
+index 9310febd9179..98150584fb3e 100644
+--- a/nixos/lib/make-single-disk-zfs-image.nix
++++ b/nixos/lib/make-single-disk-zfs-image.nix
+@@ -116,7 +116,7 @@ let
+       gptfdisk
+       nix
+       parted
+-      utillinux
++      util-linux
+       zfs
+     ]
+   );
+diff --git a/pkgs/applications/backup/timeshift/unwrapped.nix b/pkgs/applications/backup/timeshift/unwrapped.nix
+index 1f34491dafdc..65db24062620 100644
+--- a/pkgs/applications/backup/timeshift/unwrapped.nix
++++ b/pkgs/applications/backup/timeshift/unwrapped.nix
+@@ -8,7 +8,7 @@
+ , gtk3
+ , json-glib
+ , libgee
+-, utillinux
++, util-linux
+ , vte
+ , xapps
+ }:
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     while IFS="" read -r -d $'\0' FILE; do
+       substituteInPlace "$FILE" \
+-        --replace "/sbin/blkid" "${utillinux}/bin/blkid"
++        --replace "/sbin/blkid" "${util-linux}/bin/blkid"
+     done < <(find ./src -mindepth 1 -name "*.vala" -type f -print0)
+     substituteInPlace ./src/Utility/IconManager.vala \
+       --replace "/usr/share" "$out/share"
