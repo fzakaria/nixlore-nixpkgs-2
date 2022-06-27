@@ -1,49 +1,40 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] srb2: openmpt123 -> libopenmpt
-Date: Mon, 27 Jun 2022 06:37:46 +0000
-Message-ID: <179297.patch.643104fece05@nixpkgs.nixlore.dev>
-In-Reply-To: <179297@nixpkgs.nixlore.dev>
-References: <179297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnutls: [darwin] propagate the security framework
+Date: Mon, 27 Jun 2022 06:43:39 +0000
+Message-ID: <179298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179297/commits/643104fece05d2013f7c43564b6729a05bbbcf2e
-X-GitHub-Login: vulpes2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179298
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/srb2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://hydra.nixos.org/build/181628152
+https://hydra.nixos.org/build/181629306
 
-diff --git a/pkgs/games/srb2/default.nix b/pkgs/games/srb2/default.nix
-index ff5e0f430362..1a4862904abe 100644
---- a/pkgs/games/srb2/default.nix
-+++ b/pkgs/games/srb2/default.nix
-@@ -6,7 +6,7 @@
- , cmake
- , curl
- , nasm
--, openmpt123
-+, libopenmpt
- , p7zip
- , libgme
- , libpng
-@@ -50,7 +50,7 @@ in stdenv.mkDerivation rec {
-     curl
-     libgme
-     libpng
--    openmpt123
-+    libopenmpt
-     SDL2
-     SDL2_mixer
-     zlib
-@@ -59,7 +59,7 @@ in stdenv.mkDerivation rec {
-   cmakeFlags = [
-     "-DSRB2_ASSET_DIRECTORY=/build/source/assets"
-     "-DGME_INCLUDE_DIR=${libgme}/include"
--    "-DOPENMPT_INCLUDE_DIR=${openmpt123}/include"
-+    "-DOPENMPT_INCLUDE_DIR=${libopenmpt.dev}/include"
-     "-DSDL2_MIXER_INCLUDE_DIR=${SDL2_mixer}/include/SDL2"
-     "-DSDL2_INCLUDE_DIR=${SDL2.dev}/include/SDL2"
-   ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux:  no rebuild
+  - [x] aarch64-linux:  no rebuild
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179298
+base-commit: 058fe905b859fc24f69576997418b8548066819b
