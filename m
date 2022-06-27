@@ -1,27 +1,28 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Option docs improvements
-Date: Mon, 27 Jun 2022 20:05:31 +0000
-Message-ID: <179351.rc907753902@nixpkgs.nixlore.dev>
-In-Reply-To: <179351.rc907680326@nixpkgs.nixlore.dev>
-References: <179351@nixpkgs.nixlore.dev> <179351.rc907680326@nixpkgs.nixlore.dev>
+Subject: Re: docker-tools.buildImage contents attribute is assumed to be a string
+Date: Mon, 27 Jun 2022 20:05:44 +0000
+Message-ID: <179371.c1167828253@nixpkgs.nixlore.dev>
+In-Reply-To: <179371@nixpkgs.nixlore.dev>
+References: <179371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179351#discussion_r907753902
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179371#issuecomment-1167828253
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-options-doc/mergeJSON.py b/nixos/lib/make-options-doc/mergeJSON.py
-> @@ -57,19 +57,24 @@ def _get_method(self, name):
-> [...]
-> +            return "<literallayout>\n</literallayout>"
->          def codespan(self, text):
-> -            return f"<literal>{text}</literal>"
-> +            return f"<literal>{escape(text)}</literal>"
->          def block_code(self, text, info=None):
-> -            info = f" language={quoteattr(info)}" if info is not None else ""
-> -            return f"<programlisting{info}>\n{text}</programlisting>"
-> +            if info == "{=docbook}":
+It does not seem to me that they are "assumed" to be strings, but that they are converted to strings. Are you aware that a derivation is coerced to a string of its store path when interpolated into string?
+```
+$ nix repl
+Welcome to Nix 2.8.1. Type :? for help.
 
-I used it while I couldn't get `blockquote` accepted by the docbook tooling that runs after this. I suppose I could have used a plain old docbook description instead. I'll remove it.
+nix-repl> :l <nixpkgs>
+Added 16471 variables.
+
+nix-repl> pkgs.hello
+«derivation /nix/store/c5z17mzh3rawxypqs8jd2xcazhysrinh-hello-2.12.drv»
+
+nix-repl> "${pkgs.hello}"
+"/nix/store/4fy9jnx6s5n0j9yyg38ldv2z8i9cmrix-hello-2.12"
+```
