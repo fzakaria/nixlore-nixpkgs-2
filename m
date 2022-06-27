@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cilium-cli: enable shell completion
-Date: Mon, 27 Jun 2022 04:15:13 +0000
-Message-ID: <179130.merged.1656303313@nixpkgs.nixlore.dev>
-In-Reply-To: <179130@nixpkgs.nixlore.dev>
-References: <179130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tig: fix segmentation on aarch64-darwin
+Date: Mon, 27 Jun 2022 04:26:57 +0000
+Message-ID: <179275.c1166829077@nixpkgs.nixlore.dev>
+In-Reply-To: <179275@nixpkgs.nixlore.dev>
+References: <179275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179275#issuecomment-1166829077
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a05fdcfd83e24853da11fd3903b1971b4e26caaa.
+please use the commit message: `tig: fix segmentation on aarch64-darwin`
