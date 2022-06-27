@@ -1,43 +1,44 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "XYenon" <i@xyenon.bid>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nali: add ldflags https://github.com/zu1k/nali/blob/master/Makefile
-Date: Mon, 27 Jun 2022 05:58:51 +0000
-Message-ID: <179295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nali: add ldflags https://github.com/zu1k/nali/blob/master/Makefile
+Date: Mon, 27 Jun 2022 05:58:52 +0000
+Message-ID: <179295.patch.a5564c770004@nixpkgs.nixlore.dev>
+In-Reply-To: <179295@nixpkgs.nixlore.dev>
+References: <179295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179295/commits/a5564c77000469efce9c1e0a5d3e2b576611c13d
 X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add ldflags
-
-https://github.com/zu1k/nali/blob/master/Makefile
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179295
-base-commit: dd3a47ef86bc25570c4419529eef37cf1305fc62
+ pkgs/applications/networking/nali/default.nix | 1 +
+ pkgs/top-level/all-packages.nix               | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/nali/default.nix b/pkgs/applications/networking/nali/default.nix
+index f90ec3644c7c..c888f7dda71b 100644
+--- a/pkgs/applications/networking/nali/default.nix
++++ b/pkgs/applications/networking/nali/default.nix
+@@ -11,6 +11,7 @@ buildGoModule rec {
+     sha256 = "sha256-7NUUX4hDwvMBBQvxiB7P/lNHKgxwOFObdD6DUd0vX5c=";
+   };
+ 
++  ldflags = [ "-X 'github.com/zu1k/nali/internal/constant.Version=${version}'" "-w" "-s" ];
+   vendorSha256 = "sha256-Ld5HehK5MnPwl6KtIl0b4nQRiXO4DjKVPL1iti/WBIQ=";
+   subPackages = [ "." ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 479905388c34..a111dd7ae942 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28439,7 +28439,7 @@ with pkgs;
+ 
+   nali = callPackage ../applications/networking/nali {
+     buildGoModule = buildGo118Module;
+-   };
++  };
+ 
+   normalize = callPackage ../applications/audio/normalize { };
+ 
