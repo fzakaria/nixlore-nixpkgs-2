@@ -1,55 +1,36 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] pythonRelaxDepsHook: correct handles multiple wheels
-Date: Mon, 27 Jun 2022 06:36:40 +0000
-Message-ID: <179297.patch.15491e727dbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] libxkbcommon: 1.4.0 -> 1.4.1
+Date: Mon, 27 Jun 2022 06:36:41 +0000
+Message-ID: <179297.patch.1a11501d85df@nixpkgs.nixlore.dev>
 In-Reply-To: <179297@nixpkgs.nixlore.dev>
 References: <179297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179297/commits/15491e727dbde6cd4d1c9b1579d64164dd8054df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179297/commits/1a11501d85df154135c5168cbad3f54349556b91
 X-GitHub-Login: vulpes2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python/hooks/python-relax-deps-hook.sh    | 22 ++++++++++---------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ pkgs/development/libraries/libxkbcommon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh b/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh
-index 1c515ea92139..82231ee3adc6 100644
---- a/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh
-@@ -63,20 +63,22 @@ pythonRelaxDepsHook() {
-     local -r pkg_name="${pname//[^[:alnum:].]/_}-$version"
-     local -r unpack_dir="unpacked"
-     local -r metadata_file="$unpack_dir/$pkg_name/$pkg_name.dist-info/METADATA"
--    local -r wheel=$(printf "$pkg_name"*".whl")
+diff --git a/pkgs/development/libraries/libxkbcommon/default.nix b/pkgs/development/libraries/libxkbcommon/default.nix
+index 5c632009beef..ca7feb996f7e 100644
+--- a/pkgs/development/libraries/libxkbcommon/default.nix
++++ b/pkgs/development/libraries/libxkbcommon/default.nix
+@@ -21,11 +21,11 @@
  
--    @pythonInterpreter@ -m wheel unpack --dest "$unpack_dir" "$wheel"
--    rm -rf "$wheel"
-+    # We generally shouldn't have multiple wheel files, but let's be safer here
-+    for wheel in "$pkg_name"*".whl"; do
-+        @pythonInterpreter@ -m wheel unpack --dest "$unpack_dir" "$wheel"
-+        rm -rf "$wheel"
+ stdenv.mkDerivation rec {
+   pname = "libxkbcommon";
+-  version = "1.4.0";
++  version = "1.4.1";
  
--    _pythonRelaxDeps "$metadata_file"
--    _pythonRemoveDeps "$metadata_file"
-+        _pythonRelaxDeps "$metadata_file"
-+        _pythonRemoveDeps "$metadata_file"
+   src = fetchurl {
+     url = "https://xkbcommon.org/download/${pname}-${version}.tar.xz";
+-    sha256 = "0ca00awfzvxiznvd4mgwgxyqxiwvi07j5xxmg5z0l47rcd9fqv0h";
++    sha256 = "0fbb2dyjvf71p42y2jmwdcylsvj03w52f5rb23c2d00rwahhfg4l";
+   };
  
--    if (( "${NIX_DEBUG:-0}" >= 1 )); then
--        echo "pythonRelaxDepsHook: resulting METADATA:"
--        cat "$unpack_dir/$pkg_name/$pkg_name.dist-info/METADATA"
--    fi
-+        if (( "${NIX_DEBUG:-0}" >= 1 )); then
-+            echo "pythonRelaxDepsHook: resulting METADATA for '$wheel':"
-+            cat "$unpack_dir/$pkg_name/$pkg_name.dist-info/METADATA"
-+        fi
- 
--    @pythonInterpreter@ -m wheel pack "$unpack_dir/$pkg_name"
-+        @pythonInterpreter@ -m wheel pack "$unpack_dir/$pkg_name"
-+    done
- 
-     popd
- }
+   outputs = [ "out" "dev" "doc" ];
