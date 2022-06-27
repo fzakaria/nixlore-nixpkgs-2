@@ -1,19 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chain-bench: 0.0.2 -> 0.0.3
-Date: Mon, 27 Jun 2022 19:42:15 +0000
-Message-ID: <179327.c1167804540@nixpkgs.nixlore.dev>
-In-Reply-To: <179327@nixpkgs.nixlore.dev>
-References: <179327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] asciidoc: 9.1.0 -> 10.2.0
+Date: Mon, 27 Jun 2022 19:43:55 +0000
+Message-ID: <179254.c1167806139@nixpkgs.nixlore.dev>
+In-Reply-To: <179254@nixpkgs.nixlore.dev>
+References: <179254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179327#issuecomment-1167804540
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179254#issuecomment-1167806139
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 179327` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Tried running the native asciidoc and pasting this in:
 
-  1 package built:
+```adoc
 
-- chain-bench
+
+.Onomatopoeia
+====
+The book hit the floor with a *thud*.
+
+He could hear doves *cooing* in the pine trees`' branches.
+====
+
+```
+
+Then running `asciidoc test.adoc` on the file. It generated a valid html file.
