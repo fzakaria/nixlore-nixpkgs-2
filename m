@@ -1,133 +1,197 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/24] pcmanfm: move to applications/file-managers
-Date: Mon, 27 Jun 2022 03:17:58 +0000
-Message-ID: <179279.patch.e284d732bb83@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/24] portfolio-filemanager: move to applications/file-managers
+Date: Mon, 27 Jun 2022 03:17:59 +0000
+Message-ID: <179279.patch.032bbe845dd7@nixpkgs.nixlore.dev>
 In-Reply-To: <179279@nixpkgs.nixlore.dev>
 References: <179279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179279/commits/e284d732bb834c598dc039981504e163b4e11dfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179279/commits/032bbe845dd73c8031ae50241b9a171526755651
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../file-managers/pcmanfm/default.nix         | 43 +++++++++++++++++++
- pkgs/applications/misc/pcmanfm/default.nix    | 43 -------------------
+ .../portfolio-filemanager/default.nix         | 75 +++++++++++++++++++
+ .../misc/portfolio-filemanager/default.nix    | 75 -------------------
  pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 44 insertions(+), 44 deletions(-)
- create mode 100644 pkgs/applications/file-managers/pcmanfm/default.nix
- delete mode 100644 pkgs/applications/misc/pcmanfm/default.nix
+ 3 files changed, 76 insertions(+), 76 deletions(-)
+ create mode 100644 pkgs/applications/file-managers/portfolio-filemanager/default.nix
+ delete mode 100644 pkgs/applications/misc/portfolio-filemanager/default.nix
 
-diff --git a/pkgs/applications/file-managers/pcmanfm/default.nix b/pkgs/applications/file-managers/pcmanfm/default.nix
+diff --git a/pkgs/applications/file-managers/portfolio-filemanager/default.nix b/pkgs/applications/file-managers/portfolio-filemanager/default.nix
 new file mode 100644
-index 000000000000..deb9a98a517c
+index 000000000000..48039b64fb60
 --- /dev/null
-+++ b/pkgs/applications/file-managers/pcmanfm/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/applications/file-managers/portfolio-filemanager/default.nix
+@@ -0,0 +1,75 @@
 +{ lib
-+, stdenv
-+, fetchurl
++, python3
++, fetchFromGitHub
++, appstream-glib
++, desktop-file-utils
++, gettext
 +, glib
-+, intltool
-+, libfm
-+, libX11
-+, pango
++, gobject-introspection
++, gtk3
++, libhandy
++, librsvg
++, meson
++, ninja
 +, pkg-config
 +, wrapGAppsHook
-+, gnome
-+, withGtk3 ? true
-+, gtk2
-+, gtk3
 +}:
 +
-+let
-+  libfm' = libfm.override { inherit withGtk3; };
-+  gtk = if withGtk3 then gtk3 else gtk2;
-+  inherit (lib) optional;
-+in
-+stdenv.mkDerivation rec {
-+  pname = "pcmanfm";
-+  version = "1.3.2";
++python3.pkgs.buildPythonApplication rec {
++  pname = "portfolio";
++  version = "0.9.14";
 +
-+  src = fetchurl {
-+    url = "mirror://sourceforge/pcmanfm/pcmanfm-${version}.tar.xz";
-+    sha256 = "sha256-FMt7JHSTxMzmX7tZAmEeOtAKeocPvB5QrcUEKMUUDPc=";
++  format = "other";
++
++  src = fetchFromGitHub {
++    owner = "tchx84";
++    repo = "Portfolio";
++    rev = "v${version}";
++    hash = "sha256-mrb202ON0B6VlY+U+jN0jJmbT36jQ8krNnuODynaCUA=";
 +  };
 +
-+  buildInputs = [ glib gtk libfm' libX11 pango gnome.adwaita-icon-theme ];
-+  nativeBuildInputs = [ pkg-config wrapGAppsHook intltool ];
++  postPatch = ''
++    patchShebangs build-aux/meson
++  '';
 +
-+  configureFlags = optional withGtk3 "--with-gtk=3";
++  nativeBuildInputs = [
++    appstream-glib
++    desktop-file-utils
++    gettext
++    glib
++    gobject-introspection
++    gtk3
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    glib
++    gobject-introspection
++    libhandy
++    librsvg
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    pygobject3
++  ];
++
++  checkPhase = ''
++    meson test
++  '';
++
++  postInstall = ''
++    ln -s dev.tchx84.Portfolio "$out/bin/portfolio"
++  '';
 +
 +  meta = with lib; {
-+    homepage = "https://blog.lxde.org/category/pcmanfm/";
-+    license = licenses.gpl2Plus;
-+    description = "File manager with GTK interface";
-+    maintainers = [ maintainers.ttuegel ];
++    description = "A minimalist file manager for those who want to use Linux mobile devices";
++    homepage = "https://github.com/tchx84/Portfolio";
++    changelog = "https://github.com/tchx84/Portfolio/blob/v${version}/CHANGELOG.md";
++    license = licenses.gpl3Plus;
 +    platforms = platforms.linux;
++    maintainers = with maintainers; [ dotlambda ];
 +  };
 +}
-diff --git a/pkgs/applications/misc/pcmanfm/default.nix b/pkgs/applications/misc/pcmanfm/default.nix
+diff --git a/pkgs/applications/misc/portfolio-filemanager/default.nix b/pkgs/applications/misc/portfolio-filemanager/default.nix
 deleted file mode 100644
-index deb9a98a517c..000000000000
---- a/pkgs/applications/misc/pcmanfm/default.nix
+index 48039b64fb60..000000000000
+--- a/pkgs/applications/misc/portfolio-filemanager/default.nix
 +++ /dev/null
-@@ -1,43 +0,0 @@
+@@ -1,75 +0,0 @@
 -{ lib
--, stdenv
--, fetchurl
+-, python3
+-, fetchFromGitHub
+-, appstream-glib
+-, desktop-file-utils
+-, gettext
 -, glib
--, intltool
--, libfm
--, libX11
--, pango
+-, gobject-introspection
+-, gtk3
+-, libhandy
+-, librsvg
+-, meson
+-, ninja
 -, pkg-config
 -, wrapGAppsHook
--, gnome
--, withGtk3 ? true
--, gtk2
--, gtk3
 -}:
 -
--let
--  libfm' = libfm.override { inherit withGtk3; };
--  gtk = if withGtk3 then gtk3 else gtk2;
--  inherit (lib) optional;
--in
--stdenv.mkDerivation rec {
--  pname = "pcmanfm";
--  version = "1.3.2";
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "portfolio";
+-  version = "0.9.14";
 -
--  src = fetchurl {
--    url = "mirror://sourceforge/pcmanfm/pcmanfm-${version}.tar.xz";
--    sha256 = "sha256-FMt7JHSTxMzmX7tZAmEeOtAKeocPvB5QrcUEKMUUDPc=";
+-  format = "other";
+-
+-  src = fetchFromGitHub {
+-    owner = "tchx84";
+-    repo = "Portfolio";
+-    rev = "v${version}";
+-    hash = "sha256-mrb202ON0B6VlY+U+jN0jJmbT36jQ8krNnuODynaCUA=";
 -  };
 -
--  buildInputs = [ glib gtk libfm' libX11 pango gnome.adwaita-icon-theme ];
--  nativeBuildInputs = [ pkg-config wrapGAppsHook intltool ];
+-  postPatch = ''
+-    patchShebangs build-aux/meson
+-  '';
 -
--  configureFlags = optional withGtk3 "--with-gtk=3";
+-  nativeBuildInputs = [
+-    appstream-glib
+-    desktop-file-utils
+-    gettext
+-    glib
+-    gobject-introspection
+-    gtk3
+-    meson
+-    ninja
+-    pkg-config
+-    wrapGAppsHook
+-  ];
+-
+-  buildInputs = [
+-    glib
+-    gobject-introspection
+-    libhandy
+-    librsvg
+-  ];
+-
+-  propagatedBuildInputs = with python3.pkgs; [
+-    pygobject3
+-  ];
+-
+-  checkPhase = ''
+-    meson test
+-  '';
+-
+-  postInstall = ''
+-    ln -s dev.tchx84.Portfolio "$out/bin/portfolio"
+-  '';
 -
 -  meta = with lib; {
--    homepage = "https://blog.lxde.org/category/pcmanfm/";
--    license = licenses.gpl2Plus;
--    description = "File manager with GTK interface";
--    maintainers = [ maintainers.ttuegel ];
+-    description = "A minimalist file manager for those who want to use Linux mobile devices";
+-    homepage = "https://github.com/tchx84/Portfolio";
+-    changelog = "https://github.com/tchx84/Portfolio/blob/v${version}/CHANGELOG.md";
+-    license = licenses.gpl3Plus;
 -    platforms = platforms.linux;
+-    maintainers = with maintainers; [ dotlambda ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8b0d208977d4..ac42af6f5719 100644
+index ac42af6f5719..47e37155301e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -28706,7 +28706,7 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) IOKit;
-   };
+@@ -29309,7 +29309,7 @@ with pkgs;
  
--  pcmanfm = callPackage ../applications/misc/pcmanfm { };
-+  pcmanfm = callPackage ../applications/file-managers/pcmanfm { };
+   ponymix = callPackage ../applications/audio/ponymix { };
  
-   pcmanfm-qt = lxqt.pcmanfm-qt;
+-  portfolio-filemanager = callPackage ../applications/misc/portfolio-filemanager { };
++  portfolio-filemanager = callPackage ../applications/file-managers/portfolio-filemanager { };
+ 
+   pothos = libsForQt5.callPackage ../applications/radio/pothos { };
  
