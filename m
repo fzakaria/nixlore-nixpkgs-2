@@ -1,29 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klippy: 2022-03-14 -> 2022-06-18; drop python2
-Date: Tue, 28 Jun 2022 15:32:29 +0000
-Message-ID: <179330.rc908629867@nixpkgs.nixlore.dev>
-In-Reply-To: <179330.patch.387c727f8d78@nixpkgs.nixlore.dev>
-References: <179330@nixpkgs.nixlore.dev> <179330.patch.387c727f8d78@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.niapy: init at 2.0.2
+Date: Tue, 28 Jun 2022 15:34:56 +0000
+Message-ID: <179453.c1168880385@nixpkgs.nixlore.dev>
+In-Reply-To: <179453@nixpkgs.nixlore.dev>
+References: <179453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179330#discussion_r908629867
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179453#issuecomment-1168880385
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
-> @@ -1,32 +1,38 @@
-> [...]
->  
->    # we need to run this to prebuild the chelper.
-> -  postBuild = "python2 ./chelper/__init__.py";
-> +  postBuild = "python ./chelper/__init__.py";
-> +
-> +  # 2022-06-28: Python 3 is already supported in klipper, alas shebangs remained
-> +  # the same - we replace them in patchPhase.
-> +  patchPhase = ''
+Result of `nixpkgs-review pr 179453` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-patchPhase must not be ovewritten as it breaks patches. Please use postPatch instead.
+  2 packages built:
 
-This should have been noticed in review.
+- python310Packages.niapy
+- python39Packages.niapy
