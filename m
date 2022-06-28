@@ -1,39 +1,15 @@
-From: "Madoura" <madouura@gmail.com>
+From: "the-mikedavis" <the-mikedavis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bcachefs-tools: unstable-2022-05-02 -> unstable-2022-09-28
-Date: Tue, 28 Jun 2022 01:02:54 +0000
-Message-ID: <179396.patch.a4a5d27b2b87@nixpkgs.nixlore.dev>
-In-Reply-To: <179396@nixpkgs.nixlore.dev>
-References: <179396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: 5.1.1 -> 5.2.0
+Date: Tue, 28 Jun 2022 01:03:12 +0000
+Message-ID: <179395.c1168094474@nixpkgs.nixlore.dev>
+In-Reply-To: <179395@nixpkgs.nixlore.dev>
+References: <179395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179396/commits/a4a5d27b2b87ee5cd409cb7fb292229593858fc3
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179395#issuecomment-1168094474
+X-GitHub-Login: the-mikedavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/bcachefs-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-index 9abbe2e9a04a..4e52a1d9e567 100644
---- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
-+++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-@@ -22,13 +22,13 @@
- 
- stdenv.mkDerivation {
-   pname = "bcachefs-tools";
--  version = "unstable-2022-05-02";
-+  version = "unstable-2022-09-28";
- 
-   src = fetchFromGitHub {
-     owner = "koverstreet";
-     repo = "bcachefs-tools";
--    rev = "6f5afc0c12bbf56ffdabe5b2c5297aef255c4baa";
--    sha256 = "0483zhm3gmk6fd1pn815i3fixwlwsnks3817gn7n3idbbw0kg5ng";
-+    rev = "99caca2c70f312c4a2504a7e7a9c92a91426d885";
-+    sha256 = "sha256-9bFTBFkQq8SvhYa9K4+MH2zvKZviNaq0sFWoeGgch7g=";
-   };
- 
-   postPatch = ''
+I got at least through jaxlib in the `nixpkgs-review` but it looks like my system doesn't have enough ram to compile tensorflow from scratch 😅
