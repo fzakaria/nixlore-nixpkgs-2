@@ -1,40 +1,35 @@
 From: "Cody Hiar" <cody@hiar.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] Updating sha256 to more realistic example
-Date: Tue, 28 Jun 2022 21:18:17 +0000
-Message-ID: <179489.patch.9c292dd02ee6@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] Add example error message.
+Date: Tue, 28 Jun 2022 21:18:18 +0000
+Message-ID: <179489.patch.3c2cd351d490@nixpkgs.nixlore.dev>
 In-Reply-To: <179489@nixpkgs.nixlore.dev>
 References: <179489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179489/commits/9c292dd02ee67c47b15789a5709d9a544ed392b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179489/commits/3c2cd351d49041373a74897472e905b38697489f
 X-GitHub-Login: thornycrackers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/builders/fetchers.chapter.md | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ doc/builders/fetchers.chapter.md | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/doc/builders/fetchers.chapter.md b/doc/builders/fetchers.chapter.md
-index 3d89410f9723..f4c81d4d269d 100644
+index f4c81d4d269d..947afe8e9fdb 100644
 --- a/doc/builders/fetchers.chapter.md
 +++ b/doc/builders/fetchers.chapter.md
-@@ -14,7 +14,7 @@ For example, consider the following fetcher:
- ```nix
- fetchurl {
-   url = "http://www.example.org/hello-1.0.tar.gz";
--  sha256 = "1111111111111111111111111111111111111111111111111111";
-+  sha256 = "0v6r3wwnsk5pdjr188nip3pjgn1jrn5pc5ajpcfy6had6b3v4dwm";
- };
- ```
+@@ -39,7 +39,11 @@ fetchurl {
  
-@@ -23,7 +23,7 @@ A common mistake is to update a fetcher’s URL, or a version parameter, without
- ```nix
- fetchurl {
-   url = "http://www.example.org/hello-1.1.tar.gz";
--  sha256 = "1111111111111111111111111111111111111111111111111111";
-+  sha256 = "0v6r3wwnsk5pdjr188nip3pjgn1jrn5pc5ajpcfy6had6b3v4dwm";
- };
- ```
+ Use the resulting error message to determine the correct hash.
+ 
+-<error message here>
++```
++error: hash mismatch in fixed-output derivation '/path/to/my.drv':
++         specified: sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
++            got:    sha256-RApQUm78dswhBLC/rfU9y0u6pSAzHceIJqgmetRD24E=
++```
+ 
+ A similar problem arises while testing changes to a fetcher's implementation. If the output of the derivation already exists in the Nix store, test failures can go undetected. The [`invalidateFetcherByDrvHash`](#tester-invalidateFetcherByDrvHash) function helps prevent reusing cached derivations.
  
