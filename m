@@ -1,27 +1,15 @@
-From: "locallycompact" <locallycompact@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hashlink: init at 1.12
-Date: Tue, 28 Jun 2022 17:01:29 +0000
-Message-ID: <179019.rc908739764@nixpkgs.nixlore.dev>
-In-Reply-To: <179019.rc907285179@nixpkgs.nixlore.dev>
-References: <179019@nixpkgs.nixlore.dev> <179019.rc907285179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 5.10.{4,6} -> 5.11.1
+Date: Tue, 28 Jun 2022 17:06:53 +0000
+Message-ID: <178587.c1168997622@nixpkgs.nixlore.dev>
+In-Reply-To: <178587@nixpkgs.nixlore.dev>
+References: <178587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179019#discussion_r908739764
-X-GitHub-Login: locallycompact
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178587#issuecomment-1168997622
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/hashlink/default.nix b/pkgs/development/interpreters/hashlink/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    mbedtls
-> +    openal
-> +    pcre
-> +    SDL2
-> +    sqlite
-> +  ];
-> +
-> +  makeFlags = [ "PREFIX=$(out)" ];
-
-How about now?
+For the record, I don't think screen sharing has ever worked for me, so I don't vetoe this PR. I still wish to get screen sharing not crash it though.
