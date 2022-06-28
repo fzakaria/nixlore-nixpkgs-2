@@ -1,28 +1,49 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caddy: improve security about acme certs
-Date: Tue, 28 Jun 2022 04:10:24 +0000
-Message-ID: <179155.rc908011123@nixpkgs.nixlore.dev>
-In-Reply-To: <179155.rc906865306@nixpkgs.nixlore.dev>
-References: <179155@nixpkgs.nixlore.dev> <179155.rc906865306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] k9s: 0.25.18 -> 0.25.21
+Date: Tue, 28 Jun 2022 04:11:51 +0000
+Message-ID: <179404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179155#discussion_r908011123
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179404
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
-> @@ -308,7 +308,6 @@ in
->          StateDirectory = mkIf (cfg.dataDir == "/var/lib/caddy") [ "caddy" ];
->          LogsDirectory = mkIf (cfg.logDir == "/var/log/caddy") [ "caddy" ];
->          Restart = "on-abnormal";
-> -        SupplementaryGroups = mkIf (length acmeVHosts != 0) [ "acme" ];
+###### Description of changes
 
-> Removing this would be a pretty significantly breaking change
+- bump version
 
-IMHO, this should not cause any break.
+- add missing ldflags
 
-> [a default group is set](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-servers/apache-httpd/default.nix#L689)
+- add missing go tags
 
-Is only setting `group` enough? Or should I also add `webroot`, `dnsProvider` and `extraDomains` like [nginx](https://github.com/NixOS/nixpkgs/blob/2e03101f0166d24cd41e8ef38b7efea01d41159b/nixos/modules/services/web-servers/apache-httpd/default.nix#L689-L699) does?
+- add install check
+
+- add shell completion
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179404
+base-commit: 28560923f237a97065ae2581def202f68a580c78
