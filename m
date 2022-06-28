@@ -1,76 +1,87 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] geoip: pass through the dataDir so consumers know where to look
-Date: Tue, 28 Jun 2022 07:58:41 +0000
-Message-ID: <179426.patch.681c0911cf92@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ipcalc: add geoip support
+Date: Tue, 28 Jun 2022 07:58:42 +0000
+Message-ID: <179426.patch.78d39323a0db@nixpkgs.nixlore.dev>
 In-Reply-To: <179426@nixpkgs.nixlore.dev>
 References: <179426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179426/commits/681c0911cf92b933615961707f856a80609dfd0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179426/commits/78d39323a0db9ed8636c2b93a7d343f975f589c3
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/geoip/default.nix | 27 ++++++++++++--------
- 1 file changed, 17 insertions(+), 10 deletions(-)
+ pkgs/tools/networking/ipcalc/default.nix | 38 +++++++++++++++++-------
+ 1 file changed, 27 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/geoip/default.nix b/pkgs/development/libraries/geoip/default.nix
-index 8747433047c6..4b12871e5567 100644
---- a/pkgs/development/libraries/geoip/default.nix
-+++ b/pkgs/development/libraries/geoip/default.nix
-@@ -1,24 +1,29 @@
--{ lib, stdenv, fetchFromGitHub, autoreconfHook
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, autoreconfHook
- , drvName ? "geoip"
- 
--# in geoipDatabase, you can insert a package defining
--# "${geoipDatabase}/share/GeoIP" e.g. geolite-legacy
-+  # in geoipDatabase, you can insert a package defining
-+  # "${geoipDatabase}/share/GeoIP" e.g. geolite-legacy
- , geoipDatabase ? "/var/lib/geoip-databases"
+diff --git a/pkgs/tools/networking/ipcalc/default.nix b/pkgs/tools/networking/ipcalc/default.nix
+index 2237c739ec14..a29c426b2893 100644
+--- a/pkgs/tools/networking/ipcalc/default.nix
++++ b/pkgs/tools/networking/ipcalc/default.nix
+@@ -1,14 +1,18 @@
+ { lib
+ , stdenv
+ , fetchFromGitLab
+-, glib
+ , meson
+ , ninja
+-, libmaxminddb
+ , pkg-config
+ , ronn
++, withGeo ? true
++, geoip
  }:
  
- let
--  dataDir = if lib.isDerivation geoipDatabase
-+  dataDir =
-+    if lib.isDerivation geoipDatabase
-     then "${toString geoipDatabase}/share/GeoIP"
-     else geoipDatabase;
++# In order for the geoip part to work, you need to set up a link from
++# geoip.dataDir to a directory containing the data files This would typically be
++# /var/lib/geoip-databases pointing to geoip-legacy/share/GeoIP
 +
- in
  stdenv.mkDerivation rec {
-   pname = drvName;
-   version = "1.6.12";
- 
-   src = fetchFromGitHub {
--    owner  = "maxmind";
--    repo   = "geoip-api-c";
--    rev    = "v${version}";
-+    owner = "maxmind";
-+    repo = "geoip-api-c";
-+    rev = "v${version}";
-     sha256 = "0ixyp3h51alnncr17hqp1p0rlqz9w69nlhm60rbzjjz3vjx52ajv";
+   pname = "ipcalc";
+   version = "1.0.1";
+@@ -17,22 +21,34 @@ stdenv.mkDerivation rec {
+     owner = "ipcalc";
+     repo = "ipcalc";
+     rev = version;
+-    sha256 = "0qg516jv94dlk0qj0bj5y1dd0i31ziqcjd6m00w8xp5wl97bj2ji";
++    hash = "sha256-UQq5TqK83I44ANU0yXD8YUTQWvBFLiAxmLSRtKUJ5WE=";
    };
  
-@@ -35,11 +40,13 @@ stdenv.mkDerivation rec {
-     find . -name Makefile.in -exec sed -i -r 's#^pkgdatadir\s*=.+$#pkgdatadir = ${dataDir}#' {} \;
-   '';
+-  nativeBuildInputs = [
+-    glib
+-    meson
+-    ninja
+-    pkg-config
+-    libmaxminddb
+-    ronn
++  # technically not needed as we do not support the paid maxmind databases, but
++  # keep it around if someone wants to add support and /usr/share/GeoIP is
++  # broken anyway
++  postPatch = ''
++    substituteInPlace ipcalc-maxmind.c \
++      --replace /usr/share/GeoIP /var/lib/GeoIP
++  '';
++
++  nativeBuildInputs = [ meson ninja pkg-config ronn ];
++
++  buildInputs = [ geoip ];
++
++  mesonFlags = [
++    "-Duse_geoip=${if withGeo then "en" else "dis"}abled"
++    "-Duse_maxminddb=disabled"
++    # runtime linking doesn't work on NixOS anyway
++    "-Duse_runtime_linking=disabled"
+   ];
  
-+  passthru = { inherit dataDir; };
++  doCheck = true;
 +
    meta = with lib; {
-     description = "An API for GeoIP/Geolocation databases";
-     maintainers = with maintainers; [ thoughtpolice raskin ];
--    license     = licenses.lgpl21;
--    platforms   = platforms.unix;
--    homepage    = "https://www.maxmind.com";
-+    license = licenses.lgpl21;
-+    platforms = platforms.unix;
-+    homepage = "https://www.maxmind.com";
+     description = "Simple IP network calculator";
+     homepage = "https://gitlab.com/ipcalc/ipcalc";
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ peterhoeg ];
    };
  }
