@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k3s: 1.24.1+k3s1 -> 1.24.2+k3s1
-Date: Tue, 28 Jun 2022 06:19:08 +0000
-Message-ID: <179412.patch.567bcc9216a3@nixpkgs.nixlore.dev>
-In-Reply-To: <179412@nixpkgs.nixlore.dev>
-References: <179412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semgrep{,-core}: init at 0.103.0
+Date: Tue, 28 Jun 2022 06:19:32 +0000
+Message-ID: <179335.rc908076290@nixpkgs.nixlore.dev>
+In-Reply-To: <179335.patch.6fcf2f68e2c9@nixpkgs.nixlore.dev>
+References: <179335@nixpkgs.nixlore.dev> <179335.patch.6fcf2f68e2c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179412/commits/567bcc9216a31d4431784b844148ec2f9c2fc45a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179335#discussion_r908076290
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/k3s/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/tools/security/semgrep/common.nix b/pkgs/tools/security/semgrep/common.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +      enforcing code standards at editor, commit, and CI time. Semgrep analyzes
+> +      code locally on your computer or in your build environment: code is never
+> +      uploaded. Its rules look like the code you already write; no abstract
+> +      syntax trees, regex wrestling, or painful DSLs.
+> +    '';
+> +    license = licenses.lgpl21Plus;
+> +    maintainers = with maintainers; [ jk ];
+> +    # limited by semgrep-core
 
-diff --git a/pkgs/applications/networking/cluster/k3s/default.nix b/pkgs/applications/networking/cluster/k3s/default.nix
-index 7629f05af39f..096a8af6182a 100644
---- a/pkgs/applications/networking/cluster/k3s/default.nix
-+++ b/pkgs/applications/networking/cluster/k3s/default.nix
-@@ -46,10 +46,10 @@ with lib;
- # Those pieces of software we entirely ignore upstream's handling of, and just
- # make sure they're in the path if desired.
- let
--  k3sVersion = "1.24.1+k3s1";     # k3s git tag
--  k3sCommit = "0581808f5c160b0c0cafec5b8f20430835f34f44"; # k3s git commit at the above version
--  k3sRepoSha256 = "0zh60nav50s0viiaqxdaajhywh28zqckjnpyazlk2fdb077dyi65";
--  k3sVendorSha256 = "sha256-7cJ728vV9GA4/MDUBsnrR12gGf3DXzka3czrdHjsNIM=";
-+  k3sVersion = "1.24.2+k3s1";     # k3s git tag
-+  k3sCommit = "b0ed13485588651b1eba3cb0ba423c500325a28f"; # k3s git commit at the above version
-+  k3sRepoSha256 = "1hjp9wfp39ymvz7cal474df94s2b91gc4pg8lwz9c63xli2qnb4k";
-+  k3sVendorSha256 = "sha256-m7jEVp7xoQHMeZcMU+DrVY23e8Ri9wEb0tWiDjEDsnw=";
- 
-   # taken from ./manifests/traefik.yaml, extracted from '.spec.chart' https://github.com/k3s-io/k3s/blob/v1.23.3%2Bk3s1/scripts/download#L9
-   # The 'patch' and 'minor' versions are currently hardcoded as single digits only, so ignore the trailing two digits. Weird, I know.
+Shouldn't the `sourceProvenance` marking go here, since `common.nix` is a fully-formed `callPackage` target?
