@@ -1,41 +1,35 @@
-From: "0xd61" <0xd61@users.noreply.github.com>
+From: "Daniel Glinka" <dgl@degit.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gf: init at unstable-2022-06-22
-Date: Tue, 28 Jun 2022 23:03:28 +0000
-Message-ID: <179500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add 0xd61
+Date: Tue, 28 Jun 2022 23:03:29 +0000
+Message-ID: <179500.patch.f167634b357b@nixpkgs.nixlore.dev>
+In-Reply-To: <179500@nixpkgs.nixlore.dev>
+References: <179500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179500/commits/f167634b357bb205e3001797be83720dc6abaaa4
 X-GitHub-Login: 0xd61
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description
-
-[gf](https://github.com/nakst/gf) is a simple GDB frontend with minimal dependencies.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179500
-base-commit: 71a4f0dc3d80ba76f437c888c1c3d59f1df98163
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bff3019a09d2..ec8cec276644 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -85,6 +85,12 @@
+     githubId = 56617252;
+     matrix = "@oxc45:matrix.org";
+   };
++  _0xd61 = {
++    email = "dgl@degit.co";
++    name = "Daniel Glinka";
++    github = "0xd61";
++    githubId = 8351869;
++  };
+   _1000101 = {
+     email = "b1000101@pm.me";
+     github = "1000101";
