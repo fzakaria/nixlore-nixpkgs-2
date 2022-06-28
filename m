@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-git: Fix inconsistency with fetchgit regarding deepClone
-Date: Tue, 28 Jun 2022 12:03:41 +0000
-Message-ID: <177575.merged.1656417821@nixpkgs.nixlore.dev>
-In-Reply-To: <177575@nixpkgs.nixlore.dev>
-References: <177575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] baserow: init at 1.10.1
+Date: Tue, 28 Jun 2022 17:59:17 +0000
+Message-ID: <177735.rc908789925@nixpkgs.nixlore.dev>
+In-Reply-To: <177735.rc899963495@nixpkgs.nixlore.dev>
+References: <177735@nixpkgs.nixlore.dev> <177735.rc899963495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177575
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177735#discussion_r908789925
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4bf881ee0f38cfbd2c0ca63d97e9f73ae88ae46.
+> diff --git a/pkgs/development/python-modules/django-celery-beat/default.nix b/pkgs/development/python-modules/django-celery-beat/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    python-crontab
+> +    celery
+> +    django-timezone-field
+> +    tzdata
+> +  ];
+> +
+> +  # Tests stuck at test_model.py
+> +  doCheck = false;
+
+Tried it but somehow I'm unable to disable specific tests. Nether by name or file path :(
