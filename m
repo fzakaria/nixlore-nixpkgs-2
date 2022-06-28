@@ -1,8 +1,8 @@
 From: "snapdgn" <snapdgn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] binserve: init at 0.2.0
-Date: Tue, 28 Jun 2022 09:13:37 +0000
-Message-ID: <179364.closed.1656407617@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jun 2022 09:14:12 +0000
+Message-ID: <179364.reopened.1656407652@nixpkgs.nixlore.dev>
 In-Reply-To: <179364@nixpkgs.nixlore.dev>
 References: <179364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
