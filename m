@@ -1,41 +1,59 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pcre2: fix gitea websearch crashing when searching for a plain string
-Date: Tue, 28 Jun 2022 13:15:19 +0000
-Message-ID: <179444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pcre2: fix gitea websearch crashing when searching for a plain string
+Date: Tue, 28 Jun 2022 13:15:20 +0000
+Message-ID: <179444.patch.365831bb446c@nixpkgs.nixlore.dev>
+In-Reply-To: <179444@nixpkgs.nixlore.dev>
+References: <179444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179444/commits/365831bb446c67be2b26793eab40e6f58a672500
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+The nixos gitea module sets MemoryDenyWriteExecute=true which requires
+pcre2 to be compiled with --enable-jit-sealloc otherwise it fails with
+"-48".
 
-###### Things done
-
-Tested on my gitea server by going to commit history and writing a string (not regex) into search commits input field.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See https://github.com/go-gitea/gitea/issues/10840 and https://github.com/archlinux/svntogit-packages/commit/920838a6a4ca3ff466b8751d8dc4c24c5383767f
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179444
-base-commit: 479c30404065875ae347075ad0f0e6e346203077
+ pkgs/development/libraries/pcre2/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/pcre2/default.nix b/pkgs/development/libraries/pcre2/default.nix
+index 221272a45bc5..ea0ca3e4030c 100644
+--- a/pkgs/development/libraries/pcre2/default.nix
++++ b/pkgs/development/libraries/pcre2/default.nix
+@@ -6,16 +6,20 @@
+ stdenv.mkDerivation rec {
+   pname = "pcre2";
+   version = "10.40";
++
+   src = fetchurl {
+     url = "https://github.com/PhilipHazel/pcre2/releases/download/pcre2-${version}/pcre2-${version}.tar.bz2";
+     hash = "sha256-FOS4PEeDkz3BfpZDGOYyT3yuG8ddjzx5vGlp8AwVnWg=";
+   };
+ 
+-  # Disable jit on Apple Silicon, https://github.com/zherczeg/sljit/issues/51
+   configureFlags = [
+     "--enable-pcre2-16"
+     "--enable-pcre2-32"
+-  ] ++ lib.optional (!(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64)) "--enable-jit=auto";
++    # only enable jit on supported platforms which excludes Apple Silicon, see https://github.com/zherczeg/sljit/issues/51
++    "--enable-jit=auto"
++    # fix pcre jit in systemd units that set MemoryDenyWriteExecute=true like gitea
++    "--enable-jit-sealloc"
++  ];
+ 
+   outputs = [ "bin" "dev" "out" "doc" "man" "devdoc" ];
+ 
+@@ -24,7 +28,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    homepage = "http://www.pcre.org/";
++    homepage = "https://www.pcre.org/";
+     description = "Perl Compatible Regular Expressions";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ ttuegel ];
