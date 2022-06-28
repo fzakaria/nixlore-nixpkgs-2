@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Jolg42" <Jolg42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k9s: 0.25.18 -> 0.25.21
-Date: Tue, 28 Jun 2022 15:18:40 +0000
-Message-ID: <179404.c1168861412@nixpkgs.nixlore.dev>
-In-Reply-To: <179404@nixpkgs.nixlore.dev>
-References: <179404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prisma-engines: 3.15.1 -> 4.0.0
+Date: Tue, 28 Jun 2022 15:18:53 +0000
+Message-ID: <179452.r1021934326@nixpkgs.nixlore.dev>
+In-Reply-To: <179452@nixpkgs.nixlore.dev>
+References: <179452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179404#issuecomment-1168861412
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179452#pullrequestreview-1021934326
+X-GitHub-Login: Jolg42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests are failing in all platforms.
+Approved.
+
+Reviewed-by: Jolg42 <Jolg42@users.noreply.github.com>
