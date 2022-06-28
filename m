@@ -1,21 +1,27 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ktunnel: init at 1.4.8
-Date: Tue, 28 Jun 2022 07:29:41 +0000
-Message-ID: <179416.rc908134289@nixpkgs.nixlore.dev>
-In-Reply-To: <179416.patch.46b7eb6dcff3@nixpkgs.nixlore.dev>
-References: <179416@nixpkgs.nixlore.dev> <179416.patch.46b7eb6dcff3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.tesla-powerwall: 0.3.17 -> 0.3.18
+Date: Tue, 28 Jun 2022 07:30:23 +0000
+Message-ID: <179303.rc908134912@nixpkgs.nixlore.dev>
+In-Reply-To: <179303.patch.8699200898db@nixpkgs.nixlore.dev>
+References: <179303@nixpkgs.nixlore.dev> <179303.patch.8699200898db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179416#discussion_r908134289
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179303#discussion_r908134912
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/ktunnel/default.nix b/pkgs/applications/networking/cluster/ktunnel/default.nix
-> @@ -0,0 +1,33 @@
-> +{ stdenv, lib, buildGoModule, fetchFromGitHub }:
-> +let
-> +  version = "1.4.8";
+> diff --git a/pkgs/development/python-modules/tesla-powerwall/default.nix b/pkgs/development/python-modules/tesla-powerwall/default.nix
+> @@ -31,12 +34,14 @@ buildPythonPackage rec {
+> [...]
+>  
+> -  pythonImportsCheck = [ "tesla_powerwall" ];
+> +  pythonImportsCheck = [
+> +    "tesla_powerwall"
+> +  ];
+>  
+> -  meta = {
+> +  meta = with lib; {
 
-Just a nitpick, why leave this outside `fetchFromGithub`?
+https://github.com/NixOS/rfcs/pull/120
