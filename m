@@ -1,15 +1,17 @@
-From: "snapdgn" <snapdgn@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] binserve: init at 0.2.0
-Date: Tue, 28 Jun 2022 09:14:12 +0000
-Message-ID: <179364.reopened.1656407652@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jun 2022 09:18:25 +0000
+Message-ID: <179364.r1021405452@nixpkgs.nixlore.dev>
 In-Reply-To: <179364@nixpkgs.nixlore.dev>
 References: <179364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179364
-X-GitHub-Login: snapdgn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179364#pullrequestreview-1021405452
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
