@@ -1,89 +1,77 @@
 From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <mcsinyx@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/phylactery: init
-Date: Tue, 28 Jun 2022 07:44:03 +0000
-Message-ID: <179425.patch.f5f338c8468a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests: add phlactery
+Date: Tue, 28 Jun 2022 07:44:04 +0000
+Message-ID: <179425.patch.ce910fca8841@nixpkgs.nixlore.dev>
 In-Reply-To: <179425@nixpkgs.nixlore.dev>
 References: <179425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179425/commits/f5f338c8468a84b624980c2fd2cf2fa32d14741b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179425/commits/ce910fca8841061e86bfbfd15f8976132c2bfd78
 X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |  1 +
- .../modules/services/web-apps/phylactery.nix  | 51 +++++++++++++++++++
- 2 files changed, 52 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/phylactery.nix
+ nixos/tests/all-tests.nix                    |  1 +
+ nixos/tests/web-apps/phylactery.nix          | 20 ++++++++++++++++++++
+ pkgs/servers/web-apps/phylactery/default.nix |  3 ++-
+ 3 files changed, 23 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/web-apps/phylactery.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index c1e41c8951ca..7258df33cfc5 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1078,6 +1078,7 @@
-   ./services/web-apps/nexus.nix
-   ./services/web-apps/nifi.nix
-   ./services/web-apps/node-red.nix
-+  ./services/web-apps/phylactery.nix
-   ./services/web-apps/pict-rs.nix
-   ./services/web-apps/peertube.nix
-   ./services/web-apps/plantuml-server.nix
-diff --git a/nixos/modules/services/web-apps/phylactery.nix b/nixos/modules/services/web-apps/phylactery.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 87bed40eac9e..70904d61077b 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -424,6 +424,7 @@ in {
+   php = handleTest ./php {};
+   php80 = handleTest ./php { php = pkgs.php80; };
+   php81 = handleTest ./php { php = pkgs.php81; };
++  phylactery = handleTest ./web-apps/phylactery.nix {};
+   pict-rs = handleTest ./pict-rs.nix {};
+   pinnwand = handleTest ./pinnwand.nix {};
+   plasma5 = handleTest ./plasma5.nix {};
+diff --git a/nixos/tests/web-apps/phylactery.nix b/nixos/tests/web-apps/phylactery.nix
 new file mode 100644
-index 000000000000..f0e97da1f202
+index 000000000000..cf2689d2300d
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/phylactery.nix
-@@ -0,0 +1,51 @@
-+{ config, lib, pkgs, ... }:
++++ b/nixos/tests/web-apps/phylactery.nix
+@@ -0,0 +1,20 @@
++import ../make-test-python.nix ({ pkgs, lib, ... }: {
++  name = "phylactery";
 +
-+with lib;
-+let cfg = config.services.phylactery;
-+in {
-+  options.services.phylactery = {
-+    enable = mkEnableOption "Whether to enable Phylactery server";
-+
-+    host = mkOption {
-+      type = types.str;
-+      default = "localhost";
-+      description = "Listen host for Phylactery";
-+    };
-+
-+    port = mkOption {
-+      type = types.port;
-+      description = "Listen port for Phylactery";
-+    };
-+
-+    library = mkOption {
-+      type = types.path;
-+      description = "Path to CBZ library";
-+    };
-+
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.phylactery;
-+      defaultText = literalExpression "pkgs.phylactery";
-+      description = "The Phylactery package to use";
++  nodes.machine = { ... }: {
++    services.phylactery = rec {
++      enable = true;
++      port = 8080;
++      library = "/tmp";
 +    };
 +  };
 +
-+  config = mkIf cfg.enable {
-+    systemd.services.phylactery = {
-+      environment = {
-+        PHYLACTERY_ADDRESS = "${cfg.host}:${toString cfg.port}";
-+        PHYLACTERY_LIBRARY = "${cfg.library}";
-+      };
++  testScript = ''
++    start_all()
++    machine.wait_for_unit('phylactery')
++    machine.wait_for_open_port(8080)
++    machine.wait_until_succeeds('curl localhost:8080')
++  '';
 +
-+      wantedBy = [ "multi-user.target" ];
-+
-+      serviceConfig = {
-+        ConditionPathExists = cfg.library;
-+        DynamicUser = true;
-+        ExecStart = "${cfg.package}/bin/phylactery";
-+      };
-+    };
-+  };
-+
-+  meta.maintainers = with maintainers; [ McSinyx ];
-+}
++  meta.maintainers = with lib.maintainers; [ McSinyx ];
++})
+diff --git a/pkgs/servers/web-apps/phylactery/default.nix b/pkgs/servers/web-apps/phylactery/default.nix
+index 72687e2065dc..a3cddf2fc8d5 100644
+--- a/pkgs/servers/web-apps/phylactery/default.nix
++++ b/pkgs/servers/web-apps/phylactery/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoPackage, fetchFromSourcehut }:
++{ lib, buildGoPackage, fetchFromSourcehut, nixosTests }:
+ 
+ buildGoPackage rec {
+   pname = "phylactery";
+@@ -15,6 +15,7 @@ buildGoPackage rec {
+ 
+   # Upstream repo doesn't provide any test.
+   doCheck = false;
++  passthru.tests.phylactery = nixosTests.phylactery;
+ 
+   meta = with lib; {
+     description = "Old school comic web server";
