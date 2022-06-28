@@ -1,33 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] gdal: 3.4.2 -> 3.5.2
-Date: Tue, 28 Jun 2022 14:18:30 +0000
-Message-ID: <179406.c1168787743@nixpkgs.nixlore.dev>
-In-Reply-To: <179406@nixpkgs.nixlore.dev>
-References: <179406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma5Package.baloo: Unbreak kde-baloo.service startup
+Date: Tue, 28 Jun 2022 14:26:07 +0000
+Message-ID: <179062.rc908551424@nixpkgs.nixlore.dev>
+In-Reply-To: <179062.patch.eaf4ec26347e@nixpkgs.nixlore.dev>
+References: <179062@nixpkgs.nixlore.dev> <179062.patch.eaf4ec26347e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179406#issuecomment-1168787743
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179062#discussion_r908551424
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Continue using `lib.getDev`? And the override can be trimmed to:
+> diff --git a/pkgs/development/libraries/kde-frameworks/baloo.nix b/pkgs/development/libraries/kde-frameworks/baloo.nix
+> @@ -14,4 +14,12 @@ mkDerivation {
+> [...]
+>    propagatedBuildInputs = [ kcoreaddons kfilemetadata qtbase ];
+> +
+> +  # kde-baloo.service uses `ExecCondition=@KDE_INSTALL_FULL_BINDIR@/kde-systemd-start-condition ...`
+> +  # which comes from the "plasma-workspace" derivation, but KDE_INSTALL_* all point at the "baloo" one
+> +  # (`${lib.getBin pkgs.plasma-workspace}` would cause infinite recursion)
+> +  postUnpack = ''
+> +    substituteInPlace "$sourceRoot"/src/file/kde-baloo.service.in \
+> +      --replace @KDE_INSTALL_FULL_BINDIR@ /run/current-system/sw/bin
 
-```
-gdal = gdal.override {
-  libmysqlclient = mysql // {
-    dev = mysql;
-  };
-};
-```
-
-or even
-
-```
-gdal = gdal.override {
-  libmysqlclient = mysql;
-};
-```
-
-since `getDev` will pull the `dev` output only when present.
+`/run/current-system/sw/bin` is an impurity. Please, replace it with `${plasma-workspace}/bin` instead
