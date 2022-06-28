@@ -1,50 +1,27 @@
-From: "camtauxe" <camtauxe@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pdfstudio: Can't build due to a 404 when fetching the source
-Date: Tue, 28 Jun 2022 21:20:04 +0000
-Message-ID: <179490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add a helper script for the options doc conversion
+Date: Tue, 28 Jun 2022 21:20:31 +0000
+Message-ID: <179483.rc908961849@nixpkgs.nixlore.dev>
+In-Reply-To: <179483.rc908950843@nixpkgs.nixlore.dev>
+References: <179483@nixpkgs.nixlore.dev> <179483.rc908950843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179490
-X-GitHub-Login: camtauxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179483#discussion_r908961849
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> diff --git a/maintainers/scripts/mdize-module.sh b/maintainers/scripts/mdize-module.sh
+> @@ -0,0 +1,69 @@
+> [...]
+> +new_options=$(build-options-json)
+> +
+> +
+> +! cmp -s {$old_options,$new_options}/share/doc/nixos/options.json && {
+> +    diff -U10 \
+> +        <(jq . <$old_options/share/doc/nixos/options.json) \
+> +        <(jq . <$new_options/share/doc/nixos/options.json) \
+> +        | delta
 
-(shown here with `nix` command syntax)
-1. `NIXPKGS_ALLOW_UNFREE=1 nix build --impure nixpkgs#pdfstudio`
-
-### Build log
-```
-trying https://download.qoppa.com/pdfstudio/v2021/PDFStudio_v2021_1_3_linux64.deb
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-  0   330    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404
-error: cannot download PDFStudio_v2021_1_3_linux64.deb from any mirror
-```
-
-### Additional context
-
-Trying that same URL in a browser does indeed get a 404. I guess Qoppa changed how their files or named (or worse, removed them).
-
-### Notify maintainers
-
-- @PhilippWoelfel 
-
-### Metadata
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.47, NixOS, 22.05 (Quokka), 22.05.20220623.b824c03`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/179490
+yeah, turns out i'm an idiot and merged the regex that applied `mdDoc` into the big perl call incorrectly :facepalm: now we get `inline_html` md blocks for `qemu-vm.nix`, which also isn't great. needs work.
