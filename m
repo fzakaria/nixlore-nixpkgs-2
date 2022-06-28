@@ -1,20 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] deadbeef 1.8.4 -> 1.9.1
-Date: Tue, 28 Jun 2022 21:16:24 +0000
-Message-ID: <173484.rc908959152@nixpkgs.nixlore.dev>
-In-Reply-To: <173484.patch.b0f641840bfb@nixpkgs.nixlore.dev>
-References: <173484@nixpkgs.nixlore.dev> <173484.patch.b0f641840bfb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teensy-udev-rules: init at version 2022-05-15
+Date: Tue, 28 Jun 2022 23:46:51 +0000
+Message-ID: <173127.c1169392742@nixpkgs.nixlore.dev>
+In-Reply-To: <173127@nixpkgs.nixlore.dev>
+References: <173127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173484#discussion_r908959152
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173127#issuecomment-1169392742
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/deadbeef/default.nix b/pkgs/applications/audio/deadbeef/default.nix
-> @@ -1,10 +1,11 @@
-> -{ config, lib, stdenv, fetchFromGitHub
-> +{ pkgs, lib, config, clangStdenv, fetchFromGitHub
-
-`pkgs` not used by anything.
+Rebased onto current `master`, and moved release notes from 22.05 to 22.11.
