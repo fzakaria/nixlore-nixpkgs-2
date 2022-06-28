@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-devedition-bin-unwrapped: 102.0b6 -> 102.0b7
-Date: Mon, 27 Jun 2022 11:01:19 +0000
-Message-ID: <177458.c1167208072@nixpkgs.nixlore.dev>
-In-Reply-To: <177458@nixpkgs.nixlore.dev>
-References: <177458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: Ignore Emacs lock files when looking for overlays
+Date: Tue, 28 Jun 2022 02:21:47 +0000
+Message-ID: <177200.c1168140031@nixpkgs.nixlore.dev>
+In-Reply-To: <177200@nixpkgs.nixlore.dev>
+References: <177200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177458#issuecomment-1167208072
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177200#issuecomment-1168140031
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#179322
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/949
