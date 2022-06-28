@@ -1,17 +1,34 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "padhia" <padhia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: fix missing tray icon
-Date: Tue, 28 Jun 2022 11:26:21 +0000
-Message-ID: <179264.r1021569362@nixpkgs.nixlore.dev>
-In-Reply-To: <179264@nixpkgs.nixlore.dev>
-References: <179264@nixpkgs.nixlore.dev>
+Subject: materia-kde-theme to 20220607
+Date: Tue, 28 Jun 2022 11:57:33 +0000
+Message-ID: <179439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179264#pullrequestreview-1021569362
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179439
+X-GitHub-Login: padhia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Checklist
 
-Reviewed-by: teto <teto@users.noreply.github.com>
+- [X] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: materia-kde-theme
+
+current version: 20210814
+desired version: 20220607
+
+###### Notify maintainers
+
+maintainers: @Diffumist
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/179439
