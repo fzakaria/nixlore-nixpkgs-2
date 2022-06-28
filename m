@@ -1,67 +1,72 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] gdal: 3.4.2 -> 3.5.2
-Date: Tue, 28 Jun 2022 04:24:16 +0000
-Message-ID: <179406@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] libgeotiff: 1.5.1 -> 1.7.1
+Date: Tue, 28 Jun 2022 04:24:17 +0000
+Message-ID: <179406.patch.fc3e4af7a44c@nixpkgs.nixlore.dev>
+In-Reply-To: <179406@nixpkgs.nixlore.dev>
+References: <179406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179406/commits/fc3e4af7a44ca50e3e75049c286f6565bfce7958
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-<!--
-@jtojnar You "recently" touched mysql-workbench. Do you have a suggestion how to fix it?
-```
-$ nix-build -A mysql-workbench
-error: attribute 'dev' missing
-
-       at pkgs/development/libraries/gdal/default.nix:89:28:
-
-           88|     "-DGEOTIFF_LIBRARY_RELEASE=${libgeotiff}/lib/libgeotiff${stdenv.hostPlatform.extensions.sharedLibrary}"
-           89|     "-DMYSQL_INCLUDE_DIR=${libmysqlclient.dev}/include/mysql"
-             |                            ^
-           90|     "-DMYSQL_LIBRARY=${libmysqlclient}/lib/mysql/libmysqlclient${stdenv.hostPlatform.extensions.sharedLibrary}"
-```
-The relevant code is in `pkgs/top-level/all-packages.nix`:
-```
-mysql-workbench = callPackage ../applications/misc/mysql-workbench (let mysql = mysql57; in {
-  gdal = gdal.override {
-    libmysqlclient = mysql // {
-      lib = { dev = mysql; }
-    ;}
-  ;};
-  mysql = mysql;
-  pcre = pcre-cpp;
-  jre = jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-});
-```
--->
-###### Description of changes
-https://github.com/OSGeo/gdal/blob/v3.5.1/NEWS.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/OSGeo/libgeotiff/blob/1.7.1/libgeotiff/NEWS
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179406
-base-commit: 1ec96f776b2c5a5789005ecc6afedcb4b30e8fef
+ .../libraries/libgeotiff/default.nix          | 23 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/libgeotiff/default.nix b/pkgs/development/libraries/libgeotiff/default.nix
+index eb35d5316c0e..628f4dca8c56 100644
+--- a/pkgs/development/libraries/libgeotiff/default.nix
++++ b/pkgs/development/libraries/libgeotiff/default.nix
+@@ -1,14 +1,23 @@
+-{ lib, stdenv, fetchFromGitHub, libtiff, libjpeg, proj, zlib, autoreconfHook }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, pkg-config
++, libjpeg
++, libtiff
++, proj
++, zlib
++}:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.5.1";
++  version = "1.7.1";
+   pname = "libgeotiff";
+ 
+   src = fetchFromGitHub {
+     owner = "OSGeo";
+     repo = "libgeotiff";
+     rev = version;
+-    sha256 = "081ag23pn2n5y4fkb2rnh4hmcnq92siqiqv0s20jmx0j3s2nvfxy";
++    hash = "sha256-bE6UAUKiorriTgYrqhxbMAN2NEtmV/8IIfF02RUghSI=";
+   };
+ 
+   outputs = [ "out" "dev" ];
+@@ -20,15 +29,19 @@ stdenv.mkDerivation rec {
+     "--with-zlib=${zlib.dev}"
+   ];
+ 
+-  nativeBuildInputs = [ autoreconfHook ];
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++  ];
+ 
+   buildInputs = [ libtiff proj ];
+ 
+-  hardeningDisable = [ "format" ];
++  #hardeningDisable = [ "format" ];
+ 
+   meta = {
+     description = "Library implementing attempt to create a tiff based interchange format for georeferenced raster imagery";
+     homepage = "https://github.com/OSGeo/libgeotiff";
++    changelog = "https://github.com/OSGeo/libgeotiff/blob/${src.rev}/libgeotiff/NEWS";
+     license = lib.licenses.mit;
+     maintainers = [lib.maintainers.marcweber];
+     platforms = with lib.platforms; linux ++ darwin;
