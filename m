@@ -1,40 +1,59 @@
 From: "bootstrap-prime" <bootstrap.prime@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] pcsclite: use systemdMinimal to avoid dep cycle
-Date: Tue, 28 Jun 2022 18:43:26 +0000
-Message-ID: <179472.patch.dad557524a85@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] bluez: use systemdMinimal to avoid dep cycle
+Date: Tue, 28 Jun 2022 18:43:27 +0000
+Message-ID: <179472.patch.3b9048a3cefb@nixpkgs.nixlore.dev>
 In-Reply-To: <179472@nixpkgs.nixlore.dev>
 References: <179472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179472/commits/dad557524a8572426d03640c6f7b193027dac51a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179472/commits/3b9048a3cefb6e86af60348513624ea691cd7f41
 X-GitHub-Login: bootstrap-prime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+also make test output unconditional
 ---
- pkgs/tools/security/pcsclite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/bluez/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/security/pcsclite/default.nix b/pkgs/tools/security/pcsclite/default.nix
-index bcc7163bec2f..e5f26bca5612 100644
---- a/pkgs/tools/security/pcsclite/default.nix
-+++ b/pkgs/tools/security/pcsclite/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
+index 3805f99e0a55..d09ef77fb0d8 100644
+--- a/pkgs/os-specific/linux/bluez/default.nix
++++ b/pkgs/os-specific/linux/bluez/default.nix
+@@ -12,7 +12,7 @@
+ , pkg-config
  , python3
- , dbus
- , polkit
+ , readline
 -, systemd
 +, systemdMinimal
- , IOKit
- }:
+ , udev
+ , withExperimental ? false
+ }: let
+@@ -48,7 +48,7 @@ in stdenv.mkDerivation rec {
+     python3.pkgs.wrapPython
+   ];
  
-@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ autoreconfHook autoconf-archive pkg-config perl ];
+-  outputs = [ "out" "dev" ] ++ lib.optional doCheck "test";
++  outputs = [ "out" "dev" "test" ];
  
-   buildInputs = [ python3 ]
--    ++ lib.optionals stdenv.isLinux [ dbus polkit systemd ]
-+    ++ lib.optionals stdenv.isLinux [ dbus polkit systemdMinimal ]
-     ++ lib.optionals stdenv.isDarwin [ IOKit ];
+   patches = [
+     # https://github.com/bluez/bluez/commit/0905a06410d4a5189f0be81e25eb3c3e8a2199c5
+@@ -63,7 +63,7 @@ in stdenv.mkDerivation rec {
  
-   meta = with lib; {
+   postPatch = ''
+     substituteInPlace tools/hid2hci.rules \
+-      --replace /sbin/udevadm ${systemd}/bin/udevadm \
++      --replace /sbin/udevadm ${systemdMinimal}/bin/udevadm \
+       --replace "hid2hci " "$out/lib/udev/hid2hci "
+     # Disable some tests:
+     # - test-mesh-crypto depends on the following kernel settings:
+@@ -107,7 +107,7 @@ in stdenv.mkDerivation rec {
+ 
+   doCheck = stdenv.hostPlatform.isx86_64;
+ 
+-  postInstall = lib.optionalString doCheck ''
++  postInstall = ''
+     mkdir -p $test/{bin,test}
+     cp -a test $test
+     pushd $test/test
