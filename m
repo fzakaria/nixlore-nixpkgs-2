@@ -1,18 +1,23 @@
 From: "cmm" <cmm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] deadbeef 1.8.4 -> 1.9.1
-Date: Tue, 28 Jun 2022 17:28:25 +0000
-Message-ID: <173484.rc908764162@nixpkgs.nixlore.dev>
-In-Reply-To: <173484.rc908450405@nixpkgs.nixlore.dev>
-References: <173484@nixpkgs.nixlore.dev> <173484.rc908450405@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jun 2022 17:30:32 +0000
+Message-ID: <173484.rc908766018@nixpkgs.nixlore.dev>
+In-Reply-To: <173484.rc908474799@nixpkgs.nixlore.dev>
+References: <173484@nixpkgs.nixlore.dev> <173484.rc908474799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173484#discussion_r908764162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173484#discussion_r908766018
 X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/audio/deadbeef/default.nix b/pkgs/applications/audio/deadbeef/default.nix
-> @@ -36,18 +39,21 @@
+> @@ -26,7 +29,7 @@
+>  , osdSupport ? true, dbus
+>  # output plugins
+>  , alsaSupport ? true, alsa-lib
+> -, pulseSupport ? config.pulseaudio or stdenv.isLinux, libpulseaudio
+> +, pulseSupport ? true, libpulseaudio
 
-oh great, I have never learned what "scrobble" or "last.fm" even are :)
+`config.pulseaudio or stdenv.isLinux` is always true for this package anyway, all its platforms are "*linux"
