@@ -1,41 +1,65 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <mcsinyx@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] phylactery: init at 0.1.1
-Date: Tue, 28 Jun 2022 07:44:01 +0000
-Message-ID: <179425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] phylactery: init at 0.1.1
+Date: Tue, 28 Jun 2022 07:44:02 +0000
+Message-ID: <179425.patch.512670498f28@nixpkgs.nixlore.dev>
+In-Reply-To: <179425@nixpkgs.nixlore.dev>
+References: <179425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179425/commits/512670498f288c98279bfae0910a2811b9dd51e2
 X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Phylactery is a simple web app rendering comics from CBZ archives.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179425
-base-commit: 803f40827f843329de531373b9e3c33f6b039afc
+ pkgs/servers/web-apps/phylactery/default.nix | 26 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/servers/web-apps/phylactery/default.nix
+
+diff --git a/pkgs/servers/web-apps/phylactery/default.nix b/pkgs/servers/web-apps/phylactery/default.nix
+new file mode 100644
+index 000000000000..72687e2065dc
+--- /dev/null
++++ b/pkgs/servers/web-apps/phylactery/default.nix
+@@ -0,0 +1,26 @@
++{ lib, buildGoPackage, fetchFromSourcehut }:
++
++buildGoPackage rec {
++  pname = "phylactery";
++  version = "0.1.1";
++
++  goPackagePath = "git.sr.ht/~cnx/phylactery";
++
++  src = fetchFromSourcehut {
++    owner = "~cnx";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-HcpdPQ1WOMFNdfsZb//GvUVBCbmS3jARbcXjchlv2oE=";
++  };
++
++  # Upstream repo doesn't provide any test.
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Old school comic web server";
++    homepage = "https://git.sr.ht/~cnx/phylactery";
++    license = licenses.agpl3Plus;
++    maintainers = with maintainers; [ McSinyx ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 45a89043efa6..cee5e07c1161 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29169,6 +29169,8 @@ with pkgs;
+ 
+   phrase-cli = callPackage ../tools/misc/phrase-cli { };
+ 
++  phylactery = callPackage ../servers/web-apps/phylactery { };
++
+   pianobar = callPackage ../applications/audio/pianobar { };
+ 
+   pianobooster = qt5.callPackage ../applications/audio/pianobooster { stdenv = gcc10StdenvCompat; };
