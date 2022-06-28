@@ -1,21 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "rski" <rski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [22.05] awscli2: 2.5.6 -> 2.7.9
-Date: Tue, 28 Jun 2022 03:32:31 +0000
-Message-ID: <179393.r1021050846@nixpkgs.nixlore.dev>
-In-Reply-To: <179393@nixpkgs.nixlore.dev>
-References: <179393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autorandr: Fix distutils import warning
+Date: Tue, 28 Jun 2022 03:34:09 +0000
+Message-ID: <179401.c1168179265@nixpkgs.nixlore.dev>
+In-Reply-To: <179401@nixpkgs.nixlore.dev>
+References: <179401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179393#pullrequestreview-1021050846
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179401#issuecomment-1168179265
+X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, will wait to see if borg is happy to.
-
-Thanks!
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+It's a draft because I haven't managed to get the patch to apply, I always get the git incantations wrong. I'll get back to this later today
