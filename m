@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hashlink: init at 1.12
-Date: Tue, 28 Jun 2022 18:59:15 +0000
-Message-ID: <179019.merged.1656442755@nixpkgs.nixlore.dev>
-In-Reply-To: <179019@nixpkgs.nixlore.dev>
-References: <179019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nrf-command-line-tools: init at 10.16.0 , segger-jlink: init at 7.66
+Date: Tue, 28 Jun 2022 19:07:15 +0000
+Message-ID: <178667.merged.1656443235@nixpkgs.nixlore.dev>
+In-Reply-To: <178667@nixpkgs.nixlore.dev>
+References: <178667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178667
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea8ec5c60ec1bd7343bb6ae71fd86c84d58e529d.
+Merged into master as c1b95184c1b5a78e1c2d5de724cfb135664df840.
