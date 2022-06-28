@@ -1,15 +1,22 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.fastavro: 1.5.1 -> 1.5.2
-Date: Tue, 28 Jun 2022 00:29:20 +0000
-Message-ID: <179357.merged.1656376160@nixpkgs.nixlore.dev>
-In-Reply-To: <179357@nixpkgs.nixlore.dev>
-References: <179357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] A new section for file managers
+Date: Tue, 28 Jun 2022 00:29:38 +0000
+Message-ID: <179279.rc907914172@nixpkgs.nixlore.dev>
+In-Reply-To: <179279.rc907260206@nixpkgs.nixlore.dev>
+References: <179279@nixpkgs.nixlore.dev> <179279.rc907260206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179357
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179279#discussion_r907914172
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e050d2d6506ec85f6c28953bbe9bf964282c689d.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -25344,6 +25301,51 @@ with pkgs;
+>  
+>    appvm = callPackage ../applications/virtualization/appvm { };
+>  
+> +  ### APPLICATIONS/FILE-MANAGERS
+
+I was merely reuniting them somehow...
