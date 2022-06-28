@@ -1,18 +1,16 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "Bryan A. S" <bryanasdev000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] k9s: 0.25.18 -> 0.25.21
-Date: Tue, 28 Jun 2022 04:11:51 +0000
-Message-ID: <179404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] k9s: 0.25.18 -> 0.25.21
+Date: Tue, 28 Jun 2022 04:11:52 +0000
+Message-ID: <179404.patch.83562c61752b@nixpkgs.nixlore.dev>
+In-Reply-To: <179404@nixpkgs.nixlore.dev>
+References: <179404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179404/commits/83562c61752b398dabe88be79ab03c914ff901af
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
-
-- bump version
 
 - add missing ldflags
 
@@ -21,29 +19,63 @@ Content-Transfer-Encoding: 8bit
 - add install check
 
 - add shell completion
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179404
-base-commit: 28560923f237a97065ae2581def202f68a580c78
+ .../networking/cluster/k9s/default.nix        | 28 +++++++++++++++----
+ 1 file changed, 23 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/k9s/default.nix b/pkgs/applications/networking/cluster/k9s/default.nix
+index 48236cdc25e2..e31c9dc4b933 100644
+--- a/pkgs/applications/networking/cluster/k9s/default.nix
++++ b/pkgs/applications/networking/cluster/k9s/default.nix
+@@ -1,28 +1,46 @@
+-{ stdenv, lib, buildGoModule, fetchFromGitHub }:
++{ stdenv, lib, buildGoModule, fetchFromGitHub, installShellFiles, testers, k9s }:
+ 
+ buildGoModule rec {
+   pname = "k9s";
+-  version = "0.25.18";
++  version = "0.25.21";
+ 
+   src = fetchFromGitHub {
+     owner  = "derailed";
+     repo   = "k9s";
+     rev    = "v${version}";
+-    sha256 = "sha256-iUhMPtFX7qFULegiyhlT4aG9q3deZ8aRqyEcbZ9jY/s=";
++    sha256 = "sha256-ziIMTMK6G8vXje6GWPvcIWmlubq75XVrJUzZlA+R0Rc=";
+   };
+ 
+   ldflags = [
+     "-s" "-w"
+     "-X github.com/derailed/k9s/cmd.version=${version}"
+     "-X github.com/derailed/k9s/cmd.commit=${src.rev}"
++    "-X github.com/derailed/k9s/cmd.date=1970-01-01T00:00:00Z"
+   ];
+ 
+-  vendorSha256 = "sha256-mMob7M9RQlqaVK0DgHpaAK9d1btzfQetnliUqFTvjJQ=";
++  tags = [ "netgo" ];
+ 
+-  preCheck = "export HOME=$(mktemp -d)";
++  vendorSha256 = "sha256-wL8Unht/ZRAGDuC/U4SFV5PdExy78F4DMyM8+7CMtOY=";
+ 
+   # TODO investigate why some config tests are failing
+   doCheck = !(stdenv.isDarwin && stdenv.isAarch64);
++  # Required to workaround test check error:
++  preCheck = "export HOME=$(mktemp -d)";
++  # For arch != x86
++  # {"level":"fatal","error":"could not create any of the following paths: /homeless-shelter/.config, /etc/xdg","time":"2022-06-28T15:52:36Z","message":"Unable to create configuration directory for k9s"}
++  passthru.tests.version = testers.testVersion {
++    package = k9s;
++    command = "HOME=$(mktemp -d) k9s version -s";
++    inherit version;
++  };
++
++  nativeBuildInputs = [ installShellFiles ];
++  postInstall = ''
++    installShellCompletion --cmd k9s \
++      --bash <($out/bin/k9s completion bash) \
++      --fish <($out/bin/k9s completion fish) \
++      --zsh <($out/bin/k9s completion zsh)
++  '';
+ 
+   meta = with lib; {
+     description = "Kubernetes CLI To Manage Your Clusters In Style";
