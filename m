@@ -1,68 +1,47 @@
 From: "bootstrap-prime" <bootstrap.prime@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python-dbusmock: refactor check, avoid dep cycle
-Date: Tue, 28 Jun 2022 18:43:29 +0000
-Message-ID: <179472.patch.aa5659c1a773@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] libfido2: depend on pcsclite to support nfc keys
+Date: Tue, 28 Jun 2022 18:43:30 +0000
+Message-ID: <179472.patch.e384d91be48f@nixpkgs.nixlore.dev>
 In-Reply-To: <179472@nixpkgs.nixlore.dev>
 References: <179472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179472/commits/aa5659c1a773964840945d9a41b424812e5437d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179472/commits/e384d91be48f18fc28fdd0ac9be87b117c4c5806
 X-GitHub-Login: bootstrap-prime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python-dbusmock relies on bluez for it's checks. Which shouldn't be a
-problem, and isn't one normally. However, checkPhase contained a string
-substitution that was always constructed regardless of the value of
-doCheck (and simply not used if doCheck was false), and so bluez, which
-was not supposed to be a dependency, was used as and registered as one
-and caused a dependency cycle when trying to add pcsclite as a
-dependency of libfido2.
-
-The string substitution has been removed in favor of something that can
-remain disabled when doCheck is false.
 ---
- .../python-modules/python-dbusmock/default.nix      | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libfido2/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/python-dbusmock/default.nix b/pkgs/development/python-modules/python-dbusmock/default.nix
-index 1be846aa2ae8..e7cb58084b84 100644
---- a/pkgs/development/python-modules/python-dbusmock/default.nix
-+++ b/pkgs/development/python-modules/python-dbusmock/default.nix
-@@ -8,9 +8,17 @@
- , bluez
- , networkmanager
- , setuptools-scm
-+, runCommand
+diff --git a/pkgs/development/libraries/libfido2/default.nix b/pkgs/development/libraries/libfido2/default.nix
+index fb08aac071b4..3dd0465a9eea 100644
+--- a/pkgs/development/libraries/libfido2/default.nix
++++ b/pkgs/development/libraries/libfido2/default.nix
+@@ -8,6 +8,7 @@
+ , openssl
+ , udev
+ , zlib
++, pcsclite
  }:
  
--buildPythonPackage rec {
-+let
-+  # Cannot just add it to path in preCheck since that attribute will be passed to
-+  # mkDerivation even with doCheck = false, causing a dependency cycle.
-+  pbap-client = runCommand "pbap-client" { } ''
-+    mkdir -p "$out/bin"
-+    ln -s "${bluez.test}/test/pbap-client" "$out/bin/pbap-client"
-+  '';
-+in buildPythonPackage rec {
-   pname = "python-dbusmock";
-   version = "0.28.3";
+ stdenv.mkDerivation rec {
+@@ -24,7 +25,7 @@ stdenv.mkDerivation rec {
  
-@@ -40,7 +48,7 @@ buildPythonPackage rec {
-     dbus
-     pygobject3
-     bluez
--    (lib.getOutput "test" bluez)
-+    pbap-client
-     networkmanager
-     nose
-   ];
-@@ -68,7 +76,6 @@ buildPythonPackage rec {
-     # "test_networkmanager"
+   buildInputs = [ libcbor openssl zlib ]
+     ++ lib.optionals stdenv.isDarwin [ hidapi ]
+-    ++ lib.optionals stdenv.isLinux [ udev ];
++    ++ lib.optionals stdenv.isLinux [ udev pcsclite ];
+ 
+   cmakeFlags = [
+     "-DUDEV_RULES_DIR=${placeholder "out"}/etc/udev/rules.d"
+@@ -33,6 +34,7 @@ stdenv.mkDerivation rec {
+     "-DUSE_HIDAPI=1"
+   ] ++ lib.optionals stdenv.isLinux [
+     "-DNFC_LINUX=1"
++    "-DUSE_PCSC=1"
    ];
  
--
-   checkPhase = ''
-     runHook preCheck
-     nosetests -v
+   meta = with lib; {
