@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Reorder file managers
-Date: Tue, 28 Jun 2022 11:23:07 +0000
-Message-ID: <179400.merged.1656415387@nixpkgs.nixlore.dev>
-In-Reply-To: <179400@nixpkgs.nixlore.dev>
-References: <179400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: fix missing tray icon
+Date: Tue, 28 Jun 2022 11:26:13 +0000
+Message-ID: <179264.c1168596824@nixpkgs.nixlore.dev>
+In-Reply-To: <179264@nixpkgs.nixlore.dev>
+References: <179264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179400
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179264#issuecomment-1168596824
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a64d4f0112424276e11aad5c0be2980fa6c6bed.
+works on i3 too. It's mad that the binary doesn't support --help ? how am I supposed to know about --use-tray-icon otherwise.
