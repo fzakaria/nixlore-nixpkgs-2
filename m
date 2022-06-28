@@ -1,25 +1,15 @@
-From: "JalilArfaoui" <JalilArfaoui@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Synology Chat
-Date: Tue, 28 Jun 2022 15:10:33 +0000
-Message-ID: <179451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klippy: 2022-03-14 -> 2022-06-18; drop python2
+Date: Tue, 28 Jun 2022 15:12:05 +0000
+Message-ID: <179330.merged.1656429125@nixpkgs.nixlore.dev>
+In-Reply-To: <179330@nixpkgs.nixlore.dev>
+References: <179330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179451
-X-GitHub-Login: JalilArfaoui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179330
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Synology Chat client
-
-Downloadable here : https://www.synology.com/fr-fr/support/download/RS818+?version=7.0#utilities
-
-Archlinux calls it [synochat](https://aur.archlinux.org/packages/synochat)
-
-**Metadata**
-
-* homepage URL: https://www.synology.com/
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/179451
+Merged into master as ed1b23e693b7630e970ec098b7a09c9e8ed139cf.
