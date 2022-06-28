@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sphinxcontrib-spelling: 7.5.1 -> 7.6.0
-Date: Tue, 28 Jun 2022 14:34:22 +0000
-Message-ID: <179201.merged.1656426862@nixpkgs.nixlore.dev>
-In-Reply-To: <179201@nixpkgs.nixlore.dev>
-References: <179201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klippy: 2022-03-14 -> 2022-06-18; drop python2
+Date: Tue, 28 Jun 2022 14:34:30 +0000
+Message-ID: <179330.rc908561547@nixpkgs.nixlore.dev>
+In-Reply-To: <179330.rc907979037@nixpkgs.nixlore.dev>
+References: <179330@nixpkgs.nixlore.dev> <179330.rc907979037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179201
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179330#discussion_r908561547
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1a37dfa607f85f18f53ff376bc018a1e0858ef8.
+> diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
+> @@ -1,32 +1,35 @@
+> [...]
+>    };
+>  
+>    sourceRoot = "source/klippy";
+>  
+> -  # there is currently an attempt at moving it to Python 3, but it will remain
+> -  # Python 2 for the foreseeable future.
+> -  # c.f. https://github.com/KevinOConnor/klipper/pull/3278
+> -  # NB: This is needed for the postBuild step
+
+Done, added a note below. Why do you need this?
